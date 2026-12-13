@@ -7,7 +7,8 @@ Local multiplayer web game. This snapshot includes the 66-second Last Hope openi
 Install the .NET 10 SDK. From the repository root, run the following command in PowerShell.
 
 ```powershell
+$env:Identity__Mail__Mode = "Loopback"
 dotnet run --project game/work/full-game/PrismYard.Server -- --urls http://127.0.0.1:5080
 ```
 
-Open [the lobby](http://127.0.0.1:5080/). Local registration uses the test mailbox by default.
+Open [the lobby](http://127.0.0.1:5080/). With this setting, you can open your local test mail from the registration page.
