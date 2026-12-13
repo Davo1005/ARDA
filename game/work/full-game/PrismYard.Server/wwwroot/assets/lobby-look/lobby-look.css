@@ -1,0 +1,116 @@
+/* A single concept image fills the gallery. Only the inset shows the selected game world. */
+#lobby .lobby-layout:has(.world-gallery) {
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid #666a5e;
+  border-radius: 9px;
+  background: #25312a;
+}
+@media (min-width: 960px) {
+  #lobby .lobby-layout:has(.world-gallery) { grid-template-columns: minmax(0, 1.32fr) minmax(480px, 1fr); }
+}
+#lobby .world-gallery { position: relative; isolation: isolate; min-height: 430px; display: grid; align-items: end; }
+#lobby .world-gallery .tide-study {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: #30382e;
+}
+#lobby .world-gallery .tide-study img { width: 100%; height: 100%; object-fit: cover; object-position: 53% 63%; }
+#lobby .world-gallery .tide-study::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(6 16 16 / 72%), rgb(8 18 18 / 32%) 25%, transparent 49%, rgb(5 17 18 / 12%) 69%, rgb(5 17 18 / 87%));
+}
+#lobby .world-gallery .tide-study figcaption {
+  position: absolute;
+  display: grid;
+  inset: clamp(24px, 2.75vw, 44px) auto auto clamp(24px, 2.75vw, 44px);
+  z-index: 1;
+  width: max-content;
+  max-width: min(9ch, calc(100% - 44px));
+  gap: 11px;
+  padding: 0;
+  background: none;
+  color: #fff7e8;
+  font: 800 clamp(49px, 5.7vw, 89px)/.93 var(--display, sans-serif);
+  letter-spacing: -.058em;
+  text-shadow: 0 2px 15px rgb(0 0 0 / 32%);
+}
+#lobby .tide-study figcaption span, #lobby .world-gallery .overline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff1d6;
+  font: 700 11px/1.3 var(--mono, monospace);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#lobby .tide-study figcaption span::before { content: ""; width: 23px; height: 3px; background: #ffb570; }
+#lobby .world-gallery .world-stage {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  align-self: end;
+  justify-self: start;
+  position: relative;
+  width: fit-content;
+  min-width: 0;
+  max-width: calc(100% - 48px);
+  margin: 0 clamp(24px, 2.75vw, 44px) clamp(20px, 2.2vw, 35px);
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  padding: 9px 18px 9px 9px;
+  border: 1px solid rgb(218 231 214 / 42%);
+  border-radius: 6px;
+  background: #182b25f2;
+  color: #fff8ec;
+}
+#lobby .world-gallery .world-stage::before, #lobby .world-gallery .overline::before { content: none; }
+#lobby .world-gallery .stage-viewport { grid-row: 1 / 3; width: clamp(94px, 9.5vw, 144px); height: 85px; margin-right: 14px; border-radius: 2px; }
+#lobby .world-gallery .world-stage .poster-heading { grid-column: 2; padding: 3px 0 0; }
+#lobby .world-gallery .world-stage .overline { color: #b8d1c3; font-size: 10px; }
+#lobby .world-gallery .world-stage #game-title {
+  max-width: none;
+  margin: 4px 0 0;
+  font: 700 clamp(18px, 1.48vw, 25px)/1.04 var(--display, sans-serif);
+  letter-spacing: -.035em;
+  transform: none;
+  color: #fff8ec;
+}
+#lobby .world-gallery .world-stage .lobby-explore { grid-column: 2; position: relative; inset: auto; margin: 0; padding: 0; }
+#lobby .world-gallery .world-stage #inspect-lobby {
+  gap: 6px;
+  width: fit-content;
+  min-height: 24px;
+  margin: 0;
+  padding: 1px 2px;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  color: #ffd2a4;
+  font: 650 13px/1.2 "DM Sans", "Segoe UI", sans-serif;
+}
+#lobby .world-gallery .world-stage #inspect-lobby::after { content: "↗"; }
+#lobby .stage-status { display: block; color: #f5d7b5; font-size: 11px; }
+#lobby .stage-status:empty { display: none; }
+#lobby .lobby-layout:has(.world-gallery) .entry { border-radius: 0; border-left: 1px solid #aaa799; }
+#inspect-panel { background: #1b2826; color: #fff6e6; border: 1px solid #788c80; border-radius: 7px; padding: clamp(12px, 1.5vw, 24px); }
+#inspect-panel .inspect-toolbar { padding-bottom: 9px; border-bottom: 1px solid #50635b; }
+#inspect-panel #inspect-title { color: #fff6e6; letter-spacing: -.04em; }
+#inspect-panel #inspect-close { background: #30443b; color: #fff6e6; border: 1px solid #8a9e8f; }
+#inspect-panel #inspect-hint { color: #d4e0d7; }
+#inspect-panel #inspect-view { border: 1px solid #64796b; }
+#inspect-panel #inspect-view:focus-visible, #lobby .world-gallery #inspect-lobby:focus-visible { outline: 3px solid #ffc98a; outline-offset: 3px; }
+@media (max-width: 650px) {
+  #lobby .world-gallery { min-height: 390px; }
+  #lobby .world-gallery .tide-study figcaption { font-size: 48px; }
+  #lobby .lobby-layout:has(.world-gallery) .entry { border-left: 0; }
+}

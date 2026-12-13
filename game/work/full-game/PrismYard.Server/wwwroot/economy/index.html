@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15161c">
+  <title>Cosmetic shop · ARDA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./economy.css">
+  <script type="module" src="./shop.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#shop">Skip to shop</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>ARDA</span>
+      <form action="/" method="get">
+        <button id="continue-free" class="back-link secondary" type="submit"><span aria-hidden="true">←</span> Continue free</button>
+      </form>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>Cosmetic shop</h1>
+        <p>Choose a finish and the device to equip it on.</p>
+      </div>
+      <div class="wallet" aria-label="Account wallet" role="group">
+        <div><span class="metric-label">Player profile</span>
+          <strong id="profile-id">—</strong>
+        </div>
+        <div class="wallet-balance"><span>Balance · test credits</span><strong id="balance">—</strong></div>
+      </div>
+    </div>
+    <nav class="sections" aria-label="Cosmetic shop sections">
+      <a href="#shop">Shop</a><a href="#payments">Test checkout</a><a href="#inventory-section">Inventory</a>
+      <a href="#market-section">Marketplace</a><a href="#receipts-section">Receipts &amp; refunds</a>
+    </nav>
+    <p id="status" role="status" aria-atomic="true"></p>
+    <noscript><p>Enable JavaScript to load the catalog and manage test credits.</p></noscript>
+
+    <section id="shop" aria-label="Shop" class="shop-grid">
+      <article class="card direct" aria-labelledby="direct-heading">
+        <h2 id="direct-heading">Buy a skin</h2>
+        <label for="skin-id">Choose a skin</label>
+        <select id="skin-id"></select>
+        <div id="device-previews" role="group" aria-label="Choose a device to preview"></div>
+        <div id="skin-preview"></div>
+        <div class="checkout">
+          <div><span class="metric-label">Price · credits</span><strong class="amount" id="skin-price">—</strong><span id="skin-usd"></span></div>
+          <button type="button" id="buy-skin" disabled>Buy skin</button>
+        </div>
+      </article>
+      <article class="card case" aria-labelledby="case-heading">
+        <h2 id="case-heading">Open a case</h2>
+        <p>You may receive a skin you already own. Each copy has its own item ID. You can keep one copy and sell another.</p>
+        <table><caption>Odds per case</caption>
+          <thead><tr><th scope="col">Preview skin</th><th scope="col">Chance</th></tr></thead>
+          <tbody id="case-odds"></tbody>
+        </table>
+        <figure id="case-odds-preview" hidden>
+          <figcaption>Possible case finish</figcaption>
+          <div id="case-odds-art"></div>
+        </figure>
+        <div class="checkout">
+          <div><span class="metric-label">Case price · credits</span><strong class="amount" id="case-price">—</strong><span id="case-usd"></span></div>
+          <button type="button" id="open-case" disabled>Open case</button>
+        </div>
+        <section id="case-reveal" aria-label="Case result" tabindex="-1" hidden></section>
+      </article>
+      <article class="card support" aria-labelledby="support-heading">
+        <div><h2 id="support-heading">Support ARDA</h2><p>Contribute test credits voluntarily. Support grants no item or gameplay benefit.</p></div>
+        <div class="checkout">
+          <div><span class="metric-label">Contribution · credits</span><strong class="amount" id="support-amount">—</strong><span id="support-usd"></span></div>
+          <button class="secondary" type="button" id="support" disabled>Support from wallet</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="payments" class="section" aria-labelledby="payments-heading">
+      <h2 id="payments-heading">Test checkout</h2>
+      <p>Local payment simulator · Real charge $0.00</p>
+      <div class="market-grid">
+        <article class="card">
+          <h3>Top up your wallet</h3>
+          <label for="topup-sku">Credit pack</label><select id="topup-sku" disabled></select>
+          <button type="button" id="review-topup" disabled>Review top-up</button>
+        </article>
+        <article class="card">
+          <h3>Support with test USD</h3>
+          <p>Optional support. Your wallet, items and gameplay stay the same.</p>
+          <label for="donation-amount">Test USD amount</label><select id="donation-amount" disabled></select>
+          <button type="button" id="review-donation" disabled>Review USD support</button>
+        </article>
+      </div>
+      <p id="payment-status" role="status"></p>
+      <div class="card" id="payment-order" hidden>
+        <h3>Local simulator checkout</h3><p id="order-terms"></p>
+        <button id="pay-confirm" type="button">Confirm test payment</button>
+        <button id="pay-cancel" type="button" class="secondary">Cancel checkout</button>
+      </div>
+      <div class="card" id="payment-history" hidden>
+        <h3>Test payment receipts</h3>
+        <label for="payment-receipts">Receipt to view</label><select id="payment-receipts"></select>
+        <p id="payment-receipt"></p><button id="pay-refund" class="secondary" type="button">Refund test payment</button>
+      </div>
+    </section>
+    <dialog id="offer-review" aria-labelledby="review-title">
+      <h2 id="review-title">Review offer</h2><div id="review-terms"></div>
+      <p id="review-status" role="status"></p>
+      <button type="button" id="accept-offer">Confirm</button>
+      <button type="button" id="close-offer" class="secondary">Go back</button>
+    </dialog>
+    <section id="inventory-section" class="section" aria-labelledby="inventory-heading">
+      <h2 id="inventory-heading">Inventory</h2>
+      <div class="card split">
+        <div><h3>Your items</h3><p>Each entry identifies a copy owned by this account.</p>
+          <ul class="entries" id="inventory"></ul>
+        </div>
+        <div class="controls"><h3>Equip a skin</h3>
+          <p>Equipped item <strong id="equipped-item">—</strong></p>
+          <div id="device-skin-picker"></div>
+          <label for="equip-item">Owned item to equip</label><select id="equip-item"></select>
+          <div id="inventory-skin-preview"></div>
+          <p id="item-acquisition" hidden></p>
+          <button class="secondary" type="button" id="equip" disabled>Equip item</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="market-section" class="section" aria-labelledby="market-heading">
+      <h2 id="market-heading">Marketplace</h2>
+      <div class="market-grid">
+        <article class="card" aria-labelledby="sell-heading">
+          <h3 id="sell-heading">Sell an item</h3>
+          <label for="list-item">Owned item to list</label><select id="list-item"></select>
+          <label for="listing-price">Listing price in credits</label>
+          <input type="number" id="listing-price" min="1" step="1" value="200" inputmode="numeric">
+          <button type="button" id="list" disabled>List item</button>
+          <div class="subsection"><h3>Your listings</h3>
+            <label for="cancel-listing">Open listing to cancel</label><select id="cancel-listing"></select>
+            <button class="secondary" type="button" id="cancel" disabled>Cancel listing</button>
+          </div>
+        </article>
+        <article class="card" aria-labelledby="buy-heading">
+          <h3 id="buy-heading">Buy a listed item</h3>
+          <ul class="entries" id="marketplace"></ul>
+          <label for="buy-listing">Listing to buy</label><select id="buy-listing"></select>
+          <dl class="breakdown">
+            <div><dt>Buyer pays</dt><dd id="buy-price">—</dd></div>
+            <div><dt>Marketplace fee</dt><dd id="buy-fee">—</dd></div>
+            <div><dt>Seller receives</dt><dd id="seller-net">—</dd></div>
+          </dl>
+          <button type="button" id="buy" disabled>Buy listing</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="receipts-section" class="section" aria-labelledby="receipts-heading">
+      <h2 id="receipts-heading">Receipts &amp; refunds</h2>
+      <div class="card split">
+        <div><h3>Receipt history</h3>
+          <label for="receipt-history">Your transactions</label><select id="receipt-history"></select>
+          <div id="receipt">No receipt selected.</div>
+          <button class="secondary" type="button" id="receipt-case" aria-controls="case-reveal" hidden>View case result</button>
+        </div>
+        <div class="controls"><h3>Test refund</h3>
+          <label for="refund-receipt">Receipt to refund</label><select id="refund-receipt" aria-describedby="refund-effect"></select>
+          <p id="refund-effect">Select a receipt to review the effect on test credits and ownership.</p>
+          <button class="secondary" type="button" id="refund" disabled>Request test refund</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

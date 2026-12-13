@@ -1,0 +1,57 @@
+{
+  "key": "melbourne",
+  "name": "Melbourne",
+  "country": "Australia",
+  "mapId": "prism-yard-melbourne",
+  "halfSize": 28,
+  "blocks": [
+    { "id": "arcade-west", "kind": "building", "x": -14.75, "z": 0, "w": 5.5, "d": 20, "h": 5.6 },
+    { "id": "arcade-east", "kind": "building", "x": -3.5, "z": 0, "w": 5, "d": 20, "h": 5.6 },
+    { "id": "printing-house", "kind": "building", "x": 19, "z": 4, "w": 4, "d": 16, "h": 6.4 },
+    { "id": "colour-works", "kind": "building", "x": 19, "z": -10, "w": 4, "d": 9, "h": 4.6 },
+    { "id": "south-tram", "kind": "vehicle", "x": -19.5, "z": -18.5, "w": 2.6, "d": 10.2, "h": 3.25 },
+    { "id": "signal-house", "kind": "landmark", "x": 3, "z": 24.5, "w": 3.6, "d": 3, "h": 10.5 },
+    { "id": "gallery-west-cheek", "kind": "parapet", "x": 7.85, "z": 0, "w": 0.24, "d": 36, "h": 4 },
+    { "id": "gallery-east-cheek", "kind": "parapet", "x": 12.15, "z": 0, "w": 0.24, "d": 36, "h": 4 },
+    { "id": "west-terrace-a", "kind": "building", "x": -26, "z": -11, "w": 4, "d": 12, "h": 6 },
+    { "id": "west-terrace-b", "kind": "building", "x": -26, "z": 5, "w": 4, "d": 18, "h": 8 },
+    { "id": "wharf-workshop", "kind": "building", "x": -20, "z": 23, "w": 7, "d": 6, "h": 6.8 },
+    { "id": "east-terrace", "kind": "building", "x": 26, "z": 1, "w": 4, "d": 27, "h": 7.2 }
+  ],
+  "walkSurfaces": [
+    { "x": 10, "z": 12, "width": 4.3, "depth": 12, "axis": "z", "startY": 3, "endY": 0 },
+    { "x": 10, "z": 0, "width": 4.3, "depth": 12, "axis": "z", "startY": 3, "endY": 3 },
+    { "x": 10, "z": -12, "width": 4.3, "depth": 12, "axis": "z", "startY": 0, "endY": 3 }
+  ],
+  "doors": [
+    { "id": "glasswing-south", "x": -9, "z": -10, "axis": "x", "width": 6, "height": 4.25 },
+    { "id": "glasswing-north", "x": -9, "z": 10, "axis": "x", "width": 6, "height": 4.25 }
+  ],
+  "rooms": [{ "id": "glasswing-arcade", "x": -9, "z": 0 }],
+  "landmarks": [{ "id": "split-dial-beacon", "x": 3, "z": 24.5, "topHeight": 15.6, "baseBlock": "signal-house" }],
+  "route": [
+    { "x": 0, "z": -18 }, { "x": -9, "z": -18 }, { "x": -9, "z": -10 },
+    { "x": -9, "z": 0 }, { "x": -9, "z": 10 }, { "x": -9, "z": 19 }, { "x": 0, "z": 19 }
+  ],
+  "exteriorRoutes": [[
+    { "x": 0, "z": -19 }, { "x": 15, "z": -19 }, { "x": 15, "z": 1 },
+    { "x": 15, "z": 19 }, { "x": 10, "z": 19 }, { "x": 10, "z": 18 },
+    { "x": 10, "z": 6 }, { "x": 10, "z": 0 }, { "x": 10, "z": -6 },
+    { "x": 10, "z": -18 }, { "x": 10, "z": -19 }, { "x": 0, "z": -19 }
+  ]],
+  "wallProbe": { "from": { "x": -9, "z": 0 }, "to": { "x": -14.75, "z": 0 } },
+  "spawns": {
+    "cyan": [
+      { "x": 0, "z": -18, "yaw": -0.36 }, { "x": -3, "z": -20, "yaw": -0.25 },
+      { "x": 3, "z": -20, "yaw": -0.36 }, { "x": -6, "z": -22, "yaw": -0.18 },
+      { "x": 6, "z": -22, "yaw": -0.42 }, { "x": -8, "z": -24, "yaw": -0.1 },
+      { "x": 8, "z": -24, "yaw": -0.47 }, { "x": 0, "z": -25, "yaw": -0.27 }
+    ],
+    "amber": [
+      { "x": 0, "z": 19, "yaw": 2.81 }, { "x": -3, "z": 20, "yaw": 2.72 },
+      { "x": 3, "z": 20, "yaw": 2.85 }, { "x": -6, "z": 22, "yaw": 2.68 },
+      { "x": 6, "z": 22, "yaw": 2.97 }, { "x": -8, "z": 24, "yaw": 2.61 },
+      { "x": 8, "z": 24, "yaw": 3.01 }, { "x": -1, "z": 25, "yaw": 2.78 }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+#lobby .world-stage { background-color:#17352f; }
+#lobby .poster-heading {
+  margin:16px 20px; border:1px solid #ece4c4; outline:2px solid #829387;
+  outline-offset:3px; border-radius:2px; padding:12px 20px; text-align:center;
+  background:#17352f; color:#fff3d5;
+}
+#lobby .poster-heading h2 { text-transform:uppercase; letter-spacing:.055em; }
+#lobby .poster-heading .overline { color:#e1d5b5; }
+#lobby .entry { background:#eae7d9; }
+#lobby [data-mode-size] { display:none; }
+#rail-ticket {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(110px,.4fr);
+  align-items:stretch; background:#f0e5c8; color:#173b36; border:1px solid #8c876f; border-radius:5px;
+}
+#rail-ticket .fare { display:grid; align-content:center; gap:2px; padding:9px 14px; min-width:0; }
+#rail-ticket b { font-size:clamp(17px,2vw,24px); letter-spacing:-.03em; }
+#rail-ticket small { font:600 13px/1.4 var(--mono,monospace); }
+#rail-ticket #join {
+  width:100%; margin:0; min-height:52px; height:auto; color:#132e28; background:#f3a15d;
+  border:0; border-left:2px dashed #8d7659; border-radius:0 4px 4px 0; justify-content:center; gap:10px;
+}
+#rail-ticket #join:focus-visible { outline-offset:3px; }

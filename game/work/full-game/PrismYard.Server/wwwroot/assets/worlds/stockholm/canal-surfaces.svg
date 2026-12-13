@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- All four swatches tile at their edges. Relief is encoded as luminance. -->
+    <pattern id="setts" width="128" height="64" patternUnits="userSpaceOnUse">
+      <rect width="128" height="64" fill="#616161"/>
+      <g stroke="#777" stroke-width="1.4">
+        <path fill="#a5a5a5" d="M1 2 Q20 0 48 3 L48 26 Q44 30 1 28Z"/>
+        <path fill="#aaa" d="M51 3 Q83 0 101 2 L103 27 Q78 31 52 28Z"/>
+        <path fill="#989898" d="M105 2 H129 V29 L106 28Z"/>
+        <path fill="#aaa" d="M-2 33 L23 32 24 61 -2 62Z"/>
+        <path fill="#989898" d="M27 33 Q47 30 72 34 L73 60 Q51 63 27 61Z"/>
+        <path fill="#a6a6a6" d="M76 34 L126 32 127 60 Q105 64 77 60Z"/>
+      </g>
+      <path d="M4 4 Q29 2 43 5 M55 5 Q74 3 96 4 M31 35 Q51 33 68 36 M81 35 L121 34" fill="none" stroke="#bebebe" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="masonry" width="128" height="64" patternUnits="userSpaceOnUse">
+      <rect width="128" height="64" fill="#ababab"/>
+      <path d="M0 1 H128 M0 32 H128 M23 0 V32 M91 0 V32 M55 32 V64 M117 32 V64" fill="none" stroke="#7a7a7a" stroke-width="3"/>
+      <path d="M0 3 H128 M0 34 H128" fill="none" stroke="#bdbdbd"/>
+      <path d="M24 5 H89 V29 H24Z M57 36 H115 V60 H57Z" fill="#a2a2a2"/>
+    </pattern>
+    <pattern id="timber" width="128" height="128" patternUnits="userSpaceOnUse">
+      <rect width="128" height="128" fill="#a8a8a8"/>
+      <path d="M0 2 H128 M0 45 H128 M0 87 H128 M34 2 V45 M101 45 V87 M69 87 V129" fill="none" stroke="#737373" stroke-width="2.2"/>
+      <g fill="none" stroke="#939393" stroke-width="1.7">
+        <path d="M0 18 Q20 15 38 18 T76 18 T114 18 L128 18 M0 61 Q24 63 44 60 T89 59 T128 61 M0 107 Q27 102 51 106 T105 108 L128 107"/>
+        <ellipse cx="79" cy="24" rx="11" ry="2.2"/><ellipse cx="30" cy="76" rx="8" ry="1.8"/>
+      </g>
+    </pattern>
+    <pattern id="ripples" width="128" height="64" patternUnits="userSpaceOnUse">
+      <rect width="128" height="64" fill="#8d8d8d"/>
+      <g fill="none">
+        <path d="M-8 9 Q12 14 27 10 T61 10 T96 9 T136 10 M-8 36 Q11 30 36 36 T78 37 T116 35 T136 37" stroke="#adadad" stroke-width="2"/>
+        <path d="M9 17 Q23 19 38 16 M76 42 Q90 44 105 41 M30 56 Q54 59 70 54" stroke="#bababa" stroke-width="1.6"/>
+      </g>
+    </pattern>
+    <filter id="stonegrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".34" numOctaves="2" seed="31" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" fill="url(#setts)"/>
+  <rect x="256" width="256" height="256" fill="url(#masonry)"/>
+  <rect y="256" width="256" height="256" fill="url(#timber)"/>
+  <rect x="256" y="256" width="256" height="256" fill="url(#ripples)"/>
+  <rect width="512" height="512" filter="url(#stonegrain)" opacity=".23"/>
+</svg>

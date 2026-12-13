@@ -1,0 +1,73 @@
+using System.Text.Json;
+
+namespace PrismYard.Server;
+
+internal readonly record struct WorldSpawn(double X, double Z, double Yaw);
+internal sealed record TeamSpawns(WorldSpawn[] Cyan, WorldSpawn[] Amber);
+
+internal sealed record SharedWorldMap(string Key, string Name, string MapId, double HalfSize,
+    ArenaBlock[] Blocks, TeamSpawns Spawns, WalkSurface[]? WalkSurfaces = null)
+{
+    private static readonly string[] CatalogKeys =
+    [
+        "kiln-arcade", "rain-gardens", "salt-archive", "tideglass-works", "reedline-conservatory",
+        "opal-viaduct", "cinder-library", "saffron-tideworks", "cloudbell-conservatory",
+        "kestrel-cableway"
+    ];
+
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    {
+        RespectRequiredConstructorParameters = true
+    };
+
+    internal static IEnumerable<WorldDefinition> LoadAll(string webRoot)
+    {
+        var directory = Path.Combine(webRoot, "assets", "maps");
+        if (!Directory.Exists(directory))
+        {
+            yield break;
+        }
+
+        // City releases can arrive separately. Advertise each only once its map and scene ship together.
+        var catalogPath = Path.Combine(webRoot, "assets", "cities.json");
+        using var catalog = JsonDocument.Parse(File.ReadAllBytes(catalogPath));
+        var cities = catalog.RootElement.EnumerateObject().Select(city => city.Name).Where(key =>
+            File.Exists(Path.Combine(directory, key + ".json")) &&
+            File.Exists(Path.Combine(webRoot, "assets", "worlds", key, "scene.js")));
+        foreach (var key in CatalogKeys.Concat(cities))
+        {
+            var path = Path.Combine(directory, key + ".json");
+            var bytes = File.ReadAllBytes(path);
+            var map = JsonSerializer.Deserialize<SharedWorldMap>(bytes, JsonOptions)
+                ?? throw new InvalidDataException($"Loading the world from {path} returned an empty map.");
+            if (map.Key != key || map.MapId != $"prism-yard-{key}")
+            {
+                throw new InvalidDataException($"Loading {path} requires a matching filename, world key and map ID.");
+            }
+
+            var world = new WorldDefinition(webRoot, map.Key, map.Name, map.MapId, map.HalfSize, map.Blocks,
+                map.Spawns.Cyan, map.Spawns.Amber, bytes, map.WalkSurfaces);
+            map.CheckSpawns(world);
+            yield return world;
+        }
+    }
+
+    private void CheckSpawns(WorldDefinition world)
+    {
+        if (Spawns.Cyan.Length != 8 || Spawns.Amber.Length != 8)
+        {
+            throw new InvalidDataException($"Loading {Key} requires eight spawn points per team.");
+        }
+
+        var occupied = new List<WorldSpawn>(16);
+        foreach (var spawn in Spawns.Cyan.Concat(Spawns.Amber))
+        {
+            if (!world.CanOccupy(spawn.X, spawn.Z) || !double.IsFinite(spawn.Yaw)
+                || occupied.Any(other => double.Hypot(other.X - spawn.X, other.Z - spawn.Z) < 2 * Arena.PlayerRadius))
+            {
+                throw new InvalidDataException($"Loading {Key} found an obstructed or overlapping spawn at {spawn}.");
+            }
+            occupied.Add(spawn);
+        }
+    }
+}

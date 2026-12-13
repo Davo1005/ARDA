@@ -1,0 +1,72 @@
+import { worldScene as district } from "./hillside-quarter.js";
+import { marketArchBacking } from "./market-arches.js";
+import { withOppositeBank } from "./opposite-bank.js";
+import { riverfront } from "./riverfront.js";
+
+// Use the approved mineral, glaze, metal and paving samples at architectural scale.
+// The artist's base colours still distinguish the black calçada and the blue azulejos.
+const materials = { ...district.materials };
+function applyFinish(names, cell, metres, strength) {
+  for (const name of names) {
+    const material = materials[name];
+    materials[name] = {
+      ...material,
+      surface: { ...material.surface, cell, metres, strength }
+    };
+  }
+}
+
+applyFinish(["limestone", "paleStone", "wornStone", "granite"], 0, 3.2, .68);
+applyFinish(["ochre", "rose", "ivory", "sage", "coral", "amber"], 0, 3.2, .26);
+applyFinish(["hallShadow", "basalt", "basaltLight", "shadow"], 3, 3.4, .54);
+applyFinish(["tileWhite", "tileBlue", "cobalt"], 1, .86, .43);
+applyFinish(["iron", "brass"], 2, 1.28, .32);
+
+// Glass and fired roof tiles keep their original procedural surfaces.
+for (const name of ["glass", "glint", "roof", "clay", "roofShade"]) {
+  const material = materials[name];
+  materials[name] = { ...material, surface: { ...material.surface, cell: null } };
+}
+
+const market = {
+  ...district,
+  materials,
+  meshes: [...district.meshes, marketArchBacking.mesh],
+  instances: [...district.instances, marketArchBacking.instance],
+  surfaceAtlas: { url: new URL("../saffron-tideworks/surfaces.webp", import.meta.url).href }
+};
+
+const waterfront = riverfront(market);
+const oppositeBank = withOppositeBank(waterfront);
+// Align the bridge tower with the south arch as seen from the eastern street.
+const bankYawOffset = -0.49;
+// From the highest terrace the far edge of the river projects below eye level.
+// Continue the painted shore down to the water plane only on river-facing rays.
+const riverDropPerMetre = 0.06;
+
+export const worldScene = {
+  ...waterfront,
+  async prepareBackground() {
+    const prepared = await oppositeBank.prepareBackground();
+    if (!prepared.drawBackground) return waterfront;
+    return {
+      // The decoded bank takes the place of the old opaque ridge in front of its buildings.
+      ...prepared,
+      drawBackground(ctx, width, horizon, focal, yaw) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, width, horizon);
+        const centre = horizon - riverDropPerMetre * focal * Math.cos(yaw);
+        const rise = riverDropPerMetre * width / 2 * Math.sin(yaw);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(width, 0);
+        ctx.lineTo(width, centre + rise);
+        ctx.lineTo(0, centre - rise);
+        ctx.closePath();
+        ctx.clip();
+        prepared.drawBackground(ctx, width, horizon, focal, yaw + bankYawOffset);
+        ctx.restore();
+      }
+    };
+  }
+};

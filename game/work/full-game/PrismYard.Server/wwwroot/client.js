@@ -1,0 +1,1851 @@
+import {catalogUseFamily} from "./catalog-use-feedback.js";
+import { ArenaView } from "./arena.js";
+import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
+import { connectCityAmbience } from "./city-ambience.js";
+import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
+import { renderModes } from "./assets/arda/mode-picker.js";
+import { mountRankedRating } from "./assets/arda/ranked/rating.js";
+import { mountArdaPass } from "./assets/arda/pass/pass.js";
+import { RemotePlayers } from "./rival-motion.js";
+import { connectLoadout } from "./loadout-hud.js";
+import { zoneResultReason } from "./zone-hud.js";
+import { connectObjectiveHud } from "./objective-renderer.js";
+import { deviceFamily, deviceSkin } from "./device-ui.js";
+import { deviceTiles } from "./assets/loadout/ui/device-tiles.js";
+import { renderLobbyWeaponIcons } from "./assets/loadout/ui/lobby-weapons.js";
+import { GameAudio } from "./game-audio.js";
+import { DeviceImpacts } from "./device-impacts.js";
+import { updateRosterReport } from "./roster-report.js";
+import { initGameReconnect, isConfirmedBanClose } from "./game-reconnect.js";
+
+const element=id=>document.getElementById(id);
+const canvas=element("arena-view"), manual=element("manual");
+const manualReturn=element("manual-return");
+let manualOpener=null;
+const form=element("join-form"), nameField=element("player-name"), roomField=element("room-code");
+const rankedRating=mountRankedRating();
+mountArdaPass(element("arda-pass"));
+const joinLabel=element("join").firstElementChild;
+const postRoundShop=element("post-round-shop"), shopFrame=element("post-round-shop-frame");
+joinLabel.setAttribute("aria-live","polite");
+const roomShare=element("room-share"), roomLink=element("room-link"), copyStatus=element("copy-room-status");
+const practiceButton=element("practice-bot"), practiceStatus=element("practice-status");
+const practiceCommand="bot add 1";
+const roomNotice=element("room-notice");
+const friendSeatButton=element("open-friend-seat"), removeBotCommand="bot remove 1";
+let seatRemoval=null, fullRoomError=null;
+let botCommandSource=null, pendingPractice=null, practiceNoticeTimer=null;
+const validRoomCode=room=>typeof room==="string"&&/^[A-Za-z0-9-]{1,16}$/.test(room);
+const accountDraftKey="prism-yard.lobby-account-draft";
+function takeAccountReturn(fromHistory){
+  let draft=null;
+  try{
+    const saved=sessionStorage.getItem(accountDraftKey);
+    sessionStorage.removeItem(accountDraftKey);
+    if(saved)draft=JSON.parse(saved);
+  }catch{}
+  const url=new URL(location.href);
+  const backLink=url.hash==="#account-return";
+  const entryState={...history.state};
+  const backToOpener=fromHistory && entryState.lobbyAccountOpener===true;
+  const restoring=(backToOpener || (backLink && !url.searchParams.has("room"))) &&
+    typeof draft?.name==="string" && typeof draft.room==="string";
+  if(backLink || entryState.lobbyAccountOpener){
+    delete entryState.lobbyAccountOpener;
+    if(backLink)url.hash="";
+    if(restoring && backLink && draft.invite && validRoomCode(draft.room)){
+      url.searchParams.set("room",draft.room.toUpperCase());
+      if(typeof draft.invite.world==="string")url.searchParams.set("world",draft.invite.world);
+    }
+    history.replaceState(entryState,"",url);
+  }
+  return restoring?draft:null;
+}
+const accountReturn=takeAccountReturn(performance.getEntriesByType("navigation")[0]?.type==="back_forward");
+const inviteParams=new URLSearchParams(location.search);
+const inviteRooms=inviteParams.getAll("room");
+const inviteWorlds=inviteParams.getAll("world");
+const inviteRoom=inviteRooms.length===1&&validRoomCode(inviteRooms[0])?inviteRooms[0].toUpperCase():null;
+if(inviteRoom)roomField.value=inviteRoom;
+const worldField=element("world"), sizeField=element("team-size"), outfits=element("outfit");
+const outfitLabels=new Map(Array.from(outfits.querySelectorAll('input[name="modelId"]'),
+  radio=>[radio.value,radio.labels[0].textContent.trim()]));
+const selectedModel=()=>form.elements.namedItem("modelId").value;
+const defaultConfig={world:"depot",teamSize:1,mode:"classic"};
+const modeField=element("game-mode"), modeHint=element("mode-hint");
+const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
+let modeChoices=[];
+const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
+import cityCatalog from "./assets/cities.json" with {type:"json"};
+const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
+const archiveButton=element("world-archive");
+let archiveOpen=false;
+let worldChoices=[],creationMode="casual",creationWorld="yerevan",preferredTeamSize=sizeField.value;
+let worldListRequest=null;
+const accessField=element("room-access-mode"), accessStatus=element("room-access-status");
+let admissionRequest=null, admissionTimer, inheritedAccess=false, creationAccess="open";
+let roomLookupStatus="idle";
+let hostConfig=null;
+let roomConfig=defaultConfig, layoutReady=false, pendingState=null;
+const arena=new ArenaView(canvas);
+const audio=new GameAudio();
+const cityAmbience=connectCityAmbience(audio,cityCountries);
+canvas.addEventListener("prism:city-cue",cityAmbience.cue);
+async function activateAudio(event){
+  await audio.activate(event);
+  await cityAmbience.start();
+}
+canvas.addEventListener("prism:movement",event=>audio.movement(event.detail));
+const mute=element("mute-audio"), volume=element("audio-volume");
+mute.checked=audio.muted;
+volume.value=String(Math.round(audio.volume*100));
+mute.addEventListener("change",()=>audio.setMuted(mute.checked));
+volume.addEventListener("input",()=>audio.setVolume(Number(volume.value)/100));
+let lobbyProfileId, outfitEdited=Boolean(accountReturn?.modelId);
+let suggestedName="", nameEdited=Boolean(accountReturn?.name);
+nameField.addEventListener("input",()=>{nameEdited=true;});
+outfits.addEventListener("change",()=>{outfitEdited=true;});
+function applyAccountProfile(profileId,modelId,displayName){
+  if(lobbyProfileId!==undefined && profileId!==lobbyProfileId)outfitEdited=false;
+  lobbyProfileId=profileId;
+  renderRoomAccessStatus();
+  if(!identity && !nameEdited && (!nameField.value || nameField.value===suggestedName)){
+    suggestedName=profileId && typeof displayName==="string"?displayName.trim().slice(0,nameField.maxLength):"";
+    nameField.value=suggestedName;
+  }
+  if(identity || outfitEdited || !profileId || !outfitLabels.has(modelId) || selectedModel()===modelId)return;
+  form.elements.namedItem("modelId").value=modelId;
+  refreshPreview();
+}
+const panorama=mountPanorama({readJson,mute,volume,applyAccountProfile});
+for(const control of [element("join"),canvas,mute,volume,element("inspect-lobby"),element("inspect-waiting")]){
+  control.addEventListener("click",activateAudio);
+  control.addEventListener("keydown",event=>{if(!event.repeat)void activateAudio(event);});
+}
+const remotePlayers=new RemotePlayers();
+const deviceImpacts=new DeviceImpacts();
+const updateLoadout=connectLoadout(canvas,send,resumeControls);
+const updateZoneHud=connectObjectiveHud(element("zone-hud"),arena);
+const equipmentShortcuts=new Map(deviceTiles.filter(tile=>tile.gearKey).map(tile=>["Key"+tile.gearKey,tile.slot]));
+const keys=new Set();
+const replayActivationKeys=new Set(["Space","Enter","NumpadEnter"]);
+const replayKeysDown=new Set();
+const controls=new Set(["KeyW","KeyA","KeyS","KeyD","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"]);
+let inspection=null;
+let inspectionRequest=0;
+const inspectionPanel=element("inspect-panel"), inspectionView=element("inspect-view");
+const lobbyInspect=element("inspect-lobby");
+let inspectionArena;
+const inspectionHelp=element("inspect-hint").textContent;
+
+function inspectionWorldName(key) {
+  return worldChoices.find(world=>world.key===key)?.name ?? key;
+}
+function lobbyInspectionTarget() {
+  const room=roomField.value.trim().toUpperCase();
+  if(inheritedAccess && worldChoices.some(choice=>choice.key===hostConfig?.world))
+    return {world:hostConfig.world,kind:"invite"};
+  const newRoom=admissionRequest?.room===room && admissionRequest.exists===false;
+  if(!newRoom && room===inviteRoom && inviteWorlds.length===1 && worldChoices.some(world=>world.key===inviteWorlds[0]))
+    return {world:inviteWorlds[0],kind:"invite"};
+  return {world:worldField.value,kind:validRoomCode(room)&&!newRoom?"sample":"selected"};
+}
+function updateInspectionLabels() {
+  const {world,kind}=lobbyInspectionTarget();
+  const worldName=inspectionWorldName(world);
+  lobbyInspect.dataset.worldKey=world;
+  lobbyInspect.dataset.worldName=worldName;
+  lobbyInspect.dataset.previewKind=kind;
+  lobbyInspect.textContent=worldName
+    ? (kind==="sample"?"Explore sample world · ":"Explore world · ")+worldName : "Explore world";
+  if(!inspection)return;
+  if(inspection.opener===lobbyInspect)inspection.sample=inspection.world!==world || kind==="sample";
+  const title=(inspection.sample?"Sample world · ":"Explore ")+inspection.name;
+  element("inspect-title").textContent=title;
+  inspectionView.setAttribute("aria-label",title);
+}
+
+function closeInspection(restoreFocus=true) {
+  ++inspectionRequest;
+  const current=inspection;
+  inspection=null;
+  if(!current)return;
+  cityAmbience.setWorld(identity&&layoutReady?roomConfig.world:null);
+  current.camera?.clear();
+  cancelAnimationFrame(current.frame);
+  const panel=element("inspect-panel");
+  if(panel?.open)panel.close();
+  if(restoreFocus&&current.opener.isConnected)current.opener.focus({preventScroll:true});
+}
+
+async function openInspection(opener) {
+  if(inspection||connecting||!worldField.value||(socket&&(snapshot?.phase!=="waiting"||snapshot.players.length!==1)))return;
+  const request=++inspectionRequest;
+  const world=identity?.roomConfig?.world??lobbyInspectionTarget().world;
+  const current={opener,world,name:inspectionWorldName(world),sample:false,camera:null,frame:0};
+  inspection=current;
+  // A reused canvas must not display the previous world while the next layout is loading.
+  if(inspectionArena)inspectionView.getContext("2d").reset();
+  element("inspect-hint").textContent="Loading the area…";
+  updateInspectionLabels();
+  inspectionPanel.showModal();
+  inspectionView.focus({preventScroll:true});
+  try{
+    const [{SoloCamera},layout]=await Promise.all([import("./solo-camera.js"),readJson("/api/arena?world="+encodeURIComponent(world))]);
+    if(request!==inspectionRequest)return;
+    const own=snapshot?.players.find(p=>p.id===identity?.id)??{
+      id:"local-display",team:null,modelId:selectedModel(),x:0,z:-8,yaw:0
+    };
+    const landmark=opener===lobbyInspect ? lobbyLandmarkPose(layout.mapId) : null;
+    current.camera=new SoloCamera(layout,landmark??{
+      x:own.x+3*Math.sin(own.yaw),z:own.z+3*Math.cos(own.yaw),yaw:wrapYaw(own.yaw+Math.PI)
+    });
+    inspectionArena??=new ArenaView(inspectionView);
+    await inspectionArena.setArena(layout);
+    if(request!==inspectionRequest)return;
+    current.name=layout.name??current.name;
+    cityAmbience.setWorld(world);
+    updateInspectionLabels();
+    let previous=performance.now();
+    function draw(now){
+      const pose=current.camera.step((now-previous)/1000);
+      previous=now;
+      inspectionArena.render(pose,[own],pose.yaw,now,false);
+      current.frame=requestAnimationFrame(draw);
+    }
+    const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
+    if(request!==inspectionRequest)return;
+    draw(firstFrame);
+    element("inspect-hint").textContent=layout.walkSurfaces?.length ? inspectionHelp+" · J to jump" : inspectionHelp;
+  }catch{
+    if(inspection===current)element("inspect-hint").textContent="Could not load this area. Exit exploration and try again.";
+  }
+}
+for(const id of ["inspect-lobby","inspect-waiting"]){
+  element(id).addEventListener("click",event=>openInspection(event.currentTarget));
+}
+element("inspect-close").addEventListener("click",()=>closeInspection());
+inspectionPanel.addEventListener("cancel",event=>{event.preventDefault();closeInspection()});
+inspectionPanel.addEventListener("close",()=>{if(!inspectionPanel.open&&inspection)closeInspection()});
+inspectionView.addEventListener("keydown",event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.code==="KeyJ"&&!event.repeat&&inspection?.camera?.setKey(event.code,true)){
+    event.preventDefault();
+    return;
+  }
+  if(controls.has(event.code)){
+    event.preventDefault();
+    if(!event.repeat)inspection?.camera?.setKey(event.code,true);
+  }
+});
+window.addEventListener("keyup",event=>inspection?.camera?.setKey(event.code,false));
+inspectionView.addEventListener("blur",()=>inspection?.camera?.clear());
+window.addEventListener("blur",()=>inspection?.camera?.clear());
+document.addEventListener("visibilitychange",()=>{if(document.hidden)inspection?.camera?.clear()});
+let socket=null, identity=null, snapshot=null, connecting=false;
+let joinVersion=0, joinSelection=null;
+const returnButton=element("reconnect-game");
+const reconnect=initGameReconnect({button:returnButton,status:element("reconnect-status"),join:openRoom});
+let yaw=0,lastFrame=0,lastInput="",lastSent=0,lastPulse=-Infinity,frameId=0;
+let connectionTimer,feedbackTimer,roundStartTimer;
+let roomLayoutRequest;
+let socialReturnChannel;
+let adminAccessVersion=0, canOpenAdmin=false, lastRoomService="";
+let knownProfileId=null, banJoinCheck=null;
+let roomAccountId=null;
+let restoreAdminFocus=false;
+let commandSequence=0;
+let commandNumbers=new WeakMap();
+let healthRetry,healthVersion=0;
+let hadMouseLock=false,mouseUnavailable=false;
+const defaultHint=element("control-hint").textContent;
+const teamName=team=>team==="cyan"?"Cyan":"Amber";
+
+function showError(message,roomError=null) {
+  fullRoomError=roomError;
+  element("play-account").hidden=true;
+  element("join-error").textContent=message;
+  element("join-error").hidden=!message;
+}
+function setBusy(value) {
+  connecting=value;
+  if(!returnButton.hidden)returnButton.disabled=value;
+  element("inspect-lobby").disabled=value||!worldField.value;
+  const join=element("join");
+  if(!value)element("leave-loading").hidden=true;
+  nameField.readOnly=roomField.readOnly=value;
+  for(const control of [worldField,sizeField,outfits,previewPicker,element("new-code")])control.disabled=value;
+  worldField.disabled=value||!worldField.value;
+  modeField.disabled=value||modeField.hidden||!modeChoices.length;
+  sizeField.disabled=value||inheritedAccess||creationMode==="ranked";
+  accessField.disabled=value||inheritedAccess;
+  updateJoinAction();
+  if(value)joinLabel.textContent=roomField.value?"Joining "+roomField.value+"…":"Finding a match…";
+  if(value)join.focus({preventScroll:true});
+}
+function setNetwork(online) {
+  healthVersion++;
+  clearTimeout(healthRetry);
+  const network=element("health");
+  network.dataset.state=online?"up":"down";
+  network.textContent=online?"Server online":"Server offline";
+  if(!online)healthRetry=setTimeout(checkHealth,2500);
+}
+async function readJson(path,signal=AbortSignal.timeout(8000)) {
+  const response=await fetch(path,{cache:"no-store",signal});
+  if(!response.ok)throw Object.assign(new Error("Request failed"),{status:response.status});
+  return response.json();
+}
+async function checkHealth() {
+  const requestVersion=++healthVersion;
+  let online=false;
+  try{online=(await readJson("/health")).status==="ok"}catch{}
+  // A newer probe or an established game connection supersedes an older response.
+  if(requestVersion===healthVersion)setNetwork(online);
+}
+window.addEventListener("online",checkHealth);
+checkHealth();
+
+element("new-code").addEventListener("click",()=>{
+  const bytes=crypto.getRandomValues(new Uint8Array(4));
+  roomField.value="PY-"+Array.from(bytes,n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+  roomField.setCustomValidity("");
+  roomField.focus();
+  roomField.select();
+  scheduleAccessLookup();
+});
+
+function occupiedSeats(info) {
+  const active=info?.activeCount, held=info?.heldCount;
+  return Number.isSafeInteger(active)&&active>=0&&Number.isSafeInteger(held)&&held>=0 ? active+held : null;
+}
+function setRosterCount(id,value) {
+  const node=element(id);
+  const text=String(value);
+  if(node.textContent!==text)node.textContent=text;
+}
+function showSeatCounts(node,info) {
+  const active=info?.activeCount, held=info?.heldCount;
+  const valid=occupiedSeats(info)!==null;
+  const label=valid?"Active "+active+" · Reserved "+held:"";
+  if(node.textContent!==label){
+    node.replaceChildren();
+    if(valid){
+      const activePair=document.createElement("span"),reservedPair=document.createElement("span");
+      activePair.textContent="Active "+active;
+      reservedPair.textContent="Reserved "+held;
+      node.append(activePair," · ",reservedPair);
+    }
+  }
+  const hidden=!valid;
+  if(node.hidden!==hidden)node.hidden=hidden;
+}
+function updateModeChoices(){
+  const invited=inviteRoom!==null && roomField.value.trim().toUpperCase()===inviteRoom;
+  const checkingInvite=invited && !inheritedAccess && !(admissionRequest?.room===inviteRoom && typeof admissionRequest.exists==="boolean");
+  const hostSettings=inheritedAccess||checkingInvite;
+  const effectiveMode=hostConfig?.mode??creationMode;
+  const hostSize=hostConfig?.teamSize;
+  const validHostSize=[1,2,3,5,8].includes(hostSize);
+  const fareMode=hostSettings?hostConfig?.mode:effectiveMode;
+  const fareSize=hostSettings?(validHostSize?hostSize:null):effectiveMode==="ranked"?5:Number(preferredTeamSize);
+  const fareName=fareMode?modeName(fareMode):"Host’s mode";
+  const fareSeats=fareSize?fareSize+"v"+fareSize+" · "+(fareSize*2)+" players":"Team size set by host";
+  if(element("fare-mode").textContent!==fareName)element("fare-mode").textContent=fareName;
+  if(element("fare-size").textContent!==fareSeats)element("fare-size").textContent=fareSeats;
+  for(const radio of modeField.querySelectorAll('input[name="gameMode"]')){
+    radio.checked=(!hostSettings||Boolean(hostConfig?.mode)) && radio.value===effectiveMode;
+  }
+  modeField.hidden=hostSettings;
+  element("panorama-mode-menu").hidden=hostSettings;
+  modeField.disabled=connecting||hostSettings||!modeChoices.length;
+  sizeField.value=validHostSize?String(hostSize):effectiveMode==="ranked"?"5":preferredTeamSize;
+  sizeField.disabled=connecting||hostSettings||effectiveMode==="ranked";
+  for(const label of modeField.querySelectorAll("[data-mode-size]")){
+    const size=label.closest("label").querySelector("input").value==="ranked"?5:Number(preferredTeamSize);
+    label.textContent=size+"v"+size+" · "+size*2+" players";
+  }
+  element("creation-settings").hidden=inheritedAccess;
+  element("arda-room-settings").hidden=hostSettings;
+  element("entry-title").textContent=hostSettings?"Room invitation":"Match setup";
+  const hostInfo=[hostConfig?.mode && modeName(hostConfig.mode),
+    validHostSize?hostSize+"v"+hostSize+" · "+hostSize*2+" players":null].filter(Boolean);
+  modeHint.textContent=checkingInvite?"Room mode and team size are set by the host.":inheritedAccess?(hostInfo.length?hostInfo.join(" · "):"Room mode and team size are set by the host."):
+    !modeChoices.length?"Loading game modes…":"";
+  const rankedHost=element("ranked-lobby");
+  if(!socket){
+    if(rankedHost && creationMode==="ranked" && !hostSettings)rankedRating.show(rankedHost);
+    else rankedRating.hide();
+  }
+  if(!worldChoices.length){updateInspectionLabels();return;}
+  const choices=worldChoices.filter(world=>{
+    if(effectiveMode==="relay-run")return Boolean(world.relay);
+    if(effectiveMode==="zone-control")return Object.hasOwn(world,"zone")?Boolean(world.zone):zoneWorlds.has(world.key);
+    return true;
+  });
+  const cities=choices.filter(world=>cityCountries.has(world.key));
+  const archived=choices.filter(world=>!cityCountries.has(world.key));
+  const desired=hostConfig?.world??creationWorld;
+  const selected=choices.find(world=>world.key===desired)??cities[0]??archived[0];
+  const showArchive=archiveOpen||!cities.length||Boolean(selected&&!cityCountries.has(selected.key));
+  archiveButton.hidden=hostSettings||!archived.length||!cities.length;
+  archiveButton.disabled=connecting;
+  archiveButton.setAttribute("aria-expanded",String(showArchive));
+  const shown=showArchive?[...cities,...archived]:cities;
+  if(shown.length!==worldField.options.length||shown.some((world,i)=>world.key!==worldField.options[i].value)){
+    const groups=[];
+    for(const [label,worlds] of [["Cities",cities],["Archive",showArchive?archived:[]]]){
+      if(!worlds.length)continue;
+      const group=document.createElement("optgroup");
+      group.label=label;
+      for(const world of worlds){
+        const country=cityCountries.get(world.key);
+        group.append(new Option(country?world.name+" · "+country:world.name,world.key));
+      }
+      groups.push(group);
+    }
+    worldField.replaceChildren(...groups);
+  }
+  worldField.value=selected?.key??"";
+  updateInspectionLabels();
+  // A preview opened while access was pending must now load the confirmed room world.
+  if(inspection?.opener===lobbyInspect && selected?.key===hostConfig?.world && inspection.world!==selected?.key){
+    closeInspection(false);
+    void openInspection(lobbyInspect);
+  }
+}
+modeField.addEventListener("change",event=>{
+  if(event.target.name!=="gameMode" || !event.target.checked)return;
+  creationMode=event.target.value;
+  updateModeChoices();
+});
+sizeField.addEventListener("change",()=>{preferredTeamSize=sizeField.value;updateModeChoices();});
+worldField.addEventListener("change",()=>{creationWorld=worldField.value;updateInspectionLabels();});
+archiveButton.addEventListener("click",()=>{
+  archiveOpen=archiveButton.getAttribute("aria-expanded")!=="true";
+  if(!archiveOpen&&!cityCountries.has(creationWorld))creationWorld="yerevan";
+  updateModeChoices();
+  worldField.focus();
+});
+function refreshAccessLater(room,expectedRequest) {
+  clearTimeout(admissionTimer);
+  admissionTimer=setTimeout(()=>{
+    if(document.hidden || joinSelection || admissionRequest!==expectedRequest || roomField.value.trim().toUpperCase()!==room)return;
+    admissionRequest=null;
+    lookupAccess();
+  },5000);
+}
+function renderRoomAccessStatus(){
+  let message;
+  if(roomLookupStatus==="checking")message="Checking room access…";
+  else if(roomLookupStatus==="unavailable")message="Room access is unavailable. The server will check when you join.";
+  else {
+    const existing=roomLookupStatus==="existing" || roomLookupStatus==="full";
+    const prefix=roomLookupStatus==="full"?"Room full · ":existing?"Existing room · ":"";
+    if(lobbyProfileId===undefined)message=prefix+"Play will check your account.";
+    else if(!lobbyProfileId)message=prefix+"Verified account required to play.";
+    else if(banJoinCheck)message=prefix+"Check your account access before joining.";
+    else if(roomLookupStatus==="full")message="Room full. All seats are active or reserved.";
+    else if(existing)message="Existing room · Ready to join.";
+    else if(roomLookupStatus==="new")message="Ready to create a room with this code.";
+    else message="Ready to play.";
+  }
+  if(accessStatus.textContent!==message)accessStatus.textContent=message;
+}
+function lookupAccess() {
+  const room=roomField.value.trim().toUpperCase();
+  if(!validRoomCode(room))return Promise.resolve(null);
+  if(admissionRequest?.room===room)return admissionRequest.pending;
+  const request={room};
+  admissionRequest=request;
+  const isCurrent=()=>admissionRequest===request && roomField.value.trim().toUpperCase()===room;
+  if(room===inviteRoom){
+    if(roomLookupStatus!=="existing" && roomLookupStatus!=="full" && roomLookupStatus!=="new"){
+      roomLookupStatus="checking";
+      renderRoomAccessStatus();
+    }
+    updateJoinAction();
+  }
+  request.pending=(async()=>{
+    try{
+      const info=await readJson("/api/rooms/"+encodeURIComponent(room)+"/access");
+      if(!isCurrent())return null;
+      if(info.exists!==false&&!(info.exists===true&&["open","verified"].includes(info.accessMode)))throw Error();
+      if(room===inviteRoom && info.exists===false && info.accessMode!==null)throw Error();
+      request.exists=info.exists;
+      panorama.setRoom(room,info);
+      hostConfig=info.exists?info.roomConfig:null;
+      request.occupied=info.exists?occupiedSeats(info):null;
+      if(fullRoomError?.room===room && !fullRoomError.updated && request.occupied!=null){
+        const previous=fullRoomError.occupied;
+        fullRoomError.occupied=request.occupied;
+        if(previous!=null && request.occupied<previous)
+          showError("Room occupancy changed. Try joining again.",{...fullRoomError,updated:true});
+      }
+      inheritedAccess=info.exists;
+      updateModeChoices();
+      accessField.value=info.exists?info.accessMode:creationAccess;
+      accessField.disabled=connecting||inheritedAccess;
+      const teamSize=hostConfig?.teamSize;
+      const full=Number.isInteger(teamSize) && teamSize>0 && request.occupied!==null && request.occupied>=teamSize*2;
+      roomLookupStatus=info.exists?(full?"full":"existing"):"new";
+      renderRoomAccessStatus();
+      showSeatCounts(element("prejoin-seat-counts"),info.exists?info:null);
+      updateJoinAction();
+      if(room===inviteRoom||!element("prejoin-seat-counts").hidden)refreshAccessLater(room,request);
+      return info;
+    }catch{
+      if(isCurrent()){
+        panorama.setRoom(room,null);
+        admissionRequest=null;
+        inheritedAccess=false;
+        hostConfig=null;
+        updateModeChoices();
+        accessField.disabled=connecting;
+        roomLookupStatus="unavailable";
+        renderRoomAccessStatus();
+        if(room===inviteRoom)modeHint.textContent="Room settings are unavailable. The server will confirm them when you play.";
+        showSeatCounts(element("prejoin-seat-counts"),null);
+        updateJoinAction();
+        if(room===inviteRoom)refreshAccessLater(room,null);
+      }
+      return null;
+    }
+  })();
+  return request.pending;
+}
+function scheduleAccessLookup(){
+  const code=roomField.value.trim().toUpperCase();
+  panorama.setRoom(validRoomCode(code)?code:"",null,true);
+  if(fullRoomError && fullRoomError.room!==roomField.value.trim().toUpperCase())showError("");
+  clearTimeout(admissionTimer);
+  admissionRequest=null;
+  inheritedAccess=false;
+  hostConfig=null;
+  updateJoinAction();
+  updateModeChoices();
+  accessField.value=creationAccess;
+  accessField.disabled=connecting;
+  const valid=validRoomCode(roomField.value.trim());
+  roomLookupStatus=valid?"checking":"idle";
+  renderRoomAccessStatus();
+  showSeatCounts(element("prejoin-seat-counts"),null);
+  if(valid)admissionTimer=setTimeout(lookupAccess,160);
+}
+accessField.addEventListener("change",()=>{if(!inheritedAccess)creationAccess=accessField.value;});
+const previewPicker=element("preview-device");
+const previewDevices=deviceTiles.filter(device=>deviceFamily(device.slot)!=="Utilities");
+previewPicker.replaceChildren(...previewDevices.map(device=>new Option(device.label+" · Slot "+device.slot,device.key)));
+const lobbyAccount=element("lobby-account");
+function saveAccountDraft(fromPlay){
+  const draft={fromPlay,name:nameField.value,room:roomField.value,mode:hostConfig?.mode??creationMode,
+    world:worldField.value||creationWorld,teamSize:sizeField.value,access:accessField.value,
+    modelId:selectedModel(),previewDevice:previewPicker.value};
+  if(inviteRoom && draft.room.toUpperCase()===inviteRoom){
+    draft.invite=inviteWorlds.length===1?{world:inviteWorlds[0]}:{};
+  }
+  try{
+    sessionStorage.setItem(accountDraftKey,JSON.stringify(draft));
+    history.replaceState({...history.state,lobbyAccountOpener:true},"");
+  }catch{}
+}
+for(const link of [lobbyAccount,element("play-account"),element("lobby-register"),element("lobby-signin")]){
+  link.addEventListener("click",event=>{
+    if(event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+    saveAccountDraft(link!==lobbyAccount);
+  });
+}
+function restoreAccountDraft(draft){
+  if(!draft)return false;
+  nameField.value=draft.name.slice(0,nameField.maxLength);
+  roomField.value=draft.room.slice(0,roomField.maxLength);
+  const savedMode=draft.mode==="classic"?"casual":draft.mode;
+  if(typeof savedMode==="string" && (!modeChoices.length||modeChoices.some(mode=>mode.key===savedMode)))creationMode=savedMode;
+  creationWorld=typeof draft.world==="string"?draft.world:"";
+  creationAccess=draft.access==="verified"?"verified":"open";
+  if(Array.from(sizeField.options).some(option=>option.value===draft.teamSize))preferredTeamSize=sizeField.value=draft.teamSize;
+  if(outfitLabels.has(draft.modelId))form.elements.namedItem("modelId").value=draft.modelId;
+  if(previewDevices.some(device=>device.key===draft.previewDevice))previewPicker.value=draft.previewDevice;
+  return true;
+}
+let accountReturnFocus=restoreAccountDraft(accountReturn)?(accountReturn.fromPlay?element("join"):lobbyAccount):null;
+window.addEventListener("pageshow",event=>{
+  const cachedDraft=event.persisted?takeAccountReturn(true):null;
+  if(restoreAccountDraft(cachedDraft)){
+    scheduleAccessLookup();
+    outfits.dispatchEvent(new Event("change",{bubbles:true}));
+    accountReturnFocus=cachedDraft.fromPlay?element("join"):lobbyAccount;
+  }
+  if(accountReturnFocus){accountReturnFocus.focus();accountReturnFocus=null;}
+});
+roomField.addEventListener("input",scheduleAccessLookup);
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&!joinSelection)scheduleAccessLookup();
+});
+scheduleAccessLookup();
+
+let previewFinishes={}, previewInventoryVersion=0, previewInventoryReady=null;
+renderLobbyWeaponIcons(element("preview-weapon-icons"),previewFinishes);
+
+async function loadPreviewFinishes() {
+  const version=++previewInventoryVersion;
+  const finishes={};
+  let ready=false;
+  try {
+    const [state,session]=await Promise.all([readJson("/api/economy/state"),readJson("/api/identity/me")]);
+    const account=state.accounts[0];
+    if(account && account.id===state.profileId && (!session.authenticated || session.profileId===state.profileId)){
+      ready=true;
+      const equipped=account.equippedItemIdsBySlot??{1:account.equippedItemId};
+      for(const [slot,itemId] of Object.entries(equipped)){
+        const item=state.items.find(item=>item.id===itemId&&item.owner===account.id);
+        finishes[slot]=deviceSkin(Number(slot),item?.skinId);
+      }
+    }
+  } catch {
+    // The base meshes are available before a player has a wallet.
+  }
+  if(version!==previewInventoryVersion)return;
+  previewInventoryReady=ready;
+  previewFinishes=finishes;
+  renderLobbyWeaponIcons(element("preview-weapon-icons"),previewFinishes);
+  refreshPreview();
+}
+
+async function showModelPreview() {
+  const {drawAvatarPreview}=await import("./avatar-preview.js");
+  const preview=element("model-preview");
+  const modelId=selectedModel(), name=outfitLabels.get(modelId);
+  const device=previewDevices.find(device=>device.key===previewPicker.value);
+  const finish=previewFinishes[device.slot];
+  const equipment=device.label+" · "+(finish?finish[0].toUpperCase()+finish.slice(1):"Base finish");
+  const outfitDescription=outfits.querySelector('input:checked')?.dataset.description;
+  element("outfit-description").textContent=[name,outfitDescription,equipment,device.effect].filter(Boolean).join(" · ");
+  preview.setAttribute("aria-label",name+" holding "+equipment);
+  preview.hidden=false;
+  drawAvatarPreview(preview,modelId,null,undefined,device.slot,finish);
+  // A fresh room equips slot 1. Inspecting another item in Loadout is preview-only.
+  const held=previewDevices.find(item=>item.slot===1);
+  const heldFinish=previewFinishes[1];
+  const portrait=element("panorama-avatar");
+  drawAvatarPreview(portrait,modelId,null,-0.34,held.slot,heldFinish);
+  const finishLabel=previewInventoryReady===null?"Loading finish":previewInventoryReady?(heldFinish??"Base finish"):"Finish unavailable";
+  const heldName=held.label+" · "+finishLabel;
+  element("panorama-gear").textContent=name+" · "+heldName;
+  portrait.setAttribute("aria-label",name+" holding "+heldName);
+  const retry=element("retry-preview");
+  if(document.activeElement===retry)outfits.querySelector('input[name="modelId"]:checked')?.focus();
+  retry.hidden=true;
+}
+function refreshPreview() {
+  showModelPreview().catch(()=>{
+    element("model-preview").hidden=true;
+    element("retry-preview").hidden=false;
+  });
+}
+function rejectOutfit() {
+  const available=Array.from(outfits.querySelectorAll("input")).find(radio=>outfitLabels.has(radio.value));
+  leaveRoom("Choose an available outfit and try again.",available??element("join"));
+  outfits.setAttribute("aria-describedby","outfit-description join-error");
+}
+outfits.addEventListener("change",()=>{
+  outfits.setAttribute("aria-describedby","outfit-description");
+  showError("");refreshPreview();
+});
+element("retry-preview").addEventListener("click",refreshPreview);
+previewPicker.addEventListener("change",refreshPreview);
+let previousPickerWheel=-Infinity;
+previewPicker.addEventListener("wheel",event=>{
+  if(document.activeElement!==previewPicker||previewPicker.disabled||event.ctrlKey||event.metaKey||!event.deltaY)return;
+  event.preventDefault();
+  const now=performance.now();
+  if(now-previousPickerWheel<180)return;
+  previousPickerWheel=now;
+  const count=previewPicker.options.length;
+  if(count){
+    previewPicker.selectedIndex=(previewPicker.selectedIndex+Math.sign(event.deltaY)+count)%count;
+    refreshPreview();
+  }
+},{passive:false});
+window.addEventListener("focus",()=>{if(!socket&&!connecting)loadPreviewFinishes();});
+window.addEventListener("pageshow",loadPreviewFinishes);
+refreshPreview();
+
+async function loadWorldChoices() {
+  const retry=element("retry-worlds");
+  retry.setAttribute("aria-disabled","true");
+  if(!joinSelection)setBusy(false);
+  try{
+    const [catalog,modes]=await Promise.all([readJson("/api/worlds"),readJson("/api/modes")]);
+    if(modes.platform!=="web"||!Array.isArray(modes.modes))throw new Error("Invalid web mode catalog");
+    const choices=modes.modes.filter(mode=>typeof mode?.key==="string"&&mode.key&&typeof mode.name==="string"&&mode.name);
+    if(!choices.length)throw new Error("No web modes available");
+    const worlds=Array.isArray(catalog)?catalog:catalog.worlds;
+    worldChoices=worlds.filter(world=>typeof world.key==="string"&&world.key&&typeof world.name==="string"&&world.name);
+    if(!worldChoices.length)throw new Error("No worlds available");
+    modeChoices=choices;
+    if(!modeChoices.some(mode=>mode.key===creationMode))creationMode=modeChoices[0].key;
+    renderModes(element("arda-mode-options"),modeChoices);
+    updateModeChoices();
+    if(!joinSelection)setBusy(false);
+    showError("");
+    if(document.activeElement===retry)worldField.focus();
+    retry.hidden=true;
+  }catch{
+    modeChoices=[];worldChoices=[];
+    element("arda-mode-options").replaceChildren();
+    modeHint.textContent="Modes unavailable.";
+    modeField.disabled=true;
+    worldField.replaceChildren(new Option("Worlds unavailable",""));
+    updateInspectionLabels();
+    showError("Could not load game modes and worlds. Select Retry game options to try again.");
+    retry.hidden=false;
+  }finally{
+    retry.removeAttribute("aria-disabled");
+  }
+}
+function requestWorldChoices(){
+  if(worldListRequest)return;
+  worldListRequest=loadWorldChoices().finally(()=>{
+    worldListRequest=null;
+    updateJoinAction();
+  });
+  updateJoinAction();
+}
+element("retry-worlds").addEventListener("click",requestWorldChoices);
+requestWorldChoices();
+
+function send(packet) {
+  if(socket?.readyState!==WebSocket.OPEN)return;
+  let sequence=commandNumbers.get(packet);
+  if(sequence===undefined){
+    sequence=++commandSequence;
+    commandNumbers.set(packet,sequence);
+  }
+  socket.send(JSON.stringify({...packet,sequence}));
+}
+function clearControls() {
+  keys.clear();
+  if(identity&&snapshot?.phase==="playing")sendInput(true);
+}
+function canStartPractice(state) {
+  return state?.phase==="waiting" && state.roomConfig?.mode==="zone-control" &&
+    zoneWorlds.has(state.roomConfig.world) && state.roomConfig.teamSize===1 &&
+    state.activeCount===1 && state.heldCount===0 && state.hostId===identity?.id &&
+    state.players.length===1 && state.players[0].id===state.hostId && state.players[0].isBot===false;
+}
+function updatePracticeEntry(state) {
+  const available=canStartPractice(state);
+  if(!available && !practiceButton.hidden){
+    if(state?.phase==="waiting" && document.activeElement===practiceButton)
+      element("phase-title").focus({preventScroll:true});
+    practiceButton.removeAttribute("aria-disabled");
+    practiceStatus.textContent="";
+  }else if(available && practiceButton.hidden && botCommandSource){
+    practiceButton.setAttribute("aria-disabled","true");
+    practiceStatus.textContent="Adding a practice bot…";
+  }
+  practiceButton.hidden=!available;
+}
+function canOpenFriendSeat(state) {
+  return (state?.phase==="playing" || state?.phase==="finished") &&
+    state.roomConfig?.mode==="zone-control" && state.roomConfig.teamSize===1 &&
+    state.hostId===identity?.id && state.activeCount===2 && state.heldCount===0 && state.players.length===2 &&
+    state.players.some(p=>p.id===identity.id && p.isBot===false) &&
+    state.players.some(p=>p.team!==identity.team && p.isBot===true);
+}
+function updateFriendSeat(state) {
+  const available=canOpenFriendSeat(state);
+  if(seatRemoval?.accepted && !available)seatRemoval=null;
+  if(available && seatRemoval)friendSeatButton.setAttribute("aria-disabled","true");
+  else friendSeatButton.removeAttribute("aria-disabled");
+  friendSeatButton.hidden=!available;
+}
+function clearPracticeNotice() {
+  if(practiceNoticeTimer===null)return;
+  clearTimeout(practiceNoticeTimer);
+  practiceNoticeTimer=null;
+  roomNotice.hidden=true;
+  roomNotice.textContent="";
+}
+function confirmPracticeStart(state) {
+  if(!pendingPractice)return;
+  if(canStartPractice(state) && !pendingPractice.roundId && state.roundId===pendingPractice.waitingRoundId)return;
+  const bot=state.players.find(member=>member.isBot && member.team!==identity.team);
+  const firstRound=state.phase==="playing" && state.series?.round===1 && state.roundId &&
+    state.roomConfig?.mode==="zone-control" && state.roomConfig.teamSize===1 && state.hostId===identity.id &&
+    state.activeCount===2 && state.heldCount===0 && state.players.length===2 && bot;
+  if(!firstRound || (pendingPractice.roundId && pendingPractice.roundId!==state.roundId)){
+    pendingPractice=null;
+    return;
+  }
+  pendingPractice.roundId=state.roundId;
+  if(!pendingPractice.accepted)return;
+  pendingPractice=null;
+  showRoundStart(false);
+  roomNotice.hidden=false;
+  roomNotice.textContent="Practice started with "+(bot.name || "a bot")+".";
+  practiceNoticeTimer=setTimeout(clearPracticeNotice,3000);
+}
+function sendRoomCommand(command,source="console") {
+  if(!command || !identity || socket?.readyState!==WebSocket.OPEN)return false;
+  if(command===removeBotCommand){
+    if(seatRemoval)return false;
+    seatRemoval={fromButton:source==="button",accepted:false};
+    updateFriendSeat(snapshot);
+  }
+  if(command===practiceCommand){
+    if(botCommandSource || pendingPractice || practiceButton.getAttribute("aria-disabled")==="true")return false;
+    botCommandSource=source;
+    if(source==="button")pendingPractice={waitingRoundId:snapshot.roundId,roundId:null,accepted:false};
+    if(canStartPractice(snapshot)){
+      practiceButton.setAttribute("aria-disabled","true");
+      practiceStatus.textContent="Adding a practice bot…";
+    }
+  }
+  send({type:"console",command});
+  return true;
+}
+practiceButton.addEventListener("click",()=>{
+  if(canStartPractice(snapshot))sendRoomCommand(practiceCommand,"button");
+});
+friendSeatButton.addEventListener("click",()=>{
+  if(canOpenFriendSeat(snapshot) && sendRoomCommand(removeBotCommand,"button")){
+    element("released").hidden=true;
+  }
+});
+function releaseMouse() {
+  if(document.pointerLockElement===canvas){
+    hadMouseLock=false;
+    document.exitPointerLock();
+  }
+}
+function updateReleasedHint(target) {
+  let hint="Select Resume controls for keyboard play, or click the arena for mouse look.";
+  if(target===element("leave"))hint="Enter leaves the room. Tab to Resume controls to keep playing, or click the arena for mouse look.";
+  if(target===element("resume"))hint="Press Enter to resume with the keyboard, or click the arena for mouse look.";
+  element("released-hint").textContent="Round continues. "+hint;
+}
+function releaseControls(moveFocus=true) {
+  if(snapshot?.phase!=="playing"||postRoundShop.open)return;
+  clearControls();
+  releaseMouse();
+  element("released").hidden=false;
+  if(moveFocus&&!manual.open)element("resume").focus({preventScroll:true});
+  updateReleasedHint(document.activeElement);
+}
+function resumeControls() {
+  if(snapshot?.phase!=="playing")return;
+  element("released").hidden=true;
+  canvas.focus({preventScroll:true});
+}
+function updateControlHint() {
+  let hint=defaultHint;
+  if(document.pointerLockElement===canvas)hint="Mouse to turn · K/G/H select · Click or Space to use · P Team Beacon · Esc release controls";
+  else if(mouseUnavailable)hint="← → turn · K/G/H select · Space to use · P Team Beacon · Esc release controls";
+  element("control-hint").textContent=hint;
+}
+function hideFeedback() {
+  clearTimeout(feedbackTimer);
+  element("score-feedback").hidden=true;
+}
+function showRoundStart(playing) {
+  clearTimeout(roundStartTimer);
+  const notice=element("round-start");
+  notice.hidden=!playing;
+  if(playing)roundStartTimer=setTimeout(()=>{notice.hidden=true},3000);
+}
+function setRoomShare(room) {
+  roomShare.hidden=!validRoomCode(room);
+  const mode=roomConfig.accessMode;
+  const label=element("room-share-access");
+  label.hidden=roomShare.hidden||(mode!=="open"&&mode!=="verified");
+  label.textContent=label.hidden?"":modeName(roomConfig.mode)+" · Verified players only";
+  roomLink.value="";
+  element("manual-room-link").hidden=true;
+  copyStatus.textContent="";
+  if(roomShare.hidden)return;
+  const url=new URL(location.origin);
+  url.pathname=location.pathname;
+  url.searchParams.set("room",room);
+  const world=identity?.roomConfig?.world;
+  if(worldChoices.some(choice=>choice.key===world))url.searchParams.set("world",world);
+  roomLink.value=url.href;
+}
+element("copy-room-link").addEventListener("click",async event=>{
+  const button=event.currentTarget, session=identity, link=roomLink.value;
+  if(!link||snapshot?.phase!=="waiting")return;
+  let copied=false;
+  try{
+    if(navigator.clipboard?.writeText){
+      await navigator.clipboard.writeText(link);
+      copied=true;
+    }
+  }catch{
+    // Clipboard permissions vary by browser. The same link can be copied from the field.
+  }
+  if(identity!==session||roomShare.hidden||roomLink.value!==link)return;
+  element("manual-room-link").hidden=copied;
+  copyStatus.textContent=copied?"Room link copied.":"Copy the link from the Room link field.";
+  if(!copied&&document.activeElement===button){
+    roomLink.focus();
+    roomLink.select();
+  }
+});
+
+function roomServiceUrl(path,player){
+  const url=new URL(path,location.origin);
+  url.searchParams.set("room",player.room);
+  url.searchParams.set("playerId",player.id);
+  return url.href;
+}
+function updateAdminLinks(){
+  for(const id of ["lobby-admin","match-admin"]){
+    const link=element(id);
+    const available=canOpenAdmin&&(id==="lobby-admin"||identity!==null);
+    if(available)link.href=id==="lobby-admin"?"/admin/":roomServiceUrl("/admin/",identity);
+    else {
+      if(document.activeElement===link){
+        if(id==="lobby-admin")element("player-name").focus();
+        else if(snapshot?.phase==="playing")releaseControls();
+        else element("match-social").focus();
+      }
+      link.removeAttribute("href");
+    }
+    link.hidden=!available;
+  }
+}
+function updateJoinAction(){
+  const create=!connecting && !banJoinCheck && inviteRoom!==null && admissionRequest?.room===inviteRoom &&
+    roomField.value.trim().toUpperCase()===inviteRoom && admissionRequest.exists===false;
+  const hint=element("invite-create-hint"), join=element("join");
+  join.setAttribute("aria-disabled",String(connecting || (!worldField.value && !worldListRequest)));
+  hint.hidden=!create;
+  if(create)join.setAttribute("aria-describedby",hint.id);
+  else join.removeAttribute("aria-describedby");
+  if(connecting)return;
+  const label=banJoinCheck?"Check access and join":create?"Create room":"Play";
+  if(joinLabel.textContent!==label)joinLabel.textContent=label;
+}
+function setBanCaseVisible(banned,profileId=knownProfileId){
+  const link=element("ban-case");
+  if(banned){
+    banJoinCheck={profileId};
+    link.href="/admin/#own-cases";
+  }
+  else link.removeAttribute("href");
+  link.hidden=!banned;
+  renderRoomAccessStatus();
+  updateJoinAction();
+}
+async function readOwnAccess(){
+  const access=await readJson("/api/admin/me");
+  if(typeof access?.profileId!=="string" || !access.profileId.trim() || typeof access.banned!=="boolean")
+    throw new Error("Incomplete account access response.");
+  return access;
+}
+async function checkAdminAccess(){
+  const version=++adminAccessVersion;
+  let allowed=false, banned=null, profileId=null;
+  try{
+    const access=await readOwnAccess();
+    profileId=access.profileId;
+    banned=access.banned;
+    allowed=!banned&&(access.role==="owner"||access.role==="admin");
+  }catch(error){
+    if(error.status===401 && !banJoinCheck)banned=false;
+  }
+  if(version!==adminAccessVersion)return;
+  if(profileId || banned===false)element("lobby-signin-options").hidden=Boolean(profileId);
+  if(banned!==null && banJoinCheck?.profileId && profileId!==banJoinCheck.profileId)return;
+  canOpenAdmin=allowed;
+  if(banned!==null){
+    knownProfileId=profileId;
+    const focusCase=banned&&document.activeElement===returnButton;
+    setBanCaseVisible(banned,profileId);
+    if(banned)reconnect.confirmBan();
+    else reconnect.clearBan();
+    if(banned&&joinSelection?.resumeProof&&!identity)leaveRoom("",element("ban-case"));
+    else if(focusCase)element("ban-case").focus();
+  }
+  updateAdminLinks();
+  if(restoreAdminFocus){
+    restoreAdminFocus=false;
+    if(allowed&&!element("lobby").hidden)element("lobby-admin").focus({preventScroll:true});
+  }
+}
+element("lobby-admin").addEventListener("click",event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  try{sessionStorage.setItem("prism-yard.admin-opener","lobby");}catch{}
+});
+window.addEventListener("pageshow",()=>{
+  try{
+    restoreAdminFocus=sessionStorage.getItem("prism-yard.admin-opener")==="lobby";
+    sessionStorage.removeItem("prism-yard.admin-opener");
+  }catch{}
+  checkAdminAccess();
+});
+window.addEventListener("focus",checkAdminAccess);
+for(const id of ["match-social","match-admin"]){
+  element(id).addEventListener("click",()=>{lastRoomService=id;});
+}
+function connectSocialReturn(player) {
+  element("match-social").href=roomServiceUrl("/social/",player);
+  updateAdminLinks();
+  checkAdminAccess();
+  socialReturnChannel?.close();
+  if(!window.BroadcastChannel)return;
+  const channel=new BroadcastChannel("prism-yard:return:"+player.room+":"+player.id);
+  socialReturnChannel=channel;
+  channel.addEventListener("message",event=>{
+    if(event.data?.type!=="return-to-game"||identity!==player||!snapshot)return;
+    window.focus();
+    const fromAdmin=event.data.source==="admin"||(!event.data.source&&lastRoomService==="match-admin");
+    if(fromAdmin&&canOpenAdmin){
+      if(snapshot.phase==="playing")releaseControls(false);
+      element("match-admin").focus({preventScroll:true});
+    }
+    else if(snapshot.phase==="playing")releaseControls();
+    else if(snapshot.phase==="finished")element("restart").focus({preventScroll:true});
+    else element("match-social").focus({preventScroll:true});
+    channel.postMessage({type:"game-ready"});
+  });
+}
+
+function leaveRoom(reason="",focusTarget=element("join")) {
+  replayKeysDown.clear();
+  ++joinVersion;
+  joinSelection=null;
+  const previousPlayer=snapshot?.players.find(player=>player.id===identity?.id);
+  const equippedPreview=previewDevices.find(device=>device.slot===previousPlayer?.activeSlot);
+  if(equippedPreview)previewPicker.value=equippedPreview.key;
+  audio.reset();
+  arena.longEmitterFeedback.reset();
+  socialReturnChannel?.close();
+  socialReturnChannel=null;
+  element("match-social").removeAttribute("href");
+  closePostRoundShop(false);
+  closeInspection(false);
+  manualOpener=null;
+  cityAmbience.setWorld(null);
+  manualReturn.hidden=true;
+  if(manual.open)manual.close();
+  element("room-console").hidden=true;
+  updateRosterReport(element("roster-report"),null,null);
+  element("room-command-form").reset();
+  element("command-result").textContent="";
+  updatePracticeEntry(null);
+  seatRemoval=null;
+  updateFriendSeat(null);
+  pendingPractice=null;
+  botCommandSource=null;
+  clearPracticeNotice();
+  roomNotice.textContent="";
+  roomNotice.hidden=true;
+  clearTimeout(connectionTimer);
+  roomLayoutRequest?.abort();
+  roomLayoutRequest=null;
+  element("restart").removeAttribute("aria-disabled");
+  clearControls(); releaseMouse();
+  const previous=socket;
+  socket=null;
+  roomAccountId=null;
+  if(previous&&previous.readyState<WebSocket.CLOSING)previous.close();
+  cancelAnimationFrame(frameId);frameId=0;
+  identity=null;snapshot=null;lastFrame=0;lastInput="";lastPulse=-Infinity;
+  lastRoomService="";
+  updateAdminLinks();
+  remotePlayers.clear();
+  deviceImpacts.reset();
+  setRoomShare(null);
+  updateLoadout(null);
+  updateZoneHud(null);
+  roomConfig=defaultConfig;layoutReady=false;pendingState=null;
+  element("released").hidden=true;hideFeedback();showRoundStart(false);
+  mouseUnavailable=false;updateControlHint();
+  element("match").hidden=true;element("lobby").hidden=false;
+  element("announcer").textContent="";
+  setBusy(false);showError(reason);
+  if(previousPlayer){loadPreviewFinishes();scheduleAccessLookup();}
+  focusTarget.focus();
+}
+
+function updatePhase(state,previousPhase) {
+  replayKeysDown.clear();
+  const card=element("phase-card"),restart=element("restart");
+  clearPracticeNotice();
+  manualReturn.hidden=state.phase!=="playing";
+  element("open-post-round-shop").hidden=state.phase!=="finished";
+  if(postRoundShop.open){
+    element("shop-round-status").textContent=state.phase==="playing"?"A new round is in progress.":
+      state.phase==="waiting"?"Your room is waiting for players.":"The round has finished.";
+  }
+  const sharing=roomShare.contains(document.activeElement);
+  setRoomShare(state.phase==="waiting"?identity.room:null);
+  const readingHistory = element("round-history")?.contains(document.activeElement);
+  showRoundStart(state.phase==="playing");
+  restart.removeAttribute("aria-disabled");
+  element("aim").hidden=state.phase!=="playing";
+  element("pulse-status").hidden=state.phase!=="playing";
+  element("released").hidden=true;hideFeedback();
+  element("waiting-teams").hidden=state.phase!=="waiting";
+  if(state.phase==="playing"){
+    element("announcer").textContent="Round started. "+modeName(roomConfig.mode)+".";
+    if(!postRoundShop.open && !manual.open && !readingHistory && (sharing||previousPhase==="finished"||card.contains(document.activeElement)||document.activeElement===document.body))canvas.focus({preventScroll:true});
+    card.hidden=true;
+    restart.hidden=true;
+    return;
+  }
+  card.hidden=false;
+  clearControls();releaseMouse();
+  if(state.phase==="waiting"){
+    element("phase-label").textContent="Room open";
+    element("phase-title").textContent=roomConfig.teamSize===1?"Waiting for a rival":"Waiting for players";
+    element("phase-detail").textContent="Share room code "+identity.room+" to fill both teams.";
+    if((previousPhase==="finished" || document.activeElement===friendSeatButton || (!previousPhase && canStartPractice(state))) && !manual.open && !postRoundShop.open)
+      element("phase-title").focus({preventScroll:true,focusVisible:true});
+    restart.hidden=true;
+  }else{
+    element("phase-label").textContent=state.series?"Round "+state.series.round+" finished":"Round finished";
+    element("phase-title").textContent=state.winner?teamName(state.winner)+" wins!":"Round drawn";
+    element("phase-detail").textContent=zoneResultReason(state)??("Final score · Cyan "+state.scores.cyan+" — "+state.scores.amber+" Amber");
+    element("restart-label").textContent=state.series&&!state.series.winner?"Next round":"Play again";
+    restart.hidden=false;
+    if(!postRoundShop.open && !manual.open && !readingHistory)restart.focus({preventScroll:true});
+  }
+  const seriesResult=element("series-result");
+  let announcement=element("phase-title").textContent+". "+element("phase-detail").textContent;
+  if(state.phase==="finished"&&state.series){
+    const wins=state.series.wins;
+    const outcome=state.winner?teamName(state.winner)+" wins the round.":"Round drawn.";
+    announcement="Round "+state.series.round+" finished. "+outcome+
+      " Round points. Cyan "+state.scores.cyan+", Amber "+state.scores.amber+
+      ". Series wins. Cyan "+wins.cyan+", Amber "+wins.amber+".";
+    if(roomConfig.mode==="zone-control")announcement+=" "+element("phase-detail").textContent;
+    if(!seriesResult.hidden)announcement+=" "+seriesResult.textContent;
+  }
+  element("announcer").textContent=announcement;
+}
+function applyState(state) {
+  const player=state.players.find(p=>p.id===identity?.id);
+  if(!player)return;
+  if(state.roomConfig?.mode==="ranked" && state.phase==="waiting")rankedRating.show(element("ranked-match"));
+  else if(state.ranked?.status==="finished" && state.ranked.matchId)rankedRating.show(element("ranked-match"),state.ranked.matchId);
+  else rankedRating.hide();
+  const now=performance.now();
+  const acceptedDeviceImpacts=deviceImpacts.update(state,player.id);
+  remotePlayers.observe(state.players,player.id,now,acceptedDeviceImpacts,state.roundId);
+  const soloWaiting=state.phase==="waiting"&&state.players.length===1;
+  element("inspect-waiting").hidden=!soloWaiting;
+  if(inspection&&!soloWaiting){
+    closeInspection(false);
+    keys.clear();
+    if(!manual.open)(state.phase==="waiting"?element("phase-title"):canvas).focus({preventScroll:true});
+  }
+  const old=snapshot, changed=old?.phase!==state.phase||old?.roundId!==state.roundId;
+  roomConfig=state.roomConfig??roomConfig;
+  const modeLabel=modeName(roomConfig.mode);
+  if(element("match-game-mode").textContent!==modeLabel)element("match-game-mode").textContent=modeLabel;
+  const rivalTeam=identity.team==="cyan"?"amber":"cyan";
+  // A hit returns both the position and heading of the tagged player to spawn.
+  const previousPlayer=old?.players.find(peer=>peer.id===player.id);
+  const respawned=player.spawnSequence!=null?player.spawnSequence!==previousPlayer?.spawnSequence:
+    state.scores[rivalTeam]>(old?.scores[rivalTeam]??0);
+  if(changed || respawned || previousPlayer?.activeSlot!==player.activeSlot){
+    lastPulse=-Infinity;
+  }else if(state.phase==="playing" && player.pulseSequence>previousPlayer.pulseSequence &&
+    (player.activeSlot!==1 || !("lastLongUse" in player) ||
+      (player.lastLongUse?.sourceId===player.id && player.lastLongUse.pulseSequence===player.pulseSequence))){
+    lastPulse=performance.now();
+    if(player.activeSlot<15 && !(player.activeSlot===1 && "lastLongUse" in player))arena.pulse(lastPulse);
+  }
+  if(changed || respawned){
+    yaw=player.yaw;keys.clear();lastInput="";
+  }
+  snapshot=state;
+  audio.update(state,player.id,acceptedDeviceImpacts);
+  arena.longEmitterFeedback.update(state,player.id,audio,now);
+  updateLoadout(player,state.phase,state.players);
+  updateReloadControl(player,state.phase);
+  updateZoneHud(state,player);
+  element("round-actions").hidden=state.phase!=="playing";
+  element("series-score").hidden=!state.series;
+  updateSeries(document,state);
+  const badge=element("score-feedback"),zoneRound=roomConfig.mode==="zone-control";
+  const owner=state.zone?.status==="controlled"?state.zone.owner:null;
+  if(zoneRound&&!badge.hidden&&badge.dataset.team!==owner)hideFeedback();
+  if(changed)updatePhase(state,old?.phase);
+  else if(old.scores.cyan!==state.scores.cyan||old.scores.amber!==state.scores.amber){
+    const team=state.scores.cyan>old.scores.cyan?"cyan":"amber";
+    if(!zoneRound||owner===team){
+      const cause=zoneRound?"Zone held":roomConfig.mode==="relay-run"?"Beacon delivered":"Hit confirmed";
+      badge.dataset.team=team;
+      badge.textContent=cause+" · "+teamName(team)+" +"+(state.scores[team]-old.scores[team]);
+      badge.hidden=false;
+      clearTimeout(feedbackTimer);feedbackTimer=setTimeout(hideFeedback,1400);
+    }
+    element("announcer").textContent=teamName(team)+" scores. Cyan "+state.scores.cyan+", Amber "+state.scores.amber+".";
+  }
+  updatePracticeEntry(state);
+  updateFriendSeat(state);
+  confirmPracticeStart(state);
+  element("cyan-score").textContent=state.scores.cyan;
+  element("amber-score").textContent=state.scores.amber;
+  const seconds=Math.max(0,Math.ceil(state.remaining));
+  element("clock").textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+  const capacity=roomConfig.teamSize*2;
+  const occupancy=state.players.length+"/"+capacity+" players";
+  const bots=state.players.filter(member=>member.isBot).length;
+  setRosterCount("active-count",state.players.length+"/"+capacity);
+  setRosterCount("human-count",state.players.length-bots);
+  setRosterCount("bot-count",bots);
+  setRosterCount("reserved-count",state.heldCount??"—");
+  const rosterChanged=changed||old.hostId!==state.hostId||old.players.length!==state.players.length||
+    state.players.some((member,index)=>member.id!==old.players[index]?.id);
+  if(rosterChanged||old.roundId!==state.roundId||old.series?.round!==state.series?.round){
+    updateRosterReport(element("roster-report"),state,identity);
+  }
+  if(rosterChanged){
+    for(const team of ["cyan","amber"]){
+      const members=state.players.filter(member=>member.team===team).map(member=>
+        member.name+(member.id===identity.id?" (You)":"")+(member.isBot?" (Bot)":""));
+      const roster=members.length+"/"+roomConfig.teamSize+" · "+(members.join(", ")||"Open");
+      element("waiting-"+team).textContent=roster;
+      element("console-"+team).textContent=teamName(team)+" "+roster;
+    }
+    const host=state.players.find(member=>member.id===state.hostId);
+    element("console-role").textContent=host?.id===identity.id?"You are the room host.":
+      host?"Room host · "+host.name+". You are a guest.":"Room host unavailable.";
+    element("room-console").hidden=false;
+  }
+  if(state.phase==="waiting"&&rosterChanged){
+    element("phase-detail").textContent=occupancy+". Share room code "+identity.room+" to fill both teams.";
+    element("announcer").textContent=element("phase-title").textContent+". "+occupancy+". "+
+      element("console-cyan").textContent+". "+element("console-amber").textContent;
+  }
+  if(rosterChanged||old.series?.round!==state.series?.round||old.scores.cyan!==state.scores.cyan||old.scores.amber!==state.scores.amber){
+    element("console-state").textContent=identity.room+" · Round "+(state.series?.round??1)+" · "+state.phase+
+      " · Cyan "+state.scores.cyan+" – "+state.scores.amber+" Amber · "+occupancy+" ("+bots+" bots)";
+  }
+  element("name-display").textContent=player.name;
+  const modelName=outfitLabels.get(player.modelId)??"";
+  if(element("model-display").textContent!==modelName)element("model-display").textContent=modelName;
+}
+function displayState(packet) {
+  if(snapshot){applyState(packet);return}
+  if(!packet.players.some(player=>player.id===identity.id))return;
+  clearTimeout(connectionTimer);setBusy(false);
+  element("lobby").hidden=true;element("match").hidden=false;
+  canvas.focus({preventScroll:true});
+  applyState(packet);
+  // Size and draw the ready arena in the same task that reveals it.
+  frame(performance.now());
+}
+async function loadRoomArena(connection,welcome) {
+  const world=roomConfig.world;
+  const worldName=Array.from(worldField.options).find(option=>option.value===world)?.text??world;
+  const connected="Connected to "+welcome.room+" · ";
+  joinLabel.textContent=connected+"Loading "+worldName+"…";
+  element("leave-loading").hidden=false;
+  setNetwork(true);
+  clearTimeout(connectionTimer);
+  // Welcome established the session. A slow map changes the status while the socket keeps receiving state.
+  connectionTimer=setTimeout(()=>{
+    if(socket===connection&&!snapshot)joinLabel.textContent=connected+
+      (layoutReady?"Waiting for player state…":"Still loading "+worldName+"…");
+  },10000);
+  const request=new AbortController();
+  roomLayoutRequest=request;
+  try{
+    const layout=await readJson("/api/arena?world="+encodeURIComponent(world),request.signal);
+    if(socket!==connection)return;
+    if((welcome.mapId&&layout.mapId!==welcome.mapId)||
+       (welcome.mapRevision&&layout.mapRevision!==welcome.mapRevision))throw new Error("Map changed");
+    await arena.setArena(layout);
+    if(socket!==connection)return;
+    audio.setLayout(layout);
+    cityAmbience.enterRoom(world);
+    element("room-settings-display").textContent=(layout.name??worldName)+" · "+roomConfig.teamSize+"v"+roomConfig.teamSize;
+    layoutReady=true;
+    joinLabel.textContent=connected+"Waiting for player state…";
+    if(pendingState){const first=pendingState;pendingState=null;displayState(first)}
+  }catch{
+    if(socket===connection){
+      reconnect.disconnected();
+      leaveRoom("Could not load "+worldName+". Try returning to the room or reload the page.");
+    }
+  }finally{
+    if(roomLayoutRequest===request)roomLayoutRequest=null;
+  }
+}
+function receive(event) {
+  if(event.currentTarget!==socket)return;
+  const packet=JSON.parse(event.data);
+  if(packet.type==="consoleResult"&&identity){
+    if(packet.actorId===identity.id && packet.command===removeBotCommand && seatRemoval){
+      const fromButton=seatRemoval.fromButton;
+      if(packet.ok)seatRemoval.accepted=true;
+      else seatRemoval=null;
+      updateFriendSeat(snapshot);
+      if(fromButton && packet.ok)return;
+    }
+    if(packet.actorId===identity.id && packet.command===practiceCommand){
+      if(!botCommandSource)return;
+      const fromButton=botCommandSource==="button";
+      botCommandSource=null;
+      if(!packet.ok && !practiceButton.hidden){
+        practiceButton.removeAttribute("aria-disabled");
+        practiceStatus.textContent=packet.message;
+      }
+      if(fromButton){
+        if(packet.ok && pendingPractice){
+          pendingPractice.accepted=true;
+          confirmPracticeStart(snapshot);
+        }else{
+          pendingPractice=null;
+        }
+        return;
+      }
+    }
+    const actor=snapshot?.players.find(member=>member.id===packet.actorId)?.name??"Player";
+    const message=actor+" · "+packet.command+" · "+(packet.ok?"OK":"Declined")+" · "+packet.message;
+    element("command-result").textContent=message;
+    clearPracticeNotice();
+    roomNotice.textContent=message;
+    roomNotice.hidden=false;
+    return;
+  }
+  if(packet.type==="welcome"){
+    identity=packet;
+    reconnect.joined(packet,joinSelection);
+    connectSocialReturn(packet);
+    roomConfig=packet.roomConfig??defaultConfig;
+    loadRoomArena(socket,packet);
+    element("room-display").textContent=packet.room;
+    roomField.value=packet.room;
+    element("team-display").textContent=teamName(packet.team)+" team";
+    element("team-mark").style.background="var(--"+packet.team+")";
+    element("team-mark").classList.toggle("amber-mark",packet.team==="amber");
+    element("cyan-you").hidden=packet.team!=="cyan";
+    element("amber-you").hidden=packet.team!=="amber";
+    return;
+  }
+  if(packet.type==="state"&&identity){
+    if(layoutReady)displayState(packet);
+    else pendingState=packet;
+  }
+}
+// Account entry is available even before a visitor chooses their callsign.
+form.noValidate=true;
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  if(joinSelection||connecting||socket)return;
+  const name=nameField.value.trim(),room=roomField.value.trim();
+  roomField.value=room.toUpperCase();
+  void openRoom({name,room:roomField.value,world:worldField.value,mode:hostConfig?.mode??creationMode,teamSize:Number(sizeField.value),modelId:selectedModel()});
+});
+async function readPlayProfile(){
+  let session;
+  try{session=await readJson("/api/identity/me");}
+  catch(error){if(error.status===401)return null;throw error;}
+  if(session?.authenticated===true && session.verified===true && session.status==="verified" &&
+    typeof session.profileId==="string" && session.profileId.length)return session.profileId;
+  if(session?.authenticated===false && ["guest","registered-unverified"].includes(session.status))return null;
+  throw new Error("Could not confirm the signed-in account.");
+}
+function showPlaySignIn(message){
+  reconnect.leave();
+  leaveRoom(message);
+  element("lobby-signin-options").hidden=false;
+  const link=element("play-account");
+  link.hidden=false;
+  link.focus();
+}
+async function checkRoomSession(connection,profileId){
+  if(!connection || socket!==connection)return false;
+  try{
+    if(await readPlayProfile()!==profileId && socket===connection){
+      showPlaySignIn("Your sign-in changed. Sign in and select Play to join again.");
+      return true;
+    }
+  }catch{ /* A failed identity request leaves connection recovery available. */ }
+  return false;
+}
+window.addEventListener("focus",()=>{void checkRoomSession(socket,roomAccountId);});
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden)void checkRoomSession(socket,roomAccountId);
+});
+function openPlayAccount(){
+  saveAccountDraft(true);
+  reconnect.leave();
+  leaveRoom();
+  location.assign(lobbyAccount.href);
+}
+async function openRoom(selection,signal){
+  if(joinSelection||connecting||socket)throw new Error("A room connection is already active.");
+  const attempt=++joinVersion;
+  const awaitingInvite=!selection.resumeProof && !selection.world && selection.room===inviteRoom && admissionRequest?.exists!==false;
+  joinSelection=selection;
+  nameField.value=selection.name;
+  roomField.value=selection.room;
+  setBusy(true);showError("");
+  if(selection.resumeProof)joinLabel.textContent="Returning to "+selection.room+"…";
+  if(banJoinCheck && !selection.resumeProof){
+    clearTimeout(admissionTimer);
+    joinLabel.textContent="Checking your room access…";
+    const expectedProfile=banJoinCheck.profileId;
+    const version=++adminAccessVersion;
+    let access;
+    try{
+      access=await readOwnAccess();
+    }catch(error){
+      if(attempt!==joinVersion)return;
+      if(error.status===401)openPlayAccount();
+      else leaveRoom("Could not check your room access. Select Check access and join to retry.");
+      return;
+    }
+    if(attempt!==joinVersion)return;
+    if(version!==adminAccessVersion){
+      leaveRoom("Your access check was superseded. Select Check access and join to retry.");
+      return;
+    }
+    if(expectedProfile && access.profileId!==expectedProfile){
+      leaveRoom("Could not confirm access for this account. Select Check access and join to retry. If you changed accounts, reload this page.");
+      return;
+    }
+    knownProfileId=access.profileId;
+    if(!access.banned)banJoinCheck=null;
+    setBanCaseVisible(access.banned,access.profileId);
+    if(access.banned){
+      reconnect.confirmBan();
+      leaveRoom("",element("ban-case"));
+      return;
+    }
+    reconnect.clearBan();
+    joinLabel.textContent="Joining "+selection.room+"…";
+  }
+  joinLabel.textContent="Checking your account…";
+  let playProfileId;
+  try{playProfileId=await readPlayProfile();}
+  catch{
+    if(attempt===joinVersion)leaveRoom("Could not check your account. Select Play to try again.");
+    return;
+  }
+  if(attempt!==joinVersion||signal?.aborted)return;
+  if(!playProfileId){openPlayAccount();return;}
+  if(!selection.name || (selection.room && !validRoomCode(selection.room))){
+    const field=selection.name?roomField:nameField;
+    leaveRoom("",field);
+    if(!selection.name)nameField.setCustomValidity("Enter your player name.");
+    field.reportValidity();
+    return;
+  }
+  if(!outfitLabels.has(selection.modelId)){leaveRoom();rejectOutfit();return;}
+  if(!selection.resumeProof && !worldField.value && !worldListRequest){
+    leaveRoom("Could not load game options. Select Retry game options to continue.",element("retry-worlds"));
+    return;
+  }
+  joinLabel.textContent=selection.resumeProof?"Returning to "+selection.room+"…":selection.room?"Joining "+selection.room+"…":"Finding a match…";
+  if(!selection.resumeProof && !selection.world){
+    joinLabel.textContent="Loading worlds for "+selection.room+"…";
+    element("leave-loading").hidden=false;
+    await worldListRequest;
+    if(attempt!==joinVersion||signal?.aborted)return;
+    if(!worldField.value){
+      leaveRoom("Could not load game options. Select Retry game options, then play again.",element("retry-worlds"));
+      return;
+    }
+    selection.world=worldField.value;
+    selection.mode=creationMode;
+    selection.teamSize=Number(sizeField.value);
+    joinLabel.textContent=selection.room?"Joining "+selection.room+"…":"Finding a match…";
+  }
+  try{
+    const {ensurePlayerProfile}=await import("./player-profile.js");
+    const [profile,access]=await Promise.all([ensurePlayerProfile(),lookupAccess()]);
+    if(attempt!==joinVersion||signal?.aborted)return;
+    if(awaitingInvite && access?.exists!==true){
+      leaveRoom(access?.exists===false?"This invite has no active room. Select Create room to start one.":"Room access could not be confirmed. Select Join room to try again.");
+      return;
+    }
+    if(!selection.resumeProof && access?.exists && access.roomConfig){
+      selection.mode=access.roomConfig.mode??selection.mode;
+      selection.teamSize=access.roomConfig.teamSize??selection.teamSize;
+      if(worldChoices.some(world=>world.key===access.roomConfig.world))selection.world=access.roomConfig.world;
+    }
+    knownProfileId??=profile.profileId;
+  }catch{
+    if(attempt!==joinVersion||signal?.aborted)return;
+    failConnection(null,"Could not open your player profile. Check the connection and try again.");
+    return;
+  }
+  if(banJoinCheck){
+    leaveRoom("Your room access changed. Select Check access and join to check again.",element("join"));
+    return;
+  }
+  try{
+    const url=new URL(selection.room?"/ws/"+encodeURIComponent(selection.room):"/ws/queue/join",location.href);
+    url.protocol=location.protocol==="https:"?"wss:":"ws:";
+    url.searchParams.set("name",selection.name);
+    url.searchParams.set("world",selection.world);
+    url.searchParams.set("gameMode",selection.mode??"classic");
+    url.searchParams.set("size",String(selection.teamSize));
+    url.searchParams.set("modelId",selection.modelId);
+    url.searchParams.set("accessMode",accessField.value);
+    if(selection.resumeProof)url.searchParams.set("preferredTeam",selection.team);
+    const connection=selection.resumeProof?new WebSocket(url,"py-return.v1."+selection.resumeProof):new WebSocket(url);
+    socket=connection;
+    roomAccountId=playProfileId;
+    commandSequence=0;
+    commandNumbers=new WeakMap();
+    connection.addEventListener("message",receive);
+    connection.addEventListener("close",async event=>{
+      if(socket!==connection)return;
+      if(event.code===1008 && /verified|sign[ -]?in|signed out|session (?:ended|expired|invalid|revoked)/i.test(event.reason)){
+        showPlaySignIn("Your game session requires a verified account. Sign in and select Play to join again.");
+        return;
+      }
+      if(event.code===1006 || (identity && event.code!==1008)){
+        clearTimeout(connectionTimer);
+        if(await checkRoomSession(connection,playProfileId) || socket!==connection)return;
+      }
+      if(!snapshot&&!selection.resumeProof&&/outfit|model/i.test(event.reason)){rejectOutfit();return}
+      const full=!snapshot&&event.code===1008&&/room is full/i.test(event.reason);
+      const rejectedOccupancy=full && admissionRequest?.room===selection.room ? admissionRequest.occupied : null;
+      const code=identity?.room??roomField.value;
+      let reason=code?"Could not join "+code+". Check the connection and try again.":"Could not find a match. Check the connection and try again.";
+      if(snapshot)reason="Connection lost. When the server is available, select Join room to rejoin "+code+".";
+      else if(full)reason="Room "+code+" is full. Enter another room code or try again when a player leaves.";
+      else if(event.code===1008&&/verified/i.test(event.reason))reason="This room requires a verified account. Sign in through Account and try again.";
+      failConnection(event,reason,full?roomField:element("join"));
+      if(full && !selection.resumeProof && element("join-error").textContent===reason){
+        fullRoomError={room:selection.room,occupied:rejectedOccupancy};
+        scheduleAccessLookup();
+      }
+    });
+    connectionTimer=setTimeout(()=>{if(socket===connection)failConnection(null,"The server took too long to open the room. Try joining again.")},10000);
+  }catch{failConnection(null,"Could not open the room connection. Check the server connection and try again.");}
+}
+function failConnection(failure,message,focus=element("join")){
+  const banClose=isConfirmedBanClose(failure);
+  const offered=(banClose||Boolean(identity||joinSelection?.resumeProof))&&reconnect.disconnected(failure);
+  if(banClose){
+    ++adminAccessVersion;
+    canOpenAdmin=false;
+    setBanCaseVisible(true);
+    focus=element("ban-case");
+  }else if(offered){
+    if(!returnButton.hidden)focus=returnButton;
+    else if(!element("ban-case").hidden)focus=element("ban-case");
+  }
+  leaveRoom(offered?"":message,focus);
+  checkHealth();
+  if(!banClose)checkAdminAccess();
+}
+function exitRoom(){
+  reconnect.leave();
+  if(socket?.readyState===WebSocket.OPEN)socket.close(1000,"Left room.");
+  leaveRoom();
+}
+nameField.addEventListener("input",()=>nameField.setCustomValidity(""));
+roomField.addEventListener("input",()=>roomField.setCustomValidity(""));
+nameField.addEventListener("invalid",()=>nameField.setCustomValidity("Enter your player name."));
+roomField.addEventListener("invalid",()=>roomField.setCustomValidity("Use 1–16 letters (A–Z), numbers or hyphens."));
+element("leave").addEventListener("click",exitRoom);
+element("leave-loading").addEventListener("click",exitRoom);
+element("open-post-round-shop").addEventListener("click",()=>{
+  if(snapshot?.phase!=="finished"||postRoundShop.open)return;
+  element("shop-round-status").textContent="";
+  shopFrame.src="/economy/";
+  postRoundShop.showModal();
+  element("continue-free").focus({preventScroll:true});
+});
+function closePostRoundShop(restoreFocus=true) {
+  if(!postRoundShop.open)return;
+  postRoundShop.close();
+  shopFrame.removeAttribute("src");
+  if(!restoreFocus||!snapshot)return;
+  if(snapshot.phase==="playing")resumeControls();
+  else if(snapshot.phase==="finished")element("restart").focus({preventScroll:true});
+  else element("phase-title").focus({preventScroll:true,focusVisible:true});
+}
+for(const id of ["cancel-post-round-shop","continue-free"]){
+  element(id).addEventListener("click",()=>closePostRoundShop());
+}
+postRoundShop.addEventListener("cancel",event=>{event.preventDefault();closePostRoundShop()});
+window.addEventListener("message",event=>{
+  if(event.origin===location.origin&&event.source===shopFrame.contentWindow&&event.data?.type==="economy:continue-free")closePostRoundShop();
+});
+const restartButton=element("restart");
+// Enter activates on keydown and Space on keyup. A replay press must start on this button.
+restartButton.addEventListener("keydown",event=>{
+  if(!replayActivationKeys.has(event.code))return;
+  if(!event.repeat)replayKeysDown.add(event.code);
+  else if(event.code!=="Space" || !replayKeysDown.has(event.code))event.preventDefault();
+});
+restartButton.addEventListener("keyup",event=>{
+  if(replayActivationKeys.has(event.code) && !replayKeysDown.delete(event.code))event.preventDefault();
+});
+restartButton.addEventListener("blur",()=>replayKeysDown.clear());
+restartButton.addEventListener("click",event=>{
+  const restart=event.currentTarget;
+  if(snapshot?.phase!=="finished"||socket?.readyState!==WebSocket.OPEN||restart.getAttribute("aria-disabled")==="true")return;
+  // Keep the focused control in the tab order until the server advances this finished round.
+  restart.setAttribute("aria-disabled","true");
+  send({type:"restart"});
+});
+function openHelp(event){
+  manualOpener=event.currentTarget;
+  manual.returnValue="";
+  releaseControls(false);
+  manual.showModal();
+  if(snapshot?.phase==="playing")manualReturn.focus();
+  else if(snapshot)element("room-command").focus();
+}
+element("match-help").addEventListener("click",openHelp);
+element("manual-open").addEventListener("click",openHelp);
+element("room-command-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const field=element("room-command");
+  const command=field.value.trim().replace(/\s+/g," ").toLowerCase();
+  if(!sendRoomCommand(command))return;
+  field.value="";
+  field.focus();
+});
+manualReturn.addEventListener("click",()=>{
+  if(!manual.open || snapshot?.phase!=="playing")return;
+  manual.close("play");
+  resumeControls();
+});
+manual.addEventListener("close",()=>{
+  if(manual.open || !manualOpener)return;
+  if(snapshot?.phase==="playing"){
+    if(manual.returnValue!=="play")releaseControls();
+  }else{
+    manualOpener.focus({preventScroll:true});
+  }
+  manualOpener=null;
+});
+element("resume").addEventListener("click",resumeControls);
+window.addEventListener("blur",()=>{
+  replayKeysDown.clear();
+  releaseControls();
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)releaseControls()});
+canvas.addEventListener("blur",()=>releaseControls(false));
+element("match").addEventListener("focusin",event=>{
+  if(snapshot?.phase==="playing"&&element("loadout").contains(event.target)){
+    element("released").hidden=true;
+    return;
+  }
+  if(event.target!==canvas&&element("loadout").contains(event.relatedTarget))releaseControls(false);
+  if(!element("released").hidden)updateReleasedHint(event.target);
+});
+element("match").addEventListener("keydown",event=>{
+  if(!event.defaultPrevented&&event.code==="Escape"&&snapshot?.phase==="playing"){
+    event.preventDefault();releaseControls();
+  }
+});
+window.addEventListener("pagehide",()=>{
+  if(connecting||socket){
+    reconnect.disconnected();
+    leaveRoom();
+  }
+});
+
+function sendInput(force=false) {
+  const forward=Number(keys.has("KeyW")||keys.has("ArrowUp"))-Number(keys.has("KeyS")||keys.has("ArrowDown"));
+  const strafe=Number(keys.has("KeyD"))-Number(keys.has("KeyA"));
+  const heading=Math.round(yaw*10000)/10000;
+  const signature=[forward,strafe,heading].join("/");
+  if(force||signature!==lastInput){
+    send({type:"input",forward,strafe,yaw:heading});lastInput=signature;lastSent=performance.now();
+  }
+}
+function useDevice() {
+  if(snapshot?.phase!=="playing"||manual.open)return;
+  sendInput();
+  send({type:"pulse"});
+}
+function placeTeamBeacon(){
+  if(snapshot?.phase==="playing"&&!manual.open)send({type:"ping"});
+}
+const reloadButton=document.createElement("button");
+reloadButton.type="button";
+reloadButton.id="reload-device";
+reloadButton.className=element("use-device").className;
+reloadButton.setAttribute("aria-keyshortcuts","R");
+reloadButton.hidden=true;
+element("use-device").after(reloadButton);
+function updateReloadControl(player,phase){
+  const ammo=player.longAmmo;
+  reloadButton.hidden=phase!=="playing"||player.activeSlot!==1||!ammo;
+  const fire=element("use-device");
+  const action=reloadButton.hidden?"Use device":"Fire";
+  if(fire.textContent!==action)fire.textContent=action;
+  if(reloadButton.hidden)return;
+  const label=(ammo.reloading?"Reloading":"Reload")+" · "+ammo.loaded+"/"+ammo.capacity+" loaded · "+ammo.reserve+" reserve";
+  if(reloadButton.textContent!==label)reloadButton.textContent=label;
+  reloadButton.setAttribute("aria-disabled",String(ammo.reloading||ammo.loaded>=ammo.capacity||ammo.reserve<=0));
+}
+function reloadLongCell(){
+  if(!reloadButton.hidden && reloadButton.getAttribute("aria-disabled")==="false")send({type:"reload"});
+}
+function activateHudAction(action) {
+  if(snapshot?.phase!=="playing" || manual.open || postRoundShop.open)return;
+  action();
+  resumeControls();
+}
+element("use-device").addEventListener("click",()=>activateHudAction(useDevice));
+reloadButton.addEventListener("click",()=>activateHudAction(reloadLongCell));
+element("team-beacon").addEventListener("click",()=>activateHudAction(placeTeamBeacon));
+canvas.addEventListener("keydown",event=>{
+  const slot=equipmentShortcuts.get(event.code);
+  if(event.code==="KeyP"||event.code==="KeyR"||slot!==undefined){
+    if(document.activeElement!==canvas||snapshot?.phase!=="playing"||!element("released").hidden||
+      event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    event.preventDefault();
+    if(event.repeat)return;
+    if(event.code==="KeyP")placeTeamBeacon();
+    else if(event.code==="KeyR")reloadLongCell();
+    else send({type:"equip",slot});
+    return;
+  }
+  if(event.code==="KeyJ"&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&snapshot?.phase==="playing"){
+    event.preventDefault();
+    if(!event.repeat&&snapshot.players.find(player=>player.id===identity.id)?.grounded)send({type:"jump"});
+    return;
+  }
+  if(snapshot?.phase!=="playing"||!controls.has(event.code)||event.altKey||event.ctrlKey||event.metaKey)return;
+  event.preventDefault();
+  if(event.repeat||!element("released").hidden)return;
+  if(event.code==="Space"){useDevice();return}
+  keys.add(event.code);sendInput();
+});
+window.addEventListener("keyup",event=>{
+  if(keys.delete(event.code)&&snapshot?.phase==="playing")sendInput();
+});
+function mouseRejected() {
+  if(snapshot?.phase!=="playing")return;
+  mouseUnavailable=true;updateControlHint();
+}
+canvas.addEventListener("click",async()=>{
+  if(snapshot?.phase!=="playing")return;
+  if(document.pointerLockElement===canvas){useDevice();return}
+  resumeControls();
+  if(!canvas.requestPointerLock){mouseRejected();return}
+  try{await canvas.requestPointerLock()}catch{mouseRejected()}
+});
+document.addEventListener("pointerlockerror",mouseRejected);
+document.addEventListener("pointerlockchange",()=>{
+  const captured=document.pointerLockElement===canvas;
+  if(captured&&(document.activeElement!==canvas||snapshot?.phase!=="playing")){
+    releaseMouse();return;
+  }
+  if(captured)mouseUnavailable=false;
+  if(hadMouseLock&&!captured&&element("released").hidden)releaseControls();
+  hadMouseLock=captured;updateControlHint();
+});
+document.addEventListener("mousemove",event=>{
+  if(document.pointerLockElement===canvas&&document.activeElement===canvas&&element("released").hidden&&snapshot?.phase==="playing"){
+    yaw=wrapYaw(yaw+event.movementX*.0024);
+  }
+});
+function wrapYaw(angle){return Math.atan2(Math.sin(angle),Math.cos(angle))}
+const expansionHints=new Map([
+  ["ready","Device ready"],
+  ["recharging","Recharging"],
+  ["needsAlly","Move within 3 m of a teammate"],
+  ["needsOpponent","Face an opponent within 2 m"]
+]);
+function deviceStatus(player,justUsed,teamSize) {
+  if(player.activeSlot===1 && player.longAmmo){
+    if(player.longAmmo.reloading)return "Reloading";
+    if(justUsed)return "Pulsing";
+    if(player.longAmmo.loaded===0)return player.longAmmo.reserve?"Empty · Fire or R to reload":"Empty";
+  }
+  const family=catalogUseFamily(player);
+  if(family){
+    let status=justUsed?"Pulsing":player.weaponReady?"Pulse ready":"Recharging";
+    if(family==="gleam")status=justUsed?"Device used":expansionHints.get(player.expansionStatus)??"Use selected device";
+    return player.activeSlot===18 ? status : status+" · Sequence "+player.pulseSequence;
+  }
+  if(player.activeSlot>=15){
+    if(justUsed)return "Device used";
+    if(player.activeSlot===17 && player.expansionStatus==="needsAlly" && teamSize===1)
+      return "No teammate in 1v1. Choose another device.";
+    return expansionHints.get(player.expansionStatus)??"Use selected device";
+  }
+  const utility=player.activeSlot>=3 && player.activeSlot<=8;
+  if(justUsed)return utility?"Device used":"Pulsing";
+  const ready=utility?player.utilityReady:player.weaponReady;
+  if(!ready)return "Recharging";
+  return utility?"Device ready":"Pulse ready";
+}
+function frame(now) {
+  frameId=0;
+  if(!snapshot)return;
+  const player=snapshot.players.find(p=>p.id===identity.id);
+  if(!player)return;
+  const active=snapshot.phase==="playing";
+  if(active){
+    const elapsed=lastFrame?Math.min((now-lastFrame)/1000,.08):0;
+    const turn=Number(keys.has("ArrowRight"))-Number(keys.has("ArrowLeft"));
+    if(turn)yaw=wrapYaw(yaw+turn*elapsed*2.3);
+    if(now-lastSent>=40)sendInput();
+    const label=deviceStatus(player,now-lastPulse<180,snapshot.roomConfig?.teamSize);
+    if(element("pulse-status").textContent!==label)element("pulse-status").textContent=label;
+  }
+  arena.render(player,remotePlayers.sample(snapshot.players,now),yaw,now,active,snapshot.echoMarks,snapshot.deviceEffects,snapshot.teamPings,snapshot.zone);
+  lastFrame=now;
+  frameId=requestAnimationFrame(frame);
+}
+
+function updateSeries(document, state) {
+  function setText(field, value) {
+    const text = String(value);
+    if (field.textContent !== text) field.textContent = text;
+  }
+
+  const series = state.series;
+  setText(document.getElementById("series-round"), series?.round ?? 1);
+  setText(document.getElementById("series-cyan"), series?.wins.cyan ?? 0);
+  setText(document.getElementById("series-amber"), series?.wins.amber ?? 0);
+
+  const winner = state.phase === "finished" && series?.winner;
+  const result = document.getElementById("series-result");
+  setText(result, winner ? teamName(winner) + " wins the series!" : "");
+  if (result.hidden !== !winner) result.hidden = !winner;
+  updateRoundHistory(document, state);
+}
+
+function updateRoundHistory(document, state) {
+  const panel = document.getElementById("round-history");
+  if (!panel) return;
+
+  const history = state.series?.history;
+  const hasHistory = Array.isArray(history);
+  panel.toggleAttribute("hidden", !hasHistory);
+  // Snapshots arrive oldest first. The disclosure shows the latest result at the top.
+  const rounds = hasHistory ? history.slice(-5).reverse() : [];
+  const emptyMessage = document.getElementById("history-empty");
+  emptyMessage.toggleAttribute("hidden", rounds.length > 0);
+
+  const list = document.getElementById("history-list");
+  const roundNumbers = new Set(rounds.map(entry => String(entry.round)));
+  for (const row of Array.from(list.children)) {
+    if (!roundNumbers.has(row.dataset.round)) row.remove();
+  }
+  for (const [index, entry] of rounds.entries()) {
+    const roundNumber = String(entry.round);
+    let row = list.children[index];
+    if (row?.dataset.round !== roundNumber) {
+      row = document.createElement("li");
+      row.dataset.round = roundNumber;
+      list.insertBefore(row, list.children[index] ?? null);
+    }
+    const outcome = entry.winner ? "Winner: " + teamName(entry.winner) : "Round drawn";
+    const text = `Round ${roundNumber} · Cyan ${entry.scores.cyan} – Amber ${entry.scores.amber} · ${outcome}`;
+    if (row.textContent !== text) row.textContent = text;
+  }
+}

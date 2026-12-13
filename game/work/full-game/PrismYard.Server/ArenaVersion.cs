@@ -1,0 +1,157 @@
+using System.Security.Cryptography;
+using System.Text;
+
+namespace PrismYard.Server;
+
+internal sealed record ArenaVersion(string MapId, string MapRevision)
+{
+    private const string DepotMapId = "prism-yard-tram-depot";
+    // These two shared engine files were part of every archived map's v1 identity.
+    // Keep their 54896 inputs while continuing to hash each world's current geometry and authored assets.
+    private static readonly byte[] ArchivedArenaRenderer = Convert.FromHexString("8f3ebd1b09986b80b62237f4ae22b7bcab3867ec4cb747e686e9a7d21226e8f5");
+    private static readonly byte[] ArchivedWorldRenderer = Convert.FromHexString("e895b23838d6b28ca5f4201a1561d9e415ba23ffc0580f7304d155db0eabecdd");
+    private static readonly HashSet<string> ArchivedWorlds = new(StringComparer.Ordinal)
+    {
+        "depot", "observatory", "harbor", "kiln-arcade", "rain-gardens", "salt-archive", "tideglass-works",
+        "reedline-conservatory", "opal-viaduct", "cinder-library", "saffron-tideworks", "cloudbell-conservatory",
+        "kestrel-cableway"
+    };
+
+    public static ArenaVersion Create(string webRoot)
+    {
+        return new ArenaVersion(DepotMapId, ComputeRevision(webRoot, Arena.HalfSize, Arena.Blocks));
+    }
+
+    public static string ComputeRevision(string webRoot, double halfSize, IEnumerable<ArenaBlock> blocks)
+        => ComputeMapRevision(webRoot, "depot", DepotMapId, halfSize, blocks);
+
+    internal static string ComputeMapRevision(string webRoot, string worldKey, string mapId,
+        double halfSize, IEnumerable<ArenaBlock> blocks, byte[]? mapData = null)
+    {
+        var geometryHash = ComputeGeometryHash(halfSize, blocks);
+        using var manifest = new MemoryStream();
+        using var writer = new BinaryWriter(manifest, Encoding.UTF8, leaveOpen: true);
+        writer.Write("prism-yard.map.v1");
+        writer.Write(mapId);
+        writer.Write(Convert.FromHexString(geometryHash));
+        if (mapData is not null)
+        {
+            // The renderer reads these same bytes for doors, room landmarks and spawn positions.
+            writer.Write($"assets/maps/{worldKey}.json");
+            writer.Write(SHA256.HashData(mapData));
+        }
+
+        // The base renderer also contains the Canvas fallback and procedural sky.
+        var requiredScene = $"assets/worlds/{worldKey}/scene.js";
+        foreach (var assetPath in GetVisualAssetPaths(webRoot, worldKey, mapData is not null))
+        {
+            writer.Write(assetPath);
+            var fullPath = Path.Combine(webRoot, assetPath);
+            if (assetPath != "arena.js" && (assetPath != requiredScene || mapData is not null) && !File.Exists(fullPath))
+            {
+                writer.Write(false);
+                continue;
+            }
+
+            using var asset = File.OpenRead(fullPath);
+            writer.Write(true);
+            var historicalInput = ArchivedWorlds.Contains(worldKey) ? assetPath switch
+            {
+                "arena.js" => ArchivedArenaRenderer,
+                "world-renderer.js" => ArchivedWorldRenderer,
+                _ => null
+            } : null;
+            writer.Write(historicalInput ?? SHA256.HashData(asset));
+        }
+
+        writer.Flush();
+        return Convert.ToHexStringLower(SHA256.HashData(manifest.ToArray()));
+    }
+
+    public static string ComputeGeometryHash(double halfSize, IEnumerable<ArenaBlock> blocks)
+    {
+        var orderedBlocks = blocks.OrderBy(block => block.X)
+            .ThenBy(block => block.Z)
+            .ThenBy(block => block.W)
+            .ThenBy(block => block.D)
+            .ThenBy(block => block.H)
+            .ToArray();
+
+        using var geometry = new MemoryStream();
+        using var writer = new BinaryWriter(geometry, Encoding.UTF8, leaveOpen: true);
+        writer.Write("prism-yard.geometry.v1");
+        WriteCoordinate(writer, halfSize);
+        writer.Write(orderedBlocks.Length);
+        foreach (var block in orderedBlocks)
+        {
+            WriteCoordinate(writer, block.X);
+            WriteCoordinate(writer, block.Z);
+            WriteCoordinate(writer, block.W);
+            WriteCoordinate(writer, block.D);
+            WriteCoordinate(writer, block.H);
+        }
+
+        writer.Flush();
+        return Convert.ToHexStringLower(SHA256.HashData(geometry.ToArray()));
+    }
+
+    private static void WriteCoordinate(BinaryWriter writer, double value)
+    {
+        if (!double.IsFinite(value))
+        {
+            throw new ArgumentOutOfRangeException(nameof(value), value, "Hashing arena geometry requires finite coordinates and dimensions.");
+        }
+
+        // BinaryWriter emits little-endian IEEE 754. Both signs of zero describe the same position.
+        writer.Write(value == 0d ? 0d : value);
+    }
+
+    private static SortedSet<string> GetVisualAssetPaths(string webRoot, string worldKey, bool usesSharedMap)
+    {
+        var assetRoot = worldKey == "depot" ? "assets/depot" : $"assets/worlds/{worldKey}";
+        // Missing optional inputs get a presence bit: fallback and complete publications have distinct revisions.
+        var paths = new SortedSet<string>(StringComparer.Ordinal)
+        {
+            "arena.js",
+            "depot-renderer.js",
+            $"{assetRoot}/skyline.webp"
+        };
+        // Older depot publications predate the shared scene loader. Their revision stays reproducible.
+        if (File.Exists(Path.Combine(webRoot, "world-renderer.js")))
+        {
+            paths.Add("world-renderer.js");
+        }
+
+        if (worldKey == "depot")
+        {
+            paths.Add("assets/depot/surfaces.webp");
+        }
+        else
+        {
+            paths.Add($"{assetRoot}/scene.js");
+            paths.Add("assets/depot/geometry.js");
+        }
+
+        if (usesSharedMap)
+        {
+            // The authored maps ship with one shared indoor-scene renderer.
+            paths.Add("assets/worlds/interior-scene.js");
+        }
+
+        var directory = Path.Combine(webRoot, assetRoot);
+        if (Directory.Exists(directory))
+        {
+            foreach (var file in Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories))
+            {
+                var extension = Path.GetExtension(file);
+                // HTTP compression in a publish directory does not change the decoded scene.
+                if (extension is ".js" or ".mjs" or ".webp" || (usesSharedMap && extension is not (".br" or ".gz")))
+                {
+                    paths.Add(Path.GetRelativePath(webRoot, file).Replace(Path.DirectorySeparatorChar, '/'));
+                }
+            }
+        }
+
+        return paths;
+    }
+}

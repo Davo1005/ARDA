@@ -1,0 +1,84 @@
+{
+  "key": "cinder-library",
+  "name": "Cinder Library",
+  "mapId": "prism-yard-cinder-library",
+  "halfSize": 48,
+  "blocks": [
+    { "id": "south-west", "kind": "wall", "x": -10, "z": -10, "w": 4, "d": 0.4, "h": 4.2 },
+    { "id": "south-east", "kind": "wall", "x": 2, "z": -10, "w": 12, "d": 0.4, "h": 4.2 },
+    { "id": "west", "kind": "wall", "x": -12, "z": 0, "w": 0.4, "d": 20, "h": 4.2 },
+    { "id": "north", "kind": "wall", "x": -2, "z": 10, "w": 20, "d": 0.4, "h": 4.2 },
+    { "id": "east-south", "kind": "wall", "x": 8, "z": -4, "w": 0.4, "d": 12, "h": 4.2 },
+    { "id": "east-north", "kind": "wall", "x": 8, "z": 8, "w": 0.4, "d": 4, "h": 4.2 },
+    { "id": "bindery-south-west", "kind": "wall", "x": 12.5, "z": 15, "w": 3, "d": 0.4, "h": 4.2 },
+    { "id": "bindery-south-east", "kind": "wall", "x": 19.5, "z": 15, "w": 3, "d": 0.4, "h": 4.2 },
+    { "id": "bindery-west-south", "kind": "wall", "x": 11, "z": 16.5, "w": 0.4, "d": 3, "h": 4.2 },
+    { "id": "bindery-west-north", "kind": "wall", "x": 11, "z": 23.5, "w": 0.4, "d": 3, "h": 4.2 },
+    { "id": "bindery-east", "kind": "wall", "x": 21, "z": 20, "w": 0.4, "d": 10, "h": 4.2 },
+    { "id": "bindery-north", "kind": "wall", "x": 16, "z": 25, "w": 10, "d": 0.4, "h": 4.2 },
+    { "id": "bindery-press", "kind": "press", "x": 12.2, "z": 21.85, "w": 1.6, "d": 1.4, "h": 2.4 }
+  ],
+  "doors": [
+    { "id": "entry", "x": -6, "z": -10, "width": 4, "axis": "x", "height": 3.2 },
+    { "id": "courtyard-exit", "x": 8, "z": 4, "width": 4, "axis": "z", "height": 3.2 },
+    { "id": "bindery-south", "x": 16, "z": 15, "width": 4, "axis": "x", "height": 3.2 },
+    { "id": "bindery-west", "x": 11, "z": 20, "width": 4, "axis": "z", "height": 3.2 }
+  ],
+  "floors": [
+    { "id": "reading-hall", "x": -2, "z": 0, "w": 20, "d": 20 },
+    { "id": "bindery", "x": 16, "z": 20, "w": 10, "d": 10 }
+  ],
+  "rooms": [
+    { "id": "reading-hall", "x": -6, "z": 4 },
+    { "id": "open-courtyard", "x": 16, "z": 4 },
+    { "id": "bindery", "x": 16, "z": 20 }
+  ],
+  "route": [
+    { "x": -6, "z": -16 },
+    { "x": -6, "z": -10 },
+    { "x": -6, "z": 4 },
+    { "x": 8, "z": 4 },
+    { "x": 16, "z": 4 }
+  ],
+  "exteriorRoutes": [
+    [
+      { "x": -6, "z": -16 },
+      { "x": 16, "z": -16 },
+      { "x": 16, "z": 4 }
+    ]
+  ],
+  "binderyRoute": [
+    { "x": 8, "z": 4 },
+    { "x": 16, "z": 4 },
+    { "x": 16, "z": 15 },
+    { "x": 16, "z": 20 },
+    { "x": 11, "z": 20 },
+    { "x": 5, "z": 20 }
+  ],
+  "wallProbe": {
+    "from": { "x": 2, "z": -16 },
+    "to": { "x": 2, "z": -10 }
+  },
+  "spawns": {
+    "cyan": [
+      { "x": -6, "z": -16, "yaw": 0 },
+      { "x": -9, "z": -19, "yaw": 0 },
+      { "x": -3, "z": -19, "yaw": 0 },
+      { "x": -12, "z": -22, "yaw": 0 },
+      { "x": 0, "z": -22, "yaw": 0 },
+      { "x": -15, "z": -25, "yaw": 0 },
+      { "x": 3, "z": -25, "yaw": 0 },
+      { "x": -6, "z": -28, "yaw": 0 }
+    ],
+    "amber": [
+      { "x": 16, "z": 4, "yaw": -1.5707963267948966 },
+      { "x": 19, "z": 1, "yaw": -1.5707963267948966 },
+      { "x": 19, "z": 7, "yaw": -1.5707963267948966 },
+      { "x": 22, "z": -2, "yaw": -1.5707963267948966 },
+      { "x": 22, "z": 10, "yaw": -1.5707963267948966 },
+      { "x": 25, "z": -5, "yaw": -1.5707963267948966 },
+      { "x": 25, "z": 13, "yaw": -1.5707963267948966 },
+      { "x": 28, "z": 4, "yaw": -1.5707963267948966 }
+    ]
+  }
+}

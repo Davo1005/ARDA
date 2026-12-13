@@ -1,0 +1,135 @@
+:root, body {
+  background-color: #11151a;
+}
+
+.masthead, main {
+  width: min(1176px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 42px);
+}
+
+.masthead nav a {
+  padding-block: 12px;
+  font-size: .95rem;
+}
+
+main {
+  display: grid;
+  grid-template: "cover panel" minmax(450px, auto)
+                 "status status" auto / minmax(0, 1.04fr) minmax(0, 1fr);
+  margin-block: clamp(28px, 6vh, 72px) 48px;
+}
+
+main > h1 {
+  grid-area: cover;
+  transform: none;
+  align-content: end;
+  margin: 0;
+  padding: clamp(24px, 3.5vw, 52px);
+  color: #fff9ed;
+  background-color: #27343b;
+  background-image: linear-gradient(to top, rgb(10 18 24 / 93%), transparent 74%),
+                    url("../assets/arda/account/yerevan-station.webp");
+  background-position: center, 64% 45%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  font-size: clamp(52px, 5.8vw, 84px);
+  line-height: .99;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+main > section {
+  grid-area: panel;
+  min-width: 0;
+  padding: clamp(24px, 3.7vw, 52px);
+  background: #20262c;
+  border: 1px solid #3c4248;
+  border-top: 3px solid var(--orange);
+}
+
+main > section > h2 {
+  margin-bottom: 24px;
+  font-size: clamp(26px, 2.6vw, 36px);
+  letter-spacing: -.035em;
+}
+
+main form label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: .94rem;
+}
+
+main form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  background: #151b20;
+  border: 1px solid #737b80;
+  color: var(--paper);
+  font-size: 1rem;
+}
+
+#password-field, #verify-code-form {
+  margin-top: 20px;
+}
+
+.field-hint {
+  margin-top: 8px;
+  color: #c3c9ca;
+}
+
+main .primary, main button, .account-disclosure summary {
+  min-height: 44px;
+}
+
+#access-submit {
+  margin-top: 22px;
+}
+
+main .text-button {
+  margin-top: 10px;
+}
+
+.profile-actions {
+  gap: 14px;
+  margin-block: 18px 24px;
+}
+
+.account-disclosure summary {
+  color: var(--paper);
+  padding-block: 13px;
+}
+
+.account-disclosure summary::marker {
+  color: var(--orange);
+}
+
+main :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+#account-status {
+  grid-area: status;
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 799px) {
+  main {
+    grid-template: "cover" auto "panel" auto "status" auto / minmax(0, 1fr);
+    margin-top: 16px;
+  }
+
+  main > h1 {
+    min-height: clamp(112px, 23vw, 175px);
+    padding: 18px 22px;
+    background-position: center, 58% 43%;
+    font-size: clamp(38px, 7.2vw, 54px);
+  }
+
+  main > section {
+    padding: clamp(18px, 4vw, 32px);
+  }
+}

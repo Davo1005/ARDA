@@ -1,0 +1,40 @@
+{
+  "ticket": "ARDA-DEVICE-AUDIO",
+  "device": "long-emitter",
+  "format": "PCM16 mono",
+  "sampleRateHz": 48000,
+  "cues": {
+    "pulse": {
+      "file": "../kiln-arcade/pulse.wav",
+      "event": "Accepted Long emitter release",
+      "durationMs": 340,
+      "sha256": "7fc2777b1c330ab84400ce5b5e78389da71303715e597b8e7685ebf18911a368",
+      "author": "UX/UI 05",
+      "source": "art/audio/render-kiln-cues.mjs"
+    },
+    "long-hit": {
+      "file": "long-hit.wav",
+      "event": "Server-confirmed Long emitter hit",
+      "durationMs": 205,
+      "sha256": "9e180d46854e98165ba3189ba7d3c6e1231d8a306484a54edd74923f4a471c2d",
+      "author": "Studio",
+      "source": "art/audio/render-long-emitter-cues.mjs"
+    },
+    "long-empty": {
+      "file": "long-empty.wav",
+      "event": "Long emitter use rejected for zero charge",
+      "durationMs": 96,
+      "sha256": "722556436e227642f63802422e0a6a381e08485c09a7cfd99112f081b3465343",
+      "author": "Studio",
+      "source": "art/audio/render-long-emitter-cues.mjs"
+    },
+    "long-reload-complete": {
+      "file": "long-reload-complete.wav",
+      "event": "Energy cell seated and charge available",
+      "durationMs": 390,
+      "sha256": "ff7eb36adef66e292618be47d04806e6db22bd08fee9ecca1d00615c26d89dac",
+      "author": "Studio",
+      "source": "art/audio/render-long-emitter-cues.mjs"
+    }
+  }
+}

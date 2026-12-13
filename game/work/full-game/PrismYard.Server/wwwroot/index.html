@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151621">
+  <title>ARDA — Room lobby</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="yard.css">
+  <link rel="stylesheet" href="loadout-hud.css">
+  <link rel="stylesheet" href="assets/loadout/ui/hud-art.css">
+  <link rel="stylesheet" href="zone-hud.css">
+  <link rel="stylesheet" href="assets/lobby-look/lobby-look.css">
+  <link rel="stylesheet" href="lobby-entry.css">
+  <link rel="stylesheet" href="assets/arda/trailer.css">
+  <link rel="stylesheet" href="assets/arda/lobby.css">
+  <script type="module" src="assets/arda/trailer.js?v=f700b6d02da7"></script>
+  <script type="module" src="assets/lobby-look/world-stage.js"></script>
+  <style>
+    #stage .phase-card { z-index: 1; }
+    #prejoin-seat-counts span, #match-seat-counts span { white-space: nowrap; }
+    #match-seat-counts { flex: 0 0 auto; max-width: 100%; font-size: 12px; }
+    #open-post-round-shop { margin-top: 8px; }
+    #post-round-shop { width: min(1140px, 96vw); height: min(860px, 94dvh); padding: 12px; }
+    #post-round-shop[open] { display: flex; flex-direction: column; gap: 10px; }
+    .shop-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .shop-bar h2 { margin: 0 auto 0 0; font-size: 24px; }
+    #post-round-shop-frame { flex: 1; width: 100%; min-height: 0; border: 1px solid var(--rule); }
+    #shop-round-status:empty { display: none; }
+  </style>
+  <link rel="stylesheet" href="/assets/arda/station-ticket.css">
+  <link rel="stylesheet" href="/assets/arda/main-menu/panorama.css">
+</head>
+<body>
+  <dialog id="arda-intro" open aria-labelledby="arda-intro-title">
+    <div class="arda-intro-bar">
+      <h1 id="arda-intro-title">ARDA</h1>
+      <button id="arda-intro-skip" class="dark-button" type="button">Skip trailer</button>
+    </div>
+    <video id="arda-intro-film" muted playsinline controls preload="metadata" aria-label="ARDA opening trailer"></video>
+    <p id="arda-intro-status" role="status"></p>
+  </dialog>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span> ARDA</div>
+    <div class="header-tools"><span id="health" class="network">Checking server</span>
+      <button class="text-button" id="manual-open" type="button"><span aria-hidden="true">⌘</span> Field manual</button></div>
+  </header>
+  <main id="lobby" data-view="play">
+    <div class="lobby-layout">
+      <nav id="panorama-rail" aria-label="Main menu">
+        <button type="button" data-pane="play" aria-controls="panorama-play" aria-current="page">Game</button>
+        <button type="button" data-pane="loadout" aria-controls="panorama-loadout">Loadout</button>
+        <button type="button" data-pane="settings" aria-controls="panorama-settings">Settings</button>
+        <button type="button" data-pane="friends" aria-controls="panorama-friends">Friends</button>
+      </nav>
+      <div class="world-gallery">
+        <section id="panorama-stage" class="poster world-stage" data-world-stage aria-labelledby="game-title">
+          <canvas id="panorama-avatar" width="680" height="800" role="img" aria-label="Your character"></canvas>
+          <div class="panorama-identity"><b id="panorama-player"></b><span id="panorama-gear"></span></div>
+          <div class="poster-heading">
+            <p class="overline">Selected world</p>
+            <h2 id="game-title">World preview</h2>
+          </div>
+          <div class="lobby-explore">
+            <button id="inspect-lobby" class="inspect-entry" type="button">Explore world</button>
+          </div>
+        </section>
+      </div>
+      <section id="panorama-desk" class="entry" aria-label="Lobby controls">
+        <form id="join-form">
+          <section id="panorama-play" data-panel="play" aria-labelledby="entry-title">
+        <header class="entry-heading">
+          <h1 id="entry-title">Match setup</h1>
+        </header>
+          <div id="rail-ticket">
+            <div class="fare" role="status"><b id="fare-mode"></b><small id="fare-size"></small></div>
+            <button class="primary" id="join" type="submit"><span>Play</span><span aria-hidden="true">↗</span></button>
+          </div>
+          <details id="panorama-mode-menu"><summary>Game mode</summary>
+          <fieldset id="game-mode" aria-describedby="mode-hint" disabled>
+            <legend class="sr-only">Game mode</legend>
+            <div id="arda-mode-options"></div>
+          </fieldset>
+          </details>
+          <p class="hint" id="mode-hint" role="status">Loading game modes…</p>
+          <div class="entry-fields entry-identity">
+            <div>
+              <label for="player-name">Player name</label>
+              <input id="player-name" name="name" placeholder="Your callsign" maxlength="16" required autocomplete="nickname" autofocus>
+            </div>
+            <div>
+              <label for="room-code">Room code (optional)</label>
+              <div class="room-code-row">
+                <input id="room-code" name="room" placeholder="Matchmaking" maxlength="16" pattern="[A-Za-z0-9\-]{1,16}" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-describedby="room-hint">
+                <button id="new-code" class="dark-button" type="button">Generate code</button>
+              </div>
+              <p class="hint" id="room-hint">Leave blank to find a match. Generate a code to host.</p>
+            </div>
+          </div>
+          <details id="arda-room-settings" open>
+            <summary>Room settings</summary>
+            <input id="room-access-mode" type="hidden" value="open">
+          <div class="room-settings" id="creation-settings">
+            <div><label for="world">World</label>
+              <select id="world" name="world" required disabled><option value="">Loading worlds…</option></select>
+              <button type="button" class="text-button" id="world-archive" aria-expanded="false" aria-controls="world" hidden>Archive</button>
+            </div>
+            <label for="team-size">Team size
+              <select id="team-size" name="size"><option value="1">1v1 · 2 players</option><option value="2">2v2 · 4 players</option><option value="3">3v3 · 6 players</option><option value="5">5v5 · 10 players</option><option value="8">8v8 · 16 players</option></select>
+            </label>
+          </div>
+          </details>
+          <p id="room-access-status" class="hint" role="status"></p>
+          <p id="prejoin-seat-counts" class="hint" hidden></p>
+          <button id="retry-worlds" class="text-button" type="button" hidden>Retry game options</button>
+          <p id="invite-create-hint" class="hint" hidden>No active room uses this invite. Create a room with this code to become its host.</p>
+          <button class="text-button" id="leave-loading" type="button" hidden>Leave room</button>
+          <p id="join-error" class="error" role="alert" hidden></p>
+          <a id="play-account" href="/account/?view=login" hidden>Sign in to play</a>
+          <nav id="lobby-signin-options" class="lobby-links" aria-label="Game account">
+            <a id="lobby-register" href="/account/?view=register">Register</a>
+            <a id="lobby-signin" href="/account/?view=login">Sign in</a>
+          </nav>
+          <a id="ban-case" hidden>View my case / appeal</a>
+          </section>
+          <section id="panorama-loadout" data-panel="loadout" aria-label="Loadout" hidden>
+          <h2>Loadout</h2>
+          <details id="outfit-preview" open>
+            <summary>Outfit and device preview</summary>
+            <fieldset id="outfit" aria-describedby="outfit-description">
+              <legend>Outfit</legend>
+              <label><input type="radio" name="modelId" value="fitter" data-description="Brimmed cap and a belt-mounted ratchet." checked> Fitter</label>
+              <label><input type="radio" name="modelId" value="signal" data-description="Ridged helmet with a front lamp."> Signal</label>
+              <label><input type="radio" name="modelId" value="wayfinder" data-description="Folded hood and a flared mantle."> Wayfinder</label>
+            </fieldset>
+            <label for="preview-device">Preview device</label>
+            <select id="preview-device" aria-describedby="outfit-description"></select>
+            <canvas id="model-preview" width="320" height="160" role="img" aria-label="Fitter mechanic preview"></canvas>
+            <p id="outfit-description" class="hint">Fitter · Brimmed cap and a belt-mounted ratchet.</p>
+            <div id="preview-weapon-icons"></div>
+            <button id="retry-preview" class="text-button" type="button" hidden>Retry preview</button>
+          </details>
+          <a class="panorama-link" href="/economy/">Manage equipped finishes</a>
+          </section>
+        </form>
+        <section id="panorama-settings" data-panel="settings" aria-label="Settings" hidden>
+          <h2>Settings</h2>
+          <label><input type="checkbox" id="lobby-mute"> Mute game audio</label>
+          <label for="lobby-volume">Game volume</label><input id="lobby-volume" type="range" min="0" max="100">
+        </section>
+        <section id="panorama-friends" data-panel="friends" aria-label="Friends" hidden>
+          <h2>Friends</h2>
+          <p id="panorama-friend-status" role="status">Loading friends…</p>
+          <ul id="panorama-friend-list"></ul>
+          <a href="/social/">Manage friends</a>
+        </section>
+        <button id="reconnect-game" class="primary" type="button" hidden>Return to game</button>
+        <p id="reconnect-status" class="hint" role="status" hidden></p>
+        <nav class="lobby-links" aria-label="Player services">
+          <a id="lobby-account" href="/account/">Account</a>
+          <a href="/social/">My player page</a>
+          <a href="/economy/">Cosmetic shop</a>
+          <button id="arda-intro-replay" type="button">Replay trailer</button>
+          <a id="lobby-admin" hidden>Administration</a>
+        </nav>
+      </section>
+      <aside id="panorama-social" aria-label="Friends and room">
+        <p id="panorama-friend-summary"></p>
+        <h2>Room</h2><p id="panorama-room-status" aria-live="polite">No room selected.</p>
+        <button id="panorama-copy" type="button" hidden>Copy room link</button>
+        <input id="panorama-link" type="url" aria-label="Room invite link" readonly hidden>
+        <p id="panorama-copy-status" role="status"></p>
+      </aside>
+    </div>
+    <details id="arda-pass-panel">
+      <summary>Battle Pass</summary>
+      <div id="arda-pass"></div>
+    </details>
+    <section class="controls-strip" aria-label="Desktop controls">
+      <h2>Controls</h2>
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+      <span><kbd>←</kbd><kbd>→</kbd> Turn</span>
+      <span><kbd>Space</kbd> Use device</span>
+      <span><kbd>1</kbd>–<kbd>9</kbd> · Quick select · Wheel for all devices</span>
+      <span><kbd>J</kbd> Jump</span>
+      <span><kbd>K</kbd> Knife · <kbd>G</kbd> Tint Orb · <kbd>H</kbd> Aegis Orb</span>
+      <span><kbd>P</kbd> Team Beacon</span>
+      <span>First click captures the mouse. Click again to use the selected device.</span>
+    </section>
+  </main>
+  <main id="match" hidden>
+    <div id="stage">
+      <canvas id="arena-view" tabindex="0" aria-label="First-person arena" aria-describedby="control-hint"></canvas>
+      <section id="zone-hud" aria-label="Zone Control" hidden></section>
+      <section class="phase-card" id="phase-card" aria-labelledby="phase-title" hidden>
+        <p class="overline" id="phase-label"></p><h2 id="phase-title" tabindex="-1" aria-describedby="phase-detail"></h2><p id="phase-detail"></p>
+        <div id="ranked-match"></div>
+        <div id="waiting-teams" hidden>
+          <p><b><span aria-hidden="true">◆</span> Cyan</b> <span id="waiting-cyan"></span></p>
+          <p><b><span aria-hidden="true">▲</span> Amber</b> <span id="waiting-amber"></span></p>
+        </div>
+        <button class="primary" id="practice-bot" type="button" hidden>Practice with a bot</button>
+        <span id="practice-status" role="status"></span>
+        <p id="series-result" hidden></p>
+        <button class="primary" id="restart" type="button" hidden><span id="restart-label">Play again</span> <span aria-hidden="true">↗</span></button>
+        <button class="dark-button" id="open-post-round-shop" type="button" aria-haspopup="dialog" aria-controls="post-round-shop" hidden>Cosmetic shop</button>
+      </section>
+      <div class="hud">
+        <div class="hud-room"><span class="overline">Room</span><b id="room-display"></b><span id="room-settings-display"></span><span id="match-game-mode"></span></div>
+        <div class="scoreboard" role="group" aria-label="Round score and time">
+          <strong class="overline">Round points</strong>
+          <span class="cyan"><span class="team-symbol" aria-hidden="true">◆</span> Cyan<span id="cyan-you" hidden> (You)</span> <b id="cyan-score">0</b></span>
+          <span class="timer">Time left <time id="clock">1:30</time></span>
+          <span class="amber"><span class="team-symbol" aria-hidden="true">▲</span> Amber<span id="amber-you" hidden> (You)</span> <b id="amber-score">0</b></span>
+          <span id="round-start" aria-hidden="true" hidden>Round started</span>
+        </div>
+        <button id="leave" class="dark-button" type="button">Leave room</button>
+      </div>
+      <div id="series-score" class="series-score" role="group" aria-label="Series standings" hidden>
+        <span>Round <b id="series-round">1</b></span>
+        <strong class="overline">Series wins</strong>
+        <span>Cyan <b id="series-cyan">0</b></span>
+        <span>Amber <b id="series-amber">0</b></span>
+      </div>
+      <div id="aim" aria-hidden="true"><i></i></div>
+      <div id="score-feedback" hidden></div>
+      <section class="phase-card" id="released" aria-labelledby="released-title" hidden>
+        <h2 id="released-title">Controls released</h2><p id="released-hint">Round continues. Select Resume controls for keyboard play, or click the arena for mouse look.</p>
+        <button class="primary" id="resume" type="button">Resume controls</button>
+      </section>
+      <div class="player-tag"><i id="team-mark"></i><span id="team-display"></span><b id="name-display"></b><span id="model-display"></span></div>
+      <span id="pulse-status" class="pulse-status">Pulse ready</span>
+      <section id="loadout" aria-label="Equipment and vitals" hidden>
+        <div class="loadout-slots" role="group" aria-label="Select a device"></div>
+        <dl class="loadout-vitals">
+          <div><dt>HP</dt><dd id="loadout-hp"></dd></div>
+          <div><dt>Armor</dt><dd id="loadout-armor"></dd></div>
+          <div><dt>XP</dt><dd id="loadout-xp"></dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="match-strip">
+      <span id="control-hint">WASD move · ← → turn · K/G/H select · Space to use · P Team Beacon · Click for mouse look · Esc release controls</span>
+      <div id="round-actions" role="group" aria-label="Round actions" hidden>
+        <button class="dark-button" type="button" id="use-device">Use device</button>
+        <button class="dark-button" type="button" id="team-beacon" aria-keyshortcuts="P">Team Beacon (P)</button>
+      </div>
+      <button id="open-friend-seat" class="dark-button" type="button" hidden>Open seat for a friend</button>
+      <div id="room-share" hidden>
+        <span id="room-share-access" hidden></span>
+        <button id="copy-room-link" class="dark-button" type="button">Copy room link</button>
+        <span id="copy-room-status" role="status"></span>
+        <label id="manual-room-link" hidden>Room link
+          <input id="room-link" type="url" readonly spellcheck="false" aria-describedby="copy-room-status">
+        </label>
+      </div>
+      <button id="inspect-waiting" class="inspect-entry" type="button" hidden>Explore world</button>
+      <div id="match-seat-counts" role="group" aria-label="Room population">
+        <span id="population">Active <b id="active-count"></b></span> ·
+        <span>Humans <b id="human-count"></b></span> ·
+        <span>Bots <b id="bot-count"></b></span> ·
+        <span>Reserved <b id="reserved-count"></b></span>
+      </div>
+      <button id="match-help" class="dark-button" type="button" aria-haspopup="dialog" aria-controls="manual">Help</button>
+      <a id="match-social" class="match-social" target="_blank" rel="noopener">My player page</a>
+      <a id="match-admin" class="match-social" target="_blank" rel="noopener" aria-label="Administration (opens in a new tab)" hidden>Administration ↗</a>
+      <span id="room-notice" role="status" hidden></span>
+    </div>
+    <details id="round-history">
+      <summary id="history-toggle">Round history</summary>
+      <p id="history-empty">No completed rounds</p>
+      <ol id="history-list" role="list"></ol>
+    </details>
+    <p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="post-round-shop" aria-labelledby="post-round-shop-title">
+    <div class="shop-bar">
+      <h2 id="post-round-shop-title">Cosmetic shop</h2>
+      <span id="shop-round-status" role="status"></span>
+      <button id="cancel-post-round-shop" class="dark-button" type="button">Cancel</button>
+      <button id="continue-free" class="dark-button" type="button">Continue free</button>
+    </div>
+    <iframe id="post-round-shop-frame" title="Cosmetic shop catalog and wallet"></iframe>
+  </dialog>
+  <dialog id="inspect-panel" aria-labelledby="inspect-title" aria-describedby="inspect-hint">
+    <div class="inspect-toolbar">
+      <h2 id="inspect-title">Explore world</h2>
+      <button id="inspect-close" class="dark-button" type="button">Exit exploration</button>
+    </div>
+    <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-hint"></canvas>
+    <p id="inspect-hint">WASD to move · ← → to turn · Esc to return</p>
+  </dialog>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <form method="dialog"><button class="close" aria-label="Close field manual">×</button></form>
+    <p class="overline muted">ARDA</p><h2 id="manual-title">Field manual<span>.</span></h2>
+    <button class="primary" id="manual-return" type="button" hidden>Return to play</button>
+    <fieldset class="sound-controls"><legend>Game audio</legend>
+      <label><input type="checkbox" id="mute-audio"> Mute</label>
+      <label for="audio-volume">Volume</label><input type="range" min="0" max="100" id="audio-volume">
+    </fieldset>
+    <section id="room-console" aria-labelledby="console-title" hidden>
+      <h3 id="console-title">Room console</h3>
+      <p id="console-role"></p>
+      <p id="console-state"></p>
+      <ul id="console-roster" aria-label="Teams"><li id="console-cyan"></li><li id="console-amber"></li></ul>
+      <div id="roster-report" hidden></div>
+      <form id="room-command-form">
+        <label for="room-command">Room command</label>
+        <div class="command-line">
+          <input id="room-command" type="text" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="command-list" required>
+          <button class="dark-button" id="run-command" type="submit">Run command</button>
+        </div>
+        <p class="hint" id="command-list">Enter <code>help</code> for the command list. The host can use <code>bot add N</code> or <code>bot remove N</code> with a count, for example <code>bot add 1</code>. Use <code>new round</code> when both teams are full.</p>
+      </form>
+      <p id="command-result" role="status"></p>
+    </section>
+    <p>Choose a world and team size for a new code. Joining an existing code uses its settings. Choose your own mechanic. The server assigns your team and starts the round when both teams are full.</p>
+    <dl><dt>Teams</dt><dd>Look for a diamond on Cyan and a triangle on Amber. Both teams can wear any outfit.</dd><dt>Move</dt><dd>WASD or ↑ and ↓. A and D sidestep.</dd><dt>Turn</dt><dd>Use ← and →, or click the arena once to capture the mouse. Esc releases controls.</dd>
+      <dt>Pulse</dt><dd>Aim at a rival and press Space, or click with the mouse captured. Cover blocks pulses. Armor absorbs damage first. Any remaining damage reduces HP.</dd>
+      <dt>Devices</dt><dd>Press 1–9 for quick selection or scroll the mouse wheel to cycle through all devices. Choose Open loadout to see every slot. Select a device or press Esc to return to the arena. Slot 9 equips Echo Prism. Pulse the same marked rival again within two seconds to deal 20 damage.</dd>
+      <dt>First-round equipment</dt><dd>These three devices are free from round one. Press K, G or H to select, then press Space or click with the mouse captured to use the device.</dd>
+      <dt><kbd>K</kbd> Gleam Knife</dt><dd>Mark a nearby rival with light for two seconds.</dd>
+      <dt><kbd>G</kbd> Tint Orb · throwable game grenade</dt><dd>Color a patch of floor for four seconds. Ready again after six seconds.</dd>
+      <dt><kbd>H</kbd> Aegis Orb · throwable game grenade</dt><dd>Give a nearby teammate up to 15 shield points for five seconds. Ready again after six seconds.</dd>
+      <dt><kbd>P</kbd> Team Beacon</dt><dd>Mark your position on your team's map for four seconds. After two seconds, mark again to replace it.</dd>
+      <dt>Jump</dt><dd>Press J while on the ground to jump.</dd>
+      <dt>Classic</dt><dd>When your pulse drops a rival to 0 HP, they respawn. Your team scores 1 point and you gain 1 XP. First team to 3 points wins. At 90 seconds the higher score wins. Equal scores draw.</dd>
+      <dt>Zone Control</dt><dd>Hold the marked zone alone as a team. Score 1 point per second. First to 10 wins. Empty or contested zones score no points. 90-second round.</dd></dl>
+  </dialog>
+  <script type="module" src="client.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+.masthead a { color: var(--paper); text-underline-offset: .2em; }
+.masthead .brand { text-decoration: none; }
+.masthead nav, .profile-actions { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+main { width: min(596px, 100%); margin: 32px auto 64px; padding: 0 18px; }
+main h1 { margin: 0 0 18px; font-size: clamp(46px, 8vw, 76px); line-height: 1; }
+main h1 span { color: var(--orange); }
+main > section { border: 1px solid var(--rule); border-top: 3px solid var(--orange); background: var(--panel); padding: clamp(18px, 4vw, 32px); }
+main h2 { margin: 0 0 16px; font: 800 28px/1.2 var(--display); }
+main h3 { margin: 24px 0 8px; }
+main p { line-height: 1.55; }
+main button { margin: 6px 4px 0 0; }
+main a { color: var(--cyan); }
+main input, main code { overflow-wrap: anywhere; }
+.profile-actions { margin-block: .4rem 1.25rem; flex-direction: column; align-items: start; }
+#profile-title { overflow-wrap: anywhere; }
+.account-identity { margin: -.4rem 0 1rem; color: var(--cyan); }
+#review-transfer { margin-inline-start: .5rem; color: var(--cyan); }
+.profile-actions .account-return { width: 100%; min-height: 44px; text-decoration: none; color: #211914; }
+.account-disclosure { margin-block: .35rem; padding-block: .15rem; border-top: 1px solid var(--rule); }
+.account-disclosure summary { padding-block: .8rem; font-weight: 700; cursor: pointer; }
+.account-disclosure p, .account-disclosure li { overflow-wrap: anywhere; }
+.account-disclosure { min-width: 0; }
+.field-error { color: #ffb584; }
+.field-error, .field-hint { margin: .3rem 0; font-size: .9rem; }
+#profile-panel :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+#profile-panel #sign-out { margin-top: 1rem; }
+#account-status { color: var(--cyan); }
+#account-status:empty { display: none; }
+#account-status[data-error="true"] { color: #ffb584; }
+#resend-form { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin: 12px 0 4px; }
+#resend-wait { font-variant-numeric: tabular-nums; }
+#setup-key, #recovery-codes { font-family: var(--mono); }
+#recovery-codes { line-height: 1.6; }
+@media(max-width: 600px) {
+  .masthead { flex-wrap: wrap; padding-block: 12px; }
+  main { margin-top: 20px; }
+}

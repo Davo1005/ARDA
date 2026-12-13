@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Equipment rack · Prism Yard</title>
+  <link rel="stylesheet" href="../../../loadout-hud.css">
+  <link rel="stylesheet" href="hud-art.css">
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; font: 16px "Segoe UI", Arial, sans-serif; color: #f7f3e7; background: #18191d; }
+    body { margin: 0; }
+    main { width: min(1056px, calc(100% - 48px)); margin: 0 auto; padding: 44px 0; }
+    header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #57575c; }
+    .brand { font: 900 16px "Arial Black", Arial, sans-serif; letter-spacing: -.04em; }
+    .brand i { display: inline-block; margin-right: 8px; width: 14px; height: 14px; transform: skew(-15deg); background: #ff9656; }
+    .category, .eyebrow { font: 700 11px Consolas, monospace; text-transform: uppercase; letter-spacing: .11em; }
+    .category { color: #cac5b9; }
+    h1 { margin: 26px 0 22px; font: 900 clamp(36px,5vw,62px)/1.04 "Arial Black", Arial, sans-serif; letter-spacing: -.06em; }
+    .rack { display: grid; grid-template-columns: 1fr 382px; border: 1px solid #55555b; border-radius: 5px; overflow: hidden; }
+    .sheet { --paper: #e1cdab; position: relative; min-height: 360px; padding: 25px; isolation: isolate; overflow: hidden; background: var(--paper); color: #222729; }
+    .sheet::before { position: absolute; z-index: -1; inset: 0; content: ""; background: radial-gradient(#2f332a44 1px,transparent 1px) 0 0/10px 10px; mask-image: linear-gradient(135deg, transparent 28%, #0008); }
+    h2 { margin: 7px 0; font: 800 30px/1 "Arial Black",Arial,sans-serif; letter-spacing: -.04em; }
+    #portrait { position: absolute; width: 74%; height: 68%; top: 59%; left: 51%; object-fit: contain; transform: translate(-50%,-50%) rotate(-5deg); filter: drop-shadow(0px 9px 4px #383a3438); }
+    .panel { display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; background: #20222b; gap: 6px; }
+    #finish { color: #f7f3e7; background: #282a33; border: 1px solid #676870; border-radius: 2px; padding: 5px 7px; font: 12px "Segoe UI",sans-serif; }
+    .finish-row { width: 100%; margin: 0 0 7px; display: flex; align-items: center; justify-content: space-between; }
+    .loadout-detail { padding: 6px 8px; background: #181a22; font: 600 12px/1.3 "Segoe UI",sans-serif; }
+    .panel #loadout { position: static; width: 100%; }
+    .hint { color: #d2cabe; margin: 20px 0 0; font: 13px/1.5 "Segoe UI",sans-serif; }
+    @media(max-width:730px) {
+      main { width: calc(100% - 24px); padding: 20px 0; }
+      .rack { grid-template-columns: 1fr; }
+      .sheet { min-height: 240px; }
+      .panel { align-items: start; padding: 16px; }
+      .loadout-vitals, .finish-row { width: min(336px, calc(100vw - 64px)); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><span class="brand"><i aria-hidden="true"></i>PRISM YARD</span><span class="category">HUD preview</span></header>
+    <h1>Equipment rack</h1>
+    <div class="rack">
+      <section class="sheet" aria-labelledby="device-name" tabindex="0">
+        <div class="eyebrow" id="held">In hand · 3</div><h2 id="device-name">Shield weave</h2>
+        <img id="portrait" src="shield-weave.png" alt="">
+      </section>
+      <section class="panel" aria-label="Equipment selector">
+        <div class="finish-row"><label for="finish" class="eyebrow">Preview finish</label>
+          <select id="finish"><option value="">Base finish</option><option value="ember">Ember</option><option value="tide">Tide</option><option value="aurora">Aurora</option></select></div>
+        <div id="loadout">
+          <div class="loadout-slots" role="group" aria-label="Select a device"></div>
+          <dl class="loadout-vitals" aria-label="Player vitals"><div><dt>HP</dt><dd id="loadout-hp">100</dd></div><div><dt>Armor</dt><dd id="loadout-armor">50</dd></div><div><dt>XP</dt><dd id="loadout-xp">0</dd></div></dl>
+        </div>
+      </section>
+    </div>
+    <p class="hint">Choose free gear with <b>K</b>, <b>G</b> or <b>H</b>. Keys <b>1–9</b> select the first nine slots. For any slot, use the wheel, click its tile, or Tab to it and press Enter.</p>
+  </main>
+  <script type="module">
+    import { connectLoadout } from "../../../loadout-hud.js";
+    import { deviceIcon, deviceTiles } from "./device-tiles.js";
+    const sheet = document.querySelector(".sheet");
+    const finish = document.getElementById("finish");
+    let selected = 3;
+    const render = connectLoadout(sheet, action => update(action.slot), () => sheet.focus());
+    function update(slot) {
+      const tile = deviceTiles[slot - 1];
+      selected = slot;
+      const skins = Object.fromEntries(deviceTiles.map(t => [t.slot, finish.value]));
+      render({ activeSlot: slot, activeSkinId: finish.value, equippedSkinIdsBySlot: skins, hp: 100, armor: 50, xp: 0 }, "playing");
+      document.getElementById("held").textContent = "In hand · " + slot;
+      document.getElementById("device-name").textContent = tile.label;
+      document.getElementById("portrait").src = deviceIcon(tile, finish.value);
+      sheet.style.setProperty("--paper", "color-mix(in srgb, #d9d2c3 77%, " + tile.color + ")");
+    }
+    finish.addEventListener("change", () => update(selected));
+    document.addEventListener("keydown", event => {
+      if (event.defaultPrevented || event.target === finish || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+      const key = event.key.toUpperCase();
+      if (/^[1-9KGH]$/.test(key)) {
+        document.querySelector('#loadout button[aria-keyshortcuts="' + key + '"]')?.click();
+      }
+    });
+    let lastStep = -Infinity;
+    document.querySelector(".panel").addEventListener("wheel", event => {
+      if (event.target === finish || event.ctrlKey || !event.deltaY) return;
+      event.preventDefault();
+      const now = performance.now();
+      if (now-lastStep < 180) return;
+      lastStep = now;
+      update((selected - 1 + Math.sign(event.deltaY) + deviceTiles.length) % deviceTiles.length + 1);
+    }, {passive:false});
+    update(selected);
+  </script>
+</body>
+</html>

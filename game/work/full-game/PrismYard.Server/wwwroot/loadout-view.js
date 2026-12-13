@@ -1,0 +1,286 @@
+import { getAvatarModel } from './avatar-model.js';
+import { devicePoseForPlayer, selectedProp, skinForPlayerDevice } from './loadout-model.js';
+import { colorRamp, emitterSurfaceLight, heldTexture, quantizeEmitterExposure, textureSize } from './loadout-material.js';
+import { expansionHandPose, projectHeldPoint } from './expansion-action-view.js';
+import { hasHeldEmitterArt, heldEmitterSprite, prepareHeldEmitterArt } from './held-emitter-art.js';
+import { studyPoseOverlay } from './held-study-pose.js';
+import { acceptedLongUse, drawLongCell, drawLongHit, longUseOffset } from './long-emitter-view.js';
+
+const sprites = new Map();
+
+// The glove and grip overlap. Interpolate depth across each convex face so
+// the visible surface at the wrist does not depend on a whole face's midpoint.
+function drawHeldFaces(ctx, polygons, left, top, scale) {
+  const { width, height } = ctx.canvas;
+  const image = ctx.createImageData(width, height);
+  const pixels = new Uint32Array(image.data.buffer);
+  const depths = new Float32Array(width * height).fill(Infinity);
+  const originX = Math.round(left * scale), originY = -Math.round(top * scale);
+  const mask = textureSize - 1;
+  for (const { corners, color, texture } of polygons) {
+    const points = corners.map(([x, y, z]) => [(x - left) * scale, (top - y) * scale, z]);
+    const rows = points.map(point => point[1]);
+    const firstRow = Math.max(0, Math.ceil(Math.min(...rows) - 0.5));
+    const endRow = Math.min(height, Math.ceil(Math.max(...rows) - 0.5));
+    const rgba = new Uint32Array(Uint8ClampedArray.from(color).buffer)[0];
+    const ramp = texture && colorRamp(color);
+    for (let y = firstRow; y < endRow; y++) {
+      const textureRow = ((originY + y) & mask) * textureSize;
+      const line = y + 0.5;
+      let leftX = Infinity, rightX = -Infinity, leftDepth = 0, rightDepth = 0;
+      let a = points.at(-1);
+      for (const b of points) {
+        if ((a[1] <= line) !== (b[1] <= line)) {
+          const t = (line - a[1]) / (b[1] - a[1]);
+          const x = a[0] + t * (b[0] - a[0]);
+          const z = a[2] + t * (b[2] - a[2]);
+          if (x < leftX) { leftX = x; leftDepth = z; }
+          if (x > rightX) { rightX = x; rightDepth = z; }
+        }
+        a = b;
+      }
+      if (rightX <= leftX) continue;
+      const first = Math.max(0, Math.ceil(leftX - 0.5));
+      const end = Math.min(width, Math.ceil(rightX - 0.5));
+      const slope = (rightDepth - leftDepth) / (rightX - leftX);
+      let depth = leftDepth + (first + 0.5 - leftX) * slope;
+      for (let x = first; x < end; x++, depth += slope) {
+        const index = y * width + x;
+        if (depth > depths[index] + 1e-6) continue;
+        depths[index] = depth;
+        pixels[index] = texture ? ramp[16 + texture[textureRow + ((originX + x) & mask)]] : rgba;
+      }
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+}
+
+function heldSprite(player, pose, directLight) {
+  const skinId = skinForPlayerDevice(player);
+  const isEmitter = hasHeldEmitterArt(player.activeSlot);
+  const exposure = isEmitter ? quantizeEmitterExposure(directLight) : 1;
+  if (isEmitter) {
+    const study = heldEmitterSprite(player.activeSlot, skinId, exposure);
+    if (study) return study;
+  }
+  const key = [player.modelId,player.team,player.activeSlot,skinId,pose,exposure].join('/');
+  if (sprites.has(key)) return sprites.get(key);
+  const tool = selectedProp(player.activeSlot,skinId,pose);
+  if (!tool) return null;
+  const model = getAvatarModel(player.modelId, player.team);
+  const polygons = [];
+  function add(mesh, materials, transform, device = false) {
+    const emitter = device && isEmitter;
+    const detail = device && (emitter || tool.frontSkinSurface);
+    const points = mesh.vertices.map(vertex => projectHeldPoint(transform(vertex)));
+    for (const {indices,material} of mesh.faces) {
+      const corners = indices.map(index => points[index]);
+      const [a,b,c] = corners;
+      const u = b.map((n,i)=>n-a[i]), v = c.map((n,i)=>n-a[i]);
+      const normal = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]];
+      const length = Math.hypot(...normal) || 1;
+      const incidence = (-.3*normal[0]+.8*normal[1]-.5*normal[2])/length;
+      const surfaceLight = emitter ? emitterSurfaceLight(material, incidence, normal[2]/length) : null;
+      const faceLight = surfaceLight ?? (.78 + .27*Math.max(0,incidence));
+      // In cover, skylight keeps the grip and finish readable together; the
+      // small emissive seams retain their authored brightness.
+      const shade = device && material === 'light' ? faceLight : faceLight * exposure;
+      const rgb = parseInt(materials[material].color.slice(1),16);
+      const color = [rgb>>16,(rgb>>8)&255,rgb&255].map(n=>Math.round(n*shade));
+      const texture = detail ? heldTexture(material, emitter) : null;
+      polygons.push({corners,color:[...color,255],texture});
+    }
+  }
+  add(tool.mesh,tool.materials,vertex=>vertex,true);
+  let offset = 0;
+  for (const name of ['handR','forearmR','upperArmR']) {
+    const part = model.parts.find(part=>part.id===name);
+    add(part.mesh,model.materials,([x,y,z])=>{
+      const length = y+offset-tool.pivot[1];
+      return [x+.36*length-tool.pivot[0], -.54*length+.84*z, -.84*length-.54*z-tool.pivot[2]];
+    });
+    offset -= part.pivot[1];
+  }
+  // The mesh path also draws during artwork decode. Seat the other palm on
+  // the same authored model landmark used by the remote rig.
+  if (player.activeSlot === 1 && tool.handAnchors) {
+    let armOffset = 0;
+    const [cx,cy,cz] = tool.handAnchors.handL;
+    for (const name of ['handL','forearmL','upperArmL']) {
+      const part = model.parts.find(part=>part.id===name);
+      add(part.mesh, model.materials, ([x,y,z])=>{
+        const along = y + armOffset + .062, across = z - .011;
+        return [cx + x - .016 - .58*along, cy - .54*along + .84*across, cz - .84*along - .54*across];
+      });
+      armOffset -= part.pivot[1];
+    }
+  }
+  const vertices = polygons.flatMap(face=>face.corners);
+  const left = Math.min(...vertices.map(p=>p[0]))-.003, top = Math.max(...vertices.map(p=>p[1]))+.003;
+  const scale = 560;
+  const surface = document.createElement('canvas');
+  surface.width = Math.ceil((Math.max(...vertices.map(p=>p[0]))-left+.003)*scale);
+  surface.height = Math.ceil((top-Math.min(...vertices.map(p=>p[1]))+.003)*scale);
+  const ctx = surface.getContext('2d');
+  drawHeldFaces(ctx,polygons,left,top,scale);
+  const sprite = {surface,scale,left,top};
+  if (player.activeSlot === 1) {
+    const [px,py] = projectHeldPoint([.055,.11,.02]);
+    sprite.longCell = [(px-left)*scale,(top-py)*scale,scale/915];
+    const endZ = tool.mesh.vertices.reduce((end,v)=>Math.max(end,v[2]),-Infinity);
+    const cap = tool.mesh.vertices.filter(v=>endZ-v[2]<.00001);
+    const center = [0,1,2].map(axis=>cap.reduce((sum,v)=>sum+v[axis],0)/cap.length);
+    const [u,v] = projectHeldPoint(center);
+    sprite.longTip = [(u-left)*scale,(top-v)*scale];
+  }
+  if (sprites.size >= 96) sprites.delete(sprites.keys().next().value);
+  sprites.set(key,sprite);
+  return sprite;
+}
+
+export class HeldDeviceView {
+  #last;
+  #walkStart = 0;
+  #movedAt = -Infinity;
+  #pulsedAt = -Infinity;
+  #longOutcome = null;
+  #pendingLaunch = null;
+  #emptyAt = -Infinity;
+  #ammoSampleAt = 0;
+  #reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  constructor() {
+    prepareHeldEmitterArt();
+  }
+
+  observe(player,now) {
+    this.#pendingLaunch = null;
+    if (!player) {
+      this.#last = null;
+      return 0;
+    }
+    const last = this.#last;
+    const authoritativeLong = player.activeSlot === 1 && 'lastLongUse' in player;
+    if (!last || last.id !== player.id || last.spawnSequence !== player.spawnSequence) {
+      this.#movedAt = this.#pulsedAt = -Infinity;
+      this.#longOutcome = null;
+      this.#emptyAt = -Infinity;
+      this.#ammoSampleAt = now;
+    } else {
+      const step = Math.hypot(player.x-last.x,player.z-last.z);
+      if (step > .001 && !(player.feedback > 0)) {
+        if (now-this.#movedAt > 200) this.#walkStart = now;
+        this.#movedAt = now;
+      }
+      if (player.activeSlot !== last.activeSlot && (player.activeSlot === 1 || last.activeSlot === 1 ||
+          player.activeSlot >= 15 || last.activeSlot >= 15)) {
+        this.#pulsedAt = -Infinity;
+        this.#longOutcome = null;
+        this.#emptyAt = -Infinity;
+      }
+      if (authoritativeLong) {
+        const use = acceptedLongUse(player, last);
+        if (use) {
+          this.#pendingLaunch = use;
+          this.#longOutcome = use.outcome;
+          this.#pulsedAt = now;
+        }
+      } else if (player.pulseSequence > last.pulseSequence) this.#pulsedAt = now;
+      const ammo = player.longAmmo, previousAmmo = last.longAmmo;
+      if (ammo && (ammo.reloadRemainingMs !== previousAmmo?.reloadRemainingMs ||
+          ammo.reloadStartedSequence !== previousAmmo?.reloadStartedSequence)) this.#ammoSampleAt = now;
+      if (player.activeSlot === 1 && last.activeSlot === 1 && ammo?.emptySequence > previousAmmo?.emptySequence) {
+        this.#emptyAt = now;
+      }
+    }
+    this.#last = player;
+    return authoritativeLong && !this.#reducedMotion.matches ? longUseOffset(now - this.#pulsedAt) : 0;
+  }
+
+  frame(ctx,player,now,directLight,longMotion) {
+    const authoritativeLong = player.activeSlot === 1 && 'lastLongUse' in player;
+    const pose = devicePoseForPlayer(player, this.#reducedMotion.matches ? 0 : Date.now());
+    const sprite = heldSprite(player, pose, directLight);
+    if (!sprite) return;
+    const {surface,scale,left,top} = sprite;
+    const {width,height} = ctx.canvas;
+    const unit = Math.min(width*.48,height*.76);
+    const age = Math.max(0,(now-this.#pulsedAt)/350);
+    const kick = authoritativeLong ? longMotion :
+      age < 1 ? Math.sin(age*Math.PI)*(1-age) : 0;
+    const gait = Math.min(1,(now-this.#walkStart)/100,Math.max(0,1-(now-this.#movedAt-55)/145));
+    const phase = (now-this.#walkStart)*.011;
+    const motion = this.#reducedMotion.matches ? 0 : 1;
+    let restX = width * .75 + unit * left;
+    if (sprite.study) {
+      // The authored forearm continues past the image's right edge.
+      restX = Math.max(restX, width - surface.width * unit / scale + .025 * unit);
+    }
+    const x = restX + unit*motion*(.006*gait*Math.sin(phase)+(authoritativeLong ? .019 : .012)*kick);
+    const y = height-unit*(.22+top) + unit*motion*(.007*gait*Math.cos(2*phase)+(authoritativeLong ? .039 : .022)*kick);
+    return {sprite,pose,x,y,unit,age,motion,authoritativeLong};
+  }
+
+  takeCarrierOrigin(ctx,frame,camera,yaw,eye,focal) {
+    const use = this.#pendingLaunch;
+    this.#pendingLaunch = null;
+    if (!use || !frame?.sprite.longTip) return null;
+    const {sprite,unit,x,y} = frame;
+    const [tx,ty] = sprite.longTip;
+    // Remove exactly the world layer's current crop before inverse projection.
+    const pixel = ctx.getTransform().inverse().transformPoint({
+      x:x+tx*unit/sprite.scale, y:y+ty*unit/sprite.scale
+    });
+    const {width,height} = ctx.canvas, depth = .75;
+    const right = (pixel.x-width/2)*depth/focal, up = (height/2-pixel.y)*depth/focal;
+    const cos = Math.cos(yaw), sin = Math.sin(yaw);
+    return {sourceId:use.sourceId,pulseSequence:use.pulseSequence,
+      from:[camera.x+cos*right+sin*depth,eye+up,camera.z-sin*right+cos*depth]};
+  }
+
+  draw(ctx,player,now,directLight = 1,longMotion = this.observe(player,now),
+       frame = this.frame(ctx,player,now,directLight,longMotion)) {
+    if (!frame) return;
+    const {sprite,pose,x,y,unit,age,motion,authoritativeLong} = frame;
+    const {surface,scale} = sprite, {width,height} = ctx.canvas;
+    const hand = motion && expansionHandPose(player.deviceKey, player.expansionActionProgress);
+    if (hand) {
+      ctx.save();
+      const pivotX = width * .75, pivotY = height - unit * .22;
+      ctx.translate(pivotX + unit * hand.x, pivotY + unit * hand.y);
+      ctx.rotate(hand.angle);
+      ctx.translate(-pivotX, -pivotY);
+    }
+    ctx.drawImage(surface,x,y,surface.width*unit/scale,surface.height*unit/scale);
+    if (sprite.longCell && player.longAmmo) {
+      ctx.save();
+      const [cx,cy,cellScale] = sprite.longCell;
+      ctx.translate(x+cx*unit/scale,y+cy*unit/scale);
+      ctx.scale(cellScale*unit/scale,cellScale*unit/scale);
+      drawLongCell(ctx, player.longAmmo, Math.max(0, now-this.#ammoSampleAt),
+        Math.max(0, now-this.#emptyAt), this.#reducedMotion.matches);
+      ctx.restore();
+    }
+    if (sprite.study) {
+      const overlay = studyPoseOverlay(player.activeSlot, skinForPlayerDevice(player), pose, sprite.study);
+      if (overlay) {
+        const ratio = unit * sprite.studyScale / scale;
+        ctx.drawImage(overlay.surface, x + overlay.x * ratio, y + overlay.y * ratio,
+          overlay.surface.width * ratio, overlay.surface.height * ratio);
+      }
+    }
+    if (hand) ctx.restore();
+    if (authoritativeLong) {
+      if (this.#longOutcome === 'hit') drawLongHit(ctx, now - this.#pulsedAt);
+    } else if (age < 1) {
+      ctx.save();
+      ctx.globalAlpha = .52*(1-age);
+      ctx.strokeStyle = player.pulseColor;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(width/2,height/2,4+age*7,0,Math.PI*2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+}

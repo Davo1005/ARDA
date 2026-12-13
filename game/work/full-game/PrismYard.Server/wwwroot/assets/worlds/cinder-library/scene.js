@@ -1,0 +1,34 @@
+import plan from "../../maps/cinder-library.json" with {type:"json"};
+import {box, face, instance, mesh} from "../../depot/geometry.js";
+import {authoredArt} from "./art.js";
+import {binderyArt} from "./bindery.js";
+
+const shell = mesh("cinder-library-map-shell");
+const walls = plan.blocks.filter(block => block.kind === "wall");
+for (const block of walls) {
+  box(shell,"clPlaster",block.x,block.h/2,block.z,block.w,block.h,block.d);
+}
+for (const door of plan.doors) {
+  const alongX = door.axis === "x";
+  const wall = walls.find(b => alongX ? b.z===door.z && b.w>b.d : b.x===door.x && b.d>b.w);
+  const lintel = wall.h-door.height;
+  box(shell,"clBrick",door.x,door.height+lintel/2,door.z,
+    alongX?door.width:wall.w,lintel,alongX?wall.d:door.width);
+}
+
+const half=plan.halfSize;
+face(shell,"clAsh",[[-half,-.075,-half],[-half,-.075,half],[half,-.075,half],[half,-.075,-half]]);
+
+// These two continuous walls span the original reading hall, up to the courtyard threshold.
+const northWall=walls.find(block=>block.id==="north");
+const westWall=walls.find(block=>block.id==="west");
+const left=northWall.x-northWall.w/2, right=northWall.x+northWall.w/2;
+const near=westWall.z-westWall.d/2, far=westWall.z+westWall.d/2;
+face(shell,"clStone",[[left,0,near],[left,0,far],[right,0,far],[right,0,near]]);
+
+export const worldScene = {
+  materials:{...authoredArt.materials,...binderyArt.materials},
+  meshes:[shell,...authoredArt.meshes,...binderyArt.meshes],
+  instances:[instance(shell.id,0,0,0),...authoredArt.instances,...binderyArt.instances],
+  lighting:{direction:[.48,.82,-.31],color:"#ffe5bb",ambient:"#e9dcca"}
+};

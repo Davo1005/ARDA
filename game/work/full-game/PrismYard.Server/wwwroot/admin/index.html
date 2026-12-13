@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15191e">
+  <title>Room moderation · Prism Yard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to moderation</a>
+  <header><div class="shell bar"><span class="brand">PRISM YARD</span><a id="back-lobby" href="/">Back to lobby</a><button type="button" id="return-game" hidden>Return to game</button></div></header>
+  <main class="shell" id="main">
+    <div class="bar title"><h1>Room moderation</h1><span id="role"></span></div>
+    <p id="status" role="status" tabindex="-1">Checking access…</p>
+    <a id="account" href="/account/" hidden>Open your account</a>
+    <section id="own-cases" aria-labelledby="own-heading" hidden>
+      <h2 id="own-heading">My moderation cases</h2>
+      <div id="case-history"></div>
+      <form id="appeal-form" hidden>
+        <label for="appeal-case">Case to appeal</label><select id="appeal-case" required></select>
+        <label for="appeal-reason">Appeal statement</label><input id="appeal-reason" required>
+        <div><button>Submit appeal</button></div>
+      </form>
+    </section>
+    <div id="console" hidden>
+      <section id="rooms-panel" aria-labelledby="rooms-heading">
+        <h2 id="rooms-heading">Live rooms</h2>
+        <form id="watch-form"><label for="room">Room code</label><div class="line"><input id="room" maxlength="16" spellcheck="false" autocomplete="off" required><button>Watch room</button></div></form>
+        <div id="available-rooms"></div>
+        <article id="watch" hidden>
+          <div class="bar"><h3 id="watch-title" tabindex="-1"></h3><button type="button" id="stop" class="secondary">Stop watching</button></div>
+          <p id="match-summary"></p>
+          <canvas id="map" width="680" height="380" role="img" aria-label="Live room positions" hidden></canvas>
+          <label for="follow-player">Follow player</label><select id="follow-player"><option value="">Room overview</option></select>
+          <figure id="follow-view" hidden><canvas id="follow-canvas" width="680" height="380" role="img" aria-label="Selected player’s live view"></canvas><figcaption id="follow-caption"></figcaption></figure>
+          <h4>Players</h4><ul id="roster"></ul>
+          <h4>Fair-play signals this round</h4><div id="room-signals"></div>
+          <h4>Room reports</h4><div id="reports"></div>
+        </article>
+      </section>
+      <div class="columns">
+        <section id="ban-panel" aria-labelledby="ban-heading">
+          <h2 id="ban-heading">Player bans</h2>
+          <form id="ban-form">
+            <label for="ban-target">Public player ID</label><input id="ban-target" required spellcheck="false" autocomplete="off">
+            <label for="ban-room">Room for ban</label><input id="ban-room" maxlength="16" autocomplete="off" spellcheck="false">
+            <label for="ban-report">Assigned report ID</label><input id="ban-report" autocomplete="off" spellcheck="false">
+            <label for="ban-reason">Reason</label><input id="ban-reason" required maxlength="256">
+            <label for="ban-end">Ban ends (optional, local time)</label><input id="ban-end" type="datetime-local">
+            <div class="line"><button value="ban">Ban player</button><button class="secondary" value="unban">Unban player</button></div>
+          </form>
+        </section>
+        <section id="owner-panel" aria-labelledby="owner-heading" hidden>
+          <h2 id="owner-heading">Administrator access</h2>
+          <form id="role-form"><label for="role-target">Public player ID</label><input id="role-target" required spellcheck="false" autocomplete="off">
+            <label for="role-room">Assigned room for grant</label><input id="role-room" maxlength="16" autocomplete="off" spellcheck="false" aria-describedby="role-hint">
+            <small id="role-hint">Leave the room empty to grant appeal review access.</small>
+            <label for="role-reason">Reason</label><input id="role-reason" required maxlength="256">
+            <div class="line"><button value="grant">Grant admin</button><button class="secondary" value="revoke">Revoke admin</button></div>
+          </form>
+          <h3>Assign a report decision</h3>
+          <form id="decision-assignment">
+            <label for="decision-room">Report room</label><input id="decision-room" required maxlength="16" autocomplete="off" spellcheck="false">
+            <label for="decision-report">Report ID</label><input id="decision-report" required autocomplete="off" spellcheck="false">
+            <label for="decision-moderator">Room moderator’s public ID</label><input id="decision-moderator" required autocomplete="off" spellcheck="false">
+            <label for="decision-reason">Assignment reason</label><input id="decision-reason" required maxlength="256">
+            <div><button>Assign report decision</button></div>
+          </form>
+          <h3>Assign an appeal</h3>
+          <form id="assign-form">
+            <label for="assign-case">Pending case ID</label><input id="assign-case" required autocomplete="off" spellcheck="false">
+            <label for="assign-reviewer">Independent reviewer’s public ID</label><input id="assign-reviewer" required autocomplete="off" spellcheck="false">
+            <label for="assign-reason">Assignment reason</label><input id="assign-reason" required maxlength="256">
+            <div><button>Assign reviewer</button></div>
+          </form>
+        </section>
+      </div>
+      <section id="review-panel" aria-labelledby="review-heading" hidden>
+        <h2 id="review-heading">Assigned appeals</h2>
+        <div id="review-list"></div>
+        <form id="review-form" hidden>
+          <label for="review-case">Case to review</label><select id="review-case" required></select>
+          <label for="review-decision">Decision</label><select id="review-decision" required><option value="">Choose a decision</option><option value="uphold">Uphold ban</option><option value="lift">Lift ban</option></select>
+          <label for="review-reason">Decision reason</label><input id="review-reason" required>
+          <div><button>Submit decision</button></div>
+        </form>
+      </section>
+      <section id="audit-panel" aria-labelledby="audit-heading">
+        <div class="bar"><h2 id="audit-heading">Audit log</h2><button type="button" id="refresh" class="secondary">Refresh</button></div>
+        <p id="action-result"></p>
+        <div id="audit"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

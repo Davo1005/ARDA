@@ -1,0 +1,154 @@
+namespace PrismYard.Server;
+
+internal sealed class MovementPhysics
+{
+    private const double WalkSpeed = 6;
+    private const double Acceleration = 30;
+    private const double Braking = 60;
+    private const double JumpSpeed = 3;
+    private const double Gravity = 12;
+    private double velocityX;
+    private double velocityZ;
+    private double verticalSpeed;
+    private bool touchingWall;
+
+    public double Y { get; private set; }
+    public bool Grounded { get; private set; } = true;
+    public int LandingSequence { get; private set; }
+    public int WallContactSequence { get; private set; }
+
+    public void ResetOnSpawn(WorldDefinition world, double x, double z)
+    {
+        velocityX = velocityZ = 0;
+        verticalSpeed = 0;
+        Y = world.GroundHeight(x, z);
+        Grounded = true;
+        touchingWall = Arena.TouchesWall(x, z, world, feetY: Y);
+    }
+
+    public bool TryJump()
+    {
+        if (!Grounded)
+        {
+            return false;
+        }
+        Grounded = false;
+        verticalSpeed = JumpSpeed;
+        return true;
+    }
+
+    private void FollowGround(double ground, bool crossedDrop, double seconds)
+    {
+        if (Grounded)
+        {
+            if (!crossedDrop || ground >= Y)
+            {
+                Y = ground;
+                return;
+            }
+            Grounded = false;
+            verticalSpeed = 0;
+        }
+        // Integrate in world coordinates so an airborne player retains their launch height.
+        Y += seconds * (verticalSpeed - Gravity * seconds / 2);
+        verticalSpeed -= Gravity * seconds;
+        if (Y < ground || (verticalSpeed <= 0 && Y <= ground + 1e-12))
+        {
+            Y = ground;
+            verticalSpeed = 0;
+            Grounded = true;
+            LandingSequence++;
+        }
+    }
+
+    public (double X, double Z) Advance(Player player, WorldDefinition world, double forward, double strafe,
+        double seconds, (double X, double Z) push)
+    {
+        var (sin, cos) = Math.SinCos(player.Yaw);
+        var speed = WalkSpeed / Math.Max(1, double.Hypot(forward, strafe));
+        var rate = forward == 0 && strafe == 0 ? Braking : Acceleration;
+        var walk = Integrate((forward * sin + strafe * cos) * speed, (forward * cos - strafe * sin) * speed, rate, seconds);
+        var scale = player.Loadout.MoveScale;
+        var desiredX = player.X + walk.X * scale + push.X;
+        var desiredZ = player.Z + walk.Z * scale + push.Z;
+        var wallLimitedX = Arena.SweepPlayerAxis(player.X, desiredX, player.Z, alongX: true, world, Y);
+        var nextX = world.SweepGround(player.X, wallLimitedX, player.Z, true, Y, out var dropX);
+        var wallLimitedZ = Arena.SweepPlayerAxis(player.Z, desiredZ, nextX, alongX: false, world, Y);
+        var nextZ = world.SweepGround(player.Z, wallLimitedZ, nextX, false, Y, out var dropZ);
+        FollowTravel(world, player.X, player.Z, nextX, nextZ, dropX || dropZ, seconds);
+        // At a tangent, floating-point noise must not retrigger contact on the same wall.
+        var atWall = nextX != wallLimitedX || nextZ != wallLimitedZ
+            || Arena.TouchesWall(nextX, nextZ, world, touchingWall ? 1e-9 : 0, Y);
+        if (atWall && !touchingWall)
+        {
+            WallContactSequence++;
+        }
+        touchingWall = atWall;
+        if (nextX != desiredX && Math.Sign(velocityX) == Math.Sign(desiredX - nextX))
+        {
+            velocityX = 0;
+        }
+        if (nextZ != desiredZ && Math.Sign(velocityZ) == Math.Sign(desiredZ - nextZ))
+        {
+            velocityZ = 0;
+        }
+        return (nextX, nextZ);
+    }
+
+    public bool TryDeviceStep(WorldDefinition world, double x, double z, double nextX, double nextZ)
+    {
+        var feet = world.WalkSurfaces.Count == 0 ? double.NegativeInfinity : Y;
+        if (!Arena.CanOccupy(nextX, nextZ, world.HalfSize, world.Blocks, feet)
+            || world.SweepGround(x, nextX, z, true, Y, out var dropX) != nextX
+            || world.SweepGround(z, nextZ, nextX, false, Y, out var dropZ) != nextZ)
+        {
+            return false;
+        }
+        FollowTravel(world, x, z, nextX, nextZ, dropX || dropZ, 0);
+        return true;
+    }
+
+    private void FollowTravel(WorldDefinition world, double x, double z, double nextX, double nextZ,
+        bool crossedDrop, double seconds)
+    {
+        var ground = world.GroundHeight(nextX, nextZ);
+        if (world.WalkSurfaces.Count > 0)
+        {
+            // A low block can lie below a gallery. Its top still supports a player landing on it.
+            foreach (var block in world.Blocks)
+            {
+                if (Y >= block.H && block.H > ground && Arena.OverlapsFootprint(block, nextX, nextZ))
+                {
+                    ground = block.H;
+                }
+            }
+            crossedDrop |= Grounded && Y > world.GroundHeight(x, z) + 1e-8;
+        }
+        FollowGround(ground, crossedDrop, seconds);
+    }
+
+    private (double X, double Z) Integrate(double targetX, double targetZ, double rate, double seconds)
+    {
+        var deltaX = targetX - velocityX;
+        var deltaZ = targetZ - velocityZ;
+        var timeToTarget = double.Hypot(deltaX, deltaZ) / rate;
+        var previousX = velocityX;
+        var previousZ = velocityZ;
+        var rampTime = Math.Min(timeToTarget, seconds);
+        if (rampTime == timeToTarget)
+        {
+            velocityX = targetX;
+            velocityZ = targetZ;
+        }
+        else
+        {
+            velocityX += deltaX * (rampTime / timeToTarget);
+            velocityZ += deltaZ * (rampTime / timeToTarget);
+        }
+
+        // Integrate the ramp and the rest of the tick separately when full speed is reached mid-tick.
+        var cruiseTime = seconds - rampTime;
+        return ((previousX + velocityX) * rampTime / 2 + velocityX * cruiseTime,
+                (previousZ + velocityZ) * rampTime / 2 + velocityZ * cruiseTime);
+    }
+}
