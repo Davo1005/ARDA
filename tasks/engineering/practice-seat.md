@@ -1,0 +1,51 @@
+# PY-PRACTICE-SEAT-01 · Մարզումից ընկերոջ հետ խաղի անցում
+
+<a id="product-acceptance"></a>
+
+## Product Lead-ի ընդունում
+
+**Ընդունված է տեղական խաղի համար 2026-12-11 07:04:37.199 UTC-ին։** Բացել 54869 խաղը (տեղական փորձի հասցե) · PID 27728 · փաթեթ `6cf2e94d…` · ZIP `992ab133…`։ Վարողի մեկ «Open seat for a friend» սեղմումից հետո բոտի տեղն ազատվեց։ Ընկերոջ արդեն բաց հրավերում թարմացավ լրիվ սենյակի հաղորդումը՝ 0 ինքնաշխատ միացում։ Նույն էջում մեկ Join-ը տվեց մեկ welcome և նոր R1՝ երկու մարդ, 0 բոտ, 0–0։ Երկու էջում առաջին տեղաշարժը 2.067 մ էր։ Վարողի էկրան (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/official/host-waiting-share.png`) · Ընկերոջ թարմացված էջ (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/official/friend-updated-same-invite.png`) · Ընկերոջ դիտած շարժում (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/official/friend-same-movement.png`)։
+
+QA Lead-ն ընդունել է QA-48-ը 07:04:21.198 UTC-ին՝ 22/22 պաշտոնական պայման և 13/13 կադր։ Ստուգվել են նաև ավարտված մարզումը և 1→2→1 զբաղվածության փոփոխությունը։ QA-ի որոշում՝ 9312aebc… (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/qa-lead-acceptance.json`) · [OPS-40](#ops-40)։
+
+## Web-ի հանձնումը և մատուցված տարբերակները
+
+Պաշտոնական 54869 խաղում (տեղական փորձի հասցե)՝ PID 27728, նույն սենյակի յուրաքանչյուր վավեր ընթերցում համեմատվում է նախորդի հետ։ Եթե սկզբում զբաղված էր 1 տեղ, հրաժարման պահին՝ 2, իսկ հեռացումից հետո՝ 1, վերջին նվազումն արդեն թարմացնում է ընկերոջ հաղորդումը։ Երկու զբաղված տեղից մեկը պահված դառնալիս գումարը մնում է 2։ Վերջնական աղբյուր և հեշեր (`../../game/verification/practice-seat/dev/6cf2e94dde68fe622097b33b4902091519bb85980a341a3ecf4e873876a09be9/source-comparison.json`) · 54869-ի մատուցված ֆայլեր (`../../game/verification/practice-seat/dev/6cf2e94dde68fe622097b33b4902091519bb85980a341a3ecf4e873876a09be9/http-54869.json`)
+
+QA-48-ի վարողը ստացել է 5229-ի տեղական խաղը (տեղական փորձի հասցե), PID 36768։ Ընդունված 54868-ի համեմատ Web-ը փոխել է `index.html` և `client.js`։ «Open seat for a friend» կոճակը կանչում է սերվերի գործող `bot remove 1` հրամանը։ Լիքը սենյակից մերժված ընկերոջ էջը համեմատում է այդ սենյակի ակտիվ և պահված տեղերի գումարը։ Release հավաքումն ավարտվել է 0 սխալով ու 0 զգուշացմամբ, սերվերի նախագծի `dotnet test`-ը վերադարձրել է 0։ Փաթեթի և աղբյուրների համեմատություն (`../../game/verification/practice-seat/dev/80c9d320cc022ca54e217bbcb570d2071a34a52fcc9f1157582c52994b3605ff/source-comparison.json`) · Մատուցված ֆայլերի SHA-256 (`../../game/verification/practice-seat/dev/80c9d320cc022ca54e217bbcb570d2071a34a52fcc9f1157582c52994b3605ff/http-5229.json`)
+
+**Ընտրված է QA-47-ի ընդունումից հետո։** PRACTICE-SEAT-F01-ի միակ ծրագրավորողը Web-ն է՝ Dev Lead-ի ընդունմամբ։ Հիմքը 54868/PID 732-ի `897f666d…` փաթեթն է։ Սկզբնական երկու սենյակները փորձարկվել են 54867-ում։ [PM հերթ](../README.md#local-game-queue) · 54868-ի ընդունում (`ban-join.md`)։
+
+- **Վարողի կողմ։** `INV8-E15A6E7E` սենյակում առաջին անգամ ընկերոջ Join-ը մերժվեց՝ կազմը 2/2։ Վարողը բացեց Field manual-ը, Room console-ում մուտքագրեց `bot remove 1` և գործարկեց հրամանը։ Տեղն ազատվեց։ Ընկերը նույն հրավերով ձեռքով նորից միացավ՝ նոր ռաունդ, երկու մարդ, 0 բոտ, 0–0 և երկու էջերում նույն շարժումը։ Լրիվ սենյակ (`../../game/verification/practice-entry/pm08/INV8-E15A6E7E/friend-first-join-reason.png`) · Վարողի քայլ (`../../game/verification/practice-entry/pm08/INV8-E15A6E7E/host-help-remove-bot.png`) · Մատյան (`../../game/verification/practice-entry/pm08/INV8-E15A6E7E/observations.json`)։
+- **Ընկերոջ կողմ։** `INV8-28C78984` սենյակում վարողը տեղն ազատելուց հետո նույն բաց հրավերի էջը ստացավ երեք հերթական `/access` 200 պատասխան՝ 1 ակտիվ ու 0 պահված տեղ։ «Room ... is full» տողը մնաց 15 վրկ։ Ընկերոջ ձեռքով հաջորդ Join-ը նույն էջում բերեց մեկ իրական welcome և երկու մարդկանց խաղ։ Երկրորդ թարմացման էկրան (`../../game/verification/practice-entry/pm08/INV8-28C78984/friend-free-seat-refresh-2.png`) · Երկու մարդ նույն սենյակում (`../../game/verification/practice-entry/pm08/INV8-28C78984/friend-two-humans-playing.png`) · Թարմացումների մատյան (`../../game/verification/practice-entry/pm08/INV8-28C78984/observations.json`)։
+
+## Ընդունման խաղարկում
+
+54869-ի `Q48-PRACT-SEAT` փորձում վարողը բացեց տեղը, և ընկերոջ նույն էջում երևաց «Room occupancy changed. Try joining again.»։ Սկզբնական մերժումից մինչև թարմացումը կապերի ընդհանուր թիվը մնաց 1, welcome-ները՝ 0։ Ձեռքով նորից միանալուց հետո R1-ի կազմը երկու մարդ էր և 0 բոտ։ PM-01-ը երկու դիտորդի սերվերային կոորդինատներից վերահաշվեց նույն խաղացողի 2.066616 մ շարժումը։ Ավարտված մարզման առանձին փորձում տեղ բացելուց հետո սենյակը դարձավ սպասող։ Վարողի սպասման քարտ (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/official/host-waiting-share.png`) · Նույն հրավերի թարմացում (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/official/friend-updated-same-invite.png`) · Երկու մարդկանց խաղ (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/official/friend-two-humans.png`) · Պաշտոնական մատյան՝ 8aa3da26… (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/official/observations.json`)։
+
+54869-ի պաշտոնական փորձի համար Dev Lead-ն ընտրել է `6cf2e94d…` փաթեթը։ Երբ նույն սենյակում զբաղեցված ու պահված տեղերի գումարը փոխվում է 1→2→1, վերջին նվազումը համեմատվում է վերջին վավեր հանրային պատասխանի հետ։ Ընկերը որոշում է, թե երբ է կրկին սեղմում Join-ը։ PM-01-ը վերահաշվել է ֆայլացանկի հեշը՝ `a4866ea672491b85244c1fde09440783dc15879c393924936f9b8ccc6a1e44d7`։ Առաջին Dev խաղարկում (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/dev/observations.json`) · 54869-ի համար ընտրված ֆայլացանկ (`../../game/verification/practice-seat/publish/6cf2e94dde68fe622097b33b4902091519bb85980a341a3ecf4e873876a09be9.json`)։
+
+Առաջին Dev տարբերակը՝ 5229 (տեղական փորձի հասցե), PID 36768, փաթեթ `80c9d320…`։ 54868-ի համեմատ փոփոխվել են `index.html`-ը և `client.js`-ը։ Dev Lead-ը ստուգել է 461 ֆայլի հեշը։ Ֆայլացանկ (`../../game/verification/practice-seat/publish/80c9d320cc022ca54e217bbcb570d2071a34a52fcc9f1157582c52994b3605ff.json`) · 5229-ի մատուցում (`../../game/verification/practice-seat/dev/80c9d320cc022ca54e217bbcb570d2071a34a52fcc9f1157582c52994b3605ff/http-5229.json`)։
+
+QA-48/Q48-PRACTICE-SEAT-01-ի միակ վարողը QA-ն է, ընդունողը՝ QA Lead։ Սենյակը՝ `Q48-PRACT-SEAT`։ Հում տվյալների ուղին՝ `game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/observations.json`։ QA-48-ի քարտ (`../../game/qa/QA-48-result.md`)։
+
+1. Երկու մարդիկ օգտագործում են մեկ իրական հրավեր։ Բոտի հետ ընթացող 1v1 Zone Control մարզման ժամանակ ընկերոջ առաջին Join-ը ստանում է լրիվ սենյակի սովորական պատասխանը։ Բոտը մնում է խաղում։
+2. Վարողը մեկ անգամ մկնիկով կամ ստեղնաշարով ակտիվացնում է «Open seat for a friend» կոճակը։ Սերվերը մեկ անգամ հեռացնում է բոտը։ Վարողը տեսնում է սպասման և կիսվելու գործողությունը նույն կոդով։ Ավարտված մարզման մեջ ստուգվում է նաև սերվերի թույլատրած վարքը։
+3. Նույն կոդի զբաղեցված և պահված տեղերի գումարը նվազելիս՝ արդեն բաց ընկերոջ էջի «is full» պատասխանին փոխարինում է «Room occupancy changed. Try joining again.» կամ համարժեք հաղորդումը։ Մինչև ձեռքով կրկին փորձելը՝ նոր խաղային կապ 0։ Նախասենյակի ստուգումն օգտագործում է գործող չորս հանրային դաշտերը։
+4. Ընկերոջ նույն էջի մեկ Join-ից գալիս է մեկ welcome։ Երկու էջերը տեսնում են նոր R1/0–0, երկու մարդ և 0 բոտ, ապա՝ նույն խաղացողի շարժումը։ Երկու մարդու խաղում տեղ բացելու կոճակը թաքնված է։
+
+<a id="ops-40"></a>
+
+## OPS-40 · Մարզման սենյակի տեղական գործարկում
+
+**OPS-40 և QA-48 ընդունված են։** `54869`-ի պաշտոնական փորձը փակվել է 07:03:04.370 UTC-ին։ QA Lead-ը 07:04:21.198 UTC-ին հաստատել է 22/22 պայմանն ու 13/13 կադրը։ Վարողի մեկ «Open seat for a friend» գործողությունը հեռացրեց մեկ բոտ։ Ընկերոջ արդեն բաց հրավերը հայտնեց տեղի ազատման մասին․ մինչև նրա ձեռքով միանալը խաղային նոր կապերի թիվը 0 էր։ Ընկերոջ մեկ `Join`-ից ստացվեց մեկ `welcome`։ Նոր ռաունդում երկու էջերն էլ ցույց տվեցին երկու մարդ, 0 բոտ, 0–0 հաշիվ և ընկերոջ նույն 2.067 մ տեղաշարժը։ QA Lead-ի որոշում (`../../game/qa/evidence/QA-48/Q48-PRACTICE-SEAT-01/qa-lead-acceptance.json`)։
+
+Վերահաշված QA ստորագրության SHA-256-ը `9312aebc34c4393baa21116520f592528b3510383a58ffa9119512540cbebb37` է և համընկնում է OPS-40-ի ստացականին։ 07:04:45.979 UTC-ին `54868`-ը պահպանել էր PID `732`-ն ու 171/171 HTTP հեշերը։ 07:04:47.866 UTC-ին `54869`-ի `/health`-ը վերադարձրել է HTTP 200 և `ok`՝ PID `27728`։ OPS-40-ի վերջնական ստացական (`../../game/verification/practice-seat/ops/ops-acceptance.json`) · 54868-ի հետստուգում (`../../game/verification/practice-seat/ops/predecessor-after-qa.json`)։
+
+**QA-48-ի պաշտոնական մեկնարկը տրված է։** 54869/practiceseat01 (տեղական փորձի հասցե) պատրաստ էր 07:02:02.741 UTC-ին՝ PID `27728`։ Ops Lead-ի 07:02:12.075 UTC-ի ստուգմամբ համընկել են ZIP-ի 461/461 ֆայլերի և 171/171 HTTP պատասխանների հեշերը՝ լոբբին ներառյալ։ Payload-ի SHA-256-ն է `6cf2e94dde68fe622097b33b4902091519bb85980a341a3ecf4e873876a09be9`, ZIP-ինը՝ `992ab1336e465de9d1f018a41bb51797c7e92ee3ce213c5ab2e2c417d8aec7de`։ PM 03-ի 07:02:22.145 UTC-ի ստուգմամբ `/health`-ը վերադարձրել է `ok`, իսկ մատուցված `client.js`-ի հեշը (`9ac41efa…`) համընկել է manifest-ին։ Գործարկման հանձնում (`../../game/verification/practice-seat/ops/handoff.json`) · OPS-40-ի ստացական (`../../game/verification/practice-seat/ops/ops-acceptance.json`)։
+
+Cloud-ին հատկացված է `54869/practiceseat01`։ Ընդունողը Ops Lead-ն է, համակարգողը՝ PM 03։ Dev-ի հասցեն `5229` է։ 06:58:29.902 UTC-ին `54869` պորտն ազատ էր։ Cloud-ի 06:58:34.261 UTC-ի ստացականով առանձին SQLite պահոցում կար 0 աղյուսակ, մատյանների պանակը դատարկ էր, պահոցի ստուգման արդյունքը՝ `ok`։ Պատրաստման ստացական (`../../game/verification/practice-seat/ops/preparation.json`)։
+
+Հիմքը Product Lead-ի 06:57:28.306 UTC-ին ընդունած `54868` տարբերակն է։ 06:58:21.147 UTC-ի չափմամբ PID-ը `732` էր, համընկել էին 171/171 HTTP հեշերը։ Ելակետային payload-ի SHA-256-ն է `897f666d15304560959dbb6fd66a2c11263beee904cde936462ae4ada24a3e49`, ZIP-ինը՝ `f10c7496aefca3fcb514e81fd189f5564cd9d3b18cfed9eb23920bf0e1c0f1f4`։ Ելակետային չափում (`../../game/verification/practice-seat/ops/predecessor-before.json`) · Ընդունված հիմքի փաթեթ (`../../game/verification/ban-join/ops/release.json`)։
+
+Արմատից փորձված հրամանը՝ `.\game\ops\candidate.ps1 -Release .\game\verification\practice-seat\ops\release.json`։ QA-ին հանձնվել է `Q48-PRACT-SEAT` սենյակի պաշտոնական երկէջ փորձը՝ `5229`-ի Dev էջերը փակելուց հետո։ Փաթեթի ամրագրում (`../../game/verification/practice-seat/ops/release.json`)։

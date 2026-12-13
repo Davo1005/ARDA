@@ -1,0 +1,41 @@
+# Running and reviewing ARDA
+
+The canonical project is [PrismYard.Server](../game/work/full-game/PrismYard.Server/PrismYard.Server.csproj), an ASP.NET Core .NET 10 application. ASP.NET serves the browser UI, game WebSocket and world files on one origin. The browser renders the scene; C# decides movement, collisions, team membership, round state and progression. The pricing table under [finance](../finance/shop-usd-v1.json) is embedded in the build.
+
+| Change area | Start here |
+|---|---|
+| Routes, health and world catalog | [Program.cs](../game/work/full-game/PrismYard.Server/Program.cs), [WorldCatalog.cs](../game/work/full-game/PrismYard.Server/WorldCatalog.cs) |
+| Match rules and motion | [RoomDirectory.cs](../game/work/full-game/PrismYard.Server/RoomDirectory.cs), [GameRoom.cs](../game/work/full-game/PrismYard.Server/GameRoom.cs), [Arena.cs](../game/work/full-game/PrismYard.Server/Arena.cs), adjacent GameRoom partial classes |
+| Ranked, Pass and shop | [Ranked](../game/work/full-game/PrismYard.Server/Ranked), [Pass](../game/work/full-game/PrismYard.Server/Pass), [Economy](../game/work/full-game/PrismYard.Server/Economy) |
+| Identity and communication | [Identity](../game/work/full-game/PrismYard.Server/Identity), [Social](../game/work/full-game/PrismYard.Server/Social), [Moderation](../game/work/full-game/PrismYard.Server/Moderation) |
+| Lobby, renderer and inputs | [wwwroot](../game/work/full-game/PrismYard.Server/wwwroot), [city maps](../game/work/full-game/PrismYard.Server/wwwroot/assets/maps), [world art](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds) |
+
+### Verify a checkout
+
+From the repository root:
+
+```text
+dotnet build game/work/full-game/PrismYard.Server
+python tools/run_local.py --check-drafts
+python tools/run_local.py --port 5080
+```
+
+Open the root page and check the 66-second Last Hope film, Skip and the ARDA lobby. Open an original city through Explore, walk, turn and return with Escape. The local health check is `GET /health`; `GET /api/worlds` lists all 23 maps. For a room check, create separate test accounts in separate browser profiles, verify them from the local mailbox, use the same invite, then check a player's movement and the returning guest from both screens. Use a fresh `--data-dir` for independent trials.
+
+On Windows, the SQLite C API is supplied by the operating system. On Linux the Python launcher exposes the installed `libsqlite3` to the game under the native import name from the recorded build. Use a .NET 10 SDK environment with access to loopback. A Codex environment that cannot expose a browser can still build the server, inspect its HTTP responses and validate the drafts.
+
+For the retained movement regression:
+
+```text
+dotnet publish game/work/full-game/PrismYard.Server -o .local-check/published
+dotnet run --project game/qa/FlatWorldChecks -- .local-check/published .local-check/flat-world.json
+```
+
+This exercises walking, brake, jump, landing, and repeatable sampling through the server physics. For individual city route probes see [CityDistrictRoutes](../game/work/full-game/checks/CityDistrictRoutes). The history includes earlier test results for modes, account access, economy, cosmetics, first/third-person feedback and multiplayer. Those historical results identify useful regression cases; a new acceptance requires a run against the exact proposed build.
+
+### Editing the trailer
+
+The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.
+
+The [Team Desk guide](../plugins/team-desk/skills/team-desk/SKILL.md) and [role definitions](../.codex/agents) are in the repository. They can be read as ordinary files even when the original desktop plugin is unavailable. The old machine's optional plugin settings are retained as an [example](team/original-config.toml.example).
+

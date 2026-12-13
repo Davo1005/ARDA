@@ -1,0 +1,123 @@
+"""Run the saved ARDA game or a single residential work-in-progress checkout."""
+import argparse
+import ctypes
+import ctypes.util
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = Path("game/work/full-game/PrismYard.Server")
+PRICING = Path("finance/shop-usd-v1.json")
+DRAFTS = ROOT / "context" / "city-drafts"
+
+
+def checksum(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
+def draft_files(name, entry):
+    for relative, hashes in entry["files"].items():
+        path = Path(relative)
+        if path.parts[:2] != ("wwwroot", "assets") or ".." in path.parts:
+            raise ValueError(f"Unexpected asset path in {name}: {path}")
+        source = DRAFTS / name / path
+        if checksum(ROOT / PROJECT / path) != hashes["base"]:
+            raise ValueError(f"{name}: the game copy of {relative} has changed. Reconcile it before applying this draft.")
+        if checksum(source) != hashes["draft"]:
+            raise ValueError(f"{name}: draft file is missing or has changed: {relative}")
+        yield path, source
+
+
+def prepare_preview(name, entry, directory):
+    changes = list(draft_files(name, entry))
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", PROJECT.as_posix(), PRICING.as_posix()], cwd=ROOT
+    )
+    for filename in filter(None, tracked.split(b"\0")):
+        path = Path(os.fsdecode(filename))
+        target = directory / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / path, target)
+    for path, source in changes:
+        target = directory / PROJECT / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+    return directory / PROJECT
+
+
+def configure_sqlite(environment, directory):
+    if sys.platform == "win32":
+        return
+    if not sys.platform.startswith("linux"):
+        raise RuntimeError("This launcher supports Windows and Linux.")
+    library = ctypes.util.find_library("sqlite3")
+    if not library:
+        raise RuntimeError("Install the system SQLite 3 runtime (libsqlite3) before starting ARDA.")
+    # The recorded build imports Windows' winsqlite3.dll. Resolve the same SQLite
+    # C interface via the installed Linux library, scoped to this child process.
+    handle = ctypes.CDLL(library)
+    for line in Path("/proc/self/maps").read_text().splitlines():
+        parts = line.split(maxsplit=5)
+        if len(parts) == 6 and "/libsqlite3.so" in parts[5] and Path(parts[5]).is_file():
+            (directory / "winsqlite3.dll").symlink_to(Path(parts[5]))
+            previous = environment.get("LD_LIBRARY_PATH")
+            environment["LD_LIBRARY_PATH"] = str(directory) + (os.pathsep + previous if previous else "")
+            return
+    raise RuntimeError(f"Cannot locate the file for {handle._name}.")
+
+
+def main():
+    entries = json.loads((DRAFTS / "manifest.json").read_text(encoding="utf-8"))["drafts"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--city-draft", choices=sorted(entries), help="Preview one saved house in a temporary game copy.")
+    mode.add_argument("--check-drafts", action="store_true", help="Check saved files against the release and exit.")
+    parser.add_argument("--port", type=int, default=5080)
+    parser.add_argument("--data-dir", type=Path, help="Use a separate directory for this copy's local accounts.")
+    args = parser.parse_args()
+    if args.check_drafts:
+        count = sum(len(list(draft_files(name, entry))) for name, entry in entries.items())
+        print(f"Verified {count} file versions across {len(entries)} draft sets.")
+        return 0
+    if not 0 < args.port < 65536:
+        parser.error("port must be between 1 and 65535")
+    if not shutil.which("dotnet"):
+        parser.error("Install the .NET 10 SDK and ensure dotnet is on PATH.")
+    default_data = Path(os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_DATA_HOME") or Path.home()/".local/share")
+    data = (args.data_dir or default_data/"ARDA"/"local-game").expanduser().resolve()
+    data.mkdir(parents=True, exist_ok=True)
+    environment = os.environ.copy()
+    environment.update(Identity__Mail__Mode="Loopback", ECONOMY_DB_PATH=str(data/"economy.sqlite3"),
+                       SOCIAL_DB_PATH=str(data/"social.json"))
+    with tempfile.TemporaryDirectory(prefix="arda-game-") as scratch:
+        directory = Path(scratch)
+        configure_sqlite(environment, directory)
+        project = ROOT / PROJECT
+        query = ""
+        if args.city_draft:
+            entry = entries[args.city_draft]
+            project = prepare_preview(args.city_draft, entry, directory)
+            query = "?world=" + entry["city"]
+        origin = f"http://127.0.0.1:{args.port}"
+        print(f"Open {origin}/{query} when the server is listening. Press Ctrl+C to stop.", flush=True)
+        try:
+            return subprocess.run(
+                ["dotnet", "run", "--no-launch-profile", "--project", "PrismYard.Server.csproj", "--", "--urls", origin],
+                cwd=project, env=environment
+            ).returncode
+        except KeyboardInterrupt:
+            return 130
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))
+
