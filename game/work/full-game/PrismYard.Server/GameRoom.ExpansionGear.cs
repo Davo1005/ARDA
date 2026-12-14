@@ -47,7 +47,7 @@ internal sealed partial class GameRoom
             case 17:
                 var ally = AegisAlly(source);
                 if (ally is null || !source.Loadout.TryUseOrb(now)) return;
-                StartExpansionEffect(source, ally, ally.X, ally.Y + TorsoHeight(ally.Model), ally.Z, now, OrbFlight, TimeSpan.FromSeconds(5));
+                StartExpansionEffect(source, ally, ally.X, ally.Y + TorsoHeight(ally), ally.Z, now, OrbFlight, TimeSpan.FromSeconds(5));
                 break;
         }
         BroadcastState();
@@ -71,11 +71,11 @@ internal sealed partial class GameRoom
         const double forward = 0.12;
         var up = source.Model switch { "wayfinder" => 0.96, "signal" => 0.95, _ => 0.91 };
         var (sin, cos) = Math.SinCos(source.Yaw);
-        return (source.X + right * cos + forward * sin, source.Y + up, source.Z - right * sin + forward * cos);
+        return (source.X + right * cos + forward * sin, source.Y + up - source.StanceLowering, source.Z - right * sin + forward * cos);
     }
 
-    private static double TorsoHeight(string model) =>
-        model switch { "wayfinder" => 1.25, "signal" => 1.24, _ => 1.21 };
+    private static double TorsoHeight(Player player) =>
+        (player.Model switch { "wayfinder" => 1.25, "signal" => 1.24, _ => 1.21 }) - player.StanceLowering;
 
     private static object ExpansionSnapshot(TimedDevice effect, ExpansionUse use, TimeSpan now) => new
     {

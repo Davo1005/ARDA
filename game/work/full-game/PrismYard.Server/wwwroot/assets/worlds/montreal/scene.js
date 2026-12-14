@@ -1,5 +1,6 @@
 import layout from "../../maps/montreal.json" with {type: "json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
+import {greenDoorHome} from "./residence.js";
 import {materials} from "./materials.js";
 import {streetscape} from "./streetscape.js";
 import {marketHall} from "./market-hall.js";
@@ -30,18 +31,23 @@ function sash(x,y,z,width=1.12,height=1.55) {
     box(houses,"timber",x+.151,y+.09,z,.034,.07,width);
     box(houses,"cream",x+.14,y-height/2-.04,z,.31,.12,width+.25);
 }
-for (const [i,b] of layout.blocks.filter(b=>b.id.startsWith("duplex")).entries()) {
+for (const b of [...layout.blocks.filter(b=>b.id.startsWith("duplex")),layout.residence]) {
+    const i=Number(b.id.slice(7))-1;
     const x=b.x+b.w/2, tone=["brick","wine","buff","brick"][i%4];
-    box(houses,tone,b.x,b.h/2,b.z,b.w,b.h,b.d);
-    box(houses,"granite",x+.035,.54,b.z,.16,1.08,b.d);
+    const isHome=b.id===layout.residence.id;
+    const base=isHome?4.55:0;
+    box(houses,tone,b.x,(b.h+base)/2,b.z,b.w,b.h-base,b.d);
+    if(!isHome) box(houses,"granite",x+.035,.54,b.z,.16,1.08,b.d);
     box(houses,"cream",b.x,b.h-.1,b.z,b.w+.3,.3,b.d+.08);
     box(houses,"slate",b.x,b.h+.14,b.z,b.w+.46,.19,b.d+.14);
     box(houses,"brick",b.x-2,b.h+.7,b.z-1.45,.7,1.3,.7);
     for(const z of [b.z-1.75,b.z+.03,b.z+1.8]) sash(x,5.65,z);
-    sash(x,2.05,b.z+1.72,1.4,1.8);
-    box(houses,"cream",x+.1,1.75,b.z-.64,.22,3.44,1.46);
-    box(houses,i%2?"enamel":"wine",x+.24,1.64,b.z-.64,.12,3.03,1.16);
-    box(houses,"warm",x+.31,2.3,b.z-.64,.025,.95,.73);
+    if(!isHome) {
+        sash(x,2.05,b.z+1.72,1.4,1.8);
+        box(houses,"cream",x+.1,1.75,b.z-.64,.22,3.44,1.46);
+        box(houses,i%2?"enamel":"wine",x+.24,1.64,b.z-.64,.12,3.03,1.16);
+        box(houses,"warm",x+.31,2.3,b.z-.64,.025,.95,.73);
+    }
     box(houses,iron,x+.82,3.52,b.z,1.58,.15,3.7);
     strut(houses,iron,[x+1.56,4.42,b.z-1.85],[x+1.56,4.42,b.z+1.85],.058);
     for(let k=0;k<=7;k++) box(houses,iron,x+1.56,3.99,b.z-1.8+k*.51,.045,.91,.045);
@@ -73,6 +79,7 @@ function height(s,x,z) {
     return s.startY+(s.endY-s.startY)*((value-center)/width+.5);
 }
 for(const s of layout.walkSurfaces) {
+    if(s.id.startsWith("home-")) continue;
     const x0=s.x-s.width/2,x1=s.x+s.width/2,z0=s.z-s.depth/2,z1=s.z+s.depth/2;
     if(s.startY===s.endY) {
         box(stairs,"granite",s.x,s.startY/2,s.z,s.width,s.startY,s.depth);
@@ -133,7 +140,7 @@ for(const b of layout.blocks.filter(b=>b.id.includes("maple"))) {
         }
     }
 }
-const parts=[streets,houses,market,stairs,tower,garden,...streetscape(layout),marketHall(layout)];
+const parts=[streets,houses,market,stairs,tower,garden,...streetscape(layout),marketHall(layout),greenDoorHome(layout)];
 export const worldScene={materials,meshes:parts,instances:parts.map(p=>instance(p.id,0,0,0)),
     drawBackground:drawMontrealHorizon,
     surfaceAtlas:{url:new URL("./triplex-surfaces.png",import.meta.url).href},

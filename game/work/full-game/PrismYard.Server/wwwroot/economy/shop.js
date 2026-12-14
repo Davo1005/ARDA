@@ -92,7 +92,7 @@ function updateDevicePreviews(skin) {
 }
 
 function renderCatalog() {
-    picker.setCatalog(catalog.skins);
+    picker.setCatalog();
     const drops = caseSkins();
     const totalWeight = drops.reduce((sum, skin) => sum + skin.weight, 0);
     byId('case-odds').replaceChildren(...drops.map(skin => {
@@ -104,10 +104,11 @@ function renderCatalog() {
         preview.setAttribute('aria-label', 'Preview ' + skin.name);
         preview.setAttribute('aria-controls', 'case-odds-preview skin-preview');
         preview.addEventListener('click', () => {
-            if (!availableOn(skin, picker.slot)) picker.selectSlot(skin.equipSlot ?? 1);
-            byId('skin-id').value = skin.id;
-            byId('case-odds-preview').hidden = false;
-            updateControls();
+            const slot = skin.equipSlot ?? casePreviewSlot();
+            const figure = byId('case-odds-preview');
+            figure.querySelector('figcaption').textContent = skin.name + ' · ' + deviceForSlot(slot).name;
+            byId('case-odds-art').replaceChildren(createSkinPreview(skin, slot));
+            figure.hidden = false;
             byId('case-odds-preview').scrollIntoView({ block: 'nearest' });
         });
         row.insertCell().append(preview);
@@ -220,13 +221,6 @@ function updateControls() {
         updateDevicePreviews(preview);
         byId('skin-preview').replaceChildren(createSkinPreview(preview, picker.slot));
         previewSkin = catalogKey;
-    }
-    const oddsPreview = byId('case-odds-preview');
-    if (!(skin?.weight > 0)) oddsPreview.hidden = true;
-    if (skin && !oddsPreview.hidden && oddsPreview.dataset.preview !== catalogKey) {
-        oddsPreview.querySelector('figcaption').textContent = 'Possible case finish · ' + skin.name + ' on ' + deviceForSlot(picker.slot).name;
-        byId('case-odds-art').replaceChildren(createSkinPreview(skin, picker.slot));
-        oddsPreview.dataset.preview = catalogKey;
     }
     const item = state.items.find(entry => entry.id === byId('equip-item').value);
     const acquired = byId('item-acquisition');

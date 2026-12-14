@@ -2,63 +2,37 @@ namespace PrismYard.Server;
 
 internal sealed partial class GameRoom
 {
-    private readonly Dictionary<Player, LongEmitterCell> longCells = [];
-
-    private void ResetLongAmmoRound() => longCells.Clear();
-
-    private LongEmitterCell LongCellFor(Player player)
+    private void AdvanceReloads(TimeSpan stepEnd)
     {
-        if (!longCells.TryGetValue(player, out var cell))
-            longCells.Add(player, cell = new LongEmitterCell());
-        return cell;
+        foreach (var player in players) player.Loadout.ActiveMagazine?.Advance(stepEnd);
     }
 
-    private void AdvanceLongReloads(TimeSpan stepEnd)
+    private bool TryHandleFirearmCommand(Player source, ClientCommand command)
     {
-        foreach (var (player, cell) in longCells)
-        {
-            if (cell.Reloading && (!players.Contains(player) || player.Loadout.ActiveSlot != 1 ||
-                player.SpawnSequence != cell.ReloadSpawn))
-                cell.CancelReload();
-            else
-                cell.Advance(stepEnd);
-        }
-    }
+        if (command.Type is not ("reload" or "pulse")) return false;
+        var magazine = source.Loadout.ActiveMagazine;
+        if (magazine is null) return command.Type == "reload";
+        if (phase != "playing") return true;
 
-    private object SnapshotLongAmmo(Player player, TimeSpan roomElapsed) =>
-        LongCellFor(player).Snapshot(roomElapsed, phase == "playing");
-
-    private bool TryHandleLongAmmoCommand(Player source, ClientCommand command)
-    {
-        if (command.Type == "equip" && command.Slot is int slot && slot != 1 && DeviceCatalog.Supports(slot))
-        {
-            if (longCells.TryGetValue(source, out var previous)) previous.CancelReload();
-            return false;
-        }
-        if (command.Type != "reload" && (command.Type != "pulse" || source.Loadout.ActiveSlot != 1))
-            return false;
-        if (phase != "playing" || source.Loadout.ActiveSlot != 1) return true;
-
-        var cell = LongCellFor(source);
         if (command.Type == "reload")
         {
-            if (cell.StartReload(lastMove, source.SpawnSequence)) BroadcastState();
+            if (magazine.StartReload(lastMove)) BroadcastState();
             return true;
         }
-        var outcome = cell.TryUse(lastMove, source.Loadout.WeaponCadence);
-        if (outcome == LongCellUse.Accepted) ApplyPulse(source);
-        else if (outcome == LongCellUse.Empty)
+        var outcome = magazine.TryUse(lastMove, source.Loadout.WeaponCadence);
+        if (outcome == MagazineUse.Accepted) ApplyPulse(source);
+        else if (outcome == MagazineUse.Empty)
         {
-            cell.StartReload(lastMove, source.SpawnSequence);
+            magazine.StartReload(lastMove);
             BroadcastState();
         }
         return true;
     }
 }
 
-internal enum LongCellUse { Blocked, Empty, Accepted }
+internal enum MagazineUse { Blocked, Empty, Accepted }
 
-internal sealed class LongEmitterCell
+internal sealed class WeaponMagazine
 {
     internal const int Capacity = 12;
     internal const int InitialReserve = 24;
@@ -68,29 +42,27 @@ internal sealed class LongEmitterCell
     internal int Loaded { get; private set; } = Capacity;
     internal int Reserve { get; private set; } = InitialReserve;
     internal bool Reloading => reloadDue.HasValue;
-    internal int ReloadSpawn { get; private set; }
     internal int EmptySequence { get; private set; }
     internal int ReloadStartedSequence { get; private set; }
     internal int ReloadCompletedSequence { get; private set; }
 
-    internal LongCellUse TryUse(TimeSpan now, WeaponPulseCadence cadence)
+    internal MagazineUse TryUse(TimeSpan now, WeaponPulseCadence cadence)
     {
-        if (Reloading) return LongCellUse.Blocked;
+        if (Reloading) return MagazineUse.Blocked;
         if (Loaded == 0)
         {
-            if (Reserve == 0 && !cadence.IsReady(now)) return LongCellUse.Blocked;
+            if (Reserve == 0 && !cadence.IsReady(now)) return MagazineUse.Blocked;
             EmptySequence++;
-            return LongCellUse.Empty;
+            return MagazineUse.Empty;
         }
-        if (!cadence.TryAccept(now)) return LongCellUse.Blocked;
+        if (!cadence.TryAccept(now)) return MagazineUse.Blocked;
         Loaded--;
-        return LongCellUse.Accepted;
+        return MagazineUse.Accepted;
     }
 
-    internal bool StartReload(TimeSpan now, int spawnSequence)
+    internal bool StartReload(TimeSpan now)
     {
         if (Reloading || Loaded == Capacity || Reserve == 0) return false;
-        ReloadSpawn = spawnSequence;
         reloadDue = now + ReloadDuration;
         ReloadStartedSequence++;
         return true;

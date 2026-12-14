@@ -1,6 +1,5 @@
-import { deviceTiles } from '../assets/loadout/ui/device-tiles.js';
-import { finishFamily } from '../assets/arda/devices/finishes/registry.js';
-import { deviceFamily, deviceForSlot, weaponDevices } from '../device-ui.js';
+import { playableTiles, defaultWeaponSlot, knifeSlot } from '../assets/loadout/ui/device-tiles.js';
+import { deviceForSlot } from '../device-ui.js';
 
 // The shop handles ownership, submission and retry. This control selects the target device.
 export function createDeviceSkinPicker(container, onChange) {
@@ -8,15 +7,14 @@ export function createDeviceSkinPicker(container, onChange) {
   select.id = 'equip-slot';
   const label = document.createElement('label');
   label.htmlFor = select.id;
-  label.textContent = 'Device to customize';
+  label.textContent = 'Weapon to customize';
 
-  const utilities = deviceTiles.filter(device => deviceFamily(device.slot) === 'Utilities');
-  function setCatalog(skins) {
-    const previous = select.value;
-    const scoped = new Set(skins.map(skin => skin.equipSlot).filter(Number.isInteger));
-    const weapons = deviceTiles.filter(device => deviceFamily(device.slot) === 'Weapons' &&
-      (weaponDevices.includes(device) || scoped.has(device.slot) || finishFamily(device.key)));
-    const groups = [['Weapons', weapons], ['Utilities', utilities]].map(([family, devices]) => {
+  function setCatalog() {
+    const previous = select.value || String(defaultWeaponSlot);
+    const groups = [
+      ['Firearms', playableTiles.filter(device => device.slot < knifeSlot)],
+      ['Knives', playableTiles.filter(device => device.slot >= knifeSlot)]
+    ].map(([family, devices]) => {
       const group = document.createElement('optgroup');
       group.label = family;
       for (const device of devices) group.append(new Option(device.name, String(device.slot)));

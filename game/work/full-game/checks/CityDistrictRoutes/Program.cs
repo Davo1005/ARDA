@@ -2,6 +2,12 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text.Json;
 
+if (args is ["--houses", var publication])
+{
+    ResidentialRoutes.Check(publication);
+    return 0;
+}
+
 if (args is ["--compare", var previous, var candidate, var comparison])
 {
     await AreaComparison.Write(previous, candidate, comparison);
@@ -10,7 +16,7 @@ if (args is ["--compare", var previous, var candidate, var comparison])
 
 if (args.Length is not (5 or 6 or 7) || (args.Length == 7 && args[5] != "--probe"))
 {
-    Console.Error.WriteLine("Usage: CityDistrictRoutes <origin|offline> <server.dll> <wwwroot> <city> <receipt.json> [raised-stop | --probe district-layout.json]");
+    Console.Error.WriteLine("Usage: CityDistrictRoutes --houses <published directory> OR CityDistrictRoutes <origin|offline> <server.dll> <wwwroot> <city> <receipt.json> [raised-stop | --probe district-layout.json]");
     return 2;
 }
 

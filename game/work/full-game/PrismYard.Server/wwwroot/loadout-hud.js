@@ -1,6 +1,6 @@
-import { createDeviceButtons, deviceIcon, deviceTiles, finishNameForTile } from './assets/loadout/ui/device-tiles.js';
-import { deviceFamily, deviceForSlot } from './device-ui.js';
-import { devicePoseForPlayer, skinForPlayerDevice } from './loadout-model.js';
+import { createDeviceButtons, deviceIcon, playableTiles, quickSlots, weaponGroup, finishNameForTile } from './assets/loadout/ui/device-tiles.js';
+import { deviceForSlot } from './device-ui.js';
+import { skinForPlayerDevice } from './loadout-model.js';
 
 function updateTileFinish(button, tile, player) {
   const known = player.activeSlot === tile.slot || player.equippedSkinIdsBySlot != null;
@@ -12,14 +12,14 @@ function updateTileFinish(button, tile, player) {
   else delete button.dataset.skin;
   const finish = finishNameForTile(tile, skin) || 'Base finish';
   const label = tile.label || tile.name;
-  const name = known && !tile.gearKey ? label + ', ' + finish : label;
+  const name = known ? label + ', ' + finish : label;
   button.setAttribute('aria-label', 'Slot ' + tile.slot + ', ' + name);
   button.title = name + ' · ' + tile.effect;
   button.querySelector('img').src = deviceIcon(tile, skin);
 }
 
 function groupDeviceButtons(group, buttons) {
-  const names = [...new Set(buttons.map(button => deviceFamily(Number(button.dataset.slot))))];
+  const names = [...new Set(buttons.map(button => weaponGroup(Number(button.dataset.slot))))];
   const families = names.map(name => {
     const family = document.createElement('div');
     family.className = 'device-family';
@@ -30,7 +30,7 @@ function groupDeviceButtons(group, buttons) {
     heading.textContent = name;
     const slots = document.createElement('div');
     slots.className = 'device-family-slots';
-    slots.append(...buttons.filter(button => deviceFamily(Number(button.dataset.slot)) === name));
+    slots.append(...buttons.filter(button => weaponGroup(Number(button.dataset.slot)) === name));
     family.append(heading, slots);
     return family;
   });
@@ -154,7 +154,7 @@ export function connectLoadout(canvas, equip, resume) {
   }
   function shortcut(event) {
     if (!playing || event.altKey || event.ctrlKey || event.metaKey || !/^(Digit|Numpad)[1-9]$/.test(event.code)) return;
-    const next = Number(event.code.slice(-1));
+    const next = quickSlots[Number(event.code.slice(-1)) - 1];
     if (!deviceForSlot(next)) return;
     event.preventDefault();
     if (!event.repeat) select(next);
@@ -166,9 +166,9 @@ export function connectLoadout(canvas, equip, resume) {
     event.preventDefault();
     const now = performance.now();
     if (now - lastWheel < 180) return;
-    const index = deviceTiles.indexOf(deviceForSlot(slot));
-    const count = deviceTiles.length;
-    select(deviceTiles[(index + Math.sign(event.deltaY) + count) % count].slot);
+    const index = playableTiles.indexOf(deviceForSlot(slot));
+    const count = playableTiles.length;
+    select(playableTiles[(index + Math.sign(event.deltaY) + count) % count].slot);
     lastWheel = now;
   }, { passive: false });
 
@@ -196,12 +196,8 @@ export function connectLoadout(canvas, equip, resume) {
     if (name.textContent !== selectedName) name.textContent = selectedName;
     const image = deviceIcon(device, skin);
     if (icon.getAttribute('src') !== image) icon.src = image;
-    const beat = device.key === 'chime-loom' ? devicePoseForPlayer(player) : 0;
-    const beatLabel = beat ? ' · Beat ' + beat + ' of 3' : '';
-    const isFree = deviceFamily(slot) === 'Free gear';
-    const useHint = isFree ? ' · Press Space, click in mouse look, or select Use' : '';
-    const finish = isFree ? '' : ' · ' + (finishNameForTile(device, skin) || 'Base finish');
-    const description = (device.label || device.name) + finish + ' · ' + device.effect + beatLabel + useHint;
+    const finish = finishNameForTile(device, skin) || 'Base finish';
+    const description = selectedName + ' · ' + finish;
     if (detail.textContent !== description) {
       detail.textContent = description;
       detail.dataset.skin = skin || device.key + '-base';

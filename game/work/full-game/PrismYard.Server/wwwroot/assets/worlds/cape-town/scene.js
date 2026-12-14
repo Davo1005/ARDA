@@ -1,6 +1,8 @@
 import layout from "../../maps/cape-town.json" with {type:"json"};
 import {box, face, instance, mesh, solid, strut} from "../../depot/geometry.js";
 import {applyCapeTownEnvironment} from "./environment.js";
+import {buildSailmakersHouse} from "./sailmakers-house.js";
+import {applySailmakerFurnishings} from "./sailmakers-furnishings.js";
 import {createSceneLightLookup} from "../../../world-surfaces.js";
 
 const colours = {
@@ -103,7 +105,7 @@ function roadDeck(s) {
       [x1-.15,y+dy+.012,z+.09],[x1-.15,y+.012,z]]);
   }
 }
-layout.walkSurfaces.forEach(roadDeck);
+layout.walkSurfaces.filter(s=>!s.id?.startsWith("sailmaker-")).forEach(roadDeck);
 
 function promenadeHeight(z) {
   const s = layout.walkSurfaces.find(p=>Math.abs(z-p.z)<=p.depth/2);
@@ -145,6 +147,7 @@ function house(b) {
 }
 
 for (const b of layout.blocks) {
+  if(b.id.startsWith("sailmaker-"))continue;
   if(b.id.startsWith("slope-house-")) {house(b);continue;}
   if(b.id.startsWith("ramp-")||b.id.startsWith("terrace-")) {terraceRail(b);continue;}
   const material=b.id.startsWith("market-")?"salt":b.id.includes("counter")||b.id==="bench-quay"?"timber":
@@ -180,7 +183,7 @@ function dressMarketDoor(door) {
     }
   }
 }
-layout.doors.forEach(dressMarketDoor);
+layout.doors.filter(d=>d.id==="quay-entry"||d.id==="street-exit").forEach(dressMarketDoor);
 
 const eave=4.5, ridge=6.8;
 for(const side of [-1,1]) {
@@ -217,19 +220,30 @@ for(const side of [-1,1]) {
   strut(buildings,"slate",[cx,10.98,z+side*.035],[cx,11.57,z+side*.035],.07);
   strut(buildings,"slate",[cx,10.98,z+side*.035],[cx+.38,10.82,z+side*.035],.07);
 }
+// From the hillside the east clock face is seen through the sailmaker's west window.
+const dialX=cx+1.72;
+const dial=Array.from({length:20},(_,i)=>[dialX,10.98+.83*Math.cos(i*Math.PI/10),cz+.83*Math.sin(i*Math.PI/10)]);
+face(buildings,"salt",dial);
+for(let i=0;i<12;i++){
+  const a=i*Math.PI/6;
+  strut(buildings,"slate",[dialX+.02,10.98+.66*Math.cos(a),cz+.66*Math.sin(a)],
+    [dialX+.02,10.98+.77*Math.cos(a),cz+.77*Math.sin(a)],.045);
+}
+strut(buildings,"slate",[dialX+.035,10.98,cz],[dialX+.035,11.56,cz],.07);
+strut(buildings,"slate",[dialX+.035,10.98,cz],[dialX+.035,10.82,cz+.38],.07);
 
 paving(harbour,"ocean",-72,-47,-23.1,47,-.42);
 for(let i=0;i<24;i++) {
   const x=-25-(i*13%25), z=-35+(i*17%70);
   paving(harbour,"foam",x,z,x+.09,z+1.8+i%3,-.4);
 }
-const meshes=[streets,buildings,hillside,harbour];
+const meshes=[streets,buildings,hillside,harbour,buildSailmakersHouse(layout)];
 // Resolve the smaller shadows from stalls, benches and door jambs along the market route.
-export const worldScene=applyCapeTownEnvironment({
+export const worldScene=applySailmakerFurnishings(applyCapeTownEnvironment({
   skylineUrl:new URL("./harbour-skyline.webp",import.meta.url).href,
   skyline360:true,
   materials,meshes,instances:meshes.map(m=>instance(m.id,0,0,0))
-});
+}));
 const exposure=createSceneLightLookup(worldScene);
 samplePanelLight(streets,exposure,4,{brick:.85,paving:.85});
 samplePanelLight(buildings,exposure,1.75);

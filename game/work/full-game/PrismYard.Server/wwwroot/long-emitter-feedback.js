@@ -1,4 +1,4 @@
-import { skinForPlayerDevice } from "./loadout-model.js";
+import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
 
 const at = (a, b, t) => a.map((n, i) => n + (b[i] - n) * t);
 const pearl = [243, 255, 230];
@@ -80,9 +80,8 @@ function appendTrace(faces, shot, age, view, selfId) {
 
 export function isAcceptedLongUse(player) {
   const use = player.lastLongUse;
-  if (!use || player.activeSlot !== 1 || use.sourceId !== player.id || use.pulseSequence !== player.pulseSequence) return false;
-  const skin = skinForPlayerDevice(player);
-  return (skin === null || skin === "ember" || skin === "tide") && (use.outcome === "hit" || use.outcome === "miss");
+  if (!use || !isFirearm(player.activeSlot) || use.sourceId !== player.id || use.pulseSequence !== player.pulseSequence) return false;
+  return use.outcome === "hit" || use.outcome === "miss";
 }
 
 function coordinates(point) {

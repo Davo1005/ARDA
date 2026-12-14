@@ -15,6 +15,41 @@ const grains = {
   linen:["linen",.55], madder:["linen",.55], indigo:["linen",.65]
 };
 
+// The south-facing window spreads light across the woven rug. Project the seat
+// and stretcher footprints onto it, preserving the textile through the shade.
+function diningShadows() {
+  const shadows = [];
+  const shadowColor = [37, 30, 33];
+  function patch(points, opacity) {
+    shadows.push({points:points.map(([x,z]) => [x,.038,z]), color:shadowColor, opacity});
+  }
+  function seatOrTable(x,z,width,depth,height,opacity) {
+    const cx = x + height*.35, cz = z + height*.52;
+    for (const [spread,alpha] of [[.038,opacity*.45],[0,opacity*.75]]) {
+      const w = width/2 + spread, d = depth/2 + spread;
+      patch([[cx-w,cz-d],[cx-w,cz+d],[cx+w,cz+d],[cx+w,cz-d]], alpha);
+    }
+  }
+  function leg(x,z,height,radius) {
+    const dx = height*.35, dz = height*.52;
+    patch([[x-radius,z],[x-radius+dx,z+dz],[x+dx,z+dz+radius],
+      [x+dx+radius,z+dz],[x+radius,z],[x,z-radius]],.36);
+  }
+  seatOrTable(-30.8,54,2.5,1.35,.78,.23);
+  for (const dx of [-1.13,1.13]) for (const dz of [-.575,.575]) {
+    leg(-30.8+dx,54+dz,.78,.047);
+  }
+  for (const x of [-31.44,-30.16]) for (const z of [52.94,55.06]) {
+    seatOrTable(x,z,.5,.46,.47,.32);
+    for (const dx of [-.19,.19]) for (const dz of [-.17,.17]) {
+      leg(x+dx,z+dz,.45,.032);
+    }
+  }
+  return shadows;
+}
+
+export const diningRoomShadows = diningShadows();
+
 export function furnishStudioRooms(scene) {
   const materials = {...scene.materials};
   const rooms = {

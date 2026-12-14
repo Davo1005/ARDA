@@ -1,5 +1,4 @@
 import {usesGleamFeedback} from './catalog-use-feedback.js';
-import { contactAt } from './movement-view.js';
 import { createExpansionBuffers } from './assets/audio/expansion/cues.js';
 import { isAcceptedLongUse } from './long-emitter-feedback.js';
 
@@ -42,7 +41,6 @@ export class GameAudio {
         this.volume = Number.isFinite(prefs.volume) ? Math.max(0, Math.min(1, prefs.volume)) : 0.65;
         this.muted = prefs.muted === true;
         this.players = new Map();
-        this.motion = new Map();
         this.voices = new Set();
         this.seenTeamPings = new Set();
         this.context = null;
@@ -68,7 +66,7 @@ export class GameAudio {
             // Resume in the activation handler, before waiting for the artwork fetches.
             const resumed = this.context.resume();
             this.expansionCues ??= createExpansionBuffers(this.context);
-            this.loading ??= loadCues(this.context, cueIndex, ['footstep', 'landing', 'swap', 'pulse', 'contact']).then(cues => this.cues = cues).catch(error => {
+            this.loading ??= loadCues(this.context, cueIndex, ['swap', 'pulse', 'contact']).then(cues => this.cues = cues).catch(error => {
                 this.loading = null;
                 throw error;
             });
@@ -96,10 +94,6 @@ export class GameAudio {
         if (this.master) this.master.gain.value = this.muted ? 0 : this.volume;
         try { globalThis.localStorage.setItem(settingsKey, JSON.stringify({ muted: this.muted, volume: this.volume })); }
         catch { /* The current page still uses the selected mix when storage is unavailable. */ }
-    }
-
-    setLayout(layout) {
-        this.layout = layout;
     }
 
     play(cue, emitter, listener, rate = 1) {
@@ -176,44 +170,6 @@ export class GameAudio {
         }
     }
 
-    // The renderer emits authoritative movement for the local camera. Remote actors
-    // use received player states. Each player has exactly one source of locomotion cues.
-    movement(detail) {
-        const listener = this.players.get(this.selfId);
-        if (!listener || detail?.playerId !== this.selfId || listener.spawnSequence !== detail.spawnSequence) return;
-        this.updateMotion({ ...detail, id: this.selfId, wallContactSequence: listener.wallContactSequence }, listener);
-    }
-
-    updateMotion(p, listener) {
-        const old = this.motion.get(p.id);
-        const grounded = p.grounded !== false;
-        const track = { x: p.x, z: p.z, spawnSequence: p.spawnSequence, grounded, landingSequence: p.landingSequence,
-            wallContactSequence: p.wallContactSequence, contact: p.contact, travel: 0, alternate: false,
-            lastStepMs: old?.lastStepMs ?? -Infinity };
-        this.motion.set(p.id, track);
-        if (!old || p.reset || old.spawnSequence !== p.spawnSequence) return;
-        // Current servers report contacts in update(). Use the face transition on older snapshots.
-        const touched = !Number.isInteger(p.wallContactSequence) && Boolean(p.contact) && !old.contact;
-        if (touched && grounded) this.play('contact', p, listener);
-        const landed = Number.isInteger(p.landingSequence) && Number.isInteger(old.landingSequence)
-            ? p.landingSequence > old.landingSequence : grounded && !old.grounded;
-        if (landed) this.play('landing', p, listener);
-        if (!grounded || !old.grounded) return;
-        const travel = Math.hypot(p.x - old.x, p.z - old.z);
-        track.alternate = old.alternate;
-        track.travel = old.travel + travel;
-        if (travel > 0 && track.travel >= 1.35) {
-            // A burst of buffered snapshots must not collapse one walker's steps into a double hit.
-            const now = performance.now();
-            if (now - track.lastStepMs >= 80) {
-                this.play('footstep', p, listener, track.alternate ? 0.92 : 1.04);
-                track.alternate = !track.alternate;
-                track.lastStepMs = now;
-            }
-            track.travel %= 1.35;
-        }
-    }
-
     update(state, selfId, acceptedDeviceImpacts = []) {
         const listener = state?.players?.find(p => p.id === selfId);
         const finalSnapshot = state?.phase === 'finished' && this.players.size > 0;
@@ -242,23 +198,17 @@ export class GameAudio {
             if (!Number.isFinite(p.x) || !Number.isFinite(p.z)) continue;
             const old = this.players.get(p.id);
             const track = { id: p.id, x: p.x, y: p.y, z: p.z, yaw: p.yaw, spawnSequence: p.spawnSequence,
-                wallContactSequence: p.wallContactSequence, activeSlot: p.activeSlot,
+                activeSlot: p.activeSlot,
                 pulseSequence: p.pulseSequence, armor: p.armor, hp: p.hp };
             if (old && old.spawnSequence === p.spawnSequence && old.pulseSequence > track.pulseSequence) {
                 track.pulseSequence = old.pulseSequence;
             }
             next.set(p.id, track);
-            if (p.id !== selfId) {
-                const contact = this.layout && this.layout.world === state.roomConfig?.world ? contactAt(this.layout, p.x, p.z) : null;
-                this.updateMotion({ ...p, contact }, listener);
-            }
             if (!old) continue;
             if (old.spawnSequence !== p.spawnSequence) {
                 if (scored && !contactTargets.has(p.id)) this.play('contact', old, listener);
                 continue;
             }
-            if (Number.isInteger(old.wallContactSequence) && p.wallContactSequence > old.wallContactSequence &&
-                p.grounded !== false) this.play('contact', p, listener);
             if (p.activeSlot !== old.activeSlot) this.play('swap', p, listener);
             if (p.pulseSequence > old.pulseSequence) {
                 this.playAcceptedPulses(state, p, old.pulseSequence, listener, acceptedDeviceImpacts);
@@ -271,14 +221,12 @@ export class GameAudio {
         }
         this.players = next;
         if (finalSnapshot) this.players.clear();
-        for (const id of this.motion.keys()) if (!this.players.has(id)) this.motion.delete(id);
     }
 
     reset() {
         for (const source of this.voices) source.stop();
         this.voices.clear();
         this.players.clear();
-        this.motion.clear();
         this.seenTeamPings.clear();
         this.selfId = null;
         this.round = null;

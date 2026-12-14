@@ -21,26 +21,28 @@ def checksum(path):
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
 
-def draft_files(name, entry):
+def draft_files(name, entry, integrated):
     for relative, hashes in entry["files"].items():
         path = Path(relative)
         if path.parts[:2] != ("wwwroot", "assets") or ".." in path.parts:
             raise ValueError(f"Unexpected asset path in {name}: {path}")
         source = DRAFTS / name / path
-        if checksum(ROOT / PROJECT / path) != hashes["base"]:
+        if checksum(ROOT / PROJECT / path) != integrated[relative]["draft"]:
             raise ValueError(f"{name}: the game copy of {relative} has changed. Reconcile it before applying this draft.")
         if checksum(source) != hashes["draft"]:
             raise ValueError(f"{name}: draft file is missing or has changed: {relative}")
         yield path, source
 
 
-def prepare_preview(name, entry, directory):
-    changes = list(draft_files(name, entry))
+def prepare_preview(name, entry, integrated, directory):
+    changes = list(draft_files(name, entry, integrated[entry["city"]]))
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "--", PROJECT.as_posix(), PRICING.as_posix()], cwd=ROOT
     )
-    for filename in filter(None, tracked.split(b"\0")):
-        path = Path(os.fsdecode(filename))
+    paths = {Path(os.fsdecode(filename)) for filename in tracked.split(b"\0") if filename}
+    # Include all selected houses when previewing one variant in a fresh working tree.
+    paths.update(PROJECT / relative for files in integrated.values() for relative in files)
+    for path in sorted(paths):
         target = directory / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / path, target)
@@ -73,7 +75,9 @@ def configure_sqlite(environment, directory):
 
 
 def main():
-    entries = json.loads((DRAFTS / "manifest.json").read_text(encoding="utf-8"))["drafts"]
+    manifest = json.loads((DRAFTS / "manifest.json").read_text(encoding="utf-8"))
+    entries = manifest["drafts"]
+    integrated = {city: entries[name]["files"] for city, name in manifest["integrated"].items()}
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--city-draft", choices=sorted(entries), help="Preview one saved house in a temporary game copy.")
@@ -82,7 +86,7 @@ def main():
     parser.add_argument("--data-dir", type=Path, help="Use a separate directory for this copy's local accounts.")
     args = parser.parse_args()
     if args.check_drafts:
-        count = sum(len(list(draft_files(name, entry))) for name, entry in entries.items())
+        count = sum(len(list(draft_files(name, entry, integrated[entry["city"]]))) for name, entry in entries.items())
         print(f"Verified {count} file versions across {len(entries)} draft sets.")
         return 0
     if not 0 < args.port < 65536:
@@ -102,7 +106,7 @@ def main():
         query = ""
         if args.city_draft:
             entry = entries[args.city_draft]
-            project = prepare_preview(args.city_draft, entry, directory)
+            project = prepare_preview(args.city_draft, entry, integrated, directory)
             query = "?world=" + entry["city"]
         origin = f"http://127.0.0.1:{args.port}"
         print(f"Open {origin}/{query} when the server is listening. Press Ctrl+C to stop.", flush=True)

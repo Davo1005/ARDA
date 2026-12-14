@@ -74,6 +74,18 @@ internal sealed class SimulatedPlayer(object player, object world)
         ServerPhysics.Property<double>(player, "Z"));
     internal bool Grounded => ServerPhysics.Property<bool>(player, "Grounded");
     internal int Landings => ServerPhysics.Property<int>(player, "LandingSequence");
+    internal void SetStanceInput(double forward, double strafe, bool crouch, bool sprint) =>
+        player.GetType().GetMethod("SetMovementInput")!.Invoke(player, [forward, strafe, 0d, crouch, sprint]);
+
+    internal (bool Crouching, bool Sprinting) Stance => (ServerPhysics.Property<bool>(player, "Crouching"),
+        ServerPhysics.Property<bool>(player, "Sprinting"));
+
+    internal void Equip(int slot)
+    {
+        var loadout = ServerPhysics.Property<object>(player, "Loadout");
+        loadout.GetType().GetMethod("Equip")!.Invoke(loadout, [slot]);
+    }
+
     internal void Input(double forward, double yaw) => input(forward, 0, yaw);
     internal void Tick() => move.Invoke(player, 1d / 60, world);
     internal bool Jump() => jump();

@@ -1,6 +1,14 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 
+if (args is ["--stances", var publishedDirectory])
+{
+    var root = Path.GetFullPath(publishedDirectory);
+    var flatArena = new ServerPhysics(Path.Combine(root, "PrismYard.Server.dll"), Path.Combine(root, "wwwroot"), "kiln-arcade");
+    CheckStances(flatArena);
+    return 0;
+}
+
 if (args.Length is < 2 or > 3)
 {
     Console.Error.WriteLine("Usage: FlatWorldChecks <published directory> <output.json> [baseline.json]");
@@ -75,6 +83,31 @@ void Advance(string action, int ticks)
     {
         player.Tick();
         Record(action);
+    }
+}
+
+static void CheckStances(ServerPhysics arena)
+{
+    foreach (var (name, crouch, sprint, slot, expected) in new[] {
+        ("walk", false, false, 19, 6d), ("sprint", false, true, 19, 8.4),
+        ("crouch", true, false, 19, 3d), ("both modifiers", true, true, 19, 3d),
+        ("knife walk", false, false, 35, 7.08), ("knife sprint", false, true, 35, 9.912),
+        ("knife crouch", true, false, 35, 3.54) })
+    {
+        var walker = arena.Spawn();
+        walker.Equip(slot);
+        walker.SetStanceInput(1, 0, crouch, sprint);
+        for (var i = 0; i < 24; i++) walker.Tick();
+        var start = walker.Feet;
+        for (var i = 0; i < 12; i++) walker.Tick();
+        var speed = double.Hypot(walker.Feet.X - start.X, walker.Feet.Z - start.Z) / .2;
+        Require(Math.Abs(speed - expected) < 1e-8 && walker.Stance == (crouch, sprint && !crouch),
+            $"Expected {name} at {expected} m/s, measured {speed} with flags {walker.Stance}.");
+        walker.SetStanceInput(0, 0, false, true);
+        Require(walker.Stance == (false, false), "A stationary player cannot sprint.");
+        walker.Input(0, 0);
+        Require(walker.Stance == (false, false), "Legacy input must reset both stance modifiers.");
+        Console.WriteLine($"{name}: {speed:F3} m/s");
     }
 }
 

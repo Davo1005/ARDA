@@ -62,10 +62,10 @@ internal sealed partial class GameRoom
     }
     private bool TryApplyDeviceCommand(Player source, ClientCommand command)
     {
-        if (TryHandleLongAmmoCommand(source, command)) return true;
+        if (TryHandleFirearmCommand(source, command)) return true;
         if (command.Type == "equip")
         {
-            if (command.Slot is int slot && DeviceCatalog.Supports(slot))
+            if (command.Slot is int slot && DeviceCatalog.IsMatchSlot(slot))
             {
                 source.Loadout.Equip(slot);
                 BroadcastState();
@@ -153,7 +153,9 @@ internal sealed partial class GameRoom
         {
             if (!CanAwardGameplay()) return;
             source.Loadout.AwardDefeat();
+            var defeatedSlot = target.Loadout.ActiveSlot;
             target.Respawn(world);
+            if (GameMode == GunGameMode) target.Loadout.Equip(defeatedSlot);
             ScoreDeviceDefeat(source);
         }
     }

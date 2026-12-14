@@ -1,13 +1,36 @@
-import { casting, cheeks, exterior, flutes, grip, shape } from "./exterior.js";
+import { casting, cheeks, exterior, flutes, grip, roundel, shape, turnedSurface } from "./exterior.js";
 
 // UX/UI 06. Long narrow skyline, terraced shoulder and three quietly stepped planes.
 const art = exterior("m4a4");
 casting(art,[[-39,1,9,3],[-36,1,13,4],[-31,3,13,4],[-19,6,11,3],[-12,6,10,3]],"polymer","inset");
 casting(art,[[-15,4,14,4],[-9,3,17,5],[6,4,17,5],[13,8,16,4],[31,9,15,3.6],[36,10,14,2.9]]);
-casting(art,[[32,11,14,2],[54,11,14,2],[55,11,15,2.7],[60,11,15,2.7]],"metal","bevel");
+turnedSurface(art,12.6,[[32,1.9],[40,1.5],[53,1.4],[54,2.05],[59,2.05],[60,1.8]],"metal","seam");
 shape(art,[[4,6],[13,6],[15,-6],[12,-12],[6,-11],[7,-5]],7,"inset","metal");
 grip(art,[[-15,-5,3,3,"rubber"],[-13,-5,4,4,"inset"],[-7,-2,3.8,4],[0,0,3.5,3.8],[6,-1,4.5,4]]);
 cheeks(art,[[-11,8],[-8,6],[5,7],[10,12],[7,14],[-6,14]],5.1);
 flutes(art,14,10.5,5,3.2,2.6,3.85);
 shape(art,[[29,15],[31,15],[30,19],[28,18]],3,"polymer");
+
+for (let z=13; z<34; z+=2) {
+  shape(art,[[z,15],[z+1.3,15],[z+1.3,16.2],[z,16.2]],6.2,"metal","bevel");
+}
+for (const z of [6.5,8.8,11.1]) cheeks(art,[[z,4.7],[z+.6,4.7],[z+2,-8.2],[z+1.2,-8.8]],3.6,"metal");
+shape(art,[[-4,3],[-3.1,3],[-2.8,-1.2],[2.5,-1.2],[4.5,3.2],[5.4,3.2],[3.3,-2.3],[-3.7,-2.3]],2,"metal");
+casting(art,[[-40,1,9,3.2],[-39.5,.8,9.3,3.6],[-38.2,.8,9.3,3.6]],"rubber","inset");
+
+cheeks(art,[[-37.3,3.3],[-36.4,8.7],[-25.4,9.1],[-24.6,8],[-33.8,4.5]],4.06,"graphite");
+cheeks(art,[[-35.7,10],[-33.6,11.4],[-23,10.6],[-24.4,9.9]],4.18,"brushed");
+cheeks(art,[[-10.7,10.5],[-9.7,13.5],[5.7,13.4],[7,12.7],[5.7,10.6]],5.44,"graphite");
+cheeks(art,[[-9.1,12.25],[-7.8,13.1],[4.3,12.95],[4.9,12.35]],5.65,"brushed");
+cheeks(art,[[-8.4,6.35],[-7,8.25],[-2.6,8.25],[-4.1,7]],5.44,"metal");
+for (const [z,y] of [[-11.5,8.9],[-6.5,6.65],[6.3,8.8]]) {
+  roundel(art,z,y,.65,.65,11.35,"graphite","brushed");
+}
+for (let z=14;z<31;z+=2.9) {
+  cheeks(art,[[z,10],[z+.3,11.4],[z+1.65,11.4],[z+1.35,10]],4.52,"graphite");
+}
+shape(art,[[-12,15],[-11.5,18.8],[-9.5,19.5],[-7.5,19],[-7.5,17],[-10,17],[-10,15]],3.6,"graphite");
+shape(art,[[31,14],[35.5,21],[36.8,21],[36.8,14],[35.5,14],[35.5,18.4],[33,14]],3.15,"graphite","brushed");
+for (const z of [54.6,57.2]) turnedSurface(art,12.6,[[z,2.09],[z+.45,2.09]],"graphite");
+
 export default art;

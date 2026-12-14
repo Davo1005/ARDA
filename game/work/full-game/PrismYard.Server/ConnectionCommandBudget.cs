@@ -10,6 +10,8 @@ internal sealed class ConnectionCommandBudget(TimeProvider clock)
     private long lastTimestamp = clock.GetTimestamp();
     private double lastForward;
     private double lastStrafe;
+    private bool lastCrouch;
+    private bool lastSprint;
 
     // One WebSocket receive loop owns this budget and preserves command order.
     public async ValueTask<bool> AdmitAsync(ClientCommand command, CancellationToken cancellationToken)
@@ -40,7 +42,8 @@ internal sealed class ConnectionCommandBudget(TimeProvider clock)
         if (credit < CommandCost)
         {
             // A held key's release can be the final input from an otherwise idle client.
-            if (isMovement && (ReleasesDirection(lastForward, forward) || ReleasesDirection(lastStrafe, strafe)))
+            if (isMovement && (ReleasesDirection(lastForward, forward) || ReleasesDirection(lastStrafe, strafe)
+                || (lastCrouch && !command.Crouch) || (lastSprint && !command.Sprint)))
             {
                 var missingCredit = CommandCost - credit;
                 var milliseconds = (double)missingCredit / (CommandsPerSecond * TimeSpan.TicksPerMillisecond);
@@ -55,6 +58,8 @@ internal sealed class ConnectionCommandBudget(TimeProvider clock)
         {
             lastForward = forward;
             lastStrafe = strafe;
+            lastCrouch = command.Crouch;
+            lastSprint = command.Sprint;
         }
 
         return true;

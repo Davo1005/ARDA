@@ -10,7 +10,7 @@ internal sealed class FairPlayGuard(TimeProvider clock)
     private static readonly HashSet<string> ServerFields = new(StringComparer.OrdinalIgnoreCase)
     {
         "x", "y", "z", "position", "scores", "score", "winner", "damage", "hit", "hp", "armor", "xp", "cooldown",
-        "grounded", "spawnSequence", "wallContactSequence", "landingSequence", "pulseSequence", "moveScale"
+        "grounded", "spawnSequence", "wallContactSequence", "landingSequence", "pulseSequence", "moveScale", "crouching", "sprinting"
     };
 
     private long lastSequence;
@@ -46,7 +46,7 @@ internal sealed class FairPlayGuard(TimeProvider clock)
         var allowed = command.Type switch
         {
             "input" => command.TryGetMovement(out _, out _, out _),
-            "equip" => command.Slot is int slot && DeviceCatalog.Supports(slot),
+            "equip" => command.Slot is int slot && DeviceCatalog.IsMatchSlot(slot),
             "pulse" or "reload" or "jump" or "restart" or "console" or "ping" => true,
             _ => false
         };

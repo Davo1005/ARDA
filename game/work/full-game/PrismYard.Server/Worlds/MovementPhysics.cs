@@ -65,7 +65,7 @@ internal sealed class MovementPhysics
         double seconds, (double X, double Z) push)
     {
         var (sin, cos) = Math.SinCos(player.Yaw);
-        var speed = WalkSpeed / Math.Max(1, double.Hypot(forward, strafe));
+        var speed = WalkSpeed * player.StanceSpeedScale / Math.Max(1, double.Hypot(forward, strafe));
         var rate = forward == 0 && strafe == 0 ? Braking : Acceleration;
         var walk = Integrate((forward * sin + strafe * cos) * speed, (forward * cos - strafe * sin) * speed, rate, seconds);
         var scale = player.Loadout.MoveScale;

@@ -4,6 +4,7 @@ import {finishHouse, layTerrace} from "./architecture.js";
 import layout from "./district-layout.json" with {type:"json"};
 import {applyDistrict} from "./district.js";
 import {materials} from "./materials.js";
+import {furnishRiad, homeMaterials} from "./dyers-riad.js";
 import {buildSquareFrontage, finishLoomHouse, finishMarketFront, layMarketRoute} from "./route-art.js";
 
 const streets=mesh("marrakesh-courts");
@@ -50,11 +51,13 @@ for(const z of [-18,18]) {
 }
 
 for(const block of plan.blocks) {
+  if(["home-west","home-divan","home-tea-table","home-hearth"].includes(block.id)) continue;
   if(block.id==="loom-house") finishLoomHouse(buildings,block);
   else finishHouse(buildings,block);
   if(block.id==="dyers-house" || block.id==="thread-hall") finishMarketFront(buildings,block);
 }
-layTerrace(gallery,plan.walkSurfaces);
+const isHomeSurface=surface=>surface.id?.startsWith("home-");
+layTerrace(gallery,plan.walkSurfaces.filter(surface=>!isHomeSurface(surface)));
 buildSquareFrontage(buildings);
 
 // Racks of folded dyes, hanging carpets and peaked cloth roofs mark the low route.
@@ -102,7 +105,7 @@ for(const [x,z,height] of [[-11.2,-9.5,.8],[-11.1,-8.55,.57],[-3.58,-4.8,.72]]) 
     [.24,height*.77,"clay"],[.16,height*.86,"jade"],[.18,height,"jade"],[.13,height,"ivory"],[.10,height*.82,"umber"]]);
 }
 // A carved cedar screen and glazed dado break the larger courtyard wall into human-scale bays.
-for(const z of [5.55,8.35,11.15]) {
+for(const z of [5.55]) {
   box(gallery,"chalk",-13.58,2.18,z,.12,2.2,2.20);
   box(gallery,"umber",-13.49,2.19,z,.08,1.82,1.81);
   for(const offset of [-.60,-.30,0,.30,.60]) {
@@ -188,9 +191,10 @@ for(let layer=0;layer<2;layer++) {
     face(skyline,layer===0?"horizon":"farRidge",[[left,-1,farZ],[left,peaks[i],farZ],[right,peaks[i+1],farZ],[right,-1,farZ]]);
   }
 }
-const meshes=[streets,buildings,market,gallery,shade,skyline];
+const house=furnishRiad(plan.walkSurfaces.filter(isHomeSurface),pottery);
+const meshes=[streets,buildings,market,gallery,shade,skyline,house];
 export const worldScene=applyDistrict({
-  materials, meshes, instances:meshes.map(part=>instance(part.id,0,0,0)),
+  materials:{...materials,...homeMaterials}, meshes, instances:meshes.map(part=>instance(part.id,0,0,0)),
   surfaceAtlas:{url:new URL("./route-finishes.png",import.meta.url).href},
   lighting:{direction:sunlight,color:"#ffdda6",ambient:"#ebd4ca"}
 },layout);

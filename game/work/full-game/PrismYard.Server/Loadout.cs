@@ -14,9 +14,29 @@ internal sealed class Loadout
     private long speedChangedAt;
     private double speedScale = 1;
 
-    public int ActiveSlot { get; private set; } = 1;
+    private readonly Dictionary<int, WeaponMagazine> magazines = [];
+    public int ActiveSlot { get; private set; } = DeviceCatalog.DefaultMatchSlot;
+
+    public WeaponMagazine? ActiveMagazine
+    {
+        get
+        {
+            if (!DeviceCatalog.IsFirearm(ActiveSlot)) return null;
+            if (!magazines.TryGetValue(ActiveSlot, out var magazine))
+                magazines.Add(ActiveSlot, magazine = new WeaponMagazine());
+            return magazine;
+        }
+    }
+
     public string DeviceKey => DeviceCatalog.Get(ActiveSlot).Key;
-    public double MoveScale => speedScale != 1 && Stopwatch.GetElapsedTime(speedChangedAt).TotalSeconds < 2 ? speedScale : 1;
+    public double MoveScale
+    {
+        get
+        {
+            var effect = speedScale != 1 && Stopwatch.GetElapsedTime(speedChangedAt).TotalSeconds < 2 ? speedScale : 1;
+            return DeviceCatalog.IsKnife(ActiveSlot) ? effect * 1.18 : effect;
+        }
+    }
     public int Hp { get; private set; } = FullHealth;
     public int Armor { get; private set; } = FullArmor;
     public int Xp { get; private set; }
@@ -30,8 +50,9 @@ internal sealed class Loadout
 
     public void Equip(int slot)
     {
-        if (DeviceCatalog.Supports(slot))
+        if (slot != ActiveSlot && DeviceCatalog.IsMatchSlot(slot))
         {
+            ActiveMagazine?.CancelReload();
             ActiveSlot = slot;
         }
     }
@@ -111,6 +132,8 @@ internal sealed class Loadout
 
     public void RestoreOnSpawn()
     {
+        magazines.Clear();
+        ActiveSlot = DeviceCatalog.DefaultMatchSlot;
         Hp = FullHealth;
         Armor = FullArmor;
         Feedback = 0;

@@ -133,7 +133,7 @@
               <label><input type="radio" name="modelId" value="signal" data-description="Ridged helmet with a front lamp."> Signal</label>
               <label><input type="radio" name="modelId" value="wayfinder" data-description="Folded hood and a flared mantle."> Wayfinder</label>
             </fieldset>
-            <label for="preview-device">Preview device</label>
+            <label for="preview-device">Preview weapon</label>
             <select id="preview-device" aria-describedby="outfit-description"></select>
             <canvas id="model-preview" width="320" height="160" role="img" aria-label="Fitter mechanic preview"></canvas>
             <p id="outfit-description" class="hint">Fitter · Brimmed cap and a belt-mounted ratchet.</p>
@@ -180,12 +180,12 @@
       <h2>Controls</h2>
       <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
       <span><kbd>←</kbd><kbd>→</kbd> Turn</span>
-      <span><kbd>Space</kbd> Use device</span>
-      <span><kbd>1</kbd>–<kbd>9</kbd> · Quick select · Wheel for all devices</span>
+      <span><kbd>Space</kbd> Attack</span>
+      <span><kbd>1</kbd>–<kbd>9</kbd> · Quick select · Wheel for all weapons</span>
       <span><kbd>J</kbd> Jump</span>
-      <span><kbd>K</kbd> Knife · <kbd>G</kbd> Tint Orb · <kbd>H</kbd> Aegis Orb</span>
+      <span><kbd>K</kbd> Knife · <kbd>R</kbd> Reload · Hold right mouse for AWP scope</span>
       <span><kbd>P</kbd> Team Beacon</span>
-      <span>First click captures the mouse. Click again to use the selected device.</span>
+      <span>First click captures the mouse. Click again to attack.</span>
     </section>
   </main>
   <main id="match" hidden>
@@ -229,9 +229,9 @@
         <button class="primary" id="resume" type="button">Resume controls</button>
       </section>
       <div class="player-tag"><i id="team-mark"></i><span id="team-display"></span><b id="name-display"></b><span id="model-display"></span></div>
-      <span id="pulse-status" class="pulse-status">Pulse ready</span>
+      <span id="pulse-status" class="pulse-status">Ready</span>
       <section id="loadout" aria-label="Equipment and vitals" hidden>
-        <div class="loadout-slots" role="group" aria-label="Select a device"></div>
+        <div class="loadout-slots" role="group" aria-label="Select a weapon"></div>
         <dl class="loadout-vitals">
           <div><dt>HP</dt><dd id="loadout-hp"></dd></div>
           <div><dt>Armor</dt><dd id="loadout-armor"></dd></div>
@@ -240,9 +240,9 @@
       </section>
     </div>
     <div class="match-strip">
-      <span id="control-hint">WASD move · ← → turn · K/G/H select · Space to use · P Team Beacon · Click for mouse look · Esc release controls</span>
+      <span id="control-hint">WASD move · Shift sprint · Ctrl/C crouch · ← → turn · 1–9 weapons · K knife · Space to use · P Team Beacon · Click for mouse look · Esc release controls</span>
       <div id="round-actions" role="group" aria-label="Round actions" hidden>
-        <button class="dark-button" type="button" id="use-device">Use device</button>
+        <button class="dark-button" type="button" id="use-device">Attack</button>
         <button class="dark-button" type="button" id="team-beacon" aria-keyshortcuts="P">Team Beacon (P)</button>
       </div>
       <button id="open-friend-seat" class="dark-button" type="button" hidden>Open seat for a friend</button>
@@ -288,7 +288,7 @@
       <button id="inspect-close" class="dark-button" type="button">Exit exploration</button>
     </div>
     <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-hint"></canvas>
-    <p id="inspect-hint">WASD to move · ← → to turn · Esc to return</p>
+    <p id="inspect-hint">WASD to move · Hold Shift to sprint · Hold Ctrl or C to crouch · ← → to turn · Esc to return</p>
   </dialog>
   <dialog id="manual" aria-labelledby="manual-title">
     <form method="dialog"><button class="close" aria-label="Close field manual">×</button></form>
@@ -315,16 +315,13 @@
       <p id="command-result" role="status"></p>
     </section>
     <p>Choose a world and team size for a new code. Joining an existing code uses its settings. Choose your own mechanic. The server assigns your team and starts the round when both teams are full.</p>
-    <dl><dt>Teams</dt><dd>Look for a diamond on Cyan and a triangle on Amber. Both teams can wear any outfit.</dd><dt>Move</dt><dd>WASD or ↑ and ↓. A and D sidestep.</dd><dt>Turn</dt><dd>Use ← and →, or click the arena once to capture the mouse. Esc releases controls.</dd>
-      <dt>Pulse</dt><dd>Aim at a rival and press Space, or click with the mouse captured. Cover blocks pulses. Armor absorbs damage first. Any remaining damage reduces HP.</dd>
-      <dt>Devices</dt><dd>Press 1–9 for quick selection or scroll the mouse wheel to cycle through all devices. Choose Open loadout to see every slot. Select a device or press Esc to return to the arena. Slot 9 equips Echo Prism. Pulse the same marked rival again within two seconds to deal 20 damage.</dd>
-      <dt>First-round equipment</dt><dd>These three devices are free from round one. Press K, G or H to select, then press Space or click with the mouse captured to use the device.</dd>
-      <dt><kbd>K</kbd> Gleam Knife</dt><dd>Mark a nearby rival with light for two seconds.</dd>
-      <dt><kbd>G</kbd> Tint Orb · throwable game grenade</dt><dd>Color a patch of floor for four seconds. Ready again after six seconds.</dd>
-      <dt><kbd>H</kbd> Aegis Orb · throwable game grenade</dt><dd>Give a nearby teammate up to 15 shield points for five seconds. Ready again after six seconds.</dd>
+    <dl><dt>Teams</dt><dd>Look for a diamond on Cyan and a triangle on Amber. Both teams can wear any outfit.</dd><dt>Move</dt><dd>WASD or ↑ and ↓. A and D sidestep. Hold Shift while moving to sprint. Hold Ctrl or C to crouch.</dd><dt>Turn</dt><dd>Use ← and →, or click the arena once to capture the mouse. Esc releases controls.</dd>
+      <dt>Attack</dt><dd>Press Space or click with the mouse captured. Armor absorbs damage before HP. Press R to reload a firearm.</dd>
+      <dt>Weapons</dt><dd>Open loadout or scroll the wheel to select from 17 firearms and four knives. Press 1 for M4A4, 2 for Five-SeveN, or K for Chroma Crescent. Hold the right mouse button to look through the AWP scope.</dd>
+      <dt>Gun Game</dt><dd>Score with M4A4, Five-SeveN and AK-47 in order.</dd>
       <dt><kbd>P</kbd> Team Beacon</dt><dd>Mark your position on your team's map for four seconds. After two seconds, mark again to replace it.</dd>
       <dt>Jump</dt><dd>Press J while on the ground to jump.</dd>
-      <dt>Classic</dt><dd>When your pulse drops a rival to 0 HP, they respawn. Your team scores 1 point and you gain 1 XP. First team to 3 points wins. At 90 seconds the higher score wins. Equal scores draw.</dd>
+      <dt>Classic</dt><dd>When your attack drops a rival to 0 HP, they respawn. Your team scores 1 point and you gain 1 XP. First team to 3 points wins. At 90 seconds the higher score wins. Equal scores draw.</dd>
       <dt>Zone Control</dt><dd>Hold the marked zone alone as a team. Score 1 point per second. First to 10 wins. Empty or contested zones score no points. 90-second round.</dd></dl>
   </dialog>
   <script type="module" src="client.js"></script>

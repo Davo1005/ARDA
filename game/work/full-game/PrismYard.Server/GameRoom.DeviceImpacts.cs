@@ -17,7 +17,7 @@ internal sealed partial class GameRoom
             sourceId = source.Id, sourceSpawnSequence = source.SpawnSequence, deviceKey, pulseSequence,
             slot = effect?.Slot ?? source.Loadout.ActiveSlot, skinId = effect?.SkinId ?? source.ActiveSkinId,
             targetId = target.Id, targetSpawnSequence = target.SpawnSequence, outcome,
-            x = target.X, y = target.Y + TorsoHeight(target.Model), z = target.Z,
+            x = target.X, y = target.Y + TorsoHeight(target), z = target.Z,
             shieldLost, armorLost, hpLost
         }));
     }

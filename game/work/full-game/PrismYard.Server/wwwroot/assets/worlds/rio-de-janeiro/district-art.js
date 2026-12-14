@@ -35,7 +35,11 @@ function floor(m,id,x0,x1,z0,z1,y){
 const mapBlocks=layout.blocks.filter(b=>b.id?.startsWith("district-"));
 const find=id=>mapBlocks.find(b=>b.id==="district-"+id);
 // The stone decks use the collision map's surfaces, including both ramp landings.
-const grades = layout.walkSurfaces.map(surface => ({
+// Only the cistern grades use these stone decks. Interior surfaces carry their own flooring.
+const cisternSurfaces = layout.walkSurfaces.filter(surface => layout.district.grades.some(grade =>
+  surface.x >= grade.minX && surface.x <= grade.maxX &&
+  surface.z >= grade.minZ && surface.z <= grade.maxZ));
+const grades = cisternSurfaces.map(surface => ({
   minX: surface.x - surface.width / 2,
   maxX: surface.x + surface.width / 2,
   minZ: surface.z - surface.depth / 2,

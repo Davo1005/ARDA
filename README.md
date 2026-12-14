@@ -1,10 +1,14 @@
 # ARDA
 
-Local multiplayer web game. This snapshot includes the 66-second Last Hope opening, ten city maps, thirteen archive maps and the furnished Yerevan courtyard house.
+Local multiplayer web game. This snapshot includes the 66-second Last Hope opening, ten city maps, thirteen archive maps and ten furnished city houses.
 
-**Նոր Codex-ի համար սկսիր [նախագծի հանձնումից](context/START-HERE.md)**։ It covers the founder's decisions, release state, technical setup, story, team roles, and saved work on the other nine houses.
+**Նոր Codex-ի համար սկսիր [նախագծի հանձնումից](context/START-HERE.md)**։ It covers the founder's decisions, release state, technical setup, story, team roles, and the integrated residential routes.
 
 With Git, Python 3 and the .NET 10 SDK installed, run `python tools/run_local.py` from the repository root. On Linux use `python3` and install the system SQLite 3 library. Run `python tools/run_local.py --help` for draft previews and isolated local profiles.
+
+## Play
+
+The default M4A4 and the other 16 firearms and four Chroma knives are available under **Open loadout**. Hold the right mouse button with the AWP for a 3× scope. Move with WASD, hold Shift to sprint, and hold Ctrl or C to crouch. Press K to equip the Chroma Crescent. Each knife adds 18% to movement speed.
 
 ## Run on Windows
 

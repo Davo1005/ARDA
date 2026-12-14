@@ -188,7 +188,7 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
                     ApplyConsoleCommand(player, command);
                     break;
                 case "input" when phase == "playing" && command.TryGetMovement(out var forward, out var strafe, out var yaw):
-                    player.SetInput(forward, strafe, yaw);
+                    player.SetMovementInput(forward, strafe, yaw, command.Crouch, command.Sprint);
                     break;
                 case "jump" when phase == "playing" && player.TryJump():
                     BroadcastState();
@@ -257,7 +257,7 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
         {
             player.Move(seconds, world);
         }
-        AdvanceLongReloads(stepEnd);
+        AdvanceReloads(stepEnd);
         AdvanceTimedDevices(stepEnd);
         if (phase != "playing") return;
 
@@ -275,8 +275,8 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
     {
         var strength = source.Loadout.EmitPulse(source.Yaw);
         var opponent = FindDeviceTarget(source, ally: false);
-        if (source.Loadout.ActiveSlot == 1) RecordLongUse(source, opponent);
-        ResolveDeviceHit(source, opponent, strength, source.Loadout.ActiveSlot == 1 ? null : "hit");
+        RecordLongUse(source, opponent);
+        ResolveDeviceHit(source, opponent, strength, "hit");
     }
 
     private void ResetSeries()
@@ -305,7 +305,6 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
         remaining = RoundSeconds;
         lastMove = clock.Elapsed;
         roundEnd = lastMove + TimeSpan.FromSeconds(RoundSeconds);
-        ResetLongAmmoRound();
         foreach (var player in players)
         {
             player.Respawn(world);
@@ -437,7 +436,7 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
             armor = player.Loadout.Armor,
             xp = player.Loadout.Xp,
             pulseSequence = player.Loadout.PulseSequence,
-            longAmmo = SnapshotLongAmmo(player, roomElapsed),
+            longAmmo = player.Loadout.ActiveMagazine?.Snapshot(roomElapsed, phase == "playing"),
             lastLongUse = lastLongUses.GetValueOrDefault(player)?.Snapshot(),
             utilityReady = player.Loadout.UtilityReady,
             weaponReady = player.Loadout.WeaponCadence.IsReady(roomElapsed),
@@ -450,6 +449,8 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
             y = player.Y,
             z = player.Z,
             grounded = player.Grounded,
+            crouching = player.Crouching,
+            sprinting = player.Sprinting,
             landingSequence = player.LandingSequence,
             wallContactSequence = player.WallContactSequence,
             yaw = player.Yaw

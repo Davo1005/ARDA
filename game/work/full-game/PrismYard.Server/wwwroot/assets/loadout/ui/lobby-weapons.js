@@ -1,9 +1,9 @@
-import { deviceFamily, deviceSkin } from '../../../device-ui.js';
-import { deviceIcon, deviceTiles, finishNameForTile } from './device-tiles.js';
+import { deviceSkin } from '../../../device-ui.js';
+import { deviceIcon, playableTiles, finishNameForTile } from './device-tiles.js';
 
 // Pass the same per-slot skin IDs used by the HUD when a profile is available.
 export function renderLobbyWeaponIcons(container, skinIdsBySlot = {}) {
-  const weapons = deviceTiles.filter(tile => deviceFamily(tile.slot) === 'Weapons');
+  const weapons = playableTiles;
   const list = document.createElement('ul');
   list.className = 'lobby-weapon-icons';
   list.setAttribute('aria-label', 'Weapons');

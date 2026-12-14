@@ -1,3 +1,5 @@
+import { frontFaceCenter, supportHandForSlot } from "./long-hand-pose.js";
+import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
 import { getAvatarModel } from './avatar-model.js';
 import { devicePoseForPlayer, selectedProp, skinForPlayerDevice } from './loadout-model.js';
 import { colorRamp, emitterSurfaceLight, heldTexture, quantizeEmitterExposure, textureSize } from './loadout-material.js';
@@ -103,9 +105,10 @@ function heldSprite(player, pose, directLight) {
   }
   // The mesh path also draws during artwork decode. Seat the other palm on
   // the same authored model landmark used by the remote rig.
-  if (player.activeSlot === 1 && tool.handAnchors) {
+  const support = supportHandForSlot(player.activeSlot);
+  if (support) {
     let armOffset = 0;
-    const [cx,cy,cz] = tool.handAnchors.handL;
+    const [cx,cy,cz] = support;
     for (const name of ['handL','forearmL','upperArmL']) {
       const part = model.parts.find(part=>part.id===name);
       add(part.mesh, model.materials, ([x,y,z])=>{
@@ -127,9 +130,9 @@ function heldSprite(player, pose, directLight) {
   if (player.activeSlot === 1) {
     const [px,py] = projectHeldPoint([.055,.11,.02]);
     sprite.longCell = [(px-left)*scale,(top-py)*scale,scale/915];
-    const endZ = tool.mesh.vertices.reduce((end,v)=>Math.max(end,v[2]),-Infinity);
-    const cap = tool.mesh.vertices.filter(v=>endZ-v[2]<.00001);
-    const center = [0,1,2].map(axis=>cap.reduce((sum,v)=>sum+v[axis],0)/cap.length);
+  }
+  if (isFirearm(player.activeSlot)) {
+    const center = frontFaceCenter(tool.mesh.vertices);
     const [u,v] = projectHeldPoint(center);
     sprite.longTip = [(u-left)*scale,(top-v)*scale];
   }
@@ -160,7 +163,7 @@ export class HeldDeviceView {
       return 0;
     }
     const last = this.#last;
-    const authoritativeLong = player.activeSlot === 1 && 'lastLongUse' in player;
+    const authoritativeLong = isFirearm(player.activeSlot) && 'lastLongUse' in player;
     if (!last || last.id !== player.id || last.spawnSequence !== player.spawnSequence) {
       this.#movedAt = this.#pulsedAt = -Infinity;
       this.#longOutcome = null;
@@ -189,7 +192,7 @@ export class HeldDeviceView {
       const ammo = player.longAmmo, previousAmmo = last.longAmmo;
       if (ammo && (ammo.reloadRemainingMs !== previousAmmo?.reloadRemainingMs ||
           ammo.reloadStartedSequence !== previousAmmo?.reloadStartedSequence)) this.#ammoSampleAt = now;
-      if (player.activeSlot === 1 && last.activeSlot === 1 && ammo?.emptySequence > previousAmmo?.emptySequence) {
+      if (isFirearm(player.activeSlot) && player.activeSlot === last.activeSlot && ammo?.emptySequence > previousAmmo?.emptySequence) {
         this.#emptyAt = now;
       }
     }
@@ -198,7 +201,7 @@ export class HeldDeviceView {
   }
 
   frame(ctx,player,now,directLight,longMotion) {
-    const authoritativeLong = player.activeSlot === 1 && 'lastLongUse' in player;
+    const authoritativeLong = isFirearm(player.activeSlot) && 'lastLongUse' in player;
     const pose = devicePoseForPlayer(player, this.#reducedMotion.matches ? 0 : Date.now());
     const sprite = heldSprite(player, pose, directLight);
     if (!sprite) return;

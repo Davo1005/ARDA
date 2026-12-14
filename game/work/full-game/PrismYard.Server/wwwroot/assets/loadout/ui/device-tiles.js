@@ -32,6 +32,15 @@ export const deviceTiles = Object.freeze(rows.map(([key, name, effect, color, ge
     effect, color, gearKey, supportsLegacyFinishes: index < 14,
     icon: new URL("./" + key + ".png", import.meta.url).href })));
 
+// Storage and old transaction receipts keep the original slot IDs.
+export const playableTiles = Object.freeze(deviceTiles.slice(17));
+export const defaultWeaponSlot = 19;
+export const knifeSlot = 35;
+export const scopeSlot = 27;
+export const quickSlots = Object.freeze([defaultWeaponSlot,18,20,21,22,23,24,25,26]);
+export const isFirearm = slot => Number.isInteger(slot) && slot >= 18 && slot < knifeSlot;
+export const weaponGroup = slot => isFirearm(slot) ? 'Firearms' : 'Knives';
+
 const finishNames = Object.freeze({ ember: "Ember", tide: "Tide", aurora: "Aurora" });
 const finishedIcons = new Map();
 
@@ -72,7 +81,7 @@ export function applyDeviceFinish(group, skinId) {
 }
 
 export function createDeviceButtons(group) {
-  const buttons = deviceTiles.map(({ slot, key, label, effect, color, icon, gearKey }) => {
+  const buttons = playableTiles.map(({ slot, key, label, effect, color, icon }) => {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.slot = String(slot);
@@ -80,31 +89,21 @@ export function createDeviceButtons(group) {
     button.style.setProperty("--device-color", color);
     button.setAttribute("aria-label", "Slot " + slot + ", " + label);
     button.setAttribute("aria-description", effect);
-    if (slot <= 9) button.setAttribute("aria-keyshortcuts", String(slot));
-    if (gearKey) button.setAttribute("aria-keyshortcuts", gearKey);
+    const shortcut = slot === knifeSlot ? "K" : quickSlots.includes(slot) ? String(quickSlots.indexOf(slot) + 1) : "";
+    if (shortcut) button.setAttribute("aria-keyshortcuts", shortcut);
     button.setAttribute("aria-pressed", "false");
     button.title = label + " · " + effect;
-    const number = document.createElement(slot <= 9 ? "kbd" : "b");
+    const number = document.createElement(shortcut ? "kbd" : "b");
     number.className = "slot-number";
     number.setAttribute("aria-hidden", "true");
-    number.textContent = String(slot);
+    number.textContent = shortcut;
     const art = document.createElement("img");
     art.src = icon;
     art.alt = "";
     art.draggable = false;
     const caption = document.createElement("span");
     caption.textContent = label;
-    if (gearKey) {
-      const binding = document.createElement("div");
-      binding.className = "gear-binding";
-      binding.setAttribute("aria-hidden", "true");
-      const shortcut = document.createElement("kbd");
-      shortcut.textContent = gearKey;
-      binding.append(shortcut, number);
-      button.append(binding, art, caption);
-    } else {
-      button.append(number, art, caption);
-    }
+    button.append(number, art, caption);
     return button;
   });
   group.replaceChildren(...buttons);

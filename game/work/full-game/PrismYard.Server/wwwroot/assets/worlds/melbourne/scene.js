@@ -4,6 +4,7 @@ import {materials} from "./materials.js";
 import {glasswingArcade} from "./arcade.js";
 import {arcadeFront, galleryShopWing, oppositeStreet} from "./frontages.js";
 import {paintedLane, signalBeacon, tramCar} from "./street-art.js";
+import {bookbinderHouse, houseFinishes} from "./bookbinder-house.js";
 
 const paving = mesh("melbourne-bluestone-plaza");
 const buildings = mesh("melbourne-workshops");
@@ -73,7 +74,7 @@ for(const b of layout.blocks.filter(b=>b.kind==="building")) shopBuilding(b);
 
 // The plinth is solid on both sides. Only the ends lead onto its raised deck.
 // Each nosing follows the server incline to within half a riser (6.25 cm).
-for(const surface of layout.walkSurfaces) {
+for(const surface of layout.walkSurfaces.filter(surface=>surface.x===10)) {
   const {x,z,width,depth,startY,endY}=surface;
   const south=z-depth/2,north=z+depth/2,left=x-width/2,right=x+width/2;
   const levelAt=cz=>startY+(endY-startY)*(cz-south)/depth;
@@ -123,11 +124,11 @@ for (let i=0;i<32;i++) {
     box(horizon,"frame",cx,level,cz,side<2?width*.78:.1,.55,side<2?.10:3.9);
   }
 }
-const meshes=[paving,buildings,glasswingArcade(),oppositeStreet(),gallery,paintedLane(),
+const meshes=[paving,buildings,glasswingArcade(),oppositeStreet(),bookbinderHouse(layout),gallery,paintedLane(),
   tramCar(block("south-tram")),signalBeacon(block("signal-house")),horizon];
 
 export const worldScene = {
   surfaceAtlas:{url:new URL("./finishes.png",import.meta.url).href},
-  materials, meshes, instances: meshes.map(part=>instance(part.id,0,0,0)),
+  materials:{...materials,...houseFinishes}, meshes, instances: meshes.map(part=>instance(part.id,0,0,0)),
   lighting:{direction:[-.48,.80,.36],color:"#ffe8c9",ambient:"#c8d8e3"}
 };

@@ -14,7 +14,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p / "tasks/engineering/arda-city-yerevan.md").is_file())
-ASSETS = ROOT / "game/work/yerevan-district/PrismYard.Server/wwwroot/assets/worlds/yerevan"
+ASSETS = ROOT / "game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/yerevan"
 PARTS = defaultdict(list)
 GROUP = "Architecture"
 MATERIALS = {}
@@ -391,6 +391,25 @@ def loom():
         lathe(l+.25+i*.28,y,n+.41,[(0,.08),(.024,.09),(.03,.068),(.17,.068),(.18,.088),(.20,.088)],mat)
 
 
+def shelf_service(left, back):
+    # Daily cups are kept together on the lower shelf. The upper shelf holds
+    # a tall water pitcher, a lidded storage jar and serving bowls.
+    lower, upper = 1.665, 2.205
+    z = back + .18
+    bowl = [(0,.066),(.025,.07),(.07,.12),(.11,.145),(.12,.14),(.105,.125),(.04,.063)]
+    cup = [(0,.051),(.025,.056),(.135,.082),(.149,.083),(.145,.07),(.036,.047)]
+    for offset in [.30,.64,.93]:
+        lathe(left+offset,lower,z,cup,"glaze",16)
+    for level in [0,.035,.070]:
+        lathe(left+1.58,lower+level,z,bowl,"paper",24)
+    jug(left+2.27,lower,z,.92,"terracotta")
+    jug(left+.38,upper,z,1.18,"glaze")
+    lathe(left+1.12,upper,z,[(0,.095),(.045,.12),(.21,.135),(.255,.102),(.27,.096)],"terracotta")
+    lathe(left+1.12,upper+.27,z,[(0,.106),(.022,.104),(.042,.034),(.067,.024)],"walnut")
+    lathe(left+1.86,upper,z,bowl,"terracotta",24)
+    lathe(left+2.31,upper,z,bowl,"glaze",24)
+
+
 def furnishing():
     group("Dining room / table, crockery and chairs")
     b=BLOCK["table"];x,z=b["x"],b["z"];y=b["h"]
@@ -410,8 +429,7 @@ def furnishing():
         box(xx+.40,.66,n-.075,xx+.46,.70,n-.02,"iron")
     for h in [1.62,2.16]:
         box(l,h,s+.04,r,h+.045,s+.35,"walnut")
-        for j,xx in enumerate(np.arange(l+.25,r-.1,.46)):
-            jug(xx,h+.045,s+.18,.60 if j%2 else .77,"glaze" if j%2 else "terracotta")
+    shelf_service(l,s)
     jug(l+.41,y,n+.31,1.42)
     # The full foundation-owned textile lies outside the clear east-side table aisle.
     polygon([(l-.32,.021,52.61),(l-.32,.021,55.54),(r+.32,.021,55.54),(r+.32,.021,52.61)],

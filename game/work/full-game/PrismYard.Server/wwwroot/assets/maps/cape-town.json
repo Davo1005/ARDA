@@ -6,7 +6,12 @@
   "walkSurfaces": [
     {"x":14,"z":10,"width":6,"depth":12,"axis":"z","startY":0,"endY":3.2},
     {"x":11,"z":20,"width":12,"depth":8,"axis":"z","startY":3.2,"endY":3.2},
-    {"x":14,"z":29,"width":6,"depth":10,"axis":"z","startY":3.2,"endY":0}
+    {"x":14,"z":29,"width":6,"depth":10,"axis":"z","startY":3.2,"endY":0},
+    {"id":"sailmaker-bridge","x":17.5,"z":17,"width":1,"depth":2,"axis":"x","startY":3.2,"endY":3.2},
+    {"id":"sailmaker-kitchen","x":20.125,"z":16.0625,"width":4.25,"depth":4.125,"axis":"z","startY":3.2,"endY":3.2},
+    {"id":"sailmaker-stair-foot","x":23.125,"z":14.75,"width":1.75,"depth":1.5,"axis":"z","startY":3.2,"endY":3.2},
+    {"id":"sailmaker-stairs","x":23.125,"z":16.8125,"width":1.75,"depth":2.625,"axis":"z","startY":3.2,"endY":5.65},
+    {"id":"sailmaker-loft","x":21,"z":19.0625,"width":6,"depth":1.875,"axis":"x","startY":5.65,"endY":5.65}
   ],
   "blocks": [
     {"id": "slipway-edge", "kind": "wall", "x": -23, "z": 0, "w": 0.6, "d": 72, "h": 1},
@@ -22,7 +27,20 @@
     {"id": "ice-house", "kind": "wall", "x": -17, "z": 15, "w": 6, "d": 8, "h": 4.3},
     {"id": "slope-house-sunflower", "kind": "wall", "x": 21, "z": 5, "w": 6, "d": 5, "h": 5.2},
     {"id": "slope-house-rose", "kind": "wall", "x": 21, "z": 11, "w": 6, "d": 5.8, "h": 6.6},
-    {"id": "slope-house-mint", "kind": "wall", "x": 21, "z": 17, "w": 6, "d": 5.8, "h": 8},
+    {"id":"sailmaker-south","kind":"wall","x":21,"z":14.22,"w":6,"d":0.24,"h":8.4},
+    {"id":"sailmaker-north","kind":"wall","x":21,"z":19.78,"w":6,"d":0.24,"h":8.4},
+    {"id":"sailmaker-east","kind":"wall","x":23.88,"z":17,"w":0.24,"d":5.8,"h":8.4},
+    {"id":"sailmaker-door-south","kind":"wall","x":18.12,"z":15.1125,"w":0.24,"d":2.025,"h":8.4},
+    {"id":"sailmaker-window-sill","kind":"wall","x":18.12,"z":18.8875,"w":0.24,"d":2.025,"h":6.28},
+    {"id":"sailmaker-loft-edge","kind":"wall","x":20.125,"z":18.125,"w":4.25,"d":0.12,"h":6.46},
+    {"id":"sailmaker-stair-rail","kind":"wall","x":22.25,"z":16.8125,"w":0.10,"d":2.625,"h":6.46},
+    {"id":"sailmaker-table","kind":"furniture","x":19.89,"z":15.17,"w":1.4,"d":0.62,"h":3.97},
+    {"id":"sailmaker-bench-south","kind":"furniture","x":19.89,"z":14.61,"w":1.28,"d":0.25,"h":3.66},
+    {"id":"sailmaker-bench-north","kind":"furniture","x":19.89,"z":15.79,"w":1.28,"d":0.25,"h":3.66},
+    {"id":"sailmaker-stove","kind":"furniture","x":21.57,"z":17.56,"w":0.73,"d":0.61,"h":4.12},
+    {"id":"sailmaker-workbench","kind":"furniture","x":18.66,"z":19.05,"w":0.7,"d":1.24,"h":6.43},
+    {"id":"sailmaker-yard-pole-s","kind":"post","x":15.9,"z":18.62,"w":0.11,"d":0.11,"h":5.62},
+    {"id":"sailmaker-yard-pole-n","kind":"post","x":15.9,"z":20.10,"w":0.11,"d":0.11,"h":5.62},
     {"id": "slope-house-cobalt", "kind": "wall", "x": 21, "z": 23, "w": 6, "d": 5.8, "h": 8.4},
     {"id": "clock-base", "kind": "wall", "x": -9, "z": 22, "w": 3.4, "d": 3.4, "h": 12},
     {"id": "bench-quay", "kind": "cover", "x": -10, "z": -19, "w": 3.4, "d": 0.65, "h": 0.8},
@@ -46,7 +64,7 @@
     {"id": "ramp-east-rise-4", "kind": "wall", "x": 17, "z": 11, "w": 0.3, "d": 2, "h": 3.1533},
     {"id": "ramp-east-rise-5", "kind": "wall", "x": 17, "z": 13, "w": 0.3, "d": 2, "h": 3.6867},
     {"id": "ramp-east-rise-6", "kind": "wall", "x": 17, "z": 15, "w": 0.3, "d": 2, "h": 4.22},
-    {"id": "ramp-east-level-1", "kind": "wall", "x": 17, "z": 20, "w": 0.3, "d": 8, "h": 4.22},
+    {"id": "ramp-east-level-1", "kind": "wall", "x": 17, "z": 21, "w": 0.3, "d": 6, "h": 4.22},
     {"id": "ramp-east-descent-1", "kind": "wall", "x": 17, "z": 25, "w": 0.3, "d": 2, "h": 4.22},
     {"id": "ramp-east-descent-2", "kind": "wall", "x": 17, "z": 27, "w": 0.3, "d": 2, "h": 3.58},
     {"id": "ramp-east-descent-3", "kind": "wall", "x": 17, "z": 29, "w": 0.3, "d": 2, "h": 2.94},
@@ -55,11 +73,14 @@
   ],
   "doors": [
     {"id": "quay-entry", "x": 0, "z": -8, "width": 4, "height": 3.5, "axis": "x"},
-    {"id": "street-exit", "x": 7, "z": 3, "width": 4, "height": 3.5, "axis": "z"}
+    {"id": "street-exit", "x": 7, "z": 3, "width": 4, "height": 3.5, "axis": "z"},
+    {"id":"sailmakers-threshold","x":18,"z":17,"width":1.75,"height":2.35,"axis":"z"}
   ],
   "rooms": [
     {"id": "produce-hall", "x": 0, "z": -3},
-    {"id": "auction-bay", "x": 3, "z": 3}
+    {"id": "auction-bay", "x": 3, "z": 3},
+    {"id":"sailmakers-kitchen","x":20.7,"z":16.8},
+    {"id":"sailmakers-loft","x":20.2,"z":18.95}
   ],
   "route": [
     {"x": 0, "z": -21},

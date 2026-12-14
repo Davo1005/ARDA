@@ -613,7 +613,7 @@ function harbourYard() {
 function upperStreet() {
   const m=mesh("cape-colour-street");
   for(const [z,d,h,y,wall] of [[5,5,5.2,.267,"sunWall"],[11,5.8,6.6,1.867,"apricot"],
-      [17,5.8,8,3.2,"mint"],[23,5.8,8.4,3.2,"harbourBlue"]]) {
+      [23,5.8,8.4,3.2,"harbourBlue"]]) {
     const x=18;
     box(m,"whitewash",x-.059,h-.40,z,.13,.097,d+.12);
     for(const side of [-1,1]) {

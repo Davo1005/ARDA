@@ -5,12 +5,22 @@ import { attachEmitterToPalm } from './remote-emitter.js';
 export const longHeldContacts = longEmitter.heldHandAnchorsPx;
 // The +Z end face is the visible end of the authored casing. Work in mesh
 // space once, then attach it with the same transform as the rendered vertices.
-function frontFaceCenter(vertices) {
+export function frontFaceCenter(vertices) {
   const z = vertices.reduce((end, point) => Math.max(end, point[2]), -Infinity);
   const cap = vertices.filter(point => z - point[2] < .00001);
   return [0, 1, 2].map(axis => cap.reduce((sum, point) => sum + point[axis], 0) / cap.length);
 }
-export const [longTipInWrist] = attachEmitterToPalm(1, [frontFaceCenter(longEmitter.mesh.vertices)]);
+// Mesh-space palm contacts shared by the first-person sprite and remote skeleton.
+const supports = new Map([
+  [19,[0,.070,.216]], [21,[0,.018,.204]], [22,[0,.005,.165]],
+  [24,[0,.048,.16]], [26,[0,.028,.129]], [27,[0,.045,.223]],
+  [28,[0,-.016,.108]], [29,[0,.043,.167]], [30,[0,.036,.182]],
+  [32,[0,.010,.118]], [33,[0,.035,.193]], [34,[0,.033,.081]]
+]);
+export function supportHandForSlot(slot) {
+  return slot === 1 ? longEmitter.handAnchors.handL : supports.get(slot);
+}
+
 // The forward pad sits inside the thumb side of the closed support hand.
 // The outer knuckles remain below and alongside its visible front surface.
 export const longLeftPalm = [-.034, -.033, .011];
@@ -45,10 +55,9 @@ function elbowFor(shoulder, wrist, upperLength, forearmLength, side) {
 
 // Precompute the closed chain once per cached rig, in the torso's coordinate
 // system. Stride, breathing and world rotation then carry both palms together.
-export function createLongHandPose(joints, jointTransform, transformPoint, compose) {
+export function createLongHandPose(joints, jointTransform, transformPoint, compose, slot, rearAnchor) {
   const index = new Map(joints.map((joint, i) => [joint.id, i]));
-  const { handR, handL } = longEmitter.handAnchors;
-  const [rear, front] = attachEmitterToPalm(1, [handR, handL]);
+  const [rear, front] = attachEmitterToPalm(slot, [rearAnchor, supportHandForSlot(slot)]);
   const origin = [0, 0, 0];
   const rightWrist = compose(jointTransform(origin,[0,-.45,0]),jointTransform(origin,[-.95,0,0]));
   const rearContact = [.145, .24, .205];

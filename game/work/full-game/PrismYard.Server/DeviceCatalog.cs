@@ -8,6 +8,11 @@ internal sealed record DeviceDefinition(int Slot, string Key, string Color, bool
 
 internal static class DeviceCatalog
 {
+    internal const int DefaultMatchSlot = 19; // M4A4
+    internal static bool IsFirearm(int slot) => slot is >= 18 and <= 34;
+    internal static bool IsKnife(int slot) => slot is >= 35 and <= 38;
+    internal static bool IsMatchSlot(int slot) => IsFirearm(slot) || IsKnife(slot);
+
     private const int CompactPulseStrength = 50;
     private static readonly DeviceDefinition[] Devices =
     [

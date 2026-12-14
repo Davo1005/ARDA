@@ -3,7 +3,7 @@
   "name": "Seoul",
   "country": "South Korea",
   "mapId": "prism-yard-seoul",
-  "halfSize": 27,
+  "halfSize": 37,
   "blocks": [
     { "id": "indigo-dyers", "kind": "building", "x": -12.8, "z": -15, "w": 8, "d": 8, "h": 4.2 },
     { "id": "paper-market", "kind": "building", "x": -12.8, "z": -5.8, "w": 8, "d": 8.6, "h": 5.1 },
@@ -24,7 +24,26 @@
     { "id": "gate-west", "kind": "pillar", "x": -4.8, "z": 18, "w": 1, "d": 2.4, "h": 4.6 },
     { "id": "gate-east", "kind": "pillar", "x": 4.8, "z": 18, "w": 1, "d": 2.4, "h": 4.6 },
     { "id": "upper-parapet-west", "kind": "wall", "x": 8.2, "z": 1, "w": 0.42, "d": 13, "h": 3.65 },
-    { "id": "upper-parapet-east", "kind": "wall", "x": 14.8, "z": 1, "w": 0.42, "d": 13, "h": 3.65 }
+    { "id": "upper-parapet-east", "kind": "wall", "x": 14.8, "z": 1, "w": 0.42, "d": 13, "h": 3.65 },
+    {"id": "hanok-west-limit", "kind": "wall", "x": -32, "z": 0, "w": 10, "d": 74, "h": 3.2},
+    {"id": "hanok-east-limit", "kind": "wall", "x": 32, "z": 0, "w": 10, "d": 74, "h": 3.2},
+    {"id": "hanok-south-limit", "kind": "wall", "x": 0, "z": -32, "w": 54, "d": 10, "h": 3.2},
+    {"id": "hanok-northwest-limit", "kind": "wall", "x": -14, "z": 32, "w": 26, "d": 10, "h": 3.2},
+    {"id": "hanok-northeast-limit", "kind": "wall", "x": 23.05, "z": 32, "w": 7.9, "d": 10, "h": 3.2},
+    {"id": "hanok-pine-planter", "kind": "wall", "x": 2.25, "z": 30.1, "w": 3.15, "d": 0.64, "h": 1.72},
+    {"id": "hanok-stair-edge", "kind": "wall", "x": -0.6, "z": 32.75, "w": 2.8, "d": 6.42, "h": 3.1},
+    {"id": "hanok-behind-pine", "kind": "wall", "x": 3.25, "z": 33.95, "w": 5.7, "d": 5.5, "h": 3.2},
+    {"id": "hanok-west-wall", "kind": "wall", "x": 6.2, "z": 33.28, "w": 0.27, "d": 6.2, "h": 4.45},
+    {"id": "hanok-east-wall", "kind": "wall", "x": 18.2, "z": 33.28, "w": 0.27, "d": 6.2, "h": 5},
+    {"id": "hanok-north-wall", "kind": "wall", "x": 12.2, "z": 36.25, "w": 12.25, "d": 0.3, "h": 5},
+    {"id": "hanok-front-post", "kind": "wall", "x": 6.72, "z": 30.3, "w": 1.06, "d": 0.3, "h": 4.45},
+    {"id": "hanok-dining-front", "kind": "wall", "x": 10.42, "z": 30.3, "w": 1.94, "d": 0.3, "h": 4.45},
+    {"id": "hanok-window-wall", "kind": "wall", "x": 14.82, "z": 30.3, "w": 6.86, "d": 0.34, "h": 2.28},
+    {"id": "hanok-inner-south", "kind": "wall", "x": 12.275, "z": 31.15, "w": 2.15, "d": 1.68, "h": 4.5},
+    {"id": "hanok-inner-north", "kind": "wall", "x": 12.275, "z": 35.56, "w": 2.15, "d": 1.42, "h": 4.5},
+    {"id": "hanok-dining-table", "kind": "wall", "x": 8.13, "z": 34.3, "w": 1.77, "d": 0.98, "h": 1.31},
+    {"id": "hanok-bowl-shelf", "kind": "wall", "x": 6.65, "z": 34.03, "w": 0.52, "d": 2.12, "h": 2.6},
+    {"id": "hanok-linen-chest", "kind": "wall", "x": 17.7, "z": 34.67, "w": 0.65, "d": 2.0, "h": 3.54}
   ],
   "spawns": {
     "cyan": [
@@ -50,10 +69,14 @@
   },
   "doors": [
     { "id": "market-hall-entry", "x": -3.5, "z": -4, "axis": "x", "width": 3.9, "height": 3.1 },
-    { "id": "hall-court-exit", "x": -1.9, "z": 7, "axis": "x", "width": 3.8, "height": 3.1 }
+    { "id": "hall-court-exit", "x": -1.9, "z": 7, "axis": "x", "width": 3.8, "height": 3.1 },
+    {"id": "hanok-street-door", "x": 8.35, "z": 30.3, "axis": "x", "width": 2.2, "height": 2.72},
+    {"id": "hanok-bedroom-door", "x": 11.48, "z": 33.42, "axis": "z", "width": 2.86, "height": 2.6}
   ],
   "rooms": [
-    { "id": "paper-hall", "x": -3.5, "z": 1 }
+    { "id": "paper-hall", "x": -3.5, "z": 1 },
+    {"id": "hanok-family-dining", "x": 9.6, "z": 33.3},
+    {"id": "hanok-ondol-bedroom", "x": 15.3, "z": 33}
   ],
   "landmarks": [
     { "id": "double-eaved-gate", "x": 0, "z": 18, "topHeight": 8.7, "baseBlock": "gate-west" }
@@ -85,7 +108,11 @@
   "walkSurfaces": [
     { "x": 11.5, "z": -12.5, "width": 6.2, "depth": 13, "axis": "z", "startY": 0, "endY": 3 },
     { "x": 11.5, "z": 1, "width": 6.2, "depth": 14, "axis": "z", "startY": 3, "endY": 3 },
-    { "x": 11.5, "z": 13.5, "width": 6.2, "depth": 11, "axis": "z", "startY": 3, "endY": 0 }
+    { "x": 11.5, "z": 13.5, "width": 6.2, "depth": 11, "axis": "z", "startY": 3, "endY": 0 },
+    {"id": "hanok-stone-entry", "x": 8.35, "z": 28.56, "width": 2.65, "depth": 3.48, "axis": "z", "startY": 0, "endY": 0.84},
+    {"id": "hanok-dining", "x": 8.7, "z": 33.29, "width": 5.0, "depth": 6.18, "axis": "x", "startY": 0.84, "endY": 0.84},
+    {"id": "hanok-inner-stair", "x": 12.275, "z": 33.415, "width": 2.15, "depth": 2.86, "axis": "x", "startY": 0.84, "endY": 2.02},
+    {"id": "hanok-ondol", "x": 15.81, "z": 33.29, "width": 4.92, "depth": 6.18, "axis": "x", "startY": 2.02, "endY": 2.02}
   ],
   "wallProbe": {
     "from": { "x": -3.5, "z": 1 },

@@ -6,12 +6,13 @@ import { mouldedGrip } from "../../../devices/cast-casing.js";
 // describe only a closed game surface. Positive horizontal goes towards +Z.
 const grid = 0.008;
 const palette = {
-  metal: "#707673", bevel: "#959c96", polymer: "#434843", rubber: "#343a37",
-  seam: "#303735", inset: "#48504c", skinPanel: "#69716e", skinTrim: "#87908b", skinFront: "#5a615c"
+  metal: "#484d4e", bevel: "#717875", polymer: "#363936", rubber: "#292c2a",
+  seam: "#242827", inset: "#343b3b", skinPanel: "#484f4e", skinTrim: "#606866", skinFront: "#424944", graphite: "#252b2d", brushed: "#69716e",
+  stamp: "#8e9490", darkEdge: "#404744"
 };
 
-export function exterior(id) {
-  const art = device(id, palette);
+export function exterior(id, finishes = {}) {
+  const art = device(id, {...palette, ...finishes});
   art.gripCenter = [0, -0.032, 0];
   art.wrapSkinSurface = "skinTrim";
   art.frontSkinSurface = "skinFront";
@@ -98,4 +99,22 @@ export function roundel(art, z, y, radiusZ, radiusY, width, surface, rim) {
     return [z+radiusZ*Math.cos(angle),y+radiusY*Math.sin(angle)];
   });
   shape(art,profile,width,surface,rim);
+}
+
+// Faceted surfaces catch highlights when the prop turns in the player's view.
+// Each ring is a point along the painted silhouette and its illustration radius.
+export function turnedSurface(art, height, rings, material, endMaterial = material) {
+  const sides = 16;
+  const rows = rings.map(([forward, radius]) => Array.from({length:sides}, (_, i) => {
+    const angle = i * Math.PI * 2 / sides;
+    return [Math.cos(angle)*radius*grid, (height + Math.sin(angle)*radius)*grid, forward*grid];
+  }));
+  face(art.mesh, endMaterial, [...rows[0]].reverse());
+  for (let row=1; row<rows.length; row++) {
+    for (let i=0; i<sides; i++) {
+      const j=(i+1)%sides;
+      face(art.mesh, material, [rows[row-1][i],rows[row-1][j],rows[row][j],rows[row][i]]);
+    }
+  }
+  face(art.mesh, endMaterial, rows.at(-1));
 }

@@ -1,10 +1,12 @@
+import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
+import {crouchDrop, eyeHeight} from "./movement-stance.js";
 import {usesGleamFeedback} from './catalog-use-feedback.js';
 import {getAvatarModel, sampleAvatarPose} from "./avatar-model.js";
-import {echoPoseForPlayer, equipAvatar, skinForPlayerDevice} from "./loadout-model.js";
-import {createLongHandPose, longTipInWrist} from "./long-hand-pose.js";
+import {echoPoseForPlayer, equipAvatar, selectedProp, skinForPlayerDevice} from "./loadout-model.js";
+import {createLongHandPose, frontFaceCenter, supportHandForSlot} from "./long-hand-pose.js";
 import {poseStationRadioArm, sceneDrawsHand} from "./station-radio-arm.js";
 import {applyExpansionArmPose, expansionFlightFaces} from "./expansion-action-view.js";
-import {bindEmitterGrain, emitterGrainMaterial, emitterGrainUV, gripCenterForSlot, remoteEmitterLight} from "./remote-emitter.js";
+import {attachEmitterToPalm, bindEmitterGrain, emitterGrainMaterial, emitterGrainUV, gripCenterForSlot, remoteEmitterLight} from "./remote-emitter.js";
 import {quantizeEmitterExposure} from "./loadout-material.js";
 import {walkSurfaceHeight} from "./solo-camera.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
@@ -311,8 +313,14 @@ function rigFor(rival) {
       }
     }
     const rig=compileRig({...model,materials});
-    if(rival.activeSlot===1) {
-      rig.longHands=createLongHandPose(rig.joints,jointTransform,transformPoint,compose);
+    if(supportHandForSlot(rival.activeSlot)) {
+      rig.longHands=createLongHandPose(rig.joints,jointTransform,transformPoint,compose,rival.activeSlot,gripCenterForSlot(rival.activeSlot));
+    }
+    if (isFirearm(rival.activeSlot)) {
+      const prop = selectedProp(rival.activeSlot, skinId);
+      const tip = frontFaceCenter(prop.mesh.vertices);
+      rig.weaponTip = gripCenterForSlot(rival.activeSlot)
+        ? attachEmitterToPalm(rival.activeSlot,[tip])[0] : tip.map((n,i)=>n+prop.pivot[i]);
     }
     rigs.set(key,rig);
   }
@@ -323,10 +331,22 @@ function poseMatrices(rival,now,rig,heightAt) {
   // Server y already includes the walk surface. Legacy floors supply a small visual offset.
   const support = heightAt?.supportAt?.(rival.x,rival.z);
   const rootY = support === undefined ? (heightAt?.(rival.x,rival.z) ?? 0) + (rival.y ?? 0) : rival.y ?? support;
-  const root = jointTransform([rival.x, rootY, rival.z], [0,rival.yaw,0]);
+  const hipsY = rootY - (rival.crouching ? crouchDrop : 0);
+  const root = jointTransform([rival.x, hipsY, rival.z], [0,rival.yaw,0]);
   const stride=rival.grounded===false?0:(rival.walkAmount??0);
   const walkPose=sampleAvatarPose(rival.modelId ?? rival.model ?? "fitter",now/1000,rival.walkPhase??0,stride,rival.radioInHand ? 0 : rival.activeSlot);
   const pose=(rival.radioInHand || reducedMotion?.matches) ? walkPose : applyExpansionArmPose(walkPose,rival);
+  if(rival.crouching){
+    pose.torso[0]+=.15;
+    pose.head[0]-=.12;
+    for(const side of ["L","R"]){
+      pose["thigh"+side][0]-=1;
+      pose["shin"+side][0]+=2;
+      pose["foot"+side][0]-=1;
+    }
+  }else if(rival.sprinting){
+    pose.torso[0]+=.12*stride;
+  }
   if(!reducedMotion?.matches && rival.longHitStrength>0){
     const [tilt,turn,roll]=pose.torso;
     // A brief shoulder dip reads from the front, even while the trace crosses the vest.
@@ -358,10 +378,10 @@ function poseMatrices(rival,now,rig,heightAt) {
 // Called for an accepted Long use. Sample the same rig and ground adjustment
 // that its observer sees, including torso motion and the attached hand.
 export function longEmitterTip(player,now,heightAt) {
-  if(player?.activeSlot!==1)return null;
+  if(!isFirearm(player?.activeSlot))return null;
   const rig=rigFor(player);
   const wrist=rig.joints.findIndex(joint=>joint.id==="handR");
-  return transformPoint(poseMatrices(player,now,rig,heightAt)[wrist],longTipInWrist);
+  return transformPoint(poseMatrices(player,now,rig,heightAt)[wrist],rig.weaponTip);
 }
 
 // A brief ARDA ring at the animated hand is visible to the other player on a hit or miss.
@@ -470,7 +490,7 @@ export class MechanicRenderer {
 const rgba=new Uint8ClampedArray(4);
 function deviceExposure(rival,lookup){
   if(!lookup || !gripCenterForSlot(rival.activeSlot))return 1;
-  return quantizeEmitterExposure(lookup(rival.x,rival.z,1.33+(rival.y??0)));
+  return quantizeEmitterExposure(lookup(rival.x,rival.z,eyeHeight(rival)));
 }
 
 const pixel=new Uint32Array(rgba.buffer);

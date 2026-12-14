@@ -2,6 +2,7 @@ import layout from "../../maps/stockholm.json" with {type: "json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {exchangeMaterials, marketArchitecture} from "./exchange-architecture.js";
 import {drawWaterfrontTerrain, waterfrontInstance, waterfrontMaterials, waterfrontMesh} from "./waterfront.js";
+import {makePilotHouse} from "./pilot-house.js";
 
 const colors = {
   granite: "#958e87", graniteLight: "#c9bdb0", setts: "#b2a89b", cobble: "#827f7d",
@@ -133,7 +134,7 @@ function layBridgePaving(surface) {
   }
 }
 
-for (const surface of layout.walkSurfaces) {
+for (const surface of layout.walkSurfaces.filter(s=>!s.id.startsWith("pilot-"))) {
   const l=surface.x-surface.width/2, r=l+surface.width;
   const n=surface.z-surface.depth/2, f=n+surface.depth;
   const corners=[[l,n],[l,f],[r,f],[r,n]].map(([x,z])=>[x,heightOn(surface,x,z),z]);
@@ -219,7 +220,9 @@ function townhouse(b,i) {
     }
   }
 }
-layout.blocks.filter(b=>b.kind==="gable").forEach(townhouse);
+layout.blocks.filter(b=>b.kind==="gable" || b.id==="ochre-gable").forEach((b,i)=>{
+  if(b.id!=="ochre-gable") townhouse(b,i);
+});
 // The opposite banks continue beyond the play boundary as a roofline.
 for(let i=0;i<12;i++) {
   const side=i%2 ? -1 : 1, z=i<6 ? -38 : 39;
@@ -285,7 +288,8 @@ face(clock,"linen",dial);
 strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x-.38,7.04,dialZ-.04],.072);
 strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x+.16,7.36,dialZ-.04],.055);
 
-const meshes=[streets,water,bridges,houses,market,clock,marketArchitecture(layout)];
+const marketLayout={...layout,doors:layout.doors.filter(d=>d.id!=="pilot-front-door")};
+const meshes=[streets,water,bridges,houses,market,clock,marketArchitecture(marketLayout),makePilotHouse(layout)];
 export const worldScene={
   drawBackground:drawWaterfrontTerrain,
   materials, meshes:[...meshes,waterfrontMesh], instances:[...meshes.map(m=>instance(m.id,0,0,0)),waterfrontInstance],

@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace PrismYard.Server;
 
 internal sealed record ClientCommand(string? Type, double? Forward, double? Strafe, double? Yaw, int? Slot = null,
-    string? Command = null, long? Sequence = null)
+    string? Command = null, long? Sequence = null, bool Crouch = false, bool Sprint = false)
 {
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraFields { get; init; }

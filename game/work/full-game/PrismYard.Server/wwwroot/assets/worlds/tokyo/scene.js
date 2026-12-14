@@ -8,9 +8,12 @@ import { applyMarketDistrict } from "./market-district.js";
 import { applyMarketDistrictArt } from "./market-district-art.js";
 import { applyMarketHorizon } from "./market-horizon.js";
 import { preserveMarketRidges } from "./market-ridges.js";
+import { applyPrintmakersHouse } from "./printmakers-house.js";
+import { finishPrintmakersHouse } from "./printmakers-interior.js";
 
 const market = applyMarketMaterials(applyWestRoad(applyShopWindow(street)));
 const district = applyMarketDistrict(applyMarketWindowLight(market));
-export const worldScene = preserveMarketRidges(applyMarketHorizon(applyMarketDistrictArt(district)));
+const house = applyPrintmakersHouse(applyMarketDistrictArt(district));
+export const worldScene = preserveMarketRidges(applyMarketHorizon(finishPrintmakersHouse(house)));
 export const ambientUrl = new URL("./station-street.wav", import.meta.url).href;
 export const entryRadioUrl = new URL("./tokyo-radio-performance.wav", import.meta.url).href;

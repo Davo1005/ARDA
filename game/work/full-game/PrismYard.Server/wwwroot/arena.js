@@ -1,3 +1,4 @@
+import { isFirearm, scopeSlot } from "./assets/loadout/ui/device-tiles.js";
 import {worldArt, SoftwareWorld, floorMaterialLookup, worldEffectFaces, longEmitterTip, catalogReleaseFaces} from "./world-renderer.js";
 import {DepotRenderer,worldTriangles} from "./depot-renderer.js";
 import {HeldDeviceView} from "./loadout-view.js";
@@ -11,10 +12,30 @@ import {expansionActorView} from "./expansion-action-view.js";
 import {ZoneRenderer} from "./zone-renderer.js";
 import {LongEmitterFeedback} from "./long-emitter-feedback.js";
 
+import {eyeHeight} from "./movement-stance.js";
+
 const teams = {
   cyan: ["#c3fff0","#65f1db","#3abdc2","#248a9f","#254b6c"],
   amber: ["#fff0be","#ffbb69","#f09357","#be5f4b","#834663"]
 };
+
+function drawScope(ctx, width, height) {
+  const radius = Math.min(width, height) * .47;
+  const x = width / 2, y = height / 2;
+  ctx.save();
+  ctx.fillStyle = "#111314";
+  ctx.beginPath();
+  ctx.rect(0, 0, width, height);
+  ctx.arc(x, y, radius, 0, Math.PI * 2, true);
+  ctx.fill("evenodd");
+  ctx.lineWidth = 1.25;
+  ctx.strokeStyle = "#16181a";
+  ctx.beginPath();
+  ctx.moveTo(x - radius, y); ctx.lineTo(x + radius, y);
+  ctx.moveTo(x, y - radius); ctx.lineTo(x, y + radius);
+  ctx.stroke();
+  ctx.restore();
+}
 
 function polygon(ctx, color, points) {
   ctx.beginPath();
@@ -220,7 +241,8 @@ export class ArenaView {
     const width=Math.min(1440,Math.max(1,Math.round(canvas.clientWidth)));
     const height=Math.max(1,Math.round(width*canvas.clientHeight/Math.max(1,canvas.clientWidth)));
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
-    const horizon=height/2, focal=Math.min(width*.77,height*1.25),eye=1.33+(camera.y??0);
+    const scoped=active && this.scoped && player.activeSlot===scopeSlot;
+    const horizon=height/2, focal=Math.min(width*.77,height*1.25)*(scoped ? 3 : 1),eye=eyeHeight(camera);
     const longMotion=this.heldDevice.observe(active && this.scene ? player : null,now);
     if(longMotion){
       // A crop anchored at the top keeps the canvas covered as the world dips.
@@ -278,7 +300,7 @@ export class ArenaView {
     }
     const held=active ? actorView(echoAppearance(player,echoMarks)) : null;
     const exposure=held && hasHeldEmitterArt(held.activeSlot) ? this.lightAt(camera.x,camera.z,eye) : 1;
-    const longFrame=!hideHeldDevice && held?.activeSlot===1 ? this.heldDevice.frame(ctx,held,now,exposure,longMotion) : undefined;
+    const longFrame=!hideHeldDevice && !scoped && isFirearm(held?.activeSlot) ? this.heldDevice.frame(ctx,held,now,exposure,longMotion) : undefined;
     const carrierOrigin=this.heldDevice.takeCarrierOrigin(ctx,longFrame,camera,yaw,eye,focal);
     const longTrace=this.longEmitterFeedback.faces(now,carrierOrigin,{camera,yaw,eye,focal,width,height});
     if(longTrace.length)faces=faces.concat(longTrace);
@@ -297,7 +319,9 @@ export class ArenaView {
         }
         drawBeaconMap(ctx,this.layout,player,effects.beacons,this.beaconIcon);
       }
-      if(!hideHeldDevice){
+      if(scoped){
+        drawScope(ctx,width,height);
+      }else if(!hideHeldDevice){
         const echoPrism=held.activeSlot===9 && (held.weaponId??held.deviceKey)==="echo-prism";
         if(echoPrism||deviceForSlot(held.activeSlot)){
           this.heldDevice.draw(ctx,held,now,exposure,longMotion,longFrame);

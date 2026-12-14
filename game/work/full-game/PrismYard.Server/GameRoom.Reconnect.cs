@@ -29,6 +29,7 @@ internal sealed partial class GameRoom
             AdvanceGame();
             if (!players.Contains(player) || !returns.Hold(player, roundId)) return false;
             CancelDeviceEffects(player);
+            player.Loadout.ActiveMagazine?.CancelReload();
             players.Remove(player);
             moderationCloses.Remove(player);
             player.SetInput(0, 0, player.Yaw);

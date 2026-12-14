@@ -65,7 +65,19 @@
     {"id": "market-outer-4", "kind": "district-railing", "x": 30.0, "z": -6.325, "w": 0.18, "d": 15.35, "h": 1.08},
     {"id": "market-outer-5", "kind": "district-railing", "x": 44.5, "z": -14.0, "w": 29, "d": 0.18, "h": 1.08},
     {"id": "market-outer-6", "kind": "district-railing", "x": 59.0, "z": 2.0, "w": 0.18, "d": 32, "h": 1.08},
-    {"id": "market-outer-7", "kind": "district-railing", "x": 46.5, "z": 18.0, "w": 25, "d": 0.18, "h": 1.08},
+    {"id": "market-outer-7", "kind": "district-railing", "x": 39.3, "z": 18.0, "w": 10.6, "d": 0.18, "h": 1.08},
+    {"id": "market-outer-7-east", "kind": "district-railing", "x": 53, "z": 18, "w": 12, "d": 0.18, "h": 1.08},
+    {"id":"house-west","kind":"house-wall","x":44,"z":24.8,"w":0.20,"d":7.6,"h":6.68},
+    {"id":"house-east","kind":"house-wall","x":52,"z":24.8,"w":0.20,"d":7.6,"h":6.68},
+    {"id":"house-north","kind":"house-wall","x":48,"z":28.6,"w":8,"d":0.20,"h":6.68},
+    {"id":"house-south-west","kind":"house-wall","x":44.4,"z":21,"w":0.8,"d":0.20,"h":6.68},
+    {"id":"house-south-east","kind":"house-wall","x":49.4,"z":21,"w":5.2,"d":0.20,"h":6.68},
+    {"id":"house-sink","kind":"house-furnishing","x":48.42,"z":23.65,"w":0.72,"d":2.5,"h":1.25},
+    {"id":"house-dining-table","kind":"house-furnishing","x":47.05,"z":25.33,"w":1.04,"d":1.36,"h":1.13},
+    {"id":"house-tea-table","kind":"house-furnishing","x":49.52,"z":24.55,"w":0.84,"d":1.24,"h":3.91},
+    {"id":"house-court-west","kind":"house-wall","x":44.52,"z":19.5,"w":0.16,"d":3,"h":1.54},
+    {"id":"house-court-east","kind":"house-wall","x":47.08,"z":19.5,"w":0.16,"d":3,"h":1.54},
+    {"id":"house-loft-edge","kind":"house-rail","x":49,"z":24,"w":0.12,"d":6,"h":4.46},
     {"id": "market-outer-8", "kind": "district-railing", "x": 34.0, "z": 26.2, "w": 0.18, "d": 16.4, "h": 1.08},
     {"id": "market-outer-9", "kind": "district-railing", "x": 15.225, "z": 34.4, "w": 37.55, "d": 0.18, "h": 1.08},
     {"id": "market-outer-10", "kind": "district-railing", "x": -3.55, "z": 30.2, "w": 0.18, "d": 8.4, "h": 1.08},
@@ -88,13 +100,16 @@
     {"id": "market-print-workshop-west", "x": 44, "z": 10.0, "axis": "z", "width": 2.8, "height": 2.55},
     {"id": "market-print-workshop-east", "x": 52, "z": 10.0, "axis": "z", "width": 2.8, "height": 2.55},
     {"id": "market-fish-hall-south", "x": 39.0, "z": -9, "axis": "x", "width": 2.8, "height": 2.55},
-    {"id": "market-fish-hall-north", "x": 39.0, "z": 0, "axis": "x", "width": 2.8, "height": 2.55}
+    {"id": "market-fish-hall-north", "x": 39.0, "z": 0, "axis": "x", "width": 2.8, "height": 2.55},
+    {"id":"printmakers-house-entry","x":45.8,"z":21,"axis":"x","width":2,"height":2.55}
   ],
   "rooms": [
     { "id": "under-the-railway", "x": 0, "z": 3 },
     {"id": "market-tea-house", "x": 37.0, "z": 10.0},
     {"id": "market-print-workshop", "x": 48.0, "z": 10.0},
-    {"id": "market-fish-hall", "x": 39.0, "z": -4.5}
+    {"id": "market-fish-hall", "x": 39.0, "z": -4.5},
+    {"id":"printmakers-kitchen","x":46.5,"z":23},
+    {"id":"printmakers-tatami","x":50.7,"z":22}
   ],
   "landmarks": [
     { "id": "signed-railway-viaduct", "x": -8.6, "z": 0.2, "topHeight": 8.38, "baseBlock": "west-south-pier" }
@@ -113,7 +128,15 @@
   "walkSurfaces": [
     {"x": 56, "z": -7, "width": 4, "depth": 8, "axis": "z", "startY": 0, "endY": 1.6},
     {"x": 56, "z": 2, "width": 4, "depth": 10, "axis": "z", "startY": 1.6, "endY": 1.6},
-    {"x": 56, "z": 11, "width": 4, "depth": 8, "axis": "z", "startY": 1.6, "endY": 0}
+    {"x": 56, "z": 11, "width": 4, "depth": 8, "axis": "z", "startY": 1.6, "endY": 0},
+    {"x":45.8,"z":19.5,"width":2.4,"depth":3,"axis":"z","startY":0,"endY":0.36},
+    {"x":46.5,"z":22.5,"width":5,"depth":3,"axis":"z","startY":0.36,"endY":0.36},
+    {"x":45,"z":25.5,"width":2,"depth":3,"axis":"z","startY":0.36,"endY":1.96},
+    {"x":47.5,"z":25.5,"width":3,"depth":3,"axis":"z","startY":0.36,"endY":0.36},
+    {"x":45,"z":27.8,"width":2,"depth":1.6,"axis":"z","startY":1.96,"endY":1.96},
+    {"x":48,"z":27.8,"width":4,"depth":1.6,"axis":"x","startY":1.96,"endY":3.56},
+    {"x":51,"z":27.8,"width":2,"depth":1.6,"axis":"z","startY":3.56,"endY":3.56},
+    {"x":50.5,"z":24,"width":3,"depth":6,"axis":"z","startY":3.56,"endY":3.56}
   ],
   "district": {
     "id": "station-market",

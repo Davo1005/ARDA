@@ -3,7 +3,7 @@ namespace PrismYard.Server;
 internal sealed partial class GameRoom
 {
     private const string GunGameMode = "gun-game";
-    private static readonly int[] GunGameSlots = [1, 2, 10];
+    private static readonly int[] GunGameSlots = [DeviceCatalog.DefaultMatchSlot, 18, 33];
     private string? gunGameWinnerId;
 
     private void ResetGunGame()

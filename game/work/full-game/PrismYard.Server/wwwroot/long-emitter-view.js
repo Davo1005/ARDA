@@ -1,3 +1,4 @@
+import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
 // These curves affect the local canvas only. The world trace uses the accepted
 // server endpoint even while the foreground artwork is settling.
 export function longUseOffset(elapsedMs) {
@@ -10,7 +11,7 @@ export function longUseOffset(elapsedMs) {
 export function acceptedLongUse(player, previous) {
   const use = player.lastLongUse;
   if (!previous || previous.id !== player.id || previous.spawnSequence !== player.spawnSequence) return null;
-  if (player.activeSlot !== 1 || use?.sourceId !== player.id || use.pulseSequence !== player.pulseSequence ||
+  if (!isFirearm(player.activeSlot) || use?.sourceId !== player.id || use.pulseSequence !== player.pulseSequence ||
       !(player.pulseSequence > previous.pulseSequence)) return null;
   return use.outcome === 'hit' || use.outcome === 'miss' ? use : null;
 }

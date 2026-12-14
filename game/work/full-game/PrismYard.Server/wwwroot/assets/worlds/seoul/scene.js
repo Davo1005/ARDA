@@ -1,3 +1,4 @@
+import {buildPineHanok} from "./pine-hanok.js";
 import layout from "../../maps/seoul.json" with {type:"json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {materials} from "./materials.js";
@@ -160,6 +161,7 @@ function rampPoint(s,side,t) {
   return [s.x+side*s.width/2,s.startY+(s.endY-s.startY)*t+.018,s.z+(t-.5)*s.depth];
 }
 for(const s of layout.walkSurfaces) {
+  if(s.id?.startsWith("hanok-")) continue;
   face(terrace,"sandstone",[rampPoint(s,-1,0),rampPoint(s,-1,1),rampPoint(s,1,1),rampPoint(s,1,0)]);
   for(const side of [-1,1]) {
     const a=rampPoint(s,side,0), b=rampPoint(s,side,1);
@@ -195,6 +197,8 @@ box(horizon,"lacquer",5,23.6,38,.24,4.35,.24);
 buildPaperCourt(section("market-portico"), section("drying-room"), section("north-court"), roof);
 buildRidgeQuarter(section("west-ridge-quarter"));
 finishPassage(section("terrace-coping"),section("gate-joinery"),section("hall-thresholds"));
+
+buildPineHanok(section("pine-hanok"), roof, layout);
 
 export const worldScene = {
   surfaceAtlas:{url:new URL("./market-finishes.png",import.meta.url).href},

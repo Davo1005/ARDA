@@ -9,7 +9,14 @@
     { "id": "central-canal", "kind": "water", "x": 0, "z": -7.45, "w": 9, "d": 25.1, "h": 0.1 },
     { "id": "north-canal", "kind": "water", "x": 0, "z": 21.55, "w": 9, "d": 20.9, "h": 0.1 },
     { "id": "south-gable", "kind": "gable", "x": -24, "z": -25.7, "w": 8, "d": 8, "h": 6.4 },
-    { "id": "ochre-gable", "kind": "gable", "x": -16.9, "z": -26, "w": 5.6, "d": 7.4, "h": 8.2 },
+    { "id": "ochre-gable", "kind": "pilot-wall", "x": -16.9, "z": -22.44, "w": 5.6, "d": 0.28, "h": 8.2 },
+    { "id": "pilot-south-wall", "kind": "pilot-wall", "x": -16.9, "z": -29.56, "w": 5.6, "d": 0.28, "h": 8.2 },
+    { "id": "pilot-west-wall", "kind": "pilot-wall", "x": -19.56, "z": -26, "w": 0.28, "d": 6.84, "h": 8.2 },
+    { "id": "pilot-east-south", "kind": "pilot-wall", "x": -14.24, "z": -27.07, "w": 0.28, "d": 4.70, "h": 8.2 },
+    { "id": "pilot-east-north", "kind": "pilot-wall", "x": -14.24, "z": -22.76, "w": 0.28, "d": 0.36, "h": 8.2 },
+    { "id": "pilot-table", "kind": "home-furniture", "x": -16.35, "z": -24.95, "w": 1.22, "d": 0.72, "h": 1.15 },
+    { "id": "pilot-stove", "kind": "home-furniture", "x": -14.9, "z": -25.12, "w": 0.75, "d": 0.58, "h": 1.37 },
+    { "id": "pilot-bed", "kind": "home-furniture", "x": -15.95, "z": -28.87, "w": 2.02, "d": 0.96, "h": 3.82 },
     { "id": "east-rose", "kind": "gable", "x": 16, "z": -14.8, "w": 6, "d": 8, "h": 6.3 },
     { "id": "east-sienna", "kind": "gable", "x": 15.8, "z": -4.8, "w": 6.4, "d": 7, "h": 7.8 },
     { "id": "east-butter", "kind": "gable", "x": 17, "z": 19.9, "w": 6.2, "d": 8, "h": 7.1 },
@@ -59,13 +66,22 @@
     { "id": "bridge-gallery", "x": 2.5, "z": 8, "width": 17, "depth": 6, "axis": "x", "startY": 3.2, "endY": 3.2 },
     { "id": "east-descent", "x": 17.5, "z": 8, "width": 13, "depth": 6, "axis": "x", "startY": 3.2, "endY": 0 },
     { "id": "copper-terrace", "x": 8.5, "z": 15.5, "width": 5, "depth": 9, "axis": "z", "startY": 3.2, "endY": 3.2 },
-    { "id": "quay-descent", "x": 8.5, "z": 25.25, "width": 5, "depth": 10.5, "axis": "z", "startY": 3.2, "endY": 0 }
+    { "id": "quay-descent", "x": 8.5, "z": 25.25, "width": 5, "depth": 10.5, "axis": "z", "startY": 3.2, "endY": 0 },
+    { "id": "pilot-street-rise", "x": -12.1, "z": -23.82, "width": 1.6, "depth": 2.40, "axis": "x", "startY": 0.36, "endY": 0 },
+    { "id": "pilot-stoop", "x": -13.5, "z": -23.82, "width": 1.2, "depth": 2.40, "axis": "x", "startY": 0.36, "endY": 0.36 },
+    { "id": "pilot-kitchen", "x": -16.05, "z": -23.90, "width": 3.9, "depth": 3.2, "axis": "z", "startY": 0.36, "endY": 0.36 },
+    { "id": "pilot-stair-foot", "x": -18.85, "z": -22.875, "width": 1.7, "depth": 1.15, "axis": "z", "startY": 0.36, "endY": 0.36 },
+    { "id": "pilot-stairs", "x": -18.85, "z": -25.475, "width": 1.7, "depth": 4.05, "axis": "z", "startY": 3.22, "endY": 0.36 },
+    { "id": "pilot-upper-landing", "x": -16.90, "z": -28.60, "width": 5.6, "depth": 2.2, "axis": "z", "startY": 3.22, "endY": 3.22 },
+    { "id": "pilot-bedroom", "x": -16.05, "z": -26.50, "width": 3.9, "depth": 2, "axis": "z", "startY": 3.22, "endY": 3.22 }
   ],
   "doors": [
     { "id": "quay-door", "x": -16, "z": -7, "width": 4, "height": 3.15 },
-    { "id": "stone-lane-door", "x": -20.75, "z": 0, "width": 3.5, "height": 3.15 }
+    { "id": "stone-lane-door", "x": -20.75, "z": 0, "width": 3.5, "height": 3.15 },
+    { "id": "pilot-front-door", "x": -14.1, "z": -23.83, "width": 1.78, "height": 2.38 }
   ],
   "routes": {
+    "pilotHouse": [[-10,-17],[-10,-23.83],[-13.45,-23.83],[-15.45,-23.83],[-15.45,-23.15],[-18.78,-23.15],[-18.78,-25.48],[-18.78,-28.04],[-17.58,-28.04],[-17.58,-26.68],[-15.12,-26.68]],
     "market": [
       [-10, -17],
       [-10, -7],

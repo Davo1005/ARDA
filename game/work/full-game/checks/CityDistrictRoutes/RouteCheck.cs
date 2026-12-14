@@ -49,7 +49,7 @@ internal static class RouteCheck
         return new { visits, openings };
     }
 
-    private static double WalkAndStop(SimulatedPlayer player, Stop target, ServerPhysics physics)
+    internal static double WalkAndStop(SimulatedPlayer player, Stop target, ServerPhysics physics)
     {
         var from = player.Feet;
         var distance = double.Hypot(target.X - from.X, target.Z - from.Z);

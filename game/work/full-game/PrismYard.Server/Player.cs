@@ -39,6 +39,10 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     public bool IsMoving { get; private set; }
     public double Y => movement.Y;
     public bool Grounded => movement.Grounded;
+    public bool Crouching { get; private set; }
+    public bool Sprinting { get; private set; }
+    public double StanceSpeedScale => Crouching ? .5 : Sprinting ? 1.4 : 1;
+    public double StanceLowering => Crouching ? .38 : 0;
     public int LandingSequence => movement.LandingSequence;
     public int WallContactSequence => movement.WallContactSequence;
     public double Yaw { get; private set; }
@@ -62,8 +66,13 @@ internal sealed class Player(string name, string team, string model = PlayerMode
         SpawnSequence++;
     }
 
-    public void SetInput(double newForward, double newStrafe, double yaw)
+    public void SetInput(double newForward, double newStrafe, double yaw) =>
+        SetMovementInput(newForward, newStrafe, yaw, crouch: false, sprint: false);
+
+    public void SetMovementInput(double newForward, double newStrafe, double yaw, bool crouch, bool sprint)
     {
+        Crouching = crouch;
+        Sprinting = sprint && !crouch && (newForward != 0 || newStrafe != 0);
         forward = Math.Clamp(newForward, -1, 1);
         strafe = Math.Clamp(newStrafe, -1, 1);
         Yaw = yaw;

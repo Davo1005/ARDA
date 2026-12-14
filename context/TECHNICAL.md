@@ -29,9 +29,11 @@ For the retained movement regression:
 ```text
 dotnet publish game/work/full-game/PrismYard.Server -o .local-check/published
 dotnet run --project game/qa/FlatWorldChecks -- .local-check/published .local-check/flat-world.json
+dotnet run --project game/qa/FlatWorldChecks -- --stances .local-check/published
+dotnet run --project game/work/full-game/checks/CityDistrictRoutes -- --houses .local-check/published
 ```
 
-This exercises walking, brake, jump, landing, and repeatable sampling through the server physics. For individual city route probes see [CityDistrictRoutes](../game/work/full-game/checks/CityDistrictRoutes). The history includes earlier test results for modes, account access, economy, cosmetics, first/third-person feedback and multiplayer. Those historical results identify useful regression cases; a new acceptance requires a run against the exact proposed build.
+The checks cover walking, braking, jumping, landing, crouch/sprint precedence and the knife movement bonus. In a room or in Explore, hold Shift while moving to sprint and hold Ctrl or C to crouch. For individual city route probes see [CityDistrictRoutes](../game/work/full-game/checks/CityDistrictRoutes). The history includes earlier test results for modes, account access, economy, cosmetics, first/third-person feedback and multiplayer. Those historical results identify useful regression cases; a new acceptance requires a run against the exact proposed build.
 
 ### Editing the trailer
 

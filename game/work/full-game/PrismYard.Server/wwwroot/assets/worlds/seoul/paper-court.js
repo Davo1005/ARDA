@@ -120,9 +120,9 @@ function courtEnd(court, roof) {
     }
   }
   gallery(court,roof,-9.3,30.8,10.5,4,.55);
-  gallery(court,roof,8.2,32.4,7.8,3,1.08);
+  // The playable Pine Court hanok occupies the eastern wing.
   gallery(court,roof,.65,37.4,8,3,3.05);
-  for(const [x,w,z] of [[-16.9,4.6,29.4],[-3.61,.55,30.1],[2.25,3.15,30.1],[15.4,6.7,31.1]]) {
+  for(const [x,w,z] of [[-16.9,4.6,29.4],[-3.61,.55,30.1],[2.25,3.15,30.1]]) {
     box(court,"smokedStone",x,.52,z,w,1.04,.57);
     box(court,"lime",x,1.31,z,w,.56,.45);
     box(court,"tile",x,1.65,z,w+.22,.18,.81);

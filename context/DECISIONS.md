@@ -1,5 +1,9 @@
 # Founder decisions and open commitments
 
+## December 14 gameplay update
+
+The founder supplied a visual reference for the weapons in the original roster and requested an AWP scope, crouching, sprinting, a speed bonus while holding a knife, and silent city ambience and movement. The match and lobby now use the roster from the [original equipment brief](../tasks/company/arda-ten-worlds.md). The team chose the M4A4 as the default, 3× magnification for the AWP and an 18% movement bonus for the four knives. [Controls and local access](START-HERE.md)
+
 ## What the founder wants to see in the game
 
 - **ARDA** is the player-facing name. `PrismYard` remains in source paths, namespaces and older tickets. The order is web, desktop, mobile. Hosting the web game awaits a separate founder instruction. Desktop and mobile clients have not been delivered. Matchmaking, invitations, reconnect and competitive rating use platform-specific groups. Cross-platform account or inventory portability is undecided.
@@ -11,7 +15,9 @@
 - Shooting feedback must be legible to the user and observer. The team worked on a visible firing action, hit/miss and armor/health, a reaction on the hit character, sound, two-hand support on long equipment, a larger ammo supply and pressing Fire on an empty magazine to trigger the same reload as R. Bot armor can absorb the first hits before health starts to fall. Use ordinary Practice, the visible HUD and both viewpoints when reviewing regressions.
 - Twenty-one unpainted base models and ten authored finishes per model were delivered. Check purchases, model-specific equipping, player/observer agreement, returning to the original selection and inventory persistence. Shop currency and payment runs in the archived tests are test values. A real money checkout, external Gmail reception, or external voice communication needs its own evidence.
 
-## Outstanding work at the stop
+## Commitments recorded at the original production stop
+
+On December 14 the founder resumed local work in one CO chat. All ten furnished homes are available in ordinary play. The original stop record below establishes the starting point. Current measurements and assignments are recorded with the tested releases. [Two-player route results](RESIDENTIAL-MULTIPLAYER.md) · [Finance measurements](../finance/arda-ten-worlds.md) · [Active roster](../tasks/engineering/active-roster.md)
 
 | Work | Owner and continuation |
 |---|---|

@@ -2,6 +2,7 @@ import { worldScene as district } from "./hillside-quarter.js";
 import { marketArchBacking } from "./market-arches.js";
 import { withOppositeBank } from "./opposite-bank.js";
 import { riverfront } from "./riverfront.js";
+import { casaDoAzulejo } from "./casa-do-azulejo.js";
 
 // Use the approved mineral, glaze, metal and paving samples at architectural scale.
 // The artist's base colours still distinguish the black calçada and the blue azulejos.
@@ -36,7 +37,7 @@ const market = {
   surfaceAtlas: { url: new URL("../saffron-tideworks/surfaces.webp", import.meta.url).href }
 };
 
-const waterfront = riverfront(market);
+const waterfront = riverfront(casaDoAzulejo(market));
 const oppositeBank = withOppositeBank(waterfront);
 // Align the bridge tower with the south arch as seen from the eastern street.
 const bankYawOffset = -0.49;

@@ -1,7 +1,5 @@
-import {catalogUseFamily} from "./catalog-use-feedback.js";
 import { ArenaView } from "./arena.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
-import { connectCityAmbience } from "./city-ambience.js";
 import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
 import { renderModes } from "./assets/arda/mode-picker.js";
 import { mountRankedRating } from "./assets/arda/ranked/rating.js";
@@ -10,13 +8,15 @@ import { RemotePlayers } from "./rival-motion.js";
 import { connectLoadout } from "./loadout-hud.js";
 import { zoneResultReason } from "./zone-hud.js";
 import { connectObjectiveHud } from "./objective-renderer.js";
-import { deviceFamily, deviceSkin } from "./device-ui.js";
-import { deviceTiles } from "./assets/loadout/ui/device-tiles.js";
+import { deviceSkin } from "./device-ui.js";
+import { playableTiles, defaultWeaponSlot, knifeSlot, scopeSlot, isFirearm } from "./assets/loadout/ui/device-tiles.js";
 import { renderLobbyWeaponIcons } from "./assets/loadout/ui/lobby-weapons.js";
 import { GameAudio } from "./game-audio.js";
 import { DeviceImpacts } from "./device-impacts.js";
 import { updateRosterReport } from "./roster-report.js";
 import { initGameReconnect, isConfirmedBanClose } from "./game-reconnect.js";
+
+import {stanceKeys, crouchHeld, sprintHeld} from "./movement-stance.js";
 
 const element=id=>document.getElementById(id);
 const canvas=element("arena-view"), manual=element("manual");
@@ -89,13 +89,6 @@ let hostConfig=null;
 let roomConfig=defaultConfig, layoutReady=false, pendingState=null;
 const arena=new ArenaView(canvas);
 const audio=new GameAudio();
-const cityAmbience=connectCityAmbience(audio,cityCountries);
-canvas.addEventListener("prism:city-cue",cityAmbience.cue);
-async function activateAudio(event){
-  await audio.activate(event);
-  await cityAmbience.start();
-}
-canvas.addEventListener("prism:movement",event=>audio.movement(event.detail));
 const mute=element("mute-audio"), volume=element("audio-volume");
 mute.checked=audio.muted;
 volume.value=String(Math.round(audio.volume*100));
@@ -119,18 +112,18 @@ function applyAccountProfile(profileId,modelId,displayName){
 }
 const panorama=mountPanorama({readJson,mute,volume,applyAccountProfile});
 for(const control of [element("join"),canvas,mute,volume,element("inspect-lobby"),element("inspect-waiting")]){
-  control.addEventListener("click",activateAudio);
-  control.addEventListener("keydown",event=>{if(!event.repeat)void activateAudio(event);});
+  control.addEventListener("click",event=>void audio.activate(event));
+  control.addEventListener("keydown",event=>{if(!event.repeat)void audio.activate(event);});
 }
 const remotePlayers=new RemotePlayers();
 const deviceImpacts=new DeviceImpacts();
 const updateLoadout=connectLoadout(canvas,send,resumeControls);
 const updateZoneHud=connectObjectiveHud(element("zone-hud"),arena);
-const equipmentShortcuts=new Map(deviceTiles.filter(tile=>tile.gearKey).map(tile=>["Key"+tile.gearKey,tile.slot]));
+const equipmentShortcuts=new Map([["KeyK",knifeSlot]]);
 const keys=new Set();
 const replayActivationKeys=new Set(["Space","Enter","NumpadEnter"]);
 const replayKeysDown=new Set();
-const controls=new Set(["KeyW","KeyA","KeyS","KeyD","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"]);
+const controls=new Set(["KeyW","KeyA","KeyS","KeyD","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space",...stanceKeys]);
 let inspection=null;
 let inspectionRequest=0;
 const inspectionPanel=element("inspect-panel"), inspectionView=element("inspect-view");
@@ -170,7 +163,6 @@ function closeInspection(restoreFocus=true) {
   const current=inspection;
   inspection=null;
   if(!current)return;
-  cityAmbience.setWorld(identity&&layoutReady?roomConfig.world:null);
   current.camera?.clear();
   cancelAnimationFrame(current.frame);
   const panel=element("inspect-panel");
@@ -204,7 +196,6 @@ async function openInspection(opener) {
     await inspectionArena.setArena(layout);
     if(request!==inspectionRequest)return;
     current.name=layout.name??current.name;
-    cityAmbience.setWorld(world);
     updateInspectionLabels();
     let previous=performance.now();
     function draw(now){
@@ -228,7 +219,7 @@ element("inspect-close").addEventListener("click",()=>closeInspection());
 inspectionPanel.addEventListener("cancel",event=>{event.preventDefault();closeInspection()});
 inspectionPanel.addEventListener("close",()=>{if(!inspectionPanel.open&&inspection)closeInspection()});
 inspectionView.addEventListener("keydown",event=>{
-  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.altKey||event.metaKey)return;
   if(event.code==="KeyJ"&&!event.repeat&&inspection?.camera?.setKey(event.code,true)){
     event.preventDefault();
     return;
@@ -534,8 +525,9 @@ function scheduleAccessLookup(){
 }
 accessField.addEventListener("change",()=>{if(!inheritedAccess)creationAccess=accessField.value;});
 const previewPicker=element("preview-device");
-const previewDevices=deviceTiles.filter(device=>deviceFamily(device.slot)!=="Utilities");
-previewPicker.replaceChildren(...previewDevices.map(device=>new Option(device.label+" · Slot "+device.slot,device.key)));
+const previewDevices=playableTiles;
+previewPicker.replaceChildren(...previewDevices.map(device=>new Option(device.label,device.key)));
+previewPicker.value="m4a4";
 const lobbyAccount=element("lobby-account");
 function saveAccountDraft(fromPlay){
   const draft={fromPlay,name:nameField.value,room:roomField.value,mode:hostConfig?.mode??creationMode,
@@ -624,9 +616,9 @@ async function showModelPreview() {
   preview.setAttribute("aria-label",name+" holding "+equipment);
   preview.hidden=false;
   drawAvatarPreview(preview,modelId,null,undefined,device.slot,finish);
-  // A fresh room equips slot 1. Inspecting another item in Loadout is preview-only.
-  const held=previewDevices.find(item=>item.slot===1);
-  const heldFinish=previewFinishes[1];
+  // The lobby portrait shows the starting weapon.
+  const held=previewDevices.find(item=>item.slot===defaultWeaponSlot);
+  const heldFinish=previewFinishes[defaultWeaponSlot];
   const portrait=element("panorama-avatar");
   drawAvatarPreview(portrait,modelId,null,-0.34,held.slot,heldFinish);
   const finishLabel=previewInventoryReady===null?"Loading finish":previewInventoryReady?(heldFinish??"Base finish"):"Finish unavailable";
@@ -826,7 +818,12 @@ function updateReleasedHint(target) {
   if(target===element("resume"))hint="Press Enter to resume with the keyboard, or click the arena for mouse look.";
   element("released-hint").textContent="Round continues. "+hint;
 }
+function setScope(active) {
+  arena.scoped=active;
+  element("stage").toggleAttribute("data-scoped",active);
+}
 function releaseControls(moveFocus=true) {
+  setScope(false);
   if(snapshot?.phase!=="playing"||postRoundShop.open)return;
   clearControls();
   releaseMouse();
@@ -841,8 +838,8 @@ function resumeControls() {
 }
 function updateControlHint() {
   let hint=defaultHint;
-  if(document.pointerLockElement===canvas)hint="Mouse to turn · K/G/H select · Click or Space to use · P Team Beacon · Esc release controls";
-  else if(mouseUnavailable)hint="← → turn · K/G/H select · Space to use · P Team Beacon · Esc release controls";
+  if(document.pointerLockElement===canvas)hint="Shift sprint / Ctrl or C crouch · Mouse to turn · 1–9 weapons · K knife · Click or Space to use · P Team Beacon · Esc release controls";
+  else if(mouseUnavailable)hint="Shift sprint / Ctrl or C crouch · ← → turn · 1–9 weapons · K knife · Space to use · P Team Beacon · Esc release controls";
   element("control-hint").textContent=hint;
 }
 function hideFeedback() {
@@ -1027,7 +1024,6 @@ function leaveRoom(reason="",focusTarget=element("join")) {
   closePostRoundShop(false);
   closeInspection(false);
   manualOpener=null;
-  cityAmbience.setWorld(null);
   manualReturn.hidden=true;
   if(manual.open)manual.close();
   element("room-console").hidden=true;
@@ -1046,7 +1042,7 @@ function leaveRoom(reason="",focusTarget=element("join")) {
   roomLayoutRequest?.abort();
   roomLayoutRequest=null;
   element("restart").removeAttribute("aria-disabled");
-  clearControls(); releaseMouse();
+  setScope(false); clearControls(); releaseMouse();
   const previous=socket;
   socket=null;
   roomAccountId=null;
@@ -1152,12 +1148,13 @@ function applyState(state) {
   const respawned=player.spawnSequence!=null?player.spawnSequence!==previousPlayer?.spawnSequence:
     state.scores[rivalTeam]>(old?.scores[rivalTeam]??0);
   if(changed || respawned || previousPlayer?.activeSlot!==player.activeSlot){
+    setScope(false);
     lastPulse=-Infinity;
   }else if(state.phase==="playing" && player.pulseSequence>previousPlayer.pulseSequence &&
-    (player.activeSlot!==1 || !("lastLongUse" in player) ||
+    (!isFirearm(player.activeSlot) || !("lastLongUse" in player) ||
       (player.lastLongUse?.sourceId===player.id && player.lastLongUse.pulseSequence===player.pulseSequence))){
     lastPulse=performance.now();
-    if(player.activeSlot<15 && !(player.activeSlot===1 && "lastLongUse" in player))arena.pulse(lastPulse);
+
   }
   if(changed || respawned){
     yaw=player.yaw;keys.clear();lastInput="";
@@ -1263,8 +1260,6 @@ async function loadRoomArena(connection,welcome) {
        (welcome.mapRevision&&layout.mapRevision!==welcome.mapRevision))throw new Error("Map changed");
     await arena.setArena(layout);
     if(socket!==connection)return;
-    audio.setLayout(layout);
-    cityAmbience.enterRoom(world);
     element("room-settings-display").textContent=(layout.name??worldName)+" · "+roomConfig.teamSize+"v"+roomConfig.teamSize;
     layoutReady=true;
     joinLabel.textContent=connected+"Waiting for player state…";
@@ -1657,9 +1652,10 @@ function sendInput(force=false) {
   const forward=Number(keys.has("KeyW")||keys.has("ArrowUp"))-Number(keys.has("KeyS")||keys.has("ArrowDown"));
   const strafe=Number(keys.has("KeyD"))-Number(keys.has("KeyA"));
   const heading=Math.round(yaw*10000)/10000;
-  const signature=[forward,strafe,heading].join("/");
+  const crouch=crouchHeld(keys), sprint=sprintHeld(keys);
+  const signature=[forward,strafe,heading,crouch,sprint].join("/");
   if(force||signature!==lastInput){
-    send({type:"input",forward,strafe,yaw:heading});lastInput=signature;lastSent=performance.now();
+    send({type:"input",forward,strafe,yaw:heading,crouch,sprint});lastInput=signature;lastSent=performance.now();
   }
 }
 function useDevice() {
@@ -1679,9 +1675,9 @@ reloadButton.hidden=true;
 element("use-device").after(reloadButton);
 function updateReloadControl(player,phase){
   const ammo=player.longAmmo;
-  reloadButton.hidden=phase!=="playing"||player.activeSlot!==1||!ammo;
+  reloadButton.hidden=phase!=="playing"||!isFirearm(player.activeSlot)||!ammo;
   const fire=element("use-device");
-  const action=reloadButton.hidden?"Use device":"Fire";
+  const action=isFirearm(player.activeSlot)?"Fire":"Strike";
   if(fire.textContent!==action)fire.textContent=action;
   if(reloadButton.hidden)return;
   const label=(ammo.reloading?"Reloading":"Reload")+" · "+ammo.loaded+"/"+ammo.capacity+" loaded · "+ammo.reserve+" reserve";
@@ -1716,7 +1712,7 @@ canvas.addEventListener("keydown",event=>{
     if(!event.repeat&&snapshot.players.find(player=>player.id===identity.id)?.grounded)send({type:"jump"});
     return;
   }
-  if(snapshot?.phase!=="playing"||!controls.has(event.code)||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(snapshot?.phase!=="playing"||!controls.has(event.code)||event.altKey||event.metaKey)return;
   event.preventDefault();
   if(event.repeat||!element("released").hidden)return;
   if(event.code==="Space"){useDevice();return}
@@ -1729,7 +1725,20 @@ function mouseRejected() {
   if(snapshot?.phase!=="playing")return;
   mouseUnavailable=true;updateControlHint();
 }
-canvas.addEventListener("click",async()=>{
+canvas.addEventListener("pointerdown",event=>{
+  if(event.button!==2 || snapshot?.phase!=="playing" || manual.open || !element("released").hidden)return;
+  if(snapshot.players.find(player=>player.id===identity?.id)?.activeSlot!==scopeSlot)return;
+  event.preventDefault();
+  canvas.focus({preventScroll:true});
+  setScope(true);
+});
+window.addEventListener("pointerup",event=>{if(event.button===2)setScope(false)});
+window.addEventListener("pointercancel",()=>setScope(false));
+canvas.addEventListener("contextmenu",event=>{
+  if(snapshot?.phase==="playing" && snapshot.players.find(player=>player.id===identity?.id)?.activeSlot===scopeSlot)event.preventDefault();
+});
+canvas.addEventListener("click",async event=>{
+  if(event.button!==0)return;
   if(snapshot?.phase!=="playing")return;
   if(document.pointerLockElement===canvas){useDevice();return}
   resumeControls();
@@ -1752,35 +1761,15 @@ document.addEventListener("mousemove",event=>{
   }
 });
 function wrapYaw(angle){return Math.atan2(Math.sin(angle),Math.cos(angle))}
-const expansionHints=new Map([
-  ["ready","Device ready"],
-  ["recharging","Recharging"],
-  ["needsAlly","Move within 3 m of a teammate"],
-  ["needsOpponent","Face an opponent within 2 m"]
-]);
-function deviceStatus(player,justUsed,teamSize) {
-  if(player.activeSlot===1 && player.longAmmo){
-    if(player.longAmmo.reloading)return "Reloading";
-    if(justUsed)return "Pulsing";
-    if(player.longAmmo.loaded===0)return player.longAmmo.reserve?"Empty · Fire or R to reload":"Empty";
+function deviceStatus(player, justUsed) {
+  if (isFirearm(player.activeSlot)) {
+    const ammo=player.longAmmo;
+    if (ammo?.reloading) return "Reloading";
+    if (justUsed) return player.lastLongUse?.outcome==="hit" ? "Hit" : "Fired";
+    if (ammo?.loaded===0) return ammo.reserve ? "Empty · R to reload" : "Empty";
+    return player.activeSlot===scopeSlot ? "AWP · Hold right mouse to scope" : "Ready";
   }
-  const family=catalogUseFamily(player);
-  if(family){
-    let status=justUsed?"Pulsing":player.weaponReady?"Pulse ready":"Recharging";
-    if(family==="gleam")status=justUsed?"Device used":expansionHints.get(player.expansionStatus)??"Use selected device";
-    return player.activeSlot===18 ? status : status+" · Sequence "+player.pulseSequence;
-  }
-  if(player.activeSlot>=15){
-    if(justUsed)return "Device used";
-    if(player.activeSlot===17 && player.expansionStatus==="needsAlly" && teamSize===1)
-      return "No teammate in 1v1. Choose another device.";
-    return expansionHints.get(player.expansionStatus)??"Use selected device";
-  }
-  const utility=player.activeSlot>=3 && player.activeSlot<=8;
-  if(justUsed)return utility?"Device used":"Pulsing";
-  const ready=utility?player.utilityReady:player.weaponReady;
-  if(!ready)return "Recharging";
-  return utility?"Device ready":"Pulse ready";
+  return justUsed ? "Strike" : "Knife ready";
 }
 function frame(now) {
   frameId=0;
@@ -1793,7 +1782,7 @@ function frame(now) {
     const turn=Number(keys.has("ArrowRight"))-Number(keys.has("ArrowLeft"));
     if(turn)yaw=wrapYaw(yaw+turn*elapsed*2.3);
     if(now-lastSent>=40)sendInput();
-    const label=deviceStatus(player,now-lastPulse<180,snapshot.roomConfig?.teamSize);
+    const label=deviceStatus(player,now-lastPulse<180);
     if(element("pulse-status").textContent!==label)element("pulse-status").textContent=label;
   }
   arena.render(player,remotePlayers.sample(snapshot.players,now),yaw,now,active,snapshot.echoMarks,snapshot.deviceEffects,snapshot.teamPings,snapshot.zone);

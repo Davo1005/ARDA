@@ -1,9 +1,11 @@
+import {stanceKeys, crouchHeld, sprintHeld} from "./movement-stance.js";
+
 const radius = 0.45;
 const speed = 6;
 const turnSpeed = 2.3;
 const jumpSpeed = 3;
 const gravity = 12;
-const controls = new Set(["KeyW", "KeyS", "KeyA", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+const controls = new Set(["KeyW", "KeyS", "KeyA", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", ...stanceKeys]);
 
 // A direction samples the limit on that side of an edge, including at a shared seam.
 function inside(value, center, size, direction) {
@@ -115,7 +117,10 @@ export class SoloCamera {
     this.turn((Number(keys.has("ArrowRight")) - Number(keys.has("ArrowLeft"))) * turnSpeed * elapsed);
     const forward = Number(keys.has("KeyW") || keys.has("ArrowUp")) - Number(keys.has("KeyS") || keys.has("ArrowDown"));
     const strafe = Number(keys.has("KeyD")) - Number(keys.has("KeyA"));
-    const distance = speed * elapsed / Math.max(1, Math.hypot(forward, strafe));
+    const crouching = crouchHeld(keys);
+    const sprinting = !crouching && sprintHeld(keys) && (forward !== 0 || strafe !== 0);
+    const stanceSpeed = crouching ? speed * .5 : sprinting ? speed * 1.4 : speed;
+    const distance = stanceSpeed * elapsed / Math.max(1, Math.hypot(forward, strafe));
     const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
     const feetY = this.#surfaces.length ? this.y : -Infinity;
     const previousGround = walkSurfaceHeight(this.#surfaces, this.x, this.z) ?? 0;
@@ -126,7 +131,7 @@ export class SoloCamera {
     this.x = nextX.end;
     this.z = nextZ.end;
     this.#followGround(previousGround, nextX.drop || nextZ.drop, elapsed);
-    return { x: this.x, y: this.y, z: this.z, yaw: this.yaw };
+    return { x: this.x, y: this.y, z: this.z, yaw: this.yaw, crouching, sprinting };
   }
 
   #followGround(previousGround, crossedDrop, elapsed) {
