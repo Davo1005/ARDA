@@ -1,6 +1,6 @@
 # Քաղաքների խաղարկելի հիմքը և պահպանված տները
 
-Հիմքը ներառում է տասը քաղաք և տասներեք հին աշխարհ։ Երևանում աշխատում են աստիճանով բակը, ճաշասենյակը, ջուլհակի սենյակն ու պատշգամբը։ Համեմատության համար կան [փողոցի](../game/verification/arda-cities/yerevan/courtyard-review-55339/yerevan-street.jpg), [ճաշասենյակի](../game/verification/arda-cities/yerevan/courtyard-review-55339/yerevan-dining-room.jpg) և [վերին հարկի](../game/verification/arda-cities/yerevan/courtyard-review-55339/yerevan-balcony.jpg) խաղային կադրերը։ Նկարչի [խմբագրվող մոդելը](../tasks/commercial/evidence/ARDA-CITY-YEREVAN/station-courtyard-house/courtyard-house.glb) և [թաղամասի շերտավոր էսքիզը](../tasks/commercial/evidence/ARDA-CITY-YEREVAN/station-district-wide.ora) նույնպես պահված են։
+Հիմքը ներառում է տասնմեկ քաղաք և տասներեք հին աշխարհ։ Երևանում աշխատում են աստիճանով բակը, ճաշասենյակը, ջուլհակի սենյակն ու պատշգամբը։ Համեմատության համար կան [փողոցի](../game/verification/arda-cities/yerevan/courtyard-review-55339/yerevan-street.jpg), [ճաշասենյակի](../game/verification/arda-cities/yerevan/courtyard-review-55339/yerevan-dining-room.jpg) և [վերին հարկի](../game/verification/arda-cities/yerevan/courtyard-review-55339/yerevan-balcony.jpg) խաղային կադրերը։ Նկարչի [խմբագրվող մոդելը](../tasks/commercial/evidence/ARDA-CITY-YEREVAN/station-courtyard-house/courtyard-house.glb) և [թաղամասի շերտավոր էսքիզը](../tasks/commercial/evidence/ARDA-CITY-YEREVAN/station-district-wide.ora) նույնպես պահված են։
 
 Սովորական գործարկումով հասանելի են ստորև ներկայացված բոլոր տները։ Դրոշակով կարելի է բացել պահպանված առանձին տարբերակը։ [Միասնական տարբերակի քայլքերն ու կադրերը](RESIDENTIAL-MULTIPLAYER.md)։
 
@@ -16,6 +16,10 @@
 | Սեուլ | Սոճու բակի հանոկ | `--city-draft seoul` · [Քարտ](../tasks/engineering/arda-city-seoul.md) |
 | Մելբուռն | Կազմարարի տուն՝ խոհանոց-ճաշասենյակ ու կազմատուն | `--city-draft melbourne` · [Քարտ](../tasks/engineering/arda-city-melbourne.md) |
 | Մարաքեշ | Ներկարարի ռիադ՝ թեյի հյուրասենյակ, խոհանոց և բակին նայող պատշգամբ | `--city-draft marrakesh` · [Քարտ](../tasks/engineering/arda-city-marrakesh.md) |
+
+## Գյումրու բրուտի բակը
+
+Տուֆաշեն փողոցը կառքի կամարի տակով հասնում է բրուտի արհեստանոցին։ Փողոցի դռնից երևում են դազգահն ու թրծման վառարանը։ Մյուս պատին կուժերի դարակն է, իսկ հետևի դուռը բացվում է ծիրանենու բակ։ Բակ կարելի է հասնել նաև շենքի կողքի նրբանցքով։ **Courtyard walk** երթի երեք կանգառներն են կամարը, դազգահն ու բակը։ [Քաղաքի կադրեր](../game/verification/arda-cities/gyumri-yard/city.jpg) · [Բակում հանդիպած խաղացողները](../game/verification/arda-cities/gyumri-yard/courtyard-meeting.jpg)։
 
 ## Շուկաներ և նավամատույցներ
 

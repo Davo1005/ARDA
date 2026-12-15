@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright
 # The points straddle the actual entry plane. Most inside stops are deliberately
 # near the doorway, well away from the journal stamp's discovery point.
 DOORWAYS = [
+    ("gyumri", "Gyumri Pottery Workshop", (8, -4.65), (8, -3.35)),
     ("tokyo", "Lantern Court", (48.75, .05), (48.75, -1.33)),
     ("rio-de-janeiro", "Pátio do Choro", (-22.4, -6.13), (-22.4, -4.65)),
     ("stockholm", "Chartmaker’s Pavilion", (-6.8, -11.2), (-6.8, -9.76)),
@@ -35,6 +36,7 @@ DOORWAYS = [
 # A second opening on the other side of each venue, 2 cm either side of its
 # threshold. Open-sided pavilions use the line between their side posts.
 SIDE_THRESHOLDS = {
+    "Gyumri Pottery Workshop": ((12,4.98), (12,5.02)),
     "Lantern Court": ((52.08,-3.66), (52.12,-3.66)),
     "Pátio do Choro": ((-25.32,-.15), (-25.36,-.15)),
     "Chartmaker’s Pavilion": ((-8.70,-7.8), (-8.74,-7.8)),

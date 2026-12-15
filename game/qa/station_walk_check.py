@@ -8,6 +8,10 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "gyumri": {
+        "label": "Courtyard walk", "start": [-5, -8],
+        "stops": [("Carriage arch", [0,-8]), ("Potter’s wheel", [9.8,.3]), ("Apricot courtyard", [12,9.5])],
+    },
     "marrakesh": {
         "label": "Dyers’ walk", "start": [20.9, 5.7],
         "stops": [("Market arch", [23.5, -2.4]), ("Hanging indigo", [23.05, -6.48]),
@@ -235,7 +239,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
         if world in ("melbourne", "lisbon"):
-            assert page.locator("#journal-progress").inner_text() == "0/10"
+            assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh"):
             room = "harbour-sail-repair-loft" if world == "cape-town" else "indigo-dye-court"
             assert page.evaluate("key => localStorage.getItem(key)", f"arda.field-journal.v1.{world}.{room}") == "stamped"

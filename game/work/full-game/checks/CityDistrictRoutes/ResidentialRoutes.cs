@@ -13,10 +13,12 @@ internal static class ResidentialRoutes
         var root = Path.GetFullPath(publication);
         var webRoot = Path.Combine(root, "wwwroot");
         using var catalog = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(webRoot, "assets", "cities.json")));
-        var cities = catalog.RootElement.EnumerateObject().Select(city => city.Name).ToHashSet(StringComparer.Ordinal);
+        var cities = catalog.RootElement.EnumerateObject()
+            .Where(city => !city.Value.TryGetProperty("residentialHouse", out var house) || house.GetBoolean())
+            .Select(city => city.Name).ToHashSet(StringComparer.Ordinal);
         if (!cities.SetEquals(routes.Keys))
         {
-            throw new InvalidDataException("The residential check must cover each city in the lobby catalog.");
+            throw new InvalidDataException("The residential check must cover each city with a furnished house.");
         }
         var failures = new List<string>();
         foreach (var (city, route) in routes)

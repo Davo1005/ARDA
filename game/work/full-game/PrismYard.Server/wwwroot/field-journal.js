@@ -10,7 +10,8 @@ const places = [
   {world:"montreal", room:"atelier-du-velo", city:"Montréal", name:"Atelier du Vélo", clue:"Enter the carriage-house arch opposite the market and find the bicycle on the repair stand."},
   {world:"marrakesh", room:"indigo-dye-court", city:"Marrakesh", name:"Indigo Dye Court", clue:"Follow the tiled aisle between the drying cloths to the indigo and madder vats."},
   {world:"yerevan", room:"station-clockmakers-room", city:"Yerevan", name:"Station Clockmaker", clue:"Look for the enamel clock face on the repair bench beside the station market."},
-  {world:"lisbon", room:"miradouro-do-ascensor", city:"Lisbon", name:"Miradouro do Ascensor", clue:"Follow the twin rails up the western lane to the departure board beneath the green shelter."}
+  {world:"lisbon", room:"miradouro-do-ascensor", city:"Lisbon", name:"Miradouro do Ascensor", clue:"Follow the twin rails up the western lane to the departure board beneath the green shelter."},
+  {world:"gyumri", room:"gyumri-pottery", city:"Gyumri", name:"Gyumri Pottery Workshop", clue:"Enter the pottery workshop from the tuff street and find the potter’s wheel beside the kiln."}
 ];
 
 export function journalPlaceForWorld(world) {

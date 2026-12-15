@@ -8,6 +8,7 @@ function enclosure(west, east, south, north, floor, eaves) {
 }
 
 const rooms = {
+  "gyumri-pottery": enclosure(5, 15, -4, 5, 0, 3.18),
   "lantern-court": enclosure(45.38, 52.10, -9.85, -.65, 0, 2.96),
   "patio-do-choro": enclosure(-25.34, -19.46, -5.39, 2.49, 0, 3.08),
   "chartmakers-pavilion": enclosure(-8.72, -5, -10.48, -3.68, 0, 2.94),

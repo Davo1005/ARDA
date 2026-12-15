@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "gyumri": "Courtyard walk",
     "marrakesh": "Dyers’ walk",
     "stockholm": "Ferry walk",
     "tokyo": "Market walk", "rio-de-janeiro": "Rehearsal walk", "melbourne": "Book walk",
@@ -76,7 +77,7 @@ def check(browser, origin, width, height, output):
 
     original = pose()
     journal("all")
-    assert rows.count() == 10 and action("seoul").count() == 0
+    assert rows.count() == 11 and action("seoul").count() == 0
     journal("walks")
     labels = rows.locator("strong").all_inner_texts()
     assert len(labels) == len(ROUTES)
@@ -218,7 +219,7 @@ def check(browser, origin, width, height, output):
     assert back.inner_text() == "Back to Cape Town"
     assert not page.evaluate("sessionStorage.getItem('arda.rio-rehearsal-walk.v1')")
     assert page.locator("#world").input_value() == "seoul"
-    assert page.locator("#journal-progress").inner_text() == "0/10"
+    assert page.locator("#journal-progress").inner_text() == "0/11"
 
     page.unroute("**/api/arena?world=melbourne")
     page.unroute("**/api/arena?world=rio-de-janeiro")
@@ -231,6 +232,8 @@ def check(browser, origin, width, height, output):
     expect(stop).to_have_text("Stop 1 of 3 · Ticket window")
     start("marrakesh", "Marrakesh")
     expect(stop).to_have_text("Stop 1 of 4 · Market arch")
+    start("gyumri", "Gyumri")
+    expect(stop).to_have_text("Stop 1 of 3 · Carriage arch")
 
     # Re-open with a completed route from this browser session.
     page.reload(wait_until="domcontentloaded")

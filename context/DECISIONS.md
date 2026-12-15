@@ -2,6 +2,8 @@
 
 ## December 15 city work
 
+The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)
+
 The ferry office and chart pavilion form one optional Stockholm walk. In Marrakesh the fourth stop leads through the service gate after the dye-court stamp. The journal retains the most recent saved postcard during the current Explore visit, including trips between cities. [Release evidence](../game/verification/arda-cities/ferry-and-indigo/playtest.json)
 
 The CO selected a Bakery walk for the Lisbon ticket so journal visitors can find the new shop from the square and follow its delivery passage back to the public street. Cape Town’s Harbour walk enters the raised workshop on the market ramp and descends on the quay side. The first journal directory offered six city walks with start, resume and repeat actions. [Delivery and acceptance](../tasks/engineering/city-exploration.md)

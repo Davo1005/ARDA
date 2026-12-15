@@ -1,6 +1,7 @@
 // Map-specific starting views shared by the lobby card and walkable Explore.
 const poses = new Map([
   ["prism-yard-yerevan", { x: -1.8, z: -21.1, yaw: 0.035 }],
+  ["prism-yard-gyumri", { x: 8, z: -8.15, yaw: 0 }],
   ["prism-yard-tokyo", { x: -2, z: -12, yaw: 0.15 }],
   ["prism-yard-rio-de-janeiro", { x: 2, z: -12, yaw: 0.53 }],
   ["prism-yard-montreal", { x: -10.5, z: -14, yaw: 0.7188299996216245 }],

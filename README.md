@@ -1,6 +1,6 @@
 # ARDA
 
-Local multiplayer web game. This snapshot includes the 66-second Last Hope opening, ten city maps, thirteen archive maps and ten furnished city houses.
+Local multiplayer web game. This snapshot includes the 66-second Last Hope opening, eleven city maps, thirteen archive maps and ten furnished city houses. In Gyumri, choose **Explore world → Courtyard walk** to reach the pottery workshop and its apricot courtyard.
 
 **Նոր Codex-ի համար սկսիր [նախագծի հանձնումից](context/START-HERE.md)**։ It covers the founder's decisions, release state, technical setup, story, team roles, and the integrated residential routes.
 

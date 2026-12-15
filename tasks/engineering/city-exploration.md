@@ -86,10 +86,20 @@ Both teams passed the bakery counter and exited through the delivery lane, then 
 
 The Stockholm and Marrakesh routes were walked in opposite directions by two invited players. Their clients agreed at 16 Stockholm and 10 Marrakesh checkpoints. The dye-court route resumes at the vats with the service lane still ahead. The postcard photographed at the Stockholm counter opened from the journal in Marrakesh, with the same PNG bytes. The walk directory now lists eight cities. [City photographs](../../game/verification/arda-cities/ferry-and-indigo/cities.jpg) · [Ferry postcard on a phone](../../game/verification/arda-cities/ferry-and-indigo/preview-on-trip.png) · [Playtest](../../game/verification/arda-cities/ferry-and-indigo/playtest.json)
 
-## Next in line
+## Gyumri pottery workshop and apricot courtyard
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | GYUMRI-WORKSHOP-YARD | World design · PM 06 | Add Gyumri to the world selector with a walkable tuff-lined street, a courtyard arch and two team approaches. Enter from the lobby, meet another player in the yard and return to the street. |
 | GYUMRI-POTTERY-ROOM | City artist · PM 06 | Open the courtyard potter’s workroom with a wheel, fired ceramics, a display shelf and a second door. Photograph the shelf at eye height and walk through both doors from each spawn. |
 | GYUMRI-COURTYARD-WALK | Web client · PM 10 | Connect the street, potter’s yard and pottery room through Explore and the field journal. Check the route on touch, the new place stamp alongside existing saves, and a return trip to Yerevan. |
+
+The two teams can enter the pottery workshop from either door. The exterior lane also links the street and the apricot courtyard. The field journal offers the Courtyard walk and keeps all ten earlier place stamps when a visitor earns Gyumri’s stamp. [Gyumri photographs](../../game/verification/arda-cities/gyumri-yard/city.jpg) · [Meet in the courtyard](../../game/verification/arda-cities/gyumri-yard/courtyard-meeting.jpg) · [Album on a phone](../../game/verification/arda-cities/gyumri-yard/album-phone.png) · [Playtest](../../game/verification/arda-cities/gyumri-yard/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| MONTREAL-MARKET-RIDE | World design · PM 06 | Lead visitors from the covered market to the bicycle mechanic. Make the repair stand visible from the lane, then check the return through the second door on foot. |
+| SEOUL-KILN-WALK | City artist · PM 06 | Connect the paper hall to the moon-jar studio. Add a drying rack that guides visitors to the courtyard exit and test both approaches at player height. |
+| JOURNAL-ALBUM-PHOTO | Web client · PM 10 | Open a collected venue photograph at a readable size from the stamp album. Check keyboard and touch dismissal, focus and the saved postcard when returning to the album. |
