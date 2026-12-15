@@ -5,6 +5,7 @@ const palette={
   "loft-aqua":{color:"#4e8587"}, "loft-dark":{color:"#304d58"}, "loft-enamel":{color:"#2f646e"},
   "loft-cotton":{color:"#efdcac"}, "loft-buff":{color:"#e0c694"}, "loft-light":{color:"#fff0cd"},
   "loft-stripe":{color:"#b7553d"}, "loft-tab":{color:"#446575"}, "loft-thread":{color:"#715d48"},
+  "ice-sign-face":{color:"#c8eeef"}, "ice-sign-shadow":{color:"#81b9c5"}, "ice-sign-glint":{color:"#eefbff"},
   "loft-zinc":{color:"#798c8a",surface:{kind:"brushed-metal",cell:2,metres:1.5,strength:.38,roughness:.7,specular:.2}}
 };
 const wood="capeArt-oak",darkWood="capeArt-cedar",iron="loft-dark",brass="capeArt-copper";
@@ -108,6 +109,8 @@ function shell(m,anchors){
 }
 
 const sailLetters={
+    C:[[[1,.85],[.83,1],[.22,1],[0,.78],[0,.22],[.22,0],[.83,0],[1,.15]]],
+    E:[[[1,1],[0,1],[0,0],[1,0]],[[0,.5],[.77,.5]]],
     S:[[[1,1],[.15,1],[0,.83],[.07,.59],[.89,.42],[1,.18],[.85,0],[0,0]]],
     A:[[[0,0],[.44,1],[.60,1],[1,0]],[[.17,.41],[.82,.41]]],
     I:[[[.5,0],[.5,1]],[[.12,1],[.88,1]],[[.12,0],[.88,0]]],L:[[[0,1],[0,0],[1,0]]],
@@ -128,7 +131,9 @@ function quayDirections(m) {
     {x:-10,y:.47,z:-19.365,nx:0,nz:-1,scale:.83,arrow:-1},
     {x:-3.03,y:1.83,z:-7.70,nx:0,nz:1,scale:.65,arrow:-1,label:"LOFT"},
     {x:-14.60,y:1.28,z:-10.98,nx:1,nz:0,scale:.67,arrow:1,label:"LOFT"},
-    {x:-16.83,y:3.04,z:-17.77,nx:0,nz:1,scale:.67,arrow:1,label:"QUAY"}
+    {x:-16.83,y:3.04,z:-17.77,nx:0,nz:1,scale:.67,arrow:1,label:"QUAY"},
+    {x:-22.78,y:1.51,z:-25.30,nx:1,nz:0,scale:.80,arrow:1,label:"ICE"},
+    {x:-22.78,y:1.51,z:7.50,nx:1,nz:0,scale:.75,arrow:1,label:"ICE"}
   ];
   for(const {x,y,z,nx,nz,scale,arrow,label} of signs){
     const at=(u,v,d=0)=>[x-nz*u*scale+nx*d,y+v*scale,z+nx*u*scale+nz*d];
@@ -141,11 +146,18 @@ function quayDirections(m) {
     box(m,darkWood,x,y,z,nx?.065:2.38*scale,.81*scale,nx?2.38*scale:.065);
     plate("loft-buff",-1.17,-.388,1.17,.388,.038);
     plate("loft-dark",-1.13,-.352,1.13,.352,.042);
-    // Burgee matches the stitched stripe and sail emblem on the quay loading shutter.
     const ix=arrow<0?.78:-.78;
-    poly("loft-light",[[ix-.23,-.13],[ix+.20,-.13],[ix+.15,.255]],.051);
-    poly("loft-stripe",[[ix-.11,-.02],[ix+.183,-.02],[ix+.17,.054],[ix-.038,.054]],.056);
-    line("loft-buff",ix-.23,-.195,ix+.24,-.195,.047,.051);
+    if(label==="ICE"){
+      for(const u of [-.76,.76])box(m,iron,x-.07,1.26,z+u*scale,.055,.54,.05);
+      poly("ice-sign-glint",[[ix-.22,.095],[ix,.195],[ix+.22,.095],[ix,-.015]],.052);
+      poly("ice-sign-shadow",[[ix-.22,.07],[ix-.012,-.034],[ix-.012,-.22],[ix-.22,-.115]],.052);
+      poly("ice-sign-face",[[ix+.012,-.034],[ix+.22,.07],[ix+.22,-.115],[ix+.012,-.22]],.052);
+    } else {
+      // The pennant repeats the sail emblem on the loading shutter.
+      poly("loft-light",[[ix-.23,-.13],[ix+.20,-.13],[ix+.15,.255]],.051);
+      poly("loft-stripe",[[ix-.11,-.02],[ix+.183,-.02],[ix+.17,.054],[ix-.038,.054]],.056);
+      line("loft-buff",ix-.23,-.195,ix+.24,-.195,.047,.051);
+    }
     for(const [row,word] of (label?[label]:["SAIL","LOFT"]).entries()){
       let cursor=-.445;
       for(const letter of word){

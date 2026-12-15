@@ -4,6 +4,8 @@ import {applyCapeTownEnvironment} from "./environment.js";
 import {buildSailmakersHouse} from "./sailmakers-house.js";
 import {applySailmakerFurnishings} from "./sailmakers-furnishings.js";
 import {applyRepairLoft} from "./repair-loft.js";
+import {buildIceHouse, iceHouseMaterials} from "./ice-house.js";
+import {buildIceFittings, iceFittingsMaterials} from "./ice-fittings.js";
 import {createSceneLightLookup} from "../../../world-surfaces.js";
 
 const colours = {
@@ -148,11 +150,11 @@ function house(b) {
 }
 
 for (const b of layout.blocks) {
-  if(b.id.startsWith("sailmaker-") || b.id.startsWith("repair-loft-"))continue;
+  if(b.id.startsWith("sailmaker-") || b.id.startsWith("repair-loft-") || b.id.startsWith("ice-house-"))continue;
   if(b.id.startsWith("slope-house-")) {house(b);continue;}
   if(b.id.startsWith("ramp-")||b.id.startsWith("terrace-")) {terraceRail(b);continue;}
   const material=b.id.startsWith("market-")?"salt":b.id.includes("counter")||b.id==="bench-quay"?"timber":
-    b.id==="clock-base"?"brick":b.id==="ice-house"?"cobalt":"granite";
+    b.id==="clock-base"?"brick":"granite";
   box(buildings,material,b.x,b.h/2,b.z,b.w,b.h,b.d);
 }
 
@@ -238,12 +240,12 @@ for(let i=0;i<24;i++) {
   const x=-25-(i*13%25), z=-35+(i*17%70);
   paving(harbour,"foam",x,z,x+.09,z+1.8+i%3,-.4);
 }
-const meshes=[streets,buildings,hillside,harbour,buildSailmakersHouse(layout)];
+const meshes=[streets,buildings,hillside,harbour,buildSailmakersHouse(layout),buildIceHouse(layout),buildIceFittings()];
 // Resolve the smaller shadows from stalls, benches and door jambs along the market route.
 export const worldScene=applyRepairLoft(applySailmakerFurnishings(applyCapeTownEnvironment({
   skylineUrl:new URL("./harbour-skyline.webp",import.meta.url).href,
   skyline360:true,
-  materials,meshes,instances:meshes.map(m=>instance(m.id,0,0,0))
+  materials:{...materials,...iceHouseMaterials,...iceFittingsMaterials},meshes,instances:meshes.map(m=>instance(m.id,0,0,0))
 })),layout);
 const exposure=createSceneLightLookup(worldScene);
 samplePanelLight(streets,exposure,4,{brick:.85,paving:.85});

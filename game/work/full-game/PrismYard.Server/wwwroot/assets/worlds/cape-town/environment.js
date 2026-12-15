@@ -496,8 +496,7 @@ function auctionHall() {
   return m;
 }
 
-// South-facing booking hatch of each dock store. The existing solid wall
-// supports the shallow counter; the walk-through opens at the market instead.
+// Both dock stores retain their south-facing serving hatch.
 function bookingHatch(m,z) {
   const x=-17;
   const panel=(mat,xx,y,depth,w,h,thick)=>box(m,mat,x+xx,y,z-depth,w,h,thick);
@@ -547,7 +546,7 @@ function bookingHatch(m,z) {
   for(const y of [.59,2.10,3.55])panel("bolt",-2.67,y,.186,.19,.055,.12);
 }
 
-function dockShop(m,z,depth,h,wall) {
+function dockShop(m,z,depth,h,wall,windowBays) {
   const x=-14;
   bookingHatch(m,z-depth/2);
   roofs(m,-17,z,6.38,depth+.41,h+.03,1.02);
@@ -557,7 +556,7 @@ function dockShop(m,z,depth,h,wall) {
     box(m,"quayStone",x+.059,.34,zz,.122,.68,.37);
   }
   box(m,"whitewash",x+.042,3.66,z,.097,.15,depth-.30);
-  for(const sign of [-1,1]) {
+  for(const sign of windowBays) {
     const zz=z+sign*depth*.244;
     box(m,"cedar",x+.049,1.75,zz,.10,2.58,depth*.36);
     box(m,"deepWindow",x+.112,1.96,zz,.039,1.51,depth*.31);
@@ -599,8 +598,8 @@ function harbourYard() {
     }
   }
   // Quayside buildings sit on the same 6 m wide masses as the two store colliders.
-  dockShop(m,-2,10,4.5,"apricot");
-  dockShop(m,15,8,4.3,"harbourBlue");
+  dockShop(m,-2,10,4.5,"apricot",[-1,1]);
+  dockShop(m,15,8,4.3,"harbourBlue",[-1]); // The northern bay opens onto the delivery lane.
   for(let z=-29;z<=30;z+=8.3) {
     box(m,"stoneLight",-23,1.055,z,.78,.11,1.06);
     box(m,"rail",-23,1.21,z,.20,.29,.20);

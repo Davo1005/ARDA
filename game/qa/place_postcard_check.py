@@ -24,6 +24,7 @@ DOORWAYS = [
     ("seoul", "Moon Jar Studio", (-13.3, 5.85), (-14.7, 5.85)),
     ("melbourne", "Feather Press", (19.45, 12.7), (19.45, 11.3)),
     ("cape-town", "Quay Sail Loft", (-19, -18.7), (-19, -17.3)),
+    ("cape-town", "Quay Ice House", (-21.85, 11.95), (-18.3, 15.45)),
     ("montreal", "Atelier du Vélo", (22.15, 6.8), (22.15, 8.2)),
     ("marrakesh", "Indigo Dye Court", (22.5, -12.9), (22.5, -11.5)),
     ("yerevan", "Station Clockmaker", (-16.7, 28.75), (-16.7, 30.15)),
@@ -46,6 +47,7 @@ SIDE_THRESHOLDS = {
     "Moon Jar Studio": ((-15.7,11.03), (-15.7,11.07)),
     "Feather Press": ((20.98,-1), (21.02,-1)),
     "Quay Sail Loft": ((-20.15,-10.02), (-20.15,-9.98)),
+    "Quay Ice House": ((-14.16,17), (-14.12,17)),
     "Atelier du Vélo": ((23.6,16.48), (23.6,16.52)),
     "Indigo Dye Court": ((23.5,-2.82), (23.5,-2.78)),
     "Station Clockmaker": ((-19.98,32.55), (-20.02,32.55)),
@@ -59,6 +61,12 @@ SIDE_THRESHOLDS = {
 # These rooms share a city with a journal landmark. Reach them via their own
 # walking guides and keep their downloads distinct from the journal venue.
 EXTRA_VISITS = {
+    "Quay Ice House": {
+        "room": "quay-ice-house", "prefix": "ice-house",
+        "approach": [(0,-8),(0,-10.1),(-12.8,-10.1),(-12.8,7.5),(-21.3,7.5)],
+        "exit": [(-17.15,14.9),(-16.45,16.37),(-15.35,17),(-14.14,17),(-12.8,17)],
+        "heading": .32, "turnAt": "street",
+    },
     "Gyumri Coppersmith": {
         "room": "gyumri-coppersmith", "prefix": "coppersmith",
         "approach": [(0,-8),(-3.3,-8)],
@@ -262,12 +270,19 @@ def check(browser, origin, renderer, out):
             if "heading" in visit and label == visit.get("turnAt", "inside"):
                 # Turn at the designated photo stop to frame the interior.
                 heading = visit["heading"]
-                key = "ArrowRight" if heading > 0 else "ArrowLeft"
-                page.keyboard.down(key)
-                try:
-                    page.wait_for_function("goal => Math.sign(goal) * postcardPose[3] >= Math.abs(goal)", arg=heading)
-                finally:
-                    page.keyboard.up(key)
+                start = page.evaluate("postcardPose[3]")
+                delta = math.remainder(heading - start, math.tau)
+                if abs(delta) > .08:
+                    direction = 1 if delta > 0 else -1
+                    key = "ArrowRight" if direction == 1 else "ArrowLeft"
+                    page.keyboard.down(key)
+                    try:
+                        page.wait_for_function("""([goal, direction]) => {
+                            const angle = goal - postcardPose[3];
+                            return direction * Math.atan2(Math.sin(angle), Math.cos(angle)) <= .08;
+                        }""", arg=[heading, direction])
+                    finally:
+                        page.keyboard.up(key)
             assert page.evaluate("postcardSoftware") == (renderer == "software")
             name = prefix + "-" + label + ".png"
             records.append(download(page,world,caption,out/name))

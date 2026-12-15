@@ -28,7 +28,14 @@
     {"id": "produce-counter", "kind": "cover", "x": -4, "z": 0, "w": 2, "d": 5, "h": 1},
     {"id": "ticket-counter", "kind": "cover", "x": 4, "z": -2.5, "w": 1.5, "d": 4, "h": 1.05},
     {"id": "quay-store", "kind": "wall", "x": -17, "z": -2, "w": 6, "d": 10, "h": 4.5},
-    {"id": "ice-house", "kind": "wall", "x": -17, "z": 15, "w": 6, "d": 8, "h": 4.3},
+    {"id":"ice-house-quay-south","kind":"wall","x":-19.86,"z":11.75,"w":0.28,"d":1.5,"h":4.3},
+    {"id":"ice-house-quay-north","kind":"wall","x":-19.86,"z":17.0,"w":0.28,"d":4.0,"h":4.3},
+    {"id":"ice-house-delivery-south","kind":"wall","x":-14.14,"z":13.4,"w":0.28,"d":4.8,"h":4.3},
+    {"id":"ice-house-delivery-north","kind":"wall","x":-14.14,"z":18.6,"w":0.28,"d":0.8,"h":4.3},
+    {"id":"ice-house-south","kind":"wall","x":-17,"z":11.14,"w":6,"d":0.28,"h":4.3},
+    {"id":"ice-house-north","kind":"wall","x":-17,"z":18.86,"w":6,"d":0.28,"h":4.3},
+    {"id":"ice-house-platform-scale","kind":"furniture","x":-17.65,"z":17.8,"w":1.5,"d":1.2,"h":1.58},
+    {"id":"ice-house-ice-bin","kind":"furniture","x":-16.35,"z":12.15,"w":2.35,"d":1.3,"h":1.15},
     {"id": "slope-house-sunflower", "kind": "wall", "x": 21, "z": 5, "w": 6, "d": 5, "h": 5.2},
     {"id": "slope-house-rose", "kind": "wall", "x": 21, "z": 11, "w": 6, "d": 5.8, "h": 6.6},
     {"id":"sailmaker-south","kind":"wall","x":21,"z":14.22,"w":6,"d":0.24,"h":8.4},
@@ -96,6 +103,8 @@
     {"id":"repair-loft-market-south-3","kind":"wall","x":-15.0,"z":-9.94,"w":1.6,"d":0.12,"h":1.443}
   ],
   "doors": [
+    {"id":"ice-house-quay-door","x":-19.86,"z":13.75,"width":2.5,"height":2.8,"axis":"z"},
+    {"id":"ice-house-delivery-door","x":-14.14,"z":17.0,"width":2.4,"height":2.8,"axis":"z"},
     {"id": "quay-entry", "x": 0, "z": -8, "width": 4, "height": 3.5, "axis": "x"},
     {"id": "street-exit", "x": 7, "z": 3, "width": 4, "height": 3.5, "axis": "z"},
     {"id":"sailmakers-threshold","x":18,"z":17,"width":1.75,"height":2.35,"axis":"z"},
@@ -103,6 +112,7 @@
     {"id":"repair-loft-market-exit","x":-20.225,"z":-10,"width":2.45,"height":3.15,"axis":"x"}
   ],
   "rooms": [
+    {"id":"quay-ice-house","x":-17.15,"z":14.9},
     {"id": "produce-hall", "x": 0, "z": -3},
     {"id": "auction-bay", "x": 3, "z": 3},
     {"id":"sailmakers-kitchen","x":20.7,"z":16.8},

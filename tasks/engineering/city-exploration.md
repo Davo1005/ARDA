@@ -137,10 +137,19 @@ The waiting room connects the north end of the platform to the clockmaker’s ma
 
 A hanging copper pan marks the workshop off the west side of the carriage arch. The arch plaque points west to the coppersmith and east to the pottery. The street door opens onto a bench with a bowl in progress. A second door beside the pan rack opens to the lane. Two invited players saw one another at all 11 shared stops, meeting by the workbench. [Two players in the workshop](../../game/verification/arda-cities/gyumri-coppersmith/two-players.jpg) · [Workshop photographs](../../game/verification/arda-cities/gyumri-coppersmith/arch-to-lane.jpg) · [Arch sign on a phone](../../game/verification/arda-cities/gyumri-coppersmith/workshop-directions.png) · [Playtest](../../game/verification/arda-cities/gyumri-coppersmith/playtest.json)
 
-## Next in line
+## Cape Town quay ice house
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | CAPE-TOWN-QUAY-ICE-HOUSE | City artist · PM 06 | Open the existing ice house on the harbour. From the quay, find a painted ice-block sign, pass the weighing scale and insulated ice bins, then return by the delivery lane. Walk both doors from both team spawns and repeat the sail-loft route. |
+| CAPE-TOWN-ICE-SIGNS | World design · PM 10 | Lead visitors from the end of the Harbour walk to the ice house along the waterfront. Read the painted ICE arrow at the landing and follow the parapet to the public door at standing height. |
 
-A collision prototype passed the quay-to-lane trip in both directions from both teams. The west entrance is at (-19.86, 13.75), the east exit at (-14.14, 17.00), and the route passes the scale and the ice bin. The next art pass opens the existing blue facade and its eastern window bay in the waterfront scenery.
+The blue ice house opens onto the quay and the delivery lane. Visitors can follow the ICE signs from the sail loft’s quay landing, pass the insulated ice chest and look at the scale before going out to the lane. Two invited players approached through opposite doors and saw each other at all ten checkpoints. [Two players by the scale](../../game/verification/arda-cities/cape-ice-house/two-players.jpg) · [Inside the ice house](../../game/verification/arda-cities/cape-ice-house/quay-to-lane.jpg) · [Waterfront sign on a phone](../../game/verification/arda-cities/cape-ice-house/waterfront-sign.png) · [Playtest](../../game/verification/arda-cities/cape-ice-house/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| LISBON-TILE-PAINTER | City artist · PM 06 | Open a tile painter’s shop near the market tile counters. Find the blue-and-white sample panel from the street, walk past the painter’s table and leave through a second door. Check both directions from both teams and repeat the bakery walk. |
+
+The collision prototype opens the ground floor of frontage 12. Visitors enter from the market at (1.79, -1.77), pass the worktable and leave through the east doorway at (4.97, 2.25) to the north lane. Both teams completed the route in both directions. The street-facing sample panel and upper-floor balconies remain part of the art pass.

@@ -16,6 +16,7 @@ const rooms = {
   "stockholm-ferry-office": enclosure(-18.20, -12.65, -20.50, -15.20, 0, 2.94),
   "moon-jar-studio": enclosure(-21.30, -14, 1, 11.05, 0, 3.32),
   "feather-letterpress-floor": enclosure(17.07, 21, -3.93, 12, 0, 3.25),
+  "quay-ice-house": enclosure(-19.86, -14.14, 11.14, 18.86, 0, 4.22),
   "harbour-sail-repair-loft": enclosure(-21.36, -14.74, -18, -10, 1.6, 5.45),
   "atelier-du-velo": enclosure(19.23, 25.07, 7.50, 16.50, 0, 3.26),
   "indigo-dye-court": enclosure(19.20, 26.30, -12.20, -2.80, 0, 3.26),
@@ -38,6 +39,7 @@ export function locatePostcardPlaces(layout, landmark) {
   }
   const featured = journalPlaceForWorld(layout.world);
   if (featured && landmark?.name) add(featured.room, landmark.name);
+  if (layout.world === "cape-town") add("quay-ice-house", "Quay Ice House");
   if (layout.world === "gyumri") add("gyumri-coppersmith", "Gyumri Coppersmith");
   if (layout.world === "melbourne") add("book-exchange", "Tram Lane Book Exchange");
   if (layout.world === "stockholm") add("stockholm-ferry-office", "Stockholm Ferry Office");

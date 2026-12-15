@@ -3,7 +3,7 @@ export const harbourWalk = {
   city: "Cape Town",
   room: "harbour-sail-repair-loft",
   progressKey: "arda.cape-harbour-walk.v1",
-  finishClue: "You reached the quay. The water runs along the stone parapet beside you.",
+  finishClue: "You reached the quay. For the ice house, follow the ICE arrows with the water on your left.",
   start: {x: 0, z: -2.8, yaw: Math.PI},
   stops: [
     {

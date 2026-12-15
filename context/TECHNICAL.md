@@ -82,6 +82,8 @@ The Yerevan waiting room is an optional platform-to-market passage. The places c
 
 The Gyumri carriage arch has a pan pointing west to the coppersmith and a jar pointing east to the pottery. The lobby preview character stands by the fountain so visitors can read the arch plaque. The coppersmith has a named postcard volume and two ground-level doors. Run the places check for the two-team routes and the Gyumri walk and journal checks for the original pottery itinerary. [Coppersmith playtest](../game/verification/arda-cities/gyumri-coppersmith/playtest.json)
 
+Cape Town’s Harbour walk ends at its original quay landing. Two ICE arrows on the parapet mark the optional continuation to the ice house. The places check walks both teams through the scale and bin room in both directions. The postcard check crosses both doorway planes and compares the downloaded image to the rendered frame. [Ice house playtest](../game/verification/arda-cities/cape-ice-house/playtest.json)
+
 ### Editing the trailer
 
 The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.
