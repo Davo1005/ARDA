@@ -1,6 +1,7 @@
 import { ArenaView } from "./arena.js";
 import { connectExploreTouch } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
+import {connectExplorePostcard} from "./explore-postcard.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
 import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
 import { renderModes } from "./assets/arda/mode-picker.js";
@@ -132,9 +133,10 @@ const inspectionPanel=element("inspect-panel"), inspectionView=element("inspect-
 const exploreTouch=connectExploreTouch(element("inspect-touch"));
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
+const postcard=connectExplorePostcard(inspectionView,element("inspect-postcard"),element("postcard-status"));
 const journal=connectFieldJournal({
   button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),
-  progress:element("journal-progress"), status:element("journal-status")
+  progress:element("journal-progress"), status:element("journal-status"), travel:travelFromJournal
 });
 let inspectionArena;
 const inspectionHelp=element("inspect-hint").textContent;
@@ -160,7 +162,7 @@ function updateInspectionLabels() {
   lobbyInspect.textContent=worldName
     ? (kind==="sample"?"Explore sample world · ":"Explore world · ")+worldName : "Explore world";
   if(!inspection)return;
-  if(inspection.opener===lobbyInspect)inspection.sample=inspection.world!==world || kind==="sample";
+  if(inspection.opener===lobbyInspect && !inspection.fromJournal)inspection.sample=inspection.world!==world || kind==="sample";
   const title=(inspection.sample?"Sample world · ":"Explore ")+inspection.name;
   element("inspect-title").textContent=title;
   inspectionView.setAttribute("aria-label",title);
@@ -172,6 +174,7 @@ function closeInspection(restoreFocus=true) {
   inspection=null;
   if(!current)return;
   exploreTouch.clear();
+  postcard.clear();
   visitPlace.hidden=true;
   visitPlace.onclick=null;
   journal.close();
@@ -182,13 +185,20 @@ function closeInspection(restoreFocus=true) {
   if(restoreFocus&&current.opener.isConnected)current.opener.focus({preventScroll:true});
 }
 
-async function openInspection(opener) {
+function travelFromJournal(world) {
+  if(inspection?.opener!==lobbyInspect || socket || !worldChoices.some(choice=>choice.key===world))return;
+  closeInspection(false);
+  void openInspection(lobbyInspect,world);
+}
+
+async function openInspection(opener,destinationWorld) {
   if(inspection||connecting||!worldField.value||(socket&&(snapshot?.phase!=="waiting"||snapshot.players.length!==1)))return;
   const request=++inspectionRequest;
-  const world=identity?.roomConfig?.world??lobbyInspectionTarget().world;
-  const current={opener,world,name:inspectionWorldName(world),sample:false,camera:null,frame:0};
+  const world=destinationWorld??identity?.roomConfig?.world??lobbyInspectionTarget().world;
+  const current={opener,world,name:inspectionWorldName(world),fromJournal:Boolean(destinationWorld),sample:false,camera:null,frame:0};
   inspection=current;
-  journal.begin(world);
+  const destinations=opener===lobbyInspect && !socket ? new Set(worldChoices.map(choice=>choice.key)) : null;
+  journal.begin(world,destinations);
   // A reused canvas must not display the previous world while the next layout is loading.
   if(inspectionArena)inspectionView.getContext("2d").reset();
   element("inspect-hint").textContent="Loading the area…";
@@ -202,14 +212,16 @@ async function openInspection(opener) {
       id:"local-display",team:null,modelId:selectedModel(),x:0,z:-8,yaw:0
     };
     const landmark=opener===lobbyInspect ? lobbyLandmarkPose(layout.mapId) : null;
-    current.camera=new SoloCamera(layout,landmark??{
-      x:own.x+3*Math.sin(own.yaw),z:own.z+3*Math.cos(own.yaw),yaw:wrapYaw(own.yaw+Math.PI)
-    });
     inspectionArena??=new ArenaView(inspectionView);
     await inspectionArena.setArena(layout);
     if(request!==inspectionRequest)return;
     const place=inspectionArena.scene?.explorePlace;
+    const startPose=(destinationWorld && place) || landmark || {
+      x:own.x+3*Math.sin(own.yaw),z:own.z+3*Math.cos(own.yaw),yaw:wrapYaw(own.yaw+Math.PI)
+    };
+    current.camera=new SoloCamera(layout,startPose);
     journal.locate(layout,place,walkSurfaceHeight);
+    if(destinationWorld && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
     if(place){
       visitPlace.textContent="Visit "+place.name;
       visitPlace.onclick=()=>{
@@ -232,6 +244,7 @@ async function openInspection(opener) {
     const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
     if(request!==inspectionRequest)return;
     draw(firstFrame);
+    postcard.ready(world,current.name);
     element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
       ? "Hold the Walk arrows to move and the Turn arrows to look around."
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");
@@ -434,7 +447,7 @@ function updateModeChoices(){
   worldField.value=selected?.key??"";
   updateInspectionLabels();
   // A preview opened while access was pending must now load the confirmed room world.
-  if(inspection?.opener===lobbyInspect && selected?.key===hostConfig?.world && inspection.world!==selected?.key){
+  if(inspection?.opener===lobbyInspect && !inspection.fromJournal && selected?.key===hostConfig?.world && inspection.world!==selected?.key){
     closeInspection(false);
     void openInspection(lobbyInspect);
   }

@@ -114,25 +114,31 @@ function courtDoors(model, door) {
     }
 }
 
-function carriageCourt(model, house) {
+function carriageCourt(model, house, open) {
     const {x,z,w,d,h}=house, front=z-d/2, side=x-w/2;
     const span=3.35, spring=2.36;
-    // The closed carriage doors face the approach from the market. The cornice
+    // The open carriage arch faces the approach from the market. The cornice
     // wraps their corner to lead the eye along the adjoining courtyard lane.
-    box(model,"sillStone",x,.27,front-.07,w,.53,.14);
+    if(open) {
+        for(const side of [-1,1])box(model,"sillStone",x+side*(w+span)/4,.27,front-.07,(w-span)/2,.53,.14);
+    } else {
+        box(model,"sillStone",x,.27,front-.07,w,.53,.14);
+        box(model,"timberDark",x,1.15,front-.16,span,2.30,.12);
+        for(let i=0;i<12;i++) {
+            const px=x-span/2+(i+.5)*span/12;
+            box(model,i%4===0?"canopyEdge":"enamel",px,1.18,front-.231,span/12-.018,2.27,.046);
+        }
+        for(const sign of [-1,1]){
+            const px=x+sign*span*.25;
+            for(const y of [.30,1.58])box(model,"canopyEdge",px,y,front-.265,span*.48,.095,.035);
+            strut(model,"canopyEdge",[px-sign*.71,.38,front-.28],[px+sign*.71,1.48,front-.28],.10);
+            box(model,"brass",x+sign*.16,1.06,front-.31,.07,.19,.055);
+        }
+    }
     box(model,"sillStone",side-.07,.27,z,.14,.53,d);
     box(model,"sillStone",x,h-.31,front-.14,w+.25,.22,.27);
     box(model,"sillStone",side-.14,h-.31,z,.27,.22,d+.25);
-    box(model,"timberDark",x,1.15,front-.16,span,2.30,.12);
-    for(let i=0;i<12;i++) {
-        const px=x-span/2+(i+.5)*span/12;
-        box(model,i%4===0?"canopyEdge":"enamel",px,1.18,front-.231,span/12-.018,2.27,.046);
-    }
     for(const sign of [-1,1]){
-        const px=x+sign*span*.25;
-        for(const y of [.30,1.58])box(model,"canopyEdge",px,y,front-.265,span*.48,.095,.035);
-        strut(model,"canopyEdge",[px-sign*.71,.38,front-.28],[px+sign*.71,1.48,front-.28],.10);
-        box(model,"brass",x+sign*.16,1.06,front-.31,.07,.19,.055);
         for(let row=0;row<5;row++)
             box(model,row%2?"ashlar":"sillStone",x+sign*(span/2+.15),.24+row*.47,front-.13,.29,.46,.26);
     }
@@ -247,7 +253,7 @@ export function marketHall(layout) {
     streetMarquee(model,entry);
     stonePortal(model,exit,false);
     courtDoors(model,exit);
-    carriageCourt(model, layout.blocks.find(b=>b.id==="coach-house"));
+    carriageCourt(model,layout.carriageHouse ?? layout.blocks.find(b=>b.id==="coach-house"),Boolean(layout.carriageHouse));
     for(const counter of layout.blocks.filter(b=>b.id.endsWith("-counter"))) stall(model,counter);
     return model;
 }

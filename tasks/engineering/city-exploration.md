@@ -13,7 +13,7 @@ PM 06 tracks playable locations with the CTO. Each city ticket has an entrance, 
 
 Two independent players reached the new interiors, left by the second doors and observed each other at all 17 shared stops. The five cities together passed 43 shared stops. In Explore, one visitor filled the five-place journal on foot and retained all five stamps after reloading. Touch checks used Chromium's touch emulation. [Workshop photographs](../../game/verification/arda-cities/field-journal/workshops.jpg) · [Completed journal](../../game/verification/arda-cities/field-journal/journal.jpg) · [Playtest results](../../game/verification/arda-cities/field-journal/playtest.json)
 
-## Next in line
+## Harbour and market workshops
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
@@ -21,3 +21,14 @@ Two independent players reached the new interiors, left by the second doors and 
 | PLACES-MONTREAL | City artist · PM 06 | Open a winter bicycle workshop off the market. Use the repair stand as the landmark and check passage from both sides with two players. |
 | PLACES-MARRAKESH | City artist · PM 06 | Build a shaded dye courtyard with drying fabric and a second exit. Check that the cloth and vats leave the intended path visible from eye height. |
 | JOURNAL-RETURN | Web client · PM 10 | Help a returning visitor choose an undiscovered destination from the journal. Check keyboard and touch entry and the return to the lobby. |
+| EXPLORE-POSTCARD | Web client · PM 10 | Save a local PNG of the visitor's camera view with the city name. Open the download, compare it with the canvas and check the caption again after changing cities. |
+
+All five tickets shipped. In three invited games both clients agreed on each player's position at 32 shared stops. The Cape Town check also measured the quay ramp, loft, landing and market ramp at nine points. A returning browser kept its earlier stamps, and a new browser earned all eight on foot using the journal to travel. An invited guest visited another city, returned to the original lobby and joined the host in the correct round. A Cape Town postcard downloaded from the local player server preserved every pixel of the camera frame. [Workshop photographs](../../game/verification/arda-cities/harbour-workshops/workshops.jpg) · [Original PNG postcard](../../game/verification/arda-cities/harbour-workshops/quay-sail-loft.png) · [Playtest results](../../game/verification/arda-cities/harbour-workshops/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| PLACES-YEREVAN | City artist · PM 06 | Open a station clock repairer's room facing the market. Use a clock face on the bench as the journal landmark. Walk through from the station and leave by the clockmaker's side door. |
+| PLACES-LISBON | City artist · PM 06 | Give the funicular lookout a shelter with a bench and a hand-painted departure board. Check access from the upper square and the downhill lane. |
+| CITY-WAYFINDING | World design · PM 10 | Add painted directions at the first fork on the Cape Town and Montreal approach routes. Start at each spawn and check that the sign points to the correct entrance from eye height. |

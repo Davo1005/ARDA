@@ -2,7 +2,9 @@ using System.Text.Json;
 
 internal static class PlaceRoutes
 {
-    private sealed record Visit(string Room, string Solid, double[][] Cyan, double[][] Amber, double[][] Walk);
+    private sealed record HeightSample(double X, double Z, double Y);
+    private sealed record Visit(string Room, string Solid, double[][] Cyan, double[][] Amber, double[][] Walk,
+        HeightSample[]? Heights = null);
 
     internal static void Check(string publication)
     {
@@ -23,6 +25,14 @@ internal static class PlaceRoutes
             if (physics.CanOccupy(solid.X, solid.Z))
             {
                 throw new InvalidDataException($"{city}: players can stand inside {visit.Solid}.");
+            }
+            foreach (var sample in visit.Heights ?? [])
+            {
+                var height = physics.GroundHeight(sample.X, sample.Z);
+                if (Math.Abs(height - sample.Y) > 0.001)
+                {
+                    throw new InvalidDataException($"{city}: expected floor {sample.Y} at ({sample.X}, {sample.Z}), got {height}.");
+                }
             }
             Walk("cyan", visit.Cyan);
             Walk("amber", visit.Amber);

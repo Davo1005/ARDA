@@ -5,16 +5,19 @@ const places = [
   {world:"rio-de-janeiro", room:"patio-do-choro", city:"Rio de Janeiro", name:"Pátio do Choro", clue:"Enter the courtyard and find the stringed instruments above the workbench."},
   {world:"stockholm", room:"chartmakers-pavilion", city:"Stockholm", name:"Chartmaker’s Pavilion", clue:"Walk beneath the SJÖKORT sign toward the chart of islands."},
   {world:"seoul", room:"moon-jar-studio", city:"Seoul", name:"Moon Jar Studio", clue:"Through the Kiln Street doors, find the glazed moon jars."},
-  {world:"melbourne", room:"feather-letterpress-floor", city:"Melbourne", name:"Feather Press", clue:"Through the shopfront behind the painted lane, find the platen press."}
+  {world:"melbourne", room:"feather-letterpress-floor", city:"Melbourne", name:"Feather Press", clue:"Through the shopfront behind the painted lane, find the platen press."},
+  {world:"cape-town", room:"harbour-sail-repair-loft", city:"Cape Town", name:"Quay Sail Loft", clue:"Climb the quay ramp beneath the striped sail and find the hand-stitched canvas."},
+  {world:"montreal", room:"atelier-du-velo", city:"Montréal", name:"Atelier du Vélo", clue:"Enter the carriage-house arch opposite the market and find the bicycle on the repair stand."},
+  {world:"marrakesh", room:"indigo-dye-court", city:"Marrakesh", name:"Indigo Dye Court", clue:"Follow the tiled aisle between the drying cloths to the indigo and madder vats."}
 ];
 
 const prefix = "arda.field-journal.v1.";
 const stampKey = place => prefix + place.world + "." + place.room;
 
-export function connectFieldJournal({button, panel, list, progress, status}) {
+export function connectFieldJournal({button, panel, list, progress, status, travel}) {
   let stamps = new Set();
   const sessionOnly = new Set();
-  let currentWorld, target, sceneReady;
+  let currentWorld, target, sceneReady, destinations;
 
   function readStamps() {
     const saved = new Set(sessionOnly);
@@ -29,6 +32,7 @@ export function connectFieldJournal({button, panel, list, progress, status}) {
   }
 
   function render() {
+    const focusedWorld = list.contains(document.activeElement) && document.activeElement.dataset.destination;
     progress.textContent = stamps.size + "/" + places.length;
     button.setAttribute("aria-label", "Field journal, " + stamps.size + " of " + places.length + " places stamped");
     const rows = places.map(place => {
@@ -44,9 +48,23 @@ export function connectFieldJournal({button, panel, list, progress, status}) {
       state.textContent = stamped ? "Stamped" : here && sceneReady && !target ? "Unavailable here" : "Unvisited";
       clue.textContent = place.clue;
       row.append(title, state, clue);
+      if (destinations?.has(place.world) && (!here || target)) {
+        const go = document.createElement("button");
+        go.type = "button";
+        go.className = "dark-button";
+        go.dataset.destination = place.world;
+        go.textContent = stamped ? "Revisit" : "Go to entrance";
+        go.setAttribute("aria-label", go.textContent + " · " + place.name + ", " + place.city);
+        go.addEventListener("click", () => travel(place.world));
+        row.append(go);
+      }
       return row;
     });
     list.replaceChildren(...rows);
+    if (focusedWorld) {
+      const next = list.querySelector('[data-destination="'+CSS.escape(focusedWorld)+'"]');
+      (next ?? panel).focus({preventScroll:true});
+    }
   }
 
   function collapse() {
@@ -71,9 +89,10 @@ export function connectFieldJournal({button, panel, list, progress, status}) {
   });
 
   return {
-    begin(world) {
+    begin(world, availableDestinations) {
       target = null;
       currentWorld = world;
+      destinations = availableDestinations;
       sceneReady = false;
       status.textContent = "";
       collapse();

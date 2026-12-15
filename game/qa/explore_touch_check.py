@@ -31,8 +31,13 @@ def check_touch(browser, origin):
     cdp = context.new_cdp_session(page)
 
     def point(label, finger):
-        box = page.get_by_role("button", name=label, exact=True).bounding_box()
+        control = page.get_by_role("button", name=label, exact=True)
+        box = control.bounding_box()
         assert box and box["width"] >= 44 and box["height"] >= 44, label
+        assert control.evaluate("""b => {
+            const r = b.getBoundingClientRect();
+            return b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
+        }"""), f"{label} is clipped or covered"
         return {"x": box["x"] + box["width"]/2, "y": box["y"] + box["height"]/2, "id": finger}
 
     def touch(signal, points):
@@ -71,6 +76,8 @@ def check_touch(browser, origin):
     for width, height in [(390, 844), (844, 390), (320, 568)]:
         page.set_viewport_size({"width": width, "height": height})
         assert page.locator("#inspect-panel").evaluate("e => e.scrollWidth <= e.clientWidth+1"), width
+        point("Walk forward", 1)
+        point("Turn right", 2)
     page.locator("#inspect-close").tap()
     assert not page.locator("#inspect-panel").is_visible()
     assert not errors, errors

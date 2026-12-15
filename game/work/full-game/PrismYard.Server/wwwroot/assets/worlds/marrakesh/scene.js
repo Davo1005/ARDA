@@ -3,6 +3,7 @@ import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {finishHouse, layTerrace} from "./architecture.js";
 import layout from "./district-layout.json" with {type:"json"};
 import {applyDistrict} from "./district.js";
+import {dyeMaterials, makeDyeCourt} from "./dye-court.js";
 import {materials} from "./materials.js";
 import {furnishRiad, homeMaterials} from "./dyers-riad.js";
 import {buildSquareFrontage, finishLoomHouse, finishMarketFront, layMarketRoute} from "./route-art.js";
@@ -51,6 +52,7 @@ for(const z of [-18,18]) {
 }
 
 for(const block of plan.blocks) {
+  if(block.kind.startsWith("dye-court-")) continue;
   if(["home-west","home-divan","home-tea-table","home-hearth"].includes(block.id)) continue;
   if(block.id==="loom-house") finishLoomHouse(buildings,block);
   else finishHouse(buildings,block);
@@ -192,9 +194,10 @@ for(let layer=0;layer<2;layer++) {
   }
 }
 const house=furnishRiad(plan.walkSurfaces.filter(isHomeSurface),pottery);
-const meshes=[streets,buildings,market,gallery,shade,skyline,house];
+const meshes=[streets,buildings,market,gallery,shade,skyline,house,makeDyeCourt(plan,pottery)];
 export const worldScene=applyDistrict({
-  materials:{...materials,...homeMaterials}, meshes, instances:meshes.map(part=>instance(part.id,0,0,0)),
+  explorePlace:{name:"Indigo Dye Court", x:25, z:-17.2, yaw:Math.atan2(-2.5,8.9)},
+  materials:{...materials,...homeMaterials,...dyeMaterials}, meshes, instances:meshes.map(part=>instance(part.id,0,0,0)),
   surfaceAtlas:{url:new URL("./route-finishes.png",import.meta.url).href},
   lighting:{direction:sunlight,color:"#ffdda6",ambient:"#ebd4ca"}
 },layout);

@@ -249,9 +249,13 @@ dialog dd{margin:0;font-size:14px}
 #journal-places span { font: 11px/1.5 var(--mono); color: var(--muted); }
 #journal-places .journal-stamped span { color: var(--cyan); }
 #journal-places p { grid-column: 1/-1; margin: 0; font-size: 13px; color: var(--muted); }
+#journal-places button { grid-column: 1/-1; justify-self: start; min-height: 36px; margin-top: 3px; padding: 4px 12px; }
+@media (any-pointer: coarse) {
+  #journal-places button { min-height: 44px; }
+}
 #inspect-panel:has(#field-journal:not([hidden])) #inspect-view { height: clamp(120px, calc(65dvh - 160px), 650px); }
-#journal-status { margin: 0; color: var(--cyan); font: 13px/1.5 var(--mono); }
-#journal-status:not(:empty) { margin-bottom: 8px; }
+#journal-status, #postcard-status { margin: 0; color: var(--cyan); font: 13px/1.5 var(--mono); }
+#journal-status:not(:empty), #postcard-status:not(:empty) { margin-bottom: 8px; }
 #inspect-title { margin: 0 auto 0 0; font-size: clamp(24px,3vw,34px); }
 #inspect-view { display: block; width: 100%; height: clamp(180px,calc(100dvh - 160px),900px); background: var(--panel); }
 #inspect-hint { margin: 10px 0 0; font: 13px/1.5 var(--mono); color: var(--muted); }
@@ -285,7 +289,10 @@ dialog dd{margin:0;font-size:14px}
 .sound-controls input[type="range"] { flex: 1; width: 8rem; accent-color: var(--cyan); }
 #inspect-touch { display: none; }
 @media (any-pointer: coarse) {
-  #inspect-view { height: clamp(140px, calc(100dvh - 250px), 680px); }
+  #inspect-panel[open] { display: flex; flex-direction: column; height: min(860px, calc(100dvh - 24px)); }
+  #inspect-panel > :not(#inspect-view):not(#field-journal) { flex: none; }
+  #inspect-panel #inspect-view { flex: 1 1 0; height: 0; min-height: 64px; }
+  #field-journal { min-height: 60px; flex-shrink: 1; }
   #inspect-touch, #inspect-touch > div { display: flex; align-items: center; gap: 5px; }
   #inspect-touch { flex-wrap: wrap; justify-content: space-between; margin-top: 8px; }
   #inspect-touch span { font-size: 13px; color: var(--muted); }

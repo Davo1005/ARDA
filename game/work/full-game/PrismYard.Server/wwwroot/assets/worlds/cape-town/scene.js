@@ -3,6 +3,7 @@ import {box, face, instance, mesh, solid, strut} from "../../depot/geometry.js";
 import {applyCapeTownEnvironment} from "./environment.js";
 import {buildSailmakersHouse} from "./sailmakers-house.js";
 import {applySailmakerFurnishings} from "./sailmakers-furnishings.js";
+import {applyRepairLoft} from "./repair-loft.js";
 import {createSceneLightLookup} from "../../../world-surfaces.js";
 
 const colours = {
@@ -105,7 +106,7 @@ function roadDeck(s) {
       [x1-.15,y+dy+.012,z+.09],[x1-.15,y+.012,z]]);
   }
 }
-layout.walkSurfaces.filter(s=>!s.id?.startsWith("sailmaker-")).forEach(roadDeck);
+layout.walkSurfaces.filter(s=>!s.id?.startsWith("sailmaker-") && !s.id?.startsWith("repair-loft-")).forEach(roadDeck);
 
 function promenadeHeight(z) {
   const s = layout.walkSurfaces.find(p=>Math.abs(z-p.z)<=p.depth/2);
@@ -147,7 +148,7 @@ function house(b) {
 }
 
 for (const b of layout.blocks) {
-  if(b.id.startsWith("sailmaker-"))continue;
+  if(b.id.startsWith("sailmaker-") || b.id.startsWith("repair-loft-"))continue;
   if(b.id.startsWith("slope-house-")) {house(b);continue;}
   if(b.id.startsWith("ramp-")||b.id.startsWith("terrace-")) {terraceRail(b);continue;}
   const material=b.id.startsWith("market-")?"salt":b.id.includes("counter")||b.id==="bench-quay"?"timber":
@@ -239,11 +240,11 @@ for(let i=0;i<24;i++) {
 }
 const meshes=[streets,buildings,hillside,harbour,buildSailmakersHouse(layout)];
 // Resolve the smaller shadows from stalls, benches and door jambs along the market route.
-export const worldScene=applySailmakerFurnishings(applyCapeTownEnvironment({
+export const worldScene=applyRepairLoft(applySailmakerFurnishings(applyCapeTownEnvironment({
   skylineUrl:new URL("./harbour-skyline.webp",import.meta.url).href,
   skyline360:true,
   materials,meshes,instances:meshes.map(m=>instance(m.id,0,0,0))
-}));
+})),layout);
 const exposure=createSceneLightLookup(worldScene);
 samplePanelLight(streets,exposure,4,{brick:.85,paving:.85});
 samplePanelLight(buildings,exposure,1.75);

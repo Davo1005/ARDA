@@ -286,6 +286,7 @@
     <div class="inspect-toolbar">
       <h2 id="inspect-title">Explore world</h2>
       <button id="inspect-place" class="dark-button" type="button" hidden></button>
+      <button id="inspect-postcard" class="dark-button" type="button" disabled>Save postcard</button>
       <button id="journal-toggle" class="dark-button" type="button" aria-controls="field-journal" aria-expanded="false">Field journal <span id="journal-progress"></span></button>
       <button id="inspect-close" class="dark-button" type="button">Exit exploration</button>
     </div>
@@ -294,6 +295,7 @@
       <ul id="journal-places"></ul>
     </section>
     <p id="journal-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p id="postcard-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-hint"></canvas>
     <div id="inspect-touch" role="group" aria-label="Touch exploration controls">
       <div role="group" aria-label="Walk">
