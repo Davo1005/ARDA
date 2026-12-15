@@ -1,6 +1,7 @@
 import { ArenaView } from "./arena.js";
 import { connectExploreTouch } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
+import {connectStationWalk} from "./station-walk-guide.js";
 import {connectExplorePostcard} from "./explore-postcard.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
 import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
@@ -133,12 +134,28 @@ const inspectionPanel=element("inspect-panel"), inspectionView=element("inspect-
 const exploreTouch=connectExploreTouch(element("inspect-touch"));
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
+const arrival=element("inspect-arrival"), arrivalText=element("inspect-arrival-text");
+function clearArrivalClue() {
+  arrival.hidden=true;
+  arrivalText.textContent="";
+}
+element("inspect-arrival-dismiss").addEventListener("click",()=>{
+  clearArrivalClue();
+  inspectionView.focus({preventScroll:true});
+});
 const postcard=connectExplorePostcard(inspectionView,element("inspect-postcard"),element("postcard-status"));
 const journal=connectFieldJournal({
   button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),
   progress:element("journal-progress"), status:element("journal-status"),
   filter:element("journal-filter"), empty:element("journal-empty"), travel:travelFromJournal
 });
+const stationGuide=connectStationWalk({
+  button:element("station-walk-toggle"), panel:element("station-walk"), stop:element("station-walk-stop"),
+  clue:element("station-walk-clue"), bearing:element("station-walk-bearing"), arrow:element("station-walk-arrow"),
+  distance:element("station-walk-distance"), restart:element("station-walk-restart"),
+  focusView:()=>inspectionView.focus({preventScroll:true}), closeJournal:()=>journal.escape()
+});
+element("journal-toggle").addEventListener("click",()=>{if(!element("field-journal").hidden)stationGuide.hide()});
 let inspectionArena;
 const inspectionHelp=element("inspect-hint").textContent;
 
@@ -174,10 +191,12 @@ function closeInspection(restoreFocus=true) {
   const current=inspection;
   inspection=null;
   if(!current)return;
+  clearArrivalClue();
   exploreTouch.clear();
   postcard.clear();
   visitPlace.hidden=true;
   visitPlace.onclick=null;
+  stationGuide.close();
   journal.close();
   current.camera?.clear();
   cancelAnimationFrame(current.frame);
@@ -220,12 +239,21 @@ async function openInspection(opener,destinationWorld) {
     const startPose=(destinationWorld && place) || landmark || {
       x:own.x+3*Math.sin(own.yaw),z:own.z+3*Math.cos(own.yaw),yaw:wrapYaw(own.yaw+Math.PI)
     };
-    current.camera=new SoloCamera(layout,startPose);
-    journal.locate(layout,place,walkSurfaceHeight);
+    const entranceCamera=new SoloCamera(layout,startPose);
+    current.camera=entranceCamera;
+    const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
+    if(world==="yerevan" && place && layout.rooms?.some(room=>room.id==="station-clockmakers-room")){
+      stationGuide.ready(pose=>{
+        clearExploreInput();
+        clearArrivalClue();
+        current.camera=new SoloCamera(layout,pose);
+      });
+    }
     if(place){
       visitPlace.textContent="Visit "+place.name;
       visitPlace.onclick=()=>{
+        stationGuide.leavePath();
         current.camera=new SoloCamera(layout,place);
         inspectionView.focus({preventScroll:true});
       };
@@ -237,7 +265,9 @@ async function openInspection(opener,destinationWorld) {
     function draw(now){
       const {x,z}=current.camera;
       const pose=current.camera.step((now-previous)/1000,exploreTouch);
-      if(pose.x!==x || pose.z!==z)journal.moved(pose);
+      const walked=pose.x!==x || pose.z!==z;
+      if(walked)journal.moved(pose);
+      stationGuide.update(pose,walked);
       previous=now;
       inspectionArena.render(pose,[own],pose.yaw,now,false);
       current.frame=requestAnimationFrame(draw);
@@ -245,6 +275,10 @@ async function openInspection(opener,destinationWorld) {
     const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
     if(request!==inspectionRequest)return;
     draw(firstFrame);
+    if(destinationWorld && clue && current.camera===entranceCamera){
+      arrival.hidden=false;
+      arrivalText.textContent=clue;
+    }
     postcard.ready(world,current.name);
     element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
       ? "Hold the Walk arrows to move and the Turn arrows to look around."
@@ -259,7 +293,7 @@ for(const id of ["inspect-lobby","inspect-waiting"]){
 element("inspect-close").addEventListener("click",()=>closeInspection());
 inspectionPanel.addEventListener("cancel",event=>{
   event.preventDefault();
-  if(!journal.escape())closeInspection();
+  if(!journal.escape()&&!stationGuide.escape())closeInspection();
 });
 inspectionPanel.addEventListener("close",()=>{if(!inspectionPanel.open&&inspection)closeInspection()});
 inspectionView.addEventListener("keydown",event=>{

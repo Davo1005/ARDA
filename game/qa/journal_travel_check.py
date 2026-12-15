@@ -8,7 +8,7 @@ def ready(page, city):
     page.wait_for_function("""city =>
       document.querySelector('#inspect-title').textContent === 'Explore '+city &&
       !document.querySelector('#inspect-place').hidden &&
-      document.querySelector('#inspect-hint').textContent !== 'Loading the area…'
+      document.querySelector('#inspect-hint').textContent !== 'Loading the areaâ€¦'
     """, arg=city)
 
 
@@ -23,6 +23,13 @@ def check(browser, origin, touch):
     page.locator("#world").select_option("yerevan")
     lobby = page.locator("#inspect-lobby")
     lobby.click()
+    ready(page, "Yerevan")
+
+    clue = page.locator("#inspect-arrival-text")
+    arrival = page.locator("#inspect-arrival")
+    dismiss = page.get_by_role("button", name="Dismiss arrival clue")
+    page.locator("#inspect-place").click()
+    assert not arrival.is_visible()
 
     def open_journal():
         toggle = page.locator("#journal-toggle")
@@ -61,9 +68,45 @@ def check(browser, origin, touch):
     assert entries.count() == total - 1
     assert not page.locator('button[data-destination="tokyo"]').count()
     filter_menu.select_option("all")
+
+    def listed_clue(world):
+        action = page.locator(f'button[data-destination="{world}"]')
+        return entries.filter(has=action).locator("p").inner_text()
+
+    seoul_clue = listed_clue("seoul")
+    stockholm_clue = listed_clue("stockholm")
     travel("seoul")
     ready(page, "Seoul")
     assert page.locator("#journal-progress").inner_text() == f"1/{total}"
+    assert page.evaluate("document.activeElement.id") == "inspect-view"
+    assert arrival.is_visible() and clue.inner_text() == seoul_clue
+    if touch:
+        # The arrival clue, dismissal and all movement buttons fit at narrow phone sizes.
+        for width, height in [(390, 780), (320, 568)]:
+            page.set_viewport_size({"width": width, "height": height})
+            assert dismiss.evaluate("b => b.offsetWidth >= 44 && b.offsetHeight >= 44")
+            assert page.evaluate("""() => {
+              const controls = [...document.querySelectorAll('#inspect-touch button')];
+              const clue = document.querySelector('#inspect-arrival').getBoundingClientRect();
+              const canvas = document.querySelector('#inspect-view').getBoundingClientRect();
+              return controls.length > 0 && clue.top >= 0 && clue.right <= innerWidth &&
+                canvas.top >= clue.bottom && canvas.height >= 64 && controls.every(b => {
+                  const r = b.getBoundingClientRect();
+                  return r.top >= canvas.bottom && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth &&
+                    document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b;
+                });
+            }""")
+        dismiss.tap()
+        page.set_viewport_size({"width": 390, "height": 780})
+    else:
+        # Reach the new control through the dialog's real tab order.
+        for _ in range(12):
+            if dismiss.evaluate("button => button === document.activeElement"):
+                break
+            page.keyboard.press("Shift+Tab")
+        assert dismiss.evaluate("button => button === document.activeElement")
+        page.keyboard.press("Space")
+    assert not arrival.is_visible() and not clue.text_content()
     assert page.evaluate("document.activeElement.id") == "inspect-view"
     if not touch:
         page.keyboard.down("w")
@@ -77,6 +120,7 @@ def check(browser, origin, touch):
         open_journal()
         with page.expect_request("**/api/arena?world=tokyo"):
             travel("tokyo")
+        assert not arrival.is_visible() and not clue.text_content()
         open_journal()
         travel("stockholm")
         ready(page, "Stockholm")
@@ -84,14 +128,41 @@ def check(browser, origin, touch):
         with page.expect_request_finished(lambda request: request.url.endswith("/api/arena?world=tokyo")):
             pending[0].continue_()
         assert page.locator("#inspect-title").inner_text() == "Explore Stockholm"
+        assert arrival.is_visible() and clue.inner_text() == stockholm_clue
         assert page.locator("#journal-progress").inner_text() == f"2/{total}"
     else:
         open_journal()
         travel("stockholm")
         ready(page, "Stockholm")
         assert page.locator("#journal-progress").inner_text() == f"1/{total}"
+    assert arrival.is_visible() and clue.inner_text() == stockholm_clue
+    if not touch:
+        open_journal()
+        page.route("**/api/arena?world=rio-de-janeiro", lambda route: route.fulfill(status=503, body="Unavailable"))
+        travel("rio-de-janeiro")
+        page.wait_for_function("document.querySelector('#inspect-hint').textContent.startsWith('Could not load')")
+        assert not arrival.is_visible() and not clue.text_content()
+        # A fresh trip after failure shows the correct clue again.
+        open_journal()
+        travel("seoul")
+        ready(page, "Seoul")
+        assert arrival.is_visible() and clue.inner_text() == seoul_clue
+
+        # A city edition can still render while lacking the journal's named room.
+        def archived_layout(route):
+            response = route.fetch()
+            layout = response.json()
+            layout["rooms"] = []
+            route.fulfill(response=response, json=layout)
+
+        page.route("**/api/arena?world=melbourne", archived_layout)
+        open_journal()
+        travel("melbourne")
+        ready(page, "Melbourne")
+        assert not arrival.is_visible() and not clue.text_content()
     page.locator("#inspect-close").click()
     assert not page.locator("#inspect-panel").is_visible()
+    assert not clue.text_content()
     assert page.locator("#world").input_value() == "yerevan"
     assert page.evaluate("document.activeElement.id") == "inspect-lobby"
     assert not errors, errors
@@ -107,4 +178,4 @@ if __name__ == "__main__":
         with playwright.chromium.launch(channel=args.channel, args=["--enable-unsafe-swiftshader"]) as browser:
             check(browser, args.origin, touch=False)
             check(browser, args.origin, touch=True)
-    print("PASS journal navigation with keyboard and touch, saved stamps, stale load and lobby return")
+    print("PASS journal navigation and arrival clues with keyboard and touch, portrait controls, failed and stale trips, saved stamps and lobby return")

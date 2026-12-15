@@ -36,10 +36,20 @@ All five tickets shipped. In three invited games both clients agreed on each pla
 
 All four tickets shipped. In four invited rounds both players walked through the new venues and followed the newly marked approaches. The two clients agreed on each player’s position at all 38 shared stops. A fresh visitor earned all ten stamps, reloaded, opened ten photographs and had an empty remaining-places list. [Stations and street signs](../../game/verification/arda-cities/station-streets/stations-and-signs.jpg) · [Completed album](../../game/verification/arda-cities/station-streets/album.jpg) · [Playtest results](../../game/verification/arda-cities/station-streets/playtest.json)
 
-## Next in line
+## Guided streets
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | YEREVAN-STATION-WALK | World design · PM 06 | Make a short optional walking itinerary from the station platform to the clockmaker's bench and the potters' lane. Check the sequence on foot and resume after closing the itinerary. |
 | LISBON-WAYFINDING | City artist · PM 10 | Mark the junction between the sewing-house stair and the funicular shelter. Read both directions at eye height on the upper square and follow each arrow to its destination. |
 | EXPLORE-ARRIVAL | Web client · PM 10 | Give visitors arriving from the journal a short location clue beside the city name. Check dismissal, keyboard focus and space for the touch controls in portrait. |
+
+All three tickets shipped. In Yerevan, both a keyboard visitor and a touch visitor followed the platform, clockmaker and pottery directions. The guide resumes at the last landmark after leaving Explore. In Lisbon, visitors read the tile sign from each side, climbed the stairs to the sewing room, and walked back to the shelter. In two invited rounds both clients agreed on each player’s position at 15 Yerevan checkpoints and 16 Lisbon checkpoints. Journal arrivals show the destination clue beside the city name and keep movement focus on the camera. On a 320 × 568 viewport the full lane clue, stamp and movement controls fit together. [City views](../../game/verification/arda-cities/station-walk/routes.jpg) · [Playtest results](../../game/verification/arda-cities/station-walk/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| TOKYO-MARKET-WALK | World design · PM 06 | Link the fish market to Lantern Court with a morning walk. Find the market counter, pass the indigo curtains and reach the soba kitchen on foot. Reuse the guide interaction and check that Tokyo and Yerevan each resume their own walk. |
+| STOCKHOLM-QUAY-LANDMARKS | City artist · PM 06 | Place a painted water gauge on the quay and a mooring number at the chartmaker’s landing. Check that visitors can spot each from the connecting path and walk past both. |
+| JOURNAL-CITY-RETURN | Web client · PM 10 | Let a journal visitor return to the city they were exploring before their latest trip. Check portrait touch, keyboard, and preservation of the originally selected lobby world. |

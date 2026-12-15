@@ -48,6 +48,12 @@ Cape Town has nine fixed height samples along the two ramps and loft. For journa
 
 Map revisions are computed when the server starts. The earlier Rio and Stockholm playtest used a running instance from before end-of-file whitespace was cleaned up in their art modules. The five-city field journal playtest records the revisions served after a fresh start. Comparing fresh starts of those two releases shows changes to the Seoul and Melbourne map revisions only.
 
+### Guided city walks
+
+In Yerevan, selecting **Station walk** starts the Explore camera on the platform. Each stop advances only after horizontal movement within its own radius at the correct floor height. Intermediate corners guide the visitor around walls. Hiding the directions preserves the camera and an active walk. Re-entering Explore in the same tab restores the last reached landmark when the visitor selects **Resume walk**. Progress uses a separate session storage key from the permanent field journal stamps.
+
+Run `python game/qa/station_walk_check.py http://127.0.0.1:5081 --channel chrome` to follow the visible turn indicator with keyboard input, close and resume the guide, and replay the route. The Lisbon check walks both directions between the shelter and the upstairs sewing room and captures the painted arrows from both approaches. Run `python game/qa/lisbon_wayfinding_check.py http://127.0.0.1:5081 .local-check/lisbon-directions --channel chrome`. The journal travel check also verifies dismissal, focus, portrait controls and late or unavailable arrivals. [Walk and multiplayer results](../game/verification/arda-cities/station-walk/playtest.json)
+
 ### Editing the trailer
 
 The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.

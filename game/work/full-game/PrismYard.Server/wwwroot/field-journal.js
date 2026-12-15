@@ -129,6 +129,7 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
         target = {place, x:room.x, z:room.z, y:groundHeight(layout.walkSurfaces, room.x, room.z) ?? 0, name:landmark.name};
       }
       render();
+      return target?.place.clue;
     },
     moved(pose) {
       if (!target || stamps.has(target.place.room) || Math.abs(pose.y-target.y) > .18) return;

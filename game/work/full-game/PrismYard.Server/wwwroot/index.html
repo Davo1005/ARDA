@@ -284,12 +284,27 @@
   </dialog>
   <dialog id="inspect-panel" aria-labelledby="inspect-title" aria-describedby="inspect-hint">
     <div class="inspect-toolbar">
-      <h2 id="inspect-title">Explore world</h2>
+      <div class="inspect-destination">
+        <h2 id="inspect-title">Explore world</h2>
+        <div id="inspect-arrival" hidden>
+          <span id="inspect-arrival-text" role="status" aria-atomic="true"></span>
+          <button type="button" id="inspect-arrival-dismiss" class="dark-button" aria-label="Dismiss arrival clue" title="Dismiss arrival clue">×</button>
+        </div>
+      </div>
       <button id="inspect-place" class="dark-button" type="button" hidden></button>
+      <button id="station-walk-toggle" class="dark-button" type="button" aria-controls="station-walk" aria-expanded="false" hidden>Station walk</button>
       <button id="inspect-postcard" class="dark-button" type="button" disabled>Save postcard</button>
       <button id="journal-toggle" class="dark-button" type="button" aria-controls="field-journal" aria-expanded="false">Field journal <span id="journal-progress"></span></button>
       <button id="inspect-close" class="dark-button" type="button">Exit exploration</button>
     </div>
+    <section id="station-walk" aria-label="Yerevan station walk" hidden>
+      <div class="station-walk-copy" role="status" aria-atomic="true">
+        <strong id="station-walk-stop"></strong>
+        <span id="station-walk-clue"></span>
+      </div>
+      <span id="station-walk-bearing" role="img" title="Direction and distance to the next point"><span id="station-walk-arrow" aria-hidden="true">↑</span><span id="station-walk-distance"></span></span>
+      <button id="station-walk-restart" class="dark-button" type="button" hidden>Walk again</button>
+    </section>
     <section id="field-journal" tabindex="0" aria-label="Field journal" hidden>
       <div class="journal-header">
         <p>Reach each place on foot to collect its stamp.</p>
@@ -304,7 +319,7 @@
     </section>
     <p id="journal-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p id="postcard-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-hint"></canvas>
+    <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-arrival-text inspect-hint"></canvas>
     <div id="inspect-touch" role="group" aria-label="Touch exploration controls">
       <div role="group" aria-label="Walk">
         <span aria-hidden="true">Walk</span>
