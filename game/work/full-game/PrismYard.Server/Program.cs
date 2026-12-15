@@ -61,7 +61,7 @@ app.MapGet("/api/arena", (string? world, WorldCatalog catalog) =>
         ? Results.BadRequest("Unknown world.")
         : Results.Ok(new
         {
-            world = layout.Key, layout.Name, layout.HalfSize, layout.Blocks, layout.WalkSurfaces, layout.MapId, layout.MapRevision,
+            world = layout.Key, layout.Name, layout.HalfSize, layout.Blocks, layout.WalkSurfaces, layout.Rooms, layout.MapId, layout.MapRevision,
             zone = ZoneCatalog.ForWorld(layout.Key), relay = RelayCatalog.ForWorld(layout.Key)
         });
 });

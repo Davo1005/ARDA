@@ -1,5 +1,7 @@
 # ARDA · PM-ի ընդհանուր գրանցամատյան
 
+[Քաղաքների նոր վայրեր, այցելությունների օրագիր և հաջորդ գործեր](engineering/city-exploration.md)
+
 **[ARDA վեբ արտադրություն · ութ PM, առաջին խաղարկելի հանձնում և հաջորդ հարթակներ](engineering/arda-web.md)**
 
 **Խաղալ ARDA · տեղական վեբ (տեղական փորձի հասցե)** · «Last Hope», 23 աշխարհ և 210 ընտրելի նկարազարդում։ [Պաշտոնական խաղ](engineering/arda-web.md#arda-54918-product) · Սեուլի դարպասից բակ՝ 1× տեսանյութ (`../game/qa/evidence/ARDA-INTEGRATED/official-54918/returning-game/route-A.webm`) · Տոկիոյի և Սեուլի ամբողջական երթեր (`../game/qa/evidence/ARDA-DISTRICTS/facade-routes/comparison.md`) · Հանդերձանքի պատկերասրահ (`../game/verification/arda-art/ux06/base-models/finishes.html`)

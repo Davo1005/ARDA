@@ -1,3 +1,4 @@
+import {buildGlazeStudio, glazeMaterials, glazeVisit, glazeLighting} from "./glaze-studio.js";
 import {buildPineHanok} from "./pine-hanok.js";
 import layout from "../../maps/seoul.json" with {type:"json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
@@ -200,8 +201,11 @@ finishPassage(section("terrace-coping"),section("gate-joinery"),section("hall-th
 
 buildPineHanok(section("pine-hanok"), roof, layout);
 
+buildGlazeStudio(section("moon-jar-studio"), layout, roof);
+
 export const worldScene = {
+  explorePlace:glazeVisit, viewFaces:glazeLighting,
   surfaceAtlas:{url:new URL("./market-finishes.png",import.meta.url).href},
-  materials:{...materials,...courtMaterials,...ridgeMaterials,...passageMaterials}, meshes:parts, instances:parts.map(part=>instance(part.id,0,0,0)),
+  materials:{...materials,...courtMaterials,...ridgeMaterials,...passageMaterials,...glazeMaterials}, meshes:parts, instances:parts.map(part=>instance(part.id,0,0,0)),
   lighting:{direction:[-.48,.8,.35],color:"#ffe2b6",ambient:"#cbd7de"}
 };

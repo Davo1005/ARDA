@@ -6,6 +6,8 @@ import {arcadeFront, galleryShopWing, oppositeStreet} from "./frontages.js";
 import {paintedLane, signalBeacon, tramCar} from "./street-art.js";
 import {bookbinderHouse, houseFinishes} from "./bookbinder-house.js";
 
+import {featherLetterpress} from "./feather-letterpress.js";
+
 const paving = mesh("melbourne-bluestone-plaza");
 const buildings = mesh("melbourne-workshops");
 const gallery = mesh("melbourne-press-gallery");
@@ -124,10 +126,11 @@ for (let i=0;i<32;i++) {
     box(horizon,"frame",cx,level,cz,side<2?width*.78:.1,.55,side<2?.10:3.9);
   }
 }
-const meshes=[paving,buildings,glasswingArcade(),oppositeStreet(),bookbinderHouse(layout),gallery,paintedLane(),
+const meshes=[paving,buildings,glasswingArcade(),oppositeStreet(),bookbinderHouse(layout),gallery,paintedLane(),featherLetterpress(layout),
   tramCar(block("south-tram")),signalBeacon(block("signal-house")),horizon];
 
 export const worldScene = {
+  explorePlace:{name:"Feather Press",x:20.9,z:20.05,yaw:Math.atan2(19.45-20.9,12-20.05)},
   surfaceAtlas:{url:new URL("./finishes.png",import.meta.url).href},
   materials:{...materials,...houseFinishes}, meshes, instances: meshes.map(part=>instance(part.id,0,0,0)),
   lighting:{direction:[-.48,.80,.36],color:"#ffe8c9",ambient:"#c8d8e3"}

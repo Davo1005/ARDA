@@ -38,9 +38,13 @@ The checks cover walking, braking, jumping, landing, crouch/sprint precedence an
 
 The residential fixture exercises both the main entrance and a second street exit in Yerevan and Lisbon. The second path continues from the previous upper-floor stop. The fixture marks the doorway on the combined walk, since Lisbon's upper stop is already on the balcony. Each stop uses server movement, collision and ground-height checks.
 
-The places fixture walks both teams from spawn through the new Tokyo, Rio and Stockholm destinations and back to the street. It checks the interior support and the solid counter, bench or drawing table in each city. The browser playtest records each player's position from both clients at every shared stop. It also covers the Explore shortcut and keyboard focus. [Playtest results](../game/verification/arda-cities/neighborhood-places/routes.json)
+The places fixture walks both teams from spawn through the Tokyo, Rio, Stockholm, Seoul and Melbourne destinations and back to the street. It checks interior floor height and collision with furniture. Browser playtests record the same player's position on both clients at each shared stop. [Earlier three-city playtest](../game/verification/arda-cities/neighborhood-places/routes.json) · [Current five-city playtest](../game/verification/arda-cities/field-journal/playtest.json)
+
+Explore matches a journal entry to its room in `GET /api/arena` and checks the camera's actual position and floor after movement. Each stamp has its own local storage key for this origin. To check touch movement with Python Playwright and an installed Chrome, run `python game/qa/explore_touch_check.py http://127.0.0.1:5081 --channel chrome`. The check earns a Seoul stamp with touch input, exercises simultaneous movement and turning, ends and cancels a gesture, and opens the journal at three viewport sizes.
 
 The draft manifest records the archived file under `draft`. If the integrated city has evolved, `release` records the expected live bytes for that file. `--city-draft lisbon` still opens the archived balcony layout. Ordinary play opens the version with the exterior stair.
+
+Map revisions are computed when the server starts. The earlier Rio and Stockholm playtest used a running instance from before end-of-file whitespace was cleaned up in their art modules. The current field journal playtest records the revisions served after a fresh start. Comparing fresh starts of both releases shows changes to the Seoul and Melbourne map revisions only.
 
 ### Editing the trailer
 

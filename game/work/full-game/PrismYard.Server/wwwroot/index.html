@@ -286,9 +286,27 @@
     <div class="inspect-toolbar">
       <h2 id="inspect-title">Explore world</h2>
       <button id="inspect-place" class="dark-button" type="button" hidden></button>
+      <button id="journal-toggle" class="dark-button" type="button" aria-controls="field-journal" aria-expanded="false">Field journal <span id="journal-progress"></span></button>
       <button id="inspect-close" class="dark-button" type="button">Exit exploration</button>
     </div>
+    <section id="field-journal" tabindex="0" aria-label="Field journal" hidden>
+      <p>Reach each place on foot to collect its stamp.</p>
+      <ul id="journal-places"></ul>
+    </section>
+    <p id="journal-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-hint"></canvas>
+    <div id="inspect-touch" role="group" aria-label="Touch exploration controls">
+      <div role="group" aria-label="Walk">
+        <span aria-hidden="true">Walk</span>
+        <button type="button" class="dark-button" data-key="ArrowUp" aria-label="Walk forward">↑</button>
+        <button type="button" class="dark-button" data-key="ArrowDown" aria-label="Walk backward">↓</button>
+      </div>
+      <div role="group" aria-label="Turn">
+        <span aria-hidden="true">Turn</span>
+        <button type="button" class="dark-button" data-key="ArrowLeft" aria-label="Turn left">↶</button>
+        <button type="button" class="dark-button" data-key="ArrowRight" aria-label="Turn right">↷</button>
+      </div>
+    </div>
     <p id="inspect-hint">WASD to move · Hold Shift to sprint · Hold Ctrl or C to crouch · ← → to turn · Esc to return</p>
   </dialog>
   <dialog id="manual" aria-labelledby="manual-title">

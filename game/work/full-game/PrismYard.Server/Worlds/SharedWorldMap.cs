@@ -3,10 +3,11 @@ using System.Text.Json;
 namespace PrismYard.Server;
 
 internal readonly record struct WorldSpawn(double X, double Z, double Yaw);
+internal sealed record MapRoom(string Id, double X, double Z);
 internal sealed record TeamSpawns(WorldSpawn[] Cyan, WorldSpawn[] Amber);
 
 internal sealed record SharedWorldMap(string Key, string Name, string MapId, double HalfSize,
-    ArenaBlock[] Blocks, TeamSpawns Spawns, WalkSurface[]? WalkSurfaces = null)
+    ArenaBlock[] Blocks, TeamSpawns Spawns, WalkSurface[]? WalkSurfaces = null, MapRoom[]? Rooms = null)
 {
     private static readonly string[] CatalogKeys =
     [
@@ -46,7 +47,7 @@ internal sealed record SharedWorldMap(string Key, string Name, string MapId, dou
             }
 
             var world = new WorldDefinition(webRoot, map.Key, map.Name, map.MapId, map.HalfSize, map.Blocks,
-                map.Spawns.Cyan, map.Spawns.Amber, bytes, map.WalkSurfaces);
+                map.Spawns.Cyan, map.Spawns.Amber, bytes, map.WalkSurfaces, map.Rooms);
             map.CheckSpawns(world);
             yield return world;
         }

@@ -7,7 +7,15 @@
   "blocks": [
     { "id": "arcade-west", "kind": "building", "x": -14.75, "z": 0, "w": 5.5, "d": 20, "h": 5.6 },
     { "id": "arcade-east", "kind": "building", "x": -3.5, "z": 0, "w": 5, "d": 20, "h": 5.6 },
-    { "id": "printing-house", "kind": "building", "x": 19, "z": 4, "w": 4, "d": 16, "h": 6.4 },
+    { "id": "letterpress-west", "kind": "wall", "x": 17.07, "z": 4, "w": 0.14, "d": 16, "h": 6.4 },
+    { "id": "letterpress-south", "kind": "wall", "x": 19, "z": -3.93, "w": 3.72, "d": 0.14, "h": 6.4 },
+    { "id": "letterpress-north-west", "kind": "wall", "x": 17.77, "z": 11.93, "w": 1.26, "d": 0.14, "h": 6.4 },
+    { "id": "letterpress-north-east", "kind": "wall", "x": 20.69, "z": 11.93, "w": 0.38, "d": 0.14, "h": 6.4 },
+    { "id": "letterpress-east-south", "kind": "wall", "x": 20.93, "z": -2.975, "w": 0.14, "d": 2.05, "h": 6.4 },
+    { "id": "letterpress-east-north", "kind": "wall", "x": 20.93, "z": 5.975, "w": 0.14, "d": 12.05, "h": 6.4 },
+    { "id": "letterpress-platen", "kind": "machine", "x": 17.93, "z": 5.4, "w": 1.5, "d": 1.82, "h": 2.02 },
+    { "id": "letterpress-ink-bench", "kind": "furniture", "x": 17.54, "z": 0.74, "w": 0.72, "d": 2.6, "h": 0.94 },
+    { "id": "letterpress-type-case", "kind": "furniture", "x": 20.57, "z": 8.2, "w": 0.52, "d": 2.2, "h": 1.82 },
     { "id": "colour-works", "kind": "building", "x": 19, "z": -10, "w": 4, "d": 9, "h": 4.6 },
     { "id": "south-tram", "kind": "vehicle", "x": -19.5, "z": -18.5, "w": 2.6, "d": 10.2, "h": 3.25 },
     { "id": "signal-house", "kind": "landmark", "x": 3, "z": 24.5, "w": 3.6, "d": 3, "h": 10.5 },
@@ -42,10 +50,12 @@
   "doors": [
     { "id": "glasswing-south", "x": -9, "z": -10, "axis": "x", "width": 6, "height": 4.25 },
     { "id": "glasswing-north", "x": -9, "z": 10, "axis": "x", "width": 6, "height": 4.25 },
+    { "id": "letterpress-shopfront", "x": 19.45, "z": 12, "axis": "x", "width": 2.1, "height": 2.76 },
+    { "id": "letterpress-delivery", "x": 21, "z": -1, "axis": "z", "width": 1.9, "height": 2.55 },
     { "id": "binder-lane-door", "x": -16.5, "z": 20.2, "axis": "z", "width": 2.2, "height": 2.65 },
     { "id": "binder-workroom-door", "x": -19.15, "z": 21.9, "axis": "x", "width": 2.7, "height": 2.6 }
   ],
-  "rooms": [{ "id": "glasswing-arcade", "x": -9, "z": 0 }, { "id": "binder-kitchen", "x": -19.15, "z": 20.2 }, { "id": "binder-workroom", "x": -19.15, "z": 24 }],
+  "rooms": [{ "id": "feather-letterpress-floor", "x": 19.65, "z": 5.4 }, { "id": "glasswing-arcade", "x": -9, "z": 0 }, { "id": "binder-kitchen", "x": -19.15, "z": 20.2 }, { "id": "binder-workroom", "x": -19.15, "z": 24 }],
   "landmarks": [{ "id": "split-dial-beacon", "x": 3, "z": 24.5, "topHeight": 15.6, "baseBlock": "signal-house" }],
   "route": [
     { "x": 0, "z": -18 }, { "x": -9, "z": -18 }, { "x": -9, "z": -10 },

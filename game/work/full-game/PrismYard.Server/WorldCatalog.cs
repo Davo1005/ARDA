@@ -48,7 +48,7 @@ internal sealed partial class WorldDefinition
 
     internal WorldDefinition(string webRoot, string key, string name, string mapId, double halfSize,
         IReadOnlyList<ArenaBlock> blocks, IReadOnlyList<WorldSpawn> cyanSpawns, IReadOnlyList<WorldSpawn> amberSpawns,
-        byte[]? mapData, IReadOnlyList<WalkSurface>? walkSurfaces = null)
+        byte[]? mapData, IReadOnlyList<WalkSurface>? walkSurfaces = null, IReadOnlyList<MapRoom>? rooms = null)
     {
         Key = key;
         Name = name;
@@ -56,6 +56,7 @@ internal sealed partial class WorldDefinition
         HalfSize = halfSize;
         Blocks = Array.AsReadOnly(blocks.ToArray());
         WalkSurfaces = Array.AsReadOnly(walkSurfaces?.ToArray() ?? []);
+        Rooms = Array.AsReadOnly(rooms?.ToArray() ?? []);
         foreach (var surface in WalkSurfaces)
         {
             if (surface is null || !surface.IsValid(halfSize))
@@ -74,6 +75,7 @@ internal sealed partial class WorldDefinition
     public string MapRevision { get; }
     public double HalfSize { get; }
     public IReadOnlyList<ArenaBlock> Blocks { get; }
+    public IReadOnlyList<MapRoom> Rooms { get; }
 
     public (double X, double Z, double Yaw) Spawn(string team, int slot)
     {

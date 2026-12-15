@@ -1,4 +1,6 @@
 import { ArenaView } from "./arena.js";
+import { connectExploreTouch } from "./explore-touch.js";
+import {connectFieldJournal} from "./field-journal.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
 import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
 import { renderModes } from "./assets/arda/mode-picker.js";
@@ -127,8 +129,13 @@ const controls=new Set(["KeyW","KeyA","KeyS","KeyD","ArrowLeft","ArrowRight","Ar
 let inspection=null;
 let inspectionRequest=0;
 const inspectionPanel=element("inspect-panel"), inspectionView=element("inspect-view");
+const exploreTouch=connectExploreTouch(element("inspect-touch"));
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
+const journal=connectFieldJournal({
+  button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),
+  progress:element("journal-progress"), status:element("journal-status")
+});
 let inspectionArena;
 const inspectionHelp=element("inspect-hint").textContent;
 
@@ -164,8 +171,10 @@ function closeInspection(restoreFocus=true) {
   const current=inspection;
   inspection=null;
   if(!current)return;
+  exploreTouch.clear();
   visitPlace.hidden=true;
   visitPlace.onclick=null;
+  journal.close();
   current.camera?.clear();
   cancelAnimationFrame(current.frame);
   const panel=element("inspect-panel");
@@ -179,6 +188,7 @@ async function openInspection(opener) {
   const world=identity?.roomConfig?.world??lobbyInspectionTarget().world;
   const current={opener,world,name:inspectionWorldName(world),sample:false,camera:null,frame:0};
   inspection=current;
+  journal.begin(world);
   // A reused canvas must not display the previous world while the next layout is loading.
   if(inspectionArena)inspectionView.getContext("2d").reset();
   element("inspect-hint").textContent="Loading the area…";
@@ -186,7 +196,7 @@ async function openInspection(opener) {
   inspectionPanel.showModal();
   inspectionView.focus({preventScroll:true});
   try{
-    const [{SoloCamera},layout]=await Promise.all([import("./solo-camera.js"),readJson("/api/arena?world="+encodeURIComponent(world))]);
+    const [{SoloCamera,walkSurfaceHeight},layout]=await Promise.all([import("./solo-camera.js"),readJson("/api/arena?world="+encodeURIComponent(world))]);
     if(request!==inspectionRequest)return;
     const own=snapshot?.players.find(p=>p.id===identity?.id)??{
       id:"local-display",team:null,modelId:selectedModel(),x:0,z:-8,yaw:0
@@ -199,6 +209,7 @@ async function openInspection(opener) {
     await inspectionArena.setArena(layout);
     if(request!==inspectionRequest)return;
     const place=inspectionArena.scene?.explorePlace;
+    journal.locate(layout,place,walkSurfaceHeight);
     if(place){
       visitPlace.textContent="Visit "+place.name;
       visitPlace.onclick=()=>{
@@ -211,7 +222,9 @@ async function openInspection(opener) {
     updateInspectionLabels();
     let previous=performance.now();
     function draw(now){
-      const pose=current.camera.step((now-previous)/1000);
+      const {x,z}=current.camera;
+      const pose=current.camera.step((now-previous)/1000,exploreTouch);
+      if(pose.x!==x || pose.z!==z)journal.moved(pose);
       previous=now;
       inspectionArena.render(pose,[own],pose.yaw,now,false);
       current.frame=requestAnimationFrame(draw);
@@ -219,7 +232,9 @@ async function openInspection(opener) {
     const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
     if(request!==inspectionRequest)return;
     draw(firstFrame);
-    element("inspect-hint").textContent=layout.walkSurfaces?.length ? inspectionHelp+" · J to jump" : inspectionHelp;
+    element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
+      ? "Hold the Walk arrows to move and the Turn arrows to look around."
+      : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");
   }catch{
     if(inspection===current)element("inspect-hint").textContent="Could not load this area. Exit exploration and try again.";
   }
@@ -228,7 +243,10 @@ for(const id of ["inspect-lobby","inspect-waiting"]){
   element(id).addEventListener("click",event=>openInspection(event.currentTarget));
 }
 element("inspect-close").addEventListener("click",()=>closeInspection());
-inspectionPanel.addEventListener("cancel",event=>{event.preventDefault();closeInspection()});
+inspectionPanel.addEventListener("cancel",event=>{
+  event.preventDefault();
+  if(!journal.escape())closeInspection();
+});
 inspectionPanel.addEventListener("close",()=>{if(!inspectionPanel.open&&inspection)closeInspection()});
 inspectionView.addEventListener("keydown",event=>{
   if(event.altKey||event.metaKey)return;
@@ -243,8 +261,12 @@ inspectionView.addEventListener("keydown",event=>{
 });
 window.addEventListener("keyup",event=>inspection?.camera?.setKey(event.code,false));
 inspectionView.addEventListener("blur",()=>inspection?.camera?.clear());
-window.addEventListener("blur",()=>inspection?.camera?.clear());
-document.addEventListener("visibilitychange",()=>{if(document.hidden)inspection?.camera?.clear()});
+function clearExploreInput() {
+  inspection?.camera?.clear();
+  exploreTouch.clear();
+}
+window.addEventListener("blur",clearExploreInput);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clearExploreInput()});
 let socket=null, identity=null, snapshot=null, connecting=false;
 let joinVersion=0, joinSelection=null;
 const returnButton=element("reconnect-game");

@@ -111,11 +111,12 @@ export class SoloCamera {
     this.yaw = Math.atan2(Math.sin(heading), Math.cos(heading));
   }
 
-  step(seconds) {
+  step(seconds, touch) {
     const elapsed = Math.max(0, Math.min(seconds, 0.1));
     const keys = this.#keys;
-    this.turn((Number(keys.has("ArrowRight")) - Number(keys.has("ArrowLeft"))) * turnSpeed * elapsed);
-    const forward = Number(keys.has("KeyW") || keys.has("ArrowUp")) - Number(keys.has("KeyS") || keys.has("ArrowDown"));
+    const down = code => keys.has(code) || !!touch?.has(code);
+    this.turn((Number(down("ArrowRight")) - Number(down("ArrowLeft"))) * turnSpeed * elapsed);
+    const forward = Number(keys.has("KeyW") || down("ArrowUp")) - Number(keys.has("KeyS") || down("ArrowDown"));
     const strafe = Number(keys.has("KeyD")) - Number(keys.has("KeyA"));
     const crouching = crouchHeld(keys);
     const sprinting = !crouching && sprintHeld(keys) && (forward !== 0 || strafe !== 0);
