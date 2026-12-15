@@ -1,0 +1,237 @@
+"""Download Explore postcards on both sides of real venues and compare the retained camera pixels."""
+import argparse
+import base64
+import hashlib
+import io
+import json
+import math
+import tempfile
+import time
+from pathlib import Path
+
+from PIL import Image, ImageChops
+from playwright.sync_api import sync_playwright
+
+
+# The points straddle the actual entry plane. Most inside stops are deliberately
+# near the doorway, well away from the journal stamp's discovery point.
+DOORWAYS = [
+    ("tokyo", "Lantern Court", (48.75, .05), (48.75, -1.33)),
+    ("rio-de-janeiro", "Pátio do Choro", (-22.4, -6.13), (-22.4, -4.65)),
+    ("stockholm", "Chartmaker’s Pavilion", (-6.8, -11.2), (-6.8, -9.76)),
+    ("seoul", "Moon Jar Studio", (-13.3, 5.85), (-14.7, 5.85)),
+    ("melbourne", "Feather Press", (19.45, 12.7), (19.45, 11.3)),
+    ("cape-town", "Quay Sail Loft", (-19, -18.7), (-19, -17.3)),
+    ("montreal", "Atelier du Vélo", (22.15, 6.8), (22.15, 8.2)),
+    ("marrakesh", "Indigo Dye Court", (22.5, -12.9), (22.5, -11.5)),
+    ("yerevan", "Station Clockmaker", (-16.7, 28.75), (-16.7, 30.15)),
+    ("lisbon", "Miradouro do Ascensor", (-18, 17.9), (-18, 19.3)),
+    ("melbourne", "Tram Lane Book Exchange", (-22.1, 6.18), (-22.1, 4.78)),
+]
+
+
+# A second opening on the other side of each venue, 2 cm either side of its
+# threshold. Open-sided pavilions use the line between their side posts.
+SIDE_THRESHOLDS = {
+    "Lantern Court": ((52.08,-3.66), (52.12,-3.66)),
+    "Pátio do Choro": ((-25.32,-.15), (-25.36,-.15)),
+    "Chartmaker’s Pavilion": ((-8.70,-7.8), (-8.74,-7.8)),
+    "Moon Jar Studio": ((-15.7,11.03), (-15.7,11.07)),
+    "Feather Press": ((20.98,-1), (21.02,-1)),
+    "Quay Sail Loft": ((-20.15,-10.02), (-20.15,-9.98)),
+    "Atelier du Vélo": ((23.6,16.48), (23.6,16.52)),
+    "Indigo Dye Court": ((23.5,-2.82), (23.5,-2.78)),
+    "Station Clockmaker": ((-19.98,32.55), (-20.02,32.55)),
+    "Miradouro do Ascensor": ((-15.67,21.55), (-15.63,21.55)),
+    "Tram Lane Book Exchange": ((-21.3,-2.43), (-21.3,-2.47)),
+}
+
+
+def check_volume(page, place):
+    side = SIDE_THRESHOLDS[place]
+    result = page.evaluate("""async ([name, side]) => {
+        const {locatePostcardPlaces} = await import('/postcard-places.js');
+        const {journalPlaceForWorld} = await import('/field-journal.js');
+        const layout = window.postcardLayout, landmark = window.postcardLandmark;
+        const active = locatePostcardPlaces(layout, landmark);
+        const [x,y,z] = window.postcardPose;
+        const id = name === 'Tram Lane Book Exchange' ? 'book-exchange' : journalPlaceForWorld(layout.world).room;
+        const earlier = {...layout, rooms:layout.rooms.filter(room=>room.id!==id)};
+        const sideCaption = ([x,z]) => active({x,y,z}) ?? null;
+        return [sideCaption(side[0]), sideCaption(side[1]), active({x,y:y+.3,z}),
+                active({x,y:y-.4,z}) ?? null, active({x,y:y+7,z}) ?? null,
+                locatePostcardPlaces(earlier,landmark)({x,y,z}) ?? null];
+    }""", [place, side])
+    assert result == [place, None, place, None, None, None], (place, result)
+
+
+def walk(page, dest):
+    page.locator("#inspect-view").focus()
+    held = set()
+    deadline = time.monotonic() + 24
+    try:
+        while time.monotonic() < deadline:
+            x, _, z, yaw = page.evaluate("postcardPose")
+            dx, dz = dest[0] - x, dest[1] - z
+            distance = math.hypot(dx, dz)
+            if distance < .20:
+                return
+            forward = (dx * math.sin(yaw) + dz * math.cos(yaw)) / distance
+            right = (dx * math.cos(yaw) - dz * math.sin(yaw)) / distance
+            keys = set()
+            if abs(forward) > .40:
+                keys.add("w" if forward > 0 else "s")
+            if abs(right) > .40:
+                keys.add("d" if right > 0 else "a")
+            for key in held - keys:
+                page.keyboard.up(key)
+            for key in keys - held:
+                page.keyboard.down(key)
+            held = keys
+            page.wait_for_timeout(max(32, min(190, distance * 105)))
+        raise AssertionError(f"Could not walk to {dest}; feet {page.evaluate('postcardPose')}")
+    finally:
+        for key in held:
+            page.keyboard.up(key)
+
+
+def ready(page, world):
+    page.wait_for_function("""world => window.postcardWorld === world &&
+        !document.querySelector('#inspect-postcard').disabled""", arg=world)
+
+
+def travel(page, world):
+    page.locator("#journal-toggle").click()
+    page.locator(f'button[data-destination="{world}"]').click()
+    ready(page, world)
+
+
+def image_from_page(encoded):
+    return Image.open(io.BytesIO(base64.b64decode(encoded.split(",", 1)[1]))).convert("RGB")
+
+
+def download(page, world, place, path):
+    with page.expect_download() as pending:
+        page.locator("#inspect-postcard").click()
+    file = pending.value
+    assert file.suggested_filename == f"arda-{world}-postcard.png" and file.failure() is None
+    file.save_as(path)
+    frame = image_from_page(page.evaluate("postcardSource"))
+    actual = Image.open(path)
+    assert actual.format == "PNG"
+    actual = actual.convert("RGB")
+    w, h = frame.size
+    pasted = actual.crop((0, 0, w, h))
+    assert ImageChops.difference(frame, pasted).getbbox() is None
+    footer = max(38, math.floor(w * .052 + .5))
+    extension = max(21, math.floor(footer * .5 + .5)) if place else 0
+    assert actual.size == (w, h + footer + extension)
+    city = page.locator("#inspect-title").inner_text().removeprefix("Explore ")
+    text = page.evaluate("postcardText")
+    assert [t[0] for t in text] == ["ARDA", city] + ([place] if place else []), (text, place)
+    # Both city and brand rows must match the original city-only footer,
+    # including text metrics and colors, wherever the new line is absent.
+    reference = image_from_page(page.evaluate("""([w,h,city]) => {
+      const c = document.createElement('canvas'); c.width=w; c.height=h;
+      const p=c.getContext('2d'), inset=Math.round(h*.45);
+      p.fillStyle='#22282b';p.fillRect(0,0,w,h);p.textBaseline='middle';
+      p.font='bold '+Math.round(h*.29)+'px sans-serif';p.textAlign='right';p.fillStyle='#99dcce';
+      p.fillText('ARDA',w-inset,h/2);
+      const brand=p.measureText('ARDA').width;
+      p.font='600 '+Math.round(h*.45)+'px Georgia, serif';p.textAlign='left';p.fillStyle='#fff8e8';
+      p.fillText(city,inset,h/2,Math.max(1,w-3*inset-brand));return c.toDataURL();
+    }""", [w, footer, city]))
+    if not place:
+        assert ImageChops.difference(reference, actual.crop((0, h, w, h + footer))).getbbox() is None
+    else:
+        assert text[2][1] > text[1][1]
+        lower = actual.crop((0, math.ceil((text[1][1] + text[2][1]) / 2), w, actual.height))
+        assert ImageChops.difference(lower, Image.new("RGB", lower.size, (34, 40, 43))).getbbox()
+    return {"file":path.name, "world":world, "caption":place, "frame":[w,h], "exactFrame":True,
+            "pose":page.evaluate("postcardPose"), "sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def check(browser, origin, renderer, out):
+    context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.goto(origin, wait_until="domcontentloaded")
+    page.locator("#arda-intro-skip").click()
+    page.evaluate("""async () => {
+      const {ArenaView}=await import('/arena.js'), render=ArenaView.prototype.render;
+      ArenaView.prototype.render=function(player,...args){
+        const result=render.call(this,player,...args);
+        if(this.canvas.id==='inspect-view') {
+          window.postcardWorld=this.world; window.postcardSoftware=!!this.software;
+          window.postcardLayout=this.layout; window.postcardLandmark=this.scene?.explorePlace;
+          window.postcardPose=[player.x,player.y,player.z,player.yaw];
+        }
+        return result;
+      };
+      const text=CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText=function(str,x,y,...args){
+        if (!this.canvas.isConnected) (this.canvas.capturedCaption ??= []).push([str,y]);
+        return text.call(this,str,x,y,...args);
+      };
+      const toBlob=HTMLCanvasElement.prototype.toBlob;
+      HTMLCanvasElement.prototype.toBlob=function(...args){
+        window.postcardText=this.capturedCaption ?? [];
+        return toBlob.apply(this,args);
+      };
+      document.addEventListener('click', e=>{
+        if(e.target.id!=='inspect-postcard') return;
+        window.postcardSource=document.querySelector('#inspect-view').toDataURL();
+        window.postcardText=[];
+      },true);
+    }""")
+    page.locator("#world").select_option("seoul")
+    page.locator("#inspect-lobby").click()
+    ready(page,"seoul")
+    records = []
+    for world, place, outside, inside in DOORWAYS:
+        travel(page,world)
+        is_exchange = place == "Tram Lane Book Exchange"
+        if is_exchange:
+            page.locator("#station-walk-toggle").click()
+            for via in [(-13.55,20.2),(-13.55,14.85),(-22.1,14.85)]:
+                walk(page, via)
+        for label, position, caption in [("street",outside,None),("inside",inside,place),("exit",outside,None)]:
+            walk(page,position)
+            assert page.evaluate("postcardSoftware") == (renderer == "software")
+            name = ("book-exchange" if is_exchange else world) + "-" + label + ".png"
+            records.append(download(page,world,caption,out/name))
+            if label == "inside":
+                check_volume(page,place)
+                records[-1]["sideDoorFloorAndArchiveChecks"] = True
+            if place == "Quay Sail Loft" and label == "inside":
+                saved = page.evaluate("postcardPose")
+                assert abs(saved[1]-1.6) < .01
+                travel(page,"stockholm")
+                page.locator("#journal-city-return").click()
+                ready(page,world)
+                assert page.evaluate("postcardPose") == saved
+                records.append(download(page,world,place,out/"cape-town-return.png"))
+                page.locator("#inspect-place").click()
+                page.wait_for_function("postcardPose[2] < -30")
+                records.append(download(page,world,None,out/"cape-town-revisit.png"))
+        print(f"PASS {renderer} {place}", flush=True)
+    assert not errors, errors
+    (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
+    context.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("origin")
+    parser.add_argument("--channel")
+    parser.add_argument("--renderer", choices=["normal","software","both"], default="both")
+    parser.add_argument("--evidence",type=Path)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
+        for mode in (["normal","software"] if args.renderer == "both" else [args.renderer]):
+            folder=(args.evidence or Path(temp))/mode
+            folder.mkdir(parents=True,exist_ok=True)
+            flags=["--enable-unsafe-swiftshader"] if mode=="normal" else ["--disable-webgl"]
+            with pw.chromium.launch(channel=args.channel,args=flags) as browser:
+                check(browser,args.origin,mode,folder)

@@ -1,0 +1,39 @@
+import {journalPlaceForWorld} from "./field-journal.js";
+
+// The first four coordinates follow the doorway planes and the walls (or the
+// line of posts at an open pavilion). Public ramps, landings and eaves outside
+// these planes belong to the street. Heights are player feet in world metres.
+function enclosure(west, east, south, north, floor, eaves) {
+  return {west, east, south, north, floor, eaves};
+}
+
+const rooms = {
+  "lantern-court": enclosure(45.38, 52.10, -9.85, -.65, 0, 2.96),
+  "patio-do-choro": enclosure(-25.34, -19.46, -5.39, 2.49, 0, 3.08),
+  "chartmakers-pavilion": enclosure(-8.72, -5, -10.48, -3.68, 0, 2.94),
+  "moon-jar-studio": enclosure(-21.30, -14, 1, 11.05, 0, 3.32),
+  "feather-letterpress-floor": enclosure(17.07, 21, -3.93, 12, 0, 3.25),
+  "harbour-sail-repair-loft": enclosure(-21.36, -14.74, -18, -10, 1.6, 5.45),
+  "atelier-du-velo": enclosure(19.23, 25.07, 7.50, 16.50, 0, 3.26),
+  "indigo-dye-court": enclosure(19.20, 26.30, -12.20, -2.80, 0, 3.26),
+  "station-clockmakers-room": enclosure(-20, -12, 29.45, 35.05, 0, 3.65),
+  "miradouro-do-ascensor": enclosure(-20.35, -15.65, 18.60, 24.50, 3.6, 6.79),
+  "book-exchange": enclosure(-24, -20.90, -2.45, 5.48, 0, 2.92)
+};
+
+export function locatePostcardPlaces(layout, landmark) {
+  const available = [];
+  function add(roomId, name) {
+    const room = layout.rooms?.find(item => item.id === roomId);
+    const bounds = rooms[roomId];
+    if (!room || !bounds) return;
+    if (room.x > bounds.west && room.x < bounds.east && room.z > bounds.south && room.z < bounds.north) {
+      available.push({name, bounds});
+    }
+  }
+  const featured = journalPlaceForWorld(layout.world);
+  if (featured && landmark?.name) add(featured.room, landmark.name);
+  if (layout.world === "melbourne") add("book-exchange", "Tram Lane Book Exchange");
+  return pose => available.find(({bounds:b}) => pose.x > b.west && pose.x < b.east &&
+    pose.z > b.south && pose.z < b.north && pose.y >= b.floor - .025 && pose.y < b.eaves)?.name;
+}

@@ -1,3 +1,4 @@
+import {furnishRehearsal} from "./rehearsal-details.js";
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import map from "../../maps/rio-de-janeiro.json" with {type:"json"};
 
@@ -198,7 +199,7 @@ export function withChoroCourtyard(scene) {
   canopy(courtyard);
   musiciansCorner(courtyard);
   shade(courtyard);
-  return {...scene,meshes:[...scene.meshes,courtyard],
+  return furnishRehearsal({...scene,meshes:[...scene.meshes,courtyard],
     instances:[...scene.instances,instance(courtyard.id,originX,0,originZ)],
-    explorePlace:{name:"Pátio do Choro",x:-25.6,z:-12.5,yaw:.33}};
+    explorePlace:{name:"Pátio do Choro",x:-25.6,z:-12.5,yaw:.33}},map);
 }

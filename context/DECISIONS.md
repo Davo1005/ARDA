@@ -2,6 +2,8 @@
 
 ## December 15 city work
 
+The Melbourne tram-lane book exchange has its own covered shelf, bench and stop sign. The CO added a Book walk so a visitor can find it on foot from the bookbinder’s house. In Rio the rehearsal walk leads through the tiled gate and past the players’ chairs to an open score. Venue postcards now carry the place name beneath the city, including at the book exchange. The ten field journal stamps keep their existing keys. [City register](../tasks/engineering/city-exploration.md)
+
 The CO took the Tokyo market walk from the active queue. Its three stops share the Explore controls with Yerevan and save progress separately per city. A visitor can return from a journal trip to the previous camera position with one action. Stockholm’s water gauge and numbered mooring mark the approach to the chartmaker’s pavilion. [City guide](CITIES.md) · [Release photographs](../game/verification/arda-cities/market-walk/cities.jpg)
 
 The founder selected a walking route through Yerevan station, the clockmaker and Potters’ lane. The team made it optional in Explore and added physical signs to the city. Stop progress stays in the current browser tab. The next two assignments delivered directions between Lisbon’s sewing room and funicular, and a dismissible destination clue when arriving from the field journal. [City exploration tickets](../tasks/engineering/city-exploration.md)

@@ -8,6 +8,14 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "rio-de-janeiro": {
+        "label": "Rehearsal walk", "start": [-26.4, -15.7],
+        "stops": [("Tiled gate", [-22.4, -5.23]), ("Band’s chairs", [-23.86, -3.65]), ("Music stand", [-23.54, -.60])],
+    },
+    "melbourne": {
+        "label": "Book walk", "start": [-14, 20.2],
+        "stops": [("Bookbinder’s workroom", [-19.15, 24]), ("Tram Lane Book Exchange", [-21.55, 3.35]), ("Green tram stop", [-22.05, -18.5])],
+    },
     "yerevan": {
         "label": "Station walk", "start": [-2, 12],
         "stops": [("Platform exit", [-2, 27]), ("Clockmaker’s bench", [-15.85, 32.55]), ("Potters’ lane", [-37.1, 57.15])],
@@ -121,8 +129,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     def wait_at(point):
         page.wait_for_function("([x,z]) => window.walkFeet && Math.hypot(walkFeet[0]-x,walkFeet[2]-z)<.02", arg=point)
 
-    if world == "tokyo":
-        # A visitor brings a saved Yerevan walk from the first itinerary release.
+    if world != "yerevan":
+        # Keep a Yerevan walk from the original release while checking another city.
         page.evaluate("sessionStorage.setItem('arda.station-walk.v1','2')")
     lobby.click()
     toggle.wait_for()
@@ -138,7 +146,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     open_walk()
     assert feet() == before and title.inner_text().startswith("Stop 2 of 3")
     page.locator("#inspect-close").click()
-    if world == "tokyo":
+    if world != "yerevan":
         page.locator("#world").select_option("yerevan")
         lobby.click()
         toggle.wait_for()
@@ -159,7 +167,10 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        assert page.locator("#journal-status").inner_text().startswith("Stamp earned")
+        if world == "melbourne":
+            assert page.locator("#journal-progress").inner_text() == "0/10"
+        else:
+            assert page.locator("#journal-status").inner_text().startswith("Stamp earned")
     if evidence:
         evidence.mkdir(parents=True, exist_ok=True)
         page.locator("#inspect-panel").screenshot(path=evidence/"complete.png")
@@ -198,7 +209,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         record = dict(world=world, stops=[first, second, third],
                       feet=positions, hiddenAndReopened=True, resumedFromFirstStop=True,
                       reloadedCompleted=True, replayed=True, browserErrors=errors)
-        if world == "tokyo":
+        if world != "yerevan":
             record["restoredLegacyYerevanCheckpoint"] = True
         (evidence/"walk.json").write_text(json.dumps(record, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     page.close()

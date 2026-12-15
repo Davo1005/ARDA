@@ -13,6 +13,10 @@ const places = [
   {world:"lisbon", room:"miradouro-do-ascensor", city:"Lisbon", name:"Miradouro do Ascensor", clue:"Follow the twin rails up the western lane to the departure board beneath the green shelter."}
 ];
 
+export function journalPlaceForWorld(world) {
+  return places.find(place => place.world === world);
+}
+
 const prefix = "arda.field-journal.v1.";
 const stampKey = place => prefix + place.world + "." + place.room;
 
@@ -122,7 +126,7 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
       render();
     },
     locate(layout, landmark, groundHeight) {
-      const place = places.find(item => item.world === layout.world);
+      const place = journalPlaceForWorld(layout.world);
       const room = place && layout.rooms?.find(item => item.id === place.room);
       sceneReady = true;
       if (landmark && Number.isFinite(room?.x) && Number.isFinite(room?.z)) {

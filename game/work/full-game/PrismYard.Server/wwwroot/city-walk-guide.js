@@ -1,7 +1,14 @@
+import {rehearsalWalk} from "./rio-rehearsal-walk.js";
+import {bookWalk} from "./melbourne-book-walk.js";
 import {marketWalk} from "./tokyo-market-walk.js";
 import {stationWalk} from "./yerevan-station-walk.js";
 
-const walks = {yerevan:stationWalk, tokyo:marketWalk};
+const walks = {
+  yerevan: stationWalk,
+  tokyo: marketWalk,
+  melbourne: bookWalk,
+  "rio-de-janeiro": rehearsalWalk
+};
 
 export function connectCityWalk({button, panel, stop, clue, bearing, arrow, distance, restart, focusView, onOpen}) {
   const progress = new Map();

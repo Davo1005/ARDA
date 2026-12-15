@@ -2,6 +2,7 @@ import { ArenaView } from "./arena.js";
 import { connectExploreTouch } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
 import {connectCityWalk} from "./city-walk-guide.js";
+import {locatePostcardPlaces} from "./postcard-places.js";
 import {connectExplorePostcard} from "./explore-postcard.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
 import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
@@ -256,6 +257,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     await inspectionArena.setArena(layout);
     if(request!==inspectionRequest)return;
     const place=inspectionArena.scene?.explorePlace;
+    const postcardPlace=locatePostcardPlaces(layout,place);
+    let renderedPose;
     const sameRevision=returning && previousVisit.revision===layout.mapRevision;
     const savedCamera=sameRevision ? previousVisit.camera : null;
     const startPose=(fromJournal && place) || landmark || {
@@ -290,6 +293,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       walkGuide.update(pose,walked);
       previous=now;
       inspectionArena.render(pose,[own],pose.yaw,now,false);
+      renderedPose=pose;
       current.frame=requestAnimationFrame(draw);
     }
     const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
@@ -307,7 +311,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       arrival.hidden=false;
       arrivalText.textContent=clue;
     }
-    postcard.ready(world,current.name);
+    postcard.ready(world,current.name,()=>postcardPlace(renderedPose));
     element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
       ? "Hold the Walk arrows to move and the Turn arrows to look around."
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");

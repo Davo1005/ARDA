@@ -4,7 +4,7 @@ internal static class PlaceRoutes
 {
     private sealed record HeightSample(double X, double Z, double Y);
     private sealed record Visit(string Room, string Solid, double[][] Cyan, double[][] Amber, double[][] Walk,
-        HeightSample[]? Heights = null, Dictionary<string, double[][]>? SignApproaches = null);
+        HeightSample[]? Heights = null, Dictionary<string, double[][]>? SignApproaches = null, string? City = null);
 
     internal static void Check(string publication)
     {
@@ -12,8 +12,9 @@ internal static class PlaceRoutes
         var webRoot = Path.Combine(root, "wwwroot");
         var fixture = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "place-routes.json"));
         var routes = JsonSerializer.Deserialize<Dictionary<string, Visit>>(fixture, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
-        foreach (var (city, visit) in routes)
+        foreach (var (routeId, visit) in routes)
         {
+            var city = visit.City ?? routeId;
             var physics = new ServerPhysics(Path.Combine(root, "PrismYard.Server.dll"), webRoot, city);
             using var map = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(webRoot, "assets", "maps", city + ".json")));
             var room = Find("rooms", visit.Room);

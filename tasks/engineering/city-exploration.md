@@ -56,10 +56,20 @@ All three tickets shipped. In Yerevan, both a keyboard visitor and a touch visit
 
 All three tickets shipped. Both teams entered Tokyo’s fish hall, crossed the curtain and kitchen stops, and left through the side gate. A separate round crossed Stockholm’s quay and chart pavilion in opposite directions. The two clients agreed at all 25 checkpoints. The visitor returned to exactly the position and heading they had left, including on a raised quay ramp. An invited guest returned to Seoul and joined the original host. [Game photographs](../../game/verification/arda-cities/market-walk/cities.jpg) · [Return control on a phone](../../game/verification/arda-cities/market-walk/journal-return.jpg) · [Playtest results](../../game/verification/arda-cities/market-walk/playtest.json)
 
-## Next in line
+## Books and rehearsal music
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | MELBOURNE-BOOK-EXCHANGE | City artist · PM 06 | Give the tram lane a covered book exchange with a shelf of locally designed covers and a reading bench. Walk between the bookbinder’s house, the shelf and the tram stop. Check the covers at eye height and clearance around the seat. |
 | RIO-REHEARSAL-WALK | World design · PM 06 | Connect the southern market to the rehearsal courtyard. Find the tiled gate, the band’s chairs and the music stand, then leave by the western lane. Check both spawns and independent progress when switching city walks. |
 | POSTCARD-PLACE-CAPTION | Web client · PM 10 | Add the place name beneath the city on a postcard taken inside a featured venue. Outside, keep the city footer. Open downloads from both sides of a doorway and compare their camera frames and captions. |
+
+All three tickets shipped. Visitors followed both walks on desktop and portrait touch, then replayed the Yerevan station, clockmaker and pottery route on the published build. Two invited players covered 18 Melbourne checkpoints and 13 Rio checkpoints, including the public exits, and both browsers agreed on their positions. In 11 venues, 70 downloaded postcards across two renderers kept the photographed frame intact and applied the expected city or place caption. [City photographs](../../game/verification/arda-cities/books-and-music/cities.jpg) · [Book exchange postcard](../../game/verification/arda-cities/books-and-music/book-exchange-postcard.png) · [Playtest results](../../game/verification/arda-cities/books-and-music/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| LISBON-NEIGHBORHOOD-BAKERY | City artist · PM 06 | Open a small bakery on the market street with a tiled bread oven, a counter and a delivery passage. Walk from the square to the counter and through the second exit. Photograph the bread from player height. |
+| CAPE-HARBOUR-WALK | World design · PM 06 | Guide a visitor from the market to the stitched sail and out onto the quay. Follow the painted signs, both ramps and their landings. Check that the guide advances on the right floor and survives a journal round trip. |
+| JOURNAL-FIND-WALKS | Web client · PM 10 | Help visitors find which cities offer a guided walk from the field journal. Show the walk name, start or resume by choice, and let the visitor return to their former city and viewpoint. Check keyboard and portrait touch. |
