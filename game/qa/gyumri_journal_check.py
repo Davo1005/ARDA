@@ -5,6 +5,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
+from journal_find_walks_check import ROUTES
 from journal_travel_check import ready
 
 
@@ -81,7 +82,8 @@ def check(browser, origin, evidence, width, height):
     expect(progress).to_have_text("10/11")
     assert page.locator("#journal-places img").count()==10
     journal("walks")
-    assert page.locator("button[data-walk]").count()==9
+    walk_count = page.locator("button[data-walk]").count()
+    assert walk_count == len(ROUTES)
     expect(page.locator('button[data-walk="gyumri"]')).to_have_accessible_name("Start Courtyard walk · Gyumri")
     journal("remaining")
     rows=page.locator("#journal-places li")
@@ -125,7 +127,7 @@ def check(browser, origin, evidence, width, height):
     assert not errors, errors
     context.close()
     return {"input":"touch" if touch else "keyboard","viewport":[width,height],"originalStamps":10,
-            "afterReload":11,"walks":9,"returnedYerevanPose":original,"gyumriStampPose":earned,
+            "afterReload":11,"walks":walk_count,"returnedYerevanPose":original,"gyumriStampPose":earned,
             "albumPhoto":[552,260]}
 
 
@@ -142,4 +144,4 @@ if __name__=="__main__":
             results=[check(browser,args.origin,args.evidence,w,h) for w,h in [(960,720),(320,568),(390,844)]]
     if args.evidence:
         (args.evidence/"stamp-upgrade.json").write_text(json.dumps(results,indent=2)+"\n",encoding="utf-8")
-    print("PASS ten-stamp profiles, Gyumri workshop travel, ninth walk, album and exact Yerevan return")
+    print("PASS ten-stamp profiles, Gyumri workshop travel, guided walks, album and exact Yerevan return")

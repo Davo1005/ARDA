@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "montreal": "Bicycle walk",
     "gyumri": "Courtyard walk",
     "marrakesh": "Dyers’ walk",
     "stockholm": "Ferry walk",
@@ -232,6 +233,8 @@ def check(browser, origin, width, height, output):
     expect(stop).to_have_text("Stop 1 of 3 · Ticket window")
     start("marrakesh", "Marrakesh")
     expect(stop).to_have_text("Stop 1 of 4 · Market arch")
+    start("montreal", "Montreal")
+    expect(stop).to_have_text("Stop 1 of 4 · Market aisle")
     start("gyumri", "Gyumri")
     expect(stop).to_have_text("Stop 1 of 3 · Carriage arch")
 

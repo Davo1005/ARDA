@@ -83,6 +83,14 @@ function carriageShell(m,layout) {
     box(m,"windowDark",24.96,2.55,z,.08,.93,2.04);
     for(const dz of [-.48,.48])box(m,"glassLight",24.905,2.54,z+dz,.041,.76,.86);
   }
+  // Washable tongue-and-groove boards wrap the splash zone behind the lifted wheels.
+  box(m,"sillStone",19.327,1.08,12.01,.034,1.96,8.59);
+  for(let i=0;i<24;i++)
+    box(m,"ashlar",19.347,1.08,7.91+i*.355,.008,1.96,.014);
+  box(m,"canopyEdge",19.364,.17,12.01,.077,.20,8.60);
+  box(m,"canopyEdge",19.364,2.09,12.01,.078,.068,8.60);
+  box(m,"sillStone",20.12,1.08,16.316,1.55,1.96,.047);
+  box(m,"canopyEdge",20.12,2.09,16.28,1.55,.068,.071);
   // Lettering sits on the inner face of the restored stone arch's fanlight.
   box(m,"canopyEdge",22.15,2.59,7.225,2.12,.32,.04);
 
@@ -112,25 +120,81 @@ function wheel(m,x,y,z,r) {
   box(m,"iron",x,y,z,.18,.079,.079);
 }
 
-function repairStand(m) {
-  const x=20.25,z=11.65;
+function hangingWheel(m) {
+  // The bracket projects into the market approach so either side reads from the lane.
+  const x=19.91, y=2.62, z=6.49, radius=.41;
+  box(m,"darkIron",x,3.02,7.39,.16,.74,.10);
+  strut(m,"darkIron",[x,3.29,7.41],[x,3.29,z-.3],.065);
+  strut(m,"iron",[x,2.82,7.36],[x,3.27,6.75],.048);
+  for(const side of [-1,1]) {
+    const offset=side*.21;
+    strut(m,"brass",[x,3.27,z+offset],[x,y+Math.sqrt(radius*radius-offset*offset),z+offset],.026);
+  }
+  ring(m,x,y,z,radius,"brass",.062);
+  ring(m,x,y,z,radius-.053,"enamel",.031);
+  for(let i=0;i<12;i++) {
+    const a=tau*i/12;
+    strut(m,"cream",[x,y,z],[x,y+(radius-.05)*Math.sin(a),z+(radius-.05)*Math.cos(a)],.018);
+  }
+  box(m,"cherry",x,y,z,.11,.13,.13);
+}
+
+function yardDoor(m) {
+  const x=23.62,z=16.5;
+  // The stable door folds back against the brick. Its blue-green panels can be
+  // seen from the repair floor while the entire central opening remains clear.
+  const leaf=x-1.91;
+  box(m,"enamel",leaf,1.17,z-.21,1.70,2.34,.11);
+  box(m,"glassGreen",leaf,1.68,z-.277,1.42,1.00,.035);
+  box(m,"canopyEdge",leaf,1.68,z-.31,.060,1.03,.045);
+  box(m,"canopyEdge",leaf,1.67,z-.31,1.45,.060,.045);
+  for(const side of [-1,1]) {
+    box(m,"canopyEdge",leaf+side*.38,.57,z-.277,.61,.85,.035);
+    box(m,"enamel",leaf+side*.38,.57,z-.305,.53,.76,.025);
+  }
+  box(m,"brass",leaf+.70,1.07,z-.32,.15,.045,.07);
+  for(const side of [-1,1]) {
+    const bx=x+side*.88;
+    strut(m,"darkIron",[bx,2.52,z+.02],[bx,2.86,z+.66],.055);
+  }
+  // Shallow standing-seam canopy above the rear entrance.
+  const awning=(xx,zz)=>[xx,2.99-(zz-z)*.19,zz];
+  const points=[awning(x-1.23,z-.01),awning(x-1.23,z+.76),awning(x+1.23,z+.76),awning(x+1.23,z-.01)];
+  face(m,"copper",points);
+  face(m,"canopyEdge",points.slice().reverse().map(([px,py,pz])=>[px,py-.044,pz]));
+  for(let i=0;i<5;i++) {
+    const bx=x-1.18+i*.59;
+    strut(m,"copperLight",awning(bx,z+.01),awning(bx,z+.76),.029);
+  }
+  box(m,"canopyEdge",x,2.79,z+.76,2.51,.115,.065);
+  // Amber coach lamp on the jamb, visible on the way to the delivery yard.
+  const lamp=x-1.27;
+  box(m,"darkIron",lamp,2.30,z-.27,.20,.13,.18);
+  box(m,"warm",lamp,2.19,z-.33,.17,.21,.16);
+  box(m,"darkIron",lamp,2.06,z-.33,.21,.045,.20);
+}
+
+export function repairStand() {
+  const m=mesh("montreal-mounted-commuter");
+  const x=0,z=0;
   for(const [dx,dz] of [[-.39,-.6],[-.36,.61],[.40,.09]])
     strut(m,"darkIron",[x-.14,.195,z-.09],[x+dx,.065,z+dz],.086);
   strut(m,"iron",[x-.16,.096,z-.10],[x-.16,1.71,z-.10],.074);
-  strut(m,"enamel",[x-.16,1.65,z-.10],[x+.11,1.65,z+.024],.102);
+  strut(m,"enamel",[x-.16,1.65,z-.10],[x+.136,1.65,z-.294],.102);
+  box(m,"darkIron",x+.135,1.65,z-.293,.095,.076,.095);
   box(m,"darkIron",x-.12,.91,z-.1,.13,.11,.13);
   // A red winter commuter hangs with both wheels off the floor. The tubes are
   // independent from the spokes, crank, rack and fenders at oblique angles.
   const bx=x+.135;
   const back=[bx,.97,z-.61],front=[bx,.97,z+.66];
   const bottom=[bx,.91,z-.045],seat=[bx,1.53,z-.25],steer=[bx,1.57,z+.37];
-  const tube=(a,b,c="cherry",w=.057)=>strut(m,c,a,b,w);
+  const tube=(a,b,c="commuterRed",w=.057)=>strut(m,c,a,b,w);
   wheel(m,...back,.325);wheel(m,...front,.325);
   tube(bottom,seat);tube(seat,steer);tube(steer,bottom);
   for(const side of [-1,1]) {
     const dropout=[bx+side*.071,back[1],back[2]];
-    tube(dropout,seat,"cherry",.034);tube(dropout,bottom,"cherry",.034);
-    tube([bx+side*.066,front[1],front[2]],steer,"cherry",.043);
+    tube(dropout,seat,"commuterRed",.034);tube(dropout,bottom,"commuterRed",.034);
+    tube([bx+side*.066,front[1],front[2]],steer,"commuterRed",.043);
   }
   tube(seat,[bx,1.70,z-.31],"iron",.044);
   box(m,"timberDark",bx,1.735,z-.32,.16,.055,.26);
@@ -149,6 +213,10 @@ function repairStand(m) {
   for(const dz of [-.21,.19])tube(back,[bx,1.382,z-.63+dz],"iron",.022);
   box(m,"cream",bx,1.43,z+.56,.085,.084,.093);
   box(m,"warm",bx,1.43,z+.614,.067,.057,.016);
+  // Ivory pump clipped below the top tube and a reflector on the rear rack.
+  tube([bx+.035,1.45,z-.18],[bx+.035,1.49,z+.18],"linen",.041);
+  box(m,"cherry",bx,1.38,z-.877,.105,.075,.028);
+  return m;
 }
 
 function wheelBench(m) {
@@ -195,7 +263,8 @@ export function winterCycleWorkshop(layout) {
   const m=mesh("montreal-atelier-du-velo");
   carriageShell(m,layout);
   workshopDirections(m);
-  repairStand(m);
+  hangingWheel(m);
+  yardDoor(m);
   wheelBench(m);
   winterKit(m);
   return m;

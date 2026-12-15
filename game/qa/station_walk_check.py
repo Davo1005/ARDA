@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "montreal": {
+        "label": "Bicycle walk", "start": [-3, -2],
+        "stops": [("Market aisle", [7, 0]), ("Workshop lane", [22.15, 3]),
+                  ("Repair stand", [22.55, 10.5]), ("Delivery yard", [19.8, 18.6])],
+    },
     "gyumri": {
         "label": "Courtyard walk", "start": [-5, -8],
         "stops": [("Carriage arch", [0,-8]), ("Potter’s wheel", [9.8,.3]), ("Apricot courtyard", [12,9.5])],
@@ -225,8 +230,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         assert title.inner_text() == labels[2] and abs(feet()[1] - 1.6) < .01
     for index in range(2, len(stops)):
         follow_to(labels[index + 1], stops[index][1])
-        if world == "marrakesh" and index == 2:
-            # Three reached stops still leave the service gate to be walked.
+        if world in ("marrakesh", "montreal") and index == 2:
+            # The third stop is inside. Resume there and reach the fourth on foot.
             page.locator("#inspect-close").click()
             lobby.click()
             toggle.wait_for()
@@ -240,8 +245,9 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
         if world in ("melbourne", "lisbon"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
-        elif world in ("cape-town", "marrakesh"):
-            room = "harbour-sail-repair-loft" if world == "cape-town" else "indigo-dye-court"
+        elif world in ("cape-town", "marrakesh", "montreal"):
+            room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",
+                    "montreal": "atelier-du-velo"}[world]
             assert page.evaluate("key => localStorage.getItem(key)", f"arda.field-journal.v1.{world}.{room}") == "stamped"
         else:
             assert page.locator("#journal-status").inner_text().startswith("Stamp earned")

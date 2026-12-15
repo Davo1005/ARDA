@@ -96,10 +96,17 @@ The Stockholm and Marrakesh routes were walked in opposite directions by two inv
 
 The two teams can enter the pottery workshop from either door. The exterior lane also links the street and the apricot courtyard. The field journal offers the Courtyard walk and keeps all ten earlier place stamps when a visitor earns Gyumri’s stamp. [Gyumri photographs](../../game/verification/arda-cities/gyumri-yard/city.jpg) · [Meet in the courtyard](../../game/verification/arda-cities/gyumri-yard/courtyard-meeting.jpg) · [Album on a phone](../../game/verification/arda-cities/gyumri-yard/album-phone.png) · [Playtest](../../game/verification/arda-cities/gyumri-yard/playtest.json)
 
-## Next in line
+## Montreal market and bicycle workshop
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | MONTREAL-MARKET-RIDE | World design · PM 06 | Lead visitors from the covered market to the bicycle mechanic. Make the repair stand visible from the lane, then check the return through the second door on foot. |
+
+The Bicycle walk leads through both ends of the market, across the workshop lane and out to the delivery yard. Two invited players crossed at the workshop and confirmed each other's positions at all 14 shared checkpoints. [Workshop postcard](../../game/verification/arda-cities/montreal-bicycle-walk/atelier-postcard.png) · [Street and workshop photographs](../../game/verification/arda-cities/montreal-bicycle-walk/market-to-yard.jpg) · [Playtest](../../game/verification/arda-cities/montreal-bicycle-walk/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
 | SEOUL-KILN-WALK | City artist · PM 06 | Connect the paper hall to the moon-jar studio. Add a drying rack that guides visitors to the courtyard exit and test both approaches at player height. |
 | JOURNAL-ALBUM-PHOTO | Web client · PM 10 | Open a collected venue photograph at a readable size from the stamp album. Check keyboard and touch dismissal, focus and the saved postcard when returning to the album. |

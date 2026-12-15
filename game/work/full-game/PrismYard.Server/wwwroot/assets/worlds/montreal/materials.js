@@ -5,7 +5,7 @@ const colors = {
     mortar: "#b88a74", darkIron: "#303b41", iron: "#465a5e", enamel: "#267573",
     copper: "#64958a", copperLight: "#99bb9c", slate: "#596977",
     pane: "#718e98", windowDark: "#364858", warm: "#f3c778", white: "#ede7d0",
-    timber: "#9c7758", cherry: "#a64739", apple: "#bc4b36", pear: "#9eaa58",
+    timber: "#9c7758", commuterRed: "#d74b38", cherry: "#a64739", apple: "#bc4b36", pear: "#9eaa58",
     leaf: "#ae6641", maple: "#cc7b44", shadow: "#4f5055",
     tileJoint: "#8c7661", quarry: "#b48f70", quarryLight: "#c59e7c", quarryDark: "#a98069",
     sillStone: "#d5c3a2", ashlar: "#c6ad8d", courtStone: "#abaca2",

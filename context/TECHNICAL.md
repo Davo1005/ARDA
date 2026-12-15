@@ -70,6 +70,8 @@ Explore retains one full-resolution PNG for **Latest postcard** until the visito
 
 Run `python game/qa/gyumri_journal_check.py http://127.0.0.1:5081 --channel chrome` to load the ten existing stamps, earn the eleventh in Gyumri and travel back to Yerevan. Use `--world gyumri` in the station walk check for the carriage arch, wheel and apricot courtyard. The city catalog supplies the lobby country and ground palette. Set `residentialHouse` to `false` for a district with no furnished residence. The house check covers every other catalog entry. The server registers the city after validating the map and all sixteen spawn positions at startup. [Gyumri playtest](../game/verification/arda-cities/gyumri-yard/playtest.json)
 
+Run the station walk check with `--world montreal` to follow the four stops from the covered market to the delivery yard. The `montreal-market-ride` place fixture exercises the workshop doors in both directions from both teams. [Montreal playtest](../game/verification/arda-cities/montreal-bicycle-walk/playtest.json)
+
 ### Editing the trailer
 
 The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.

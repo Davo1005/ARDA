@@ -1,3 +1,4 @@
+import {bicycleWalk} from "./montreal-bicycle-walk.js";
 import {courtyardWalk} from "./gyumri-courtyard-walk.js";
 import {dyersWalk} from "./marrakesh-dyers-walk.js";
 import {ferryWalk} from "./stockholm-ferry-walk.js";
@@ -9,6 +10,7 @@ import {marketWalk} from "./tokyo-market-walk.js";
 import {stationWalk} from "./yerevan-station-walk.js";
 
 const walks = {
+  montreal: bicycleWalk,
   gyumri: courtyardWalk,
   marrakesh: dyersWalk,
   stockholm: ferryWalk,
