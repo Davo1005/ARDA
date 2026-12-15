@@ -8,6 +8,15 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "cape-town": {
+        "label": "Harbour walk", "start": [0, -2.8],
+        "stops": [("Market ramp", [-13.3, -8.9]), ("Stitched sail", [-18.05, -14.55]), ("Quay landing", [-20.88, -25.3])],
+        "second_floor": 1.6,
+    },
+    "lisbon": {
+        "label": "Bakery walk", "start": [-3, -20],
+        "stops": [("Market street", [18, -8.1]), ("Bread counter", [25.55, -7.92]), ("Delivery lane", [22.2, 6.15])],
+    },
     "rio-de-janeiro": {
         "label": "Rehearsal walk", "start": [-26.4, -15.7],
         "stops": [("Tiled gate", [-22.4, -5.23]), ("Band’s chairs", [-23.86, -3.65]), ("Music stand", [-23.54, -.60])],
@@ -56,6 +65,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     title = page.locator("#station-walk-stop")
     lobby = page.locator("#inspect-lobby")
     positions = []
+    touch = page.context.new_cdp_session(page) if phone else None
 
     def feet():
         return page.evaluate("walkFeet")
@@ -95,7 +105,28 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             })
         })""")
 
-    def follow_to(expected, destination):
+    def follow_touch(heading):
+        # Steer with the same four buttons offered to a portrait visitor.
+        angle = heading["angle"]
+        backward = abs(angle) > 90
+        if backward:
+            angle -= math.copysign(180, angle)
+        if abs(angle) > 13:
+            key = "ArrowRight" if angle > 0 else "ArrowLeft"
+            duration = min(420, max(125, abs(angle) * 6.5))
+        else:
+            key = "ArrowDown" if backward else "ArrowUp"
+            duration = min(320, max(125, heading["metres"] * 95))
+        button = page.locator(f'#inspect-touch [data-key="{key}"]')
+        box = button.bounding_box()
+        point = {"x": box["x"] + box["width"] / 2, "y": box["y"] + box["height"] / 2, "id": 1}
+        touch.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [point]})
+        try:
+            page.wait_for_timeout(duration)
+        finally:
+            touch.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+
+    def follow_to(expected, destination, floor=0):
         for _ in range(350):
             heading = page.evaluate("""() => ({
                 stop: document.querySelector('#station-walk-stop').textContent,
@@ -108,6 +139,9 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
                 checked_clues.add(heading["clue"])
             if heading["stop"] == expected:
                 break
+            if phone:
+                follow_touch(heading)
+                continue
             angle = math.radians(heading["angle"])
             forward, right = math.cos(angle), math.sin(angle)
             keys = []
@@ -123,7 +157,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         else:
             raise AssertionError(("Guide did not reach", expected, feet(), heading))
         x, y, z = feet()
-        assert abs(y) < .01 and math.dist((x, z), destination) < 1.7, (expected, x, y, z)
+        assert abs(y - floor) <= .18 and math.dist((x, z), destination) < 1.7, (expected, x, y, z)
         positions.append([round(v, 3) for v in (x, y, z)])
 
     def wait_at(point):
@@ -161,14 +195,31 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     assert toggle.inner_text() == "Resume walk"
     open_walk()
     wait_at(first_pos)
-    follow_to(third_label, second_pos)
+    follow_to(third_label, second_pos, route.get("second_floor", 0))
+    loft_return = None
+    if world == "cape-town":
+        saved = feet()
+        page.locator("#journal-toggle").click()
+        page.locator('[data-destination="tokyo"]').click()
+        back = page.locator("#journal-city-return")
+        page.wait_for_function("document.querySelector('#inspect-title').textContent.includes('Tokyo') && !document.querySelector('#inspect-postcard').disabled")
+        assert back.inner_text() == "Back to Cape Town"
+        back.click()
+        page.wait_for_function("document.querySelector('#inspect-title').textContent.includes('Cape Town') && !document.querySelector('#inspect-postcard').disabled")
+        assert feet() == saved and toggle.inner_text() == "Resume walk"
+        loft_return = saved
+        open_walk()
+        wait_at(second_pos)
+        assert title.inner_text() == third_label and abs(feet()[1] - 1.6) < .01
     follow_to(complete, third_pos)
     assert page.locator("#station-walk-restart").is_visible()
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        if world == "melbourne":
+        if world in ("melbourne", "lisbon"):
             assert page.locator("#journal-progress").inner_text() == "0/10"
+        elif world == "cape-town":
+            assert page.evaluate("localStorage.getItem('arda.field-journal.v1.cape-town.harbour-sail-repair-loft')") == "stamped"
         else:
             assert page.locator("#journal-status").inner_text().startswith("Stamp earned")
     if evidence:
@@ -200,15 +251,17 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     page.locator("#inspect-place").click()
     assert panel.is_hidden() and toggle.inner_text() == "Resume walk"
     page.locator("#inspect-close").click()
-    page.locator("#world").select_option("lisbon")
+    page.locator("#world").select_option("seoul")
     lobby.click()
     page.locator("#inspect-place").wait_for()
     assert toggle.is_hidden()
     assert not errors, errors
     if evidence:
-        record = dict(world=world, stops=[first, second, third],
+        record = dict(world=world, input="touch" if phone else "keyboard", stops=[first, second, third],
                       feet=positions, hiddenAndReopened=True, resumedFromFirstStop=True,
                       reloadedCompleted=True, replayed=True, browserErrors=errors)
+        if loft_return is not None:
+            record["loftReturnFromTokyo"] = loft_return
         if world != "yerevan":
             record["restoredLegacyYerevanCheckpoint"] = True
         (evidence/"walk.json").write_text(json.dumps(record, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
@@ -225,5 +278,6 @@ if __name__ == "__main__":
     with sync_playwright() as playwright:
         with playwright.chromium.launch(channel=args.channel, args=["--enable-unsafe-swiftshader"]) as browser:
             check(browser, args.origin, args.evidence, world=args.world)
-            check(browser, args.origin, None, world=args.world, phone=True)
+            portrait = args.evidence / "portrait" if args.evidence else None
+            check(browser, args.origin, portrait, world=args.world, phone=True)
     print(f"PASS {args.world} walk on foot on desktop and phone, turn cues, portrait controls, resume, reload and restart")

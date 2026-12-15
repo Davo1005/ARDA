@@ -20,10 +20,10 @@ export function journalPlaceForWorld(world) {
 const prefix = "arda.field-journal.v1.";
 const stampKey = place => prefix + place.world + "." + place.room;
 
-export function connectFieldJournal({button, panel, list, progress, status, filter, empty, travel}) {
+export function connectFieldJournal({button, panel, list, progress, status, filter, instruction, empty, travel, describeWalk}) {
   let stamps = new Set();
   const sessionOnly = new Set();
-  let currentWorld, target, sceneReady, destinations;
+  let currentWorld, target, sceneReady, loadFailed, destinations;
 
   function readStamps() {
     const saved = new Set(sessionOnly);
@@ -38,11 +38,14 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
   }
 
   function render() {
-    const focusedWorld = list.contains(document.activeElement) && document.activeElement.dataset.destination;
+    const focused = list.contains(document.activeElement) ? document.activeElement.dataset : {};
+    const walksOnly = filter.value === "walks";
     progress.textContent = stamps.size + "/" + places.length;
     button.setAttribute("aria-label", "Field journal, " + stamps.size + " of " + places.length + " places stamped");
     const album = filter.value === "album";
+    instruction.hidden = walksOnly;
     let visible = places;
+    if (walksOnly) visible = places.filter(p => (p.world === currentWorld || destinations?.has(p.world)) && describeWalk(p.world));
     if (album) visible = places.filter(place => stamps.has(place.room));
     if (filter.value === "remaining") visible = places.filter(place => !stamps.has(place.room));
     const rows = visible.map(place => {
@@ -51,8 +54,9 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
       const stamped = stamps.has(place.room);
       const here = place.world === currentWorld;
       if (here) row.setAttribute("aria-current", "location");
-      row.classList.toggle("journal-stamped", stamped);
-      title.textContent = place.city + " · " + (here && target ? target.name : place.name);
+      const walk = describeWalk(place.world);
+      row.classList.toggle("journal-stamped", stamped && !walksOnly);
+      title.textContent = place.city + " · " + (walksOnly ? walk.label : here && target ? target.name : place.name);
       if (album) {
         const photo = document.createElement("img");
         photo.src = "./assets/field-journal/" + place.world + ".webp";
@@ -64,11 +68,18 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
       } else {
         const state = document.createElement("span");
         const clue = document.createElement("p");
-        state.textContent = stamped ? "Stamped" : here && sceneReady && !target ? "Unavailable here" : "Unvisited";
-        clue.textContent = place.clue;
+        if (walksOnly) {
+          state.textContent = here && sceneReady && !walk.loaded ? "Unavailable in this edition" : walk.reached + "/" + walk.stops.length + " stops";
+          clue.textContent = walk.stops.map(stop => stop.name).join(" · ");
+        } else {
+          state.textContent = stamped ? "Stamped" : here && sceneReady && !target ? "Unavailable here" : "Unvisited";
+          clue.textContent = place.clue;
+        }
         row.append(title, state, clue);
       }
-      if (destinations?.has(place.world) && (!here || target)) {
+      const actions = document.createElement("div");
+      actions.className = "journal-actions";
+      if (!walksOnly && destinations?.has(place.world) && (!here || target)) {
         const go = document.createElement("button");
         go.type = "button";
         go.className = "dark-button";
@@ -76,18 +87,34 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
         go.textContent = stamped ? "Revisit" : "Go to entrance";
         go.setAttribute("aria-label", go.textContent + " · " + place.name + ", " + place.city);
         go.addEventListener("click", () => travel(place.world));
-        row.append(go);
+        actions.append(go);
       }
+      const retry = here && loadFailed && destinations?.has(place.world);
+      if (!album && walk && (retry || (here ? walk.loaded : destinations?.has(place.world)))) {
+        const start = document.createElement("button");
+        start.type = "button";
+        start.className = "dark-button";
+        start.dataset.walk = place.world;
+        const verb = retry ? "Retry" : walk.verb;
+        start.textContent = verb + " " + (walksOnly ? "walk" : walk.label);
+        start.setAttribute("aria-label", verb + " " + walk.label + " · " + place.city);
+        start.addEventListener("click", () => travel(place.world, true));
+        actions.append(start);
+      }
+      if (actions.childElementCount) row.append(actions);
       return row;
     });
     list.replaceChildren(...rows);
     list.classList.toggle("journal-album", album);
+    panel.classList.toggle("journal-walks", walksOnly);
     empty.hidden = rows.length > 0;
-    if (!rows.length) empty.textContent = album
-      ? "Earn a stamp to add its photograph to your album."
-      : "You have a stamp from every place in the journal.";
-    if (focusedWorld) {
-      const next = list.querySelector('[data-destination="'+CSS.escape(focusedWorld)+'"]');
+    if (!rows.length) {
+      if (walksOnly) empty.textContent = "No guided walks are available here.";
+      else empty.textContent = album ? "Earn a stamp to add its photograph to your album." : "You have a stamp from every place in the journal.";
+    }
+    if (focused.walk || focused.destination) {
+      const selector = focused.walk ? '[data-walk="'+CSS.escape(focused.walk)+'"]' : '[data-destination="'+CSS.escape(focused.destination)+'"]';
+      const next = list.querySelector(selector);
       (next ?? panel).focus({preventScroll:true});
     }
   }
@@ -120,9 +147,14 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
       currentWorld = world;
       destinations = availableDestinations;
       sceneReady = false;
+      loadFailed = false;
       status.textContent = "";
       collapse();
       readStamps();
+      render();
+    },
+    failed() {
+      loadFailed = true;
       render();
     },
     locate(layout, landmark, groundHeight) {

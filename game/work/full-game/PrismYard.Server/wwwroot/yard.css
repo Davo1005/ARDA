@@ -268,11 +268,16 @@ dialog dd{margin:0;font-size:14px}
 #journal-places.journal-album li { grid-template-columns: 1fr; align-content: start; }
 #journal-places img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
 #journal-places p { grid-column: 1/-1; margin: 0; font-size: 13px; color: var(--muted); }
+#journal-places .journal-actions { display: flex; flex-wrap: wrap; gap: 4px 8px; grid-column: 1/-1; }
 #journal-places button { grid-column: 1/-1; justify-self: start; min-height: 36px; margin-top: 3px; padding: 4px 12px; }
 @media (any-pointer: coarse) {
   #journal-places button { min-height: 44px; }
 }
 #inspect-panel:has(#field-journal:not([hidden])) #inspect-view { height: clamp(120px, calc(65dvh - 160px), 650px); }
+@media (min-width: 900px) and (pointer: fine) {
+  #field-journal.journal-walks { max-height: min(40dvh, 340px); }
+  #inspect-panel:has(#field-journal.journal-walks:not([hidden])) #inspect-view { height: clamp(120px, calc(59dvh - 160px), 650px); }
+}
 #journal-status, #postcard-status { margin: 0; color: var(--cyan); font: 13px/1.5 var(--mono); }
 #journal-status:not(:empty), #postcard-status:not(:empty) { margin-bottom: 8px; }
 #inspect-title { margin: 0 auto 0 0; font-size: clamp(24px,3vw,34px); }

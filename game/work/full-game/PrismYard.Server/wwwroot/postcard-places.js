@@ -18,6 +18,7 @@ const rooms = {
   "indigo-dye-court": enclosure(19.20, 26.30, -12.20, -2.80, 0, 3.26),
   "station-clockmakers-room": enclosure(-20, -12, 29.45, 35.05, 0, 3.65),
   "miradouro-do-ascensor": enclosure(-20.35, -15.65, 18.60, 24.50, 3.6, 6.79),
+  "padaria-do-mercado": enclosure(23.9, 30.1, -12.4, -3.8, 0, 3.05),
   "book-exchange": enclosure(-24, -20.90, -2.45, 5.48, 0, 2.92)
 };
 
@@ -34,6 +35,7 @@ export function locatePostcardPlaces(layout, landmark) {
   const featured = journalPlaceForWorld(layout.world);
   if (featured && landmark?.name) add(featured.room, landmark.name);
   if (layout.world === "melbourne") add("book-exchange", "Tram Lane Book Exchange");
+  if (layout.world === "lisbon") add("padaria-do-mercado", "Padaria do Mercado");
   return pose => available.find(({bounds:b}) => pose.x > b.west && pose.x < b.east &&
     pose.z > b.south && pose.z < b.north && pose.y >= b.floor - .025 && pose.y < b.eaves)?.name;
 }

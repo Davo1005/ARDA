@@ -111,6 +111,9 @@ const sailLetters={
     S:[[[1,1],[.15,1],[0,.83],[.07,.59],[.89,.42],[1,.18],[.85,0],[0,0]]],
     A:[[[0,0],[.44,1],[.60,1],[1,0]],[[.17,.41],[.82,.41]]],
     I:[[[.5,0],[.5,1]],[[.12,1],[.88,1]],[[.12,0],[.88,0]]],L:[[[0,1],[0,0],[1,0]]],
+    Q:[[[.16,1],[.84,1],[1,.84],[1,.17],[.84,0],[.16,0],[0,.17],[0,.84],[.16,1]],[[.58,.32],[1.12,-.12]]],
+    U:[[[0,1],[0,.25],[.18,0],[.79,0],[1,.24],[1,1]]],
+    Y:[[[0,1],[.50,.50],[1,1]],[[.50,.50],[.50,0]]],
     O:[[[.16,1],[.84,1],[1,.84],[1,.17],[.84,0],[.16,0],[0,.17],[0,.84],[.16,1]]],
     F:[[[0,0],[0,1],[1,1]],[[0,.5],[.77,.5]]],T:[[[0,1],[1,1]],[[.5,1],[.5,0]]]
   };
@@ -122,9 +125,12 @@ function quayDirections(m) {
     {x:-3.1,y:1.91,z:-8.44,nx:0,nz:-1,scale:.91,arrow:-1},
     {x:1.51,y:1.89,z:8.31,nx:0,nz:1,scale:1.03,arrow:-1},
     {x:10.76,y:1.66,z:12.40,nx:-1,nz:0,scale:.96,arrow:1},
-    {x:-10,y:.47,z:-19.365,nx:0,nz:-1,scale:.83,arrow:-1}
+    {x:-10,y:.47,z:-19.365,nx:0,nz:-1,scale:.83,arrow:-1},
+    {x:-3.03,y:1.83,z:-7.70,nx:0,nz:1,scale:.65,arrow:-1,label:"LOFT"},
+    {x:-14.60,y:1.28,z:-10.98,nx:1,nz:0,scale:.67,arrow:1,label:"LOFT"},
+    {x:-16.83,y:3.04,z:-17.77,nx:0,nz:1,scale:.67,arrow:1,label:"QUAY"}
   ];
-  for(const {x,y,z,nx,nz,scale,arrow} of signs){
+  for(const {x,y,z,nx,nz,scale,arrow,label} of signs){
     const at=(u,v,d=0)=>[x-nz*u*scale+nx*d,y+v*scale,z+nx*u*scale+nz*d];
     const plate=(mat,u0,v0,u1,v1,d)=>face(m,mat,[at(u0,v0,d),at(u0,v1,d),at(u1,v1,d),at(u1,v0,d)]);
     const poly=(mat,points,d)=>face(m,mat,points.map(([u,v])=>at(u,v,d)));
@@ -140,11 +146,11 @@ function quayDirections(m) {
     poly("loft-light",[[ix-.23,-.13],[ix+.20,-.13],[ix+.15,.255]],.051);
     poly("loft-stripe",[[ix-.11,-.02],[ix+.183,-.02],[ix+.17,.054],[ix-.038,.054]],.056);
     line("loft-buff",ix-.23,-.195,ix+.24,-.195,.047,.051);
-    for(const [row,label] of ["SAIL","LOFT"].entries()){
+    for(const [row,word] of (label?[label]:["SAIL","LOFT"]).entries()){
       let cursor=-.445;
-      for(const letter of label){
+      for(const letter of word){
         for(const stroke of sailLetters[letter])for(let i=1;i<stroke.length;i++){
-          const [u,v]=stroke[i-1],[a,b]=stroke[i],base=row===0?.044:-.263;
+          const [u,v]=stroke[i-1],[a,b]=stroke[i],base=label?-.109:row===0?.044:-.263;
           line("loft-light",cursor+.175*u,base+.220*v,cursor+.175*a,base+.220*b,.034,.055);
         }
         cursor+=.242;

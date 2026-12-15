@@ -1,9 +1,13 @@
+import {bakeryWalk} from "./lisbon-bakery-walk.js";
+import {harbourWalk} from "./cape-harbour-walk.js";
 import {rehearsalWalk} from "./rio-rehearsal-walk.js";
 import {bookWalk} from "./melbourne-book-walk.js";
 import {marketWalk} from "./tokyo-market-walk.js";
 import {stationWalk} from "./yerevan-station-walk.js";
 
 const walks = {
+  lisbon: bakeryWalk,
+  "cape-town": harbourWalk,
   yerevan: stationWalk,
   tokyo: marketWalk,
   melbourne: bookWalk,
@@ -18,6 +22,16 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
   let onPath = false;
   let turn = 0;
   let lastPose;
+
+  function progressFor(route) {
+    if (!progress.has(route.progressKey)) {
+      let saved;
+      try { saved = JSON.parse(sessionStorage.getItem(route.progressKey)); } catch { /* Storage is optional. */ }
+      const valid = Number.isInteger(saved) && saved >= 0 && saved <= route.stops.length;
+      progress.set(route.progressKey, valid ? saved : null);
+    }
+    return progress.get(route.progressKey);
+  }
 
   function record(count) {
     reached = count;
@@ -121,17 +135,27 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
       const route = walks[layout.world];
       if (!route || !place || !layout.rooms?.some(room => room.id === route.room)) return;
       walk = route;
-      if (!progress.has(walk.progressKey)) {
-        let saved;
-        try { saved = JSON.parse(sessionStorage.getItem(walk.progressKey)); } catch { /* Storage is optional. */ }
-        const valid = Number.isInteger(saved) && saved >= 0 && saved <= walk.stops.length;
-        progress.set(walk.progressKey, valid ? saved : null);
-      }
-      reached = progress.get(walk.progressKey);
+      reached = progressFor(walk);
       panel.setAttribute("aria-label", walk.city + " " + walk.label.toLowerCase());
       placeCamera = moveCamera;
       button.hidden = false;
       labelButton();
+    },
+    describe(world) {
+      const route = walks[world];
+      if (!route) return null;
+      const count = progressFor(route);
+      const verb = count === null ? "Start" : count === route.stops.length ? "Repeat" : "Resume";
+      return {label:route.label, stops:route.stops, reached:count ?? 0, verb, loaded:walk === route};
+    },
+    startFromJournal() {
+      if (!walk) return false;
+      if (reached === walk.stops.length) {
+        record(0);
+        onPath = false;
+      }
+      open();
+      return true;
     },
     update, hide, leavePath,
     escape() {

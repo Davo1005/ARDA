@@ -66,10 +66,20 @@ All three tickets shipped. Both teams entered Tokyo’s fish hall, crossed the c
 
 All three tickets shipped. Visitors followed both walks on desktop and portrait touch, then replayed the Yerevan station, clockmaker and pottery route on the published build. Two invited players covered 18 Melbourne checkpoints and 13 Rio checkpoints, including the public exits, and both browsers agreed on their positions. In 11 venues, 70 downloaded postcards across two renderers kept the photographed frame intact and applied the expected city or place caption. [City photographs](../../game/verification/arda-cities/books-and-music/cities.jpg) · [Book exchange postcard](../../game/verification/arda-cities/books-and-music/book-exchange-postcard.png) · [Playtest results](../../game/verification/arda-cities/books-and-music/playtest.json)
 
+## Lisbon bakery and Cape Town harbour
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| LISBON-NEIGHBORHOOD-BAKERY | City artist · PM 06 | Open a small bakery on the market street with a tiled bread oven, a counter and a delivery passage. Walk from the square to the counter and through the second exit. Photograph the bread from player height. Offer the market-to-delivery passage as an optional Bakery walk. |
+| CAPE-HARBOUR-WALK | World design · PM 06 | Guide a visitor from the market to the stitched sail and out onto the quay. Follow the painted signs, both ramps and their landings. Check that the guide advances on the right floor and survives a journal round trip. |
+| JOURNAL-FIND-WALKS | Web client · PM 10 | Help visitors find which cities offer a guided walk from the field journal. Show the walk name, start or resume by choice, and let the visitor return to their former city and viewpoint. Check keyboard and portrait touch. |
+
+Both teams passed the bakery counter and exited through the delivery lane, then entered the Cape Town loft by the market ramp and descended the quay ramp in a separate round. The clients agreed on all 12 Lisbon and 21 Cape Town checkpoints. The journal lists six city walks. Its first start button fits on a 320-pixel-wide phone. Returning from Tokyo restored the visitor to the same spot on the loft floor, with the quay stop still ahead. [Photographs](../../game/verification/arda-cities/bakery-harbour/cities.jpg) · [Journal on a phone](../../game/verification/arda-cities/bakery-harbour/walks-phone.png) · [Playtest results](../../game/verification/arda-cities/bakery-harbour/playtest.json)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
-| LISBON-NEIGHBORHOOD-BAKERY | City artist · PM 06 | Open a small bakery on the market street with a tiled bread oven, a counter and a delivery passage. Walk from the square to the counter and through the second exit. Photograph the bread from player height. |
-| CAPE-HARBOUR-WALK | World design · PM 06 | Guide a visitor from the market to the stitched sail and out onto the quay. Follow the painted signs, both ramps and their landings. Check that the guide advances on the right floor and survives a journal round trip. |
-| JOURNAL-FIND-WALKS | Web client · PM 10 | Help visitors find which cities offer a guided walk from the field journal. Show the walk name, start or resume by choice, and let the visitor return to their former city and viewpoint. Check keyboard and portrait touch. |
+| STOCKHOLM-FERRY-OFFICE | City artist · PM 06 | Open a small ticket office by the quay with a destination board, ticket window and a side waiting porch. Enter from the quay and return to the chart pavilion by the porch. Check both team spawns. |
+| MARRAKESH-DYERS-WALK | World design · PM 06 | Walk from the market through the hanging indigo cloth to the two dye vats and out the service gate. Make the colours and the exit visible at player height. Test both entrances and follow every turn on a phone. |
+| JOURNAL-POSTCARD-PREVIEW | Web client · PM 10 | Let an Explore visitor inspect the most recently saved postcard in the journal during the current visit. Keep the photographed frame and its place caption when switching cities. Check keyboard close, portrait sizing and a visit before the first photo. |

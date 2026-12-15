@@ -26,6 +26,7 @@ DOORWAYS = [
     ("marrakesh", "Indigo Dye Court", (22.5, -12.9), (22.5, -11.5)),
     ("yerevan", "Station Clockmaker", (-16.7, 28.75), (-16.7, 30.15)),
     ("lisbon", "Miradouro do Ascensor", (-18, 17.9), (-18, 19.3)),
+    ("lisbon", "Padaria do Mercado", (23.16, -8.1), (24.65, -8.1)),
     ("melbourne", "Tram Lane Book Exchange", (-22.1, 6.18), (-22.1, 4.78)),
 ]
 
@@ -43,6 +44,7 @@ SIDE_THRESHOLDS = {
     "Indigo Dye Court": ((23.5,-2.82), (23.5,-2.78)),
     "Station Clockmaker": ((-19.98,32.55), (-20.02,32.55)),
     "Miradouro do Ascensor": ((-15.67,21.55), (-15.63,21.55)),
+    "Padaria do Mercado": ((30.08,-10.7), (30.12,-10.7)),
     "Tram Lane Book Exchange": ((-21.3,-2.43), (-21.3,-2.47)),
 }
 
@@ -55,7 +57,8 @@ def check_volume(page, place):
         const layout = window.postcardLayout, landmark = window.postcardLandmark;
         const active = locatePostcardPlaces(layout, landmark);
         const [x,y,z] = window.postcardPose;
-        const id = name === 'Tram Lane Book Exchange' ? 'book-exchange' : journalPlaceForWorld(layout.world).room;
+        const extraRooms = {"Tram Lane Book Exchange": "book-exchange", "Padaria do Mercado": "padaria-do-mercado"};
+        const id = extraRooms[name] ?? journalPlaceForWorld(layout.world).room;
         const earlier = {...layout, rooms:layout.rooms.filter(room=>room.id!==id)};
         const sideCaption = ([x,z]) => active({x,y,z}) ?? null;
         return [sideCaption(side[0]), sideCaption(side[1]), active({x,y:y+.3,z}),
@@ -75,7 +78,14 @@ def walk(page, dest):
             dx, dz = dest[0] - x, dest[1] - z
             distance = math.hypot(dx, dz)
             if distance < .20:
-                return
+                for key in held:
+                    page.keyboard.up(key)
+                held.clear()
+                page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+                at_x, _, at_z, _ = page.evaluate("postcardPose")
+                if math.hypot(at_x - dest[0], at_z - dest[1]) < .25:
+                    return
+                continue
             forward = (dx * math.sin(yaw) + dz * math.cos(yaw)) / distance
             right = (dx * math.cos(yaw) - dz * math.sin(yaw)) / distance
             keys = set()
@@ -125,7 +135,7 @@ def download(page, world, place, path):
     assert ImageChops.difference(frame, pasted).getbbox() is None
     footer = max(38, math.floor(w * .052 + .5))
     extension = max(21, math.floor(footer * .5 + .5)) if place else 0
-    assert actual.size == (w, h + footer + extension)
+    assert actual.size == (w, h + footer + extension), (path.name, actual.size, place, page.evaluate("postcardCapturedPose"), page.evaluate("postcardText"))
     city = page.locator("#inspect-title").inner_text().removeprefix("Explore ")
     text = page.evaluate("postcardText")
     assert [t[0] for t in text] == ["ARDA", city] + ([place] if place else []), (text, place)
@@ -148,7 +158,7 @@ def download(page, world, place, path):
         lower = actual.crop((0, math.ceil((text[1][1] + text[2][1]) / 2), w, actual.height))
         assert ImageChops.difference(lower, Image.new("RGB", lower.size, (34, 40, 43))).getbbox()
     return {"file":path.name, "world":world, "caption":place, "frame":[w,h], "exactFrame":True,
-            "pose":page.evaluate("postcardPose"), "sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+            "pose":page.evaluate("postcardCapturedPose"), "sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
 def check(browser, origin, renderer, out):
@@ -181,6 +191,7 @@ def check(browser, origin, renderer, out):
       };
       document.addEventListener('click', e=>{
         if(e.target.id!=='inspect-postcard') return;
+        window.postcardCapturedPose=window.postcardPose.slice();
         window.postcardSource=document.querySelector('#inspect-view').toDataURL();
         window.postcardText=[];
       },true);
@@ -191,15 +202,32 @@ def check(browser, origin, renderer, out):
     records = []
     for world, place, outside, inside in DOORWAYS:
         travel(page,world)
-        is_exchange = place == "Tram Lane Book Exchange"
-        if is_exchange:
+        prefix = world
+        if place in ("Tram Lane Book Exchange", "Padaria do Mercado"):
             page.locator("#station-walk-toggle").click()
-            for via in [(-13.55,20.2),(-13.55,14.85),(-22.1,14.85)]:
-                walk(page, via)
+            if place == "Padaria do Mercado":
+                prefix = "bakery"
+                approach = [(-3,-12),(6,-12),(13,-12),(18,-8.1)]
+            else:
+                prefix = "book-exchange"
+                approach = [(-13.55,20.2),(-13.55,14.85),(-22.1,14.85)]
+            for point in approach:
+                walk(page, point)
         for label, position, caption in [("street",outside,None),("inside",inside,place),("exit",outside,None)]:
+            if label == "exit" and place == "Padaria do Mercado":
+                for point in [(25.55,-7.92),(26.85,-8.55),(27.6,-10.7),(29.4,-10.7)]:
+                    walk(page, point)
+                position = (31.1,-10.7)
             walk(page,position)
+            if place == "Padaria do Mercado" and label == "inside":
+                # Turn from the street doorway to frame the bread and tiled oven together.
+                page.keyboard.down("ArrowRight")
+                try:
+                    page.wait_for_function("postcardPose[3] >= .64")
+                finally:
+                    page.keyboard.up("ArrowRight")
             assert page.evaluate("postcardSoftware") == (renderer == "software")
-            name = ("book-exchange" if is_exchange else world) + "-" + label + ".png"
+            name = prefix + "-" + label + ".png"
             records.append(download(page,world,caption,out/name))
             if label == "inside":
                 check_volume(page,place)

@@ -149,7 +149,8 @@ const postcard=connectExplorePostcard(inspectionView,element("inspect-postcard")
 const journal=connectFieldJournal({
   button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),
   progress:element("journal-progress"), status:element("journal-status"),
-  filter:element("journal-filter"), empty:element("journal-empty"), travel:travelFromJournal
+  filter:element("journal-filter"), instruction:element("journal-instruction"), empty:element("journal-empty"),
+  travel:travelFromJournal, describeWalk:world=>walkGuide.describe(world)
 });
 const walkGuide=connectCityWalk({
   button:element("station-walk-toggle"), panel:element("station-walk"), stop:element("station-walk-stop"),
@@ -209,7 +210,11 @@ function closeInspection(restoreFocus=true) {
   if(restoreFocus&&current.opener.isConnected)current.opener.focus({preventScroll:true});
 }
 
-function travelFromJournal(world) {
+function travelFromJournal(world,startWalk=false) {
+  if(startWalk && inspection?.world===world && !inspection.failed){
+    walkGuide.startFromJournal();
+    return;
+  }
   if(inspection?.opener!==lobbyInspect || socket || !worldChoices.some(choice=>choice.key===world))return;
   let previousVisit=inspection.previousVisit;
   if((inspection.ready || (!previousVisit && !inspection.fromJournal)) && world!==inspection.world){
@@ -218,7 +223,7 @@ function travelFromJournal(world) {
   }
   if(previousVisit?.world===world)previousVisit=null;
   closeInspection(false);
-  void openInspection(lobbyInspect,{world,previousVisit});
+  void openInspection(lobbyInspect,{world,previousVisit,startWalk});
 }
 
 previousCityButton.addEventListener("click",()=>{
@@ -228,7 +233,7 @@ previousCityButton.addEventListener("click",()=>{
   void openInspection(lobbyInspect,{world:previousVisit.world,previousVisit,returning:true});
 });
 
-async function openInspection(opener,{world:destinationWorld,previousVisit=null,returning=false}={}) {
+async function openInspection(opener,{world:destinationWorld,previousVisit=null,returning=false,startWalk=false}={}) {
   if(inspection||connecting||!worldField.value||(socket&&(snapshot?.phase!=="waiting"||snapshot.players.length!==1)))return;
   const request=++inspectionRequest;
   const world=destinationWorld??identity?.roomConfig?.world??lobbyInspectionTarget().world;
@@ -267,12 +272,12 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     // Keep the original footing and heading only while the same geometry is loaded.
     const entranceCamera=savedCamera ?? new SoloCamera(layout,startPose);
     current.camera=entranceCamera;
-    const clue=journal.locate(layout,place,walkSurfaceHeight);
-    if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
     walkGuide.ready(layout,place,pose=>{
       clearExploreInput();
       current.camera=new SoloCamera(layout,pose);
     });
+    const clue=journal.locate(layout,place,walkSurfaceHeight);
+    if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
     if(place){
       visitPlace.textContent="Visit "+place.name;
       visitPlace.onclick=()=>{
@@ -298,6 +303,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
     if(request!==inspectionRequest)return;
+    if(startWalk && !walkGuide.startFromJournal()){
+      element("journal-status").textContent="This edition of "+current.name+" has no guided walk.";
+    }
     draw(firstFrame);
     current.ready=true;
     current.revision=layout.mapRevision;
@@ -307,7 +315,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       if(previousVisit.camera && !sameRevision)
         element("journal-status").textContent="The city was updated. You are back at the entrance.";
     }
-    if(destinationWorld && !returning && clue && current.camera===entranceCamera){
+    if(destinationWorld && !returning && !startWalk && clue && current.camera===entranceCamera){
       arrival.hidden=false;
       arrivalText.textContent=clue;
     }
@@ -317,6 +325,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");
   }catch{
     if(inspection===current){
+      current.failed=true;
+      journal.failed();
       previousCityButton.disabled=false;
       element("inspect-hint").textContent=previousVisit
         ? "Could not load this area. Return to "+inspectionWorldName(previousVisit.world)+" or choose a city in the journal."
