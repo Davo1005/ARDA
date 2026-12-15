@@ -128,10 +128,19 @@ A stamped venue opens its full photograph on demand. Visitors can view it at nat
 
 The waiting room connects the north end of the platform to the clockmaker’s market. Inside, two benches and a departure board furnish the hall. A photograph taken inside carries the Station Waiting Room caption. Two invited players entered from opposite ends and saw each other at all 11 checkpoints. [Two players inside the hall](../../game/verification/arda-cities/yerevan-waiting-room/two-players.jpg) · [Player views](../../game/verification/arda-cities/yerevan-waiting-room/platform-to-market.jpg) · [Playtest](../../game/verification/arda-cities/yerevan-waiting-room/playtest.json)
 
-## Next in line
+## Gyumri coppersmith and carriage arch
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | GYUMRI-COPPERSMITH-LANE | City artist · PM 06 | Give the coppersmith’s street frontage a walkable workroom with hammered bowls and copper pans. Follow the street west from the carriage arch to the existing coal-tuff shop. Reach the workbench through its street door, leave through the side lane and repeat from the opposite team spawn. |
+| GYUMRI-ARCH-SIGNS | World design · PM 10 | Mark the two workshops with a pan and a jar on the carriage arch. Read both arrows at standing eye height and follow them from the same junction to the copper workbench and the potter’s wheel. |
 
-A collision prototype fits the existing shop footprint. Both teams reached the workbench from the carriage arch and returned by the east door in both directions. The proposed street door is at (-6.45, -11.95), the bench at (-7.75, -15.45) and the east door at (-4.70, -16.10). The shop artwork and eye-level playtest are pending.
+A hanging copper pan marks the workshop off the west side of the carriage arch. The arch plaque points west to the coppersmith and east to the pottery. The street door opens onto a bench with a bowl in progress. A second door beside the pan rack opens to the lane. Two invited players saw one another at all 11 shared stops, meeting by the workbench. [Two players in the workshop](../../game/verification/arda-cities/gyumri-coppersmith/two-players.jpg) · [Workshop photographs](../../game/verification/arda-cities/gyumri-coppersmith/arch-to-lane.jpg) · [Arch sign on a phone](../../game/verification/arda-cities/gyumri-coppersmith/workshop-directions.png) · [Playtest](../../game/verification/arda-cities/gyumri-coppersmith/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| CAPE-TOWN-QUAY-ICE-HOUSE | City artist · PM 06 | Open the existing ice house on the harbour. From the quay, find a painted ice-block sign, pass the weighing scale and insulated ice bins, then return by the delivery lane. Walk both doors from both team spawns and repeat the sail-loft route. |
+
+A collision prototype passed the quay-to-lane trip in both directions from both teams. The west entrance is at (-19.86, 13.75), the east exit at (-14.14, 17.00), and the route passes the scale and the ice bin. The next art pass opens the existing blue facade and its eastern window bay in the waterfront scenery.

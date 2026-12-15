@@ -3,10 +3,14 @@ import {instance} from "../../depot/geometry.js";
 import {buildDistrict, districtMaterials} from "./district.js";
 import {makePotteryWorkshop, potteryMaterials} from "./pottery-workshop.js";
 
-const meshes=[...buildDistrict(plan),makePotteryWorkshop(plan)];
+import {makeCoppersmithShop,smithMaterials} from "./coppersmith-shop.js";
+import {buildCopperware,copperwareMaterials} from "./copperware.js";
+
+const meshes=[...buildDistrict(plan),makePotteryWorkshop(plan),makeCoppersmithShop(plan),buildCopperware()];
 export const worldScene={
+  exploreDisplayPose:{x:-8.6,z:-5.75,yaw:.66},
   explorePlace:{name:"Gyumri Pottery Workshop",x:8,z:-8.15,yaw:0},
-  materials:{...districtMaterials,...potteryMaterials},
+  materials:{...districtMaterials,...potteryMaterials,...smithMaterials,...copperwareMaterials},
   meshes,
   instances:meshes.map(model=>instance(model.id,0,0,0)),
   skylineUrl:new URL("./skyline.webp",import.meta.url).href,

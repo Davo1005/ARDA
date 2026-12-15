@@ -8,6 +8,7 @@ function enclosure(west, east, south, north, floor, eaves) {
 }
 
 const rooms = {
+  "gyumri-coppersmith": enclosure(-8.50, -4.70, -18.15, -11.95, 0, 3.55),
   "gyumri-pottery": enclosure(5, 15, -4, 5, 0, 3.18),
   "lantern-court": enclosure(45.38, 52.10, -9.85, -.65, 0, 2.96),
   "patio-do-choro": enclosure(-25.34, -19.46, -5.39, 2.49, 0, 3.08),
@@ -37,6 +38,7 @@ export function locatePostcardPlaces(layout, landmark) {
   }
   const featured = journalPlaceForWorld(layout.world);
   if (featured && landmark?.name) add(featured.room, landmark.name);
+  if (layout.world === "gyumri") add("gyumri-coppersmith", "Gyumri Coppersmith");
   if (layout.world === "melbourne") add("book-exchange", "Tram Lane Book Exchange");
   if (layout.world === "stockholm") add("stockholm-ferry-office", "Stockholm Ferry Office");
   if (layout.world === "lisbon") add("padaria-do-mercado", "Padaria do Mercado");

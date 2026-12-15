@@ -263,13 +263,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   try{
     const [{SoloCamera,walkSurfaceHeight},layout]=await Promise.all([import("./solo-camera.js"),readJson("/api/arena?world="+encodeURIComponent(world))]);
     if(request!==inspectionRequest)return;
-    const own=snapshot?.players.find(p=>p.id===identity?.id)??{
-      id:"local-display",team:null,modelId:selectedModel(),x:0,z:-8,yaw:0
-    };
     const landmark=opener===lobbyInspect ? lobbyLandmarkPose(layout.mapId) : null;
     inspectionArena??=new ArenaView(inspectionView);
     await inspectionArena.setArena(layout);
     if(request!==inspectionRequest)return;
+    const displayPose=inspectionArena.scene?.exploreDisplayPose ?? {x:0,z:-8,yaw:0};
+    const own=snapshot?.players.find(p=>p.id===identity?.id) ?? {
+      id:"local-display",team:null,modelId:selectedModel(),...displayPose
+    };
     const place=inspectionArena.scene?.explorePlace;
     const postcardPlace=locatePostcardPlaces(layout,place);
     let renderedPose;

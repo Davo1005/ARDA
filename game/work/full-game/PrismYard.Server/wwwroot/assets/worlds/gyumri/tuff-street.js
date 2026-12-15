@@ -117,6 +117,53 @@ export function tuffHouse(model,b) {
   }
 }
 
+// The face looking into the passage shares its east-west axis with the two workshops.
+function workshopDirections(model, pier) {
+  const wall = pier.z - pier.d / 2;
+  const centerY = 1.57;
+  const enamel = wall - .093;
+  box(model,"wrought",pier.x,centerY,wall-.037,2.68,.83,.074);
+  box(model,"brass",pier.x,centerY,wall-.078,2.61,.76,.028);
+  box(model,"potInk",pier.x,centerY,enamel,2.54,.69,.017);
+
+  function paint(material, points, layer=0) {
+    face(model,material,points.map(([u,v])=>[pier.x+u,centerY+v,enamel-.012-layer*.003]));
+  }
+  function stripe(material,x0,y0,x1,y1,layer=0) {
+    paint(material,[[x0,y0],[x0,y1],[x1,y1],[x1,y0]],layer);
+  }
+  function disk(material,x,y,radius,layer) {
+    const rim=[];
+    for(let i=0;i<24;i++) {
+      const angle=-2*Math.PI*i/24;
+      rim.push([x+radius*Math.cos(angle),y+radius*Math.sin(angle)]);
+    }
+    paint(material,rim,layer);
+  }
+
+  for(const direction of [-1,1]) {
+    const head=direction*1.16, shoulder=direction*.99;
+    stripe("tuffTrim",Math.min(direction*.81,shoulder),-.032,Math.max(direction*.81,shoulder),.032);
+    paint("tuffTrim",[[head,0],[shoulder,-direction*.102],[shoulder,direction*.102]]);
+    for(const dy of [-.27,.27]) disk("brass",direction*1.205,dy,.021,0);
+  }
+  stripe("brass",-.011,-.235,.011,.235);
+  // A riveted copper frying pan marks the western workshop.
+  paint("potCopper",[[-.37,.245],[-.33,.208],[-.52,.025],[-.56,.06]]);
+  disk("tuffTrim",-.578,-.036,.172,1);
+  disk("potCopper",-.578,-.036,.15,2);
+  disk("potRed",-.578,-.036,.105,3);
+  disk("tuffTrim",-.397,.182,.013,2);
+  // The blue-glazed jar has a foot, a wide shoulder and a short neck.
+  const profile=[[-.20,.087],[-.16,.108],[-.045,.161],[.050,.174],[.113,.143],[.173,.076],[.215,.076]];
+  for(let i=1;i<profile.length;i++) {
+    const [low,foot]=profile[i-1], [high,lip]=profile[i], x=.55;
+    paint("windowPaint",[[x-foot,low],[x-lip,high],[x+lip,high],[x+foot,low]]);
+  }
+  stripe("tuffTrim",.45,.20,.65,.235,1);
+  stripe("tuffTrim",.405,.02,.695,.043,1);
+}
+
 export function carriageArch(model,plan) {
   const door=plan.doors.find(d=>d.id==="carriage-arch");
   const r=door.width/2, cx=door.x, cz=door.z, spring=2.10, top=4.98, half=1.95;
@@ -125,6 +172,7 @@ export function carriageArch(model,plan) {
     box(model,b.finish,b.x,b.h/2,b.z,b.w,b.h,b.d);
     box(model,"tuffTrim",b.x,1.85,b.z,b.w+.13,.17,b.d+.06);
     box(model,"basaltFoot",b.x,.24,b.z,b.w+.16,.48,b.d+.08);
+    if(b.id==="arch-north-pier") workshopDirections(model,b);
   }
   for(let i=0;i<15;i++) {
     const a=i*Math.PI/15,b=(i+1)*Math.PI/15, gap=.008;

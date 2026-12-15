@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright
 # near the doorway, well away from the journal stamp's discovery point.
 DOORWAYS = [
     ("gyumri", "Gyumri Pottery Workshop", (8, -4.65), (8, -3.35)),
+    ("gyumri", "Gyumri Coppersmith", (-6.45, -8.4), (-6.45, -13.1)),
     ("tokyo", "Lantern Court", (48.75, .05), (48.75, -1.33)),
     ("rio-de-janeiro", "Pátio do Choro", (-22.4, -6.13), (-22.4, -4.65)),
     ("stockholm", "Chartmaker’s Pavilion", (-6.8, -11.2), (-6.8, -9.76)),
@@ -37,6 +38,7 @@ DOORWAYS = [
 # threshold. Open-sided pavilions use the line between their side posts.
 SIDE_THRESHOLDS = {
     "Gyumri Pottery Workshop": ((12,4.98), (12,5.02)),
+    "Gyumri Coppersmith": ((-4.72,-16.1), (-4.68,-16.1)),
     "Lantern Court": ((52.08,-3.66), (52.12,-3.66)),
     "Pátio do Choro": ((-25.32,-.15), (-25.36,-.15)),
     "Chartmaker’s Pavilion": ((-8.70,-7.8), (-8.74,-7.8)),
@@ -57,6 +59,12 @@ SIDE_THRESHOLDS = {
 # These rooms share a city with a journal landmark. Reach them via their own
 # walking guides and keep their downloads distinct from the journal venue.
 EXTRA_VISITS = {
+    "Gyumri Coppersmith": {
+        "room": "gyumri-coppersmith", "prefix": "coppersmith",
+        "approach": [(0,-8),(-3.3,-8)],
+        "exit": [(-6.45,-15.05),(-6.18,-16.1),(-4.7,-16.1),(-3.25,-16.1)],
+        "heading": -2.82, "turnAt": "street",
+    },
     "Station Waiting Room": {
         "room": "station-waiting-room", "prefix": "waiting-room",
         "approach": [(-2,27),(-3.2,29.4)],
@@ -251,8 +259,8 @@ def check(browser, origin, renderer, out):
             points = visit.get("exit", [position]) if label == "exit" else [position]
             for point in points:
                 walk(page, point)
-            if label == "inside" and "heading" in visit:
-                # These guides start facing north. Turn in the public doorway to frame the interior.
+            if "heading" in visit and label == visit.get("turnAt", "inside"):
+                # Turn at the designated photo stop to frame the interior.
                 heading = visit["heading"]
                 key = "ArrowRight" if heading > 0 else "ArrowLeft"
                 page.keyboard.down(key)

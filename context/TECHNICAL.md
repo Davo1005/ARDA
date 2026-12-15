@@ -80,6 +80,8 @@ The eleven stamp cards use 552 × 260 thumbnails. Opening a card loads the origi
 
 The Yerevan waiting room is an optional platform-to-market passage. The places check walks both spawns through the two doors in both directions. Run the original station walk with `--world yerevan` and the venue postcard check for the platform door, room and market exit. [Waiting room playtest](../game/verification/arda-cities/yerevan-waiting-room/playtest.json)
 
+The Gyumri carriage arch has a pan pointing west to the coppersmith and a jar pointing east to the pottery. The lobby preview character stands by the fountain so visitors can read the arch plaque. The coppersmith has a named postcard volume and two ground-level doors. Run the places check for the two-team routes and the Gyumri walk and journal checks for the original pottery itinerary. [Coppersmith playtest](../game/verification/arda-cities/gyumri-coppersmith/playtest.json)
+
 ### Editing the trailer
 
 The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.
