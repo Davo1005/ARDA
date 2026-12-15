@@ -2,6 +2,59 @@ import {box,face,mesh,strut} from "../../depot/geometry.js";
 
 const tau=2*Math.PI;
 
+const veloLetters={V:[[0,1,.45,0],[.45,0,.90,1]],E:[[.05,0,.05,1],[.05,0,.78,0],[.05,.5,.65,.5],[.05,1,.78,1],[.35,1.16,.65,1.36]],
+    L:[[.06,1,.06,0],[.06,0,.78,0]],O:[[.06,.12,.06,.86],[.06,.86,.23,1],[.23,1,.68,1],[.68,1,.84,.86],[.84,.86,.84,.12],[.84,.12,.68,0],[.68,0,.23,0],[.23,0,.06,.12]]};
+
+function workshopDirections(m) {
+  // The west sign hangs from the existing iron market canopy. On the opposite
+  // side, a matching enamel sign is bolted to the north market wall.
+  for(const [x,y,z,front,turn] of [[-1.59,2.58,.65,-1,"right"],[12.78,1.91,7.32,1,"ahead-left"]]){
+    const at=(u,v,d=0)=>[x-front*u,y+v,z+front*d];
+    const poly=(mat,points,d)=>face(m,mat,points.map(([u,v])=>at(u,v,d)));
+    const plate=(ink,u0,v0,u1,v1,d)=>poly(ink,[[u0,v0],[u0,v1],[u1,v1],[u1,v0]],d);
+    const line=(ink,u,v,a,b,w,d)=>{
+      const h=Math.hypot(a-u,b-v),ox=(v-b)*w/(2*h),oy=(a-u)*w/(2*h);
+      poly(ink,[[u+ox,v+oy],[a+ox,b+oy],[a-ox,b-oy],[u-ox,v-oy]],d);
+    };
+    if(front<0){
+      box(m,"darkIron",-1.49,3.46,z,2.52,.09,.11);
+      for(const px of [-2.42,-.66])box(m,"iron",px,3.196,z,.045,.50,.055);
+      strut(m,"darkIron",[-.36,3.08,z],[-1.03,3.44,z],.07);
+    }
+    box(m,"darkIron",x,y,z,2.51,.84,.077);
+    plate("cream",-1.219,-.38,1.219,.38,.042);
+    plate("cherry",-1.177,-.341,1.177,.341,.047);
+    const d=.056;
+    // Hand-painted step-through city bicycle with raised handlebar.
+    for(const cx of [-.97,-.53]){
+      for(let i=0;i<12;i++){
+        const a=Math.PI*i/6,b=Math.PI*(i+1)/6;
+        line("white",cx+.135*Math.cos(a),-.079+.135*Math.sin(a),cx+.135*Math.cos(b),-.079+.135*Math.sin(b),.024,d);
+      }
+    }
+    const frame=[[-.97,-.079,-.84,.13],[-.84,.13,-.75,-.074],[-.75,-.074,-.97,-.079],[-.75,-.074,-.58,.133],[-.58,.133,-.53,-.079],[-.58,.133,-.61,.21],[-.61,.21,-.53,.22],[-.90,.15,-.79,.15]];
+    for(const [u,v,a,b] of frame)line("white",u,v,a,b,.031,d);
+    for(const [i,ch] of [..."VELO"].entries()){
+      const cursor=-.30+i*.219;
+      for(const [u,v,a,b] of veloLetters[ch])
+        line("white",cursor+u*.17,-.126+v*.245,cursor+a*.17,-.126+b*.245,.030,d);
+    }
+    if(turn==="right"){
+      plate("white",.61,-.049,.95,.049,d);
+      poly("white",[[1.075,0],[.873,.165],[.873,-.165]],d+.002);
+    } else {
+      // Up the street (-Z), then turn left (+X) to the south-facing carriage arch.
+      plate("white",.91,-.219,1.015,.147,d);
+      plate("white",.731,.043,1.015,.147,d);
+      poly("white",[[.567,.096],[.780,.249],[.780,-.056]],d+.002);
+    }
+    for(const u of [-1.135,1.135])for(const v of [-.293,.293])
+      plate("brass",u-.013,v-.013,u+.013,v+.013,d);
+  }
+}
+
+
+
 function carriageShell(m,layout) {
   for(const b of layout.blocks.filter(b=>b.id.startsWith("velo-")&&b.kind==="building"))
     box(m,"brick",b.x,b.h/2,b.z,b.w,b.h,b.d);
@@ -32,11 +85,10 @@ function carriageShell(m,layout) {
   }
   // Lettering sits on the inner face of the restored stone arch's fanlight.
   box(m,"canopyEdge",22.15,2.59,7.225,2.12,.32,.04);
-  const strokes={V:[[0,1,.45,0],[.45,0,.90,1]],E:[[.05,0,.05,1],[.05,0,.78,0],[.05,.5,.65,.5],[.05,1,.78,1],[.35,1.16,.65,1.36]],
-    L:[[.06,1,.06,0],[.06,0,.78,0]],O:[[.06,.12,.06,.86],[.06,.86,.23,1],[.23,1,.68,1],[.68,1,.84,.86],[.84,.86,.84,.12],[.84,.12,.68,0],[.68,0,.23,0],[.23,0,.06,.12]]};
+
   for(const [i,ch] of [..."VELO"].entries()){
     const left=21.41+i*.400;
-    for(const [u,v,a,b] of strokes[ch])
+    for(const [u,v,a,b] of veloLetters[ch])
       strut(m,"white",[left+u*.30,2.486+v*.183,7.194],[left+a*.30,2.486+b*.183,7.194],.026,.016);
   }
   for(const x of [22.65,24.59])box(m,"enamel",x,1.25,16.43,.10,2.50,.26);
@@ -142,6 +194,7 @@ function winterKit(m) {
 export function winterCycleWorkshop(layout) {
   const m=mesh("montreal-atelier-du-velo");
   carriageShell(m,layout);
+  workshopDirections(m);
   repairStand(m);
   wheelBench(m);
   winterKit(m);

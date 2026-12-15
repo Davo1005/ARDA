@@ -241,13 +241,18 @@ dialog dd{margin:0;font-size:14px}
   max-height: min(34dvh, 300px); overflow-y: auto; overscroll-behavior: contain;
   margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--rule); background: var(--panel);
 }
-#field-journal > p { margin: 0 0 9px; font-size: 14px; color: var(--paper); }
+.journal-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 9px; }
+.journal-header p, #journal-empty { margin: 0; font-size: 14px; color: var(--paper); }
+.journal-header label { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+#journal-filter { width: auto; margin: 0; }
 #journal-places { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(235px,100%),1fr)); gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
 #journal-places li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
 #journal-places li[aria-current] { border-color: var(--cyan); }
 #journal-places strong { font-size: 14px; }
 #journal-places span { font: 11px/1.5 var(--mono); color: var(--muted); }
 #journal-places .journal-stamped span { color: var(--cyan); }
+#journal-places.journal-album li { grid-template-columns: 1fr; align-content: start; }
+#journal-places img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
 #journal-places p { grid-column: 1/-1; margin: 0; font-size: 13px; color: var(--muted); }
 #journal-places button { grid-column: 1/-1; justify-self: start; min-height: 36px; margin-top: 3px; padding: 4px 12px; }
 @media (any-pointer: coarse) {

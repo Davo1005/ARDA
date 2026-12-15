@@ -107,21 +107,68 @@ function shell(m,anchors){
   }
 }
 
-function paintedSign(m){
-  const letters={
+const sailLetters={
     S:[[[1,1],[.15,1],[0,.83],[.07,.59],[.89,.42],[1,.18],[.85,0],[0,0]]],
     A:[[[0,0],[.44,1],[.60,1],[1,0]],[[.17,.41],[.82,.41]]],
     I:[[[.5,0],[.5,1]],[[.12,1],[.88,1]],[[.12,0],[.88,0]]],L:[[[0,1],[0,0],[1,0]]],
     O:[[[.16,1],[.84,1],[1,.84],[1,.17],[.84,0],[.16,0],[0,.17],[0,.84],[.16,1]]],
     F:[[[0,0],[0,1],[1,1]],[[0,.5],[.77,.5]]],T:[[[0,1],[1,1]],[[.5,1],[.5,0]]]
   };
+
+function quayDirections(m) {
+  // Both market faces send the reader left. Their opposite orientations send
+  // the south approach west, and the north approach east around the market.
+  const signs=[
+    {x:-3.1,y:1.91,z:-8.44,nx:0,nz:-1,scale:.91,arrow:-1},
+    {x:1.51,y:1.89,z:8.31,nx:0,nz:1,scale:1.03,arrow:-1},
+    {x:10.76,y:1.66,z:12.40,nx:-1,nz:0,scale:.96,arrow:1},
+    {x:-10,y:.47,z:-19.365,nx:0,nz:-1,scale:.83,arrow:-1}
+  ];
+  for(const {x,y,z,nx,nz,scale,arrow} of signs){
+    const at=(u,v,d=0)=>[x-nz*u*scale+nx*d,y+v*scale,z+nx*u*scale+nz*d];
+    const plate=(mat,u0,v0,u1,v1,d)=>face(m,mat,[at(u0,v0,d),at(u0,v1,d),at(u1,v1,d),at(u1,v0,d)]);
+    const poly=(mat,points,d)=>face(m,mat,points.map(([u,v])=>at(u,v,d)));
+    const line=(ink,u0,v0,u1,v1,w,d)=>{
+      const len=Math.hypot(u1-u0,v1-v0), ox=(v0-v1)*w/(2*len),oy=(u1-u0)*w/(2*len);
+      poly(ink,[[u0+ox,v0+oy],[u1+ox,v1+oy],[u1-ox,v1-oy],[u0-ox,v0-oy]],d);
+    };
+    box(m,darkWood,x,y,z,nx?.065:2.38*scale,.81*scale,nx?2.38*scale:.065);
+    plate("loft-buff",-1.17,-.388,1.17,.388,.038);
+    plate("loft-dark",-1.13,-.352,1.13,.352,.042);
+    // Burgee matches the stitched stripe and sail emblem on the quay loading shutter.
+    const ix=arrow<0?.78:-.78;
+    poly("loft-light",[[ix-.23,-.13],[ix+.20,-.13],[ix+.15,.255]],.051);
+    poly("loft-stripe",[[ix-.11,-.02],[ix+.183,-.02],[ix+.17,.054],[ix-.038,.054]],.056);
+    line("loft-buff",ix-.23,-.195,ix+.24,-.195,.047,.051);
+    for(const [row,label] of ["SAIL","LOFT"].entries()){
+      let cursor=-.445;
+      for(const letter of label){
+        for(const stroke of sailLetters[letter])for(let i=1;i<stroke.length;i++){
+          const [u,v]=stroke[i-1],[a,b]=stroke[i],base=row===0?.044:-.263;
+          line("loft-light",cursor+.175*u,base+.220*v,cursor+.175*a,base+.220*b,.034,.055);
+        }
+        cursor+=.242;
+      }
+    }
+    const center=arrow*.79;
+    plate("loft-light",center-.16,-.048,center+.16,.048,.055);
+    poly("loft-light",[[center+arrow*.265,0],[center+arrow*.012,.155],[center+arrow*.012,-.155]],.057);
+    for(const u of [-1.085,1.085])for(const v of [-.30,.30])
+      plate(brass,u-.014,v-.014,u+.014,v+.014,.055);
+  }
+}
+
+
+
+function paintedSign(m){
+
   box(m,"loft-dark",-18.05,4.97,-18.14,5.46,.79,.18);
   for(const h of [4.64,5.30])box(m,brass,-18.05,h,-18.24,5.34,.033,.026);
   let cursor=-20.1;
   for(const letter of "SAIL LOFT"){
     if(letter===" "){cursor+=.22;continue;}
     const at=([u,v])=>[cursor+u*.32,4.77+v*.40,-18.247];
-    for(const stroke of letters[letter])for(let i=1;i<stroke.length;i++)ribbon(m,"loft-light",at(stroke[i-1]),at(stroke[i]),.042);
+    for(const stroke of sailLetters[letter])for(let i=1;i<stroke.length;i++)ribbon(m,"loft-light",at(stroke[i-1]),at(stroke[i]),.042);
     cursor+=.49;
   }
   // Hand-painted regatta burgee on the street-facing loading shutter.
@@ -235,7 +282,7 @@ for(let i=0;i<4;i++){
 export function applyRepairLoft(city,layout){
   const m=mesh("cape-quay-sail-loft"),anchors=new Map(layout.blocks.map(b=>[b.id,b]));
   for(const s of layout.walkSurfaces.filter(s=>s.id?.startsWith("repair-loft-")))timberDeck(m,s);
-  shell(m,anchors); paintedSign(m); sailExhibit(m); cuttingBench(m,anchors.get("repair-loft-cutting-bench"));
+  shell(m,anchors); paintedSign(m); quayDirections(m); sailExhibit(m); cuttingBench(m,anchors.get("repair-loft-cutting-bench"));
   for(const x of [-19.7,-16.4])floodLamp(m,x,4.95,-14.35);
   // A life ring on the open gallery locates the little turning landing.
   ring(m,"loft-stripe",-20.30,2.19,-7.94,.31,.31,.080);

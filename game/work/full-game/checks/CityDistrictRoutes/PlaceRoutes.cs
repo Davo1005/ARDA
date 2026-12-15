@@ -4,7 +4,7 @@ internal static class PlaceRoutes
 {
     private sealed record HeightSample(double X, double Z, double Y);
     private sealed record Visit(string Room, string Solid, double[][] Cyan, double[][] Amber, double[][] Walk,
-        HeightSample[]? Heights = null);
+        HeightSample[]? Heights = null, Dictionary<string, double[][]>? SignApproaches = null);
 
     internal static void Check(string publication)
     {
@@ -36,6 +36,13 @@ internal static class PlaceRoutes
             }
             Walk("cyan", visit.Cyan);
             Walk("amber", visit.Amber);
+            if (visit.SignApproaches is { } signed)
+            {
+                foreach (var (team, approach) in signed)
+                {
+                    Walk(team, approach, "signposted approach");
+                }
+            }
 
             (double X, double Z) Find(string collection, string id)
             {
@@ -48,7 +55,7 @@ internal static class PlaceRoutes
                 return (item.GetProperty("x").GetDouble(), item.GetProperty("z").GetDouble());
             }
 
-            void Walk(string team, double[][] approach)
+            void Walk(string team, double[][] approach, string route = "spawn")
             {
                 var player = physics.Spawn(team);
                 foreach (var point in approach.Concat(visit.Walk))
@@ -56,7 +63,7 @@ internal static class PlaceRoutes
                     var stop = new Stop(visit.Room, point[0], physics.GroundHeight(point[0], point[1]), point[1]);
                     RouteCheck.WalkAndStop(player, stop, physics);
                 }
-                Console.WriteLine($"PASS {city}: {team} spawn through {visit.Room} to street at {player.Feet}");
+                Console.WriteLine($"PASS {city}: {team} {route} through {visit.Room} to street at {player.Feet}");
             }
         }
     }

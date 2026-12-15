@@ -24,6 +24,17 @@ internal static class ResidentialRoutes
             var physics = new ServerPhysics(Path.Combine(root, "PrismYard.Server.dll"), webRoot, city);
             try
             {
+                using var map = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(webRoot, "assets", "maps", city + ".json")));
+                if (map.RootElement.TryGetProperty("districtRoutes", out var districtRoutes) &&
+                    districtRoutes.TryGetProperty("residential-house", out var houseWalk))
+                {
+                    var walker = physics.Spawn();
+                    foreach (var waypoint in houseWalk.EnumerateArray())
+                    {
+                        RouteCheck.WalkAndStop(walker, Stop.Read(waypoint), physics);
+                    }
+                    Console.WriteLine($"PASS {city}: map-authored residential walk and stair landing");
+                }
                 CheckReturn(route.ThroughHouse.Reverse().Skip(1).Append(route.Approach[^1]), "main entrance");
                 if (route.SecondExit is { } exit)
                 {
@@ -33,7 +44,6 @@ internal static class ResidentialRoutes
                     {
                         throw new InvalidDataException("The second doorway must lie between the room and the street.");
                     }
-                    using var map = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(webRoot, "assets", "maps", city + ".json")));
                     var door = map.RootElement.GetProperty("doors").EnumerateArray().FirstOrDefault(d =>
                         d.GetProperty("x").GetDouble() == exit.Doorway[0] && d.GetProperty("z").GetDouble() == exit.Doorway[1]);
                     if (door.ValueKind == JsonValueKind.Undefined)

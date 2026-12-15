@@ -25,10 +25,21 @@ Two independent players reached the new interiors, left by the second doors and 
 
 All five tickets shipped. In three invited games both clients agreed on each player's position at 32 shared stops. The Cape Town check also measured the quay ramp, loft, landing and market ramp at nine points. A returning browser kept its earlier stamps, and a new browser earned all eight on foot using the journal to travel. An invited guest visited another city, returned to the original lobby and joined the host in the correct round. A Cape Town postcard downloaded from the local player server preserved every pixel of the camera frame. [Workshop photographs](../../game/verification/arda-cities/harbour-workshops/workshops.jpg) · [Original PNG postcard](../../game/verification/arda-cities/harbour-workshops/quay-sail-loft.png) · [Playtest results](../../game/verification/arda-cities/harbour-workshops/playtest.json)
 
-## Next in line
+## Stations and street signs
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | PLACES-YEREVAN | City artist · PM 06 | Open a station clock repairer's room facing the market. Use a clock face on the bench as the journal landmark. Walk through from the station and leave by the clockmaker's side door. |
 | PLACES-LISBON | City artist · PM 06 | Give the funicular lookout a shelter with a bench and a hand-painted departure board. Check access from the upper square and the downhill lane. |
 | CITY-WAYFINDING | World design · PM 10 | Add painted directions at the first fork on the Cape Town and Montreal approach routes. Start at each spawn and check that the sign points to the correct entrance from eye height. |
+| JOURNAL-ALBUM | Web client · PM 10 | Give each earned stamp a photograph of its landmark. Let returning visitors filter for places still to visit. Walk all ten, reload, and check the photographs and the empty remaining list. |
+
+All four tickets shipped. In four invited rounds both players walked through the new venues and followed the newly marked approaches. The two clients agreed on each player’s position at all 38 shared stops. A fresh visitor earned all ten stamps, reloaded, opened ten photographs and had an empty remaining-places list. [Stations and street signs](../../game/verification/arda-cities/station-streets/stations-and-signs.jpg) · [Completed album](../../game/verification/arda-cities/station-streets/album.jpg) · [Playtest results](../../game/verification/arda-cities/station-streets/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| YEREVAN-STATION-WALK | World design · PM 06 | Make a short optional walking itinerary from the station platform to the clockmaker's bench and the potters' lane. Check the sequence on foot and resume after closing the itinerary. |
+| LISBON-WAYFINDING | City artist · PM 10 | Mark the junction between the sewing-house stair and the funicular shelter. Read both directions at eye height on the upper square and follow each arrow to its destination. |
+| EXPLORE-ARRIVAL | Web client · PM 10 | Give visitors arriving from the journal a short location clue beside the city name. Check dismissal, keyboard focus and space for the touch controls in portrait. |

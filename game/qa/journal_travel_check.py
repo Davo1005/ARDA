@@ -21,8 +21,6 @@ def check(browser, origin, touch):
     page.goto(origin, wait_until="domcontentloaded")
     page.locator("#arda-intro-skip").click()
     page.locator("#world").select_option("yerevan")
-    # Simulate a returning browser from the five-place release.
-    page.evaluate("localStorage.setItem('arda.field-journal.v1.tokyo.lantern-court','stamped')")
     lobby = page.locator("#inspect-lobby")
     lobby.click()
 
@@ -45,8 +43,24 @@ def check(browser, origin, touch):
     open_journal()
     entries = page.locator("#journal-places li")
     total = entries.count()
+    filter_menu = page.locator("#journal-filter")
+    filter_menu.select_option("album")
+    assert entries.count() == 0 and page.locator("#journal-empty").is_visible()
+    # An existing stamp from the five-place release also unlocks its photograph.
+    page.evaluate("localStorage.setItem('arda.field-journal.v1.tokyo.lantern-court','stamped')")
+    page.locator("#journal-toggle").click()
+    open_journal()
     assert page.locator("#journal-progress").inner_text() == f"1/{total}"
+    assert entries.count() == 1
+    photo = entries.locator("img")
+    photo.scroll_into_view_if_needed()
+    photo.evaluate("img => img.decode()")
+    assert photo.evaluate("img => img.naturalWidth === 552")
     assert page.locator('button[data-destination="tokyo"]').inner_text() == "Revisit"
+    filter_menu.select_option("remaining")
+    assert entries.count() == total - 1
+    assert not page.locator('button[data-destination="tokyo"]').count()
+    filter_menu.select_option("all")
     travel("seoul")
     ready(page, "Seoul")
     assert page.locator("#journal-progress").inner_text() == f"1/{total}"

@@ -136,7 +136,8 @@ const visitPlace=element("inspect-place");
 const postcard=connectExplorePostcard(inspectionView,element("inspect-postcard"),element("postcard-status"));
 const journal=connectFieldJournal({
   button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),
-  progress:element("journal-progress"), status:element("journal-status"), travel:travelFromJournal
+  progress:element("journal-progress"), status:element("journal-status"),
+  filter:element("journal-filter"), empty:element("journal-empty"), travel:travelFromJournal
 });
 let inspectionArena;
 const inspectionHelp=element("inspect-hint").textContent;

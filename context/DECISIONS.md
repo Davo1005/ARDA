@@ -2,6 +2,8 @@
 
 ## December 15 city work
 
+The CO followed the city queue with Yerevan’s station clockmaker, Lisbon’s funicular lookout and street signs for the Cape Town and Montreal workshops. Each of the ten journal stamps now unlocks a photograph taken in the game. Returning visitors can open the album with their existing stamps or list the places they still have to visit. [City guide](CITIES.md) · [Album](../game/verification/arda-cities/station-streets/album.jpg)
+
 The founder directed the team to start the Cape Town sail loft immediately and keep choosing and carrying out subsequent work. The CO assigned the Montreal bicycle workshop, Marrakesh dye court and travel between journal destinations, then added local downloadable postcards. Future work starts with the highest open city ticket. When the queue runs out, the CO defines the next player-facing improvement and its acceptance check. [Current task register](../tasks/engineering/city-exploration.md)
 
 The founder asked the team to generate and carry out new work continuously. The CO selected Seoul and Melbourne workshops, a five-place field journal and touch controls for Explore. PM 06 tracks the next locations and PM 10 tracks journal access and return visits. [Active city tickets](../tasks/engineering/city-exploration.md)

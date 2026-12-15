@@ -8,13 +8,15 @@ const places = [
   {world:"melbourne", room:"feather-letterpress-floor", city:"Melbourne", name:"Feather Press", clue:"Through the shopfront behind the painted lane, find the platen press."},
   {world:"cape-town", room:"harbour-sail-repair-loft", city:"Cape Town", name:"Quay Sail Loft", clue:"Climb the quay ramp beneath the striped sail and find the hand-stitched canvas."},
   {world:"montreal", room:"atelier-du-velo", city:"Montréal", name:"Atelier du Vélo", clue:"Enter the carriage-house arch opposite the market and find the bicycle on the repair stand."},
-  {world:"marrakesh", room:"indigo-dye-court", city:"Marrakesh", name:"Indigo Dye Court", clue:"Follow the tiled aisle between the drying cloths to the indigo and madder vats."}
+  {world:"marrakesh", room:"indigo-dye-court", city:"Marrakesh", name:"Indigo Dye Court", clue:"Follow the tiled aisle between the drying cloths to the indigo and madder vats."},
+  {world:"yerevan", room:"station-clockmakers-room", city:"Yerevan", name:"Station Clockmaker", clue:"Look for the enamel clock face on the repair bench beside the station market."},
+  {world:"lisbon", room:"miradouro-do-ascensor", city:"Lisbon", name:"Miradouro do Ascensor", clue:"Follow the twin rails up the western lane to the departure board beneath the green shelter."}
 ];
 
 const prefix = "arda.field-journal.v1.";
 const stampKey = place => prefix + place.world + "." + place.room;
 
-export function connectFieldJournal({button, panel, list, progress, status, travel}) {
+export function connectFieldJournal({button, panel, list, progress, status, filter, empty, travel}) {
   let stamps = new Set();
   const sessionOnly = new Set();
   let currentWorld, target, sceneReady, destinations;
@@ -35,19 +37,33 @@ export function connectFieldJournal({button, panel, list, progress, status, trav
     const focusedWorld = list.contains(document.activeElement) && document.activeElement.dataset.destination;
     progress.textContent = stamps.size + "/" + places.length;
     button.setAttribute("aria-label", "Field journal, " + stamps.size + " of " + places.length + " places stamped");
-    const rows = places.map(place => {
+    const album = filter.value === "album";
+    let visible = places;
+    if (album) visible = places.filter(place => stamps.has(place.room));
+    if (filter.value === "remaining") visible = places.filter(place => !stamps.has(place.room));
+    const rows = visible.map(place => {
       const row = document.createElement("li");
       const title = document.createElement("strong");
-      const state = document.createElement("span");
-      const clue = document.createElement("p");
       const stamped = stamps.has(place.room);
       const here = place.world === currentWorld;
       if (here) row.setAttribute("aria-current", "location");
       row.classList.toggle("journal-stamped", stamped);
       title.textContent = place.city + " · " + (here && target ? target.name : place.name);
-      state.textContent = stamped ? "Stamped" : here && sceneReady && !target ? "Unavailable here" : "Unvisited";
-      clue.textContent = place.clue;
-      row.append(title, state, clue);
+      if (album) {
+        const photo = document.createElement("img");
+        photo.src = "./assets/field-journal/" + place.world + ".webp";
+        photo.alt = ""; // The place name below the photograph is its caption.
+        photo.width = 552;
+        photo.height = 260;
+        photo.loading = "lazy";
+        row.append(photo, title);
+      } else {
+        const state = document.createElement("span");
+        const clue = document.createElement("p");
+        state.textContent = stamped ? "Stamped" : here && sceneReady && !target ? "Unavailable here" : "Unvisited";
+        clue.textContent = place.clue;
+        row.append(title, state, clue);
+      }
       if (destinations?.has(place.world) && (!here || target)) {
         const go = document.createElement("button");
         go.type = "button";
@@ -61,6 +77,11 @@ export function connectFieldJournal({button, panel, list, progress, status, trav
       return row;
     });
     list.replaceChildren(...rows);
+    list.classList.toggle("journal-album", album);
+    empty.hidden = rows.length > 0;
+    if (!rows.length) empty.textContent = album
+      ? "Earn a stamp to add its photograph to your album."
+      : "You have a stamp from every place in the journal.";
     if (focusedWorld) {
       const next = list.querySelector('[data-destination="'+CSS.escape(focusedWorld)+'"]');
       (next ?? panel).focus({preventScroll:true});
@@ -72,6 +93,7 @@ export function connectFieldJournal({button, panel, list, progress, status, trav
     button.setAttribute("aria-expanded", "false");
   }
 
+  filter.addEventListener("change", render);
   button.addEventListener("click", () => {
     if (!panel.hidden) { collapse(); return; }
     readStamps();
