@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "seoul": {
+        "label": "Kiln walk", "start": [-3.5, -9],
+        "stops": [("Paper hall", [-3.5, 1]), ("Moon-jar studio", [-16.35, 5.85]),
+                  ("Drying rack", [-15.9, 8.8]), ("Kiln courtyard", [-15.7, 13])],
+    },
     "montreal": {
         "label": "Bicycle walk", "start": [-3, -2],
         "stops": [("Market aisle", [7, 0]), ("Workshop lane", [22.15, 3]),
@@ -230,7 +235,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         assert title.inner_text() == labels[2] and abs(feet()[1] - 1.6) < .01
     for index in range(2, len(stops)):
         follow_to(labels[index + 1], stops[index][1])
-        if world in ("marrakesh", "montreal") and index == 2:
+        if world in ("marrakesh", "montreal", "seoul") and index == 2:
             # The third stop is inside. Resume there and reach the fourth on foot.
             page.locator("#inspect-close").click()
             lobby.click()
@@ -245,9 +250,9 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
         if world in ("melbourne", "lisbon"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
-        elif world in ("cape-town", "marrakesh", "montreal"):
+        elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",
-                    "montreal": "atelier-du-velo"}[world]
+                    "montreal": "atelier-du-velo", "seoul": "moon-jar-studio"}[world]
             assert page.evaluate("key => localStorage.getItem(key)", f"arda.field-journal.v1.{world}.{room}") == "stamped"
         else:
             assert page.locator("#journal-status").inner_text().startswith("Stamp earned")
@@ -280,10 +285,11 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     page.locator("#inspect-place").click()
     assert panel.is_hidden() and toggle.inner_text() == "Resume walk"
     page.locator("#inspect-close").click()
-    page.locator("#world").select_option("seoul")
+    page.locator("#world-archive").click()
+    page.locator("#world").select_option("depot")
     lobby.click()
-    page.locator("#inspect-place").wait_for()
-    assert toggle.is_hidden()
+    page.wait_for_function("document.querySelector('#inspect-title').textContent==='Explore Prism Yard' && !document.querySelector('#inspect-postcard').disabled")
+    assert toggle.is_hidden() and panel.is_hidden()
     assert not errors, errors
     if evidence:
         record = dict(world=world, input="touch" if phone else "keyboard", stops=names,

@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "seoul": "Kiln walk",
     "montreal": "Bicycle walk",
     "gyumri": "Courtyard walk",
     "marrakesh": "Dyers’ walk",
@@ -78,7 +79,8 @@ def check(browser, origin, width, height, output):
 
     original = pose()
     journal("all")
-    assert rows.count() == 11 and action("seoul").count() == 0
+    assert rows.count() == 11
+    expect(action("seoul")).to_have_accessible_name("Start Kiln walk · Seoul")
     journal("walks")
     labels = rows.locator("strong").all_inner_texts()
     assert len(labels) == len(ROUTES)
@@ -233,6 +235,8 @@ def check(browser, origin, width, height, output):
     expect(stop).to_have_text("Stop 1 of 3 · Ticket window")
     start("marrakesh", "Marrakesh")
     expect(stop).to_have_text("Stop 1 of 4 · Market arch")
+    start("seoul", "Seoul")
+    expect(stop).to_have_text("Stop 1 of 4 · Paper hall")
     start("montreal", "Montreal")
     expect(stop).to_have_text("Stop 1 of 4 · Market aisle")
     start("gyumri", "Gyumri")

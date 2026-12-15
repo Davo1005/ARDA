@@ -8,6 +8,9 @@ export const glazeMaterials={
   moonWhite:ceramic("#fff8e7"), moonFoot:ceramic("#c4b9a0",.65),
   jade:ceramic("#8dbda2"), jadeLine:ceramic("#395f56"), inlay:ceramic("#d5cfb0"),
   cobalt:ceramic("#416586"), slip:ceramic("#d3cbb4"), umber:ceramic("#824e3e"),
+  dampClay:{color:"#946749"}, leatherClay:{color:"#bd916f"}, dryClay:{color:"#dbbda0"},
+  boardEnd:{color:"#d8b587"}, rackRope:{color:"#ccad75"}, curtainBlue:{color:"#394c67"},
+  curtainLight:{color:"#64798a"}, curtainSeam:{color:"#a5b1b1"},
   warmClay:{color:"#b47f61"}, toolIron:{color:"#4b514e"},
   firebrick:{color:"#ac7559",surface:{kind:"limestone",cell:0,metres:.9,strength:.2,roughness:.97,specular:.02}},
   ashBrick:{color:"#92715e",surface:{kind:"limestone",cell:0,metres:1.1,strength:.23,roughness:.91,specular:.03}},
@@ -116,6 +119,131 @@ function vesselShelf(m,s) {
     [.285,.22,"slip"],[.158,.098,"slip"]]);
 }
 
+// Greenware is stored on removable ware boards so it can move without lifting the rims.
+function dryingRack(m,rack) {
+  const {x,z,w,d}=rack, dx=w/2-.05, dz=d/2-.08;
+  for(const side of [-1,1]){
+    for(const end of [-1,1]){
+      const px=x+side*dx,pz=z+end*dz;
+      const postHeight=side===1?rack.h-.05:1.73;
+      box(m,"oldWood",px,postHeight/2,pz,.087,postHeight,.095);
+      box(m,"boardEnd",px,postHeight+.025,pz,.102,.05,.106);
+    }
+    strut(m,"timber",[x+dx,.27,z+side*dz],[x+dx,1.48,z-side*dz],.054);
+  }
+  box(m,"heartwood",x+dx,rack.h-.16,z,.075,.082,d-.12);
+  for(const height of [.33,.88,1.48]){
+    for(const side of [-1,1]) {
+      box(m,"heartwood",x+side*dx,height-.09,z,.086,.11,d-.04);
+      for(const end of [-1,1]){
+        const px=x+side*dx, pz=z+end*dz;
+        for(const offset of [-.022,.022]) box(m,"rackRope",px,height-.085+offset,pz,.099,.025,.108);
+      }
+    }
+    // Split boards leave a finger gap at each end of the tray.
+    for(const offset of [-.67,.67]){
+      box(m,"boards",x,height-.025,z+offset,w-.075,.054,1.29);
+      box(m,"boardEnd",x-dx-.006,height-.023,z+offset,.025,.045,1.255);
+    }
+  }
+  const bowl=(height,cz,r,clay)=>{
+    pottery(m,x,height,cz,[[r*.46,0],[r*.48,.035,clay],[r*.68,.085,clay],
+      [r*.91,r*.75,clay],[r,r*.99,clay],[r,r*1.04,"dryClay"],
+      [r*.90,r*1.04,clay],[r*.70,r*.59,clay],[r*.31,.067,clay]],0,16);
+  };
+  // Freshly turned half-jars, followed by the paler seam-joined body drying above.
+  for(const off of [-.94,-.26,.49,.99])
+    bowl(.882,z+off,off<.5?.25:.17,off<0?"dampClay":"leatherClay");
+  for(const off of [-.86,.14]){
+    const clay=off<0?"dryClay":"leatherClay";
+    pottery(m,x,1.484,z+off,[[.11,0],[.117,.032,clay],[.18,.078,clay],
+      [.251,.163,clay],[.267,.263,clay],[.267,.279,"leatherClay"],[.25,.36,clay],
+      [.194,.44,clay],[.116,.485,clay],[.098,.5,clay],[.102,.531,clay],
+      [.078,.534,"dryClay"],[.071,.48,"clayBody"]],.014,18);
+  }
+  bowl(1.484,z+.95,.245,"dryClay");
+  for(let i=0;i<4;i++){
+    const h=.36+.052*i;
+    box(m,"cotton",x,h,z-.85,.47,.049,.65-i*.025);
+    box(m,"indigo",x-.239,h,z-1.0,.008,.035,.023);
+  }
+  for(const offset of [-.17,.48,1.04])bowl(.332,z+offset,.21,"dampClay");
+}
+
+function courtyardGate(m,door,roof) {
+  const {x,z,width,height}=door;
+  for(const side of [-1,1]){
+    const px=x+side*(width/2+.085);
+    box(m,"oldWood",px,height/2,z,.165,height,.2);
+    box(m,"granite",px,.16,z,.25,.32,.29);
+    box(m,"bracket",px,height-.10,z,.32,.12,.32);
+  }
+  box(m,"heartwood",x,height+.065,z,width+.51,.17,.28);
+  roof(m,x,height+.23,z,width+.94,1.25,.37);
+  // A pair of pieced indigo panels are drawn back to expose the opening.
+  for(const side of [-1,1]){
+    const edge=x+side*width/2, at=(u,v)=>[edge-side*u,v,z-.14-.047*Math.sin(u*20+v*2)];
+    const bands=[[2.57,.48],[2.29,.40],[1.72,.13],[1.51,.10],[1.23,.19]];
+    for(let i=0;i<bands.length-1;i++){
+      const [a,aw]=bands[i], [b,bw]=bands[i+1];
+      for(let n=0;n<3;n++){
+        const pts=[at(aw*n/3,a),at(aw*(n+1)/3,a),at(bw*(n+1)/3,b),at(bw*n/3,b)];
+        const cloth=i===1&&n===1?"curtainLight":n===2?"indigo":"curtainBlue";
+        face(m,cloth,pts);face(m,cloth,[...pts].reverse());
+      }
+      if(i<2)strut(m,"curtainSeam",at(0,b),at(bw,b),.012);
+    }
+    strut(m,"rackRope",at(0,1.62),at(.145,1.58),.028);
+  }
+  for(let i=0;i<4;i++){
+    const cz=z+.24+i*.63;
+    box(m,"joint",x+.04*(i%2),.019,cz,1.46,.036,.54);
+    box(m,"paleStone",x+.04*(i%2),.041,cz,1.42,.013,.51);
+  }
+}
+
+// The gallery faces the courtyard beyond the drying boards. Its screens and paving
+// read through the gate and carry the visitor around the east end of the wall.
+function galleryCourt(m,g) {
+  const front=g.z-g.d/2, x=g.x;
+  for(let row=0;row<4;row++){
+    for(let col=0;col<7;col++){
+      const west=x-3.98+col*1.27-(row%2)*.36, south=front-4.07+row;
+      box(m,row%2===col%3?"sandstone":"pavement",west+.616,.012,south+.48,1.23,.02,.96);
+    }
+  }
+  const y=1.71,z=front-.065;
+  for(const dx of [-2.56,0,2.56]){
+    const cx=x+dx;
+    box(m,"oldWood",cx,y,z,2.22,1.58,.12);
+    box(m,"hanji",cx,y,z-.068,2.035,1.38,.042);
+    for(const ox of [-.70,-.36,0,.36,.70]){
+      box(m,"timber",cx+ox,y,z-.099,.048,1.39,.049);
+    }
+    for(const oy of [-.41,.29,.50]){
+      box(m,"timber",cx,y+oy,z-.11,2.04,.045,.045);
+    }
+    box(m,"heartwood",cx,y-.807,z-.034,2.36,.105,.24);
+  }
+  box(m,"bracket",x,2.68,front-.078,7.78,.13,.15);
+  box(m,"lacquer",x,2.78,front-.094,7.86,.075,.18);
+  for(const dx of [-3.86,-1.31,1.31,3.86]){
+    box(m,"oldWood",x+dx,1.46,front-.034,.16,2.86,.11);
+    box(m,"granite",x+dx,.26,front-.063,.25,.43,.17);
+  }
+  // Glaze trials hang on twine from the gallery beam. Their cool fired finishes
+  // form a spot of colour visible from the warm greenware shelves.
+  for(const [offset,drop,glaze] of [[-1.35,.40,"jade"],[-1.05,.67,"cobalt"],[-.75,.48,"moonWhite"]]){
+    const px=x+offset, top=2.69-drop;
+    strut(m,"rackRope",[px,2.72,front-.255],[px,top,front-.255],.019);
+    const corners=Array.from({length:14},(_,i)=>{
+      const a=i*2*Math.PI/14;
+      return [px+.136*Math.cos(a),top-.115+.144*Math.sin(a),front-.256];
+    });
+    face(m,glaze,corners);face(m,glaze,[...corners].reverse());
+  }
+}
+
 function wheel(m,b) {
   box(m,"oldWood",b.x,.18,b.z,b.w,.33,b.d);
   pottery(m,b.x,.33,b.z,[[.32,0],[.49,.045,"timber"],[.49,.102,"boards"],[.13,.127,"oldWood"],
@@ -178,6 +306,9 @@ export function buildGlazeStudio(m,layout,roof) {
   hangingSign(m,-13.86,5.85);
   const shelf=anchor("display-shelf"); vesselShelf(m,shelf);
   kiln(m,anchor("kiln-base"));wheel(m,anchor("wheel-plinth"));
+  dryingRack(m,anchor("drying-rack"));
+  courtyardGate(m,layout.doors.find(door=>door.id==="glaze-north-door"),roof);
+  galleryCourt(m,layout.blocks.find(block=>block.id==="courtyard-gallery"));
   // Translucent paper panes lighten the workbench wall. The upper transom
   // follows the thin timber lattice found on the street-facing hanok screens.
   box(m,"oldWood",-21.15,2.69,7.77,.11,.91,3.92);

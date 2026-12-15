@@ -72,6 +72,8 @@ Run `python game/qa/gyumri_journal_check.py http://127.0.0.1:5081 --channel chro
 
 Run the station walk check with `--world montreal` to follow the four stops from the covered market to the delivery yard. The `montreal-market-ride` place fixture exercises the workshop doors in both directions from both teams. [Montreal playtest](../game/verification/arda-cities/montreal-bicycle-walk/playtest.json)
 
+For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
+
 ### Editing the trailer
 
 The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.

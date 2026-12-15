@@ -104,9 +104,16 @@ The two teams can enter the pottery workshop from either door. The exterior lane
 
 The Bicycle walk leads through both ends of the market, across the workshop lane and out to the delivery yard. Two invited players crossed at the workshop and confirmed each other's positions at all 14 shared checkpoints. [Workshop postcard](../../game/verification/arda-cities/montreal-bicycle-walk/atelier-postcard.png) · [Street and workshop photographs](../../game/verification/arda-cities/montreal-bicycle-walk/market-to-yard.jpg) · [Playtest](../../game/verification/arda-cities/montreal-bicycle-walk/playtest.json)
 
-## Next in line
+## Seoul paper hall and moon-jar studio
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | SEOUL-KILN-WALK | City artist · PM 06 | Connect the paper hall to the moon-jar studio. Add a drying rack that guides visitors to the courtyard exit and test both approaches at player height. |
+
+The Kiln walk follows the paper hall to the moon-jar studio, along the drying rack and out into the courtyard. Two invited players entered from opposite ends and confirmed each other's positions at all 13 checkpoints. Visitors can resume the walk beside the rack and finish on foot. [Portrait walk](../../game/verification/arda-cities/seoul-kiln-walk/courtyard-phone.png) · [Walk photographs](../../game/verification/arda-cities/seoul-kiln-walk/paper-to-courtyard.jpg) · [Playtest](../../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
 | JOURNAL-ALBUM-PHOTO | Web client · PM 10 | Open a collected venue photograph at a readable size from the stamp album. Check keyboard and touch dismissal, focus and the saved postcard when returning to the album. |
