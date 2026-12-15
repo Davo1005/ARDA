@@ -4,7 +4,8 @@ internal static class PlaceRoutes
 {
     private sealed record HeightSample(double X, double Z, double Y);
     private sealed record Visit(string Room, string Solid, double[][] Cyan, double[][] Amber, double[][] Walk,
-        HeightSample[]? Heights = null, Dictionary<string, double[][]>? SignApproaches = null, string? City = null);
+        HeightSample[]? Heights = null, Dictionary<string, double[][]>? SignApproaches = null, string? City = null,
+        Dictionary<string, double[][]>? ReverseApproaches = null);
 
     internal static void Check(string publication)
     {
@@ -45,6 +46,14 @@ internal static class PlaceRoutes
                 }
             }
 
+            if (visit.ReverseApproaches is { } reverseApproaches)
+            {
+                foreach (var (team, approach) in reverseApproaches)
+                {
+                    Walk(team, approach, "reverse entrance", reverse: true);
+                }
+            }
+
             (double X, double Z) Find(string collection, string id)
             {
                 var item = map.RootElement.GetProperty(collection).EnumerateArray()
@@ -56,10 +65,11 @@ internal static class PlaceRoutes
                 return (item.GetProperty("x").GetDouble(), item.GetProperty("z").GetDouble());
             }
 
-            void Walk(string team, double[][] approach, string route = "spawn")
+            void Walk(string team, double[][] approach, string route = "spawn", bool reverse = false)
             {
                 var player = physics.Spawn(team);
-                foreach (var point in approach.Concat(visit.Walk))
+                var path = reverse ? visit.Walk.Reverse() : visit.Walk;
+                foreach (var point in approach.Concat(path))
                 {
                     var stop = new Stop(visit.Room, point[0], physics.GroundHeight(point[0], point[1]), point[1]);
                     RouteCheck.WalkAndStop(player, stop, physics);

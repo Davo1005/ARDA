@@ -2,7 +2,9 @@
 
 ## December 15 city work
 
-The CO selected a Bakery walk for the Lisbon ticket so journal visitors can find the new shop from the square and follow its delivery passage back to the public street. Cape Town’s Harbour walk enters the raised workshop on the market ramp and descends on the quay side. The journal lists six city walks and lets a visitor start, resume or repeat a walk. [Delivery and acceptance](../tasks/engineering/city-exploration.md)
+The ferry office and chart pavilion form one optional Stockholm walk. In Marrakesh the fourth stop leads through the service gate after the dye-court stamp. The journal retains the most recent saved postcard during the current Explore visit, including trips between cities. [Release evidence](../game/verification/arda-cities/ferry-and-indigo/playtest.json)
+
+The CO selected a Bakery walk for the Lisbon ticket so journal visitors can find the new shop from the square and follow its delivery passage back to the public street. Cape Town’s Harbour walk enters the raised workshop on the market ramp and descends on the quay side. The first journal directory offered six city walks with start, resume and repeat actions. [Delivery and acceptance](../tasks/engineering/city-exploration.md)
 
 The Melbourne tram-lane book exchange has its own covered shelf, bench and stop sign. The CO added a Book walk so a visitor can find it on foot from the bookbinder’s house. In Rio the rehearsal walk leads through the tiled gate and past the players’ chairs to an open score. Venue postcards now carry the place name beneath the city, including at the book exchange. The ten field journal stamps keep their existing keys. [City register](../tasks/engineering/city-exploration.md)
 

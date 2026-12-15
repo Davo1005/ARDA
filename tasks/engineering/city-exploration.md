@@ -74,12 +74,22 @@ All three tickets shipped. Visitors followed both walks on desktop and portrait 
 | CAPE-HARBOUR-WALK | World design · PM 06 | Guide a visitor from the market to the stitched sail and out onto the quay. Follow the painted signs, both ramps and their landings. Check that the guide advances on the right floor and survives a journal round trip. |
 | JOURNAL-FIND-WALKS | Web client · PM 10 | Help visitors find which cities offer a guided walk from the field journal. Show the walk name, start or resume by choice, and let the visitor return to their former city and viewpoint. Check keyboard and portrait touch. |
 
-Both teams passed the bakery counter and exited through the delivery lane, then entered the Cape Town loft by the market ramp and descended the quay ramp in a separate round. The clients agreed on all 12 Lisbon and 21 Cape Town checkpoints. The journal lists six city walks. Its first start button fits on a 320-pixel-wide phone. Returning from Tokyo restored the visitor to the same spot on the loft floor, with the quay stop still ahead. [Photographs](../../game/verification/arda-cities/bakery-harbour/cities.jpg) · [Journal on a phone](../../game/verification/arda-cities/bakery-harbour/walks-phone.png) · [Playtest results](../../game/verification/arda-cities/bakery-harbour/playtest.json)
+Both teams passed the bakery counter and exited through the delivery lane, then entered the Cape Town loft by the market ramp and descended the quay ramp in a separate round. The clients agreed on all 12 Lisbon and 21 Cape Town checkpoints. This release listed six city walks. Its first start button fits on a 320-pixel-wide phone. Returning from Tokyo restored the visitor to the same spot on the loft floor, with the quay stop still ahead. [Photographs](../../game/verification/arda-cities/bakery-harbour/cities.jpg) · [Journal on a phone](../../game/verification/arda-cities/bakery-harbour/walks-phone.png) · [Playtest results](../../game/verification/arda-cities/bakery-harbour/playtest.json)
+
+## Stockholm ferry office and Marrakesh dye court
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| STOCKHOLM-FERRY-OFFICE | City artist · PM 06 | Open a small ticket office by the quay with a destination board, ticket window and a side waiting porch. Enter from the quay and return to the chart pavilion by the porch. Offer the trip as a Ferry walk and check both team spawns. |
+| MARRAKESH-DYERS-WALK | World design · PM 06 | Walk from the market through the hanging indigo cloth to the two dye vats and out the service gate. Make the colours and the exit visible at player height. Test both entrances and follow every turn on a phone. |
+| JOURNAL-POSTCARD-PREVIEW | Web client · PM 10 | Let an Explore visitor inspect the most recently saved postcard in the journal during the current visit. Keep the photographed frame and its place caption when switching cities. Check keyboard close, portrait sizing and a visit before the first photo. |
+
+The Stockholm and Marrakesh routes were walked in opposite directions by two invited players. Their clients agreed at 16 Stockholm and 10 Marrakesh checkpoints. The dye-court route resumes at the vats with the service lane still ahead. The postcard photographed at the Stockholm counter opened from the journal in Marrakesh, with the same PNG bytes. The walk directory now lists eight cities. [City photographs](../../game/verification/arda-cities/ferry-and-indigo/cities.jpg) · [Ferry postcard on a phone](../../game/verification/arda-cities/ferry-and-indigo/preview-on-trip.png) · [Playtest](../../game/verification/arda-cities/ferry-and-indigo/playtest.json)
 
 ## Next in line
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
-| STOCKHOLM-FERRY-OFFICE | City artist · PM 06 | Open a small ticket office by the quay with a destination board, ticket window and a side waiting porch. Enter from the quay and return to the chart pavilion by the porch. Check both team spawns. |
-| MARRAKESH-DYERS-WALK | World design · PM 06 | Walk from the market through the hanging indigo cloth to the two dye vats and out the service gate. Make the colours and the exit visible at player height. Test both entrances and follow every turn on a phone. |
-| JOURNAL-POSTCARD-PREVIEW | Web client · PM 10 | Let an Explore visitor inspect the most recently saved postcard in the journal during the current visit. Keep the photographed frame and its place caption when switching cities. Check keyboard close, portrait sizing and a visit before the first photo. |
+| GYUMRI-WORKSHOP-YARD | World design · PM 06 | Add Gyumri to the world selector with a walkable tuff-lined street, a courtyard arch and two team approaches. Enter from the lobby, meet another player in the yard and return to the street. |
+| GYUMRI-POTTERY-ROOM | City artist · PM 06 | Open the courtyard potter’s workroom with a wheel, fired ceramics, a display shelf and a second door. Photograph the shelf at eye height and walk through both doors from each spawn. |
+| GYUMRI-COURTYARD-WALK | Web client · PM 10 | Connect the street, potter’s yard and pottery room through Explore and the field journal. Check the route on touch, the new place stamp alongside existing saves, and a return trip to Yerevan. |

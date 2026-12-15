@@ -145,11 +145,15 @@ element("inspect-arrival-dismiss").addEventListener("click",()=>{
   clearArrivalClue();
   inspectionView.focus({preventScroll:true});
 });
-const postcard=connectExplorePostcard(inspectionView,element("inspect-postcard"),element("postcard-status"));
+const postcard=connectExplorePostcard(inspectionView,element("inspect-postcard"),element("postcard-status"),{
+  empty:element("journal-latest-empty"), open:element("journal-postcard-open"), thumb:element("journal-postcard-thumb"),
+  label:element("journal-postcard-label"), dialog:element("postcard-preview"), image:element("postcard-preview-image"),
+  title:element("postcard-preview-label"), close:element("postcard-preview-close")
+});
 const journal=connectFieldJournal({
   button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),
   progress:element("journal-progress"), status:element("journal-status"),
-  filter:element("journal-filter"), instruction:element("journal-instruction"), empty:element("journal-empty"),
+  filter:element("journal-filter"), instruction:element("journal-instruction"), empty:element("journal-empty"), latestPostcard:element("journal-latest"),
   travel:travelFromJournal, describeWalk:world=>walkGuide.describe(world)
 });
 const walkGuide=connectCityWalk({
@@ -190,7 +194,7 @@ function updateInspectionLabels() {
   inspectionView.setAttribute("aria-label",title);
 }
 
-function closeInspection(restoreFocus=true) {
+function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   ++inspectionRequest;
   const current=inspection;
   inspection=null;
@@ -198,7 +202,7 @@ function closeInspection(restoreFocus=true) {
   previousCityButton.hidden=true;
   clearArrivalClue();
   exploreTouch.clear();
-  postcard.clear();
+  postcard.clear(keepPostcard);
   visitPlace.hidden=true;
   visitPlace.onclick=null;
   walkGuide.close();
@@ -222,14 +226,14 @@ function travelFromJournal(world,startWalk=false) {
       camera:inspection.camera,revision:inspection.revision};
   }
   if(previousVisit?.world===world)previousVisit=null;
-  closeInspection(false);
+  closeInspection(false,{keepPostcard:true});
   void openInspection(lobbyInspect,{world,previousVisit,startWalk});
 }
 
 previousCityButton.addEventListener("click",()=>{
   const previousVisit=inspection?.previousVisit;
   if(!previousVisit || socket)return;
-  closeInspection(false);
+  closeInspection(false,{keepPostcard:true});
   void openInspection(lobbyInspect,{world:previousVisit.world,previousVisit,returning:true});
 });
 

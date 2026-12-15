@@ -56,6 +56,41 @@ function hangingLength(model, a,b, drop,groundColor,edgeColor,phase) {
   for (const p of [a,b]) box(model,"cedar",p[0],p[1]+.045,p[2],.045,.12,.05);
 }
 
+function spiceStall(model, pottery) {
+  // The shallow bins sit against the saffron store; only the shade projects over the lane.
+  box(model,"cedar",19.07,1.01,3.2,.15,.13,3.36);
+  for (let i=0;i<5;i++) {
+    const z=2+i*.60;
+    pottery(model,19.14,1.075,z,[[.09,0],[.14,.09,"copper"],[.15,.13,"brass"]]);
+    const spice=["saffron","madder","apricot","plum","honeyGlaze"][i];
+    for (let j=0;j<12;j++) {
+      const edge=angle=>[19.14+.145*Math.cos(angle),1.205,z+.145*Math.sin(angle)];
+      face(model,spice,[edge((j+1)*Math.PI/6),edge(j*Math.PI/6),[19.15,1.46,z+.015]]);
+    }
+  }
+  for (let i=0;i<8;i++) {
+    const z0=1.54+i*.415,z1=z0+.415, color=i%2?"linen":"madder";
+    const top=[[19.02,2.82,z0],[19.02,2.82,z1],[19.9,2.45,z1],[19.9,2.45,z0]];
+    face(model,color,top); face(model,color,top.slice().reverse());
+    box(model,color,19.9,2.38,(z0+z1)/2,.045,.16,z1-z0);
+  }
+  for (const z of [1.56,4.83]) {
+    strut(model,"cedar",[19.02,2.16,z],[19.88,2.45,z],.060);
+  }
+}
+
+function serviceSun(model) {
+  // An ochre sunburst on a dark glazed field marks the lane-facing gate from inside.
+  const x=22.5,y=2.99,z=-11.76;
+  box(model,"deepGlaze",x,y,z,.92,.56,.065);
+  const tile=(a,r)=>[x+Math.cos(a)*r,y+Math.sin(a)*r,z+.04];
+  for(let i=0;i<16;i++) {
+    const a=i*Math.PI/8;
+    face(model,"saffron",[[x,y,z+.04],tile(a,.125),tile(a+Math.PI/8,.125)]);
+    if (i%2===0) face(model,"brass",[tile(a-.20,.15),tile(a,.255),tile(a+.20,.15)]);
+  }
+}
+
 function dyeVat(model, pottery, block, bath, foam) {
   const {x,z,w,d,h} = block;
   const r = w*.47;
@@ -86,6 +121,11 @@ function textileRacks(model) {
       strut(model,"cedar",[x,2.58,z],[x+(x<22?.57:-.57),3.19,z],.095);
     }
   }
+  // Two indigo lengths meet over the aisle. The gap and raised hems clear the walking route.
+  const beamZ=-5.96;
+  strut(model,"cedar",[19.46,3.14,beamZ],[26.0,3.14,beamZ],.08);
+  hangingLength(model,[20.22,3.09,beamZ],[22.33,3.09,beamZ],.96,"cobaltWeave","ivory",.55);
+  hangingLength(model,[23.62,3.09,beamZ],[25.73,3.09,beamZ],.96,"cobaltWeave","ivory",1.7);
   // Reed roofing over the wet work leaves an open slot above the walking aisle.
   for(let n=0;n<14;n++) {
     const z=-11.5+n*.63;
@@ -159,6 +199,8 @@ export function makeDyeCourt(plan, pottery) {
   walls(model,plan);
   tiledAisle(model);
   sampleHanks(model);
+  spiceStall(model, pottery);
+  serviceSun(model);
   textileRacks(model);
   for (const [id,bath,foam] of [["indigo-vat","indigoBath","indigoFoam"],["madder-vat","madderBath","madderFoam"],["turmeric-vat","turmericBath","turmericFoam"]]) {
     dyeVat(model,pottery,plan.blocks.find(b=>b.id===id),bath,foam);

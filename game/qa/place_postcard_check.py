@@ -19,6 +19,7 @@ DOORWAYS = [
     ("tokyo", "Lantern Court", (48.75, .05), (48.75, -1.33)),
     ("rio-de-janeiro", "Pátio do Choro", (-22.4, -6.13), (-22.4, -4.65)),
     ("stockholm", "Chartmaker’s Pavilion", (-6.8, -11.2), (-6.8, -9.76)),
+    ("stockholm", "Stockholm Ferry Office", (-11.9, -17.75), (-13.5, -17.75)),
     ("seoul", "Moon Jar Studio", (-13.3, 5.85), (-14.7, 5.85)),
     ("melbourne", "Feather Press", (19.45, 12.7), (19.45, 11.3)),
     ("cape-town", "Quay Sail Loft", (-19, -18.7), (-19, -17.3)),
@@ -37,6 +38,7 @@ SIDE_THRESHOLDS = {
     "Lantern Court": ((52.08,-3.66), (52.12,-3.66)),
     "Pátio do Choro": ((-25.32,-.15), (-25.36,-.15)),
     "Chartmaker’s Pavilion": ((-8.70,-7.8), (-8.74,-7.8)),
+    "Stockholm Ferry Office": ((-14.78,-15.22), (-14.78,-15.18)),
     "Moon Jar Studio": ((-15.7,11.03), (-15.7,11.07)),
     "Feather Press": ((20.98,-1), (21.02,-1)),
     "Quay Sail Loft": ((-20.15,-10.02), (-20.15,-9.98)),
@@ -49,22 +51,43 @@ SIDE_THRESHOLDS = {
 }
 
 
+# These rooms share a city with a journal landmark. Reach them via their own
+# walking guides and keep their downloads distinct from the journal venue.
+EXTRA_VISITS = {
+    "Padaria do Mercado": {
+        "room": "padaria-do-mercado", "prefix": "bakery",
+        "approach": [(-3,-12),(6,-12),(13,-12),(18,-8.1)],
+        "exit": [(25.55,-7.92),(26.85,-8.55),(27.6,-10.7),(29.4,-10.7),(31.1,-10.7)],
+        "heading": .64,
+    },
+    "Tram Lane Book Exchange": {
+        "room": "book-exchange", "prefix": "book-exchange",
+        "approach": [(-13.55,20.2),(-13.55,14.85),(-22.1,14.85)],
+    },
+    "Stockholm Ferry Office": {
+        "room": "stockholm-ferry-office", "prefix": "ferry-office",
+        "approach": [(-10,-17.75)],
+        "exit": [(-14.85,-17.85),(-14.78,-15.2),(-14.78,-13.65)],
+        "heading": -1.5,
+    },
+}
+
+
 def check_volume(page, place):
     side = SIDE_THRESHOLDS[place]
-    result = page.evaluate("""async ([name, side]) => {
+    result = page.evaluate("""async ([roomId, side]) => {
         const {locatePostcardPlaces} = await import('/postcard-places.js');
         const {journalPlaceForWorld} = await import('/field-journal.js');
         const layout = window.postcardLayout, landmark = window.postcardLandmark;
         const active = locatePostcardPlaces(layout, landmark);
         const [x,y,z] = window.postcardPose;
-        const extraRooms = {"Tram Lane Book Exchange": "book-exchange", "Padaria do Mercado": "padaria-do-mercado"};
-        const id = extraRooms[name] ?? journalPlaceForWorld(layout.world).room;
+        const id = roomId ?? journalPlaceForWorld(layout.world).room;
         const earlier = {...layout, rooms:layout.rooms.filter(room=>room.id!==id)};
         const sideCaption = ([x,z]) => active({x,y,z}) ?? null;
         return [sideCaption(side[0]), sideCaption(side[1]), active({x,y:y+.3,z}),
                 active({x,y:y-.4,z}) ?? null, active({x,y:y+7,z}) ?? null,
                 locatePostcardPlaces(earlier,landmark)({x,y,z}) ?? null];
-    }""", [place, side])
+    }""", [EXTRA_VISITS.get(place, {}).get("room"), side])
     assert result == [place, None, place, None, None, None], (place, result)
 
 
@@ -202,30 +225,25 @@ def check(browser, origin, renderer, out):
     records = []
     for world, place, outside, inside in DOORWAYS:
         travel(page,world)
-        prefix = world
-        if place in ("Tram Lane Book Exchange", "Padaria do Mercado"):
+        visit = EXTRA_VISITS.get(place, {})
+        prefix = visit.get("prefix", world)
+        if visit:
             page.locator("#station-walk-toggle").click()
-            if place == "Padaria do Mercado":
-                prefix = "bakery"
-                approach = [(-3,-12),(6,-12),(13,-12),(18,-8.1)]
-            else:
-                prefix = "book-exchange"
-                approach = [(-13.55,20.2),(-13.55,14.85),(-22.1,14.85)]
-            for point in approach:
+            for point in visit["approach"]:
                 walk(page, point)
         for label, position, caption in [("street",outside,None),("inside",inside,place),("exit",outside,None)]:
-            if label == "exit" and place == "Padaria do Mercado":
-                for point in [(25.55,-7.92),(26.85,-8.55),(27.6,-10.7),(29.4,-10.7)]:
-                    walk(page, point)
-                position = (31.1,-10.7)
-            walk(page,position)
-            if place == "Padaria do Mercado" and label == "inside":
-                # Turn from the street doorway to frame the bread and tiled oven together.
-                page.keyboard.down("ArrowRight")
+            points = visit.get("exit", [position]) if label == "exit" else [position]
+            for point in points:
+                walk(page, point)
+            if label == "inside" and "heading" in visit:
+                # These guides start facing north. Turn in the public doorway to frame the interior.
+                heading = visit["heading"]
+                key = "ArrowRight" if heading > 0 else "ArrowLeft"
+                page.keyboard.down(key)
                 try:
-                    page.wait_for_function("postcardPose[3] >= .64")
+                    page.wait_for_function("goal => Math.sign(goal) * postcardPose[3] >= Math.abs(goal)", arg=heading)
                 finally:
-                    page.keyboard.up("ArrowRight")
+                    page.keyboard.up(key)
             assert page.evaluate("postcardSoftware") == (renderer == "software")
             name = prefix + "-" + label + ".png"
             records.append(download(page,world,caption,out/name))

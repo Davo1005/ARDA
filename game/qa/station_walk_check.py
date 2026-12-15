@@ -8,6 +8,15 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "marrakesh": {
+        "label": "Dyers’ walk", "start": [20.9, 5.7],
+        "stops": [("Market arch", [23.5, -2.4]), ("Hanging indigo", [23.05, -6.48]),
+                  ("Dye vats", [22.5, -8.3]), ("Service lane", [22.5, -15.4])],
+    },
+    "stockholm": {
+        "label": "Ferry walk", "start": [-10, -21.8],
+        "stops": [("Ticket window", [-14.85, -17.85]), ("Waiting porch", [-14.78, -13.65]), ("Chart table", [-6.8, -6.3])],
+    },
     "cape-town": {
         "label": "Harbour walk", "start": [0, -2.8],
         "stops": [("Market ramp", [-13.3, -8.9]), ("Stitched sail", [-18.05, -14.55]), ("Quay landing", [-20.88, -25.3])],
@@ -38,11 +47,10 @@ WALKS = {
 
 def check(browser, origin, evidence, world="yerevan", phone=False):
     route = WALKS[world]
-    (first, first_pos), (second, second_pos), (third, third_pos) = route["stops"]
-    first_label, second_label, third_label = (
-        f"Stop {i} of 3 · {name}" for i, name in enumerate((first, second, third), start=1)
-    )
-    complete = route["label"] + " complete"
+    stops = route["stops"]
+    names = [name for name, _ in stops]
+    labels = [f"Stop {i} of {len(stops)} · {name}" for i, name in enumerate(names, start=1)]
+    labels.append(route["label"] + " complete")
     viewport = {"width": 320, "height": 568} if phone else {"width": 1120, "height": 790}
     page = browser.new_page(viewport=viewport, is_mobile=phone, has_touch=phone)
     errors = []
@@ -171,14 +179,14 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     assert toggle.inner_text() == route["label"]
     open_walk()
     wait_at(route["start"])
-    assert title.inner_text() == first_label
-    follow_to(second_label, first_pos)
+    assert title.inner_text() == labels[0]
+    follow_to(labels[1], stops[0][1])
 
     page.keyboard.press("Escape")
     assert panel.is_hidden() and page.locator("#inspect-panel").is_visible()
     before = feet()
     open_walk()
-    assert feet() == before and title.inner_text().startswith("Stop 2 of 3")
+    assert feet() == before and title.inner_text() == labels[1]
     page.locator("#inspect-close").click()
     if world != "yerevan":
         page.locator("#world").select_option("yerevan")
@@ -194,8 +202,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     toggle.wait_for()
     assert toggle.inner_text() == "Resume walk"
     open_walk()
-    wait_at(first_pos)
-    follow_to(third_label, second_pos, route.get("second_floor", 0))
+    wait_at(stops[0][1])
+    follow_to(labels[2], stops[1][1], route.get("second_floor", 0))
     loft_return = None
     if world == "cape-town":
         saved = feet()
@@ -209,17 +217,28 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         assert feet() == saved and toggle.inner_text() == "Resume walk"
         loft_return = saved
         open_walk()
-        wait_at(second_pos)
-        assert title.inner_text() == third_label and abs(feet()[1] - 1.6) < .01
-    follow_to(complete, third_pos)
+        wait_at(stops[1][1])
+        assert title.inner_text() == labels[2] and abs(feet()[1] - 1.6) < .01
+    for index in range(2, len(stops)):
+        follow_to(labels[index + 1], stops[index][1])
+        if world == "marrakesh" and index == 2:
+            # Three reached stops still leave the service gate to be walked.
+            page.locator("#inspect-close").click()
+            lobby.click()
+            toggle.wait_for()
+            assert toggle.inner_text() == "Resume walk"
+            open_walk()
+            wait_at(stops[index][1])
+            assert title.inner_text() == labels[index + 1]
     assert page.locator("#station-walk-restart").is_visible()
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
         if world in ("melbourne", "lisbon"):
             assert page.locator("#journal-progress").inner_text() == "0/10"
-        elif world == "cape-town":
-            assert page.evaluate("localStorage.getItem('arda.field-journal.v1.cape-town.harbour-sail-repair-loft')") == "stamped"
+        elif world in ("cape-town", "marrakesh"):
+            room = "harbour-sail-repair-loft" if world == "cape-town" else "indigo-dye-court"
+            assert page.evaluate("key => localStorage.getItem(key)", f"arda.field-journal.v1.{world}.{room}") == "stamped"
         else:
             assert page.locator("#journal-status").inner_text().startswith("Stamp earned")
     if evidence:
@@ -234,7 +253,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         page.locator('button[data-destination="tokyo"]').tap()
         page.locator("#inspect-arrival").wait_for()
         toggle.tap()
-        assert title.inner_text() == complete and page.locator("#inspect-arrival").is_hidden()
+        assert title.inner_text() == labels[-1] and page.locator("#inspect-arrival").is_hidden()
         assert page.locator("#journal-city-return").inner_text() == "Back to Rio de Janeiro"
         check_phone_layout()
         page.locator("#inspect-close").tap()
@@ -247,7 +266,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     assert toggle.inner_text() == "Completed walk"
     toggle.click()
     page.locator("#station-walk-restart").click()
-    assert title.inner_text() == first_label
+    assert title.inner_text() == labels[0]
     page.locator("#inspect-place").click()
     assert panel.is_hidden() and toggle.inner_text() == "Resume walk"
     page.locator("#inspect-close").click()
@@ -257,7 +276,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     assert toggle.is_hidden()
     assert not errors, errors
     if evidence:
-        record = dict(world=world, input="touch" if phone else "keyboard", stops=[first, second, third],
+        record = dict(world=world, input="touch" if phone else "keyboard", stops=names,
                       feet=positions, hiddenAndReopened=True, resumedFromFirstStop=True,
                       reloadedCompleted=True, replayed=True, browserErrors=errors)
         if loft_return is not None:

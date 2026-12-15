@@ -45,8 +45,46 @@ function downloadPostcard(blob, world) {
   }
 }
 
-export function connectExplorePostcard(view, button, status) {
+export function connectExplorePostcard(view, button, status, preview) {
   let current = null;
+  let latestUrl = null;
+
+  function releasePreview() {
+    if (preview.dialog.open) preview.dialog.close();
+    preview.image.removeAttribute("src");
+    preview.image.alt = "";
+    preview.thumb.removeAttribute("src");
+    if (latestUrl) URL.revokeObjectURL(latestUrl);
+    latestUrl = null;
+    preview.open.hidden = true;
+    preview.empty.hidden = false;
+    preview.label.textContent = "";
+    preview.title.textContent = "";
+  }
+
+  function remember(blob, city, place) {
+    const url = URL.createObjectURL(blob);
+    releasePreview();
+    latestUrl = url;
+    const label = place ? city + " · " + place : city;
+    preview.label.textContent = label;
+    preview.title.textContent = label;
+    preview.image.alt = "Explore postcard from " + (place ? place + ", " + city : city);
+    preview.thumb.src = url;
+    preview.empty.hidden = true;
+    preview.open.hidden = false;
+  }
+
+  preview.open.addEventListener("click", () => {
+    if (!latestUrl || preview.dialog.open) return;
+    preview.image.src = latestUrl;
+    preview.dialog.showModal();
+    preview.close.focus({preventScroll:true});
+  });
+  preview.close.addEventListener("click", () => preview.dialog.close());
+  preview.dialog.addEventListener("close", () => {
+    if (!preview.dialog.open) preview.image.removeAttribute("src");
+  });
 
   button.addEventListener("click", async () => {
     const visit = current;
@@ -54,11 +92,13 @@ export function connectExplorePostcard(view, button, status) {
     button.disabled = true;
     status.textContent = "";
     try {
-      const postcard = composePostcard(view, visit.city, visit.place?.());
+      const place = visit.place?.();
+      const postcard = composePostcard(view, visit.city, place);
       const blob = await new Promise(resolve => postcard.toBlob(resolve, "image/png"));
       if (visit !== current) return;
       if (!blob) throw new Error("PNG encoding failed");
       downloadPostcard(blob, visit.world);
+      remember(blob, visit.city, place);
     } catch {
       if (visit === current) status.textContent = "Could not save the postcard. Try again.";
     } finally {
@@ -71,10 +111,13 @@ export function connectExplorePostcard(view, button, status) {
       current = {world, city, place};
       button.disabled = false;
     },
-    clear() {
+    clear(keepPreview = false) {
       current = null;
       button.disabled = true;
       status.textContent = "";
+      if (keepPreview) {
+        if (preview.dialog.open) preview.dialog.close();
+      } else releasePreview();
     }
   };
 }

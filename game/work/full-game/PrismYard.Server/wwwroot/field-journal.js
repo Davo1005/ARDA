@@ -20,7 +20,7 @@ export function journalPlaceForWorld(world) {
 const prefix = "arda.field-journal.v1.";
 const stampKey = place => prefix + place.world + "." + place.room;
 
-export function connectFieldJournal({button, panel, list, progress, status, filter, instruction, empty, travel, describeWalk}) {
+export function connectFieldJournal({button, panel, list, progress, status, filter, instruction, empty, latestPostcard, travel, describeWalk}) {
   let stamps = new Set();
   const sessionOnly = new Set();
   let currentWorld, target, sceneReady, loadFailed, destinations;
@@ -43,7 +43,14 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
     progress.textContent = stamps.size + "/" + places.length;
     button.setAttribute("aria-label", "Field journal, " + stamps.size + " of " + places.length + " places stamped");
     const album = filter.value === "album";
-    instruction.hidden = walksOnly;
+    latestPostcard.hidden = filter.value !== "postcard";
+    list.hidden = !latestPostcard.hidden;
+    panel.classList.toggle("journal-walks", walksOnly);
+    instruction.hidden = walksOnly || !latestPostcard.hidden;
+    if (!latestPostcard.hidden) {
+      empty.hidden = true;
+      return;
+    }
     let visible = places;
     if (walksOnly) visible = places.filter(p => (p.world === currentWorld || destinations?.has(p.world)) && describeWalk(p.world));
     if (album) visible = places.filter(place => stamps.has(place.room));
@@ -106,7 +113,6 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
     });
     list.replaceChildren(...rows);
     list.classList.toggle("journal-album", album);
-    panel.classList.toggle("journal-walks", walksOnly);
     empty.hidden = rows.length > 0;
     if (!rows.length) {
       if (walksOnly) empty.textContent = "No guided walks are available here.";

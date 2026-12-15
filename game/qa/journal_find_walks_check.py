@@ -9,6 +9,8 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "marrakesh": "Dyers’ walk",
+    "stockholm": "Ferry walk",
     "tokyo": "Market walk", "rio-de-janeiro": "Rehearsal walk", "melbourne": "Book walk",
     "cape-town": "Harbour walk", "yerevan": "Station walk", "lisbon": "Bakery walk",
 }
@@ -224,6 +226,11 @@ def check(browser, origin, width, height, output):
     expect(stop).to_contain_text("Bookbinder")
     start("rio-de-janeiro", "Rio de Janeiro")
     expect(stop).to_contain_text("Tiled gate")
+
+    start("stockholm", "Stockholm")
+    expect(stop).to_have_text("Stop 1 of 3 · Ticket window")
+    start("marrakesh", "Marrakesh")
+    expect(stop).to_have_text("Stop 1 of 4 · Market arch")
 
     # Re-open with a completed route from this browser session.
     page.reload(wait_until="domcontentloaded")

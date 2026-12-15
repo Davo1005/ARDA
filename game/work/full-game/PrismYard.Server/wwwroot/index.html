@@ -314,11 +314,26 @@
           <option value="walks">Guided walks</option>
           <option value="remaining">Still to visit</option>
           <option value="album">Photo album</option>
+          <option value="postcard">Latest postcard</option>
         </select></label>
       </div>
       <ul id="journal-places"></ul>
       <p id="journal-empty" role="status" hidden></p>
+      <div id="journal-latest" hidden>
+        <p id="journal-latest-empty">Save a postcard in Explore to see it here.</p>
+        <button id="journal-postcard-open" type="button" class="dark-button" aria-haspopup="dialog" aria-controls="postcard-preview" hidden>
+          <img id="journal-postcard-thumb" alt="">
+          <span><strong id="journal-postcard-label"></strong><span>Enlarge postcard</span></span>
+        </button>
+      </div>
     </section>
+    <dialog id="postcard-preview" aria-labelledby="postcard-preview-label">
+      <div class="postcard-preview-bar">
+        <h2 id="postcard-preview-label"></h2>
+        <button id="postcard-preview-close" class="dark-button" type="button" autofocus>Close postcard</button>
+      </div>
+      <img id="postcard-preview-image" alt="">
+    </dialog>
     <p id="journal-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p id="postcard-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-arrival-text inspect-hint"></canvas>
