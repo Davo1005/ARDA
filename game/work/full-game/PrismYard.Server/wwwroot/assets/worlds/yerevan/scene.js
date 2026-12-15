@@ -1,3 +1,4 @@
+import {addPottersLane} from "./potters-lane.js";
 import {addResidentialStructure} from "./residential-structure.js";
 import {diningRoomShadows, furnishStudioRooms} from "./studio-rooms.js";
 import {materialWindowScene as platform} from "./art.js";
@@ -36,7 +37,7 @@ function stationView(camera, eye, context = {}) {
 // generic skyline loader, which mirrors the photograph across the second half.
 const finishedPlatform = applyArcadeFinish(applyPlatformLight(applyStationMaterials(platform)));
 const district = applyDistrict(finishedPlatform, districtLayout);
-const {skylineUrl, skylineFallbackMeshIds, ...station} = furnishStudioRooms(addResidentialStructure(finishExchange(district, districtLayout)));
+const {skylineUrl, skylineFallbackMeshIds, ...station} = addPottersLane(furnishStudioRooms(addResidentialStructure(finishExchange(district, districtLayout))));
 const fallback = {
   ...station,
   viewFaces:stationView

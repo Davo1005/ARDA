@@ -3,7 +3,6 @@ import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 // World metres on the north side of the square, in the same axes as the 55339 map.
 const street = 3.60, upstairs = 6.97, front = 31.60;
 const facadeCentre = [9, street, 34.70];
-const balconyX = 11.8667;
 const room = "lisbon-casa-do-azulejo-interior";
 const facade = "lisbon-casa-do-azulejo";
 const colours = {
@@ -109,10 +108,11 @@ function floorboards(m,x0,x1,z0,z1,y) {
   }
 }
 
-function ironBalcony(m,x0,x1,z0,z1,y) {
+function ironBalcony(m,x0,x1,z0,z1,y,opensToStair=false) {
   slab(m,"limestone",x0,x1,y-.19,y,z0,z1);
   for(const x of [x0+.05,x1-.05]){
     strut(m,"iron",[x,y-.77,z1-.04],[x,y-.19,z0+.13],.075);
+    if(opensToStair && x>x0+.05)continue;
     box(m,"iron",x,y+.48,(z0+z1)/2,.045,.045,z1-z0);
     box(m,"iron",x,y+.92,(z0+z1)/2,.072,.07,z1-z0);
     for(const z of [z0+.30,z1-.40]) box(m,"iron",x,y+.46,z,.037,.92,.037);
@@ -123,6 +123,50 @@ function ironBalcony(m,x0,x1,z0,z1,y) {
     if(i%3===0)box(m,"brass",x,y+.71,z0+.05,.067,.075,.067);
   }
   for(const offset of [.13,.62,.94])box(m,"iron",(x0+x1)/2,y+offset,z0+.05,x1-x0,.059,.067);
+}
+
+// The sewing-room balcony opens onto a tiled public stair. Its foot turns
+// into a calçada lane which joins the eastern edge of the miradouro.
+function escadaDosAzulejos(m) {
+  const topX=13.125, bottomX=19.50, south=30.125, north=31.625;
+  const count=20, run=(bottomX-topX)/count, rise=(upstairs-street)/count;
+  for(let i=0;i<count;i++) {
+    const x0=topX+i*run, x1=x0+run, y=upstairs-(i+.5)*rise;
+    slab(m,"limestone",x0,x1,0,y,south,north);
+    slab(m,"paleStone",x1-.052,x1,y,y+.009,south,north);
+    const edge=x1+.003, low=y-rise+.012, high=y-.015;
+    face(m,"casaGlaze",[[edge,low,south],[edge,high,south],[edge,high,north],[edge,low,north]]);
+    for(let tile=0;tile<5;tile++) {
+      const z=south+(.5+tile)*(north-south)/5, mid=(low+high)/2;
+      face(m,i%4===0?"casaIndigo":"casaCornflower",[[edge+.003,mid,z-.105],
+        [edge+.003,high-.014,z],[edge+.003,mid,z+.105],[edge+.003,low+.014,z]]);
+    }
+  }
+  for(const z of [south+.045,north-.045]) {
+    for(const height of [.36,.94])
+      strut(m,"iron",[topX,upstairs+height,z],[bottomX,street+height,z],height>.5?.062:.038);
+    for(let i=0;i<=10;i++) {
+      const x=topX+(bottomX-topX)*i/10, y=upstairs-(upstairs-street)*i/10;
+      box(m,"iron",x,y+.47,z,.050,.94,.050);
+      if(i%2===0)box(m,"brass",x,y+.76,z,.072,.065,.072);
+    }
+  }
+  slab(m,"granite",bottomX,21.125,0,street,27.25,north);
+  slab(m,"granite",16.50,bottomX,0,street,27.25,south);
+  slab(m,"limestone",bottomX,21.125,street-.025,street+.012,27.25,north);
+  slab(m,"limestone",16.50,bottomX,street-.025,street+.012,27.25,south);
+  // Inlaid black stone repeats the wave motif on the lower tram street.
+  for(let i=0;i<24;i++) {
+    const x=16.5+i*.175, next=x+.175;
+    const z=28.48+.15*Math.sin(i*Math.PI/6), nextZ=28.48+.15*Math.sin((i+1)*Math.PI/6);
+    floorPanel(m,"basalt",[[x,z-.042],[x,z+.042],[next,nextZ+.042],[next,nextZ-.042]],street+.018);
+  }
+  for(const [x0,z0,x1,z1] of [[16.5,27.30,21.05,27.30],[21.05,27.30,21.05,31.56],
+    [21.05,31.56,bottomX,31.56]]) {
+    const posts=Math.ceil(Math.hypot(x1-x0,z1-z0)/1.3);
+    for(const y of [.35,.93])strut(m,"iron",[x0,street+y,z0],[x1,street+y,z1],.052);
+    for(let i=0;i<posts;i++)box(m,"iron",x0+(x1-x0)*i/posts,street+.46,z0+(z1-z0)*i/posts,.052,.92,.052);
+  }
 }
 
 function levels(m) {
@@ -155,7 +199,7 @@ function levels(m) {
     const z=near+length*i/12, width=i%4===0?.052:.029;
     box(m,"iron",westEdge,upstairs+.42,z,width,.84,width);
   }
-  ironBalcony(m,balconyX-1.227,balconyX+1.227,30.15,31.62,upstairs);
+  ironBalcony(m,10.625,13.125,30.125,31.625,upstairs,true);
   ironBalcony(m,5.23,7.02,30.85,31.61,7.23);
 }
 
@@ -245,6 +289,7 @@ function furnishedHouse(oldHouse) {
   const building=mesh(room);
   shell(building,oldHouse);
   levels(building);
+  escadaDosAzulejos(building);
   kitchen(building);
   sewingRoom(building);
   return building;

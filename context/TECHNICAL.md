@@ -35,6 +35,10 @@ dotnet run --project game/work/full-game/checks/CityDistrictRoutes -- --houses .
 
 The checks cover walking, braking, jumping, landing, crouch/sprint precedence and the knife movement bonus. In a room or in Explore, hold Shift while moving to sprint and hold Ctrl or C to crouch. For individual city route probes see [CityDistrictRoutes](../game/work/full-game/checks/CityDistrictRoutes). The history includes earlier test results for modes, account access, economy, cosmetics, first/third-person feedback and multiplayer. Those historical results identify useful regression cases; a new acceptance requires a run against the exact proposed build.
 
+The residential fixture exercises both the main entrance and a second street exit in Yerevan and Lisbon. The second path continues from the previous upper-floor stop. The fixture marks the doorway on the combined walk, since Lisbon's upper stop is already on the balcony. Each stop uses server movement, collision and ground-height checks.
+
+The draft manifest records the archived file under `draft`. If the integrated city has evolved, `release` records the expected live bytes for that file. `--city-draft lisbon` still opens the archived balcony layout. Ordinary play opens the version with the exterior stair.
+
 ### Editing the trailer
 
 The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.

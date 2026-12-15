@@ -1,3 +1,4 @@
+import {studioWestWallCorners} from "./potters-lane.js";
 import geometry from "./studio-rooms.json" with {type:"json"};
 import {instance} from "../../depot/geometry.js";
 
@@ -57,6 +58,7 @@ export function furnishStudioRooms(scene) {
     vertices:geometry.points.map(point => point.map(cm => cm / 100)),
     faces:[]
   };
+  const oldWestWall = studioWestWallCorners(geometry.points);
   for (const [name, indices] of Object.entries(geometry.indices)) {
     const material = "houseStudio-" + name;
     const finish = materials[material] = {color:palette[name]};
@@ -67,7 +69,9 @@ export function furnishStudioRooms(scene) {
         metres, strength:.88, roughness:.85, specular:.04};
     }
     for (let i=0; i<indices.length; i+=3) {
-      rooms.faces.push({material, indices:indices.slice(i,i+3)});
+      const triangle = indices.slice(i,i+3);
+      if (name === "lime" && triangle.every(index => oldWestWall.has(index))) continue;
+      rooms.faces.push({material, indices:triangle});
     }
   }
   // Keep the graded outdoor approach and the hand-woven rug on the collision shell.

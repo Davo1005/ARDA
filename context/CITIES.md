@@ -6,10 +6,10 @@
 
 | Քաղաք | Պահպանված տուն | Դրոշակ և մանրամասներ |
 |---|---|---|
-| Երևան | Կայարանամերձ բակ, ճաշասենյակ, ջուլհակի սենյակ և պատշգամբ | Սովորական գործարկում։ [Քարտ](../tasks/engineering/arda-city-yerevan.md) |
+| Երևան | Կայարանամերձ բակ, ճաշասենյակ, ջուլհակի սենյակ և պատշգամբ։ Ճաշասենյակի արևմտյան դռնից բրուտների նրբանցքով կարելի է հասնել շուկա | Սովորական գործարկում։ [Քարտ](../tasks/engineering/arda-city-yerevan.md) |
 | Տոկիո | Տպագրիչի երկհարկանի տուն, խոհանոց և տատամիով վերին սենյակ | `--city-draft tokyo` · [Քարտ](../tasks/engineering/arda-city-tokyo.md) |
 | Ռիո դե Ժանեյրո | Ցանցագործի տունը նավաշինարանի կողքին | `--city-draft rio-de-janeiro` · [Քարտ](../tasks/engineering/arda-city-rio.md) |
-| Լիսաբոն | Վերին հրապարակի սալիկապատ տուն, խոհանոց և կարի սենյակ | `--city-draft lisbon` · [Քարտ](../tasks/engineering/arda-city-lisbon.md) |
+| Լիսաբոն | Վերին հրապարակի սալիկապատ տուն և խոհանոց։ Կարի սենյակի պատշգամբից արտաքին սանդուղքն իջնում է դեպի հրապարակ | `--city-draft lisbon` · [Քարտ](../tasks/engineering/arda-city-lisbon.md) |
 | Քեյփթաուն | Առագաստագործի տունը շուկայի վերևում | `--city-draft cape-town` · [Քարտ](../tasks/engineering/arda-city-cape-town.md) |
 | Ստոկհոլմ | Նավավարի դեղին տուն, ընտանեկան խոհանոց և վերին ննջասենյակ | `--city-draft stockholm` · [Քարտ](../tasks/engineering/arda-city-stockholm.md) |
 | Մոնրեալ | Վերին բակի կանաչդուռ տուն, հյուրասենյակ և բարձրացող ելք | `--city-draft montreal` · [Քարտ](../tasks/engineering/arda-city-montreal.md) |

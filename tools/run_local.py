@@ -27,7 +27,8 @@ def draft_files(name, entry, integrated):
         if path.parts[:2] != ("wwwroot", "assets") or ".." in path.parts:
             raise ValueError(f"Unexpected asset path in {name}: {path}")
         source = DRAFTS / name / path
-        if checksum(ROOT / PROJECT / path) != integrated[relative]["draft"]:
+        selected = integrated[relative]
+        if checksum(ROOT / PROJECT / path) != selected.get("release", selected["draft"]):
             raise ValueError(f"{name}: the game copy of {relative} has changed. Reconcile it before applying this draft.")
         if checksum(source) != hashes["draft"]:
             raise ValueError(f"{name}: draft file is missing or has changed: {relative}")

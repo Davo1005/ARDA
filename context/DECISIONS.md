@@ -1,5 +1,9 @@
 # Founder decisions and open commitments
 
+## December 15 city work
+
+The founder asked to push the previous game and context changes to GitHub before continuing work on the worlds. The CO selected Yerevan and Lisbon for the open second-exit check. One route now crosses the potters' lane to the market. The other descends the exterior tiled stair from the sewing room to the square. [City handoff and playtest](RESIDENTIAL-MULTIPLAYER.md)
+
 ## December 14 gameplay update
 
 The founder supplied a visual reference for the weapons in the original roster and requested an AWP scope, crouching, sprinting, a speed bonus while holding a knife, and silent city ambience and movement. The match and lobby now use the roster from the [original equipment brief](../tasks/company/arda-ten-worlds.md). The team chose the M4A4 as the default, 3× magnification for the AWP and an 18% movement bonus for the four knives. [Controls and local access](START-HERE.md)
