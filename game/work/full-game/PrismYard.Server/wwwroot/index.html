@@ -330,9 +330,12 @@
     <dialog id="postcard-preview" aria-labelledby="postcard-preview-label">
       <div class="postcard-preview-bar">
         <h2 id="postcard-preview-label"></h2>
+        <button id="journal-photo-zoom" class="dark-button" type="button" aria-pressed="false" aria-controls="journal-photo-viewport" hidden>Actual size</button>
         <button id="postcard-preview-close" class="dark-button" type="button" autofocus>Close postcard</button>
       </div>
-      <img id="postcard-preview-image" alt="">
+      <div id="journal-photo-viewport" role="region" aria-labelledby="postcard-preview-label">
+        <img id="postcard-preview-image" alt="">
+      </div>
     </dialog>
     <p id="journal-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p id="postcard-status" role="status" aria-live="polite" aria-atomic="true"></p>

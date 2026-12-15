@@ -48,18 +48,17 @@ function downloadPostcard(blob, world) {
 export function connectExplorePostcard(view, button, status, preview) {
   let current = null;
   let latestUrl = null;
+  let latestAlt = "";
 
   function releasePreview() {
-    if (preview.dialog.open) preview.dialog.close();
-    preview.image.removeAttribute("src");
-    preview.image.alt = "";
+    if (latestUrl && preview.photoViewer.source === latestUrl) preview.photoViewer.dismiss();
     preview.thumb.removeAttribute("src");
     if (latestUrl) URL.revokeObjectURL(latestUrl);
     latestUrl = null;
     preview.open.hidden = true;
     preview.empty.hidden = false;
     preview.label.textContent = "";
-    preview.title.textContent = "";
+    latestAlt = "";
   }
 
   function remember(blob, city, place) {
@@ -68,22 +67,17 @@ export function connectExplorePostcard(view, button, status, preview) {
     latestUrl = url;
     const label = place ? city + " · " + place : city;
     preview.label.textContent = label;
-    preview.title.textContent = label;
-    preview.image.alt = "Explore postcard from " + (place ? place + ", " + city : city);
+    latestAlt = "Explore postcard from " + (place ? place + ", " + city : city);
     preview.thumb.src = url;
     preview.empty.hidden = true;
     preview.open.hidden = false;
   }
 
   preview.open.addEventListener("click", () => {
-    if (!latestUrl || preview.dialog.open) return;
-    preview.image.src = latestUrl;
-    preview.dialog.showModal();
-    preview.close.focus({preventScroll:true});
-  });
-  preview.close.addEventListener("click", () => preview.dialog.close());
-  preview.dialog.addEventListener("close", () => {
-    if (!preview.dialog.open) preview.image.removeAttribute("src");
+    if (latestUrl) preview.photoViewer.show({
+      src:latestUrl, label:preview.label.textContent, alt:latestAlt,
+      restoreFocus:() => preview.open.focus({preventScroll:true})
+    });
   });
 
   button.addEventListener("click", async () => {
@@ -115,9 +109,7 @@ export function connectExplorePostcard(view, button, status, preview) {
       current = null;
       button.disabled = true;
       status.textContent = "";
-      if (keepPreview) {
-        if (preview.dialog.open) preview.dialog.close();
-      } else releasePreview();
+      if (!keepPreview) releasePreview();
     }
   };
 }

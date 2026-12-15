@@ -112,8 +112,17 @@ The Bicycle walk leads through both ends of the market, across the workshop lane
 
 The Kiln walk follows the paper hall to the moon-jar studio, along the drying rack and out into the courtyard. Two invited players entered from opposite ends and confirmed each other's positions at all 13 checkpoints. Visitors can resume the walk beside the rack and finish on foot. [Portrait walk](../../game/verification/arda-cities/seoul-kiln-walk/courtyard-phone.png) · [Walk photographs](../../game/verification/arda-cities/seoul-kiln-walk/paper-to-courtyard.jpg) · [Playtest](../../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
-## Next in line
+## Field journal album photographs
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | JOURNAL-ALBUM-PHOTO | Web client · PM 10 | Open a collected venue photograph at a readable size from the stamp album. Check keyboard and touch dismissal, focus and the saved postcard when returning to the album. |
+
+A stamped venue opens its full photograph on demand. Visitors can view it at native size and return to the same album card. [Desktop album photograph](../../game/verification/arda-cities/journal-album-photo/first-earned-photo.jpg) · [Phone view](../../game/verification/arda-cities/journal-album-photo/phone.png) · [Playtest](../../game/verification/arda-cities/journal-album-photo/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| YEREVAN-STATION-WAITING-ROOM | World design · PM 06 | Open a waiting room off the station platform with benches, a timetable and a second door toward the clockmaker’s market. Find both doors from player height, walk through from both team spawns and repeat the original Station walk. |
+| GYUMRI-COPPERSMITH-LANE | City artist · PM 06 | Give the coppersmith’s street frontage a walkable workroom with hammered bowls and copper pans. Walk from the carriage arch to the workbench, then return to the public lane by the side door. |

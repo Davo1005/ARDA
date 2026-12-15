@@ -21,7 +21,7 @@ export function journalPlaceForWorld(world) {
 const prefix = "arda.field-journal.v1.";
 const stampKey = place => prefix + place.world + "." + place.room;
 
-export function connectFieldJournal({button, panel, list, progress, status, filter, instruction, empty, latestPostcard, travel, describeWalk}) {
+export function connectFieldJournal({button, panel, list, progress, status, filter, instruction, empty, latestPostcard, photoViewer, travel, describeWalk}) {
   let stamps = new Set();
   const sessionOnly = new Set();
   let currentWorld, target, sceneReady, loadFailed, destinations;
@@ -72,7 +72,27 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
         photo.width = 552;
         photo.height = 260;
         photo.loading = "lazy";
-        row.append(photo, title);
+        const opener = document.createElement("button");
+        opener.type = "button";
+        opener.dataset.photo = place.world;
+        opener.setAttribute("aria-haspopup", "dialog");
+        opener.setAttribute("aria-controls", "postcard-preview");
+        opener.setAttribute("aria-label", "Enlarge photograph · " + title.textContent);
+        opener.append(photo);
+        opener.addEventListener("click", () => {
+          const offset = opener.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+          photoViewer.show({
+            src:"./assets/field-journal/full/" + place.world + ".webp", fallback:photo.src,
+            label:title.textContent, alt:place.name + " in " + place.city, album:true,
+            restoreFocus() {
+              // A new stamp in another tab can replace this grid while the viewer is open.
+              const current = list.querySelector('[data-photo="' + CSS.escape(place.world) + '"]');
+              if (current) panel.scrollTop += current.getBoundingClientRect().top - panel.getBoundingClientRect().top - offset;
+              (current ?? filter).focus({preventScroll:true});
+            }
+          });
+        });
+        row.append(opener, title);
       } else {
         const state = document.createElement("span");
         const clue = document.createElement("p");
@@ -119,10 +139,12 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
       if (walksOnly) empty.textContent = "No guided walks are available here.";
       else empty.textContent = album ? "Earn a stamp to add its photograph to your album." : "You have a stamp from every place in the journal.";
     }
-    if (focused.walk || focused.destination) {
-      const selector = focused.walk ? '[data-walk="'+CSS.escape(focused.walk)+'"]' : '[data-destination="'+CSS.escape(focused.destination)+'"]';
-      const next = list.querySelector(selector);
-      (next ?? panel).focus({preventScroll:true});
+    for (const key of ["photo", "walk", "destination"]) {
+      if (focused[key]) {
+        const next = list.querySelector('[data-' + key + '="' + CSS.escape(focused[key]) + '"]');
+        (next ?? panel).focus({preventScroll:true});
+        break;
+      }
     }
   }
 

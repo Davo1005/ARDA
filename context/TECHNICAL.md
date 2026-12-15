@@ -74,6 +74,10 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Field journal photographs
+
+The eleven stamp cards use 552 × 260 thumbnails. Opening a card loads the original game photograph from `assets/field-journal/full/`. **Actual size** lets visitors pan photographs on smaller displays. Stamps use the existing per-room local storage keys. The latest saved postcard belongs to the active Explore visit. Run `python game/qa/journal_album_photo_check.py http://127.0.0.1:5081 --channel chrome` to check photo loading, zoom, dismissal and the saved postcard. [Album playtest](../game/verification/arda-cities/journal-album-photo/playtest.json)
+
 ### Editing the trailer
 
 The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.

@@ -3,6 +3,7 @@ import { connectExploreTouch } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
 import {connectCityWalk} from "./city-walk-guide.js";
 import {locatePostcardPlaces} from "./postcard-places.js";
+import {connectJournalPhotoViewer} from "./journal-photo-viewer.js";
 import {connectExplorePostcard} from "./explore-postcard.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
 import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
@@ -145,16 +146,19 @@ element("inspect-arrival-dismiss").addEventListener("click",()=>{
   clearArrivalClue();
   inspectionView.focus({preventScroll:true});
 });
+const photoViewer=connectJournalPhotoViewer({
+  dialog:element("postcard-preview"), image:element("postcard-preview-image"), title:element("postcard-preview-label"),
+  close:element("postcard-preview-close"), zoom:element("journal-photo-zoom"), viewport:element("journal-photo-viewport")
+});
 const postcard=connectExplorePostcard(inspectionView,element("inspect-postcard"),element("postcard-status"),{
   empty:element("journal-latest-empty"), open:element("journal-postcard-open"), thumb:element("journal-postcard-thumb"),
-  label:element("journal-postcard-label"), dialog:element("postcard-preview"), image:element("postcard-preview-image"),
-  title:element("postcard-preview-label"), close:element("postcard-preview-close")
+  label:element("journal-postcard-label"), photoViewer
 });
 const journal=connectFieldJournal({
   button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),
   progress:element("journal-progress"), status:element("journal-status"),
   filter:element("journal-filter"), instruction:element("journal-instruction"), empty:element("journal-empty"), latestPostcard:element("journal-latest"),
-  travel:travelFromJournal, describeWalk:world=>walkGuide.describe(world)
+  photoViewer, travel:travelFromJournal, describeWalk:world=>walkGuide.describe(world)
 });
 const walkGuide=connectCityWalk({
   button:element("station-walk-toggle"), panel:element("station-walk"), stop:element("station-walk-stop"),
@@ -202,6 +206,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   previousCityButton.hidden=true;
   clearArrivalClue();
   exploreTouch.clear();
+  photoViewer.dismiss(false);
   postcard.clear(keepPostcard);
   visitPlace.hidden=true;
   visitPlace.onclick=null;

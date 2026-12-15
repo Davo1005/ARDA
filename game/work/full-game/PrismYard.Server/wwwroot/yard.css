@@ -273,6 +273,23 @@ dialog dd{margin:0;font-size:14px}
 #postcard-preview[open] { display: grid; gap: 8px; }
 .postcard-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #postcard-preview-label { margin: 0; font-size: clamp(16px, 2vw, 24px); }
+#journal-photo-viewport { min-width: 0; min-height: 0; }
+#postcard-preview-image { margin-inline: auto; }
+#postcard-preview.album-photo-view[open] {
+  width: min(1120px, calc(100vw - 12px)); max-width: calc(100vw - 12px);
+  max-height: calc(100dvh - 12px); padding: 0; gap: 0; overflow: hidden;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.album-photo-view .postcard-preview-bar { flex-wrap: wrap; gap: 4px 8px; padding: 6px 10px; }
+.album-photo-view #postcard-preview-label { flex: 1 1 15ch; }
+#journal-photo-zoom { min-height: 44px; padding: 4px 10px; }
+#journal-photo-zoom[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+.album-photo-view #journal-photo-viewport { overflow: auto; overscroll-behavior: contain; background: #121719; }
+#postcard-preview.photo-actual-size #postcard-preview-image { max-width: none; max-height: none; }
+.photo-actual-size #journal-photo-viewport:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+@media (max-width: 520px) {
+  .album-photo-view #postcard-preview-label { flex-basis: 100%; }
+}
 #postcard-preview-close { flex: none; min-height: 44px; padding: 4px 10px; }
 #postcard-preview-image {
   display: block; width: auto; height: auto; max-width: 100%;
@@ -289,6 +306,15 @@ dialog dd{margin:0;font-size:14px}
 #journal-places p { grid-column: 1/-1; margin: 0; font-size: 13px; color: var(--muted); }
 #journal-places .journal-actions { display: flex; flex-wrap: wrap; gap: 4px 8px; grid-column: 1/-1; }
 #journal-places button { grid-column: 1/-1; justify-self: start; min-height: 36px; margin-top: 3px; padding: 4px 12px; }
+#journal-places button[data-photo] {
+  position: relative; justify-self: stretch; padding: 0; margin: 0; border: 0;
+  background: transparent; cursor: zoom-in;
+}
+#journal-places button[data-photo]::after {
+  content: "Enlarge"; position: absolute; right: 5px; bottom: 5px;
+  padding: 3px 6px; border-radius: 2px; background: #152121ed; color: white; font-size: 12px;
+}
+#journal-places button[data-photo]:hover img { border-color: var(--cyan); }
 @media (any-pointer: coarse) {
   #journal-places button { min-height: 44px; }
 }
