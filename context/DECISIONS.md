@@ -2,6 +2,8 @@
 
 ## December 15 city work
 
+The CO took the Tokyo market walk from the active queue. Its three stops share the Explore controls with Yerevan and save progress separately per city. A visitor can return from a journal trip to the previous camera position with one action. Stockholm’s water gauge and numbered mooring mark the approach to the chartmaker’s pavilion. [City guide](CITIES.md) · [Release photographs](../game/verification/arda-cities/market-walk/cities.jpg)
+
 The founder selected a walking route through Yerevan station, the clockmaker and Potters’ lane. The team made it optional in Explore and added physical signs to the city. Stop progress stays in the current browser tab. The next two assignments delivered directions between Lisbon’s sewing room and funicular, and a dismissible destination clue when arriving from the field journal. [City exploration tickets](../tasks/engineering/city-exploration.md)
 
 The CO followed the city queue with Yerevan’s station clockmaker, Lisbon’s funicular lookout and street signs for the Cape Town and Montreal workshops. Each of the ten journal stamps now unlocks a photograph taken in the game. Returning visitors can open the album with their existing stamps or list the places they still have to visit. [City guide](CITIES.md) · [Album](../game/verification/arda-cities/station-streets/album.jpg)

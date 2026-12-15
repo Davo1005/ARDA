@@ -3,6 +3,7 @@ import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {buildPrintHall, printHallMaterials} from "./print-hall.js";
 
 const district = layout.district;
+const hasLanternCourt = layout.rooms.some(room => room.id === "lantern-court");
 const portalHeight = 2.55;
 
 function floor(model, material, x0, z0, x1, z1, height = -.035) {
@@ -88,7 +89,10 @@ function counters(model, item) {
       box(model,"vermilion",x+i*.9+.12,h+.202,z,.20,.018,.24);
     } else {
       box(model,"wood",x,h+.18,z+i*1.35,.85,.22,1.10);
-      for (const offset of [-.22,.22]) box(model,"steel",x,h+.32,z+i*1.35+offset,.57,.09,.19);
+      // Lantern Court supplies the fish and ice for the live market walk.
+      if (!hasLanternCourt) for (const offset of [-.22,.22]) {
+        box(model,"steel",x,h+.32,z+i*1.35+offset,.57,.09,.19);
+      }
     }
   }
 }

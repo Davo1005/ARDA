@@ -319,11 +319,14 @@ dialog dd{margin:0;font-size:14px}
 }
 
 @media (pointer: coarse) and (max-width: 520px) {
-  #inspect-panel { width: calc(100% - 12px); padding: 8px; }
+  #inspect-panel[open] { width: calc(100vw - 12px); max-width: calc(100vw - 12px); padding: 8px; }
   .inspect-toolbar { gap: 4px 6px; justify-content: flex-start; margin-bottom: 6px; }
   .inspect-toolbar > button { min-height: 44px; padding-inline: 9px; }
   #station-walk { position: relative; display: block; padding: 6px 8px; }
   .station-walk-copy strong { padding-right: 62px; }
   #station-walk-bearing { position: absolute; right: 8px; top: 5px; }
-  #station-walk-restart { margin-top: 4px; }
+  #station-walk:has(#station-walk-restart:not([hidden])) strong {
+    display: flex; align-items: center; min-height: 44px; padding-right: 96px;
+  }
+  #station-walk-restart { position: absolute; top: 6px; right: 8px; min-height: 44px; }
 }

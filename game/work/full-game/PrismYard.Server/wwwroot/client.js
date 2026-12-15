@@ -1,7 +1,7 @@
 import { ArenaView } from "./arena.js";
 import { connectExploreTouch } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
-import {connectStationWalk} from "./station-walk-guide.js";
+import {connectCityWalk} from "./city-walk-guide.js";
 import {connectExplorePostcard} from "./explore-postcard.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
 import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
@@ -134,6 +134,7 @@ const inspectionPanel=element("inspect-panel"), inspectionView=element("inspect-
 const exploreTouch=connectExploreTouch(element("inspect-touch"));
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
+const previousCityButton=element("journal-city-return");
 const arrival=element("inspect-arrival"), arrivalText=element("inspect-arrival-text");
 function clearArrivalClue() {
   arrival.hidden=true;
@@ -149,13 +150,14 @@ const journal=connectFieldJournal({
   progress:element("journal-progress"), status:element("journal-status"),
   filter:element("journal-filter"), empty:element("journal-empty"), travel:travelFromJournal
 });
-const stationGuide=connectStationWalk({
+const walkGuide=connectCityWalk({
   button:element("station-walk-toggle"), panel:element("station-walk"), stop:element("station-walk-stop"),
   clue:element("station-walk-clue"), bearing:element("station-walk-bearing"), arrow:element("station-walk-arrow"),
   distance:element("station-walk-distance"), restart:element("station-walk-restart"),
-  focusView:()=>inspectionView.focus({preventScroll:true}), closeJournal:()=>journal.escape()
+  focusView:()=>inspectionView.focus({preventScroll:true}),
+  onOpen:()=>{journal.escape(); clearArrivalClue()}
 });
-element("journal-toggle").addEventListener("click",()=>{if(!element("field-journal").hidden)stationGuide.hide()});
+element("journal-toggle").addEventListener("click",()=>{if(!element("field-journal").hidden)walkGuide.hide()});
 let inspectionArena;
 const inspectionHelp=element("inspect-hint").textContent;
 
@@ -191,12 +193,13 @@ function closeInspection(restoreFocus=true) {
   const current=inspection;
   inspection=null;
   if(!current)return;
+  previousCityButton.hidden=true;
   clearArrivalClue();
   exploreTouch.clear();
   postcard.clear();
   visitPlace.hidden=true;
   visitPlace.onclick=null;
-  stationGuide.close();
+  walkGuide.close();
   journal.close();
   current.camera?.clear();
   cancelAnimationFrame(current.frame);
@@ -207,16 +210,33 @@ function closeInspection(restoreFocus=true) {
 
 function travelFromJournal(world) {
   if(inspection?.opener!==lobbyInspect || socket || !worldChoices.some(choice=>choice.key===world))return;
+  let previousVisit=inspection.previousVisit;
+  if((inspection.ready || (!previousVisit && !inspection.fromJournal)) && world!==inspection.world){
+    previousVisit={world:inspection.world,fromJournal:inspection.fromJournal,
+      camera:inspection.camera,revision:inspection.revision};
+  }
+  if(previousVisit?.world===world)previousVisit=null;
   closeInspection(false);
-  void openInspection(lobbyInspect,world);
+  void openInspection(lobbyInspect,{world,previousVisit});
 }
 
-async function openInspection(opener,destinationWorld) {
+previousCityButton.addEventListener("click",()=>{
+  const previousVisit=inspection?.previousVisit;
+  if(!previousVisit || socket)return;
+  closeInspection(false);
+  void openInspection(lobbyInspect,{world:previousVisit.world,previousVisit,returning:true});
+});
+
+async function openInspection(opener,{world:destinationWorld,previousVisit=null,returning=false}={}) {
   if(inspection||connecting||!worldField.value||(socket&&(snapshot?.phase!=="waiting"||snapshot.players.length!==1)))return;
   const request=++inspectionRequest;
   const world=destinationWorld??identity?.roomConfig?.world??lobbyInspectionTarget().world;
-  const current={opener,world,name:inspectionWorldName(world),fromJournal:Boolean(destinationWorld),sample:false,camera:null,frame:0};
+  const fromJournal=returning ? previousVisit.fromJournal : Boolean(destinationWorld);
+  const current={opener,world,name:inspectionWorldName(world),fromJournal,previousVisit,ready:false,sample:false,camera:null,frame:0};
   inspection=current;
+  previousCityButton.hidden=!previousVisit;
+  previousCityButton.disabled=returning;
+  if(previousVisit)previousCityButton.textContent="Back to "+inspectionWorldName(previousVisit.world);
   const destinations=opener===lobbyInspect && !socket ? new Set(worldChoices.map(choice=>choice.key)) : null;
   journal.begin(world,destinations);
   // A reused canvas must not display the previous world while the next layout is loading.
@@ -236,24 +256,24 @@ async function openInspection(opener,destinationWorld) {
     await inspectionArena.setArena(layout);
     if(request!==inspectionRequest)return;
     const place=inspectionArena.scene?.explorePlace;
-    const startPose=(destinationWorld && place) || landmark || {
+    const sameRevision=returning && previousVisit.revision===layout.mapRevision;
+    const savedCamera=sameRevision ? previousVisit.camera : null;
+    const startPose=(fromJournal && place) || landmark || {
       x:own.x+3*Math.sin(own.yaw),z:own.z+3*Math.cos(own.yaw),yaw:wrapYaw(own.yaw+Math.PI)
     };
-    const entranceCamera=new SoloCamera(layout,startPose);
+    // Keep the original footing and heading only while the same geometry is loaded.
+    const entranceCamera=savedCamera ?? new SoloCamera(layout,startPose);
     current.camera=entranceCamera;
     const clue=journal.locate(layout,place,walkSurfaceHeight);
-    if(destinationWorld && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
-    if(world==="yerevan" && place && layout.rooms?.some(room=>room.id==="station-clockmakers-room")){
-      stationGuide.ready(pose=>{
-        clearExploreInput();
-        clearArrivalClue();
-        current.camera=new SoloCamera(layout,pose);
-      });
-    }
+    if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
+    walkGuide.ready(layout,place,pose=>{
+      clearExploreInput();
+      current.camera=new SoloCamera(layout,pose);
+    });
     if(place){
       visitPlace.textContent="Visit "+place.name;
       visitPlace.onclick=()=>{
-        stationGuide.leavePath();
+        walkGuide.leavePath();
         current.camera=new SoloCamera(layout,place);
         inspectionView.focus({preventScroll:true});
       };
@@ -267,7 +287,7 @@ async function openInspection(opener,destinationWorld) {
       const pose=current.camera.step((now-previous)/1000,exploreTouch);
       const walked=pose.x!==x || pose.z!==z;
       if(walked)journal.moved(pose);
-      stationGuide.update(pose,walked);
+      walkGuide.update(pose,walked);
       previous=now;
       inspectionArena.render(pose,[own],pose.yaw,now,false);
       current.frame=requestAnimationFrame(draw);
@@ -275,7 +295,15 @@ async function openInspection(opener,destinationWorld) {
     const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
     if(request!==inspectionRequest)return;
     draw(firstFrame);
-    if(destinationWorld && clue && current.camera===entranceCamera){
+    current.ready=true;
+    current.revision=layout.mapRevision;
+    if(returning){
+      current.previousVisit=null;
+      previousCityButton.hidden=true;
+      if(previousVisit.camera && !sameRevision)
+        element("journal-status").textContent="The city was updated. You are back at the entrance.";
+    }
+    if(destinationWorld && !returning && clue && current.camera===entranceCamera){
       arrival.hidden=false;
       arrivalText.textContent=clue;
     }
@@ -284,7 +312,12 @@ async function openInspection(opener,destinationWorld) {
       ? "Hold the Walk arrows to move and the Turn arrows to look around."
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");
   }catch{
-    if(inspection===current)element("inspect-hint").textContent="Could not load this area. Exit exploration and try again.";
+    if(inspection===current){
+      previousCityButton.disabled=false;
+      element("inspect-hint").textContent=previousVisit
+        ? "Could not load this area. Return to "+inspectionWorldName(previousVisit.world)+" or choose a city in the journal."
+        : "Could not load this area. Exit exploration and try again.";
+    }
   }
 }
 for(const id of ["inspect-lobby","inspect-waiting"]){
@@ -293,7 +326,7 @@ for(const id of ["inspect-lobby","inspect-waiting"]){
 element("inspect-close").addEventListener("click",()=>closeInspection());
 inspectionPanel.addEventListener("cancel",event=>{
   event.preventDefault();
-  if(!journal.escape()&&!stationGuide.escape())closeInspection();
+  if(!journal.escape()&&!walkGuide.escape())closeInspection();
 });
 inspectionPanel.addEventListener("close",()=>{if(!inspectionPanel.open&&inspection)closeInspection()});
 inspectionView.addEventListener("keydown",event=>{

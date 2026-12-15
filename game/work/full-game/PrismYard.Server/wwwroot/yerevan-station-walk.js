@@ -1,6 +1,8 @@
 // Positions are metres in Yerevan Station. The approach to the shelf ends
 // facing the pottery across the lane, with the house doorway at the visitor's back.
 export const stationWalk = {
+  city: "Yerevan", label: "Station walk", room: "station-clockmakers-room",
+  progressKey: "arda.station-walk.v1", finishClue: "You reached the pottery shelf in Potters’ lane.",
   start: {x: -2, z: 12, yaw: 0},
   stops: [
     {

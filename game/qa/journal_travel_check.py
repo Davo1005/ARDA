@@ -8,7 +8,7 @@ def ready(page, city):
     page.wait_for_function("""city =>
       document.querySelector('#inspect-title').textContent === 'Explore '+city &&
       !document.querySelector('#inspect-place').hidden &&
-      document.querySelector('#inspect-hint').textContent !== 'Loading the areaâ€¦'
+      !document.querySelector('#inspect-postcard').disabled
     """, arg=city)
 
 
@@ -22,14 +22,38 @@ def check(browser, origin, touch):
     page.locator("#arda-intro-skip").click()
     page.locator("#world").select_option("yerevan")
     lobby = page.locator("#inspect-lobby")
+    # Observe the production renderer without changing camera input or movement.
+    page.evaluate("""async () => {
+        const {ArenaView} = await import('/arena.js');
+        const render = ArenaView.prototype.render;
+        ArenaView.prototype.render = function(player, ...args) {
+            if (this.canvas.id === 'inspect-view') window.journalPose = [player.x, player.y, player.z, player.yaw];
+            return render.call(this, player, ...args);
+        };
+    }""")
     lobby.click()
     ready(page, "Yerevan")
 
     clue = page.locator("#inspect-arrival-text")
     arrival = page.locator("#inspect-arrival")
     dismiss = page.get_by_role("button", name="Dismiss arrival clue")
+    back = page.locator("#journal-city-return")
     page.locator("#inspect-place").click()
-    assert not arrival.is_visible()
+    assert not arrival.is_visible() and not back.is_visible()
+    page.evaluate("() => new Promise(requestAnimationFrame)")
+    entrance_pose = page.evaluate("journalPose")
+    if touch:
+        page.get_by_role("button", name="Turn right").tap()
+        page.get_by_role("button", name="Walk backward").tap()
+    else:
+        for key in ["ArrowRight", "s"]:
+            page.keyboard.down(key)
+            page.wait_for_timeout(180)
+            page.keyboard.up(key)
+    page.wait_for_function("p => journalPose[3] !== p[3] && (journalPose[0] !== p[0] || journalPose[2] !== p[2])", arg=entrance_pose)
+    # Let a short touch tap finish before saving the expected feet position.
+    page.wait_for_timeout(180)
+    yerevan_pose = page.evaluate("journalPose")
 
     def open_journal():
         toggle = page.locator("#journal-toggle")
@@ -38,6 +62,27 @@ def check(browser, origin, touch):
         else:
             toggle.focus()
             page.keyboard.press("Enter")
+
+    def go_back(city):
+        assert back.inner_text() == "Back to " + city
+        if touch:
+            assert back.evaluate("""b => {
+                const r = b.getBoundingClientRect(), panel = b.closest('dialog').getBoundingClientRect();
+                return r.height >= 44 && r.top >= panel.top && r.bottom <= panel.bottom &&
+                    b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
+            }""")
+            back.tap()
+        else:
+            page.locator("#inspect-view").focus()
+            for _ in range(12):
+                if back.evaluate("b => b === document.activeElement"):
+                    break
+                page.keyboard.press("Shift+Tab")
+            assert back.evaluate("b => b === document.activeElement")
+            page.keyboard.press("Enter")
+        ready(page, city)
+        assert page.evaluate("document.activeElement.id") == "inspect-view"
+        assert not back.is_visible() and not arrival.is_visible()
 
     def travel(world):
         action = page.locator(f'#journal-places button[data-destination="{world}"]')
@@ -80,6 +125,19 @@ def check(browser, origin, touch):
     assert page.locator("#journal-progress").inner_text() == f"1/{total}"
     assert page.evaluate("document.activeElement.id") == "inspect-view"
     assert arrival.is_visible() and clue.inner_text() == seoul_clue
+    # Visiting the current city's entrance again retains the useful cross-city return.
+    open_journal()
+    travel("seoul")
+    ready(page, "Seoul")
+    if touch:
+        page.set_viewport_size({"width": 320, "height": 568})
+    go_back("Yerevan")
+    assert page.evaluate("journalPose") == yerevan_pose
+    assert page.locator("#world").input_value() == "yerevan"
+    assert page.locator("#journal-progress").inner_text() == f"1/{total}"
+    open_journal()
+    travel("seoul")
+    ready(page, "Seoul")
     if touch:
         # The arrival clue, dismissal and all movement buttons fit at narrow phone sizes.
         for width, height in [(390, 780), (320, 568)]:
@@ -136,12 +194,24 @@ def check(browser, origin, touch):
         ready(page, "Stockholm")
         assert page.locator("#journal-progress").inner_text() == f"1/{total}"
     assert arrival.is_visible() and clue.inner_text() == stockholm_clue
+    # The last successfully explored city replaces the older return point.
+    assert back.inner_text() == "Back to Seoul"
+    stockholm_pose = page.evaluate("journalPose")
     if not touch:
         open_journal()
         page.route("**/api/arena?world=rio-de-janeiro", lambda route: route.fulfill(status=503, body="Unavailable"))
         travel("rio-de-janeiro")
         page.wait_for_function("document.querySelector('#inspect-hint').textContent.startsWith('Could not load')")
         assert not arrival.is_visible() and not clue.text_content()
+        assert back.inner_text() == "Back to Stockholm"
+        # A failed return may be retried without losing the original location.
+        page.route("**/api/arena?world=stockholm", lambda route: route.fulfill(status=503, body="Unavailable"))
+        back.click()
+        page.wait_for_function("document.querySelector('#inspect-hint').textContent.startsWith('Could not load')")
+        assert back.is_enabled()
+        page.unroute("**/api/arena?world=stockholm")
+        go_back("Stockholm")
+        assert page.evaluate("journalPose") == stockholm_pose
         # A fresh trip after failure shows the correct clue again.
         open_journal()
         travel("seoul")
@@ -160,11 +230,54 @@ def check(browser, origin, touch):
         travel("melbourne")
         ready(page, "Melbourne")
         assert not arrival.is_visible() and not clue.text_content()
+
+        # A sloping floor has a distinct standing height, even inside the same street.
+        open_journal()
+        travel("cape-town")
+        ready(page, "Cape Town")
+        cape_entrance = page.evaluate("journalPose")
+        page.keyboard.down("w")
+        try:
+            page.wait_for_function("journalPose[1] > .65")
+        finally:
+            page.keyboard.up("w")
+        page.keyboard.down("ArrowRight")
+        page.wait_for_timeout(190)
+        page.keyboard.up("ArrowRight")
+        cape_pose = page.evaluate("journalPose")
+        open_journal()
+        travel("stockholm")
+        ready(page, "Stockholm")
+        go_back("Cape Town")
+        assert page.evaluate("journalPose") == cape_pose
+        # A map update can put new geometry at the saved position.
+        open_journal()
+        travel("stockholm")
+        ready(page, "Stockholm")
+
+        def updated_cape(route):
+            response = route.fetch()
+            layout = response.json()
+            layout["mapRevision"] += "-updated"
+            route.fulfill(response=response, json=layout)
+
+        page.route("**/api/arena?world=cape-town", updated_cape)
+        go_back("Cape Town")
+        assert page.evaluate("journalPose") == cape_entrance
+        assert "city was updated" in page.locator("#journal-status").inner_text()
+        # Leave normally with a return still available.
+        open_journal()
+        travel("stockholm")
+        ready(page, "Stockholm")
     page.locator("#inspect-close").click()
     assert not page.locator("#inspect-panel").is_visible()
     assert not clue.text_content()
     assert page.locator("#world").input_value() == "yerevan"
     assert page.evaluate("document.activeElement.id") == "inspect-lobby"
+    lobby.click()
+    ready(page, "Yerevan")
+    assert not back.is_visible()
+    page.locator("#inspect-close").click()
     assert not errors, errors
     context.close()
 
@@ -178,4 +291,4 @@ if __name__ == "__main__":
         with playwright.chromium.launch(channel=args.channel, args=["--enable-unsafe-swiftshader"]) as browser:
             check(browser, args.origin, touch=False)
             check(browser, args.origin, touch=True)
-    print("PASS journal navigation and arrival clues with keyboard and touch, portrait controls, failed and stale trips, saved stamps and lobby return")
+    print("PASS journal travel and one-city return, exact camera restoration, keyboard and portrait touch, failed and stale loads, stamps and lobby return")

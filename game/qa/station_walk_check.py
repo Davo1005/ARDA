@@ -1,4 +1,4 @@
-"""Walk the Yerevan itinerary using the on-screen directions and browser keyboard input."""
+"""Follow a city walk with its on-screen directions on desktop and phone."""
 import argparse
 import json
 import math
@@ -7,14 +7,32 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 
-def check(browser, origin, evidence, phone=False):
+WALKS = {
+    "yerevan": {
+        "label": "Station walk", "start": [-2, 12],
+        "stops": [("Platform exit", [-2, 27]), ("Clockmaker’s bench", [-15.85, 32.55]), ("Potters’ lane", [-37.1, 57.15])],
+    },
+    "tokyo": {
+        "label": "Market walk", "start": [39, -12.05],
+        "stops": [("Fish counter", [37.85, -4.4]), ("Indigo curtains", [48.75, -1.52]), ("Soba kitchen", [48.75, -5.05])],
+    },
+}
+
+
+def check(browser, origin, evidence, world="yerevan", phone=False):
+    route = WALKS[world]
+    (first, first_pos), (second, second_pos), (third, third_pos) = route["stops"]
+    first_label, second_label, third_label = (
+        f"Stop {i} of 3 · {name}" for i, name in enumerate((first, second, third), start=1)
+    )
+    complete = route["label"] + " complete"
     viewport = {"width": 320, "height": 568} if phone else {"width": 1120, "height": 790}
     page = browser.new_page(viewport=viewport, is_mobile=phone, has_touch=phone)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(origin, wait_until="domcontentloaded")
     page.locator("#arda-intro-skip").click()
-    page.locator("#world").select_option("yerevan")
+    page.locator("#world").select_option(world)
     # Read the resulting feet position without changing camera motion or timing.
     page.evaluate("""async () => {
       const {SoloCamera} = await import('/solo-camera.js');
@@ -58,7 +76,16 @@ def check(browser, origin, evidence, phone=False):
                     return r.width >= 44 && r.height >= 44 && r.bottom <= edge.bottom &&
                         b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
                 });
-        }""")
+        }"""), panel.evaluate("""e => ({
+            stop:e.querySelector('strong').textContent, clue:e.querySelector('#station-walk-clue').textContent,
+            dialog:[e.parentNode.clientHeight, e.parentNode.scrollHeight, e.parentNode.scrollTop],
+            camera:document.querySelector('#inspect-view').getBoundingClientRect().toJSON(),
+            hint:document.querySelector('#inspect-hint').getBoundingClientRect().toJSON(),
+            controls:[...document.querySelectorAll('#inspect-touch button')].map(b => {
+                const r=b.getBoundingClientRect();
+                return [b.ariaLabel,r.bottom,document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.tagName];
+            })
+        })""")
 
     def follow_to(expected, destination):
         for _ in range(350):
@@ -91,11 +118,19 @@ def check(browser, origin, evidence, phone=False):
         assert abs(y) < .01 and math.dist((x, z), destination) < 1.7, (expected, x, y, z)
         positions.append([round(v, 3) for v in (x, y, z)])
 
+    def wait_at(point):
+        page.wait_for_function("([x,z]) => window.walkFeet && Math.hypot(walkFeet[0]-x,walkFeet[2]-z)<.02", arg=point)
+
+    if world == "tokyo":
+        # A visitor brings a saved Yerevan walk from the first itinerary release.
+        page.evaluate("sessionStorage.setItem('arda.station-walk.v1','2')")
     lobby.click()
+    toggle.wait_for()
+    assert toggle.inner_text() == route["label"]
     open_walk()
-    page.wait_for_function("window.walkFeet && Math.abs(walkFeet[0]+2) < .01 && Math.abs(walkFeet[2]-12) < .01")
-    assert title.inner_text() == "Stop 1 of 3 · Platform exit"
-    follow_to("Stop 2 of 3 · Clockmaker’s bench", (-2, 27))
+    wait_at(route["start"])
+    assert title.inner_text() == first_label
+    follow_to(second_label, first_pos)
 
     page.keyboard.press("Escape")
     assert panel.is_hidden() and page.locator("#inspect-panel").is_visible()
@@ -103,30 +138,54 @@ def check(browser, origin, evidence, phone=False):
     open_walk()
     assert feet() == before and title.inner_text().startswith("Stop 2 of 3")
     page.locator("#inspect-close").click()
+    if world == "tokyo":
+        page.locator("#world").select_option("yerevan")
+        lobby.click()
+        toggle.wait_for()
+        assert toggle.inner_text() == "Resume walk"
+        open_walk()
+        assert title.inner_text() == "Stop 3 of 3 · Potters’ lane"
+        wait_at(WALKS["yerevan"]["stops"][1][1])
+        page.locator("#inspect-close").click()
+        page.locator("#world").select_option(world)
     lobby.click()
+    toggle.wait_for()
     assert toggle.inner_text() == "Resume walk"
     open_walk()
-    page.wait_for_function("Math.abs(walkFeet[0]+2)<.02 && Math.abs(walkFeet[2]-27)<.02")
-    follow_to("Stop 3 of 3 · Potters’ lane", (-15.85, 32.55))
-    follow_to("Station walk complete", (-37.1, 57.15))
+    wait_at(first_pos)
+    follow_to(third_label, second_pos)
+    follow_to(complete, third_pos)
     assert page.locator("#station-walk-restart").is_visible()
     if phone:
-        assert any("pottery shelf is opposite" in cue for cue in checked_clues)
+        if world == "yerevan":
+            assert any("pottery shelf is opposite" in cue for cue in checked_clues)
         assert page.locator("#journal-status").inner_text().startswith("Stamp earned")
     if evidence:
         evidence.mkdir(parents=True, exist_ok=True)
         page.locator("#inspect-panel").screenshot(path=evidence/"complete.png")
     page.locator("#inspect-close").click()
+    if world == "tokyo" and phone:
+        page.locator("#world").select_option("rio-de-janeiro")
+        lobby.tap()
+        page.locator("#inspect-place").wait_for()
+        page.locator("#journal-toggle").tap()
+        page.locator('button[data-destination="tokyo"]').tap()
+        page.locator("#inspect-arrival").wait_for()
+        toggle.tap()
+        assert title.inner_text() == complete and page.locator("#inspect-arrival").is_hidden()
+        assert page.locator("#journal-city-return").inner_text() == "Back to Rio de Janeiro"
+        check_phone_layout()
+        page.locator("#inspect-close").tap()
     page.reload(wait_until="domcontentloaded")
     if page.locator("#arda-intro-skip").is_visible():
         page.locator("#arda-intro-skip").click()
-    page.locator("#world").select_option("yerevan")
+    page.locator("#world").select_option(world)
     lobby.click()
     toggle.wait_for()
     assert toggle.inner_text() == "Completed walk"
     toggle.click()
     page.locator("#station-walk-restart").click()
-    assert title.inner_text() == "Stop 1 of 3 · Platform exit"
+    assert title.inner_text() == first_label
     page.locator("#inspect-place").click()
     assert panel.is_hidden() and toggle.inner_text() == "Resume walk"
     page.locator("#inspect-close").click()
@@ -136,9 +195,11 @@ def check(browser, origin, evidence, phone=False):
     assert toggle.is_hidden()
     assert not errors, errors
     if evidence:
-        record = dict(world="yerevan", stops=["Platform exit", "Clockmaker’s bench", "Potters’ lane"],
-                      feet=positions, hiddenAndReopened=True, resumedFromPlatform=True,
+        record = dict(world=world, stops=[first, second, third],
+                      feet=positions, hiddenAndReopened=True, resumedFromFirstStop=True,
                       reloadedCompleted=True, replayed=True, browserErrors=errors)
+        if world == "tokyo":
+            record["restoredLegacyYerevanCheckpoint"] = True
         (evidence/"walk.json").write_text(json.dumps(record, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     page.close()
 
@@ -148,9 +209,10 @@ if __name__ == "__main__":
     parser.add_argument("origin")
     parser.add_argument("--channel", help="Installed Chromium channel, e.g. chrome")
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--world", choices=WALKS, default="yerevan")
     args = parser.parse_args()
     with sync_playwright() as playwright:
         with playwright.chromium.launch(channel=args.channel, args=["--enable-unsafe-swiftshader"]) as browser:
-            check(browser, args.origin, args.evidence)
-            check(browser, args.origin, None, phone=True)
-    print("PASS station walk on foot on desktop and phone, turn cues, portrait controls, resume, reload and restart")
+            check(browser, args.origin, args.evidence, world=args.world)
+            check(browser, args.origin, None, world=args.world, phone=True)
+    print(f"PASS {args.world} walk on foot on desktop and phone, turn cues, portrait controls, resume, reload and restart")

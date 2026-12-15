@@ -1,3 +1,4 @@
+import {frameSideGate, hangMarketCurtains, markFishHall, stockFishCounter} from "./market-walk-art.js";
 import map from "../../maps/tokyo.json" with {type:"json"};
 import {box,face,instance,mesh,strut} from "../../depot/geometry.js";
 
@@ -69,6 +70,9 @@ function dish(m,x,y,z,r,tempura=false) {
 
 export function addLanternCourt(scene) {
   const m=mesh("tokyo-lantern-court");
+  stockFishCounter(m,map.blocks.find(b=>b.id==="market-fish-counter"));
+  markFishHall(m,map.doors.find(d=>d.id==="market-fish-hall-south"));
+  frameSideGate(m,map.doors.find(d=>d.id==="lantern-court-loading-lane"));
   const put=(name,x,y,z,w,h,d)=>box(m,material(name),x,y,z,w,h,d);
   const brace=(name,a,b,thick)=>strut(m,material(name),a,b,thick);
   const slab=(id,name)=>{const b=anchor(id);put(name,b.x,b.h/2,b.z,b.w,b.h,b.d);return b;};
@@ -191,6 +195,7 @@ export function addLanternCourt(scene) {
     }
   }
   const lamp=slab("lamp-base","stone");
+  hangMarketCurtains(m,map.doors.find(d=>d.id==="lantern-court-entrance"),planter,lamp);
   put("beam",lamp.x,1.12,lamp.z,.11,.75,.11);
   paperLantern(m,lamp.x,1.49,lamp.z,.27,false);
   put("tile",lamp.x,2.18,lamp.z,.57,.10,.57);

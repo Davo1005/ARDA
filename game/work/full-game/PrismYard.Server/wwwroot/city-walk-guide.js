@@ -1,15 +1,12 @@
+import {marketWalk} from "./tokyo-market-walk.js";
 import {stationWalk} from "./yerevan-station-walk.js";
 
-const progressKey = "arda.station-walk.v1";
-const {start, stops} = stationWalk;
+const walks = {yerevan:stationWalk, tokyo:marketWalk};
 
-export function connectStationWalk({button, panel, stop, clue, bearing, arrow, distance, restart, focusView, closeJournal}) {
-  let reached = null;
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(progressKey));
-    if (Number.isInteger(saved) && saved >= 0 && saved <= stops.length) reached = saved;
-  } catch { /* The guide also works when browser storage is unavailable. */ }
-
+export function connectCityWalk({button, panel, stop, clue, bearing, arrow, distance, restart, focusView, onOpen}) {
+  const progress = new Map();
+  let walk;
+  let reached;
   let placeCamera;
   let onPath = false;
   let turn = 0;
@@ -18,22 +15,24 @@ export function connectStationWalk({button, panel, stop, clue, bearing, arrow, d
   function record(count) {
     reached = count;
     turn = 0;
-    try { sessionStorage.setItem(progressKey, String(count)); } catch { /* Keep progress in this page. */ }
+    progress.set(walk.progressKey, count);
+    try { sessionStorage.setItem(walk.progressKey, String(count)); } catch { /* Keep progress in this page. */ }
   }
 
   function labelButton() {
     button.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!walk) return;
     if (!panel.hidden) button.textContent = "Hide walk";
-    else if (reached === stops.length) button.textContent = "Completed walk";
-    else if (reached === null) button.textContent = "Station walk";
+    else if (reached === walk.stops.length) button.textContent = "Completed walk";
+    else if (reached === null) button.textContent = walk.label;
     else button.textContent = onPath ? "Show walk" : "Resume walk";
   }
 
   function renderStop() {
-    const next = stops[reached];
-    stop.textContent = next ? "Stop " + (reached + 1) + " of " + stops.length + " · " + next.name : "Station walk complete";
+    const next = walk.stops[reached];
+    stop.textContent = next ? "Stop " + (reached + 1) + " of " + walk.stops.length + " · " + next.name : walk.label + " complete";
     const lastTurn = next?.via?.slice(0, turn).reverse().find(corner => corner.clue);
-    clue.textContent = lastTurn?.clue ?? next?.clue ?? "You reached the pottery shelf in Potters’ lane.";
+    clue.textContent = lastTurn?.clue ?? next?.clue ?? walk.finishClue;
     bearing.hidden = !next;
     restart.hidden = !!next;
     labelButton();
@@ -54,13 +53,13 @@ export function connectStationWalk({button, panel, stop, clue, bearing, arrow, d
   }
 
   function update(pose, walked) {
-    if (!onPath || reached === stops.length || (!walked && lastPose?.yaw === pose.yaw)) return;
+    if (!onPath || reached === walk.stops.length || (!walked && lastPose?.yaw === pose.yaw)) return;
     lastPose = pose;
-    let next = stops[reached];
+    let next = walk.stops[reached];
     if (walked && Math.abs(pose.y - next.floor) <= .18 && Math.hypot(next.x - pose.x, next.z - pose.z) <= next.radius) {
       record(reached + 1);
       renderStop();
-      next = stops[reached];
+      next = walk.stops[reached];
       if (!next) return;
     }
     let corner = next.via?.[turn];
@@ -73,13 +72,13 @@ export function connectStationWalk({button, panel, stop, clue, bearing, arrow, d
   }
 
   function open() {
-    closeJournal();
+    onOpen();
     panel.hidden = false;
     if (reached === null) record(0);
-    if (!onPath && reached < stops.length) {
-      const anchor = reached ? stops[reached - 1] : start;
-      const next = stops[reached].via?.[0] ?? stops[reached];
-      const yaw = reached ? Math.atan2(next.x - anchor.x, next.z - anchor.z) : start.yaw;
+    if (!onPath && reached < walk.stops.length) {
+      const anchor = reached ? walk.stops[reached - 1] : walk.start;
+      const next = walk.stops[reached].via?.[0] ?? walk.stops[reached];
+      const yaw = reached ? Math.atan2(next.x - anchor.x, next.z - anchor.z) : walk.start.yaw;
       placeCamera({x:anchor.x, z:anchor.z, yaw});
       turn = 0;
       onPath = true;
@@ -111,7 +110,18 @@ export function connectStationWalk({button, panel, stop, clue, bearing, arrow, d
   });
 
   return {
-    ready(moveCamera) {
+    ready(layout, place, moveCamera) {
+      const route = walks[layout.world];
+      if (!route || !place || !layout.rooms?.some(room => room.id === route.room)) return;
+      walk = route;
+      if (!progress.has(walk.progressKey)) {
+        let saved;
+        try { saved = JSON.parse(sessionStorage.getItem(walk.progressKey)); } catch { /* Storage is optional. */ }
+        const valid = Number.isInteger(saved) && saved >= 0 && saved <= walk.stops.length;
+        progress.set(walk.progressKey, valid ? saved : null);
+      }
+      reached = progress.get(walk.progressKey);
+      panel.setAttribute("aria-label", walk.city + " " + walk.label.toLowerCase());
       placeCamera = moveCamera;
       button.hidden = false;
       labelButton();
@@ -126,6 +136,7 @@ export function connectStationWalk({button, panel, stop, clue, bearing, arrow, d
     close() {
       leavePath();
       placeCamera = null;
+      walk = null;
       button.hidden = true;
     }
   };

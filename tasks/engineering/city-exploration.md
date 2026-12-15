@@ -46,10 +46,20 @@ All four tickets shipped. In four invited rounds both players walked through the
 
 All three tickets shipped. In Yerevan, both a keyboard visitor and a touch visitor followed the platform, clockmaker and pottery directions. The guide resumes at the last landmark after leaving Explore. In Lisbon, visitors read the tile sign from each side, climbed the stairs to the sewing room, and walked back to the shelter. In two invited rounds both clients agreed on each player’s position at 15 Yerevan checkpoints and 16 Lisbon checkpoints. Journal arrivals show the destination clue beside the city name and keep movement focus on the camera. On a 320 × 568 viewport the full lane clue, stamp and movement controls fit together. [City views](../../game/verification/arda-cities/station-walk/routes.jpg) · [Playtest results](../../game/verification/arda-cities/station-walk/playtest.json)
 
-## Next in line
+## Tokyo market and Stockholm quay
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | TOKYO-MARKET-WALK | World design · PM 06 | Link the fish market to Lantern Court with a morning walk. Find the market counter, pass the indigo curtains and reach the soba kitchen on foot. Reuse the guide interaction and check that Tokyo and Yerevan each resume their own walk. |
 | STOCKHOLM-QUAY-LANDMARKS | City artist · PM 06 | Place a painted water gauge on the quay and a mooring number at the chartmaker’s landing. Check that visitors can spot each from the connecting path and walk past both. |
 | JOURNAL-CITY-RETURN | Web client · PM 10 | Let a journal visitor return to the city they were exploring before their latest trip. Check portrait touch, keyboard, and preservation of the originally selected lobby world. |
+
+All three tickets shipped. Both teams entered Tokyo’s fish hall, crossed the curtain and kitchen stops, and left through the side gate. A separate round crossed Stockholm’s quay and chart pavilion in opposite directions. The two clients agreed at all 25 checkpoints. The visitor returned to exactly the position and heading they had left, including on a raised quay ramp. An invited guest returned to Seoul and joined the original host. [Game photographs](../../game/verification/arda-cities/market-walk/cities.jpg) · [Return control on a phone](../../game/verification/arda-cities/market-walk/journal-return.jpg) · [Playtest results](../../game/verification/arda-cities/market-walk/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| MELBOURNE-BOOK-EXCHANGE | City artist · PM 06 | Give the tram lane a covered book exchange with a shelf of locally designed covers and a reading bench. Walk between the bookbinder’s house, the shelf and the tram stop. Check the covers at eye height and clearance around the seat. |
+| RIO-REHEARSAL-WALK | World design · PM 06 | Connect the southern market to the rehearsal courtyard. Find the tiled gate, the band’s chairs and the music stand, then leave by the western lane. Check both spawns and independent progress when switching city walks. |
+| POSTCARD-PLACE-CAPTION | Web client · PM 10 | Add the place name beneath the city on a postcard taken inside a featured venue. Outside, keep the city footer. Open downloads from both sides of a doorway and compare their camera frames and captions. |
