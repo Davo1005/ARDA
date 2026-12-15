@@ -39,9 +39,9 @@ function clock(model) {
 }
 
 function farConcourse(model) {
-  // The side wings frame an open, ribbed passage; the city is visible through it.
+  // The east wing and the arches beyond the waiting room frame the track.
   const front=32.3;
-  for(const x of [-13.3,-8.3,6.3,11.3]) {
+  for(const x of [6.3,11.3]) {
     box(model,"dusk",x,2.34,front+.39,4.84,4.68,.83);
     box(model,"archShade",x,1.77,front-.06,3.7,3.54,.16);
     box(model,"brass",x,2.61,front-.16,3.42,.055,.09);
@@ -51,16 +51,16 @@ function farConcourse(model) {
       box(model,"apricot",x+dx,3.96,front-.21,.66,.22,.78);
     }
   }
-  for(const side of [-1,1]) {
-    const wing=-1+side*9.8;
+  {
+    const wing=8.8;
     box(model,"tuff",wing,4.38,front-.26,10,.58,.66);
     box(model,"sill",wing,4.72,front-.26,10.3,.12,.83);
-    const x=-1+side*7.8;
+    const x=6.8;
     box(model,"tuff",x,5.66,front+.42,3.32,1.88,2.35);
     box(model,"roof",x,6.64,front+.42,3.60,.16,2.6);
     for(const dx of [-.94,0,.94])box(model,"archShade",x+dx,5.61,front-.78,.41,.93,.10);
   }
-  for(const z of [front,36.3,40.3]) {
+  for(const z of [40.3,44.3,48.3]) {
     const center=-1, y=2.45, rad=4.55, edge=.39;
     for(const side of [-1,1])box(model,"tuff",center+side*(rad+edge/2),y/2,z,edge,y,.42);
     for(let i=0;i<21;i++) {
@@ -72,14 +72,14 @@ function farConcourse(model) {
     }
   }
   for(const side of [-1,1]){
-    box(model,"postEdge",-1+side*4.68,2.44,36.4,.09,.11,8.6);
-    box(model,"apricot",-1+side*4.84,.15,36.4,.63,.28,8.75);
+    box(model,"postEdge",-1+side*4.68,2.44,44.4,.09,.11,8.6);
+    box(model,"apricot",-1+side*4.84,.15,44.4,.63,.28,8.75);
   }
   box(model,"slabWarm",-1,-.037,34.2,10.0,.06,18.5);
   for(const z of [27,30,33,36,39])box(model,"sill",-1,.001,z,9.5,.009,.053);
   // Low lights recede past the walkable platform. The wires dip between masts.
   for(const x of [-3.5,2.1]) {
-    for(const z of [25.5,36.6,47.7,58.8,69.9]) {
+    for(const z of (x<0?[25.5,47.7,58.8,69.9]:[25.5,36.6,47.7,58.8,69.9])) {
       box(model,"postEdge",x,1.45,z,.095,2.9,.095);
       box(model,"brass",x,2.96,z,.31,.12,.27);
       box(model,"lampGlass",x,2.85,z,.22,.12,.18);

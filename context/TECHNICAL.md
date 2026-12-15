@@ -78,6 +78,8 @@ For Seoul, pass `--world seoul` to the station walk check. The route passes thro
 
 The eleven stamp cards use 552 × 260 thumbnails. Opening a card loads the original game photograph from `assets/field-journal/full/`. **Actual size** lets visitors pan photographs on smaller displays. Stamps use the existing per-room local storage keys. The latest saved postcard belongs to the active Explore visit. Run `python game/qa/journal_album_photo_check.py http://127.0.0.1:5081 --channel chrome` to check photo loading, zoom, dismissal and the saved postcard. [Album playtest](../game/verification/arda-cities/journal-album-photo/playtest.json)
 
+The Yerevan waiting room is an optional platform-to-market passage. The places check walks both spawns through the two doors in both directions. Run the original station walk with `--world yerevan` and the venue postcard check for the platform door, room and market exit. [Waiting room playtest](../game/verification/arda-cities/yerevan-waiting-room/playtest.json)
+
 ### Editing the trailer
 
 The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.

@@ -297,7 +297,7 @@ function stationDetails(platform) {
     }
   }
   // People beyond the far concourse keep the walking platform and signs clear.
-  for(const [x,z,h,coat] of [[-3.5,29.8,1.04,"coatMoss"],[-2.82,30.2,.99,"coatUmber"],[2.50,34.9,1.03,"coatIndigo"]]) {
+  for(const [x,z,h,coat] of [[-6.55,29.8,1.04,"coatMoss"],[-7.23,30.2,.99,"coatUmber"],[2.50,34.9,1.03,"coatIndigo"]]) {
     box(m,coat,x,.83*h,z,.36,.81*h,.27);
     box(m,"hat",x,1.54*h,z,.23,.19,.23);
     box(m,"shadedFace",x,1.40*h,z-.035,.18,.19,.19);

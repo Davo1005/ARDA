@@ -120,9 +120,18 @@ The Kiln walk follows the paper hall to the moon-jar studio, along the drying ra
 
 A stamped venue opens its full photograph on demand. Visitors can view it at native size and return to the same album card. [Desktop album photograph](../../game/verification/arda-cities/journal-album-photo/first-earned-photo.jpg) · [Phone view](../../game/verification/arda-cities/journal-album-photo/phone.png) · [Playtest](../../game/verification/arda-cities/journal-album-photo/playtest.json)
 
-## Next in line
+## Yerevan station waiting room
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | YEREVAN-STATION-WAITING-ROOM | World design · PM 06 | Open a waiting room off the station platform with benches, a timetable and a second door toward the clockmaker’s market. Find both doors from player height, walk through from both team spawns and repeat the original Station walk. |
-| GYUMRI-COPPERSMITH-LANE | City artist · PM 06 | Give the coppersmith’s street frontage a walkable workroom with hammered bowls and copper pans. Walk from the carriage arch to the workbench, then return to the public lane by the side door. |
+
+The waiting room connects the north end of the platform to the clockmaker’s market. Inside, two benches and a departure board furnish the hall. A photograph taken inside carries the Station Waiting Room caption. Two invited players entered from opposite ends and saw each other at all 11 checkpoints. [Two players inside the hall](../../game/verification/arda-cities/yerevan-waiting-room/two-players.jpg) · [Player views](../../game/verification/arda-cities/yerevan-waiting-room/platform-to-market.jpg) · [Playtest](../../game/verification/arda-cities/yerevan-waiting-room/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| GYUMRI-COPPERSMITH-LANE | City artist · PM 06 | Give the coppersmith’s street frontage a walkable workroom with hammered bowls and copper pans. Follow the street west from the carriage arch to the existing coal-tuff shop. Reach the workbench through its street door, leave through the side lane and repeat from the opposite team spawn. |
+
+A collision prototype fits the existing shop footprint. Both teams reached the workbench from the carriage arch and returned by the east door in both directions. The proposed street door is at (-6.45, -11.95), the bench at (-7.75, -15.45) and the east door at (-4.70, -16.10). The shop artwork and eye-level playtest are pending.

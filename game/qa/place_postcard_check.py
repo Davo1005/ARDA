@@ -6,7 +6,6 @@ import io
 import json
 import math
 import tempfile
-import time
 from pathlib import Path
 
 from PIL import Image, ImageChops
@@ -27,6 +26,7 @@ DOORWAYS = [
     ("montreal", "Atelier du Vélo", (22.15, 6.8), (22.15, 8.2)),
     ("marrakesh", "Indigo Dye Court", (22.5, -12.9), (22.5, -11.5)),
     ("yerevan", "Station Clockmaker", (-16.7, 28.75), (-16.7, 30.15)),
+    ("yerevan", "Station Waiting Room", (-3.2, 30.30), (-3.2, 32.15)),
     ("lisbon", "Miradouro do Ascensor", (-18, 17.9), (-18, 19.3)),
     ("lisbon", "Padaria do Mercado", (23.16, -8.1), (24.65, -8.1)),
     ("melbourne", "Tram Lane Book Exchange", (-22.1, 6.18), (-22.1, 4.78)),
@@ -47,6 +47,7 @@ SIDE_THRESHOLDS = {
     "Atelier du Vélo": ((23.6,16.48), (23.6,16.52)),
     "Indigo Dye Court": ((23.5,-2.82), (23.5,-2.78)),
     "Station Clockmaker": ((-19.98,32.55), (-20.02,32.55)),
+    "Station Waiting Room": ((-9.23,34.2), (-9.27,34.2)),
     "Miradouro do Ascensor": ((-15.67,21.55), (-15.63,21.55)),
     "Padaria do Mercado": ((30.08,-10.7), (30.12,-10.7)),
     "Tram Lane Book Exchange": ((-21.3,-2.43), (-21.3,-2.47)),
@@ -56,6 +57,11 @@ SIDE_THRESHOLDS = {
 # These rooms share a city with a journal landmark. Reach them via their own
 # walking guides and keep their downloads distinct from the journal venue.
 EXTRA_VISITS = {
+    "Station Waiting Room": {
+        "room": "station-waiting-room", "prefix": "waiting-room",
+        "approach": [(-2,27),(-3.2,29.4)],
+        "exit": [(-3.2,33),(-4.15,34.75),(-7.3,34.2),(-9.25,34.2),(-10.55,34.2)],
+    },
     "Padaria do Mercado": {
         "room": "padaria-do-mercado", "prefix": "bakery",
         "approach": [(-3,-12),(6,-12),(13,-12),(18,-8.1)],
@@ -95,39 +101,47 @@ def check_volume(page, place):
 
 def walk(page, dest):
     page.locator("#inspect-view").focus()
-    held = set()
-    deadline = time.monotonic() + 24
-    try:
-        while time.monotonic() < deadline:
-            x, _, z, yaw = page.evaluate("postcardPose")
-            dx, dz = dest[0] - x, dest[1] - z
-            distance = math.hypot(dx, dz)
-            if distance < .20:
-                for key in held:
-                    page.keyboard.up(key)
-                held.clear()
-                page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
-                at_x, _, at_z, _ = page.evaluate("postcardPose")
-                if math.hypot(at_x - dest[0], at_z - dest[1]) < .25:
-                    return
-                continue
-            forward = (dx * math.sin(yaw) + dz * math.cos(yaw)) / distance
-            right = (dx * math.cos(yaw) - dz * math.sin(yaw)) / distance
-            keys = set()
-            if abs(forward) > .40:
-                keys.add("w" if forward > 0 else "s")
-            if abs(right) > .40:
-                keys.add("d" if right > 0 else "a")
-            for key in held - keys:
-                page.keyboard.up(key)
-            for key in keys - held:
-                page.keyboard.down(key)
-            held = keys
-            page.wait_for_timeout(max(32, min(190, distance * 105)))
-        raise AssertionError(f"Could not walk to {dest}; feet {page.evaluate('postcardPose')}")
-    finally:
-        for key in held:
-            page.keyboard.up(key)
+    # Sample and release keys on the same browser frame. Under software rendering
+    # a Playwright round trip can span several strides and skip the stop entirely.
+    pose = page.evaluate("""async ([tx, tz]) => {
+      const view = document.querySelector('#inspect-view');
+      const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+      const held = new Set();
+      function setKey(code, down) {
+        if (held.has(code) === down) return;
+        if (down) held.add(code);
+        else held.delete(code);
+        view.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', {code, bubbles:true}));
+      }
+      const release = () => { for (const key of held) setKey(key, false); };
+      const deadline = performance.now() + 24000;
+      try {
+        while (performance.now() < deadline) {
+          const [x, , z, yaw] = window.postcardPose;
+          const dx = tx - x, dz = tz - z, distance = Math.hypot(dx, dz);
+          if (distance < .20) {
+            release();
+            await frame();
+            await frame();
+            const [atX, , atZ] = window.postcardPose;
+            if (Math.hypot(atX - tx, atZ - tz) < .25) return null;
+            continue;
+          }
+          const forward = (dx * Math.sin(yaw) + dz * Math.cos(yaw)) / distance;
+          const right = (dx * Math.cos(yaw) - dz * Math.sin(yaw)) / distance;
+          setKey('KeyC', distance < 1);
+          setKey('KeyW', forward > .40);
+          setKey('KeyS', forward < -.40);
+          setKey('KeyD', right > .40);
+          setKey('KeyA', right < -.40);
+          await frame();
+        }
+        return window.postcardPose;
+      } finally {
+        release();
+      }
+    }""", dest)
+    assert pose is None, f"Could not walk to {dest}; feet {pose}"
 
 
 def ready(page, world):

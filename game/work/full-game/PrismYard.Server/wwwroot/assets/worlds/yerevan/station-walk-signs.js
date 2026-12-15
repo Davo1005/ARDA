@@ -6,11 +6,11 @@ function ring(m,material,at,x,y,r,thickness,front){
   for(let i=0;i<24;i++)face(m,material,[p(i,r),p(i+1,r),p(i+1,r-thickness),p(i,r-thickness)]);
 }
 function watchDirection(m){
-  const fence=layout.blocks.find(b=>b.id==="north-link-end");
-  const x=-2,y=1.37,z=fence.z-fence.d/2-.06,at=(u,v,front)=>[x+u,y+v,z-front];
+  const wall=layout.blocks.find(b=>b.id==="waiting-room-front-right");
+  const x=wall.x-.58,y=1.37,z=wall.z-wall.d/2-.09,at=(u,v,front)=>[x+u,y+v,z-front];
   box(m,"districtBrass",x,y,z,1.67,.75,.07);
   box(m,"clock-deepgreen",x,y,z-.044,1.60,.68,.029);
-  // Two feet bolt the enamel sign to the existing top rail.
+  // Brass tabs fasten the enamel sign to the platform facade.
   for(const u of [-.56,.56]){
     box(m,"districtIron",x+u,1.18,z+.05,.074,.36,.075);
     for(const v of [-.26,.26])box(m,"districtBrass",x+u*1.31,y+v,z-.067,.043,.043,.018);

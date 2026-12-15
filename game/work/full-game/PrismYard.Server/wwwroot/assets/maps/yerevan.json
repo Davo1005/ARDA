@@ -4,6 +4,14 @@
   "mapId": "prism-yard-yerevan",
   "halfSize": 64,
   "blocks": [
+    {"id":"waiting-room-front-left","kind":"wall","x":-6.925,"z":31,"w":4.65,"d":0.3,"h":3.65},
+    {"id":"waiting-room-front-right","kind":"wall","x":-0.05,"z":31,"w":3.5,"d":0.3,"h":3.65},
+    {"id":"waiting-room-market-left","kind":"wall","x":-9.25,"z":31.975,"w":0.3,"d":1.95,"h":3.65},
+    {"id":"waiting-room-market-right","kind":"wall","x":-9.25,"z":37.225,"w":0.3,"d":3.55,"h":3.65},
+    {"id":"waiting-room-back","kind":"wall","x":-3.85,"z":39,"w":11.1,"d":0.3,"h":3.65},
+    {"id":"waiting-room-track-wall","kind":"wall","x":1.55,"z":35,"w":0.3,"d":8.3,"h":3.65},
+    {"id":"waiting-room-platform-bench","kind":"furniture","x":-6.7,"z":32.05,"w":3.25,"d":0.86,"h":0.98},
+    {"id":"waiting-room-far-bench","kind":"furniture","x":-0.15,"z":37.9,"w":2.35,"d":0.86,"h":0.98},
     {
       "id": "west-platform-wall",
       "kind": "wall",
@@ -248,20 +256,11 @@
       "h": 2.3
     },
     {
-      "id": "east-yards",
-      "kind": "boundary",
-      "x": -9.25,
-      "z": 35,
-      "w": 0.5,
-      "d": 8,
-      "h": 2.4
-    },
-    {
       "id": "north-link-end",
       "kind": "boundary",
-      "x": -1.85,
+      "x": 3.625,
       "z": 31,
-      "w": 14.8,
+      "w": 3.85,
       "d": 0.4,
       "h": 1.2
     },
@@ -683,9 +682,12 @@
     }
   ],
   "rooms": [
+    {"id":"station-waiting-room","x":-4.15,"z":34.75},
     {"id":"station-clockmakers-room","x":-16,"z":32}
   ],
   "doors": [
+    {"id":"waiting-platform","x":-3.2,"z":31,"width":2.8,"height":2.72,"normal":[0,-1],"open":true},
+    {"id":"waiting-market","x":-9.25,"z":34.2,"width":2.5,"height":2.72,"normal":[-1,0],"open":true},
     {
       "id": "carriage-south",
       "x": 6.25,

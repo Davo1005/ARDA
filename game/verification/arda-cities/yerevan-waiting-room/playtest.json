@@ -1,0 +1,980 @@
+{
+  "world": "yerevan",
+  "mapRevision": "87bbaf88bb2de18d28189dc6708994b7c728f0e2a3584560326913d81fbdc9a4",
+  "otherWorldsCompared": 23,
+  "serverAssemblySha256": "488142cffb7fb5fd47cb30f87dbd325e4c3f2373db2b6c4596fa0dad64f367d7",
+  "assetsSha256": {
+    "assets/maps/yerevan.json": "b08a6a76dc97b3ad9c22f6b8fde1b80f80667cd455a308b02f5fed064c336280",
+    "/api/arena?world=yerevan": "12714b362acd7624634a5400a880ec633160878e76111c465be8db6e7d044c9f",
+    "assets/worlds/yerevan/district-layout.json": "75e131649bcbc540fa5c632b2802591b271ca6005d56aa165f9849bca3d98ced",
+    "assets/worlds/yerevan/district.js": "a35e69e6c579aa8ec63e7bda211dc05ef0fdff6255753b64d0e387802592409d",
+    "assets/depot/geometry.js": "a8e0553daaacd74c46bc4b0a83d03434003e9d586d4d6ea86936ce9ba5e8533c"
+  },
+  "roomRoute": {
+    "city": "yerevan",
+    "room": "station-waiting-room",
+    "solid": "waiting-room-platform-bench",
+    "cyan": [],
+    "amber": [
+      [
+        -4,
+        23
+      ]
+    ],
+    "walk": [
+      [
+        -2,
+        23
+      ],
+      [
+        -2,
+        27
+      ],
+      [
+        -3.2,
+        29.7
+      ],
+      [
+        -3.2,
+        31
+      ],
+      [
+        -3.2,
+        33
+      ],
+      [
+        -4.15,
+        34.75
+      ],
+      [
+        -7.3,
+        34.2
+      ],
+      [
+        -9.25,
+        34.2
+      ],
+      [
+        -10.55,
+        34.2
+      ],
+      [
+        -10.55,
+        27
+      ],
+      [
+        -16.7,
+        27
+      ]
+    ],
+    "heights": [
+      {
+        "x": -3.2,
+        "z": 31,
+        "y": 0
+      },
+      {
+        "x": -4.15,
+        "z": 34.75,
+        "y": 0
+      },
+      {
+        "x": -9.25,
+        "z": 34.2,
+        "y": 0
+      }
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          -2,
+          27
+        ]
+      ],
+      "amber": [
+        [
+          -4,
+          27
+        ]
+      ]
+    }
+  },
+  "sceneMeshes": [
+    {
+      "id": "yerevan-station-waiting-room",
+      "faces": 2550,
+      "vertices": 5675,
+      "instances": 1,
+      "invalidVertex": false,
+      "invalidFace": false,
+      "missingMaterials": []
+    },
+    {
+      "id": "yerevan-station-waiting-room-furniture",
+      "faces": 1035,
+      "vertices": 3000,
+      "instances": 1,
+      "invalidVertex": false,
+      "invalidFace": false,
+      "missingMaterials": []
+    }
+  ],
+  "exchangeOverhead": {
+    "doors": [
+      {
+        "id": "exchange-north",
+        "clearMetres": [
+          3.5499999999999994,
+          3.5499999999999994,
+          3.5499999999999994
+        ]
+      },
+      {
+        "id": "exchange-west",
+        "clearMetres": [
+          3.5499999999999994,
+          3.5499999999999994,
+          3.5499999999999994
+        ]
+      }
+    ],
+    "hallSamples": 71,
+    "minimumHallClearMetres": 3.56,
+    "maximumHallClearMetres": 6.515127931769723
+  },
+  "physicalSweepChecks": {
+    "Radius": 0.45,
+    "doorwaySweeps": [
+      {
+        "name": "platform",
+        "offset": -1,
+        "forward": false,
+        "back": false
+      },
+      {
+        "name": "platform",
+        "offset": -0.8999999999999999,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "platform",
+        "offset": 0,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "platform",
+        "offset": 0.8999999999999999,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "platform",
+        "offset": 1,
+        "forward": false,
+        "back": false
+      },
+      {
+        "name": "market",
+        "offset": -0.8500000000000001,
+        "forward": false,
+        "back": false
+      },
+      {
+        "name": "market",
+        "offset": -0.75,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "market",
+        "offset": 0,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "market",
+        "offset": 0.75,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "market",
+        "offset": 0.8500000000000001,
+        "forward": false,
+        "back": false
+      }
+    ],
+    "benchSweeps": [
+      {
+        "name": "platform",
+        "x": -7.9025,
+        "near": 32.959999999999994,
+        "atWood": 32.48,
+        "approached": true,
+        "blocked": true
+      },
+      {
+        "name": "platform",
+        "x": -6.7,
+        "near": 32.959999999999994,
+        "atWood": 32.48,
+        "approached": true,
+        "blocked": true
+      },
+      {
+        "name": "platform",
+        "x": -5.4975000000000005,
+        "near": 32.959999999999994,
+        "atWood": 32.48,
+        "approached": true,
+        "blocked": true
+      },
+      {
+        "name": "far",
+        "x": -1.0195,
+        "near": 36.99,
+        "atWood": 37.47,
+        "approached": true,
+        "blocked": true
+      },
+      {
+        "name": "far",
+        "x": -0.15,
+        "near": 36.99,
+        "atWood": 37.47,
+        "approached": true,
+        "blocked": true
+      },
+      {
+        "name": "far",
+        "x": 0.7195,
+        "near": 36.99,
+        "atWood": 37.47,
+        "approached": true,
+        "blocked": true
+      }
+    ]
+  },
+  "existingDistrict": {
+    "before": {
+      "areaSquareMetres": 3417.125,
+      "jumpAndDoorChecks": [
+        "exchange",
+        "market-bypass"
+      ],
+      "reachabilitySamples": 19
+    },
+    "release": {
+      "areaSquareMetres": 3483.375,
+      "jumpAndDoorChecks": [
+        "exchange",
+        "market-bypass"
+      ],
+      "reachabilitySamples": 19
+    }
+  },
+  "twoInvitedBrowsers": {
+    "world": "yerevan",
+    "mapRevision": "87bbaf88bb2de18d28189dc6708994b7c728f0e2a3584560326913d81fbdc9a4",
+    "steps": [
+      {
+        "cyanTargetXZ": [
+          -2,
+          23
+        ],
+        "amberTargetXZ": [
+          -16.7,
+          27
+        ],
+        "cyan": [
+          [
+            -2,
+            0,
+            22.9539
+          ],
+          [
+            -2,
+            0,
+            22.9539
+          ]
+        ],
+        "amber": [
+          [
+            -16.7084,
+            0,
+            27.0
+          ],
+          [
+            -16.7084,
+            0,
+            27.0
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -2,
+          27
+        ],
+        "amberTargetXZ": [
+          -10.55,
+          27
+        ],
+        "cyan": [
+          [
+            -2,
+            0,
+            26.9704
+          ],
+          [
+            -2,
+            0,
+            26.9704
+          ]
+        ],
+        "amber": [
+          [
+            -10.6,
+            0,
+            27.0
+          ],
+          [
+            -10.6,
+            0,
+            27.0
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -3.2,
+          29.7
+        ],
+        "amberTargetXZ": [
+          -10.55,
+          34.2
+        ],
+        "cyan": [
+          [
+            -3.2193,
+            0,
+            29.744
+          ],
+          [
+            -3.2193,
+            0,
+            29.744
+          ]
+        ],
+        "amber": [
+          [
+            -10.5502,
+            0,
+            34.1692
+          ],
+          [
+            -10.5502,
+            0,
+            34.1692
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -3.2,
+          31
+        ],
+        "amberTargetXZ": [
+          -9.25,
+          34.2
+        ],
+        "cyan": [
+          [
+            -3.2001,
+            0,
+            30.9938
+          ],
+          [
+            -3.2001,
+            0,
+            30.9938
+          ]
+        ],
+        "amber": [
+          [
+            -9.3009,
+            0,
+            34.1988
+          ],
+          [
+            -9.3009,
+            0,
+            34.1988
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -3.2,
+          33
+        ],
+        "amberTargetXZ": [
+          -7.3,
+          34.2
+        ],
+        "cyan": [
+          [
+            -3.2,
+            0,
+            32.9768
+          ],
+          [
+            -3.2,
+            0,
+            32.9768
+          ]
+        ],
+        "amber": [
+          [
+            -7.302,
+            0,
+            34.2
+          ],
+          [
+            -7.302,
+            0,
+            34.2
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -4.15,
+          34.75
+        ],
+        "amberTargetXZ": [
+          -4.15,
+          34.75
+        ],
+        "cyan": [
+          [
+            -4.1889,
+            0,
+            34.8226
+          ],
+          [
+            -4.1889,
+            0,
+            34.8226
+          ]
+        ],
+        "amber": [
+          [
+            -4.063,
+            0,
+            34.7652
+          ],
+          [
+            -4.063,
+            0,
+            34.7652
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -7.3,
+          34.2
+        ],
+        "amberTargetXZ": [
+          -3.2,
+          33
+        ],
+        "cyan": [
+          [
+            -7.2984,
+            0,
+            34.2003
+          ],
+          [
+            -7.2984,
+            0,
+            34.2003
+          ]
+        ],
+        "amber": [
+          [
+            -3.2035,
+            0,
+            33.0072
+          ],
+          [
+            -3.2035,
+            0,
+            33.0072
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -9.25,
+          34.2
+        ],
+        "amberTargetXZ": [
+          -3.2,
+          31
+        ],
+        "cyan": [
+          [
+            -9.2046,
+            0,
+            34.2
+          ],
+          [
+            -9.2046,
+            0,
+            34.2
+          ]
+        ],
+        "amber": [
+          [
+            -3.2001,
+            0,
+            31.0459
+          ],
+          [
+            -3.2001,
+            0,
+            31.0459
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -10.55,
+          34.2
+        ],
+        "amberTargetXZ": [
+          -3.2,
+          29.7
+        ],
+        "cyan": [
+          [
+            -10.5293,
+            0,
+            34.2
+          ],
+          [
+            -10.5293,
+            0,
+            34.2
+          ]
+        ],
+        "amber": [
+          [
+            -3.2,
+            0,
+            29.7477
+          ],
+          [
+            -3.2,
+            0,
+            29.7477
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -10.55,
+          27
+        ],
+        "amberTargetXZ": [
+          -2,
+          27
+        ],
+        "cyan": [
+          [
+            -10.55,
+            0,
+            27.0005
+          ],
+          [
+            -10.55,
+            0,
+            27.0005
+          ]
+        ],
+        "amber": [
+          [
+            -1.9904,
+            0,
+            26.9779
+          ],
+          [
+            -1.9904,
+            0,
+            26.9779
+          ]
+        ]
+      },
+      {
+        "cyanTargetXZ": [
+          -16.7,
+          27
+        ],
+        "amberTargetXZ": [
+          -2,
+          23
+        ],
+        "cyan": [
+          [
+            -16.6686,
+            0,
+            27.0
+          ],
+          [
+            -16.6686,
+            0,
+            27.0
+          ]
+        ],
+        "amber": [
+          [
+            -2.0,
+            0,
+            23.0204
+          ],
+          [
+            -2.0,
+            0,
+            23.0204
+          ]
+        ]
+      }
+    ],
+    "browserErrors": []
+  },
+  "stationWalk": [
+    {
+      "world": "yerevan",
+      "input": "keyboard",
+      "stops": [
+        "Platform exit",
+        "Clockmaker’s bench",
+        "Potters’ lane"
+      ],
+      "feet": [
+        [
+          -2,
+          0,
+          26.249
+        ],
+        [
+          -15.991,
+          0,
+          32.029
+        ],
+        [
+          -36.751,
+          0,
+          56.992
+        ]
+      ],
+      "hiddenAndReopened": true,
+      "resumedFromFirstStop": true,
+      "reloadedCompleted": true,
+      "replayed": true,
+      "browserErrors": []
+    },
+    {
+      "world": "yerevan",
+      "input": "touch",
+      "stops": [
+        "Platform exit",
+        "Clockmaker’s bench",
+        "Potters’ lane"
+      ],
+      "feet": [
+        [
+          -2,
+          0,
+          26.768
+        ],
+        [
+          -16.016,
+          0,
+          31.887
+        ],
+        [
+          -37.022,
+          0,
+          57.452
+        ]
+      ],
+      "hiddenAndReopened": true,
+      "resumedFromFirstStop": true,
+      "reloadedCompleted": true,
+      "replayed": true,
+      "browserErrors": []
+    }
+  ],
+  "phoneDetour": {
+    "input": "Chromium portrait touch",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": [
+      [
+        -2,
+        23
+      ],
+      [
+        -2,
+        27
+      ],
+      [
+        -3.2,
+        29.7
+      ],
+      [
+        -3.2,
+        31
+      ],
+      [
+        -3.2,
+        33
+      ],
+      [
+        -4.15,
+        34.75
+      ],
+      [
+        -7.3,
+        34.2
+      ],
+      [
+        -9.25,
+        34.2
+      ],
+      [
+        -10.55,
+        34.2
+      ],
+      [
+        -10.55,
+        27
+      ],
+      [
+        -16.7,
+        27
+      ],
+      [
+        -16.7,
+        29.45
+      ],
+      [
+        -16.7,
+        30.9
+      ],
+      [
+        -15.85,
+        32.55
+      ]
+    ],
+    "feet": [
+      [
+        -2,
+        0,
+        22.648
+      ],
+      [
+        -2,
+        0,
+        26.9
+      ],
+      [
+        -3.161,
+        0,
+        29.831
+      ],
+      [
+        -3.341,
+        0,
+        30.992
+      ],
+      [
+        -3.105,
+        0,
+        32.793
+      ],
+      [
+        -4.127,
+        0,
+        34.411
+      ],
+      [
+        -7.427,
+        0,
+        34.075
+      ],
+      [
+        -9.009,
+        0,
+        34.237
+      ],
+      [
+        -10.283,
+        0,
+        34.368
+      ],
+      [
+        -10.414,
+        0,
+        27.264
+      ],
+      [
+        -16.743,
+        0,
+        27.094
+      ],
+      [
+        -16.477,
+        0,
+        29.219
+      ],
+      [
+        -16.801,
+        0,
+        30.776
+      ],
+      [
+        -15.89,
+        0,
+        32.335
+      ]
+    ],
+    "clockmakerStamp": true,
+    "nextStop": "Potters’ lane",
+    "errors": []
+  },
+  "touchDevice": "Chromium portrait touch emulation",
+  "postcards": {
+    "normal": {
+      "totalDownloadsCompared": 47,
+      "waitingRoom": [
+        {
+          "file": "waiting-room-street.png",
+          "world": "yerevan",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -3.130027347014123,
+            0,
+            30.13222734701416,
+            0
+          ],
+          "sha256": "9f41de34a0c09514defc78ebfea5cf480f438b7363442ddc214cd6f378b09f12"
+        },
+        {
+          "file": "waiting-room-inside.png",
+          "world": "yerevan",
+          "caption": "Station Waiting Room",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -3.130027347014123,
+            0,
+            31.982327347014188,
+            0
+          ],
+          "sha256": "187a9f2f449d59c48a92025b2bf697211fbc4cb7209526535b243b09489602ef",
+          "sideDoorFloorAndArchiveChecks": true
+        },
+        {
+          "file": "waiting-room-exit.png",
+          "world": "yerevan",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -10.386660678646813,
+            0,
+            34.284188212035446,
+            0
+          ],
+          "sha256": "0c6874c682b1bc30bd95e2f7c647c850b17d81b772f60d973effde685684325e"
+        }
+      ]
+    },
+    "software": {
+      "totalDownloadsCompared": 47,
+      "waitingRoom": [
+        {
+          "file": "waiting-room-street.png",
+          "world": "yerevan",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -3.1306637431172897,
+            0,
+            30.380963743117157,
+            0
+          ],
+          "sha256": "0efc64fad45aa13d3769e8aa4fb359ae66f3ba5a0f4317da5818d678f68ed40a"
+        },
+        {
+          "file": "waiting-room-inside.png",
+          "world": "yerevan",
+          "caption": "Station Waiting Room",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -3.1306637431172897,
+            0,
+            31.980563743117195,
+            0
+          ],
+          "sha256": "251f91ee19806906a4784c069d45ca8ba71a7708a3c0ca9b8aed45bfc448ac7c",
+          "sideDoorFloorAndArchiveChecks": true
+        },
+        {
+          "file": "waiting-room-exit.png",
+          "world": "yerevan",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -10.537545602887493,
+            0,
+            34.208945300869615,
+            0
+          ],
+          "sha256": "ebe6b9aaa1735966bb671fc6e0aad52265e0c24f15eb845850d0da9195fc2a29"
+        }
+      ]
+    }
+  }
+}

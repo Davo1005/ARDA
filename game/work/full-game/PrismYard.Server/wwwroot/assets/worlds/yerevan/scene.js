@@ -1,3 +1,4 @@
+import {addStationWaitingRoom} from "./waiting-room.js";
 import {addStationWalkSigns} from "./station-walk-signs.js";
 import {addClockmakersRoom} from "./clockmakers-room.js";
 import {addPottersLane} from "./potters-lane.js";
@@ -41,7 +42,7 @@ const finishedPlatform = applyArcadeFinish(applyPlatformLight(applyStationMateri
 const district = applyDistrict(finishedPlatform, districtLayout);
 const {skylineUrl, skylineFallbackMeshIds, ...station} = addPottersLane(furnishStudioRooms(addResidentialStructure(finishExchange(district, districtLayout))));
 const fallback = {
-  ...addStationWalkSigns(addClockmakersRoom(station)),
+  ...addStationWaitingRoom(addStationWalkSigns(addClockmakersRoom(station))),
   viewFaces:stationView
 };
 
