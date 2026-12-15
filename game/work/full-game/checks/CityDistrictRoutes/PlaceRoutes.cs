@@ -1,0 +1,53 @@
+using System.Text.Json;
+
+internal static class PlaceRoutes
+{
+    private sealed record Visit(string Room, string Solid, double[][] Cyan, double[][] Amber, double[][] Walk);
+
+    internal static void Check(string publication)
+    {
+        var root = Path.GetFullPath(publication);
+        var webRoot = Path.Combine(root, "wwwroot");
+        var fixture = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "place-routes.json"));
+        var routes = JsonSerializer.Deserialize<Dictionary<string, Visit>>(fixture, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+        foreach (var (city, visit) in routes)
+        {
+            var physics = new ServerPhysics(Path.Combine(root, "PrismYard.Server.dll"), webRoot, city);
+            using var map = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(webRoot, "assets", "maps", city + ".json")));
+            var room = Find("rooms", visit.Room);
+            var solid = Find("blocks", visit.Solid);
+            if (!visit.Walk.Any(point => point[0] == room.X && point[1] == room.Z))
+            {
+                throw new InvalidDataException($"{city}: the walk must visit the center of {visit.Room}.");
+            }
+            if (physics.CanOccupy(solid.X, solid.Z))
+            {
+                throw new InvalidDataException($"{city}: players can stand inside {visit.Solid}.");
+            }
+            Walk("cyan", visit.Cyan);
+            Walk("amber", visit.Amber);
+
+            (double X, double Z) Find(string collection, string id)
+            {
+                var item = map.RootElement.GetProperty(collection).EnumerateArray()
+                    .FirstOrDefault(entry => entry.GetProperty("id").GetString() == id);
+                if (item.ValueKind == JsonValueKind.Undefined)
+                {
+                    throw new InvalidDataException($"{city}: missing {id} in {collection}.");
+                }
+                return (item.GetProperty("x").GetDouble(), item.GetProperty("z").GetDouble());
+            }
+
+            void Walk(string team, double[][] approach)
+            {
+                var player = physics.Spawn(team);
+                foreach (var point in approach.Concat(visit.Walk))
+                {
+                    var stop = new Stop(visit.Room, point[0], physics.GroundHeight(point[0], point[1]), point[1]);
+                    RouteCheck.WalkAndStop(player, stop, physics);
+                }
+                Console.WriteLine($"PASS {city}: {team} spawn through {visit.Room} to street at {player.Feet}");
+            }
+        }
+    }
+}

@@ -52,11 +52,11 @@ internal sealed class ServerPhysics
         return sweepGround == null || sweepGround(start, end, across, alongX, feet, out _) == end;
     }
 
-    internal SimulatedPlayer Spawn()
+    internal SimulatedPlayer Spawn(string team = "cyan")
     {
         var constructor = playerType.GetConstructors().Single();
         var model = constructor.GetParameters()[2].DefaultValue;
-        var player = constructor.Invoke(["District check", "cyan", model, 0]);
+        var player = constructor.Invoke(["District check", team, model, 0]);
         playerType.GetMethod("Respawn")!.Invoke(player, [World]);
         return new SimulatedPlayer(player, World);
     }

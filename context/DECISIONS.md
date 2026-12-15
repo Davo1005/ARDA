@@ -2,6 +2,8 @@
 
 ## December 15 city work
 
+The founder asked for more places to visit and for the team to check them in play. The CO chose three working spaces for this pass, a soba kitchen in Tokyo, a rehearsal courtyard in Rio and a chartmaker’s pavilion in Stockholm. Each opens onto two walking routes. Players can also start at the entrance from Explore. [Places and playtest](CITIES.md#շուկաներ-և-նավամատույցներ)
+
 The founder asked to push the previous game and context changes to GitHub before continuing work on the worlds. The CO selected Yerevan and Lisbon for the open second-exit check. One route now crosses the potters' lane to the market. The other descends the exterior tiled stair from the sewing room to the square. [City handoff and playtest](RESIDENTIAL-MULTIPLAYER.md)
 
 ## December 14 gameplay update

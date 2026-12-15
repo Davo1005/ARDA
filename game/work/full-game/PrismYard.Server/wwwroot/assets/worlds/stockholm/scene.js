@@ -2,6 +2,7 @@ import layout from "../../maps/stockholm.json" with {type: "json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {exchangeMaterials, marketArchitecture} from "./exchange-architecture.js";
 import {drawWaterfrontTerrain, waterfrontInstance, waterfrontMaterials, waterfrontMesh} from "./waterfront.js";
+import {chartMaterials, makeChartPavilion} from "./chart-pavilion.js";
 import {makePilotHouse} from "./pilot-house.js";
 
 const colors = {
@@ -13,7 +14,7 @@ const colors = {
   berry: "#aa524b", spruce: "#425e54", brass: "#d7af61"
 };
 const materials = Object.fromEntries(Object.entries(colors).map(([name,color]) => [name,{color}]));
-Object.assign(materials,exchangeMaterials,waterfrontMaterials);
+Object.assign(materials,exchangeMaterials,waterfrontMaterials,chartMaterials);
 // Blue-grey cut stone is laid in long courses on the raised route. The quay
 // retains its small warm setts, so the two levels read even beyond the railing.
 for (const [name,color] of Object.entries({
@@ -289,8 +290,9 @@ strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x-.38,7.04,dialZ-.04],.072);
 strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x+.16,7.36,dialZ-.04],.055);
 
 const marketLayout={...layout,doors:layout.doors.filter(d=>d.id!=="pilot-front-door")};
-const meshes=[streets,water,bridges,houses,market,clock,marketArchitecture(marketLayout),makePilotHouse(layout)];
+const meshes=[streets,water,bridges,houses,market,clock,marketArchitecture(marketLayout),makePilotHouse(layout),makeChartPavilion(layout)];
 export const worldScene={
+  explorePlace:{name:"Chartmaker’s Pavilion", x:-10, z:-17, yaw:Math.atan2(3.15,9.4)},
   drawBackground:drawWaterfrontTerrain,
   materials, meshes:[...meshes,waterfrontMesh], instances:[...meshes.map(m=>instance(m.id,0,0,0)),waterfrontInstance],
   surfaceAtlas:{url:new URL("./canal-surfaces.svg",import.meta.url).href},

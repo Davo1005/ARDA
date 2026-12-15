@@ -128,6 +128,7 @@ let inspection=null;
 let inspectionRequest=0;
 const inspectionPanel=element("inspect-panel"), inspectionView=element("inspect-view");
 const lobbyInspect=element("inspect-lobby");
+const visitPlace=element("inspect-place");
 let inspectionArena;
 const inspectionHelp=element("inspect-hint").textContent;
 
@@ -163,6 +164,8 @@ function closeInspection(restoreFocus=true) {
   const current=inspection;
   inspection=null;
   if(!current)return;
+  visitPlace.hidden=true;
+  visitPlace.onclick=null;
   current.camera?.clear();
   cancelAnimationFrame(current.frame);
   const panel=element("inspect-panel");
@@ -195,6 +198,15 @@ async function openInspection(opener) {
     inspectionArena??=new ArenaView(inspectionView);
     await inspectionArena.setArena(layout);
     if(request!==inspectionRequest)return;
+    const place=inspectionArena.scene?.explorePlace;
+    if(place){
+      visitPlace.textContent="Visit "+place.name;
+      visitPlace.onclick=()=>{
+        current.camera=new SoloCamera(layout,place);
+        inspectionView.focus({preventScroll:true});
+      };
+      visitPlace.hidden=false;
+    }
     current.name=layout.name??current.name;
     updateInspectionLabels();
     let previous=performance.now();

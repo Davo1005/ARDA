@@ -1,3 +1,4 @@
+import {addLanternCourt} from "./lantern-court.js";
 import { worldScene as street } from "./art.js";
 import { applyShopWindow } from "./shop-window.js";
 import { applyWestRoad } from "./west-road.js";
@@ -14,6 +15,7 @@ import { finishPrintmakersHouse } from "./printmakers-interior.js";
 const market = applyMarketMaterials(applyWestRoad(applyShopWindow(street)));
 const district = applyMarketDistrict(applyMarketWindowLight(market));
 const house = applyPrintmakersHouse(applyMarketDistrictArt(district));
-export const worldScene = preserveMarketRidges(applyMarketHorizon(finishPrintmakersHouse(house)));
+const neighborhood = preserveMarketRidges(applyMarketHorizon(finishPrintmakersHouse(house)));
+export const worldScene = addLanternCourt(neighborhood);
 export const ambientUrl = new URL("./station-street.wav", import.meta.url).href;
 export const entryRadioUrl = new URL("./tokyo-radio-performance.wav", import.meta.url).href;
