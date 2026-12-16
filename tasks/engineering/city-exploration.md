@@ -294,4 +294,7 @@ The Postcards view in the field journal holds the player’s own pictures. The n
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
-| REEDLINE-SEDGE-HERBARIUM | Environment art · PM 06 | Walk from the conservatory to a pressed-sedge herbarium. Compare two mounted sheets with the living sedge bed. Keep access to the existing bird hide, and check both entrances from both team spawns. |
+| REEDLINE-SEDGE-HERBARIUM | Environment art · PM 06 | Integrate the Sedge Mounting House from the garden walk. Compare two pressed sedge sheets with the living plants, walk both doorways from both spawns and retain the existing bird-hide Visit and original Scenic view. |
+| HARBOR-NET-MENDING-SHED | Environment art · PM 06 | Add a walk-in work shed at the quay. Follow one contrasting repair cord across the torn and repaired panels of a fishing net. Keep the harbor marker visible and check the quay and lane entrances from both team spawns. |
+
+The Reedline study branches from the existing garden walk. The garden doorway opens onto the plant bed and mounting sheets in a vaulted room. A second doorway returns through the north meadow. Both teams completed the 45.6 m loop in an isolated build. The released world still opens the Sedge Pool Bird Hide from its Visit button. [Study photographs](../../game/verification/arda-worlds/reedline-sedge-herbarium/herbarium-study.jpg) · [Doorways and garden circuit](../../game/verification/arda-worlds/reedline-sedge-herbarium/route-plan.png) · [Collision prototype and acceptance criteria](../../game/verification/arda-worlds/reedline-sedge-herbarium/collision-prototype.json)
