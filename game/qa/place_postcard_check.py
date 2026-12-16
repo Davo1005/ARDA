@@ -435,6 +435,25 @@ def check_rain_motion(page):
         page.emulate_media(reduced_motion="null")
 
 
+def check_court_edges(page, place, room_id, module, export, solids, standing):
+    result = page.evaluate("""async ([roomId,module,exportName,solids,standing]) => {
+        const {locatePostcardPlaces} = await import('/postcard-places.js');
+        const outline = (await import(module))[exportName];
+        const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+        const earlier={...layout,rooms:layout.rooms.filter(r=>r.id!==roomId)};
+        const edges=outline.map(([ax,az],i)=>{
+            const [bx,bz]=outline[(i+1)%outline.length];
+            const dx=bx-ax,dz=bz-az,length=Math.hypot(dx,dz);
+            return [-.02,0,.02].map(n=>at({x:(ax+bx)/2+dz*n/length,
+                y:0,z:(az+bz)/2-dx*n/length}) ?? null);
+        });
+        const [x,z]=standing;
+        return [edges,solids.map(([x,z])=>at({x,y:0,z}) ?? null),[-.1,.1].map(y=>at({x,y,z}) ?? null),
+            locatePostcardPlaces(earlier,postcardLandmark)({x,y:0,z}) ?? null];
+    }""", [room_id,module,export,solids,standing])
+    assert result == [[[None,None,place]]*8,[None]*len(solids),[None,None],None], (place,result)
+
+
 def check_rain_court(page, renderer, out):
     world, place = "cloudbell-conservatory", "Rain Chain Court"
     open_archive(page,world,place)
@@ -466,24 +485,9 @@ def check_rain_court(page, renderer, out):
             face(page,heading)
             records.append(download(page,world,expected,out/("rain-court-"+label+".png")))
         if label == "cups":
-            bounds = page.evaluate("""async () => {
-                const {locatePostcardPlaces} = await import('/postcard-places.js');
-                const {rainCourtOutline} = await import('/assets/worlds/cloudbell-conservatory/rain-court-outline.js');
-                const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
-                const earlier={...layout,rooms:layout.rooms.filter(room=>room.id!=='rain-chain-court')};
-                // Check each boundary at its actual cut stone edge, including the chamfers.
-                const edges=rainCourtOutline.map(([ax,az],i)=>{
-                    const [bx,bz]=rainCourtOutline[(i+1)%rainCourtOutline.length];
-                    const dx=bx-ax,dz=bz-az,length=Math.hypot(dx,dz);
-                    return [-.02,0,.02].map(n=>at({x:(ax+bx)/2+dz*n/length,
-                        y:0,z:(az+bz)/2-dx*n/length}) ?? null);
-                });
-                const blocked=[[16.6,19.1],[21.3,23.3],[17.8,27]];
-                return [edges,blocked.map(([x,z])=>at({x,y:0,z}) ?? null),
-                    [-.1,.1].map(y=>at({x:18.8,y,z:22}) ?? null),
-                    locatePostcardPlaces(earlier,postcardLandmark)({x:18.8,y:0,z:22}) ?? null];
-            }""")
-            assert bounds == [[[None,None,place]]*8,[None]*3,[None,None],None], bounds
+            check_court_edges(page, place, "rain-chain-court",
+                              "/assets/worlds/cloudbell-conservatory/rain-court-outline.js", "rainCourtOutline",
+                              [[16.6,19.1],[21.3,23.3],[17.8,27]], [18.8,22])
             records[-1]["courtPavingVesselsAndArchiveChecks"] = True
     page.locator("#inspect-scenic").click()
     records.append(download(page,world,"Fog chimes",out/"rain-court-chimes.png"))
@@ -559,6 +563,47 @@ def check_obscura(page, renderer, out):
     page.locator("#inspect-scenic").click()
     records.append(download(page,world,"Bridge bearing",out/"obscura-bearing.png"))
     assert page.locator("#journal-progress").inner_text() == journal_before
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
+def check_endpaper_court(page, renderer, out):
+    world, place = "cinder-library", "Marbled Endpaper Court"
+    open_archive(page,world,place)
+    progress = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-8.8,postcardPose[2]-20)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    records = []
+    stops = [
+        (8.8,20,-1.107,"approach",None), (6.3,20.4,None,None,place),
+        (4.4,19.7,0,"bath",place), (2,20.7,None,None,place),
+        (.05,22.15,-.10,"west-print",place), (1.7,23.35,None,None,place),
+        (2,24.1,.64,"north-print",place), (1.99,25.62,None,None,place),
+        (1,27.1,None,None,place), (1,29.2,math.pi,"yard",None),
+        (1,27.1,None,None,place), (1.99,25.62,None,None,place), (2,24.1,None,None,place),
+        (1.7,23.35,None,None,place), (2,20.7,None,None,place), (6.3,20.4,None,None,place),
+        (8.8,20,None,None,None), (11,20,None,None,None), (14.3,20,-.85,"bindery",None),
+    ]
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        actual = page.evaluate("""async () => {
+            const {locatePostcardPlaces}=await import('/postcard-places.js');
+            const [x,y,z]=postcardPose;
+            return [y,locatePostcardPlaces(postcardLayout,postcardLandmark)({x,y,z}) ?? null];
+        }""")
+        assert actual == [0,expected], (x,z,actual)
+        if label:
+            face(page,heading)
+            records.append(download(page,world,expected,out/("endpaper-"+label+".png")))
+        if label == "bath":
+            check_court_edges(page, place, "marbled-endpaper-court",
+                              "/assets/worlds/cinder-library/endpaper-court-outline.js", "endpaperCourtOutline",
+                              [[4.4,22.2],[-.6,24.8],[4.1,26.6]], [1.7,23.35])
+            records[-1]["courtPavingRacksAndArchiveChecks"] = True
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Bindery sewing frame",out/"endpaper-sewing-frame.png"))
+    assert page.locator("#journal-progress").inner_text() == progress
     print(f"PASS {renderer} {place}", flush=True)
     return records
 
@@ -659,6 +704,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_carrier(page,renderer,out))
     records.extend(check_rain_court(page,renderer,out))
     records.extend(check_obscura(page,renderer,out))
+    records.extend(check_endpaper_court(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

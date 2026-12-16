@@ -74,6 +74,12 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Cinder Library endpaper court
+
+The bindery west door opens onto a chamfered paved yard. Its three furniture footprints define the marbling bath and the drying racks in both authoritative movement and Explore. The shared outline determines the edge of the paving and the postcard caption. **Visit Marbled Endpaper Court** places the camera on the approach facing the bath. **Scenic view** returns to the original *Bindery sewing frame*.
+
+The bath and the four hanging leaves use the same pigment boundaries. Each pair of sheets takes the left and right halves of the bath. One leaf faces the north exit, so the return walk reveals the print on its other side. [Court and rack views](../game/verification/arda-worlds/cinder-endpaper-court/court-walk.jpg) · [Playtest](../game/verification/arda-worlds/cinder-endpaper-court/playtest.json)
+
 ### Explore magnifier across all worlds
 
 The **2×** toggle doubles the projection focal length around the canvas centre. The sky, ground and scene backdrop scale around the same axis. In both renderers the camera keeps its current position and heading. Switching magnification draws immediately so the next saved postcard uses the visible view. Scenic, Visit and journal travel start at the wide angle. The 11 city revisions include the shared renderer file. The 13 archived world revisions use the historical renderer hash. [In-game comparisons](../game/verification/arda-worlds/explore-magnifier/wide-to-close.jpg) · [World and postcard checks](../game/verification/arda-worlds/explore-magnifier/playtest.json)

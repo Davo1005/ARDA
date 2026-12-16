@@ -1,0 +1,66 @@
+{
+  "world": "cinder-library",
+  "packagePort": 5291,
+  "mesh": "cinder-endpaper-marbling",
+  "validation": {
+    "faces": 15426,
+    "vertices": 17426,
+    "minimumNewellNormalLength": 0.000126,
+    "insideMappedPrisms": true,
+    "boundMaterials": true
+  },
+  "transfer": {
+    "inkedBathWidthDepthMetres": [
+      2.488,
+      1.112
+    ],
+    "inkedSheetWidthHeightMetres": [
+      1.244,
+      1.112
+    ],
+    "exposedInkFaces": "Both west-rack sheets and north-left face south; north-right turns to face the return path. The contacted southern edge of the pigment field becomes the top of each lifted sheet.",
+    "canonicalization": "Project every pigment quad back to vat UV. Bath u=.5+(x-4.4)/2.488, v=.5+(z-22.2)/1.112. Sheet u=quarterCenter+sign*(x-sheetCenterX)/2.488, v=(hangingTop-y)/1.112. Centers are rackX \u00b1 .718; quarterCenter=.25 or .75. sign=-1 only for north-right. hangingTop=1.861 west and 1.916 north. Round UV \u00d7 1e8 to integers, sort each quad corners, serialize pigment|u,v/u,v/u,v/u,v, sort all lines, finish with LF and hash ASCII.",
+    "correspondence": {
+      "left": {
+        "facesPerSurface": 2352,
+        "matchingSurfaces": [
+          "bath-left",
+          "west-left",
+          "north-left"
+        ],
+        "sha256": "1427e950fa8a79e6e34dcad45bc8b900591e3626c1ad0e96eeaaba95c8225ab3"
+      },
+      "right": {
+        "facesPerSurface": 2352,
+        "matchingSurfaces": [
+          "bath-right",
+          "west-right",
+          "north-right"
+        ],
+        "sha256": "620a49f08a6a64742faf91492d64d593162e82d68a894b3cd4cd24934c0ed814"
+      }
+    },
+    "mismatchedPigmentFaces": 0
+  },
+  "rake": {
+    "tines": 13,
+    "tipXMetres": [
+      3.294091,
+      3.488177,
+      3.700063,
+      3.928097,
+      4.162401,
+      4.388751,
+      4.598321,
+      4.790309,
+      4.967966,
+      5.135453,
+      5.296666,
+      5.455123,
+      5.614144
+    ],
+    "maximumCrestOrTroughPhaseDeviationCycles": 7.06e-06,
+    "tipHeightMetres": 0.769,
+    "sizeSurfaceHeightMetres": 0.768
+  }
+}

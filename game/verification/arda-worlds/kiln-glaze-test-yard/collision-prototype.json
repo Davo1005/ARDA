@@ -1,0 +1,188 @@
+{
+  "world": "kiln-arcade",
+  "stage": "Collision and glaze comparison prototype",
+  "sourceMapSha256": "f728a99ab4f5f1950cb6ac7826fac56ea2588ff8f42c69b322c65478f6a1a86f",
+  "intent": "Follow the cooling hall’s north door to three stamped greenware tiles, three fired tests and an open sagger of kiln furniture.",
+  "addedBlocks": [
+    {
+      "id": "glaze-greenware-board",
+      "kind": "furniture",
+      "x": 14,
+      "z": 21.8,
+      "w": 3.2,
+      "d": 1.05,
+      "h": 1.1
+    },
+    {
+      "id": "glaze-fired-samples",
+      "kind": "furniture",
+      "x": 18.65,
+      "z": 24.9,
+      "w": 3.85,
+      "d": 0.5,
+      "h": 1.9
+    },
+    {
+      "id": "glaze-sagger-crate",
+      "kind": "furniture",
+      "x": 14.1,
+      "z": 27,
+      "w": 2.45,
+      "d": 1,
+      "h": 0.75
+    }
+  ],
+  "addedRoom": {
+    "id": "glaze-test-yard",
+    "x": 16.4,
+    "z": 23.25
+  },
+  "routeFixture": {
+    "city": "kiln-arcade",
+    "room": "glaze-test-yard",
+    "solid": "glaze-greenware-board",
+    "additionalSolids": [
+      "glaze-fired-samples",
+      "glaze-sagger-crate"
+    ],
+    "cyan": [
+      [
+        0,
+        -12
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        10,
+        16
+      ]
+    ],
+    "amber": [
+      [
+        10,
+        16
+      ]
+    ],
+    "walk": [
+      [
+        12,
+        18
+      ],
+      [
+        14.05,
+        19.6
+      ],
+      [
+        16.25,
+        20.5
+      ],
+      [
+        16.4,
+        23.25
+      ],
+      [
+        18.65,
+        22.65
+      ],
+      [
+        16.0,
+        23.65
+      ],
+      [
+        16.0,
+        25.85
+      ],
+      [
+        16.1,
+        27.0
+      ],
+      [
+        17.55,
+        29.1
+      ]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          -12,
+          -16
+        ],
+        [
+          -12,
+          31
+        ],
+        [
+          17.55,
+          31
+        ]
+      ],
+      "amber": [
+        [
+          0,
+          31
+        ],
+        [
+          17.55,
+          31
+        ]
+      ]
+    }
+  },
+  "passes": [
+    "PASS kiln-arcade: cyan spawn through glaze-test-yard to street at Position { X = 17.543385900338773, Y = 0, Z = 29.09037522811549 }",
+    "PASS kiln-arcade: amber spawn through glaze-test-yard to street at Position { X = 17.543385900338773, Y = 0, Z = 29.09037522811549 }",
+    "PASS kiln-arcade: cyan reverse entrance through glaze-test-yard to street at Position { X = 12.008741212403736, Y = 0, Z = 18.006805391142198 }",
+    "PASS kiln-arcade: amber reverse entrance through glaze-test-yard to street at Position { X = 12.008741212403736, Y = 0, Z = 18.006805391142198 }"
+  ],
+  "acceptance": [
+    "Match all three stamped patterns before and after glazing. Inspect the green tile’s crackle at 2× on a phone.",
+    "Walk from both spawns past the board, the fired samples and the sagger crate to the north approach; return through the hall in the reverse direction.",
+    "Keep all spawn pads, the original firing cone rack and the glazed street and rail return approaches available."
+  ],
+  "visualStudy": {
+    "scene": "glaze-study.scene.js",
+    "gallery": "glaze-study.jpg",
+    "nativeViews": {
+      "board": [
+        14,
+        19.17,
+        0
+      ],
+      "fired": [
+        18.65,
+        21.15,
+        0
+      ],
+      "green": [
+        18.65,
+        23.18,
+        0
+      ],
+      "sagger": [
+        17.7,
+        29.3,
+        -2.1393208745259367
+      ]
+    },
+    "detailView": "green",
+    "detailZoom": 2,
+    "mesh": {
+      "faces": 1572,
+      "minFirstTriangleCross": 1.5999999999978237e-05
+    }
+  }
+}

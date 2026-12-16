@@ -1,3 +1,4 @@
+import {endpaperCourtOutline} from "./assets/worlds/cinder-library/endpaper-court-outline.js";
 import {rainCourtOutline} from "./assets/worlds/cloudbell-conservatory/rain-court-outline.js";
 import {journalPlaceForWorld} from "./field-journal.js";
 
@@ -8,11 +9,16 @@ function enclosure(west, east, south, north, floor, eaves) {
   return {west, east, south, north, floor, eaves};
 }
 
-function insideRainCourt(x, z) {
+const courts = {
+  "cinder-library": {id:"marbled-endpaper-court", name:"Marbled Endpaper Court", outline:endpaperCourtOutline},
+  "cloudbell-conservatory": {id:"rain-chain-court", name:"Rain Chain Court", outline:rainCourtOutline}
+};
+
+function insideCourt(outline, x, z) {
   // The convex paving perimeter runs clockwise in (x,z). Exclude the edge
   // itself so the approaching paths keep their ordinary world caption.
-  return rainCourtOutline.every(([ax,az],i) => {
-    const [bx,bz] = rainCourtOutline[(i+1) % rainCourtOutline.length];
+  return outline.every(([ax,az],i) => {
+    const [bx,bz] = outline[(i+1) % outline.length];
     return (bx-ax)*(z-az) - (bz-az)*(x-ax) < -1e-8;
   });
 }
@@ -86,16 +92,16 @@ export function locatePostcardPlaces(layout, landmark) {
     if (floor) add("parked-inspection-carrier", "Parked Inspection Carrier",
       enclosure(26.30, 29.90, 11.90, 16.50, floor.startY, floor.startY + .025));
   }
-  const court = layout.world === "cloudbell-conservatory" &&
-    layout.rooms?.some(room => room.id === "rain-chain-court" && insideRainCourt(room.x,room.z));
-  const courtVessels = court && (layout.blocks ?? []).filter(b => insideRainCourt(b.x,b.z));
+  const court = courts[layout.world];
+  const hasCourt = court && layout.rooms?.some(r => r.id === court.id && insideCourt(court.outline,r.x,r.z));
+  const courtSolids = hasCourt && (layout.blocks ?? []).filter(b => insideCourt(court.outline,b.x,b.z));
   function withinBlock(pose, b) {
     return pose.y < b.h && Math.abs(pose.x-b.x) <= b.w/2 && Math.abs(pose.z-b.z) <= b.d/2;
   }
   return pose => {
-    if (courtVessels && Math.abs(pose.y) <= .025 && insideRainCourt(pose.x,pose.z) &&
-        !courtVessels.some(b => withinBlock(pose,b))) {
-      return "Rain Chain Court";
+    if (courtSolids && Math.abs(pose.y) <= .025 && insideCourt(court.outline,pose.x,pose.z) &&
+        !courtSolids.some(b => withinBlock(pose,b))) {
+      return court.name;
     }
     if (deck && Math.abs(pose.x - deck.x) <= deck.width / 2 && Math.abs(pose.z - deck.z) <= deck.depth / 2 &&
         Math.abs(pose.y - deck.startY) <= .025) return "Salt Pan Footbridge";

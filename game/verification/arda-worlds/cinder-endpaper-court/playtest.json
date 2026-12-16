@@ -1,0 +1,1196 @@
+{
+  "world": "cinder-library",
+  "mapRevision": "34a4e24dbd9ea7179d0f03bef0b99b5267c4b0b9fd9df3b13d28e4ea9d584a2e",
+  "previousMapRevision": "482935067801c9aa09807e6e83ded9f3334b49e97670826b24e50fcb0c0054d4",
+  "package": {
+    "mapRevision": "34a4e24dbd9ea7179d0f03bef0b99b5267c4b0b9fd9df3b13d28e4ea9d584a2e",
+    "worlds": 24,
+    "unchangedOtherWorlds": 23,
+    "sourceAssetsInPackage": 823,
+    "httpAssets": {
+      "assets/maps/cinder-library.json": "ea9b6301731ab04572674dfdbb1a4110af4de2c7a78d0f84a6d7f1d68deb0b03",
+      "postcard-places.js": "57845bc53415d92fe8d770f085b505cb9b6286fab95325a8fa852d6f05542440",
+      "assets/worlds/cinder-library/art.js": "07fbdc722ce002e7bb2ac2541840402b4fdf7bf5007885a4e4a323e9990ff08f",
+      "assets/worlds/cinder-library/bindery.js": "d8a83092512bfdbfb290158a2c9054558b93e5caf0d3cb9daff045c00491c7e4",
+      "assets/worlds/cinder-library/court-shell.js": "e616e4b198be5a059e9bcd3c0b9a0d7d697ceae46a0951505bb8563330c12947",
+      "assets/worlds/cinder-library/endpaper-court-outline.js": "99f21c5e6af2fb6c1cdc6cfca026d204e477b3c1f12ab6692d0b5778caa1c7e4",
+      "assets/worlds/cinder-library/marbling.js": "1fee7e076ddbfe6f2a5cf5ac3322d2032ed8116475e32cdbd0fca1f1a5e49c4f",
+      "assets/worlds/cinder-library/scene.js": "266f3bad87ae3f6428db486afd1d9a2dfcbc0f9e37e945a923256890e5b9a616",
+      "assets/worlds/cinder-library/scenic-detail.js": "17d905b350967a34ca97628840d8b83d086cfb7d79f5a3a847942edc2927f99a"
+    }
+  },
+  "assembly": "9cae2c421e68d4fe4f23e27ae39892d5535ac076e61c03f5ea6f9717eb22137d",
+  "routes": 116,
+  "residentialChecks": 13,
+  "worldTraversals": [
+    "PASS cinder-library: cyan spawn through marbled-endpaper-court to street at Position { X = 1.000034488815071, Y = 0, Z = 29.18896662373941 }",
+    "PASS cinder-library: amber spawn through marbled-endpaper-court to street at Position { X = 1.000034488815071, Y = 0, Z = 29.18896662373941 }",
+    "PASS cinder-library: cyan reverse entrance through marbled-endpaper-court to street at Position { X = 7.088615135307499, Y = 0, Z = 20.203327530072798 }",
+    "PASS cinder-library: amber reverse entrance through marbled-endpaper-court to street at Position { X = 7.088615135307499, Y = 0, Z = 20.203327530072798 }",
+    "PASS cinder-library: cyan spawn through bindery to street at Position { X = 5.01105291367517, Y = 0, Z = 19.99999995607604 }",
+    "PASS cinder-library: amber spawn through bindery to street at Position { X = 5.011052913674187, Y = 0, Z = 19.99999995607604 }",
+    "PASS cinder-library: cyan reverse entrance through bindery to street at Position { X = 8.010805556094216, Y = 0, Z = 4.000014929109938 }",
+    "PASS cinder-library: amber reverse entrance through bindery to street at Position { X = 8.010805556094216, Y = 0, Z = 4.000014929109938 }"
+  ],
+  "walkableSquareMetres": {
+    "before": 8859,
+    "after": 8841.0625,
+    "sampleStep": 0.25
+  },
+  "unchangedMeshesAndPlacements": 9,
+  "newMeshes": {
+    "cinder-marbled-endpaper-court": {
+      "mesh": "7b9a3d6cdbc57b88a8008303fc31748b6821a44a335a616e6e48577447a423c8",
+      "position": "c500a737604c685a9e1a8c553294305bd4743f6b3417fc0a16c9aec6c720af9f",
+      "faces": 1125
+    },
+    "cinder-endpaper-marbling": {
+      "mesh": "a2d61a51bd0162c9f6adc3cd66fc4bf5032a256daf47664705fa2935ac15cfcb",
+      "position": "65003dc1ff6a740cd8687b721c39ff309d85d5b6721ace606b6904b5048caa59",
+      "faces": 15426
+    }
+  },
+  "sewingFrame": {
+    "pose": {
+      "name": "Bindery sewing frame",
+      "x": 12.45,
+      "z": 10.95,
+      "yaw": 0.04459
+    },
+    "frame": [
+      920,
+      600
+    ],
+    "changedPixels": 17043,
+    "changedBounds": [
+      0,
+      83,
+      134,
+      422
+    ],
+    "visibleChange": "New court at the far left of the original view."
+  },
+  "courtPhysics": {
+    "world": "cinder-library",
+    "build": "cinder-endpaper-release",
+    "serverSha256": "9cae2c421e68d4fe4f23e27ae39892d5535ac076e61c03f5ea6f9717eb22137d",
+    "mapSha256": "ea9b6301731ab04572674dfdbb1a4110af4de2c7a78d0f84a6d7f1d68deb0b03",
+    "radius": 0.45,
+    "passes": true,
+    "method": "Published Arena sweep and 60 Hz grounded Player.Move; three seconds of sustained contact on every side.",
+    "routes": [
+      {
+        "team": "cyan",
+        "reverse": false,
+        "stops": 8,
+        "groundSamples": 706,
+        "feet": {
+          "X": 1.000034488815071,
+          "Y": 0,
+          "Z": 29.18896662373941
+        },
+        "routeLength": 15.729461643161208,
+        "returnedThroughBindery": false
+      },
+      {
+        "team": "cyan",
+        "reverse": true,
+        "stops": 8,
+        "groundSamples": 1245,
+        "feet": {
+          "X": 15.999999976009263,
+          "Y": 0,
+          "Z": 4.01105291370112
+        },
+        "routeLength": 14.017129952644554,
+        "returnedThroughBindery": true
+      },
+      {
+        "team": "amber",
+        "reverse": false,
+        "stops": 8,
+        "groundSamples": 706,
+        "feet": {
+          "X": 1.000034488815071,
+          "Y": 0,
+          "Z": 29.18896662373941
+        },
+        "routeLength": 15.729461643173684,
+        "returnedThroughBindery": false
+      },
+      {
+        "team": "amber",
+        "reverse": true,
+        "stops": 8,
+        "groundSamples": 1245,
+        "feet": {
+          "X": 15.999999976009263,
+          "Y": 0,
+          "Z": 4.01105291370112
+        },
+        "routeLength": 14.01712909432504,
+        "returnedThroughBindery": true
+      }
+    ],
+    "contacts": [
+      {
+        "id": "endpaper-marbling-bath",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 2.6250000000000004,
+        "feet": {
+          "X": 2.6250000000000004,
+          "Y": 0,
+          "Z": 22.18913680204759
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-marbling-bath",
+        "side": "west",
+        "rimOffset": 0.53125,
+        "contact": 2.6250000000000004,
+        "feet": {
+          "X": 2.6250000000000004,
+          "Y": 0,
+          "Z": 22.719496495246098
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-marbling-bath",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 6.175000000000001,
+        "feet": {
+          "X": 6.175000000000001,
+          "Y": 0,
+          "Z": 22.189933329883214
+        },
+        "pressureTicks": 180,
+        "stableTicks": 160,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-marbling-bath",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 21.125,
+        "feet": {
+          "X": 4.4114158126636775,
+          "Y": 0,
+          "Z": 21.125
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-marbling-bath",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 23.275,
+        "feet": {
+          "X": 4.4118716254220365,
+          "Y": 0,
+          "Z": 23.275
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-west-rack",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": -2.85,
+        "feet": {
+          "X": -2.85,
+          "Y": 0,
+          "Z": 24.78919422624499
+        },
+        "pressureTicks": 180,
+        "stableTicks": 166,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-west-rack",
+        "side": "west",
+        "rimOffset": 0.1615,
+        "contact": -2.85,
+        "feet": {
+          "X": -2.85,
+          "Y": 0,
+          "Z": 24.95049651289746
+        },
+        "pressureTicks": 180,
+        "stableTicks": 166,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-west-rack",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 1.65,
+        "feet": {
+          "X": 1.65,
+          "Y": 0,
+          "Z": 24.789206844392734
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-west-rack",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 24.16,
+        "feet": {
+          "X": -0.5999572864496208,
+          "Y": 0,
+          "Z": 24.16
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-west-rack",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 25.44,
+        "feet": {
+          "X": -0.5891939513006508,
+          "Y": 0,
+          "Z": 25.44
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-north-rack",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 1.8999999999999995,
+        "feet": {
+          "X": 1.8999999999999995,
+          "Y": 0,
+          "Z": 26.61107032868272
+        },
+        "pressureTicks": 180,
+        "stableTicks": 165,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-north-rack",
+        "side": "west",
+        "rimOffset": 0.153,
+        "contact": 1.8999999999999995,
+        "feet": {
+          "X": 1.8999999999999995,
+          "Y": 0,
+          "Z": 26.74200108308062
+        },
+        "pressureTicks": 180,
+        "stableTicks": 165,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-north-rack",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 6.3,
+        "feet": {
+          "X": 6.3,
+          "Y": 0,
+          "Z": 26.588894109954765
+        },
+        "pressureTicks": 180,
+        "stableTicks": 163,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-north-rack",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 25.970000000000002,
+        "feet": {
+          "X": 4.111144692331573,
+          "Y": 0,
+          "Z": 25.970000000000002
+        },
+        "pressureTicks": 180,
+        "stableTicks": 162,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "endpaper-north-rack",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 27.23,
+        "feet": {
+          "X": 4.088982289966629,
+          "Y": 0,
+          "Z": 27.23
+        },
+        "pressureTicks": 180,
+        "stableTicks": 162,
+        "shortAndWholeCrossingBlocked": true
+      }
+    ],
+    "bindery": [
+      {
+        "team": "cyan",
+        "visits": 12,
+        "feet": {
+          "X": 8.010805556094217,
+          "Y": 0,
+          "Z": 4.000014929109938
+        },
+        "groundSamples": 1451
+      },
+      {
+        "team": "amber",
+        "visits": 12,
+        "feet": {
+          "X": 8.010805556094217,
+          "Y": 0,
+          "Z": 4.000014929109938
+        },
+        "groundSamples": 1450
+      }
+    ],
+    "servedPackage": {
+      "origin": "http://127.0.0.1:5291",
+      "revision": "34a4e24dbd9ea7179d0f03bef0b99b5267c4b0b9fd9df3b13d28e4ea9d584a2e",
+      "httpMatchesPackageAndSources": true
+    }
+  },
+  "sightlines": {
+    "originalTriangles": 12786,
+    "originalNonGroundTriangleBoxesInCourt": 0,
+    "checkedBox": [
+      [
+        -3.43,
+        7.22
+      ],
+      [
+        0.03,
+        2.4
+      ],
+      [
+        19.28,
+        28.2
+      ]
+    ],
+    "hits": [
+      {
+        "name": "bath from bindery exit",
+        "from": [
+          8.8,
+          1.62,
+          20
+        ],
+        "hit": {
+          "name": "cinder-endpaper-marbling",
+          "material": "marbleChalk",
+          "point": [
+            4.3169,
+            0.768,
+            22.2416
+          ]
+        }
+      },
+      {
+        "name": "printed sheets from west aisle",
+        "from": [
+          1.47,
+          1.62,
+          22.72
+        ],
+        "hit": {
+          "name": "cinder-endpaper-marbling",
+          "material": "marbleMadder",
+          "point": [
+            -1.3388,
+            1.2216,
+            24.6822
+          ]
+        }
+      },
+      {
+        "name": "northward sheet from north opening",
+        "from": [
+          1,
+          1.62,
+          29.2
+        ],
+        "hit": {
+          "name": "cinder-endpaper-marbling",
+          "material": "marbleMadder",
+          "point": [
+            4.7991,
+            1.3009,
+            26.7072
+          ]
+        }
+      },
+      {
+        "name": "inside bindery waymark",
+        "from": [
+          15.4,
+          1.62,
+          19
+        ],
+        "hit": {
+          "name": "cinder-marbled-endpaper-court",
+          "material": "epEnamel",
+          "point": [
+            11.3055,
+            1.7301,
+            16.9778
+          ]
+        }
+      },
+      {
+        "name": "return to bindery",
+        "from": [
+          7.4,
+          1.62,
+          23
+        ],
+        "hit": {
+          "name": "cinder-marbled-endpaper-court",
+          "material": "epEnamel",
+          "point": [
+            10.6945,
+            1.7001,
+            23.1001
+          ]
+        }
+      }
+    ]
+  },
+  "physicalTransfer": "marbling-match.json",
+  "portraitTouchWalk": {
+    "input": "Chromium portrait touch",
+    "viewport": [
+      390,
+      844
+    ],
+    "approach": [
+      [
+        12.45,
+        10.95
+      ],
+      [
+        16,
+        12.8
+      ],
+      [
+        16,
+        15
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        13.7,
+        20
+      ],
+      [
+        11,
+        20
+      ],
+      [
+        8.8,
+        20
+      ]
+    ],
+    "approachFeet": [
+      [
+        12.45,
+        0,
+        10.95
+      ],
+      [
+        15.956,
+        0,
+        12.677
+      ],
+      [
+        16.144,
+        0,
+        15.174
+      ],
+      [
+        15.935,
+        0,
+        19.831
+      ],
+      [
+        13.923,
+        0,
+        20.146
+      ],
+      [
+        10.85,
+        0,
+        19.898
+      ],
+      [
+        9.062,
+        0,
+        20.017
+      ]
+    ],
+    "route": [
+      [
+        7.1,
+        20.2
+      ],
+      [
+        5.4,
+        20.5
+      ],
+      [
+        4.4,
+        20.52
+      ],
+      [
+        2,
+        20.62
+      ],
+      [
+        1.7,
+        23.35
+      ],
+      [
+        -0.6,
+        22.9
+      ],
+      [
+        1.95,
+        23.5
+      ],
+      [
+        3.95,
+        24.55
+      ],
+      [
+        1.99,
+        24.55
+      ],
+      [
+        1.99,
+        25.62
+      ],
+      [
+        1,
+        27.1
+      ],
+      [
+        1,
+        29.2
+      ],
+      [
+        4.8,
+        29.05
+      ],
+      [
+        4.8,
+        28.5
+      ]
+    ],
+    "outward": [
+      [
+        7.268,
+        0,
+        20.173
+      ],
+      [
+        5.575,
+        0,
+        20.32
+      ],
+      [
+        4.479,
+        0,
+        20.415
+      ],
+      [
+        1.811,
+        0,
+        20.7
+      ],
+      [
+        1.742,
+        0,
+        23.53
+      ],
+      [
+        -0.814,
+        0,
+        22.75
+      ],
+      [
+        2.034,
+        0,
+        23.596
+      ],
+      [
+        3.763,
+        0,
+        24.603
+      ],
+      [
+        2.162,
+        0,
+        24.618
+      ],
+      [
+        2.034,
+        0,
+        25.509
+      ],
+      [
+        1.018,
+        0,
+        26.871
+      ],
+      [
+        0.916,
+        0,
+        29.327
+      ],
+      [
+        4.668,
+        0,
+        28.98
+      ],
+      [
+        4.754,
+        0,
+        28.386
+      ]
+    ],
+    "backward": [
+      [
+        4.869,
+        0,
+        29.081
+      ],
+      [
+        1.073,
+        0,
+        29.27
+      ],
+      [
+        1.023,
+        0,
+        27.272
+      ],
+      [
+        1.951,
+        0,
+        25.713
+      ],
+      [
+        2.181,
+        0,
+        24.636
+      ],
+      [
+        3.779,
+        0,
+        24.557
+      ],
+      [
+        2.213,
+        0,
+        23.48
+      ],
+      [
+        -0.755,
+        0,
+        22.766
+      ],
+      [
+        1.884,
+        0,
+        23.524
+      ],
+      [
+        2.074,
+        0,
+        20.542
+      ],
+      [
+        4.442,
+        0,
+        20.468
+      ],
+      [
+        5.421,
+        0,
+        20.47
+      ],
+      [
+        6.891,
+        0,
+        20.172
+      ],
+      [
+        8.932,
+        0,
+        19.877
+      ],
+      [
+        10.796,
+        0,
+        20.001
+      ],
+      [
+        16.121,
+        0,
+        19.938
+      ]
+    ],
+    "visitPose": [
+      8.8,
+      0,
+      20,
+      -1.1071487177940906
+    ],
+    "magnified": [
+      "bath",
+      "west-sheet",
+      "north-sheet",
+      "turned-sheet"
+    ],
+    "stamps": 0,
+    "browserErrors": []
+  },
+  "multiplayer": {
+    "sharedStops": 19,
+    "meeting": {
+      "cyanTargetXZ": [
+        4.15,
+        20.58
+      ],
+      "amberTargetXZ": [
+        2.05,
+        22.55
+      ],
+      "cyan": [
+        [
+          4.2232,
+          0,
+          20.591
+        ],
+        [
+          4.2232,
+          0,
+          20.591
+        ]
+      ],
+      "amber": [
+        [
+          2.0246,
+          0,
+          22.6166
+        ],
+        [
+          2.0246,
+          0,
+          22.6166
+        ]
+      ]
+    },
+    "oppositeExits": {
+      "cyanTargetXZ": [
+        1,
+        29.2
+      ],
+      "amberTargetXZ": [
+        11.7,
+        20
+      ],
+      "cyan": [
+        [
+          1.0001,
+          0,
+          29.154
+        ],
+        [
+          1.0001,
+          0,
+          29.154
+        ]
+      ],
+      "amber": [
+        [
+          11.6395,
+          0,
+          20.0001
+        ],
+        [
+          11.6395,
+          0,
+          20.0001
+        ]
+      ]
+    },
+    "browserErrors": []
+  },
+  "exactPostcardDownloads": 504,
+  "placePostcards": {
+    "normal": {
+      "exactFrameDownloads": 104,
+      "court": [
+        {
+          "file": "endpaper-approach.png",
+          "world": "cinder-library",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            8.8,
+            0,
+            20,
+            -1.1071487177940906
+          ],
+          "sha256": "a434505627999d7ce580774dc1f1cd746873663f500ce7933d3b1e5f3e875cbf"
+        },
+        {
+          "file": "endpaper-bath.png",
+          "world": "cinder-library",
+          "caption": "Marbled Endpaper Court",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            4.566880476604185,
+            0,
+            19.743665662449093,
+            -0.07214871779408998
+          ],
+          "sha256": "7550131460b851f7db27441867c5aac0eceb2ec3f5085c43df22993853c87b0d",
+          "courtPavingRacksAndArchiveChecks": true
+        },
+        {
+          "file": "endpaper-west-print.png",
+          "world": "cinder-library",
+          "caption": "Marbled Endpaper Court",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            0.2350283906216529,
+            0,
+            22.08957696002462,
+            -0.07214871779408998
+          ],
+          "sha256": "7d96e36239e34e034f0845c469c29f9eb74a5ba56affd577d559334fa3c92b04"
+        },
+        {
+          "file": "endpaper-north-print.png",
+          "world": "cinder-library",
+          "caption": "Marbled Endpaper Court",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            1.9267684385749337,
+            0,
+            23.935969684523403,
+            0.5412612822059367
+          ],
+          "sha256": "b89db249748a761b412b8fba8d55f382913e73545f97cccacc577bc0244220ff"
+        },
+        {
+          "file": "endpaper-yard.png",
+          "world": "cinder-library",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            0.982616198388775,
+            0,
+            29.046920500736537,
+            3.0717212822059654
+          ],
+          "sha256": "a0d31f39c70b7a796209797b3149ecd14260d45e2c724101fdbc37aaf91a0daa"
+        },
+        {
+          "file": "endpaper-bindery.png",
+          "world": "cinder-library",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            14.156453008935715,
+            0,
+            20.071728592733546,
+            -0.9498740249736473
+          ],
+          "sha256": "f5dfdc6c185d38e4f4b34f4eab9240bf468ebf7bb99d85a408d6e5ad9d0a1e24"
+        },
+        {
+          "file": "endpaper-sewing-frame.png",
+          "world": "cinder-library",
+          "caption": "Bindery sewing frame",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            12.45,
+            0,
+            10.95,
+            0.04459
+          ],
+          "sha256": "e16ffee8bbf51226c92c4c80fea19726e52492fcf6f7006d16a973ea7eff574c"
+        }
+      ]
+    },
+    "software": {
+      "exactFrameDownloads": 104,
+      "court": [
+        {
+          "file": "endpaper-approach.png",
+          "world": "cinder-library",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            8.8,
+            0,
+            20,
+            -1.1071487177940906
+          ],
+          "sha256": "ec2f289b81ccb130937363ae1dcd32521983bd950581dfa00981fc54aee88dab"
+        },
+        {
+          "file": "endpaper-bath.png",
+          "world": "cinder-library",
+          "caption": "Marbled Endpaper Court",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            4.515641283940119,
+            0,
+            19.691256057516316,
+            -0.0335087177941176
+          ],
+          "sha256": "cef721737e16ad04e42b46aeacc84c9c8c42ab4eac21e323d1ade835501ca3cd",
+          "courtPavingRacksAndArchiveChecks": true
+        },
+        {
+          "file": "endpaper-west-print.png",
+          "world": "cinder-library",
+          "caption": "Marbled Endpaper Court",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            0.2245724727878074,
+            0,
+            22.05983127540782,
+            -0.0335087177941176
+          ],
+          "sha256": "cbea9a44e5960234a4c418bb74bffea620ee7cb407af4a38bc1c3208762c66fb"
+        },
+        {
+          "file": "endpaper-north-print.png",
+          "world": "cinder-library",
+          "caption": "Marbled Endpaper Court",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            1.9544514669051458,
+            0,
+            23.910639955471343,
+            0.5801312822058555
+          ],
+          "sha256": "3ab188d690f05af1876b4c01bafe8bedfdc42fb9f8a7ef081b2c42efcd873501"
+        },
+        {
+          "file": "endpaper-yard.png",
+          "world": "cinder-library",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            0.9609353542615999,
+            0,
+            29.017706168324406,
+            -3.096234024973745
+          ],
+          "sha256": "7a604e26e889274c818e1a272e40d99f051a0bc7886bb7c598db5460425a7e51"
+        },
+        {
+          "file": "endpaper-bindery.png",
+          "world": "cinder-library",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            14.128341145478842,
+            0,
+            19.95419916154857,
+            -0.8344140249738252
+          ],
+          "sha256": "fc80fd5fa1da1565d722ab05c1e8cd6d6036267cebecc6cc8936b05fcb318a8c"
+        },
+        {
+          "file": "endpaper-sewing-frame.png",
+          "world": "cinder-library",
+          "caption": "Bindery sewing frame",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            12.45,
+            0,
+            10.95,
+            0.04459
+          ],
+          "sha256": "f8f857dc1ec59e634eb535f54decc0da835f589236faf146e7c2d57cbf8e95ab"
+        }
+      ]
+    }
+  },
+  "worldScenic": {
+    "normal": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing NW",
+        "landmark": "Facing N",
+        "afterTurn": "Facing NE",
+        "visit": "Facing NW"
+      },
+      "scenic": "7ab193eeebfd0f4b45e9b9905c4b84b3d01e7488803e2f73900ec661b05052ed",
+      "magnified": "bf90b644420eb4385bf3f76ae3d636d8726efe61e518b06998fdeef51f5fe988"
+    },
+    "normal-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing NW",
+        "landmark": "Facing N",
+        "afterTurn": "Facing NE",
+        "visit": "Facing NW"
+      },
+      "scenic": "c72de002c16ff10749afdfc42c388bfd8da0e00e00c7e5c334425664f4c96d41",
+      "magnified": "d64cebe7473b8d714b7941050eb11f2d5a8a0d8131f475955ec7ae2aa9f79a18"
+    },
+    "software": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing NW",
+        "landmark": "Facing N",
+        "afterTurn": "Facing NE",
+        "visit": "Facing NW"
+      },
+      "scenic": "5ee88e92adf99117385299ec06ec225e64bce972e53bc9b9c427ffc82b37401f",
+      "magnified": "a07c62fddb9aefd9b59d61c8e02131569a0239ca23f8d63fe7094b3f0ba511a2"
+    },
+    "software-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing NW",
+        "landmark": "Facing N",
+        "afterTurn": "Facing NE",
+        "visit": "Facing NW"
+      },
+      "scenic": "7807b08824fc965efc1d805149098c647f6abb598bde458849da0ccc99a944d7",
+      "magnified": "6aa1825b57ec5d7ddd7826b63a37ab85befdcf270080053a903cf9a34e8d8ac0"
+    }
+  },
+  "stanceMetresPerSecond": {
+    "walk": 6.0,
+    "sprint": 8.4,
+    "crouch": 3.0,
+    "both modifiers": 3.0,
+    "knife walk": 7.08,
+    "knife sprint": 9.912,
+    "knife crouch": 3.54
+  },
+  "localPlayer": {
+    "ports": [
+      5080,
+      5081
+    ],
+    "defaultProfile": true,
+    "phoneSmoke": [
+      "Archive",
+      "Visit Marbled Endpaper Court",
+      "Facing NW",
+      "Scenic view",
+      "Bindery sewing frame",
+      "Exit"
+    ]
+  }
+}
