@@ -5,7 +5,7 @@ internal static class PlaceRoutes
     private sealed record HeightSample(double X, double Z, double Y);
     private sealed record Visit(string Room, string Solid, double[][] Cyan, double[][] Amber, double[][] Walk,
         HeightSample[]? Heights = null, Dictionary<string, double[][]>? SignApproaches = null, string? City = null,
-        Dictionary<string, double[][]>? ReverseApproaches = null);
+        Dictionary<string, double[][]>? ReverseApproaches = null, string[]? AdditionalSolids = null);
 
     internal static void Check(string publication)
     {
@@ -19,14 +19,17 @@ internal static class PlaceRoutes
             var physics = new ServerPhysics(Path.Combine(root, "PrismYard.Server.dll"), webRoot, city);
             using var map = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(webRoot, "assets", "maps", city + ".json")));
             var room = Find("rooms", visit.Room);
-            var solid = Find("blocks", visit.Solid);
             if (!visit.Walk.Any(point => point[0] == room.X && point[1] == room.Z))
             {
                 throw new InvalidDataException($"{city}: the walk must visit the center of {visit.Room}.");
             }
-            if (physics.CanOccupy(solid.X, solid.Z))
+            foreach (var id in (visit.AdditionalSolids ?? []).Prepend(visit.Solid))
             {
-                throw new InvalidDataException($"{city}: players can stand inside {visit.Solid}.");
+                var solid = Find("blocks", id);
+                if (physics.CanOccupy(solid.X, solid.Z))
+                {
+                    throw new InvalidDataException($"{city}: players can stand inside {id}.");
+                }
             }
             foreach (var sample in visit.Heights ?? [])
             {

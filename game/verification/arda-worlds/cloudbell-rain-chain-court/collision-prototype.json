@@ -1,0 +1,196 @@
+{
+  "world": "cloudbell-conservatory",
+  "stage": "Collision prototype",
+  "sourceMapSha256": "c65e476807ebda3f75a6e83f8920ac96ff3024185895362b57dac6be479f63ec",
+  "intent": "Follow the runoff from three hanging copper cups to a stone cistern and a broad spill trough in the northeast garden. Walk the winding aisle between the vessels and come out beyond the last basin.",
+  "addedBlocks": [
+    {
+      "id": "chain-copper-bowl",
+      "kind": "basin",
+      "x": 16.6,
+      "z": 19.1,
+      "w": 2.0,
+      "d": 2.0,
+      "h": 0.74
+    },
+    {
+      "id": "chain-stone-cistern",
+      "kind": "basin",
+      "x": 21.3,
+      "z": 23.3,
+      "w": 2.1,
+      "d": 2.7,
+      "h": 0.9
+    },
+    {
+      "id": "chain-spill-trough",
+      "kind": "basin",
+      "x": 17.8,
+      "z": 27.0,
+      "w": 4.2,
+      "d": 1.15,
+      "h": 0.47
+    }
+  ],
+  "addedRoom": {
+    "id": "rain-chain-court",
+    "x": 18.8,
+    "z": 22.0
+  },
+  "routeFixture": {
+    "city": "cloudbell-conservatory",
+    "room": "rain-chain-court",
+    "solid": "chain-copper-bowl",
+    "cyan": [
+      [
+        -17,
+        -3
+      ],
+      [
+        -12,
+        -3
+      ],
+      [
+        -3,
+        -3
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        21.8,
+        3
+      ]
+    ],
+    "amber": [
+      [
+        24,
+        5
+      ],
+      [
+        21.8,
+        9.0
+      ]
+    ],
+    "walk": [
+      [
+        21.8,
+        13.5
+      ],
+      [
+        20.1,
+        16.0
+      ],
+      [
+        18.9,
+        18.5
+      ],
+      [
+        18.7,
+        20.3
+      ],
+      [
+        18.8,
+        22.0
+      ],
+      [
+        18.8,
+        23.8
+      ],
+      [
+        20.9,
+        25.65
+      ],
+      [
+        21.5,
+        27.4
+      ],
+      [
+        21.7,
+        29.6
+      ],
+      [
+        17.8,
+        30.0
+      ]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          -22,
+          13
+        ],
+        [
+          -14,
+          30
+        ],
+        [
+          12,
+          30
+        ]
+      ],
+      "amber": [
+        [
+          26.3,
+          6
+        ],
+        [
+          26.3,
+          30
+        ],
+        [
+          22,
+          30
+        ]
+      ]
+    },
+    "additionalSolids": [
+      "chain-stone-cistern",
+      "chain-spill-trough"
+    ]
+  },
+  "artHandoff": [
+    "Start at the edge of the east basalt court. Use the two open ends of the garden for a south approach and a north return.",
+    "Align the lowest rain cup with the copper bowl and the outlet lips with the cistern and spill trough. Keep the connecting pavement level and its center open.",
+    "Preserve the seed hall, suspended rain collector and fog-chimes scenic camera."
+  ],
+  "acceptance": [
+    "Walk both directions from both teams and check that each vessel stops the player while the aisle remains open.",
+    "On a phone follow the cups to their receiving bowl, round the cistern and leave past the spill trough. Confirm the original fog chimes are still reachable."
+  ],
+  "passesBySolid": {
+    "chain-copper-bowl": [
+      "PASS cloudbell-conservatory: cyan spawn through rain-chain-court to street at Position { X = 17.81116901298205, Y = 0, Z = 29.99882212970975 }",
+      "PASS cloudbell-conservatory: amber spawn through rain-chain-court to street at Position { X = 17.81116901298205, Y = 0, Z = 29.99882212970975 }",
+      "PASS cloudbell-conservatory: cyan reverse entrance through rain-chain-court to street at Position { X = 21.79359905738405, Y = 0, Z = 13.509425072851409 }",
+      "PASS cloudbell-conservatory: amber reverse entrance through rain-chain-court to street at Position { X = 21.79359905738405, Y = 0, Z = 13.509425072851409 }"
+    ],
+    "chain-stone-cistern": [
+      "PASS cloudbell-conservatory: cyan spawn through rain-chain-court to street at Position { X = 17.81116901298205, Y = 0, Z = 29.99882212970975 }",
+      "PASS cloudbell-conservatory: amber spawn through rain-chain-court to street at Position { X = 17.81116901298205, Y = 0, Z = 29.99882212970975 }",
+      "PASS cloudbell-conservatory: cyan reverse entrance through rain-chain-court to street at Position { X = 21.79359905738405, Y = 0, Z = 13.509425072851409 }",
+      "PASS cloudbell-conservatory: amber reverse entrance through rain-chain-court to street at Position { X = 21.79359905738405, Y = 0, Z = 13.509425072851409 }"
+    ],
+    "chain-spill-trough": [
+      "PASS cloudbell-conservatory: cyan spawn through rain-chain-court to street at Position { X = 17.81116901298205, Y = 0, Z = 29.99882212970975 }",
+      "PASS cloudbell-conservatory: amber spawn through rain-chain-court to street at Position { X = 17.81116901298205, Y = 0, Z = 29.99882212970975 }",
+      "PASS cloudbell-conservatory: cyan reverse entrance through rain-chain-court to street at Position { X = 21.79359905738405, Y = 0, Z = 13.509425072851409 }",
+      "PASS cloudbell-conservatory: amber reverse entrance through rain-chain-court to street at Position { X = 21.79359905738405, Y = 0, Z = 13.509425072851409 }"
+    ]
+  },
+  "combinedFixturePasses": [
+    "PASS cloudbell-conservatory: cyan spawn through rain-chain-court to street at Position { X = 17.81116901298205, Y = 0, Z = 29.99882212970975 }",
+    "PASS cloudbell-conservatory: amber spawn through rain-chain-court to street at Position { X = 17.81116901298205, Y = 0, Z = 29.99882212970975 }",
+    "PASS cloudbell-conservatory: cyan reverse entrance through rain-chain-court to street at Position { X = 21.79359905738405, Y = 0, Z = 13.509425072851409 }",
+    "PASS cloudbell-conservatory: amber reverse entrance through rain-chain-court to street at Position { X = 21.79359905738405, Y = 0, Z = 13.509425072851409 }"
+  ]
+}

@@ -8,6 +8,10 @@
 
 Լոբբիում և ռաունդում հասանելի են հիմնադրի ընտրած 17 հրազենն ու չորս Chroma դանակները։ Մեկնարկային զենքը M4A4-ն է։ **Open loadout** ընտրացանկից կարելի է վերցնել նաև AWP-ն ու AK-47-ը։ AWP-ով մկնիկի աջ կոճակը պահելիս միանում է 3× նշանոցը։ WASD-ով շարժվելիս պահիր **Shift**՝ վազելու համար, կամ **Ctrl / C**՝ կքանստելու համար։ **K**-ն ընտրում է Chroma Crescent-ը։ Դանակը մեծացնում է շարժման արագությունը 18 տոկոսով։ Քաղաքների ավտոմատ ֆոնային ձայնն ու շարժման ձայնային էֆեկտները հեռացված են։ [Երկու խաղացողի կադրեր](../game/verification/arda-web/equipment-and-movement/player-views.jpg) · [Չափումներ](../game/verification/arda-web/equipment-and-movement/yerevan.json)։
 
+## Քեսթրելի ճոպանուղու զննման խցիկը
+
+Ընտրիր **Archive → Kestrel Cableway → Explore world → Visit Parked Inspection Carrier**։ Հարավային թեքամուտքով բարձրացիր խցիկ։ Ձախ դիտանցքից երևում են ճախարակի թմբուկն ու վերևի կարմիր անիվը։ Աջում՝ ծալովի նստարանի մոտ, կարող ես մոտիկից նայել ճոպանի նմուշներն ու ծակոտված զննաթերթը։ Դուրս արի հյուսիսային դռնով։ Եթե ուզում ես խցիկը գտնել ոտքով, **Scenic view** կոճակով գնա ճոպանի կցվածքին, մտիր սրահ և արևելյան ելքի մոտ գտիր խցիկի պատկերը։ Բակի սլաքները տանում են հարավային դուռը։ [Խցիկն ու ճոպանուղին խաղում](../game/verification/arda-worlds/kestrel-inspection-carrier/carrier-walk.jpg) · [Երթուղին հեռախոսով](../game/verification/arda-worlds/kestrel-inspection-carrier/phone.png)։
+
 ## Սաֆրոնի աղավազանների կամուրջը
 
 Ընտրիր **Archive → Saffron Tideworks → Explore world → Visit Salt Pan Footbridge**։ Բարձրացիր կամրջի վրա։ Հարավային բազրիքին կգտնես աղավազանների քարտեզը։ Նայիր **W** սլաքի ուղղությամբ․ ջրանցքի այն կողմում երևում են անիվն ու հինգ ջրարգելակները։ Կարող ես իջնել մյուս ափը կամ **Scenic view** կոճակով վերադառնալ մակընթացության գրանցիչին։ Բոլոր 24 աշխարհների **Explore world** ռեժիմում **Facing** ցուցիչը ցույց է տալիս՝ որ ուղղությամբ ես նայում։ [Կամրջի ութ տեսարան](../game/verification/arda-worlds/saffron-salt-pan-bridge/bridge-walk.jpg) · [Քարտեզն ու ջրարգելակները հեռախոսով](../game/verification/arda-worlds/saffron-salt-pan-bridge/phone.png)։

@@ -33,9 +33,8 @@ const rooms = {
 
 export function locatePostcardPlaces(layout, landmark) {
   const available = [];
-  function add(roomId, name) {
+  function add(roomId, name, bounds = rooms[roomId]) {
     const room = layout.rooms?.find(item => item.id === roomId);
-    const bounds = rooms[roomId];
     if (!room || !bounds) return;
     if (room.x > bounds.west && room.x < bounds.east && room.z > bounds.south && room.z < bounds.north) {
       available.push({name, bounds});
@@ -59,9 +58,17 @@ export function locatePostcardPlaces(layout, landmark) {
   if (layout.world === "yerevan") add("station-waiting-room", "Station Waiting Room");
   // The level surface and the room share a center. Each ramp meets the deck
   // at its endpoint, so use the level span and the player's standing height.
-  const bridge = layout.world === "saffron-tideworks" && layout.rooms?.find(room => room.id === "salt-pan-footbridge");
-  const deck = bridge && layout.walkSurfaces?.find(surface => surface.x === bridge.x && surface.z === bridge.z &&
-    surface.startY === surface.endY && surface.startY > 0);
+  function raisedFloor(roomId) {
+    const room = layout.rooms?.find(item => item.id === roomId);
+    return room && layout.walkSurfaces?.find(surface => surface.x === room.x && surface.z === room.z &&
+      surface.startY === surface.endY && surface.startY > 0);
+  }
+  const deck = layout.world === "saffron-tideworks" && raisedFloor("salt-pan-footbridge");
+  if (layout.world === "kestrel-cableway") {
+    const floor = raisedFloor("parked-inspection-carrier");
+    if (floor) add("parked-inspection-carrier", "Parked Inspection Carrier",
+      enclosure(26.30, 29.90, 11.90, 16.50, floor.startY, floor.startY + .025));
+  }
   return pose => {
     if (deck && Math.abs(pose.x - deck.x) <= deck.width / 2 && Math.abs(pose.z - deck.z) <= deck.depth / 2 &&
         Math.abs(pose.y - deck.startY) <= .025) return "Salt Pan Footbridge";

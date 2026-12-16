@@ -201,10 +201,19 @@ The bronze tracks branch off the north boardwalk to a timber shelter. Open shutt
 
 From either bank, the player climbs to the viewing deck and looks west across the drying pans at the five sluice gates. A rail-mounted plan points toward the gatewheel. The deck postcard caption clears on both ramps. The Explore heading was checked in all 24 worlds with keyboard and touch in both renderers. Both players met at deck height and continued to opposite banks. The release passed all 84 route checks and 350 postcard downloads. [Eight views from both banks](../../game/verification/arda-worlds/saffron-salt-pan-bridge/bridge-walk.jpg) · [Deck plan and gates on a phone](../../game/verification/arda-worlds/saffron-salt-pan-bridge/phone.png) · [Two players passing on the deck](../../game/verification/arda-worlds/saffron-salt-pan-bridge/two-players.jpg) · [Playtest](../../game/verification/arda-worlds/saffron-salt-pan-bridge/playtest.json)
 
-## Next in line
+## Kestrel inspection carrier
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | KESTREL-INSPECTION-CARRIER | Environment art · PM 06 | Board the parked inspection carrier beside the east yard, look over the west guard at the winch drum and red drive sheave, then leave by the opposite boarding plate. Check both teams in both directions, the phone sightline and the original haul-rope splice. |
+| KESTREL-YARD-WAYMARKS | World design · PM 10 | Walk from the haul-rope splice through the hall’s east exit. Follow the carrier pictogram and the yard arrows to the south boarding plate on a phone, then walk through the cabin and back. |
 
-The collision prototype places a separate cabin at (28.10, 14.20) with a 0.24 m floor and two 1.20 m boarding plates. Both teams crossed both ways. The folding seat and west guard stop the player, and the drum and sheave are visible from inside. Next, model the cabin, its seat and open ends around these tested coordinates. [Geometry, sightlines and route checks](../../game/verification/arda-worlds/kestrel-inspection-carrier/collision-prototype.json)
+The enamel sign beside the east exit shows a suspended carrier. Five inset yard arrows lead to the south boarding plate. Visitors can examine three rope samples and the inspector’s punched record above the folding seat, then sight the drive sheave over the opposite guard. The release passed 92 two-team route checks and 366 native postcard downloads across the venue and world suites. [Player-eye gallery](../../game/verification/arda-worlds/kestrel-inspection-carrier/carrier-walk.jpg) · [Hall to carrier on a phone](../../game/verification/arda-worlds/kestrel-inspection-carrier/phone.png) · [Meeting inside the carrier](../../game/verification/arda-worlds/kestrel-inspection-carrier/two-players.jpg) · [Route and postcard checks](../../game/verification/arda-worlds/kestrel-inspection-carrier/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| CLOUDBELL-RAIN-CHAIN-COURT | Environment art · PM 06 | Walk from the east basalt court to a garden of copper rain cups, a cistern and a spill trough. Follow the water down to the bowl on a phone, walk among all three vessels and leave by the north opening. |
+
+Both teams crossed the winding level aisle in both directions in the collision prototype. Each vessel blocks movement at its center. The standing-view study places linked copper cups over the receiving bowl and frames the cistern on the return path. Next, integrate the garden into the playable world and test its outlets and paving on a phone. [Two prototype views](../../game/verification/arda-worlds/cloudbell-rain-chain-court/visual-study.jpg) · [Prototype scene](../../game/verification/arda-worlds/cloudbell-rain-chain-court/visual-study.scene.js) · [Layout and four approaches](../../game/verification/arda-worlds/cloudbell-rain-chain-court/collision-prototype.json)

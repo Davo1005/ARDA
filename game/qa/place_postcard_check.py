@@ -342,6 +342,66 @@ def check_footbridge(page, renderer, out):
     return records
 
 
+def check_carrier(page, renderer, out):
+    world, place = "kestrel-cableway", "Parked Inspection Carrier"
+    open_archive(page,world,place)
+    journal_before = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-28.1,postcardPose[2]-9.2)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    records = []
+    stops = [
+        (28.1,7.1,0,"south-yard",None), (28.1,11.3,0,"south-plate",None),
+        (28.1,14.2,-2.143944,"west-window",place), (27.23,12.74,.97,"folding-seat",place),
+        (28.1,14.2,None,None,place), (28.1,17.1,math.pi,"north-plate",None),
+        (28.9,21,-2.96,"north-yard",None), (28.1,17.1,None,None,None),
+        (28.1,14.2,math.pi,"return",place), (28.1,11.3,None,None,None), (28.1,9.2,None,None,None),
+    ]
+    for x,z,heading,label,caption in stops:
+        walk(page,(x,z))
+        _,feet,at_z,_ = page.evaluate("postcardPose")
+        expected = max(0, min(.24, (at_z-10.7)*.2, (17.7-at_z)*.2))
+        assert abs(feet-expected) < .005, (at_z,feet,expected)
+        if heading is not None:
+            face(page,heading)
+        if label:
+            records.append(download(page,world,caption,out/("carrier-"+label+".png")))
+        if label == "west-window":
+            result = page.evaluate("""async () => {
+                const {locatePostcardPlaces} = await import('/postcard-places.js');
+                const layout=postcardLayout;
+                const caption = locatePostcardPlaces(layout,postcardLandmark);
+                const earlier = {...layout,rooms:layout.rooms.filter(r=>r.id!=='parked-inspection-carrier')};
+                const groundOnly = {...layout,walkSurfaces:[]};
+                const floor = {x:28.1,y:.24,z:14.2};
+                return [
+                    ...[11.88,11.9,11.92,16.48,16.5,16.52].map(z=>caption({...floor,z}) ?? null),
+                    ...[26.29,26.31,29.89,29.91].map(x=>caption({...floor,x}) ?? null),
+                    ...[0,.20,.28,.75].map(y=>caption({...floor,y}) ?? null),
+                    ...[earlier,groundOnly].map(map=>locatePostcardPlaces(map,postcardLandmark)(floor) ?? null)
+                ];
+            }""")
+            assert result == [None,None,place,place,None,None,None,place,place,None,
+                              None,None,None,None,None,None], result
+            records[-1]["carrierDoorsFloorAndArchiveChecks"] = True
+            # Drive into the seat and the observation guard from the aisle.
+            for direction, stop_x in [(math.pi/2,28.55),(-math.pi/2,26.75)]:
+                face(page,direction)
+                page.keyboard.down("ArrowUp")
+                try:
+                    page.wait_for_function("x => Math.abs(postcardPose[0]-x)<.025", arg=stop_x)
+                    page.wait_for_timeout(180)
+                finally:
+                    page.keyboard.up("ArrowUp")
+                at_x,y,_,_ = page.evaluate("postcardPose")
+                assert abs(at_x-stop_x) < .025 and abs(y-.24) < .005
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Haul-rope splice",out/"carrier-splice.png"))
+    assert page.locator("#journal-progress").inner_text() == journal_before
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -435,6 +495,7 @@ def check(browser, origin, renderer, out):
             assert page.locator("#journal-progress").inner_text() == journal_before
         print(f"PASS {renderer} {place}", flush=True)
     records.extend(check_footbridge(page,renderer,out))
+    records.extend(check_carrier(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

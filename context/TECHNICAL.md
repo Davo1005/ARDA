@@ -74,6 +74,12 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Kestrel inspection carrier
+
+The carrier stands in the northeast yard at (28.1, 14.2). Its two 1.2 m drop plates rise to a 0.24 m deck, with a 2 m doorway at each end. The postcard uses **Parked Inspection Carrier** inside the doorways at deck height. The west guard frames the winding drum and red drive sheave. The folding seat and wire samples are on the opposite wall. The east hall exit and the five yard arrows mark the walking route from the original **Haul-rope splice**. **Visit** opens at the south approach. [Carrier shell](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/kestrel-cableway/inspection-carrier.js) · [Published playtest](../game/verification/arda-worlds/kestrel-inspection-carrier/playtest.json)
+
+The district route fixture accepts an optional `additionalSolids` array. The carrier uses it to check both the folding seat and the observation guard alongside the two-team route. [Place route harness](../game/work/full-game/checks/CityDistrictRoutes/PlaceRoutes.cs)
+
 ### Saffron drying pans and Explore headings
 
 In Archive, **Visit Salt Pan Footbridge** opens on the east bank of Saffron Tideworks at (−16.5, −12), facing west. Two 6 m ramps climb 2 m to a 9 m deck. Its south rail carries an enamel plan of the pans. The western gatewheel stands beyond the deck centerline. The deck caption is limited to the flat walking surface at deck height. The gauge hall keeps its tide tracing drum and its view-dependent reflections. [Bridge, rails and ramps](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/saffron-tideworks/salt-pan-bridge.js) · [Team walks, phone and renderer checks](../game/verification/arda-worlds/saffron-salt-pan-bridge/playtest.json)

@@ -109,8 +109,8 @@ function roof(model) {
 
 export function winchHall(plan) {
   const hall=mesh("kestrel-winch-hall");
-  for(const wall of plan.blocks.filter(w=>w.kind==="wall"))wallShell(hall,wall);
-  for(const door of plan.doors)portal(hall,door);
+  for(const wall of plan.blocks.filter(w=>w.kind==="wall" && !w.id.startsWith("inspection-")))wallShell(hall,wall);
+  for(const door of plan.doors.filter(d=>!d.id.startsWith("inspection-")))portal(hall,door);
   for(const z of [-6.7,1.7,6.52])truss(hall,z);
   roof(hall);
   // The south façade carries a small louvred ventilation bank beside the entrance.

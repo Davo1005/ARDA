@@ -10,14 +10,29 @@
     { "id": "north", "kind": "wall", "x": 0, "z": 8, "w": 18.4, "d": 0.4, "h": 4.6 },
     { "id": "east-south", "kind": "wall", "x": 9, "z": -3.5, "w": 0.4, "d": 9, "h": 4.6 },
     { "id": "east-north", "kind": "wall", "x": 9, "z": 6.5, "w": 0.4, "d": 3, "h": 4.6 },
-    { "id": "sheave-base", "kind": "pillar", "x": 3, "z": -2, "w": 1.6, "d": 1.6, "h": 0.8 }
+    { "id": "sheave-base", "kind": "pillar", "x": 3, "z": -2, "w": 1.6, "d": 1.6, "h": 0.8 },
+    { "id": "inspection-view-screen", "kind": "wall", "x": 26.2, "z": 14.2, "w": 0.2, "d": 4.8, "h": 1.1 },
+    { "id": "inspection-bench-wall", "kind": "wall", "x": 30.0, "z": 14.2, "w": 0.2, "d": 4.8, "h": 3.06 },
+    { "id": "inspection-south-west", "kind": "wall", "x": 26.6, "z": 11.9, "w": 1.0, "d": 0.2, "h": 3.06 },
+    { "id": "inspection-south-east", "kind": "wall", "x": 29.6, "z": 11.9, "w": 1.0, "d": 0.2, "h": 3.06 },
+    { "id": "inspection-north-west", "kind": "wall", "x": 26.6, "z": 16.5, "w": 1.0, "d": 0.2, "h": 3.06 },
+    { "id": "inspection-north-east", "kind": "wall", "x": 29.6, "z": 16.5, "w": 1.0, "d": 0.2, "h": 3.06 },
+    { "id": "inspection-folding-seat", "kind": "furniture", "x": 29.35, "z": 14.2, "w": 0.7, "d": 1.56, "h": 0.75 }
   ],
   "doors": [
     { "id": "south-entry", "x": -3, "z": -8, "axis": "x", "width": 4, "height": 3.4 },
-    { "id": "east-exit", "x": 9, "z": 3, "axis": "z", "width": 4, "height": 3.4 }
+    { "id": "east-exit", "x": 9, "z": 3, "axis": "z", "width": 4, "height": 3.4 },
+    { "id": "inspection-south-door", "x": 28.1, "z": 11.9, "axis": "x", "width": 2.0, "height": 2.54 },
+    { "id": "inspection-north-door", "x": 28.1, "z": 16.5, "axis": "x", "width": 2.0, "height": 2.54 }
   ],
   "rooms": [
-    { "id": "winch-hall", "x": -3, "z": 3 }
+    { "id": "winch-hall", "x": -3, "z": 3 },
+    { "id": "parked-inspection-carrier", "x": 28.1, "z": 14.2 }
+  ],
+  "walkSurfaces": [
+    { "id": "inspection-south-plate", "x": 28.1, "z": 11.3, "width": 2, "depth": 1.2, "axis": "z", "startY": 0, "endY": 0.24 },
+    { "id": "inspection-cabin-deck", "x": 28.1, "z": 14.2, "width": 4, "depth": 4.6, "axis": "z", "startY": 0.24, "endY": 0.24 },
+    { "id": "inspection-north-plate", "x": 28.1, "z": 17.1, "width": 2, "depth": 1.2, "axis": "z", "startY": 0.24, "endY": 0 }
   ],
   "landmarks": [
     { "id": "twin-sheaves", "x": 3, "z": -2, "topHeight": 10, "baseBlock": "sheave-base" }
