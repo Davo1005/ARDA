@@ -74,6 +74,12 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Cloudbell Rain Chain Court
+
+The northeast garden entrance is at (21.8, 13.5). Both paths wind between three solid vessels. Two recessed channels slope from the copper bowl toward the cistern and spill trough. Bronze grates cross the channels at the walking route. The postcard caption uses the paving outline and excludes the vessels, approach paths and airborne poses. **Scenic view** returns to the Fog chimes. [Court geometry](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/cloudbell-conservatory/rain-chain-court.js) · [Route, contact and postcard checks](../game/verification/arda-worlds/cloudbell-rain-chain-court/playtest.json)
+
+Droplets use the render timestamp and the free-fall gaps between the three cups. Surface rings start when the lowest drop reaches the bowl. The reduced-motion preference fixes the rings at one phase. A distance check skips water effects more than 17 m from the bowl. [Water animation](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/cloudbell-conservatory/rain-chain-water.js)
+
 ### Kestrel inspection carrier
 
 The carrier stands in the northeast yard at (28.1, 14.2). Its two 1.2 m drop plates rise to a 0.24 m deck, with a 2 m doorway at each end. The postcard uses **Parked Inspection Carrier** inside the doorways at deck height. The west guard frames the winding drum and red drive sheave. The folding seat and wire samples are on the opposite wall. The east hall exit and the five yard arrows mark the walking route from the original **Haul-rope splice**. **Visit** opens at the south approach. [Carrier shell](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/kestrel-cableway/inspection-carrier.js) · [Published playtest](../game/verification/arda-worlds/kestrel-inspection-carrier/playtest.json)

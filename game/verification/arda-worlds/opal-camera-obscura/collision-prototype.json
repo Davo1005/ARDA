@@ -1,0 +1,235 @@
+{
+  "world": "opal-viaduct",
+  "stage": "Collision prototype",
+  "sourceMapSha256": "f51421517a1dd12cfcf1632ac4f7140d482202f910292f9c1c8640af5ea0606a",
+  "intent": "Step behind the two offset light screens into a camera obscura. Find the inverted image of the north arcade on a pale receiving table, then exit into the daylight and compare the real arch bays.",
+  "addedBlocks": [
+    {
+      "id": "camera-west",
+      "kind": "wall",
+      "x": 18,
+      "z": 22.5,
+      "w": 0.2,
+      "d": 7.2,
+      "h": 3.35
+    },
+    {
+      "id": "camera-east",
+      "kind": "wall",
+      "x": 27,
+      "z": 22.5,
+      "w": 0.2,
+      "d": 7.2,
+      "h": 3.35
+    },
+    {
+      "id": "camera-south-west",
+      "kind": "wall",
+      "x": 20.45,
+      "z": 19,
+      "w": 4.9,
+      "d": 0.2,
+      "h": 3.35
+    },
+    {
+      "id": "camera-south-east",
+      "kind": "wall",
+      "x": 26.05,
+      "z": 19,
+      "w": 1.9,
+      "d": 0.2,
+      "h": 3.35
+    },
+    {
+      "id": "camera-north-west",
+      "kind": "wall",
+      "x": 18.7,
+      "z": 26,
+      "w": 1.4,
+      "d": 0.2,
+      "h": 3.35
+    },
+    {
+      "id": "camera-north-east",
+      "kind": "wall",
+      "x": 24.3,
+      "z": 26,
+      "w": 5.4,
+      "d": 0.2,
+      "h": 3.35
+    },
+    {
+      "id": "camera-south-screen",
+      "kind": "screen",
+      "x": 24.98,
+      "z": 20.67,
+      "w": 4.04,
+      "d": 0.18,
+      "h": 2.4
+    },
+    {
+      "id": "camera-north-screen",
+      "kind": "screen",
+      "x": 19.92,
+      "z": 24.2,
+      "w": 3.84,
+      "d": 0.18,
+      "h": 2.4
+    },
+    {
+      "id": "camera-projection-table",
+      "kind": "furniture",
+      "x": 20.96,
+      "z": 22.42,
+      "w": 1.7,
+      "d": 1.5,
+      "h": 0.98
+    }
+  ],
+  "addedDoors": [
+    {
+      "id": "camera-south-door",
+      "x": 24,
+      "z": 19,
+      "width": 2.2,
+      "axis": "x",
+      "height": 2.45
+    },
+    {
+      "id": "camera-north-door",
+      "x": 20.5,
+      "z": 26,
+      "width": 2.2,
+      "axis": "x",
+      "height": 2.45
+    }
+  ],
+  "addedRoom": {
+    "id": "viaduct-camera-obscura",
+    "x": 23.4,
+    "z": 22.55
+  },
+  "routeFixture": {
+    "city": "opal-viaduct",
+    "room": "viaduct-camera-obscura",
+    "solid": "camera-projection-table",
+    "additionalSolids": [
+      "camera-south-screen",
+      "camera-north-screen"
+    ],
+    "cyan": [
+      [
+        11,
+        -20
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        24,
+        15
+      ]
+    ],
+    "amber": [
+      [
+        13.5,
+        18
+      ],
+      [
+        22,
+        16.5
+      ]
+    ],
+    "walk": [
+      [
+        24,
+        17.1
+      ],
+      [
+        24,
+        19.83
+      ],
+      [
+        22.05,
+        19.83
+      ],
+      [
+        22.05,
+        20.83
+      ],
+      [
+        23.32,
+        21.6
+      ],
+      [
+        23.4,
+        22.55
+      ],
+      [
+        22.8,
+        24.4
+      ],
+      [
+        22.75,
+        25.2
+      ],
+      [
+        20.5,
+        25.2
+      ],
+      [
+        20.5,
+        26.8
+      ],
+      [
+        20.5,
+        28.3
+      ]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          11,
+          -20
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          18,
+          28.3
+        ]
+      ],
+      "amber": [
+        [
+          12,
+          24
+        ],
+        [
+          15,
+          28.3
+        ]
+      ]
+    }
+  },
+  "artHandoff": [
+    "Locate the roof lens above the western receiving table. Sample the north arcade from the lens and project an inverted view onto the table.",
+    "Keep the two light baffles and offset 2.2 m door openings clear. Scope the original bridge builder to its own walls and doors."
+  ],
+  "acceptance": [
+    "From each team spawn walk in either direction, reach the marked chamber center, round both light screens and exit with the table blocking its footprint.",
+    "On a phone see the inverted silhouettes of the arcade on the receiving table, then compare them against the north skyline outdoors. Preserve the original Bridge bearing scenic view."
+  ],
+  "passes": [
+    "PASS opal-viaduct: cyan spawn through viaduct-camera-obscura to street at Position { X = 20.500000571397138, Y = 0, Z = 28.288947044974748 }",
+    "PASS opal-viaduct: amber spawn through viaduct-camera-obscura to street at Position { X = 20.500000571397138, Y = 0, Z = 28.288947044974748 }",
+    "PASS opal-viaduct: cyan reverse entrance through viaduct-camera-obscura to street at Position { X = 23.99995201131356, Y = 0, Z = 17.111338741053014 }",
+    "PASS opal-viaduct: amber reverse entrance through viaduct-camera-obscura to street at Position { X = 23.99995201131356, Y = 0, Z = 17.111338741053014 }"
+  ]
+}

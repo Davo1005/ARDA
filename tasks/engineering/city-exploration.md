@@ -210,10 +210,19 @@ From either bank, the player climbs to the viewing deck and looks west across th
 
 The enamel sign beside the east exit shows a suspended carrier. Five inset yard arrows lead to the south boarding plate. Visitors can examine three rope samples and the inspector’s punched record above the folding seat, then sight the drive sheave over the opposite guard. The release passed 92 two-team route checks and 366 native postcard downloads across the venue and world suites. [Player-eye gallery](../../game/verification/arda-worlds/kestrel-inspection-carrier/carrier-walk.jpg) · [Hall to carrier on a phone](../../game/verification/arda-worlds/kestrel-inspection-carrier/phone.png) · [Meeting inside the carrier](../../game/verification/arda-worlds/kestrel-inspection-carrier/two-players.jpg) · [Route and postcard checks](../../game/verification/arda-worlds/kestrel-inspection-carrier/playtest.json)
 
-## Next in line
+## Cloudbell rain-chain court
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | CLOUDBELL-RAIN-CHAIN-COURT | Environment art · PM 06 | Walk from the east basalt court to a garden of copper rain cups, a cistern and a spill trough. Follow the water down to the bowl on a phone, walk among all three vessels and leave by the north opening. |
+| CLOUDBELL-CUP-RUNOFF | World effects · PM 10 | Follow one falling bead through all three copper cups and watch the surface ring spread after it reaches the bowl. Verify the animated and reduced-motion views in both renderers, and keep the garden silent. |
 
-Both teams crossed the winding level aisle in both directions in the collision prototype. Each vessel blocks movement at its center. The standing-view study places linked copper cups over the receiving bowl and frames the cistern on the return path. Next, integrate the garden into the playable world and test its outlets and paving on a phone. [Two prototype views](../../game/verification/arda-worlds/cloudbell-rain-chain-court/visual-study.jpg) · [Prototype scene](../../game/verification/arda-worlds/cloudbell-rain-chain-court/visual-study.scene.js) · [Layout and four approaches](../../game/verification/arda-worlds/cloudbell-rain-chain-court/collision-prototype.json)
+Water passes through three suspended copper cups and lands in the receiving bowl. Two stone channels carry it past bronze grates to a cistern and a long spill trough. Players enter from either end of the garden and can follow the water on foot. The release checks cover 100 two-team route traversals and 380 exact-frame postcard downloads. [Walk from the east court](../../game/verification/arda-worlds/cloudbell-rain-chain-court/rain-walk.jpg) · [Water in motion](../../game/verification/arda-worlds/cloudbell-rain-chain-court/rain-cycle.webp) · [Phone walk](../../game/verification/arda-worlds/cloudbell-rain-chain-court/phone.png) · [Two players in the garden](../../game/verification/arda-worlds/cloudbell-rain-chain-court/two-players.jpg) · [Playtest](../../game/verification/arda-worlds/cloudbell-rain-chain-court/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| OPAL-VIADUCT-CAMERA-OBSCURA | Environment art · PM 06 | Enter a dark optical chamber from the terrace. Compare the inverted north arcade image on its receiving table with the real arch bays outside. Walk around the two light screens from both ends, check the table on a phone and revisit the original Bridge bearing. |
+
+The collision prototype places the chamber east of the bridge passage. Two offset 2.2 m doors and internal light screens lead around a projection table. Both teams reached the chamber center and passed the table in each direction. The optical study uses a roof-height sample of the actual arcade, inverted on the sloping table. [Two views of the projection](../../game/verification/arda-worlds/opal-camera-obscura/optical-study.jpg) · [Prototype scene](../../game/verification/arda-worlds/opal-camera-obscura/projection-study.scene.js) · [Proposed chamber and four crossings](../../game/verification/arda-worlds/opal-camera-obscura/collision-prototype.json)

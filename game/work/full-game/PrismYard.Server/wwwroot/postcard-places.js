@@ -1,3 +1,4 @@
+import {rainCourtOutline} from "./assets/worlds/cloudbell-conservatory/rain-court-outline.js";
 import {journalPlaceForWorld} from "./field-journal.js";
 
 // The first four coordinates follow the doorway planes and the walls (or the
@@ -5,6 +6,15 @@ import {journalPlaceForWorld} from "./field-journal.js";
 // these planes belong to the street. Heights are player feet in world metres.
 function enclosure(west, east, south, north, floor, eaves) {
   return {west, east, south, north, floor, eaves};
+}
+
+function insideRainCourt(x, z) {
+  // The convex paving perimeter runs clockwise in (x,z). Exclude the edge
+  // itself so the approaching paths keep their ordinary world caption.
+  return rainCourtOutline.every(([ax,az],i) => {
+    const [bx,bz] = rainCourtOutline[(i+1) % rainCourtOutline.length];
+    return (bx-ax)*(z-az) - (bz-az)*(x-ax) < -1e-8;
+  });
 }
 
 const rooms = {
@@ -69,7 +79,14 @@ export function locatePostcardPlaces(layout, landmark) {
     if (floor) add("parked-inspection-carrier", "Parked Inspection Carrier",
       enclosure(26.30, 29.90, 11.90, 16.50, floor.startY, floor.startY + .025));
   }
+  const court = layout.world === "cloudbell-conservatory" &&
+    layout.rooms?.some(room => room.id === "rain-chain-court" && insideRainCourt(room.x,room.z));
+  const courtVessels = court && (layout.blocks ?? []).filter(b => insideRainCourt(b.x,b.z));
   return pose => {
+    if (courtVessels && Math.abs(pose.y) <= .025 && insideRainCourt(pose.x,pose.z) &&
+        !courtVessels.some(b => Math.abs(pose.x-b.x) <= b.w/2 && Math.abs(pose.z-b.z) <= b.d/2)) {
+      return "Rain Chain Court";
+    }
     if (deck && Math.abs(pose.x - deck.x) <= deck.width / 2 && Math.abs(pose.z - deck.z) <= deck.depth / 2 &&
         Math.abs(pose.y - deck.startY) <= .025) return "Salt Pan Footbridge";
     return available.find(({bounds:b}) => pose.x > b.west && pose.x < b.east &&

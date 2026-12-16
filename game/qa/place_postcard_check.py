@@ -402,6 +402,94 @@ def check_carrier(page, renderer, out):
     return records
 
 
+def check_rain_motion(page):
+    page.emulate_media(reduced_motion="no-preference")
+    try:
+        page.evaluate("""async () => {
+            const {worldScene} = await import('/assets/worlds/cloudbell-conservatory/scene.js');
+            const {rainChainDrops} = await import('/assets/worlds/cloudbell-conservatory/rain-chain-vessels.js');
+            const bowl = rainChainDrops.at(-1);
+            window.rainFrame = ms => worldScene.viewFaces(bowl, 1.62, {now:ms, yaw:0});
+            const heights = rainChainDrops.map(() => new Set());
+            const ringSizes = new Set();
+            for (let ms=0; ms<3000; ms+=40) {
+                for (const face of rainFrame(ms)) {
+                    const ys = face.points.map(p => p[1]);
+                    const y = (Math.min(...ys) + Math.max(...ys)) / 2;
+                    const gap = rainChainDrops.findIndex(g => g.bottom < y && y < g.top);
+                    if (gap >= 0 && Math.max(...ys) > Math.min(...ys)) heights[gap].add(y);
+                    if (Math.abs(y-bowl.bottom) < .015 && Math.max(...ys) === Math.min(...ys)) {
+                        ringSizes.add(Math.max(...face.points.map(([x,,z]) => Math.hypot(x-bowl.x,z-bowl.z))));
+                    }
+                }
+            }
+            if (heights.length !== 3 || heights.some(h => h.size < 2) || ringSizes.size < 3)
+                throw Error('Expected moving water in each cup gap and spreading rings on the bowl');
+        }""")
+        page.emulate_media(reduced_motion="reduce")
+        assert page.evaluate("rainFrame(120).length > 0 && JSON.stringify(rainFrame(120)) === JSON.stringify(rainFrame(900))")
+    finally:
+        page.emulate_media(reduced_motion="null")
+
+
+def check_rain_court(page, renderer, out):
+    world, place = "cloudbell-conservatory", "Rain Chain Court"
+    open_archive(page,world,place)
+    journal_before = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-21.8,postcardPose[2]-13.5)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    records = []
+    stops = [
+        (21.8,13.5,-.75,"south",None), (20.1,16.05,-.87,"cups",place),
+        (18.9,18.5,None,None,place), (18.36,20.15,.75,"cistern",place),
+        (18.4,22.1,-.12,"trough",place), (18.8,23.8,None,None,place),
+        (20.9,25.65,None,None,place), (21.5,27.4,None,None,place),
+        (21.7,30.7,-2.67,"north",None), (23.95,28.8,None,None,None),
+        (22.9,28.6,-2.55,"return",place), (21.5,27.4,None,None,place),
+        (20.9,25.65,None,None,place), (18.8,23.8,None,None,place),
+        (18.8,22,None,None,place), (18.7,20.3,None,None,place),
+        (18.9,18.5,None,None,place), (20.1,16,None,None,place), (21.8,13.5,None,None,None),
+    ]
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        actual = page.evaluate("""async () => {
+            const {locatePostcardPlaces} = await import('/postcard-places.js');
+            const [x,y,z] = postcardPose;
+            return [y,locatePostcardPlaces(postcardLayout,postcardLandmark)({x,y,z}) ?? null];
+        }""")
+        assert actual == [0,expected], (x,z,actual)
+        if label:
+            face(page,heading)
+            records.append(download(page,world,expected,out/("rain-court-"+label+".png")))
+        if label == "cups":
+            bounds = page.evaluate("""async () => {
+                const {locatePostcardPlaces} = await import('/postcard-places.js');
+                const {rainCourtOutline} = await import('/assets/worlds/cloudbell-conservatory/rain-court-outline.js');
+                const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+                const earlier={...layout,rooms:layout.rooms.filter(room=>room.id!=='rain-chain-court')};
+                // Check each boundary at its actual cut stone edge, including the chamfers.
+                const edges=rainCourtOutline.map(([ax,az],i)=>{
+                    const [bx,bz]=rainCourtOutline[(i+1)%rainCourtOutline.length];
+                    const dx=bx-ax,dz=bz-az,length=Math.hypot(dx,dz);
+                    return [-.02,0,.02].map(n=>at({x:(ax+bx)/2+dz*n/length,
+                        y:0,z:(az+bz)/2-dx*n/length}) ?? null);
+                });
+                const blocked=[[16.6,19.1],[21.3,23.3],[17.8,27]];
+                return [edges,blocked.map(([x,z])=>at({x,y:0,z}) ?? null),
+                    [-.1,.1].map(y=>at({x:18.8,y,z:22}) ?? null),
+                    locatePostcardPlaces(earlier,postcardLandmark)({x:18.8,y:0,z:22}) ?? null];
+            }""")
+            assert bounds == [[[None,None,place]]*8,[None]*3,[None,None],None], bounds
+            records[-1]["courtPavingVesselsAndArchiveChecks"] = True
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Fog chimes",out/"rain-court-chimes.png"))
+    check_rain_motion(page)
+    assert page.locator("#journal-progress").inner_text() == journal_before
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -496,6 +584,7 @@ def check(browser, origin, renderer, out):
         print(f"PASS {renderer} {place}", flush=True)
     records.extend(check_footbridge(page,renderer,out))
     records.extend(check_carrier(page,renderer,out))
+    records.extend(check_rain_court(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()
