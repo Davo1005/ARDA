@@ -33,6 +33,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "net-mending-shed": enclosure(8.25, 13.45, -3.60, 3.60, 0, 2.80),
   "gyumri-coppersmith": enclosure(-8.50, -4.70, -18.15, -11.95, 0, 3.55),
   "gyumri-pottery": enclosure(5, 15, -4, 5, 0, 3.18),
   "viaduct-camera-obscura": enclosure(18.10, 26.90, 19, 26, 0, 3.35),
@@ -82,6 +83,7 @@ export function locatePostcardPlaces(layout, landmark) {
       b.z+b.d/2 >= bounds.south && b.z-b.d/2 <= bounds.north);
     add(id, name, bounds, solids);
   }
+  if (layout.world === "harbor") addFurnishedRoom("net-mending-shed", "Net Mending Shed");
   if (layout.world === "opal-viaduct") addFurnishedRoom("viaduct-camera-obscura", "Viaduct Camera Obscura");
   if (layout.world === "reedline-conservatory") {
     add("sedge-pool-bird-hide", "Sedge Pool Bird Hide");

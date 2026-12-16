@@ -74,6 +74,10 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Harbor net mending shed
+
+Harbor loads its authored map in the original catalog slot. A release without the Harbor map uses the original three colliders and sixteen spawn poses. The shed’s doors line up with the existing pier lane at x = 10. The space east of the display wall is wide enough to follow the guardrail. Both nets share their original strands. On the mended panel one continuous cord runs through the gap and returns to the surviving knots. [Net geometry](../game/verification/arda-worlds/harbor-net-mending-shed/net-match.json) · [Release and archive checks](../game/verification/arda-worlds/harbor-net-mending-shed/playtest.json)
+
 ### Reedline Sedge Mounting House
 
 The mounting house has a signed footpath from the seed-library garden, a vaulted room with two doors, and a north exit to the meadow. The walls and the raised planting bed use map-authored collision. Both the mounted and growing sedges derive their heads, stems and leaves from the same specimen geometry. Explore labels a photograph inside the house by the player's position. The Bird Hide remains the original Visit destination and the Scenic view button still opens the original pressed-reed exhibit. [Specimen geometry](../game/verification/arda-worlds/reedline-sedge-herbarium/specimen-match.json) · [Player and route checks](../game/verification/arda-worlds/reedline-sedge-herbarium/playtest.json)

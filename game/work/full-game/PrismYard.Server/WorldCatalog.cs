@@ -14,13 +14,15 @@ internal sealed class WorldCatalog
                     new(-6.25, -1, 4.5, 7, 4.055) // Instrument service house
                 ],
                 [(0, -10), (-5, -10), (5, -10), (-10, -10), (10, -10), (-12, -12), (12, -12), (0, -13)]),
-            new(webRoot, "harbor", "Harbor", "prism-yard-harbor", 15,
-                [
-                    new(-10, 0, 6, 7, 4.85),      // Quayside service building
-                    new(6, -5, 2.4, 2, 1.55),
-                    new(6, 5, 2.4, 2, 1.55)
-                ],
-                [(0, -8), (-4, -10), (4, -10), (-8, -11), (8, -11), (-12, -13), (12, -13), (0, -13)])
+            File.Exists(Path.Combine(webRoot, "assets", "maps", "harbor.json"))
+                ? SharedWorldMap.Load(webRoot, "harbor")
+                : new(webRoot, "harbor", "Harbor", "prism-yard-harbor", 15,
+                    [
+                        new(-10, 0, 6, 7, 4.85),      // Quayside service building
+                        new(6, -5, 2.4, 2, 1.55),
+                        new(6, 5, 2.4, 2, 1.55)
+                    ],
+                    [(0, -8), (-4, -10), (4, -10), (-8, -11), (8, -11), (-12, -13), (12, -13), (0, -13)])
         ];
         worlds.AddRange(SharedWorldMap.LoadAll(webRoot));
         Worlds = worlds.AsReadOnly();

@@ -298,9 +298,18 @@ The Postcards view in the field journal holds the player’s own pictures. The n
 
 The garden fork leads to a vaulted room. Compare the forked and nodding sedges on their mounting sheets with the plants in the trial bed. Return to the garden through the meadow door. [Player-eye gallery](../../game/verification/arda-worlds/reedline-sedge-herbarium/mounting-walk.jpg) · [Mobile comparison](../../game/verification/arda-worlds/reedline-sedge-herbarium/phone.png) · [Two players](../../game/verification/arda-worlds/reedline-sedge-herbarium/two-players.jpg) · [Release checks](../../game/verification/arda-worlds/reedline-sedge-herbarium/playtest.json)
 
-## Next in line
+## Harbor net mending shed
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | HARBOR-NET-MENDING-SHED | Environment art · PM 06 | Add a walk-in work shed at the quay. Follow one contrasting repair cord across the torn and repaired panels of a fishing net. Keep the harbor marker visible and check the quay and lane entrances from both team spawns. |
+
+The painted floats lead through the two doors. Find the loose fibres of the torn net, follow the replacement cord on the adjacent panel and look for the shuttle. All three original lanes and the guardrail path remain walkable. [Inside the shed](../../game/verification/arda-worlds/harbor-net-mending-shed/mending-walk.jpg) · [Phone](../../game/verification/arda-worlds/harbor-net-mending-shed/phone.png) · [Two players](../../game/verification/arda-worlds/harbor-net-mending-shed/two-players.jpg) · [Release checks](../../game/verification/arda-worlds/harbor-net-mending-shed/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
 | OBSERVATORY-PHOTOGRAPHIC-PLATES | Environment art · PM 06 | Compare two star plates near the instrument house. Use their registration marks to align fifteen fixed stars and find the one moving object. Test a switch between the two exposures from the same viewpoint and retain the Meridian dial shortcut. |
+
+An isolated Alpine Observatory study places a photographic plate cabinet north of the instrument house. Fifteen marks line up, while the sixteenth shifts between exposures. A manual switch in the study holds the 2× camera on one registered field while alternating exposures. Switching back restored the first frame pixel for pixel. The Meridian dial retains its scenic position. Both teams walked between the two reading positions from each side of the cabinet. [Native plate views](../../game/verification/arda-worlds/observatory-plate-cabinet/plate-study.jpg) · [Measured star positions and walking checks](../../game/verification/arda-worlds/observatory-plate-cabinet/plate-check.json)

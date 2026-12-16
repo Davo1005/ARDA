@@ -37,20 +37,25 @@ internal sealed record SharedWorldMap(string Key, string Name, string MapId, dou
             File.Exists(Path.Combine(webRoot, "assets", "worlds", key, "scene.js")));
         foreach (var key in CatalogKeys.Concat(cities))
         {
-            var path = Path.Combine(directory, key + ".json");
-            var bytes = File.ReadAllBytes(path);
-            var map = JsonSerializer.Deserialize<SharedWorldMap>(bytes, JsonOptions)
-                ?? throw new InvalidDataException($"Loading the world from {path} returned an empty map.");
-            if (map.Key != key || map.MapId != $"prism-yard-{key}")
-            {
-                throw new InvalidDataException($"Loading {path} requires a matching filename, world key and map ID.");
-            }
-
-            var world = new WorldDefinition(webRoot, map.Key, map.Name, map.MapId, map.HalfSize, map.Blocks,
-                map.Spawns.Cyan, map.Spawns.Amber, bytes, map.WalkSurfaces, map.Rooms);
-            map.CheckSpawns(world);
-            yield return world;
+            yield return Load(webRoot, key);
         }
+    }
+
+    internal static WorldDefinition Load(string webRoot, string key)
+    {
+        var path = Path.Combine(webRoot, "assets", "maps", key + ".json");
+        var bytes = File.ReadAllBytes(path);
+        var map = JsonSerializer.Deserialize<SharedWorldMap>(bytes, JsonOptions)
+            ?? throw new InvalidDataException($"Loading the world from {path} returned an empty map.");
+        if (map.Key != key || map.MapId != $"prism-yard-{key}")
+        {
+            throw new InvalidDataException($"Loading {path} requires a matching filename, world key and map ID.");
+        }
+
+        var world = new WorldDefinition(webRoot, map.Key, map.Name, map.MapId, map.HalfSize, map.Blocks,
+            map.Spawns.Cyan, map.Spawns.Amber, bytes, map.WalkSurfaces, map.Rooms);
+        map.CheckSpawns(world);
+        return world;
     }
 
     private void CheckSpawns(WorldDefinition world)

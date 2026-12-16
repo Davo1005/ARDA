@@ -1,0 +1,2063 @@
+{
+  "world": "harbor",
+  "mapRevision": "43cea534d9b9654683fbcab782757f496ae456c5f04cbc64a93c0aa4597338a6",
+  "previousMapRevision": "971c24f8729d5bc30125802f96c253270fd6eebeb5df10b259031bc7e3e8000e",
+  "package": {
+    "mapRevision": "43cea534d9b9654683fbcab782757f496ae456c5f04cbc64a93c0aa4597338a6",
+    "worlds": 24,
+    "unchangedOtherWorlds": 23,
+    "sourceAssetsInPackage": 842,
+    "httpAssets": {
+      "assets/maps/harbor.json": "dd495287263450e6bce39ed997e718d3bb69dc946b320c5b94656c25213c6118",
+      "postcard-places.js": "a86805192ceddeaa92bceb42984136f311d9e3d83b2c622239af810ff2dbf8c6",
+      "assets/worlds/harbor/mending-nets.js": "d922a27925b4e6d2b7784433c3667f65e11e823893045fbf7a9aba1d96f74258",
+      "assets/worlds/harbor/mending-shed.js": "8d98622bc8f8c7199ff4bd5ab61be4b702da18ae19901fdf2c8d6fef860c66f7",
+      "assets/worlds/harbor/scene.js": "4813b683739e394df8efd3a87e81f3322c003dc3b34f3c67860d79ec88f8eebd",
+      "assets/worlds/harbor/scenic-detail.js": "6dcb3661257189b0a3e6914130f0742908a681306efc4ea36a26c20c01f4853b"
+    }
+  },
+  "assembly": "2f164dcd2508d7b9d84e83b2b0c37fece00ac9535485f4ecae6f95142cabfef1",
+  "routes": 160,
+  "residentialChecks": 13,
+  "worldTraversals": [
+    "PASS harbor: cyan spawn through net-mending-shed to street at Position { X = 10.000015631628855, Y = 0, Z = 5.288928111599106 }",
+    "PASS harbor: amber spawn through net-mending-shed to street at Position { X = 10.000015631628855, Y = 0, Z = 5.288928111599106 }",
+    "PASS harbor: cyan reverse entrance through net-mending-shed to street at Position { X = 10.000009913531771, Y = 0, Z = -4.988824564990496 }",
+    "PASS harbor: amber reverse entrance through net-mending-shed to street at Position { X = 10.000009913531771, Y = 0, Z = -4.988824564990496 }"
+  ],
+  "stanceMetresPerSecond": {
+    "walk": 6.0,
+    "sprint": 8.4,
+    "crouch": 3.0,
+    "both modifiers": 3.0,
+    "knife walk": 7.08,
+    "knife sprint": 9.912,
+    "knife crouch": 3.54
+  },
+  "walkableSquareMetres": {
+    "before": 764,
+    "after": 735.25,
+    "sampleStep": 0.25
+  },
+  "unchangedMeshesAndPlacements": 9,
+  "newMeshes": {
+    "harbor-net-mending-shed": {
+      "mesh": "ff7ece126fff4a2955e6c45d24238364972b08bd0c535b2315c80f1868af8332",
+      "position": "a83568450151b7e9ae19dc6919f347dd8710e3d7041da789c5997007c57939cf",
+      "faces": 1798
+    },
+    "harbor-mending-nets": {
+      "mesh": "f9752d27144371c8c88b2e710230576620c33186904937f0f91cbc49a31cc51d",
+      "position": "92c88989c0a186b8f5ff1b244de1e755ec75faa4010e7af364400b3b436cbee5",
+      "faces": 4542
+    }
+  },
+  "originalLandmark": {
+    "pose": {
+      "name": "Breakwater range mark",
+      "x": 0.4,
+      "z": 7.65,
+      "yaw": 0.48833
+    },
+    "frame": [
+      920,
+      600
+    ],
+    "changedPixels": 0
+  },
+  "physics": {
+    "world": "harbor",
+    "build": "net-mending-release",
+    "method": "Published Arena sweep and production Player.Move at 60 Hz",
+    "serverSha256": "2f164dcd2508d7b9d84e83b2b0c37fece00ac9535485f4ecae6f95142cabfef1",
+    "mapSha256": "dd495287263450e6bce39ed997e718d3bb69dc946b320c5b94656c25213c6118",
+    "radius": 0.45,
+    "routes": [
+      {
+        "team": "cyan",
+        "reverse": false,
+        "stops": 9,
+        "metres": 14.619,
+        "ticks": 763,
+        "feet": {
+          "X": 10.000015631628855,
+          "Y": 0,
+          "Z": 5.288928111599106
+        }
+      },
+      {
+        "team": "cyan",
+        "reverse": true,
+        "stops": 9,
+        "metres": 14.319,
+        "ticks": 760,
+        "feet": {
+          "X": 10.000009913531771,
+          "Y": 0,
+          "Z": -4.988824564990496
+        }
+      },
+      {
+        "team": "amber",
+        "reverse": false,
+        "stops": 9,
+        "metres": 14.619,
+        "ticks": 763,
+        "feet": {
+          "X": 10.000015631628855,
+          "Y": 0,
+          "Z": 5.288928111599106
+        }
+      },
+      {
+        "team": "amber",
+        "reverse": true,
+        "stops": 9,
+        "metres": 14.319,
+        "ticks": 760,
+        "feet": {
+          "X": 10.000009913531771,
+          "Y": 0,
+          "Z": -4.988824564990496
+        }
+      }
+    ],
+    "laneRuns": [
+      {
+        "team": "cyan",
+        "x": -4,
+        "fromZ": -8,
+        "toZ": 8,
+        "ticks": 229,
+        "feet": {
+          "X": -3.9999927026655624,
+          "Y": 0,
+          "Z": 7.989194527556818
+        }
+      },
+      {
+        "team": "cyan",
+        "x": 0,
+        "fromZ": -8,
+        "toZ": 8,
+        "ticks": 229,
+        "feet": {
+          "X": 0,
+          "Y": 0,
+          "Z": 7.989194609340339
+        }
+      },
+      {
+        "team": "cyan",
+        "x": 10,
+        "fromZ": -8,
+        "toZ": 8,
+        "ticks": 229,
+        "feet": {
+          "X": 9.999992702665562,
+          "Y": 0,
+          "Z": 7.989194527556818
+        }
+      },
+      {
+        "team": "cyan",
+        "x": 14.33,
+        "fromZ": -8,
+        "toZ": 8,
+        "ticks": 229,
+        "feet": {
+          "X": 14.329992343100038,
+          "Y": 0,
+          "Z": 7.989194519298897
+        }
+      },
+      {
+        "team": "amber",
+        "x": -4,
+        "fromZ": 8,
+        "toZ": -8,
+        "ticks": 229,
+        "feet": {
+          "X": -3.9999927026655624,
+          "Y": 0,
+          "Z": -7.989194527556818
+        }
+      },
+      {
+        "team": "amber",
+        "x": 0,
+        "fromZ": 8,
+        "toZ": -8,
+        "ticks": 229,
+        "feet": {
+          "X": -1.4227292826828566e-19,
+          "Y": 0,
+          "Z": -7.989194609340339
+        }
+      },
+      {
+        "team": "amber",
+        "x": 10,
+        "fromZ": 8,
+        "toZ": -8,
+        "ticks": 229,
+        "feet": {
+          "X": 9.999992702665562,
+          "Y": 0,
+          "Z": -7.989194527556818
+        }
+      },
+      {
+        "team": "amber",
+        "x": 14.33,
+        "fromZ": 8,
+        "toZ": -8,
+        "ticks": 229,
+        "feet": {
+          "X": 14.329992343100038,
+          "Y": 0,
+          "Z": -7.989194519298897
+        }
+      }
+    ],
+    "doorRuns": [
+      {
+        "id": "north",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 10.569999999999999,
+        "offset": 0.5599999999999994,
+        "sourceZ": 4.68,
+        "targetZ": 2.52,
+        "feet": {
+          "X": 10.569999852143932,
+          "Y": 0,
+          "Z": 2.5317658671867833
+        }
+      },
+      {
+        "id": "north",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 10.569999999999999,
+        "offset": 0.5599999999999994,
+        "sourceZ": 2.52,
+        "targetZ": 4.68,
+        "feet": {
+          "X": 10.569999734167558,
+          "Y": 0,
+          "Z": 4.668235140170679
+        }
+      },
+      {
+        "id": "north",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 10.01,
+        "offset": 0,
+        "sourceZ": 4.68,
+        "targetZ": 2.52,
+        "feet": {
+          "X": 10.009999996680532,
+          "Y": 0,
+          "Z": 2.531766022762949
+        }
+      },
+      {
+        "id": "north",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 10.01,
+        "offset": 0,
+        "sourceZ": 2.52,
+        "targetZ": 4.68,
+        "feet": {
+          "X": 10.009999999645455,
+          "Y": 0,
+          "Z": 4.668236958751312
+        }
+      },
+      {
+        "id": "north",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 9.450000000000001,
+        "offset": -0.5599999999999994,
+        "sourceZ": 4.68,
+        "targetZ": 2.52,
+        "feet": {
+          "X": 9.45000014155767,
+          "Y": 0,
+          "Z": 2.5317658631819095
+        }
+      },
+      {
+        "id": "north",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 9.450000000000001,
+        "offset": -0.5599999999999994,
+        "sourceZ": 2.52,
+        "targetZ": 4.68,
+        "feet": {
+          "X": 9.450000265814827,
+          "Y": 0,
+          "Z": 4.668235140170596
+        }
+      },
+      {
+        "id": "south",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 10.569999999999999,
+        "offset": 0.5599999999999994,
+        "sourceZ": -4.68,
+        "targetZ": -2.52,
+        "feet": {
+          "X": 10.569999852143932,
+          "Y": 0,
+          "Z": -2.5317658671867833
+        }
+      },
+      {
+        "id": "south",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 10.569999999999999,
+        "offset": 0.5599999999999994,
+        "sourceZ": -2.52,
+        "targetZ": -4.68,
+        "feet": {
+          "X": 10.569999734167558,
+          "Y": 0,
+          "Z": -4.668235140170679
+        }
+      },
+      {
+        "id": "south",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 10.01,
+        "offset": 0,
+        "sourceZ": -4.68,
+        "targetZ": -2.52,
+        "feet": {
+          "X": 10.009999996680532,
+          "Y": 0,
+          "Z": -2.531766022762949
+        }
+      },
+      {
+        "id": "south",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 10.01,
+        "offset": 0,
+        "sourceZ": -2.52,
+        "targetZ": -4.68,
+        "feet": {
+          "X": 10.009999999645455,
+          "Y": 0,
+          "Z": -4.668236958751312
+        }
+      },
+      {
+        "id": "south",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 9.450000000000001,
+        "offset": -0.5599999999999994,
+        "sourceZ": -4.68,
+        "targetZ": -2.52,
+        "feet": {
+          "X": 9.45000014155767,
+          "Y": 0,
+          "Z": -2.5317658631819095
+        }
+      },
+      {
+        "id": "south",
+        "centreX": 10.01,
+        "clearWidth": 2.0599999999999987,
+        "usableCentreWidth": 1.1599999999999988,
+        "sx": 9.450000000000001,
+        "offset": -0.5599999999999994,
+        "sourceZ": -2.52,
+        "targetZ": -4.68,
+        "feet": {
+          "X": 9.450000265814827,
+          "Y": 0,
+          "Z": -4.668235140170596
+        }
+      }
+    ],
+    "contacts": [
+      {
+        "id": "mending-west-wall",
+        "face": "quay",
+        "approach": [
+          7.31,
+          0
+        ],
+        "expected": 7.71,
+        "feet": {
+          "X": 7.71,
+          "Y": 0,
+          "Z": -2.9012435322564095e-05
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-west-wall",
+        "face": "inside",
+        "approach": [
+          9.18,
+          0
+        ],
+        "expected": 8.79,
+        "feet": {
+          "X": 8.79,
+          "Y": 0,
+          "Z": -0.00015667830153792404
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-display-wall",
+        "face": "nets",
+        "approach": [
+          12.31,
+          0
+        ],
+        "expected": 12.74,
+        "feet": {
+          "X": 12.739999999999998,
+          "Y": 0,
+          "Z": -5.162017643630642e-05
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-display-wall",
+        "face": "east rail",
+        "approach": [
+          14.36,
+          0
+        ],
+        "expected": 14.16,
+        "feet": {
+          "X": 14.16,
+          "Y": 0,
+          "Z": -0.010805575334348066
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-north-left",
+        "face": "outside",
+        "approach": [
+          8.9,
+          4.89
+        ],
+        "expected": 4.14,
+        "feet": {
+          "X": 8.899961660124179,
+          "Y": 0,
+          "Z": 4.140000000000001
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-north-left",
+        "face": "inside",
+        "approach": [
+          8.9,
+          2.69
+        ],
+        "expected": 3.0599999999999996,
+        "feet": {
+          "X": 8.90005219979073,
+          "Y": 0,
+          "Z": 3.06
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-north-right",
+        "face": "outside",
+        "approach": [
+          12.37,
+          4.89
+        ],
+        "expected": 4.14,
+        "feet": {
+          "X": 12.369958294512395,
+          "Y": 0,
+          "Z": 4.140000000000001
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-north-right",
+        "face": "inside",
+        "approach": [
+          12.37,
+          2.69
+        ],
+        "expected": 3.0599999999999996,
+        "feet": {
+          "X": 12.369947897840667,
+          "Y": 0,
+          "Z": 3.06
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-south-left",
+        "face": "outside",
+        "approach": [
+          8.9,
+          -4.89
+        ],
+        "expected": -4.14,
+        "feet": {
+          "X": 8.89996078182139,
+          "Y": 0,
+          "Z": -4.140000000000001
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-south-left",
+        "face": "inside",
+        "approach": [
+          8.9,
+          -2.69
+        ],
+        "expected": -3.0599999999999996,
+        "feet": {
+          "X": 8.90005219613001,
+          "Y": 0,
+          "Z": -3.06
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-south-right",
+        "face": "outside",
+        "approach": [
+          12.37,
+          -4.89
+        ],
+        "expected": -4.14,
+        "feet": {
+          "X": 12.369957961630497,
+          "Y": 0,
+          "Z": -4.140000000000001
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      },
+      {
+        "id": "mending-south-right",
+        "face": "inside",
+        "approach": [
+          12.37,
+          -2.69
+        ],
+        "expected": -3.0599999999999996,
+        "feet": {
+          "X": 12.36994789953342,
+          "Y": 0,
+          "Z": -3.06
+        },
+        "heldTicks": 180,
+        "last80Stable": true
+      }
+    ],
+    "pads": [
+      {
+        "team": "cyan",
+        "slot": 0,
+        "feet": {
+          "X": 0,
+          "Y": 0,
+          "Z": -8
+        },
+        "shedClearance": 8.778
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "feet": {
+          "X": -4,
+          "Y": 0,
+          "Z": -10
+        },
+        "shedClearance": 13.25
+      },
+      {
+        "team": "cyan",
+        "slot": 2,
+        "feet": {
+          "X": 4,
+          "Y": 0,
+          "Z": -10
+        },
+        "shedClearance": 7.108
+      },
+      {
+        "team": "cyan",
+        "slot": 3,
+        "feet": {
+          "X": -8,
+          "Y": 0,
+          "Z": -11
+        },
+        "shedClearance": 17.286
+      },
+      {
+        "team": "cyan",
+        "slot": 4,
+        "feet": {
+          "X": 8,
+          "Y": 0,
+          "Z": -11
+        },
+        "shedClearance": 6.862
+      },
+      {
+        "team": "cyan",
+        "slot": 5,
+        "feet": {
+          "X": -12,
+          "Y": 0,
+          "Z": -13
+        },
+        "shedClearance": 21.756
+      },
+      {
+        "team": "cyan",
+        "slot": 6,
+        "feet": {
+          "X": 12,
+          "Y": 0,
+          "Z": -13
+        },
+        "shedClearance": 8.86
+      },
+      {
+        "team": "cyan",
+        "slot": 7,
+        "feet": {
+          "X": 0,
+          "Y": 0,
+          "Z": -13
+        },
+        "shedClearance": 11.93
+      },
+      {
+        "team": "amber",
+        "slot": 0,
+        "feet": {
+          "X": 0,
+          "Y": 0,
+          "Z": 8
+        },
+        "shedClearance": 8.778
+      },
+      {
+        "team": "amber",
+        "slot": 1,
+        "feet": {
+          "X": -4,
+          "Y": 0,
+          "Z": 10
+        },
+        "shedClearance": 13.25
+      },
+      {
+        "team": "amber",
+        "slot": 2,
+        "feet": {
+          "X": 4,
+          "Y": 0,
+          "Z": 10
+        },
+        "shedClearance": 7.108
+      },
+      {
+        "team": "amber",
+        "slot": 3,
+        "feet": {
+          "X": -8,
+          "Y": 0,
+          "Z": 11
+        },
+        "shedClearance": 17.286
+      },
+      {
+        "team": "amber",
+        "slot": 4,
+        "feet": {
+          "X": 8,
+          "Y": 0,
+          "Z": 11
+        },
+        "shedClearance": 6.862
+      },
+      {
+        "team": "amber",
+        "slot": 5,
+        "feet": {
+          "X": -12,
+          "Y": 0,
+          "Z": 13
+        },
+        "shedClearance": 21.756
+      },
+      {
+        "team": "amber",
+        "slot": 6,
+        "feet": {
+          "X": 12,
+          "Y": 0,
+          "Z": 13
+        },
+        "shedClearance": 8.86
+      },
+      {
+        "team": "amber",
+        "slot": 7,
+        "feet": {
+          "X": 0,
+          "Y": 0,
+          "Z": 13
+        },
+        "shedClearance": 11.93
+      }
+    ],
+    "passed": true,
+    "servedAssetsSha256": {
+      "assets/maps/harbor.json": "dd495287263450e6bce39ed997e718d3bb69dc946b320c5b94656c25213c6118",
+      "assets/worlds/harbor/scene.js": "4813b683739e394df8efd3a87e81f3322c003dc3b34f3c67860d79ec88f8eebd",
+      "assets/worlds/harbor/mending-shed.js": "8d98622bc8f8c7199ff4bd5ab61be4b702da18ae19901fdf2c8d6fef860c66f7",
+      "assets/worlds/harbor/mending-nets.js": "d922a27925b4e6d2b7784433c3667f65e11e823893045fbf7a9aba1d96f74258"
+    },
+    "servedPort": 5328,
+    "serverMapRevision": "43cea534d9b9654683fbcab782757f496ae456c5f04cbc64a93c0aa4597338a6",
+    "allNineServedColliderBoundsMatch": true
+  },
+  "exhibitComparison": "net-match.json",
+  "sightlines": {
+    "examinedOriginalTriangles": 7974,
+    "oldAboveAnkleTrianglesInside": 0,
+    "spawns": [
+      {
+        "team": "cyan",
+        "slot": 0,
+        "x": 0,
+        "z": -8
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "x": -4,
+        "z": -10
+      },
+      {
+        "team": "cyan",
+        "slot": 2,
+        "x": 4,
+        "z": -10
+      },
+      {
+        "team": "cyan",
+        "slot": 3,
+        "x": -8,
+        "z": -11
+      },
+      {
+        "team": "cyan",
+        "slot": 4,
+        "x": 8,
+        "z": -11
+      },
+      {
+        "team": "cyan",
+        "slot": 5,
+        "x": -12,
+        "z": -13
+      },
+      {
+        "team": "cyan",
+        "slot": 6,
+        "x": 12,
+        "z": -13
+      },
+      {
+        "team": "cyan",
+        "slot": 7,
+        "x": 0,
+        "z": -13
+      },
+      {
+        "team": "amber",
+        "slot": 0,
+        "x": 0,
+        "z": 8
+      },
+      {
+        "team": "amber",
+        "slot": 1,
+        "x": -4,
+        "z": 10
+      },
+      {
+        "team": "amber",
+        "slot": 2,
+        "x": 4,
+        "z": 10
+      },
+      {
+        "team": "amber",
+        "slot": 3,
+        "x": -8,
+        "z": 11
+      },
+      {
+        "team": "amber",
+        "slot": 4,
+        "x": 8,
+        "z": 11
+      },
+      {
+        "team": "amber",
+        "slot": 5,
+        "x": -12,
+        "z": 13
+      },
+      {
+        "team": "amber",
+        "slot": 6,
+        "x": 12,
+        "z": 13
+      },
+      {
+        "team": "amber",
+        "slot": 7,
+        "x": 0,
+        "z": 13
+      }
+    ],
+    "hits": [
+      {
+        "name": "torn netInk",
+        "from": [
+          10.58,
+          1.62,
+          -1.6
+        ],
+        "hit": {
+          "name": "harbor-mending-nets",
+          "material": "netInk",
+          "point": [
+            13.28,
+            0.6372,
+            -1.486
+          ]
+        }
+      },
+      {
+        "name": "torn netFlax",
+        "from": [
+          10.58,
+          1.62,
+          -1.6
+        ],
+        "hit": {
+          "name": "harbor-mending-nets",
+          "material": "netFlax",
+          "point": [
+            13.2915,
+            2.423,
+            -2.0217
+          ]
+        }
+      },
+      {
+        "name": "torn netCork",
+        "from": [
+          10.58,
+          1.62,
+          -1.6
+        ],
+        "hit": {
+          "name": "harbor-mending-nets",
+          "material": "netCork",
+          "point": [
+            13.2727,
+            2.4793,
+            -0.584
+          ]
+        }
+      },
+      {
+        "name": "mended netInk",
+        "from": [
+          10.58,
+          1.62,
+          1.6
+        ],
+        "hit": {
+          "name": "harbor-mending-nets",
+          "material": "netInk",
+          "point": [
+            13.28,
+            0.6372,
+            1.8343
+          ]
+        }
+      },
+      {
+        "name": "mended netFlax",
+        "from": [
+          10.58,
+          1.62,
+          1.6
+        ],
+        "hit": {
+          "name": "harbor-mending-nets",
+          "material": "netFlax",
+          "point": [
+            13.2915,
+            2.423,
+            1.1783
+          ]
+        }
+      },
+      {
+        "name": "mended netCork",
+        "from": [
+          10.58,
+          1.62,
+          1.6
+        ],
+        "hit": {
+          "name": "harbor-mending-nets",
+          "material": "netCork",
+          "point": [
+            13.2727,
+            2.4793,
+            2.616
+          ]
+        }
+      },
+      {
+        "name": "frayed ends",
+        "from": [
+          10.58,
+          1.62,
+          -1.6
+        ],
+        "hit": {
+          "name": "harbor-mending-nets",
+          "material": "netFray",
+          "point": [
+            13.2554,
+            1.7653,
+            -1.0793
+          ]
+        }
+      },
+      {
+        "name": "mended gap",
+        "from": [
+          10.58,
+          1.62,
+          1.6
+        ],
+        "hit": {
+          "name": "harbor-mending-nets",
+          "material": "netMend",
+          "point": [
+            13.2627,
+            1.7889,
+            1.7962
+          ]
+        }
+      },
+      {
+        "name": "open wooden shuttle",
+        "from": [
+          10.56,
+          1.62,
+          0
+        ],
+        "hit": {
+          "name": "harbor-mending-nets",
+          "material": "netNeedle",
+          "point": [
+            13.232,
+            1.4433,
+            0.1005
+          ]
+        }
+      },
+      {
+        "name": "door frame sign -1",
+        "from": [
+          10,
+          1.62,
+          -6.9
+        ],
+        "hit": {
+          "name": "harbor-net-mending-shed",
+          "material": "shedLime",
+          "point": [
+            9.6777,
+            2.6857,
+            -3.732
+          ]
+        }
+      },
+      {
+        "name": "quay float -1",
+        "from": [
+          10,
+          1.62,
+          -7.65
+        ],
+        "hit": {
+          "name": "harbor-net-mending-shed",
+          "material": "shedRed",
+          "point": [
+            10.0253,
+            0.006,
+            -4.3706
+          ]
+        }
+      },
+      {
+        "name": "door frame sign 1",
+        "from": [
+          10,
+          1.62,
+          6.9
+        ],
+        "hit": {
+          "name": "harbor-net-mending-shed",
+          "material": "shedLime",
+          "point": [
+            10.3423,
+            2.6857,
+            3.732
+          ]
+        }
+      },
+      {
+        "name": "quay float 1",
+        "from": [
+          10,
+          1.62,
+          7.65
+        ],
+        "hit": {
+          "name": "harbor-net-mending-shed",
+          "material": "shedRed",
+          "point": [
+            10.0253,
+            0.006,
+            4.3706
+          ]
+        }
+      }
+    ],
+    "through": [
+      {
+        "x": -4,
+        "startZ": -8,
+        "endZ": 8,
+        "clearMetres": 16,
+        "firstHitBeyond": null
+      },
+      {
+        "x": -4,
+        "startZ": 8,
+        "endZ": -8,
+        "clearMetres": 16,
+        "firstHitBeyond": null
+      },
+      {
+        "x": 0,
+        "startZ": -8,
+        "endZ": 8,
+        "clearMetres": 16,
+        "firstHitBeyond": null
+      },
+      {
+        "x": 0,
+        "startZ": 8,
+        "endZ": -8,
+        "clearMetres": 16,
+        "firstHitBeyond": null
+      },
+      {
+        "x": 10,
+        "startZ": -8,
+        "endZ": 8,
+        "clearMetres": 16,
+        "firstHitBeyond": null
+      },
+      {
+        "x": 10,
+        "startZ": 8,
+        "endZ": -8,
+        "clearMetres": 16,
+        "firstHitBeyond": null
+      },
+      {
+        "x": 14.33,
+        "startZ": -8,
+        "endZ": 8,
+        "clearMetres": 16,
+        "firstHitBeyond": null
+      },
+      {
+        "x": 14.33,
+        "startZ": 8,
+        "endZ": -8,
+        "clearMetres": 16,
+        "firstHitBeyond": null
+      }
+    ],
+    "doorwayRays": [
+      {
+        "side": -1,
+        "dir": -1,
+        "offset": -0.54,
+        "clearMetres": 2
+      },
+      {
+        "side": -1,
+        "dir": -1,
+        "offset": 0,
+        "clearMetres": 2
+      },
+      {
+        "side": -1,
+        "dir": -1,
+        "offset": 0.54,
+        "clearMetres": 2
+      },
+      {
+        "side": -1,
+        "dir": 1,
+        "offset": -0.54,
+        "clearMetres": 2
+      },
+      {
+        "side": -1,
+        "dir": 1,
+        "offset": 0,
+        "clearMetres": 2
+      },
+      {
+        "side": -1,
+        "dir": 1,
+        "offset": 0.54,
+        "clearMetres": 2
+      },
+      {
+        "side": 1,
+        "dir": -1,
+        "offset": -0.54,
+        "clearMetres": 2
+      },
+      {
+        "side": 1,
+        "dir": -1,
+        "offset": 0,
+        "clearMetres": 2
+      },
+      {
+        "side": 1,
+        "dir": -1,
+        "offset": 0.54,
+        "clearMetres": 2
+      },
+      {
+        "side": 1,
+        "dir": 1,
+        "offset": -0.54,
+        "clearMetres": 2
+      },
+      {
+        "side": 1,
+        "dir": 1,
+        "offset": 0,
+        "clearMetres": 2
+      },
+      {
+        "side": 1,
+        "dir": 1,
+        "offset": 0.54,
+        "clearMetres": 2
+      }
+    ],
+    "serverSha256": "2f164dcd2508d7b9d84e83b2b0c37fece00ac9535485f4ecae6f95142cabfef1",
+    "servedAssetsSha256": {
+      "assets/maps/harbor.json": "dd495287263450e6bce39ed997e718d3bb69dc946b320c5b94656c25213c6118",
+      "assets/worlds/harbor/scene.js": "4813b683739e394df8efd3a87e81f3322c003dc3b34f3c67860d79ec88f8eebd",
+      "assets/worlds/harbor/mending-shed.js": "8d98622bc8f8c7199ff4bd5ab61be4b702da18ae19901fdf2c8d6fef860c66f7",
+      "assets/worlds/harbor/mending-nets.js": "d922a27925b4e6d2b7784433c3667f65e11e823893045fbf7a9aba1d96f74258"
+    },
+    "servedPort": 5328,
+    "serverMapRevision": "43cea534d9b9654683fbcab782757f496ae456c5f04cbc64a93c0aa4597338a6",
+    "allNineServedColliderBoundsMatch": true
+  },
+  "portraitTouchWalk": {
+    "input": "Chromium portrait touch",
+    "viewport": [
+      390,
+      844
+    ],
+    "approach": [
+      [
+        3.2,
+        7.65
+      ],
+      [
+        3.2,
+        -6.8
+      ],
+      [
+        10,
+        -6.8
+      ],
+      [
+        10,
+        -5.0
+      ]
+    ],
+    "approachFeet": [
+      [
+        3.442,
+        0,
+        7.755
+      ],
+      [
+        3.305,
+        0,
+        -6.607
+      ],
+      [
+        10.045,
+        0,
+        -6.96
+      ],
+      [
+        10.097,
+        0,
+        -5.162
+      ]
+    ],
+    "route": [
+      [
+        10,
+        -5
+      ],
+      [
+        10,
+        -3.6
+      ],
+      [
+        10.1,
+        -2.6
+      ],
+      [
+        11.25,
+        -1.6
+      ],
+      [
+        11.5,
+        0
+      ],
+      [
+        11.25,
+        1.6
+      ],
+      [
+        10.2,
+        2.6
+      ],
+      [
+        10,
+        3.6
+      ],
+      [
+        10,
+        5.3
+      ]
+    ],
+    "outward": [
+      [
+        10.097,
+        0,
+        -5.162
+      ],
+      [
+        10.137,
+        0,
+        -3.762
+      ],
+      [
+        10.172,
+        0,
+        -2.564
+      ],
+      [
+        11.21,
+        0,
+        -1.623
+      ],
+      [
+        11.425,
+        0,
+        -0.138
+      ],
+      [
+        11.181,
+        0,
+        1.342
+      ],
+      [
+        10.356,
+        0,
+        2.594
+      ],
+      [
+        10.057,
+        0,
+        3.651
+      ],
+      [
+        10.103,
+        0,
+        5.15
+      ]
+    ],
+    "backward": [
+      [
+        10.06,
+        0,
+        3.75
+      ],
+      [
+        10.342,
+        0,
+        2.585
+      ],
+      [
+        11.285,
+        0,
+        1.691
+      ],
+      [
+        11.412,
+        0,
+        0.196
+      ],
+      [
+        11.119,
+        0,
+        -1.377
+      ],
+      [
+        10.194,
+        0,
+        -2.429
+      ],
+      [
+        10.111,
+        0,
+        -3.625
+      ],
+      [
+        10.022,
+        0,
+        -4.922
+      ]
+    ],
+    "visitPose": [
+      10,
+      0,
+      -5.4,
+      0
+    ],
+    "originalScenic": [
+      0.4,
+      0,
+      7.65,
+      0.48833
+    ],
+    "magnified": [
+      "torn",
+      "mend"
+    ],
+    "browserErrors": []
+  },
+  "multiplayer": {
+    "sharedStops": 9,
+    "meeting": {
+      "cyanTargetXZ": [
+        11.5,
+        -1.55
+      ],
+      "amberTargetXZ": [
+        11.5,
+        1.55
+      ],
+      "cyan": [
+        [
+          11.4487,
+          0,
+          -1.59
+        ],
+        [
+          11.4487,
+          0,
+          -1.59
+        ]
+      ],
+      "amber": [
+        [
+          11.4565,
+          0,
+          1.5862
+        ],
+        [
+          11.4565,
+          0,
+          1.5862
+        ]
+      ]
+    },
+    "oppositeExits": {
+      "cyanTargetXZ": [
+        10,
+        5.3
+      ],
+      "amberTargetXZ": [
+        10,
+        -5.0
+      ],
+      "cyan": [
+        [
+          10.0005,
+          0,
+          5.2282
+        ],
+        [
+          10.0005,
+          0,
+          5.2282
+        ]
+      ],
+      "amber": [
+        [
+          10.0003,
+          0,
+          -4.936
+        ],
+        [
+          10.0003,
+          0,
+          -4.936
+        ]
+      ]
+    },
+    "browserErrors": []
+  },
+  "exactPostcardDownloads": 491,
+  "placePostcards": {
+    "normal": [
+      {
+        "file": "net-south.png",
+        "world": "harbor",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          10,
+          0,
+          -5.4,
+          0
+        ],
+        "sha256": "c087a0ca0dfc5bbf699b495784c3698c6b660fd2cfd2dde52606c346e354e67a"
+      },
+      {
+        "file": "net-frames.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          9.186685780279232,
+          0,
+          -0.1664336808043424,
+          1.4952300000000012
+        ],
+        "sha256": "6661f1c70243b3fded0068eb519d2f2ae44ff25d14a9a34a0a3f856e94786c69",
+        "netShedDoorFloorWallAndArchiveChecks": true
+      },
+      {
+        "file": "net-torn.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          11.216760769191028,
+          0,
+          -1.537649893578433,
+          1.4952300000000012
+        ],
+        "sha256": "1a3b77bf2b849ef19e5af5b571578d16a79682eadc2d0d93981823510d3d866b"
+      },
+      {
+        "file": "net-torn-2x.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          11.216760769191028,
+          0,
+          -1.537649893578433,
+          1.4952300000000012
+        ],
+        "sha256": "70172e6e1dea72d02468bfedcefa7c426ff9cd87a5fb19fe11bf83260075fd10",
+        "netCenteredCropError": 0.19666883680555555,
+        "coralRepairFraction": 0.0
+      },
+      {
+        "file": "net-mended.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          11.345972316918434,
+          0,
+          1.4341856501987758,
+          1.4952300000000012
+        ],
+        "sha256": "4e565f05ed5ca5ad02c88880d54926dfaab1d8310c8a6daf95ae5babb7af98ac"
+      },
+      {
+        "file": "net-mended-2x.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          11.345972316918434,
+          0,
+          1.4341856501987758,
+          1.4952300000000012
+        ],
+        "sha256": "d826007cf2e278ede231d64c0e0e91f29922792d994c1b198afe03c6ceff23fe",
+        "netCenteredCropError": 0.251953125,
+        "coralRepairFraction": 0.07677083333333333
+      },
+      {
+        "file": "net-north.png",
+        "world": "harbor",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          9.932190916547869,
+          0,
+          5.119682885922157,
+          3.0668200000000003
+        ],
+        "sha256": "f1a450170b017bec1829d3efabdb536a525b82441e708664cd85985fc4e22246"
+      },
+      {
+        "file": "net-scenic.png",
+        "world": "harbor",
+        "caption": "Breakwater range mark",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          0.4,
+          0,
+          7.65,
+          0.48833
+        ],
+        "sha256": "af0936668ef1d0cc8bb7dbd5db731bae275d6660c4a1735a33bf82b4b8510c25"
+      }
+    ],
+    "software": [
+      {
+        "file": "net-south.png",
+        "world": "harbor",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          10,
+          0,
+          -5.4,
+          0
+        ],
+        "sha256": "7fe59fd8b1b9cc4c970169cae37071152eade0912473fffafa0f5494de4d8f2e"
+      },
+      {
+        "file": "net-frames.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          9.186685780279234,
+          0,
+          -0.16643368080433688,
+          1.495
+        ],
+        "sha256": "676dbb44274623ccaf8817d693084da77b0700cbcc5eed79e2a55bc55fa6619a",
+        "netShedDoorFloorWallAndArchiveChecks": true
+      },
+      {
+        "file": "net-torn.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          11.21593816319337,
+          0,
+          -1.5362056424152915,
+          1.495
+        ],
+        "sha256": "3dbd8c34de4a7c8be5278b3f8269d0d5b12252a6f6e839c092397025d50bef47"
+      },
+      {
+        "file": "net-torn-2x.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          11.21593816319337,
+          0,
+          -1.5362056424152915,
+          1.495
+        ],
+        "sha256": "47d6ec3332b7c8191a4b4e000635ecde95952e556940eb44bfcc0e764742329e",
+        "netCenteredCropError": 0.4127604166666667,
+        "coralRepairFraction": 0.0
+      },
+      {
+        "file": "net-mended.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          11.344902538657498,
+          0,
+          1.4355164369238735,
+          1.495
+        ],
+        "sha256": "8e47af861a2819f5d2e6429b1ff0a5ee4a95d545b2db03509324192a60495047"
+      },
+      {
+        "file": "net-mended-2x.png",
+        "world": "harbor",
+        "caption": "Net Mending Shed",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          11.344902538657498,
+          0,
+          1.4355164369238735,
+          1.495
+        ],
+        "sha256": "27ee632a9b8f3e01bf1c11f8262557737c32c2e883b9bbbae84f1f00f6e5463e",
+        "netCenteredCropError": 0.5266384548611112,
+        "coralRepairFraction": 0.07479166666666667
+      },
+      {
+        "file": "net-north.png",
+        "world": "harbor",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          9.930273511324698,
+          0,
+          5.120688405446622,
+          3.0665899999999975
+        ],
+        "sha256": "3a978829074a6d7f5955046c1ebf1f540caf0b81c0034bfa44ad702ccb865558"
+      },
+      {
+        "file": "net-scenic.png",
+        "world": "harbor",
+        "caption": "Breakwater range mark",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          0.4,
+          0,
+          7.65,
+          0.48833
+        ],
+        "sha256": "4bb4d17c4223e340f40b4b4f1e5503ea9163849ad5c54c66a20f889d3679cbc7"
+      }
+    ]
+  },
+  "worldScenic": {
+    "normal": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing NE",
+        "visit": "Facing N"
+      },
+      "scenic": "0a74b851e2c0e47cf0f00478c7866d836bb5e7f264f60545c5077eb9ceca441e",
+      "magnified": "24a81e028812c7ef3df4ac8129676d96c2bb29bed2829f064e8f3deeb3ca8a34"
+    },
+    "normal-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing N"
+      },
+      "scenic": "926bf29f3909e61200db1991e59b3c18c6aaf5ca6cabd7b0deabd9d73be2b836",
+      "magnified": "09d9947fab28ff466b22f84755160b853ad5c8d5f859fe8e7e85188ecdfb5385"
+    },
+    "software": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing NE",
+        "visit": "Facing N"
+      },
+      "scenic": "d17d7d919c440d4ccb62fc05a5761388d30a7e816c5522aae2240962b3666ee9",
+      "magnified": "b302de664c85210cdb8655eb7f768035f403cf4cbf12362e852db6ae597c0eb5"
+    },
+    "software-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing N"
+      },
+      "scenic": "e9a6fc865b1c92afd7bb196f84b6bdfced9e923345fbfa54005f5a4e006ce0e5",
+      "magnified": "973bcac8473be0121b4a834cfbc8e12f914434d68d59a28a43483b245cb0c800"
+    }
+  },
+  "archivedHarbor": {
+    "origin": "http://127.0.0.1:5324",
+    "city": "harbor",
+    "revision": "971c24f8729d5bc30125802f96c253270fd6eebeb5df10b259031bc7e3e8000e",
+    "dllSha256": "2f164dcd2508d7b9d84e83b2b0c37fece00ac9535485f4ecae6f95142cabfef1",
+    "area": {
+      "spawn": {
+        "x": 0,
+        "y": 0,
+        "z": -8
+      },
+      "radiusMetres": 0.45,
+      "gridStepMetres": 0.25,
+      "cells": 12224,
+      "horizontalSquareMetres": 764,
+      "positions": []
+    },
+    "oldBlocks": 3,
+    "spawns": [
+      {
+        "team": "cyan",
+        "slot": 0,
+        "x": 0,
+        "z": -8,
+        "yaw": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "x": -4,
+        "z": -10,
+        "yaw": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 2,
+        "x": 4,
+        "z": -10,
+        "yaw": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 3,
+        "x": -8,
+        "z": -11,
+        "yaw": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 4,
+        "x": 8,
+        "z": -11,
+        "yaw": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 5,
+        "x": -12,
+        "z": -13,
+        "yaw": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 6,
+        "x": 12,
+        "z": -13,
+        "yaw": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 7,
+        "x": 0,
+        "z": -13,
+        "yaw": 0
+      },
+      {
+        "team": "amber",
+        "slot": 0,
+        "x": 0,
+        "z": 8,
+        "yaw": 3.141592653589793
+      },
+      {
+        "team": "amber",
+        "slot": 1,
+        "x": -4,
+        "z": 10,
+        "yaw": 3.141592653589793
+      },
+      {
+        "team": "amber",
+        "slot": 2,
+        "x": 4,
+        "z": 10,
+        "yaw": 3.141592653589793
+      },
+      {
+        "team": "amber",
+        "slot": 3,
+        "x": -8,
+        "z": 11,
+        "yaw": 3.141592653589793
+      },
+      {
+        "team": "amber",
+        "slot": 4,
+        "x": 8,
+        "z": 11,
+        "yaw": 3.141592653589793
+      },
+      {
+        "team": "amber",
+        "slot": 5,
+        "x": -12,
+        "z": 13,
+        "yaw": 3.141592653589793
+      },
+      {
+        "team": "amber",
+        "slot": 6,
+        "x": 12,
+        "z": 13,
+        "yaw": 3.141592653589793
+      },
+      {
+        "team": "amber",
+        "slot": 7,
+        "x": 0,
+        "z": 13,
+        "yaw": 3.141592653589793
+      }
+    ]
+  },
+  "worldLinks": {
+    "worlds": [
+      "depot",
+      "observatory",
+      "harbor",
+      "kiln-arcade",
+      "rain-gardens",
+      "salt-archive",
+      "tideglass-works",
+      "reedline-conservatory",
+      "opal-viaduct",
+      "cinder-library",
+      "saffron-tideworks",
+      "cloudbell-conservatory",
+      "kestrel-cableway",
+      "yerevan",
+      "gyumri",
+      "tokyo",
+      "rio-de-janeiro",
+      "lisbon",
+      "cape-town",
+      "stockholm",
+      "montreal",
+      "seoul",
+      "melbourne",
+      "marrakesh"
+    ],
+    "fallbackCases": 5,
+    "manualSelection": "tokyo"
+  },
+  "placeRegression": {
+    "renderer": "normal",
+    "exactDownloads": 179,
+    "worlds": [
+      "cape-town",
+      "cinder-library",
+      "cloudbell-conservatory",
+      "gyumri",
+      "harbor",
+      "kestrel-cableway",
+      "kiln-arcade",
+      "lisbon",
+      "marrakesh",
+      "melbourne",
+      "montreal",
+      "opal-viaduct",
+      "rain-gardens",
+      "reedline-conservatory",
+      "rio-de-janeiro",
+      "saffron-tideworks",
+      "salt-archive",
+      "seoul",
+      "stockholm",
+      "tideglass-works",
+      "tokyo",
+      "yerevan"
+    ]
+  },
+  "localPlayer": {
+    "ports": [
+      5080,
+      5081
+    ],
+    "defaultProfile": true,
+    "phoneSmoke": [
+      "Archive",
+      "Visit",
+      "Facing N",
+      "Scenic view",
+      "Exit"
+    ]
+  }
+}

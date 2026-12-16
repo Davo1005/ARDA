@@ -1,3 +1,6 @@
+import plan from "../../maps/harbor.json" with {type:"json"};
+import {buildMendingShed, mendingShedMaterials} from "./mending-shed.js";
+import {buildMendingNets, mendingNetMaterials} from "./mending-nets.js";
 import {withLandmark} from "./scenic-detail.js";
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
@@ -254,7 +257,7 @@ export const harborLayout={
   id:"harbor", halfSize:15,
   spawns:{cyan:{x:0,z:-8,yaw:0},amber:{x:0,z:8,yaw:Math.PI}},
   additionalSpawnPairs:[{x:-4,cyanZ:-10,amberZ:10},{x:4,cyanZ:-10,amberZ:10}],
-  blocks:[{x:-10,z:0,w:6,d:7,h:4.85},{x:6,z:-5,w:2.4,d:2,h:1.55},{x:6,z:5,w:2.4,d:2,h:1.55}],
+  blocks:plan.blocks.map(({x,z,w,d,h})=>({x,z,w,d,h})),
   clearLanes:[-4,0,10],waterEdge:{x:15,z:0}
 };
 const models=[workingPier(),harborWater(),breakwater(),lighthouse(),serviceHouse(),netCrate(),pilotBoat(),stage];
@@ -270,4 +273,12 @@ const originalScene={
   skylineUrl:new URL("./skyline.webp",import.meta.url).href
 };
 
-export const worldScene=withLandmark(originalScene);
+const harbor=withLandmark(originalScene);
+const shed=buildMendingShed(plan), nets=buildMendingNets();
+export const worldScene={...harbor,
+  materials:{...harbor.materials,...mendingShedMaterials,...mendingNetMaterials},
+  meshes:[...harbor.meshes,shed,nets],
+  instances:[...harbor.instances,instance(shed.id,0,0,0),instance(nets.id,0,0,0)],
+  explorePlace:{name:"Net Mending Shed",x:10,z:-5.4,yaw:0,
+    arrivalClue:"Follow the painted floats through the shed. Compare the torn net with the red-twine repair."}
+};

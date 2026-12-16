@@ -893,6 +893,75 @@ def check_mounting_house(page, renderer, out):
     return records
 
 
+def check_net_mending_shed(page, renderer, out):
+    world, place = "harbor", "Net Mending Shed"
+    open_archive(page,world,place)
+    progress = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-10,postcardPose[2]+5.4)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    stops = [
+        (10,-5.4,0,"south",None), (10,-3.98,None,None,None), (10,-3.16,None,None,place),
+        (10.1,-2.6,None,None,place), (9.13,0,math.pi/2,"frames",place),
+        (11.4,-1.6,math.pi/2,"torn",place), (11.4,1.6,math.pi/2,"mended",place),
+        (10.2,2.6,None,None,place), (10,3.16,None,None,place), (10,3.98,None,None,None),
+        (10,5.3,math.pi,"north",None), (10,3.16,None,None,place), (11.5,1.55,None,None,place),
+        (11.5,0,None,None,place), (11.5,-1.55,None,None,place), (10.1,-2.6,None,None,place),
+        (10,-3.16,None,None,place), (10,-3.98,None,None,None), (10,-5.4,None,None,None),
+    ]
+    records = []
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        actual = ground_caption(page)
+        assert actual == [0,expected], (x,z,actual,expected)
+        if label:
+            face(page,heading)
+            records.append(download(page,world,expected,out/("net-"+label+".png")))
+        if label == "frames":
+            probes = page.evaluate("""async () => {
+                const {locatePostcardPlaces} = await import('/postcard-places.js');
+                const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+                const map=await (await fetch('/assets/maps/harbor.json')).json();
+                const old=locatePostcardPlaces({...layout,rooms:[],blocks:map.blocks.filter(b=>!b.id.startsWith('mending-'))},postcardLandmark);
+                const wallIds=['mending-display-wall','mending-west-wall','mending-south-left',
+                    'mending-south-right','mending-north-left','mending-north-right'];
+                return [
+                    ...[-3.62,-3.60,-3.58,3.58,3.60,3.62].map(z=>at({x:10,y:0,z}) ?? null),
+                    ...[8.30,8.48,12.90,13.38].map(x=>at({x,y:0,z:0}) ?? null),
+                    ...[-.1,0,1.3,2.81].map(y=>at({x:11.5,y,z:0}) ?? null),
+                    ...wallIds.map(id=>{const p=map.blocks.find(b=>b.id===id);return at({...p,y:0}) ?? null}),
+                    old({x:11.5,y:0,z:0}) ?? null
+                ];
+            }""")
+            assert probes == [None,None,place,place,None,None,None,place,place,None,None,place,place,None]+[None]*7, probes
+            records[-1]["netShedDoorFloorWallAndArchiveChecks"] = True
+        if label in ("torn","mended"):
+            closeup, error = magnified_postcard(page,world,place,out/("net-"+label+"-2x.png"),records[-1]["pose"])
+            closeup["netCenteredCropError"] = error
+            # Inside the center of the mesh only the replacement cord is coral; the torn ends are flax.
+            with Image.open(out/closeup["file"]) as photo:
+                w,h = closeup["frame"]
+                sample = photo.crop((w//5,h//4,4*w//5,3*h//4)).convert("RGB")
+                pixels = sample.resize((120,80),Image.Resampling.NEAREST).load()
+            coral = 0
+            for column in range(120):
+                for row in range(80):
+                    r,g,b = pixels[column,row]
+                    coral += r > 1.55*g and r-g > 29 and g > 1.12*b
+            fraction = coral / (120*80)
+            closeup["coralRepairFraction"] = fraction
+            if label == "torn":
+                assert fraction < .006, fraction
+            else:
+                assert fraction > .012, fraction
+            records.append(closeup)
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Breakwater range mark",out/"net-scenic.png"))
+    assert page.locator("#journal-progress").inner_text() == progress
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -995,6 +1064,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_core_gallery(page,renderer,out))
     records.extend(check_float_channel(page,renderer,out))
     records.extend(check_mounting_house(page,renderer,out))
+    records.extend(check_net_mending_shed(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()
