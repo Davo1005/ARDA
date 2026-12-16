@@ -1,3 +1,4 @@
+import {withCityStreetDetail} from "../city-street-details.js";
 import plan from "../../maps/gyumri.json" with {type:"json"};
 import {instance} from "../../depot/geometry.js";
 import {buildDistrict, districtMaterials} from "./district.js";
@@ -7,7 +8,7 @@ import {makeCoppersmithShop,smithMaterials} from "./coppersmith-shop.js";
 import {buildCopperware,copperwareMaterials} from "./copperware.js";
 
 const meshes=[...buildDistrict(plan),makePotteryWorkshop(plan),makeCoppersmithShop(plan),buildCopperware()];
-export const worldScene={
+const cityWithoutStreetDetail ={
   exploreDisplayPose:{x:-8.6,z:-5.75,yaw:.66},
   explorePlace:{name:"Gyumri Pottery Workshop",x:8,z:-8.15,yaw:0},
   materials:{...districtMaterials,...potteryMaterials,...smithMaterials,...copperwareMaterials},
@@ -18,3 +19,5 @@ export const worldScene={
   surfaceAtlas:{url:new URL("./district-surfaces.webp",import.meta.url).href},
   lighting:{direction:[-.42,.78,-.46],color:"#ffebd0",ambient:"#d9e2ec"}
 };
+
+export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "gyumri");

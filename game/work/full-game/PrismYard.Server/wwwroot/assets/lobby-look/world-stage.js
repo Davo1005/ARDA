@@ -70,7 +70,7 @@ if (stage && explore && dock) {
       arena ??= new ArenaView(thumbnail);
       await arena.setArena(layout);
       if (request.signal.aborted) return;
-      const pose = lobbyLandmarkPose(layout.mapId) ?? defaultPose;
+      const pose = lobbyLandmarkPose(layout.mapId) ?? arena.scene?.scenicView ?? defaultPose;
       const camera = { id: "lobby-camera", ...pose, y: walkSurfaceHeight(layout.walkSurfaces, pose.x, pose.z) ?? 0 };
       renderFrame = () => {
         arena.render(camera, [], camera.yaw, performance.now(), false);

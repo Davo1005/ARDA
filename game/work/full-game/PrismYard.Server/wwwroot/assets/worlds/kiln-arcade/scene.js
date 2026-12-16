@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import {box, face, instance, mesh} from "../../depot/geometry.js";
 import {kilnBuilding} from "./building.js";
 import {kilnCourtyard} from "./courtyard.js";
@@ -13,7 +14,7 @@ for (const end of [-1, 1]) {
   box(yard, "yardEdge", end*48.17, .12, 0, .34, .24, 96);
 }
 
-export const worldScene = {
+const originalScene = {
   materials: {
     ...kilnBuilding.materials,
     ...kilnCourtyard.materials,
@@ -24,3 +25,5 @@ export const worldScene = {
   instances: [...kilnBuilding.instances, instance(yard.id,0,0,0), ...kilnCourtyard.instances],
   lighting: {direction:[-.42,.83,-.36],color:"#ffead0",ambient:"#dcd7cf"}
 };
+
+export const worldScene=withLandmark(originalScene);

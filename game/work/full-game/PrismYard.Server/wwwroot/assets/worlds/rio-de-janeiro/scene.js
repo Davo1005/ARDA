@@ -1,3 +1,4 @@
+import {withCityStreetDetail} from "../city-street-details.js";
 import {worldScene as legacyBay} from "./art.js";
 import {waterfrontDistrict as waterfront} from "./district.js";
 import {loadBayBackground} from "./guanabara.js";
@@ -33,7 +34,7 @@ const fallback = {
 };
 
 let decodedBackground;
-export const worldScene = {
+const cityWithoutStreetDetail = {
   ...fallback,
   async prepareBackground() {
     decodedBackground ??= loadBayBackground(waterfront.skylineUrl);
@@ -46,3 +47,5 @@ export const worldScene = {
   }
 };
 export const ambientUrl = new URL("./ambience.wav", import.meta.url).href;
+
+export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "rio-de-janeiro");

@@ -1,3 +1,4 @@
+import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/stockholm.json" with {type: "json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {exchangeMaterials, marketArchitecture} from "./exchange-architecture.js";
@@ -293,10 +294,12 @@ strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x+.16,7.36,dialZ-.04],.055);
 
 const marketLayout={...layout,doors:layout.doors.filter(d=>d.id==="quay-door" || d.id==="stone-lane-door")};
 const meshes=[streets,water,bridges,houses,market,clock,marketArchitecture(marketLayout),makePilotHouse(layout),makeChartPavilion(layout),quayMarks,ferryOffice(layout)];
-export const worldScene={
+const cityWithoutStreetDetail ={
   explorePlace:{name:"Chartmaker’s Pavilion", x:-10, z:-17, yaw:Math.atan2(3.15,9.4)},
   drawBackground:drawWaterfrontTerrain,
   materials, meshes:[...meshes,waterfrontMesh], instances:[...meshes.map(m=>instance(m.id,0,0,0)),waterfrontInstance],
   surfaceAtlas:{url:new URL("./canal-surfaces.svg",import.meta.url).href},
   lighting:{direction:[-.52,.77,-.36],color:"#ffedce",ambient:"#dce7ee"}
 };
+
+export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "stockholm");

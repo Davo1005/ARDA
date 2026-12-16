@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
 // Metres, Y up. The waterline is 1.7 m below the walkable pier.
@@ -257,7 +258,7 @@ export const harborLayout={
   clearLanes:[-4,0,10],waterEdge:{x:15,z:0}
 };
 const models=[workingPier(),harborWater(),breakwater(),lighthouse(),serviceHouse(),netCrate(),pilotBoat(),stage];
-export const worldScene={
+const originalScene={
   materials,meshes:models,
   instances:[
     instance("granite-quay-and-timber-pier",0,0,0),instance("tidal-basin",0,0,0),
@@ -268,3 +269,5 @@ export const worldScene={
   lighting:{direction:[-.52,.71,-.47],color:"#ffe4ba",ambient:"#c8dedd"},
   skylineUrl:new URL("./skyline.webp",import.meta.url).href
 };
+
+export const worldScene=withLandmark(originalScene);

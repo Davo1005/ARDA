@@ -1,3 +1,4 @@
+import {withCityStreetDetail} from "../city-street-details.js";
 import plan from "../../maps/marrakesh.json" with {type:"json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {finishHouse, layTerrace} from "./architecture.js";
@@ -195,9 +196,11 @@ for(let layer=0;layer<2;layer++) {
 }
 const house=furnishRiad(plan.walkSurfaces.filter(isHomeSurface),pottery);
 const meshes=[streets,buildings,market,gallery,shade,skyline,house,makeDyeCourt(plan,pottery)];
-export const worldScene=applyDistrict({
+const cityWithoutStreetDetail =applyDistrict({
   explorePlace:{name:"Indigo Dye Court", x:25, z:-17.2, yaw:Math.atan2(-2.5,8.9)},
   materials:{...materials,...homeMaterials,...dyeMaterials}, meshes, instances:meshes.map(part=>instance(part.id,0,0,0)),
   surfaceAtlas:{url:new URL("./route-finishes.png",import.meta.url).href},
   lighting:{direction:sunlight,color:"#ffdda6",ambient:"#ebd4ca"}
 },layout);
+
+export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "marrakesh");

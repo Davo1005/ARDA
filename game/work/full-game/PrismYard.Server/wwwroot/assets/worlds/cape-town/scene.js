@@ -1,3 +1,4 @@
+import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/cape-town.json" with {type:"json"};
 import {box, face, instance, mesh, solid, strut} from "../../depot/geometry.js";
 import {applyCapeTownEnvironment} from "./environment.js";
@@ -242,11 +243,12 @@ for(let i=0;i<24;i++) {
 }
 const meshes=[streets,buildings,hillside,harbour,buildSailmakersHouse(layout),buildIceHouse(layout),buildIceFittings()];
 // Resolve the smaller shadows from stalls, benches and door jambs along the market route.
-export const worldScene=applyRepairLoft(applySailmakerFurnishings(applyCapeTownEnvironment({
+const cityWithoutStreetDetail =applyRepairLoft(applySailmakerFurnishings(applyCapeTownEnvironment({
   skylineUrl:new URL("./harbour-skyline.webp",import.meta.url).href,
   skyline360:true,
   materials:{...materials,...iceHouseMaterials,...iceFittingsMaterials},meshes,instances:meshes.map(m=>instance(m.id,0,0,0))
 })),layout);
+export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "cape-town");
 const exposure=createSceneLightLookup(worldScene);
 samplePanelLight(streets,exposure,4,{brick:.85,paving:.85});
 samplePanelLight(buildings,exposure,1.75);

@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import plan from "../../maps/cinder-library.json" with {type:"json"};
 import {box, face, instance, mesh} from "../../depot/geometry.js";
 import {authoredArt} from "./art.js";
@@ -26,9 +27,11 @@ const left=northWall.x-northWall.w/2, right=northWall.x+northWall.w/2;
 const near=westWall.z-westWall.d/2, far=westWall.z+westWall.d/2;
 face(shell,"clStone",[[left,0,near],[left,0,far],[right,0,far],[right,0,near]]);
 
-export const worldScene = {
+const originalScene = {
   materials:{...authoredArt.materials,...binderyArt.materials},
   meshes:[shell,...authoredArt.meshes,...binderyArt.meshes],
   instances:[instance(shell.id,0,0,0),...authoredArt.instances,...binderyArt.instances],
   lighting:{direction:[.48,.82,-.31],color:"#ffe5bb",ambient:"#e9dcca"}
 };
+
+export const worldScene=withLandmark(originalScene);

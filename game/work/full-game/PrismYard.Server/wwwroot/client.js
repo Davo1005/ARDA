@@ -136,6 +136,7 @@ const inspectionPanel=element("inspect-panel"), inspectionView=element("inspect-
 const exploreTouch=connectExploreTouch(element("inspect-touch"));
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
+const scenicButton=element("inspect-scenic");
 const previousCityButton=element("journal-city-return");
 const arrival=element("inspect-arrival"), arrivalText=element("inspect-arrival-text");
 function clearArrivalClue() {
@@ -210,6 +211,8 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   postcard.clear(keepPostcard);
   visitPlace.hidden=true;
   visitPlace.onclick=null;
+  scenicButton.hidden=true;
+  scenicButton.onclick=null;
   walkGuide.close();
   journal.close();
   current.camera?.clear();
@@ -228,7 +231,7 @@ function travelFromJournal(world,startWalk=false) {
   let previousVisit=inspection.previousVisit;
   if((inspection.ready || (!previousVisit && !inspection.fromJournal)) && world!==inspection.world){
     previousVisit={world:inspection.world,fromJournal:inspection.fromJournal,
-      camera:inspection.camera,revision:inspection.revision};
+      camera:inspection.camera,revision:inspection.revision,atScenicView:inspection.atScenicView};
   }
   if(previousVisit?.world===world)previousVisit=null;
   closeInspection(false,{keepPostcard:true});
@@ -274,6 +277,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const place=inspectionArena.scene?.explorePlace;
     const postcardPlace=locatePostcardPlaces(layout,place);
     let renderedPose;
+    const scenicView=inspectionArena.scene?.scenicView;
     const sameRevision=returning && previousVisit.revision===layout.mapRevision;
     const savedCamera=sameRevision ? previousVisit.camera : null;
     const startPose=(fromJournal && place) || landmark || {
@@ -282,17 +286,21 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     // Keep the original footing and heading only while the same geometry is loaded.
     const entranceCamera=savedCamera ?? new SoloCamera(layout,startPose);
     current.camera=entranceCamera;
-    walkGuide.ready(layout,place,pose=>{
+    current.atScenicView=Boolean(savedCamera && scenicView && previousVisit.atScenicView);
+    function moveCamera(pose) {
       clearExploreInput();
+      clearArrivalClue();
+      current.atScenicView=false;
       current.camera=new SoloCamera(layout,pose);
-    });
+    }
+    walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
     if(place){
       visitPlace.textContent="Visit "+place.name;
       visitPlace.onclick=()=>{
         walkGuide.leavePath();
-        current.camera=new SoloCamera(layout,place);
+        moveCamera(place);
         inspectionView.focus({preventScroll:true});
       };
       visitPlace.hidden=false;
@@ -304,6 +312,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const {x,z}=current.camera;
       const pose=current.camera.step((now-previous)/1000,exploreTouch);
       const walked=pose.x!==x || pose.z!==z;
+      if(current.atScenicView && (Math.hypot(pose.x-scenicView.x,pose.z-scenicView.z)>1.25 ||
+          Math.cos(pose.yaw-scenicView.yaw)<Math.cos(Math.PI/6))){
+        current.atScenicView=false;
+        clearArrivalClue();
+      }
       if(walked)journal.moved(pose);
       walkGuide.update(pose,walked);
       previous=now;
@@ -329,7 +342,27 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       arrival.hidden=false;
       arrivalText.textContent=clue;
     }
-    postcard.ready(world,current.name,()=>postcardPlace(renderedPose));
+    if(scenicView){
+      if(current.atScenicView){
+        arrivalText.textContent=scenicView.name;
+        arrival.hidden=false;
+      }
+      scenicButton.title=scenicView.name;
+      scenicButton.onclick=()=>{
+        journal.escape();
+        walkGuide.leavePath();
+        moveCamera(scenicView);
+        current.atScenicView=true;
+        arrivalText.textContent=scenicView.name;
+        arrival.hidden=false;
+        inspectionView.focus({preventScroll:true});
+        // A postcard taken immediately after the jump uses the frame it names.
+        renderedPose=current.camera.step(0,exploreTouch);
+        inspectionArena.render(renderedPose,[own],renderedPose.yaw,performance.now(),false);
+      };
+      scenicButton.hidden=false;
+    }
+    postcard.ready(world,current.name,()=>current.atScenicView ? scenicView.name : postcardPlace(renderedPose));
     element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
       ? "Hold the Walk arrows to move and the Turn arrows to look around."
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");

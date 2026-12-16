@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import {depotMaterials} from "./materials.js";
 import {box, face, instance, mesh, strut} from "./geometry.js";
 import {makeTram} from "./tram.js";
@@ -73,7 +74,9 @@ for(const z of [-11.6,-2.6]){
 }
 meshes.push(wire);place(wire.id,0,0,0);
 
-export const depotScene={
+const originalScene={
   materials:depotMaterials,meshes,instances,
   lighting:{direction:[-.51,.78,-.36],color:"#ffe1ac",ambient:"#c7d5d8"}
 };
+
+export const depotScene=withLandmark(originalScene);

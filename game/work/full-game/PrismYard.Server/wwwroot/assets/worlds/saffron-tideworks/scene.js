@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import plan from "../../maps/saffron-tideworks.json" with {type:"json"};
 import {worldScene as hall} from "./art.js";
 import {createThresholdFilm} from "./threshold-film.js";
@@ -14,4 +15,6 @@ function viewFaces(camera, eye) {
   return previous.faces;
 }
 
-export const worldScene = {...film.scene, viewFaces};
+const originalScene = {...film.scene, viewFaces};
+
+export const worldScene=withLandmark(originalScene);

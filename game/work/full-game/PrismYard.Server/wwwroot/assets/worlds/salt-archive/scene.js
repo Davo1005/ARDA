@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import {box,face,instance,mesh,strut} from "../../depot/geometry.js";
 import layout from "../../maps/salt-archive.json" with {type:"json"};
 
@@ -137,5 +138,7 @@ for(let i=0;i<segments;i++){
   }
 }
 const meshes=[playa,shell,interior,portals,escarpment];
-export const worldScene={materials,meshes,instances:meshes.map(m=>instance(m.id,0,0,0)),
+const originalScene={materials,meshes,instances:meshes.map(m=>instance(m.id,0,0,0)),
   lighting:{direction:[.50,.72,-.48],color:"#ffebce",ambient:"#dcdce5"}};
+
+export const worldScene=withLandmark(originalScene);

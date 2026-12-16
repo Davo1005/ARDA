@@ -1,3 +1,4 @@
+import {withCityStreetDetail} from "../city-street-details.js";
 import { worldScene as district } from "./hillside-quarter.js";
 import { marketArchBacking } from "./market-arches.js";
 import { withOppositeBank } from "./opposite-bank.js";
@@ -51,7 +52,7 @@ const bankYawOffset = -0.49;
 // Continue the painted shore down to the water plane only on river-facing rays.
 const riverDropPerMetre = 0.06;
 
-export const worldScene = {
+const cityWithoutStreetDetail = {
   ...waterfront,
   async prepareBackground() {
     const prepared = await oppositeBank.prepareBackground();
@@ -77,3 +78,5 @@ export const worldScene = {
     };
   }
 };
+
+export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "lisbon");

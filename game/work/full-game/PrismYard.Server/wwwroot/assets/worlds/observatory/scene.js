@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
 // Coordinates are metres (X, Y up, Z). The world loader pairs this module with ./skyline.webp.
@@ -245,7 +246,9 @@ for (const sign of [-1, 1]) {
   put(rail, sign * 15.04, 0, 0, Math.PI / 2);
 }
 
-export const worldScene = {
+const originalScene = {
   materials, meshes, instances,
   lighting: {direction: [-.55, .76, -.35], color: "#e4edff", ambient: "#c5dbed"}
 };
+
+export const worldScene=withLandmark(originalScene);

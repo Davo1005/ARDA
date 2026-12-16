@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import {box,face,instance,mesh,strut} from "../../depot/geometry.js";
 import layout from "../../maps/rain-gardens.json" with {type:"json"};
 
@@ -135,4 +136,6 @@ for(const flank of [-1,1])for(let i=-4;i<=4;i++){
   instances.push(instance(tree.id,flank*offset,0,i*12.5,i*.51,[scale,scale,scale]));
   instances.push(instance(tree.id,i*13,0,flank*(offset+3),i*.77,[scale,scale,scale]));
 }
-export const worldScene={materials,meshes,instances,lighting:{direction:[-.33,.88,.33],color:"#f0f2dc",ambient:"#d6e4df"}};
+const originalScene={materials,meshes,instances,lighting:{direction:[-.33,.88,.33],color:"#f0f2dc",ambient:"#d6e4df"}};
+
+export const worldScene=withLandmark(originalScene);

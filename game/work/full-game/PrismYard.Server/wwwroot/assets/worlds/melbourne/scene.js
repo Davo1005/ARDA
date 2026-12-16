@@ -1,3 +1,4 @@
+import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/melbourne.json" with {type:"json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {materials} from "./materials.js";
@@ -130,9 +131,11 @@ for (let i=0;i<32;i++) {
 const meshes=[paving,buildings,glasswingArcade(),oppositeStreet(),bookbinderHouse(layout),bookExchange(layout),gallery,paintedLane(),featherLetterpress(layout),
   tramCar(block("south-tram")),signalBeacon(block("signal-house")),horizon];
 
-export const worldScene = {
+const cityWithoutStreetDetail = {
   explorePlace:{name:"Feather Press",x:20.9,z:20.05,yaw:Math.atan2(19.45-20.9,12-20.05)},
   surfaceAtlas:{url:new URL("./finishes.png",import.meta.url).href},
   materials:{...materials,...houseFinishes,...bookExchangeMaterials}, meshes, instances: meshes.map(part=>instance(part.id,0,0,0)),
   lighting:{direction:[-.48,.80,.36],color:"#ffe8c9",ambient:"#c8d8e3"}
 };
+
+export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "melbourne");

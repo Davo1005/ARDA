@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import plan from "../../maps/tideglass-works.json" with {type:"json"};
 import {box} from "../../depot/geometry.js";
 import {arch, interiorScene, paving} from "../interior-scene.js";
@@ -11,7 +12,7 @@ const style = {
   lighting:{direction:[-.73,.60,-.32],color:"#fff0d3",ambient:"#d8e5e2"}
 };
 
-export const worldScene = interiorScene(plan,style,authoredArt,({rooms,yard,portals,height})=>{
+const originalScene = interiorScene(plan,style,authoredArt,({rooms,yard,portals,height})=>{
   const [entry,,exit]=portals;
   arch(rooms,"trim",entry.point,entry.width+.46,.68,entry.height+.12,-.30,.22);
   for(const sign of [-1,1]) {
@@ -26,3 +27,5 @@ export const worldScene = interiorScene(plan,style,authoredArt,({rooms,yard,port
   for(let z=-31;z<-12;z+=.85)paving(yard,"firstFloor",-6,z,16,.055,-.033);
   paving(yard,"chalk",25,6,17,21);
 });
+
+export const worldScene=withLandmark(originalScene);

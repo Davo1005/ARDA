@@ -1,3 +1,4 @@
+import {withCityStreetDetail} from "../city-street-details.js";
 import {addStationWaitingRoom} from "./waiting-room.js";
 import {addStationWalkSigns} from "./station-walk-signs.js";
 import {addClockmakersRoom} from "./clockmakers-room.js";
@@ -47,7 +48,7 @@ const fallback = {
 };
 
 let panorama;
-export const worldScene = {
+const cityWithoutStreetDetail = {
   ...fallback,
   async prepareBackground() {
     panorama ??= loadStationPanorama(skylineUrl);
@@ -60,3 +61,5 @@ export const worldScene = {
       instances: fallback.instances.filter(item => !skylineFallbackMeshIds.includes(item.mesh))};
   }
 };
+
+export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "yerevan");

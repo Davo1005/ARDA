@@ -4,7 +4,7 @@
 
 **[ARDA վեբ արտադրություն · ութ PM, առաջին խաղարկելի հանձնում և հաջորդ հարթակներ](engineering/arda-web.md)**
 
-**Խաղալ ARDA · տեղական վեբ (տեղական փորձի հասցե)** · «Last Hope», 23 աշխարհ և 210 ընտրելի նկարազարդում։ [Պաշտոնական խաղ](engineering/arda-web.md#arda-54918-product) · Սեուլի դարպասից բակ՝ 1× տեսանյութ (`../game/qa/evidence/ARDA-INTEGRATED/official-54918/returning-game/route-A.webm`) · Տոկիոյի և Սեուլի ամբողջական երթեր (`../game/qa/evidence/ARDA-DISTRICTS/facade-routes/comparison.md`) · Հանդերձանքի պատկերասրահ (`../game/verification/arda-art/ux06/base-models/finishes.html`)
+**Խաղալ ARDA · տեղական վեբ (տեղական փորձի հասցե)** · «Last Hope», 24 աշխարհ և 210 ընտրելի նկարազարդում։ [Պաշտոնական խաղ](engineering/arda-web.md#arda-54918-product) · Սեուլի դարպասից բակ՝ 1× տեսանյութ (`../game/qa/evidence/ARDA-INTEGRATED/official-54918/returning-game/route-A.webm`) · Տոկիոյի և Սեուլի ամբողջական երթեր (`../game/qa/evidence/ARDA-DISTRICTS/facade-routes/comparison.md`) · Հանդերձանքի պատկերասրահ (`../game/verification/arda-art/ux06/base-models/finishes.html`)
 
 [Երեք նոր քաղաք և 13 աշխարհների արխիվ](engineering/arda-web.md#arda-cities) · [Հաշվի էջ, պարտադիր մուտք և Gmail](engineering/arda-web.md#arda-p1) · [Long-ի իրական խաղարկում](engineering/arda-web.md#arda-long-emitter-feedback) · [Հաստատված նոր ֆիլմ](engineering/arda-web.md#arda-art-direction) · [Միավորված տեղական հանձնում](engineering/arda-web.md#arda-integrated-release)
 

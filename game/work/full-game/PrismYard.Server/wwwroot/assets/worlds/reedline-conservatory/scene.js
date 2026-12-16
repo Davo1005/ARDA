@@ -1,3 +1,4 @@
+import {withLandmark} from "./scenic-detail.js";
 import plan from "../../maps/reedline-conservatory.json" with {type:"json"};
 import {box, face, strut} from "../../depot/geometry.js";
 import {interiorScene, paving} from "../interior-scene.js";
@@ -11,7 +12,7 @@ const style = {
   lighting:{direction:[.49,.81,-.32],color:"#f6edcf",ambient:"#e4e8da"}
 };
 
-export const worldScene = interiorScene(plan,style,authoredArt,({rooms,yard,portals,height})=>{
+const originalScene = interiorScene(plan,style,authoredArt,({rooms,yard,portals,height})=>{
   const [entry,,exit]=portals;
   for(const sign of [-1,1]) {
     entry.beam("wood",sign*2.46,1.64,-.42,.54,3.28,.68);
@@ -33,3 +34,5 @@ export const worldScene = interiorScene(plan,style,authoredArt,({rooms,yard,port
   paving(yard,"silt",-26,-11,21,15);
   for(let i=0;i<8;i++)paving(yard,i%2?"leaf":"lightLeaf",20+i*2.2,0,1.48,38-i*.7);
 });
+
+export const worldScene=withLandmark(originalScene);

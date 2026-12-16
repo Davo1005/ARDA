@@ -1,3 +1,4 @@
+import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/montreal.json" with {type: "json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {greenDoorHome} from "./residence.js";
@@ -145,9 +146,11 @@ const parts=[streets,houses,market,stairs,tower,garden,...streetscape(layout),ma
 // Turn the commuter across the street sightline and place it on its collision footprint.
 const mountedBike=repairStand();
 const stand=layout.blocks.find(block=>block.id==="velo-repair-stand");
-export const worldScene={materials,meshes:[...parts,mountedBike],
+const cityWithoutStreetDetail ={materials,meshes:[...parts,mountedBike],
     instances:[...parts.map(p=>instance(p.id,0,0,0)),instance(mountedBike.id,stand.x,0,stand.z,Math.PI/2)],
     explorePlace:{name:"Atelier du Vélo",x:23.1,z:-.65,yaw:Math.atan2(-.95,8.15)},
     drawBackground:drawMontrealHorizon,
     surfaceAtlas:{url:new URL("./triplex-surfaces.png",import.meta.url).href},
     lighting:{direction:[-.52,.74,-.33],color:"#ffe1ba",ambient:"#c6d0d7"}};
+
+export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "montreal");

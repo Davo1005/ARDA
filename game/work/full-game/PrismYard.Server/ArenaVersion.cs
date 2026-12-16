@@ -138,6 +138,22 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
             paths.Add("assets/worlds/interior-scene.js");
         }
 
+        // Only scenes that use the new landmarks depend on their shared drawings and camera positions.
+        if (File.Exists(Path.Combine(webRoot, assetRoot, "scenic-detail.js")))
+        {
+            paths.Add("assets/worlds/scenic-detail-geometry.js");
+            paths.Add("assets/worlds/arena-scenic-views.js");
+        }
+        else if (!ArchivedWorlds.Contains(worldKey))
+        {
+            var scenePath = Path.Combine(webRoot, assetRoot, "scene.js");
+            if (File.Exists(scenePath) && File.ReadAllText(scenePath).Contains("../city-street-details.js", StringComparison.Ordinal))
+            {
+                paths.Add("assets/worlds/city-street-details.js");
+                paths.Add("assets/worlds/city-scenic-views.js");
+            }
+        }
+
         var directory = Path.Combine(webRoot, assetRoot);
         if (Directory.Exists(directory))
         {

@@ -155,6 +155,15 @@ The blue ice house opens onto the quay and the delivery lane. Visitors can follo
 
 The studio opens under the original balconies. Two ceramic arrows mark the turns from the tile counters to the street entrance. A swallow motif connects the outside tile, the finished panel and the unfinished tile on the bench. The east door leads to the north lane. [Six views](../../game/verification/arda-cities/lisbon-tile-painter/market-to-lane.jpg) · [Phone view of the market sign](../../game/verification/arda-cities/lisbon-tile-painter/market-directions.png) · [Two players inside](../../game/verification/arda-cities/lisbon-tile-painter/two-players.jpg) · [Playtest](../../game/verification/arda-cities/lisbon-tile-painter/playtest.json)
 
+## Scenic landmarks across all 24 worlds
+
+| Ticket | Owner | Acceptance |
+|---|---|---|
+| WORLD-SCENIC-LANDMARKS | World art and city art · PM 06 | Model a distinct local detail in every released world and frame it at standing height. Walk from both team spawns to each viewpoint. |
+| WORLD-SCENIC-EXPLORE | Frontend and Gameplay QA · PM 10 | Visit each detail from Explore, walk away, return, and save the named postcard in both renderers. Verify lobby previews, journal return and portrait touch controls. |
+
+The city artists built eleven details, including the station’s winged wheel, the caravel tile mural and the ferry gauge. The arena artists added thirteen instruments and structures, from the tramway semaphore to the rope splice at the cableway. Both team spawns have routes to all 24 viewpoints. [City scenes](../../game/verification/arda-worlds/scenic-views/cities.jpg) · [Arena scenes](../../game/verification/arda-worlds/scenic-views/arenas.jpg) · [Release playtest](../../game/verification/arda-worlds/scenic-views/playtest.json)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and first check |
