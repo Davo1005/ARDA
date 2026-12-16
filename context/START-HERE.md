@@ -8,6 +8,10 @@
 
 Լոբբիում և ռաունդում հասանելի են հիմնադրի ընտրած 17 հրազենն ու չորս Chroma դանակները։ Մեկնարկային զենքը M4A4-ն է։ **Open loadout** ընտրացանկից կարելի է վերցնել նաև AWP-ն ու AK-47-ը։ AWP-ով մկնիկի աջ կոճակը պահելիս միանում է 3× նշանոցը։ WASD-ով շարժվելիս պահիր **Shift**՝ վազելու համար, կամ **Ctrl / C**՝ կքանստելու համար։ **K**-ն ընտրում է Chroma Crescent-ը։ Դանակը մեծացնում է շարժման արագությունը 18 տոկոսով։ Քաղաքների ավտոմատ ֆոնային ձայնն ու շարժման ձայնային էֆեկտները հեռացված են։ [Երկու խաղացողի կադրեր](../game/verification/arda-web/equipment-and-movement/player-views.jpg) · [Չափումներ](../game/verification/arda-web/equipment-and-movement/yerevan.json)։
 
+## Օպալի ուղեկամրջի մութ խցիկը
+
+Ընտրիր **Archive → Opal Viaduct → Explore world → Visit Viaduct Camera Obscura**։ Հարավային մուտքի սլաքով անցիր լուսափակ միջնորմի կողքով։ Ներսում սեղանին կտեսնես դրսի կամարաշարի շրջված պատկերը․ արևն ընկնում է ներքևի ձախ անկյունում։ Դուրս արի հյուսիսային դռնով ու կանգնիր հատակի բրոնզե հետքերի վրա։ Բաց շրջանակի միջով նույն արևը վերևի աջ կողմում է։ **Scenic view** կոճակը տանում է կամրջի հենարանին։ [Խցիկի տեսարանները](../game/verification/arda-worlds/opal-camera-obscura/chamber-walk.jpg) · [Երթուղին հեռախոսով](../game/verification/arda-worlds/opal-camera-obscura/phone.png)։
+
 ## Cloudbell-ի անձրևաշղթայի բակը
 
 Ընտրիր **Archive → Cloudbell Conservatory → Explore world → Visit Rain Chain Court**։ Մոտեցիր երեք պղնձե բաժակներին։ Կաթիլը վերևից իջնում է շղթայով, իսկ թասի ջրի վրա օղակներ են տարածվում։ Թասի ելքից հետևիր քարե ջրանցքներին մինչև ջրամբարն ու երկար վաքը։ Արահետը հյուսիսից էլ բաց է։ **Scenic view** կոճակով կարող ես վերադառնալ հին **Fog chimes** տեսարանին։ [Բակի լուսանկարները](../game/verification/arda-worlds/cloudbell-rain-chain-court/rain-walk.jpg) · [Կաթիլի ընթացքը խաղում](../game/verification/arda-worlds/cloudbell-rain-chain-court/rain-cycle.webp)։

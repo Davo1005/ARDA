@@ -1,0 +1,67 @@
+{
+  "world": "opal-viaduct",
+  "releasePort": 5276,
+  "sha256Encoding": "hex, RGB pixels in row-major order, 8 bits/channel",
+  "nativeRoof": {
+    "cameraEyeXYZ": [
+      20.96,
+      4,
+      22.81
+    ],
+    "yaw": 0,
+    "viewport": [
+      1000,
+      640
+    ],
+    "cropLeftTopRightBottom": [
+      60,
+      45,
+      945,
+      485
+    ],
+    "cropSha256": "948932d1bde427ec3aac7647fd309b21177854ae0db109f958ea7185044e6c53",
+    "resample": "Pillow 13.0.0 BOX to 120×68, MEDIANCUT to 28 colours, no dither",
+    "sampleSha256": "7245c899eae0ed9ea59a3deb074a06e68e55d05837fac3b35eeb877002973e16"
+  },
+  "table": {
+    "cameraEyeXYZ": [
+      22.84,
+      1.33,
+      22.42
+    ],
+    "yaw": "−π/2",
+    "viewport": [
+      390,
+      720
+    ],
+    "focalPx": 300.3,
+    "moduleSha256": "eebf07213e295e22175be9d8a068c3bc394fc90dbb74ab16426f430b6ce3c4ea",
+    "decodedSourceSha256": "7245c899eae0ed9ea59a3deb074a06e68e55d05837fac3b35eeb877002973e16",
+    "displayedMaterialMapSha256": "df63b94520c224b0fbc03a30987f8d7df22a067dc6322b2d98ded184ec441946",
+    "rectifiedFrameSha256": "2414aa65980e16d38c06bf16e923b95f4ec673d7d2bd6de1fab371c6187479aa"
+  },
+  "rectification": "Each of the 120×68 cells is sampled from the lossless rendered table PNG at its projected center: u=.041+.918*(1-(col+.5)/120), v=.051+.898*(1-(row+.5)/68), X=20.96+.783-1.566*v, Y=.435+.523*v, Z=22.42+.712-1.424*u. Pixel=(floor(195+300.3*(Z-22.42)/(22.84-X)),floor(360-300.3*(Y-1.33)/(22.84-X))).",
+  "roofVsRenderedTablePearsonLuma": {
+    "upright": -0.0861,
+    "horizontal": -0.10021,
+    "vertical": 0.58308,
+    "rotate180": 0.99186
+  },
+  "lumaWeights": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "sunCentroidNormalizedTopLeft": {
+    "selection": "R-B > 32, R > 181, G > 161",
+    "roof": [
+      0.7713,
+      0.2864
+    ],
+    "table": [
+      0.2287,
+      0.7136
+    ]
+  },
+  "observed": "Arch crowns turn down; sun changes from upper right to lower left. The outside arcade finder shows the upright skyline."
+}

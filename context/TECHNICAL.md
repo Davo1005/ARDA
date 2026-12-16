@@ -74,6 +74,12 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Opal Viaduct camera obscura
+
+The pavilion stands east of the bridge passage. Its two 2.2 m doors lead through offset light screens to a sloping receiving table. The native scene samples the north arcade just in front of the roof objective. It represents the inverted image with 28 material colours on the table, so both renderers can show the same projection. From the bronze floor marks outside the north door, the player can compare the upright skyline through an open frame. The chamber postcard uses both thresholds and the room height to clear the caption outdoors. **Scenic view** returns to *Bridge bearing*.
+
+The release checks include both entry directions from each spawn, sustained collision at the furniture and rail, the traversable width of each door, and a two-player meeting at the table. The rotation check compares 8,160 rectified points from the portrait rendering against the roof view. [Optical orientation](../game/verification/arda-worlds/opal-camera-obscura/optical-orientation.json) · [Playtest](../game/verification/arda-worlds/opal-camera-obscura/playtest.json)
+
 ### Cloudbell Rain Chain Court
 
 The northeast garden entrance is at (21.8, 13.5). Both paths wind between three solid vessels. Two recessed channels slope from the copper bowl toward the cistern and spill trough. Bronze grates cross the channels at the walking route. The postcard caption uses the paving outline and excludes the vessels, approach paths and airborne poses. **Scenic view** returns to the Fog chimes. [Court geometry](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/cloudbell-conservatory/rain-chain-court.js) · [Route, contact and postcard checks](../game/verification/arda-worlds/cloudbell-rain-chain-court/playtest.json)

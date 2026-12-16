@@ -2,8 +2,12 @@
 // The project supplies the geometry primitives and Backend 02's physical map.
 // The bridgehouse, pearl lens, paired lanterns, deck inlays and landscape are authored here and in landscape.js.
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
-import layout from "../../maps/opal-viaduct.json" with {type:"json"};
+import plan from "../../maps/opal-viaduct.json" with {type:"json"};
 import {colors, viaductLandscape} from "./landscape.js";
+
+// The bridgehouse drawing uses its own passage and portals.
+const layout = {...plan, blocks:plan.blocks.filter(block => !block.id.startsWith("camera-")),
+  doors:plan.doors.filter(door => !door.id.startsWith("camera-"))};
 
 const deck = mesh("opal-inlaid-deck");
 const house = mesh("opal-bridgehouse-masonry");

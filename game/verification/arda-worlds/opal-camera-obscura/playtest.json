@@ -1,0 +1,776 @@
+{
+  "world": "opal-viaduct",
+  "mapRevision": "81e877343e13d75c8eb3b7b29df910ffa7fac71abe1e34a44041199861eb1c22",
+  "previousMapRevision": "ebb2a34cec5f2bb6413babbc66fa10765898c26581e69319702178515372ae04",
+  "publishedPackage": {
+    "mapRevision": "81e877343e13d75c8eb3b7b29df910ffa7fac71abe1e34a44041199861eb1c22",
+    "worlds": 24,
+    "unchangedOtherWorlds": 23,
+    "sourceAssetsInPackage": 820,
+    "httpAssets": {
+      "assets/maps/opal-viaduct.json": "e75ab01695a9a98669040a7aa50256ac58606319a54a227d6fb8adb836bf05f7",
+      "postcard-places.js": "ea8bc44f32d4f48efc6cde6d8a995424f62ea0aa333f9d708cd26d0bbaa20236",
+      "assets/worlds/opal-viaduct/arcade-finder.js": "113ecd64c07101e2aa09aea3d331ddc30c5472d3ae5990e33d72fb1262eacc82",
+      "assets/worlds/opal-viaduct/art.js": "b22863b555e2a7ae917127ea19a9930b4e499a6bf9bc8f8cd5373fac3728bce9",
+      "assets/worlds/opal-viaduct/landscape.js": "f3233ab090d0cd409ffe93f2bdc48fbfced7df4a294a4367c2be5634fa897209",
+      "assets/worlds/opal-viaduct/obscura-pavilion.js": "7d0d24ac64df6ac1cf1fe9f326a87eefc7b5d352304883aca9405bcec2dfdb0d",
+      "assets/worlds/opal-viaduct/projection-table.js": "eebf07213e295e22175be9d8a068c3bc394fc90dbb74ab16426f430b6ce3c4ea",
+      "assets/worlds/opal-viaduct/relay-mark.js": "a6bbd5b218b6ede050f3d19ca7bdf6af4d9ff5a1cc0faa302c90e44517733610",
+      "assets/worlds/opal-viaduct/scene.js": "be081a72d5a2196b75222ac4380fc1e1577d9298bc64dd9c614300d77e1ad2fa",
+      "assets/worlds/opal-viaduct/scenic-detail.js": "94eb95673e6d152ead2d3732191f6fd8b29b01b060afc9890fd3cc3667738edf"
+    }
+  },
+  "serverAssemblySha256": "179d74bcca1dc042275dc1619583cd1d9fbcb1fbb41c631067ca4aecb8f0145f",
+  "placeRoutes": 108,
+  "residentialChecks": 13,
+  "teamTraversals": [
+    "PASS opal-viaduct: cyan spawn through viaduct-camera-obscura to street at Position { X = 20.500000571397138, Y = 0, Z = 28.288947044974748 }",
+    "PASS opal-viaduct: amber spawn through viaduct-camera-obscura to street at Position { X = 20.500000571397138, Y = 0, Z = 28.288947044974748 }",
+    "PASS opal-viaduct: cyan reverse entrance through viaduct-camera-obscura to street at Position { X = 23.99995201131356, Y = 0, Z = 17.111338741053014 }",
+    "PASS opal-viaduct: amber reverse entrance through viaduct-camera-obscura to street at Position { X = 23.99995201131356, Y = 0, Z = 17.111338741053014 }",
+    "PASS opal-viaduct: cyan spawn through bridge-passage to street at Position { X = 0, Y = 0, Z = 16.988941338012168 }",
+    "PASS opal-viaduct: amber spawn through bridge-passage to street at Position { X = 8.90003107022691E-14, Y = 0, Z = 16.98894134091248 }",
+    "PASS opal-viaduct: cyan reverse entrance through bridge-passage to street at Position { X = 8.900123842674771E-14, Y = 0, Z = -16.98894134091248 }",
+    "PASS opal-viaduct: amber reverse entrance through bridge-passage to street at Position { X = 4.260732143589281E-21, Y = 0, Z = -16.988941338012168 }"
+  ],
+  "walkableGrid": {
+    "beforeSquareMetres": 8914.25,
+    "afterSquareMetres": 8867.875,
+    "stepMetres": 0.25
+  },
+  "chamberPhysics": {
+    "world": "opal-viaduct",
+    "build": "opal-camera-release",
+    "serverSha256": "179d74bcca1dc042275dc1619583cd1d9fbcb1fbb41c631067ca4aecb8f0145f",
+    "mapSha256": "e75ab01695a9a98669040a7aa50256ac58606319a54a227d6fb8adb836bf05f7",
+    "radius": 0.45,
+    "passes": true,
+    "method": "Published Arena sweep and 60 Hz grounded Player.Move on both offsets; sustained cardinal contacts on every aisle-facing side.",
+    "paths": [
+      {
+        "team": "cyan",
+        "reverse": false,
+        "stops": 11,
+        "grounded60HzSamples": 942,
+        "feet": {
+          "X": 20.500000571397138,
+          "Y": 0,
+          "Z": 28.288947044974748
+        },
+        "metres": 18.409882506673306
+      },
+      {
+        "team": "cyan",
+        "reverse": true,
+        "stops": 11,
+        "grounded60HzSamples": 941,
+        "feet": {
+          "X": 23.99995201131356,
+          "Y": 0,
+          "Z": 17.111338741053014
+        },
+        "metres": 18.71770569281011
+      },
+      {
+        "team": "amber",
+        "reverse": false,
+        "stops": 11,
+        "grounded60HzSamples": 942,
+        "feet": {
+          "X": 20.500000571397138,
+          "Y": 0,
+          "Z": 28.288947044974748
+        },
+        "metres": 18.398385277539326
+      },
+      {
+        "team": "amber",
+        "reverse": true,
+        "stops": 11,
+        "grounded60HzSamples": 971,
+        "feet": {
+          "X": 23.99995201131356,
+          "Y": 0,
+          "Z": 17.111338741053014
+        },
+        "metres": 21.71338792194508
+      }
+    ],
+    "contacts": [
+      {
+        "id": "camera-south-screen",
+        "side": "south",
+        "expectedContact": 20.13,
+        "feet": {
+          "X": 23.997498332237562,
+          "Y": 0,
+          "Z": 20.130000000000003
+        },
+        "pressureTicks": 180,
+        "stableTicks": 170,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-south-screen",
+        "side": "north",
+        "expectedContact": 21.21,
+        "feet": {
+          "X": 24.088657694841306,
+          "Y": 0,
+          "Z": 21.21
+        },
+        "pressureTicks": 180,
+        "stableTicks": 170,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-south-screen",
+        "side": "west",
+        "expectedContact": 22.51,
+        "feet": {
+          "X": 22.51,
+          "Y": 0,
+          "Z": 20.658944670986152
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-north-screen",
+        "side": "north",
+        "expectedContact": 24.74,
+        "feet": {
+          "X": 20.499940294892134,
+          "Y": 0,
+          "Z": 24.74
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-north-screen",
+        "side": "south",
+        "expectedContact": 23.66,
+        "feet": {
+          "X": 18.990066133033363,
+          "Y": 0,
+          "Z": 23.66
+        },
+        "pressureTicks": 180,
+        "stableTicks": 161,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-north-screen",
+        "side": "east",
+        "expectedContact": 22.29,
+        "feet": {
+          "X": 22.290000000000003,
+          "Y": 0,
+          "Z": 24.211033924970472
+        },
+        "pressureTicks": 180,
+        "stableTicks": 170,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-projection-table",
+        "side": "south",
+        "expectedContact": 21.22,
+        "feet": {
+          "X": 20.969380100125754,
+          "Y": 0,
+          "Z": 21.220000000000002
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-projection-table",
+        "side": "north",
+        "expectedContact": 23.62,
+        "feet": {
+          "X": 20.97192282353442,
+          "Y": 0,
+          "Z": 23.62
+        },
+        "pressureTicks": 180,
+        "stableTicks": 177,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-projection-table",
+        "side": "east",
+        "expectedContact": 22.26,
+        "feet": {
+          "X": 22.26,
+          "Y": 0,
+          "Z": 22.408091243340323
+        },
+        "pressureTicks": 180,
+        "stableTicks": 163,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-projection-table",
+        "side": "west",
+        "expectedContact": 19.66,
+        "feet": {
+          "X": 19.66,
+          "Y": 0,
+          "Z": 22.408526109635712
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-viewing-rail",
+        "side": "south",
+        "expectedContact": 30.65,
+        "feet": {
+          "X": 20.949191911653237,
+          "Y": 0,
+          "Z": 30.65
+        },
+        "pressureTicks": 180,
+        "stableTicks": 156,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-viewing-rail",
+        "side": "north",
+        "expectedContact": 31.85,
+        "feet": {
+          "X": 20.948661689729718,
+          "Y": 0,
+          "Z": 31.85
+        },
+        "pressureTicks": 180,
+        "stableTicks": 163,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-viewing-rail",
+        "side": "west",
+        "expectedContact": 18.99,
+        "feet": {
+          "X": 18.990000000000002,
+          "Y": 0,
+          "Z": 31.23842292647396
+        },
+        "pressureTicks": 180,
+        "stableTicks": 166,
+        "shortAndWholeSweepBlocked": true
+      },
+      {
+        "id": "camera-viewing-rail",
+        "side": "east",
+        "expectedContact": 22.93,
+        "feet": {
+          "X": 22.93,
+          "Y": 0,
+          "Z": 31.238436314595315
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeSweepBlocked": true
+      }
+    ],
+    "jambs": [
+      {
+        "id": "camera-south-door",
+        "side": -1,
+        "direction": -1,
+        "openX": 23.355,
+        "blockX": 23.345,
+        "usableCentreWidth": 1.3000000000000003,
+        "headroom": 2.45
+      },
+      {
+        "id": "camera-south-door",
+        "side": -1,
+        "direction": 1,
+        "openX": 23.355,
+        "blockX": 23.345,
+        "usableCentreWidth": 1.3000000000000003,
+        "headroom": 2.45
+      },
+      {
+        "id": "camera-south-door",
+        "side": 1,
+        "direction": -1,
+        "openX": 24.645,
+        "blockX": 24.655,
+        "usableCentreWidth": 1.3000000000000003,
+        "headroom": 2.45
+      },
+      {
+        "id": "camera-south-door",
+        "side": 1,
+        "direction": 1,
+        "openX": 24.645,
+        "blockX": 24.655,
+        "usableCentreWidth": 1.3000000000000003,
+        "headroom": 2.45
+      },
+      {
+        "id": "camera-north-door",
+        "side": -1,
+        "direction": -1,
+        "openX": 19.855,
+        "blockX": 19.845,
+        "usableCentreWidth": 1.3000000000000003,
+        "headroom": 2.45
+      },
+      {
+        "id": "camera-north-door",
+        "side": -1,
+        "direction": 1,
+        "openX": 19.855,
+        "blockX": 19.845,
+        "usableCentreWidth": 1.3000000000000003,
+        "headroom": 2.45
+      },
+      {
+        "id": "camera-north-door",
+        "side": 1,
+        "direction": -1,
+        "openX": 21.145,
+        "blockX": 21.155,
+        "usableCentreWidth": 1.3000000000000003,
+        "headroom": 2.45
+      },
+      {
+        "id": "camera-north-door",
+        "side": 1,
+        "direction": 1,
+        "openX": 21.145,
+        "blockX": 21.155,
+        "usableCentreWidth": 1.3000000000000003,
+        "headroom": 2.45
+      }
+    ],
+    "servedPackage": {
+      "origin": "http://127.0.0.1:5276",
+      "httpMapAndFinalArtMatch": true,
+      "revision": "81e877343e13d75c8eb3b7b29df910ffa7fac71abe1e34a44041199861eb1c22"
+    }
+  },
+  "meshes": {
+    "opal-camera-obscura-pavilion": {
+      "mesh": "3ac1ee71be6732277b54f7f29649930880bd294a05cc86ba3e71df6efbe6a0a9",
+      "position": "44ec2ab88da7eba0b3acb8c55ba0de422b711bd2d806f13dc8b570b0f2a6e671",
+      "faces": 2975
+    },
+    "opal-camera-obscura-optics": {
+      "mesh": "312b8e139a4d164944245ba31d8d98bf23058f7d007d64eadb0bad715aead7a8",
+      "position": "0d277f532a0b04f8d8ba1609f95e364c7b57f5a8a88f05cc1f67987619294fc6",
+      "faces": 2898
+    },
+    "opal-north-arcade-finder": {
+      "mesh": "3bd8feaa289139a1b4808158ab196cdfa93b5daa136e95be39df4b9280b4f3c1",
+      "position": "c6b8a0a59d7f5f0df7732bb3cce5411105054fcfd079fd50edbdecee25c45929",
+      "faces": 470
+    }
+  },
+  "previousWorldArt": {
+    "identicalMeshesAndPlacements": 6,
+    "bridgeBearingFrame": [920, 600],
+    "differentPixels": 0,
+    "frameSha256": "eb6f9dfe7e524a28b947d9f76a3edb391bf39909ef147aaa52149d8a8c18ee7b",
+    "scenicView": {
+      "name": "Bridge bearing",
+      "x": -10.1,
+      "z": -10.4,
+      "yaw": 1.05277
+    }
+  },
+  "apertureAndSightlines": {
+    "package": "opal-camera-release",
+    "aperture": {
+      "nominalWidth": 0.4,
+      "nominalDepth": 0.4,
+      "minY": 3.35,
+      "maxY": 3.45,
+      "unobstructedThroughSamples": 25,
+      "surroundingLiningChecks": 8
+    },
+    "straightEntryRays": [
+      {
+        "name": "opal-camera-obscura-pavilion",
+        "material": "chamberTeal",
+        "point": [24, 1.62, 20.55]
+      },
+      {
+        "name": "opal-camera-obscura-pavilion",
+        "material": "chamberTeal",
+        "point": [20.5, 1.62, 24.32]
+      }
+    ],
+    "fromAisle": {
+      "eye": [23.4, 1.62, 22.55],
+      "distinctScreenMaterials": [
+        "arcadePixel13",
+        "arcadePixel5",
+        "arcadePixel14",
+        "arcadePixel8",
+        "arcadePixel27",
+        "arcadePixel21",
+        "arcadePixel22",
+        "arcadePixel19",
+        "arcadePixel0",
+        "arcadePixel1",
+        "arcadePixel26"
+      ],
+      "visibleTableSamples": 25
+    },
+    "fromRoof": {
+      "objective": [20.96, 4, 22.810000000000002],
+      "arcade": [
+        {
+          "name": "opal-cutstone-arcade-bay",
+          "material": "pier",
+          "point": [16.711, 4.3828, 58.4]
+        },
+        {
+          "name": "opal-cutstone-arcade-bay",
+          "material": "pier",
+          "point": [27.2282, 4.3828, 58.4]
+        },
+        {
+          "name": "opal-cutstone-arcade-bay",
+          "material": "pier",
+          "point": [37.7454, 4.3828, 58.4]
+        }
+      ]
+    }
+  },
+  "opticalComparison": "optical-orientation.json",
+  "twoInvitedBrowsers": {
+    "sharedStops": 19,
+    "meeting": {
+      "cyanTargetXZ": [24.48, 22.16],
+      "amberTargetXZ": [22.47, 22.57],
+      "cyan": [
+        [24.4286, 0, 22.1356],
+        [24.4286, 0, 22.1356]
+      ],
+      "amber": [
+        [22.4836, 0, 22.6231],
+        [22.4836, 0, 22.6231]
+      ]
+    },
+    "oppositeExits": {
+      "cyanTargetXZ": [20.5, 28.3],
+      "amberTargetXZ": [24, 17.1],
+      "cyan": [
+        [20.5, 0, 28.2267],
+        [20.5, 0, 28.2267]
+      ],
+      "amber": [
+        [24.0, 0, 17.1552],
+        [24.0, 0, 17.1552]
+      ]
+    },
+    "browserErrors": []
+  },
+  "portraitTouchWalk": {
+    "input": "Chromium portrait touch",
+    "viewport": [390, 844],
+    "approach": [
+      [-10.1, -10.4],
+      [-10, -18],
+      [0, -18],
+      [0, -14],
+      [0, 0],
+      [0, 14],
+      [0, 17],
+      [12, 17],
+      [18, 16.4],
+      [24, 17.1]
+    ],
+    "approachFeet": [
+      [-10.1, 0, -10.4],
+      [-10.158, 0, -18.128],
+      [-0.194, 0, -17.956],
+      [-0.062, 0, -14.134],
+      [0.131, 0, -0.019],
+      [0.018, 0, 13.944],
+      [0.067, 0, 17.107],
+      [11.899, 0, 16.89],
+      [17.955, 0, 16.44],
+      [24.003, 0, 17.018]
+    ],
+    "route": [
+      [24, 17.1],
+      [24, 19.83],
+      [22.05, 19.83],
+      [22.05, 20.83],
+      [23.32, 21.6],
+      [23.4, 22.55],
+      [22.8, 24.4],
+      [22.75, 25.2],
+      [20.5, 25.2],
+      [20.5, 26.8],
+      [20.5, 28.3],
+      [20.96, 28.95]
+    ],
+    "outward": [
+      [24.003, 0, 17.018],
+      [23.916, 0, 20.0],
+      [22.305, 0, 19.889],
+      [22.137, 0, 20.874],
+      [23.228, 0, 21.56],
+      [23.247, 0, 22.489],
+      [22.899, 0, 24.154],
+      [22.714, 0, 25.034],
+      [20.718, 0, 25.157],
+      [20.625, 0, 26.638],
+      [20.432, 0, 28.125],
+      [20.996, 0, 28.951]
+    ],
+    "backward": [
+      [20.407, 0, 28.271],
+      [20.534, 0, 26.877],
+      [20.427, 0, 25.274],
+      [22.892, 0, 25.084],
+      [22.758, 0, 24.343],
+      [23.357, 0, 22.753],
+      [23.248, 0, 21.658],
+      [22.225, 0, 20.962],
+      [22.073, 0, 19.872],
+      [24.156, 0, 19.894],
+      [23.958, 0, 17.047]
+    ],
+    "visitPose": [24, 0, 17.1, 0],
+    "stamps": 0,
+    "browserErrors": []
+  },
+  "placePostcards": {
+    "normal": {
+      "exactFrameDownloads": 97,
+      "chamber": [
+        {
+          "file": "obscura-south.png",
+          "world": "opal-viaduct",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [24, 0, 13.899899999999972, 0],
+          "sha256": "eebc50a5f38f9175d29dfb58258b5dee6f0844e3660aa21ee40f21b68fa8f5e2"
+        },
+        {
+          "file": "obscura-south-screen.png",
+          "world": "opal-viaduct",
+          "caption": "Viaduct Camera Obscura",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [24, 0, 19.149899999999977, 0],
+          "sha256": "003eb386bade82c470d0289017ac79bcf73404321fdcda5f9c70455effd30e70"
+        },
+        {
+          "file": "obscura-table.png",
+          "world": "opal-viaduct",
+          "caption": "Viaduct Camera Obscura",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [22.93001570337177, 0, 22.237330387907658, -1.4952300000000132],
+          "sha256": "c9ec9a1bc3a306e741d1e4cc9c7fa6f0148575da8d0c8dc2199172ae26c45b0a",
+          "obscuraDoorsScreensAndArchiveChecks": true
+        },
+        {
+          "file": "obscura-arcade.png",
+          "world": "opal-viaduct",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [20.896563095173356, 0, 28.797295142459564, -0.07658999999997282],
+          "sha256": "641b990e6ce83f6a6612190cf08508f1747b159f6802618212bd6fa66b858616"
+        },
+        {
+          "file": "obscura-north.png",
+          "world": "opal-viaduct",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [20.076713555642808, 0, 30.245822519584408, 2.951589999999975],
+          "sha256": "fe2cc70e2ff216c420550a2784586877a6da904c8c32109d8716f0a59cb3992b"
+        },
+        {
+          "file": "obscura-north-screen.png",
+          "world": "opal-viaduct",
+          "caption": "Viaduct Camera Obscura",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [20.533365305630678, 0, 25.814811038081395, 3.0665899999999753],
+          "sha256": "0270ff15123d2928a49581383167e0128014d63a5d2cd685fa2fdb76ad0f4056"
+        },
+        {
+          "file": "obscura-bearing.png",
+          "world": "opal-viaduct",
+          "caption": "Bridge bearing",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [-10.1, 0, -10.4, 1.05277],
+          "sha256": "9f7c45a75e23c500d7044350b62d6fc222e80aa17500f7d682fe963402eab393"
+        }
+      ]
+    },
+    "software": {
+      "exactFrameDownloads": 97,
+      "chamber": [
+        {
+          "file": "obscura-south.png",
+          "world": "opal-viaduct",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [24, 0, 13.900800000000022, 0],
+          "sha256": "9f824292ed3cc1e349c6530f905ca1899cb73ad4a0abcb506d0340b1a30e6747"
+        },
+        {
+          "file": "obscura-south-screen.png",
+          "world": "opal-viaduct",
+          "caption": "Viaduct Camera Obscura",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [24, 0, 19.15139999999997, 0],
+          "sha256": "9d5c390a51f5093626a531eacde711aef7a802ff1eef343079bc58d4ab79154b"
+        },
+        {
+          "file": "obscura-table.png",
+          "world": "opal-viaduct",
+          "caption": "Viaduct Camera Obscura",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [22.93026423150936, 0, 22.23870612383896, -1.4949999999999999],
+          "sha256": "0ffc0259abf1ff3d63ad2a8e46235fda59a0ae10c6f4b3765216393e03eb5ce1",
+          "obscuraDoorsScreensAndArchiveChecks": true
+        },
+        {
+          "file": "obscura-arcade.png",
+          "world": "opal-viaduct",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [20.861998671061592, 0, 28.793735196133753, -0.07659000000003979],
+          "sha256": "94b5b0bcb9fd0fb688fa18d2884fe33afc551e2cb96af0ceefb5145f2860c7f0"
+        },
+        {
+          "file": "obscura-north.png",
+          "world": "opal-viaduct",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [20.076371502102344, 0, 30.259305014358084, 3.0672799999999474],
+          "sha256": "993d1bcaa9a7ebff15944d7c13d8ae83d51b53095e860c33a20a1a1682d771b5"
+        },
+        {
+          "file": "obscura-north-screen.png",
+          "world": "opal-viaduct",
+          "caption": "Viaduct Camera Obscura",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [20.512594406546704, 0, 25.822906232142415, 3.0672799999999474],
+          "sha256": "2e48df45275876e251a1d19de002bdb308c5df7fc360ac78d29623d19028a64b"
+        },
+        {
+          "file": "obscura-bearing.png",
+          "world": "opal-viaduct",
+          "caption": "Bridge bearing",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [-10.1, 0, -10.4, 1.05277],
+          "sha256": "04fd6ce177f8f1fddbd7c9bd064607946568dfe49dbffefe950c0d849ea0c65c"
+        }
+      ]
+    }
+  },
+  "worldScenicChecks": {
+    "normal": {
+      "worlds": 24,
+      "exactFrameDownloads": 50,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing N"
+      },
+      "browserErrors": []
+    },
+    "normal-phone": {
+      "worlds": 24,
+      "exactFrameDownloads": 50,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing N"
+      },
+      "browserErrors": []
+    },
+    "software": {
+      "worlds": 24,
+      "exactFrameDownloads": 50,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing N"
+      },
+      "browserErrors": []
+    },
+    "software-phone": {
+      "worlds": 24,
+      "exactFrameDownloads": 50,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing N"
+      },
+      "browserErrors": []
+    }
+  },
+  "movementMetresPerSecond": {
+    "walk": 6.0,
+    "sprint": 8.4,
+    "crouch": 3.0,
+    "both modifiers": 3.0,
+    "knife walk": 7.08,
+    "knife sprint": 9.912,
+    "knife crouch": 3.54
+  },
+  "localPlayer": {
+    "ports": [5080, 5081],
+    "defaultProfile": true,
+    "phoneSmoke": [
+      "Archive",
+      "Visit Viaduct Camera Obscura",
+      "Facing N",
+      "Scenic view",
+      "Bridge bearing",
+      "Exit exploration"
+    ]
+  }
+}

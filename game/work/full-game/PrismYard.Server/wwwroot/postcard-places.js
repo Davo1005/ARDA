@@ -20,6 +20,7 @@ function insideRainCourt(x, z) {
 const rooms = {
   "gyumri-coppersmith": enclosure(-8.50, -4.70, -18.15, -11.95, 0, 3.55),
   "gyumri-pottery": enclosure(5, 15, -4, 5, 0, 3.18),
+  "viaduct-camera-obscura": enclosure(18.10, 26.90, 19, 26, 0, 3.35),
   "sedge-pool-bird-hide": enclosure(4.79, 10.81, 35, 41.40, 0, 2.85),
   "lantern-court": enclosure(45.38, 52.10, -9.85, -.65, 0, 2.96),
   "patio-do-choro": enclosure(-25.34, -19.46, -5.39, 2.49, 0, 3.08),
@@ -43,11 +44,11 @@ const rooms = {
 
 export function locatePostcardPlaces(layout, landmark) {
   const available = [];
-  function add(roomId, name, bounds = rooms[roomId]) {
+  function add(roomId, name, bounds = rooms[roomId], solids) {
     const room = layout.rooms?.find(item => item.id === roomId);
     if (!room || !bounds) return;
     if (room.x > bounds.west && room.x < bounds.east && room.z > bounds.south && room.z < bounds.north) {
-      available.push({name, bounds});
+      available.push({name, bounds, solids});
     }
   }
   const featured = journalPlaceForWorld(layout.world);
@@ -58,6 +59,12 @@ export function locatePostcardPlaces(layout, landmark) {
   if (layout.world === "melbourne") {
     add("book-exchange", "Tram Lane Book Exchange");
     add("colour-mixing-room", "Colour Works Ink Room");
+  }
+  if (layout.world === "opal-viaduct") {
+    const bounds = rooms["viaduct-camera-obscura"];
+    const solids = layout.blocks?.filter(b => b.x+b.w/2 >= bounds.west && b.x-b.w/2 <= bounds.east &&
+      b.z+b.d/2 >= bounds.south && b.z-b.d/2 <= bounds.north);
+    add("viaduct-camera-obscura", "Viaduct Camera Obscura", bounds, solids);
   }
   if (layout.world === "reedline-conservatory") add("sedge-pool-bird-hide", "Sedge Pool Bird Hide");
   if (layout.world === "stockholm") add("stockholm-ferry-office", "Stockholm Ferry Office");
@@ -82,14 +89,18 @@ export function locatePostcardPlaces(layout, landmark) {
   const court = layout.world === "cloudbell-conservatory" &&
     layout.rooms?.some(room => room.id === "rain-chain-court" && insideRainCourt(room.x,room.z));
   const courtVessels = court && (layout.blocks ?? []).filter(b => insideRainCourt(b.x,b.z));
+  function withinBlock(pose, b) {
+    return pose.y < b.h && Math.abs(pose.x-b.x) <= b.w/2 && Math.abs(pose.z-b.z) <= b.d/2;
+  }
   return pose => {
     if (courtVessels && Math.abs(pose.y) <= .025 && insideRainCourt(pose.x,pose.z) &&
-        !courtVessels.some(b => Math.abs(pose.x-b.x) <= b.w/2 && Math.abs(pose.z-b.z) <= b.d/2)) {
+        !courtVessels.some(b => withinBlock(pose,b))) {
       return "Rain Chain Court";
     }
     if (deck && Math.abs(pose.x - deck.x) <= deck.width / 2 && Math.abs(pose.z - deck.z) <= deck.depth / 2 &&
         Math.abs(pose.y - deck.startY) <= .025) return "Salt Pan Footbridge";
-    return available.find(({bounds:b}) => pose.x > b.west && pose.x < b.east &&
-      pose.z > b.south && pose.z < b.north && pose.y >= b.floor - .025 && pose.y < b.eaves)?.name;
+    return available.find(({bounds:b,solids}) => pose.x > b.west && pose.x < b.east &&
+      pose.z > b.south && pose.z < b.north && pose.y >= b.floor - .025 && pose.y < b.eaves &&
+      !solids?.some(block => withinBlock(pose,block)))?.name;
   };
 }

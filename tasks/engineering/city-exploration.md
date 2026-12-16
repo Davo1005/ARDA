@@ -219,10 +219,20 @@ The enamel sign beside the east exit shows a suspended carrier. Five inset yard 
 
 Water passes through three suspended copper cups and lands in the receiving bowl. Two stone channels carry it past bronze grates to a cistern and a long spill trough. Players enter from either end of the garden and can follow the water on foot. The release checks cover 100 two-team route traversals and 380 exact-frame postcard downloads. [Walk from the east court](../../game/verification/arda-worlds/cloudbell-rain-chain-court/rain-walk.jpg) · [Water in motion](../../game/verification/arda-worlds/cloudbell-rain-chain-court/rain-cycle.webp) · [Phone walk](../../game/verification/arda-worlds/cloudbell-rain-chain-court/phone.png) · [Two players in the garden](../../game/verification/arda-worlds/cloudbell-rain-chain-court/two-players.jpg) · [Playtest](../../game/verification/arda-worlds/cloudbell-rain-chain-court/playtest.json)
 
-## Next in line
+## Opal camera obscura
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | OPAL-VIADUCT-CAMERA-OBSCURA | Environment art · PM 06 | Enter a dark optical chamber from the terrace. Compare the inverted north arcade image on its receiving table with the real arch bays outside. Walk around the two light screens from both ends, check the table on a phone and revisit the original Bridge bearing. |
+| OPAL-ARCADE-FINDER | World design · PM 10 | From the north door, stand on the bronze paving marks and look through the open survey frame. Compare the upright bays and sun with the upside-down image indoors on a phone. |
 
-The collision prototype places the chamber east of the bridge passage. Two offset 2.2 m doors and internal light screens lead around a projection table. Both teams reached the chamber center and passed the table in each direction. The optical study uses a roof-height sample of the actual arcade, inverted on the sloping table. [Two views of the projection](../../game/verification/arda-worlds/opal-camera-obscura/optical-study.jpg) · [Prototype scene](../../game/verification/arda-worlds/opal-camera-obscura/projection-study.scene.js) · [Proposed chamber and four crossings](../../game/verification/arda-worlds/opal-camera-obscura/collision-prototype.json)
+From the bridge passage, walk east to the south door. Follow the two light screens around the receiving table, then stand on the bronze marks north of the chamber to compare the upright arch bays. Two players met at the table and walked out through opposite doors. [Player-eye gallery](../../game/verification/arda-worlds/opal-camera-obscura/chamber-walk.jpg) · [Touch walk](../../game/verification/arda-worlds/opal-camera-obscura/phone.png) · [Two players](../../game/verification/arda-worlds/opal-camera-obscura/two-players.jpg) · [Optical comparison](../../game/verification/arda-worlds/opal-camera-obscura/optical-orientation.json) · [Release checks](../../game/verification/arda-worlds/opal-camera-obscura/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| EXPLORE-MAGNIFIER | Browser UI · PM 10 | In any of the 24 worlds, toggle a 2× close-up from the spot where you stand. Keep the compass and camera footing, save the visible detail on a postcard, and restore the wide view after travel. Check touch and keyboard in both renderers. |
+| CINDER-MARBLED-ENDPAPER-COURT | Environment art · PM 06 | Exit the bindery into a paper-marbling court. Find the comb tracks in the bath and the matching pattern on a drying sheet. Walk past both racks to the north yard from either team, then return through the bindery. Check the print at eye height on a phone and revisit the original sewing frame. |
+
+Both teams walked through the bindery’s west exit to the marbling bath, passed between the two drying racks and left by the north yard. A 17-tooth comb draws a pattern through the bath. The two clipped sheets carry adjacent halves of that pattern. [Player-eye study](../../game/verification/arda-worlds/cinder-endpaper-court/marbling-study.jpg) · [Prototype geometry](../../game/verification/arda-worlds/cinder-endpaper-court/marbling-study.scene.js) · [Court layout and four prototype traversals](../../game/verification/arda-worlds/cinder-endpaper-court/collision-prototype.json)

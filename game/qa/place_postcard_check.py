@@ -490,6 +490,76 @@ def check_rain_court(page, renderer, out):
     return records
 
 
+def check_obscura(page, renderer, out):
+    world, place = "opal-viaduct", "Viaduct Camera Obscura"
+    open_archive(page,world,place)
+    journal_before = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-24,postcardPose[2]-17.1)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    records = []
+    stops = [
+        (24,13.75,0,"south",None), (24,18.4,None,None,None), (24,19.34,0,"south-screen",place),
+        (24,19.83,None,None,place),
+        (22.05,19.83,None,None,place), (22.05,20.83,None,None,place), (23.32,21.6,None,None,place),
+        (22.85,22.42,-math.pi/2,"table",place), (23.4,22.55,None,None,place),
+        (22.8,24.4,None,None,place), (22.75,25.2,None,None,place), (20.5,25.2,None,None,place),
+        (20.5,26.8,None,None,None), (20.96,28.95,0,"arcade",None),
+        (20,30.4,3.02,"north",None), (20.5,26.8,None,None,None), (20.5,25.65,math.pi,"north-screen",place),
+        (20.5,25.2,None,None,place),
+        (22.75,25.2,None,None,place), (22.8,24.4,None,None,place), (23.4,22.55,None,None,place),
+        (23.32,21.6,None,None,place), (22.05,20.83,None,None,place), (22.05,19.83,None,None,place),
+        (24,19.83,None,None,place), (24,17.1,None,None,None),
+    ]
+    barriers = {"south-screen": (0,2,20.13), "table": (-math.pi/2,0,22.26),
+                "north-screen": (math.pi,2,24.74)}
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        caption = page.evaluate("""async () => {
+            const {locatePostcardPlaces} = await import('/postcard-places.js');
+            const [x,y,z] = postcardPose;
+            return [y,locatePostcardPlaces(postcardLayout,postcardLandmark)({x,y,z}) ?? null];
+        }""")
+        assert caption == [0,expected], (x,z,caption)
+        if label:
+            face(page,heading)
+            records.append(download(page,world,expected,out/("obscura-"+label+".png")))
+        if label == "table":
+            bounds = page.evaluate("""async () => {
+                const {locatePostcardPlaces} = await import('/postcard-places.js');
+                const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+                const earlier={...layout,rooms:layout.rooms.filter(room=>room.id!=='viaduct-camera-obscura')};
+                return [
+                    ...[18.98,19,19.02].map(z=>at({x:24,y:0,z}) ?? null),
+                    ...[25.98,26,26.02].map(z=>at({x:20.5,y:0,z}) ?? null),
+                    ...[18.08,18.12,26.88,26.92].map(x=>at({x,y:0,z:22.5}) ?? null),
+                    ...[[20.96,22.42],[24.98,20.67],[19.92,24.2],[20.5,19.02],[24,25.98],[20.96,31.25]]
+                        .map(([x,z])=>at({x,y:0,z}) ?? null),
+                    ...[-.1,.3,3.36].map(y=>at({x:23.4,y,z:22.55}) ?? null),
+                    locatePostcardPlaces(earlier,postcardLandmark)({x:23.4,y:0,z:22.55}) ?? null
+                ];
+            }""")
+            assert bounds == [None,None,place,place,None,None,None,place,place,None,
+                              None,None,None,None,None,None,None,place,None,None], bounds
+            records[-1]["obscuraDoorsScreensAndArchiveChecks"] = True
+        if label in barriers:
+            direction, axis, limit = barriers[label]
+            face(page,direction)
+            page.keyboard.down("ArrowUp")
+            try:
+                page.wait_for_function("([i,v]) => Math.abs(postcardPose[i]-v)<.025",arg=[axis,limit])
+                page.wait_for_timeout(180)
+            finally:
+                page.keyboard.up("ArrowUp")
+            assert abs(page.evaluate("postcardPose")[axis]-limit) < .025, label
+            walk(page,(x,z))
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Bridge bearing",out/"obscura-bearing.png"))
+    assert page.locator("#journal-progress").inner_text() == journal_before
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -585,6 +655,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_footbridge(page,renderer,out))
     records.extend(check_carrier(page,renderer,out))
     records.extend(check_rain_court(page,renderer,out))
+    records.extend(check_obscura(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

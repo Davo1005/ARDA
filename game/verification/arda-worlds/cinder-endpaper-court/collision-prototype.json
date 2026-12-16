@@ -1,0 +1,176 @@
+{
+  "world": "cinder-library",
+  "stage": "Collision prototype",
+  "sourceMapSha256": "3a6a12e4e3b5aa4b6f4bb60ae48c550b0f19099598be9068588c09dd66c7590d",
+  "intent": "Leave the bindery through its west door. Compare the bath with its first hanging endpaper and walk between the two drying racks to the north yard.",
+  "addedBlocks": [
+    {
+      "id": "endpaper-marbling-bath",
+      "kind": "furniture",
+      "x": 4.4,
+      "z": 22.2,
+      "w": 2.65,
+      "d": 1.25,
+      "h": 0.84
+    },
+    {
+      "id": "endpaper-west-rack",
+      "kind": "furniture",
+      "x": -0.6,
+      "z": 24.8,
+      "w": 3.6,
+      "d": 0.38,
+      "h": 2.2
+    },
+    {
+      "id": "endpaper-north-rack",
+      "kind": "furniture",
+      "x": 4.1,
+      "z": 26.6,
+      "w": 3.5,
+      "d": 0.36,
+      "h": 2.2
+    }
+  ],
+  "addedRoom": {
+    "id": "marbled-endpaper-court",
+    "x": 1.7,
+    "z": 23.35
+  },
+  "routeFixture": {
+    "city": "cinder-library",
+    "room": "marbled-endpaper-court",
+    "solid": "endpaper-marbling-bath",
+    "additionalSolids": [
+      "endpaper-west-rack",
+      "endpaper-north-rack"
+    ],
+    "cyan": [
+      [
+        -6,
+        -10
+      ],
+      [
+        -6,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        15
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        11,
+        20
+      ],
+      [
+        8.8,
+        20
+      ]
+    ],
+    "amber": [
+      [
+        16,
+        15
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        11,
+        20
+      ],
+      [
+        8.8,
+        20
+      ]
+    ],
+    "walk": [
+      [
+        7.1,
+        20.2
+      ],
+      [
+        5.4,
+        20.7
+      ],
+      [
+        2.0,
+        20.7
+      ],
+      [
+        1.7,
+        23.35
+      ],
+      [
+        2.0,
+        24.35
+      ],
+      [
+        1.99,
+        25.62
+      ],
+      [
+        1.0,
+        27.1
+      ],
+      [
+        1.0,
+        29.2
+      ]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          -15.5,
+          -16
+        ],
+        [
+          -15.5,
+          30
+        ],
+        [
+          1,
+          30
+        ]
+      ],
+      "amber": [
+        [
+          24,
+          4
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          1,
+          30
+        ]
+      ]
+    }
+  },
+  "passes": [
+    "PASS cinder-library: cyan spawn through marbled-endpaper-court to street at Position { X = 1.000034488815071, Y = 0, Z = 29.18896662373941 }",
+    "PASS cinder-library: amber spawn through marbled-endpaper-court to street at Position { X = 1.000034488815071, Y = 0, Z = 29.18896662373941 }",
+    "PASS cinder-library: cyan reverse entrance through marbled-endpaper-court to street at Position { X = 7.088615135307499, Y = 0, Z = 20.203327530072798 }",
+    "PASS cinder-library: amber reverse entrance through marbled-endpaper-court to street at Position { X = 7.088615135307499, Y = 0, Z = 20.203327530072798 }"
+  ],
+  "acceptance": [
+    "Approach the bath from the bindery, inspect the lifted print, and walk around the ends of both racks without entering any of the three solids.",
+    "Check the same passage in reverse from both team spawns.",
+    "In the release, check the print and comb teeth on a portrait phone, the sewing-frame Scenic view and the original bindery route."
+  ]
+}
