@@ -74,6 +74,10 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Player-pinned postcards
+
+The Explore download and its latest preview share the same PNG Blob. A player can pin that Blob with its world, city and place in the field journal. IndexedDB stores the original bytes in the browser for the current game origin. The journal restores those bytes and their captured caption on reopening. The download completes before pinning is offered. Run `python game/qa/pinned_postcards_check.py http://127.0.0.1:5081 --channel chrome` for the desktop and portrait flows, or add `--software` for the Canvas renderer. The check walks to a calendula bed, compares a 2× frame and a Yerevan postcard after a reload, removes one pin, fills the test origin's quota and downloads again. [All-world and storage checks](../game/verification/arda-worlds/pinned-postcards/playtest.json)
+
 ### Tideglass Works gauging channel
 
 The two tank colliders leave a 1.65 m wide path along the wooden crossing. Two 1.2 m ramps join its 0.24 m deck to the float hall and quay. The renderer builds the timber from the map’s three walk surfaces. Explore uses the same local elevation to decide when a captured frame carries the Float Gauging Channel caption. The water plane, bronze float equator, cast pointer and enamel staff line share the same elevation in each tank. [Gauge measurements](../game/verification/arda-worlds/tideglass-float-channel/float-match.json) · [Routes, player views and exact-frame checks](../game/verification/arda-worlds/tideglass-float-channel/playtest.json)

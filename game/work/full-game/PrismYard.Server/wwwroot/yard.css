@@ -267,6 +267,15 @@ dialog dd{margin:0;font-size:14px}
 #journal-postcard-thumb { width: auto; height: auto; max-width: 50%; max-height: 100px; }
 #journal-postcard-open > span { display: grid; gap: 4px; padding-right: 8px; }
 #journal-postcard-open > span > span { font-size: 12px; color: var(--cyan); }
+#journal-latest h3 { margin: 16px 0 8px; font-size: 16px; }
+#journal-pin { margin: 4px 0; }
+#journal-pins-empty, #journal-pin-status { margin: 4px 0; font-size: 14px; }
+#journal-pins { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+#journal-pins li { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+#journal-pins li > button:first-child { display: flex; align-items: center; gap: 8px; min-width: 0; text-align: left; }
+#journal-pins li > button { min-height: 44px; }
+#journal-pins img { width: min(20vw, 88px); height: auto; }
+#journal-pins span { overflow-wrap: anywhere; }
 #postcard-preview {
   width: fit-content; max-width: min(96vw, 1200px); max-height: 95dvh; margin: auto; padding: 12px;
 }

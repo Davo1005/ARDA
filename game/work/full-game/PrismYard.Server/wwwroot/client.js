@@ -1,3 +1,4 @@
+import {connectPinnedPostcards} from "./pinned-postcards.js";
 import { ArenaView } from "./arena.js";
 import { connectExploreTouch } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
@@ -163,9 +164,14 @@ const photoViewer=connectJournalPhotoViewer({
   dialog:element("postcard-preview"), image:element("postcard-preview-image"), title:element("postcard-preview-label"),
   close:element("postcard-preview-close"), zoom:element("journal-photo-zoom"), viewport:element("journal-photo-viewport")
 });
+const pinnedPostcards=connectPinnedPostcards({
+  pin:element("journal-pin"), list:element("journal-pins"), empty:element("journal-pins-empty"),
+  status:element("journal-pin-status"), section:element("journal-latest"), panel:element("field-journal"),
+  journalButton:element("journal-toggle"), filter:element("journal-filter"), photoViewer
+});
 const postcard=connectExplorePostcard(inspectionView,element("inspect-postcard"),element("postcard-status"),{
   empty:element("journal-latest-empty"), open:element("journal-postcard-open"), thumb:element("journal-postcard-thumb"),
-  label:element("journal-postcard-label"), photoViewer
+  label:element("journal-postcard-label"), photoViewer, pinnedPostcards
 });
 const journal=connectFieldJournal({
   button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),

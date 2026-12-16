@@ -282,9 +282,16 @@ From the imprint hall, follow the marked paving toward the three upright salt co
 
 From the float hall, follow the markers to the crossing. The green and amber floats mark 60 cm and 110 cm on the staffs. Compare them from the deck, then step down the south ramp and use 2× to read each gauge from the quay. [Player-eye gallery](../../game/verification/arda-worlds/tideglass-float-channel/channel-walk.jpg) · [Phone](../../game/verification/arda-worlds/tideglass-float-channel/phone.png) · [Two players](../../game/verification/arda-worlds/tideglass-float-channel/two-players.jpg) · [Release checks](../../game/verification/arda-worlds/tideglass-float-channel/playtest.json)
 
-## Next in line
+## Player-pinned postcards
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | EXPLORE-PINNED-POSTCARDS | Web client · PM 10 | Keep a favorite camera postcard from any of the 24 worlds in the field journal. Save a Rain Gardens flower at 2×, then a city scene. Reopen both exact frames and captions after a reload, remove one, and check that downloading still works when browser storage is full. |
+
+The Postcards view in the field journal holds the player’s own pictures. The newest download can be pinned, reopened in a later visit or removed. Each pin retains the photographed city or exhibit and the exact PNG that the player downloaded. [Field journal](../../game/verification/arda-worlds/pinned-postcards/journal.jpg) · [Browser checks for all 24 worlds](../../game/verification/arda-worlds/pinned-postcards/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
 | REEDLINE-SEDGE-HERBARIUM | Environment art · PM 06 | Walk from the conservatory to a pressed-sedge herbarium. Compare two mounted sheets with the living sedge bed. Keep access to the existing bird hide, and check both entrances from both team spawns. |

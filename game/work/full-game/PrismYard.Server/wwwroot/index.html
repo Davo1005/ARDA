@@ -317,7 +317,7 @@
           <option value="walks">Guided walks</option>
           <option value="remaining">Still to visit</option>
           <option value="album">Photo album</option>
-          <option value="postcard">Latest postcard</option>
+          <option value="postcard">Postcards</option>
         </select></label>
       </div>
       <ul id="journal-places"></ul>
@@ -328,6 +328,11 @@
           <img id="journal-postcard-thumb" alt="">
           <span><strong id="journal-postcard-label"></strong><span>Enlarge postcard</span></span>
         </button>
+        <button id="journal-pin" class="dark-button" type="button" hidden>Pin postcard</button>
+        <h3>Pinned postcards</h3>
+        <p id="journal-pins-empty">No pinned postcards yet.</p>
+        <ul id="journal-pins"></ul>
+        <p id="journal-pin-status" role="status"></p>
       </div>
     </section>
     <dialog id="postcard-preview" aria-labelledby="postcard-preview-label">

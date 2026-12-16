@@ -59,9 +59,10 @@ export function connectExplorePostcard(view, button, status, preview) {
     preview.empty.hidden = false;
     preview.label.textContent = "";
     latestAlt = "";
+    preview.pinnedPostcards.clear();
   }
 
-  function remember(blob, city, place) {
+  function remember(blob, world, city, place) {
     const url = URL.createObjectURL(blob);
     releasePreview();
     latestUrl = url;
@@ -71,6 +72,7 @@ export function connectExplorePostcard(view, button, status, preview) {
     preview.thumb.src = url;
     preview.empty.hidden = true;
     preview.open.hidden = false;
+    preview.pinnedPostcards.latest(blob, world, city, place);
   }
 
   preview.open.addEventListener("click", () => {
@@ -92,7 +94,7 @@ export function connectExplorePostcard(view, button, status, preview) {
       if (visit !== current) return;
       if (!blob) throw new Error("PNG encoding failed");
       downloadPostcard(blob, visit.world);
-      remember(blob, visit.city, place);
+      remember(blob, visit.world, visit.city, place);
     } catch {
       if (visit === current) status.textContent = "Could not save the postcard. Try again.";
     } finally {
