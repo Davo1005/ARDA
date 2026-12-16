@@ -757,6 +757,79 @@ def check_core_gallery(page, renderer, out):
     return records
 
 
+def check_channel_surfaces(page, place):
+    # The real north/south seams are at -19 and -22. The deck edges are 0.825 m from the centre.
+    samples = [(-26.1,-23.36,0),(-26.1,-23.2,0),(-26.1,-22.9,.06),(-26.1,-22.6,.12),
+               (-26.1,-22,.24),(-26.1,-20.5,.24),(-26.1,-19,.24),(-26.1,-18.7,.18),
+               (-26.1,-18.4,.12),(-26.1,-17.8,0),(-26.1,-17.55,0),
+               (-25.285,-22.6,.12),(-25.265,-22.6,0),(-26.915,-18.4,.12),(-26.935,-18.4,0)]
+    results = page.evaluate("""async samples=>{
+        const {locatePostcardPlaces}=await import('/postcard-places.js');
+        const at=locatePostcardPlaces(postcardLayout,postcardLandmark);
+        const previous={...postcardLayout,rooms:postcardLayout.rooms.filter(r=>r.id!=='float-gauging-channel'),
+                        walkSurfaces:[]};
+        const old=locatePostcardPlaces(previous,postcardLandmark);
+        return samples.map(([x,z,h])=>[...[-.06,0,.06].map(d=>at({x,y:h+d,z}) ?? null),old({x,y:h,z}) ?? null]);
+    }""", samples)
+    assert results == [[None,place,None,None]]*len(samples), results
+    outside = page.evaluate("""async () => {
+        const {locatePostcardPlaces}=await import('/postcard-places.js');
+        const at=locatePostcardPlaces(postcardLayout,postcardLandmark);
+        return [[-18,-16],[-22,-26]].map(([x,z])=>at({x,z,y:0}) ?? null);
+    }""")
+    assert outside == [None,None], outside
+
+
+def check_float_channel(page, renderer, out):
+    world, place = "tideglass-works", "Float Gauging Channel"
+    open_archive(page,world,place)
+    progress = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]+26.1,postcardPose[2]+30.5)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    records = []
+    stops = [
+        (-26.1,-30.5,0,"approach",None), (-29.14,-27.1,.055,"low",place),
+        (-26.1,-25.1,None,None,place), (-23.03,-26.8,.06,"high",place),
+        (-26.1,-25.1,None,None,place), (-26.1,-23.4,None,None,place),
+        (-26.1,-22.6,0,"south-ramp",place), (-26.1,-21.4,None,None,place),
+        (-26.1,-20.1,-1.91,"bridge-low",place), (-26.1,-20.1,1.91,"bridge-high",place),
+        (-26.1,-19.7,None,None,place), (-26.1,-18.4,math.pi,"north-ramp",place),
+        (-26.1,-17.6,None,None,place), (-23.1,-16.7,None,None,place), (-18,-16,-1.92,"quay",None),
+        (-23.1,-16.7,None,None,place), (-26.1,-17.6,None,None,place), (-26.1,-18.4,None,None,place),
+        (-26.1,-19.7,None,None,place), (-26.1,-20.5,None,None,place), (-26.1,-21.4,None,None,place),
+        (-26.1,-22.6,None,None,place), (-26.1,-23.4,None,None,place), (-29.15,-24.45,None,None,place),
+        (-26.1,-25.1,None,None,place), (-23.05,-24.45,None,None,place), (-21.65,-26.4,-.76,"slipway",None),
+        (-17,-26,None,None,None), (-17,-16,None,None,None), (-6,-16,None,None,None),
+        (-6,-10,None,None,None), (-6,-6,0,"float-hall",None), (-6,3,None,None,None),
+        (0,3,None,None,None), (6,3,math.pi/2,"chart-loft",None),
+    ]
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        actual_y, actual_name = ground_caption(page)
+        px,_,pz,_ = page.evaluate("postcardPose")
+        on_crossing = abs(px+26.1) <= .825 and -23.2 <= pz <= -17.8
+        grade = min(.24, (pz+23.2)*.2, (-17.8-pz)*.2) if on_crossing else 0
+        assert abs(actual_y-grade) < .001 and actual_name == expected, (px,pz,actual_y,grade,actual_name,expected)
+        if label:
+            face(page,heading)
+            records.append(download(page,world,expected,out/("channel-"+label+".png")))
+        if label in ("low","high"):
+            closeup, error = magnified_postcard(page,world,place,out/("channel-"+label+"-2x.png"),records[-1]["pose"])
+            closeup["gaugeCenteredCropError"] = error
+            records.append(closeup)
+        if label == "bridge-low":
+            check_court_edges(page,place,"float-gauging-channel","/assets/worlds/tideglass-works/float-channel-outline.js",
+                              "floatChannelOutline",[[-29.15,-20.5],[-23.05,-20.5]],[-26.1,-25.1])
+            check_channel_surfaces(page,place)
+            records[-1]["channelRampsDeckTanksAndArchiveChecks"] = True
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Prism comparator",out/"channel-prism.png"))
+    assert page.locator("#journal-progress").inner_text() == progress
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -857,6 +930,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_glaze_yard(page,renderer,out))
     records.extend(check_seed_exchange(page,renderer,out))
     records.extend(check_core_gallery(page,renderer,out))
+    records.extend(check_float_channel(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

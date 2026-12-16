@@ -14,7 +14,9 @@
 
 Բացիր [Salt Archive-ի լոբբին](http://127.0.0.1:5081/?world=salt-archive), ապա ընտրիր **Explore world → Visit Core Gallery**։ Սրահում երեք կիսագլանաձև նմուշ կա։ Յուրաքանչյուրի հարթ կտրվածքի վրա գտիր կարմիր շերտը, հետո նմուշի տակ հաշվի՛ր մեկ, երկու կամ երեք գծիկները։ Գծագրի վրա նույն գծիկներով նշված սյունը ցույց է տալիս շերտի բարձրությունը։ **2×** կոճակով կարելի է մոտիկից տեսնել նաև բյուրեղների խորացումները։ Նմուշների արևմտյան կողմով անցիր դեպի գծագիրը և հյուսիսային ելքը։ [Սրահի պատկերները](../game/verification/arda-worlds/salt-core-gallery/gallery-walk.jpg) · [Անցումը հեռախոսով](../game/verification/arda-worlds/salt-core-gallery/phone.png)։
 
-Հաջորդ գործը Tideglass Works-ի ջրի մակարդակի չափման կայանն է։ Նախատիպում երկու լողանները ցույց են տալիս ջրի տարբեր մակարդակներ՝ 60 և 110 սանտիմետր։ Նրանց միջով անցնում է բարձրացված փայտե կամրջակը։ [Քայլելի նախատիպը](../game/verification/arda-worlds/tideglass-float-channel/channel-study.jpg)։
+## Tideglass Works-ի չափման կայանը
+
+Բացիր [Tideglass Works-ը](http://127.0.0.1:5081/?world=tideglass-works), ընտրիր **Explore world → Visit Float Gauging Channel**։ Ձախ ավազանի կանաչ լողանի բրոնզե օղակը ջրի հետ նույն բարձրության վրա է՝ 60 սմ։ Աջ ավազանի սաթագույն լողանը ցույց է տալիս 110 սմ։ **2×** կոճակով մոտիկից երևում են չափաձողերի թվերն ու սլաքները։ Երկու ավազանների արանքում փայտե կամրջակն է։ Հյուսիսային թեքահարթակով իջնելիս արահետը տանում է դեպի լողանների սրահ։ **Scenic view**-ը վերադարձնում է պրիզմայի մոտ։ [Կայանը խաղացողի աչքերով](../game/verification/arda-worlds/tideglass-float-channel/channel-walk.jpg) · [Երկու լողանները հեռախոսով](../game/verification/arda-worlds/tideglass-float-channel/phone.png)։
 
 ## Rain Gardens-ի սերմերի փոխանակման տաղավարը
 

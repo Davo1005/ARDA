@@ -3,6 +3,8 @@ import {glazeYardOutline} from "./assets/worlds/kiln-arcade/glaze-yard-outline.j
 import {rainCourtOutline} from "./assets/worlds/cloudbell-conservatory/rain-court-outline.js";
 import {seedExchangeOutline} from "./assets/worlds/rain-gardens/exchange-yard-outline.js";
 import {coreGalleryOutline} from "./assets/worlds/salt-archive/core-gallery-outline.js";
+import {floatChannelOutline} from "./assets/worlds/tideglass-works/float-channel-outline.js";
+import {walkSurfaceHeight} from "./solo-camera.js";
 import {journalPlaceForWorld} from "./field-journal.js";
 
 // The first four coordinates follow the doorway planes and the walls (or the
@@ -16,6 +18,7 @@ const courts = {
   "cinder-library": {id:"marbled-endpaper-court", name:"Marbled Endpaper Court", outline:endpaperCourtOutline},
   "rain-gardens": {id:"seed-exchange", name:"Seed Exchange", outline:seedExchangeOutline},
   "salt-archive": {id:"core-gallery", name:"Core Gallery", outline:coreGalleryOutline},
+  "tideglass-works": {id:"float-gauging-channel", name:"Float Gauging Channel", outline:floatChannelOutline, walkSurfaces:true},
   "kiln-arcade": {id:"glaze-test-yard", name:"Glaze Test Yard", outline:glazeYardOutline},
   "cloudbell-conservatory": {id:"rain-chain-court", name:"Rain Chain Court", outline:rainCourtOutline}
 };
@@ -105,9 +108,9 @@ export function locatePostcardPlaces(layout, landmark) {
     return pose.y < b.h && Math.abs(pose.x-b.x) <= b.w/2 && Math.abs(pose.z-b.z) <= b.d/2;
   }
   return pose => {
-    if (courtSolids && Math.abs(pose.y) <= .025 && insideCourt(court.outline,pose.x,pose.z) &&
-        !courtSolids.some(b => withinBlock(pose,b))) {
-      return court.name;
+    if (courtSolids && insideCourt(court.outline,pose.x,pose.z) && !courtSolids.some(b => withinBlock(pose,b))) {
+      const floor = court.walkSurfaces ? (walkSurfaceHeight(layout.walkSurfaces ?? [],pose.x,pose.z) ?? 0) : 0;
+      if (Math.abs(pose.y-floor) <= .025) return court.name;
     }
     if (deck && Math.abs(pose.x - deck.x) <= deck.width / 2 && Math.abs(pose.z - deck.z) <= deck.depth / 2 &&
         Math.abs(pose.y - deck.startY) <= .025) return "Salt Pan Footbridge";

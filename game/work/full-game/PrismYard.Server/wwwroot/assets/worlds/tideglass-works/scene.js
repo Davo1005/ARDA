@@ -1,6 +1,8 @@
+import {buildFloatChannel,floatChannelMaterials} from "./float-channel.js";
+import {buildChannelExhibits,channelExhibitMaterials} from "./channel-exhibits.js";
 import {withLandmark} from "./scenic-detail.js";
 import plan from "../../maps/tideglass-works.json" with {type:"json"};
-import {box} from "../../depot/geometry.js";
+import {box,instance} from "../../depot/geometry.js";
 import {arch, interiorScene, paving} from "../interior-scene.js";
 import {authoredArt} from "./art.js";
 
@@ -12,7 +14,8 @@ const style = {
   lighting:{direction:[-.73,.60,-.32],color:"#fff0d3",ambient:"#d8e5e2"}
 };
 
-const originalScene = interiorScene(plan,style,authoredArt,({rooms,yard,portals,height})=>{
+const hallPlan={...plan,blocks:plan.blocks.filter(b=>b.kind==="wall" || b.kind==="partition")};
+const originalScene = interiorScene(hallPlan,style,authoredArt,({rooms,yard,portals,height})=>{
   const [entry,,exit]=portals;
   arch(rooms,"trim",entry.point,entry.width+.46,.68,entry.height+.12,-.30,.22);
   for(const sign of [-1,1]) {
@@ -28,4 +31,15 @@ const originalScene = interiorScene(plan,style,authoredArt,({rooms,yard,portals,
   paving(yard,"chalk",25,6,17,21);
 });
 
-export const worldScene=withLandmark(originalScene);
+const works=withLandmark(originalScene);
+const channel=[buildFloatChannel(plan),buildChannelExhibits()];
+export const worldScene={
+  ...works,
+  materials:{...works.materials,...floatChannelMaterials,...channelExhibitMaterials},
+  meshes:[...works.meshes,...channel],
+  instances:[...works.instances,...channel.map(part=>instance(part.id,0,0,0))],
+  explorePlace:{
+    name:"Float Gauging Channel",x:-26.1,z:-30.5,yaw:0,
+    arrivalClue:"Cross the timber deck between the floats. Use each marked staff to compare the 60 cm and 110 cm waterlines."
+  }
+};

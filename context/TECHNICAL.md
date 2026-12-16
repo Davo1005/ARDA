@@ -74,6 +74,10 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Tideglass Works gauging channel
+
+The two tank colliders leave a 1.65 m wide path along the wooden crossing. Two 1.2 m ramps join its 0.24 m deck to the float hall and quay. The renderer builds the timber from the map’s three walk surfaces. Explore uses the same local elevation to decide when a captured frame carries the Float Gauging Channel caption. The water plane, bronze float equator, cast pointer and enamel staff line share the same elevation in each tank. [Gauge measurements](../game/verification/arda-worlds/tideglass-float-channel/float-match.json) · [Routes, player views and exact-frame checks](../game/verification/arda-worlds/tideglass-float-channel/playtest.json)
+
 ### Salt Archive core gallery
 
 The new gallery pairs the cut faces of three halite cores with a section drawing. The exhibit builds the rust band on each specimen and the corresponding marked section from a shared profile. The map defines four furniture solids. The paved outline determines where postcards carry the gallery’s name. Outside the south and north entries the ordinary world caption returns. [Section measurements](../game/verification/arda-worlds/salt-core-gallery/section-match.json) · [Player and route checks](../game/verification/arda-worlds/salt-core-gallery/playtest.json)
