@@ -293,6 +293,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       current.atScenicView=false;
       current.camera=new SoloCamera(layout,pose);
     }
+    function renderArrivalFrame() {
+      // A postcard saved before the next animation frame must show the new destination.
+      renderedPose=current.camera.step(0,exploreTouch);
+      inspectionArena.render(renderedPose,[own],renderedPose.yaw,performance.now(),false);
+    }
     walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
@@ -301,7 +306,12 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       visitPlace.onclick=()=>{
         walkGuide.leavePath();
         moveCamera(place);
+        if(place.arrivalClue){
+          arrivalText.textContent=place.arrivalClue;
+          arrival.hidden=false;
+        }
         inspectionView.focus({preventScroll:true});
+        renderArrivalFrame();
       };
       visitPlace.hidden=false;
     }
@@ -356,9 +366,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         arrivalText.textContent=scenicView.name;
         arrival.hidden=false;
         inspectionView.focus({preventScroll:true});
-        // A postcard taken immediately after the jump uses the frame it names.
-        renderedPose=current.camera.step(0,exploreTouch);
-        inspectionArena.render(renderedPose,[own],renderedPose.yaw,performance.now(),false);
+        renderArrivalFrame();
       };
       scenicButton.hidden=false;
     }

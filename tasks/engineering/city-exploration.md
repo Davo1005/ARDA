@@ -182,10 +182,19 @@ Two glazed shuttle signs lead from the last dye-market stop to the workshop. A w
 
 The square entrance opens onto an ink-mixing slab, four open tins, a brayer and a tram proof. An enamel board marks both workshops from the delivery lane. Both teams can enter from either end. [Eight player views](../../game/verification/arda-cities/melbourne-colour-works/square-to-press.jpg) · [The lane on a phone](../../game/verification/arda-cities/melbourne-colour-works/delivery-lane.png) · [Two players at the bench](../../game/verification/arda-cities/melbourne-colour-works/two-players.jpg) · [Playtest](../../game/verification/arda-cities/melbourne-colour-works/playtest.json)
 
-## Next in line
+## Reedline boardwalk and bird hide
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | REEDLINE-BOARDWALK-BIRD-HIDE | Environment art · PM 06 | Leave the north boardwalk for a timber bird hide. Sight the sedge pools across its low north screen, find the field sketch shelf and use the second door to return to the boardwalk. Check the eye-height view, both approaches from both teams and the original pressed-reed scenic view. |
+| REEDLINE-HERON-TRAIL | World design · PM 10 | Follow the bronze footprints from the conservatory to the hide. Open the new Visit destination on a phone and save the correct arrival frame immediately after switching from Scenic view. |
 
-The collision prototype branches off the existing north boardwalk. Both teams passed through the south and west doors in both directions and reached the viewing position at (7.80, 39.60). The next step is to model the shelter, shutters and sketch shelf, then frame the wetland at player eye height. [Prototype geometry and four walks](../../game/verification/arda-worlds/reedline-bird-hide/collision-prototype.json)
+The bronze tracks branch off the north boardwalk to a timber shelter. Open shutters frame a grey heron on a sedge islet. A field sketch and pencil rest on the shelf. Both teams can walk through the shelter in either direction. Explore offers the hide entrance and the original herbarium separately. [Six views from the walk](../../game/verification/arda-worlds/reedline-bird-hide/pool-walk.jpg) · [Portrait touch walk](../../game/verification/arda-worlds/reedline-bird-hide/phone.png) · [Two players inside](../../game/verification/arda-worlds/reedline-bird-hide/two-players.jpg) · [Playtest](../../game/verification/arda-worlds/reedline-bird-hide/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| SAFFRON-SALT-PAN-BRIDGE | Environment art · PM 06 | Cross the drying pans west of the gauge hall on a raised footbridge. Walk up either ramp, look over the brine toward the sluice gates, descend to the opposite bank and revisit the tide tracing drum. Check both directions from both team spawns and the view on a phone. |
+
+In the collision prototype, two 6 m ramps rise from the salt pans to a 9 m deck at 2 m. Both teams climbed and descended in both directions. The next step is to model the approaches, deck, railings and westward view, using the sampled ramp heights. [Bridge prototype and four crossings](../../game/verification/arda-worlds/saffron-salt-pan-bridge/collision-prototype.json)

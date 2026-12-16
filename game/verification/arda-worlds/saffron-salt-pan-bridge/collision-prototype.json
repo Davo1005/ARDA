@@ -1,0 +1,143 @@
+{
+  "world": "saffron-tideworks",
+  "stage": "Collision prototype",
+  "sourceMapSha256": "e157253c3acb2721d6c4be36b7cd5555bfa9807b20e5187109a4c531695adebf",
+  "intent": "Cross the shallow drying pans on a raised catwalk. Two approaches slope to ground, with a westward view from the deck to the line of sluice gates.",
+  "addedWalkSurfaces": [
+    {
+      "id": "pan-west-ramp",
+      "x": -38,
+      "z": -12,
+      "width": 6,
+      "depth": 3.6,
+      "axis": "x",
+      "startY": 0,
+      "endY": 2
+    },
+    {
+      "id": "pan-view-deck",
+      "x": -30.5,
+      "z": -12,
+      "width": 9,
+      "depth": 3.6,
+      "axis": "x",
+      "startY": 2,
+      "endY": 2
+    },
+    {
+      "id": "pan-east-ramp",
+      "x": -23,
+      "z": -12,
+      "width": 6,
+      "depth": 3.6,
+      "axis": "x",
+      "startY": 2,
+      "endY": 0
+    }
+  ],
+  "addedBlocks": [
+    {
+      "id": "pan-north-rail",
+      "kind": "rail",
+      "x": -30.5,
+      "z": -10.2,
+      "w": 9,
+      "d": 0.16,
+      "h": 3.12
+    },
+    {
+      "id": "pan-south-rail",
+      "kind": "rail",
+      "x": -30.5,
+      "z": -13.8,
+      "w": 9,
+      "d": 0.16,
+      "h": 3.12
+    }
+  ],
+  "addedRoom": {
+    "id": "salt-pan-footbridge",
+    "x": -30.5,
+    "z": -12
+  },
+  "routeFixture": {
+    "city": "saffron-tideworks",
+    "room": "salt-pan-footbridge",
+    "solid": "pan-north-rail",
+    "cyan": [
+      [-4, -20],
+      [-18, -20]
+    ],
+    "amber": [
+      [22, 4],
+      [14, 4],
+      [14, -14],
+      [-18, -14]
+    ],
+    "walk": [
+      [-18, -12],
+      [-20, -12],
+      [-23, -12],
+      [-26, -12],
+      [-30.5, -12],
+      [-35, -12],
+      [-38, -12],
+      [-41, -12],
+      [-43, -12]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [-4, -20],
+        [-43, -20]
+      ],
+      "amber": [
+        [22, 4],
+        [22, 15],
+        [-43, 15]
+      ]
+    },
+    "heights": [
+      {
+        "x": -20,
+        "z": -12,
+        "y": 0
+      },
+      {
+        "x": -23,
+        "z": -12,
+        "y": 1
+      },
+      {
+        "x": -26,
+        "z": -12,
+        "y": 2
+      },
+      {
+        "x": -30.5,
+        "z": -12,
+        "y": 2
+      },
+      {
+        "x": -35,
+        "z": -12,
+        "y": 2
+      },
+      {
+        "x": -38,
+        "z": -12,
+        "y": 1
+      },
+      {
+        "x": -41,
+        "z": -12,
+        "y": 0
+      }
+    ]
+  },
+  "passes": [
+    "PASS saffron-tideworks: cyan spawn through salt-pan-footbridge to street at Position { X = -42.98894133794472, Y = 0, Z = -12.000000000000007 }",
+    "PASS saffron-tideworks: amber spawn through salt-pan-footbridge to street at Position { X = -42.98894133794472, Y = 0, Z = -12.000000000000007 }",
+    "PASS saffron-tideworks: cyan reverse entrance through salt-pan-footbridge to street at Position { X = -18.011058662055273, Y = 0, Z = -12.000000000000007 }",
+    "PASS saffron-tideworks: amber reverse entrance through salt-pan-footbridge to street at Position { X = -18.011058662055273, Y = 0, Z = -11.999999999999993 }"
+  ]
+}

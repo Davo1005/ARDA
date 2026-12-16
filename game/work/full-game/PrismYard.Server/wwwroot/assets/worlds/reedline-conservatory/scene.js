@@ -1,8 +1,11 @@
 import {withLandmark} from "./scenic-detail.js";
 import plan from "../../maps/reedline-conservatory.json" with {type:"json"};
-import {box, face, strut} from "../../depot/geometry.js";
+import {box, face, instance, strut} from "../../depot/geometry.js";
 import {interiorScene, paving} from "../interior-scene.js";
 import {authoredArt} from "./art.js";
+import {buildBirdHide, hideMaterials} from "./bird-hide.js";
+import {buildHideWildlife, hideWildlifeMaterials} from "./hide-wildlife.js";
+import {withHeronTrail} from "./heron-trail.js";
 
 const style = {
   width:20, depth:30, divide:"z", height:4.8,
@@ -12,7 +15,12 @@ const style = {
   lighting:{direction:[.49,.81,-.32],color:"#f6edcf",ambient:"#e4e8da"}
 };
 
-const originalScene = interiorScene(plan,style,authoredArt,({rooms,yard,portals,height})=>{
+// The conservatory builder makes tall room walls and lintels. The open north hide has its own shell.
+const conservatoryPlan = {...plan,
+  blocks:plan.blocks.filter(b=>!b.id.startsWith("hide-")),
+  doors:plan.doors.filter(d=>!d.id.startsWith("hide-"))
+};
+const originalScene = interiorScene(conservatoryPlan,style,authoredArt,({rooms,yard,portals,height})=>{
   const [entry,,exit]=portals;
   for(const sign of [-1,1]) {
     entry.beam("wood",sign*2.46,1.64,-.42,.54,3.28,.68);
@@ -35,4 +43,10 @@ const originalScene = interiorScene(plan,style,authoredArt,({rooms,yard,portals,
   for(let i=0;i<8;i++)paving(yard,i%2?"leaf":"lightLeaf",20+i*2.2,0,1.48,38-i*.7);
 });
 
-export const worldScene=withLandmark(originalScene);
+const hide=buildBirdHide(plan), wildlife=buildHideWildlife();
+const northBoardwalk={...originalScene,
+  materials:{...originalScene.materials,...hideMaterials,...hideWildlifeMaterials},
+  meshes:[...originalScene.meshes,hide,wildlife],
+  instances:[...originalScene.instances,instance(hide.id,0,0,0),instance(wildlife.id,0,0,0)]
+};
+export const worldScene=withHeronTrail(withLandmark(northBoardwalk));

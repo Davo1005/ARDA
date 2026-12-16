@@ -35,6 +35,7 @@ DOORWAYS = [
     ("lisbon", "Oficina do Azulejo", (3.25, -2.95), (.87, .2)),
     ("lisbon", "Padaria do Mercado", (23.16, -8.1), (24.65, -8.1)),
     ("melbourne", "Tram Lane Book Exchange", (-22.1, 6.18), (-22.1, 4.78)),
+    ("reedline-conservatory", "Sedge Pool Bird Hide", (6.65, 29.15), (7.8, 39.6)),
 ]
 
 
@@ -61,6 +62,7 @@ SIDE_THRESHOLDS = {
     "Oficina do Azulejo": ((4.95,2.25), (4.99,2.25)),
     "Padaria do Mercado": ((30.08,-10.7), (30.12,-10.7)),
     "Tram Lane Book Exchange": ((-21.3,-2.43), (-21.3,-2.47)),
+    "Sedge Pool Bird Hide": ((4.81,38.92), (4.77,38.92)),
 }
 
 
@@ -109,6 +111,13 @@ EXTRA_VISITS = {
         "frontThreshold": ((19.12,-14.38), (19.12,-14.42)),
         "exit": [(19.34,-10.4),(19.36,-7.55),(20.9,-7.55),(22.46,-7.55),(23.35,-3.73)],
         "headings": {"street": .085, "inside": -.60, "exit": -2.57},
+    },
+    "Sedge Pool Bird Hide": {
+        "room": "sedge-pool-bird-hide", "prefix": "bird-hide",
+        "start": "#inspect-place", "approach": [],
+        "frontThreshold": ((7.8,35.02), (7.8,34.98)),
+        "exit": [(7.8,38.92),(4.79,38.92),(2,38.92),(.2,36.8)],
+        "headings": {"street": .19, "inside": 0, "exit": 1.14},
     },
     "Tram Lane Book Exchange": {
         "room": "book-exchange", "prefix": "book-exchange",
@@ -309,11 +318,22 @@ def check(browser, origin, renderer, out):
     ready(page,"seoul")
     records = []
     for world, place, outside, inside in DOORWAYS:
-        travel(page,world)
+        if world == "reedline-conservatory":
+            page.locator("#inspect-close").click()
+            page.locator("#world-archive").click()
+            page.locator("#world").select_option(world)
+            page.locator("#inspect-lobby").click()
+            ready(page,world)
+            assert page.locator("#inspect-place").inner_text() == "Visit " + place
+            journal_before = page.locator("#journal-progress").inner_text()
+        else:
+            travel(page,world)
         visit = EXTRA_VISITS.get(place, {})
         prefix = visit.get("prefix", world)
         if visit:
             page.locator(visit.get("start", "#station-walk-toggle")).click()
+            if world == "reedline-conservatory":
+                page.wait_for_function("Math.hypot(postcardPose[0]-7.8, postcardPose[2]-32.8) < .02")
             for point in visit["approach"]:
                 walk(page, point)
         for label, position, caption in [("street",outside,None),("inside",inside,place),("exit",outside,None)]:
@@ -330,6 +350,10 @@ def check(browser, origin, renderer, out):
             if label == "inside":
                 check_volume(page,place)
                 records[-1]["sideDoorFloorAndArchiveChecks"] = True
+                if world == "reedline-conservatory":
+                    walk(page,(8.10,38.15))
+                    face(page,.66)
+                    records.append(download(page,world,place,out/"bird-hide-sketch.png"))
             if place == "Quay Sail Loft" and label == "inside":
                 saved = page.evaluate("postcardPose")
                 assert abs(saved[1]-1.6) < .01
@@ -346,6 +370,10 @@ def check(browser, origin, renderer, out):
                 walk(page, point)
             face(page, -.27)
             records.append(download(page,world,"Feather Press",out/"colour-works-press.png"))
+        if world == "reedline-conservatory":
+            page.locator("#inspect-scenic").click()
+            records.append(download(page,world,"Pressed reed herbarium",out/"bird-hide-herbarium.png"))
+            assert page.locator("#journal-progress").inner_text() == journal_before
         print(f"PASS {renderer} {place}", flush=True)
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")

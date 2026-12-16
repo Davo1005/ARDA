@@ -8,6 +8,10 @@
 
 Լոբբիում և ռաունդում հասանելի են հիմնադրի ընտրած 17 հրազենն ու չորս Chroma դանակները։ Մեկնարկային զենքը M4A4-ն է։ **Open loadout** ընտրացանկից կարելի է վերցնել նաև AWP-ն ու AK-47-ը։ AWP-ով մկնիկի աջ կոճակը պահելիս միանում է 3× նշանոցը։ WASD-ով շարժվելիս պահիր **Shift**՝ վազելու համար, կամ **Ctrl / C**՝ կքանստելու համար։ **K**-ն ընտրում է Chroma Crescent-ը։ Դանակը մեծացնում է շարժման արագությունը 18 տոկոսով։ Քաղաքների ավտոմատ ֆոնային ձայնն ու շարժման ձայնային էֆեկտները հեռացված են։ [Երկու խաղացողի կադրեր](../game/verification/arda-web/equipment-and-movement/player-views.jpg) · [Չափումներ](../game/verification/arda-web/equipment-and-movement/yerevan.json)։
 
+## Ռիդլայնի թռչնադիտարանը
+
+Լոբբիում բացիր **Archive**, ընտրիր **Reedline Conservatory → Explore world**։ **Visit Sedge Pool Bird Hide** կոճակը տանում է փայտե արահետի ճյուղավորմանը։ Հետևիր բրոնզե թռչնահետքերին և մտիր **HIDE** ցուցանակի տակով։ Բաց փեղկերից երևում է կղզյակի վրա կանգնած մոխրագույն տառեղը։ Աջ կողմի դարակին կարող ես մոտիկից նայել թռչնի էսքիզը, իսկ կողային դռնից վերադառնալ արահետ։ **Scenic view** կոճակով հասնում ես հերբարիումին։ [Լճակի վեց կադրերը](../game/verification/arda-worlds/reedline-bird-hide/pool-walk.jpg) · [Արահետն ու դիտակետը հեռախոսով](../game/verification/arda-worlds/reedline-bird-hide/phone.png)։
+
 ## Մելբուռնի տպագրական ներկերի արհեստանոցը
 
 Ընտրիր **Melbourne → Explore world → Visit Feather Press**։ Մտիր տպարան, անցիր տպագրական հաստոցի կողքով ու ձախ կողմի հետևի դռնով դուրս արի նրբանցք։ Դիմացի պատի **INK →** սլաքը ցույց է տալիս արհեստանոցի մուտքը։ Ներսում քարի վրա ներկի գլանիկ է ու տրամվայի փորձատպությունը։ **EXIT** դուռը տանում է հրապարակ, որտեղից նույն խանութը կճանաչես **INK WORKS** ցուցանակով։ [Հրապարակից մինչև տպարան](../game/verification/arda-cities/melbourne-colour-works/square-to-press.jpg) · [Նրբանցքը հեռախոսով](../game/verification/arda-cities/melbourne-colour-works/delivery-lane.png)։

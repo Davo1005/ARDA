@@ -74,6 +74,12 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Reedline boardwalk and bird hide
+
+Reedline Conservatory is in the lobby’s Archive. The **Visit Sedge Pool Bird Hide** button opens the south boardwalk spur at (7.8, 32.8). The original **Scenic view** still visits the pressed reed herbarium. Both destinations render immediately when the player presses the button, so a postcard saved on arrival captures the new view. Visiting the hide leaves the eleven city stamps intact.
+
+The map supplies the timber shell’s collision geometry. Its 1.19 m sill stops the player while the open north shutters frame a heron on the sedge pool. The field shelf and both doorways have collision checks. The original conservatory still uses its three portals. Run the district `--places` check for both teams and `game/qa/world_scenic_check.py` for the Visit and Scenic controls. [Release playtest](../game/verification/arda-worlds/reedline-bird-hide/playtest.json)
+
 ### Melbourne Colour Works
 
 Melbourne’s map defines the two door openings and the footprint of the pigment bench. The shop shell adds its square frontage, ceiling and ink sample rail. The bench is a separate mesh. The double arrow across the delivery lane points to the ink room and Feather Press. The existing west mural and roof cap match their previous geometry.

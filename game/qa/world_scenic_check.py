@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import tempfile
 from pathlib import Path
 
@@ -24,6 +25,7 @@ def observe(page):
                     world:this.world, revision:this.layout.mapRevision, software:!!this.software,
                     pose:[player.x, player.y, player.z, player.yaw]
                 };
+                window.featuredEntrance = this.scene?.explorePlace;
                 window.placeAtCamera = () => locatePostcardPlaces(this.layout, this.scene?.explorePlace)(player) ?? null;
             }
             return result;
@@ -175,6 +177,17 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                 expect(page.locator("#inspect-arrival-text")).to_contain_text(view["name"])
                 assert page.evaluate("scenicFrame.pose") == returned
                 record["afterReturn"] = download(page, world, view["name"], postcards/(world+"-returned.png"))
+            if page.locator("#inspect-place").is_visible():
+                # Read synchronously to cover a postcard saved before the next animation frame.
+                arrival = page.evaluate("""() => {
+                    document.querySelector('#inspect-place').click();
+                    return {pose:scenicFrame.pose, entrance:featuredEntrance};
+                }""")
+                x, _, z, yaw = arrival["pose"]
+                entrance = arrival["entrance"]
+                assert abs(x-entrance["x"]) < .01 and abs(z-entrance["z"]) < .01, arrival
+                assert abs(math.remainder(yaw-entrance["yaw"], math.tau)) < .01, arrival
+                record["visitFrame"] = arrival["pose"]
             records.append(record)
             activate(page.locator("#inspect-close"))
             expect(page.locator("#inspect-panel")).to_be_hidden()

@@ -10,6 +10,7 @@ function enclosure(west, east, south, north, floor, eaves) {
 const rooms = {
   "gyumri-coppersmith": enclosure(-8.50, -4.70, -18.15, -11.95, 0, 3.55),
   "gyumri-pottery": enclosure(5, 15, -4, 5, 0, 3.18),
+  "sedge-pool-bird-hide": enclosure(4.79, 10.81, 35, 41.40, 0, 2.85),
   "lantern-court": enclosure(45.38, 52.10, -9.85, -.65, 0, 2.96),
   "patio-do-choro": enclosure(-25.34, -19.46, -5.39, 2.49, 0, 3.08),
   "chartmakers-pavilion": enclosure(-8.72, -5, -10.48, -3.68, 0, 2.94),
@@ -49,6 +50,7 @@ export function locatePostcardPlaces(layout, landmark) {
     add("book-exchange", "Tram Lane Book Exchange");
     add("colour-mixing-room", "Colour Works Ink Room");
   }
+  if (layout.world === "reedline-conservatory") add("sedge-pool-bird-hide", "Sedge Pool Bird Hide");
   if (layout.world === "stockholm") add("stockholm-ferry-office", "Stockholm Ferry Office");
   if (layout.world === "lisbon") {
     add("padaria-do-mercado", "Padaria do Mercado");
