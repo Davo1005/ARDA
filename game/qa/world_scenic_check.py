@@ -6,11 +6,11 @@ import math
 import tempfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from playwright.sync_api import expect, sync_playwright
 
-from place_postcard_check import download
+from place_postcard_check import download, image_from_page
 
 
 def observe(page):
@@ -77,6 +77,54 @@ def go_to_landmark(page, activate, view):
     }""", arg=view)
     check_heading(page)
     return page.evaluate("scenicFrame.pose")
+
+
+def thumbnail(image, scale=1):
+    w, h = image.size
+    dx, dy = w * (1 - 1 / scale) / 2, h * (1 - 1 / scale) / 2
+    return image.resize((96, 64), Image.Resampling.BILINEAR, box=(dx, dy, w - dx, h - dy))
+
+
+def pixel_error(left, right):
+    return sum(ImageStat.Stat(ImageChops.difference(left, right)).mean) / 3
+
+
+def check_magnifier(page, activate, button, world, name, pose, path):
+    expect(button).to_be_in_viewport()
+    expect(button).to_have_accessible_name("2× magnifier")
+    expect(button).to_have_text("2×")
+    expect(button).to_have_attribute("aria-pressed", "false")
+    heading = check_heading(page)
+    # Save on the same user click, after the magnifier handles it and before the next animation frame.
+    button.evaluate("""button => {
+        button.addEventListener('click', () => {
+            window.wideSource = document.querySelector('#inspect-view').toDataURL();
+        }, {capture:true, once:true});
+        document.addEventListener('click', function save(event) {
+            if (event.target.closest('#inspect-magnify') !== button) return;
+            document.removeEventListener('click', save);
+            document.querySelector('#inspect-postcard').click();
+        });
+    }""")
+    receipt = download(page, world, name, path, trigger=lambda: activate(button))
+    expect(button).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#journal-postcard-label")).to_contain_text(name)
+    assert receipt["pose"] == pose == page.evaluate("scenicFrame.pose"), world
+    assert check_heading(page) == heading, world
+
+    wide = image_from_page(page.evaluate("wideSource"))
+    enlarged = thumbnail(image_from_page(page.evaluate("postcardSource")))
+    # A true optical close-up should match a centered half-width/height crop better than neighboring focal lengths.
+    errors = {scale: pixel_error(thumbnail(wide, scale), enlarged) for scale in (1, 1.65, 2, 2.4)}
+    assert errors[2] < .65 * errors[1] and errors[2] < min(errors[1.65], errors[2.4]), (world, errors)
+
+    activate(button)
+    expect(button).to_have_attribute("aria-pressed", "false")
+    assert pose == page.evaluate("scenicFrame.pose") and check_heading(page) == heading, world
+    restored = image_from_page(page.locator("#inspect-view").evaluate("canvas => canvas.toDataURL()"))
+    restored_error = pixel_error(thumbnail(wide), thumbnail(restored))
+    assert restored_error < max(3, .25 * errors[1]), (world, restored_error, errors)
+    return {"postcard":receipt, "heading":heading, "cropComparison":errors, "restoredError":restored_error}
 
 
 def hold(page, cdp, code, until, initial):
@@ -150,21 +198,29 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
             lobby_heading = check_heading(page)
             view = views[world]
             progress = page.locator("#journal-progress").inner_text()
+            magnify = page.locator("#inspect-magnify")
+            expect(magnify).to_have_attribute("aria-pressed", "false")
             first = go_to_landmark(page, activate, view)
             assert page.locator("#journal-progress").inner_text() == progress, world
 
+            zoom = check_magnifier(page, activate, magnify, world, view["name"], first,
+                                   postcards/(world+"-magnified.png"))
             if phone and world == "lisbon":
                 page.screenshot(path=out/"scenic-controls.png")
             check_distance = world == "lisbon"
+            activate(magnify)
             movement = 1.35 if check_distance else .2
             hold(page, cdp, "ArrowUp", "([x,z,min]) => Math.hypot(scenicFrame.pose[0]-x, scenicFrame.pose[2]-z) > min",
                  [first[0], first[2], movement])
             moved = page.evaluate("scenicFrame.pose")
+            expect(magnify).to_have_attribute("aria-pressed", "true")
             if check_distance:
+                activate(magnify)
                 expected = page.evaluate("placeAtCamera()")
                 cleared = download(page, world, expected, postcards/(world+"-walked.png"))
                 expect(page.locator("#journal-postcard-label")).not_to_contain_text(view["name"])
                 go_to_landmark(page, activate, view)
+                activate(magnify)
 
             hold(page, cdp, "ArrowRight", """yaw => {
                 const angle = scenicFrame.pose[3]-yaw;
@@ -172,10 +228,14 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
             }""", first[3])
             turned = page.evaluate("scenicFrame.pose")
             turned_heading = check_heading(page)
+            expect(magnify).to_have_attribute("aria-pressed", "true")
+            activate(magnify)
             ordinary = page.evaluate("placeAtCamera()")
             after_turn = download(page, world, ordinary, postcards/(world+"-turned.png"))
             expect(page.locator("#journal-postcard-label")).not_to_contain_text(view["name"])
+            activate(magnify)
             returned = go_to_landmark(page, activate, view)
+            expect(magnify).to_have_attribute("aria-pressed", "false")
             photo = download(page, world, view["name"], postcards/(world+".png"))
             expect(page.locator("#journal-postcard-label")).to_contain_text(view["name"])
             with Image.open(postcards/(world+".png")) as image:
@@ -183,26 +243,33 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                 image.crop((0, 0, w, h)).save(out/(world+".png"))
             record = {"world":world, "name":view["name"], "mapRevision":frame["revision"],
                       "lobbyPose":frame["pose"], "landmarkPose":first, "walkedPose":moved,
-                      "turnedPose":turned, "resetPose":returned, "scenicPostcard":photo, "afterTurn":after_turn}
+                      "turnedPose":turned, "resetPose":returned, "scenicPostcard":photo, "afterTurn":after_turn,
+                      "magnifier":zoom}
             record["headings"] = {"lobby":lobby_heading, "landmark":expected_heading(first[3]), "afterTurn":turned_heading}
             if check_distance:
                 record["afterWalk"] = cleared
+                activate(magnify)
                 activate(page.locator("#journal-toggle"))
                 activate(page.locator('button[data-destination="tokyo"]'))
                 page.wait_for_function("scenicFrame.world === 'tokyo' && !document.querySelector('#inspect-postcard').disabled")
+                expect(magnify).to_have_attribute("aria-pressed", "false")
+                activate(magnify)
                 activate(page.locator("#journal-city-return"))
                 page.wait_for_function("scenicFrame.world === 'lisbon' && !document.querySelector('#inspect-postcard').disabled")
+                expect(magnify).to_have_attribute("aria-pressed", "false")
                 expect(page.locator("#inspect-arrival-text")).to_contain_text(view["name"])
                 assert page.evaluate("scenicFrame.pose") == returned
                 record["headings"]["afterReturn"] = check_heading(page)
                 record["afterReturn"] = download(page, world, view["name"], postcards/(world+"-returned.png"))
             if page.locator("#inspect-place").is_visible():
+                activate(magnify)
                 # Read synchronously to cover a postcard saved before the next animation frame.
                 arrival = page.evaluate("""() => {
                     document.querySelector('#inspect-place').click();
                     return {pose:scenicFrame.pose, entrance:featuredEntrance,
                             heading:document.querySelector('#inspect-heading').textContent.trim()};
                 }""")
+                expect(magnify).to_have_attribute("aria-pressed", "false")
                 x, _, z, yaw = arrival["pose"]
                 entrance = arrival["entrance"]
                 assert abs(x-entrance["x"]) < .01 and abs(z-entrance["z"]) < .01, arrival
@@ -210,6 +277,11 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                 assert arrival["heading"] == expected_heading(yaw), arrival
                 record["headings"]["visit"] = arrival["heading"]
                 record["visitFrame"] = arrival["pose"]
+            if check_distance:
+                activate(magnify)
+                activate(page.locator("#station-walk-toggle"))
+                expect(magnify).to_have_attribute("aria-pressed", "false")
+            activate(magnify)
             records.append(record)
             activate(page.locator("#inspect-close"))
             expect(page.locator("#inspect-panel")).to_be_hidden()

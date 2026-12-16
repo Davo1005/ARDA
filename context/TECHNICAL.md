@@ -74,6 +74,10 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Explore magnifier across all worlds
+
+The **2×** toggle doubles the projection focal length around the canvas centre. The sky, ground and scene backdrop scale around the same axis. In both renderers the camera keeps its current position and heading. Switching magnification draws immediately so the next saved postcard uses the visible view. Scenic, Visit and journal travel start at the wide angle. The 11 city revisions include the shared renderer file. The 13 archived world revisions use the historical renderer hash. [In-game comparisons](../game/verification/arda-worlds/explore-magnifier/wide-to-close.jpg) · [World and postcard checks](../game/verification/arda-worlds/explore-magnifier/playtest.json)
+
 ### Opal Viaduct camera obscura
 
 The pavilion stands east of the bridge passage. Its two 2.2 m doors lead through offset light screens to a sloping receiving table. The native scene samples the north arcade just in front of the roof objective. It represents the inverted image with 28 material colours on the table, so both renderers can show the same projection. From the bronze floor marks outside the north door, the player can compare the upright skyline through an open frame. The chamber postcard uses both thresholds and the room height to clear the caption outdoors. **Scenic view** returns to *Bridge bearing*.

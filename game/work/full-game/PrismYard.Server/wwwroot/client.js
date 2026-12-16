@@ -147,6 +147,7 @@ const exploreTouch=connectExploreTouch(element("inspect-touch"));
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
 const scenicButton=element("inspect-scenic");
+const magnifyButton=element("inspect-magnify");
 const previousCityButton=element("journal-city-return");
 const arrival=element("inspect-arrival"), arrivalText=element("inspect-arrival-text");
 function clearArrivalClue() {
@@ -175,11 +176,20 @@ const walkGuide=connectCityWalk({
   button:element("station-walk-toggle"), panel:element("station-walk"), stop:element("station-walk-stop"),
   clue:element("station-walk-clue"), bearing:element("station-walk-bearing"), arrow:element("station-walk-arrow"),
   distance:element("station-walk-distance"), restart:element("station-walk-restart"),
-  focusView:()=>inspectionView.focus({preventScroll:true}),
+  focusView:focusInspectionAfterTravel,
   onOpen:()=>{journal.escape(); clearArrivalClue()}
 });
 element("journal-toggle").addEventListener("click",()=>{if(!element("field-journal").hidden)walkGuide.hide()});
 let inspectionArena;
+function setMagnification(on) {
+  if(inspectionArena)inspectionArena.exploreMagnified=on;
+  magnifyButton.setAttribute("aria-pressed",String(on));
+}
+function clearMagnifier() {
+  setMagnification(false);
+  magnifyButton.disabled=true;
+  magnifyButton.onclick=null;
+}
 const inspectionHelp=element("inspect-hint").textContent;
 
 function inspectionWorldName(key) {
@@ -209,11 +219,18 @@ function updateInspectionLabels() {
   inspectionView.setAttribute("aria-label",title);
 }
 
+function focusInspectionAfterTravel() {
+  inspectionView.focus({preventScroll:true});
+  // Arrival clues and the walk panel can resize the view on a phone.
+  inspection?.renderArrivalFrame?.();
+}
+
 function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   ++inspectionRequest;
   const current=inspection;
   inspection=null;
   if(!current)return;
+  clearMagnifier();
   previousCityButton.hidden=true;
   updateInspectionHeading();
   clearArrivalClue();
@@ -288,7 +305,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     };
     const place=inspectionArena.scene?.explorePlace;
     const postcardPlace=locatePostcardPlaces(layout,place);
-    let renderedPose;
+    let renderedPose, renderedAt;
     const scenicView=inspectionArena.scene?.scenicView;
     const sameRevision=returning && previousVisit.revision===layout.mapRevision;
     const savedCamera=sameRevision ? previousVisit.camera : null;
@@ -304,16 +321,19 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       clearArrivalClue();
       current.atScenicView=false;
       current.camera=new SoloCamera(layout,pose);
+      setMagnification(false);
     }
     function renderPose(pose,now) {
       inspectionArena.render(pose,[own],pose.yaw,now,false);
       renderedPose=pose;
+      renderedAt=now;
       updateInspectionHeading(pose.yaw);
     }
     function renderArrivalFrame() {
       // A postcard saved before the next animation frame must show the new destination.
       renderPose(current.camera.step(0,exploreTouch),performance.now());
     }
+    current.renderArrivalFrame=renderArrivalFrame;
     walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
@@ -326,8 +346,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           arrivalText.textContent=place.arrivalClue;
           arrival.hidden=false;
         }
-        inspectionView.focus({preventScroll:true});
-        renderArrivalFrame();
+        focusInspectionAfterTravel();
       };
       visitPlace.hidden=false;
     }
@@ -356,6 +375,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     draw(firstFrame);
     current.ready=true;
+    magnifyButton.disabled=false;
+    magnifyButton.onclick=()=>{
+      setMagnification(!inspectionArena.exploreMagnified);
+      // Keep the camera and animation instant from the displayed frame, including for immediate postcards.
+      renderPose(renderedPose,renderedAt);
+      inspectionView.focus({preventScroll:true});
+    };
     current.revision=layout.mapRevision;
     if(returning){
       current.previousVisit=null;
@@ -380,8 +406,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         current.atScenicView=true;
         arrivalText.textContent=scenicView.name;
         arrival.hidden=false;
-        inspectionView.focus({preventScroll:true});
-        renderArrivalFrame();
+        focusInspectionAfterTravel();
       };
       scenicButton.hidden=false;
     }
@@ -392,6 +417,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   }catch{
     if(inspection===current){
       current.failed=true;
+      clearMagnifier();
       cancelAnimationFrame(current.frame);
       updateInspectionHeading();
       journal.failed();

@@ -184,6 +184,7 @@ export class ArenaView {
     this.ctx=canvas.getContext("2d",{alpha:false});
     this.sky=paintSky();
     this.world=null;
+    this.exploreMagnified=false;
     this.pulseAt=-Infinity;
     this.heldDevice=new HeldDeviceView();
     this.catalogEffects=new CatalogEffectView();
@@ -242,7 +243,7 @@ export class ArenaView {
     const height=Math.max(1,Math.round(width*canvas.clientHeight/Math.max(1,canvas.clientWidth)));
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
     const scoped=active && this.scoped && player.activeSlot===scopeSlot;
-    const horizon=height/2, focal=Math.min(width*.77,height*1.25)*(scoped ? 3 : 1),eye=eyeHeight(camera);
+    const horizon=height/2, baseFocal=Math.min(width*.77,height*1.25)*(scoped ? 3 : 1),eye=eyeHeight(camera);
     const longMotion=this.heldDevice.observe(active && this.scene ? player : null,now);
     if(longMotion){
       // A crop anchored at the top keeps the canvas covered as the world dips.
@@ -250,15 +251,24 @@ export class ArenaView {
       ctx.save();ctx.translate(width*(1-zoom)/2,0);ctx.scale(zoom,zoom);
     }
 
-    const tileWidth=this.skyline?Math.round(Math.PI*2*focal):Math.round(width*1.25);
+    const magnified=!active && this.exploreMagnified;
+    // Background painters use their original frame coordinates, centred on the same optical axis as geometry.
+    if(magnified){
+      ctx.save();
+      ctx.translate(-width/2,-horizon);
+      ctx.scale(2,2);
+    }
+    const tileWidth=this.skyline?Math.round(Math.PI*2*baseFocal):Math.round(width*1.25);
     const scroll=this.skyline?(yaw/(2*Math.PI)+.25)*tileWidth-width/2:yaw/(2*Math.PI)*tileWidth*4;
     const offset=((scroll%tileWidth)+tileWidth)%tileWidth;
     for(let x=-offset;x<width;x+=tileWidth)ctx.drawImage(this.skyline||this.sky,x,0,tileWidth+1,horizon+1);
     const ground=ctx.createLinearGradient(0,horizon,0,height);
     ground.addColorStop(0,this.art.ground[0]);ground.addColorStop(.36,this.art.ground[1]);ground.addColorStop(1,this.art.ground[2]);
     ctx.fillStyle=ground;ctx.fillRect(0,horizon,width,height-horizon);
+    this.scene?.drawBackground?.(ctx,width,horizon,baseFocal,yaw);
+    if(magnified)ctx.restore();
     if(!this.scene)return;
-    this.scene.drawBackground?.(ctx,width,horizon,focal,yaw);
+    const focal=magnified?2*baseFocal:baseFocal;
     let visiblePlayers=active?this.movement.peers(players,player.id,now):players;
     if(active&&echoMarks?.length)visiblePlayers=visiblePlayers.map(peer=>echoAppearance(peer,echoMarks));
     if(this.deviceEffects!==deviceEffects){

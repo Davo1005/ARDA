@@ -228,11 +228,20 @@ Water passes through three suspended copper cups and lands in the receiving bowl
 
 From the bridge passage, walk east to the south door. Follow the two light screens around the receiving table, then stand on the bronze marks north of the chamber to compare the upright arch bays. Two players met at the table and walked out through opposite doors. [Player-eye gallery](../../game/verification/arda-worlds/opal-camera-obscura/chamber-walk.jpg) · [Touch walk](../../game/verification/arda-worlds/opal-camera-obscura/phone.png) · [Two players](../../game/verification/arda-worlds/opal-camera-obscura/two-players.jpg) · [Optical comparison](../../game/verification/arda-worlds/opal-camera-obscura/optical-orientation.json) · [Release checks](../../game/verification/arda-worlds/opal-camera-obscura/playtest.json)
 
-## Next in line
+## Magnifier for all 24 worlds
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | EXPLORE-MAGNIFIER | Browser UI · PM 10 | In any of the 24 worlds, toggle a 2× close-up from the spot where you stand. Keep the compass and camera footing, save the visible detail on a postcard, and restore the wide view after travel. Check touch and keyboard in both renderers. |
+
+Toggle **2×** while standing at any detail in Explore. The same button restores the wide angle. Players can walk, turn and save the enlarged view with the existing postcard controls. All 48 full-size wide scenic reference frames match the previous package in the two renderers. [Wide and close-up images](../../game/verification/arda-worlds/explore-magnifier/wide-to-close.jpg) · [Checks across the catalog](../../game/verification/arda-worlds/explore-magnifier/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
 | CINDER-MARBLED-ENDPAPER-COURT | Environment art · PM 06 | Exit the bindery into a paper-marbling court. Find the comb tracks in the bath and the matching pattern on a drying sheet. Walk past both racks to the north yard from either team, then return through the bindery. Check the print at eye height on a phone and revisit the original sewing frame. |
+| KILN-GLAZE-TEST-YARD | Environment art · PM 06 | Leave the cooling hall for a tile-testing yard. Follow three glaze samples from the raw clay board to matching fired tiles, then inspect the crackle in the glaze at 2×. Walk both ends from each team spawn and return to the firing cone rack. |
+| RAIN-GARDENS-SEED-EXCHANGE | Environment art · PM 06 | Walk from the seed hall to a covered seed exchange. Match three embossed seed packets with the plants in the adjacent trial beds and exit along the planting aisle. Check both approaches and photograph the packets on a phone. |
 
 Both teams walked through the bindery’s west exit to the marbling bath, passed between the two drying racks and left by the north yard. A 17-tooth comb draws a pattern through the bath. The two clipped sheets carry adjacent halves of that pattern. [Player-eye study](../../game/verification/arda-worlds/cinder-endpaper-court/marbling-study.jpg) · [Prototype geometry](../../game/verification/arda-worlds/cinder-endpaper-court/marbling-study.scene.js) · [Court layout and four prototype traversals](../../game/verification/arda-worlds/cinder-endpaper-court/collision-prototype.json)

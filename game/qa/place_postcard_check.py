@@ -247,9 +247,12 @@ def image_from_page(encoded):
     return Image.open(io.BytesIO(base64.b64decode(encoded.split(",", 1)[1]))).convert("RGB")
 
 
-def download(page, world, place, path):
+def download(page, world, place, path, trigger=None):
     with page.expect_download() as pending:
-        page.locator("#inspect-postcard").click()
+        if trigger is None:
+            page.locator("#inspect-postcard").click()
+        else:
+            trigger()
     file = pending.value
     assert file.suggested_filename == f"arda-{world}-postcard.png" and file.failure() is None
     file.save_as(path)

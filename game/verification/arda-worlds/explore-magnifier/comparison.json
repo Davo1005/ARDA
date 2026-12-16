@@ -1,0 +1,52 @@
+{
+  "packagePort": 5284,
+  "method": "Open Explore from the live lobby, walk the native collision camera to each standing position, capture the canvas, click #inspect-magnify with Playwright, verify aria-pressed changed from false to true and standing x,z,yaw stayed exactly equal, capture the same canvas, then click again and verify aria-pressed=false. Hashes are SHA-256 of 8-bit RGB pixels in row-major order.",
+  "comparison": "Pearson correlation of the wide frame central half-width and half-height vs the entire 2× frame. Resize both to 240×162 with Pillow bicubic and compare grayscale luminance.",
+  "sites": [
+    {
+      "world": "yerevan",
+      "standingXZAndYawRadians": [
+        -14.53,
+        31.93,
+        0.081636342
+      ],
+      "canvasPixels": [
+        1008,
+        681
+      ],
+      "wideRgbSha256": "67a7d6c0c48a0e02d1b30eb89854284e541a250b1c754230de7493be4911c269",
+      "closeRgbSha256": "c1acbd77a7b72436e0ebdfe216d4eab7d23a3aec850a631aad1092cd42fd7a44",
+      "wideCenterVsCloseCorrelation": 0.9926
+    },
+    {
+      "world": "cape-town",
+      "standingXZAndYawRadians": [
+        -15.81,
+        14.85,
+        -0.479011317
+      ],
+      "canvasPixels": [
+        1008,
+        681
+      ],
+      "wideRgbSha256": "683f5e06fc67be9ea1522c037583d2595d43679aceea7d1c2c9c6dbfc4cdee2e",
+      "closeRgbSha256": "00fe51864dd31d8a31e51ef54728fe50072ed15e8e30710d0f83c56f9d58e3da",
+      "wideCenterVsCloseCorrelation": 0.9834
+    },
+    {
+      "world": "opal-viaduct",
+      "standingXZAndYawRadians": [
+        20.96,
+        27.4,
+        0
+      ],
+      "canvasPixels": [
+        1008,
+        681
+      ],
+      "wideRgbSha256": "1532756e195ea54b205304964d2cf200d3c085a5849b726ecbd90215f96125a8",
+      "closeRgbSha256": "57a5c83e28aca69b035c3cdab6ca31ce6b3f9e196a6529e8b1eb3ba49c2bdb8b",
+      "wideCenterVsCloseCorrelation": 0.9781
+    }
+  ]
+}
