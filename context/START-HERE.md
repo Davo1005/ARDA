@@ -8,11 +8,17 @@
 
 Լոբբիում և ռաունդում հասանելի են հիմնադրի ընտրած 17 հրազենն ու չորս Chroma դանակները։ Մեկնարկային զենքը M4A4-ն է։ **Open loadout** ընտրացանկից կարելի է վերցնել նաև AWP-ն ու AK-47-ը։ AWP-ով մկնիկի աջ կոճակը պահելիս միանում է 3× նշանոցը։ WASD-ով շարժվելիս պահիր **Shift**՝ վազելու համար, կամ **Ctrl / C**՝ կքանստելու համար։ **K**-ն ընտրում է Chroma Crescent-ը։ Դանակը մեծացնում է շարժման արագությունը 18 տոկոսով։ Քաղաքների ավտոմատ ֆոնային ձայնն ու շարժման ձայնային էֆեկտները հեռացված են։ [Երկու խաղացողի կադրեր](../game/verification/arda-web/equipment-and-movement/player-views.jpg) · [Չափումներ](../game/verification/arda-web/equipment-and-movement/yerevan.json)։
 
+Լոբբիի հղման վերջում `?world=` պարամետրով կարելի է անմիջապես ընտրել 24 աշխարհներից ցանկացածը։ [Երևան](http://127.0.0.1:5081/?world=yerevan) · [Քեյփ Թաուն](http://127.0.0.1:5081/?world=cape-town) · [Kiln Arcade](http://127.0.0.1:5081/?world=kiln-arcade)։
+
+## Rain Gardens-ի սերմերի փոխանակման տաղավարը
+
+Բացիր [Rain Gardens-ի լոբբին](http://127.0.0.1:5081/?world=rain-gardens), ապա ընտրիր **Explore world → Visit Seed Exchange**։ Փայտե տաղավարում երեք փաթեթ կա։ Դրանց վրա պատկերված են նարնջագույն վաղենակ, կապույտ տերեփուկ և վարդագույն կոսմոս։ **2×** կոճակով մոտիկից նայիր ծաղկաթերթերին։ Մարգերի մոտ փնտրիր նույն ծաղիկը և փաթեթի վրայի մեկ, երկու կամ երեք գծիկը։ Մարգերի միջով արահետը հասնում է հյուսիսային ելքին։ **Scenic view**-ը վերադարձնում է անձրևաջրի մակարդակաչափի մոտ։ [Տաղավարն ու մարգերը](../game/verification/arda-worlds/rain-gardens-seed-exchange/exchange-walk.jpg) · [Հեռախոսով անցումը](../game/verification/arda-worlds/rain-gardens-seed-exchange/phone.png)։
+
+Հաջորդ գործը Salt Archive-ի աղի նմուշների սրահն է։ Նախատիպի երեք նմուշների կարմիր շերտն արդեն համընկնում է կտրվածքի գծագրին։ [Նախատիպը](../game/verification/arda-worlds/salt-core-gallery/core-study.jpg) · [Հանձնարարությունը](../tasks/engineering/city-exploration.md#next-in-line)։
+
 ## Kiln Arcade-ի ջնարակի փորձանմուշների բակը
 
 Ընտրիր **Archive → Kiln Arcade → Explore world → Visit Glaze Test Yard**։ Նայիր հում կավի երեք սալիկներին․ առաջինի վրա ծաղիկ է, երկրորդին՝ տերև, երրորդին՝ ալիքներ։ Հետո մոտեցիր թրծված նմուշներին ու գտիր նույն նշանները մեղրագույն, կանաչ և կապույտ ջնարակների տակ։ Կանաչ սալիկին **2×**-ով երևում են ջնարակի մանր ճաքերը։ Բակի հյուսիսային ելքի մոտ վառարանի հենակներով արկղն է։ **Scenic view** կոճակը վերադարձնում է թրծման կոների մոտ։ [Բակի պատկերները](../game/verification/arda-worlds/kiln-glaze-test-yard/yard-walk.jpg) · [Երթուղին հեռախոսով](../game/verification/arda-worlds/kiln-glaze-test-yard/phone.png)։
-
-Հաջորդ գործը Rain Gardens-ի սերմերի փոխանակման տաղավարն է։ Նախատիպում երեք փաթեթներն արդեն ունեն փորձամարգերի ծաղիկների նշանները։ Հաջորդ քայլը տաղավարն ու մարգերը խաղային քարտեզում տեղադրելն է և հեռախոսով ստուգելը, որ ամեն փաթեթից կարելի է գտնել համապատասխան մարգը։ [Նախատիպը](../game/verification/arda-worlds/rain-gardens-seed-exchange/seed-study.jpg) · [Հանձնարարությունը](../tasks/engineering/city-exploration.md#next-in-line)։
 
 ## Cinder Library-ի գրքակազմատան բակը
 

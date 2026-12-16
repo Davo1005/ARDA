@@ -252,12 +252,26 @@ Follow the sign on the bindery’s west door to the marbling bath. The two print
 
 Leave the cooling hall by the north door and follow the tiles to the greenware board. A rosette, leaf and wave on the unfired samples reappear on the honey, celadon and cobalt tiles. From the rack, follow the paving to the open sagger crate and the north yard. [Player-eye gallery](../../game/verification/arda-worlds/kiln-glaze-test-yard/yard-walk.jpg) · [Touch walk](../../game/verification/arda-worlds/kiln-glaze-test-yard/phone.png) · [Two players](../../game/verification/arda-worlds/kiln-glaze-test-yard/two-players.jpg) · [Release checks](../../game/verification/arda-worlds/kiln-glaze-test-yard/playtest.json)
 
-## Next in line
+## Rain Gardens seed exchange
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | RAIN-GARDENS-SEED-EXCHANGE | Environment art · PM 06 | Walk from the seed hall to a covered seed exchange. Match three embossed seed packets with the plants in the adjacent trial beds and exit along the planting aisle. Check both approaches and photograph the packets on a phone. |
+
+Take the seed hall’s north exit and follow the sprout markers to the cabinet. Find the calendula, cornflower and cosmos on the three packets. The same flower outlines and one, two or three tally marks identify their planting beds. The east crossing leads around the beds to the north exit. [Player views](../../game/verification/arda-worlds/rain-gardens-seed-exchange/exchange-walk.jpg) · [Touch walk](../../game/verification/arda-worlds/rain-gardens-seed-exchange/phone.png) · [Two-player walk](../../game/verification/arda-worlds/rain-gardens-seed-exchange/two-players.jpg) · [Release checks](../../game/verification/arda-worlds/rain-gardens-seed-exchange/playtest.json)
+
+## Standalone links to every world
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| WORLD-LOBBY-LINKS | Web client · PM 10 | Open a world URL directly from a message or draft preview. Select its city or archive world in the lobby, enter the same world in Explore and retain the choice through an account round trip. Test all 24 links, catalog retry, restricted modes and room invitations. |
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
 | SALT-ARCHIVE-CORE-GALLERY | Environment art · PM 06 | Walk from the imprint hall to three cut salt cores. Match a red seam across the cores to the section drawing on the wall, then return to the halite specimen case. Check the sightline at 1× and 2× and both team approaches. |
 | TIDEGLASS-FLOAT-GAUGING-CHANNEL | Environment art · PM 06 | Follow the float hall to a short gauging channel. Compare the two glass floats with the low and high marks on the staff gauge and walk back to the prism comparator. Check the gauge on a phone and the channel crossing from each team. |
+| EXPLORE-PINNED-POSTCARDS | Web client · PM 10 | Let a player keep a favorite camera postcard from any of the 24 worlds in the field journal. Save a Rain Gardens flower at 2×, then a city scene. Reopen both exact frames and captions after a reload, remove one, and check that saving a downloadable postcard still works when browser storage is full. |
 
-The Rain Gardens prototype places a covered seed cabinet and three trial beds east of the seed hall. Each packet carries the flower drawn from the same silhouette as its bed. Both teams walked from the seed hall or the north approach, through the planting aisle and back out at the opposite end. [Packet and trial bed study](../../game/verification/arda-worlds/rain-gardens-seed-exchange/seed-study.jpg) · [Prototype scene](../../game/verification/arda-worlds/rain-gardens-seed-exchange/seed-study.scene.js) · [Proposed layout and four crossings](../../game/verification/arda-worlds/rain-gardens-seed-exchange/collision-prototype.json)
+The Salt Archive prototype pairs three sawn salt cores with a section drawing. Follow the rust-colored seam from a numbered core to the dashed line with its matching tally. Both teams reached the drawing from the imprint hall and the north flats in the prototype. [Core and section study](../../game/verification/arda-worlds/salt-core-gallery/core-study.jpg) · [Prototype scene](../../game/verification/arda-worlds/salt-core-gallery/core-study.scene.js) · [Four route checks](../../game/verification/arda-worlds/salt-core-gallery/collision-prototype.json)

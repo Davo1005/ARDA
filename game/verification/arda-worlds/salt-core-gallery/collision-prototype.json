@@ -1,0 +1,255 @@
+{
+  "world": "salt-archive",
+  "stage": "Collision and section study",
+  "sourceMapSha256": "d44c5abb54bb34d14a7959a14aaa843e51caf481211d0ea6e5760cf795ad631e",
+  "addedRoom": {
+    "id": "core-gallery",
+    "x": 6.6,
+    "z": 20.75
+  },
+  "addedBlocks": [
+    {
+      "id": "core-one",
+      "kind": "furniture",
+      "x": 3.5,
+      "z": 22.9,
+      "w": 1.05,
+      "d": 0.9,
+      "h": 2.04
+    },
+    {
+      "id": "core-two",
+      "kind": "furniture",
+      "x": 6.6,
+      "z": 22.9,
+      "w": 1.05,
+      "d": 0.9,
+      "h": 2.04
+    },
+    {
+      "id": "core-three",
+      "kind": "furniture",
+      "x": 9.7,
+      "z": 22.9,
+      "w": 1.05,
+      "d": 0.9,
+      "h": 2.04
+    },
+    {
+      "id": "core-section-drawing",
+      "kind": "furniture",
+      "x": 6.6,
+      "z": 26.8,
+      "w": 5.3,
+      "d": 0.52,
+      "h": 2.56
+    }
+  ],
+  "routeFixture": {
+    "city": "salt-archive",
+    "room": "core-gallery",
+    "solid": "core-one",
+    "additionalSolids": [
+      "core-two",
+      "core-three",
+      "core-section-drawing"
+    ],
+    "cyan": [
+      [
+        12,
+        -5
+      ],
+      [
+        -6,
+        -5
+      ],
+      [
+        -6,
+        0
+      ],
+      [
+        -6,
+        5
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        18,
+        16
+      ],
+      [
+        13,
+        16
+      ]
+    ],
+    "amber": [
+      [
+        18,
+        16
+      ],
+      [
+        13,
+        16
+      ]
+    ],
+    "walk": [
+      [
+        12,
+        19.5
+      ],
+      [
+        9.7,
+        20.75
+      ],
+      [
+        6.6,
+        20.75
+      ],
+      [
+        3.5,
+        20.75
+      ],
+      [
+        2.05,
+        21.3
+      ],
+      [
+        2.03,
+        24.3
+      ],
+      [
+        3.45,
+        24.75
+      ],
+      [
+        6.6,
+        24.75
+      ],
+      [
+        9.85,
+        25.05
+      ],
+      [
+        10.6,
+        27.1
+      ],
+      [
+        10.6,
+        29.2
+      ]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          33,
+          -5
+        ],
+        [
+          33,
+          31
+        ],
+        [
+          10.6,
+          31
+        ]
+      ],
+      "amber": [
+        [
+          33,
+          5
+        ],
+        [
+          33,
+          31
+        ],
+        [
+          10.6,
+          31
+        ]
+      ]
+    }
+  },
+  "passes": [
+    "PASS salt-archive: cyan spawn through core-gallery to street at Position { X = 10.59997828039827, Y = 0, Z = 29.18893891795176 }",
+    "PASS salt-archive: amber spawn through core-gallery to street at Position { X = 10.59997828039827, Y = 0, Z = 29.18893891795176 }",
+    "PASS salt-archive: cyan reverse entrance through core-gallery to street at Position { X = 11.990052685254188, Y = 0, Z = 19.505380280825545 }",
+    "PASS salt-archive: amber reverse entrance through core-gallery to street at Position { X = 11.990052685254188, Y = 0, Z = 19.505380280825545 }"
+  ],
+  "minimumSpawnClearanceMetres": 13.934,
+  "acceptance": [
+    "Read the rust-red band height on each of the three cut cores and locate the matching depth on the section drawing. Check that the same three sample marks identify the cores in both views.",
+    "Walk from the imprint hall and the north flats with either team. Keep the original halite specimen case and both east entrances available."
+  ],
+  "visualStudy": {
+    "scene": "core-study.scene.js",
+    "gallery": "core-study.jpg",
+    "nativeViews": {
+      "cores": [
+        6.6,
+        15.4,
+        0
+      ],
+      "sample": [
+        6.6,
+        20.55,
+        0
+      ],
+      "drawing": [
+        12.12,
+        22.25,
+        -0.89
+      ],
+      "line": [
+        8.12,
+        22.45,
+        0.085
+      ]
+    },
+    "detailViews": [
+      "sample",
+      "line"
+    ],
+    "detailZoom": 2,
+    "mesh": {
+      "faces": 1811,
+      "minFirstTriangleCross": 9.60000000000286e-05
+    }
+  },
+  "sectionStudy": {
+    "coreHeightMetres": 1.32,
+    "chartHeightMetres": 1.29,
+    "markerBed": "Rust bed boundaries are 0.034 below and 0.032 above the normalized datum on both the cut specimens and the drawing.",
+    "sampleMarks": [
+      {
+        "tally": 1,
+        "coreXMetres": 3.5,
+        "sectionBoardXMetres": 4.82317,
+        "rustBandDatumRatio": 0.4424,
+        "specimenDatumHeightMetres": 1.24196,
+        "drawingDatumHeightMetres": 1.42569
+      },
+      {
+        "tally": 2,
+        "coreXMetres": 6.6,
+        "sectionBoardXMetres": 6.6,
+        "rustBandDatumRatio": 0.64788,
+        "specimenDatumHeightMetres": 1.5132,
+        "drawingDatumHeightMetres": 1.69076
+      },
+      {
+        "tally": 3,
+        "coreXMetres": 9.7,
+        "sectionBoardXMetres": 8.37683,
+        "rustBandDatumRatio": 0.77315,
+        "specimenDatumHeightMetres": 1.67856,
+        "drawingDatumHeightMetres": 1.85236
+      }
+    ]
+  }
+}

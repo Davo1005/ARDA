@@ -74,6 +74,16 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Standalone world links
+
+A single `world` query value on a URL without a room initializes the lobby’s world preference. The catalog validates the key, and the existing mode filter chooses an eligible world. Archive selection expands automatically. Room invitations keep their host-controlled configuration, and the account-return draft restores a manually changed selection. Run the focused check with `python game/qa/world_link_check.py http://127.0.0.1:5081`. [Verification](../game/verification/arda-worlds/world-lobby-links/playtest.json)
+
+### Rain Gardens seed exchange
+
+The seed hall’s north exit leads to a cabinet and three trial beds on the east side of the nursery. The game uses the map’s four furniture footprints for player movement. The postcard caption follows the paved outline and clears at both exits. Packet embossing and flower heads use the same petal patterns. Players can match the plants by shape and tally mark as well as color. [Packet and bed comparison](../game/verification/arda-worlds/rain-gardens-seed-exchange/flower-match.json) · [Release checks](../game/verification/arda-worlds/rain-gardens-seed-exchange/playtest.json)
+
+The pavilion builder now selects walls and partitions before adding plaster, slate bases and timber trim. The cabinet and bed models provide their own visible geometry. A standing camera can see all three packet embossings and their matching plants. The same five original meshes and placements still render the stilling well, with an identical 920 × 600 reference frame. [Two-player views](../game/verification/arda-worlds/rain-gardens-seed-exchange/two-players.jpg)
+
 ### Kiln Arcade glaze test yard
 
 Follow the ceramic sign on the north cooling door to the greenware board, fired samples and open sagger crate. Each of the three exhibits uses the footprint in the map. Explore uses the paved perimeter, player height and furniture footprints to select the yard postcard caption. The raw and fired samples share stamp designs. The celadon tile also has a fine network of cracks that can be inspected with the Explore magnifier. [Stamp and relief comparison](../game/verification/arda-worlds/kiln-glaze-test-yard/stamp-match.json) · [Yard views](../game/verification/arda-worlds/kiln-glaze-test-yard/yard-walk.jpg) · [Playtest](../game/verification/arda-worlds/kiln-glaze-test-yard/playtest.json)

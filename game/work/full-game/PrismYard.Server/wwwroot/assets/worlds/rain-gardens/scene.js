@@ -1,3 +1,5 @@
+import {buildExchangeYard,exchangeYardMaterials} from "./exchange-yard.js";
+import {buildSeedExhibits,seedExhibitMaterials} from "./seed-exhibits.js";
 import {withLandmark} from "./scenic-detail.js";
 import {box,face,instance,mesh,strut} from "../../depot/geometry.js";
 import layout from "../../maps/rain-gardens.json" with {type:"json"};
@@ -77,6 +79,7 @@ for(const sign of [-1,1]){
 }
 
 for(const b of layout.blocks){
+  if(b.kind!=="wall" && b.kind!=="partition")continue;
   const mat=b.x>1?"seedPlaster":"plaster";
   box(shell,mat,b.x,b.h/2,b.z,b.w,b.h,b.d);
   box(shell,"slate",b.x,.20,b.z,b.w+.022,.40,b.d+.022);
@@ -138,4 +141,15 @@ for(const flank of [-1,1])for(let i=-4;i<=4;i++){
 }
 const originalScene={materials,meshes,instances,lighting:{direction:[-.33,.88,.33],color:"#f0f2dc",ambient:"#d6e4df"}};
 
-export const worldScene=withLandmark(originalScene);
+const garden=withLandmark(originalScene);
+const exchange=[buildExchangeYard(),buildSeedExhibits()];
+export const worldScene={
+  ...garden,
+  materials:{...garden.materials,...exchangeYardMaterials,...seedExhibitMaterials},
+  meshes:[...garden.meshes,...exchange],
+  instances:[...garden.instances,...exchange.map(part=>instance(part.id,0,0,0))],
+  explorePlace:{
+    name:"Seed Exchange",x:23,z:15,yaw:Math.atan2(4.75,2.8),
+    arrivalClue:"Match the flower on each seed packet to its trial bed. Follow the timber crossings between the rows."
+  }
+};

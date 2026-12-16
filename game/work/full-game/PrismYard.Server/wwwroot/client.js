@@ -71,6 +71,7 @@ const accountReturn=takeAccountReturn(performance.getEntriesByType("navigation")
 const inviteParams=new URLSearchParams(location.search);
 const inviteRooms=inviteParams.getAll("room");
 const inviteWorlds=inviteParams.getAll("world");
+const linkedWorld=inviteRooms.length===0 && inviteWorlds.length===1 ? inviteWorlds[0] : null;
 const inviteRoom=inviteRooms.length===1&&validRoomCode(inviteRooms[0])?inviteRooms[0].toUpperCase():null;
 if(inviteRoom)roomField.value=inviteRoom;
 const worldField=element("world"), sizeField=element("team-size"), outfits=element("outfit");
@@ -86,7 +87,7 @@ import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
 let archiveOpen=false;
-let worldChoices=[],creationMode="casual",creationWorld="yerevan",preferredTeamSize=sizeField.value;
+let worldChoices=[],creationMode="casual",creationWorld=linkedWorld || "yerevan",preferredTeamSize=sizeField.value;
 let worldListRequest=null;
 const accessField=element("room-access-mode"), accessStatus=element("room-access-status");
 let admissionRequest=null, admissionTimer, inheritedAccess=false, creationAccess="open";
@@ -898,6 +899,7 @@ async function loadWorldChoices() {
     const worlds=Array.isArray(catalog)?catalog:catalog.worlds;
     worldChoices=worlds.filter(world=>typeof world.key==="string"&&world.key&&typeof world.name==="string"&&world.name);
     if(!worldChoices.length)throw new Error("No worlds available");
+    if(!worldChoices.some(world=>world.key===creationWorld))creationWorld="yerevan";
     modeChoices=choices;
     if(!modeChoices.some(mode=>mode.key===creationMode))creationMode=modeChoices[0].key;
     renderModes(element("arda-mode-options"),modeChoices);

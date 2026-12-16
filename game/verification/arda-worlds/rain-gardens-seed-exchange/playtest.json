@@ -1,0 +1,1962 @@
+{
+  "world": "rain-gardens",
+  "mapRevision": "7358a0cb7204bc224de85312b83cb12a2cb4745f6571044bfd70957dc3658754",
+  "previousMapRevision": "ea4a7422dc5f4163736c27870d8e646f4defe994800d78d01a63f118e2da8bcf",
+  "package": {
+    "mapRevision": "7358a0cb7204bc224de85312b83cb12a2cb4745f6571044bfd70957dc3658754",
+    "worlds": 24,
+    "unchangedOtherWorlds": 23,
+    "sourceAssetsInPackage": 829,
+    "httpAssets": {
+      "assets/maps/rain-gardens.json": "da33e1cd29e6f1343824f3333290d3850c70310d4c8b5b792032816e001d25ac",
+      "postcard-places.js": "908b275f94a7298eac17480628d65d520fd6e86472976befe97dcf85b9257df7",
+      "assets/worlds/rain-gardens/exchange-yard-outline.js": "596a68b67d7916433cd16b0cabdde1b4f6c584e829201993f3efcde77afed84e",
+      "assets/worlds/rain-gardens/exchange-yard.js": "a8c457520cb986a97aafaed4ce9b7dd8da529e8169cee97eb693c318a1e17ed9",
+      "assets/worlds/rain-gardens/scene.js": "12c43c781a87d2ffde6263449fce74e670ab4af41e7d8d4b4da6a6237da40071",
+      "assets/worlds/rain-gardens/scenic-detail.js": "f53a5c2bc1d3b04cd9445ede7fee97fee5f771e2242226a2156994f3604d6c01",
+      "assets/worlds/rain-gardens/seed-exhibits.js": "3d224d2daaf3b48b00bd93955051a81603964417d41daab48ee95e84f1635014"
+    }
+  },
+  "assembly": "95afe969faec8013a7c9cfe92ed5e3382655501a24e1ff7f8718ee2edb03b717",
+  "routes": 132,
+  "residentialChecks": 13,
+  "worldTraversals": [
+    "PASS rain-gardens: cyan spawn through seed-exchange to street at Position { X = 31.990859086276096, Y = 0, Z = 24.69298732603574 }",
+    "PASS rain-gardens: amber spawn through seed-exchange to street at Position { X = 31.990859086276096, Y = 0, Z = 24.69298732603574 }",
+    "PASS rain-gardens: cyan reverse entrance through seed-exchange to street at Position { X = 23.011236907331355, Y = 0, Z = 15.000985251806803 }",
+    "PASS rain-gardens: amber reverse entrance through seed-exchange to street at Position { X = 23.011236907331355, Y = 0, Z = 15.000985251806803 }",
+    "PASS rain-gardens: cyan spawn through seed-hall to street at Position { X = 7.999999962341177, Y = 0, Z = 14.988947086300307 }",
+    "PASS rain-gardens: amber spawn through seed-hall to street at Position { X = 7.999999962341177, Y = 0, Z = 14.988947086300307 }",
+    "PASS rain-gardens: cyan reverse entrance through seed-hall to street at Position { X = -19.988947077595324, Y = 0, Z = -2.999999969326699 }",
+    "PASS rain-gardens: amber reverse entrance through seed-hall to street at Position { X = -19.988947077595324, Y = 0, Z = -2.999999969326699 }"
+  ],
+  "walkableSquareMetres": {
+    "before": 12181,
+    "after": 12136.375,
+    "sampleStep": 0.25
+  },
+  "unchangedMeshesAndPlacements": 5,
+  "newMeshes": {
+    "rain-gardens-exchange-yard": {
+      "mesh": "990764324acf43a544306077892373ddddb53e4f87c90c97508797ce145f9b6f",
+      "position": "325c7613cd58ccaff01f5e0a5593cbc14961d50bb47c575b42d4265a7f10939f",
+      "faces": 343
+    },
+    "rain-gardens-seed-exhibits": {
+      "mesh": "31aef163c813ff0d44c857d1510a7a2631da8977efd6d73c3d0c0f27869ec7c5",
+      "position": "6a87559eb27cd9e5f1716ad2d4a4c03fa53c0236315ce5eeb48d7da81dee3fb9",
+      "faces": 3639
+    }
+  },
+  "rainfallStillingWell": {
+    "pose": {
+      "name": "Rainfall stilling well",
+      "x": -17.9,
+      "z": -1.15,
+      "yaw": 0.98535
+    },
+    "frame": [
+      920,
+      600
+    ],
+    "changedPixels": 0,
+    "changedBounds": null
+  },
+  "yardPhysics": {
+    "world": "rain-gardens",
+    "build": "seed-exchange-release",
+    "serverSha256": "95afe969faec8013a7c9cfe92ed5e3382655501a24e1ff7f8718ee2edb03b717",
+    "mapSha256": "da33e1cd29e6f1343824f3333290d3850c70310d4c8b5b792032816e001d25ac",
+    "radius": 0.45,
+    "passes": true,
+    "method": "Published Arena sweep and 60 Hz grounded Player.Move; three seconds of sustained contact on every side.",
+    "routes": [
+      {
+        "team": "cyan",
+        "reverse": false,
+        "stops": 12,
+        "groundSamples": 1085,
+        "feet": {
+          "X": 31.990859086276096,
+          "Y": 0,
+          "Z": 24.69298732603574
+        },
+        "routeLength": 29.681686873098744,
+        "returnedThroughSeedAndMeasuringHalls": false
+      },
+      {
+        "team": "cyan",
+        "reverse": true,
+        "stops": 12,
+        "groundSamples": 2316,
+        "feet": {
+          "X": -19.988947077595324,
+          "Y": 0,
+          "Z": -2.999999969326699
+        },
+        "routeLength": 29.677153895728694,
+        "returnedThroughSeedAndMeasuringHalls": true
+      },
+      {
+        "team": "amber",
+        "reverse": false,
+        "stops": 12,
+        "groundSamples": 1085,
+        "feet": {
+          "X": 31.990859086276096,
+          "Y": 0,
+          "Z": 24.69298732603574
+        },
+        "routeLength": 29.68168686631395,
+        "returnedThroughSeedAndMeasuringHalls": false
+      },
+      {
+        "team": "amber",
+        "reverse": true,
+        "stops": 12,
+        "groundSamples": 2316,
+        "feet": {
+          "X": -19.988947077595324,
+          "Y": 0,
+          "Z": -2.999999969326699
+        },
+        "routeLength": 29.67715385895243,
+        "returnedThroughSeedAndMeasuringHalls": true
+      }
+    ],
+    "contacts": [
+      {
+        "id": "exchange-seed-cabinet",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 25.3,
+        "feet": {
+          "X": 25.3,
+          "Y": 0,
+          "Z": 17.790702411235177
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-seed-cabinet",
+        "side": "west",
+        "rimOffset": -0.3145,
+        "contact": 25.3,
+        "feet": {
+          "X": 25.3,
+          "Y": 0,
+          "Z": 17.496596524612833
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-seed-cabinet",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 30.2,
+        "feet": {
+          "X": 30.2,
+          "Y": 0,
+          "Z": 17.83100875703026
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-seed-cabinet",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 16.98,
+        "feet": {
+          "X": 27.739694019771896,
+          "Y": 0,
+          "Z": 16.98
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-seed-cabinet",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 18.62,
+        "feet": {
+          "X": 27.752022712237586,
+          "Y": 0,
+          "Z": 18.62
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-calendula-bed",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 30.35,
+        "feet": {
+          "X": 30.35,
+          "Y": 0,
+          "Z": 12.60809791799933
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-calendula-bed",
+        "side": "west",
+        "rimOffset": -0.57375,
+        "contact": 30.35,
+        "feet": {
+          "X": 30.35,
+          "Y": 0,
+          "Z": 12.037807287675616
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-calendula-bed",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 35.65,
+        "feet": {
+          "X": 35.65,
+          "Y": 0,
+          "Z": 12.611630970172076
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-calendula-bed",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 11.475,
+        "feet": {
+          "X": 32.9889772221193,
+          "Y": 0,
+          "Z": 11.475
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-calendula-bed",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 13.725,
+        "feet": {
+          "X": 32.98826086350958,
+          "Y": 0,
+          "Z": 13.725
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cornflower-bed",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 30.35,
+        "feet": {
+          "X": 30.35,
+          "Y": 0,
+          "Z": 16.63843455288365
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cornflower-bed",
+        "side": "west",
+        "rimOffset": -0.57375,
+        "contact": 30.35,
+        "feet": {
+          "X": 30.35,
+          "Y": 0,
+          "Z": 16.087318709331537
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cornflower-bed",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 35.65,
+        "feet": {
+          "X": 35.65,
+          "Y": 0,
+          "Z": 16.638911154052575
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cornflower-bed",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 15.524999999999999,
+        "feet": {
+          "X": 32.999723845325995,
+          "Y": 0,
+          "Z": 15.524999999999999
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cornflower-bed",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 17.775,
+        "feet": {
+          "X": 32.9883700341608,
+          "Y": 0,
+          "Z": 17.775
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cosmos-bed",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 30.35,
+        "feet": {
+          "X": 30.35,
+          "Y": 0,
+          "Z": 20.711624235219194
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cosmos-bed",
+        "side": "west",
+        "rimOffset": -0.57375,
+        "contact": 30.35,
+        "feet": {
+          "X": 30.35,
+          "Y": 0,
+          "Z": 20.137895816300407
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cosmos-bed",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 35.65,
+        "feet": {
+          "X": 35.65,
+          "Y": 0,
+          "Z": 20.71080633018819
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cosmos-bed",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 19.575,
+        "feet": {
+          "X": 32.989194714724206,
+          "Y": 0,
+          "Z": 19.575
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "exchange-cosmos-bed",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 21.825,
+        "feet": {
+          "X": 32.995237675953526,
+          "Y": 0,
+          "Z": 21.825
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      }
+    ],
+    "oldRoutes": [
+      {
+        "team": "cyan",
+        "index": 0,
+        "visits": 16,
+        "groundSamples": 2139
+      },
+      {
+        "team": "cyan",
+        "index": 1,
+        "visits": 6,
+        "groundSamples": 1449
+      },
+      {
+        "team": "cyan",
+        "index": 2,
+        "visits": 10,
+        "groundSamples": 2726
+      },
+      {
+        "team": "amber",
+        "index": 0,
+        "visits": 16,
+        "groundSamples": 1947
+      },
+      {
+        "team": "amber",
+        "index": 1,
+        "visits": 6,
+        "groundSamples": 1257
+      },
+      {
+        "team": "amber",
+        "index": 2,
+        "visits": 10,
+        "groundSamples": 2533
+      }
+    ],
+    "spawns": [
+      {
+        "team": "cyan",
+        "slot": 0,
+        "feet": {
+          "X": -20,
+          "Y": 0,
+          "Z": -3
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "feet": {
+          "X": -23,
+          "Y": 0,
+          "Z": 0
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 2,
+        "feet": {
+          "X": -23,
+          "Y": 0,
+          "Z": -6
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 3,
+        "feet": {
+          "X": -26,
+          "Y": 0,
+          "Z": 3
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 4,
+        "feet": {
+          "X": -26,
+          "Y": 0,
+          "Z": -9
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 5,
+        "feet": {
+          "X": -29,
+          "Y": 0,
+          "Z": 6
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 6,
+        "feet": {
+          "X": -29,
+          "Y": 0,
+          "Z": -12
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 7,
+        "feet": {
+          "X": -32,
+          "Y": 0,
+          "Z": -3
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 0,
+        "feet": {
+          "X": 8,
+          "Y": 0,
+          "Z": 15
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 1,
+        "feet": {
+          "X": 11,
+          "Y": 0,
+          "Z": 18
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 2,
+        "feet": {
+          "X": 5,
+          "Y": 0,
+          "Z": 18
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 3,
+        "feet": {
+          "X": 14,
+          "Y": 0,
+          "Z": 21
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 4,
+        "feet": {
+          "X": 2,
+          "Y": 0,
+          "Z": 21
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 5,
+        "feet": {
+          "X": 17,
+          "Y": 0,
+          "Z": 24
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 6,
+        "feet": {
+          "X": -1,
+          "Y": 0,
+          "Z": 24
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 7,
+        "feet": {
+          "X": 8,
+          "Y": 0,
+          "Z": 27
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      }
+    ],
+    "servedPackage": {
+      "origin": "http://127.0.0.1:5304",
+      "revision": "7358a0cb7204bc224de85312b83cb12a2cb4745f6571044bfd70957dc3658754",
+      "httpMatchesPackageAndSources": true
+    }
+  },
+  "flowerComparison": "flower-match.json",
+  "portraitTouchWalk": {
+    "input": "Chromium portrait touch",
+    "viewport": [
+      390,
+      844
+    ],
+    "approach": [
+      [
+        -17.9,
+        -1.15
+      ],
+      [
+        -18,
+        -3
+      ],
+      [
+        -14,
+        -3
+      ],
+      [
+        -7,
+        -3
+      ],
+      [
+        -7,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        21,
+        15
+      ],
+      [
+        23,
+        15
+      ]
+    ],
+    "approachFeet": [
+      [
+        -17.9,
+        0,
+        -1.15
+      ],
+      [
+        -17.835,
+        0,
+        -3.211
+      ],
+      [
+        -13.984,
+        0,
+        -3.092
+      ],
+      [
+        -7.227,
+        0,
+        -3.146
+      ],
+      [
+        -7.094,
+        0,
+        3.022
+      ],
+      [
+        -0.194,
+        0,
+        3.115
+      ],
+      [
+        8.197,
+        0,
+        2.848
+      ],
+      [
+        7.953,
+        0,
+        8.153
+      ],
+      [
+        8.096,
+        0,
+        14.874
+      ],
+      [
+        20.826,
+        0,
+        15.048
+      ],
+      [
+        23.201,
+        0,
+        14.834
+      ]
+    ],
+    "route": [
+      [
+        23,
+        15
+      ],
+      [
+        26.4,
+        15.3
+      ],
+      [
+        27.75,
+        15.2
+      ],
+      [
+        29.35,
+        15.4
+      ],
+      [
+        32,
+        14.55
+      ],
+      [
+        35.95,
+        14.55
+      ],
+      [
+        35.95,
+        18.55
+      ],
+      [
+        32.2,
+        18.55
+      ],
+      [
+        30.15,
+        19
+      ],
+      [
+        29.9,
+        20.8
+      ],
+      [
+        29.9,
+        23.1
+      ],
+      [
+        32,
+        24.7
+      ]
+    ],
+    "outward": [
+      [
+        23.201,
+        0,
+        14.834
+      ],
+      [
+        26.504,
+        0,
+        15.364
+      ],
+      [
+        27.598,
+        0,
+        15.251
+      ],
+      [
+        29.091,
+        0,
+        15.381
+      ],
+      [
+        31.931,
+        0,
+        14.655
+      ],
+      [
+        35.99,
+        0,
+        14.79
+      ],
+      [
+        35.862,
+        0,
+        18.541
+      ],
+      [
+        32.215,
+        0,
+        18.596
+      ],
+      [
+        30.362,
+        0,
+        19.012
+      ],
+      [
+        29.741,
+        0,
+        20.935
+      ],
+      [
+        29.825,
+        0,
+        23.232
+      ],
+      [
+        32.034,
+        0,
+        24.764
+      ]
+    ],
+    "backward": [
+      [
+        29.858,
+        0,
+        22.979
+      ],
+      [
+        29.916,
+        0,
+        20.902
+      ],
+      [
+        30.112,
+        0,
+        18.912
+      ],
+      [
+        32.08,
+        0,
+        18.579
+      ],
+      [
+        35.848,
+        0,
+        18.67
+      ],
+      [
+        36.042,
+        0,
+        14.674
+      ],
+      [
+        32.041,
+        0,
+        14.628
+      ],
+      [
+        29.274,
+        0,
+        15.369
+      ],
+      [
+        27.68,
+        0,
+        15.228
+      ],
+      [
+        26.597,
+        0,
+        15.425
+      ],
+      [
+        23.137,
+        0,
+        15.089
+      ],
+      [
+        20.876,
+        0,
+        15.235
+      ],
+      [
+        7.822,
+        0,
+        15.039
+      ],
+      [
+        8.076,
+        0,
+        8.081
+      ],
+      [
+        8.117,
+        0,
+        2.997
+      ]
+    ],
+    "visitPose": [
+      23,
+      0,
+      15,
+      1.0381527195653797
+    ],
+    "magnified": [
+      "calendula-packet",
+      "cornflower-packet",
+      "cosmos-packet",
+      "calendula",
+      "cornflower",
+      "cosmos"
+    ],
+    "stamps": 0,
+    "browserErrors": []
+  },
+  "multiplayer": {
+    "sharedStops": 15,
+    "meeting": {
+      "cyanTargetXZ": [
+        35.95,
+        14.55
+      ],
+      "amberTargetXZ": [
+        33.8,
+        14.67
+      ],
+      "cyan": [
+        [
+          35.8998,
+          0,
+          14.55
+        ],
+        [
+          35.8998,
+          0,
+          14.55
+        ]
+      ],
+      "amber": [
+        [
+          33.8596,
+          0,
+          14.6683
+        ],
+        [
+          33.8596,
+          0,
+          14.6683
+        ]
+      ]
+    },
+    "oppositeExits": {
+      "cyanTargetXZ": [
+        32,
+        27
+      ],
+      "amberTargetXZ": [
+        21,
+        15
+      ],
+      "cyan": [
+        [
+          31.9982,
+          0,
+          26.9264
+        ],
+        [
+          31.9982,
+          0,
+          26.9264
+        ]
+      ],
+      "amber": [
+        [
+          21.0488,
+          0,
+          15.0001
+        ],
+        [
+          21.0488,
+          0,
+          15.0001
+        ]
+      ]
+    },
+    "browserErrors": []
+  },
+  "exactPostcardDownloads": 546,
+  "placePostcards": {
+    "normal": {
+      "exactFrameDownloads": 125,
+      "court": [
+        {
+          "file": "exchange-approach.png",
+          "world": "rain-gardens",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            23,
+            0,
+            15,
+            1.0381527195653797
+          ],
+          "sha256": "2a6c7391b534402cf15540b8c6082f8cdde6f4b84e6d475a65017e35a4caae33"
+        },
+        {
+          "file": "exchange-cabinet.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            26.210434691375273,
+            0,
+            12.965802133700157,
+            0.3481527195653792
+          ],
+          "sha256": "64471fb52bd62b6ab61f51baa61d73b54546085eb9861c934d6f25eade8ffc54",
+          "seedExchangeEdgesBedsAndArchiveChecks": true
+        },
+        {
+          "file": "exchange-beds.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            28.165621607301688,
+            0,
+            11.202534234815802,
+            0.6547427195653525
+          ],
+          "sha256": "d83c56cef78c60d5030cf7008c4416ca70305bb6bc286844bfa332eae403e400"
+        },
+        {
+          "file": "exchange-packet.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            27.694680924655334,
+            0,
+            15.870847495194676,
+            0.07974271956535228
+          ],
+          "sha256": "707281a7a3010eb0d9b8320f01045e7090167486b1dd6f692e8c11b2fb0acc2f"
+        },
+        {
+          "file": "exchange-packet-2x.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            27.694680924655334,
+            0,
+            15.870847495194676,
+            0.07974271956535228
+          ],
+          "sha256": "fecac2d5b4354c8f2509745a7f5e75f1076229ed81ae08b60c0bba6c3b2450cb",
+          "seedPacketCenteredCropError": 0.14328342013888887
+        },
+        {
+          "file": "exchange-calendula.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            29.63747936398013,
+            0,
+            14.734099244866078,
+            2.0349727195653657
+          ],
+          "sha256": "93ac9a61660c405ca1c1569b8a4c608d3c5ad70313e721991da03b9b741bb71e"
+        },
+        {
+          "file": "exchange-cornflower.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            35.78410120151255,
+            0,
+            14.544806065627292,
+            -0.8786672804346077
+          ],
+          "sha256": "b633f4bc51a7b6df1838940a8e200ee4f298a4d022f00fdb5bf20a390aa5f1f6"
+        },
+        {
+          "file": "exchange-cosmos.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            33.5920044502951,
+            0,
+            18.444571451316154,
+            -0.3034372804345944
+          ],
+          "sha256": "fd94c21effd3677dcf87c3396bc034abc73c9c68e188b7177a595fae447e37e0"
+        },
+        {
+          "file": "exchange-north.png",
+          "world": "rain-gardens",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            31.880546226586052,
+            0,
+            24.57902768917302,
+            -3.1013872804345954
+          ],
+          "sha256": "b7ffbf6410e9a79be73f5069c331dbaf94cabe9ba5546127eca68f87aa505019"
+        },
+        {
+          "file": "exchange-seed-hall.png",
+          "world": "rain-gardens",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            7.947056123619486,
+            0,
+            3.177539958753736,
+            -1.6447972804346216
+          ],
+          "sha256": "f5164ea3ac3d8b66f46aa3a3cdb9c38669bc928f20089f750353ddd37cd6cb29"
+        },
+        {
+          "file": "exchange-measuring-hall.png",
+          "world": "rain-gardens",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -6.929689759946907,
+            0,
+            -2.8211409825749674,
+            -1.6447972804346216
+          ],
+          "sha256": "2ef2a29dec90a6307e131b917a396e9a53a857111d6801cee9b0b65d231cfcd4"
+        },
+        {
+          "file": "exchange-well.png",
+          "world": "rain-gardens",
+          "caption": "Rainfall stilling well",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -17.9,
+            0,
+            -1.15,
+            0.98535
+          ],
+          "sha256": "1cf20de278954c4af217053f1bc0537d1e303e18ae7f0cd6cfb61bdb501e5319"
+        }
+      ]
+    },
+    "software": {
+      "exactFrameDownloads": 125,
+      "court": [
+        {
+          "file": "exchange-approach.png",
+          "world": "rain-gardens",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            23,
+            0,
+            15,
+            1.0381527195653797
+          ],
+          "sha256": "8cee1f1583a2ad3a0fd8bfff7e37b3aa8d0e83364a705ff0da601f10f3094240"
+        },
+        {
+          "file": "exchange-cabinet.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            26.210130003878334,
+            0,
+            12.966319014275804,
+            0.3481527195653793
+          ],
+          "sha256": "a418d193cef62f9708b7abf2948c700865b5dc89a26f3bce3c9917bf6cabbf30",
+          "seedExchangeEdgesBedsAndArchiveChecks": true
+        },
+        {
+          "file": "exchange-beds.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            28.16572595486536,
+            0,
+            11.20267699035886,
+            0.6547427195654865
+          ],
+          "sha256": "db1e3bf016170a006a2168f117ae2c14eccb885869e3dfa9590fce997f49e3e8"
+        },
+        {
+          "file": "exchange-packet.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            27.694550760969502,
+            0,
+            15.872774908821054,
+            0.0797427195654864
+          ],
+          "sha256": "a26c1bd98cea865868ff04d45a6773b02d19e3a1559a1c058aae168837210862"
+        },
+        {
+          "file": "exchange-packet-2x.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            27.694550760969502,
+            0,
+            15.872774908821054,
+            0.0797427195654864
+          ],
+          "sha256": "67b309208ada6a2479ef18f6711a24761305d47620ba12d27b72997e50ee4caa",
+          "seedPacketCenteredCropError": 0.5250108506944444
+        },
+        {
+          "file": "exchange-calendula.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            29.638545973775642,
+            0,
+            14.73658457040657,
+            2.0347427195654846
+          ],
+          "sha256": "f62dcacfbe5ffeef8e03e6c5de0c23072d25e73d05f88ad6137fd5885b823872"
+        },
+        {
+          "file": "exchange-cornflower.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            35.78459288372957,
+            0,
+            14.54782846999886,
+            -0.8786672804345406
+          ],
+          "sha256": "f166a7da3ab0bc202e851e162610030f20408b183f902f9e7b6650bd18333485"
+        },
+        {
+          "file": "exchange-cosmos.png",
+          "world": "rain-gardens",
+          "caption": "Seed Exchange",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            33.59192051550558,
+            0,
+            18.448697764225596,
+            -0.3036672804345401
+          ],
+          "sha256": "3f8cf841652249c583315b0f8f18df934f4c60d5a56da5506fb227124edace76"
+        },
+        {
+          "file": "exchange-north.png",
+          "world": "rain-gardens",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            31.875260071818772,
+            0,
+            24.582454822624793,
+            -3.102077280434433
+          ],
+          "sha256": "c63526f85c72874c477fa1336956807d1b68ea3215bef01607bcd1c2ddcda008"
+        },
+        {
+          "file": "exchange-seed-hall.png",
+          "world": "rain-gardens",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            7.940559651730449,
+            0,
+            3.1712909940859553,
+            -1.6452572804345122
+          ],
+          "sha256": "a1f429556e92ad2452ac0dc5f6006aaa3c9464766e3fc5b7fe4a5012aebec1c9"
+        },
+        {
+          "file": "exchange-measuring-hall.png",
+          "world": "rain-gardens",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -6.9322403844732055,
+            0,
+            -2.8332933388244883,
+            -1.6452572804345122
+          ],
+          "sha256": "0e2da7ea815668b7daf3b3006805ba0d439b6bf2dea1476b4c07a8c877d0840a"
+        },
+        {
+          "file": "exchange-well.png",
+          "world": "rain-gardens",
+          "caption": "Rainfall stilling well",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -17.9,
+            0,
+            -1.15,
+            0.98535
+          ],
+          "sha256": "2ebaee4ede053742f991ef8cacef76080b6646c1105ecf6c9eb6eb3c7486220b"
+        }
+      ]
+    }
+  },
+  "worldScenic": {
+    "normal": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing E",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing NE"
+      },
+      "scenic": "12bd73b627c80b5cf9cf5e764e00b5ed59a578514c8cb27cb6d7fab084614ef6",
+      "magnified": "0b9cdd105d9d88ae5528ca29bf985cac717d990027043ba1415b7568e35b2b68"
+    },
+    "normal-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing E",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing NE"
+      },
+      "scenic": "2a9dbff63da9890745ac71296ed44885fc217c307d962af2bb2f947071776da9",
+      "magnified": "80edd0aa04aab1a9b60512f4aea4714929a5bfe1191b26dd1f4028e98104d369"
+    },
+    "software": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing E",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing NE"
+      },
+      "scenic": "58200ed8d45f9132ff4ab517dcdadb26c0248478ff6dfb530fc5231d8bdf3271",
+      "magnified": "025e1eeb1fceaa9e5a054d63bbaab89340823dd065eb14c868093750beed2e9c"
+    },
+    "software-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing E",
+        "landmark": "Facing NE",
+        "afterTurn": "Facing E",
+        "visit": "Facing NE"
+      },
+      "scenic": "13846660040842d9dc02b0b453913a5229c5a29d75975666207dc00310958ef8",
+      "magnified": "c5474066b99fd8e5bc88631cb85949da6a2ac87176c3caa361ec0b01b207af9f"
+    }
+  },
+  "sightlines": {
+    "oldMeshesInsideCourtAboveAnkle": [],
+    "inspectedOldTriangleCount": 6217,
+    "spawns": [
+      {
+        "team": "cyan",
+        "slot": 0,
+        "x": -20,
+        "z": -3,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "x": -23,
+        "z": 0,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 2,
+        "x": -23,
+        "z": -6,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 3,
+        "x": -26,
+        "z": 3,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 4,
+        "x": -26,
+        "z": -9,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 5,
+        "x": -29,
+        "z": 6,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 6,
+        "x": -29,
+        "z": -12,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 7,
+        "x": -32,
+        "z": -3,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 0,
+        "x": 8,
+        "z": 15,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 1,
+        "x": 11,
+        "z": 18,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 2,
+        "x": 5,
+        "z": 18,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 3,
+        "x": 14,
+        "z": 21,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 4,
+        "x": 2,
+        "z": 21,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 5,
+        "x": 17,
+        "z": 24,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 6,
+        "x": -1,
+        "z": 24,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 7,
+        "x": 8,
+        "z": 27,
+        "newAboveFloorTriangles": 0
+      }
+    ],
+    "hits": [
+      {
+        "name": "seed hall sign",
+        "from": [
+          7.1,
+          1.62,
+          3.15
+        ],
+        "to": [
+          4.86,
+          1.72,
+          7.62
+        ],
+        "hit": {
+          "name": "rain-gardens-exchange-yard",
+          "material": "sxIvory",
+          "point": [
+            4.8635,
+            1.7198,
+            7.613
+          ]
+        }
+      },
+      {
+        "name": "nursery junction enamel",
+        "from": [
+          9,
+          1.62,
+          13.5
+        ],
+        "to": [
+          9.68,
+          0.036,
+          15
+        ],
+        "hit": {
+          "name": "rain-gardens-exchange-yard",
+          "material": "sxIvory",
+          "point": [
+            9.68,
+            0.036,
+            15
+          ]
+        }
+      },
+      {
+        "name": "Visit to three-packet cabinet",
+        "from": [
+          23,
+          1.62,
+          15
+        ],
+        "to": [
+          27.75,
+          1.4,
+          17.555
+        ],
+        "hit": {
+          "name": "rain-gardens-seed-exhibits",
+          "material": "seedDeepLeaf",
+          "point": [
+            27.7413,
+            1.4004,
+            17.5503
+          ]
+        }
+      },
+      {
+        "name": "Rainfall stilling well",
+        "from": [
+          -17.9,
+          1.62,
+          -1.15
+        ],
+        "to": [
+          -14.4,
+          1.6,
+          1.24
+        ],
+        "hit": {
+          "name": "rain-gardens-scenic-detail",
+          "material": "rain-gardens-detail-moss",
+          "point": [
+            -14.36,
+            1.5998,
+            1.2673
+          ]
+        }
+      },
+      {
+        "name": "calendula packet",
+        "from": [
+          26.58,
+          1.62,
+          16.06
+        ],
+        "to": [
+          26.594883333333332,
+          1.60065,
+          17.55384666666667
+        ],
+        "hit": {
+          "name": "rain-gardens-seed-exhibits",
+          "material": "goldRay",
+          "point": [
+            26.5949,
+            1.6006,
+            17.5538
+          ]
+        }
+      },
+      {
+        "name": "calendula flowers",
+        "from": [
+          33.4,
+          1.62,
+          10.459999999999999
+        ],
+        "to": [
+          32.8633020716726,
+          0.8717528111873524,
+          12.501966548043752
+        ],
+        "hit": {
+          "name": "rain-gardens-seed-exhibits",
+          "material": "goldRay",
+          "point": [
+            32.8633,
+            0.8718,
+            12.502
+          ]
+        }
+      },
+      {
+        "name": "cornflower packet",
+        "from": [
+          27.75,
+          1.62,
+          16.06
+        ],
+        "to": [
+          27.758993333333333,
+          1.5990666666666666,
+          17.55384666666667
+        ],
+        "hit": {
+          "name": "rain-gardens-seed-exhibits",
+          "material": "blueRay",
+          "point": [
+            27.759,
+            1.5991,
+            17.5538
+          ]
+        }
+      },
+      {
+        "name": "cornflower flowers",
+        "from": [
+          33.4,
+          1.62,
+          14.509999999999998
+        ],
+        "to": [
+          32.868159545967174,
+          1.0410099243589457,
+          16.55250084342825
+        ],
+        "hit": {
+          "name": "rain-gardens-seed-exhibits",
+          "material": "blueRay",
+          "point": [
+            32.8682,
+            1.041,
+            16.5525
+          ]
+        }
+      },
+      {
+        "name": "cosmos packet",
+        "from": [
+          28.92,
+          1.62,
+          16.06
+        ],
+        "to": [
+          28.932983333333336,
+          1.5974833333333334,
+          17.55384666666667
+        ],
+        "hit": {
+          "name": "rain-gardens-seed-exhibits",
+          "material": "roseRay",
+          "point": [
+            28.933,
+            1.5975,
+            17.5538
+          ]
+        }
+      },
+      {
+        "name": "cosmos flowers",
+        "from": [
+          33.4,
+          1.62,
+          18.56
+        ],
+        "to": [
+          32.82933478045217,
+          1.1650985484825183,
+          20.577479699841444
+        ],
+        "hit": {
+          "name": "rain-gardens-seed-exhibits",
+          "material": "roseRay",
+          "point": [
+            32.8293,
+            1.1651,
+            20.5775
+          ]
+        }
+      }
+    ]
+  },
+  "compactTouchLayouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "panelWidth": {
+        "client": 306,
+        "scroll": 306
+      },
+      "buttonsTapped": [
+        "Visit",
+        "Dismiss",
+        "2×",
+        "1×",
+        "Scenic view"
+      ]
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "panelWidth": {
+        "client": 346,
+        "scroll": 346
+      },
+      "buttonsTapped": [
+        "Visit",
+        "Dismiss",
+        "2×",
+        "1×",
+        "Scenic view"
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "panelWidth": {
+        "client": 376,
+        "scroll": 376
+      },
+      "buttonsTapped": [
+        "Visit",
+        "Dismiss",
+        "2×",
+        "1×",
+        "Scenic view"
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        432
+      ],
+      "panelWidth": {
+        "client": 728,
+        "scroll": 728
+      },
+      "buttonsTapped": [
+        "Visit",
+        "Dismiss",
+        "2×",
+        "1×",
+        "Scenic view"
+      ]
+    }
+  ],
+  "stanceMetresPerSecond": {
+    "walk": 6.0,
+    "sprint": 8.4,
+    "crouch": 3.0,
+    "both modifiers": 3.0,
+    "knife walk": 7.08,
+    "knife sprint": 9.912,
+    "knife crouch": 3.54
+  },
+  "localPlayer": {
+    "ports": [
+      5080,
+      5081
+    ],
+    "defaultProfile": true,
+    "combinedRelease": "Includes standalone world links",
+    "assemblySha256": "8c2b9ffc4185f2e9446769e4e4a4a1fda732816ecb087efaa5d0d93229d2355b",
+    "phoneSmoke": [
+      "Archive",
+      "Visit Seed Exchange",
+      "Facing NE",
+      "Scenic view",
+      "Rainfall stilling well",
+      "Exit"
+    ]
+  }
+}

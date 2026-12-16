@@ -604,6 +604,30 @@ def check_endpaper_court(page, renderer, out):
     return records
 
 
+def magnified_postcard(page, world, place, path, pose):
+    wide = image_from_page(page.evaluate("postcardSource"))
+    magnify = page.locator("#inspect-magnify")
+    magnify.click()
+    assert magnify.get_attribute("aria-pressed") == "true"
+    closeup = download(page,world,place,path)
+    # Both renderers redraw geometry at 2×. Downsample to compare the composition across edge sampling.
+    sample_size = (96,64)
+    enlarged = image_from_page(page.evaluate("postcardSource")).resize(sample_size,Image.Resampling.BILINEAR)
+    w,h = wide.size
+    def error(box):
+        reference = wide.resize(sample_size,Image.Resampling.BILINEAR,box=box)
+        return sum(ImageStat.Stat(ImageChops.difference(reference,enlarged)).mean)/3
+    original_error = error(None)
+    crop_error = error((w/4,h/4,3*w/4,3*h/4))
+    # SoloCamera normalizes yaw on every idle frame; atan2 can move it by a few floating-point units.
+    heading_delta = math.remainder(closeup["pose"][3] - pose[3], math.tau)
+    assert closeup["pose"][:3] == pose[:3] and abs(heading_delta) < 1e-12, (pose,closeup["pose"])
+    assert crop_error < .4 * original_error, (crop_error,original_error)
+    magnify.click()
+    assert magnify.get_attribute("aria-pressed") == "false"
+    return closeup, crop_error
+
+
 def check_glaze_yard(page, renderer, out):
     world, place = "kiln-arcade", "Glaze Test Yard"
     open_archive(page,world,place)
@@ -634,28 +658,55 @@ def check_glaze_yard(page, renderer, out):
                               "glazeYardOutline", [[14,21.8],[18.65,24.9],[14.1,27]], [16.4,23.25], edge_count=9)
             records[-1]["glazeYardEdgesSolidsAndArchiveChecks"] = True
         if label == "green":
-            wide = image_from_page(page.evaluate("postcardSource"))
-            pose = records[-1]["pose"]
-            magnify = page.locator("#inspect-magnify")
-            magnify.click()
-            assert magnify.get_attribute("aria-pressed") == "true"
-            closeup = download(page,world,place,out/"glaze-green-2x.png")
-            # Both renderers redraw geometry at 2×. Downsample to compare the composition across edge sampling.
-            sample_size = (96,64)
-            enlarged = image_from_page(page.evaluate("postcardSource")).resize(sample_size,Image.Resampling.BILINEAR)
-            w,h = wide.size
-            def error(box):
-                reference = wide.resize(sample_size,Image.Resampling.BILINEAR,box=box)
-                return sum(ImageStat.Stat(ImageChops.difference(reference,enlarged)).mean)/3
-            original_error = error(None)
-            crop_error = error((w/4,h/4,3*w/4,3*h/4))
-            assert crop_error < .4 * original_error and closeup["pose"] == pose, (crop_error,original_error)
-            closeup["greenTileCenteredCropError"] = crop_error
+            closeup, error = magnified_postcard(page,world,place,out/"glaze-green-2x.png",records[-1]["pose"])
+            closeup["greenTileCenteredCropError"] = error
             records.append(closeup)
-            magnify.click()
-            assert magnify.get_attribute("aria-pressed") == "false"
     page.locator("#inspect-scenic").click()
     records.append(download(page,world,"Firing cone rack",out/"glaze-cones.png"))
+    assert page.locator("#journal-progress").inner_text() == progress
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
+def check_seed_exchange(page, renderer, out):
+    world, place = "rain-gardens", "Seed Exchange"
+    open_archive(page,world,place)
+    progress = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-23,postcardPose[2]-15)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    records = []
+    stops = [
+        (23,15,1.038,"approach",None), (26.35,12.86,.276,"cabinet",place),
+        (28.3,11.1,.735,"beds",place), (27.75,15.2,None,None,place), (27.75,16.06,0,"packet",place),
+        (29.35,15.4,None,None,place), (29.7,14.55,2.1,"calendula",place), (32,14.55,None,None,place),
+        (35.95,14.55,-.95,"cornflower",place), (35.95,18.55,None,None,place),
+        (33.4,18.5,-.206,"cosmos",place), (30.15,19,None,None,place), (29.9,20.8,None,None,place),
+        (29.9,23.1,None,None,place), (32,24.7,3.1,"north",None),
+        (29.9,23.1,None,None,place), (29.9,20.8,None,None,place), (30.15,19,None,None,place),
+        (32.2,18.55,None,None,place), (35.95,18.55,None,None,place), (35.95,14.55,None,None,place),
+        (32,14.55,None,None,place), (29.35,15.4,None,None,place), (27.75,15.2,None,None,place),
+        (26.4,15.3,None,None,place), (23,15,None,None,None), (8,15,None,None,None),
+        (8,8,None,None,None), (8,3,-math.pi/2,"seed-hall",None), (0,3,None,None,None),
+        (-7,3,None,None,None), (-7,-3,-math.pi/2,"measuring-hall",None),
+    ]
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        actual = ground_caption(page)
+        assert actual == [0,expected], (x,z,actual)
+        if label:
+            face(page,heading)
+            records.append(download(page,world,expected,out/("exchange-"+label+".png")))
+        if label == "cabinet":
+            check_court_edges(page,place,"seed-exchange","/assets/worlds/rain-gardens/exchange-yard-outline.js",
+                              "seedExchangeOutline",[[27.75,17.8],[33,12.6],[33,16.65],[33,20.7]], [29.35,15.4])
+            records[-1]["seedExchangeEdgesBedsAndArchiveChecks"] = True
+        if label == "packet":
+            closeup, error = magnified_postcard(page,world,place,out/"exchange-packet-2x.png",records[-1]["pose"])
+            closeup["seedPacketCenteredCropError"] = error
+            records.append(closeup)
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Rainfall stilling well",out/"exchange-well.png"))
     assert page.locator("#journal-progress").inner_text() == progress
     print(f"PASS {renderer} {place}", flush=True)
     return records
@@ -759,6 +810,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_obscura(page,renderer,out))
     records.extend(check_endpaper_court(page,renderer,out))
     records.extend(check_glaze_yard(page,renderer,out))
+    records.extend(check_seed_exchange(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

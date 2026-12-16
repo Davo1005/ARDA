@@ -1,0 +1,68 @@
+{
+  "world": "rain-gardens",
+  "packagePort": 5304,
+  "mesh": "rain-gardens-seed-exhibits",
+  "method": "For each packet and each mature flower, recover origin as the mean of the twelve physical disk rim points, recover orthogonal axes from points 0 and 3, and divide projections by measured disk radius / nominal calyx ratio (.286 or .245). For every ray collect its actual perimeter vertices, project onto these axes, round to integers at 1e-7, sort each vertex pair list, keep rays in mesh order, then SHA-256 compact JSON. Compare the packet rim depth against the actual paper face.",
+  "validation": {
+    "faces": 3639,
+    "vertices": 10373,
+    "boundMaterials": true,
+    "minimumNewellMagnitude": 2.4e-05,
+    "minimumFirstTriangleCross": 1.2e-05,
+    "allHorizontalCoordsInsideAssignedColliders": true,
+    "solidHeightInsideAllColliders": true,
+    "cabinetAndRigidBedMaxY": [
+      2.024899,
+      0.6935,
+      0.6935,
+      0.6935
+    ]
+  },
+  "varieties": [
+    {
+      "variety": "calendula",
+      "bedCenterXZ": [
+        33,
+        12.6
+      ],
+      "petalsPerOpenHead": 12,
+      "verticesPerPetalOutline": 8,
+      "matchingOpenBlooms": 10,
+      "projectionOutlineSha256": "4d2fa88421549c5804f3027988e9a766801286da3b55d43c0879c539d8c4f276",
+      "maximumRimToPaperGapM": 0.0,
+      "embossedPetalKeelHeightM": 0.00646,
+      "embossedCenterLipHeightM": 0.01216,
+      "maximumFlowerAndFoliageHeightM": 1.042202
+    },
+    {
+      "variety": "cornflower",
+      "bedCenterXZ": [
+        33,
+        16.65
+      ],
+      "petalsPerOpenHead": 7,
+      "verticesPerPetalOutline": 10,
+      "matchingOpenBlooms": 10,
+      "projectionOutlineSha256": "9c182c0031b52e93ea057123a3847218b452e3916880d2fd1c912b5c99029348",
+      "maximumRimToPaperGapM": 0.0,
+      "embossedPetalKeelHeightM": 0.00646,
+      "embossedCenterLipHeightM": 0.01216,
+      "maximumFlowerAndFoliageHeightM": 1.107529
+    },
+    {
+      "variety": "cosmos",
+      "bedCenterXZ": [
+        33,
+        20.7
+      ],
+      "petalsPerOpenHead": 8,
+      "verticesPerPetalOutline": 10,
+      "matchingOpenBlooms": 10,
+      "projectionOutlineSha256": "0f70e09b3dd40ba20422d6e912739d02f73909377bab121fb309fed8c81e6c26",
+      "maximumRimToPaperGapM": 0.0,
+      "embossedPetalKeelHeightM": 0.00646,
+      "embossedCenterLipHeightM": 0.01216,
+      "maximumFlowerAndFoliageHeightM": 1.180422
+    }
+  ]
+}
