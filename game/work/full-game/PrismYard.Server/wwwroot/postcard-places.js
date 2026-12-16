@@ -1,4 +1,5 @@
 import {endpaperCourtOutline} from "./assets/worlds/cinder-library/endpaper-court-outline.js";
+import {glazeYardOutline} from "./assets/worlds/kiln-arcade/glaze-yard-outline.js";
 import {rainCourtOutline} from "./assets/worlds/cloudbell-conservatory/rain-court-outline.js";
 import {journalPlaceForWorld} from "./field-journal.js";
 
@@ -11,6 +12,7 @@ function enclosure(west, east, south, north, floor, eaves) {
 
 const courts = {
   "cinder-library": {id:"marbled-endpaper-court", name:"Marbled Endpaper Court", outline:endpaperCourtOutline},
+  "kiln-arcade": {id:"glaze-test-yard", name:"Glaze Test Yard", outline:glazeYardOutline},
   "cloudbell-conservatory": {id:"rain-chain-court", name:"Rain Chain Court", outline:rainCourtOutline}
 };
 

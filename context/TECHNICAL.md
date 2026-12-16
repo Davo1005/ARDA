@@ -74,6 +74,12 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Kiln Arcade glaze test yard
+
+Follow the ceramic sign on the north cooling door to the greenware board, fired samples and open sagger crate. Each of the three exhibits uses the footprint in the map. Explore uses the paved perimeter, player height and furniture footprints to select the yard postcard caption. The raw and fired samples share stamp designs. The celadon tile also has a fine network of cracks that can be inspected with the Explore magnifier. [Stamp and relief comparison](../game/verification/arda-worlds/kiln-glaze-test-yard/stamp-match.json) · [Yard views](../game/verification/arda-worlds/kiln-glaze-test-yard/yard-walk.jpg) · [Playtest](../game/verification/arda-worlds/kiln-glaze-test-yard/playtest.json)
+
+The raw and fired tiles use the same relief grid. Merging the flat patches brought the sample exhibit from 13,500 faces to 4,204. In a 390 × 650 Chromium Canvas benchmark, the median frame draw time while turning at the green tile fell from 27.85 ms to 14.35 ms over 24 samples per version. The two clients agreed on both players' positions at 19 stops. The players photographed each other at the fired samples. [Two player views](../game/verification/arda-worlds/kiln-glaze-test-yard/two-players.jpg)
+
 ### Cinder Library endpaper court
 
 The bindery west door opens onto a chamfered paved yard. Its three furniture footprints define the marbling bath and the drying racks in both authoritative movement and Explore. The shared outline determines the edge of the paving and the postcard caption. **Visit Marbled Endpaper Court** places the camera on the approach facing the bath. **Scenic view** returns to the original *Bindery sewing frame*.

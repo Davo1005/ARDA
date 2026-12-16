@@ -1,0 +1,1587 @@
+{
+  "world": "kiln-arcade",
+  "mapRevision": "d98ed199d93c67fad7abc127bfdc612cc66948ca7226116cea6dd08f96bc5133",
+  "previousMapRevision": "e19ce7d01a1d2b134a5748796cdc59f118438959c179a27b9cec9971df0441ea",
+  "package": {
+    "mapRevision": "d98ed199d93c67fad7abc127bfdc612cc66948ca7226116cea6dd08f96bc5133",
+    "worlds": 24,
+    "unchangedOtherWorlds": 23,
+    "sourceAssetsInPackage": 826,
+    "httpAssets": {
+      "assets/maps/kiln-arcade.json": "434ff8effbc60e66d90ba24dc54e364cc4f5e72428d70a62e530aec5cae0dac3",
+      "postcard-places.js": "ae0c8a02ad1392a991386c24a4147f02af483a212a4ba208bbc6d8a73b0ae43d",
+      "assets/worlds/kiln-arcade/building.js": "11fb2a10956229445e185552ce297cb7140eedb5e84908324c5bc9113829db17",
+      "assets/worlds/kiln-arcade/courtyard.js": "8b64a02fbb0778a9c2b7be9d5ab15f8d3051e8eaba7e1ad5940dafe6255240b2",
+      "assets/worlds/kiln-arcade/glaze-samples.js": "b69ca21d4aacb03a39e28ee04ed5c67e5cbb468c3f6962c502151f7be3dbf71f",
+      "assets/worlds/kiln-arcade/glaze-yard-outline.js": "c616f0648bd7d754d15e6347d453ba0d7e34d4a354ed861e80a39e00966594da",
+      "assets/worlds/kiln-arcade/glaze-yard.js": "18e6d4bf9641cc81277b469f6dd9a8beab7ef9e6125e225d9b425700876a39a0",
+      "assets/worlds/kiln-arcade/scene.js": "0357280bfdf92012a792d997fa5d8576ee9f9844cbe5dad08ef05694406e3177",
+      "assets/worlds/kiln-arcade/scenic-detail.js": "db0f22bca9c97225eaafb7ac6954d28b8c7e2dedd40cf74e8aed79d84a7c5508"
+    }
+  },
+  "assembly": "1373ce4f2cfdae7baa6c3d2f496a85bb491a3534e791407be56a0d021b1972c7",
+  "routes": 124,
+  "residentialChecks": 13,
+  "worldTraversals": [
+    "PASS kiln-arcade: cyan spawn through glaze-test-yard to street at Position { X = 17.543385900338773, Y = 0, Z = 29.09037522811549 }",
+    "PASS kiln-arcade: amber spawn through glaze-test-yard to street at Position { X = 17.543385900338773, Y = 0, Z = 29.09037522811549 }",
+    "PASS kiln-arcade: cyan reverse entrance through glaze-test-yard to street at Position { X = 12.008741212403736, Y = 0, Z = 18.006805391142198 }",
+    "PASS kiln-arcade: amber reverse entrance through glaze-test-yard to street at Position { X = 12.008741212403736, Y = 0, Z = 18.006805391142198 }",
+    "PASS kiln-arcade: cyan spawn through cooling-hall to street at Position { X = 0, Y = 0, Z = 15.988941337946256 }",
+    "PASS kiln-arcade: amber spawn through cooling-hall to street at Position { X = 9.214323276250565E-19, Y = 0, Z = 15.988941337946256 }",
+    "PASS kiln-arcade: cyan reverse entrance through cooling-hall to street at Position { X = 1.4010537543241403E-19, Y = 0, Z = -15.988941337946256 }",
+    "PASS kiln-arcade: amber reverse entrance through cooling-hall to street at Position { X = 4.5724712568369076E-21, Y = 0, Z = -15.988941337946256 }"
+  ],
+  "walkableSquareMetres": {
+    "before": 8892.25,
+    "after": 8871.8125,
+    "sampleStep": 0.25
+  },
+  "unchangedMeshesAndPlacements": 12,
+  "newMeshes": {
+    "kiln-glaze-test-yard": {
+      "mesh": "577934ef2e1ea1b1d0fe3d2c03130111aee88f4a03c22cc7fd0028563c93d86e",
+      "position": "a4eb0da0949fc2cb59464adb292ca1c2c7f7358652c04f83080dbd37f5e17cfd",
+      "faces": 403
+    },
+    "kiln-glaze-samples": {
+      "mesh": "bb9030cbc9d50d4d42497929d4e7341ce3095779998a1b83f92e786d0e1de9bc",
+      "position": "1b99cc2a12f3004fba58d70d1207cb75ae2d70c34b56c204c89c68cd2219bec4",
+      "faces": 4204
+    }
+  },
+  "firingConeRack": {
+    "pose": {
+      "name": "Firing cone rack",
+      "x": -3.3,
+      "z": -16.15,
+      "yaw": -0.32098
+    },
+    "frame": [
+      920,
+      600
+    ],
+    "changedPixels": 0,
+    "changedBounds": null
+  },
+  "yardPhysics": {
+    "world": "kiln-arcade",
+    "build": "kiln-yard-release",
+    "serverSha256": "1373ce4f2cfdae7baa6c3d2f496a85bb491a3534e791407be56a0d021b1972c7",
+    "mapSha256": "434ff8effbc60e66d90ba24dc54e364cc4f5e72428d70a62e530aec5cae0dac3",
+    "radius": 0.45,
+    "passes": true,
+    "method": "Published Arena sweep and 60 Hz grounded Player.Move; three seconds of sustained contact on every side.",
+    "routes": [
+      {
+        "team": "cyan",
+        "reverse": false,
+        "stops": 9,
+        "groundSamples": 768,
+        "feet": {
+          "X": 17.543385900338773,
+          "Y": 0,
+          "Z": 29.09037522811549
+        },
+        "routeLength": 18.746048023240665,
+        "returnedThroughCoolingAndFiringHalls": false
+      },
+      {
+        "team": "cyan",
+        "reverse": true,
+        "stops": 9,
+        "groundSamples": 1699,
+        "feet": {
+          "X": 2.5428675664150696e-16,
+          "Y": 0,
+          "Z": -15.98894133801203
+        },
+        "routeLength": 18.744771371252458,
+        "returnedThroughCoolingAndFiringHalls": true
+      },
+      {
+        "team": "amber",
+        "reverse": false,
+        "stops": 9,
+        "groundSamples": 768,
+        "feet": {
+          "X": 17.543385900338773,
+          "Y": 0,
+          "Z": 29.09037522811549
+        },
+        "routeLength": 18.74604793437024,
+        "returnedThroughCoolingAndFiringHalls": false
+      },
+      {
+        "team": "amber",
+        "reverse": true,
+        "stops": 9,
+        "groundSamples": 1699,
+        "feet": {
+          "X": 2.5428675664150696e-16,
+          "Y": 0,
+          "Z": -15.98894133801203
+        },
+        "routeLength": 18.744771316308242,
+        "returnedThroughCoolingAndFiringHalls": true
+      }
+    ],
+    "contacts": [
+      {
+        "id": "glaze-greenware-board",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 11.95,
+        "feet": {
+          "X": 11.95,
+          "Y": 0,
+          "Z": 21.788935653837193
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-greenware-board",
+        "side": "west",
+        "rimOffset": 0.44625,
+        "contact": 11.95,
+        "feet": {
+          "X": 11.95,
+          "Y": 0,
+          "Z": 22.23449972959302
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-greenware-board",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 16.05,
+        "feet": {
+          "X": 16.05,
+          "Y": 0,
+          "Z": 21.789109440461964
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-greenware-board",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 20.825,
+        "feet": {
+          "X": 13.992007347872393,
+          "Y": 0,
+          "Z": 20.825
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-greenware-board",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 22.775000000000002,
+        "feet": {
+          "X": 13.9891943489169,
+          "Y": 0,
+          "Z": 22.775000000000002
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-fired-samples",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 16.275,
+        "feet": {
+          "X": 16.275,
+          "Y": 0,
+          "Z": 24.888387052878034
+        },
+        "pressureTicks": 180,
+        "stableTicks": 171,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-fired-samples",
+        "side": "west",
+        "rimOffset": 0.2125,
+        "contact": 16.275,
+        "feet": {
+          "X": 16.275,
+          "Y": 0,
+          "Z": 25.10059918141415
+        },
+        "pressureTicks": 180,
+        "stableTicks": 171,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-fired-samples",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 21.025,
+        "feet": {
+          "X": 21.025,
+          "Y": 0,
+          "Z": 24.889149660834196
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-fired-samples",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 24.2,
+        "feet": {
+          "X": 18.649965669620208,
+          "Y": 0,
+          "Z": 24.2
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-fired-samples",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 25.599999999999998,
+        "feet": {
+          "X": 18.649951803991005,
+          "Y": 0,
+          "Z": 25.599999999999998
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-sagger-crate",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 12.424999999999999,
+        "feet": {
+          "X": 12.424999999999999,
+          "Y": 0,
+          "Z": 27.011554333411453
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-sagger-crate",
+        "side": "west",
+        "rimOffset": 0.425,
+        "contact": 12.424999999999999,
+        "feet": {
+          "X": 12.424999999999999,
+          "Y": 0,
+          "Z": 27.413433378191773
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-sagger-crate",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 15.775,
+        "feet": {
+          "X": 15.775,
+          "Y": 0,
+          "Z": 27.00937744797693
+        },
+        "pressureTicks": 180,
+        "stableTicks": 170,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-sagger-crate",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 26.05,
+        "feet": {
+          "X": 14.089194242344245,
+          "Y": 0,
+          "Z": 26.05
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "glaze-sagger-crate",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 27.95,
+        "feet": {
+          "X": 14.111020234750349,
+          "Y": 0,
+          "Z": 27.95
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      }
+    ],
+    "oldRoutes": [
+      {
+        "team": "cyan",
+        "index": 0,
+        "visits": 14,
+        "groundSamples": 1732
+      },
+      {
+        "team": "cyan",
+        "index": 1,
+        "visits": 8,
+        "groundSamples": 1798
+      },
+      {
+        "team": "cyan",
+        "index": 2,
+        "visits": 8,
+        "groundSamples": 1797
+      },
+      {
+        "team": "amber",
+        "index": 0,
+        "visits": 14,
+        "groundSamples": 1529
+      },
+      {
+        "team": "amber",
+        "index": 1,
+        "visits": 8,
+        "groundSamples": 1595
+      },
+      {
+        "team": "amber",
+        "index": 2,
+        "visits": 8,
+        "groundSamples": 1595
+      }
+    ],
+    "spawns": [
+      {
+        "team": "cyan",
+        "slot": 0,
+        "feet": {
+          "X": 0,
+          "Y": 0,
+          "Z": -16
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "feet": {
+          "X": -4,
+          "Y": 0,
+          "Z": -19
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 2,
+        "feet": {
+          "X": 4,
+          "Y": 0,
+          "Z": -19
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 3,
+        "feet": {
+          "X": -8,
+          "Y": 0,
+          "Z": -22
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 4,
+        "feet": {
+          "X": 8,
+          "Y": 0,
+          "Z": -22
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 5,
+        "feet": {
+          "X": -12,
+          "Y": 0,
+          "Z": -25
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 6,
+        "feet": {
+          "X": 12,
+          "Y": 0,
+          "Z": -25
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 7,
+        "feet": {
+          "X": 0,
+          "Y": 0,
+          "Z": -29
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 0,
+        "feet": {
+          "X": 0,
+          "Y": 0,
+          "Z": 16
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 1,
+        "feet": {
+          "X": 4,
+          "Y": 0,
+          "Z": 19
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 2,
+        "feet": {
+          "X": -4,
+          "Y": 0,
+          "Z": 19
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 3,
+        "feet": {
+          "X": 8,
+          "Y": 0,
+          "Z": 22
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 4,
+        "feet": {
+          "X": -8,
+          "Y": 0,
+          "Z": 22
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 5,
+        "feet": {
+          "X": 12,
+          "Y": 0,
+          "Z": 25
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 6,
+        "feet": {
+          "X": -12,
+          "Y": 0,
+          "Z": 25
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 7,
+        "feet": {
+          "X": 0,
+          "Y": 0,
+          "Z": 29
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      }
+    ],
+    "servedPackage": {
+      "origin": "http://127.0.0.1:5296",
+      "revision": "d98ed199d93c67fad7abc127bfdc612cc66948ca7226116cea6dd08f96bc5133",
+      "httpMatchesPackageAndSources": true
+    }
+  },
+  "stampComparison": "stamp-match.json",
+  "portraitTouchWalk": {
+    "input": "Chromium portrait touch",
+    "viewport": [
+      390,
+      844
+    ],
+    "approach": [
+      [
+        -3.3,
+        -16.15
+      ],
+      [
+        0,
+        -16
+      ],
+      [
+        0,
+        -12
+      ],
+      [
+        0,
+        -6
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        12,
+        18
+      ]
+    ],
+    "approachFeet": [
+      [
+        -3.3,
+        0,
+        -16.15
+      ],
+      [
+        0.049,
+        0,
+        -16.054
+      ],
+      [
+        -0.2,
+        0,
+        -12.092
+      ],
+      [
+        0.149,
+        0,
+        -5.904
+      ],
+      [
+        -0.09,
+        0,
+        0.067
+      ],
+      [
+        -0.066,
+        0,
+        6.091
+      ],
+      [
+        -0.001,
+        0,
+        12.01
+      ],
+      [
+        0.092,
+        0,
+        15.91
+      ],
+      [
+        10.176,
+        0,
+        15.915
+      ],
+      [
+        12.091,
+        0,
+        18.027
+      ]
+    ],
+    "route": [
+      [
+        12,
+        18
+      ],
+      [
+        14.05,
+        19.6
+      ],
+      [
+        16.25,
+        20.5
+      ],
+      [
+        16.4,
+        23.25
+      ],
+      [
+        18.65,
+        22.65
+      ],
+      [
+        16.0,
+        23.65
+      ],
+      [
+        16.0,
+        25.85
+      ],
+      [
+        16.1,
+        27.0
+      ],
+      [
+        17.55,
+        29.1
+      ]
+    ],
+    "outward": [
+      [
+        12.091,
+        0,
+        18.027
+      ],
+      [
+        14.154,
+        0,
+        19.599
+      ],
+      [
+        16.118,
+        0,
+        20.54
+      ],
+      [
+        16.546,
+        0,
+        23.407
+      ],
+      [
+        18.446,
+        0,
+        22.694
+      ],
+      [
+        15.972,
+        0,
+        23.714
+      ],
+      [
+        15.9,
+        0,
+        26.073
+      ],
+      [
+        16.089,
+        0,
+        27.039
+      ],
+      [
+        17.589,
+        0,
+        29.345
+      ]
+    ],
+    "backward": [
+      [
+        15.993,
+        0,
+        26.935
+      ],
+      [
+        15.941,
+        0,
+        25.763
+      ],
+      [
+        15.973,
+        0,
+        23.863
+      ],
+      [
+        18.705,
+        0,
+        22.687
+      ],
+      [
+        16.318,
+        0,
+        23.245
+      ],
+      [
+        16.28,
+        0,
+        20.416
+      ],
+      [
+        13.906,
+        0,
+        19.46
+      ],
+      [
+        11.92,
+        0,
+        17.981
+      ],
+      [
+        9.867,
+        0,
+        15.98
+      ],
+      [
+        0.19,
+        0,
+        16.025
+      ],
+      [
+        0.087,
+        0,
+        12.197
+      ],
+      [
+        0.009,
+        0,
+        6.133
+      ]
+    ],
+    "visitPose": [
+      12,
+      0,
+      18,
+      0.48447792903702325
+    ],
+    "magnified": [
+      "greenware",
+      "glaze",
+      "sagger"
+    ],
+    "stamps": 0,
+    "browserErrors": []
+  },
+  "multiplayer": {
+    "sharedStops": 19,
+    "meeting": {
+      "cyanTargetXZ": [
+        17.62,
+        20.68
+      ],
+      "amberTargetXZ": [
+        18.22,
+        23.03
+      ],
+      "cyan": [
+        [
+          17.5574,
+          0,
+          20.6727
+        ],
+        [
+          17.5574,
+          0,
+          20.6727
+        ]
+      ],
+      "amber": [
+        [
+          18.1643,
+          0,
+          23.0373
+        ],
+        [
+          18.1643,
+          0,
+          23.0373
+        ]
+      ]
+    },
+    "oppositeExits": {
+      "cyanTargetXZ": [
+        17.55,
+        29.1
+      ],
+      "amberTargetXZ": [
+        8,
+        16
+      ],
+      "cyan": [
+        [
+          17.5123,
+          0,
+          29.046
+        ],
+        [
+          17.5123,
+          0,
+          29.046
+        ]
+      ],
+      "amber": [
+        [
+          8.0488,
+          0,
+          16.0011
+        ],
+        [
+          8.0488,
+          0,
+          16.0011
+        ]
+      ]
+    },
+    "browserErrors": []
+  },
+  "exactPostcardDownloads": 522,
+  "placePostcards": {
+    "normal": {
+      "exactFrameDownloads": 113,
+      "court": [
+        {
+          "file": "glaze-approach.png",
+          "world": "kiln-arcade",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            12,
+            0,
+            18,
+            0.48447792903702325
+          ],
+          "sha256": "046182c966f55be57c7f02217c9aa34d52756279cf1b7cd8122aeab43f54138d"
+        },
+        {
+          "file": "glaze-greenware.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            13.847777775398114,
+            0,
+            19.463454536381,
+            0.06265792903703668
+          ],
+          "sha256": "51ba5e3d0f03bea741c0d054a893229f1f3b51f5e6077a82c989f0a960e0722d",
+          "glazeYardEdgesSolidsAndArchiveChecks": true
+        },
+        {
+          "file": "glaze-fired.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            18.468058909517133,
+            0,
+            21.373036269807233,
+            0.06265792903703668
+          ],
+          "sha256": "b1a95c79e7215765ce82c0c2f36aaa12eeef6952df170363b482e0cc25ca959e"
+        },
+        {
+          "file": "glaze-green.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            18.571433212040493,
+            0,
+            23.020696599965554,
+            0.06265792903703668
+          ],
+          "sha256": "e477e98611a748d41d505659e5f469853e13955a7c8c9333a78ee73cc9789a02"
+        },
+        {
+          "file": "glaze-green-2x.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            18.571433212040493,
+            0,
+            23.020696599965554,
+            0.06265792903703668
+          ],
+          "sha256": "7f655c41cb628c26559cfb045169d6e05ed3c414732cf4ac4a155316eb9e2d08",
+          "greenTileCenteredCropError": 0.09190538194444443
+        },
+        {
+          "file": "glaze-sagger.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            16.988211055194427,
+            0,
+            27.707974424854402,
+            -1.7773420709629628
+          ],
+          "sha256": "f64ae68b00112dba062604425a23921ceba12bd7f37f0897ced304e16c9412aa"
+        },
+        {
+          "file": "glaze-north.png",
+          "world": "kiln-arcade",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            17.66555115660529,
+            0,
+            29.132173076104596,
+            -2.045982070963003
+          ],
+          "sha256": "3816babc848f53f1f238e79a1e20e1877f140da0ecbfff795448e649b6155de5"
+        },
+        {
+          "file": "glaze-hall.png",
+          "world": "kiln-arcade",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            0.00687022301215667,
+            0,
+            6.175263619832149,
+            -3.042802070962991
+          ],
+          "sha256": "064e0c0d7b9dd38e46ac345ebb86cf4f96ecdfd3ab7d2a30138ee61a5d60313c"
+        },
+        {
+          "file": "glaze-cones.png",
+          "world": "kiln-arcade",
+          "caption": "Firing cone rack",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -3.3,
+            0,
+            -16.15,
+            -0.32098
+          ],
+          "sha256": "c2d02889d90aa2af7af39a330858ebb1cd6302bd02d7e91367b0c94c366c8373"
+        }
+      ]
+    },
+    "software": {
+      "exactFrameDownloads": 113,
+      "court": [
+        {
+          "file": "glaze-approach.png",
+          "world": "kiln-arcade",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            12,
+            0,
+            18,
+            0.48447792903702325
+          ],
+          "sha256": "9051ce6ef12a8683624ea3ba1f799b04ff7e9e1722646c5182f9fe6ffbaaa578"
+        },
+        {
+          "file": "glaze-greenware.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            13.871859791001736,
+            0,
+            19.506022098472673,
+            0.02470792903696957
+          ],
+          "sha256": "1af616c3ff9f1a10c39d20e70ff4d202d739302d08249f8e5c1e0545b015a1bb",
+          "glazeYardEdgesSolidsAndArchiveChecks": true
+        },
+        {
+          "file": "glaze-fired.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            18.499458959219258,
+            0,
+            21.37400295990769,
+            0.02470792903696957
+          ],
+          "sha256": "682fb60db8a0fd0b4866fa0c1d84674502f2fd8eb7f02a7621d59de4ca1c1861"
+        },
+        {
+          "file": "glaze-green.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            18.54023030585293,
+            0,
+            23.023799246512198,
+            0.02470792903696957
+          ],
+          "sha256": "8f3b4c9890536d7cd612e10d033c594f4ebc56d1bc5acbcfbda15c0111b20315"
+        },
+        {
+          "file": "glaze-green-2x.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            18.54023030585293,
+            0,
+            23.023799246512198,
+            0.02470792903696957
+          ],
+          "sha256": "4aafe9ee59ea92a438139d73b878f2aebe2cb86162c5573af8bfcd9e288dcc6d",
+          "greenTileCenteredCropError": 0.31781684027777773
+        },
+        {
+          "file": "glaze-sagger.png",
+          "world": "kiln-arcade",
+          "caption": "Glaze Test Yard",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            16.987814560496066,
+            0,
+            27.70028886991327,
+            -1.7771120709630832
+          ],
+          "sha256": "3cd734d492e17d037eadb0aec854986d0944c43537e40e3d8e20ff65182cac30"
+        },
+        {
+          "file": "glaze-north.png",
+          "world": "kiln-arcade",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            17.69273556764887,
+            0,
+            29.1660125599377,
+            -2.08347207096311
+          ],
+          "sha256": "32ead2347fd4c48ea31841eba4f19cce07fc88a4cffffd77764dcce538c2fafb"
+        },
+        {
+          "file": "glaze-hall.png",
+          "world": "kiln-arcade",
+          "caption": null,
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -0.028918191574237882,
+            0,
+            6.12527296643565,
+            -3.08029207096303
+          ],
+          "sha256": "7de213c2c23db54f654351b61a16482a09b82383da63b350737c72b9051b5879"
+        },
+        {
+          "file": "glaze-cones.png",
+          "world": "kiln-arcade",
+          "caption": "Firing cone rack",
+          "frame": [
+            724,
+            458
+          ],
+          "exactFrame": true,
+          "pose": [
+            -3.3,
+            0,
+            -16.15,
+            -0.32098
+          ],
+          "sha256": "09d4d9ea8279c2fab5477a17bc15499940fa638e21d318f1a6f3af261c360938"
+        }
+      ]
+    }
+  },
+  "worldScenic": {
+    "normal": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing N",
+        "afterTurn": "Facing N",
+        "visit": "Facing NE"
+      },
+      "scenic": "295ee0afccf0f420af32418023abd419bc6613f36b680a321954ba673681a33c",
+      "magnified": "49523242a4bfdd8f57557878a2c83ea01697fc52add8d7cb84369fe7a84496ba"
+    },
+    "normal-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing N",
+        "afterTurn": "Facing NE",
+        "visit": "Facing NE"
+      },
+      "scenic": "189cfbffcc91f3f5c64be073b93babe1d58028fea42206137ae3d67d086eebc8",
+      "magnified": "efbf414c6cc26d4aac1e626acbcc861260a8f2da0f43bed52649b7b55bce8c03"
+    },
+    "software": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing N",
+        "afterTurn": "Facing N",
+        "visit": "Facing NE"
+      },
+      "scenic": "02d01a3f7fa1619f115e99476eb50b0f776acc7304b095bd7c43d2d3e10c4e5e",
+      "magnified": "1737cd99176d65c2363b7ed2807ecd43c0a48695724b60941cfccafe6e8e06fb"
+    },
+    "software-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing N",
+        "afterTurn": "Facing N",
+        "visit": "Facing NE"
+      },
+      "scenic": "0605ac338c066fca5472ee27a1c7f8f0d47801f1d2cd27c895b12fbd987661cb",
+      "magnified": "bd9e0cbe07ffef3c017cdf52439c183be7f59cc94d45dba5c00ec1f9359689be"
+    }
+  },
+  "tileMeshCost": {
+    "conditions": "Local Chromium Canvas renderer, 390×650, 24 samples while changing yaw at the celadon tile. These are frame draw timings.",
+    "earlyExhibitFaces": 13500,
+    "releaseExhibitFaces": 4204,
+    "initialMedianMs": 27.85,
+    "optimizedMedianMs": 14.35,
+    "initialP90Ms": 31.5,
+    "optimizedP90Ms": 21.5
+  },
+  "sightlines": {
+    "oldMeshesInsideCourtAboveAnkle": [],
+    "inspectedOldTriangleCount": 6286,
+    "spawns": [
+      {
+        "team": "cyan",
+        "slot": 0,
+        "x": 0,
+        "z": -16,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "x": -4,
+        "z": -19,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 2,
+        "x": 4,
+        "z": -19,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 3,
+        "x": -8,
+        "z": -22,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 4,
+        "x": 8,
+        "z": -22,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 5,
+        "x": -12,
+        "z": -25,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 6,
+        "x": 12,
+        "z": -25,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 7,
+        "x": 0,
+        "z": -29,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 0,
+        "x": 0,
+        "z": 16,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 1,
+        "x": 4,
+        "z": 19,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 2,
+        "x": -4,
+        "z": 19,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 3,
+        "x": 8,
+        "z": 22,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 4,
+        "x": -8,
+        "z": 22,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 5,
+        "x": 12,
+        "z": 25,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 6,
+        "x": -12,
+        "z": 25,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 7,
+        "x": 0,
+        "z": 29,
+        "newAboveFloorTriangles": 0
+      }
+    ],
+    "hits": [
+      {
+        "name": "raw board at Visit",
+        "from": [
+          12,
+          1.62,
+          18
+        ],
+        "to": [
+          14,
+          0.95,
+          21.8
+        ],
+        "hit": {
+          "name": "kiln-glaze-samples",
+          "material": "clayDry",
+          "point": [
+            13.9498,
+            0.9668,
+            21.7046
+          ]
+        }
+      },
+      {
+        "name": "raw board at viewing point",
+        "from": [
+          14,
+          1.62,
+          19.17
+        ],
+        "to": [
+          14,
+          0.95,
+          21.8
+        ],
+        "hit": {
+          "name": "kiln-glaze-samples",
+          "material": "clayDry",
+          "point": [
+            14,
+            0.9706,
+            21.7192
+          ]
+        }
+      },
+      {
+        "name": "glazed tile at aisle",
+        "from": [
+          18.65,
+          1.62,
+          23.18
+        ],
+        "to": [
+          18.65,
+          1.32,
+          24.78
+        ],
+        "hit": {
+          "name": "kiln-glaze-samples",
+          "material": "testCeladon",
+          "point": [
+            18.65,
+            1.3091,
+            24.8381
+          ]
+        }
+      },
+      {
+        "name": "open sagger from north",
+        "from": [
+          17.7,
+          1.62,
+          29.3
+        ],
+        "to": [
+          14.1,
+          0.52,
+          27.04
+        ],
+        "hit": {
+          "name": "kiln-glaze-samples",
+          "material": "saggerBody",
+          "point": [
+            13.3991,
+            0.3058,
+            26.6
+          ]
+        }
+      },
+      {
+        "name": "sign from cooling hall",
+        "from": [
+          -1.2,
+          1.62,
+          8.85
+        ],
+        "to": [
+          -2.7,
+          1.7,
+          11.66
+        ],
+        "hit": {
+          "name": "kiln-glaze-test-yard",
+          "material": "gaCobalt",
+          "point": [
+            -2.7112,
+            1.7006,
+            11.681
+          ]
+        }
+      },
+      {
+        "name": "original cone rack",
+        "from": [
+          -3.3,
+          1.62,
+          -16.15
+        ],
+        "to": [
+          -4.6,
+          1.34,
+          -12.54
+        ],
+        "hit": {
+          "name": "kiln-arcade-scenic-detail",
+          "material": "kiln-arcade-detail-wood",
+          "point": [
+            -4.6837,
+            1.322,
+            -12.3075
+          ]
+        }
+      }
+    ]
+  },
+  "stanceMetresPerSecond": {
+    "walk": 6.0,
+    "sprint": 8.4,
+    "crouch": 3.0,
+    "both modifiers": 3.0,
+    "knife walk": 7.08,
+    "knife sprint": 9.912,
+    "knife crouch": 3.54
+  },
+  "localPlayer": {
+    "ports": [
+      5080,
+      5081
+    ],
+    "defaultProfile": true,
+    "phoneSmoke": [
+      "Archive",
+      "Visit Glaze Test Yard",
+      "Facing NE",
+      "Scenic view",
+      "Firing cone rack",
+      "Exit"
+    ]
+  }
+}

@@ -244,11 +244,20 @@ Toggle **2×** while standing at any detail in Explore. The same button restores
 
 Follow the sign on the bindery’s west door to the marbling bath. The two prints on the first rack match the left and right halves of the bath. The second rack presents a printed leaf to players returning from the north. [Gallery](../../game/verification/arda-worlds/cinder-endpaper-court/court-walk.jpg) · [Portrait touch walk](../../game/verification/arda-worlds/cinder-endpaper-court/phone.png) · [Two players in the court](../../game/verification/arda-worlds/cinder-endpaper-court/two-players.jpg) · [Playtest](../../game/verification/arda-worlds/cinder-endpaper-court/playtest.json)
 
-## Next in line
+## Kiln Arcade glaze test yard
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | KILN-GLAZE-TEST-YARD | Environment art · PM 06 | Leave the cooling hall for a tile-testing yard. Follow three glaze samples from the raw clay board to matching fired tiles, then inspect the crackle in the glaze at 2×. Walk both ends from each team spawn and return to the firing cone rack. |
-| RAIN-GARDENS-SEED-EXCHANGE | Environment art · PM 06 | Walk from the seed hall to a covered seed exchange. Match three embossed seed packets with the plants in the adjacent trial beds and exit along the planting aisle. Check both approaches and photograph the packets on a phone. |
 
-The Kiln prototype follows the east stamped walk out of the cooling hall to the greenware board. Each of the three stamps reappears on a fired sample. The green tile has a fine crackle visible at 2×. Both teams crossed the test yard from each end. [Raw and fired tile study](../../game/verification/arda-worlds/kiln-glaze-test-yard/glaze-study.jpg) · [Prototype geometry](../../game/verification/arda-worlds/kiln-glaze-test-yard/glaze-study.scene.js) · [Court layout and four crossings](../../game/verification/arda-worlds/kiln-glaze-test-yard/collision-prototype.json)
+Leave the cooling hall by the north door and follow the tiles to the greenware board. A rosette, leaf and wave on the unfired samples reappear on the honey, celadon and cobalt tiles. From the rack, follow the paving to the open sagger crate and the north yard. [Player-eye gallery](../../game/verification/arda-worlds/kiln-glaze-test-yard/yard-walk.jpg) · [Touch walk](../../game/verification/arda-worlds/kiln-glaze-test-yard/phone.png) · [Two players](../../game/verification/arda-worlds/kiln-glaze-test-yard/two-players.jpg) · [Release checks](../../game/verification/arda-worlds/kiln-glaze-test-yard/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| RAIN-GARDENS-SEED-EXCHANGE | Environment art · PM 06 | Walk from the seed hall to a covered seed exchange. Match three embossed seed packets with the plants in the adjacent trial beds and exit along the planting aisle. Check both approaches and photograph the packets on a phone. |
+| SALT-ARCHIVE-CORE-GALLERY | Environment art · PM 06 | Walk from the imprint hall to three cut salt cores. Match a red seam across the cores to the section drawing on the wall, then return to the halite specimen case. Check the sightline at 1× and 2× and both team approaches. |
+| TIDEGLASS-FLOAT-GAUGING-CHANNEL | Environment art · PM 06 | Follow the float hall to a short gauging channel. Compare the two glass floats with the low and high marks on the staff gauge and walk back to the prism comparator. Check the gauge on a phone and the channel crossing from each team. |
+
+The Rain Gardens prototype places a covered seed cabinet and three trial beds east of the seed hall. Each packet carries the flower drawn from the same silhouette as its bed. Both teams walked from the seed hall or the north approach, through the planting aisle and back out at the opposite end. [Packet and trial bed study](../../game/verification/arda-worlds/rain-gardens-seed-exchange/seed-study.jpg) · [Prototype scene](../../game/verification/arda-worlds/rain-gardens-seed-exchange/seed-study.scene.js) · [Proposed layout and four crossings](../../game/verification/arda-worlds/rain-gardens-seed-exchange/collision-prototype.json)

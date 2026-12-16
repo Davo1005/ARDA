@@ -1,0 +1,222 @@
+{
+  "world": "rain-gardens",
+  "stage": "Collision prototype",
+  "sourceMapSha256": "e96f1f1e992dd00b6ac9b20f50581a086c8c45f51bdf42acde3d33fc49c0d3eb",
+  "addedRoom": {
+    "id": "seed-exchange",
+    "x": 29.35,
+    "z": 15.4
+  },
+  "addedBlocks": [
+    {
+      "id": "exchange-seed-cabinet",
+      "kind": "furniture",
+      "x": 27.75,
+      "z": 17.8,
+      "w": 4,
+      "d": 0.74,
+      "h": 2.04
+    },
+    {
+      "id": "exchange-calendula-bed",
+      "kind": "furniture",
+      "x": 33,
+      "z": 12.6,
+      "w": 4.4,
+      "d": 1.35,
+      "h": 0.7
+    },
+    {
+      "id": "exchange-cornflower-bed",
+      "kind": "furniture",
+      "x": 33,
+      "z": 16.65,
+      "w": 4.4,
+      "d": 1.35,
+      "h": 0.7
+    },
+    {
+      "id": "exchange-cosmos-bed",
+      "kind": "furniture",
+      "x": 33,
+      "z": 20.7,
+      "w": 4.4,
+      "d": 1.35,
+      "h": 0.7
+    }
+  ],
+  "routeFixture": {
+    "city": "rain-gardens",
+    "room": "seed-exchange",
+    "solid": "exchange-seed-cabinet",
+    "additionalSolids": [
+      "exchange-calendula-bed",
+      "exchange-cornflower-bed",
+      "exchange-cosmos-bed"
+    ],
+    "cyan": [
+      [
+        -14,
+        -3
+      ],
+      [
+        -7,
+        -3
+      ],
+      [
+        -7,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        21,
+        15
+      ]
+    ],
+    "amber": [
+      [
+        8,
+        15
+      ],
+      [
+        21,
+        15
+      ]
+    ],
+    "walk": [
+      [
+        23,
+        15
+      ],
+      [
+        26.4,
+        15.3
+      ],
+      [
+        27.75,
+        15.2
+      ],
+      [
+        29.35,
+        15.4
+      ],
+      [
+        32,
+        14.55
+      ],
+      [
+        35.95,
+        14.55
+      ],
+      [
+        35.95,
+        18.55
+      ],
+      [
+        32.2,
+        18.55
+      ],
+      [
+        30.15,
+        19
+      ],
+      [
+        29.9,
+        20.8
+      ],
+      [
+        29.9,
+        23.1
+      ],
+      [
+        32,
+        24.7
+      ]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          -20,
+          29
+        ],
+        [
+          32,
+          29
+        ]
+      ],
+      "amber": [
+        [
+          8,
+          29
+        ],
+        [
+          32,
+          29
+        ]
+      ]
+    }
+  },
+  "passes": [
+    "PASS rain-gardens: cyan spawn through seed-exchange to street at Position { X = 31.990859086276096, Y = 0, Z = 24.69298732603574 }",
+    "PASS rain-gardens: amber spawn through seed-exchange to street at Position { X = 31.990859086276096, Y = 0, Z = 24.69298732603574 }",
+    "PASS rain-gardens: cyan reverse entrance through seed-exchange to street at Position { X = 23.011236907331355, Y = 0, Z = 15.000985251806803 }",
+    "PASS rain-gardens: amber reverse entrance through seed-exchange to street at Position { X = 23.011236907331355, Y = 0, Z = 15.000985251806803 }"
+  ],
+  "minimumSpawnClearanceMetres": 10.514,
+  "artHandoff": [
+    "Fit the cabinet’s canopy posts into its blocked footprint and keep the counter front open. Show three packet designs for calendula, cornflower and cosmos.",
+    "Plant one trial bed for each packet. The route alternates sides among the beds and is open at each end.",
+    "Limit the original pavilion wall builder to wall and partition blocks before adding the exchange furniture. Keep the nursery drains, catch basin and Rainfall stilling well Scenic view."
+  ],
+  "acceptance": [
+    "Identify each packet from its flower silhouette and find the matching trial bed without opening a menu. Inspect the embossing at 2× on a phone.",
+    "Walk the whole route from the seed hall and the north approach with both teams. Keep the cabinet and the three beds solid."
+  ],
+  "visualStudy": {
+    "scene": "seed-study.scene.js",
+    "gallery": "seed-study.jpg",
+    "nativeViews": {
+      "cabinet": [
+        26.35,
+        12.86,
+        0.276159480357254
+      ],
+      "packet": [
+        27.75,
+        16.06,
+        0
+      ],
+      "beds": [
+        28.3,
+        11.1,
+        0.7349359893805925
+      ],
+      "cosmos": [
+        33.4,
+        18.5,
+        -0.20612134187530706
+      ]
+    },
+    "detailView": "packet",
+    "detailZoom": 2,
+    "mesh": {
+      "faces": 3182,
+      "minFirstTriangleCross": 6.221042455287951e-05
+    }
+  }
+}

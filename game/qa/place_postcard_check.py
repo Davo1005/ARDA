@@ -8,7 +8,7 @@ import math
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 
@@ -435,7 +435,15 @@ def check_rain_motion(page):
         page.emulate_media(reduced_motion="null")
 
 
-def check_court_edges(page, place, room_id, module, export, solids, standing):
+def ground_caption(page):
+    return page.evaluate("""async () => {
+        const {locatePostcardPlaces} = await import('/postcard-places.js');
+        const [x,y,z] = postcardPose;
+        return [y,locatePostcardPlaces(postcardLayout,postcardLandmark)({x,y,z}) ?? null];
+    }""")
+
+
+def check_court_edges(page, place, room_id, module, export, solids, standing, edge_count=8):
     result = page.evaluate("""async ([roomId,module,exportName,solids,standing]) => {
         const {locatePostcardPlaces} = await import('/postcard-places.js');
         const outline = (await import(module))[exportName];
@@ -451,7 +459,7 @@ def check_court_edges(page, place, room_id, module, export, solids, standing):
         return [edges,solids.map(([x,z])=>at({x,y:0,z}) ?? null),[-.1,.1].map(y=>at({x,y,z}) ?? null),
             locatePostcardPlaces(earlier,postcardLandmark)({x,y:0,z}) ?? null];
     }""", [room_id,module,export,solids,standing])
-    assert result == [[[None,None,place]]*8,[None]*len(solids),[None,None],None], (place,result)
+    assert result == [[[None,None,place]]*edge_count,[None]*len(solids),[None,None],None], (place,result)
 
 
 def check_rain_court(page, renderer, out):
@@ -475,11 +483,7 @@ def check_rain_court(page, renderer, out):
     ]
     for x,z,heading,label,expected in stops:
         walk(page,(x,z))
-        actual = page.evaluate("""async () => {
-            const {locatePostcardPlaces} = await import('/postcard-places.js');
-            const [x,y,z] = postcardPose;
-            return [y,locatePostcardPlaces(postcardLayout,postcardLandmark)({x,y,z}) ?? null];
-        }""")
+        actual = ground_caption(page)
         assert actual == [0,expected], (x,z,actual)
         if label:
             face(page,heading)
@@ -522,11 +526,7 @@ def check_obscura(page, renderer, out):
                 "north-screen": (math.pi,2,24.74)}
     for x,z,heading,label,expected in stops:
         walk(page,(x,z))
-        caption = page.evaluate("""async () => {
-            const {locatePostcardPlaces} = await import('/postcard-places.js');
-            const [x,y,z] = postcardPose;
-            return [y,locatePostcardPlaces(postcardLayout,postcardLandmark)({x,y,z}) ?? null];
-        }""")
+        caption = ground_caption(page)
         assert caption == [0,expected], (x,z,caption)
         if label:
             face(page,heading)
@@ -587,11 +587,7 @@ def check_endpaper_court(page, renderer, out):
     ]
     for x,z,heading,label,expected in stops:
         walk(page,(x,z))
-        actual = page.evaluate("""async () => {
-            const {locatePostcardPlaces}=await import('/postcard-places.js');
-            const [x,y,z]=postcardPose;
-            return [y,locatePostcardPlaces(postcardLayout,postcardLandmark)({x,y,z}) ?? null];
-        }""")
+        actual = ground_caption(page)
         assert actual == [0,expected], (x,z,actual)
         if label:
             face(page,heading)
@@ -603,6 +599,63 @@ def check_endpaper_court(page, renderer, out):
             records[-1]["courtPavingRacksAndArchiveChecks"] = True
     page.locator("#inspect-scenic").click()
     records.append(download(page,world,"Bindery sewing frame",out/"endpaper-sewing-frame.png"))
+    assert page.locator("#journal-progress").inner_text() == progress
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
+def check_glaze_yard(page, renderer, out):
+    world, place = "kiln-arcade", "Glaze Test Yard"
+    open_archive(page,world,place)
+    progress = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-12,postcardPose[2]-18)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    records = []
+    stops = [
+        (12,18,.48,"approach",None), (14,19.56,0,"greenware",place), (16.25,20.5,None,None,place),
+        (18.65,21.45,0,"fired",place), (18.65,23.18,0,"green",place),
+        (16.4,23.25,None,None,place), (16,23.65,None,None,place), (16,25.85,None,None,place),
+        (16.1,27,None,None,place), (17.05,27.85,-1.86,"sagger",place), (17.7,29.3,-2.14,"north",None),
+        (16.1,27,None,None,place), (16,25.85,None,None,place), (16,23.65,None,None,place),
+        (16.4,23.25,None,None,place), (16.25,20.5,None,None,place), (14.05,19.6,None,None,place),
+        (12,18,None,None,None), (10,16,None,None,None), (0,16,None,None,None),
+        (0,12,None,None,None), (0,6,math.pi,"hall",None),
+    ]
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        actual = ground_caption(page)
+        assert actual == [0,expected], (x,z,actual)
+        if label:
+            face(page,heading)
+            records.append(download(page,world,expected,out/("glaze-"+label+".png")))
+        if label == "greenware":
+            check_court_edges(page, place, "glaze-test-yard", "/assets/worlds/kiln-arcade/glaze-yard-outline.js",
+                              "glazeYardOutline", [[14,21.8],[18.65,24.9],[14.1,27]], [16.4,23.25], edge_count=9)
+            records[-1]["glazeYardEdgesSolidsAndArchiveChecks"] = True
+        if label == "green":
+            wide = image_from_page(page.evaluate("postcardSource"))
+            pose = records[-1]["pose"]
+            magnify = page.locator("#inspect-magnify")
+            magnify.click()
+            assert magnify.get_attribute("aria-pressed") == "true"
+            closeup = download(page,world,place,out/"glaze-green-2x.png")
+            # Both renderers redraw geometry at 2×. Downsample to compare the composition across edge sampling.
+            sample_size = (96,64)
+            enlarged = image_from_page(page.evaluate("postcardSource")).resize(sample_size,Image.Resampling.BILINEAR)
+            w,h = wide.size
+            def error(box):
+                reference = wide.resize(sample_size,Image.Resampling.BILINEAR,box=box)
+                return sum(ImageStat.Stat(ImageChops.difference(reference,enlarged)).mean)/3
+            original_error = error(None)
+            crop_error = error((w/4,h/4,3*w/4,3*h/4))
+            assert crop_error < .4 * original_error and closeup["pose"] == pose, (crop_error,original_error)
+            closeup["greenTileCenteredCropError"] = crop_error
+            records.append(closeup)
+            magnify.click()
+            assert magnify.get_attribute("aria-pressed") == "false"
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Firing cone rack",out/"glaze-cones.png"))
     assert page.locator("#journal-progress").inner_text() == progress
     print(f"PASS {renderer} {place}", flush=True)
     return records
@@ -705,6 +758,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_rain_court(page,renderer,out))
     records.extend(check_obscura(page,renderer,out))
     records.extend(check_endpaper_court(page,renderer,out))
+    records.extend(check_glaze_yard(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

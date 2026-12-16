@@ -3,6 +3,9 @@ import {box, face, instance, mesh} from "../../depot/geometry.js";
 import {kilnBuilding} from "./building.js";
 import {kilnCourtyard} from "./courtyard.js";
 
+import {buildGlazeYard, glazeYardMaterials} from "./glaze-yard.js";
+import {buildGlazeSamples, glazeSampleMaterials} from "./glaze-samples.js";
+
 const yard = mesh("kiln-yard-paving");
 face(yard, "yardClay", [[-48,-.04,-48],[-48,-.04,48],[48,-.04,48],[48,-.04,-48]]);
 for (const end of [-1, 1]) {
@@ -26,4 +29,15 @@ const originalScene = {
   lighting: {direction:[-.42,.83,-.36],color:"#ffead0",ambient:"#dcd7cf"}
 };
 
-export const worldScene=withLandmark(originalScene);
+const hall=withLandmark(originalScene);
+const exhibits=[buildGlazeYard(),buildGlazeSamples()];
+export const worldScene={
+  ...hall,
+  materials:{...hall.materials,...glazeYardMaterials,...glazeSampleMaterials},
+  meshes:[...hall.meshes,...exhibits],
+  instances:[...hall.instances,...exhibits.map(model=>instance(model.id,0,0,0))],
+  explorePlace:{
+    name:"Glaze Test Yard",x:12,z:18,yaw:Math.atan2(2,3.8),
+    arrivalClue:"Compare the stamped clay with the fired tiles. Look closely at the green glaze for a network of fine cracks."
+  }
+};
