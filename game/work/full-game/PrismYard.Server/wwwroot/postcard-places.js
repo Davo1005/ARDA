@@ -36,6 +36,7 @@ const rooms = {
   "gyumri-coppersmith": enclosure(-8.50, -4.70, -18.15, -11.95, 0, 3.55),
   "gyumri-pottery": enclosure(5, 15, -4, 5, 0, 3.18),
   "viaduct-camera-obscura": enclosure(18.10, 26.90, 19, 26, 0, 3.35),
+  "sedge-mounting-house": enclosure(-31.80, -23.90, 5.40, 12.90, 0, 2.70),
   "sedge-pool-bird-hide": enclosure(4.79, 10.81, 35, 41.40, 0, 2.85),
   "lantern-court": enclosure(45.38, 52.10, -9.85, -.65, 0, 2.96),
   "patio-do-choro": enclosure(-25.34, -19.46, -5.39, 2.49, 0, 3.08),
@@ -75,13 +76,17 @@ export function locatePostcardPlaces(layout, landmark) {
     add("book-exchange", "Tram Lane Book Exchange");
     add("colour-mixing-room", "Colour Works Ink Room");
   }
-  if (layout.world === "opal-viaduct") {
-    const bounds = rooms["viaduct-camera-obscura"];
+  function addFurnishedRoom(id, name) {
+    const bounds = rooms[id];
     const solids = layout.blocks?.filter(b => b.x+b.w/2 >= bounds.west && b.x-b.w/2 <= bounds.east &&
       b.z+b.d/2 >= bounds.south && b.z-b.d/2 <= bounds.north);
-    add("viaduct-camera-obscura", "Viaduct Camera Obscura", bounds, solids);
+    add(id, name, bounds, solids);
   }
-  if (layout.world === "reedline-conservatory") add("sedge-pool-bird-hide", "Sedge Pool Bird Hide");
+  if (layout.world === "opal-viaduct") addFurnishedRoom("viaduct-camera-obscura", "Viaduct Camera Obscura");
+  if (layout.world === "reedline-conservatory") {
+    add("sedge-pool-bird-hide", "Sedge Pool Bird Hide");
+    addFurnishedRoom("sedge-mounting-house", "Sedge Mounting House");
+  }
   if (layout.world === "stockholm") add("stockholm-ferry-office", "Stockholm Ferry Office");
   if (layout.world === "lisbon") {
     add("padaria-do-mercado", "Padaria do Mercado");

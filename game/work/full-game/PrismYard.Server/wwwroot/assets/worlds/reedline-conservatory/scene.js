@@ -6,6 +6,8 @@ import {authoredArt} from "./art.js";
 import {buildBirdHide, hideMaterials} from "./bird-hide.js";
 import {buildHideWildlife, hideWildlifeMaterials} from "./hide-wildlife.js";
 import {withHeronTrail} from "./heron-trail.js";
+import {buildMountingHouse, mountingHouseMaterials} from "./mounting-house.js";
+import {buildMountingSpecimens, mountingSpecimenMaterials} from "./mounting-specimens.js";
 
 const style = {
   width:20, depth:30, divide:"z", height:4.8,
@@ -15,10 +17,11 @@ const style = {
   lighting:{direction:[.49,.81,-.32],color:"#f6edcf",ambient:"#e4e8da"}
 };
 
-// The conservatory builder makes tall room walls and lintels. The open north hide has its own shell.
+// The original hall, open hide and vaulted mounting house use different wall and roof elevations.
+const hallPiece = piece => !piece.id.startsWith("hide-") && !piece.id.startsWith("herbarium-");
 const conservatoryPlan = {...plan,
-  blocks:plan.blocks.filter(b=>!b.id.startsWith("hide-")),
-  doors:plan.doors.filter(d=>!d.id.startsWith("hide-"))
+  blocks:plan.blocks.filter(hallPiece),
+  doors:plan.doors.filter(hallPiece)
 };
 const originalScene = interiorScene(conservatoryPlan,style,authoredArt,({rooms,yard,portals,height})=>{
   const [entry,,exit]=portals;
@@ -49,4 +52,10 @@ const northBoardwalk={...originalScene,
   meshes:[...originalScene.meshes,hide,wildlife],
   instances:[...originalScene.instances,instance(hide.id,0,0,0),instance(wildlife.id,0,0,0)]
 };
-export const worldScene=withHeronTrail(withLandmark(northBoardwalk));
+const originalGarden=withHeronTrail(withLandmark(northBoardwalk));
+const mountingHouse=buildMountingHouse(plan), specimens=buildMountingSpecimens();
+export const worldScene={...originalGarden,
+  materials:{...originalGarden.materials,...mountingHouseMaterials,...mountingSpecimenMaterials},
+  meshes:[...originalGarden.meshes,mountingHouse,specimens],
+  instances:[...originalGarden.instances,instance(mountingHouse.id,0,0,0),instance(specimens.id,0,0,0)]
+};

@@ -74,6 +74,10 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Reedline Sedge Mounting House
+
+The mounting house has a signed footpath from the seed-library garden, a vaulted room with two doors, and a north exit to the meadow. The walls and the raised planting bed use map-authored collision. Both the mounted and growing sedges derive their heads, stems and leaves from the same specimen geometry. Explore labels a photograph inside the house by the player's position. The Bird Hide remains the original Visit destination and the Scenic view button still opens the original pressed-reed exhibit. [Specimen geometry](../game/verification/arda-worlds/reedline-sedge-herbarium/specimen-match.json) · [Player and route checks](../game/verification/arda-worlds/reedline-sedge-herbarium/playtest.json)
+
 ### Player-pinned postcards
 
 The Explore download and its latest preview share the same PNG Blob. A player can pin that Blob with its world, city and place in the field journal. IndexedDB stores the original bytes in the browser for the current game origin. The journal restores those bytes and their captured caption on reopening. The download completes before pinning is offered. Run `python game/qa/pinned_postcards_check.py http://127.0.0.1:5081 --channel chrome` for the desktop and portrait flows, or add `--software` for the Canvas renderer. The check walks to a calendula bed, compares a 2× frame and a Yerevan postcard after a reload, removes one pin, fills the test origin's quota and downloads again. [All-world and storage checks](../game/verification/arda-worlds/pinned-postcards/playtest.json)

@@ -830,6 +830,69 @@ def check_float_channel(page, renderer, out):
     return records
 
 
+def check_mounting_house(page, renderer, out):
+    world, house, hide = "reedline-conservatory", "Sedge Mounting House", "Sedge Pool Bird Hide"
+    open_archive(page,world,hide)
+    progress = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-7.8,postcardPose[2]-32.8)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    records = []
+    # Continue from the public hide Visit without a camera jump. Return to the garden fork after each pass.
+    stops = [
+        (7.8,32.8,0,"hide-approach",None), (7.8,36.4,None,None,hide), (7.8,39.6,0,"hide",hide),
+        (7.8,38.92,None,None,hide), (2,38.92,math.pi/2,"hide-exit",None), (2,21,None,None,None),
+        (-16,21,None,None,None), (-16,16.7,-math.pi/2,"fork",None), (-22.7,16.7,None,None,None),
+        (-22.7,8,None,None,None), (-22.03,6.92,-1.04,"garden-door",None), (-22.7,8,None,None,None),
+        (-24.94,8,None,None,house), (-25.22,9.42,None,None,house), (-27.98,9.62,-1.568,"aisle",house),
+        (-25.9,8.50,-math.pi/2,"sheet-one",house), (-25.9,10.71,-math.pi/2,"sheet-two",house),
+        (-27.92,10.5,math.pi,"bed",house), (-28.77,10.5,math.pi,"live-one",house),
+        (-27.03,10.5,math.pi,"live-two",house), (-26.25,11.3,None,None,house),
+        (-26.25,15.1,math.pi,"meadow-door",None), (-26.25,16.7,None,None,None),
+        (-22.7,16.7,None,None,None), (-16,16.7,None,None,None), (-22.7,16.7,None,None,None),
+        (-26.25,16.7,None,None,None), (-26.25,15.1,None,None,None), (-26.25,11.3,None,None,house),
+        (-28.1,11.32,None,None,house), (-30.13,10.59,None,None,house), (-29.8,8.53,None,None,house),
+        (-27.75,9.65,None,None,house), (-25.22,9.42,None,None,house), (-24.94,8,None,None,house),
+        (-22.7,8,None,None,None), (-22.7,16.7,None,None,None), (-16,16.7,None,None,None),
+        (-16,-9,None,None,None), (-10,-9,None,None,None), (-6,-9,math.pi/2,"seed-library",None),
+        (3,-9,None,None,None), (3,0,None,None,None), (3,6,0,"mist-gallery",None),
+    ]
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        actual = ground_caption(page)
+        assert actual == [0,expected], (x,z,actual,expected)
+        if label:
+            face(page,heading)
+            records.append(download(page,world,expected,out/("mount-"+label+".png")))
+        if label == "aisle":
+            result = page.evaluate("""async () => {
+                const {locatePostcardPlaces} = await import('/postcard-places.js');
+                const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+                const before={...layout,rooms:layout.rooms.filter(r=>r.id!=='sedge-mounting-house')};
+                const old=locatePostcardPlaces(before,postcardLandmark);
+                return [
+                    ...[-23.88,-23.90,-23.92].map(x=>at({x,y:0,z:8}) ?? null),
+                    ...[12.88,12.90,12.92].map(z=>at({x:-26.25,y:0,z}) ?? null),
+                    ...[[-31.75,9.65],[-31.60,9.65],[-26,5.45],[-26,5.60],
+                        [-23.93,6.1],[-29.6,12.87],[-27.9,7.3]].map(([x,z])=>at({x,y:0,z}) ?? null),
+                    ...[-.1,.35,2.71].map(y=>at({x:-27.75,y,z:9.65}) ?? null),
+                    old({x:-27.75,y:0,z:9.65}) ?? null, old({x:7.8,y:0,z:39.6}) ?? null
+                ];
+            }""")
+            assert result == [None,None,house,house,None,None,None,house,None,house,None,None,None,
+                              None,house,None,None,hide], result
+            records[-1]["mountingDoorsWallsBedArchiveAndHideChecks"] = True
+        if label in ("sheet-one","sheet-two","live-one","live-two"):
+            closeup, error = magnified_postcard(page,world,house,out/("mount-"+label+"-2x.png"),records[-1]["pose"])
+            closeup["specimenCenteredCropError"] = error
+            records.append(closeup)
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Pressed reed herbarium",out/"mount-scenic.png"))
+    assert page.locator("#journal-progress").inner_text() == progress
+    print(f"PASS {renderer} {house}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -931,6 +994,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_seed_exchange(page,renderer,out))
     records.extend(check_core_gallery(page,renderer,out))
     records.extend(check_float_channel(page,renderer,out))
+    records.extend(check_mounting_house(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

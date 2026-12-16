@@ -10,9 +10,9 @@
 
 Լոբբիի հղման վերջում `?world=` պարամետրով կարելի է անմիջապես ընտրել 24 աշխարհներից ցանկացածը։ [Երևան](http://127.0.0.1:5081/?world=yerevan) · [Քեյփ Թաուն](http://127.0.0.1:5081/?world=cape-town) · [Kiln Arcade](http://127.0.0.1:5081/?world=kiln-arcade)։
 
-## Հաջորդ աշխատանքը՝ Reedline Conservatory
+## Reedline Conservatory-ի բոշխի նմուշների տաղավարը
 
-**Sedge Mounting House**-ը հիմա քայլելի նախատիպ է։ Այգու արահետից մտնում ես թաղածածկ սենյակ, կենդանի բույսերը համեմատում պատին ամրացված երկու չորացրած նմուշների հետ և երկրորդ դռնով վերադառնում մարգագետին։ Հաջորդ քայլը սենյակը հիմնական խաղին միացնելն ու հեռախոսով երկու նմուշների ընթեռնելիությունը ստուգելն է։ Թռչունների դիտակետն ունի իր առանձին մուտքը։ [Նախատիպի տեսքը](../game/verification/arda-worlds/reedline-sedge-herbarium/herbarium-study.jpg) · [Շրջանցման հատակագիծը](../game/verification/arda-worlds/reedline-sedge-herbarium/route-plan.png)։
+Բացիր [Reedline Conservatory-ն](http://127.0.0.1:5081/?world=reedline-conservatory) և ընտրիր **Explore world**։ Սերմերի գրադարանի արևմտյան մուտքից հետևիր այգու արահետին։ Մարգերի վերջում ցուցանակը ճանապարհը ցույց է տալիս դեպի **Sedge Mounting House**։ Արևմտյան պատի առաջին թերթի վրա բույսն ունի երեք ուղղաձիգ հասկիկ, իսկ երկրորդ թերթի վրա հասկիկները կախված են։ Նույն ձևերը գտիր կենդանի բույսերի վրա։ Հյուսիսային դռնով կարող ես վերադառնալ այգի։ **Visit Sedge Pool Bird Hide** կոճակը տանում է թռչունների դիտակետ։ [Տաղավարը խաղացողի աչքերով](../game/verification/arda-worlds/reedline-sedge-herbarium/mounting-walk.jpg) · [Նմուշները հեռախոսով](../game/verification/arda-worlds/reedline-sedge-herbarium/phone.png)։
 
 ## Բացիկների հավաքածու՝ բոլոր 24 աշխարհներից
 

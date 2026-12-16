@@ -290,11 +290,17 @@ From the float hall, follow the markers to the crossing. The green and amber flo
 
 The Postcards view in the field journal holds the player’s own pictures. The newest download can be pinned, reopened in a later visit or removed. Each pin retains the photographed city or exhibit and the exact PNG that the player downloaded. [Field journal](../../game/verification/arda-worlds/pinned-postcards/journal.jpg) · [Browser checks for all 24 worlds](../../game/verification/arda-worlds/pinned-postcards/playtest.json)
 
-## Next in line
+## Reedline Sedge Mounting House
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | REEDLINE-SEDGE-HERBARIUM | Environment art · PM 06 | Integrate the Sedge Mounting House from the garden walk. Compare two pressed sedge sheets with the living plants, walk both doorways from both spawns and retain the existing bird-hide Visit and original Scenic view. |
-| HARBOR-NET-MENDING-SHED | Environment art · PM 06 | Add a walk-in work shed at the quay. Follow one contrasting repair cord across the torn and repaired panels of a fishing net. Keep the harbor marker visible and check the quay and lane entrances from both team spawns. |
 
-The Reedline study branches from the existing garden walk. The garden doorway opens onto the plant bed and mounting sheets in a vaulted room. A second doorway returns through the north meadow. Both teams completed the 45.6 m loop in an isolated build. The released world still opens the Sedge Pool Bird Hide from its Visit button. [Study photographs](../../game/verification/arda-worlds/reedline-sedge-herbarium/herbarium-study.jpg) · [Doorways and garden circuit](../../game/verification/arda-worlds/reedline-sedge-herbarium/route-plan.png) · [Collision prototype and acceptance criteria](../../game/verification/arda-worlds/reedline-sedge-herbarium/collision-prototype.json)
+The garden fork leads to a vaulted room. Compare the forked and nodding sedges on their mounting sheets with the plants in the trial bed. Return to the garden through the meadow door. [Player-eye gallery](../../game/verification/arda-worlds/reedline-sedge-herbarium/mounting-walk.jpg) · [Mobile comparison](../../game/verification/arda-worlds/reedline-sedge-herbarium/phone.png) · [Two players](../../game/verification/arda-worlds/reedline-sedge-herbarium/two-players.jpg) · [Release checks](../../game/verification/arda-worlds/reedline-sedge-herbarium/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| HARBOR-NET-MENDING-SHED | Environment art · PM 06 | Add a walk-in work shed at the quay. Follow one contrasting repair cord across the torn and repaired panels of a fishing net. Keep the harbor marker visible and check the quay and lane entrances from both team spawns. |
+| OBSERVATORY-PHOTOGRAPHIC-PLATES | Environment art · PM 06 | Compare two star plates near the instrument house. Use their registration marks to align fifteen fixed stars and find the one moving object. Test a switch between the two exposures from the same viewpoint and retain the Meridian dial shortcut. |
