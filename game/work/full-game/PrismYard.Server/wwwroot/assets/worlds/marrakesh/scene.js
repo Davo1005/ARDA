@@ -7,7 +7,10 @@ import {applyDistrict} from "./district.js";
 import {dyeMaterials, makeDyeCourt} from "./dye-court.js";
 import {materials} from "./materials.js";
 import {furnishRiad, homeMaterials} from "./dyers-riad.js";
-import {buildSquareFrontage, finishLoomHouse, finishMarketFront, layMarketRoute} from "./route-art.js";
+import {buildLoomHouse} from "./loom-house.js";
+import {buildLoomFittings, loomFittingsMaterials} from "./loom-house-fittings.js";
+import {loomWayfinding} from "./loom-wayfinding.js";
+import {buildSquareFrontage, finishMarketFront, layMarketRoute} from "./route-art.js";
 
 const streets=mesh("marrakesh-courts");
 const buildings=mesh("marrakesh-earth-and-lime");
@@ -53,10 +56,9 @@ for(const z of [-18,18]) {
 }
 
 for(const block of plan.blocks) {
-  if(block.kind.startsWith("dye-court-")) continue;
+  if(block.kind.startsWith("dye-court-") || block.id.startsWith("loom-")) continue;
   if(["home-west","home-divan","home-tea-table","home-hearth"].includes(block.id)) continue;
-  if(block.id==="loom-house") finishLoomHouse(buildings,block);
-  else finishHouse(buildings,block);
+  finishHouse(buildings,block);
   if(block.id==="dyers-house" || block.id==="thread-hall") finishMarketFront(buildings,block);
 }
 const isHomeSurface=surface=>surface.id?.startsWith("home-");
@@ -77,6 +79,8 @@ for(let bay=0;bay<4;bay++) {
     }
   }
   strut(market,"cedar",[-10.04,4.03,near],[-3.75,3.95,near],.13);
+  // The fourth awning shelters the open weaving-room door. Its sample hangs on the jamb.
+  if(bay===3) continue;
   const rugX=-10+.055;
   box(market,colors[(bay+2)%4],rugX,2.02,z,.07,2.29,1.67);
   for(const dy of [-.79,.79]) box(market,"linen",rugX+.05,2.02+dy,z,.045,.12,1.65);
@@ -195,12 +199,13 @@ for(let layer=0;layer<2;layer++) {
   }
 }
 const house=furnishRiad(plan.walkSurfaces.filter(isHomeSurface),pottery);
-const meshes=[streets,buildings,market,gallery,shade,skyline,house,makeDyeCourt(plan,pottery)];
+const meshes=[streets,buildings,market,gallery,shade,skyline,house,makeDyeCourt(plan,pottery),
+  buildLoomHouse(plan),buildLoomFittings()];
 const cityWithoutStreetDetail =applyDistrict({
   explorePlace:{name:"Indigo Dye Court", x:25, z:-17.2, yaw:Math.atan2(-2.5,8.9)},
-  materials:{...materials,...homeMaterials,...dyeMaterials}, meshes, instances:meshes.map(part=>instance(part.id,0,0,0)),
+  materials:{...materials,...homeMaterials,...dyeMaterials,...loomFittingsMaterials}, meshes, instances:meshes.map(part=>instance(part.id,0,0,0)),
   surfaceAtlas:{url:new URL("./route-finishes.png",import.meta.url).href},
   lighting:{direction:sunlight,color:"#ffdda6",ambient:"#ebd4ca"}
 },layout);
 
-export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "marrakesh");
+export const worldScene = withCityStreetDetail(loomWayfinding(cityWithoutStreetDetail), "marrakesh");

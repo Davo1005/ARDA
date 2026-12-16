@@ -164,10 +164,19 @@ The studio opens under the original balconies. Two ceramic arrows mark the turns
 
 The city artists built eleven details, including the station’s winged wheel, the caravel tile mural and the ferry gauge. The arena artists added thirteen instruments and structures, from the tramway semaphore to the rope splice at the cableway. Both team spawns have routes to all 24 viewpoints. [City scenes](../../game/verification/arda-worlds/scenic-views/cities.jpg) · [Arena scenes](../../game/verification/arda-worlds/scenic-views/arenas.jpg) · [Release playtest](../../game/verification/arda-worlds/scenic-views/playtest.json)
 
-## Next in line
+## Marrakesh souk weaving room
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | MARRAKESH-SOUK-LOOM | City artist · PM 06 | Open the loom house between the souk and the dyers’ yard. Find dyed yarn and a partially woven carpet, walk around the loom, and leave by the opposite door. Try both directions from both spawns and revisit the dyer’s riad. |
+| MARRAKESH-LOOM-SIGNS | World design · PM 10 | Walk from the last Dyers’ walk stop into the weaving room. Read the westbound shuttle plaque and the souk gateway sign, then leave by the yard door using portrait touch controls. |
 
-Both teams completed both directions in a local collision prototype. The market door is at (−10.14, −1.75), the loom at (−13.60, 1.68), and the yard door at (−16.86, 0.55). Next, integrate the opening with the raised sill, cedar shade and stepped roof in `marrakesh/route-art.js`, then verify the walk and the carpet at player eye height. [Prototype dimensions and four walks](../../game/verification/arda-cities/marrakesh-souk-loom/collision-prototype.json)
+Two glazed shuttle signs lead from the last dye-market stop to the workshop. A wooden loom holds a partially woven diamond carpet with exposed warp, dyed hanks and a shuttle. Both teams entered from the souk and from the yard. Two connected players met at the loom and walked out opposite doors. A portrait touch walk continued through the riad’s tea room and kitchen to its upper terrace. [Six player views](../../game/verification/arda-cities/marrakesh-souk-loom/souk-to-yard.jpg) · [Phone directions](../../game/verification/arda-cities/marrakesh-souk-loom/loom-directions.png) · [Two players](../../game/verification/arda-cities/marrakesh-souk-loom/two-players.jpg) · [Playtest](../../game/verification/arda-cities/marrakesh-souk-loom/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| MELBOURNE-COLOUR-WORKS | City artist · PM 06 | Open the ink-mixing room beside Feather Press. Find the shop from the square, pass the pigment bench and leave through the delivery lane. Follow the lane to the press’s rear door. Preserve the painted ribbon on the west wall, test both directions from both teams and inspect the square, bench and lane at eye height. |
+
+Both teams finished both directions in the collision prototype. The square door is at (19.12, −14.40), the bench at (17.79, −10.40) and the delivery door at (20.90, −7.55). The next step is to model the shopfront and the bench in the live scene. [Dimensions and tested routes](../../game/verification/arda-cities/melbourne-colour-works/collision-prototype.json)

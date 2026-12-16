@@ -27,6 +27,7 @@ DOORWAYS = [
     ("cape-town", "Quay Ice House", (-21.85, 11.95), (-18.3, 15.45)),
     ("montreal", "Atelier du Vélo", (22.15, 6.8), (22.15, 8.2)),
     ("marrakesh", "Indigo Dye Court", (22.5, -12.9), (22.5, -11.5)),
+    ("marrakesh", "Souk Weaving Room", (-5.30, -2.77), (-12.15, -1.92)),
     ("yerevan", "Station Clockmaker", (-16.7, 28.75), (-16.7, 30.15)),
     ("yerevan", "Station Waiting Room", (-3.2, 30.30), (-3.2, 32.15)),
     ("lisbon", "Miradouro do Ascensor", (-18, 17.9), (-18, 19.3)),
@@ -51,6 +52,7 @@ SIDE_THRESHOLDS = {
     "Quay Ice House": ((-14.16,17), (-14.12,17)),
     "Atelier du Vélo": ((23.6,16.48), (23.6,16.52)),
     "Indigo Dye Court": ((23.5,-2.82), (23.5,-2.78)),
+    "Souk Weaving Room": ((-16.84,.55), (-16.88,.55)),
     "Station Clockmaker": ((-19.98,32.55), (-20.02,32.55)),
     "Station Waiting Room": ((-9.23,34.2), (-9.27,34.2)),
     "Miradouro do Ascensor": ((-15.67,21.55), (-15.63,21.55)),
@@ -67,13 +69,20 @@ EXTRA_VISITS = {
         "room": "quay-ice-house", "prefix": "ice-house",
         "approach": [(0,-8),(0,-10.1),(-12.8,-10.1),(-12.8,7.5),(-21.3,7.5)],
         "exit": [(-17.15,14.9),(-16.45,16.37),(-15.35,17),(-14.14,17),(-12.8,17)],
-        "heading": .32, "turnAt": "street",
+        "headings": {"street": .32},
     },
     "Gyumri Coppersmith": {
         "room": "gyumri-coppersmith", "prefix": "coppersmith",
         "approach": [(0,-8),(-3.3,-8)],
         "exit": [(-6.45,-15.05),(-6.18,-16.1),(-4.7,-16.1),(-3.25,-16.1)],
-        "heading": -2.82, "turnAt": "street",
+        "headings": {"street": -2.82},
+    },
+    "Souk Weaving Room": {
+        "room": "souk-weaving-room", "prefix": "weaving-room",
+        "start": "#inspect-scenic", "approach": [(-7,-8),(-7,-3.5)],
+        "frontThreshold": ((-10.16,-1.75), (-10.12,-1.75)),
+        "exit": [(-13.46,-.55),(-15.55,.55),(-16.86,.55),(-18.65,.55),(-22.3,-.95)],
+        "headings": {"street": -1.36, "inside": -.39, "exit": 1.30},
     },
     "Station Waiting Room": {
         "room": "station-waiting-room", "prefix": "waiting-room",
@@ -84,13 +93,13 @@ EXTRA_VISITS = {
         "room": "oficina-do-azulejo", "prefix": "tile-studio",
         "approach": [(-3,-12),(-2.5,-6.49),(2.8,-7.25),(4.3,-10),(6,-12),(7.6,-12),(7.6,-3),(5.7,-2.87)],
         "exit": [(.36,1.1),(2.15,2.25),(4.97,2.25),(6.75,2.25)],
-        "heading": -1.10, "turnAt": "street",
+        "headings": {"street": -1.10},
     },
     "Padaria do Mercado": {
         "room": "padaria-do-mercado", "prefix": "bakery",
         "approach": [(-3,-12),(6,-12),(13,-12),(18,-8.1)],
         "exit": [(25.55,-7.92),(26.85,-8.55),(27.6,-10.7),(29.4,-10.7),(31.1,-10.7)],
-        "heading": .64,
+        "headings": {"inside": .64},
     },
     "Tram Lane Book Exchange": {
         "room": "book-exchange", "prefix": "book-exchange",
@@ -100,14 +109,17 @@ EXTRA_VISITS = {
         "room": "stockholm-ferry-office", "prefix": "ferry-office",
         "approach": [(-10,-17.75)],
         "exit": [(-14.85,-17.85),(-14.78,-15.2),(-14.78,-13.65)],
-        "heading": -1.5,
+        "headings": {"inside": -1.5},
     },
 }
 
 
 def check_volume(page, place):
-    side = SIDE_THRESHOLDS[place]
-    result = page.evaluate("""async ([roomId, side]) => {
+    visit = EXTRA_VISITS.get(place, {})
+    thresholds = [SIDE_THRESHOLDS[place]]
+    if "frontThreshold" in visit:
+        thresholds.append(visit["frontThreshold"])
+    result = page.evaluate("""async ([roomId, thresholds]) => {
         const {locatePostcardPlaces} = await import('/postcard-places.js');
         const {journalPlaceForWorld} = await import('/field-journal.js');
         const layout = window.postcardLayout, landmark = window.postcardLandmark;
@@ -116,11 +128,11 @@ def check_volume(page, place):
         const id = roomId ?? journalPlaceForWorld(layout.world).room;
         const earlier = {...layout, rooms:layout.rooms.filter(room=>room.id!==id)};
         const sideCaption = ([x,z]) => active({x,y,z}) ?? null;
-        return [sideCaption(side[0]), sideCaption(side[1]), active({x,y:y+.3,z}),
+        return [thresholds.map(pair => pair.map(sideCaption)), active({x,y:y+.3,z}),
                 active({x,y:y-.4,z}) ?? null, active({x,y:y+7,z}) ?? null,
                 locatePostcardPlaces(earlier,landmark)({x,y,z}) ?? null];
-    }""", [EXTRA_VISITS.get(place, {}).get("room"), side])
-    assert result == [place, None, place, None, None, None], (place, result)
+    }""", [visit.get("room"), thresholds])
+    assert result == [[[place, None]] * len(thresholds), place, None, None, None], (place, result)
 
 
 def walk(page, dest):
@@ -268,16 +280,16 @@ def check(browser, origin, renderer, out):
         visit = EXTRA_VISITS.get(place, {})
         prefix = visit.get("prefix", world)
         if visit:
-            page.locator("#station-walk-toggle").click()
+            page.locator(visit.get("start", "#station-walk-toggle")).click()
             for point in visit["approach"]:
                 walk(page, point)
         for label, position, caption in [("street",outside,None),("inside",inside,place),("exit",outside,None)]:
             points = visit.get("exit", [position]) if label == "exit" else [position]
             for point in points:
                 walk(page, point)
-            if "heading" in visit and label == visit.get("turnAt", "inside"):
-                # Turn at the designated photo stop to frame the interior.
-                heading = visit["heading"]
+            heading = visit.get("headings", {}).get(label)
+            if heading is not None:
+                # Turn at the designated photo stop to frame the doorway or interior.
                 start = page.evaluate("postcardPose[3]")
                 delta = math.remainder(heading - start, math.tau)
                 if abs(delta) > .08:

@@ -74,6 +74,12 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Marrakesh weaving room
+
+The souk and courtyard doors are 2.4 m wide and 2.7 m high. The collision map defines the walls and loom footprint. The ceiling mesh starts at 3.36 m. The live scene draws the shell and fittings from separate meshes. The archived city scenes still use the original facade in `route-art.js`. Two LOOM arrows continue the Dyers’ walk from the service gate, after the Indigo Dye Court stamp is awarded.
+
+Run the district `--places` and `--houses` checks above for both teams’ weaving room approaches and the riad terrace. Run `python game/qa/place_postcard_check.py --help` for the browser regression covering both doorway boundaries, camera captures and the room caption. [Release measurements and browser results](../game/verification/arda-cities/marrakesh-souk-loom/playtest.json)
+
 ### Field journal photographs
 
 The eleven stamp cards use 552 × 260 thumbnails. Opening a card loads the original game photograph from `assets/field-journal/full/`. **Actual size** lets visitors pan photographs on smaller displays. Stamps use the existing per-room local storage keys. The latest saved postcard belongs to the active Explore visit. Run `python game/qa/journal_album_photo_check.py http://127.0.0.1:5081 --channel chrome` to check photo loading, zoom, dismissal and the saved postcard. [Album playtest](../game/verification/arda-cities/journal-album-photo/playtest.json)

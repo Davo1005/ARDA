@@ -3,7 +3,7 @@ export const dyersWalk = {
   city: "Marrakesh",
   room: "indigo-dye-court",
   progressKey: "arda.marrakesh-dyers-walk.v1",
-  finishClue: "You reached the service lane. The dyers hang their finished yarn on the outer wall.",
+  finishClue: "Turn back towards the service gate and follow the LOOM arrow west. At the second arrow, turn right under the striped awnings. The TAPIS door is on your left.",
   start: {x: 20.9, z: 5.7, yaw: -2.95},
   stops: [
     {

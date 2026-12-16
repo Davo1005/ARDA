@@ -1,0 +1,260 @@
+{
+  "city": "melbourne",
+  "replacement": "colour-works",
+  "doors": [
+    {
+      "id": "colour-square-door",
+      "x": 19.12,
+      "z": -14.4,
+      "axis": "x",
+      "width": 2.16,
+      "height": 2.65
+    },
+    {
+      "id": "colour-delivery-door",
+      "x": 20.9,
+      "z": -7.55,
+      "axis": "z",
+      "width": 2.0,
+      "height": 2.55
+    }
+  ],
+  "room": {
+    "id": "colour-mixing-room",
+    "x": 19.34,
+    "z": -10.4
+  },
+  "bench": {
+    "id": "colour-ink-bench",
+    "kind": "furniture",
+    "x": 17.79,
+    "z": -10.4,
+    "w": 0.9,
+    "d": 2.24,
+    "h": 1.02
+  },
+  "walk": [
+    [
+      15.3,
+      -15.9
+    ],
+    [
+      19.12,
+      -15.9
+    ],
+    [
+      19.12,
+      -14.4
+    ],
+    [
+      19.12,
+      -12.8
+    ],
+    [
+      19.34,
+      -10.4
+    ],
+    [
+      19.34,
+      -8.5
+    ],
+    [
+      19.36,
+      -7.55
+    ],
+    [
+      20.9,
+      -7.55
+    ],
+    [
+      22.46,
+      -7.55
+    ],
+    [
+      22.46,
+      -1
+    ],
+    [
+      21,
+      -1
+    ],
+    [
+      19.68,
+      -1
+    ]
+  ],
+  "checks": [
+    "PASS melbourne: cyan spawn through colour-mixing-room to street at Position { X = 19.691336134384287, Y = 0, Z = -1.0000007858284288 }",
+    "PASS melbourne: amber spawn through colour-mixing-room to street at Position { X = 19.691336134384287, Y = 0, Z = -1.0000007858284288 }",
+    "PASS melbourne: cyan reverse entrance through colour-mixing-room to street at Position { X = 15.311224281821097, Y = 0, Z = -15.899967506203925 }",
+    "PASS melbourne: amber reverse entrance through colour-mixing-room to street at Position { X = 15.311224281821097, Y = 0, Z = -15.899967506203925 }"
+  ],
+  "sourceArt": [
+    "melbourne/scene.js (shopBuilding)",
+    "melbourne/street-art.js (paintedLane at z=-10)"
+  ],
+  "sourceMapSha256": "a2159c8d4e7d30e3778a6b2eee0a9f7c2c3d2e6b575cb96b465cb25e78ab333b",
+  "addedBlocks": [
+    {
+      "id": "colour-ribbon-wall",
+      "kind": "wall",
+      "x": 17.1,
+      "z": -10,
+      "w": 0.2,
+      "d": 9,
+      "h": 4.6
+    },
+    {
+      "id": "colour-north",
+      "kind": "wall",
+      "x": 19,
+      "z": -5.6,
+      "w": 4,
+      "d": 0.2,
+      "h": 4.6
+    },
+    {
+      "id": "colour-square-west",
+      "kind": "wall",
+      "x": 17.52,
+      "z": -14.4,
+      "w": 1.04,
+      "d": 0.2,
+      "h": 4.6
+    },
+    {
+      "id": "colour-square-east",
+      "kind": "wall",
+      "x": 20.6,
+      "z": -14.4,
+      "w": 0.8,
+      "d": 0.2,
+      "h": 4.6
+    },
+    {
+      "id": "colour-lane-south",
+      "kind": "wall",
+      "x": 20.9,
+      "z": -11.525,
+      "w": 0.2,
+      "d": 5.95,
+      "h": 4.6
+    },
+    {
+      "id": "colour-lane-north",
+      "kind": "wall",
+      "x": 20.9,
+      "z": -6.025,
+      "w": 0.2,
+      "d": 1.05,
+      "h": 4.6
+    },
+    {
+      "id": "colour-ink-bench",
+      "kind": "furniture",
+      "x": 17.79,
+      "z": -10.4,
+      "w": 0.9,
+      "d": 2.24,
+      "h": 1.02
+    }
+  ],
+  "routeFixture": {
+    "city": "melbourne",
+    "room": "colour-mixing-room",
+    "solid": "colour-ink-bench",
+    "cyan": [
+      [
+        0,
+        -20.3
+      ],
+      [
+        15.3,
+        -20.3
+      ]
+    ],
+    "amber": [
+      [
+        0,
+        20
+      ],
+      [
+        14.7,
+        20
+      ],
+      [
+        14.7,
+        -15.9
+      ]
+    ],
+    "heights": [
+      {
+        "x": 19.12,
+        "z": -14.4,
+        "y": 0
+      },
+      {
+        "x": 19.34,
+        "z": -10.4,
+        "y": 0
+      },
+      {
+        "x": 20.9,
+        "z": -7.55,
+        "y": 0
+      },
+      {
+        "x": 21,
+        "z": -1,
+        "y": 0
+      }
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          0,
+          -20.6
+        ],
+        [
+          22.46,
+          -20.6
+        ],
+        [
+          22.46,
+          -1
+        ],
+        [
+          21,
+          -1
+        ]
+      ],
+      "amber": [
+        [
+          0,
+          20.5
+        ],
+        [
+          19.45,
+          20.5
+        ],
+        [
+          19.45,
+          13.1
+        ],
+        [
+          19.45,
+          12
+        ],
+        [
+          19.68,
+          10.7
+        ],
+        [
+          19.68,
+          3.65
+        ]
+      ]
+    }
+  },
+  "implementationNote": "Prototype only. Keep the existing ribbon mural on the west wall. Open the square and delivery faces when authoring the playable scene."
+}

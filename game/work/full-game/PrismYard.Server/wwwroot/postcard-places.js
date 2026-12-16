@@ -20,6 +20,7 @@ const rooms = {
   "harbour-sail-repair-loft": enclosure(-21.36, -14.74, -18, -10, 1.6, 5.45),
   "atelier-du-velo": enclosure(19.23, 25.07, 7.50, 16.50, 0, 3.26),
   "indigo-dye-court": enclosure(19.20, 26.30, -12.20, -2.80, 0, 3.26),
+  "souk-weaving-room": enclosure(-16.86, -10.14, -3.66, 2.46, 0, 3.36),
   "station-clockmakers-room": enclosure(-20, -12, 29.45, 35.05, 0, 3.65),
   "station-waiting-room": enclosure(-9.25, 1.55, 31, 39, 0, 3.65),
   "miradouro-do-ascensor": enclosure(-20.35, -15.65, 18.60, 24.50, 3.6, 6.79),
@@ -42,6 +43,7 @@ export function locatePostcardPlaces(layout, landmark) {
   if (featured && landmark?.name) add(featured.room, landmark.name);
   if (layout.world === "cape-town") add("quay-ice-house", "Quay Ice House");
   if (layout.world === "gyumri") add("gyumri-coppersmith", "Gyumri Coppersmith");
+  if (layout.world === "marrakesh") add("souk-weaving-room", "Souk Weaving Room");
   if (layout.world === "melbourne") add("book-exchange", "Tram Lane Book Exchange");
   if (layout.world === "stockholm") add("stockholm-ferry-office", "Stockholm Ferry Office");
   if (layout.world === "lisbon") {
