@@ -74,6 +74,12 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Melbourne Colour Works
+
+Melbourne’s map defines the two door openings and the footprint of the pigment bench. The shop shell adds its square frontage, ceiling and ink sample rail. The bench is a separate mesh. The double arrow across the delivery lane points to the ink room and Feather Press. The existing west mural and roof cap match their previous geometry.
+
+The district `--places` check walks from each spawn through both doors in either direction. The browser postcard check covers both thresholds, names the ink room on the inside and recovers the Feather Press caption after crossing the lane. [Playtest and capture checks](../game/verification/arda-cities/melbourne-colour-works/playtest.json)
+
 ### Marrakesh weaving room
 
 The souk and courtyard doors are 2.4 m wide and 2.7 m high. The collision map defines the walls and loom footprint. The ceiling mesh starts at 3.36 m. The live scene draws the shell and fittings from separate meshes. The archived city scenes still use the original facade in `route-art.js`. Two LOOM arrows continue the Dyers’ walk from the service gate, after the Indigo Dye Court stamp is awarded.

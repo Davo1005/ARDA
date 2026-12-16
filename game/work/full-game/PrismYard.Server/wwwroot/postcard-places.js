@@ -26,6 +26,7 @@ const rooms = {
   "miradouro-do-ascensor": enclosure(-20.35, -15.65, 18.60, 24.50, 3.6, 6.79),
   "oficina-do-azulejo": enclosure(-2.77, 4.97, -1.77, 4.17, 0, 3.07),
   "padaria-do-mercado": enclosure(23.9, 30.1, -12.4, -3.8, 0, 3.05),
+  "colour-mixing-room": enclosure(17.10, 20.90, -14.40, -5.60, 0, 3.48),
   "book-exchange": enclosure(-24, -20.90, -2.45, 5.48, 0, 2.92)
 };
 
@@ -44,7 +45,10 @@ export function locatePostcardPlaces(layout, landmark) {
   if (layout.world === "cape-town") add("quay-ice-house", "Quay Ice House");
   if (layout.world === "gyumri") add("gyumri-coppersmith", "Gyumri Coppersmith");
   if (layout.world === "marrakesh") add("souk-weaving-room", "Souk Weaving Room");
-  if (layout.world === "melbourne") add("book-exchange", "Tram Lane Book Exchange");
+  if (layout.world === "melbourne") {
+    add("book-exchange", "Tram Lane Book Exchange");
+    add("colour-mixing-room", "Colour Works Ink Room");
+  }
   if (layout.world === "stockholm") add("stockholm-ferry-office", "Stockholm Ferry Office");
   if (layout.world === "lisbon") {
     add("padaria-do-mercado", "Padaria do Mercado");

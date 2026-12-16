@@ -1,0 +1,436 @@
+{
+  "world": "melbourne",
+  "mapRevision": "7b0a1da7f3ba5a2b78fa47f66a579362258fda019126d72699beef6f5dd2f794",
+  "previousMapRevision": "bc190e860e923ac4b8529552b05117a15b72b5f4d151f5af9a7753db0ac0b402",
+  "serverAssemblySha256": "12d93ccd384bcea7aaf6ca9e3abbb2425577b7dcf025026b5190a1c50f01593a",
+  "release": {
+    "mapRevision": "7b0a1da7f3ba5a2b78fa47f66a579362258fda019126d72699beef6f5dd2f794",
+    "worlds": 24,
+    "unchangedOtherWorlds": 23,
+    "sourceAssetsInPackage": 804,
+    "httpAssets": {
+      "assets/maps/melbourne.json": "063ec0906d245f462d8c33a47d88e8391d8e6d639fa5d74f5c3bb68ec4ecd794",
+      "postcard-places.js": "e5cd0bade3dea0e1e565d8b81f2ecbd790f353ddadc9851e41fc06b2c8a0534b",
+      "assets/worlds/melbourne/ink-bench.js": "84bb6b2e312b35d73985f890c15c50078edf99b9d8c7f9b8fa181bf467782ca7",
+      "assets/worlds/melbourne/colour-works.js": "c8d2366c5161ffdf5e795aec5922bed5041116ebed2d190013a6f6cc44e63b64",
+      "assets/worlds/melbourne/ink-delivery-lane.js": "6bebc6c52df30d70c5d162e463a9f2494b207198fae51e48c77169e05db4ab8c",
+      "assets/worlds/melbourne/scene.js": "9be9e49345ca5cded3002f5e092c78b98dc2a2d2412b6132c432a0446035ab57",
+      "assets/worlds/melbourne/street-art.js": "2543de5be22536e993ac3a37358e5cb325cdcbadc576f6985d70080663c69f6a",
+      "assets/worlds/melbourne/feather-letterpress.js": "2559a71c6fafd47d393b476ee46e44133803cccbc07d2cb6f5aa2be75b8c04c1"
+    }
+  },
+  "reachableSquareMetres": {
+    "before": 2199.6875,
+    "after": 2218,
+    "gridStep": 0.25,
+    "playerRadius": 0.45
+  },
+  "placeWalksPassed": 76,
+  "residentialChecksPassed": 13,
+  "colourWorksWalks": [
+    "PASS melbourne: cyan spawn through colour-mixing-room to street at Position { X = 19.691336134384287, Y = 0, Z = -1.0000007858284288 }",
+    "PASS melbourne: amber spawn through colour-mixing-room to street at Position { X = 19.691336134384287, Y = 0, Z = -1.0000007858284288 }",
+    "PASS melbourne: cyan reverse entrance through colour-mixing-room to street at Position { X = 15.311224281821097, Y = 0, Z = -15.899967506203925 }",
+    "PASS melbourne: amber reverse entrance through colour-mixing-room to street at Position { X = 15.311224281821097, Y = 0, Z = -15.899967506203925 }"
+  ],
+  "bookbinderHouseWalk": "PASS melbourne: spawn, rooms, 2.75 m upper floor, return via main entrance at Position { X = -14.510809685735182, Y = 0, Z = 20.200025555995225 }",
+  "doorwayAndBenchChecks": {
+    "Radius": 0.45,
+    "doorwaySweeps": [
+      {
+        "name": "square",
+        "offset": -0.6800000000000002,
+        "forward": false,
+        "back": false
+      },
+      {
+        "name": "square",
+        "offset": -0.5800000000000001,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "square",
+        "offset": 0,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "square",
+        "offset": 0.5800000000000001,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "square",
+        "offset": 0.6800000000000002,
+        "forward": false,
+        "back": false
+      },
+      {
+        "name": "delivery",
+        "offset": -0.6000000000000001,
+        "forward": false,
+        "back": false
+      },
+      {
+        "name": "delivery",
+        "offset": -0.5,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "delivery",
+        "offset": 0,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "delivery",
+        "offset": 0.5,
+        "forward": true,
+        "back": true
+      },
+      {
+        "name": "delivery",
+        "offset": 0.6000000000000001,
+        "forward": false,
+        "back": false
+      }
+    ],
+    "benchSweeps": [
+      {
+        "z": -11.3,
+        "safe": 18.72,
+        "edge": 18.24,
+        "approached": true,
+        "blocked": true
+      },
+      {
+        "z": -10.4,
+        "safe": 18.72,
+        "edge": 18.24,
+        "approached": true,
+        "blocked": true
+      },
+      {
+        "z": -9.5,
+        "safe": 18.72,
+        "edge": 18.24,
+        "approached": true,
+        "blocked": true
+      }
+    ]
+  },
+  "meshes": [
+    {
+      "id": "melbourne-colour-works",
+      "faces": 1315,
+      "vertices": 2426,
+      "instances": 1,
+      "invalidVertex": false,
+      "invalidFace": false,
+      "missingMaterials": []
+    },
+    {
+      "id": "melbourne-colour-works-ink-bench",
+      "faces": 1246,
+      "vertices": 5136,
+      "instances": 1,
+      "invalidVertex": false,
+      "invalidFace": false,
+      "missingMaterials": []
+    },
+    {
+      "id": "melbourne-ink-delivery-board",
+      "faces": 85,
+      "vertices": 258,
+      "instances": 1,
+      "invalidVertex": false,
+      "invalidFace": false,
+      "missingMaterials": []
+    }
+  ],
+  "preservedFacade": {
+    "ribbonHash": "d12ab3b35c6ad5a201391a7c73a69316726041f01052511d9bffe3f10dff6d10",
+    "ribbonFaces": 31,
+    "ribbonVertices": 88,
+    "identicalRoofFaces": 6
+  },
+  "twoInvitedBrowsers": {
+    "sharedStops": 19,
+    "teamPositionsSeenOnBothScreens": {
+      "cyanTargetXZ": [19.78, -12.25],
+      "amberTargetXZ": [18.94, -9.36],
+      "cyan": [
+        [19.7483, 0, -12.2782],
+        [19.7483, 0, -12.2782]
+      ],
+      "amber": [
+        [18.9541, 0, -9.3054],
+        [18.9541, 0, -9.3054]
+      ]
+    },
+    "lastStop": {
+      "cyanTargetXZ": [19.68, -1],
+      "amberTargetXZ": [15.3, -18.8],
+      "cyan": [
+        [19.7592, 0, -1.0001],
+        [19.7592, 0, -1.0001]
+      ],
+      "amber": [
+        [15.3005, 0, -18.7661],
+        [15.3005, 0, -18.7661]
+      ]
+    },
+    "browserErrors": []
+  },
+  "originalBookWalk": {
+    "desktop": {
+      "world": "melbourne",
+      "input": "keyboard",
+      "stops": [
+        "Bookbinder’s workroom",
+        "Tram Lane Book Exchange",
+        "Green tram stop"
+      ],
+      "feet": [
+        [-18.801, 0, 23.6],
+        [-21.556, 0, 3.387],
+        [-22.546, 0, -18.203]
+      ],
+      "hiddenAndReopened": true,
+      "resumedFromFirstStop": true,
+      "reloadedCompleted": true,
+      "replayed": true,
+      "browserErrors": [],
+      "restoredLegacyYerevanCheckpoint": true
+    },
+    "phone": {
+      "world": "melbourne",
+      "input": "touch",
+      "stops": [
+        "Bookbinder’s workroom",
+        "Tram Lane Book Exchange",
+        "Green tram stop"
+      ],
+      "feet": [
+        [-19.035, 0, 23.796],
+        [-21.884, 0, 3.46],
+        [-22.013, 0, -18.582]
+      ],
+      "hiddenAndReopened": true,
+      "resumedFromFirstStop": true,
+      "reloadedCompleted": true,
+      "replayed": true,
+      "browserErrors": [],
+      "restoredLegacyYerevanCheckpoint": true
+    }
+  },
+  "portraitRoute": {
+    "input": "Chromium portrait touch",
+    "viewport": [390, 844],
+    "fromPressToSquare": [
+      {
+        "targetXZ": [19.45, 16],
+        "feet": [19.534, 0, 16.077]
+      },
+      {
+        "targetXZ": [19.45, 12],
+        "feet": [19.37, 0, 12.114]
+      },
+      {
+        "targetXZ": [19.65, 10.7],
+        "feet": [19.708, 0, 10.755]
+      },
+      {
+        "targetXZ": [19.65, 5.4],
+        "feet": [19.61, 0, 5.34]
+      },
+      {
+        "targetXZ": [19.65, 2.5],
+        "feet": [19.702, 0, 2.35]
+      },
+      {
+        "targetXZ": [19.68, -1],
+        "feet": [19.565, 0, -1.127]
+      },
+      {
+        "targetXZ": [21, -1],
+        "feet": [20.765, 0, -1.111]
+      },
+      {
+        "targetXZ": [22.46, -1],
+        "feet": [22.265, 0, -1.092]
+      },
+      {
+        "targetXZ": [22.06, -4.35],
+        "feet": [21.996, 0, -4.462]
+      },
+      {
+        "targetXZ": [22.46, -7.55],
+        "feet": [22.42, 0, -7.633]
+      },
+      {
+        "targetXZ": [20.9, -7.55],
+        "feet": [20.936, 0, -7.645]
+      },
+      {
+        "targetXZ": [19.34, -7.55],
+        "feet": [19.538, 0, -7.563]
+      },
+      {
+        "targetXZ": [19.34, -10.4],
+        "feet": [19.372, 0, -10.46]
+      },
+      {
+        "targetXZ": [19.12, -12.8],
+        "feet": [19.199, 0, -12.639]
+      },
+      {
+        "targetXZ": [19.12, -14.4],
+        "feet": [19.227, 0, -14.156]
+      },
+      {
+        "targetXZ": [19.12, -18.35],
+        "feet": [19.157, 0, -18.155]
+      }
+    ],
+    "returnStops": 15,
+    "lastReturnFeet": [19.378, 0, 15.863],
+    "browserErrors": []
+  },
+  "postcards": {
+    "normal": {
+      "downloadsVerified": 63,
+      "checkedInteriors": 20,
+      "colourWorksToPress": [
+        {
+          "file": "colour-works-street.png",
+          "world": "melbourne",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [18.426015139002278, 0, -20.492627759534248, 0.1837399999999902],
+          "sha256": "8d7d17bb24634c329d53e672621bd01558c2848158491c1524ec25ad9d15db51"
+        },
+        {
+          "file": "colour-works-inside.png",
+          "world": "melbourne",
+          "caption": "Colour Works Ink Room",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [19.723369040482734, 0, -13.511452117544318, -0.5067200000000197],
+          "sha256": "b18ece95e090176206f0f0e649ef68becf8c01333259837a4ee02b17ee9816be",
+          "sideDoorFloorAndArchiveChecks": true
+        },
+        {
+          "file": "colour-works-exit.png",
+          "world": "melbourne",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [23.345678740592405, 0, -3.9234081006696995, -2.500130000000012],
+          "sha256": "2322bd5e7974f1f3fe0ab04d799d86803ae4d6e67f1fb58e0719a6b7467f0c5d"
+        },
+        {
+          "file": "colour-works-press.png",
+          "world": "melbourne",
+          "caption": "Feather Press",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [19.86530226286346, 0, -1.0575799934496752, -0.3533100000000098],
+          "sha256": "f23cf05d821bafcdf48d5153d6959f2ad451918fe42458ad030e303e684c70e5"
+        }
+      ]
+    },
+    "software": {
+      "downloadsVerified": 63,
+      "checkedInteriors": 20,
+      "colourWorksToPress": [
+        {
+          "file": "colour-works-street.png",
+          "world": "melbourne",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [18.40873966704533, 0, -20.472142027066784, -0.0076200000000034955],
+          "sha256": "52d546c7aa85407465543d5d9284854c8843366da9c99ee6f910cc883079726f"
+        },
+        {
+          "file": "colour-works-inside.png",
+          "world": "melbourne",
+          "caption": "Colour Works Ink Room",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [19.83963114889854, 0, -13.375708474918207, -0.6976200000000035],
+          "sha256": "ccfca76b0930cd6e0e7eddc4ff9faf8899024ffcd884e045dad69ee07dca11f8",
+          "sideDoorFloorAndArchiveChecks": true
+        },
+        {
+          "file": "colour-works-exit.png",
+          "world": "melbourne",
+          "caption": null,
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [23.321494000759174, 0, -3.7211027572540276, -2.575800000000017],
+          "sha256": "a98f2c01a20b1738ac7cda5f4356b55226f96055cbd8a6d2af755d59460ab44b"
+        },
+        {
+          "file": "colour-works-press.png",
+          "world": "melbourne",
+          "caption": "Feather Press",
+          "frame": [724, 458],
+          "exactFrame": true,
+          "pose": [19.6021624896343, 0, -0.9394881271283588, -0.16149000000002367],
+          "sha256": "5d09162f685ab65a801ae832e0b355da36e9e1ec66f945f631837b69b8b5ace9"
+        }
+      ]
+    }
+  },
+  "scenicLandmark": {
+    "normal": {
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "caption": "Letterpress type sampler",
+      "afterTurnCaption": null,
+      "browserErrors": []
+    },
+    "normal-phone": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "caption": "Letterpress type sampler",
+      "afterTurnCaption": null,
+      "browserErrors": []
+    },
+    "software": {
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "caption": "Letterpress type sampler",
+      "afterTurnCaption": null,
+      "browserErrors": []
+    },
+    "software-phone": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "caption": "Letterpress type sampler",
+      "afterTurnCaption": null,
+      "browserErrors": []
+    }
+  },
+  "archivedEdition": {
+    "edition": "melbourne",
+    "sceneMatches": true,
+    "liveRoomAbsent": true,
+    "cityChanges": 3,
+    "browserErrors": []
+  }
+}

@@ -9,6 +9,9 @@ import {bookExchange, bookExchangeMaterials} from "./book-exchange.js";
 import {bookbinderHouse, houseFinishes} from "./bookbinder-house.js";
 
 import {featherLetterpress} from "./feather-letterpress.js";
+import {buildColourWorks} from "./colour-works.js";
+import {buildInkBench, inkMaterials} from "./ink-bench.js";
+import {markInkDeliveryLane} from "./ink-delivery-lane.js";
 
 const paving = mesh("melbourne-bluestone-plaza");
 const buildings = mesh("melbourne-workshops");
@@ -47,7 +50,7 @@ for(const z of [-9.95,9.95]) pavement("border",-9,z,6,.26,.027);
 function shopBuilding(b) {
   const {id,x,z,w,d,h}=b;
   const arcade=id.startsWith("arcade");
-  const facade=id==="colour-works" || id==="west-terrace-a" ? "umber" : arcade ? "shell" : "brick";
+  const facade=id==="west-terrace-a" ? "umber" : arcade ? "shell" : "brick";
   if(id==="arcade-east") galleryShopWing(buildings,b);
   else box(buildings,facade,x,h/2,z,w,h,arcade ? d-.84 : d);
   box(buildings,"frame",x,h+.075,z,w+.15,.15,d+.15);
@@ -129,13 +132,13 @@ for (let i=0;i<32;i++) {
   }
 }
 const meshes=[paving,buildings,glasswingArcade(),oppositeStreet(),bookbinderHouse(layout),bookExchange(layout),gallery,paintedLane(),featherLetterpress(layout),
-  tramCar(block("south-tram")),signalBeacon(block("signal-house")),horizon];
+  buildColourWorks(layout),buildInkBench(),tramCar(block("south-tram")),signalBeacon(block("signal-house")),horizon];
 
 const cityWithoutStreetDetail = {
   explorePlace:{name:"Feather Press",x:20.9,z:20.05,yaw:Math.atan2(19.45-20.9,12-20.05)},
   surfaceAtlas:{url:new URL("./finishes.png",import.meta.url).href},
-  materials:{...materials,...houseFinishes,...bookExchangeMaterials}, meshes, instances: meshes.map(part=>instance(part.id,0,0,0)),
+  materials:{...materials,...houseFinishes,...bookExchangeMaterials,...inkMaterials}, meshes, instances: meshes.map(part=>instance(part.id,0,0,0)),
   lighting:{direction:[-.48,.80,.36],color:"#ffe8c9",ambient:"#c8d8e3"}
 };
 
-export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "melbourne");
+export const worldScene = withCityStreetDetail(markInkDeliveryLane(cityWithoutStreetDetail), "melbourne");

@@ -173,10 +173,19 @@ The city artists built eleven details, including the station’s winged wheel, t
 
 Two glazed shuttle signs lead from the last dye-market stop to the workshop. A wooden loom holds a partially woven diamond carpet with exposed warp, dyed hanks and a shuttle. Both teams entered from the souk and from the yard. Two connected players met at the loom and walked out opposite doors. A portrait touch walk continued through the riad’s tea room and kitchen to its upper terrace. [Six player views](../../game/verification/arda-cities/marrakesh-souk-loom/souk-to-yard.jpg) · [Phone directions](../../game/verification/arda-cities/marrakesh-souk-loom/loom-directions.png) · [Two players](../../game/verification/arda-cities/marrakesh-souk-loom/two-players.jpg) · [Playtest](../../game/verification/arda-cities/marrakesh-souk-loom/playtest.json)
 
-## Next in line
+## Melbourne Colour Works
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | MELBOURNE-COLOUR-WORKS | City artist · PM 06 | Open the ink-mixing room beside Feather Press. Find the shop from the square, pass the pigment bench and leave through the delivery lane. Follow the lane to the press’s rear door. Preserve the painted ribbon on the west wall, test both directions from both teams and inspect the square, bench and lane at eye height. |
+| MELBOURNE-INK-DELIVERY-LANE | World design · PM 10 | From either rear door, find the other workshop using the enamel PRESS / INK arrows. Read the sign at standing height on a phone, visit both workshops and return to the square. |
 
-Both teams finished both directions in the collision prototype. The square door is at (19.12, −14.40), the bench at (17.79, −10.40) and the delivery door at (20.90, −7.55). The next step is to model the shopfront and the bench in the live scene. [Dimensions and tested routes](../../game/verification/arda-cities/melbourne-colour-works/collision-prototype.json)
+The square entrance opens onto an ink-mixing slab, four open tins, a brayer and a tram proof. An enamel board marks both workshops from the delivery lane. Both teams can enter from either end. [Eight player views](../../game/verification/arda-cities/melbourne-colour-works/square-to-press.jpg) · [The lane on a phone](../../game/verification/arda-cities/melbourne-colour-works/delivery-lane.png) · [Two players at the bench](../../game/verification/arda-cities/melbourne-colour-works/two-players.jpg) · [Playtest](../../game/verification/arda-cities/melbourne-colour-works/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| REEDLINE-BOARDWALK-BIRD-HIDE | Environment art · PM 06 | Leave the north boardwalk for a timber bird hide. Sight the sedge pools across its low north screen, find the field sketch shelf and use the second door to return to the boardwalk. Check the eye-height view, both approaches from both teams and the original pressed-reed scenic view. |
+
+The collision prototype branches off the existing north boardwalk. Both teams passed through the south and west doors in both directions and reached the viewing position at (7.80, 39.60). The next step is to model the shelter, shutters and sketch shelf, then frame the wetland at player eye height. [Prototype geometry and four walks](../../game/verification/arda-worlds/reedline-bird-hide/collision-prototype.json)

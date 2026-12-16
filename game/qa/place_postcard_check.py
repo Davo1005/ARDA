@@ -23,6 +23,7 @@ DOORWAYS = [
     ("stockholm", "Stockholm Ferry Office", (-11.9, -17.75), (-13.5, -17.75)),
     ("seoul", "Moon Jar Studio", (-13.3, 5.85), (-14.7, 5.85)),
     ("melbourne", "Feather Press", (19.45, 12.7), (19.45, 11.3)),
+    ("melbourne", "Colour Works Ink Room", (18.55, -20.6), (19.76, -13.32)),
     ("cape-town", "Quay Sail Loft", (-19, -18.7), (-19, -17.3)),
     ("cape-town", "Quay Ice House", (-21.85, 11.95), (-18.3, 15.45)),
     ("montreal", "Atelier du Vélo", (22.15, 6.8), (22.15, 8.2)),
@@ -48,6 +49,7 @@ SIDE_THRESHOLDS = {
     "Stockholm Ferry Office": ((-14.78,-15.22), (-14.78,-15.18)),
     "Moon Jar Studio": ((-15.7,11.03), (-15.7,11.07)),
     "Feather Press": ((20.98,-1), (21.02,-1)),
+    "Colour Works Ink Room": ((20.88,-7.55), (20.92,-7.55)),
     "Quay Sail Loft": ((-20.15,-10.02), (-20.15,-9.98)),
     "Quay Ice House": ((-14.16,17), (-14.12,17)),
     "Atelier du Vélo": ((23.6,16.48), (23.6,16.52)),
@@ -100,6 +102,13 @@ EXTRA_VISITS = {
         "approach": [(-3,-12),(6,-12),(13,-12),(18,-8.1)],
         "exit": [(25.55,-7.92),(26.85,-8.55),(27.6,-10.7),(29.4,-10.7),(31.1,-10.7)],
         "headings": {"inside": .64},
+    },
+    "Colour Works Ink Room": {
+        "room": "colour-mixing-room", "prefix": "colour-works",
+        "start": "#inspect-scenic", "approach": [(14.7,2.5),(14.7,-17.3)],
+        "frontThreshold": ((19.12,-14.38), (19.12,-14.42)),
+        "exit": [(19.34,-10.4),(19.36,-7.55),(20.9,-7.55),(22.46,-7.55),(23.35,-3.73)],
+        "headings": {"street": .085, "inside": -.60, "exit": -2.57},
     },
     "Tram Lane Book Exchange": {
         "room": "book-exchange", "prefix": "book-exchange",
@@ -178,6 +187,30 @@ def walk(page, dest):
       }
     }""", dest)
     assert pose is None, f"Could not walk to {dest}; feet {pose}"
+
+
+def face(page, heading):
+    page.locator("#inspect-view").focus()
+    settled = page.evaluate("""async goal => {
+        const view = document.querySelector('#inspect-view');
+        const angle = () => Math.atan2(Math.sin(goal - postcardPose[3]), Math.cos(goal - postcardPose[3]));
+        const distance = angle();
+        if (Math.abs(distance) <= .10) return true;
+        const direction = Math.sign(distance);
+        const code = direction > 0 ? 'ArrowRight' : 'ArrowLeft';
+        view.dispatchEvent(new KeyboardEvent('keydown', {code, bubbles:true}));
+        const deadline = performance.now() + 8000;
+        try {
+            while (performance.now() < deadline) {
+                await new Promise(requestAnimationFrame);
+                if (direction * angle() <= .10) return Math.abs(angle()) < .15;
+            }
+            return false;
+        } finally {
+            view.dispatchEvent(new KeyboardEvent('keyup', {code, bubbles:true}));
+        }
+    }""", heading)
+    assert settled, (heading, page.evaluate("postcardPose"))
 
 
 def ready(page, world):
@@ -290,19 +323,7 @@ def check(browser, origin, renderer, out):
             heading = visit.get("headings", {}).get(label)
             if heading is not None:
                 # Turn at the designated photo stop to frame the doorway or interior.
-                start = page.evaluate("postcardPose[3]")
-                delta = math.remainder(heading - start, math.tau)
-                if abs(delta) > .08:
-                    direction = 1 if delta > 0 else -1
-                    key = "ArrowRight" if direction == 1 else "ArrowLeft"
-                    page.keyboard.down(key)
-                    try:
-                        page.wait_for_function("""([goal, direction]) => {
-                            const angle = goal - postcardPose[3];
-                            return direction * Math.atan2(Math.sin(angle), Math.cos(angle)) <= .08;
-                        }""", arg=[heading, direction])
-                    finally:
-                        page.keyboard.up(key)
+                face(page, heading)
             assert page.evaluate("postcardSoftware") == (renderer == "software")
             name = prefix + "-" + label + ".png"
             records.append(download(page,world,caption,out/name))
@@ -320,6 +341,11 @@ def check(browser, origin, renderer, out):
                 page.locator("#inspect-place").click()
                 page.wait_for_function("postcardPose[2] < -30")
                 records.append(download(page,world,None,out/"cape-town-revisit.png"))
+        if place == "Colour Works Ink Room":
+            for point in [(22.46,-1),(21,-1),(19.68,-1)]:
+                walk(page, point)
+            face(page, -.27)
+            records.append(download(page,world,"Feather Press",out/"colour-works-press.png"))
         print(f"PASS {renderer} {place}", flush=True)
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")

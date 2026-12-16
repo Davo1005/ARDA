@@ -8,6 +8,10 @@
 
 Լոբբիում և ռաունդում հասանելի են հիմնադրի ընտրած 17 հրազենն ու չորս Chroma դանակները։ Մեկնարկային զենքը M4A4-ն է։ **Open loadout** ընտրացանկից կարելի է վերցնել նաև AWP-ն ու AK-47-ը։ AWP-ով մկնիկի աջ կոճակը պահելիս միանում է 3× նշանոցը։ WASD-ով շարժվելիս պահիր **Shift**՝ վազելու համար, կամ **Ctrl / C**՝ կքանստելու համար։ **K**-ն ընտրում է Chroma Crescent-ը։ Դանակը մեծացնում է շարժման արագությունը 18 տոկոսով։ Քաղաքների ավտոմատ ֆոնային ձայնն ու շարժման ձայնային էֆեկտները հեռացված են։ [Երկու խաղացողի կադրեր](../game/verification/arda-web/equipment-and-movement/player-views.jpg) · [Չափումներ](../game/verification/arda-web/equipment-and-movement/yerevan.json)։
 
+## Մելբուռնի տպագրական ներկերի արհեստանոցը
+
+Ընտրիր **Melbourne → Explore world → Visit Feather Press**։ Մտիր տպարան, անցիր տպագրական հաստոցի կողքով ու ձախ կողմի հետևի դռնով դուրս արի նրբանցք։ Դիմացի պատի **INK →** սլաքը ցույց է տալիս արհեստանոցի մուտքը։ Ներսում քարի վրա ներկի գլանիկ է ու տրամվայի փորձատպությունը։ **EXIT** դուռը տանում է հրապարակ, որտեղից նույն խանութը կճանաչես **INK WORKS** ցուցանակով։ [Հրապարակից մինչև տպարան](../game/verification/arda-cities/melbourne-colour-works/square-to-press.jpg) · [Նրբանցքը հեռախոսով](../game/verification/arda-cities/melbourne-colour-works/delivery-lane.png)։
+
 ## Մարաքեշի գորգագործի արհեստանոցը
 
 Ընտրիր **Marrakesh → Explore world → Dyers’ walk**։ Ներկարարների շուկայում չորրորդ կանգառից հետ նայիր դեպի դարպասը։ Առաջին **LOOM** սլաքով գնա ձախ, երկրորդով՝ աջ, գծավոր ծածկերի տակ։ Ձախ կողմի **TAPIS** դուռը բացվում է դեպի դազգահը։ Ներսում կարող ես **Save postcard**-ով պահել *Souk Weaving Room* բացիկը և **COUR** դռնով դուրս գալ ներկարարների բակ։ [Երկու սլաքները հեռախոսով](../game/verification/arda-cities/marrakesh-souk-loom/loom-directions.png) · [Շուկայից մինչև բակ](../game/verification/arda-cities/marrakesh-souk-loom/souk-to-yard.jpg)։

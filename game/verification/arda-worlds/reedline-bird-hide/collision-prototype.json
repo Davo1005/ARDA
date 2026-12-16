@@ -1,0 +1,152 @@
+{
+  "world": "reedline-conservatory",
+  "stage": "Collision prototype",
+  "sourceMapSha256": "8115fb5b8c7b86e9cd194b4b9a435ecc42dd18c3b217c1704d154a6637eaafbd",
+  "intent": "Branch off the present north boardwalk to a timber bird hide. Look north across a low screen to the sedge pools. Return to the boardwalk by the west door.",
+  "addedBlocks": [
+    {
+      "id": "hide-pool-screen",
+      "kind": "wall",
+      "x": 7.8,
+      "z": 41.4,
+      "w": 6.22,
+      "d": 0.2,
+      "h": 1.19
+    },
+    {
+      "id": "hide-east",
+      "kind": "wall",
+      "x": 10.81,
+      "z": 38.2,
+      "w": 0.2,
+      "d": 6.6,
+      "h": 2.85
+    },
+    {
+      "id": "hide-south-west",
+      "kind": "wall",
+      "x": 5.74,
+      "z": 35,
+      "w": 2.1,
+      "d": 0.2,
+      "h": 2.85
+    },
+    {
+      "id": "hide-south-east",
+      "kind": "wall",
+      "x": 9.86,
+      "z": 35,
+      "w": 2.1,
+      "d": 0.2,
+      "h": 2.85
+    },
+    {
+      "id": "hide-west-south",
+      "kind": "wall",
+      "x": 4.79,
+      "z": 36.46,
+      "w": 0.2,
+      "d": 2.92,
+      "h": 2.85
+    },
+    {
+      "id": "hide-west-north",
+      "kind": "wall",
+      "x": 4.79,
+      "z": 40.71,
+      "w": 0.2,
+      "d": 1.58,
+      "h": 2.85
+    },
+    {
+      "id": "hide-field-shelf",
+      "kind": "furniture",
+      "x": 9.94,
+      "z": 40.32,
+      "w": 1.22,
+      "d": 0.52,
+      "h": 0.88
+    }
+  ],
+  "addedDoors": [
+    {
+      "id": "hide-boardwalk-door",
+      "x": 7.8,
+      "z": 35,
+      "axis": "x",
+      "width": 2.02,
+      "height": 2.5
+    },
+    {
+      "id": "hide-garden-door",
+      "x": 4.79,
+      "z": 38.92,
+      "axis": "z",
+      "width": 2,
+      "height": 2.5
+    }
+  ],
+  "addedRoom": {
+    "id": "sedge-pool-bird-hide",
+    "x": 7.8,
+    "z": 39.6
+  },
+  "routeFixture": {
+    "city": "reedline-conservatory",
+    "room": "sedge-pool-bird-hide",
+    "solid": "hide-field-shelf",
+    "cyan": [
+      [-16, -9],
+      [-16, 21],
+      [2, 21]
+    ],
+    "amber": [
+      [2, 21]
+    ],
+    "walk": [
+      [2, 32.8],
+      [7.8, 32.8],
+      [7.8, 35],
+      [7.8, 36.4],
+      [7.8, 39.6],
+      [8.85, 39.6],
+      [7.8, 38.92],
+      [4.79, 38.92],
+      [2, 38.92],
+      [2, 36.0]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [-16, -9],
+        [-16, 21],
+        [2, 21]
+      ],
+      "amber": [
+        [2, 21]
+      ]
+    },
+    "heights": [
+      {
+        "x": 7.8,
+        "z": 35,
+        "y": 0
+      },
+      {
+        "x": 7.8,
+        "z": 39.6,
+        "y": 0
+      },
+      {
+        "x": 4.79,
+        "z": 38.92,
+        "y": 0
+      }
+    ]
+  },
+  "passes": [
+    "PASS reedline-conservatory: cyan spawn through sedge-pool-bird-hide to street at Position { X = 2.0000416433465023, Y = 0, Z = 36.01122429920817 }",
+    "PASS reedline-conservatory: amber spawn through sedge-pool-bird-hide to street at Position { X = 2.0000416433465023, Y = 0, Z = 36.01122429920817 }",
+    "PASS reedline-conservatory: cyan reverse entrance through sedge-pool-bird-hide to street at Position { X = 2.0108056145807, Y = 0, Z = 32.80002060731214 }",
+    "PASS reedline-conservatory: amber reverse entrance through sedge-pool-bird-hide to street at Position { X = 2.0108056145807, Y = 0, Z = 32.80002060731214 }"
+  ]
+}
