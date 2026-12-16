@@ -712,6 +712,51 @@ def check_seed_exchange(page, renderer, out):
     return records
 
 
+def check_core_gallery(page, renderer, out):
+    world, place = "salt-archive", "Core Gallery"
+    open_archive(page,world,place)
+    progress = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-12,postcardPose[2]-19.5)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    records = []
+    stops = [
+        (12,19.5,-1.009,"approach",None), (6.6,15.4,0,"cores",None),
+        (9.7,20.75,0,"three",place), (6.6,20.55,0,"two",place), (3.5,20.75,0,"one",place),
+        (2.05,21.3,None,None,place), (2.03,24.3,None,None,place), (3.45,24.75,None,None,place),
+        (6.6,24.75,None,None,place), (6.6,23.96,0,"mark-two",place),
+        (9.85,25.05,None,None,place), (11.1,24.6,None,None,place), (12.12,22.25,-.89,"section",place),
+        (10.78,25.09,None,None,place), (10.6,27.1,None,None,place), (10.6,29.2,math.pi,"north",None),
+        (10.6,27.1,None,None,place), (9.85,25.05,None,None,place), (6.6,24.75,None,None,place),
+        (3.45,24.75,None,None,place), (2.03,24.3,None,None,place), (2.05,21.3,None,None,place),
+        (3.5,20.75,None,None,place), (6.6,20.75,None,None,place), (9.7,20.75,None,None,place),
+        (12,19.5,None,None,None), (13,16,None,None,None), (18,16,None,None,None), (18,5,None,None,None),
+        (12,5,None,None,None), (-6,5,math.pi/2,"imprint-hall",None),
+        (-6,0,None,None,None), (-6,-5,math.pi/2,"sample-hall",None),
+    ]
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        actual = ground_caption(page)
+        assert actual == [0,expected], (x,z,actual)
+        if label:
+            face(page,heading)
+            records.append(download(page,world,expected,out/("core-"+label+".png")))
+        if label == "three":
+            check_court_edges(page,place,"core-gallery","/assets/worlds/salt-archive/core-gallery-outline.js",
+                              "coreGalleryOutline", [[3.5,22.9],[6.6,22.9],[9.7,22.9],[6.6,26.8]], [6.6,20.75])
+            records[-1]["galleryEdgesCoresAndArchiveChecks"] = True
+        if label in ("two","mark-two"):
+            path = out/("core-"+label+"-2x.png")
+            closeup, error = magnified_postcard(page,world,place,path,records[-1]["pose"])
+            closeup["coreCenteredCropError"] = error
+            records.append(closeup)
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Halite specimen case",out/"core-halite.png"))
+    assert page.locator("#journal-progress").inner_text() == progress
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -811,6 +856,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_endpaper_court(page,renderer,out))
     records.extend(check_glaze_yard(page,renderer,out))
     records.extend(check_seed_exchange(page,renderer,out))
+    records.extend(check_core_gallery(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

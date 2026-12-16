@@ -1,0 +1,2105 @@
+{
+  "world": "salt-archive",
+  "mapRevision": "aa2d0367efa55351afca58eff66782e0f6592fed5ec3a794b33b6ab23b750641",
+  "previousMapRevision": "ff4391f2116a91a6539ebadb74d45aa068442935cbdf1aa9047fd8f7ea5a9f29",
+  "package": {
+    "mapRevision": "aa2d0367efa55351afca58eff66782e0f6592fed5ec3a794b33b6ab23b750641",
+    "worlds": 24,
+    "unchangedOtherWorlds": 23,
+    "sourceAssetsInPackage": 832,
+    "httpAssets": {
+      "assets/maps/salt-archive.json": "160b4469dd441365c9c6198e8ff3f05e2f8f951f95d6964542f509a31b443302",
+      "postcard-places.js": "257305fc9fe11c7ba76d40ae7dc9178844c49fb65203029b3be427cd15136e5a",
+      "assets/worlds/salt-archive/core-exhibits.js": "ee10e02abf9c3af91dfd82bc86699f1a1cb1d2947ae174bada2167dbd1d433f4",
+      "assets/worlds/salt-archive/core-gallery-outline.js": "6184a147c8944099956dcb1e25334be20a30cb86bb42810ca40ba763fc542923",
+      "assets/worlds/salt-archive/core-gallery.js": "7bdd3697bda0a688555958fc874e1029e62fb9813edb4b30cd89a45169a45377",
+      "assets/worlds/salt-archive/scene.js": "38cd796cd3abeac551420c509d72a509d8a3fc85c3d79fa3b2c721b598ce2426",
+      "assets/worlds/salt-archive/scenic-detail.js": "65fd0956f2c085e8c184bdd900257ba56d7a2d3a752a7aa77da94d203d4ee9ac"
+    }
+  },
+  "assembly": "ed8b1826783b2fbb7bd5be5e35123c00740942bce2aae38ac1132acdb8d47341",
+  "routes": 140,
+  "residentialChecks": 13,
+  "worldTraversals": [
+    "PASS salt-archive: cyan spawn through core-gallery to street at Position { X = 10.59997828039827, Y = 0, Z = 29.18893891795176 }",
+    "PASS salt-archive: amber spawn through core-gallery to street at Position { X = 10.59997828039827, Y = 0, Z = 29.18893891795176 }",
+    "PASS salt-archive: cyan reverse entrance through core-gallery to street at Position { X = 11.990052685254188, Y = 0, Z = 19.505380280825545 }",
+    "PASS salt-archive: amber reverse entrance through core-gallery to street at Position { X = 11.990052685254188, Y = 0, Z = 19.505380280825545 }",
+    "PASS salt-archive: cyan spawn through imprint-hall to street at Position { X = 17.988947090416573, Y = 0, Z = 4.999999987799105 }",
+    "PASS salt-archive: amber spawn through imprint-hall to street at Position { X = 17.98894709041659, Y = 0, Z = 4.999999987799105 }",
+    "PASS salt-archive: cyan reverse entrance through imprint-hall to street at Position { X = 17.988947090416573, Y = 0, Z = -4.999999987799105 }",
+    "PASS salt-archive: amber reverse entrance through imprint-hall to street at Position { X = 17.988947090416573, Y = 0, Z = -4.999999987799105 }"
+  ],
+  "stanceMetresPerSecond": {
+    "walk": 6.0,
+    "sprint": 8.4,
+    "crouch": 3.0,
+    "both modifiers": 3.0,
+    "knife walk": 7.08,
+    "knife sprint": 9.912,
+    "knife crouch": 3.54
+  },
+  "walkableSquareMetres": {
+    "before": 14006.75,
+    "after": 13987.3125,
+    "sampleStep": 0.25
+  },
+  "unchangedMeshesAndPlacements": 6,
+  "newMeshes": {
+    "salt-archive-core-gallery": {
+      "mesh": "1da8cf82cdb682e83d2579dfcf16368498d792961f59433edb6c1a9303fc2101",
+      "position": "fc018edf86ecb6180c18c48de5b6f30f5fc7c27d363723ec407610f61cf38dc8",
+      "faces": 285
+    },
+    "salt-archive-core-exhibits": {
+      "mesh": "28e10cc8a49b1ee7bf56cafaed017e56920ce760a5921e757b3cc99491703f0b",
+      "position": "8064aa78254e1896cfec01b64cfb44fddd047e253f73e2c46cee6971dbd9aa8e",
+      "faces": 3236
+    }
+  },
+  "originalLandmark": {
+    "pose": {
+      "name": "Halite specimen case",
+      "x": 16.3,
+      "z": -6.5,
+      "yaw": -2.01815
+    },
+    "frame": [
+      920,
+      600
+    ],
+    "changedPixels": 0
+  },
+  "physics": {
+    "world": "salt-archive",
+    "build": "core-gallery-release",
+    "serverSha256": "ed8b1826783b2fbb7bd5be5e35123c00740942bce2aae38ac1132acdb8d47341",
+    "mapSha256": "160b4469dd441365c9c6198e8ff3f05e2f8f951f95d6964542f509a31b443302",
+    "radius": 0.45,
+    "passes": true,
+    "method": "Published Arena sweep and 60 Hz grounded Player.Move; three seconds of sustained contact on every side.",
+    "routes": [
+      {
+        "team": "cyan",
+        "reverse": false,
+        "stops": 11,
+        "groundSamples": 974,
+        "feet": {
+          "X": 10.59997828039827,
+          "Y": 0,
+          "Z": 29.18893891795176
+        },
+        "routeLength": 25.526640158300605,
+        "returnedThroughImprintAndSampleHalls": false
+      },
+      {
+        "team": "cyan",
+        "reverse": true,
+        "stops": 11,
+        "groundSamples": 2372,
+        "feet": {
+          "X": 17.988947090416573,
+          "Y": 0,
+          "Z": -4.999999987799105
+        },
+        "routeLength": 25.530252757617646,
+        "returnedThroughImprintAndSampleHalls": true
+      },
+      {
+        "team": "amber",
+        "reverse": false,
+        "stops": 11,
+        "groundSamples": 974,
+        "feet": {
+          "X": 10.59997828039827,
+          "Y": 0,
+          "Z": 29.18893891795176
+        },
+        "routeLength": 25.526640159366398,
+        "returnedThroughImprintAndSampleHalls": false
+      },
+      {
+        "team": "amber",
+        "reverse": true,
+        "stops": 11,
+        "groundSamples": 2372,
+        "feet": {
+          "X": 17.988947090416573,
+          "Y": 0,
+          "Z": -4.999999987799105
+        },
+        "routeLength": 25.53025275761661,
+        "returnedThroughImprintAndSampleHalls": true
+      }
+    ],
+    "contacts": [
+      {
+        "id": "core-one",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 2.525,
+        "feet": {
+          "X": 2.525,
+          "Y": 0,
+          "Z": 22.888444761403292
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-one",
+        "side": "west",
+        "rimOffset": -0.3825,
+        "contact": 2.525,
+        "feet": {
+          "X": 2.525,
+          "Y": 0,
+          "Z": 22.52878862910016
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-one",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 4.475,
+        "feet": {
+          "X": 4.475,
+          "Y": 0,
+          "Z": 22.88842374457177
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-one",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 22,
+        "feet": {
+          "X": 3.5001652198455786,
+          "Y": 0,
+          "Z": 22
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-one",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 23.799999999999997,
+        "feet": {
+          "X": 3.488437628677623,
+          "Y": 0,
+          "Z": 23.799999999999997
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-two",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 5.625,
+        "feet": {
+          "X": 5.625,
+          "Y": 0,
+          "Z": 22.88842449255417
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-two",
+        "side": "west",
+        "rimOffset": -0.3825,
+        "contact": 5.625,
+        "feet": {
+          "X": 5.625,
+          "Y": 0,
+          "Z": 22.528787865702522
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-two",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 7.574999999999999,
+        "feet": {
+          "X": 7.574999999999999,
+          "Y": 0,
+          "Z": 22.888406551764078
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-two",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 22,
+        "feet": {
+          "X": 6.600174192267953,
+          "Y": 0,
+          "Z": 22
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-two",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 23.799999999999997,
+        "feet": {
+          "X": 6.6113417663787315,
+          "Y": 0,
+          "Z": 23.799999999999997
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-three",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 8.725,
+        "feet": {
+          "X": 8.725,
+          "Y": 0,
+          "Z": 22.888406551764078
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-three",
+        "side": "west",
+        "rimOffset": -0.3825,
+        "contact": 8.725,
+        "feet": {
+          "X": 8.725,
+          "Y": 0,
+          "Z": 22.52878718997831
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-three",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 10.674999999999999,
+        "feet": {
+          "X": 10.674999999999999,
+          "Y": 0,
+          "Z": 22.88835044009204
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-three",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 22,
+        "feet": {
+          "X": 9.700153768905881,
+          "Y": 0,
+          "Z": 22
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-three",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 23.799999999999997,
+        "feet": {
+          "X": 9.707202682825457,
+          "Y": 0,
+          "Z": 23.799999999999997
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-section-drawing",
+        "side": "west",
+        "rimOffset": 0,
+        "contact": 3.4999999999999996,
+        "feet": {
+          "X": 3.4999999999999996,
+          "Y": 0,
+          "Z": 26.810806197691495
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-section-drawing",
+        "side": "west",
+        "rimOffset": -0.221,
+        "contact": 3.4999999999999996,
+        "feet": {
+          "X": 3.4999999999999996,
+          "Y": 0,
+          "Z": 26.59012576265784
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-section-drawing",
+        "side": "east",
+        "rimOffset": 0,
+        "contact": 9.7,
+        "feet": {
+          "X": 9.7,
+          "Y": 0,
+          "Z": 26.811228754520677
+        },
+        "pressureTicks": 180,
+        "stableTicks": 167,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-section-drawing",
+        "side": "south",
+        "rimOffset": 0,
+        "contact": 26.09,
+        "feet": {
+          "X": 6.610895059982264,
+          "Y": 0,
+          "Z": 26.09
+        },
+        "pressureTicks": 180,
+        "stableTicks": 169,
+        "shortAndWholeCrossingBlocked": true
+      },
+      {
+        "id": "core-section-drawing",
+        "side": "north",
+        "rimOffset": 0,
+        "contact": 27.51,
+        "feet": {
+          "X": 6.600116101545345,
+          "Y": 0,
+          "Z": 27.51
+        },
+        "pressureTicks": 180,
+        "stableTicks": 168,
+        "shortAndWholeCrossingBlocked": true
+      }
+    ],
+    "oldRoutes": [
+      {
+        "team": "cyan",
+        "index": 0,
+        "visits": 14,
+        "groundSamples": 2231
+      },
+      {
+        "team": "cyan",
+        "index": 1,
+        "visits": 8,
+        "groundSamples": 1057
+      },
+      {
+        "team": "cyan",
+        "index": 2,
+        "visits": 12,
+        "groundSamples": 3493
+      },
+      {
+        "team": "amber",
+        "index": 0,
+        "visits": 14,
+        "groundSamples": 2049
+      },
+      {
+        "team": "amber",
+        "index": 1,
+        "visits": 8,
+        "groundSamples": 875
+      },
+      {
+        "team": "amber",
+        "index": 2,
+        "visits": 12,
+        "groundSamples": 3311
+      }
+    ],
+    "spawns": [
+      {
+        "team": "cyan",
+        "slot": 0,
+        "feet": {
+          "X": 18,
+          "Y": 0,
+          "Z": -5
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "feet": {
+          "X": 22,
+          "Y": 0,
+          "Z": -6
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 2,
+        "feet": {
+          "X": 19,
+          "Y": 0,
+          "Z": -10
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 3,
+        "feet": {
+          "X": 25,
+          "Y": 0,
+          "Z": -11
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 4,
+        "feet": {
+          "X": 22,
+          "Y": 0,
+          "Z": -15
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 5,
+        "feet": {
+          "X": 29,
+          "Y": 0,
+          "Z": -15
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 6,
+        "feet": {
+          "X": 26,
+          "Y": 0,
+          "Z": -20
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "cyan",
+        "slot": 7,
+        "feet": {
+          "X": 32,
+          "Y": 0,
+          "Z": -21
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 0,
+        "feet": {
+          "X": 18,
+          "Y": 0,
+          "Z": 5
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 1,
+        "feet": {
+          "X": 22,
+          "Y": 0,
+          "Z": 6
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 2,
+        "feet": {
+          "X": 19,
+          "Y": 0,
+          "Z": 10
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 3,
+        "feet": {
+          "X": 25,
+          "Y": 0,
+          "Z": 11
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 4,
+        "feet": {
+          "X": 22,
+          "Y": 0,
+          "Z": 15
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 5,
+        "feet": {
+          "X": 29,
+          "Y": 0,
+          "Z": 15
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 6,
+        "feet": {
+          "X": 26,
+          "Y": 0,
+          "Z": 20
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      },
+      {
+        "team": "amber",
+        "slot": 7,
+        "feet": {
+          "X": 32,
+          "Y": 0,
+          "Z": 21
+        },
+        "capsuleClear": true,
+        "grounded": true,
+        "fourDirections": true
+      }
+    ],
+    "servedPackage": {
+      "origin": "http://127.0.0.1:5312",
+      "revision": "aa2d0367efa55351afca58eff66782e0f6592fed5ec3a794b33b6ab23b750641",
+      "httpMatchesPackageAndSources": true
+    }
+  },
+  "exhibitComparison": "section-match.json",
+  "sightlines": {
+    "examinedPreviousTriangleCount": 3521,
+    "previousAboveAnkleTrianglesInsideApron": [],
+    "spawns": [
+      {
+        "team": "cyan",
+        "slot": 0,
+        "x": 18,
+        "z": -5,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "x": 22,
+        "z": -6,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 2,
+        "x": 19,
+        "z": -10,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 3,
+        "x": 25,
+        "z": -11,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 4,
+        "x": 22,
+        "z": -15,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 5,
+        "x": 29,
+        "z": -15,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 6,
+        "x": 26,
+        "z": -20,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 7,
+        "x": 32,
+        "z": -21,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 0,
+        "x": 18,
+        "z": 5,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 1,
+        "x": 22,
+        "z": 6,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 2,
+        "x": 19,
+        "z": 10,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 3,
+        "x": 25,
+        "z": 11,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 4,
+        "x": 22,
+        "z": 15,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 5,
+        "x": 29,
+        "z": 15,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 6,
+        "x": 26,
+        "z": 20,
+        "newAboveFloorTriangles": 0
+      },
+      {
+        "team": "amber",
+        "slot": 7,
+        "x": 32,
+        "z": 21,
+        "newAboveFloorTriangles": 0
+      }
+    ],
+    "hits": [
+      {
+        "name": "sign inside imprint hall",
+        "from": [
+          7.78,
+          1.62,
+          6.35
+        ],
+        "to": [
+          11.52,
+          1.69,
+          7.86
+        ],
+        "hit": {
+          "name": "salt-archive-core-gallery",
+          "material": "cgDark",
+          "point": [
+            11.5375,
+            1.6903,
+            7.8671
+          ]
+        }
+      },
+      {
+        "name": "salt flat turn arrow",
+        "from": [
+          15.3,
+          1.62,
+          16.1
+        ],
+        "to": [
+          16.09,
+          0.04,
+          16
+        ],
+        "hit": {
+          "name": "salt-archive-core-gallery",
+          "material": "cgSlip",
+          "point": [
+            16.09,
+            0.04,
+            16
+          ]
+        }
+      },
+      {
+        "name": "Visit reads core II",
+        "from": [
+          12,
+          1.62,
+          19.5
+        ],
+        "to": [
+          6.6,
+          1.51,
+          22.9
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "sample-rust",
+          "point": [
+            6.6,
+            1.51,
+            22.9
+          ]
+        }
+      },
+      {
+        "name": "original halite specimen case",
+        "from": [
+          16.3,
+          1.62,
+          -6.5
+        ],
+        "to": [
+          12.47,
+          1.56,
+          -8.4
+        ],
+        "hit": {
+          "name": "salt-archive-scenic-detail",
+          "material": "salt-archive-detail-lining",
+          "point": [
+            12.4435,
+            1.5596,
+            -8.4131
+          ]
+        }
+      },
+      {
+        "name": "core 1 red stratum",
+        "from": [
+          3.5,
+          1.62,
+          20.75
+        ],
+        "to": [
+          3.5,
+          1.24196,
+          22.9
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "sample-rust",
+          "point": [
+            3.5,
+            1.242,
+            22.9
+          ]
+        }
+      },
+      {
+        "name": "core 1 bronze plinth tally",
+        "from": [
+          3.5,
+          1.62,
+          20.75
+        ],
+        "to": [
+          3.5,
+          0.31,
+          22.482
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "coreBright",
+          "point": [
+            3.5,
+            0.3126,
+            22.4785
+          ]
+        }
+      },
+      {
+        "name": "drawing 1 adjacent red stratum",
+        "from": [
+          4.82317,
+          1.62,
+          24.75
+        ],
+        "to": [
+          4.8931700000000005,
+          1.42569,
+          26.668
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "section-rust",
+          "point": [
+            4.8932,
+            1.4257,
+            26.668
+          ]
+        }
+      },
+      {
+        "name": "drawing 1 datum diamond",
+        "from": [
+          4.82317,
+          1.62,
+          24.75
+        ],
+        "to": [
+          4.82317,
+          1.42569,
+          26.655
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "coreBright",
+          "point": [
+            4.8232,
+            1.4255,
+            26.657
+          ]
+        }
+      },
+      {
+        "name": "drawing 1 bronze tally",
+        "from": [
+          4.82317,
+          1.62,
+          24.75
+        ],
+        "to": [
+          4.82317,
+          0.735,
+          26.652
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "coreBright",
+          "point": [
+            4.8232,
+            0.7371,
+            26.6475
+          ]
+        }
+      },
+      {
+        "name": "core 2 red stratum",
+        "from": [
+          6.6,
+          1.62,
+          20.75
+        ],
+        "to": [
+          6.6,
+          1.5132,
+          22.9
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "sample-rust",
+          "point": [
+            6.6,
+            1.5132,
+            22.9
+          ]
+        }
+      },
+      {
+        "name": "core 2 bronze plinth tally",
+        "from": [
+          6.6,
+          1.62,
+          20.75
+        ],
+        "to": [
+          6.628559999999999,
+          0.31,
+          22.482
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "coreBright",
+          "point": [
+            6.6285,
+            0.3126,
+            22.4785
+          ]
+        }
+      },
+      {
+        "name": "drawing 2 adjacent red stratum",
+        "from": [
+          6.6,
+          1.62,
+          24.75
+        ],
+        "to": [
+          6.67,
+          1.69076,
+          26.668
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "section-rust",
+          "point": [
+            6.67,
+            1.6908,
+            26.668
+          ]
+        }
+      },
+      {
+        "name": "drawing 2 datum diamond",
+        "from": [
+          6.6,
+          1.62,
+          24.75
+        ],
+        "to": [
+          6.6,
+          1.69076,
+          26.655
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "coreBright",
+          "point": [
+            6.6,
+            1.6908,
+            26.657
+          ]
+        }
+      },
+      {
+        "name": "drawing 2 bronze tally",
+        "from": [
+          6.6,
+          1.62,
+          24.75
+        ],
+        "to": [
+          6.623799999999999,
+          0.735,
+          26.652
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "coreBright",
+          "point": [
+            6.6237,
+            0.7371,
+            26.6475
+          ]
+        }
+      },
+      {
+        "name": "core 3 red stratum",
+        "from": [
+          9.7,
+          1.62,
+          20.75
+        ],
+        "to": [
+          9.7,
+          1.67856,
+          22.9
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "sample-rust",
+          "point": [
+            9.7,
+            1.6786,
+            22.9
+          ]
+        }
+      },
+      {
+        "name": "core 3 bronze plinth tally",
+        "from": [
+          9.7,
+          1.62,
+          20.75
+        ],
+        "to": [
+          9.757119999999999,
+          0.31,
+          22.482
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "coreBright",
+          "point": [
+            9.757,
+            0.3126,
+            22.4785
+          ]
+        }
+      },
+      {
+        "name": "drawing 3 adjacent red stratum",
+        "from": [
+          8.37683,
+          1.62,
+          24.75
+        ],
+        "to": [
+          8.44683,
+          1.85236,
+          26.668
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "section-rust",
+          "point": [
+            8.4468,
+            1.8524,
+            26.668
+          ]
+        }
+      },
+      {
+        "name": "drawing 3 datum diamond",
+        "from": [
+          8.37683,
+          1.62,
+          24.75
+        ],
+        "to": [
+          8.37683,
+          1.85236,
+          26.655
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "coreBright",
+          "point": [
+            8.3768,
+            1.8526,
+            26.657
+          ]
+        }
+      },
+      {
+        "name": "drawing 3 bronze tally",
+        "from": [
+          8.37683,
+          1.62,
+          24.75
+        ],
+        "to": [
+          8.42443,
+          0.735,
+          26.652
+        ],
+        "hit": {
+          "name": "salt-archive-core-exhibits",
+          "material": "coreBright",
+          "point": [
+            8.4243,
+            0.7371,
+            26.6475
+          ]
+        }
+      }
+    ]
+  },
+  "portraitTouchWalk": {
+    "input": "Chromium portrait touch",
+    "viewport": [
+      390,
+      844
+    ],
+    "approach": [
+      [
+        16.3,
+        -6.5
+      ],
+      [
+        16,
+        -5
+      ],
+      [
+        12,
+        -5
+      ],
+      [
+        -6,
+        -5
+      ],
+      [
+        -6,
+        0
+      ],
+      [
+        -6,
+        5
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        18,
+        16
+      ],
+      [
+        13,
+        16
+      ],
+      [
+        12,
+        19.5
+      ]
+    ],
+    "approachFeet": [
+      [
+        16.3,
+        0,
+        -6.5
+      ],
+      [
+        15.997,
+        0,
+        -5.133
+      ],
+      [
+        12.097,
+        0,
+        -5.089
+      ],
+      [
+        -6.17,
+        0,
+        -5.085
+      ],
+      [
+        -5.922,
+        0,
+        0.105
+      ],
+      [
+        -5.934,
+        0,
+        5.137
+      ],
+      [
+        11.803,
+        0,
+        4.934
+      ],
+      [
+        17.985,
+        0,
+        4.954
+      ],
+      [
+        18.038,
+        0,
+        16.051
+      ],
+      [
+        12.871,
+        0,
+        15.929
+      ],
+      [
+        12.178,
+        0,
+        19.494
+      ]
+    ],
+    "route": [
+      [
+        12,
+        19.5
+      ],
+      [
+        9.7,
+        20.75
+      ],
+      [
+        6.6,
+        20.75
+      ],
+      [
+        3.5,
+        20.75
+      ],
+      [
+        2.05,
+        21.3
+      ],
+      [
+        2.03,
+        24.3
+      ],
+      [
+        3.45,
+        24.75
+      ],
+      [
+        6.6,
+        24.75
+      ],
+      [
+        9.85,
+        25.05
+      ],
+      [
+        10.6,
+        27.1
+      ],
+      [
+        10.6,
+        29.2
+      ]
+    ],
+    "outward": [
+      [
+        12.178,
+        0,
+        19.494
+      ],
+      [
+        9.642,
+        0,
+        20.852
+      ],
+      [
+        6.439,
+        0,
+        20.631
+      ],
+      [
+        3.476,
+        0,
+        20.794
+      ],
+      [
+        2.134,
+        0,
+        21.192
+      ],
+      [
+        1.984,
+        0,
+        24.366
+      ],
+      [
+        3.224,
+        0,
+        24.746
+      ],
+      [
+        6.602,
+        0,
+        24.796
+      ],
+      [
+        9.895,
+        0,
+        25.011
+      ],
+      [
+        10.563,
+        0,
+        27.363
+      ],
+      [
+        10.484,
+        0,
+        29.331
+      ]
+    ],
+    "backward": [
+      [
+        10.647,
+        0,
+        27.046
+      ],
+      [
+        9.871,
+        0,
+        24.958
+      ],
+      [
+        6.621,
+        0,
+        24.854
+      ],
+      [
+        3.438,
+        0,
+        24.803
+      ],
+      [
+        2.13,
+        0,
+        24.35
+      ],
+      [
+        1.984,
+        0,
+        21.187
+      ],
+      [
+        3.33,
+        0,
+        20.801
+      ],
+      [
+        6.609,
+        0,
+        20.706
+      ],
+      [
+        9.784,
+        0,
+        20.704
+      ],
+      [
+        12.067,
+        0,
+        19.511
+      ],
+      [
+        13.066,
+        0,
+        15.995
+      ],
+      [
+        18.043,
+        0,
+        16.034
+      ],
+      [
+        17.967,
+        0,
+        5.05
+      ],
+      [
+        12.03,
+        0,
+        5.018
+      ],
+      [
+        -6.088,
+        0,
+        4.958
+      ]
+    ],
+    "visitPose": [
+      12,
+      0,
+      19.5,
+      -1.0088747645380813
+    ],
+    "magnified": [
+      "core-three",
+      "core-two",
+      "core-one",
+      "section-two",
+      "section-three"
+    ],
+    "browserErrors": []
+  },
+  "multiplayer": {
+    "sharedStops": 17,
+    "meeting": {
+      "cyanTargetXZ": [
+        7.35,
+        20.75
+      ],
+      "amberTargetXZ": [
+        5.45,
+        20.55
+      ],
+      "cyan": [
+        [
+          7.3964,
+          0,
+          20.75
+        ],
+        [
+          7.3964,
+          0,
+          20.75
+        ]
+      ],
+      "amber": [
+        [
+          5.4376,
+          0,
+          20.553
+        ],
+        [
+          5.4376,
+          0,
+          20.553
+        ]
+      ]
+    },
+    "oppositeExits": {
+      "cyanTargetXZ": [
+        10.6,
+        29.2
+      ],
+      "amberTargetXZ": [
+        13,
+        16
+      ],
+      "cyan": [
+        [
+          10.5992,
+          0,
+          29.1308
+        ],
+        [
+          10.5992,
+          0,
+          29.1308
+        ]
+      ],
+      "amber": [
+        [
+          12.9877,
+          0,
+          16.041
+        ],
+        [
+          12.9877,
+          0,
+          16.041
+        ]
+      ]
+    },
+    "browserErrors": []
+  },
+  "exactPostcardDownloads": 322,
+  "placePostcards": {
+    "normal": [
+      {
+        "file": "core-approach.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          12,
+          0,
+          19.5,
+          -1.0088747645380813
+        ],
+        "sha256": "83f517662236f96d6b9ca31a5a581245d23263b8d6232126d46b4f12c8ebb361"
+      },
+      {
+        "file": "core-cores.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.730651073047683,
+          0,
+          15.510925930615812,
+          -0.08887476453808149
+        ],
+        "sha256": "3d27884b91155331af5a5ab6fbedddbd97fb7ed8dfb8c0d323147306bb823b30"
+      },
+      {
+        "file": "core-three.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          9.646188080621597,
+          0,
+          20.599904256692977,
+          -0.08887476453808149
+        ],
+        "sha256": "e545609fc0645466cd879c786d080af3f1c1c4886cd1ff8506e88ad754d01659",
+        "galleryEdgesCoresAndArchiveChecks": true
+      },
+      {
+        "file": "core-two.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.753312530513802,
+          0,
+          20.48374831767406,
+          -0.08887476453808149
+        ],
+        "sha256": "f433648b4e1479873983469c6ba40974bce98d91724fca7e52b5c8604fcfd587"
+      },
+      {
+        "file": "core-two-2x.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.753312530513802,
+          0,
+          20.48374831767406,
+          -0.08887476453808149
+        ],
+        "sha256": "17dc8b4901bec1488eac3d860c3f14430d5f9a27f576f6767fd8844bfada55ec",
+        "coreCenteredCropError": 0.34792751736111116
+      },
+      {
+        "file": "core-one.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          3.6766367955201744,
+          0,
+          20.706878254861305,
+          -0.08887476453808149
+        ],
+        "sha256": "6344e92ad0a00d0020d48aa40d98eb6a82c40c4e7646ea8bbe839586feadf87e"
+      },
+      {
+        "file": "core-mark-two.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.513683335258195,
+          0,
+          24.112212150038165,
+          -0.08887476453808149
+        ],
+        "sha256": "92e39648349e6d2a0f47e04917d8b06790f984e755b14dc22180e0641b6eb0c5"
+      },
+      {
+        "file": "core-mark-two-2x.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.513683335258195,
+          0,
+          24.112212150038165,
+          -0.08887476453808149
+        ],
+        "sha256": "f6eb7bac1136758c2927d38fd350efbe4bc473ade5452e89a8aa94a44a83f66e",
+        "coreCenteredCropError": 0.08116319444444443
+      },
+      {
+        "file": "core-section.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          12.043043998735941,
+          0,
+          22.417907969118826,
+          -0.8175147645380841
+        ],
+        "sha256": "2bb7f8617ef46baf44873c252a0608f747affb7f0279ab6d101a8285fb1bd220"
+      },
+      {
+        "file": "core-north.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          10.591737806400563,
+          0,
+          29.010855982045396,
+          -3.0793347645380837
+        ],
+        "sha256": "61455960be1939abfd916164c2e92a4db653ff82300b32271b9698ac4932105a"
+      },
+      {
+        "file": "core-imprint-hall.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          -5.846082089004816,
+          0,
+          5.042033082573056,
+          1.6706705426415007
+        ],
+        "sha256": "75ebcc883484785cc966de099408fd72f26e5fcd2729ad86ac751a84b290394a"
+      },
+      {
+        "file": "core-sample-hall.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          -6.051562286129776,
+          0,
+          -4.814408738515189,
+          1.6706705426415007
+        ],
+        "sha256": "c32ed5c61b889cf73cfd0bc3a1fc02704f9f5e7f36fefedd345005d4e08f39d8"
+      },
+      {
+        "file": "core-halite.png",
+        "world": "salt-archive",
+        "caption": "Halite specimen case",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          16.3,
+          0,
+          -6.5,
+          -2.01815
+        ],
+        "sha256": "ed55433ecfda281e856273ba7367f4c38c9a8e337c064e51ac7b75cb3cd631b4"
+      }
+    ],
+    "software": [
+      {
+        "file": "core-approach.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          12,
+          0,
+          19.5,
+          -1.0088747645380813
+        ],
+        "sha256": "0660fbdf3900557b701de5e75e1b139e66762d1bdb8143b833d670d8c1e6d9a8"
+      },
+      {
+        "file": "core-cores.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.752253352703152,
+          0,
+          15.47994116332795,
+          -0.08887476453808156
+        ],
+        "sha256": "fdc0dca31fbbe67d3a017db13b1a884bd89984344c2533d98b62fe54d8488bfe"
+      },
+      {
+        "file": "core-three.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          9.65335679894575,
+          0,
+          20.573154398006583,
+          -0.08887476453808156
+        ],
+        "sha256": "4d4df79c9404a6d027f9a4960236ccc1d613fe39e4abdcc3740344f1ba854af9",
+        "galleryEdgesCoresAndArchiveChecks": true
+      },
+      {
+        "file": "core-two.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.772021638659007,
+          0,
+          20.49380621197776,
+          -0.08887476453808156
+        ],
+        "sha256": "9b013b8bb2812828c50d1e32b398f07b66424b6e51a6cd04cba92de19be85948"
+      },
+      {
+        "file": "core-two-2x.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.772021638659007,
+          0,
+          20.49380621197776,
+          -0.08887476453808156
+        ],
+        "sha256": "91356c2f7ac29ae24e362b809215bf58cf387bc67a1d86d407a624bf87b635b4",
+        "coreCenteredCropError": 0.804904513888889
+      },
+      {
+        "file": "core-one.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          3.6833693122801114,
+          0,
+          20.679663581295934,
+          -0.08887476453808156
+        ],
+        "sha256": "9099081242e6859637f945a72206586419ca86c00852e8726f39f4b03f31f809"
+      },
+      {
+        "file": "core-mark-two.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.513552532480125,
+          0,
+          24.09872857895705,
+          -0.08887476453808156
+        ],
+        "sha256": "0724787777e7514d7e2788ec7d87ee8c0feb0d93dfe543701c5dcc6f133e35b5"
+      },
+      {
+        "file": "core-mark-two-2x.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          6.513552532480125,
+          0,
+          24.09872857895705,
+          -0.08887476453808156
+        ],
+        "sha256": "7560226c40481e91fb55b483ccde3b548ce01c49663ec150b9af5bc300d46a68",
+        "coreCenteredCropError": 0.3097873263888889
+      },
+      {
+        "file": "core-section.png",
+        "world": "salt-archive",
+        "caption": "Core Gallery",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          12.032245033811606,
+          0,
+          22.389888478778644,
+          -0.8172847645380793
+        ],
+        "sha256": "5c34ac4643cda2a5d344816dd28942cf86df4c05db04696a2938cad6a9327396"
+      },
+      {
+        "file": "core-north.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          10.582483970993772,
+          0,
+          29.03550057825966,
+          -3.078874764538074
+        ],
+        "sha256": "cc844eca37969e3250cdc7b17134c80ce439e14e5c3262674a771bc100358dfb"
+      },
+      {
+        "file": "core-imprint-hall.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          -5.854164671460899,
+          0,
+          5.06795659963063,
+          1.6322605426415238
+        ],
+        "sha256": "fe0ff106e6efb95e0e8ad91e32ee0a262dd64dac7b8964e6d925172f0b6d5e10"
+      },
+      {
+        "file": "core-sample-hall.png",
+        "world": "salt-archive",
+        "caption": null,
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          -6.073748078241067,
+          0,
+          -4.82686595517568,
+          1.6322605426415238
+        ],
+        "sha256": "c4104b8991aac9154ea1fc5d282e7618a9365c03c74bacdb7cef750f3cdcc93a"
+      },
+      {
+        "file": "core-halite.png",
+        "world": "salt-archive",
+        "caption": "Halite specimen case",
+        "frame": [
+          724,
+          458
+        ],
+        "exactFrame": true,
+        "pose": [
+          16.3,
+          0,
+          -6.5,
+          -2.01815
+        ],
+        "sha256": "fc5b8c807c23e7b3bae62af0d49dd7c3f0433d4ef2257c5594bfa6cab681376b"
+      }
+    ]
+  },
+  "worldScenic": {
+    "normal": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing SW",
+        "afterTurn": "Facing W",
+        "visit": "Facing NW"
+      },
+      "scenic": "2374f5e6d5181a97a0aeed9c101c028b63c0152602c1ce85a6ba24b4959f35b0",
+      "magnified": "9f282d68f7917871cafe596849ee6c1499b4fef58685b2aa7b97027f7f5b4fad"
+    },
+    "normal-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing SW",
+        "afterTurn": "Facing W",
+        "visit": "Facing NW"
+      },
+      "scenic": "ddf49f4a2b6d4dd46a3be07adb4e18c4fc01ebb656336a5d97b38254734fc4cf",
+      "magnified": "38a066c869cd43894a55e1b7f80ac3593f0c43a5d4f6b33094bc60a02770506c"
+    },
+    "software": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 910,
+        "height": 650
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing SW",
+        "afterTurn": "Facing W",
+        "visit": "Facing NW"
+      },
+      "scenic": "986881cadef1cadb842b17b27856a94f3fcaae15acf93a7e885aa0af89e9e34d",
+      "magnified": "39c813addca72f42e025f59e5e4cfa26b6c02850e26bbd43e1dcb5a95dc481b7"
+    },
+    "software-phone": {
+      "worlds": 24,
+      "nativeDownloads": 74,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headings": {
+        "lobby": "Facing S",
+        "landmark": "Facing SW",
+        "afterTurn": "Facing W",
+        "visit": "Facing NW"
+      },
+      "scenic": "42cc5472c84c9023447c1c4a0b266ba8443baf0571de64ec1d1033782ff57016",
+      "magnified": "5e5c2d9bc0c1731a36c98419bfa14907d91ac0a72e83ea2b53dcf1f8084af9bf"
+    }
+  },
+  "localPlayer": {
+    "ports": [
+      5080,
+      5081
+    ],
+    "defaultProfile": true,
+    "phoneSmoke": [
+      "Archive",
+      "Visit",
+      "Facing NW",
+      "Scenic view",
+      "Exit"
+    ]
+  }
+}

@@ -2,6 +2,7 @@ import {endpaperCourtOutline} from "./assets/worlds/cinder-library/endpaper-cour
 import {glazeYardOutline} from "./assets/worlds/kiln-arcade/glaze-yard-outline.js";
 import {rainCourtOutline} from "./assets/worlds/cloudbell-conservatory/rain-court-outline.js";
 import {seedExchangeOutline} from "./assets/worlds/rain-gardens/exchange-yard-outline.js";
+import {coreGalleryOutline} from "./assets/worlds/salt-archive/core-gallery-outline.js";
 import {journalPlaceForWorld} from "./field-journal.js";
 
 // The first four coordinates follow the doorway planes and the walls (or the
@@ -14,6 +15,7 @@ function enclosure(west, east, south, north, floor, eaves) {
 const courts = {
   "cinder-library": {id:"marbled-endpaper-court", name:"Marbled Endpaper Court", outline:endpaperCourtOutline},
   "rain-gardens": {id:"seed-exchange", name:"Seed Exchange", outline:seedExchangeOutline},
+  "salt-archive": {id:"core-gallery", name:"Core Gallery", outline:coreGalleryOutline},
   "kiln-arcade": {id:"glaze-test-yard", name:"Glaze Test Yard", outline:glazeYardOutline},
   "cloudbell-conservatory": {id:"rain-chain-court", name:"Rain Chain Court", outline:rainCourtOutline}
 };

@@ -10,11 +10,15 @@
 
 Լոբբիի հղման վերջում `?world=` պարամետրով կարելի է անմիջապես ընտրել 24 աշխարհներից ցանկացածը։ [Երևան](http://127.0.0.1:5081/?world=yerevan) · [Քեյփ Թաուն](http://127.0.0.1:5081/?world=cape-town) · [Kiln Arcade](http://127.0.0.1:5081/?world=kiln-arcade)։
 
+## Salt Archive-ի աղի նմուշների սրահը
+
+Բացիր [Salt Archive-ի լոբբին](http://127.0.0.1:5081/?world=salt-archive), ապա ընտրիր **Explore world → Visit Core Gallery**։ Սրահում երեք կիսագլանաձև նմուշ կա։ Յուրաքանչյուրի հարթ կտրվածքի վրա գտիր կարմիր շերտը, հետո նմուշի տակ հաշվի՛ր մեկ, երկու կամ երեք գծիկները։ Գծագրի վրա նույն գծիկներով նշված սյունը ցույց է տալիս շերտի բարձրությունը։ **2×** կոճակով կարելի է մոտիկից տեսնել նաև բյուրեղների խորացումները։ Նմուշների արևմտյան կողմով անցիր դեպի գծագիրը և հյուսիսային ելքը։ [Սրահի պատկերները](../game/verification/arda-worlds/salt-core-gallery/gallery-walk.jpg) · [Անցումը հեռախոսով](../game/verification/arda-worlds/salt-core-gallery/phone.png)։
+
+Հաջորդ գործը Tideglass Works-ի ջրի մակարդակի չափման կայանն է։ Նախատիպում երկու լողանները ցույց են տալիս ջրի տարբեր մակարդակներ՝ 60 և 110 սանտիմետր։ Նրանց միջով անցնում է բարձրացված փայտե կամրջակը։ [Քայլելի նախատիպը](../game/verification/arda-worlds/tideglass-float-channel/channel-study.jpg)։
+
 ## Rain Gardens-ի սերմերի փոխանակման տաղավարը
 
 Բացիր [Rain Gardens-ի լոբբին](http://127.0.0.1:5081/?world=rain-gardens), ապա ընտրիր **Explore world → Visit Seed Exchange**։ Փայտե տաղավարում երեք փաթեթ կա։ Դրանց վրա պատկերված են նարնջագույն վաղենակ, կապույտ տերեփուկ և վարդագույն կոսմոս։ **2×** կոճակով մոտիկից նայիր ծաղկաթերթերին։ Մարգերի մոտ փնտրիր նույն ծաղիկը և փաթեթի վրայի մեկ, երկու կամ երեք գծիկը։ Մարգերի միջով արահետը հասնում է հյուսիսային ելքին։ **Scenic view**-ը վերադարձնում է անձրևաջրի մակարդակաչափի մոտ։ [Տաղավարն ու մարգերը](../game/verification/arda-worlds/rain-gardens-seed-exchange/exchange-walk.jpg) · [Հեռախոսով անցումը](../game/verification/arda-worlds/rain-gardens-seed-exchange/phone.png)։
-
-Հաջորդ գործը Salt Archive-ի աղի նմուշների սրահն է։ Նախատիպի երեք նմուշների կարմիր շերտն արդեն համընկնում է կտրվածքի գծագրին։ [Նախատիպը](../game/verification/arda-worlds/salt-core-gallery/core-study.jpg) · [Հանձնարարությունը](../tasks/engineering/city-exploration.md#next-in-line)։
 
 ## Kiln Arcade-ի ջնարակի փորձանմուշների բակը
 

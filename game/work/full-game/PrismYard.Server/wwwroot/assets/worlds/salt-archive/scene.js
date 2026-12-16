@@ -1,3 +1,5 @@
+import {buildCoreGallery,coreGalleryMaterials} from "./core-gallery.js";
+import {buildCoreExhibits,coreExhibitMaterials} from "./core-exhibits.js";
 import {withLandmark} from "./scenic-detail.js";
 import {box,face,instance,mesh,strut} from "../../depot/geometry.js";
 import layout from "../../maps/salt-archive.json" with {type:"json"};
@@ -78,6 +80,7 @@ for(const sign of [-1,1]){
 }
 
 for(const b of layout.blocks){
+  if(b.kind!=="wall" && b.kind!=="partition")continue;
   box(shell,b.z>0?"chalk":"paper",b.x,b.h/2,b.z,b.w,b.h,b.d);
   for(const [y,height,mat] of [[.15,.30,"silt"],[2.86,.11,"rose"],[3.64,.22,"greyBed"],[4.1,.14,"chalk"]]){
     box(shell,mat,b.x,y,b.z,b.w+.034,height,b.d+.034);
@@ -141,4 +144,15 @@ const meshes=[playa,shell,interior,portals,escarpment];
 const originalScene={materials,meshes,instances:meshes.map(m=>instance(m.id,0,0,0)),
   lighting:{direction:[.50,.72,-.48],color:"#ffebce",ambient:"#dcdce5"}};
 
-export const worldScene=withLandmark(originalScene);
+const archive=withLandmark(originalScene);
+const gallery=[buildCoreGallery(),buildCoreExhibits()];
+export const worldScene={
+  ...archive,
+  materials:{...archive.materials,...coreGalleryMaterials,...coreExhibitMaterials},
+  meshes:[...archive.meshes,...gallery],
+  instances:[...archive.instances,...gallery.map(part=>instance(part.id,0,0,0))],
+  explorePlace:{
+    name:"Core Gallery",x:12,z:19.5,yaw:Math.atan2(-5.4,3.4),
+    arrivalClue:"Find the rust-red band on each salt core, then follow its numbered mark to the same layer on the section drawing."
+  }
+};

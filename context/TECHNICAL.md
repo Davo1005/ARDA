@@ -74,6 +74,10 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Salt Archive core gallery
+
+The new gallery pairs the cut faces of three halite cores with a section drawing. The exhibit builds the rust band on each specimen and the corresponding marked section from a shared profile. The map defines four furniture solids. The paved outline determines where postcards carry the gallery’s name. Outside the south and north entries the ordinary world caption returns. [Section measurements](../game/verification/arda-worlds/salt-core-gallery/section-match.json) · [Player and route checks](../game/verification/arda-worlds/salt-core-gallery/playtest.json)
+
 ### Standalone world links
 
 A single `world` query value on a URL without a room initializes the lobby’s world preference. The catalog validates the key, and the existing mode filter chooses an eligible world. Archive selection expands automatically. Room invitations keep their host-controlled configuration, and the account-return draft restores a manually changed selection. Run the focused check with `python game/qa/world_link_check.py http://127.0.0.1:5081`. [Verification](../game/verification/arda-worlds/world-lobby-links/playtest.json)

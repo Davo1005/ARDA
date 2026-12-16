@@ -266,12 +266,19 @@ Take the seed hall’s north exit and follow the sprout markers to the cabinet. 
 |---|---|---|
 | WORLD-LOBBY-LINKS | Web client · PM 10 | Open a world URL directly from a message or draft preview. Select its city or archive world in the lobby, enter the same world in Explore and retain the choice through an account round trip. Test all 24 links, catalog retry, restricted modes and room invitations. |
 
-## Next in line
+## Salt Archive core gallery
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | SALT-ARCHIVE-CORE-GALLERY | Environment art · PM 06 | Walk from the imprint hall to three cut salt cores. Match a red seam across the cores to the section drawing on the wall, then return to the halite specimen case. Check the sightline at 1× and 2× and both team approaches. |
+
+From the imprint hall, follow the marked paving toward the three upright salt cores. Read the rust layer on the face of a numbered core and match it to the brass mark on its dashed column in the section drawing. The west aisle leads behind the cores and out to the north flats. [Player views](../../game/verification/arda-worlds/salt-core-gallery/gallery-walk.jpg) · [Touch walk](../../game/verification/arda-worlds/salt-core-gallery/phone.png) · [Two-player meeting](../../game/verification/arda-worlds/salt-core-gallery/two-players.jpg) · [Release checks](../../game/verification/arda-worlds/salt-core-gallery/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
 | TIDEGLASS-FLOAT-GAUGING-CHANNEL | Environment art · PM 06 | Follow the float hall to a short gauging channel. Compare the two glass floats with the low and high marks on the staff gauge and walk back to the prism comparator. Check the gauge on a phone and the channel crossing from each team. |
 | EXPLORE-PINNED-POSTCARDS | Web client · PM 10 | Let a player keep a favorite camera postcard from any of the 24 worlds in the field journal. Save a Rain Gardens flower at 2×, then a city scene. Reopen both exact frames and captions after a reload, remove one, and check that saving a downloadable postcard still works when browser storage is full. |
 
-The Salt Archive prototype pairs three sawn salt cores with a section drawing. Follow the rust-colored seam from a numbered core to the dashed line with its matching tally. Both teams reached the drawing from the imprint hall and the north flats in the prototype. [Core and section study](../../game/verification/arda-worlds/salt-core-gallery/core-study.jpg) · [Prototype scene](../../game/verification/arda-worlds/salt-core-gallery/core-study.scene.js) · [Four route checks](../../game/verification/arda-worlds/salt-core-gallery/collision-prototype.json)
+The Tideglass prototype places two gauge chambers southwest of the float hall. Their glass floats sit at 60 and 110 cm, with two matching references on each staff. Both teams reached the 24 cm timber crossing via the ramps and came back down on the opposite side. [Float and gauge study](../../game/verification/arda-worlds/tideglass-float-channel/channel-study.jpg) · [Prototype scene](../../game/verification/arda-worlds/tideglass-float-channel/channel-study.scene.js) · [Four route checks and five deck heights](../../game/verification/arda-worlds/tideglass-float-channel/collision-prototype.json)

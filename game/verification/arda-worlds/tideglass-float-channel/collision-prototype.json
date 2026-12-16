@@ -1,0 +1,287 @@
+{
+  "world": "tideglass-works",
+  "stage": "Two-level tide tank and raised crossing prototype",
+  "sourceMapSha256": "972ff552d7c8960abf6c3567b6aaed4ebef28d8e861359f03dc4032417a3027a",
+  "addedRoom": {
+    "id": "float-gauging-channel",
+    "x": -26.1,
+    "z": -20.5
+  },
+  "addedBlocks": [
+    {
+      "id": "gauge-low-chamber",
+      "kind": "furniture",
+      "x": -29.15,
+      "z": -20.5,
+      "w": 4.2,
+      "d": 2.3,
+      "h": 1.59
+    },
+    {
+      "id": "gauge-high-chamber",
+      "kind": "furniture",
+      "x": -23.05,
+      "z": -20.5,
+      "w": 4.2,
+      "d": 2.3,
+      "h": 1.59
+    }
+  ],
+  "addedWalkSurfaces": [
+    {
+      "id": "gauge-south-ramp",
+      "x": -26.1,
+      "z": -22.6,
+      "width": 1.65,
+      "depth": 1.2,
+      "axis": "z",
+      "startY": 0,
+      "endY": 0.24
+    },
+    {
+      "id": "gauge-timber-crossing",
+      "x": -26.1,
+      "z": -20.5,
+      "width": 1.65,
+      "depth": 3,
+      "axis": "z",
+      "startY": 0.24,
+      "endY": 0.24
+    },
+    {
+      "id": "gauge-north-ramp",
+      "x": -26.1,
+      "z": -18.4,
+      "width": 1.65,
+      "depth": 1.2,
+      "axis": "z",
+      "startY": 0.24,
+      "endY": 0
+    }
+  ],
+  "routeFixture": {
+    "city": "tideglass-works",
+    "room": "float-gauging-channel",
+    "solid": "gauge-low-chamber",
+    "additionalSolids": [
+      "gauge-high-chamber"
+    ],
+    "cyan": [
+      [
+        -6,
+        -10
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        -6,
+        -10
+      ],
+      [
+        -6,
+        -16
+      ],
+      [
+        -17,
+        -16
+      ]
+    ],
+    "amber": [
+      [
+        14,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        -6,
+        3
+      ],
+      [
+        -6,
+        -6
+      ],
+      [
+        -6,
+        -10
+      ],
+      [
+        -6,
+        -16
+      ],
+      [
+        -17,
+        -16
+      ]
+    ],
+    "walk": [
+      [
+        -18,
+        -16
+      ],
+      [
+        -23.1,
+        -16.7
+      ],
+      [
+        -26.1,
+        -17.6
+      ],
+      [
+        -26.1,
+        -18.4
+      ],
+      [
+        -26.1,
+        -19.7
+      ],
+      [
+        -26.1,
+        -20.5
+      ],
+      [
+        -26.1,
+        -21.4
+      ],
+      [
+        -26.1,
+        -22.6
+      ],
+      [
+        -26.1,
+        -23.4
+      ],
+      [
+        -29.15,
+        -24.45
+      ],
+      [
+        -26.1,
+        -25.1
+      ],
+      [
+        -23.05,
+        -24.45
+      ],
+      [
+        -22,
+        -26
+      ]
+    ],
+    "heights": [
+      {
+        "x": -26.1,
+        "z": -17.6,
+        "y": 0
+      },
+      {
+        "x": -26.1,
+        "z": -18.4,
+        "y": 0.12
+      },
+      {
+        "x": -26.1,
+        "z": -20.5,
+        "y": 0.24
+      },
+      {
+        "x": -26.1,
+        "z": -22.6,
+        "y": 0.12
+      },
+      {
+        "x": -26.1,
+        "z": -23.4,
+        "y": 0
+      }
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          -6,
+          -30
+        ],
+        [
+          -22,
+          -30
+        ]
+      ],
+      "amber": [
+        [
+          20,
+          -31
+        ],
+        [
+          -22,
+          -31
+        ]
+      ]
+    }
+  },
+  "passes": [
+    "PASS tideglass-works: cyan spawn through float-gauging-channel to street at Position { X = -22.006678509208943, Y = 0, Z = -25.99025891190664 }",
+    "PASS tideglass-works: amber spawn through float-gauging-channel to street at Position { X = -22.006678509208943, Y = 0, Z = -25.99025891190664 }",
+    "PASS tideglass-works: cyan reverse entrance through float-gauging-channel to street at Position { X = -18.0115402192185, Y = 0, Z = -16.0015880555592 }",
+    "PASS tideglass-works: amber reverse entrance through float-gauging-channel to street at Position { X = -18.0115402192185, Y = 0, Z = -16.0015880555592 }"
+  ],
+  "minimumSpawnClearanceMetres": 6.828,
+  "waterAndGaugeMetres": {
+    "low": 0.6,
+    "high": 1.1
+  },
+  "acceptance": [
+    "Walk each team through the float hall and over the gauge crossing in both directions, keeping both chambers solid. Reach 0.24 m on the deck and descend to the original floor.",
+    "Read each glass float against its staff, compare both waterlines from the crossing and inspect each reference mark at 2× on a phone. Return to Prism comparator."
+  ],
+  "visualStudy": {
+    "scene": "channel-study.scene.js",
+    "gallery": "channel-study.jpg",
+    "nativeViews": {
+      "crossing": [
+        -26.1,
+        -30.5,
+        0,
+        0
+      ],
+      "low": [
+        -29.14,
+        -27.1,
+        0.055,
+        0
+      ],
+      "high": [
+        -23.03,
+        -26.8,
+        0.06,
+        0
+      ],
+      "deck": [
+        -26.1,
+        -20.1,
+        -1.91,
+        0.24
+      ]
+    },
+    "detailViews": [
+      "low",
+      "high"
+    ],
+    "detailZoom": 2,
+    "mesh": {
+      "faces": 2422,
+      "minFirstTriangleCross": 4.500000000002251e-05
+    }
+  }
+}
