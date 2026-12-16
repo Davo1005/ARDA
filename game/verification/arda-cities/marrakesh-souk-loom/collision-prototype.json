@@ -1,0 +1,223 @@
+{
+  "stage": "Collision prototype",
+  "baseMapSha256": "0ccc2e93e399f6989f9e1ac775bf90a1f9891fe59847ac2bbc03475e5aeb0f02",
+  "replaceBlock": "loom-house",
+  "add": {
+    "blocks": [
+      {
+        "id": "loom-souk-south",
+        "kind": "wall",
+        "x": -10.14,
+        "z": -3.375,
+        "w": 0.28,
+        "d": 0.85,
+        "h": 4.9
+      },
+      {
+        "id": "loom-souk-north",
+        "kind": "wall",
+        "x": -10.14,
+        "z": 1.025,
+        "w": 0.28,
+        "d": 3.15,
+        "h": 4.9
+      },
+      {
+        "id": "loom-yard-south",
+        "kind": "wall",
+        "x": -16.86,
+        "z": -2.225,
+        "w": 0.28,
+        "d": 3.15,
+        "h": 4.9
+      },
+      {
+        "id": "loom-yard-north",
+        "kind": "wall",
+        "x": -16.86,
+        "z": 2.175,
+        "w": 0.28,
+        "d": 0.85,
+        "h": 4.9
+      },
+      {
+        "id": "loom-north",
+        "kind": "wall",
+        "x": -13.5,
+        "z": 2.46,
+        "w": 7,
+        "d": 0.28,
+        "h": 4.9
+      },
+      {
+        "id": "loom-south",
+        "kind": "wall",
+        "x": -13.5,
+        "z": -3.66,
+        "w": 7,
+        "d": 0.28,
+        "h": 4.9
+      },
+      {
+        "id": "loom-carpet-frame",
+        "kind": "furniture",
+        "x": -13.6,
+        "z": 1.68,
+        "w": 2.78,
+        "d": 0.97,
+        "h": 2.03
+      }
+    ],
+    "rooms": [
+      {
+        "id": "souk-weaving-room",
+        "x": -13.46,
+        "z": -0.55
+      }
+    ],
+    "doors": [
+      {
+        "id": "loom-souk-door",
+        "x": -10.14,
+        "z": -1.75,
+        "width": 2.4,
+        "height": 2.7,
+        "axis": "z"
+      },
+      {
+        "id": "loom-yard-door",
+        "x": -16.86,
+        "z": 0.55,
+        "width": 2.4,
+        "height": 2.7,
+        "axis": "z"
+      }
+    ]
+  },
+  "placeRoutes": {
+    "marrakesh-weaving-room": {
+      "city": "marrakesh",
+      "room": "souk-weaving-room",
+      "solid": "loom-carpet-frame",
+      "cyan": [
+        [
+          -7,
+          -19
+        ]
+      ],
+      "amber": [
+        [
+          4.95,
+          20
+        ],
+        [
+          4.95,
+          -15.65
+        ],
+        [
+          -7,
+          -15.65
+        ]
+      ],
+      "walk": [
+        [
+          -7,
+          -13
+        ],
+        [
+          -7,
+          -8
+        ],
+        [
+          -7,
+          -3.5
+        ],
+        [
+          -8.55,
+          -1.75
+        ],
+        [
+          -10.14,
+          -1.75
+        ],
+        [
+          -11.38,
+          -1.75
+        ],
+        [
+          -13.46,
+          -0.55
+        ],
+        [
+          -15.55,
+          0.55
+        ],
+        [
+          -16.86,
+          0.55
+        ],
+        [
+          -18.65,
+          0.55
+        ],
+        [
+          -18.65,
+          -6
+        ],
+        [
+          -18.65,
+          -14.8
+        ]
+      ],
+      "heights": [
+        {
+          "x": -10.14,
+          "z": -1.75,
+          "y": 0
+        },
+        {
+          "x": -13.46,
+          "z": -0.55,
+          "y": 0
+        },
+        {
+          "x": -16.86,
+          "z": 0.55,
+          "y": 0
+        }
+      ],
+      "reverseApproaches": {
+        "cyan": [
+          [
+            -7,
+            -16
+          ],
+          [
+            -18.65,
+            -15.9
+          ]
+        ],
+        "amber": [
+          [
+            0,
+            21.3
+          ],
+          [
+            -25.5,
+            21.3
+          ],
+          [
+            -25.5,
+            -14.8
+          ]
+        ]
+      }
+    }
+  },
+  "serverWalks": [
+    "PASS marrakesh: cyan spawn through souk-weaving-room to street at Position { X = -18.649999975990927, Y = 0, Z = -14.788930066261647 }",
+    "PASS marrakesh: amber spawn through souk-weaving-room to street at Position { X = -18.649999975990927, Y = 0, Z = -14.788930066261647 }",
+    "PASS marrakesh: cyan reverse entrance through souk-weaving-room to street at Position { X = -7.000000041224127, Y = 0, Z = -12.98894261458629 }",
+    "PASS marrakesh: amber reverse entrance through souk-weaving-room to street at Position { X = -7.000000041224127, Y = 0, Z = -12.98894261458629 }"
+  ]
+}

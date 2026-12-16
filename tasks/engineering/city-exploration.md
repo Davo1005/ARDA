@@ -146,10 +146,19 @@ A hanging copper pan marks the workshop off the west side of the carriage arch. 
 
 The blue ice house opens onto the quay and the delivery lane. Visitors can follow the ICE signs from the sail loft’s quay landing, pass the insulated ice chest and look at the scale before going out to the lane. Two invited players approached through opposite doors and saw each other at all ten checkpoints. [Two players by the scale](../../game/verification/arda-cities/cape-ice-house/two-players.jpg) · [Inside the ice house](../../game/verification/arda-cities/cape-ice-house/quay-to-lane.jpg) · [Waterfront sign on a phone](../../game/verification/arda-cities/cape-ice-house/waterfront-sign.png) · [Playtest](../../game/verification/arda-cities/cape-ice-house/playtest.json)
 
-## Next in line
+## Lisbon tile painter
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | LISBON-TILE-PAINTER | City artist · PM 06 | Open a tile painter’s shop near the market tile counters. Find the blue-and-white sample panel from the street, walk past the painter’s table and leave through a second door. Check both directions from both teams and repeat the bakery walk. |
+| LISBON-MARKET-STUDIO-SIGNS | World design | Follow two painted OFICINA arrows from the tile counters through the east market gate toward the studio. Read each from the walking path on a phone, exit the studio by the lane and finish the original bakery walk. |
 
-The collision prototype opens the ground floor of frontage 12. Visitors enter from the market at (1.79, -1.77), pass the worktable and leave through the east doorway at (4.97, 2.25) to the north lane. Both teams completed the route in both directions. The street-facing sample panel and upper-floor balconies remain part of the art pass.
+The studio opens under the original balconies. Two ceramic arrows mark the turns from the tile counters to the street entrance. A swallow motif connects the outside tile, the finished panel and the unfinished tile on the bench. The east door leads to the north lane. [Six views](../../game/verification/arda-cities/lisbon-tile-painter/market-to-lane.jpg) · [Phone view of the market sign](../../game/verification/arda-cities/lisbon-tile-painter/market-directions.png) · [Two players inside](../../game/verification/arda-cities/lisbon-tile-painter/two-players.jpg) · [Playtest](../../game/verification/arda-cities/lisbon-tile-painter/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| MARRAKESH-SOUK-LOOM | City artist · PM 06 | Open the loom house between the souk and the dyers’ yard. Find dyed yarn and a partially woven carpet, walk around the loom, and leave by the opposite door. Try both directions from both spawns and revisit the dyer’s riad. |
+
+Both teams completed both directions in a local collision prototype. The market door is at (−10.14, −1.75), the loom at (−13.60, 1.68), and the yard door at (−16.86, 0.55). Next, integrate the opening with the raised sill, cedar shade and stepped roof in `marrakesh/route-art.js`, then verify the walk and the carpet at player eye height. [Prototype dimensions and four walks](../../game/verification/arda-cities/marrakesh-souk-loom/collision-prototype.json)

@@ -4,6 +4,8 @@ import { withOppositeBank } from "./opposite-bank.js";
 import { riverfront } from "./riverfront.js";
 import { funicularLookout } from "./funicular-lookout.js";
 import { padariaDoMercado } from "./padaria-do-mercado.js";
+import { tilePaintersStudio } from "./tile-painters-studio.js";
+import { marketStudioSigns } from "./market-studio-signs.js";
 import { upperSquareDirections } from "./upper-square-directions.js";
 import { casaDoAzulejo } from "./casa-do-azulejo.js";
 
@@ -40,7 +42,8 @@ const market = {
   surfaceAtlas: { url: new URL("../saffron-tideworks/surfaces.webp", import.meta.url).href }
 };
 
-const waterfront = upperSquareDirections(funicularLookout(riverfront(padariaDoMercado(casaDoAzulejo(market)))));
+const studios = marketStudioSigns(tilePaintersStudio(market));
+const waterfront = upperSquareDirections(funicularLookout(riverfront(padariaDoMercado(casaDoAzulejo(studios)))));
 const oppositeBank = withOppositeBank(waterfront);
 // Align the bridge tower with the south arch as seen from the eastern street.
 const bankYawOffset = -0.49;

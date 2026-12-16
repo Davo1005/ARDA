@@ -23,6 +23,7 @@ const rooms = {
   "station-clockmakers-room": enclosure(-20, -12, 29.45, 35.05, 0, 3.65),
   "station-waiting-room": enclosure(-9.25, 1.55, 31, 39, 0, 3.65),
   "miradouro-do-ascensor": enclosure(-20.35, -15.65, 18.60, 24.50, 3.6, 6.79),
+  "oficina-do-azulejo": enclosure(-2.77, 4.97, -1.77, 4.17, 0, 3.07),
   "padaria-do-mercado": enclosure(23.9, 30.1, -12.4, -3.8, 0, 3.05),
   "book-exchange": enclosure(-24, -20.90, -2.45, 5.48, 0, 2.92)
 };
@@ -43,7 +44,10 @@ export function locatePostcardPlaces(layout, landmark) {
   if (layout.world === "gyumri") add("gyumri-coppersmith", "Gyumri Coppersmith");
   if (layout.world === "melbourne") add("book-exchange", "Tram Lane Book Exchange");
   if (layout.world === "stockholm") add("stockholm-ferry-office", "Stockholm Ferry Office");
-  if (layout.world === "lisbon") add("padaria-do-mercado", "Padaria do Mercado");
+  if (layout.world === "lisbon") {
+    add("padaria-do-mercado", "Padaria do Mercado");
+    add("oficina-do-azulejo", "Oficina do Azulejo");
+  }
   if (layout.world === "yerevan") add("station-waiting-room", "Station Waiting Room");
   return pose => available.find(({bounds:b}) => pose.x > b.west && pose.x < b.east &&
     pose.z > b.south && pose.z < b.north && pose.y >= b.floor - .025 && pose.y < b.eaves)?.name;

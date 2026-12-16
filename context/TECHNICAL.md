@@ -84,6 +84,8 @@ The Gyumri carriage arch has a pan pointing west to the coppersmith and a jar po
 
 Cape Town’s Harbour walk ends at its original quay landing. Two ICE arrows on the parapet mark the optional continuation to the ice house. The places check walks both teams through the scale and bin room in both directions. The postcard check crosses both doorway planes and compares the downloaded image to the rendered frame. [Ice house playtest](../game/verification/arda-cities/cape-ice-house/playtest.json)
 
+The Lisbon tile studio occupies the ground floor of market frontage 12. The upper floors retain their balcony geometry. The two OFICINA arrows share one mesh. The places check exercises the market and lane doors from both spawns. The postcard check covers the studio ceiling and both outer doorway faces. Run the original Bakery walk with `game/qa/station_walk_check.py --world lisbon` and pass the local origin. [Lisbon playtest](../game/verification/arda-cities/lisbon-tile-painter/playtest.json)
+
 ### Editing the trailer
 
 The live player and Replay load the in-game [Last Hope MP4](../game/work/full-game/PrismYard.Server/wwwroot/assets/arda/trailer/arda-last-hope.mp4). The [Studio folder](../tasks/commercial/evidence/ARDA-TRAILER-NEW/last-hope-review) contains the shot edit, timing, performances and stereo mix; its credits name the external footage. For re-editing, provide the credited source media and ffmpeg to the edit script. Watching the finished film in the game requires no video tools. Keep the script, timing, source credits, selected file and the in-game player aligned.

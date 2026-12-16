@@ -30,6 +30,7 @@ DOORWAYS = [
     ("yerevan", "Station Clockmaker", (-16.7, 28.75), (-16.7, 30.15)),
     ("yerevan", "Station Waiting Room", (-3.2, 30.30), (-3.2, 32.15)),
     ("lisbon", "Miradouro do Ascensor", (-18, 17.9), (-18, 19.3)),
+    ("lisbon", "Oficina do Azulejo", (3.25, -2.95), (.87, .2)),
     ("lisbon", "Padaria do Mercado", (23.16, -8.1), (24.65, -8.1)),
     ("melbourne", "Tram Lane Book Exchange", (-22.1, 6.18), (-22.1, 4.78)),
 ]
@@ -53,6 +54,7 @@ SIDE_THRESHOLDS = {
     "Station Clockmaker": ((-19.98,32.55), (-20.02,32.55)),
     "Station Waiting Room": ((-9.23,34.2), (-9.27,34.2)),
     "Miradouro do Ascensor": ((-15.67,21.55), (-15.63,21.55)),
+    "Oficina do Azulejo": ((4.95,2.25), (4.99,2.25)),
     "Padaria do Mercado": ((30.08,-10.7), (30.12,-10.7)),
     "Tram Lane Book Exchange": ((-21.3,-2.43), (-21.3,-2.47)),
 }
@@ -77,6 +79,12 @@ EXTRA_VISITS = {
         "room": "station-waiting-room", "prefix": "waiting-room",
         "approach": [(-2,27),(-3.2,29.4)],
         "exit": [(-3.2,33),(-4.15,34.75),(-7.3,34.2),(-9.25,34.2),(-10.55,34.2)],
+    },
+    "Oficina do Azulejo": {
+        "room": "oficina-do-azulejo", "prefix": "tile-studio",
+        "approach": [(-3,-12),(-2.5,-6.49),(2.8,-7.25),(4.3,-10),(6,-12),(7.6,-12),(7.6,-3),(5.7,-2.87)],
+        "exit": [(.36,1.1),(2.15,2.25),(4.97,2.25),(6.75,2.25)],
+        "heading": -1.10, "turnAt": "street",
     },
     "Padaria do Mercado": {
         "room": "padaria-do-mercado", "prefix": "bakery",
