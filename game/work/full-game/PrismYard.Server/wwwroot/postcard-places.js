@@ -33,6 +33,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "destination-blind-workshop": enclosure(-27.70, -23.40, -25.75, -18.60, 0, 3.00),
   "plate-cabinet-aisle": enclosure(-9.45, -3.05, 2.55, 5.915, 0, .025),
   "net-mending-shed": enclosure(8.25, 13.45, -3.60, 3.60, 0, 2.80),
   "gyumri-coppersmith": enclosure(-8.50, -4.70, -18.15, -11.95, 0, 3.55),
@@ -60,6 +61,11 @@ const rooms = {
   "book-exchange": enclosure(-24, -20.90, -2.45, 5.48, 0, 2.92)
 };
 
+// The player can turn the blind from its floor space in front of the case or beside its crank.
+export function atDestinationBlind({x,y,z}) {
+  return Math.abs(y) <= .025 && x >= -26.35 && x <= -23.95 && z >= -23.75 && z <= -19.12;
+}
+
 export function locatePostcardPlaces(layout, landmark) {
   const available = [];
   function add(roomId, name, bounds = rooms[roomId], solids) {
@@ -77,6 +83,9 @@ export function locatePostcardPlaces(layout, landmark) {
   if (layout.world === "melbourne") {
     add("book-exchange", "Tram Lane Book Exchange");
     add("colour-mixing-room", "Colour Works Ink Room");
+    const hasRoller = layout.blocks?.some(b => Math.abs(b.x+27.20)<.001 && Math.abs(b.z+22)<.001 &&
+      Math.abs(b.w-.80)<.001 && Math.abs(b.d-4)<.001);
+    if (hasRoller) addFurnishedRoom("destination-blind-workshop", "Destination Blind Workshop");
   }
   function addFurnishedRoom(id, name) {
     const bounds = rooms[id];

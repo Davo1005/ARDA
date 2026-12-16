@@ -322,10 +322,17 @@ The left plate alternates between exposures I and II. Compare it to the fixed ri
 
 The station wheel in Yerevan has eight spokes. Melbourne’s type sampler shows five gold rules between A and R. Each world now has its own observation about a visible feature. [All 24 landmarks](../../game/verification/arda-worlds/scenic-field-notes/landmarks.jpg) · [First discovery on foot](../../game/verification/arda-worlds/scenic-field-notes/walk-in-phone.png) · [Discovery checks](../../game/verification/arda-worlds/scenic-field-notes/playtest.json)
 
+## Melbourne tram destination blind
+
+| Ticket | Owner | Acceptance |
+|---|---|---|
+| MELBOURNE-DESTINATION-BLIND-WORKSHOP | Environment art · PM 06 | Turn the blind from the workshop floor, read both destinations through the same window and return to the Book Exchange from each door with either team. |
+
+From the green tram stop, take the pavement-side workshop door. Turn the crank to compare the fanlight for Glasswing Arcade with the quill for Feather Press, then walk back by the crosswalk. The original Book walk leads to the tram stop and now points out the workshop door. [First-person photographs](../../game/verification/arda-worlds/melbourne-destination-blind/workshop-walk.jpg) · [Portrait touch walk](../../game/verification/arda-worlds/melbourne-destination-blind/phone.png) · [Playtest](../../game/verification/arda-worlds/melbourne-destination-blind/playtest.json)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| MELBOURNE-DESTINATION-BLIND-WORKSHOP | Environment art · PM 06 | Connect the destination-blind workshop to the playable tram lane. Turn its roller from the reading position, compare Glasswing Arcade and Feather Press in the same opening, and prove both doors connect back to the Book Exchange for both teams. |
-
-The isolated workshop study contains one continuous cloth roll with two printed destinations. Both teams completed the tram-side and crosswalk approaches in the study layout. The next release needs the in-game roller control, positional postcard caption and a two-player walk in the integrated game. [Workshop study](../../game/verification/arda-worlds/melbourne-destination-blind/blind-study.jpg) · [Study routes](../../game/verification/arda-worlds/melbourne-destination-blind/route-study.json)
+| TOKYO-PAPER-UMBRELLA-COURT | Environment art · PM 06 | Follow the market lane by Lantern Court to an umbrella repair yard. Compare an exposed bamboo rib frame with a paper canopy on the drying rack. Show their matching radial pattern at player eye height and find two ways back to the market from either team spawn. |
+| YEREVAN-KARAS-POTTERY-YARD | Environment art · PM 06 | Continue from the potters’ shelf to a drying yard. Compare the exposed clay coils of an unfinished storage jar with the matching shoulder and open mouth of a finished karas. Verify the shelf, shutters and residential doorway remain accessible and both teams can return to the lane. |

@@ -28,6 +28,7 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
   const progress = new Map();
   let walk;
   let reached;
+  let finishClue;
   let placeCamera;
   let onPath = false;
   let turn = 0;
@@ -63,7 +64,7 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
     const next = walk.stops[reached];
     stop.textContent = next ? "Stop " + (reached + 1) + " of " + walk.stops.length + " · " + next.name : walk.label + " complete";
     const lastTurn = next?.via?.slice(0, turn).reverse().find(corner => corner.clue);
-    clue.textContent = lastTurn?.clue ?? next?.clue ?? walk.finishClue;
+    clue.textContent = lastTurn?.clue ?? next?.clue ?? finishClue;
     bearing.hidden = !next;
     restart.hidden = !!next;
     labelButton();
@@ -145,6 +146,7 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
       const route = walks[layout.world];
       if (!route || !place || !layout.rooms?.some(room => room.id === route.room)) return;
       walk = route;
+      finishClue = typeof route.finishClue === "function" ? route.finishClue(layout) : route.finishClue;
       reached = progressFor(walk);
       panel.setAttribute("aria-label", walk.city + " " + walk.label.toLowerCase());
       placeCamera = moveCamera;

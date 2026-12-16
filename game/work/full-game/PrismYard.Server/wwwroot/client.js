@@ -1,10 +1,11 @@
+import {connectExhibitSwitch} from "./exhibit-switch.js";
 import {connectPlateExposure} from "./plate-exposure.js";
 import {connectPinnedPostcards} from "./pinned-postcards.js";
 import { ArenaView } from "./arena.js";
 import { connectExploreTouch } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
 import {connectCityWalk} from "./city-walk-guide.js";
-import {locatePostcardPlaces} from "./postcard-places.js";
+import {atDestinationBlind,locatePostcardPlaces} from "./postcard-places.js";
 import {connectJournalPhotoViewer} from "./journal-photo-viewer.js";
 import {connectExplorePostcard} from "./explore-postcard.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
@@ -239,7 +240,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   inspection=null;
   if(!current)return;
   clearMagnifier();
-  current.exposure?.close();
+  current.exhibitSwitch?.close();
   previousCityButton.hidden=true;
   updateInspectionHeading();
   clearArrivalClue();
@@ -331,7 +332,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.camera=entranceCamera;
     current.atScenicView=Boolean(savedCamera && scenicView && previousVisit.atScenicView);
     function moveCamera(pose) {
-      current.exposure?.reset();
+      current.exhibitSwitch?.reset();
       clearExploreInput();
       clearArrivalClue();
       current.atScenicView=false;
@@ -339,7 +340,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       setMagnification(false);
     }
     function renderPose(pose,now) {
-      current.exposure?.update(pose);
+      current.exhibitSwitch?.update(pose);
       inspectionArena.render(pose,[own],pose.yaw,now,false);
       renderedPose=pose;
       renderedAt=now;
@@ -350,8 +351,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       renderPose(current.camera.step(0,exploreTouch),performance.now());
     }
     current.renderArrivalFrame=renderArrivalFrame;
-    current.exposure=connectPlateExposure(element("inspect-exposure"),inspectionArena,
-      pose=>postcardPlace(pose)==="Photographic Plate Cabinet",()=>renderPose(renderedPose,renderedAt));
+    const redrawExhibit=()=>renderPose(renderedPose,renderedAt);
+    const blindButton=element("inspect-blind");
+    current.exhibitSwitch=connectPlateExposure(element("inspect-exposure"),inspectionArena,
+      pose=>postcardPlace(pose)==="Photographic Plate Cabinet",redrawExhibit) ??
+      connectExhibitSwitch(blindButton,inspectionArena,inspectionArena.scene?.destinationBlindScene,
+        pose=>atDestinationBlind(pose) && postcardPlace(pose)==="Destination Blind Workshop",
+        stop=>{blindButton.title=stop===1 ? "Showing Glasswing Arcade" : "Showing Feather Press";},redrawExhibit);
     walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
@@ -443,7 +449,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   }catch{
     if(inspection===current){
       current.failed=true;
-      current.exposure?.close();
+      current.exhibitSwitch?.close();
       clearMagnifier();
       cancelAnimationFrame(current.frame);
       updateInspectionHeading();

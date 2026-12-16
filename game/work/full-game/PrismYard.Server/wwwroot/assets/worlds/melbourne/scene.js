@@ -12,6 +12,7 @@ import {featherLetterpress} from "./feather-letterpress.js";
 import {buildColourWorks} from "./colour-works.js";
 import {buildInkBench, inkMaterials} from "./ink-bench.js";
 import {markInkDeliveryLane} from "./ink-delivery-lane.js";
+import {withDestinationBlindWorkshop} from "./destination-workshop.js";
 
 const paving = mesh("melbourne-bluestone-plaza");
 const buildings = mesh("melbourne-workshops");
@@ -141,4 +142,6 @@ const cityWithoutStreetDetail = {
   lighting:{direction:[-.48,.80,.36],color:"#ffe8c9",ambient:"#c8d8e3"}
 };
 
-export const worldScene = withCityStreetDetail(markInkDeliveryLane(cityWithoutStreetDetail), "melbourne");
+const city = withCityStreetDetail(markInkDeliveryLane(cityWithoutStreetDetail), "melbourne");
+export const worldScene = withDestinationBlindWorkshop(city,layout);
+export const destinationBlindScene = worldScene.destinationBlindScene;

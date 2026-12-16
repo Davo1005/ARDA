@@ -1,7 +1,12 @@
 export const bookWalk = {
   city: "Melbourne", label: "Book walk", room: "book-exchange",
   progressKey: "arda.melbourne-book-walk.v1",
-  finishClue: "You reached the tram stop. Look across the tracks for the green tram.",
+  finishClue(layout) {
+    const tram = "Look across the tracks for the green tram.";
+    return layout.rooms?.some(room => room.id === "destination-blind-workshop")
+      ? tram + " On this side of the tracks, the workshop door just south of the stop leads to the destination blind."
+      : "You reached the tram stop. " + tram;
+  },
   start: {x: -14, z: 20.2, yaw: -Math.PI / 2},
   stops: [
     {

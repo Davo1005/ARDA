@@ -1118,6 +1118,150 @@ def check_plate_cabinet(page, renderer, out):
     return records
 
 
+# Start at the Letterpress type sampler, cross south of the gallery and go around the parked tram.
+BLIND_APPROACH = [(14.7,2.5),(14.7,-20.6),(10,-20.6),(6,-20.6),(-14.9,-20.6),
+                  (-14.9,-12.05),(-22.27,-12.05),(-22.27,-20)]
+
+
+def check_destination_blind(page, renderer, out):
+    world, workshop = "melbourne", "Destination Blind Workshop"
+    control = page.get_by_role("button",name="Turn destination blind")
+    magnify = page.locator("#inspect-magnify")
+    records = []
+
+    def state(feather):
+        assert control.is_visible() and control.inner_text() == "Turn blind"
+        assert control.get_attribute("aria-pressed") == str(feather).lower()
+        assert ("Feather Press" if feather else "Glasswing Arcade") in control.get_attribute("title")
+
+    def photo(label, caption=workshop, trigger=None):
+        item = download(page,world,caption,out/("blind-"+label+".png"),trigger)
+        records.append(item)
+        return item
+
+    def alternate_and_save():
+        page.evaluate("""() => {
+            document.querySelector('#inspect-blind').click();
+            document.querySelector('#inspect-postcard').click();
+        }""")
+
+    def compare(first, level):
+        second = photo("feather-"+level,trigger=alternate_and_save)
+        state(True)
+        restored = photo("restored-"+level,trigger=alternate_and_save)
+        state(False)
+        assert all(item["pose"][:3] == first["pose"][:3] and
+                   abs(math.remainder(item["pose"][3]-first["pose"][3],math.tau)) < 1e-12 for item in (second,restored))
+        assert first["sha256"] == restored["sha256"] != second["sha256"]
+        with Image.open(out/first["file"]) as a, Image.open(out/second["file"]) as b:
+            delta = ImageChops.difference(a.convert("RGB"),b.convert("RGB")).convert("L")
+            bounds = delta.getbbox()
+            changed = delta.width*delta.height - delta.histogram()[0]
+        w,h = first["frame"]
+        assert bounds and 0 <= bounds[0] < bounds[2] <= w and 0 < bounds[1] < bounds[3] < h
+        assert .003*w*h < changed < .50*w*h and bounds[3]-bounds[1] < .70*h, (changed,bounds,w,h)
+        restored["printedClothChangedPixels"] = changed
+        restored["printedClothChangeBounds"] = list(bounds)
+
+    open_archive(page,world,"Feather Press")
+    progress = page.locator("#journal-progress").inner_text()
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    page.locator("#inspect-place").click()
+    assert control.is_hidden()
+    for pt in [(19.45,14.1),(19.45,11.30)]:
+        walk(page,pt)
+    face(page,math.pi)
+    photo("press","Feather Press")
+    page.locator("#inspect-scenic").click()
+    photo("sampler","Letterpress type sampler")
+    assert control.is_hidden()
+    for pt in [BLIND_APPROACH[0],(14.7,-17.3),(19.12,-16.7),(19.12,-13.32)]:
+        walk(page,pt)
+    face(page,-.6)
+    photo("ink","Colour Works Ink Room")
+    for pt in [(19.12,-16.7),*BLIND_APPROACH[1:]]:
+        walk(page,pt)
+    face(page,-math.pi/2)
+    photo("east",None)
+    walk(page,(-24.6,-20))
+    assert ground_caption(page) == [0,workshop]
+    walk(page,(-24.03,-22.06))
+    face(page,-1.64)
+    state(False)
+    first = photo("glasswing-1x")
+    compare(first,"1x")
+    zoomed,error = magnified_postcard(page,world,workshop,out/"blind-glasswing-2x.png",first["pose"])
+    zoomed["blindCenteredCropError"] = error
+    records.append(zoomed)
+    magnify.click()
+    compare(zoomed,"2x")
+    magnify.click()
+    checks = page.evaluate("""async () => {
+        const {locatePostcardPlaces,atDestinationBlind}=await import('/postcard-places.js');
+        const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+        const before=locatePostcardPlaces({...layout,rooms:layout.rooms.filter(r=>r.id!=='destination-blind-workshop')},postcardLandmark);
+        const missing=locatePostcardPlaces({...layout,blocks:layout.blocks.filter(b=>Math.abs(b.x+27.2)>.001)},postcardLandmark);
+        const here={x:-24.42,y:0,z:-22};
+        return [
+            ...[-23.38,-23.40,-23.42].map(x=>at({x,y:0,z:-20}) ?? null),
+            ...[-25.77,-25.75,-25.73].map(z=>at({x:-25.50,y:0,z}) ?? null),
+            ...[[-27.2,-22],[-27.68,-20],[-26.1,-18.62],[-25.5,-24.9]].map(([x,z])=>at({x,y:0,z}) ?? null),
+            ...[-.1,0,3.01].map(y=>at({...here,y}) ?? null),
+            before(here) ?? null,missing(here) ?? null,
+            ...[[19.45,11.3],[-22.10,3.35],[19.76,-13.32]].map(([x,z])=>before({x,y:0,z}) ?? null),
+            ...[[-24.42,-22],[-24.3,-22],[-25.66,-19.32],[-23.41,-20],[-25.5,-25.70],
+                [-25.5,-24.90],[-27.20,-22]].map(([x,z])=>atDestinationBlind({x,y:0,z})),
+            atDestinationBlind({...here,y:.1})
+        ];
+    }""")
+    assert checks == [None,None,workshop,None,None,workshop,None,None,None,workshop,None,workshop,None,None,None,
+                      "Feather Press","Tram Lane Book Exchange","Colour Works Ink Room",True,True,True,False,False,False,False,False], checks
+    first["doorsWallsCaseArchiveAndOperatingFloor"] = True
+    control.click()
+    for pt in [(-25.1,-23.57),(-25.5,-24.83)]:
+        walk(page,pt)
+    assert control.is_hidden() and ground_caption(page) == [0,workshop]
+    walk(page,(-25.5,-27.18))
+    face(page,0)
+    photo("south",None)
+    for pt in [(-25.5,-24.83),(-25.1,-23.57),(-24.42,-22)]:
+        walk(page,pt)
+    state(False)
+    control.click()
+    for pt in [(-24.6,-20),(-22.27,-20),(-22.27,-12.05),(-21.35,-2.92),(-21.35,-1.75),(-21.35,2.8)]:
+        walk(page,pt)
+    assert control.is_hidden()
+    face(page,-math.pi/2)
+    photo("book","Tram Lane Book Exchange")
+    page.locator("#inspect-place").click()
+    assert control.is_hidden() and page.locator("#inspect-place").inner_text() == "Visit Feather Press"
+
+    def archived_layout(route):
+        response = route.fetch()
+        layout = response.json()
+        layout["rooms"] = [r for r in layout["rooms"] if r["id"] != "destination-blind-workshop"]
+        layout["blocks"] = [b for b in layout["blocks"] if not (-28 <= b["x"] <= -23 and -26 <= b["z"] <= -18.5)]
+        layout["mapRevision"] = "before-destination-blind-workshop"
+        route.fulfill(response=response,json=layout)
+
+    page.locator("#inspect-close").click()
+    url = "**/api/arena?world=melbourne"
+    page.route(url,archived_layout)
+    try:
+        page.locator("#inspect-lobby").click()
+        page.wait_for_function("postcardLayout.mapRevision === 'before-destination-blind-workshop'")
+        ready(page,world)
+        page.locator("#inspect-scenic").click()
+        for pt in BLIND_APPROACH+[(-24.6,-20),(-24.42,-22)]:
+            walk(page,pt)
+        assert control.is_hidden() and ground_caption(page) == [0,None]
+        assert page.locator("#journal-progress").inner_text() == progress
+    finally:
+        page.unroute(url,archived_layout)
+    print(f"PASS {renderer} {workshop}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -1222,6 +1366,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_mounting_house(page,renderer,out))
     records.extend(check_net_mending_shed(page,renderer,out))
     records.extend(check_plate_cabinet(page,renderer,out))
+    records.extend(check_destination_blind(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()
