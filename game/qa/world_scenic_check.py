@@ -64,12 +64,17 @@ def check_heading(page):
     return text
 
 
+def expect_scenic_note(page, view):
+    expect(page.locator("#inspect-arrival")).to_be_visible()
+    expect(page.locator("#inspect-arrival-text")).to_have_text(view["name"] + ". " + view["note"])
+
+
 def go_to_landmark(page, activate, view):
     button = page.get_by_role("button", name="Scenic view", exact=True)
     expect(button).to_have_attribute("title", view["name"])
     activate(button)
     expect(page.locator("#inspect-view")).to_be_focused()
-    expect(page.locator("#inspect-arrival-text")).to_contain_text(view["name"])
+    expect_scenic_note(page, view)
     page.wait_for_function("""view => {
         const [x,,z,yaw] = scenicFrame.pose;
         const angle = yaw - view.yaw;
@@ -136,9 +141,10 @@ def hold(page, cdp, code, until, initial):
         point = {"x":box["x"]+box["width"]/2, "y":box["y"]+box["height"]/2, "id":1}
         cdp.send("Input.dispatchTouchEvent", {"type":"touchStart", "touchPoints":[point]})
     else:
+        page.locator("#inspect-view").focus()
         page.keyboard.down(code)
     try:
-        page.wait_for_function(until, arg=initial, timeout=6000)
+        reached = page.wait_for_function(until, arg=initial, timeout=6000)
     except PlaywrightTimeout as error:
         raise AssertionError(f"{code} did not reach the requested movement: {page.evaluate('scenicFrame')}") from error
     finally:
@@ -146,6 +152,7 @@ def hold(page, cdp, code, until, initial):
             cdp.send("Input.dispatchTouchEvent", {"type":"touchEnd", "touchPoints":[]})
         else:
             page.keyboard.up(code)
+    return reached.json_value()
 
 
 def check(browser, origin, out, mode, phone=False, only_world=None):
@@ -173,6 +180,8 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
         }""")
         assert sorted(views) == sorted(catalog) and len(catalog) == 24
         assert len({view["name"] for view in views.values()}) == len(catalog)
+        notes = [view["note"] for view in views.values()]
+        assert all(isinstance(note,str) and note.strip() for note in notes) and len(set(notes)) == len(catalog)
         select = page.locator("#world")
         expect(select).to_be_enabled()
         choices = page.locator("#world option")
@@ -203,11 +212,19 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
             first = go_to_landmark(page, activate, view)
             assert page.locator("#journal-progress").inner_text() == progress, world
 
+            clue = page.locator("#inspect-arrival")
+            if phone and world == "lisbon":
+                page.screenshot(path=out/"scenic-note.png")
+            activate(page.get_by_role("button", name="Dismiss arrival clue"))
+            expect(clue).to_be_hidden()
             zoom = check_magnifier(page, activate, magnify, world, view["name"], first,
                                    postcards/(world+"-magnified.png"))
+            expect(clue).to_be_hidden()
             if phone and world == "lisbon":
                 page.screenshot(path=out/"scenic-controls.png")
             check_distance = world == "lisbon"
+            if check_distance:
+                go_to_landmark(page, activate, view)
             activate(magnify)
             movement = 1.35 if check_distance else .2
             hold(page, cdp, "ArrowUp", "([x,z,min]) => Math.hypot(scenicFrame.pose[0]-x, scenicFrame.pose[2]-z) > min",
@@ -215,10 +232,20 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
             moved = page.evaluate("scenicFrame.pose")
             expect(magnify).to_have_attribute("aria-pressed", "true")
             if check_distance:
+                expect(clue).to_be_hidden()
                 activate(magnify)
                 expected = page.evaluate("placeAtCamera()")
                 cleared = download(page, world, expected, postcards/(world+"-walked.png"))
                 expect(page.locator("#journal-postcard-label")).not_to_contain_text(view["name"])
+                hold(page, cdp, "ArrowDown", "([x,z]) => Math.hypot(scenicFrame.pose[0]-x, scenicFrame.pose[2]-z) < .45",
+                     [first[0], first[2]])
+                walked_back = page.evaluate("scenicFrame.pose")
+                expect_scenic_note(page, view)
+                assert math.dist((walked_back[0],walked_back[2]),(first[0],first[2])) < .90
+                assert abs(math.remainder(walked_back[3]-first[3], math.tau)) < .01
+                activate(magnify)
+            else:
+                # Turn in place at the marker. A slow phone may have stepped outside it before touchEnd.
                 go_to_landmark(page, activate, view)
                 activate(magnify)
 
@@ -228,26 +255,39 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
             }""", first[3])
             turned = page.evaluate("scenicFrame.pose")
             turned_heading = check_heading(page)
+            expect(clue).to_be_hidden()
             expect(magnify).to_have_attribute("aria-pressed", "true")
             activate(magnify)
             ordinary = page.evaluate("placeAtCamera()")
             after_turn = download(page, world, ordinary, postcards/(world+"-turned.png"))
             expect(page.locator("#journal-postcard-label")).not_to_contain_text(view["name"])
+            entered = hold(page, cdp, "ArrowLeft", """yaw => {
+                const angle = scenicFrame.pose[3]-yaw;
+                return Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle))) < .15 &&
+                    !document.querySelector('#inspect-arrival').hidden && scenicFrame.pose.slice();
+            }""", first[3])
+            expect_scenic_note(page, view)
+            rediscovered = page.evaluate("scenicFrame.pose")
+            assert entered[:3] == rediscovered[:3] == turned[:3]
+            assert abs(math.remainder(entered[3]-first[3], math.tau)) <= math.radians(20)
+            # A real touch can continue turning between the observed frame and touchEnd.
+            assert abs(math.remainder(rediscovered[3]-first[3], math.tau)) <= math.radians(30)
+            photo = download(page, world, view["name"], postcards/(world+".png"))
+            expect(page.locator("#journal-postcard-label")).to_contain_text(view["name"])
             activate(magnify)
             returned = go_to_landmark(page, activate, view)
             expect(magnify).to_have_attribute("aria-pressed", "false")
-            photo = download(page, world, view["name"], postcards/(world+".png"))
-            expect(page.locator("#journal-postcard-label")).to_contain_text(view["name"])
-            with Image.open(postcards/(world+".png")) as image:
-                w, h = photo["frame"]
-                image.crop((0, 0, w, h)).save(out/(world+".png"))
-            record = {"world":world, "name":view["name"], "mapRevision":frame["revision"],
+            # Keep the gallery image at the authored camera, independent of the player's steering.
+            image_from_page(page.locator("#inspect-view").evaluate("canvas => canvas.toDataURL()")).save(out/(world+".png"))
+            record = {"world":world, "name":view["name"], "note":view["note"], "mapRevision":frame["revision"],
+                      "discoveryEntryPose":entered, "rediscoveredOnFoot":rediscovered, "dismissedWhileMagnified":True,
                       "lobbyPose":frame["pose"], "landmarkPose":first, "walkedPose":moved,
                       "turnedPose":turned, "resetPose":returned, "scenicPostcard":photo, "afterTurn":after_turn,
                       "magnifier":zoom}
             record["headings"] = {"lobby":lobby_heading, "landmark":expected_heading(first[3]), "afterTurn":turned_heading}
             if check_distance:
                 record["afterWalk"] = cleared
+                record["walkedBackPose"] = walked_back
                 activate(magnify)
                 activate(page.locator("#journal-toggle"))
                 activate(page.locator('button[data-destination="tokyo"]'))
@@ -257,7 +297,7 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                 activate(page.locator("#journal-city-return"))
                 page.wait_for_function("scenicFrame.world === 'lisbon' && !document.querySelector('#inspect-postcard').disabled")
                 expect(magnify).to_have_attribute("aria-pressed", "false")
-                expect(page.locator("#inspect-arrival-text")).to_contain_text(view["name"])
+                expect_scenic_note(page, view)
                 assert page.evaluate("scenicFrame.pose") == returned
                 record["headings"]["afterReturn"] = check_heading(page)
                 record["afterReturn"] = download(page, world, view["name"], postcards/(world+"-returned.png"))
@@ -277,6 +317,11 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                 assert arrival["heading"] == expected_heading(yaw), arrival
                 record["headings"]["visit"] = arrival["heading"]
                 record["visitFrame"] = arrival["pose"]
+                if entrance.get("arrivalClue"):
+                    expect(clue).to_be_visible()
+                    expect(page.locator("#inspect-arrival-text")).to_have_text(entrance["arrivalClue"])
+                else:
+                    expect(clue).to_be_hidden()
             if check_distance:
                 activate(magnify)
                 activate(page.locator("#station-walk-toggle"))

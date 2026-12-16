@@ -306,10 +306,26 @@ The garden fork leads to a vaulted room. Compare the forked and nodding sedges o
 
 The painted floats lead through the two doors. Find the loose fibres of the torn net, follow the replacement cord on the adjacent panel and look for the shuttle. All three original lanes and the guardrail path remain walkable. [Inside the shed](../../game/verification/arda-worlds/harbor-net-mending-shed/mending-walk.jpg) · [Phone](../../game/verification/arda-worlds/harbor-net-mending-shed/phone.png) · [Two players](../../game/verification/arda-worlds/harbor-net-mending-shed/two-players.jpg) · [Release checks](../../game/verification/arda-worlds/harbor-net-mending-shed/playtest.json)
 
+## Alpine Observatory photographic plates
+
+| Ticket | Owner | Acceptance |
+|---|---|---|
+| OBSERVATORY-PHOTOGRAPHIC-PLATES | Environment art · PM 06 | Compare two registered exposures from one standing position, identify the moving point and reach the reading aisle from both teams and both ends. Keep the Meridian dial scenic view. |
+
+The left plate alternates between exposures I and II. Compare it to the fixed right plate at either zoom. Walking away resets the comparison. Two players passed in the aisle, saw one another at seven shared stops and left through opposite ends. The route suite passed 164 traversals. [Cabinet at eye level](../../game/verification/arda-worlds/observatory-plate-cabinet/cabinet-walk.jpg) · [Two-player views](../../game/verification/arda-worlds/observatory-plate-cabinet/two-players.jpg) · [Walk and postcard checks](../../game/verification/arda-worlds/observatory-plate-cabinet/playtest.json)
+
+## Scenic landmarks on foot
+
+| Ticket | Owner | Acceptance |
+|---|---|---|
+| WORLD-SCENIC-FIELD-NOTES | World team · Web client | Recognise each of the 24 scenic landmarks from the path. Dismiss its observation, rediscover it after turning back, and save a postcard with its name. Check keyboard and touch on both renderers. |
+
+The station wheel in Yerevan has eight spokes. Melbourne’s type sampler shows five gold rules between A and R. Each world now has its own observation about a visible feature. [All 24 landmarks](../../game/verification/arda-worlds/scenic-field-notes/landmarks.jpg) · [First discovery on foot](../../game/verification/arda-worlds/scenic-field-notes/walk-in-phone.png) · [Discovery checks](../../game/verification/arda-worlds/scenic-field-notes/playtest.json)
+
 ## Next in line
 
-| Ticket | Owner | Player experience and first check |
+| Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| OBSERVATORY-PHOTOGRAPHIC-PLATES | Environment art · PM 06 | Compare two star plates near the instrument house. Use their registration marks to align fifteen fixed stars and find the one moving object. Test a switch between the two exposures from the same viewpoint and retain the Meridian dial shortcut. |
+| MELBOURNE-DESTINATION-BLIND-WORKSHOP | Environment art · PM 06 | Connect the destination-blind workshop to the playable tram lane. Turn its roller from the reading position, compare Glasswing Arcade and Feather Press in the same opening, and prove both doors connect back to the Book Exchange for both teams. |
 
-An isolated Alpine Observatory study places a photographic plate cabinet north of the instrument house. Fifteen marks line up, while the sixteenth shifts between exposures. A manual switch in the study holds the 2× camera on one registered field while alternating exposures. Switching back restored the first frame pixel for pixel. The Meridian dial retains its scenic position. Both teams walked between the two reading positions from each side of the cabinet. [Native plate views](../../game/verification/arda-worlds/observatory-plate-cabinet/plate-study.jpg) · [Measured star positions and walking checks](../../game/verification/arda-worlds/observatory-plate-cabinet/plate-check.json)
+The isolated workshop study contains one continuous cloth roll with two printed destinations. Both teams completed the tram-side and crosswalk approaches in the study layout. The next release needs the in-game roller control, positional postcard caption and a two-player walk in the integrated game. [Workshop study](../../game/verification/arda-worlds/melbourne-destination-blind/blind-study.jpg) · [Study routes](../../game/verification/arda-worlds/melbourne-destination-blind/route-study.json)

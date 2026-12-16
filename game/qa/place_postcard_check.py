@@ -962,6 +962,162 @@ def check_net_mending_shed(page, renderer, out):
     return records
 
 
+def check_plate_cabinet(page, renderer, out):
+    world, place = "observatory", "Photographic Plate Cabinet"
+    exposure = page.locator("#inspect-exposure")
+    open_archive(page,world,place)
+    progress = page.locator("#journal-progress").inner_text()
+    records = []
+
+    def check_switch(second=False):
+        assert exposure.is_visible()
+        assert exposure.get_attribute("aria-label") == "Compare photographic exposures"
+        assert exposure.get_attribute("aria-pressed") == str(second).lower()
+        assert exposure.inner_text() == ("Exposure II" if second else "Exposure I")
+
+    def plate_photo(label, caption=place, trigger=None):
+        record = download(page,world,caption,out/("plate-"+label+".png"),trigger)
+        records.append(record)
+        return record
+
+    def alternate_and_save():
+        # A single browser task captures the same frame a player sees immediately after pressing the switch.
+        page.evaluate("""() => {
+            document.querySelector('#inspect-exposure').click();
+            document.querySelector('#inspect-postcard').click();
+        }""")
+
+    def compare(first, level):
+        second = plate_photo("ii-"+level,trigger=alternate_and_save)
+        check_switch(True)
+        restored = plate_photo("restored-"+level,trigger=alternate_and_save)
+        check_switch()
+        assert all(r["pose"] == first["pose"] for r in (second,restored))
+        assert first["sha256"] == restored["sha256"] != second["sha256"]
+        with Image.open(out/first["file"]) as a, Image.open(out/second["file"]) as b:
+            a,b = a.convert("RGB"),b.convert("RGB")
+            dimmed,brightened = ImageChops.subtract(a,b).getbbox(),ImageChops.subtract(b,a).getbbox()
+            delta = ImageChops.difference(a,b).convert("L")
+            box = delta.getbbox()
+            changed = delta.width*delta.height - delta.histogram()[0]
+        w,h = first["frame"]
+        assert box and 0 < box[0] < box[2] < w and 0 < box[1] < box[3] < h, box
+        assert 8 < changed < .015*w*h and (box[2]-box[0])*(box[3]-box[1]) < .10*w*h, (changed,box)
+        # On the second exposure the same star appears to the right and below its first position.
+        assert dimmed and brightened and dimmed[2] < brightened[0] and dimmed[3] < brightened[1]
+        for axis in (0,1):
+            assert abs((dimmed[axis+2]-dimmed[axis])-(brightened[axis+2]-brightened[axis])) <= 3
+        restored["starBeforeAfterBounds"] = [list(dimmed),list(brightened)]
+        restored["exposureChangedPixels"] = changed
+        restored["exposureChangeBounds"] = list(box)
+
+    page.locator("#inspect-scenic").click()
+    assert exposure.is_hidden()
+    plate_photo("meridian","Meridian dial")
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]+7.27,postcardPose[2]-3.9)<.02")
+    check_switch()
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    plate_photo("visit")
+    walk(page,(-9.95,3.9))
+    assert ground_caption(page) == [0,None] and exposure.is_hidden()
+    walk(page,(-9.95,6.28))
+    face(page,math.pi/2)
+    plate_photo("west",None)
+    walk(page,(-9.95,3.9))
+    walk(page,(-7.27,3.9))
+    walk(page,(-7.27,3.05))
+    face(page,0)
+    assert ground_caption(page) == [0,place]
+    check_switch()
+    first = plate_photo("i-1x")
+    probes = page.evaluate("""async () => {
+        const {locatePostcardPlaces}=await import('/postcard-places.js');
+        const {connectPlateExposure}=await import('/plate-exposure.js');
+        const layout=postcardLayout, place=postcardLandmark, at=locatePostcardPlaces(layout,place);
+        const pose={x:-6.25,y:0,z:3.9};
+        return [
+            ...[-9.46,-9.45,-9.44,-3.06,-3.05,-3.04].map(x=>at({...pose,x}) ?? null),
+            ...[2.54,2.55,2.56,5.90,5.915,5.93,6.28].map(z=>at({...pose,z}) ?? null),
+            ...[-.1,0,.1].map(y=>at({...pose,y}) ?? null),
+            locatePostcardPlaces({...layout,rooms:[]},place)(pose) ?? null,
+            locatePostcardPlaces({...layout,blocks:layout.blocks.filter(b=>b.z!==6.28)},place)(pose) ?? null,
+            locatePostcardPlaces(layout,null)(pose) ?? null,
+            connectPlateExposure(document.createElement('button'),{scene:{}},()=>true,()=>{}) === null
+        ];
+    }""")
+    assert probes == [None,None,place,place,None,None, None,None,place,place,None,None,None,
+                      None,place,None,None,None,None,True], probes
+    first["aisleCabinetArchiveAndControlChecks"] = True
+    compare(first,"1x")
+    zoomed,error = magnified_postcard(page,world,place,out/"plate-i-2x.png",first["pose"])
+    zoomed["plateCenteredCropError"] = error
+    records.append(zoomed)
+    magnify = page.locator("#inspect-magnify")
+    magnify.click()
+    compare(zoomed,"2x")
+    magnify.click()
+
+    # The right-hand reference exposure stays fixed. Step outside from each end of the aisle.
+    walk(page,(-5.23,3.05))
+    face(page,0)
+    reference = plate_photo("reference")
+    closeup,error = magnified_postcard(page,world,place,out/"plate-reference-2x.png",reference["pose"])
+    closeup["plateCenteredCropError"] = error
+    records.append(closeup)
+    magnify.click()
+    fixed = plate_photo("reference-ii-2x",trigger=alternate_and_save)
+    check_switch(True)
+    assert fixed["sha256"] == closeup["sha256"] and fixed["pose"] == closeup["pose"]
+    magnify.click()
+    walk(page,(-5.23,3.9))
+    walk(page,(-2.65,3.9))
+    assert exposure.is_hidden() and ground_caption(page) == [0,None]
+    walk(page,(-2.65,6.28))
+    face(page,-math.pi/2)
+    plate_photo("east",None)
+    for point in [(-2.65,3.9),(-5.23,3.9),(-6.25,3.9),(-7.27,3.9)]:
+        walk(page,point)
+    check_switch()
+    exposure.click()
+    check_switch(True)
+    page.locator("#inspect-place").click()
+    check_switch()
+    exposure.click()
+    page.locator("#inspect-close").click()
+    page.locator("#inspect-lobby").click()
+    ready(page,world)
+    page.locator("#inspect-place").click()
+    check_switch()
+    page.locator("#inspect-scenic").click()
+    assert exposure.is_hidden() and page.locator("#journal-progress").inner_text() == progress
+
+    # Replay the pre-cabinet API shape while loading the current client and scene.
+    def archived_layout(route):
+        response = route.fetch()
+        layout = response.json()
+        layout["blocks"] = [b for b in layout["blocks"] if b["z"] != 6.28]
+        layout["rooms"] = [r for r in layout["rooms"] if r["id"] != "plate-cabinet-aisle"]
+        layout["mapRevision"] = "before-photographic-plate-cabinet"
+        route.fulfill(response=response,json=layout)
+
+    page.locator("#inspect-close").click()
+    url = "**/api/arena?world=observatory"
+    page.route(url,archived_layout)
+    try:
+        page.locator("#inspect-lobby").click()
+        page.wait_for_function("postcardLayout.mapRevision === 'before-photographic-plate-cabinet'")
+        ready(page,world)
+        page.locator("#inspect-scenic").click()
+        for point in [(0,-7.30),(0,3.90),(-7.27,3.90)]:
+            walk(page,point)
+        assert exposure.is_hidden() and ground_caption(page) == [0,None]
+    finally:
+        page.unroute(url,archived_layout)
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -1065,6 +1221,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_float_channel(page,renderer,out))
     records.extend(check_mounting_house(page,renderer,out))
     records.extend(check_net_mending_shed(page,renderer,out))
+    records.extend(check_plate_cabinet(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

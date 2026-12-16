@@ -1,0 +1,301 @@
+{
+  "world": "observatory",
+  "asset": "/assets/worlds/observatory/photographic-plates.js",
+  "sha256": "cb0c3c31a1f769cc9eaa0f2cc1f5d914d7767ab2da527c007aeacb25db42cc10",
+  "geometryMethod": "Read registered plate meshes from both published world-scene variants. Average each plateSilver / plateFaint polygon to find its centroid and take its maximum vertex radius. Subtract the local optical centre; coordinates and radii below are in millimetres. Compare every vertex of the whole mesh and all rendered faces.",
+  "field": {
+    "fixedStarsLocalXYRadiusMm": [
+      [
+        -589.3,
+        99.4,
+        32.0
+      ],
+      [
+        -539.6,
+        -411.8,
+        18.0
+      ],
+      [
+        -532.5,
+        475.7,
+        21.0
+      ],
+      [
+        -340.8,
+        156.2,
+        16.0
+      ],
+      [
+        -284.0,
+        -497.0,
+        29.0
+      ],
+      [
+        -255.6,
+        582.2,
+        13.0
+      ],
+      [
+        -213.0,
+        -99.4,
+        25.0
+      ],
+      [
+        -106.5,
+        269.8,
+        28.0
+      ],
+      [
+        0.0,
+        -333.7,
+        16.0
+      ],
+      [
+        85.2,
+        177.5,
+        15.0
+      ],
+      [
+        191.7,
+        468.6,
+        17.0
+      ],
+      [
+        269.8,
+        -440.2,
+        23.0
+      ],
+      [
+        525.4,
+        99.4,
+        22.0
+      ],
+      [
+        525.4,
+        546.7,
+        25.0
+      ],
+      [
+        575.1,
+        -269.8,
+        13.0
+      ]
+    ],
+    "movingObjectXYRadiusMmI": [
+      191.7,
+      -21.3,
+      26.0
+    ],
+    "movingObjectXYRadiusMmII": [
+      369.2,
+      -106.5,
+      26.0
+    ],
+    "movementMm": [
+      177.5,
+      -85.2
+    ],
+    "fixedReferenceMarks": 16,
+    "sharedGuideStars": 15,
+    "opticallyCoincidentMarksOnII": 16
+  },
+  "mesh": {
+    "faces": 506,
+    "vertices": 2744,
+    "vertexObjectsShared": 2712,
+    "changedVertices": 32,
+    "affectedFaces": [
+      "plateHalation",
+      "plateSilver"
+    ],
+    "minimumOfNewellAndFirstTriangleCross": 9.846e-06,
+    "deeplyFrozen": true,
+    "withinCabinetFootprint": true
+  },
+  "pixelMethod": "Walk the native camera to each eye pose, use the real Explore magnifier and tap the exposure button twice. Compare raw RGB channels and group changed pixels by eight-neighbour connectivity. All captures use unchanged camera position and heading.",
+  "phone": [
+    {
+      "site": "reader",
+      "eyeXZAndYaw": [
+        -7.27,
+        3.4,
+        0
+      ],
+      "canvasPixels": [
+        360,
+        493
+      ],
+      "magnification": 2,
+      "touchedButtonSequence": [
+        "Exposure I",
+        "Exposure II",
+        "Exposure I"
+      ],
+      "changedPixels": 366,
+      "changedComponents": [
+        {
+          "pixels": 184,
+          "bbox": [
+            212,
+            197,
+            228,
+            213
+          ]
+        },
+        {
+          "pixels": 182,
+          "bbox": [
+            249,
+            215,
+            265,
+            230
+          ]
+        }
+      ],
+      "rawRgbSha256I": "26bdd1eb4e357945fbd57942af902db40b6e05d4b81e38056b628e0cf6542e59",
+      "rawRgbSha256II": "52e5f44f05d7afb5fcbea96df9364f5c050107538ed17f442165120ccc8a20e4",
+      "firstFrameRestoredExactly": true
+    },
+    {
+      "site": "closer",
+      "eyeXZAndYaw": [
+        -7.27,
+        3.92,
+        0
+      ],
+      "canvasPixels": [
+        360,
+        493
+      ],
+      "magnification": 2,
+      "touchedButtonSequence": [
+        "Exposure I",
+        "Exposure II",
+        "Exposure I"
+      ],
+      "changedPixels": 557,
+      "changedComponents": [
+        {
+          "pixels": 280,
+          "bbox": [
+            220,
+            185,
+            239,
+            204
+          ]
+        },
+        {
+          "pixels": 277,
+          "bbox": [
+            267,
+            207,
+            286,
+            226
+          ]
+        }
+      ],
+      "rawRgbSha256I": "283da30a325c92319b860ac6f53d2cad36fde05eb8417f01ad19c729a6e632cf",
+      "rawRgbSha256II": "a1e98d32a386b5d1f25d765a36219205be19fb59d2b537d19f87b753591183ea",
+      "firstFrameRestoredExactly": true
+    },
+    {
+      "site": "reference",
+      "eyeXZAndYaw": [
+        -5.230098,
+        3.419999,
+        0
+      ],
+      "canvasPixels": [
+        360,
+        493
+      ],
+      "magnification": 2,
+      "touchedButtonSequence": [
+        "Exposure I",
+        "Exposure II",
+        "Exposure I"
+      ],
+      "changedPixels": 0,
+      "changedComponents": [],
+      "rawRgbSha256I": "3c7d3bffc184c60a71ecf255c2c6a94cd04600a38ad031a9075ece7d9bbfde8e",
+      "rawRgbSha256II": "3c7d3bffc184c60a71ecf255c2c6a94cd04600a38ad031a9075ece7d9bbfde8e",
+      "firstFrameRestoredExactly": true
+    }
+  ],
+  "gallery": {
+    "file": "cabinet-walk.jpg",
+    "sha256": "2dc4709eba5f1a7b920683191aedf764f8047535400d02749900a09620964516",
+    "nativeFrames": [
+      {
+        "frame": "cabinet-wide",
+        "eyeXZAndYaw": [
+          -2.05,
+          2.35,
+          -0.847266
+        ],
+        "magnification": 1,
+        "leftExposure": 1,
+        "canvasPixels": [
+          1008,
+          681
+        ]
+      },
+      {
+        "frame": "place-wide",
+        "eyeXZAndYaw": [
+          -6.25,
+          3.2,
+          0
+        ],
+        "magnification": 1,
+        "leftExposure": 1,
+        "canvasPixels": [
+          1008,
+          681
+        ]
+      },
+      {
+        "frame": "reader-2x",
+        "eyeXZAndYaw": [
+          -7.27,
+          3.4,
+          0
+        ],
+        "magnification": 2,
+        "leftExposure": 1,
+        "canvasPixels": [
+          360,
+          493
+        ]
+      },
+      {
+        "frame": "reader-II",
+        "eyeXZAndYaw": [
+          -7.27,
+          3.4,
+          0
+        ],
+        "magnification": 2,
+        "leftExposure": 2,
+        "canvasPixels": [
+          360,
+          493
+        ]
+      },
+      {
+        "frame": "reference-2x",
+        "eyeXZAndYaw": [
+          -5.230098,
+          3.419999,
+          0
+        ],
+        "magnification": 2,
+        "leftExposure": 1,
+        "canvasPixels": [
+          360,
+          493
+        ]
+      }
+    ]
+  }
+}

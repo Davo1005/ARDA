@@ -182,3 +182,10 @@ The live player and Replay load the in-game [Last Hope MP4](../game/work/full-ga
 
 The [Team Desk guide](../plugins/team-desk/skills/team-desk/SKILL.md) and [role definitions](../.codex/agents) are in the repository. They can be read as ordinary files even when the original desktop plugin is unavailable. The old machine's optional plugin settings are retained as an [example](team/original-config.toml.example).
 
+
+
+## On-foot scenic observations and the Observatory plate cabinet
+
+Explore reads the observation from each entry in the city and arena scenic-view tables. Walking into the viewing position, or turning toward the landmark there, activates the same landmark caption as the Scenic view shortcut. Entry uses a 0.9 m horizontal radius and a 20° heading tolerance. Leaving the 1.25 m radius, looking more than 30° away or changing level by more than 0.45 m clears it. Dismissing the text leaves the postcard name active until departure. [World discovery checks](../game/verification/arda-worlds/scenic-field-notes/playtest.json)
+
+The Observatory loads its authored map when present. Its archived layout still resolves from the original world definition. The reading aisle exposes two complete scenes with the same geometry apart from the moving point on the left plate. Switching redraws the existing Explore pose and zoom immediately on either renderer. Leaving the aisle or exiting Explore resets the plate. [Plate registration](../game/verification/arda-worlds/observatory-plate-cabinet/registration-match.json) · [Route, snapshot and album checks](../game/verification/arda-worlds/observatory-plate-cabinet/playtest.json)

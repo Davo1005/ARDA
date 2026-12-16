@@ -1,3 +1,4 @@
+import {connectPlateExposure} from "./plate-exposure.js";
 import {connectPinnedPostcards} from "./pinned-postcards.js";
 import { ArenaView } from "./arena.js";
 import { connectExploreTouch } from "./explore-touch.js";
@@ -238,6 +239,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   inspection=null;
   if(!current)return;
   clearMagnifier();
+  current.exposure?.close();
   previousCityButton.hidden=true;
   updateInspectionHeading();
   clearArrivalClue();
@@ -314,6 +316,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const postcardPlace=locatePostcardPlaces(layout,place);
     let renderedPose, renderedAt;
     const scenicView=inspectionArena.scene?.scenicView;
+    const scenicFloor=scenicView ? (walkSurfaceHeight(layout.walkSurfaces,scenicView.x,scenicView.z) ?? 0) : 0;
+    function showScenicClue() {
+      arrivalText.textContent=scenicView.note ? scenicView.name+". "+scenicView.note : scenicView.name;
+      arrival.hidden=false;
+    }
     const sameRevision=returning && previousVisit.revision===layout.mapRevision;
     const savedCamera=sameRevision ? previousVisit.camera : null;
     const startPose=(fromJournal && place) || landmark || {
@@ -324,6 +331,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.camera=entranceCamera;
     current.atScenicView=Boolean(savedCamera && scenicView && previousVisit.atScenicView);
     function moveCamera(pose) {
+      current.exposure?.reset();
       clearExploreInput();
       clearArrivalClue();
       current.atScenicView=false;
@@ -331,6 +339,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       setMagnification(false);
     }
     function renderPose(pose,now) {
+      current.exposure?.update(pose);
       inspectionArena.render(pose,[own],pose.yaw,now,false);
       renderedPose=pose;
       renderedAt=now;
@@ -341,6 +350,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       renderPose(current.camera.step(0,exploreTouch),performance.now());
     }
     current.renderArrivalFrame=renderArrivalFrame;
+    current.exposure=connectPlateExposure(element("inspect-exposure"),inspectionArena,
+      pose=>postcardPlace(pose)==="Photographic Plate Cabinet",()=>renderPose(renderedPose,renderedAt));
     walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
@@ -364,10 +375,20 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const {x,z}=current.camera;
       const pose=current.camera.step((now-previous)/1000,exploreTouch);
       const walked=pose.x!==x || pose.z!==z;
-      if(current.atScenicView && (Math.hypot(pose.x-scenicView.x,pose.z-scenicView.z)>1.25 ||
-          Math.cos(pose.yaw-scenicView.yaw)<Math.cos(Math.PI/6))){
-        current.atScenicView=false;
-        clearArrivalClue();
+      if(scenicView){
+        const distance=Math.hypot(pose.x-scenicView.x,pose.z-scenicView.z);
+        const facing=Math.cos(pose.yaw-scenicView.yaw);
+        const level=Math.abs(pose.y-scenicFloor);
+        if(current.atScenicView){
+          if(distance>1.25 || facing<Math.cos(Math.PI/6) || level>.45){
+            current.atScenicView=false;
+            clearArrivalClue();
+          }
+        }else if((walked || (renderedPose && pose.yaw!==renderedPose.yaw)) &&
+            distance<=.9 && facing>=Math.cos(Math.PI/9) && level<=.45){
+          current.atScenicView=true;
+          showScenicClue();
+        }
       }
       if(walked)journal.moved(pose);
       walkGuide.update(pose,walked);
@@ -402,8 +423,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     if(scenicView){
       if(current.atScenicView){
-        arrivalText.textContent=scenicView.name;
-        arrival.hidden=false;
+        showScenicClue();
       }
       scenicButton.title=scenicView.name;
       scenicButton.onclick=()=>{
@@ -411,8 +431,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         walkGuide.leavePath();
         moveCamera(scenicView);
         current.atScenicView=true;
-        arrivalText.textContent=scenicView.name;
-        arrival.hidden=false;
+        showScenicClue();
         focusInspectionAfterTravel();
       };
       scenicButton.hidden=false;
@@ -424,6 +443,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   }catch{
     if(inspection===current){
       current.failed=true;
+      current.exposure?.close();
       clearMagnifier();
       cancelAnimationFrame(current.frame);
       updateInspectionHeading();

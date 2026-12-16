@@ -1,0 +1,613 @@
+{
+  "place": "Destination Blind Workshop",
+  "world": "melbourne",
+  "stage": "Isolated collision and visual study",
+  "baselineMapSha256": "063ec0906d245f462d8c33a47d88e8391d8e6d639fa5d74f5c3bb68ec4ecd794",
+  "site": "Southwest tram apron directly opposite the parked car, south of the existing west terrace.",
+  "addedRoom": {
+    "id": "destination-blind-workshop",
+    "x": -24.42,
+    "z": -22
+  },
+  "addedBlocks": [
+    {
+      "id": "blind-west",
+      "kind": "wall",
+      "x": -27.7,
+      "z": -22.175,
+      "w": 0.18,
+      "d": 7.33,
+      "h": 3
+    },
+    {
+      "id": "blind-north",
+      "kind": "wall",
+      "x": -25.55,
+      "z": -18.6,
+      "w": 4.48,
+      "d": 0.18,
+      "h": 3
+    },
+    {
+      "id": "blind-south-west",
+      "kind": "wall",
+      "x": -27.17,
+      "z": -25.75,
+      "w": 1.24,
+      "d": 0.18,
+      "h": 3
+    },
+    {
+      "id": "blind-south-east",
+      "kind": "wall",
+      "x": -23.88,
+      "z": -25.75,
+      "w": 1.14,
+      "d": 0.18,
+      "h": 3
+    },
+    {
+      "id": "blind-east-south",
+      "kind": "wall",
+      "x": -23.4,
+      "z": -23.445,
+      "w": 0.18,
+      "d": 4.79,
+      "h": 3
+    },
+    {
+      "id": "blind-east-north",
+      "kind": "wall",
+      "x": -23.4,
+      "z": -18.73,
+      "w": 0.18,
+      "d": 0.44,
+      "h": 3
+    },
+    {
+      "id": "blind-roller-case",
+      "kind": "furniture",
+      "x": -27.2,
+      "z": -22,
+      "w": 0.8,
+      "d": 4,
+      "h": 2.52
+    }
+  ],
+  "addedDoors": [
+    {
+      "id": "blind-tram-door",
+      "x": -23.4,
+      "z": -20.0,
+      "axis": "z",
+      "width": 2.1,
+      "height": 2.4
+    },
+    {
+      "id": "blind-crosswalk-door",
+      "x": -25.5,
+      "z": -25.75,
+      "axis": "x",
+      "width": 2.1,
+      "height": 2.4
+    }
+  ],
+  "routeFixture": {
+    "city": "melbourne",
+    "room": "destination-blind-workshop",
+    "solid": "blind-roller-case",
+    "additionalSolids": [
+      "blind-west",
+      "blind-north",
+      "blind-south-east"
+    ],
+    "cyan": [
+      [
+        -9,
+        -18
+      ],
+      [
+        -14.9,
+        -18
+      ],
+      [
+        -14.9,
+        -12.05
+      ],
+      [
+        -22.27,
+        -12.05
+      ],
+      [
+        -22.27,
+        -20
+      ],
+      [
+        -22.05,
+        -20
+      ]
+    ],
+    "amber": [
+      [
+        -9,
+        19
+      ],
+      [
+        -9,
+        10
+      ],
+      [
+        -9,
+        0
+      ],
+      [
+        -9,
+        -10
+      ],
+      [
+        -9,
+        -18
+      ],
+      [
+        -14.9,
+        -18
+      ],
+      [
+        -14.9,
+        -12.05
+      ],
+      [
+        -22.27,
+        -12.05
+      ],
+      [
+        -22.27,
+        -20
+      ],
+      [
+        -22.05,
+        -20
+      ]
+    ],
+    "walk": [
+      [
+        -22.05,
+        -20
+      ],
+      [
+        -23.4,
+        -20
+      ],
+      [
+        -24.6,
+        -20
+      ],
+      [
+        -24.42,
+        -22
+      ],
+      [
+        -25.1,
+        -23.57
+      ],
+      [
+        -25.5,
+        -24.72
+      ],
+      [
+        -25.5,
+        -25.75
+      ],
+      [
+        -25.5,
+        -26.96
+      ]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          -14.9,
+          -18
+        ],
+        [
+          -14.9,
+          -26.96
+        ],
+        [
+          -25.5,
+          -26.96
+        ]
+      ],
+      "amber": [
+        [
+          -9,
+          19
+        ],
+        [
+          -9,
+          10
+        ],
+        [
+          -9,
+          0
+        ],
+        [
+          -9,
+          -10
+        ],
+        [
+          -9,
+          -18
+        ],
+        [
+          -14.9,
+          -18
+        ],
+        [
+          -14.9,
+          -26.96
+        ],
+        [
+          -25.5,
+          -26.96
+        ]
+      ]
+    }
+  },
+  "readingPose": {
+    "x": -24.42,
+    "z": -22,
+    "yaw": -1.5707963267948966,
+    "feet": 0
+  },
+  "fixtureFacing": "East toward the tram-side reading aisle",
+  "acceptance": [
+    "Reach both doors from either original team and traverse the level workshop in both directions.",
+    "Read two rollsign destinations on one case from the same east-facing fixture aisle. Identify Glasswing Arcade and Feather Press by name and symbol.",
+    "Keep the parked tram, stop flag and Book Exchange shelf accessible. Retain the two-room bookbinder house, all sixteen original spawns and the existing city routes."
+  ],
+  "studyModules": {
+    "shell": "workshop-shell.scene.js",
+    "visual": "blind-study.scene.js",
+    "variantFunction": "destinationBlindScene(1|2)"
+  },
+  "siteDimensionsMetres": {
+    "wallPlanesX": [
+      -27.7,
+      -23.4
+    ],
+    "wallPlanesZ": [
+      -25.75,
+      -18.6
+    ],
+    "eaves": 3.0,
+    "ridge": 3.58,
+    "floor": 0,
+    "doorLintels": 2.4,
+    "originalTramStop": [
+      -21.35,
+      -16.92
+    ],
+    "originalTramCentre": [
+      -19.5,
+      -18.5
+    ],
+    "workshopToTerraceClearGap": 1.51
+  },
+  "physics": {
+    "existingRoutes": [
+      {
+        "team": "cyan",
+        "route": "Glasswing Arcade",
+        "stops": 7,
+        "end": {
+          "X": -0.010805539379050424,
+          "Y": 0,
+          "Z": 18.999986722802635
+        }
+      },
+      {
+        "team": "cyan",
+        "route": "Raised press gallery",
+        "stops": 12,
+        "end": {
+          "X": 0.010805538167437503,
+          "Y": 0,
+          "Z": -18.99998748982238
+        },
+        "peakFeetY": 3
+      },
+      {
+        "team": "amber",
+        "route": "Glasswing Arcade",
+        "stops": 7,
+        "end": {
+          "X": -0.010805539379050426,
+          "Y": 0,
+          "Z": -17.999986722802635
+        }
+      },
+      {
+        "team": "amber",
+        "route": "Raised press gallery",
+        "stops": 12,
+        "end": {
+          "X": 0.010805481671617954,
+          "Y": 0,
+          "Z": -18.999992037869575
+        },
+        "peakFeetY": 3
+      }
+    ],
+    "method": "Released Arena world movement, grounded Player.Move at 60 Hz over an isolated augmented map",
+    "serverSha256": "6580035f9677d02ac152bc5354defc85f614e3b4f031a7638cfacf67ab9dea78",
+    "prototypeMapSha256": "4f48cf331fb19f2e0583f9d95a42a32423edd6b0eedd260ba94f8f66c7513c64",
+    "radius": 0.45,
+    "walks": [
+      {
+        "team": "cyan",
+        "reverse": false,
+        "origin": {
+          "X": 0,
+          "Y": 0,
+          "Z": -18
+        },
+        "approachTicks": 765,
+        "traversalTicks": 610,
+        "stops": 8,
+        "metres": 9.69,
+        "exit": {
+          "X": -25.499999647054683,
+          "Y": 0,
+          "Z": -26.94886624739135
+        }
+      },
+      {
+        "team": "cyan",
+        "reverse": true,
+        "origin": {
+          "X": 0,
+          "Y": 0,
+          "Z": -18
+        },
+        "approachTicks": 551,
+        "traversalTicks": 610,
+        "stops": 8,
+        "metres": 9.701,
+        "exit": {
+          "X": -22.061767622710917,
+          "Y": 0,
+          "Z": -20.00000087181294
+        }
+      },
+      {
+        "team": "amber",
+        "reverse": false,
+        "origin": {
+          "X": 0,
+          "Y": 0,
+          "Z": 19
+        },
+        "approachTicks": 1411,
+        "traversalTicks": 610,
+        "stops": 8,
+        "metres": 9.69,
+        "exit": {
+          "X": -25.499999647054683,
+          "Y": 0,
+          "Z": -26.94886624739135
+        }
+      },
+      {
+        "team": "amber",
+        "reverse": true,
+        "origin": {
+          "X": 0,
+          "Y": 0,
+          "Z": 19
+        },
+        "approachTicks": 1266,
+        "traversalTicks": 610,
+        "stops": 8,
+        "metres": 9.701,
+        "exit": {
+          "X": -22.061767622710917,
+          "Y": 0,
+          "Z": -20.00000087181294
+        }
+      }
+    ],
+    "bookExchangeContinuations": [
+      {
+        "team": "cyan",
+        "reverse": false,
+        "bookExchangeArrival": {
+          "X": -21.080183556816305,
+          "Y": 0,
+          "Z": 3.3383243475678204
+        }
+      },
+      {
+        "team": "cyan",
+        "reverse": true,
+        "bookExchangeArrival": {
+          "X": -21.080183556811388,
+          "Y": 0,
+          "Z": 3.338324347881889
+        }
+      },
+      {
+        "team": "amber",
+        "reverse": false,
+        "bookExchangeArrival": {
+          "X": -21.080183556816305,
+          "Y": 0,
+          "Z": 3.3383243475678204
+        }
+      },
+      {
+        "team": "amber",
+        "reverse": true,
+        "bookExchangeArrival": {
+          "X": -21.080183556811388,
+          "Y": 0,
+          "Z": 3.338324347881889
+        }
+      }
+    ],
+    "jambs": [
+      {
+        "door": "blind-tram-door",
+        "clearWidth": 2.1,
+        "effectiveStandingWidth": 1.2,
+        "sideProbes": 4
+      },
+      {
+        "door": "blind-crosswalk-door",
+        "clearWidth": 2.1,
+        "effectiveStandingWidth": 1.2,
+        "sideProbes": 4
+      }
+    ],
+    "solidProbes": [
+      {
+        "id": "blind-west",
+        "fromX": -27.105,
+        "fromZ": -19.36,
+        "axis": "x",
+        "blockedAt": -27.16
+      },
+      {
+        "id": "blind-north",
+        "fromX": -25.55,
+        "fromZ": -19.195,
+        "axis": "z",
+        "blockedAt": -19.14
+      },
+      {
+        "id": "blind-south-west",
+        "fromX": -27.17,
+        "fromZ": -26.345,
+        "axis": "z",
+        "blockedAt": -26.29
+      },
+      {
+        "id": "blind-south-east",
+        "fromX": -23.88,
+        "fromZ": -26.345,
+        "axis": "z",
+        "blockedAt": -26.29
+      },
+      {
+        "id": "blind-east-south",
+        "fromX": -22.805,
+        "fromZ": -23.445,
+        "axis": "x",
+        "blockedAt": -22.86
+      },
+      {
+        "id": "blind-east-north",
+        "fromX": -22.805,
+        "fromZ": -18.73,
+        "axis": "x",
+        "blockedAt": -22.86
+      },
+      {
+        "id": "blind-roller-case",
+        "fromX": -26.294999999999998,
+        "fromZ": -22,
+        "axis": "x",
+        "blockedAt": -26.349999999999998
+      }
+    ],
+    "rollerContact": {
+      "ticks": 180,
+      "feet": {
+        "X": -26.349999999999998,
+        "Y": 0,
+        "Z": -21.9891328351198
+      }
+    },
+    "minOriginalSpawnClearance": 14.86,
+    "totalSpawns": 16
+  },
+  "originalScenic": {
+    "name": "Letterpress type sampler",
+    "x": 13.2,
+    "z": 2.5,
+    "yaw": 1.14215
+  },
+  "originalVisit": {
+    "name": "Feather Press",
+    "x": 20.9,
+    "z": 20.05,
+    "yaw": -2.9633793928949723
+  },
+  "compatibility": {
+    "originalPlaceTraversals": [
+      "PASS melbourne: cyan spawn through feather-letterpress-floor to street at Position { X = 15.010805215245773, Y = 0, Z = -4.799984221776106 }",
+      "PASS melbourne: amber spawn through feather-letterpress-floor to street at Position { X = 15.010805215245773, Y = 0, Z = -4.799984221776106 }",
+      "PASS melbourne: cyan spawn through colour-mixing-room to street at Position { X = 19.691336134384287, Y = 0, Z = -1.0000007858284288 }",
+      "PASS melbourne: amber spawn through colour-mixing-room to street at Position { X = 19.691336134384287, Y = 0, Z = -1.0000007858284288 }",
+      "PASS melbourne: cyan reverse entrance through colour-mixing-room to street at Position { X = 15.311224281821097, Y = 0, Z = -15.899967506203925 }",
+      "PASS melbourne: amber reverse entrance through colour-mixing-room to street at Position { X = 15.311224281821097, Y = 0, Z = -15.899967506203925 }",
+      "PASS melbourne: cyan spawn through book-exchange to street at Position { X = -22.06085185130115, Y = 0, Z = -18.49814563740678 }",
+      "PASS melbourne: amber spawn through book-exchange to street at Position { X = -22.06085185130115, Y = 0, Z = -18.49814563740678 }"
+    ],
+    "originalHouse": [
+      "PASS melbourne: spawn, rooms, 2.75 m upper floor, return via main entrance at Position { X = -14.510809685735182, Y = 0, Z = 20.200025555995225 }"
+    ],
+    "nativeScene": {
+      "originalRoomObstructions": 0,
+      "originalTrianglesChecked": 42580,
+      "thresholdRaysPerVariant": 12,
+      "sightlinesPerVariant": [
+        [
+          "blindLetter",
+          "blindCord",
+          "blindBrass",
+          "street door disc",
+          "crosswalk door disc",
+          "original parked tram",
+          "original tram stop flag"
+        ],
+        [
+          "blindLetter",
+          "blindCord",
+          "blindBrass",
+          "street door disc",
+          "crosswalk door disc",
+          "original parked tram",
+          "original tram stop flag"
+        ]
+      ],
+      "facesByVariant": [
+        [
+          {
+            "mesh": "melbourne-destination-workshop-study",
+            "faces": 451,
+            "minFaceCross": 0.0004199999999999146
+          },
+          {
+            "mesh": "melbourne-destination-blind-study",
+            "faces": 1165,
+            "minFaceCross": 0.00011154723851276671
+          }
+        ],
+        [
+          {
+            "mesh": "melbourne-destination-workshop-study",
+            "faces": 451,
+            "minFaceCross": 0.0004199999999999146
+          },
+          {
+            "mesh": "melbourne-destination-blind-study",
+            "faces": 1165,
+            "minFaceCross": 0.00011154723851276671
+          }
+        ]
+      ]
+    }
+  },
+  "reproduce": "Append addedBlocks, addedDoors and addedRoom to the corresponding arrays in an isolated copy of assets/maps/melbourne.json. Run CityDistrictRoutes --places with routeFixture and --houses against that copy. For the native study, serve blind-study.scene.js as the undecorated Melbourne scene URL, preserve the original scene for ?blind-base, and put workshop-shell.scene.js and route-study.json alongside it."
+}

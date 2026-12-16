@@ -1,9 +1,12 @@
+import plan from "../../maps/observatory.json" with {type:"json"};
+import {buildPlateCabinet, cabinetMaterials} from "./plate-cabinet.js";
+import {buildPhotographicPlates, photographicPlateMaterials} from "./photographic-plates.js";
 import {withLandmark} from "./scenic-detail.js";
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
 // Coordinates are metres (X, Y up, Z). The world loader pairs this module with ./skyline.webp.
-// Collision proposal (centre X/Z, full width/depth): dome (5.5, 0, 7, 7);
-// service building (-6.25, -1, 4.5, 7). Paths at X=0, -12 and +12 join both ends.
+// The dome and service house share the map with the photographic cabinet.
+// Paths at X=0, -12 and +12 connect the north and south ends.
 const palette = {
   snow: "#eaf3fc", snowBlue: "#cfdeeb", snowBright: "#f6f8fa", driftShade: "#b8ccd9",
   ploughed: "#a0b1bb", crushedIce: "#bbcbd3", ruts: "#91a2b0",
@@ -251,4 +254,23 @@ const originalScene = {
   lighting: {direction: [-.55, .76, -.35], color: "#e4edff", ambient: "#c5dbed"}
 };
 
-export const worldScene=withLandmark(originalScene);
+const summit=withLandmark(originalScene);
+const cabinet=buildPlateCabinet(plan.blocks.find(b=>b.id==="plate-cabinet"));
+const fixedScene={...summit,
+  materials:{...summit.materials,...cabinetMaterials,...photographicPlateMaterials},
+  meshes:[...summit.meshes,cabinet],
+  instances:[...summit.instances,instance(cabinet.id,0,0,0)],
+  explorePlace:{name:"Photographic Plate Cabinet",x:-7.27,z:3.9,yaw:0,
+    arrivalClue:"Compare the two exposures. A single point of light shifts against the fixed stars."}
+};
+const exposures=[1,2].map(exposure=>{
+  const plates=buildPhotographicPlates(exposure);
+  return {...fixedScene,plateComparisonScene,meshes:[...fixedScene.meshes,plates],
+    instances:[...fixedScene.instances,instance(plates.id,0,0,0)]};
+});
+
+export function plateComparisonScene(exposure) {
+  if(exposure!==1 && exposure!==2) throw new RangeError("Choose photographic exposure 1 or 2.");
+  return exposures[exposure-1];
+}
+export const worldScene=plateComparisonScene(1);

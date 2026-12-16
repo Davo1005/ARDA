@@ -33,6 +33,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "plate-cabinet-aisle": enclosure(-9.45, -3.05, 2.55, 5.915, 0, .025),
   "net-mending-shed": enclosure(8.25, 13.45, -3.60, 3.60, 0, 2.80),
   "gyumri-coppersmith": enclosure(-8.50, -4.70, -18.15, -11.95, 0, 3.55),
   "gyumri-pottery": enclosure(5, 15, -4, 5, 0, 3.18),
@@ -82,6 +83,13 @@ export function locatePostcardPlaces(layout, landmark) {
     const solids = layout.blocks?.filter(b => b.x+b.w/2 >= bounds.west && b.x-b.w/2 <= bounds.east &&
       b.z+b.d/2 >= bounds.south && b.z-b.d/2 <= bounds.north);
     add(id, name, bounds, solids);
+  }
+  if (layout.world === "observatory" && landmark?.name === "Photographic Plate Cabinet") {
+    const aisle = rooms["plate-cabinet-aisle"];
+    // The cabinet front bounds the north end of its reading apron.
+    const cabinet = layout.blocks?.find(b => Math.abs(b.z-b.d/2-aisle.north)<.001 &&
+      b.x-b.w/2 > aisle.west && b.x+b.w/2 < aisle.east);
+    if (cabinet) addFurnishedRoom("plate-cabinet-aisle", landmark.name);
   }
   if (layout.world === "harbor") addFurnishedRoom("net-mending-shed", "Net Mending Shed");
   if (layout.world === "opal-viaduct") addFurnishedRoom("viaduct-camera-obscura", "Viaduct Camera Obscura");

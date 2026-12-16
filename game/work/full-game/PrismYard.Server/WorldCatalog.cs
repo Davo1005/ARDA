@@ -8,12 +8,14 @@ internal sealed class WorldCatalog
         [
             new(webRoot, "depot", "Prism Yard", "prism-yard-tram-depot", Arena.HalfSize, Arena.Blocks,
                 [(0, -8), (-2.5, -9), (2.5, -9), (-7, -9), (7, -9), (-11, -11), (11, -11), (0, -13)]),
-            new(webRoot, "observatory", "Alpine Observatory", "prism-yard-observatory", 15,
-                [
-                    new(5.5, 0, 7, 7, 6.02),       // Telescope dome
-                    new(-6.25, -1, 4.5, 7, 4.055) // Instrument service house
-                ],
-                [(0, -10), (-5, -10), (5, -10), (-10, -10), (10, -10), (-12, -12), (12, -12), (0, -13)]),
+            File.Exists(Path.Combine(webRoot, "assets", "maps", "observatory.json"))
+                ? SharedWorldMap.Load(webRoot, "observatory")
+                : new(webRoot, "observatory", "Alpine Observatory", "prism-yard-observatory", 15,
+                    [
+                        new(5.5, 0, 7, 7, 6.02),       // Telescope dome
+                        new(-6.25, -1, 4.5, 7, 4.055) // Instrument service house
+                    ],
+                    [(0, -10), (-5, -10), (5, -10), (-10, -10), (10, -10), (-12, -12), (12, -12), (0, -13)]),
             File.Exists(Path.Combine(webRoot, "assets", "maps", "harbor.json"))
                 ? SharedWorldMap.Load(webRoot, "harbor")
                 : new(webRoot, "harbor", "Harbor", "prism-yard-harbor", 15,

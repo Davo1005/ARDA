@@ -337,6 +337,9 @@ dialog dd{margin:0;font-size:14px}
 #inspect-title { margin: 0 auto 0 0; font-size: clamp(24px,3vw,34px); }
 #inspect-view { display: block; width: 100%; height: clamp(180px,calc(100dvh - 160px),900px); background: var(--panel); }
 #inspect-heading { flex: 0 0 9ch; white-space: nowrap; font: 13px/1.5 var(--mono); color: var(--paper); }
+#inspect-exposure { width: 7.5em; }
+#inspect-exposure[aria-pressed="true"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+@media (any-pointer: coarse) { #inspect-exposure { min-height: 44px; } }
 #inspect-magnify { min-width: 44px; padding-inline: 8px; font: 600 15px/1 var(--mono); }
 #inspect-magnify[aria-pressed="true"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
 @media (any-pointer: coarse) { #inspect-magnify { min-height: 44px; } }
