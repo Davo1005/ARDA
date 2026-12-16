@@ -50,6 +50,20 @@ def observe(page):
     }""")
 
 
+def expected_heading(yaw):
+    directions = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+    sector = math.floor(yaw / (math.pi / 4) + .5) % len(directions)
+    return "Facing " + directions[sector]
+
+
+def check_heading(page):
+    label = page.locator("#inspect-heading")
+    expect(label).to_be_in_viewport()
+    yaw, text = label.evaluate("label => [window.scenicFrame.pose[3], label.textContent.trim()]")
+    assert text == expected_heading(yaw), (yaw, text)
+    return text
+
+
 def go_to_landmark(page, activate, view):
     button = page.get_by_role("button", name="Scenic view", exact=True)
     expect(button).to_have_attribute("title", view["name"])
@@ -61,6 +75,7 @@ def go_to_landmark(page, activate, view):
         const angle = yaw - view.yaw;
         return Math.hypot(x-view.x, z-view.z) < .01 && Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle))) < .01;
     }""", arg=view)
+    check_heading(page)
     return page.evaluate("scenicFrame.pose")
 
 
@@ -120,7 +135,7 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
         records = []
         postcards = out/"postcards"
         postcards.mkdir(parents=True, exist_ok=True)
-        worlds = ["lisbon", "depot"] if phone else list(catalog)
+        worlds = list(catalog)
         if only_world:
             assert only_world in catalog, only_world
             worlds = [only_world]
@@ -132,6 +147,7 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
             frame = page.evaluate("scenicFrame")
             assert frame["revision"] == catalog[world]["mapRevision"], world
             assert frame["software"] == (mode == "software"), world
+            lobby_heading = check_heading(page)
             view = views[world]
             progress = page.locator("#journal-progress").inner_text()
             first = go_to_landmark(page, activate, view)
@@ -155,6 +171,7 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                 return Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle))) > .65;
             }""", first[3])
             turned = page.evaluate("scenicFrame.pose")
+            turned_heading = check_heading(page)
             ordinary = page.evaluate("placeAtCamera()")
             after_turn = download(page, world, ordinary, postcards/(world+"-turned.png"))
             expect(page.locator("#journal-postcard-label")).not_to_contain_text(view["name"])
@@ -167,6 +184,7 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
             record = {"world":world, "name":view["name"], "mapRevision":frame["revision"],
                       "lobbyPose":frame["pose"], "landmarkPose":first, "walkedPose":moved,
                       "turnedPose":turned, "resetPose":returned, "scenicPostcard":photo, "afterTurn":after_turn}
+            record["headings"] = {"lobby":lobby_heading, "landmark":expected_heading(first[3]), "afterTurn":turned_heading}
             if check_distance:
                 record["afterWalk"] = cleared
                 activate(page.locator("#journal-toggle"))
@@ -176,17 +194,21 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                 page.wait_for_function("scenicFrame.world === 'lisbon' && !document.querySelector('#inspect-postcard').disabled")
                 expect(page.locator("#inspect-arrival-text")).to_contain_text(view["name"])
                 assert page.evaluate("scenicFrame.pose") == returned
+                record["headings"]["afterReturn"] = check_heading(page)
                 record["afterReturn"] = download(page, world, view["name"], postcards/(world+"-returned.png"))
             if page.locator("#inspect-place").is_visible():
                 # Read synchronously to cover a postcard saved before the next animation frame.
                 arrival = page.evaluate("""() => {
                     document.querySelector('#inspect-place').click();
-                    return {pose:scenicFrame.pose, entrance:featuredEntrance};
+                    return {pose:scenicFrame.pose, entrance:featuredEntrance,
+                            heading:document.querySelector('#inspect-heading').textContent.trim()};
                 }""")
                 x, _, z, yaw = arrival["pose"]
                 entrance = arrival["entrance"]
                 assert abs(x-entrance["x"]) < .01 and abs(z-entrance["z"]) < .01, arrival
                 assert abs(math.remainder(yaw-entrance["yaw"], math.tau)) < .01, arrival
+                assert arrival["heading"] == expected_heading(yaw), arrival
+                record["headings"]["visit"] = arrival["heading"]
                 record["visitFrame"] = arrival["pose"]
             records.append(record)
             activate(page.locator("#inspect-close"))

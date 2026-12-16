@@ -10,7 +10,9 @@
     {"id":"north","kind":"wall","x":-0.5,"z":9,"w":19,"d":0.4,"h":4.6},
     {"id":"east-south","kind":"wall","x":9,"z":-2.125,"w":0.4,"d":7.75,"h":4.6},
     {"id":"east-north","kind":"wall","x":9,"z":7.625,"w":0.4,"d":2.75,"h":4.6},
-    {"id":"gauge-pier","kind":"pillar","x":-1,"z":5.5,"w":1.5,"d":1.5,"h":11.5}
+    {"id":"gauge-pier","kind":"pillar","x":-1,"z":5.5,"w":1.5,"d":1.5,"h":11.5},
+    {"id":"pan-north-rail","kind":"rail","x":-30.5,"z":-10.2,"w":9,"d":0.16,"h":3.12},
+    {"id":"pan-south-rail","kind":"rail","x":-30.5,"z":-13.8,"w":9,"d":0.16,"h":3.12}
   ],
   "doors": [
     {"id":"south-entry","x":-4,"z":-6,"axis":"x","width":5,"height":3.2},
@@ -18,11 +20,17 @@
   ],
   "rooms": [
     {"id":"gauge-hall","x":-4,"z":4},
-    {"id":"tidal-apron","x":16,"z":4}
+    {"id":"tidal-apron","x":16,"z":4},
+    {"id":"salt-pan-footbridge","x":-30.5,"z":-12}
   ],
   "route": [{"x":-4,"z":-20},{"x":-4,"z":-12},{"x":-4,"z":-6},{"x":-4,"z":4},{"x":9,"z":4},{"x":22,"z":4}],
   "exteriorRoutes": [
     [{"x":-4,"z":-20},{"x":-4,"z":-12},{"x":12,"z":-12},{"x":12,"z":4},{"x":22,"z":4}]
+  ],
+  "walkSurfaces": [
+    {"id":"pan-west-ramp","x":-38,"z":-12,"width":6,"depth":3.6,"axis":"x","startY":0,"endY":2},
+    {"id":"pan-view-deck","x":-30.5,"z":-12,"width":9,"depth":3.6,"axis":"x","startY":2,"endY":2},
+    {"id":"pan-east-ramp","x":-23,"z":-12,"width":6,"depth":3.6,"axis":"x","startY":2,"endY":0}
   ],
   "wallProbe": {"from":{"x":2,"z":-12},"to":{"x":2,"z":-6}},
   "spawns": {

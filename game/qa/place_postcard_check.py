@@ -233,6 +233,16 @@ def travel(page, world):
     ready(page, world)
 
 
+def open_archive(page, world, place):
+    page.locator("#inspect-close").click()
+    if not page.locator(f'#world option[value="{world}"]').count():
+        page.locator("#world-archive").click()
+    page.locator("#world").select_option(world)
+    page.locator("#inspect-lobby").click()
+    ready(page,world)
+    assert page.locator("#inspect-place").inner_text() == "Visit " + place
+
+
 def image_from_page(encoded):
     return Image.open(io.BytesIO(base64.b64decode(encoded.split(",", 1)[1]))).convert("RGB")
 
@@ -278,6 +288,60 @@ def download(page, world, place, path):
             "pose":page.evaluate("postcardCapturedPose"), "sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
+def check_footbridge(page, renderer, out):
+    world, place = "saffron-tideworks", "Salt Pan Footbridge"
+    open_archive(page,world,place)
+    journal_before = page.locator("#journal-progress").inner_text()
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]+16.5,postcardPose[2]+12)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    assert abs(math.remainder(page.evaluate("postcardPose[3]") + math.pi/2, math.tau)) < .02
+    records = []
+    samples = [
+        (-16.5,"east-bank",False), (-23,"east-ramp",False), (-30.5,"deck",True),
+        (-38,"west-ramp",False), (-44,"west-bank",False), (-38,None,False),
+        (-30.5,"deck-return",True), (-23,None,False), (-16.5,None,False),
+    ]
+    for target, label, on_deck in samples:
+        walk(page,(target,-12))
+        x,y,_,_ = page.evaluate("postcardPose")
+        ground = max(0, min(2, (x + 41)/3, (-20 - x)/3))
+        assert abs(y - ground) < .005, (x,y,ground)
+        if label == "west-bank":
+            face(page, math.pi / 2)
+        actual = page.evaluate("""async () => {
+            const {locatePostcardPlaces} = await import('/postcard-places.js');
+            const [x,y,z] = postcardPose;
+            return locatePostcardPlaces(postcardLayout,postcardLandmark)({x,y,z}) ?? null;
+        }""")
+        assert actual == (place if on_deck else None), (x,y,actual)
+        if label:
+            records.append(download(page,world,actual,out/("footbridge-"+label+".png")))
+        if label == "deck":
+            # Check both level endpoints, both rail edges, the apron under the
+            # platform, and old layouts that lack the deck surface or room.
+            bounds = page.evaluate("""async () => {
+                const {locatePostcardPlaces} = await import('/postcard-places.js');
+                const at = locatePostcardPlaces(postcardLayout,postcardLandmark);
+                const removedRoom = {...postcardLayout,rooms:postcardLayout.rooms.filter(r=>r.id!=='salt-pan-footbridge')};
+                const removedDeck = {...postcardLayout,walkSurfaces:postcardLayout.walkSurfaces.filter(s=>s.startY!==s.endY)};
+                return [
+                    ...[-35.02,-35,-34.98,-26.02,-26,-25.98].map(x=>at({x,y:2,z:-12}) ?? null),
+                    ...[-13.82,-13.78,-10.22,-10.18].map(z=>at({x:-30.5,y:2,z}) ?? null),
+                    ...[0,1.7,2.3].map(y=>at({x:-30.5,y,z:-12}) ?? null),
+                    ...[removedRoom,removedDeck].map(map=>locatePostcardPlaces(map,postcardLandmark)({x:-30.5,y:2,z:-12}) ?? null)
+                ];
+            }""")
+            assert bounds == [None,place,place,place,place,None,None,place,place,None,
+                              None,None,None,None,None], bounds
+            records[-1]["deckEdgesHeightAndArchiveChecks"] = True
+    page.locator("#inspect-scenic").click()
+    records.append(download(page,world,"Tide tracing drum",out/"footbridge-drum.png"))
+    assert page.locator("#journal-progress").inner_text() == journal_before
+    print(f"PASS {renderer} {place}",flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -319,12 +383,7 @@ def check(browser, origin, renderer, out):
     records = []
     for world, place, outside, inside in DOORWAYS:
         if world == "reedline-conservatory":
-            page.locator("#inspect-close").click()
-            page.locator("#world-archive").click()
-            page.locator("#world").select_option(world)
-            page.locator("#inspect-lobby").click()
-            ready(page,world)
-            assert page.locator("#inspect-place").inner_text() == "Visit " + place
+            open_archive(page,world,place)
             journal_before = page.locator("#journal-progress").inner_text()
         else:
             travel(page,world)
@@ -375,6 +434,7 @@ def check(browser, origin, renderer, out):
             records.append(download(page,world,"Pressed reed herbarium",out/"bird-hide-herbarium.png"))
             assert page.locator("#journal-progress").inner_text() == journal_before
         print(f"PASS {renderer} {place}", flush=True)
+    records.extend(check_footbridge(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

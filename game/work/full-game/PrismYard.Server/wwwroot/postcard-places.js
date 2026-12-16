@@ -57,6 +57,15 @@ export function locatePostcardPlaces(layout, landmark) {
     add("oficina-do-azulejo", "Oficina do Azulejo");
   }
   if (layout.world === "yerevan") add("station-waiting-room", "Station Waiting Room");
-  return pose => available.find(({bounds:b}) => pose.x > b.west && pose.x < b.east &&
-    pose.z > b.south && pose.z < b.north && pose.y >= b.floor - .025 && pose.y < b.eaves)?.name;
+  // The level surface and the room share a center. Each ramp meets the deck
+  // at its endpoint, so use the level span and the player's standing height.
+  const bridge = layout.world === "saffron-tideworks" && layout.rooms?.find(room => room.id === "salt-pan-footbridge");
+  const deck = bridge && layout.walkSurfaces?.find(surface => surface.x === bridge.x && surface.z === bridge.z &&
+    surface.startY === surface.endY && surface.startY > 0);
+  return pose => {
+    if (deck && Math.abs(pose.x - deck.x) <= deck.width / 2 && Math.abs(pose.z - deck.z) <= deck.depth / 2 &&
+        Math.abs(pose.y - deck.startY) <= .025) return "Salt Pan Footbridge";
+    return available.find(({bounds:b}) => pose.x > b.west && pose.x < b.east &&
+      pose.z > b.south && pose.z < b.north && pose.y >= b.floor - .025 && pose.y < b.eaves)?.name;
+  };
 }

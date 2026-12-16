@@ -133,6 +133,16 @@ const controls=new Set(["KeyW","KeyA","KeyS","KeyD","ArrowLeft","ArrowRight","Ar
 let inspection=null;
 let inspectionRequest=0;
 const inspectionPanel=element("inspect-panel"), inspectionView=element("inspect-view");
+const inspectionHeading=element("inspect-heading");
+const compassPoints=["N","NE","E","SE","S","SW","W","NW"];
+function updateInspectionHeading(yaw) {
+  const octant=Math.round(yaw/(Math.PI/4));
+  const label=Number.isFinite(yaw) ? "Facing "+compassPoints[(octant%8+8)%8] : "";
+  if(inspectionHeading.textContent!==label){
+    inspectionHeading.textContent=label;
+    inspectionHeading.hidden=!label;
+  }
+}
 const exploreTouch=connectExploreTouch(element("inspect-touch"));
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
@@ -205,6 +215,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   inspection=null;
   if(!current)return;
   previousCityButton.hidden=true;
+  updateInspectionHeading();
   clearArrivalClue();
   exploreTouch.clear();
   photoViewer.dismiss(false);
@@ -259,6 +270,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   journal.begin(world,destinations);
   // A reused canvas must not display the previous world while the next layout is loading.
   if(inspectionArena)inspectionView.getContext("2d").reset();
+  updateInspectionHeading();
   element("inspect-hint").textContent="Loading the area…";
   updateInspectionLabels();
   inspectionPanel.showModal();
@@ -293,10 +305,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       current.atScenicView=false;
       current.camera=new SoloCamera(layout,pose);
     }
+    function renderPose(pose,now) {
+      inspectionArena.render(pose,[own],pose.yaw,now,false);
+      renderedPose=pose;
+      updateInspectionHeading(pose.yaw);
+    }
     function renderArrivalFrame() {
       // A postcard saved before the next animation frame must show the new destination.
-      renderedPose=current.camera.step(0,exploreTouch);
-      inspectionArena.render(renderedPose,[own],renderedPose.yaw,performance.now(),false);
+      renderPose(current.camera.step(0,exploreTouch),performance.now());
     }
     walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
@@ -330,8 +346,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       if(walked)journal.moved(pose);
       walkGuide.update(pose,walked);
       previous=now;
-      inspectionArena.render(pose,[own],pose.yaw,now,false);
-      renderedPose=pose;
+      renderPose(pose,now);
       current.frame=requestAnimationFrame(draw);
     }
     const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
@@ -377,6 +392,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   }catch{
     if(inspection===current){
       current.failed=true;
+      cancelAnimationFrame(current.frame);
+      updateInspectionHeading();
       journal.failed();
       previousCityButton.disabled=false;
       element("inspect-hint").textContent=previousVisit

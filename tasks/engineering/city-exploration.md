@@ -191,10 +191,20 @@ The square entrance opens onto an ink-mixing slab, four open tins, a brayer and 
 
 The bronze tracks branch off the north boardwalk to a timber shelter. Open shutters frame a grey heron on a sedge islet. A field sketch and pencil rest on the shelf. Both teams can walk through the shelter in either direction. Explore offers the hide entrance and the original herbarium separately. [Six views from the walk](../../game/verification/arda-worlds/reedline-bird-hide/pool-walk.jpg) · [Portrait touch walk](../../game/verification/arda-worlds/reedline-bird-hide/phone.png) · [Two players inside](../../game/verification/arda-worlds/reedline-bird-hide/two-players.jpg) · [Playtest](../../game/verification/arda-worlds/reedline-bird-hide/playtest.json)
 
-## Next in line
+## Saffron salt pan footbridge and Explore compass
 
 | Ticket | Owner | Player experience and first check |
 |---|---|---|
 | SAFFRON-SALT-PAN-BRIDGE | Environment art · PM 06 | Cross the drying pans west of the gauge hall on a raised footbridge. Walk up either ramp, look over the brine toward the sluice gates, descend to the opposite bank and revisit the tide tracing drum. Check both directions from both team spawns and the view on a phone. |
+| EXPLORE-COMPASS | Browser UI · PM 10 | Read an eight-point heading in every Explore world. Check turning, Scenic view, Visit and journal return against the rendered camera on desktop and touch. |
+| SAFFRON-SLUICE-VIEW | World design · PM 10 | Find the orientation plate on the south deck rail, read the west arrow on a phone, then turn toward the matching sluices. Save the deck view and return to the tide tracing drum. |
 
-In the collision prototype, two 6 m ramps rise from the salt pans to a 9 m deck at 2 m. Both teams climbed and descended in both directions. The next step is to model the approaches, deck, railings and westward view, using the sampled ramp heights. [Bridge prototype and four crossings](../../game/verification/arda-worlds/saffron-salt-pan-bridge/collision-prototype.json)
+From either bank, the player climbs to the viewing deck and looks west across the drying pans at the five sluice gates. A rail-mounted plan points toward the gatewheel. The deck postcard caption clears on both ramps. The Explore heading was checked in all 24 worlds with keyboard and touch in both renderers. Both players met at deck height and continued to opposite banks. The release passed all 84 route checks and 350 postcard downloads. [Eight views from both banks](../../game/verification/arda-worlds/saffron-salt-pan-bridge/bridge-walk.jpg) · [Deck plan and gates on a phone](../../game/verification/arda-worlds/saffron-salt-pan-bridge/phone.png) · [Two players passing on the deck](../../game/verification/arda-worlds/saffron-salt-pan-bridge/two-players.jpg) · [Playtest](../../game/verification/arda-worlds/saffron-salt-pan-bridge/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and first check |
+|---|---|---|
+| KESTREL-INSPECTION-CARRIER | Environment art · PM 06 | Board the parked inspection carrier beside the east yard, look over the west guard at the winch drum and red drive sheave, then leave by the opposite boarding plate. Check both teams in both directions, the phone sightline and the original haul-rope splice. |
+
+The collision prototype places a separate cabin at (28.10, 14.20) with a 0.24 m floor and two 1.20 m boarding plates. Both teams crossed both ways. The folding seat and west guard stop the player, and the drum and sheave are visible from inside. Next, model the cabin, its seat and open ends around these tested coordinates. [Geometry, sightlines and route checks](../../game/verification/arda-worlds/kestrel-inspection-carrier/collision-prototype.json)

@@ -1,0 +1,311 @@
+{
+  "world": "kestrel-cableway",
+  "stage": "Collision and sightline prototype",
+  "sourceMapSha256": "6b3daf98b2d4e042538070bd9e24961f7c1d5743c43a6668fcbfa250eed684b8",
+  "intent": "Board a parked inspection carrier via either end in the east yard. Look over the low west guard at the operating hall, winding drum and drive sheave, then leave by the opposite boarding plate.",
+  "addedBlocks": [
+    {
+      "id": "inspection-view-screen",
+      "kind": "wall",
+      "x": 26.2,
+      "z": 14.2,
+      "w": 0.2,
+      "d": 4.8,
+      "h": 1.1
+    },
+    {
+      "id": "inspection-bench-wall",
+      "kind": "wall",
+      "x": 30.0,
+      "z": 14.2,
+      "w": 0.2,
+      "d": 4.8,
+      "h": 3.06
+    },
+    {
+      "id": "inspection-south-west",
+      "kind": "wall",
+      "x": 26.6,
+      "z": 11.9,
+      "w": 1.0,
+      "d": 0.2,
+      "h": 3.06
+    },
+    {
+      "id": "inspection-south-east",
+      "kind": "wall",
+      "x": 29.6,
+      "z": 11.9,
+      "w": 1.0,
+      "d": 0.2,
+      "h": 3.06
+    },
+    {
+      "id": "inspection-north-west",
+      "kind": "wall",
+      "x": 26.6,
+      "z": 16.5,
+      "w": 1.0,
+      "d": 0.2,
+      "h": 3.06
+    },
+    {
+      "id": "inspection-north-east",
+      "kind": "wall",
+      "x": 29.6,
+      "z": 16.5,
+      "w": 1.0,
+      "d": 0.2,
+      "h": 3.06
+    },
+    {
+      "id": "inspection-folding-seat",
+      "kind": "furniture",
+      "x": 29.35,
+      "z": 14.2,
+      "w": 0.7,
+      "d": 1.56,
+      "h": 0.75
+    }
+  ],
+  "addedDoors": [
+    {
+      "id": "inspection-south-door",
+      "x": 28.1,
+      "z": 11.9,
+      "axis": "x",
+      "width": 2.0,
+      "height": 2.54
+    },
+    {
+      "id": "inspection-north-door",
+      "x": 28.1,
+      "z": 16.5,
+      "axis": "x",
+      "width": 2.0,
+      "height": 2.54
+    }
+  ],
+  "addedWalkSurfaces": [
+    {
+      "id": "inspection-south-plate",
+      "x": 28.1,
+      "z": 11.3,
+      "width": 2,
+      "depth": 1.2,
+      "axis": "z",
+      "startY": 0,
+      "endY": 0.24
+    },
+    {
+      "id": "inspection-cabin-deck",
+      "x": 28.1,
+      "z": 14.2,
+      "width": 4,
+      "depth": 4.6,
+      "axis": "z",
+      "startY": 0.24,
+      "endY": 0.24
+    },
+    {
+      "id": "inspection-north-plate",
+      "x": 28.1,
+      "z": 17.1,
+      "width": 2,
+      "depth": 1.2,
+      "axis": "z",
+      "startY": 0.24,
+      "endY": 0
+    }
+  ],
+  "addedRoom": {
+    "id": "parked-inspection-carrier",
+    "x": 28.1,
+    "z": 14.2
+  },
+  "routeFixture": {
+    "city": "kestrel-cableway",
+    "room": "parked-inspection-carrier",
+    "solid": "inspection-folding-seat",
+    "cyan": [
+      [-3, -16],
+      [-3, -8],
+      [-3, 3],
+      [9, 3],
+      [21, 3]
+    ],
+    "amber": [
+      [24, 6]
+    ],
+    "walk": [
+      [26, 8.4],
+      [28.1, 9.85],
+      [28.1, 10.7],
+      [28.1, 11.3],
+      [28.1, 11.9],
+      [28.1, 12.85],
+      [28.1, 14.2],
+      [28.5, 14.2],
+      [28.1, 14.2],
+      [28.1, 16.5],
+      [28.1, 17.1],
+      [28.1, 17.7],
+      [28.1, 19.0],
+      [24.6, 19.0]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [-3, -14],
+        [13, -14],
+        [13, 19]
+      ],
+      "amber": [
+        [24, 7],
+        [23.6, 19]
+      ]
+    },
+    "heights": [
+      {
+        "x": 28.1,
+        "z": 10.7,
+        "y": 0
+      },
+      {
+        "x": 28.1,
+        "z": 11.0,
+        "y": 0.06
+      },
+      {
+        "x": 28.1,
+        "z": 11.3,
+        "y": 0.12
+      },
+      {
+        "x": 28.1,
+        "z": 11.9,
+        "y": 0.24
+      },
+      {
+        "x": 28.1,
+        "z": 14.2,
+        "y": 0.24
+      },
+      {
+        "x": 28.1,
+        "z": 16.5,
+        "y": 0.24
+      },
+      {
+        "x": 28.1,
+        "z": 17.1,
+        "y": 0.12
+      },
+      {
+        "x": 28.1,
+        "z": 17.4,
+        "y": 0.06
+      },
+      {
+        "x": 28.1,
+        "z": 17.7,
+        "y": 0
+      }
+    ]
+  },
+  "additionalSolidsChecked": [
+    "inspection-view-screen"
+  ],
+  "originalHallFixture": {
+    "city": "kestrel-cableway",
+    "room": "winch-hall",
+    "solid": "sheave-base",
+    "cyan": [
+      [-3, -23]
+    ],
+    "amber": [
+      [24, -13],
+      [13, -13],
+      [-3, -13]
+    ],
+    "walk": [
+      [-3, -11],
+      [-3, -8],
+      [-3, 3],
+      [9, 3],
+      [24, 3]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [-3, -14],
+        [14, -14],
+        [14, 3]
+      ],
+      "amber": [
+        [24, 3]
+      ]
+    }
+  },
+  "sightline": {
+    "feet": [28.1, 0.24, 14.2],
+    "eye": [28.1, 1.86, 14.2],
+    "yaw": -2.143944,
+    "clearOpening": {
+      "planeX": 26.2,
+      "minZ": 12.4,
+      "maxZ": 15.75,
+      "bottomY": 1.1,
+      "topY": 2.76
+    },
+    "nativeSceneRays": [
+      {
+        "mesh": "kestrel-winding-engine",
+        "target": [3, 1.58, -2],
+        "atWestWindow": [26.2, 1.839, 12.974]
+      },
+      {
+        "mesh": "kestrel-drive-sheave",
+        "target": [8.42, 8.02, -0.4],
+        "atWestWindow": [26.2, 2.455, 12.79]
+      }
+    ],
+    "existingSuspendedBasket": {
+      "mesh": "kestrel-suspended-freight-basket",
+      "boundsXYZ": [
+        [16.296, 19.032],
+        [2.16, 9.156],
+        [3.911, 6.372]
+      ]
+    }
+  },
+  "artHandoff": [
+    "Build this parked inspection car as a separate mesh in the east yard. Keep the existing aerial freight basket, cable span and hall winding gear.",
+    "In station.js pass only the original hall wall blocks and doors into the hall builder. The west observation guard is low and the two carrier ends have a 2.30 m clear height above the raised floor.",
+    "Keep the central viewing opening free of frame members at both eye-level ray crossings. Mark the drop plates, folding inspection seat and the detached overhead maintenance hanger."
+  ],
+  "acceptance": [
+    "Walk up each 1.20 m boarding plate, cross the 0.24 m deck and return to ground through the opposite door from both team spawns.",
+    "The center of the folding seat and the low west observation screen reject player occupation; the aisle beside the bench remains walkable.",
+    "From the cabin center photograph the unobstructed hall drum and red drive sheave. Check that the suspended freight basket and the original winch hall remain in place.",
+    "Revisit the cable-splice scenic detail and walk the original hall route both ways."
+  ],
+  "passes": {
+    "carrierSeat": [
+      "PASS kestrel-cableway: cyan spawn through parked-inspection-carrier to street at Position { X = 24.610805741967862, Y = 0, Z = 18.999965767741838 }",
+      "PASS kestrel-cableway: amber spawn through parked-inspection-carrier to street at Position { X = 24.610805741967862, Y = 0, Z = 18.999965767741838 }",
+      "PASS kestrel-cableway: cyan reverse entrance through parked-inspection-carrier to street at Position { X = 26.009556486926368, Y = 0, Z = 8.406650547934285 }",
+      "PASS kestrel-cableway: amber reverse entrance through parked-inspection-carrier to street at Position { X = 26.009556486926368, Y = 0, Z = 8.406650547934285 }"
+    ],
+    "westGuard": [
+      "PASS kestrel-cableway: cyan spawn through parked-inspection-carrier to street at Position { X = 24.610805741967862, Y = 0, Z = 18.999965767741838 }",
+      "PASS kestrel-cableway: amber spawn through parked-inspection-carrier to street at Position { X = 24.610805741967862, Y = 0, Z = 18.999965767741838 }",
+      "PASS kestrel-cableway: cyan reverse entrance through parked-inspection-carrier to street at Position { X = 26.009556486926368, Y = 0, Z = 8.406650547934285 }",
+      "PASS kestrel-cableway: amber reverse entrance through parked-inspection-carrier to street at Position { X = 26.009556486926368, Y = 0, Z = 8.406650547934285 }"
+    ],
+    "originalWinchHall": [
+      "PASS kestrel-cableway: cyan spawn through winch-hall to street at Position { X = 23.988947089553907, Y = 0, Z = 2.9999999926678074 }",
+      "PASS kestrel-cableway: amber spawn through winch-hall to street at Position { X = 23.988947089554024, Y = 0, Z = 2.9999999926678074 }",
+      "PASS kestrel-cableway: cyan reverse entrance through winch-hall to street at Position { X = -2.999999960050275, Y = 0, Z = -10.988947089320469 }",
+      "PASS kestrel-cableway: amber reverse entrance through winch-hall to street at Position { X = -2.999999960141291, Y = 0, Z = -10.98894708933322 }"
+    ]
+  }
+}

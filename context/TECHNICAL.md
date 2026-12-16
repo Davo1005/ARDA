@@ -74,6 +74,12 @@ Run the station walk check with `--world montreal` to follow the four stops from
 
 For Seoul, pass `--world seoul` to the station walk check. The route passes through the paper hall and the moon-jar studio before visiting the drying rack and exiting to the courtyard. All eleven cities now have a guided walk in the field journal. The saved Seoul house predates the studio. In that edition the journal marks the Kiln walk unavailable and Explore opens the original house. [Seoul playtest](../game/verification/arda-cities/seoul-kiln-walk/playtest.json)
 
+### Saffron drying pans and Explore headings
+
+In Archive, **Visit Salt Pan Footbridge** opens on the east bank of Saffron Tideworks at (−16.5, −12), facing west. Two 6 m ramps climb 2 m to a 9 m deck. Its south rail carries an enamel plan of the pans. The western gatewheel stands beyond the deck centerline. The deck caption is limited to the flat walking surface at deck height. The gauge hall keeps its tide tracing drum and its view-dependent reflections. [Bridge, rails and ramps](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/saffron-tideworks/salt-pan-bridge.js) · [Team walks, phone and renderer checks](../game/verification/arda-worlds/saffron-salt-pan-bridge/playtest.json)
+
+Explore displays the camera’s eight-point heading in all 24 worlds. Yaw zero faces north (+z), and a quarter turn right faces east (+x). The indicator follows turning, Visit, Scenic view and journal return. The postcard captures the game canvas. [All-world scenic and heading checks](../game/qa/world_scenic_check.py)
+
 ### Reedline boardwalk and bird hide
 
 Reedline Conservatory is in the lobby’s Archive. The **Visit Sedge Pool Bird Hide** button opens the south boardwalk spur at (7.8, 32.8). The original **Scenic view** still visits the pressed reed herbarium. Both destinations render immediately when the player presses the button, so a postcard saved on arrival captures the new view. Visiting the hide leaves the eleven city stamps intact.
@@ -104,7 +110,7 @@ Cape Town’s Harbour walk ends at its original quay landing. Two ICE arrows on 
 
 The Lisbon tile studio occupies the ground floor of market frontage 12. The upper floors retain their balcony geometry. The two OFICINA arrows share one mesh. The places check exercises the market and lane doors from both spawns. The postcard check covers the studio ceiling and both outer doorway faces. Run the original Bakery walk with `game/qa/station_walk_check.py --world lisbon` and pass the local origin. [Lisbon playtest](../game/verification/arda-cities/lisbon-tile-painter/playtest.json)
 
-Each of the 24 released scenes provides a walkable scenic camera and a modeled landmark. The lobby card uses the scenic camera when it has no dedicated composition. In Explore, **Scenic view** visits the landmark. The postcard uses its name until the visitor moves more than 1.25 m or turns more than 30 degrees from the chosen view. A same-revision journal return restores the selected view. The browser check exercises all worlds with WebGL and Canvas and samples both controls on a portrait touch viewport. Run `python game/qa/world_scenic_check.py http://127.0.0.1:5081 --channel chrome`. [Release checks](../game/verification/arda-worlds/scenic-views/playtest.json)
+Each of the 24 released scenes provides a walkable scenic camera and a modeled landmark. The lobby card uses the scenic camera when it has no dedicated composition. In Explore, **Scenic view** visits the landmark. The postcard uses its name until the visitor moves more than 1.25 m or turns more than 30 degrees from the chosen view. A same-revision journal return restores the selected view. The browser check exercises all worlds with WebGL and Canvas on desktop and a portrait touch viewport. Run `python game/qa/world_scenic_check.py http://127.0.0.1:5081 --channel chrome`. [Release checks](../game/verification/arda-worlds/scenic-views/playtest.json)
 
 ### Editing the trailer
 
