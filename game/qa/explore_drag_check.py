@@ -57,6 +57,17 @@ def check(browser, origin, phone):
             page.mouse.wheel(0, -120)
             page.mouse.wheel(0, 120)
             expect(zoom).to_have_attribute("aria-pressed", "false")
+            view.focus()
+            page.keyboard.press("Control+z")
+            expect(zoom).to_have_attribute("aria-pressed", "false")
+            page.keyboard.down("z")
+            expect(zoom).to_have_attribute("aria-pressed", "true")
+            page.keyboard.down("z")  # Repetition while held must keep the selected lens.
+            page.keyboard.up("z")
+            expect(zoom).to_have_attribute("aria-pressed", "true")
+            page.keyboard.press("z")
+            expect(zoom).to_have_attribute("aria-pressed", "false")
+            expect(view).to_be_focused()
         expect_turn(initial, 0)
 
     def expect_turn(start, angle):
@@ -115,10 +126,29 @@ def check(browser, origin, phone):
                 page.mouse.move(x0, y)
             angles.append(expect_turn(start, (x1 - x0) * math.pi / width / zoom))
             assert view.get_attribute("data-dragging") is None
-        records.append({"world": world["key"], "revision": world["mapRevision"],
-                        "gestureZoomLevels": [1, 2, 1], "dragRadiansAt1xAnd2x": angles})
+        record = {"world": world["key"], "revision": world["mapRevision"],
+                  "gestureZoomLevels": [1, 2, 1], "dragRadiansAt1xAnd2x": angles}
+        if not phone:
+            record["keyboardZoomLevelsIncludingHeldKey"] = [1, 2, 2, 1]
+        records.append(record)
         press("#inspect-close")
     assert len(records) == len({r["world"] for r in records}) == 24
+    if not phone:
+        page.locator("#world").select_option("gyumri")
+        press("#inspect-lobby")
+        press("#inspect-place")
+        view.focus()
+        initial = pose()
+        page.keyboard.down("w")
+        try:
+            page.keyboard.press("z")
+            expect(page.locator("#inspect-magnify")).to_have_attribute("aria-pressed", "true")
+            at_zoom = pose()
+            page.wait_for_function("p => Math.hypot(dragPose[0]-p[0],dragPose[2]-p[2]) > .25", arg=at_zoom)
+            assert abs(pose()[3] - initial[3]) < .00001
+        finally:
+            page.keyboard.up("w")
+        expect(view).to_be_focused()
     if phone:
         page.locator("#world").select_option("stockholm")
         press("#inspect-lobby")

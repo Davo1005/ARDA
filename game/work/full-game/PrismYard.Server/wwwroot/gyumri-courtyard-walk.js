@@ -3,7 +3,11 @@ export const courtyardWalk = {
   city: "Gyumri",
   room: "gyumri-pottery",
   progressKey: "arda.gyumri-courtyard-walk.v1",
-  finishClue: "The apricot tree grows inside the stone ring. The wooden balcony overlooks the courtyard.",
+  finishClue(layout) {
+    return layout.rooms?.some(room=>room.id==="wheelwrights-yard")
+      ? "Follow the wheel sign west from the apricot courtyard. At WHEELS, try fitting the loose spoke into the unfinished wheel."
+      : "The apricot tree grows inside the stone ring. The wooden balcony overlooks the courtyard.";
+  },
   start: {x: -5, z: -8, yaw: Math.PI / 2},
   stops: [
     {

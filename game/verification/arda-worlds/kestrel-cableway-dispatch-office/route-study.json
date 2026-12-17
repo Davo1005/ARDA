@@ -1,0 +1,266 @@
+{
+  "world": "kestrel-cableway",
+  "place": "Cableway Dispatch Office",
+  "stage": "Isolated route and architecture study",
+  "site": "The level north yard lies immediately beyond the parked inspection carrier. The west door returns along the gravel apron to the working winch hall.",
+  "baselineMapSha256": "c3c749bfc99ad0edb6daac6e29a7c8084704455e97cd5f1d1bf8f2d06086ff7a",
+  "baselineRevision": "0e3d023e8a72a6cdd83cea02a13dbd1a996bf43145ed02c0342ffc2501cd062c",
+  "addedRoom": {
+    "id": "cableway-dispatch-office",
+    "x": 27.1,
+    "z": 24.55
+  },
+  "addedDoors": [
+    {"id": "dispatch-carrier-door", "axis": "x", "x": 28.1, "z": 22.5, "width": 2.14, "height": 2.55},
+    {"id": "dispatch-winch-door", "axis": "z", "x": 23.9, "z": 24.5, "width": 2.14, "height": 2.55}
+  ],
+  "addedBlocks": [
+    {"id": "dispatch-carrier-west", "kind": "dispatch-wall", "x": 25.405, "z": 22.5, "w": 3.25, "d": 0.24, "h": 3.18},
+    {"id": "dispatch-carrier-east", "kind": "dispatch-wall", "x": 30.195, "z": 22.5, "w": 2.05, "d": 0.24, "h": 3.18},
+    {"id": "dispatch-hall-south", "kind": "dispatch-wall", "x": 23.9, "z": 23.025, "w": 0.24, "d": 0.81, "h": 3.18},
+    {"id": "dispatch-hall-north", "kind": "dispatch-wall", "x": 23.9, "z": 26.975, "w": 0.24, "d": 2.81, "h": 3.18},
+    {"id": "dispatch-north-wall", "kind": "dispatch-wall", "x": 27.5, "z": 28.5, "w": 7.44, "d": 0.24, "h": 3.18},
+    {"id": "dispatch-east-wall", "kind": "dispatch-wall", "x": 31.1, "z": 25.5, "w": 0.24, "d": 5.76, "h": 3.18},
+    {"id": "dispatch-route-counter", "kind": "furniture", "x": 27.1, "z": 27.65, "w": 4.8, "d": 1.08, "h": 2.6}
+  ],
+  "routeFixture": {
+    "city": "kestrel-cableway",
+    "room": "cableway-dispatch-office",
+    "solid": "dispatch-route-counter",
+    "additionalSolids": ["dispatch-carrier-west", "dispatch-carrier-east", "dispatch-hall-south", "dispatch-hall-north", "dispatch-north-wall", "dispatch-east-wall"],
+    "cyan": [[-3, -16], [-3, -8], [-3, 3], [9, 3], [21, 3], [26, 8.4], [28.1, 9.85], [28.1, 10.7], [28.1, 11.3], [28.1, 11.9], [28.1, 12.85], [28.1, 14.2], [28.5, 14.2], [28.1, 14.2], [28.1, 16.5], [28.1, 17.1], [28.1, 17.7], [28.1, 19.0], [28.1, 21.37]],
+    "amber": [[24, 6], [26, 8.4], [28.1, 9.85], [28.1, 10.7], [28.1, 11.3], [28.1, 11.9], [28.1, 12.85], [28.1, 14.2], [28.5, 14.2], [28.1, 14.2], [28.1, 16.5], [28.1, 17.1], [28.1, 17.7], [28.1, 19.0], [28.1, 21.37]],
+    "walk": [[28.1, 21.37], [28.1, 22.5], [28.1, 23.61], [27.1, 24.55], [28.25, 25.32], [28.25, 26.32], [25.95, 26.32], [25.95, 25.32], [25.03, 24.5], [23.9, 24.5], [22.75, 24.5]],
+    "reverseApproaches": {
+      "cyan": [[-3, -14], [13, -14], [13, 19], [18, 24.5], [22.75, 24.5]],
+      "amber": [[24, 7], [22, 19], [22.75, 24.5]]
+    }
+  },
+  "continuations": {
+    "fromWestDoorThroughWinchHallToSouthStreet": [[18, 24.5], [13, 19], [13, 3], [9, 3], [-3, 3], [-3, -8], [-3, -14]],
+    "fromSouthDoorThroughParkedCarrierToWinchExit": [[28.1, 19], [28.1, 17.7], [28.1, 17.1], [28.1, 16.5], [28.1, 14.2], [28.5, 14.2], [28.1, 14.2], [28.1, 12.85], [28.1, 11.9], [28.1, 11.3], [28.1, 10.7], [28.1, 9.85], [26, 8.4], [21, 3], [9, 3], [-3, 3]]
+  },
+  "readingPositions": {
+    "pair": [27.1, 0, 24.55],
+    "valleyDetail": [25.95, 0, 26.32],
+    "summitDetail": [28.25, 0, 26.32],
+    "yaw": 0
+  },
+  "acceptance": [
+    "From either actual team spawn, pass through the parked carrier via both ramps, use the south dispatch door, compare both station boards and return through the west threshold and the old winch hall. Also walk each trip the other way from each team.",
+    "Relate the brass marker at the valley stop to the valley platform silhouette, and the summit marker to the second station silhouette from two standing magnified views.",
+    "Preserve all slot spawns, the old route and outside circuit, the carrier-to-winch and rope-sheave sightlines, and access to both old boarding plates."
+  ],
+  "implementationNote": "When integrating with an augmented plan, the original station builder should receive the two existing winch-hall doors only; it currently emits a portal for each unrecognised door. The study renders over the unmodified published city.",
+  "verification": {
+    "method": "Published game assembly with an isolated Kestrel plan and Player.Move at 60 Hz. Continuous grounded paths from both team spawns cross the original cabin deck and both boarding plates, the two office thresholds and the old winch hall.",
+    "serverSha256": "fa39ce61b1b94943b1c21cb3e614d0364b163ce66e10fbe027427b3dfbfbdd2b",
+    "studyMapSha256": "721f089ec2303f0175eff83450661b821ab400ae5414597067b6a728cef718ab",
+    "traversals": [
+      {
+        "team": "cyan",
+        "entry": "carrier door",
+        "exit": "winch door",
+        "approachPeak": 0.24,
+        "stops": 11,
+        "metres": 12.76,
+        "ticks": 846,
+        "returnKey": "fromWestDoorThroughWinchHallToSouthStreet",
+        "returnStops": 7,
+        "returnMetres": 61.15,
+        "returnFeet": [-3, 0, -13.989]
+      },
+      {
+        "team": "cyan",
+        "entry": "winch door",
+        "exit": "carrier door",
+        "approachPeak": 0,
+        "stops": 11,
+        "metres": 12.76,
+        "ticks": 845,
+        "returnKey": "fromSouthDoorThroughParkedCarrierToWinchExit",
+        "returnStops": 16,
+        "returnMetres": 46.23,
+        "returnFeet": [-2.989, 0, 3]
+      },
+      {
+        "team": "amber",
+        "entry": "carrier door",
+        "exit": "winch door",
+        "approachPeak": 0.24,
+        "stops": 11,
+        "metres": 12.76,
+        "ticks": 846,
+        "returnKey": "fromWestDoorThroughWinchHallToSouthStreet",
+        "returnStops": 7,
+        "returnMetres": 61.15,
+        "returnFeet": [-3, 0, -13.989]
+      },
+      {
+        "team": "amber",
+        "entry": "winch door",
+        "exit": "carrier door",
+        "approachPeak": 0,
+        "stops": 11,
+        "metres": 12.75,
+        "ticks": 845,
+        "returnKey": "fromSouthDoorThroughParkedCarrierToWinchExit",
+        "returnStops": 16,
+        "returnMetres": 46.23,
+        "returnFeet": [-2.989, 0, 3]
+      }
+    ],
+    "doors": [
+      {"id": "dispatch-carrier-door", "physicalClearSpan": 2.14, "discCentreSpan": 1.24, "jambProbes": 4},
+      {"id": "dispatch-winch-door", "physicalClearSpan": 2.14, "discCentreSpan": 1.24, "jambProbes": 4}
+    ],
+    "blockedSolidCentres": 7,
+    "contacts": [
+      {"x": 25.95, "ticks": 180, "stopZ": 26.66, "floor": 0},
+      {"x": 28.25, "ticks": 180, "stopZ": 26.66, "floor": 0}
+    ],
+    "spawnCount": 16,
+    "minSpawnToStudyClearanceMetres": 10.082,
+    "originalTeamWalks": 12,
+    "renderedGeometry": {
+      "scope": "Native office shell plus unchanged original Kestrel scene. The nine rays to each display station test its envelope; the exhibit study provides feature photographs.",
+      "building": {"mesh": "kestrel-dispatch-office-study", "faces": 1145, "minimumTriangleNormal": 0.000672, "eavesY": 3.18, "doorsY": 2.55},
+      "originalMeshes": 11,
+      "originalPlacements": 11,
+      "originalScenic": "Haul-rope splice",
+      "originalVisit": "Parked Inspection Carrier",
+      "apertures": [
+        {
+          "gate": "dispatch-carrier-door",
+          "rayCount": 2450,
+          "heights": [0.085, 2.5349999999999997]
+        },
+        {
+          "gate": "dispatch-winch-door",
+          "rayCount": 2450,
+          "heights": [0.085, 2.5349999999999997]
+        },
+        {
+          "gate": "south-entry",
+          "rayCount": 30,
+          "heights": [1.08, 1.83]
+        },
+        {
+          "gate": "east-exit",
+          "rayCount": 30,
+          "heights": [1.08, 1.83]
+        },
+        {
+          "gate": "inspection-south-door",
+          "rayCount": 30,
+          "heights": [1.32, 2.0700000000000003]
+        },
+        {
+          "gate": "inspection-north-door",
+          "rayCount": 30,
+          "heights": [1.32, 2.0700000000000003]
+        }
+      ],
+      "originalEyeViews": [
+        {
+          "label": "red drive sheave through the parked cabin window",
+          "eye": [28.1, 1.86, 14.2],
+          "firstHit": {
+            "name": "kestrel-drive-sheave",
+            "material": "cinnabar",
+            "point": [8.6852, 7.937, -0.2032]
+          }
+        },
+        {
+          "label": "winding engine through the parked cabin window",
+          "eye": [28.1, 1.86, 14.2],
+          "firstHit": {
+            "name": "kestrel-winding-engine",
+            "material": "iron",
+            "point": [3.668, 1.5875, -1.5688]
+          }
+        },
+        {
+          "label": "log sheet on the parked inspection carrier",
+          "eye": [27.6, 1.86, 14.2],
+          "firstHit": {
+            "name": "kestrel-inspection-cabin-fittings",
+            "material": "logSheet",
+            "point": [29.804, 1.5657, 14.877]
+          }
+        },
+        {
+          "label": "freight basket on the suspended haul rope",
+          "eye": [23.2, 1.62, 9.2],
+          "firstHit": {
+            "name": "kestrel-suspended-freight-basket",
+            "material": "iron",
+            "point": [17.4262, 9.0494, 5.105]
+          }
+        },
+        {
+          "label": "brass sleeve of original haul-rope splice",
+          "eye": [1, 1.62, -12.2],
+          "firstHit": {
+            "name": "kestrel-cableway-scenic-detail",
+            "material": "kestrel-cableway-detail-sleeve",
+            "point": [2.42, 1.5014, -8.3546]
+          }
+        },
+        {
+          "label": "exposed braid of original haul-rope splice",
+          "eye": [1, 1.62, -12.2],
+          "firstHit": {
+            "name": "kestrel-cableway-scenic-detail",
+            "material": "kestrel-cableway-detail-wire",
+            "point": [2.0062, 1.4568, -8.4623]
+          }
+        }
+      ],
+      "legibleApproaches": [
+        {
+          "label": "DISPATCH at the carrier landing",
+          "eye": [28.1, 1.62, 19],
+          "hit": [27.6753, 2.9477, 22.357]
+        },
+        {
+          "label": "CARRIER from the office",
+          "eye": [27.1, 1.62, 24.55],
+          "hit": [28.4407, 2.9477, 22.643]
+        },
+        {
+          "label": "DISPATCH at the winch return",
+          "eye": [21.2, 1.62, 24.5],
+          "hit": [23.757, 2.9477, 24.9247]
+        },
+        {
+          "label": "WINCH from the counter",
+          "eye": [27.1, 1.62, 24.55],
+          "hit": [24.043, 2.9477, 24.2013]
+        }
+      ],
+      "exhibitEyeViews": [
+        {
+          "id": "paired valley",
+          "eye": [27.1, 1.62, 24.55],
+          "clearToDisplay": 9
+        },
+        {
+          "id": "paired summit",
+          "eye": [27.1, 1.62, 24.55],
+          "clearToDisplay": 9
+        },
+        {
+          "id": "valley close",
+          "eye": [25.95, 1.62, 26.32],
+          "clearToDisplay": 9
+        },
+        {
+          "id": "summit close",
+          "eye": [28.25, 1.62, 26.32],
+          "clearToDisplay": 9
+        }
+      ]
+    }
+  }
+}

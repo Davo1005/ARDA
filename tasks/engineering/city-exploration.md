@@ -417,10 +417,32 @@ The twelfth guided walk starts on the west side of the bridge and ends at the ti
 
 The playable yard links the 3.6 m lookout terrace to the calçada lane. Both PEDRA gates approach the paired wave panels. The old sign can still be read from the lookout and balcony approaches. The Bakery walk guides the player past the projecting house in the delivery lane, then points uphill to the yard. [Yard photographs](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/yard-walk.jpg) · [Two-team routes](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/release-walk.json) · [Release and archive checks](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/playtest.json)
 
-## Next in line
+## Gyumri wheelwright’s yard
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | GYUMRI-WHEELWRIGHTS-YARD | Environment art · PM 06 | Walk from the carriage arch to a yard where a wheelwright fits a wooden carriage wheel. Match a loose tapered spoke to an empty socket in the hub, then compare the completed iron-rimmed wheel at 2×. Walk both gates from each team spawn and return past the apricot courtyard, copper shop or pottery workshop. |
 
-The isolated route joins the carriage arch and apricot court. Both teams can pass through either gate and continue to the potter’s wheel or the coppersmith’s lane. [Yard study](../../game/verification/arda-worlds/gyumri-wheelwrights-yard/route-study.json) · [Loose spoke and finished wheel](../../game/verification/arda-worlds/gyumri-wheelwrights-yard/wheel-study.jpg)
+The arch lane and apricot court both lead to WHEELS. The two benches show an unfinished wheel and a complete iron-rimmed wheel. From the yard the player can continue to the throwing wheel or coppersmith’s lane. [In-game gallery](../../game/verification/arda-worlds/gyumri-wheelwrights-yard/yard-walk.jpg) · [Both teams and the old routes](../../game/verification/arda-worlds/gyumri-wheelwrights-yard/release-walk.json)
+
+## Fit a spoke at the wheelwright’s bench
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| GYUMRI-FIT-THE-SPOKE | Exploration UI · PM 10 | From the unfinished wheel in Explore, fit the loose spoke into its matching socket and remove it again. Keep the camera, magnification and completed reference wheel steady. Save a postcard in each state. Verify keyboard and touch, the two rendering paths and a fresh bench on returning to the yard. |
+
+[Fit and remove a spoke in Explore](../../game/verification/arda-worlds/gyumri-wheelwrights-yard/fit-spoke.jpg) · [Exact frame and return checks](../../game/verification/arda-worlds/gyumri-wheelwrights-yard/playtest.json)
+
+## Keyboard magnifier in all worlds
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| WORLD-KEYBOARD-MAGNIFIER | Exploration UI · PM 10 | While the world view has keyboard focus, press Z to inspect a detail at 2× and press it again to return to 1×. Keep the view focused, the camera steady and the movement keys available. Holding Z changes the lens once. Test each of the 24 lobby worlds and the existing wheel and touch gestures. |
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| KESTREL-CABLEWAY-DISPATCH-OFFICE | Environment art · PM 06 | Find the dispatch office from the north ramp of the inspection carrier. Match the brass carrier on a miniature cableway to the valley and summit station silhouettes. Enter from the carrier, return by the winch hall and walk both directions from each team spawn. Keep the existing carrier, tracks and viewing window accessible. |
+
+On the isolated map, both teams can cross the carrier deck, enter the office from the north ramp and continue into the original winch hall. The west doorway also leads back to the carrier window. [Office and carrier routes](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/route-study.json) · [Valley and summit marker study](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/dispatch-study.jpg)

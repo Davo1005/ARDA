@@ -299,10 +299,11 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             assert title.inner_text() == labels[index + 1]
     assert page.locator("#station-walk-restart").is_visible()
     finish_clue = page.locator("#station-walk-clue").inner_text()
-    if world == "lisbon":
-        rooms = page.request.get(origin + "/api/arena?world=lisbon").json()["rooms"]
-        has_yard = any(room["id"] == "calcada-pavers-yard" for room in rooms)
-        assert ("PEDRA" in finish_clue) == has_yard
+    yard_signs = {"lisbon": ("calcada-pavers-yard", "PEDRA"), "gyumri": ("wheelwrights-yard", "WHEELS")}
+    if world in yard_signs:
+        room_id, sign = yard_signs[world]
+        rooms = page.request.get(origin + "/api/arena?world=" + world).json()["rooms"]
+        assert (sign in finish_clue) == any(room["id"] == room_id for room in rooms)
     if world in ("yerevan", "cape-town", "saffron-tideworks"):
         assert len(scenic_detours) == 1
     if phone:

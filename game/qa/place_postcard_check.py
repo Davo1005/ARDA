@@ -1779,28 +1779,37 @@ def check_salt_grading_shed(page, renderer, out):
     return records
 
 
-def paver_stones(path, frame, pose, finished):
-    """Read the empty socket and the two basalt keys from the native magnified frame."""
-    samples = ({"seated key": (6.747741,5.027560,27.192050), "limestone": (6.735822,5.129731,27.246653)}
-               if finished else {"empty socket": (4.727741,4.999036,27.234498), "loose key": (5.169709,4.992307,27.168360)})
+def projected_samples(path, frame, pose, samples, zoom=2):
+    """Read native pixels at authored points from the captured player's actual camera."""
     px,py,pz,yaw = pose
     width,height = frame
-    focal = 2*min(.77*width,1.25*height)
+    focal = zoom*min(.77*width,1.25*height)
     with Image.open(path) as image:
         image = image.convert("RGB")
     readings = {}
     for name,(x,y,z) in samples.items():
         dx,dz = x-px,z-pz
         depth = dx*math.sin(yaw)+dz*math.cos(yaw)
+        assert depth>0, (path.name,name,depth)
         sx = round(width/2+focal*(dx*math.cos(yaw)-dz*math.sin(yaw))/depth-.5)
         sy = round(height/2-focal*(y-py-1.33)/depth-.5)
         assert 1<=sx<width-1 and 1<=sy<height-1, (path.name,name,sx,sy)
         rgb = ImageStat.Stat(image.crop((sx-1,sy-1,sx+2,sy+2))).median
+        readings[name] = {"pixel":[sx,sy],"rgb":rgb}
+    return readings
+
+
+def paver_stones(path, frame, pose, finished):
+    """Read the empty socket and the two basalt keys from the native magnified frame."""
+    samples = ({"seated key": (6.747741,5.027560,27.192050), "limestone": (6.735822,5.129731,27.246653)}
+               if finished else {"empty socket": (4.727741,4.999036,27.234498), "loose key": (5.169709,4.992307,27.168360)})
+    readings = projected_samples(path,frame,pose,samples)
+    for name,reading in readings.items():
+        rgb = reading["rgb"]
         if name.endswith("key"):
             assert max(rgb)<115 and max(rgb)-min(rgb)<22, (name,rgb)
         else:
             assert min(rgb)>90 and rgb[0]-rgb[2]>18, (name,rgb)
-        readings[name] = {"pixel":[sx,sy],"rgb":rgb}
     return readings
 
 
@@ -1896,13 +1905,106 @@ def check_pavers_yard(page, renderer, out):
     return records
 
 
-def check(browser, origin, renderer, out):
-    context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
-    page = context.new_page()
-    errors = []
-    page.on("pageerror", lambda err: errors.append(str(err)))
-    page.goto(origin, wait_until="domcontentloaded")
-    page.locator("#arda-intro-skip").click()
+def wheel_samples(path, frame, pose, finished):
+    points = ({"seated spoke": (.77097,1.415,7.75553), "iron tyre": (.37529,1.415,7.68867)}
+              if finished else {"mortise bottom": (-1.53877,1.415,7.77709), "loose tenon": (-1.76904,1.175,7.61094)})
+    observed = projected_samples(path,frame,pose,points)
+    if finished:
+        wood,iron = (observed[key]["rgb"] for key in ("seated spoke","iron tyre"))
+        assert wood[0]-wood[2]>45 and max(iron)-min(iron)<25 and max(iron)<145,observed
+    else:
+        floor,tenon = (observed[key]["rgb"] for key in ("mortise bottom","loose tenon"))
+        assert floor[0]<95 and floor[0]>floor[2] and tenon[0]-floor[0]>65 and tenon[0]-tenon[2]>42,observed
+    return observed
+
+
+def check_wheelwrights_yard(page, renderer, out):
+    world,yard,pottery,copper = "gyumri","Wheelwright’s Yard","Gyumri Pottery Workshop","Gyumri Coppersmith"
+    game = Path(__file__).resolve().parents[1]
+    fixtures = game/"work/full-game/checks/CityDistrictRoutes/place-routes.json"
+    fixture = json.loads(fixtures.read_bytes())["gyumri-wheelwrights-yard"]
+    study = game/"verification/arda-worlds/gyumri-wheelwrights-yard/route-study.json"
+    exits = json.loads(study.read_bytes())["continuations"]
+    records = []
+    open_archive(page,world,pottery)
+
+    def photo(label,caption,target=None):
+        if target:
+            px,_,pz,_ = page.evaluate("postcardPose")
+            face(page,math.atan2(target[0]-px,target[1]-pz))
+        card = download(page,world,caption,out/f"wheelwright-{label}.png")
+        records.append(card)
+        return card
+
+    page.locator("#inspect-scenic").click()
+    photo("rosette","Stonecutters’ rosette")
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-8,postcardPose[2]+8.15)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer=="software")
+    photo("pottery-entrance",None,(8,-4))
+    walk(page,(0,-8.85))
+    photo("workshop-sign",None,(0,-6.34))
+    for pt in fixture["cyan"]:
+        if list(pt)==[3.35,3.3]:
+            walk(page,(3.35,2.55))
+            photo("arch-gate",None,(.26,3.79))
+        walk(page,pt)
+        if list(pt)==[-5,-8]:
+            photo("carriage-arch",None,(0,-8))
+    for x,z in fixture["walk"]:
+        walk(page,(x,z))
+        if (x,z) in [(2.1,3.9),(3.45,6.19)]:
+            continue
+        expected = yard if -3.55<x<3.45 and 3.90<z<8.68 else None
+        assert ground_caption(page)==[0,expected], (x,z,ground_caption(page))
+        if (x,z)==(-.08,4.7):
+            photo("pair",yard,(-.08,7.81))
+        if (x,z)==(2.45,6.19):
+            photo("arch-return-sign",yard,(.26,4.01))
+        if (x,z)==(-.08,4.7):
+            photo("apricot-return-sign",yard,(3.34,7.90))
+        if z==5.15:
+            photo("loose-wheel" if x<0 else "finished-wheel",yard,(x,7.81))
+        if z==6.43 and x in [-2.3,1.23]:
+            complete = x>0
+            label = "seated" if complete else "open"
+            card = photo(label,yard,(.55,7.75) if complete else (-1.549,7.792))
+            close,error = magnified_postcard(page,world,yard,out/f"wheelwright-{label}-2x.png",card["pose"])
+            close["centeredCropError"] = error
+            close["wheelSurfaces"] = wheel_samples(out/close["file"],close["frame"],close["pose"],complete)
+            records.append(close)
+    court = exits["fromApricotGateThroughPotteryToArch"]
+    for pt in court:
+        walk(page,pt)
+        if pt==[4.6,9.2]:
+            walk(page,(6.3,9.2))
+            photo("court-gate",None,(3.56,7.90))
+            photo("apricot",None,(8.2,10.7))
+        if pt==[9.8,.3]:
+            photo("potter",pottery,(7.06,.73))
+    # Return along the public path through the apricot courtyard, then leave by the arch gate.
+    # Give the tree's stone ring room on the return, including when turning from the potter's wheel.
+    for pt in [(0,-8),(8,-8),(17.5,-8),(17.5,3.2),(19,5),(19,10),(12,8.2),(8.2,8.1),
+               (6.2,8.2),(4.6,9.2),*reversed(fixture["walk"]),*exits["fromArchGateThroughCoppersmithToLane"]]:
+        walk(page,pt)
+        if pt==[-6.45,-15.05]:
+            photo("coppersmith",copper,(-7.9,-16.1))
+    photo("copper-lane",None,(-4.7,-16.1))
+    limits = page.evaluate("""async () => {
+      const {locatePostcardPlaces}=await import('/postcard-places.js');
+      const layout=postcardLayout,at=locatePostcardPlaces(layout,postcardLandmark);
+      const prior=locatePostcardPlaces({...layout,rooms:layout.rooms.filter(r=>r.id!=='wheelwrights-yard')},postcardLandmark);
+      return [[[2.1,3.88],[2.1,3.9],[2.1,3.92],[3.43,6.19],[3.45,6.19],[3.47,6.19],
+        [-.08,7.81],[-3.55,6.29],[-.08,4.7,.1],[-.08,4.7,-.1]].map(([x,z,y=0])=>at({x,y,z})??null),
+        [[-.08,4.7],[9.8,.3],[-6.45,-15.05],[0,-8]].map(([x,z])=>prior({x,y:0,z})??null)];
+    }""")
+    assert limits==[[None,None,yard,yard,None,None]+[None]*4,[None,pottery,copper,None]],limits
+    records[-1]["checkedBothGatesBenchHeightAndArchive"] = True
+    print(f"PASS {renderer} {yard}",flush=True)
+    return records
+
+
+def install_postcard_observer(page):
     page.evaluate("""async () => {
       const {ArenaView}=await import('/arena.js'), render=ArenaView.prototype.render;
       ArenaView.prototype.render=function(player,...args){
@@ -1931,6 +2033,16 @@ def check(browser, origin, renderer, out):
         window.postcardText=[];
       },true);
     }""")
+
+
+def check(browser, origin, renderer, out):
+    context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.goto(origin, wait_until="domcontentloaded")
+    page.locator("#arda-intro-skip").click()
+    install_postcard_observer(page)
     page.locator("#world").select_option("seoul")
     page.locator("#inspect-lobby").click()
     ready(page,"seoul")
@@ -2007,6 +2119,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_chart_print_room(page,renderer,out))
     records.extend(check_salt_grading_shed(page,renderer,out))
     records.extend(check_pavers_yard(page,renderer,out))
+    records.extend(check_wheelwrights_yard(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

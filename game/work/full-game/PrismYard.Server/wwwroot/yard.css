@@ -339,8 +339,9 @@ dialog dd{margin:0;font-size:14px}
 #inspect-view[data-dragging] { cursor: grabbing; }
 #inspect-heading { flex: 0 0 9ch; white-space: nowrap; font: 13px/1.5 var(--mono); color: var(--paper); }
 #inspect-exposure { width: 7.5em; }
-#inspect-exposure[aria-pressed="true"], #inspect-blind[aria-pressed="true"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
-@media (any-pointer: coarse) { #inspect-exposure, #inspect-blind { min-height: 44px; } }
+#inspect-spoke { min-width: 8em; }
+#inspect-exposure[aria-pressed="true"], #inspect-blind[aria-pressed="true"], #inspect-spoke[aria-pressed="true"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+@media (any-pointer: coarse) { #inspect-exposure, #inspect-blind, #inspect-spoke { min-height: 44px; } }
 #inspect-magnify { min-width: 44px; padding-inline: 8px; font: 600 15px/1 var(--mono); }
 #inspect-magnify[aria-pressed="true"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
 @media (any-pointer: coarse) { #inspect-magnify { min-height: 44px; } }

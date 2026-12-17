@@ -34,6 +34,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "wheelwrights-yard": enclosure(-3.55, 3.45, 3.90, 8.68, 0, .025),
   "calcada-pavers-yard": enclosure(3.32, 7.98, 22.64, 28.01, 3.6, 3.625),
   "salt-grading-shed": enclosure(-19.75, -12.05, -8.64, -1.27, 0, .025),
   "stockholm-chart-print-room": enclosure(-8.81, -5.01, -3.58, 2.03, 0, .025),
@@ -85,7 +86,10 @@ export function locatePostcardPlaces(layout, landmark) {
   const featured = journalPlaceForWorld(layout.world);
   if (featured && landmark?.name) add(featured.room, landmark.name);
   if (layout.world === "cape-town") add("quay-ice-house", "Quay Ice House");
-  if (layout.world === "gyumri") add("gyumri-coppersmith", "Gyumri Coppersmith");
+  if (layout.world === "gyumri") {
+    add("gyumri-coppersmith", "Gyumri Coppersmith");
+    addFurnishedRoom("wheelwrights-yard", "Wheelwright’s Yard");
+  }
   if (layout.world === "marrakesh") add("souk-weaving-room", "Souk Weaving Room");
   if (layout.world === "melbourne") {
     add("book-exchange", "Tram Lane Book Exchange");

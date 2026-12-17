@@ -1,3 +1,4 @@
+import {withWheelwrightYard} from "./wheelwright-yard.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import plan from "../../maps/gyumri.json" with {type:"json"};
 import {instance} from "../../depot/geometry.js";
@@ -20,4 +21,4 @@ const cityWithoutStreetDetail ={
   lighting:{direction:[-.42,.78,-.46],color:"#ffebd0",ambient:"#d9e2ec"}
 };
 
-export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "gyumri");
+export const worldScene = withWheelwrightYard(withCityStreetDetail(cityWithoutStreetDetail, "gyumri"),plan);

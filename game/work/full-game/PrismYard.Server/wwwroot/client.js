@@ -366,11 +366,17 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.renderArrivalFrame=renderArrivalFrame;
     const redrawExhibit=()=>renderPose(renderedPose,renderedAt);
     const blindButton=element("inspect-blind");
+    const spokeButton=element("inspect-spoke");
+    const wheelYard=layout.rooms?.find(room=>room.id==="wheelwrights-yard");
     current.exhibitSwitch=connectPlateExposure(element("inspect-exposure"),inspectionArena,
       pose=>postcardPlace(pose)==="Photographic Plate Cabinet",redrawExhibit) ??
       connectExhibitSwitch(blindButton,inspectionArena,inspectionArena.scene?.destinationBlindScene,
         pose=>atDestinationBlind(pose) && postcardPlace(pose)==="Destination Blind Workshop",
-        stop=>{blindButton.title=stop===1 ? "Showing Glasswing Arcade" : "Showing Feather Press";},redrawExhibit);
+        stop=>{blindButton.title=stop===1 ? "Showing Glasswing Arcade" : "Showing Feather Press";},redrawExhibit) ??
+      connectExhibitSwitch(spokeButton,inspectionArena,inspectionArena.scene?.wheelwrightSpokeScene,
+        pose=>wheelYard && Math.hypot(pose.x-(wheelYard.x-1.32),pose.z-(wheelYard.z+1.28))<=1.3 &&
+          postcardPlace(pose)==="Wheelwright’s Yard",
+        position=>{spokeButton.textContent=position===1 ? "Fit spoke" : "Remove spoke";},redrawExhibit);
     walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
@@ -513,6 +519,11 @@ inspectionPanel.addEventListener("cancel",event=>{
 inspectionPanel.addEventListener("close",()=>{if(!inspectionPanel.open&&inspection)closeInspection()});
 inspectionView.addEventListener("keydown",event=>{
   if(event.altKey||event.metaKey)return;
+  if(event.code==="KeyZ" && !event.ctrlKey && inspection?.ready){
+    event.preventDefault();
+    if(!event.repeat)inspection.magnify(!inspectionArena.exploreMagnified);
+    return;
+  }
   if(event.code==="KeyJ"&&!event.repeat&&inspection?.camera?.setKey(event.code,true)){
     event.preventDefault();
     return;
