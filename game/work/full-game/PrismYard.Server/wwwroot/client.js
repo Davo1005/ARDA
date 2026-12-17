@@ -194,7 +194,7 @@ const walkGuide=connectCityWalk({
   button:element("station-walk-toggle"), panel:element("station-walk"), stop:element("station-walk-stop"),
   clue:element("station-walk-clue"), bearing:element("station-walk-bearing"), arrow:element("station-walk-arrow"),
   distance:element("station-walk-distance"), restart:element("station-walk-restart"),
-  focusView:focusInspectionAfterTravel,
+  cameraPose:()=>inspection.camera, focusView:focusInspectionAfterTravel,
   onOpen:()=>{journal.escape(); clearArrivalClue(); clearScenicReturn()}
 });
 element("journal-toggle").addEventListener("click",()=>{if(!element("field-journal").hidden)walkGuide.hide()});
@@ -367,6 +367,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const redrawExhibit=()=>renderPose(renderedPose,renderedAt);
     const blindButton=element("inspect-blind");
     const spokeButton=element("inspect-spoke");
+    const dispatchButton=element("inspect-dispatch");
+    const dispatchRoom=layout.rooms?.find(room=>room.id==="cableway-dispatch-office");
     const wheelYard=layout.rooms?.find(room=>room.id==="wheelwrights-yard");
     current.exhibitSwitch=connectPlateExposure(element("inspect-exposure"),inspectionArena,
       pose=>postcardPlace(pose)==="Photographic Plate Cabinet",redrawExhibit) ??
@@ -376,7 +378,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       connectExhibitSwitch(spokeButton,inspectionArena,inspectionArena.scene?.wheelwrightSpokeScene,
         pose=>wheelYard && Math.hypot(pose.x-(wheelYard.x-1.32),pose.z-(wheelYard.z+1.28))<=1.3 &&
           postcardPlace(pose)==="Wheelwright’s Yard",
-        position=>{spokeButton.textContent=position===1 ? "Fit spoke" : "Remove spoke";},redrawExhibit);
+        position=>{spokeButton.textContent=position===1 ? "Fit spoke" : "Remove spoke";},redrawExhibit) ??
+      connectExhibitSwitch(dispatchButton,inspectionArena,inspectionArena.scene?.dispatchOfficeScene,
+        pose=>dispatchRoom && Math.abs(pose.x-dispatchRoom.x)<=2.32 &&
+          pose.z>=dispatchRoom.z+.55 && pose.z<=dispatchRoom.z+2.15 && postcardPlace(pose)==="Cableway Dispatch Office",
+        stop=>{dispatchButton.textContent=stop===1 ? "Send to summit" : "Return to valley";},redrawExhibit);
     walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";

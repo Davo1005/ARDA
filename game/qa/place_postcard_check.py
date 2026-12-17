@@ -2004,6 +2004,129 @@ def check_wheelwrights_yard(page, renderer, out):
     return records
 
 
+def dispatch_reference(path, frame, pose, summit):
+    # The station base has a solid patch that stays legible on the tiny engraved reference.
+    station = (28.70,1.209,27.661) if summit else (25.3185,1.0895,27.661)
+    plate = (27.903,.8043,27.13) if summit else (25.55,.80593,27.13)
+    samples = projected_samples(path,frame,pose,{"station":station,"reference engraving":plate},zoom=1)
+    pigment = samples["station"]["rgb"]
+    assert 45<pigment[0]<85 and pigment[1]>pigment[0], samples
+    x,y = samples["reference engraving"]["pixel"]
+    with Image.open(path) as image:
+        patch = image.convert("RGB").crop((x-2,y-2,x+3,y+3))
+    # At handheld resolution the engraving is only a few pixels wide; MSAA blends its edges.
+    pixels = (patch.getpixel((i,j)) for i in range(5) for j in range(5))
+    matches = sum(max(abs(a-b) for a,b in zip(rgb,pigment))<=8 for rgb in pixels)
+    assert matches>=2, (path.name,samples,matches)
+    samples["matchingEngravingPixels"] = matches
+    return samples
+
+
+def dispatch_samples(path, frame, pose, summit):
+    x,y = (28.25,1.44) if summit else (25.95,1.19)
+    station = (28.6274,1.4807,27.661) if summit else (25.3185,1.0895,27.661)
+    observed = projected_samples(path,frame,pose,{
+        "brass cabin":(x,y,27.343), "recessed window":(x-.03,y+.04,27.348), "station silhouette":station})
+    brass,window,profile = (observed[k]["rgb"] for k in ("brass cabin","recessed window","station silhouette"))
+    assert brass[0]-brass[2]>45 and brass[0]-window[0]>45, observed
+    assert profile[1]>profile[0] and max(profile)<160, observed
+    return observed
+
+
+def check_dispatch_office(page, renderer, out):
+    world,office,carrier = "kestrel-cableway","Cableway Dispatch Office","Parked Inspection Carrier"
+    game = Path(__file__).resolve().parents[1]
+    fixtures = game/"work/full-game/checks/CityDistrictRoutes/place-routes.json"
+    route = json.loads(fixtures.read_bytes())["kestrel-cableway-dispatch-office"]
+    study = game/"verification/arda-worlds/kestrel-cableway-dispatch-office/route-study.json"
+    exits = json.loads(study.read_bytes())["continuations"]
+    records = []
+    open_archive(page,world,carrier)
+
+    def photo(label,caption,target=None):
+        if target:
+            px,_,pz,_ = page.evaluate("postcardPose")
+            face(page,math.atan2(target[0]-px,target[1]-pz))
+        card = download(page,world,caption,out/f"dispatch-{label}.png")
+        records.append(card)
+        return card
+
+    page.locator("#inspect-scenic").click()
+    photo("rope-splice","Haul-rope splice")
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-28.1,postcardPose[2]-9.2)<.02")
+    assert page.evaluate("postcardSoftware")==(renderer=="software")
+    action = page.locator("#inspect-dispatch")
+    for pt in route["amber"][route["amber"].index([28.1,9.85]):]:
+        walk(page,pt)
+        if pt==[28.5,14.2]:
+            assert abs(ground_caption(page)[0]-.24)<.005
+            photo("carrier-window",carrier,(1,-3.5))
+        if pt==[28.1,17.7]:
+            photo("carrier-gate",None,(28.1,22.5))
+    for x,z in route["walk"]:
+        walk(page,(x,z))
+        if (x,z) in [(28.1,22.5),(23.9,24.5)]:
+            continue
+        expected = office if 23.90<x<31.10 and 22.50<z<28.50 else None
+        assert ground_caption(page)==[0,expected], (x,z,ground_caption(page))
+        if (x,z)==(27.1,24.55):
+            photo("model",office,(27.1,27.65))
+        if (x,z)==(25.95,26.32):
+            photo("carrier-return-sign",office,(30.14,22.66))
+        if (x,z)==(28.25,26.32):
+            photo("winch-return-sign",office,(24.06,26.60))
+        if z!=25.32:
+            continue
+        summit = x>27.1
+        label = "summit" if summit else "valley"
+        walk(page,(x,25.77))
+        assert action.is_visible() and action.inner_text()=="Send to summit"
+        if summit:
+            action.click()
+            assert action.inner_text()=="Return to valley"
+        walk(page,(x,25.32))
+        wide = photo(label+"-station",office,(x,27.65))
+        wide["stationAndReference"] = dispatch_reference(out/wide["file"],wide["frame"],wide["pose"],summit)
+        walk(page,(x,25.77))
+        target = (x+(.24 if summit else -.30),27.75)
+        card = photo(label,office,target)
+        close,error = magnified_postcard(page,world,office,out/f"dispatch-{label}-2x.png",card["pose"])
+        close["centeredCropError"] = error
+        close["modelSamples"] = dispatch_samples(out/close["file"],close["frame"],close["pose"],summit)
+        records.append(close)
+        if summit:
+            action.click()
+            assert action.inner_text()=="Send to summit"
+    hall = exits["fromWestDoorThroughWinchHallToSouthStreet"]
+    for pt in hall:
+        walk(page,pt)
+        if pt==[13,3]:
+            photo("hall-directions",None,(9.49,6.38))
+        if pt==[18,24.5]:
+            photo("winch-gate",None,(23.9,24.5))
+        if pt==[-3,3]:
+            photo("winch-hall",None,(3,-2))
+    for pt in [*reversed(hall[:-1]),*reversed(route["walk"]),*exits["fromSouthDoorThroughParkedCarrierToWinchExit"]]:
+        walk(page,pt)
+        if pt==[28.5,14.2]:
+            photo("carrier-return",carrier,(28.1,11.9))
+    limits = page.evaluate("""async () => {
+      const {locatePostcardPlaces}=await import('/postcard-places.js');
+      const layout=postcardLayout,at=locatePostcardPlaces(layout,postcardLandmark);
+      const prior=locatePostcardPlaces({...layout,rooms:layout.rooms.filter(r=>r.id!=='cableway-dispatch-office')},postcardLandmark);
+      const noCounter=locatePostcardPlaces({...layout,blocks:layout.blocks.filter(b=>b.x!==27.1||b.z!==27.65)},postcardLandmark);
+      return [[[28.1,22.48],[28.1,22.50],[28.1,22.52],[23.92,24.5],[23.90,24.5],[23.88,24.5],
+        [27.1,27.65],[31.1,25.5],[27.1,24.55,.1],[27.1,24.55,-.1]].map(([x,z,y=0])=>at({x,y,z})??null),
+        [[27.1,24.55,0],[28.1,14.2,.24],[-3,3,0]].map(([x,z,y])=>prior({x,y,z})??null),
+        noCounter({x:27.1,y:0,z:24.55})??null];
+    }""")
+    assert limits==[[None,None,office,office,None,None]+[None]*4,[None,carrier,None],None],limits
+    records[-1]["gatesFloorCounterAndOriginalEditionChecked"] = True
+    print(f"PASS {renderer} {office}",flush=True)
+    return records
+
+
 def install_postcard_observer(page):
     page.evaluate("""async () => {
       const {ArenaView}=await import('/arena.js'), render=ArenaView.prototype.render;
@@ -2120,6 +2243,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_salt_grading_shed(page,renderer,out))
     records.extend(check_pavers_yard(page,renderer,out))
     records.extend(check_wheelwrights_yard(page,renderer,out))
+    records.extend(check_dispatch_office(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

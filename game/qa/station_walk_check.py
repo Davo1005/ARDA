@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "kestrel-cableway": {
+        "label": "Carrier walk", "start": [28.1, 9.2], "first_floor": .24,
+        "stops": [("Carrier window", [28.1, 14.2]), ("Dispatch doorway", [28.1, 23.65]),
+                  ("Valley station model", [25.95, 25.86])],
+    },
     "saffron-tideworks": {
         "label": "Salt walk", "start": [-43, -12], "first_floor": 2,
         "stops": [("Pan bridge", [-30.5, -12]), ("Grading screens", [-17.38, -3.75]),
@@ -178,7 +183,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         activate(page.get_by_role("button", name="Back to my spot"))
         assert feet() == before and panel.is_visible() and title.inner_text() == stop
         assert page.locator("#station-walk-clue").inner_text() == cue
-        assert bearing.get_attribute("aria-label") == direction
+        assert bearing.get_attribute("aria-label") == direction, (direction, bearing.get_attribute("aria-label"), before, feet())
         if evidence:
             page.screenshot(path=evidence/"back-at-spot.png")
         # Turning in place must immediately update the restored guide, before the next step.
@@ -266,8 +271,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     assert toggle.inner_text() == "Resume walk"
     open_walk()
     wait_at(stops[0][1])
-    if world == "saffron-tideworks":
-        assert abs(feet()[1] - 2) < .001
+    if world in ("saffron-tideworks", "kestrel-cableway"):
+        assert abs(feet()[1] - route["first_floor"]) < .001
         check_scenic_return()
     follow_to(labels[2], stops[1][1], route.get("second_floor", 0))
     loft_return = None
@@ -299,17 +304,23 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             assert title.inner_text() == labels[index + 1]
     assert page.locator("#station-walk-restart").is_visible()
     finish_clue = page.locator("#station-walk-clue").inner_text()
+    if world == "kestrel-cableway":
+        dispatch = page.locator("#inspect-dispatch")
+        for label in ("Send to summit", "Return to valley"):
+            assert dispatch.is_visible() and dispatch.inner_text() == label and "WINCH" in finish_clue
+            dispatch.tap() if phone else dispatch.click()
+        assert dispatch.get_attribute("aria-pressed") == "false"
     yard_signs = {"lisbon": ("calcada-pavers-yard", "PEDRA"), "gyumri": ("wheelwrights-yard", "WHEELS")}
     if world in yard_signs:
         room_id, sign = yard_signs[world]
         rooms = page.request.get(origin + "/api/arena?world=" + world).json()["rooms"]
         assert (sign in finish_clue) == any(room["id"] == room_id for room in rooms)
-    if world in ("yerevan", "cape-town", "saffron-tideworks"):
+    if world in ("yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway"):
         assert len(scenic_detours) == 1
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        if world in ("melbourne", "lisbon", "saffron-tideworks"):
+        if world in ("melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",

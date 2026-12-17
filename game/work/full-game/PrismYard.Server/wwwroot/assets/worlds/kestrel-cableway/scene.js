@@ -4,6 +4,7 @@ import {worldScene as hall} from "./art.js";
 import {buildInspectionCarrier,inspectionCarrierMaterials} from "./inspection-carrier.js";
 import {buildInspectionFittings,inspectionFittingsMaterials} from "./inspection-fittings.js";
 import {withLandmark} from "./scenic-detail.js";
+import {withDispatchOffice} from "./dispatch-office.js";
 import {withYardWaymarks} from "./yard-waymarks.js";
 
 const additions=[buildInspectionCarrier(plan),buildInspectionFittings()];
@@ -15,4 +16,4 @@ const carrierYard={...hall,
     arrivalClue:"Walk up the boarding plate and look through the west window for the red drive sheave."}
 };
 
-export const worldScene=withYardWaymarks(withLandmark(carrierYard));
+export const worldScene=withDispatchOffice(withYardWaymarks(withLandmark(carrierYard)),plan);

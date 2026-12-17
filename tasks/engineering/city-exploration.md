@@ -439,10 +439,19 @@ The arch lane and apricot court both lead to WHEELS. The two benches show an unf
 |---|---|---|
 | WORLD-KEYBOARD-MAGNIFIER | Exploration UI · PM 10 | While the world view has keyboard focus, press Z to inspect a detail at 2× and press it again to return to 1×. Keep the view focused, the camera steady and the movement keys available. Holding Z changes the lens once. Test each of the 24 lobby worlds and the existing wheel and touch gestures. |
 
-## Next in line
+## Kestrel dispatch office and carrier walk
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | KESTREL-CABLEWAY-DISPATCH-OFFICE | Environment art · PM 06 | Find the dispatch office from the north ramp of the inspection carrier. Match the brass carrier on a miniature cableway to the valley and summit station silhouettes. Enter from the carrier, return by the winch hall and walk both directions from each team spawn. Keep the existing carrier, tracks and viewing window accessible. |
+| KESTREL-CARRIER-WALK | Exploration UI · PM 10 | Start at the boarding plate, look out of the inspection car, then follow the north ramp and the DISPATCH door to the model cableway. Reach the counter with keyboard or touch, resume from the car, and send the miniature up to the summit and back from the same view. |
 
-On the isolated map, both teams can cross the carrier deck, enter the office from the north ramp and continue into the original winch hall. The west doorway also leads back to the carrier window. [Office and carrier routes](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/route-study.json) · [Valley and summit marker study](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/dispatch-study.jpg)
+The playable office opens off the north ramp and the winch apron. Carrier walk starts on the south boarding plate, pauses at the car window and finishes by the model valley station. The brass car travels to the summit and back from either end of the counter. Both teams walked through the two doors in both directions. [Office photographs](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/office-walk.jpg) · [Two-player routes](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/release-walk.json) · [Keyboard, phone and journal checks](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| REEDLINE-RUSH-WEAVERS-SHELTER | Environment art · PM 06 | Follow the garden path from the sedge-pool bird hide to a rush-weaving shelter. Find where a loose strip would cross the last row of a partly woven mat; compare the finished edge at 2×. Take the second gate back toward the herbarium mounting house. Walk both directions from each team spawn and preserve the original bird hide and herbarium visits. |
+
+The isolated meadow route connects the bird hide, shelter and mounting house from both team spawns. At the bench the partly woven mat leaves twelve crossings open, and the finished sample shows the same strip woven through the last row. The next task is to integrate these studies into the playable Reedline map. [Meadow route study](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/route-study.json) · [Weaving bench study](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/weave-study.jpg)

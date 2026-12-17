@@ -25,8 +25,8 @@ function followArrow(layout, checkpoint, headingDegrees, walk) {
   for (const name of ["button", "panel", "stop", "clue", "bearing", "arrow", "distance", "restart"]) {
     controls[name] = new WalkControl();
   }
-  const guide = connectCityWalk({...controls, onOpen() {}, focusView() {}});
   let camera;
+  const guide = connectCityWalk({...controls, cameraPose: () => camera, onOpen() {}, focusView() {}});
   guide.ready(layout, {}, pose => { camera = new SoloCamera(layout, pose); });
   assert.ok(guide.startFromJournal());
   camera.yaw = headingDegrees * Math.PI / 180;
@@ -57,6 +57,7 @@ function followArrow(layout, checkpoint, headingDegrees, walk) {
 
 // Each pair of saved stops approaches a tight turn from different starting points.
 const walks = [
+  {world: "kestrel-cableway", completion: "Carrier walk complete", checkpoints: [0, 1, 2], degreeStep: 2, commandLimit: 160},
   {world: "saffron-tideworks", completion: "Salt walk complete", checkpoints: [2, 3], degreeStep: 3, commandLimit: 175},
   {world: "lisbon", completion: "Bakery walk complete", checkpoints: [1, 2], degreeStep: 1, commandLimit: 570}
 ];

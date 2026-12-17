@@ -34,6 +34,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "cableway-dispatch-office": enclosure(23.90, 31.10, 22.50, 28.50, 0, .025),
   "wheelwrights-yard": enclosure(-3.55, 3.45, 3.90, 8.68, 0, .025),
   "calcada-pavers-yard": enclosure(3.32, 7.98, 22.64, 28.01, 3.6, 3.625),
   "salt-grading-shed": enclosure(-19.75, -12.05, -8.64, -1.27, 0, .025),
@@ -146,6 +147,9 @@ export function locatePostcardPlaces(layout, landmark) {
   }
   const deck = layout.world === "saffron-tideworks" && raisedFloor("salt-pan-footbridge");
   if (layout.world === "kestrel-cableway") {
+    const hasDispatchCounter = layout.blocks?.some(b => Math.abs(b.x-27.1)<.001 && Math.abs(b.z-27.65)<.001 &&
+      Math.abs(b.w-4.8)<.001 && Math.abs(b.d-1.08)<.001);
+    if (hasDispatchCounter) addFurnishedRoom("cableway-dispatch-office", "Cableway Dispatch Office");
     const floor = raisedFloor("parked-inspection-carrier");
     if (floor) add("parked-inspection-carrier", "Parked Inspection Carrier",
       enclosure(26.30, 29.90, 11.90, 16.50, floor.startY, floor.startY + .025));

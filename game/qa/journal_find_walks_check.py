@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "kestrel-cableway": "Carrier walk",
     "saffron-tideworks": "Salt walk",
     "seoul": "Kiln walk",
     "montreal": "Bicycle walk",
@@ -104,13 +105,13 @@ def check(browser, origin, width, height, output):
         }""")
         assert initial["firstButtonFullyVisible"] and initial["journalCanvas"]>=64 and initial["arrowsReachable"], initial
         # The last walk can be brought into view inside the scrolling journal and tapped.
-        action("saffron-tideworks").scroll_into_view_if_needed()
-        assert action("saffron-tideworks").evaluate("""b => {
+        action("kestrel-cableway").scroll_into_view_if_needed()
+        assert action("kestrel-cableway").evaluate("""b => {
             const r=b.getBoundingClientRect(), p=b.closest('#field-journal').getBoundingClientRect();
             return r.height>=44 && r.top>=p.top && r.bottom<=p.bottom+1 &&
                 b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
         }""")
-        photo("salt-directory")
+        photo("carrier-directory")
     else:
         menu.focus()
         page.keyboard.press("Tab")
@@ -126,6 +127,12 @@ def check(browser, origin, width, height, output):
     activate(back)
     ready(page, "Seoul")
     assert pose() == original and page.locator("#world").input_value() == "seoul"
+
+    start("kestrel-cableway", "Kestrel Cableway")
+    expect(stop).to_have_text("Stop 1 of 3 · Carrier window")
+    activate(back)
+    ready(page, "Seoul")
+    assert pose() == original
 
     # A visit to the entrance stays a visit, even for a city with a guide.
     journal("all")

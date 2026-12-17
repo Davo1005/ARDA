@@ -1,0 +1,232 @@
+{
+  "world": "reedline-conservatory",
+  "place": "Rush Weaver’s Shelter",
+  "stage": "Isolated route and siting trial",
+  "site": "A sheltered work surface in the open meadow between the bird hide and the sedge mounting house. The garden approach follows the existing hide boardwalk south to its meadow spur. From the other gate, pass west of the reed fan turn and follow the older flagged meadow path back through the mounting house.",
+  "baselineMapSha256": "0abc2aebf0aa4f85c685f44e740781f70fb09d949f324b797ccb314d7883f643",
+  "baselineRevision": "011f3e4ffada8020619e9648a1c02275ebf8217c2b12ca068e173432cb0ee589",
+  "addedRoom": {
+    "id": "rush-weavers-shelter",
+    "x": -14.95,
+    "z": 27.4
+  },
+  "addedBlocks": [
+    {"id": "rush-meadow-west", "kind": "rush-curb", "x": -18.38, "z": 25.6, "w": 1.24, "d": 0.2, "h": 0.84},
+    {"id": "rush-meadow-east", "kind": "rush-curb", "x": -13.42, "z": 25.6, "w": 4.44, "d": 0.2, "h": 0.84},
+    {"id": "rush-garden-south", "kind": "rush-curb", "x": -11.3, "z": 26.68, "w": 0.2, "d": 1.96, "h": 0.84},
+    {"id": "rush-garden-north", "kind": "rush-curb", "x": -11.3, "z": 30.44, "w": 0.2, "d": 1.32, "h": 0.84},
+    {"id": "rush-north-curb", "kind": "rush-curb", "x": -15.1, "z": 31.2, "w": 7.8, "d": 0.2, "h": 0.84},
+    {"id": "rush-west-curb", "kind": "rush-curb", "x": -18.9, "z": 28.4, "w": 0.2, "d": 5.4, "h": 0.84},
+    {"id": "rush-weaving-bench", "kind": "furniture", "x": -14.95, "z": 30.38, "w": 5.04, "d": 1.14, "h": 2.55}
+  ],
+  "addedDoors": [
+    {"id": "rush-garden-gate", "axis": "z", "x": -11.3, "z": 28.72, "width": 2.12, "height": 2.62},
+    {"id": "rush-meadow-gate", "axis": "x", "x": -16.7, "z": 25.6, "width": 2.12, "height": 2.62}
+  ],
+  "routeFixture": {
+    "city": "reedline-conservatory",
+    "room": "rush-weavers-shelter",
+    "solid": "rush-weaving-bench",
+    "additionalSolids": ["rush-meadow-west", "rush-meadow-east", "rush-garden-south", "rush-garden-north", "rush-north-curb", "rush-west-curb"],
+    "cyan": [[-16, -9], [-16, 21], [2, 21], [2, 32.8], [7.8, 32.8], [7.8, 35], [7.8, 36.4], [7.8, 39.6], [8.85, 39.6], [7.8, 38.92], [4.79, 38.92], [2, 38.92], [2, 36.0], [2, 28.72], [-9.98, 28.72]],
+    "amber": [[2, 21], [2, 32.8], [7.8, 32.8], [7.8, 35], [7.8, 36.4], [7.8, 39.6], [8.85, 39.6], [7.8, 38.92], [4.79, 38.92], [2, 38.92], [2, 36.0], [2, 28.72], [-9.98, 28.72]],
+    "walk": [[-9.98, 28.72], [-11.3, 28.72], [-12.38, 28.72], [-13.68, 28.0], [-13.68, 29.05], [-14.95, 27.4], [-16.22, 28.0], [-16.22, 29.05], [-16.7, 26.8], [-16.7, 25.6], [-16.7, 24.48]],
+    "reverseApproaches": {
+      "cyan": [[-10, -9], [-6, -9], [-10, -9], [-16, -9], [-16, 16.7], [-22.7, 16.7], [-22.7, 8], [-22.7, 8], [-23.9, 8], [-24.94, 8], [-25.22, 9.42], [-27.75, 9.65], [-29.8, 8.53], [-30.13, 10.59], [-28.1, 11.32], [-26.25, 11.3], [-26.25, 12.9], [-26.25, 15.1], [-26.25, 16.7], [-26.25, 22.7], [-19.9, 22.7], [-16.7, 23.95], [-16.7, 24.48]],
+      "amber": [[2, 15], [2, 6], [3, 6], [3, 0], [3, -9], [-6, -9], [-10, -9], [-16, -9], [-16, 16.7], [-22.7, 16.7], [-22.7, 8], [-22.7, 8], [-23.9, 8], [-24.94, 8], [-25.22, 9.42], [-27.75, 9.65], [-29.8, 8.53], [-30.13, 10.59], [-28.1, 11.32], [-26.25, 11.3], [-26.25, 12.9], [-26.25, 15.1], [-26.25, 16.7], [-26.25, 22.7], [-19.9, 22.7], [-16.7, 23.95], [-16.7, 24.48]]
+    }
+  },
+  "continuations": {
+    "fromMeadowGateThroughMountingHouseToGardenFork": [[-16.7, 23.95], [-19.9, 22.7], [-26.25, 22.7], [-26.25, 16.7], [-26.25, 15.1], [-26.25, 12.9], [-26.25, 11.3], [-28.1, 11.32], [-30.13, 10.59], [-29.8, 8.53], [-27.75, 9.65], [-25.22, 9.42], [-24.94, 8], [-23.9, 8], [-22.7, 8], [-22.7, 16.7], [-16.0, 16.7]],
+    "fromGardenGateThroughBirdHideToMistGallery": [[2, 28.72], [2, 36.0], [2, 38.92], [4.79, 38.92], [7.8, 38.92], [8.85, 39.6], [7.8, 39.6], [7.8, 36.4], [7.8, 35], [7.8, 32.8], [2, 32.8], [2, 21], [2, 15], [2, 6]]
+  },
+  "readingPositions": {
+    "pair": [-14.95, 0, 27.4],
+    "unfinished": [-16.22, 0, 28.0],
+    "complete": [-13.68, 0, 28.0],
+    "unfinishedDetail": [-16.22, 0, 29.05],
+    "finishedDetail": [-13.68, 0, 29.05],
+    "yaw": 0
+  },
+  "acceptance": [
+    "Walk both directions from both original team spawns. Reach the shelter by actually passing through the bird hide and leave through the sedge mounting house; then make the opposite journey via the mounting house, hide and mist gallery.",
+    "Compare partially woven rushes and the finished sample. Both close positions and the paired exhibit are available at native standing height from the clear work aisle.",
+    "Retain the seed library, mist gallery, old cabin shutters and heron line, mounted sedge sheets, existing reed fan landmark and paths; all original spawn slots and entrances remain reachable."
+  ],
+  "implementationNote": "The original interiorScene plan filter must exclude rush- fixtures and both new gates when integrating a future release. The playable game is unchanged in this study.",
+  "verification": {
+    "method": "Sealed 5392 WorldCatalog and Player.Move at 60 Hz against the isolated Reedline candidate. Continuous grounded walking from both original team spawns through the old rooms, both gates and a different original venue on departure.",
+    "serverSha256": "35edaa9e5e35ca658ba1cd3f929c213516feeaa6ea924b0e5ea2d1c525aa4a28",
+    "studyMapSha256": "d5a81661d6ae0516747b4cbb62a588faa026f269e493a70e0ea7570ea84f4d2c",
+    "traversals": [
+      {
+        "team": "cyan",
+        "entry": "garden",
+        "exit": "meadow",
+        "approachPeak": 0,
+        "stops": 11,
+        "metres": 14.02,
+        "ticks": 858,
+        "returnKey": "fromMeadowGateThroughMountingHouseToGardenFork",
+        "returnStops": 17,
+        "returnMetres": 51.67,
+        "returnFeet": [-16.011, 0, 16.7]
+      },
+      {
+        "team": "cyan",
+        "entry": "meadow",
+        "exit": "garden",
+        "approachPeak": 0,
+        "stops": 11,
+        "metres": 14.02,
+        "ticks": 858,
+        "returnKey": "fromGardenGateThroughBirdHideToMistGallery",
+        "returnStops": 14,
+        "returnMetres": 69.6,
+        "returnFeet": [2, 0, 6.011]
+      },
+      {
+        "team": "amber",
+        "entry": "garden",
+        "exit": "meadow",
+        "approachPeak": 0,
+        "stops": 11,
+        "metres": 14.02,
+        "ticks": 858,
+        "returnKey": "fromMeadowGateThroughMountingHouseToGardenFork",
+        "returnStops": 17,
+        "returnMetres": 51.67,
+        "returnFeet": [-16.011, 0, 16.7]
+      },
+      {
+        "team": "amber",
+        "entry": "meadow",
+        "exit": "garden",
+        "approachPeak": 0,
+        "stops": 11,
+        "metres": 14.02,
+        "ticks": 858,
+        "returnKey": "fromGardenGateThroughBirdHideToMistGallery",
+        "returnStops": 14,
+        "returnMetres": 69.6,
+        "returnFeet": [2, 0, 6.011]
+      }
+    ],
+    "doors": [
+      {"id": "rush-garden-gate", "physicalClearSpan": 2.12, "discCentreSpan": 1.22, "jambProbes": 4},
+      {"id": "rush-meadow-gate", "physicalClearSpan": 2.12, "discCentreSpan": 1.22, "jambProbes": 4}
+    ],
+    "blockedSolidCentres": 7,
+    "contacts": [
+      {"x": -16.22, "ticks": 180, "stopZ": 29.36, "floor": 0},
+      {"x": -13.68, "ticks": 180, "stopZ": 29.36, "floor": 0}
+    ],
+    "spawnCount": 16,
+    "minSpawnToStudyClearanceMetres": 3.75,
+    "originalTeamWalks": 16,
+    "renderedGeometry": {
+      "scope": "Sealed original world plus the proposed collision envelopes. The exhibit gallery provides exact player-eye views of the rush samples.",
+      "overlappingPriorFacesAbovePaving": 0,
+      "gateCrossSections": [
+        {"id": "rush-garden-gate", "rays": 2450},
+        {"id": "rush-meadow-gate", "rays": 2450},
+        {"id": "entry", "rays": 18},
+        {"id": "inside", "rays": 18},
+        {"id": "exit", "rays": 18},
+        {"id": "hide-boardwalk-door", "rays": 18},
+        {"id": "hide-garden-door", "rays": 18},
+        {"id": "herbarium-garden-door", "rays": 18},
+        {"id": "herbarium-meadow-door", "rays": 18}
+      ],
+      "originalMeshes": 16,
+      "originalPlacements": 17,
+      "retainedVisit": "Sedge Pool Bird Hide",
+      "retainedScenic": "Pressed reed herbarium",
+      "branchClearance": [
+        {"label": "garden boardwalk to the east gate", "bodyHeightSightlines": 48},
+        {"label": "meadow door past the reed fan to the south gate", "bodyHeightSightlines": 84}
+      ],
+      "existingViews": [
+        {
+          "label": "heron bill from the hide",
+          "eye": [7.8, 1.62, 38.92],
+          "mesh": "reedline-hide-wildlife",
+          "material": "heronBill",
+          "point": [9.0357, 2.0429, 49.9402]
+        },
+        {
+          "label": "field sheet from the hide",
+          "eye": [8.85, 1.62, 39.6],
+          "mesh": "reedline-hide-wildlife",
+          "material": "sketchPaper",
+          "point": [9.5983, 0.7908, 40.3787]
+        },
+        {
+          "label": "mounted sedge on the garden side",
+          "eye": [-29.8, 1.62, 8.53],
+          "mesh": "reedline-mounting-specimens",
+          "material": "mountPage",
+          "point": [-31.555, 1.8339, 7.8715]
+        },
+        {
+          "label": "second pressed sedge",
+          "eye": [-30.13, 1.62, 10.59],
+          "mesh": "reedline-mounting-specimens",
+          "material": "mountPage",
+          "point": [-31.555, 1.8336, 10.0813]
+        },
+        {
+          "label": "original pressed reed Scenic",
+          "eye": [-13.95, 1.62, -10.4],
+          "mesh": "reedline-conservatory-scenic-detail",
+          "material": "reedline-conservatory-detail-stem",
+          "point": [-10.375, 0.7923, -12.3472]
+        },
+        {
+          "label": "reed fan from meadow path",
+          "eye": [-19.9, 1.62, 22.7],
+          "mesh": "rl-reed-fan-turn",
+          "material": "rlGreen",
+          "point": [-16.4842, 3.2727, 21]
+        },
+        {
+          "label": "seed cabinet",
+          "eye": [-6, 1.62, -9],
+          "mesh": "rl-seed-cabinets",
+          "material": "rlPaper",
+          "point": [9.7445, 0.8, -5.0167]
+        },
+        {
+          "label": "mist gallery reed leaves",
+          "eye": [3, 1.62, 6],
+          "mesh": "rl-leaf-studies",
+          "material": "rlSage",
+          "point": [-8.26, 3.0108, 14.6731]
+        }
+      ],
+      "workingAisle": [
+        {
+          "name": "pair to unfinished",
+          "eye": [-14.95, 1.62, 27.4],
+          "raysToExhibitEnvelope": 9
+        },
+        {
+          "name": "pair to finished",
+          "eye": [-14.95, 1.62, 27.4],
+          "raysToExhibitEnvelope": 9
+        },
+        {
+          "name": "unfinished close",
+          "eye": [-16.22, 1.62, 29.05],
+          "raysToExhibitEnvelope": 9
+        },
+        {
+          "name": "finished close",
+          "eye": [-13.68, 1.62, 29.05],
+          "raysToExhibitEnvelope": 9
+        }
+      ]
+    },
+    "gridReachability": {"gridSpacingMetres": 0.25, "oldReachableCells": 141958, "newReachableCells": 141462, "removedByActualSolids": 496, "formerlyReachableOpenCellsDisconnected": 0}
+  }
+}
