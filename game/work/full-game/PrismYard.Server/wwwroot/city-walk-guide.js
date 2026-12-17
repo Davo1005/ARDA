@@ -10,6 +10,7 @@ import {bookWalk} from "./melbourne-book-walk.js";
 import {marketWalk} from "./tokyo-market-walk.js";
 import {stationWalk} from "./yerevan-station-walk.js";
 import {carrierWalk} from "./kestrel-carrier-walk.js";
+import {overflowWalk} from "./cloudbell-overflow-walk.js";
 import {quayWalk} from "./harbor-quay-walk.js";
 import {weaverWalk} from "./reedline-weaver-walk.js";
 import {saltWalk} from "./saffron-salt-walk.js";
@@ -29,6 +30,7 @@ const walks = {
   "saffron-tideworks": saltWalk,
   "kestrel-cableway": carrierWalk,
   harbor: quayWalk,
+  "cloudbell-conservatory": overflowWalk,
   "reedline-conservatory": weaverWalk
 };
 

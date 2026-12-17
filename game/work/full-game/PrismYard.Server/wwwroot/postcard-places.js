@@ -34,6 +34,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "fern-nursery": enclosure(6.48, 13.40, 22.40, 28.77, 0, .025),
   "rush-weavers-shelter": enclosure(-18.90, -11.30, 25.60, 31.20, 0, .025),
   "cableway-dispatch-office": enclosure(23.90, 31.10, 22.50, 28.50, 0, .025),
   "wheelwrights-yard": enclosure(-3.55, 3.45, 3.90, 8.68, 0, .025),
@@ -87,6 +88,9 @@ export function locatePostcardPlaces(layout, landmark) {
   }
   const featured = journalPlaceForWorld(layout.world);
   if (featured && landmark?.name) add(featured.room, landmark.name);
+  if (layout.world === "cloudbell-conservatory" && hasFurnishing(10, 27.97, 3.64, .94)) {
+    addFurnishedRoom("fern-nursery", "Fern Propagation Nursery");
+  }
   if (layout.world === "cape-town") add("quay-ice-house", "Quay Ice House");
   if (layout.world === "gyumri") {
     add("gyumri-coppersmith", "Gyumri Coppersmith");

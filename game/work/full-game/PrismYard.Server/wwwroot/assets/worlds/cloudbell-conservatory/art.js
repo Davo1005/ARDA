@@ -75,7 +75,7 @@ function glazedWall(wall) {
 }
 const walls=plan.blocks.filter(block=>block.kind==="wall");
 for(const wall of walls)glazedWall(wall);
-for(const door of plan.doors) {
+for(const door of plan.doors.filter(d=>d.id==="west-entry"||d.id==="east-exit")) {
   const halfWidth=door.width/2, x=door.x,z=door.z;
   for(const side of [-1,1]) {
     box(hall,"darkFrame",x,door.height/2,z+side*(halfWidth+.10),.52,door.height,.2);

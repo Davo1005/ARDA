@@ -8,8 +8,14 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "cloudbell-conservatory": {
+        "label": "Overflow walk", "start": [21.8, 13.5], "first_floor": 0,
+        "stops": [("Copper cups", [18.65, 19.05]), ("Trough overflow", [16.12, 28.65]),
+                  ("Propagation bench", [10.89, 25.75])],
+        "journal_city": "Cloudbell Conservatory",
+    },
     "harbor": {
-        "label": "Quay walk", "start": [10, -5.4], "first_floor": 0, "third_floor": .54,
+        "label": "Quay walk", "start": [10, -5.4], "first_floor": 0, "third_floor": .54, "journal_city": "Harbor",
         "stops": [("Torn net", [11.55, -1.60]), ("North gangway", [2.42, -7.85]),
                   ("Tide staff", [3.05, -13.58])],
     },
@@ -287,16 +293,16 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     lobby.click()
     toggle.wait_for()
     assert toggle.inner_text() == "Resume walk"
-    if world == "harbor":
+    if "journal_city" in route:
         activate(page.locator("#journal-toggle"))
         page.locator("#journal-filter").select_option("walks")
-        resume = page.get_by_role("button", name="Resume Quay walk · Harbor")
+        resume = page.get_by_role("button", name=f"Resume {route['label']} · {route['journal_city']}")
         activate(resume)
         assert panel.is_visible() and title.inner_text() == labels[1]
     else:
         open_walk()
     wait_at(stops[0][1])
-    if world in ("harbor", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+    if world in ("cloudbell-conservatory", "harbor", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert abs(feet()[1] - route["first_floor"]) < .001
         check_scenic_return()
     follow_to(labels[2], stops[1][1], route.get("second_floor", 0))
@@ -346,12 +352,12 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         room_id, sign = yard_signs[world]
         rooms = page.request.get(origin + "/api/arena?world=" + world).json()["rooms"]
         assert (sign in finish_clue) == any(room["id"] == room_id for room in rooms)
-    if world in ("harbor", "yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+    if world in ("cloudbell-conservatory", "harbor", "yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert len(scenic_detours) == 1
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        if world in ("harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+        if world in ("cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",
@@ -399,7 +405,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
                       reloadedCompleted=True, replayed=True, finishClue=finish_clue, browserErrors=errors)
         if scenic_detours:
             record["scenicDetours"] = scenic_detours
-        if world == "harbor":
+        if "journal_city" in route:
             record["resumedFromJournal"] = True
         if loft_return is not None:
             record["loftReturnFromTokyo"] = loft_return

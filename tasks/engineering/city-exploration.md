@@ -467,11 +467,18 @@ The playable shelter now connects the bird hide to the mounting house. From the 
 
 The playable landing joins the north gangway to the dry east ramp. Both teams can walk up, meet at the raised staff and return to the net shed or breakwater. Quay walk begins at the torn net and resumes at the previous stop through the journal. A standing photo on the deck carries its own place name. [In-game views](../../game/verification/arda-worlds/harbor-pilot-landing/landing-walk.jpg) · [Two-team routes](../../game/verification/arda-worlds/harbor-pilot-landing/release-walk.json) · [Player checks](../../game/verification/arda-worlds/harbor-pilot-landing/playtest.json)
 
-## Next in line
+## Cloudbell fern nursery and Overflow walk
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | CLOUDBELL-FERN-NURSERY | World design · PM 06 | Follow the overflow from the rain-chain court to a fern nursery. At the propagation bench, compare a tightly curled fiddlehead with an open frond and find matching pairs of leaflets at 2×. Connect the bench to the court and the conservatory paths by separate gates, test both teams in both directions, and preserve the copper rain chain and fog chimes. |
 | CLOUDBELL-OVERFLOW-WALK | Exploration UI · PM 10 | Connect the hanging copper cups, the trough overflow and the new propagation bench in a three-stop walk. Give the player a clue at the overflow where the path leaves the court. Finish beside the two pots with a view of the open frond, and resume from the last stop through the journal on keyboard and touch. |
+| WORLD-POSTCARD-SHORTCUT | Exploration UI · PM 10 | In any Explore world, press P over the camera to save the current frame and place caption during a walk. Keep movement focus, handle a held key once, and retain the regular save button for touch players. Check ordinary frames, a magnified landmark, and an animated scene. |
 
-In the isolated nursery both teams reached the bench from the overflow and the conservatory, then continued through the other gate. The prototype places a coiled young shoot next to an open frond with eight pairs of leaflets. The next release should connect the existing trough, both gate signs and the potting bench in the playable world, add its place caption and check that players can still reach the original Cloudbell rain chain and fog chimes. [Gate and route study](../../game/verification/arda-worlds/cloudbell-fern-nursery/route-study.json) · [Fern photographs](../../game/verification/arda-worlds/cloudbell-fern-nursery/fern-study.jpg)
+Players can now reach the nursery through the overflow gate or from the conservatory. Overflow walk starts at the copper cups and follows the trough to the propagation bench. A photo from inside the gates carries the nursery name. Both teams walked the courtyard and returned to the old rain chain or fog chimes. [Nursery photographs](../../game/verification/arda-worlds/cloudbell-fern-nursery/nursery-walk.jpg) · [Team routes](../../game/verification/arda-worlds/cloudbell-fern-nursery/release-walk.json) · [World postcards and guided walk checks](../../game/verification/arda-worlds/cloudbell-fern-nursery/playtest.json)
+
+## Next after Cloudbell
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| KILN-MOSAIC-SETTERS-WORKSHOP | World design · PM 06 | Walk from the glazed samples into a roofed mosaic workshop, then take a second door back to the kiln arcade. At a sloped worktable, compare a blue-and-honey rosette with a partly laid one. From standing eye height at 2× find the loose, shaped piece that fits its missing petal. Walk both entrances and exits from both team spawns and preserve the fired tiles and original cone display. |

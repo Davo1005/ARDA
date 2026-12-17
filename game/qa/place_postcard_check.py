@@ -2354,6 +2354,88 @@ def check_pilot_landing(page, renderer, out):
     return records
 
 
+def fern_readings(path, frame, pose, frond, zoom):
+    points = ({"left leaflet":(10.6782,1.3579,27.9638),"right leaflet":(11.1506,1.3547,27.9371)}
+              if frond else {"curled stem":(9.0527,1.4621,27.9083),"central opening":(9.17,1.419,27.937)})
+    samples = projected_samples(path,frame,pose,points,zoom)
+    for name,point in samples.items():
+        r,g,b = point["rgb"]
+        green = g>r+10 and g>b+25
+        assert green==(name!="central opening"),(path.name,name,samples)
+    return samples
+
+
+def check_fern_nursery(page, renderer, out):
+    world,nursery,court = "cloudbell-conservatory","Fern Propagation Nursery","Rain Chain Court"
+    game = Path(__file__).resolve().parents[1]
+    route = json.loads((game/"work/full-game/checks/CityDistrictRoutes/place-routes.json").read_bytes())["cloudbell-fern-nursery"]
+    study = game/"verification/arda-worlds/cloudbell-fern-nursery/route-study.json"
+    exits = json.loads(study.read_bytes())["continuations"]
+    open_archive(page,world,court)
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-21.8,postcardPose[2]-13.5)<.02")
+    assert page.evaluate("postcardSoftware")==(renderer=="software")
+    records = []
+
+    def photo(label,name,target=None):
+        if target:
+            x,_,z,_ = page.evaluate("postcardPose")
+            face(page,math.atan2(target[0]-x,target[1]-z))
+        card = download(page,world,name,out/f"fern-{label}.png")
+        records.append(card)
+        return card
+
+    for pt in route["amber"][route["amber"].index([21.8,13.5]):]:
+        walk(page,pt)
+        if pt==[20.1,16]:
+            photo("copper-chain",court,(16.6,19.1))
+        if pt==[16.12,28.5]:
+            photo("overflow",court,(13.53,25.68))
+    for x,z in route["walk"]:
+        walk(page,(x,z))
+        if (x,z) not in [(13.4,27.12),(9.48,22.4)]:
+            expected = nursery if x<13.4 and z>22.4 else None
+            assert ground_caption(page)==[0,expected],(x,z,ground_caption(page))
+        if (x,z)==(10,24.72):
+            photo("both-pots",nursery,(10,27.97))
+        if x in (9.11,10.89):
+            frond = x>10
+            label = "open-frond" if frond else "fiddlehead"
+            walk(page,(x,25.10 if frond else 25.58))
+            wide = photo(label,nursery,(x+.05,27.97))
+            close,error = magnified_postcard(page,world,nursery,out/f"fern-{label}-2x.png",wide["pose"])
+            close["centeredCropError"] = error
+            for card,zoom in [(wide,1),(close,2)]:
+                card["specimen"] = fern_readings(out/card["file"],card["frame"],card["pose"],frond,zoom)
+            records.append(close)
+    hall = exits["conservatoryToFogChimes"]
+    for pt in hall:
+        walk(page,pt)
+        if pt==[9.48,18.7]:
+            photo("conservatory-gate",None,(10.91,22.27))
+        if pt==[-16.25,-.7]:
+            face(page,1.05947)
+            photo("fog-chimes","Fog chimes")
+    for pt in [*reversed(hall[:-1]),*reversed(route["walk"]),*exits["overflowToRainCourtAndSeedHall"]]:
+        walk(page,pt)
+        if pt==[18.7,20.3]:
+            photo("court-return",court,(16.6,19.1))
+    face(page,1.05947)
+    photo("seed-hall","Fog chimes")
+    limits = page.evaluate("""async () => {
+      const {locatePostcardPlaces}=await import('/postcard-places.js');
+      const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+      const noBench=locatePostcardPlaces({...layout,blocks:layout.blocks.filter(b=>b.x!==10||b.z!==27.97)},postcardLandmark);
+      const old=locatePostcardPlaces({...layout,rooms:layout.rooms.filter(r=>r.id!=='fern-nursery')},postcardLandmark);
+      return [[[13.42,27.12],[13.40,27.12],[13.38,27.12],[9.48,22.42],[9.48,22.40],[9.48,22.38],
+        [10,27.97],[13.4,24.195],[6.48,25.585],[10,24.72,-.1],[10,24.72,.1]].map(([x,z,y=0])=>at({x,y,z})??null),
+        noBench({x:10,y:0,z:24.72})??null,old({x:10,y:0,z:24.72})??null,old({x:18.8,y:0,z:22})??null];
+    }""")
+    assert limits==[[None,None,nursery,nursery,None,None]+[None]*5,None,None,court],limits
+    print(f"PASS {renderer} {nursery}",flush=True)
+    return records
+
+
 def install_postcard_observer(page):
     page.evaluate("""async () => {
       const {ArenaView}=await import('/arena.js'), render=ArenaView.prototype.render;
@@ -2473,6 +2555,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_dispatch_office(page,renderer,out))
     records.extend(check_rush_weavers_shelter(page,renderer,out))
     records.extend(check_pilot_landing(page,renderer,out))
+    records.extend(check_fern_nursery(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

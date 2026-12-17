@@ -82,6 +82,12 @@ export function connectExplorePostcard(view, button, status, preview) {
     });
   });
 
+  view.addEventListener("keydown", event => {
+    if (event.code !== "KeyP" || event.ctrlKey || event.metaKey || event.altKey || !current) return;
+    event.preventDefault();
+    if (!event.repeat) button.click();
+  });
+
   button.addEventListener("click", async () => {
     const visit = current;
     if (!visit || button.disabled) return;
