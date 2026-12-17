@@ -294,6 +294,17 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                       "turnedPose":turned, "resetPose":returned, "scenicPostcard":photo, "afterTurn":after_turn,
                       "magnifier":zoom}
             record["headings"] = {"lobby":lobby_heading, "landmark":expected_heading(first[3]), "afterTurn":turned_heading}
+            if world == "reedline-conservatory":
+                # Save in the same browser task as the turn. Facing away from
+                # the herbarium should immediately drop its scenic caption.
+                venue = page.evaluate("placeAtCamera()")
+                card = download(page,world,venue,postcards/"reedline-north.png",lambda: page.evaluate("""() => {
+                    document.querySelector('#inspect-heading').click();
+                    document.querySelector('#inspect-postcard').click();
+                }"""))
+                assert card["pose"] == [*first[:3], 0] and check_heading(page) == "Facing N"
+                expect(clue).to_be_hidden()
+                record["northPostcard"] = card
             # Repeated scenic visits keep the first departure, even after movement and dismissing its clue.
             activate(back_to_spot)
             expect(back_to_spot).to_be_hidden()

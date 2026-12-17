@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "reedline-conservatory": "Weaver walk",
     "kestrel-cableway": "Carrier walk",
     "saffron-tideworks": "Salt walk",
     "seoul": "Kiln walk",
@@ -105,13 +106,13 @@ def check(browser, origin, width, height, output):
         }""")
         assert initial["firstButtonFullyVisible"] and initial["journalCanvas"]>=64 and initial["arrowsReachable"], initial
         # The last walk can be brought into view inside the scrolling journal and tapped.
-        action("kestrel-cableway").scroll_into_view_if_needed()
-        assert action("kestrel-cableway").evaluate("""b => {
+        action("reedline-conservatory").scroll_into_view_if_needed()
+        assert action("reedline-conservatory").evaluate("""b => {
             const r=b.getBoundingClientRect(), p=b.closest('#field-journal').getBoundingClientRect();
             return r.height>=44 && r.top>=p.top && r.bottom<=p.bottom+1 &&
                 b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
         }""")
-        photo("carrier-directory")
+        photo("weaver-directory")
     else:
         menu.focus()
         page.keyboard.press("Tab")
@@ -130,6 +131,12 @@ def check(browser, origin, width, height, output):
 
     start("kestrel-cableway", "Kestrel Cableway")
     expect(stop).to_have_text("Stop 1 of 3 · Carrier window")
+    activate(back)
+    ready(page, "Seoul")
+    assert pose() == original
+
+    start("reedline-conservatory", "Reedline Conservatory")
+    expect(stop).to_have_text("Stop 1 of 3 · Hide shutters")
     activate(back)
     ready(page, "Seoul")
     assert pose() == original

@@ -13,11 +13,12 @@ export const mountingHouseMaterials = Object.fromEntries(
 const glyphs = {
   A:["010","101","111","101","101"], D:["110","101","101","101","110"],
   E:["111","100","110","100","111"], G:["011","100","101","101","011"],
+  H:["101","101","111","101","101"], I:["111","010","010","010","111"], V:["10001","10001","10001","01010","00100"],
   M:["10001","11011","10101","10001","10001"], N:["1001","1101","1011","1001","1001"],
   O:["010","101","101","101","010"], R:["110","101","110","101","101"],
   S:["011","100","010","001","110"], W:["10001","10001","10101","10101","01010"]
 };
-function letters(model,word,pitch,point) {
+export function letters(model,word,pitch,point) {
   let u = -(Array.from(word).reduce((n,ch) => n + glyphs[ch][0].length + 1,0) - 1) * pitch / 2;
   for (const ch of word) {
     for (const [row,line] of glyphs[ch].entries()) {

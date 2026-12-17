@@ -1,3 +1,4 @@
+import {withWeavingShelter} from "./rush-shelter.js";
 import {withLandmark} from "./scenic-detail.js";
 import plan from "../../maps/reedline-conservatory.json" with {type:"json"};
 import {box, face, instance, strut} from "../../depot/geometry.js";
@@ -18,7 +19,7 @@ const style = {
 };
 
 // The original hall, open hide and vaulted mounting house use different wall and roof elevations.
-const hallPiece = piece => !piece.id.startsWith("hide-") && !piece.id.startsWith("herbarium-");
+const hallPiece = piece => !piece.id.startsWith("hide-") && !piece.id.startsWith("herbarium-") && !piece.id.startsWith("rush-");
 const conservatoryPlan = {...plan,
   blocks:plan.blocks.filter(hallPiece),
   doors:plan.doors.filter(hallPiece)
@@ -54,8 +55,10 @@ const northBoardwalk={...originalScene,
 };
 const originalGarden=withHeronTrail(withLandmark(northBoardwalk));
 const mountingHouse=buildMountingHouse(plan), specimens=buildMountingSpecimens();
-export const worldScene={...originalGarden,
+const sedgeGarden={...originalGarden,
   materials:{...originalGarden.materials,...mountingHouseMaterials,...mountingSpecimenMaterials},
   meshes:[...originalGarden.meshes,mountingHouse,specimens],
   instances:[...originalGarden.instances,instance(mountingHouse.id,0,0,0),instance(specimens.id,0,0,0)]
 };
+
+export const worldScene=withWeavingShelter(sedgeGarden,plan);

@@ -286,7 +286,7 @@
     <div class="inspect-toolbar">
       <div class="inspect-destination">
         <h2 id="inspect-title">Explore world</h2>
-        <span id="inspect-heading" hidden></span>
+        <button id="inspect-heading" type="button" class="dark-button" aria-label="Face north" aria-keyshortcuts="N" aria-controls="inspect-view" title="Face north (N)" hidden></button>
         <div id="inspect-arrival" hidden>
           <span id="inspect-arrival-text" role="status" aria-atomic="true"></span>
           <button type="button" id="inspect-arrival-dismiss" class="dark-button" aria-label="Dismiss arrival clue" title="Dismiss arrival clue">×</button>
@@ -300,6 +300,7 @@
       <button id="inspect-exposure" class="dark-button exhibit-switch" type="button" aria-label="Compare photographic exposures" aria-controls="inspect-view" aria-pressed="false" title="Switch the left plate between exposures I and II" hidden>Exposure I</button>
       <button id="inspect-spoke" class="dark-button exhibit-switch" type="button" aria-controls="inspect-view" aria-pressed="false" hidden>Fit spoke</button>
       <button id="inspect-dispatch" class="dark-button exhibit-switch" type="button" aria-controls="inspect-view" aria-pressed="false" hidden>Send to summit</button>
+      <button id="inspect-weave" class="dark-button exhibit-switch" type="button" aria-controls="inspect-view" aria-pressed="false" hidden>Weave strip</button>
       <button id="inspect-magnify" class="dark-button" type="button" aria-label="2× magnifier" aria-keyshortcuts="Z" title="2× magnifier · Press Z, pinch or use the wheel over the view" aria-controls="inspect-view" aria-pressed="false" disabled>2×</button>
       <button id="inspect-postcard" class="dark-button" type="button" disabled>Save postcard</button>
       <button id="journal-toggle" class="dark-button" type="button" aria-controls="field-journal" aria-expanded="false">Field journal <span id="journal-progress"></span></button>
@@ -369,7 +370,7 @@
         <button type="button" class="dark-button" data-key="ArrowRight" aria-label="Turn right">↷</button>
       </div>
     </div>
-    <p id="inspect-hint">WASD to move · Hold Shift to sprint · Hold Ctrl or C to crouch · ← → or drag to turn · Z to zoom · Esc to return</p>
+    <p id="inspect-hint">WASD to move · Hold Shift to sprint · Hold Ctrl or C to crouch · ← → or drag to turn · Z to zoom · N to face north · Esc to return</p>
   </dialog>
   <dialog id="manual" aria-labelledby="manual-title">
     <form method="dialog"><button class="close" aria-label="Close field manual">×</button></form>

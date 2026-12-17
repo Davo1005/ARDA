@@ -10,6 +10,7 @@ import {bookWalk} from "./melbourne-book-walk.js";
 import {marketWalk} from "./tokyo-market-walk.js";
 import {stationWalk} from "./yerevan-station-walk.js";
 import {carrierWalk} from "./kestrel-carrier-walk.js";
+import {weaverWalk} from "./reedline-weaver-walk.js";
 import {saltWalk} from "./saffron-salt-walk.js";
 
 const walks = {
@@ -25,7 +26,8 @@ const walks = {
   lisbon: bakeryWalk,
   gyumri: courtyardWalk,
   "saffron-tideworks": saltWalk,
-  "kestrel-cableway": carrierWalk
+  "kestrel-cableway": carrierWalk,
+  "reedline-conservatory": weaverWalk
 };
 
 export const walkDestinations = Object.entries(walks).map(([world, walk]) => ({world, city:walk.city}));

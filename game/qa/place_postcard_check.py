@@ -2127,6 +2127,120 @@ def check_dispatch_office(page, renderer, out):
     return records
 
 
+def rush_readings(path, frame, pose, state):
+    """Measure the reeds at adjacent intersections on the actual standing player's postcard."""
+    if state == "finished":
+        readings = projected_samples(path,frame,pose,{"red row":(-13.356,1.4734,30.5407),
+            "straw row":(-13.356,1.3438,30.3679)})
+        assert readings["red row"]["rgb"][0]-readings["red row"]["rgb"][1]>27,readings
+        r,g,b = readings["straw row"]["rgb"]
+        assert r>g+7 and g>b+25 and r-g<36,readings
+    else:
+        crossing = (-15.896,1.4734,30.5407) if state=="woven" else (-15.896,1.4630,30.5485)
+        readings = projected_samples(path,frame,pose,{"crossing":crossing,"next warp":(-15.788,1.4630,30.5485)})
+        r,g,_ = readings["crossing"]["rgb"]
+        assert (r-g>26 if state=="woven" else g>r+4),readings
+        r,g,_ = readings["next warp"]["rgb"]
+        assert g>r+4,readings
+    return readings
+
+
+def check_rush_weavers_shelter(page, renderer, out):
+    world,place = "reedline-conservatory","Rush Weaver’s Shelter"
+    hide,house = "Sedge Pool Bird Hide","Sedge Mounting House"
+    game = Path(__file__).resolve().parents[1]
+    route = json.loads((game/"work/full-game/checks/CityDistrictRoutes/place-routes.json").read_bytes())["reedline-rush-weavers-shelter"]
+    study = game/"verification/arda-worlds/reedline-rush-weavers-shelter/route-study.json"
+    paths = json.loads(study.read_bytes())["continuations"]
+    records = []
+    open_archive(page,world,hide)
+    action = page.locator("#inspect-weave")
+
+    def photo(label,name,target=None):
+        if target:
+            x,_,z,_ = page.evaluate("postcardPose")
+            face(page,math.atan2(target[0]-x,target[1]-z))
+        card = download(page,world,name,out/f"rush-{label}.png")
+        records.append(card)
+        return card
+
+    def sample(label,target=None):
+        card = photo(label,place,target)
+        enlarged,error = magnified_postcard(page,world,place,out/f"rush-{label}-2x.png",card["pose"])
+        enlarged["centeredCropError"] = error
+        enlarged["reedIntersections"] = rush_readings(out/enlarged["file"],enlarged["frame"],enlarged["pose"],label)
+        records.append(enlarged)
+        return card
+
+    page.locator("#inspect-scenic").click()
+    photo("herbarium","Pressed reed herbarium")
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-7.8,postcardPose[2]-32.8)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer=="software")
+    for pt in route["amber"][route["amber"].index([7.8,32.8]):]:
+        walk(page,pt)
+        if pt==[7.8,39.6]:
+            photo("pool",hide,(7.8,43))
+        if pt==[2,36]:
+            photo("hide-directions",None,(4.633,37))
+    for x,z in route["walk"]:
+        walk(page,(x,z))
+        if (x,z) not in [(-11.3,28.72),(-16.7,25.6)]:
+            expected = place if x<-11.3 and z>25.6 else None
+            assert ground_caption(page)==[0,expected],(x,z,ground_caption(page))
+        if (x,z)==(-9.98,28.72):
+            walk(page,(-8.55,29.38))
+            photo("garden-gate",None,(-11.18,26.82))
+            walk(page,(x,z))
+        if (x,z)==(-13.68,28):
+            assert action.is_hidden()
+            walk(page,(-14.65,27.58))
+            sample("finished",(-13.36,30.38))
+        if (x,z)==(-14.95,27.4):
+            walk(page,(-14.95,26.40))
+            photo("bench",place,(-14.95,30.38))
+        if (x,z)==(-16.22,28):
+            walk(page,(-17.14,27.94))
+            assert action.is_visible() and action.inner_text()=="Weave strip"
+            original = sample("loose",(-15.86,30.38))
+            action.click()
+            assert action.inner_text()=="Lift strip" and action.get_attribute("aria-pressed")=="true"
+            woven = sample("woven")
+            assert original["pose"][:3]==woven["pose"][:3] and abs(math.remainder(original["pose"][3]-woven["pose"][3],math.tau))<1e-12
+            assert original["sha256"]!=woven["sha256"]
+            action.click()
+            restored = photo("loose-restored",place)
+            assert restored["sha256"]==original["sha256"] and action.inner_text()=="Weave strip"
+        if (x,z)==(-16.70,24.48):
+            assert action.is_hidden()
+            walk(page,(-17.28,22.95))
+            photo("meadow-gate",None,(-14.82,25.48))
+    mount = paths["fromMeadowGateThroughMountingHouseToGardenFork"]
+    for pt in mount:
+        walk(page,pt)
+        if pt==[-26.25,16.7]:
+            photo("house-directions",None,(-28.16,13.04))
+        if pt==[-27.75,9.65]:
+            photo("mounted-sedges",house,(-31.64,9.61))
+    for pt in [*reversed(mount[:-1]),*reversed(route["walk"]),*paths["fromGardenGateThroughBirdHideToMistGallery"]]:
+        walk(page,pt)
+        if pt==[7.8,36.4]:
+            photo("hide-return",hide,(7.8,41.4))
+    photo("mist-gallery",None,(2,0))
+    limits = page.evaluate("""async () => {
+      const {locatePostcardPlaces}=await import('/postcard-places.js');
+      const layout=postcardLayout,at=locatePostcardPlaces(layout,postcardLandmark);
+      const old=locatePostcardPlaces({...layout,rooms:layout.rooms.filter(r=>r.id!=='rush-weavers-shelter')},postcardLandmark);
+      const bare=locatePostcardPlaces({...layout,blocks:layout.blocks.filter(b=>b.x!==-14.95||b.z!==30.38)},postcardLandmark);
+      return [[[-11.28,28.72],[-11.30,28.72],[-11.32,28.72],[-16.7,25.62],[-16.7,25.60],[-16.7,25.58],
+        [-14.95,30.38],[-11.3,26.68],[-14.95,27.4,.1],[-14.95,27.4,-.1]].map(([x,z,y=0])=>at({x,y,z})??null),
+        [[-14.95,27.4],[7.8,39.6],[-27.75,9.65]].map(([x,z])=>old({x,y:0,z})??null),bare({x:-14.95,y:0,z:27.4})??null];
+    }""")
+    assert limits==[[None,None,place,place,None,None]+[None]*4,[None,hide,house],None],limits
+    print(f"PASS {renderer} {place}",flush=True)
+    return records
+
+
 def install_postcard_observer(page):
     page.evaluate("""async () => {
       const {ArenaView}=await import('/arena.js'), render=ArenaView.prototype.render;
@@ -2244,6 +2358,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_pavers_yard(page,renderer,out))
     records.extend(check_wheelwrights_yard(page,renderer,out))
     records.extend(check_dispatch_office(page,renderer,out))
+    records.extend(check_rush_weavers_shelter(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

@@ -34,6 +34,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "rush-weavers-shelter": enclosure(-18.90, -11.30, 25.60, 31.20, 0, .025),
   "cableway-dispatch-office": enclosure(23.90, 31.10, 22.50, 28.50, 0, .025),
   "wheelwrights-yard": enclosure(-3.55, 3.45, 3.90, 8.68, 0, .025),
   "calcada-pavers-yard": enclosure(3.32, 7.98, 22.64, 28.01, 3.6, 3.625),
@@ -99,6 +100,10 @@ export function locatePostcardPlaces(layout, landmark) {
       Math.abs(b.w-.80)<.001 && Math.abs(b.d-4)<.001);
     if (hasRoller) addFurnishedRoom("destination-blind-workshop", "Destination Blind Workshop");
   }
+  function hasFurnishing(x, z, w, d) {
+    return layout.blocks?.some(b => Math.abs(b.x-x)<.001 && Math.abs(b.z-z)<.001 &&
+      Math.abs(b.w-w)<.001 && Math.abs(b.d-d)<.001);
+  }
   function addFurnishedRoom(id, name) {
     const bounds = rooms[id];
     const solids = layout.blocks?.filter(b => b.x+b.w/2 >= bounds.west && b.x-b.w/2 <= bounds.east &&
@@ -124,6 +129,7 @@ export function locatePostcardPlaces(layout, landmark) {
   if (layout.world === "reedline-conservatory") {
     add("sedge-pool-bird-hide", "Sedge Pool Bird Hide");
     addFurnishedRoom("sedge-mounting-house", "Sedge Mounting House");
+    if (hasFurnishing(-14.95, 30.38, 5.04, 1.14)) addFurnishedRoom("rush-weavers-shelter", "Rush Weaver’s Shelter");
   }
   if (layout.world === "stockholm") {
     add("stockholm-ferry-office", "Stockholm Ferry Office");
@@ -147,9 +153,7 @@ export function locatePostcardPlaces(layout, landmark) {
   }
   const deck = layout.world === "saffron-tideworks" && raisedFloor("salt-pan-footbridge");
   if (layout.world === "kestrel-cableway") {
-    const hasDispatchCounter = layout.blocks?.some(b => Math.abs(b.x-27.1)<.001 && Math.abs(b.z-27.65)<.001 &&
-      Math.abs(b.w-4.8)<.001 && Math.abs(b.d-1.08)<.001);
-    if (hasDispatchCounter) addFurnishedRoom("cableway-dispatch-office", "Cableway Dispatch Office");
+    if (hasFurnishing(27.1, 27.65, 4.8, 1.08)) addFurnishedRoom("cableway-dispatch-office", "Cableway Dispatch Office");
     const floor = raisedFloor("parked-inspection-carrier");
     if (floor) add("parked-inspection-carrier", "Parked Inspection Carrier",
       enclosure(26.30, 29.90, 11.90, 16.50, floor.startY, floor.startY + .025));

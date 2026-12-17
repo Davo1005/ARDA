@@ -126,7 +126,24 @@ def check(browser, origin, phone):
                 page.mouse.move(x0, y)
             angles.append(expect_turn(start, (x1 - x0) * math.pi / width / zoom))
             assert view.get_attribute("data-dragging") is None
-        record = {"world": world["key"], "revision": world["mapRevision"],
+        # The compass and the N shortcut use the magnified, already displayed view.
+        before_north = pose()
+        compass = page.locator("#inspect-heading")
+        if phone:
+            assert compass.evaluate("""b => {
+                const r=b.getBoundingClientRect();
+                return r.width>=44 && r.height>=44 && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+            }""")
+            compass.tap()
+        else:
+            view.focus()
+            page.keyboard.press("n")
+        expect(compass).to_have_text("Facing N")
+        expect(compass).to_have_accessible_name("Face north. Facing N")
+        expect(page.locator("#inspect-magnify")).to_have_attribute("aria-pressed", "true")
+        expect(view).to_be_focused()
+        assert pose() == [*before_north[:3], 0], (world["key"], before_north, pose())
+        record = {"facedNorthAt2x": True, "world": world["key"], "revision": world["mapRevision"],
                   "gestureZoomLevels": [1, 2, 1], "dragRadiansAt1xAnd2x": angles}
         if not phone:
             record["keyboardZoomLevelsIncludingHeldKey"] = [1, 2, 2, 1]

@@ -144,9 +144,15 @@ function updateInspectionHeading(yaw) {
   const label=Number.isFinite(yaw) ? "Facing "+compassPoints[(octant%8+8)%8] : "";
   if(inspectionHeading.textContent!==label){
     inspectionHeading.textContent=label;
+    inspectionHeading.setAttribute("aria-label",label ? "Face north. "+label : "Face north");
     inspectionHeading.hidden=!label;
   }
 }
+inspectionHeading.addEventListener("click",()=>{
+  if(!inspection?.ready)return;
+  inspection.faceNorth();
+  inspectionView.focus({preventScroll:true});
+});
 const explorePace=element("inspect-pace");
 const exploreTouch=connectExploreTouch(element("inspect-touch"),explorePace);
 const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
@@ -368,6 +374,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const blindButton=element("inspect-blind");
     const spokeButton=element("inspect-spoke");
     const dispatchButton=element("inspect-dispatch");
+    const weaveButton=element("inspect-weave");
+    const shelter=layout.rooms?.find(room=>room.id==="rush-weavers-shelter");
     const dispatchRoom=layout.rooms?.find(room=>room.id==="cableway-dispatch-office");
     const wheelYard=layout.rooms?.find(room=>room.id==="wheelwrights-yard");
     current.exhibitSwitch=connectPlateExposure(element("inspect-exposure"),inspectionArena,
@@ -382,7 +390,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       connectExhibitSwitch(dispatchButton,inspectionArena,inspectionArena.scene?.dispatchOfficeScene,
         pose=>dispatchRoom && Math.abs(pose.x-dispatchRoom.x)<=2.32 &&
           pose.z>=dispatchRoom.z+.55 && pose.z<=dispatchRoom.z+2.15 && postcardPlace(pose)==="Cableway Dispatch Office",
-        stop=>{dispatchButton.textContent=stop===1 ? "Send to summit" : "Return to valley";},redrawExhibit);
+        stop=>{dispatchButton.textContent=stop===1 ? "Send to summit" : "Return to valley";},redrawExhibit) ??
+      connectExhibitSwitch(weaveButton,inspectionArena,inspectionArena.scene?.weaveShelterScene,
+        pose=>shelter && pose.x>=shelter.x-2.45 && pose.x<=shelter.x-.20 &&
+          pose.z>=shelter.z+.42 && pose.z<=shelter.z+2.00 && postcardPlace(pose)==="Rush Weaver’s Shelter",
+        position=>{weaveButton.textContent=position===1 ? "Weave strip" : "Lift strip";},redrawExhibit);
     walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
@@ -403,10 +415,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.name=layout.name??current.name;
     updateInspectionLabels();
     let previous=performance.now();
-    function draw(now){
-      const {x,z}=current.camera;
-      const pose=current.camera.step((now-previous)/1000,exploreTouch);
-      const walked=pose.x!==x || pose.z!==z;
+    function updateView(pose,walked,now){
       if(scenicView){
         const distance=Math.hypot(pose.x-scenicView.x,pose.z-scenicView.z);
         const facing=Math.cos(pose.yaw-scenicView.yaw);
@@ -424,8 +433,17 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       }
       if(walked)journal.moved(pose);
       walkGuide.update(pose,walked);
-      previous=now;
       renderPose(pose,now);
+    }
+    current.faceNorth=()=>{
+      current.camera.yaw=0;
+      updateView(current.camera.step(0,exploreTouch),false,renderedAt);
+    };
+    function draw(now){
+      const {x,z}=current.camera;
+      const pose=current.camera.step((now-previous)/1000,exploreTouch);
+      previous=now;
+      updateView(pose,pose.x!==x || pose.z!==z,now);
       current.frame=requestAnimationFrame(draw);
     }
     const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
@@ -497,7 +515,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     postcard.ready(world,current.name,()=>current.atScenicView ? scenicView.name : postcardPlace(renderedPose));
     element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
-      ? "Choose Walk, Run or Crouch. Hold ↑↓ to move. Drag to turn. Pinch to zoom."
+      ? "Hold ↑↓. Drag to turn. Pinch to zoom."
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");
   }catch{
     if(inspection===current){
@@ -525,6 +543,11 @@ inspectionPanel.addEventListener("cancel",event=>{
 inspectionPanel.addEventListener("close",()=>{if(!inspectionPanel.open&&inspection)closeInspection()});
 inspectionView.addEventListener("keydown",event=>{
   if(event.altKey||event.metaKey)return;
+  if(event.code==="KeyN" && !event.ctrlKey && inspection?.ready){
+    event.preventDefault();
+    if(!event.repeat)inspection.faceNorth();
+    return;
+  }
   if(event.code==="KeyZ" && !event.ctrlKey && inspection?.ready){
     event.preventDefault();
     if(!event.repeat)inspection.magnify(!inspectionArena.exploreMagnified);

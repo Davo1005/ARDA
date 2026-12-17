@@ -448,10 +448,18 @@ The arch lane and apricot court both lead to WHEELS. The two benches show an unf
 
 The playable office opens off the north ramp and the winch apron. Carrier walk starts on the south boarding plate, pauses at the car window and finishes by the model valley station. The brass car travels to the summit and back from either end of the counter. Both teams walked through the two doors in both directions. [Office photographs](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/office-walk.jpg) · [Two-player routes](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/release-walk.json) · [Keyboard, phone and journal checks](../../game/verification/arda-worlds/kestrel-cableway-dispatch-office/playtest.json)
 
-## Next in line
+## Reedline meadow and weaving shelter
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | REEDLINE-RUSH-WEAVERS-SHELTER | Environment art · PM 06 | Follow the garden path from the sedge-pool bird hide to a rush-weaving shelter. Find where a loose strip would cross the last row of a partly woven mat; compare the finished edge at 2×. Take the second gate back toward the herbarium mounting house. Walk both directions from each team spawn and preserve the original bird hide and herbarium visits. |
+| REEDLINE-WEAVER-WALK | Exploration UI · PM 10 | Start at the bird hide boarding path, pass the shutters and walk through the garden gate to the unfinished mat. Weave the loose strip, lift it again and keep the reference sample fixed. Check keyboard and touch at the same camera pose. |
+| WORLD-COMPASS-NORTH | Exploration UI · PM 10 | Use the compass in any Explore world to face north without moving the player or changing the lens. Check keyboard and touch, immediate postcards, and the bearing on an open guide. |
 
-The isolated meadow route connects the bird hide, shelter and mounting house from both team spawns. At the bench the partly woven mat leaves twelve crossings open, and the finished sample shows the same strip woven through the last row. The next task is to integrate these studies into the playable Reedline map. [Meadow route study](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/route-study.json) · [Weaving bench study](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/weave-study.jpg)
+The playable shelter now connects the bird hide to the mounting house. From the left mat use **Weave strip** to tuck the loose end through the upper row and **Lift strip** to lift the tip back out. Both versions can be photographed at the same eye position. Weaver walk begins at the hide and ends beside the working mat. [Shelter photographs](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/shelter-walk.jpg) · [Team routes](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/release-walk.json) · [Camera and input checks](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| HARBOR-PILOT-LANDING | World design · PM 06 | Walk out from the net-mending shed to a timber landing overlooking the moored pilot boat. Read two old high-water marks and a fresh wet line on the tide post. Come down or up the gangway on foot, return by a second dry approach, and verify both teams can still reach the original shed and breakwater sightline. |

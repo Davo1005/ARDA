@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "reedline-conservatory": {
+        "label": "Weaver walk", "start": [7.8, 32.8], "first_floor": 0,
+        "stops": [("Hide shutters", [7.8, 39.1]), ("Garden gate", [-12.18, 28.72]),
+                  ("Unfinished mat", [-16.22, 28.70])],
+    },
     "kestrel-cableway": {
         "label": "Carrier walk", "start": [28.1, 9.2], "first_floor": .24,
         "stops": [("Carrier window", [28.1, 14.2]), ("Dispatch doorway", [28.1, 23.65]),
@@ -198,6 +203,13 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
                 page.keyboard.up("ArrowRight")
         assert page.locator("#station-walk-arrow").evaluate("el => el.style.transform") != previous_angle
         assert feet() == before
+        if world == "reedline-conservatory":
+            compass = page.locator("#inspect-heading")
+            compass.tap() if phone else page.keyboard.press("n")
+            assert compass.inner_text() == "Facing N" and feet() == before
+            target_x, target_z = 4.79, 38.92
+            angle = math.degrees(math.atan2(target_x-before[0], target_z-before[2]))
+            assert page.locator("#station-walk-arrow").evaluate("e => parseFloat(e.style.transform.slice(7))") == round(angle)
         scenic_detours.append(dict(feet=before, stop=stop, clue=cue, bearing=direction, turnedOnReturn=True))
 
     def follow_to(expected, destination, floor=0):
@@ -271,7 +283,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     assert toggle.inner_text() == "Resume walk"
     open_walk()
     wait_at(stops[0][1])
-    if world in ("saffron-tideworks", "kestrel-cableway"):
+    if world in ("saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert abs(feet()[1] - route["first_floor"]) < .001
         check_scenic_return()
     follow_to(labels[2], stops[1][1], route.get("second_floor", 0))
@@ -304,6 +316,12 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             assert title.inner_text() == labels[index + 1]
     assert page.locator("#station-walk-restart").is_visible()
     finish_clue = page.locator("#station-walk-clue").inner_text()
+    if world == "reedline-conservatory":
+        weave = page.locator("#inspect-weave")
+        for label in ("Weave strip", "Lift strip"):
+            assert weave.is_visible() and weave.inner_text() == label and "SEDGE" in finish_clue
+            weave.tap() if phone else weave.click()
+        assert weave.get_attribute("aria-pressed") == "false"
     if world == "kestrel-cableway":
         dispatch = page.locator("#inspect-dispatch")
         for label in ("Send to summit", "Return to valley"):
@@ -315,12 +333,12 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         room_id, sign = yard_signs[world]
         rooms = page.request.get(origin + "/api/arena?world=" + world).json()["rooms"]
         assert (sign in finish_clue) == any(room["id"] == room_id for room in rooms)
-    if world in ("yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway"):
+    if world in ("yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert len(scenic_detours) == 1
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        if world in ("melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway"):
+        if world in ("melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",
