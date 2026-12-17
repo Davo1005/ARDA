@@ -1,0 +1,297 @@
+{
+  "world": "harbor",
+  "place": "Pilot Landing",
+  "stage": "Isolated elevation, route and tide-reading study",
+  "site": "A raised timber landing on the south face of the original quay. The deck looks directly over the moored pilot boat and the seaward witness pile. A four-metre main gangway rises from the north and a shorter eastern return descends onto dry timber.",
+  "baselineMapSha256": "dd495287263450e6bce39ed997e718d3bb69dc946b320c5b94656c25213c6118",
+  "baselineRevision": "f75f597015544c41832da32db781e387080fa99a8eee1722fbe0dba01fb67323",
+  "addedRoom": {
+    "id": "pilot-landing",
+    "x": 3.05,
+    "z": -13.58
+  },
+  "addedWalkSurfaces": [
+    {"id": "pilot-main-gangway", "x": 2.42, "z": -10.5, "width": 2.0, "depth": 4.0, "axis": "z", "startY": 0.54, "endY": 0},
+    {"id": "pilot-landing-deck", "x": 2.9, "z": -13.55, "width": 3.4, "depth": 2.1, "axis": "x", "startY": 0.54, "endY": 0.54},
+    {"id": "pilot-east-return", "x": 6.5, "z": -13.55, "width": 3.8, "depth": 1.82, "axis": "x", "startY": 0.54, "endY": 0}
+  ],
+  "addedBlocks": [
+    {"id": "pilot-gauge-guide", "kind": "furniture", "x": 1.63, "z": -14.01, "w": 0.6, "d": 0.6, "h": 2.6},
+    {"id": "pilot-seaward-guard", "kind": "rail", "x": 2.9, "z": -14.62, "w": 3.49, "d": 0.07, "h": 1.34},
+    {"id": "pilot-west-guard", "kind": "rail", "x": 1.18, "z": -13.55, "w": 0.07, "d": 2.15, "h": 1.34},
+    {"id": "pilot-deck-north-guard", "kind": "rail", "x": 4.03, "z": -12.47, "w": 1.22, "d": 0.07, "h": 1.34},
+    {"id": "pilot-gangway-west", "kind": "rail", "x": 1.4, "z": -10.5, "w": 0.07, "d": 4.0, "h": 1.34},
+    {"id": "pilot-gangway-east", "kind": "rail", "x": 3.44, "z": -10.5, "w": 0.07, "d": 4.0, "h": 1.34},
+    {"id": "pilot-return-north", "kind": "rail", "x": 6.5, "z": -12.61, "w": 3.8, "d": 0.07, "h": 1.34},
+    {"id": "pilot-return-south", "kind": "rail", "x": 6.5, "z": -14.49, "w": 3.8, "d": 0.07, "h": 1.34}
+  ],
+  "routeFixture": {
+    "city": "harbor",
+    "room": "pilot-landing",
+    "solid": "pilot-gauge-guide",
+    "additionalSolids": ["pilot-seaward-guard", "pilot-west-guard", "pilot-deck-north-guard", "pilot-gangway-west", "pilot-gangway-east", "pilot-return-north", "pilot-return-south"],
+    "cyan": [[0, -7.75], [2.42, -7.86]],
+    "amber": [[0, 7.65], [0, -7.75], [2.42, -7.86]],
+    "walk": [[2.42, -7.86], [2.42, -8.5], [2.42, -9.5], [2.42, -10.5], [2.42, -11.5], [2.42, -12.5], [2.42, -13.22], [3.05, -13.58], [2.63, -13.7], [3.47, -13.58], [4.6, -13.55], [5.55, -13.55], [6.5, -13.55], [7.45, -13.55], [8.4, -13.55], [9.21, -13.55]],
+    "reverseApproaches": {
+      "cyan": [[0, -7.75], [10, -7.75], [10, -13.55], [9.21, -13.55]],
+      "amber": [[0, 7.65], [10, 7.65], [10, 5.3], [10, 3.6], [10.2, 2.6], [11.5, 1.55], [11.5, 0], [11.5, -1.55], [10.1, -2.6], [10, -3.6], [10, -5.0], [10, -8], [10, -13.55], [9.21, -13.55]]
+    },
+    "heights": [
+      {"x": 2.42, "z": -8.5, "y": -0.0},
+      {"x": 2.42, "z": -9.5, "y": 0.135},
+      {"x": 2.42, "z": -10.5, "y": 0.27},
+      {"x": 2.42, "z": -11.5, "y": 0.405},
+      {"x": 2.42, "z": -12.5, "y": 0.54},
+      {"x": 4.6, "z": -13.55, "y": 0.54},
+      {"x": 5.55, "z": -13.55, "y": 0.405},
+      {"x": 6.5, "z": -13.55, "y": 0.27},
+      {"x": 7.45, "z": -13.55, "y": 0.135},
+      {"x": 8.4, "z": -13.55, "y": 0.0}
+    ]
+  },
+  "continuations": {
+    "eastReturnThroughShedToBreakwaterMark": [[10, -13.55], [10, -8], [10, -5.0], [10, -3.6], [10.1, -2.6], [11.5, -1.55], [11.5, 0], [11.5, 1.55], [10.2, 2.6], [10, 3.6], [10, 5.3], [10, 8], [0.4, 7.65]],
+    "northGangwayToBreakwaterAndBackThroughShed": [[0, -7.75], [0, 7.65], [0.4, 7.65], [10, 7.65], [10, 5.3], [10, 3.6], [10.2, 2.6], [11.5, 1.55], [11.5, 0], [11.5, -1.55], [10.1, -2.6], [10, -3.6], [10, -5.0], [10, -8]]
+  },
+  "readingPositions": {
+    "fromDeck": [3.05, 0.54, -13.58],
+    "closeStaff": [2.63, 0.54, -13.7],
+    "visibleWitnessPile": [2.8, -23.4],
+    "mooredBoatOrigin": [-2.3, -1.34, -22.8],
+    "seaY": -1.7,
+    "mainGangwayRiseRun": [0.54, 4.0],
+    "returnRiseRun": [0.54, 3.8]
+  },
+  "acceptance": [
+    "Use native grounded movement from all team directions. Ascend along either ramp, cross the level 0.54 m landing, read the post beside the boat and take the other ramp back onto the old quay. Test edge lanes and both tangent seams without a jump, vertical discontinuity or stationary drift.",
+    "Distinguish the two historic tide bands and current wet boundary, compare the lifted staff, and see the original boat from the raised deck. The wet pile sits in actual tidal water beyond the land edge.",
+    "Preserve the original 15 m world boundary, 16 spawn positions at grade, old x −4/0/10 lanes, east water rail, both approaches to the net shed and the breakwater range-mark sightline."
+  ],
+  "verification": {
+    "method": "Sealed 5402 WorldCatalog and Player.Move at 60 Hz with the original Harbor assembly and an isolated augmented map.",
+    "serverSha256": "4c458d229d9431ac0a9b84d8fe261d81d562517cbdd129c52d4d237a4ab44661",
+    "studyMapSha256": "687cb9d726562f11c0f069af25b947621b51c5c57f230512e5eeb6ed7fae9789",
+    "traversals": [
+      {
+        "team": "cyan",
+        "entry": "main gangway",
+        "exit": "dry east return",
+        "stops": 16,
+        "metres": 13.13,
+        "ticks": 1174,
+        "maxVerticalPerStep": 0.009803,
+        "deckY": 0.54,
+        "returnRoute": "eastReturnThroughShedToBreakwaterMark",
+        "returnStops": 13,
+        "returnMetres": 33.25,
+        "returnFeet": {"X": 0.4109360851347015, "Y": 0, "Z": 7.650386113335128}
+      },
+      {
+        "team": "cyan",
+        "entry": "dry east return",
+        "exit": "main gangway",
+        "stops": 16,
+        "metres": 13.14,
+        "ticks": 1175,
+        "maxVerticalPerStep": 0.00981,
+        "deckY": 0.54,
+        "returnRoute": "northGangwayToBreakwaterAndBackThroughShed",
+        "returnStops": 14,
+        "returnMetres": 44.76,
+        "returnFeet": {"X": 10.000000036416573, "Y": 0, "Z": -7.988938685662204}
+      },
+      {
+        "team": "amber",
+        "entry": "main gangway",
+        "exit": "dry east return",
+        "stops": 16,
+        "metres": 13.13,
+        "ticks": 1174,
+        "maxVerticalPerStep": 0.009803,
+        "deckY": 0.54,
+        "returnRoute": "eastReturnThroughShedToBreakwaterMark",
+        "returnStops": 13,
+        "returnMetres": 33.25,
+        "returnFeet": {"X": 0.4109360851347015, "Y": 0, "Z": 7.650386113335128}
+      },
+      {
+        "team": "amber",
+        "entry": "dry east return",
+        "exit": "main gangway",
+        "stops": 16,
+        "metres": 13.14,
+        "ticks": 1175,
+        "maxVerticalPerStep": 0.00981,
+        "deckY": 0.54,
+        "returnRoute": "northGangwayToBreakwaterAndBackThroughShed",
+        "returnStops": 14,
+        "returnMetres": 44.76,
+        "returnFeet": {"X": 10.000000036416573, "Y": 0, "Z": -7.988938685662204}
+      }
+    ],
+    "profiles": [
+      {"mainLaneX": 2.12, "returnLaneZ": -13.850000000000001, "reverse": false, "points": 39, "ticks": 2497, "maximumGradeErrorMetres": 1.6653345369377348e-16},
+      {"mainLaneX": 2.12, "returnLaneZ": -13.850000000000001, "reverse": true, "points": 39, "ticks": 2497, "maximumGradeErrorMetres": 1.6653345369377348e-16},
+      {"mainLaneX": 2.42, "returnLaneZ": -13.55, "reverse": false, "points": 39, "ticks": 2458, "maximumGradeErrorMetres": 1.6653345369377348e-16},
+      {"mainLaneX": 2.42, "returnLaneZ": -13.55, "reverse": true, "points": 39, "ticks": 2478, "maximumGradeErrorMetres": 1.1102230246251565e-16},
+      {"mainLaneX": 2.7199999999999998, "returnLaneZ": -13.25, "reverse": false, "points": 39, "ticks": 2479, "maximumGradeErrorMetres": 1.6653345369377348e-16},
+      {"mainLaneX": 2.7199999999999998, "returnLaneZ": -13.25, "reverse": true, "points": 39, "ticks": 2478, "maximumGradeErrorMetres": 1.6653345369377348e-16}
+    ],
+    "contacts": [
+      {
+        "contact": "gauge guide",
+        "ticks": 180,
+        "Feet": {"X": 2.38, "Y": 0.54, "Z": -13.889208153272662}
+      },
+      {
+        "contact": "seaward guard",
+        "ticks": 180,
+        "Feet": {"X": 3.0401849302263995, "Y": 0.54, "Z": -14.135}
+      }
+    ],
+    "clearOriginalSpawns": 16,
+    "minNewSolidToSpawnMetres": 0.075,
+    "originalHalfSize": 15,
+    "originalTeamRouteCount": 12,
+    "standingEye": {
+      "scope": "Native aggregate with the measured timber floor, original boat, witness pile and raised staff. Project rays at each profile floor and at a visible face of each listed detail.",
+      "oldMeshMatches": 11,
+      "oldPlacementMatches": 12,
+      "originalVisit": "Net Mending Shed",
+      "originalScenic": "Breakwater range mark",
+      "originalHarborHalfSize": 15,
+      "originalClearLanes": [-4, 0, 10],
+      "walkSurfaceFits": [
+        {"id": "pilot-main-gangway", "nativeProfileSamples": 303, "maxErrorMetres": 0.011},
+        {"id": "pilot-landing-deck", "nativeProfileSamples": 303, "maxErrorMetres": 0.011},
+        {"id": "pilot-east-return", "nativeProfileSamples": 303, "maxErrorMetres": 0.011}
+      ],
+      "newMeshCount": 3,
+      "minimumTriangleNormal": 4.2e-05,
+      "views": [
+        {
+          "label": "original pilot boat hull",
+          "eye": [3.05, 2.16, -13.58],
+          "mesh": "moored-pilot-boat",
+          "material": "teal",
+          "point": [-3.3978, -1.4433, -21.9481]
+        },
+        {
+          "label": "pilot wheelhouse glass",
+          "eye": [3.05, 2.16, -13.58],
+          "mesh": "moored-pilot-boat",
+          "material": "glassDeep",
+          "point": [-2.7766, 0.53, -21.887]
+        },
+        {
+          "label": "pilot mast",
+          "eye": [3.05, 2.16, -13.58],
+          "mesh": "moored-pilot-boat",
+          "material": "ochre",
+          "point": [-3.8689, 1.7626, -23.5789]
+        },
+        {
+          "label": "wet witness historic upper band",
+          "eye": [3.05, 2.16, -13.58],
+          "mesh": "harbor-pilot-tide-witness",
+          "material": "pilot-recordHigh",
+          "point": [2.9791, -0.7563, -23.1528]
+        },
+        {
+          "label": "wet witness historic lower band",
+          "eye": [3.05, 2.16, -13.58],
+          "mesh": "harbor-pilot-tide-witness",
+          "material": "pilot-recordLow",
+          "point": [2.9791, -1.1147, -23.1528]
+        },
+        {
+          "label": "fresh wet boundary at sea",
+          "eye": [3.05, 2.16, -13.58],
+          "mesh": "harbor-pilot-tide-witness",
+          "material": "pilot-wetLip",
+          "point": [2.9791, -1.5306, -23.1528]
+        },
+        {
+          "label": "raised upper band",
+          "eye": [2.63, 2.16, -13.7],
+          "mesh": "harbor-pilot-raised-tide-staff",
+          "material": "pilot-recordHigh",
+          "point": [1.7321, 2.2437, -14.0562]
+        },
+        {
+          "label": "raised lower band",
+          "eye": [2.63, 2.16, -13.7],
+          "mesh": "harbor-pilot-raised-tide-staff",
+          "material": "pilot-recordLow",
+          "point": [1.7321, 1.8853, -14.0562]
+        },
+        {
+          "label": "raised fresh wet lip",
+          "eye": [2.63, 2.16, -13.7],
+          "mesh": "harbor-pilot-raised-tide-staff",
+          "material": "pilot-wetLip",
+          "point": [1.7321, 1.4694, -14.0562]
+        },
+        {
+          "label": "mooring fitting",
+          "eye": [2.63, 2.16, -13.7],
+          "mesh": "harbor-pilot-raised-tide-staff",
+          "material": "pilot-bronze",
+          "point": [1.6557, 2.5196, -13.9263]
+        },
+        {
+          "label": "original red repair twine",
+          "eye": [11.5, 1.62, 1.55],
+          "mesh": "harbor-mending-nets",
+          "material": "netMend",
+          "point": [13.2627, 1.7889, 1.7962]
+        },
+        {
+          "label": "torn net retains its front face",
+          "eye": [11.5, 1.62, -1.55],
+          "mesh": "harbor-mending-nets",
+          "material": "netBacking",
+          "point": [13.44, 1.2933, -1.1667]
+        },
+        {
+          "label": "pale breakwater diamond",
+          "eye": [0.4, 1.62, 7.65],
+          "mesh": "harbor-scenic-detail",
+          "material": "harbor-detail-salt",
+          "point": [4.77, 2.26, 15.58]
+        },
+        {
+          "label": "breakwater lantern",
+          "eye": [0.4, 1.62, 7.65],
+          "mesh": "north-breakwater-light",
+          "material": "lens",
+          "point": [4.9668, 12.37, 26.6219]
+        },
+        {
+          "label": "seaward fender",
+          "eye": [3.05, 2.16, -13.58],
+          "mesh": "harbor-pilot-landing-study",
+          "material": "pilotFender",
+          "point": [1.9042, 0.48, -15.4833]
+        },
+        {
+          "label": "main ramp reading plate",
+          "eye": [2.42, 1.62, -7.86],
+          "mesh": "harbor-pilot-landing-study",
+          "material": "pilotLetter",
+          "point": [3.4, 0.5228, -8.8147]
+        },
+        {
+          "label": "east return reading plate",
+          "eye": [9.21, 1.62, -13.55],
+          "mesh": "harbor-pilot-landing-study",
+          "material": "pilotLetter",
+          "point": [7.5847, 0.5328, -12.65]
+        }
+      ]
+    },
+    "gridReachability": {"gridSpacingMetres": 0.25, "oldReachableCells": 12123, "newReachableCells": 11789, "removedByActualSolids": 334, "formerlyReachableOpenCellsDisconnected": 0},
+    "shellSha256": "e8e56685b759bfd9be71c9decdc7ea4ea241f4b1b54d7f703c969c69f014993b"
+  }
+}
