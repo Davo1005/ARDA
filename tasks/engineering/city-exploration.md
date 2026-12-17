@@ -528,3 +528,5 @@ Visit Arch Tracing Yard leads to the west gate. Inside, the seven cut stones sit
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | TIDEGLASS-GAUGE-WALK | World design · Exploration UI · PM 10 | From the south approach, read the 60 cm and 110 cm floats, cross the raised timber deck and descend the north ramp toward Float Hall. Choose distinct reading stops with room to turn. Verify the walk from both teams and the journal on keyboard and portrait touch. |
+
+The four-stop route study follows both measuring staffs, the raised crossing and the entrance to Float Hall. Two players walked the signed path in both directions. The 2× lens made the small numerals legible on a 320-pixel phone. Next, wire the route into Guided walks and test journal starting, resuming and completion. [Route study](../../game/verification/arda-worlds/tideglass-float-channel/gauge-walk-study.json) · [Staff readings](../../game/verification/arda-worlds/tideglass-float-channel/gauge-reading-study.jpg) · [Two players at the crossing](../../game/verification/arda-worlds/tideglass-float-channel/gauge-walk-peers.png)

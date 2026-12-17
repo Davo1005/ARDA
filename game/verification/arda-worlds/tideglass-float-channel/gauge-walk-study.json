@@ -1,0 +1,205 @@
+{
+  "world": "tideglass-works",
+  "ticket": "TIDEGLASS-GAUGE-WALK",
+  "stage": "Route study on the existing Float Gauging Channel",
+  "mapRevision": "0ed030c368cb7feb4ef8972932cf06da9740824ad89aa110e4eb14a0fada09cf",
+  "mapSha256": "4fb4b72917107c2dac90bc449ddf9bfe68ed2fb20f6cd4706f7b58849c59f852",
+  "guide": {
+    "city": "Tideglass Works",
+    "label": "Gauge walk",
+    "room": "float-gauging-channel",
+    "progressKey": "arda.tideglass-gauge-walk.v1",
+    "start": {"x": -26.1, "z": -30.5, "yaw": 0},
+    "stops": [
+      {
+        "name": "Sea-green float · 60 cm",
+        "clue": "Walk to the sea-green float on the left. Its bronze belt meets the 60 cm line. Use 2× to read the staff.",
+        "via": [{"x": -28.89, "z": -29.6}, {"x": -28.89, "z": -27.1}],
+        "x": -28.89,
+        "z": -25.63,
+        "floor": 0,
+        "radius": 0.28
+      },
+      {
+        "name": "Amber float · 110 cm",
+        "clue": "Cross the apron to the amber float. Follow its pointer to 110 cm on the staff.",
+        "via": [{"x": -24.25, "z": -28.65}, {"x": -22.79, "z": -28.65}, {"x": -22.79, "z": -26.99}],
+        "x": -22.79,
+        "z": -25.63,
+        "floor": 0,
+        "radius": 0.28
+      },
+      {
+        "name": "Timber crossing",
+        "clue": "Turn left toward the gap between the tanks. Walk up the short ramp and stop halfway along the timber deck.",
+        "via": [{"x": -26.1, "z": -24}, {"x": -26.1, "z": -23.2}, {"x": -26.1, "z": -22.6}],
+        "x": -26.1,
+        "z": -20.5,
+        "floor": 0.24,
+        "radius": 0.28
+      },
+      {
+        "name": "Float Hall",
+        "clue": "Descend the far ramp. On the level apron, turn right toward the hall.",
+        "via": [
+          {"x": -26.1, "z": -19.0},
+          {"x": -26.1, "z": -18.4},
+          {"x": -26.1, "z": -17.6},
+          {"x": -26.1, "z": -16.85, "clue": "The boards end here. Bear right toward the hall entrance."},
+          {"x": -17, "z": -16},
+          {"x": -6, "z": -16, "clue": "Turn left through the wide south door."},
+          {"x": -6, "z": -10}
+        ],
+        "x": -6,
+        "z": -8.4,
+        "floor": 0,
+        "radius": 0.4
+      }
+    ],
+    "finishClue": "You reached Float Hall. Continue through the opening on the right to Chart Loft, or go back across the tanks."
+  },
+  "approachesFromTeamSpawnXZ": {
+    "south": {"cyan": [[-6, -30], [-22, -30]], "amber": [[20, -31], [-22, -31]]},
+    "hall": {"cyan": [[-6, -10]], "amber": [[14, 4], [6, 4], [6, 3], [0, 3], [-6, 3]]}
+  },
+  "continuationsXZ": {"south": [[-26.1, -31.5]], "hall": [[-6, -6], [-6, 3], [0, 3], [6, 3], [6, 4], [14, 4], [20, 4]]},
+  "channelProfile": {
+    "centerX": -26.1,
+    "southToNorthZAndFloor": [[-23.2, 0], [-22.6, 0.12], [-22, 0.24], [-20.5, 0.24], [-19, 0.24], [-18.4, 0.12], [-17.8, 0], [-16.85, 0]],
+    "lastStraightWaypointMetresBeyondNorthToe": 0.95
+  },
+  "readings": {
+    "source": "float-match.json",
+    "low": {"float": "sea-green", "staffCm": 60, "recommendedYaw": 0},
+    "high": {"float": "amber", "staffCm": 110, "recommendedYaw": 0},
+    "deck": {"surface": "gauge-timber-crossing", "floor": 0.24},
+    "finish": {"room": "float-hall", "door": "entry", "doorXZ": [-6, -10]}
+  },
+  "physicalAcceptance": {
+    "serverAssemblySha256": "f591bfac04754ceccdf7ec4eb66634126e9274765138520be49249558847bef8",
+    "ticksPerSecond": 60,
+    "radius": 0.45,
+    "spawns": 16,
+    "minimumSpawnClearance": 5.685,
+    "groundedThroughout": true,
+    "method": "The published server walks both directions from the first spawn of each team. Each tick checks grounded state and floor height. Route length excludes approach and continuation.",
+    "traversals": [
+      {
+        "team": "cyan",
+        "entry": "south",
+        "exit": "hall",
+        "ticks": 2748,
+        "routeLength": 55.47,
+        "minimumBodyClearanceBeyondRadius": 0.5,
+        "maximumStopError": 0.0119,
+        "southRampTicks": 83,
+        "flatDeckTicks": 163,
+        "northRampTicks": 88,
+        "finishedXZ": [19.989, 4]
+      },
+      {
+        "team": "amber",
+        "entry": "south",
+        "exit": "hall",
+        "ticks": 2748,
+        "routeLength": 55.47,
+        "minimumBodyClearanceBeyondRadius": 0.5,
+        "maximumStopError": 0.0119,
+        "southRampTicks": 83,
+        "flatDeckTicks": 163,
+        "northRampTicks": 88,
+        "finishedXZ": [19.989, 4]
+      },
+      {
+        "team": "cyan",
+        "entry": "hall",
+        "exit": "south",
+        "ticks": 1958,
+        "routeLength": 55.45,
+        "minimumBodyClearanceBeyondRadius": 0.5,
+        "maximumStopError": 0.0119,
+        "southRampTicks": 142,
+        "flatDeckTicks": 104,
+        "northRampTicks": 141,
+        "finishedXZ": [-26.1, -31.489]
+      },
+      {
+        "team": "amber",
+        "entry": "hall",
+        "exit": "south",
+        "ticks": 1959,
+        "routeLength": 55.47,
+        "minimumBodyClearanceBeyondRadius": 0.5,
+        "maximumStopError": 0.0118,
+        "southRampTicks": 142,
+        "flatDeckTicks": 104,
+        "northRampTicks": 141,
+        "finishedXZ": [-26.1, -31.489]
+      }
+    ]
+  },
+  "soloAcceptance": {
+    "method": "The shipped SoloCamera follows each waypoint using its 0.55 m corner radius and keyboard or touch movement at 60 Hz. Both input paths resume independently after each of the first three stops. Feet match the surface height every tick.",
+    "remainingStopsReached": {"keyboard": [4, 3, 2, 1], "touch": [4, 3, 2, 1]},
+    "forwardArrivals": [
+      {"name": "Sea-green float · 60 cm", "feetXZ": [-28.877, -25.904], "y": 0, "yaw": -0.0483},
+      {"name": "Amber float · 110 cm", "feetXZ": [-22.806, -25.843], "y": 0, "yaw": 0.0752},
+      {"name": "Timber crossing", "feetXZ": [-26.094, -20.685], "y": 0.24, "yaw": -0.0332},
+      {"name": "Float Hall", "feetXZ": [-6.007, -8.723], "y": 0, "yaw": 0.0205}
+    ]
+  },
+  "joinedTeamCheck": {
+    "method": "Independent invited players received the server positions of each other throughout the same active round. Cyan came from the south, amber from Float Hall, and each then walked back along the full route.",
+    "positionsCompared": 109,
+    "maxPeerDifferenceMetres": 0,
+    "snapshotsPerClient": {"cyan": 1157, "amber": 1157},
+    "maximumGroundProfileErrorMetres": 0.0,
+    "traversals": [
+      {
+        "team": "cyan",
+        "from": "South Visit",
+        "waypoints": 20,
+        "maximumGuideStopErrorMetres": 0.0627,
+        "endXYZ": [19.9808, 0, 3.9999]
+      },
+      {
+        "team": "cyan",
+        "from": "Float Hall",
+        "waypoints": 20,
+        "maximumGuideStopErrorMetres": 0.0732,
+        "endXYZ": [-26.1016, 0, -31.4638]
+      },
+      {
+        "team": "amber",
+        "from": "Float Hall",
+        "waypoints": 20,
+        "maximumGuideStopErrorMetres": 0.0656,
+        "endXYZ": [-26.0983, 0, -31.4647]
+      },
+      {
+        "team": "amber",
+        "from": "South Visit",
+        "waypoints": 20,
+        "maximumGuideStopErrorMetres": 0.0596,
+        "endXYZ": [20.0684, 0, 4.0001]
+      }
+    ],
+    "floorAtTimberCentreMetres": 0.24,
+    "sourceFrame": {
+      "file": "gauge-walk-peers.png",
+      "subject": "Peer on the timber crossing between the sea-green and amber floats",
+      "canvas": [918, 525],
+      "peerXYZ": [-26.1, 0.24, -20.5593],
+      "sha256": "5afdf06d8041c33b0818c63c23f18da3e98080c8f5790d6ba3c573135cb039d2"
+    }
+  },
+  "nativeStaffReadingCheck": {
+    "evidence": "gauge-reading-study.json",
+    "sha256": "49d1907cf05bf09285a4ca751b941ee0d52ed15ee0394b45118c56c948af2b84",
+    "naturalArrivalInkCells": {
+      "desktop": {"viewport": [930, 730], "guide2x": 175, "expanded2x": 175, "totalInkCells": 175},
+      "portrait": {"viewport": [320, 568], "guide2x": 175, "expanded2x": 175, "totalInkCells": 175}
+    },
+    "phoneObservation": "The narrow 1× guide loses small staff numeral details. The 2× control in the first clue resolves both numbers from their natural guide arrival poses."
+  }
+}
