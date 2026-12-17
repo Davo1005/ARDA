@@ -1,0 +1,200 @@
+{
+  "world": "harbor",
+  "place": "Pilot Landing",
+  "mapRevision": "13af8bc41c8a8297631ed7a5252cb69815a288869edeb94ab61172bbe8e5de20",
+  "mapSha256": "1bd04da3f30f08f9d4b3989260d05a1f7be7e04d07991f0d8dfc3330bc85e6b2",
+  "serverSha256": "7f1299e7351816f27d62b5512b5f9879d377b3961b30a9fbe1082cf2b7c8587a",
+  "routeFixture": "harbor-pilot-landing",
+  "method": "Published WorldCatalog and Player.Move at 60 Hz, independent signed-in clients using ordinary movement messages in a single room, native eye-height scene and original Harbor editions.",
+  "walks": [
+    {
+      "team": "cyan",
+      "entry": "main gangway",
+      "exit": "dry east return",
+      "stops": 16,
+      "deckMetres": 0.54,
+      "largestVerticalTickMetres": 0.009803,
+      "onward": "eastReturnThroughShedToBreakwaterMark",
+      "onwardStops": 13,
+      "onwardMetres": 33.25
+    },
+    {
+      "team": "cyan",
+      "entry": "dry east return",
+      "exit": "main gangway",
+      "stops": 16,
+      "deckMetres": 0.54,
+      "largestVerticalTickMetres": 0.00981,
+      "onward": "northGangwayToBreakwaterAndBackThroughShed",
+      "onwardStops": 14,
+      "onwardMetres": 44.76
+    },
+    {
+      "team": "amber",
+      "entry": "main gangway",
+      "exit": "dry east return",
+      "stops": 16,
+      "deckMetres": 0.54,
+      "largestVerticalTickMetres": 0.009803,
+      "onward": "eastReturnThroughShedToBreakwaterMark",
+      "onwardStops": 13,
+      "onwardMetres": 33.25
+    },
+    {
+      "team": "amber",
+      "entry": "dry east return",
+      "exit": "main gangway",
+      "stops": 16,
+      "deckMetres": 0.54,
+      "largestVerticalTickMetres": 0.00981,
+      "onward": "northGangwayToBreakwaterAndBackThroughShed",
+      "onwardStops": 14,
+      "onwardMetres": 44.76
+    }
+  ],
+  "collision": {
+    "groundGradeProfiles": 6,
+    "groundGradeSamplesPerProfile": 39,
+    "maximumGroundHeightErrorMetres": 1.6653345369377348e-16,
+    "blockedSolidCenters": 8,
+    "contactHoldTicks": {
+      "pilot-gauge-guide": 180,
+      "pilot-seaward-guard": 180,
+      "pilot-west-guard": 180,
+      "pilot-deck-north-guard": 180,
+      "pilot-gangway-west": 180,
+      "pilot-gangway-east": 180,
+      "pilot-return-north": 180,
+      "pilot-return-south": 180
+    },
+    "originalSpawnsAtGradeZero": 16,
+    "minimumOriginalSpawnClearanceMetres": 0.075
+  },
+  "gridReachability": {
+    "gridSpacingMetres": 0.25,
+    "oldReachableCells": 12123,
+    "newReachableCells": 11789,
+    "removedByActualSolids": 334,
+    "formerlyReachableOpenCellsDisconnected": 0
+  },
+  "oldHarbor": {
+    "progressionAndLaneWalks": 12,
+    "publishedHarborPlaceWalks": 8,
+    "oldMeshes": 11,
+    "oldPlacements": 12,
+    "previousPlayAreas": [
+      {
+        "name": "5402 net shed",
+        "originalPaths": 12,
+        "spawnsUnchanged": 16,
+        "gradeAtFutureDeck": 0,
+        "oldRevision": "f75f597015544c41832da32db781e387080fa99a8eee1722fbe0dba01fb67323"
+      },
+      {
+        "name": "pre-shed Harbor (mapless)",
+        "originalPaths": 8,
+        "spawnsUnchanged": 16,
+        "gradeAtFutureDeck": 0,
+        "oldRevision": "971c24f8729d5bc30125802f96c253270fd6eebeb5df10b259031bc7e3e8000e"
+      }
+    ],
+    "archivedScene": {
+      "activeShellWithOldMap": "assets/maps/harbor.json",
+      "matchingMeshes": 11,
+      "matchingPlacements": 12,
+      "originalVisit": "Net Mending Shed",
+      "originalScenic": "Breakwater range mark",
+      "maplessOriginal": {
+        "meshes": 9,
+        "placements": 10,
+        "boat": "moored-pilot-boat",
+        "scenic": "Breakwater range mark"
+      }
+    }
+  },
+  "standingEye": {
+    "sceneModuleSha256": {
+      "mending-nets.js": "d922a27925b4e6d2b7784433c3667f65e11e823893045fbf7a9aba1d96f74258",
+      "mending-shed.js": "8d98622bc8f8c7199ff4bd5ab61be4b702da18ae19901fdf2c8d6fef860c66f7",
+      "pilot-landing.js": "179dee54abd1a714c7edd77b313b773d8c3795a050c26a6eb1fe0831fec332e1",
+      "scene.js": "029231ed005dcdbd9c1247bc578c5041b7dba5ec551a34b08b0328fdc2e0ba07",
+      "scenic-detail.js": "6dcb3661257189b0a3e6914130f0742908a681306efc4ea36a26c20c01f4853b",
+      "tide-staff.js": "bcfcb5b7228a412b963093914b84dcd89414bfe7697f3112a4244705ee53b82b"
+    },
+    "walkSurfaceFits": [
+      {
+        "id": "pilot-main-gangway",
+        "nativeProfileSamples": 303,
+        "maxErrorMetres": 0.011
+      },
+      {
+        "id": "pilot-landing-deck",
+        "nativeProfileSamples": 303,
+        "maxErrorMetres": 0.011
+      },
+      {
+        "id": "pilot-east-return",
+        "nativeProfileSamples": 303,
+        "maxErrorMetres": 0.011
+      }
+    ],
+    "sightlines": [
+      "original pilot boat hull",
+      "pilot wheelhouse glass",
+      "pilot mast",
+      "wet witness historic upper band",
+      "wet witness historic lower band",
+      "fresh wet boundary at sea",
+      "raised upper band",
+      "raised lower band",
+      "raised fresh wet lip",
+      "mooring fitting",
+      "original red repair twine",
+      "torn net retains its front face",
+      "pale breakwater diamond",
+      "breakwater lantern",
+      "seaward fender",
+      "main ramp reading plate",
+      "east return reading plate"
+    ]
+  },
+  "twoPlayerRoom": {
+    "synchronizedStops": 18,
+    "maximumHorizontalTargetErrorMetres": 0.071,
+    "peerXYZToleranceMetres": 0.002,
+    "peakFeetXYZ": {
+      "cyan": [
+        2.42,
+        0.54,
+        -12.6352
+      ],
+      "amber": [
+        4.4544,
+        0.54,
+        -13.55
+      ]
+    },
+    "onDeckPeerVisibility": [
+      {
+        "changedPixels": 36459,
+        "centralPeerPixels": 32350,
+        "repeatFrameDifference": 0,
+        "size": [
+          881,
+          485
+        ]
+      },
+      {
+        "changedPixels": 36832,
+        "centralPeerPixels": 32642,
+        "repeatFrameDifference": 0,
+        "size": [
+          881,
+          485
+        ]
+      }
+    ],
+    "method": "Both cameras face the other avatar on the level deck. Count changed canvas pixels at the same render time with and without that peer, and restore the full frame as the repeat control. Each browser independently reports the same player XYZ during ascent, on deck and after descent.",
+    "browserErrors": []
+  }
+}

@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "harbor": "Quay walk",
     "reedline-conservatory": "Weaver walk",
     "kestrel-cableway": "Carrier walk",
     "saffron-tideworks": "Salt walk",
@@ -131,6 +132,12 @@ def check(browser, origin, width, height, output):
 
     start("kestrel-cableway", "Kestrel Cableway")
     expect(stop).to_have_text("Stop 1 of 3 · Carrier window")
+    activate(back)
+    ready(page, "Seoul")
+    assert pose() == original
+
+    start("harbor", "Harbor")
+    expect(stop).to_have_text("Stop 1 of 3 · Torn net")
     activate(back)
     ready(page, "Seoul")
     assert pose() == original

@@ -104,8 +104,7 @@ export function locatePostcardPlaces(layout, landmark) {
     return layout.blocks?.some(b => Math.abs(b.x-x)<.001 && Math.abs(b.z-z)<.001 &&
       Math.abs(b.w-w)<.001 && Math.abs(b.d-d)<.001);
   }
-  function addFurnishedRoom(id, name) {
-    const bounds = rooms[id];
+  function addFurnishedRoom(id, name, bounds = rooms[id]) {
     const solids = layout.blocks?.filter(b => b.x+b.w/2 >= bounds.west && b.x-b.w/2 <= bounds.east &&
       b.z+b.d/2 >= bounds.south && b.z-b.d/2 <= bounds.north);
     add(id, name, bounds, solids);
@@ -124,7 +123,15 @@ export function locatePostcardPlaces(layout, landmark) {
   }
   if (layout.world === "rio-de-janeiro") addFurnishedRoom("instrument-makers-bench", "Instrument Maker’s Bench");
   if (layout.world === "saffron-tideworks") addFurnishedRoom("salt-grading-shed", "Salt Grading Shed");
-  if (layout.world === "harbor") addFurnishedRoom("net-mending-shed", "Net Mending Shed");
+  if (layout.world === "harbor") {
+    addFurnishedRoom("net-mending-shed", "Net Mending Shed");
+    const landing = layout.rooms?.find(room => room.id === "pilot-landing");
+    const floor = landing && layout.walkSurfaces?.find(s => s.startY > 0 && s.startY === s.endY &&
+      Math.abs(landing.x-s.x) < s.width/2 && Math.abs(landing.z-s.z) < s.depth/2);
+    if (floor && hasFurnishing(1.63, -14.01, .60, .60)) addFurnishedRoom("pilot-landing", "Pilot Landing",
+      enclosure(floor.x-floor.width/2, floor.x+floor.width/2, floor.z-floor.depth/2, floor.z+floor.depth/2,
+        floor.startY, floor.startY+.025));
+  }
   if (layout.world === "opal-viaduct") addFurnishedRoom("viaduct-camera-obscura", "Viaduct Camera Obscura");
   if (layout.world === "reedline-conservatory") {
     add("sedge-pool-bird-hide", "Sedge Pool Bird Hide");

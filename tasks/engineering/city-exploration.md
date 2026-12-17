@@ -458,11 +458,17 @@ The playable office opens off the north ramp and the winch apron. Carrier walk s
 
 The playable shelter now connects the bird hide to the mounting house. From the left mat use **Weave strip** to tuck the loose end through the upper row and **Lift strip** to lift the tip back out. Both versions can be photographed at the same eye position. Weaver walk begins at the hide and ends beside the working mat. [Shelter photographs](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/shelter-walk.jpg) · [Team routes](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/release-walk.json) · [Camera and input checks](../../game/verification/arda-worlds/reedline-rush-weavers-shelter/playtest.json)
 
-## Next in line
+## Harbor pilot landing and Quay walk
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | HARBOR-PILOT-LANDING | World design · PM 06 | Walk out from the net-mending shed to a timber landing overlooking the moored pilot boat. Read two old high-water marks and a fresh wet line on the tide post. Come down or up the gangway on foot, return by a second dry approach, and verify both teams can still reach the original shed and breakwater sightline. |
 | HARBOR-QUAY-WALK | Exploration UI · PM 10 | Once the landing opens, lead a walker from the torn net at the mending shed to the foot of the north gangway and the raised tide staff. From the last stop the player should see the pilot boat and find the dry east return. Reach all three stops by keyboard and touch and resume the walk midway from the journal. |
 
-The isolated landing study has a 0.54 m deck between two ramps. Both teams walked the deck in both directions and continued on to the old shed or breakwater. From the deck a visitor can see the pilot boat and compare the two old water marks and fresh wet line on the seaward pile with those on the raised staff. Next, integrate the study into the Harbor map and scene, add the landing’s postcard caption and verify a complete walk from each entrance on the released game. [Landing route and heights](../../game/verification/arda-worlds/harbor-pilot-landing/route-study.json) · [Tide marks from the deck](../../game/verification/arda-worlds/harbor-pilot-landing/tide-study.jpg)
+The playable landing joins the north gangway to the dry east ramp. Both teams can walk up, meet at the raised staff and return to the net shed or breakwater. Quay walk begins at the torn net and resumes at the previous stop through the journal. A standing photo on the deck carries its own place name. [In-game views](../../game/verification/arda-worlds/harbor-pilot-landing/landing-walk.jpg) · [Two-team routes](../../game/verification/arda-worlds/harbor-pilot-landing/release-walk.json) · [Player checks](../../game/verification/arda-worlds/harbor-pilot-landing/playtest.json)
+
+## Next after Harbor
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| CLOUDBELL-FERN-NURSERY | World design · PM 06 | Follow the overflow from the rain-chain court to a fern nursery. At the propagation bench, compare a tightly curled fiddlehead with an open frond and find matching pairs of leaflets at 2×. Connect the bench to the court and the conservatory paths by separate gates, test both teams in both directions, and preserve the copper rain chain and fog chimes. |

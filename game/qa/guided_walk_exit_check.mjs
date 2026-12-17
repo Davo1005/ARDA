@@ -57,6 +57,7 @@ function followArrow(layout, checkpoint, headingDegrees, walk) {
 
 // Each pair of saved stops approaches a tight turn from different starting points.
 const walks = [
+  {world: "harbor", completion: "Quay walk complete", checkpoints: [0, 1, 2], degreeStep: 2, commandLimit: 180},
   {world: "reedline-conservatory", completion: "Weaver walk complete", checkpoints: [0, 1, 2], degreeStep: 2, commandLimit: 240},
   {world: "kestrel-cableway", completion: "Carrier walk complete", checkpoints: [0, 1, 2], degreeStep: 2, commandLimit: 160},
   {world: "saffron-tideworks", completion: "Salt walk complete", checkpoints: [2, 3], degreeStep: 3, commandLimit: 175},

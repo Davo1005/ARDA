@@ -1,6 +1,8 @@
 import plan from "../../maps/harbor.json" with {type:"json"};
 import {buildMendingShed, mendingShedMaterials} from "./mending-shed.js";
 import {buildMendingNets, mendingNetMaterials} from "./mending-nets.js";
+import {buildLandingShell,landingShellMaterials} from "./pilot-landing.js";
+import {buildRaisedStaff,buildTideWitness,tideMaterials} from "./tide-staff.js";
 import {withLandmark} from "./scenic-detail.js";
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
@@ -274,11 +276,33 @@ const originalScene={
 };
 
 const harbor=withLandmark(originalScene);
-const shed=buildMendingShed(plan), nets=buildMendingNets();
-export const worldScene={...harbor,
-  materials:{...harbor.materials,...mendingShedMaterials,...mendingNetMaterials},
-  meshes:[...harbor.meshes,shed,nets],
-  instances:[...harbor.instances,instance(shed.id,0,0,0),instance(nets.id,0,0,0)],
-  explorePlace:{name:"Net Mending Shed",x:10,z:-5.4,yaw:0,
-    arrivalClue:"Follow the painted floats through the shed. Compare the torn net with the red-twine repair."}
-};
+function withMendingShed(scene){
+  const walls=["mending-west-wall","mending-display-wall","mending-south-left","mending-south-right","mending-north-left","mending-north-right"];
+  if(!plan.rooms?.some(r=>r.id==="net-mending-shed")||!walls.every(id=>plan.blocks.some(b=>b.id===id)))return scene;
+  const shed=buildMendingShed(plan),nets=buildMendingNets();
+  return {...scene,
+    materials:{...scene.materials,...mendingShedMaterials,...mendingNetMaterials},
+    meshes:[...scene.meshes,shed,nets],
+    instances:[...scene.instances,instance(shed.id,0,0,0),instance(nets.id,0,0,0)],
+    explorePlace:{name:"Net Mending Shed",x:10,z:-5.4,yaw:0,
+      arrivalClue:"Follow the painted floats through the shed. Compare the torn net with the red-twine repair."}
+  };
+}
+function withPilotLanding(scene){
+  if(!plan.rooms?.some(r=>r.id==="pilot-landing"))return scene;
+  const guide=plan.blocks.find(b=>b.id==="pilot-gauge-guide");
+  const surface=id=>plan.walkSurfaces?.find(s=>s.id===id);
+  const main=surface("pilot-main-gangway"),deck=surface("pilot-landing-deck"),east=surface("pilot-east-return");
+  const railIds=["pilot-seaward-guard","pilot-west-guard","pilot-deck-north-guard","pilot-gangway-west","pilot-gangway-east","pilot-return-north","pilot-return-south"];
+  const rails=railIds.map(id=>plan.blocks.find(b=>b.id===id&&b.kind==="rail"));
+  if(!guide||!main||!deck||!east||rails.some(b=>!b))return scene;
+  const pieces=[buildLandingShell(main,deck,east,rails),buildRaisedStaff(guide),buildTideWitness()];
+  const landing={...scene,
+    materials:{...scene.materials,...landingShellMaterials,...tideMaterials},
+    meshes:[...scene.meshes,...pieces],instances:[...scene.instances,...pieces.map(m=>instance(m.id,0,0,0))]
+  };
+  if(scene.explorePlace)landing.explorePlace={...scene.explorePlace,
+    arrivalClue:scene.explorePlace.arrivalClue+" Outside the south door, follow the quay south to the PILOT rails."};
+  return landing;
+}
+export const worldScene=withPilotLanding(withMendingShed(harbor));

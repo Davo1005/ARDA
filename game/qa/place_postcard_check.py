@@ -2241,6 +2241,119 @@ def check_rush_weavers_shelter(page, renderer, out):
     return records
 
 
+def pilot_tide_bands(path, frame, pose, shore_staff, zoom=2):
+    x,z = (1.7082,-13.9829) if shore_staff else (2.8,-23.153)
+    lift = 3 if shore_staff else 0
+    samples = projected_samples(path,frame,pose,{label:(x,level+lift,z)
+        for label,level in [("upper record",-.74),("lower record",-1.10),("wet line",-1.52)]},zoom)
+    high,low,wet = samples.values()
+    assert high["pixel"][1]<low["pixel"][1]<wet["pixel"][1],samples
+    assert high["rgb"][1]>low["rgb"][1]+5 and low["rgb"][0]>low["rgb"][1]+8,samples
+    if not shore_staff:
+        # The distant wet edge spans only one pixel row on a small phone. Its 3×3
+        # median mixes dry and submerged timber, so read a registered edge pixel.
+        sx,sy = wet["pixel"]
+        with Image.open(path) as image:
+            neighborhood = [(image.getpixel((x,y))[:3],x,y) for x in range(sx-3,sx+4) for y in range(sy-1,sy+2)]
+        edge = [p for p in neighborhood if p[0][1]>p[0][0]+8 and p[0][2]>p[0][0]+4 and p[0][1]>104]
+        assert edge,(samples,neighborhood)
+        rgb,x,y = min(edge,key=lambda p:math.dist(p[0],(107,141,129)))
+        assert math.dist(rgb,(107,141,129))<61,(samples,rgb)
+        wet.update(pixel=[x,y],rgb=list(rgb))
+    assert wet["rgb"][1]>wet["rgb"][0]+8 and wet["rgb"][2]>wet["rgb"][0]+4,samples
+    return samples
+
+
+def check_pilot_landing(page, renderer, out):
+    world,landing,shed = "harbor","Pilot Landing","Net Mending Shed"
+    game = Path(__file__).resolve().parents[1]
+    route = json.loads((game/"work/full-game/checks/CityDistrictRoutes/place-routes.json").read_bytes())["harbor-pilot-landing"]
+    study = game/"verification/arda-worlds/harbor-pilot-landing/route-study.json"
+    exits = json.loads(study.read_bytes())["continuations"]
+    open_archive(page,world,shed)
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]-10,postcardPose[2]+5.4)<.02")
+    assert page.evaluate("postcardSoftware")==(renderer=="software")
+    records = []
+
+    def photo(label,place,target=None):
+        if target:
+            x,_,z,_ = page.evaluate("postcardPose")
+            face(page,math.atan2(target[0]-x,target[1]-z))
+        card = download(page,world,place,out/f"pilot-{label}.png")
+        records.append(card)
+        return card
+
+    def read_post(label,place,target,shore_staff):
+        wide = photo(label,place,target)
+        enlarged,error = magnified_postcard(page,world,place,out/f"pilot-{label}-2x.png",wide["pose"])
+        enlarged["centeredCropError"] = error
+        enlarged["bands"] = pilot_tide_bands(out/enlarged["file"],enlarged["frame"],enlarged["pose"],shore_staff)
+        records.append(enlarged)
+
+    shed_to_mark = exits["eastReturnThroughShedToBreakwaterMark"]
+    for pt in shed_to_mark[shed_to_mark.index([10,-5]):]:
+        walk(page,pt)
+        if pt==[11.5,-1.55]:
+            photo("original-torn-net",shed,(13.23,-1.60))
+    face(page,.48833)
+    photo("range-mark","Breakwater range mark")
+    for pt in route["amber"]:
+        walk(page,pt)
+    def check_floor():
+        x,y,z,_ = page.evaluate("postcardPose")
+        if 1.42<=x<=3.42 and -12.50<z<-8.5:
+            grade = .54*(-8.5-z)/4
+        elif 4.60<x<8.4 and -14.46<z<-12.64:
+            grade = .54*(8.4-x)/3.8
+        else:
+            grade = .54 if 1.20<x<4.60 and -14.60<z<-12.50 else 0
+        assert abs(y-grade)<.001 and ground_caption(page)[1]==(landing if grade==.54 else None),(x,y,z,grade)
+    for x,z in route["walk"]:
+        walk(page,(x,z))
+        check_floor()
+        if (x,z)==(2.42,-7.86):
+            photo("gangway",None,(2.42,-15))
+        if (x,z)==(2.42,-10.5):
+            photo("north-ramp",None,(1.63,-14.01))
+        if (x,z)==(3.05,-13.58):
+            photo("deck",landing,(-2.3,-22.8))
+        if (x,z)==(3.47,-13.58):
+            walk(page,(4.43,-13.37))
+            read_post("staff",landing,(1.63,-14.01),True)
+        if (x,z)==(6.5,-13.55):
+            photo("east-ramp",None,(1.63,-14.01))
+    walk(page,(14.25,-13.65))
+    read_post("witness",None,(2.8,-23.153),False)
+    walk(page,(9.21,-13.55))
+    for pt in shed_to_mark:
+        walk(page,pt)
+        if pt==[11.5,1.55]:
+            photo("mended-net",shed,(13.23,1.60))
+    for pt in [*reversed(shed_to_mark[:-1]),*reversed(route["walk"])]:
+        walk(page,pt)
+        if pt in route["walk"]:check_floor()
+    walk(page,(2.42,-7.08))
+    for pt in exits["northGangwayToBreakwaterAndBackThroughShed"]:
+        walk(page,pt)
+    photo("quay-return",None,(10,-2))
+    limits = page.evaluate("""async () => {
+      const {locatePostcardPlaces}=await import('/postcard-places.js');
+      const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+      const absent=change=>locatePostcardPlaces({...layout,...change},postcardLandmark);
+      const noRoom=absent({rooms:layout.rooms.filter(r=>r.id!=='pilot-landing')});
+      const noDeck=absent({walkSurfaces:layout.walkSurfaces.filter(s=>s.startY!==s.endY)});
+      const noStaff=absent({blocks:layout.blocks.filter(b=>b.x!==1.63||b.z!==-14.01)});
+      return [[[2.42,-12.52,.54],[2.42,-12.48,.5373],[4.58,-13.55,.54],[4.62,-13.55,.5372],
+       [3.05,-13.58,0],[3.05,-13.58,.60],[1.63,-14.01,.54],[4.03,-12.49,.54],[2.42,-7.86,0],
+       [9.21,-13.55,0],[11.5,0,0]].map(([x,z,y])=>at({x,y,z})??null),
+       [noRoom,noDeck,noStaff].map(lookup=>lookup({x:3.05,y:.54,z:-13.58})??null)];
+    }""")
+    assert limits==[[landing,None,landing,None]+[None]*6+[shed],[None]*3],limits
+    print(f"PASS {renderer} {landing}",flush=True)
+    return records
+
+
 def install_postcard_observer(page):
     page.evaluate("""async () => {
       const {ArenaView}=await import('/arena.js'), render=ArenaView.prototype.render;
@@ -2359,6 +2472,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_wheelwrights_yard(page,renderer,out))
     records.extend(check_dispatch_office(page,renderer,out))
     records.extend(check_rush_weavers_shelter(page,renderer,out))
+    records.extend(check_pilot_landing(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

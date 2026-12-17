@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "harbor": {
+        "label": "Quay walk", "start": [10, -5.4], "first_floor": 0, "third_floor": .54,
+        "stops": [("Torn net", [11.55, -1.60]), ("North gangway", [2.42, -7.85]),
+                  ("Tide staff", [3.05, -13.58])],
+    },
     "reedline-conservatory": {
         "label": "Weaver walk", "start": [7.8, 32.8], "first_floor": 0,
         "stops": [("Hide shutters", [7.8, 39.1]), ("Garden gate", [-12.18, 28.72]),
@@ -113,11 +118,14 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     def feet():
         return page.evaluate("walkFeet")
 
-    def open_walk():
+    def activate(control):
         if phone:
-            toggle.tap()
+            control.tap()
         else:
-            toggle.click()
+            control.click()
+
+    def open_walk():
+        activate(toggle)
         assert panel.is_visible()
         assert page.locator("#inspect-view").evaluate("node => node === document.activeElement")
         page.wait_for_function("document.querySelector('#station-walk-bearing').hasAttribute('aria-label')")
@@ -176,8 +184,6 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         stop = title.inner_text()
         bearing = page.locator("#station-walk-bearing")
         direction = bearing.get_attribute("aria-label")
-        def activate(control):
-            control.tap() if phone else control.click()
         if evidence:
             evidence.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=evidence/"before-scenic.png")
@@ -281,9 +287,16 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     lobby.click()
     toggle.wait_for()
     assert toggle.inner_text() == "Resume walk"
-    open_walk()
+    if world == "harbor":
+        activate(page.locator("#journal-toggle"))
+        page.locator("#journal-filter").select_option("walks")
+        resume = page.get_by_role("button", name="Resume Quay walk · Harbor")
+        activate(resume)
+        assert panel.is_visible() and title.inner_text() == labels[1]
+    else:
+        open_walk()
     wait_at(stops[0][1])
-    if world in ("saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+    if world in ("harbor", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert abs(feet()[1] - route["first_floor"]) < .001
         check_scenic_return()
     follow_to(labels[2], stops[1][1], route.get("second_floor", 0))
@@ -304,7 +317,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         wait_at(stops[1][1])
         assert title.inner_text() == labels[2] and abs(feet()[1] - 1.6) < .01
     for index in range(2, len(stops)):
-        follow_to(labels[index + 1], stops[index][1])
+        follow_to(labels[index + 1], stops[index][1], route.get("third_floor", 0) if index == 2 else 0)
         if world in ("marrakesh", "montreal", "seoul") and index == 2:
             # The third stop is inside. Resume there and reach the fourth on foot.
             page.locator("#inspect-close").click()
@@ -333,12 +346,12 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         room_id, sign = yard_signs[world]
         rooms = page.request.get(origin + "/api/arena?world=" + world).json()["rooms"]
         assert (sign in finish_clue) == any(room["id"] == room_id for room in rooms)
-    if world in ("yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+    if world in ("harbor", "yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert len(scenic_detours) == 1
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        if world in ("melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+        if world in ("harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",
@@ -386,6 +399,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
                       reloadedCompleted=True, replayed=True, finishClue=finish_clue, browserErrors=errors)
         if scenic_detours:
             record["scenicDetours"] = scenic_detours
+        if world == "harbor":
+            record["resumedFromJournal"] = True
         if loft_return is not None:
             record["loftReturnFromTokyo"] = loft_return
         if world != "yerevan":
