@@ -138,6 +138,8 @@
 
 Ընտրիր **Archive → Opal Viaduct → Explore world → Visit Viaduct Camera Obscura**։ Հարավային մուտքի սլաքով անցիր լուսափակ միջնորմի կողքով։ Ներսում սեղանին կտեսնես դրսի կամարաշարի շրջված պատկերը․ արևն ընկնում է ներքևի ձախ անկյունում։ Դուրս արի հյուսիսային դռնով ու կանգնիր հատակի բրոնզե հետքերի վրա։ Բաց շրջանակի միջով նույն արևը վերևի աջ կողմում է։ **Scenic view** կոճակը տանում է կամրջի հենարանին։ [Խցիկի տեսարանները](../game/verification/arda-worlds/opal-camera-obscura/chamber-walk.jpg) · [Երթուղին հեռախոսով](../game/verification/arda-worlds/opal-camera-obscura/phone.png)։
 
+Ուղեկամրջի ու մութ խցիկի միջև պատրաստ է քարագործի բակի փորձանմուշը։ Ծածկի տակ դրված յոթքար կամարի կողքին նույն չափի գծագիրն է։ Կենտրոնի տաք երանգով քարը և կախալարը օգնում են համեմատել երկու պատկերները։ Հաջորդ գործը բակն ու դրա երկու մուտքերը գործող քարտեզին միացնելն է։ [Բակի տեսարանները](../game/verification/arda-worlds/opal-arch-tracing-yard/arch-study.jpg)։
+
 ## Cloudbell-ի անձրևաշղթայի բակը
 
 Ընտրիր **Archive → Cloudbell Conservatory → Explore world → Visit Rain Chain Court**։ Մոտեցիր երեք պղնձե բաժակներին։ Կաթիլը վերևից իջնում է շղթայով, իսկ թասի ջրի վրա օղակներ են տարածվում։ Թասի ելքից հետևիր քարե ջրանցքներին մինչև ջրամբարն ու երկար վաքը։ Արահետը հյուսիսից էլ բաց է։ **Scenic view** կոճակով կարող ես վերադառնալ հին **Fog chimes** տեսարանին։ [Բակի լուսանկարները](../game/verification/arda-worlds/cloudbell-rain-chain-court/rain-walk.jpg) · [Կաթիլի ընթացքը խաղում](../game/verification/arda-worlds/cloudbell-rain-chain-court/rain-cycle.webp)։

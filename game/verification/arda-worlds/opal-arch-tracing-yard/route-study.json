@@ -1,0 +1,155 @@
+{
+  "world": "opal-viaduct",
+  "place": "Arch Tracing Yard",
+  "stage": "Isolated terrace siting and movement study",
+  "baselineMapSha256": "e75ab01695a9a98669040a7aa50256ac58606319a54a227d6fb8adb836bf05f7",
+  "addedBlocks": [
+    {"id": "tracing-setting-bench", "kind": "furniture", "x": 22.0, "z": 7.82, "w": 5.06, "d": 1.03, "h": 2.12},
+    {"id": "tracing-passage-south", "kind": "wall", "x": 18.2, "z": 8.24, "w": 0.18, "d": 2.68, "h": 2.8},
+    {"id": "tracing-passage-north", "kind": "wall", "x": 18.2, "z": 12.09, "w": 0.18, "d": 0.62, "h": 2.8},
+    {"id": "tracing-camera-west", "kind": "wall", "x": 20.475, "z": 12.4, "w": 4.55, "d": 0.18, "h": 2.8},
+    {"id": "tracing-camera-east", "kind": "wall", "x": 25.3, "z": 12.4, "w": 0.7, "d": 0.18, "h": 2.8},
+    {"id": "tracing-east-wall", "kind": "wall", "x": 25.65, "z": 9.65, "w": 0.18, "d": 5.5, "h": 2.8},
+    {"id": "tracing-south-wall", "kind": "wall", "x": 21.925, "z": 6.9, "w": 7.45, "d": 0.18, "h": 2.8}
+  ],
+  "addedDoors": [
+    {"id": "tracing-passage-gate", "x": 18.2, "z": 10.68, "width": 2.2, "height": 2.58, "axis": "z"},
+    {"id": "tracing-camera-gate", "x": 23.85, "z": 12.4, "width": 2.2, "height": 2.58, "axis": "x"}
+  ],
+  "addedRoom": {"id": "arch-tracing-yard", "x": 22.0, "z": 11.55},
+  "footprint": {
+    "west": 18.2,
+    "east": 25.65,
+    "south": 6.9,
+    "north": 12.4,
+    "floor": 0,
+    "canopy": {
+      "xRange": [18.2, 25.65],
+      "zRange": [6.9, 9.22],
+      "underside": 2.82,
+      "ridge": 3.18
+    }
+  },
+  "routeFixture": {
+    "city": "opal-viaduct",
+    "room": "arch-tracing-yard",
+    "solid": "tracing-setting-bench",
+    "additionalSolids": ["tracing-passage-south", "tracing-passage-north", "tracing-camera-west", "tracing-camera-east", "tracing-east-wall", "tracing-south-wall"],
+    "cyan": [[0, -14], [0, 0], [0, 14], [0, 16.4], [9.9, 16.4], [15.6, 10.68]],
+    "amber": [[0, 16.4], [9.9, 16.4], [15.6, 10.68]],
+    "walk": [[16.95, 10.68], [18.2, 10.68], [19.22, 10.68], [22.0, 11.55], [20.85, 11.55], [20.85, 10.3], [20.85, 9.2], [23.15, 9.2], [23.15, 10.3], [23.15, 11.55], [23.85, 11.62], [23.85, 12.4], [23.85, 13.46]],
+    "reverseApproaches": {
+      "cyan": [[10, -20], [10, 15], [16, 15], [24, 17.1]],
+      "amber": [[13.5, 18], [22, 16.5], [24, 17.1]]
+    }
+  },
+  "continuations": {
+    "viaObscura": [[24, 17.1], [24, 19.83], [22.05, 19.83], [22.05, 20.83], [23.32, 21.6], [23.4, 22.55], [22.8, 24.4], [22.75, 25.2], [20.5, 25.2], [20.5, 26.8], [20.96, 28.95]],
+    "viaPassage": [[15.6, 10.68], [9.9, 16.4], [0, 16.4], [0, 14], [0, 0], [0, -14], [0, -17]]
+  },
+  "exhibits": {
+    "row": "Both exhibit fronts lie in the z=8.04 plane, facing north. Read looking south; the physical arch appears on the left.",
+    "positions": [
+      {"name": "Seven-stone arch", "x": 23.15, "z": 10.3, "yaw": 3.141592653589793, "faceZ": 8.04},
+      {"name": "Full-size radial drawing", "x": 20.85, "z": 10.3, "yaw": 3.141592653589793, "faceZ": 8.04}
+    ],
+    "pair": {"x": 22, "z": 11.55, "yaw": 3.141592653589793},
+    "fullAt2x": {
+      "arch": [23.15, 11.55],
+      "drawing": [20.85, 11.55],
+      "yaw": 3.141592653589793
+    },
+    "close": {
+      "arch": [23.15, 9.2],
+      "drawing": [20.85, 9.2],
+      "yaw": 3.141592653589793
+    },
+    "dimensions": {
+      "springLineY": 1.06,
+      "outerRadius": 0.78,
+      "innerRadius": 0.56,
+      "frontZ": 8.04,
+      "archDepth": 0.29,
+      "boardSize": [1.73, 1.16],
+      "boardCentreY": 1.45,
+      "stones": 7,
+      "jointsDegrees": [0.0, 25.71429, 51.42857, 77.14286, 102.85714, 128.57143, 154.28571, 180.0],
+      "keystoneIndexFromEitherSide": 4
+    }
+  },
+  "attachments": {
+    "passageApproach": [16.95, 0, 10.68],
+    "cameraApproach": [23.85, 0, 13.46],
+    "passageEnd": [0, 0, -17],
+    "cameraFinder": [20.96, 0, 28.95]
+  },
+  "purpose": "An open terrace yard between the bridgehouse and camera obscura. Under the south canopy, compare the seven wedge faces and central keystone with the seven divisions of the full-size radial drawing.",
+  "siteIntegration": {"studyGeometry": "The site model uses the original Opal scene plus a separate wall, lintel and canopy envelope and simplified front faces for the arch and drawing. The stonecutting exhibits have their own art study.", "formerLandmarks": "Keep the passage, camera chamber, original Visit, Bridge bearing and north arcade finder in place. The old art.js bridgehouse builder currently selects all blocks and doors except camera-prefixed IDs. Scope it to its original six walls and entry/exit when the tracing yard is integrated."},
+  "physicalAcceptance": {
+    "baselineMapRevision": "215dbdb71c6c55fd59dca6294a80e60330a244b9f5a5509531dfbcf651aa434d",
+    "isolatedMapRevision": "f2f816e606aab8a0bc0677e4e2ccd928a3c3f9ba72a4f5e5613dde2484e4dc28",
+    "serverAssemblySha256": "8d69b6a8f20919ae40516dbb2535d2fced3293b2362127e4806a7efd4a35cbf3",
+    "simulationHz": 60,
+    "unchangedSpawns": 16,
+    "solidCentresBlocked": 7,
+    "bodyRadius": 0.45,
+    "twoTeamGateTraversals": [
+      {"team": "cyan", "entry": "passage", "exit": "camera", "steps": 13, "crossingMetres": 17.1484, "maximumStopError": 0.0119, "extraBodyClearance": 0.31, "groundedTicks": 2981, "onwardMetres": 20.6606, "onwardFeet": [20.9577, 0, 28.9392]},
+      {"team": "cyan", "entry": "camera", "exit": "passage", "steps": 13, "crossingMetres": 19.429, "maximumStopError": 0.0119, "extraBodyClearance": 0.3101, "groundedTicks": 2960, "onwardMetres": 52.7079, "onwardFeet": [0, 0, -16.9889]},
+      {"team": "amber", "entry": "passage", "exit": "camera", "steps": 13, "crossingMetres": 17.1484, "maximumStopError": 0.0119, "extraBodyClearance": 0.31, "groundedTicks": 2446, "onwardMetres": 20.6606, "onwardFeet": [20.9577, 0, 28.9392]},
+      {"team": "amber", "entry": "camera", "exit": "passage", "steps": 13, "crossingMetres": 19.429, "maximumStopError": 0.0119, "extraBodyClearance": 0.3101, "groundedTicks": 2542, "onwardMetres": 52.7079, "onwardFeet": [0, 0, -16.9889]}
+    ],
+    "apertures": [
+      {"id": "tracing-passage-gate", "width": 2.2, "centreTravelWidth": 1.3, "clearSweeps": 162},
+      {"id": "tracing-camera-gate", "width": 2.2, "centreTravelWidth": 1.3, "clearSweeps": 162}
+    ],
+    "pressureAtBench": [
+      {"x": 20.85, "pressureTicks": 180, "contactZ": 8.785},
+      {"x": 23.15, "pressureTicks": 180, "contactZ": 8.785}
+    ],
+    "oldRoutesIdenticalAtEveryTick": [
+      ["opal-camera-obscura", "cyan", "forward", 1692],
+      ["opal-camera-obscura", "cyan", "reverse", 1848],
+      ["opal-camera-obscura", "amber", "forward", 1302],
+      ["opal-camera-obscura", "amber", "reverse", 1287],
+      ["opal-bridge-passage", "cyan", "forward", 715],
+      ["opal-bridge-passage", "cyan", "reverse", 1393],
+      ["opal-bridge-passage", "amber", "forward", 1393],
+      ["opal-bridge-passage", "amber", "reverse", 715]
+    ]
+  },
+  "sightAcceptance": {
+    "standingEye": 1.53,
+    "siteTrianglesIncludingOldScene": 25385,
+    "doorways": [
+      {"gate": "tracing-passage-gate", "clearPortalRays": 578},
+      {"gate": "tracing-camera-gate", "clearPortalRays": 578}
+    ],
+    "clearLandmarkApproaches": [
+      {"label": "From passage north apron to west opening", "eye": [0, 1.53, 16.4], "target": [18.3, 1.53, 10.68]},
+      {"label": "From original camera Visit to north opening", "eye": [24, 1.53, 17.1], "target": [23.85, 1.53, 12.28]},
+      {"label": "From north gate to camera south threshold", "eye": [23.85, 1.53, 12.85], "target": [24, 1.53, 19.05]}
+    ],
+    "viewportOrder": [[840, 520], [390, 490]],
+    "framingRows": ["pose", "unobstructed wedge faces or drawing lines", "landscape and portrait bounds [left,top,right,bottom] px"],
+    "framing": [
+      ["Pair", 15, [[64, 168, 791, 382], [30, 202, 367, 301]]],
+      ["Seven wedges", 7, [[197, 171, 643, 395], [91, 204, 299, 307]]],
+      ["Radial drawing", 8, [[172, 117, 668, 449], [80, 179, 310, 333]]],
+      ["Full arch at 2×", 7, [[133, 146, 707, 433], [62, 192, 328, 325]]],
+      ["Full drawing at 2×", 8, [[101, 76, 739, 503], [47, 159, 343, 358]]],
+      ["Keystone detail", 1, [[420, 59, 420, 59], [195, 152, 195, 152]]],
+      ["Drawing crown detail", 2, [[259, 77, 581, 77], [120, 160, 270, 160]]]
+    ],
+    "legacyNativeFrames": {
+      "canvas": [840, 520],
+      "test": "An opaque volume covering the full yard to y=3.8 was compared with the current edition. The central 30% width × 60% height stayed clear.",
+      "compared": 16,
+      "unchangedFrames": 15,
+      "changedView": "exterior passage return",
+      "peripheralChangedPixels": 3066,
+      "centralChanges": 0,
+      "repeatControlChanges": 0
+    }
+  }
+}

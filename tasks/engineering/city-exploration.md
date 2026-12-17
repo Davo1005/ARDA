@@ -519,3 +519,5 @@ Seed walk follows the four reading points from the packet cabinet through the tr
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | OPAL-ARCH-TRACING-YARD | World design · PM 06 | Open a sheltered stonecutter’s yard between the camera obscura terrace and the viaduct passage. Compare a seven-stone arch and its contrasting keystone with a full-size radial drawing. Count the joints and find the centerline on desktop and phone. Both teams must reach both entrances and continue to the obscura and bridge without blocking the old paths. |
+
+The isolated Opal yard has a gate toward each landmark, a seven-stone arch with an ochre keystone, and a full-size drawing with a plumb line. Both teams crossed the yard in both directions. The original passage and camera obscura routes retained their footing across eight traversals. Next, integrate the site and limit the original bridgehouse renderer to its own walls and doors. [Player-eye study](../../game/verification/arda-worlds/opal-arch-tracing-yard/arch-study.jpg) · [Plan and routes](../../game/verification/arda-worlds/opal-arch-tracing-yard/route-study.json)
