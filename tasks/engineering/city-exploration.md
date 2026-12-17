@@ -338,10 +338,27 @@ From the green tram stop, take the pavement-side workshop door. Turn the crank t
 
 Both umbrellas share 24 bamboo ribs. The repaired paper spans two panels. At close range the stitches trace the edge of the indigo patch. The Market walk ends at the soba counter and its final directions now point to the yard. [Yard and specimens](../../game/verification/arda-worlds/tokyo-umbrella-yard/umbrella-walk.jpg) · [Two players](../../game/verification/arda-worlds/tokyo-umbrella-yard/two-players.jpg) · [Playtest](../../game/verification/arda-worlds/tokyo-umbrella-yard/playtest.json)
 
+## Yerevan karas pottery yard
+
+| Ticket | Owner | Acceptance |
+|---|---|---|
+| YEREVAN-KARAS-POTTERY-YARD | Environment art · PM 06 | Continue from the potters’ shelf to the drying yard. Compare the exposed clay coils with the fired karas, pass both gates from either team spawn and return to the house doorway. |
+
+At the end of Station walk, face the shelf and follow the wall to the left. The signed opening leads to the two vessels. Their first seven clay rings share the same shape. Leave by the gate at the end of the lane and return to the house opposite the shelf. [Walk through the yard](../../game/verification/arda-worlds/yerevan-karas-yard/yard-walk.jpg) · [Two-team route](../../game/verification/arda-worlds/yerevan-karas-yard/release-walk.json)
+
+## Scenic detours in all 24 worlds
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| WORLD-SCENIC-RETURN | Exploration UI · PM 06 | From a street, workshop or raised walkway, visit the scenic landmark, then return to the same spot, heading and zoom. During a guided walk, resume at the same turn. Check desktop and portrait touch in every world and verify that changing cities clears the old return point. |
+
+
+The return button keeps the original spot through repeated visits to the lookout. It restores an open guide at the same turn, including on the upper floor of Cape Town’s sail loft. [Portrait walk](../../game/verification/arda-worlds/scenic-return/cape-town.jpg) · [Player checks](../../game/verification/arda-worlds/scenic-return/playtest.json)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| YEREVAN-KARAS-POTTERY-YARD | Environment art · PM 06 | Continue from the potters’ shelf to a drying yard. Compare the exposed clay coils of an unfinished storage jar with the matching shoulder and open mouth of a finished karas. Verify the shelf, shutters and residential doorway remain accessible and both teams can return to the lane. |
+| RIO-INSTRUMENT-MAKERS-BENCH | Environment art · PM 06 | From the rehearsal courtyard, find a luthier’s bench with an open cavaquinho body and a matching finished four-string instrument. Look for the wooden braces inside the open body, count the strings on the finished one at 2×, and find the return to the courtyard with either team. |
 
-The isolated study uses two vessels with the same lower profile. Both gate routes lead back to the existing residential entrance. Integrating the visible shopfront and lane-end openings and taking a two-player walk in the main game are next. [Pottery study](../../game/verification/arda-worlds/yerevan-karas-yard/karas-study.jpg) · [Proposed route and physics](../../game/verification/arda-worlds/yerevan-karas-yard/karas-route.json)
+The isolated Rio study places the bench behind the rehearsal wall. Both team spawns reach the open body and the four strings, then return by the Beco gate or the cross street. Integrating the two gates and the visible bench into the main city is next. [Instrument comparison](../../game/verification/arda-worlds/rio-instrument-makers-bench/instrument-study.jpg) · [Proposed route](../../game/verification/arda-worlds/rio-instrument-makers-bench/route-study.json)

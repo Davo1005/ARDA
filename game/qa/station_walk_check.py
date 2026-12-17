@@ -148,6 +148,42 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         finally:
             touch.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
 
+    scenic_detours = []
+    def check_scenic_return():
+        before = feet()
+        cue = page.locator("#station-walk-clue").inner_text()
+        stop = title.inner_text()
+        bearing = page.locator("#station-walk-bearing")
+        direction = bearing.get_attribute("aria-label")
+        def activate(control):
+            control.tap() if phone else control.click()
+        if evidence:
+            evidence.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=evidence/"before-scenic.png")
+        activate(page.locator("#inspect-scenic"))
+        assert panel.is_hidden() and feet() != before
+        if evidence:
+            page.screenshot(path=evidence/"at-scenic.png")
+        activate(page.get_by_role("button", name="Back to my spot"))
+        assert feet() == before and panel.is_visible() and title.inner_text() == stop
+        assert page.locator("#station-walk-clue").inner_text() == cue
+        assert bearing.get_attribute("aria-label") == direction
+        if evidence:
+            page.screenshot(path=evidence/"back-at-spot.png")
+        # Turning in place must immediately update the restored guide, before the next step.
+        previous_angle = page.locator("#station-walk-arrow").evaluate("el => el.style.transform")
+        if phone:
+            follow_touch({"angle": 45, "metres": 2})
+        else:
+            page.keyboard.down("ArrowRight")
+            try:
+                page.wait_for_function("old => document.querySelector('#station-walk-arrow').style.transform !== old", arg=previous_angle)
+            finally:
+                page.keyboard.up("ArrowRight")
+        assert page.locator("#station-walk-arrow").evaluate("el => el.style.transform") != previous_angle
+        assert feet() == before
+        scenic_detours.append(dict(feet=before, stop=stop, clue=cue, bearing=direction, turnedOnReturn=True))
+
     def follow_to(expected, destination, floor=0):
         for _ in range(350):
             heading = page.evaluate("""() => ({
@@ -159,6 +195,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             if phone and heading["clue"] not in checked_clues:
                 check_phone_layout()
                 checked_clues.add(heading["clue"])
+            if world == "yerevan" and not scenic_detours and "enamel clock" in heading["clue"]:
+                check_scenic_return()
             if heading["stop"] == expected:
                 break
             if phone:
@@ -220,6 +258,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     follow_to(labels[2], stops[1][1], route.get("second_floor", 0))
     loft_return = None
     if world == "cape-town":
+        check_scenic_return()
         saved = feet()
         page.locator("#journal-toggle").click()
         page.locator('[data-destination="tokyo"]').click()
@@ -245,6 +284,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             wait_at(stops[index][1])
             assert title.inner_text() == labels[index + 1]
     assert page.locator("#station-walk-restart").is_visible()
+    if world in ("yerevan", "cape-town"):
+        assert len(scenic_detours) == 1
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
@@ -295,6 +336,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         record = dict(world=world, input="touch" if phone else "keyboard", stops=names,
                       feet=positions, hiddenAndReopened=True, resumedFromFirstStop=True,
                       reloadedCompleted=True, replayed=True, browserErrors=errors)
+        if scenic_detours:
+            record["scenicDetours"] = scenic_detours
         if loft_return is not None:
             record["loftReturnFromTokyo"] = loft_return
         if world != "yerevan":

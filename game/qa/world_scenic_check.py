@@ -209,7 +209,16 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
             progress = page.locator("#journal-progress").inner_text()
             magnify = page.locator("#inspect-magnify")
             expect(magnify).to_have_attribute("aria-pressed", "false")
+            back_to_spot = page.get_by_role("button", name="Back to my spot")
+            expect(back_to_spot).to_be_hidden()
+            # Start with the visitor's own heading and zoom, independently of the lobby camera.
+            hold(page, cdp, "ArrowLeft", "yaw => Math.abs(scenicFrame.pose[3]-yaw) > .24", frame["pose"][3])
+            activate(magnify)
+            page.locator("#inspect-scenic").evaluate("""button => button.addEventListener('click',
+                () => { window.scenicDeparturePose = scenicFrame.pose.slice(); }, {capture:true, once:true})""")
             first = go_to_landmark(page, activate, view)
+            departure = page.evaluate("scenicDeparturePose")
+            expect(back_to_spot).to_be_in_viewport()
             assert page.locator("#journal-progress").inner_text() == progress, world
 
             clue = page.locator("#inspect-arrival")
@@ -285,6 +294,17 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                       "turnedPose":turned, "resetPose":returned, "scenicPostcard":photo, "afterTurn":after_turn,
                       "magnifier":zoom}
             record["headings"] = {"lobby":lobby_heading, "landmark":expected_heading(first[3]), "afterTurn":turned_heading}
+            # Repeated scenic visits keep the first departure, even after movement and dismissing its clue.
+            activate(back_to_spot)
+            expect(back_to_spot).to_be_hidden()
+            expect(magnify).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#inspect-view")).to_be_focused()
+            restored = page.evaluate("scenicFrame.pose")
+            assert restored[:3] == departure[:3], (world, departure, restored)
+            assert abs(math.remainder(restored[3]-departure[3], math.tau)) < 1e-12, (world, departure, restored)
+            assert page.locator("#journal-progress").inner_text() == progress
+            record["returnedToSpot"] = departure
+            go_to_landmark(page, activate, view)
             if check_distance:
                 record["afterWalk"] = cleared
                 record["walkedBackPose"] = walked_back
@@ -298,6 +318,7 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                 page.wait_for_function("scenicFrame.world === 'lisbon' && !document.querySelector('#inspect-postcard').disabled")
                 expect(magnify).to_have_attribute("aria-pressed", "false")
                 expect_scenic_note(page, view)
+                expect(back_to_spot).to_be_hidden()
                 assert page.evaluate("scenicFrame.pose") == returned
                 record["headings"]["afterReturn"] = check_heading(page)
                 record["afterReturn"] = download(page, world, view["name"], postcards/(world+"-returned.png"))
@@ -310,6 +331,7 @@ def check(browser, origin, out, mode, phone=False, only_world=None):
                             heading:document.querySelector('#inspect-heading').textContent.trim()};
                 }""")
                 expect(magnify).to_have_attribute("aria-pressed", "false")
+                expect(back_to_spot).to_be_hidden()
                 x, _, z, yaw = arrival["pose"]
                 entrance = arrival["entrance"]
                 assert abs(x-entrance["x"]) < .01 and abs(z-entrance["z"]) < .01, arrival

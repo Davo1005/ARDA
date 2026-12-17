@@ -1,6 +1,8 @@
 import arena from "../../maps/yerevan.json" with {type:"json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
+import {addKarasYard} from "./karas-yard.js";
+
 const block = id => arena.blocks.find(item => item.id === id);
 const frontWall = block("residential-west-wall-front");
 const backWall = block("residential-west-wall-back");
@@ -99,12 +101,22 @@ export function addPottersLane(scene) {
   for (const y of [.29,1.93]) put(wood, leafX, y, hingeZ+.05, .99, .075, .065);
   put(iron, leafX+.32, .97, hingeZ+.10, .13, .04, .055);
 
-  const shop = block("potters-lane-workshop"), end = block("potters-lane-end");
-  for (const wall of [shop,end]) {
-    if (wall === shop) workshopDisplay(lane,shop,door.z);
+  // Old draft maps have one wall per frontage. On the open yard plan the shelf
+  // remains in the northern wall segment, so its recess and the gate stay independent.
+  const shops = [block("potters-lane-workshop-south"),block("potters-lane-workshop-north")].filter(Boolean);
+  const ends = [block("potters-lane-end-west"),block("potters-lane-end-east")].filter(Boolean);
+  if (!shops.length) shops.push(block("potters-lane-workshop"));
+  if (!ends.length) ends.push(block("potters-lane-end"));
+  const shop = shops[0], end = ends[0];
+  for (const wall of [...shops,...ends]) {
+    if (shops.includes(wall) && Math.abs(door.z-wall.z) < wall.d/2) workshopDisplay(lane,wall,door.z);
     else put("districtRose",wall.x,wall.h/2,wall.z,wall.w,wall.h,wall.d);
-    put(stone,wall.x,.16,wall.z,wall.w+.025,.32,wall.d+.025);
-    put(trim,wall.x,wall.h+.055,wall.z,wall.w+.1,.11,wall.d+.1);
+    // On split walls the courses return flush into the jambs. The old continuous
+    // frontages retain their original overhangs on both axes.
+    const splitShop = shops.length>1 && shops.includes(wall);
+    const splitEnd = ends.length>1 && ends.includes(wall);
+    put(stone,wall.x,.16,wall.z,wall.w+(splitEnd?0:.025),.32,wall.d+(splitShop?0:.025));
+    put(trim,wall.x,wall.h+.055,wall.z,wall.w+(splitEnd?0:.1),.11,wall.d+(splitShop?0:.1));
   }
   // Recessed-looking wooden shutters and iron straps mark the workshop elevation.
   const facadeX = shop.x+shop.w/2;
@@ -137,5 +149,6 @@ export function addPottersLane(scene) {
     strut(lane,wood,[x,2.36,wicket.z+.02],[x-sign*.22,2.66,wicket.z+.02],.073);
   }
   put(wood,wicket.x,wicket.height+.08,wicket.z,wicket.width+.53,.16,.34);
-  return {...scene, meshes:[...scene.meshes,lane], instances:[...scene.instances,instance(lane.id,0,0,0)]};
+  const street = {...scene, meshes:[...scene.meshes,lane], instances:[...scene.instances,instance(lane.id,0,0,0)]};
+  return addKarasYard(street,arena);
 }

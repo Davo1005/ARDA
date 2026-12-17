@@ -151,6 +151,11 @@ const exploreTouch=connectExploreTouch(element("inspect-touch"));
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
 const scenicButton=element("inspect-scenic");
+const scenicReturn=element("inspect-scenic-return");
+function clearScenicReturn() {
+  if (inspection) inspection.scenicDeparture=null;
+  scenicReturn.hidden=true;
+}
 const magnifyButton=element("inspect-magnify");
 const previousCityButton=element("journal-city-return");
 const arrival=element("inspect-arrival"), arrivalText=element("inspect-arrival-text");
@@ -186,7 +191,7 @@ const walkGuide=connectCityWalk({
   clue:element("station-walk-clue"), bearing:element("station-walk-bearing"), arrow:element("station-walk-arrow"),
   distance:element("station-walk-distance"), restart:element("station-walk-restart"),
   focusView:focusInspectionAfterTravel,
-  onOpen:()=>{journal.escape(); clearArrivalClue()}
+  onOpen:()=>{journal.escape(); clearArrivalClue(); clearScenicReturn()}
 });
 element("journal-toggle").addEventListener("click",()=>{if(!element("field-journal").hidden)walkGuide.hide()});
 let inspectionArena;
@@ -251,6 +256,8 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   visitPlace.onclick=null;
   scenicButton.hidden=true;
   scenicButton.onclick=null;
+  clearScenicReturn();
+  scenicReturn.onclick=null;
   walkGuide.close();
   journal.close();
   current.camera?.clear();
@@ -364,6 +371,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     if(place){
       visitPlace.textContent="Visit "+place.name;
       visitPlace.onclick=()=>{
+        clearScenicReturn();
         walkGuide.leavePath();
         moveCamera(place);
         if(place.arrivalClue){
@@ -434,10 +442,33 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       scenicButton.title=scenicView.name;
       scenicButton.onclick=()=>{
         journal.escape();
-        walkGuide.leavePath();
+        current.scenicDeparture ??= {
+          camera:current.camera, magnified:inspectionArena.exploreMagnified,
+          atScenicView:current.atScenicView, clue:arrival.hidden ? "" : arrivalText.textContent,
+          resumeWalk:walkGuide.pauseForScenicView()
+        };
         moveCamera(scenicView);
+        scenicReturn.hidden=false;
         current.atScenicView=true;
         showScenicClue();
+        focusInspectionAfterTravel();
+      };
+      scenicReturn.onclick=()=>{
+        const departure=current.scenicDeparture;
+        if (!departure) return;
+        journal.escape();
+        clearExploreInput();
+        clearArrivalClue();
+        current.exhibitSwitch?.reset();
+        current.camera=departure.camera;
+        current.atScenicView=departure.atScenicView;
+        setMagnification(departure.magnified);
+        if (departure.clue) {
+          arrivalText.textContent=departure.clue;
+          arrival.hidden=false;
+        }
+        departure.resumeWalk?.(current.camera);
+        clearScenicReturn();
         focusInspectionAfterTravel();
       };
       scenicButton.hidden=false;

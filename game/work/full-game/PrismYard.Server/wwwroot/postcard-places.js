@@ -4,6 +4,7 @@ import {rainCourtOutline} from "./assets/worlds/cloudbell-conservatory/rain-cour
 import {seedExchangeOutline} from "./assets/worlds/rain-gardens/exchange-yard-outline.js";
 import {coreGalleryOutline} from "./assets/worlds/salt-archive/core-gallery-outline.js";
 import {floatChannelOutline} from "./assets/worlds/tideglass-works/float-channel-outline.js";
+import {karasYardBounds} from "./assets/worlds/yerevan/karas-yard-bounds.js";
 import {walkSurfaceHeight} from "./solo-camera.js";
 import {journalPlaceForWorld} from "./field-journal.js";
 
@@ -33,6 +34,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "karas-jar-yard": {...karasYardBounds, floor:0, eaves:.025},
   "umbrella-repair-yard": enclosure(45.45, 52.05, -13.72, -9.95, 0, .025),
   "destination-blind-workshop": enclosure(-27.70, -23.40, -25.75, -18.60, 0, 3.00),
   "plate-cabinet-aisle": enclosure(-9.45, -3.05, 2.55, 5.915, 0, .025),
@@ -117,7 +119,10 @@ export function locatePostcardPlaces(layout, landmark) {
     add("padaria-do-mercado", "Padaria do Mercado");
     add("oficina-do-azulejo", "Oficina do Azulejo");
   }
-  if (layout.world === "yerevan") add("station-waiting-room", "Station Waiting Room");
+  if (layout.world === "yerevan") {
+    add("station-waiting-room", "Station Waiting Room");
+    addFurnishedRoom("karas-jar-yard", "Karas Pottery Yard");
+  }
   // The level surface and the room share a center. Each ramp meets the deck
   // at its endpoint, so use the level span and the player's standing height.
   function raisedFloor(roomId) {

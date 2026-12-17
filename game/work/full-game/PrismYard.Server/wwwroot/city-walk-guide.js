@@ -32,7 +32,7 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
   let placeCamera;
   let onPath = false;
   let turn = 0;
-  let lastPose;
+  let lastYaw;
 
   function progressFor(route) {
     if (!progress.has(route.progressKey)) {
@@ -85,8 +85,8 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
   }
 
   function update(pose, walked) {
-    if (!onPath || reached === walk.stops.length || (!walked && lastPose?.yaw === pose.yaw)) return;
-    lastPose = pose;
+    if (!onPath || reached === walk.stops.length || (!walked && lastYaw === pose.yaw)) return;
+    lastYaw = pose.yaw;
     let next = walk.stops[reached];
     if (walked && Math.abs(pose.y - next.floor) <= .18 && Math.hypot(next.x - pose.x, next.z - pose.z) <= next.radius) {
       record(reached + 1);
@@ -115,7 +115,7 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
       turn = 0;
       onPath = true;
     }
-    lastPose = null;
+    lastYaw = null;
     renderStop();
     focusView();
   }
@@ -127,7 +127,7 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
 
   function leavePath() {
     onPath = false;
-    lastPose = null;
+    lastYaw = null;
     hide();
   }
 
@@ -168,6 +168,18 @@ export function connectCityWalk({button, panel, stop, clue, bearing, arrow, dist
       }
       open();
       return true;
+    },
+    pauseForScenicView() {
+      if (!walk || (!onPath && panel.hidden)) return null;
+      const wasOnPath = onPath;
+      const wasOpen = !panel.hidden;
+      leavePath();
+      return pose => {
+        onPath = wasOnPath;
+        panel.hidden = !wasOpen;
+        renderStop();
+        update(pose, false);
+      };
     },
     update, hide, leavePath,
     escape() {

@@ -1356,6 +1356,86 @@ def check_umbrella_yard(page, renderer, out):
     return records
 
 
+def check_karas_yard(page, renderer, out):
+    world, yard = "yerevan", "Karas Pottery Yard"
+    study = Path(__file__).resolve().parents[1] / "verification/arda-worlds/yerevan-karas-yard/karas-route.json"
+    route = json.loads(study.read_bytes())
+    open_archive(page, world, "Station Clockmaker")
+    records = []
+
+    def photo(label, caption, target=None):
+        if target:
+            x, _, z, _ = page.evaluate("postcardPose")
+            face(page, math.atan2(target[0] - x, target[1] - z))
+        item = download(page, world, caption, out / f"karas-{label}.png")
+        records.append(item)
+        return item
+
+    page.locator("#inspect-scenic").click()
+    photo("station", "Station winged wheel")
+    page.locator("#station-walk-toggle").click()
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    for pt in route["foundersStationWalk"]:
+        walk(page, pt)
+        if pt == [-15.85, 32.55]:
+            photo("clockmaker", "Station Clockmaker")
+    page.wait_for_function("document.querySelector('#station-walk-stop').textContent === 'Station walk complete'")
+    assert "karas yard" in page.locator("#station-walk-clue").inner_text().lower()
+    photo("shelf", None, (-39.65, 57.15))
+    page.locator("#station-walk-toggle").click()
+
+    # The north gate opens onto the original lane beyond a short public passage.
+    # The yard name ends at the paving edge, before the turn in that passage.
+    loop = route["routeFixture"]["walk"]
+    for points, outward in [(loop, True), (list(reversed(loop[:-1])), False)]:
+        for x, z in points:
+            walk(page, (x, z))
+            if x in (-39.65, -36.55) and z in (53.60, 60):
+                continue  # The stepping tolerance can settle on either side of the plane.
+            caption = yard if x < -39.65 and 52.55 < z < 60 else None
+            assert ground_caption(page) == [0, caption], (x, z, ground_caption(page))
+            if not outward:
+                continue
+            if [x, z] == loop[0]:
+                photo("shelf-gate", None, (-40.8, 53.6))
+            elif [x, z] == loop[-1]:
+                walk(page, (-36.55, 56.60))
+                photo("north-gate", None, (-36.55, 61.25))
+            elif x == -41.15 and z == 56.34:
+                photo("pair", yard, (-45.75, 56.34))
+            elif x == -43.48:
+                label = "coils" if z == 55 else "fired"
+                item = photo(label, yard, (-45.75, z))
+                closeup, error = magnified_postcard(page, world, yard, out / f"karas-{label}-2x.png", item["pose"])
+                closeup["centeredCropError"] = error
+                records.append(closeup)
+    for pt in route["houseContinuation"]:
+        walk(page, pt)
+    photo("house-return", None, (-36.55, 57.15))
+
+    checks = page.evaluate("""async () => {
+        const {locatePostcardPlaces} = await import('/postcard-places.js');
+        const {stationWalk} = await import('/yerevan-station-walk.js');
+        const layout = postcardLayout, at = locatePostcardPlaces(layout, postcardLandmark);
+        const old = {...layout, rooms:layout.rooms.filter(r => r.id !== 'karas-jar-yard')};
+        const prior = locatePostcardPlaces(old, postcardLandmark);
+        const sample = ([x,z,y=0]) => at({x,y,z}) ?? null;
+        return [
+            [[-39.67,53.6],[-39.65,53.6],[-39.63,53.6],[-42.6,59.98],[-42.6,60],[-42.6,60.02],
+             [-36.55,59.98],[-36.55,60.02],[-46.77,53],[-46.78,53],[-42.6,52.54],[-42.6,52.56]].map(sample),
+            [[-45.75,55],[-45.75,57.68],[-46.68,56.34],[-43.48,55,-.1],[-43.48,55,.1]].map(sample),
+            [[-43.48,55],[-43.48,57.68],[-16.7,30.65],[-3.2,32.15]].map(([x,z]) => prior({x,y:0,z}) ?? null),
+            stationWalk.finishClue(old)
+        ];
+    }""")
+    assert checks == [[yard,None,None,yard,None,None,None,None,yard,None,None,yard], [None]*5,
+                      [None,None,"Station Clockmaker","Station Waiting Room"],
+                      "You reached the pottery shelf in Potters’ lane."], checks
+    records[-1]["gatesPlinthsAndArchiveChecked"] = True
+    print(f"PASS {renderer} {yard}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -1462,6 +1542,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_plate_cabinet(page,renderer,out))
     records.extend(check_destination_blind(page,renderer,out))
     records.extend(check_umbrella_yard(page,renderer,out))
+    records.extend(check_karas_yard(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

@@ -1,0 +1,392 @@
+{
+  "world": "yerevan",
+  "place": "Karas storage-jar yard",
+  "assetSha256": {
+    "karas-vessels.js": "397c827dd42638888c811101a807abb3cc55a8eea3aff7687f6971044ba008a4",
+    "karas-yard.js": "c481fa585acc1437e64ea5f10673573b91802424004a38be7ebd8935ab0e8aab",
+    "karas-yard-bounds.js": "b9a4c0ac426e1373bce79a51a6338f097ee2db3c9c9ba88582e771d635bec288",
+    "potters-lane.js": "436b4bcf5828ab071760a86d9483a8090c478ee206e83170f7d2ab7007b61622"
+  },
+  "gallery": "yard-walk.jpg",
+  "archiveComparison": {
+    "baselineCommit": "862dd9d",
+    "method": "Load the original map from that commit with its original lane implementation, then with the production implementation; compare the complete static scene before and after asynchronous skyline preparation.",
+    "match": true,
+    "nativeSceneSha256": {
+      "beforePanorama": {
+        "allMeshes": "53e76d4785fe1626f4243ae76ab06d23ecd890e5cfea0bb105f05f558a88d19a",
+        "allMaterials": "d45abe9d323fdb682d189bfec8f52e511d689bfda1443ed0596c7a7e0d3b0aee",
+        "allInstances": "8ccf929f23d2a20a0aeed002ecf17e8cc1043de73fbcc5f1ae6e9f459d7066d7",
+        "lane": "750c6294d6dac307c79aea1902744ff1248bbb7c778e40272ee8b4a0cc16d9e3",
+        "yardMeshes": 0
+      },
+      "afterPanorama": {
+        "allMeshes": "53e76d4785fe1626f4243ae76ab06d23ecd890e5cfea0bb105f05f558a88d19a",
+        "allMaterials": "d45abe9d323fdb682d189bfec8f52e511d689bfda1443ed0596c7a7e0d3b0aee",
+        "allInstances": "dbf889c65749ba066427ab5a40ea2b2b496dea884ec5c6e67bd3bad1a7f981f2",
+        "lane": "750c6294d6dac307c79aea1902744ff1248bbb7c778e40272ee8b4a0cc16d9e3",
+        "yardMeshes": 0
+      }
+    }
+  },
+  "visibleGates": {
+    "method": "Shoot a 1.04 m segment through every potentially intersecting scene triangle at 61 lateral positions across each gate. The grid starts and ends 1 mm inside the jambs. Probe at ankle, knee, waist, standing eye and 2 mm below the mapped head. Check for masonry against either jamb and at each beam.",
+    "nativeResults": [
+      {
+        "gateCentre": [
+          -39.65,
+          53.6
+        ],
+        "insideClearSamples": 305,
+        "minimumHeight": 0.09,
+        "maximumHeight": 2.548,
+        "sampledClearWidth": 2.098,
+        "jambsAndLintelPresent": true
+      },
+      {
+        "gateCentre": [
+          -36.55,
+          60
+        ],
+        "insideClearSamples": 305,
+        "minimumHeight": 0.09,
+        "maximumHeight": 2.298,
+        "sampledClearWidth": 2.098,
+        "jambsAndLintelPresent": true
+      }
+    ]
+  },
+  "vessels": {
+    "nativeMeshChecks": {
+      "yerevan-potters-lane": {
+        "faces": 1265,
+        "minimumNormal": 0.0008593599576709944
+      },
+      "yerevan-karas-yard": {
+        "faces": 1092,
+        "minimumNormal": 0.00019292091836733247
+      },
+      "yerevan-karas-vessels": {
+        "faces": 4080,
+        "minimumNormal": 6.684161303462135e-05
+      }
+    },
+    "commonLowerBodyRingsHeightMRadiusMAndSamples": [
+      [
+        "0.16000/0.22000",
+        48
+      ],
+      [
+        "0.22000/0.25000",
+        48
+      ],
+      [
+        "0.35000/0.32000",
+        48
+      ],
+      [
+        "0.56000/0.42000",
+        48
+      ],
+      [
+        "0.81000/0.54000",
+        48
+      ],
+      [
+        "1.01000/0.61000",
+        48
+      ],
+      [
+        "1.18000/0.65000",
+        48
+      ]
+    ],
+    "architecturallyUnobstructedRaysToVessels": 36,
+    "matchedNativeRenderers": [
+      "normal",
+      "software"
+    ],
+    "originalStudyMatch": {
+      "sameIndexedFaces": 4080,
+      "comparedVertexOccurrences": 16416,
+      "maximumWorldCoordinateErrorM": 0,
+      "openCoilTurns": 2.7,
+      "outlineSamplesPerRing": 48,
+      "firedShoulderStamps": 36,
+      "method": "Resolve the original study and final emitted meshes together, discard the study’s separate six-face back curb and compare every remaining indexed corner and material in sequence."
+    }
+  },
+  "standingScreens": [
+    {
+      "name": "shelf",
+      "screen": "desktop 1080x840",
+      "standingXZAndYaw": [
+        -35.52,
+        57.15,
+        -1.5707963267948966
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            1008,
+            681
+          ],
+          "rgbSha256": "284a46ce8eb74b46a151cc84ea54955e91decc6e98a8824eb30e42f48a0df3d0"
+        }
+      ]
+    },
+    {
+      "name": "shelf-door",
+      "screen": "desktop 1080x840",
+      "standingXZAndYaw": [
+        -34.24,
+        53.72,
+        -1.5744931676246625
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            1008,
+            681
+          ],
+          "rgbSha256": "8022853ffb77846ea551c5c02ae973ba8077d5eaff827c121db76b8175b02e5d"
+        }
+      ]
+    },
+    {
+      "name": "yard",
+      "screen": "desktop 1080x840",
+      "standingXZAndYaw": [
+        -41.15,
+        56.34,
+        -1.5707963267948966
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            1008,
+            681
+          ],
+          "rgbSha256": "21cf02a527d7d274ba6b67af6d58735c9380875c7fe0a68594b82c70af347051"
+        }
+      ]
+    },
+    {
+      "name": "fired",
+      "screen": "desktop 1080x840",
+      "standingXZAndYaw": [
+        -42.2,
+        57.68,
+        -1.5707963267948966
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            1008,
+            681
+          ],
+          "rgbSha256": "036b4163f1fc77398ba9012ecfe7aed860087475a4abcf9d963c33cde98dbcd9"
+        }
+      ]
+    },
+    {
+      "name": "coil",
+      "screen": "desktop 1080x840",
+      "standingXZAndYaw": [
+        -42.2,
+        55,
+        -1.5707963267948966
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            1008,
+            681
+          ],
+          "rgbSha256": "30c1dd84d1161c65d46f207568070abd86658a0281afbb4ed333f14763b8cc43"
+        }
+      ]
+    },
+    {
+      "name": "public-lane",
+      "screen": "desktop 1080x840",
+      "standingXZAndYaw": [
+        -42.6,
+        61.25,
+        1.702265022481765
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            1008,
+            681
+          ],
+          "rgbSha256": "ab662959d577002b0cc86804b4a6a0429c7500551803b5336822c5d0cd6e25a3"
+        }
+      ]
+    },
+    {
+      "name": "north-door",
+      "screen": "desktop 1080x840",
+      "standingXZAndYaw": [
+        -34.1,
+        63.4,
+        -2.5171823039631533
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            1008,
+            681
+          ],
+          "rgbSha256": "20f8fb840f5a6a5d60c39e0394783f76e19f7a5c25c956a64c0ed853d477643b"
+        }
+      ]
+    },
+    {
+      "name": "north-in",
+      "screen": "desktop 1080x840",
+      "standingXZAndYaw": [
+        -36.55,
+        56.9,
+        0
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            1008,
+            681
+          ],
+          "rgbSha256": "2a351b8c7c2d1d011dffe4cc4f3e67c471511e2f14f9139ced4ef7582a667fae"
+        }
+      ]
+    },
+    {
+      "name": "jar-shelf-entry",
+      "screen": "phone 390x844",
+      "standingXZAndYaw": [
+        -36.68,
+        53.48,
+        -1.443541588925794
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            360,
+            517
+          ],
+          "rgbSha256": "afb4c2ac893988ab2af30d7aa6e82bb84253a732fcd5e4ced2768c781c3e3d8a"
+        }
+      ]
+    },
+    {
+      "name": "fired-wide",
+      "screen": "phone 390x844",
+      "standingXZAndYaw": [
+        -42.6,
+        57.68,
+        -1.5707963267948966
+      ],
+      "frames": [
+        {
+          "magnification": 2,
+          "canvas": [
+            360,
+            517
+          ],
+          "rgbSha256": "1e5c2de6605bb61c9f0d3c7379711361d01dc64172dac3458dd99f02019dbac4"
+        },
+        {
+          "magnification": 1,
+          "canvas": [
+            360,
+            517
+          ],
+          "rgbSha256": "4ae117a4974b2d3f1e25701b34a520fd931ac39ff18c57b3e6743d113e50f886"
+        }
+      ]
+    },
+    {
+      "name": "coils-wide",
+      "screen": "phone 390x844",
+      "standingXZAndYaw": [
+        -42.6,
+        55,
+        -1.5707963267948966
+      ],
+      "frames": [
+        {
+          "magnification": 2,
+          "canvas": [
+            360,
+            517
+          ],
+          "rgbSha256": "ba0c73d2fdfa6795a2ae34cfe79711163187bd25eba9fe1a1fbb872b33365f6a"
+        },
+        {
+          "magnification": 1,
+          "canvas": [
+            360,
+            517
+          ],
+          "rgbSha256": "6158dcf8051ccdca8be6493e1b0495332db49582523ed53cbbc7ec68fe38a18b"
+        }
+      ]
+    },
+    {
+      "name": "shelf-sign",
+      "screen": "phone 390x844",
+      "standingXZAndYaw": [
+        -37.5,
+        54.92,
+        -1.5568437438976686
+      ],
+      "frames": [
+        {
+          "magnification": 2,
+          "canvas": [
+            360,
+            517
+          ],
+          "rgbSha256": "6cfe314d32cd298b8c172419802d42723571f5024ceee843aef15a642d323a2b"
+        },
+        {
+          "magnification": 1,
+          "canvas": [
+            360,
+            517
+          ],
+          "rgbSha256": "b04d923aeb0dab74c5675c0e4a37d8afa2208f211b121d5c2f0225ba2903219c"
+        }
+      ]
+    },
+    {
+      "name": "northward",
+      "screen": "phone 390x844",
+      "standingXZAndYaw": [
+        -36.55,
+        57,
+        0
+      ],
+      "frames": [
+        {
+          "magnification": 1,
+          "canvas": [
+            360,
+            517
+          ],
+          "rgbSha256": "960bfc96487eb3a8028e6a3bc774cf59892e8f0770af5c962f76b62317176ed9"
+        }
+      ]
+    }
+  ]
+}

@@ -197,3 +197,9 @@ The blind and the Observatory plates share the Explore scene-switch controller. 
 ## Tokyo umbrella yard
 
 The Tokyo scene attaches the yard only when its layout contains the two exhibit stands and the matching enclosure. The prepared city keeps its scenic lighting, tea-house view and Lantern Court Visit. The exhibit meshes align the bare bamboo ribs with the paper ridges on the second stand. The yard caption uses the interior and both physical gate planes. The draft launcher verifies the current Tokyo and Melbourne map and scene files against the manifest before restoring the archived versions for a preview. [Rib registration](../game/verification/arda-worlds/tokyo-umbrella-yard/rib-match.json) · [Keyboard, touch and multiplayer checks](../game/verification/arda-worlds/tokyo-umbrella-yard/playtest.json)
+
+## Scenic return and the Yerevan karas yard
+
+Scenic view keeps the exploration camera at the departure point while the visitor looks around the landmark. Returning restores that camera, its zoom and the active route turn. The guide tracks the last heading as a number so turning in place updates the bearing immediately. Selecting a journal destination, visiting another entrance, starting another walk or closing exploration clears the return point. [Scenic return checks](../game/verification/arda-worlds/scenic-return/playtest.json)
+
+The potters' lane has two openings cut into its original walls. The shelf remains recessed in the workshop wall, and the old house still opens onto the lane. The original unsplit map selects the earlier masonry and shelf. The yard exhibit uses the same lower vessel profile for wet and fired clay. [Vessels and door clearances](../game/verification/arda-worlds/yerevan-karas-yard/vessel-match.json) · [Player and postcard checks](../game/verification/arda-worlds/yerevan-karas-yard/playtest.json)
