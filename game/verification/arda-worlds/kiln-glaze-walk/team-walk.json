@@ -1,0 +1,181 @@
+{
+  "world": "kiln-arcade",
+  "guide": "Glaze walk",
+  "mapRevision": "457bfd12319608dab0d88672ecb795cb6176340d6129f7bcad967eeca65a2daf",
+  "serverAssemblySha256": "3f7061f18e03b5258f808fc22aea3f1b2078fc052f8261d2f9038430053fee2f",
+  "servedFileSha256": {
+    "kiln-glaze-walk.js": "9a6ba9f2698484a0a7de601bbfc3f53aa2778586c1039b1ca9df335cbcbbd789",
+    "city-walk-guide.js": "c7efd9b999fcfae25a620568f2fdbb4fe0a7eaea8ff877c56a4e9feb20442683",
+    "client.js": "83735f561a7402213349f162aabca3ea12f5037bb805bc996863e14c2c8f240f",
+    "assets/maps/kiln-arcade.json": "0eba09069d988ff88b025561cba576e04c2fff925be44e821c8e801299a42534"
+  },
+  "verifiedGuideStops": [
+    {
+      "name": "Stamped greenware",
+      "guideTargetXZ": [
+        14,
+        19.35
+      ],
+      "radiusMetres": 0.33,
+      "viaCount": 1,
+      "cyan": {
+        "actualFeetXYZ": [
+          13.9959,
+          0,
+          19.3288
+        ],
+        "viewBearingDegrees": 0.1
+      },
+      "amber": {
+        "actualFeetXYZ": [
+          13.9919,
+          0,
+          19.2987
+        ],
+        "viewBearingDegrees": 0.2
+      }
+    },
+    {
+      "name": "Fired glaze samples",
+      "guideTargetXZ": [
+        18.65,
+        22.31
+      ],
+      "radiusMetres": 0.33,
+      "viaCount": 2,
+      "cyan": {
+        "actualFeetXYZ": [
+          18.6471,
+          0,
+          22.2933
+        ],
+        "viewBearingDegrees": 0.1
+      },
+      "amber": {
+        "actualFeetXYZ": [
+          18.6472,
+          0,
+          22.2936
+        ],
+        "viewBearingDegrees": 0.1
+      }
+    },
+    {
+      "name": "Left mosaic workboard",
+      "guideTargetXZ": [
+        25.61,
+        21.72
+      ],
+      "radiusMetres": 0.3,
+      "viaCount": 5,
+      "cyan": {
+        "actualFeetXYZ": [
+          25.6111,
+          0,
+          21.7288
+        ],
+        "viewBearingDegrees": 7.3
+      },
+      "amber": {
+        "actualFeetXYZ": [
+          25.611,
+          0,
+          21.7277
+        ],
+        "viewBearingDegrees": 7.3
+      }
+    }
+  ],
+  "authoritativeMovement": {
+    "ticksPerSecond": 60,
+    "continuousGroundContact": true,
+    "teams": {
+      "cyan": {
+        "originalSpawnXYZ": [
+          0,
+          0,
+          -16
+        ],
+        "ticks": 3184,
+        "distanceMetres": 85.98
+      },
+      "amber": {
+        "originalSpawnXYZ": [
+          0,
+          0,
+          16
+        ],
+        "ticks": 2615,
+        "distanceMetres": 56.0
+      }
+    }
+  },
+  "joinedRound": {
+    "teams": [
+      "cyan",
+      "amber"
+    ],
+    "synchronizedCheckpointsPerTeam": 13,
+    "maximumHorizontalStopErrorMetres": 0.1271,
+    "peerFeetAgreementToleranceMetres": 0.002,
+    "enteredWorkshopFrom": "West via the guide",
+    "doorCrossingsAfterGuide": {
+      "cyan": [
+        {
+          "door": "West",
+          "direction": "out"
+        },
+        {
+          "door": "West",
+          "direction": "in"
+        },
+        {
+          "door": "South",
+          "direction": "out"
+        },
+        {
+          "door": "South",
+          "direction": "in"
+        }
+      ],
+      "amber": [
+        {
+          "door": "South",
+          "direction": "out"
+        },
+        {
+          "door": "South",
+          "direction": "in"
+        },
+        {
+          "door": "West",
+          "direction": "out"
+        },
+        {
+          "door": "West",
+          "direction": "in"
+        }
+      ]
+    },
+    "finalWorkboardXZ": {
+      "cyan": [
+        25.6246,
+        21.6887
+      ],
+      "amber": [
+        25.6006,
+        21.7214
+      ]
+    },
+    "visiblePeerPixels": {
+      "cyan": 36292,
+      "amber": 37177
+    },
+    "repeatedFrameDifferencePixels": {
+      "cyan": 0,
+      "amber": 0
+    },
+    "browserErrors": []
+  },
+  "method": "Read all three stops and every intermediate waypoint from the served guide. Walk from each original spawn with Player.Move at 60 Hz and ordinary multiplayer movement inputs in one joined round. Compare both clients’ reported feet and face the exhibit at each guide stop. After the workboard, cross both door planes outward and inward per team. Hold a fixed meeting frame to measure the visible peer by removing and restoring only that avatar."
+}

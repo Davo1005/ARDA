@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "kiln-arcade": "Glaze walk",
     "cloudbell-conservatory": "Overflow walk",
     "harbor": "Quay walk",
     "reedline-conservatory": "Weaver walk",
@@ -108,13 +109,13 @@ def check(browser, origin, width, height, output):
         }""")
         assert initial["firstButtonFullyVisible"] and initial["journalCanvas"]>=64 and initial["arrowsReachable"], initial
         # The last walk can be brought into view inside the scrolling journal and tapped.
-        action("reedline-conservatory").scroll_into_view_if_needed()
-        assert action("reedline-conservatory").evaluate("""b => {
+        action("kiln-arcade").scroll_into_view_if_needed()
+        assert action("kiln-arcade").evaluate("""b => {
             const r=b.getBoundingClientRect(), p=b.closest('#field-journal').getBoundingClientRect();
             return r.height>=44 && r.top>=p.top && r.bottom<=p.bottom+1 &&
                 b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
         }""")
-        photo("weaver-directory")
+        photo("glaze-directory")
     else:
         menu.focus()
         page.keyboard.press("Tab")
@@ -133,6 +134,12 @@ def check(browser, origin, width, height, output):
 
     start("kestrel-cableway", "Kestrel Cableway")
     expect(stop).to_have_text("Stop 1 of 3 · Carrier window")
+    activate(back)
+    ready(page, "Seoul")
+    assert pose() == original
+
+    start("kiln-arcade", "Kiln Arcade")
+    expect(stop).to_have_text("Stop 1 of 3 · Stamped greenware")
     activate(back)
     ready(page, "Seoul")
     assert pose() == original
@@ -226,26 +233,31 @@ def check(browser, origin, width, height, output):
     assert back.inner_text() == "Back to Yerevan"
     expect(stop).to_contain_text("Market ramp")
 
-    # An edition can keep Feather Press while predating the Melbourne walk's book exchange.
-    def archived(route):
-        response = route.fetch()
-        layout = response.json()
-        layout["rooms"] = [room for room in layout["rooms"] if room["id"] != "book-exchange"]
-        route.fulfill(response=response, json=layout)
+    # An older edition can keep its usual Visit while predating the room needed by its walk.
+    def without_room(room_id):
+        def archived(route):
+            response = route.fetch()
+            layout = response.json()
+            layout["rooms"] = [room for room in layout["rooms"] if room["id"] != room_id]
+            route.fulfill(response=response, json=layout)
+        return archived
 
-    page.route("**/api/arena?world=melbourne", archived)
-    journal("walks")
-    activate(action("melbourne"))
-    ready(page, "Melbourne")
-    expect(page.locator("#journal-status")).to_contain_text("no guided walk")
-    assert not guide.is_visible() and not page.locator("#station-walk-toggle").is_visible()
-    journal("walks")
-    assert action("melbourne").count() == 0
-    expect(rows.filter(has_text="Melbourne")).to_contain_text("Unavailable in this edition")
-    journal("all")
-    assert page.locator('button[data-destination="melbourne"]').count() == 1
-    activate(back)
-    ready(page, "Cape Town")
+    for world, city, room_id in (("melbourne", "Melbourne", "book-exchange"),
+                                 ("kiln-arcade", "Kiln Arcade", "mosaic-setters-workshop")):
+        page.route("**/api/arena?world=" + world, without_room(room_id))
+        journal("walks")
+        activate(action(world))
+        ready(page, city)
+        expect(page.locator("#journal-status")).to_contain_text("no guided walk")
+        assert not guide.is_visible() and not page.locator("#station-walk-toggle").is_visible()
+        journal("walks")
+        assert action(world).count() == 0
+        expect(rows.filter(has_text=city)).to_contain_text("Unavailable in this edition")
+        journal("all")
+        if world == "melbourne":
+            assert page.locator('button[data-destination="melbourne"]').count() == 1
+        activate(back)
+        ready(page, "Cape Town")
 
     # A slow answer must not open an obsolete guide or replace the last good return point.
     pending = []

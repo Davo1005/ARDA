@@ -1,3 +1,4 @@
+import {landmarkRows} from "./journal-landmarks.js";
 import {walkDestinations} from "./city-walk-guide.js";
 
 // Each stamp uses the authored room centre from the current arena. A separate
@@ -26,7 +27,7 @@ const stampKey = place => prefix + place.world + "." + place.room;
 export function connectFieldJournal({button, panel, list, progress, status, filter, instruction, empty, latestPostcard, photoViewer, travel, describeWalk}) {
   let stamps = new Set();
   const sessionOnly = new Set();
-  let currentWorld, target, sceneReady, loadFailed, destinations;
+  let currentWorld, currentCity, hasScenicView, target, sceneReady, loadFailed, destinations;
 
   function readStamps() {
     const saved = new Set(sessionOnly);
@@ -49,9 +50,25 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
     latestPostcard.hidden = filter.value !== "postcard";
     list.hidden = !latestPostcard.hidden;
     panel.classList.toggle("journal-walks", walksOnly);
-    instruction.hidden = walksOnly || !latestPostcard.hidden;
+    const landmarksOnly = filter.value === "landmarks";
+    panel.classList.toggle("journal-landmarks", landmarksOnly);
+    list.classList.toggle("journal-album", album);
+    instruction.hidden = walksOnly || landmarksOnly || !latestPostcard.hidden;
     if (!latestPostcard.hidden) {
       empty.hidden = true;
+      return;
+    }
+    if (landmarksOnly) {
+      const worlds = destinations ?? new Map([[currentWorld, currentCity]]);
+      const canVisitCurrent = sceneReady ? hasScenicView : Boolean(loadFailed && destinations) || null;
+      const rows = landmarkRows(worlds, currentWorld, canVisitCurrent, travel);
+      list.replaceChildren(...rows);
+      empty.hidden = rows.length > 0;
+      if (!rows.length) empty.textContent = "No landmarks are available here.";
+      if (focused.landmark) {
+        const next = list.querySelector('[data-landmark="' + CSS.escape(focused.landmark) + '"]');
+        (next?.disabled ? filter : next ?? filter).focus({preventScroll:true});
+      }
       return;
     }
     let visible = places;
@@ -128,14 +145,13 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
         const verb = retry ? "Retry" : walk.verb;
         start.textContent = verb + " " + (walksOnly ? "walk" : walk.label);
         start.setAttribute("aria-label", verb + " " + walk.label + " · " + place.city);
-        start.addEventListener("click", () => travel(place.world, true));
+        start.addEventListener("click", () => travel(place.world, "walk"));
         actions.append(start);
       }
       if (actions.childElementCount) row.append(actions);
       return row;
     });
     list.replaceChildren(...rows);
-    list.classList.toggle("journal-album", album);
     empty.hidden = rows.length > 0;
     if (!rows.length) {
       if (walksOnly) empty.textContent = "No guided walks are available here.";
@@ -173,9 +189,11 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
   });
 
   return {
-    begin(world, availableDestinations) {
+    begin(world, city, availableDestinations) {
       target = null;
       currentWorld = world;
+      currentCity = city;
+      hasScenicView = false;
       destinations = availableDestinations;
       sceneReady = false;
       loadFailed = false;
@@ -188,7 +206,8 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
       loadFailed = true;
       render();
     },
-    locate(layout, landmark, groundHeight) {
+    locate(layout, landmark, groundHeight, scenicView) {
+      hasScenicView = Boolean(scenicView);
       const place = journalPlaceForWorld(layout.world);
       const room = place && layout.rooms?.find(item => item.id === place.room);
       sceneReady = true;

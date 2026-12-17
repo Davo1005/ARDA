@@ -278,20 +278,21 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   if(restoreFocus&&current.opener.isConnected)current.opener.focus({preventScroll:true});
 }
 
-function travelFromJournal(world,startWalk=false) {
-  if(startWalk && inspection?.world===world && !inspection.failed){
-    walkGuide.startFromJournal();
-    return;
+function travelFromJournal(world, destination="entrance") {
+  if(inspection?.world===world && !inspection.failed){
+    if(destination==="walk"){ walkGuide.startFromJournal(); return; }
+    if(destination==="landmark"){ scenicButton.click(); return; }
   }
   if(inspection?.opener!==lobbyInspect || socket || !worldChoices.some(choice=>choice.key===world))return;
   let previousVisit=inspection.previousVisit;
   if((inspection.ready || (!previousVisit && !inspection.fromJournal)) && world!==inspection.world){
     previousVisit={world:inspection.world,fromJournal:inspection.fromJournal,
-      camera:inspection.camera,revision:inspection.revision,atScenicView:inspection.atScenicView};
+      camera:inspection.camera,revision:inspection.revision,atScenicView:inspection.atScenicView,
+      magnified:destination==="landmark" && inspectionArena?.exploreMagnified};
   }
   if(previousVisit?.world===world)previousVisit=null;
   closeInspection(false,{keepPostcard:true});
-  void openInspection(lobbyInspect,{world,previousVisit,startWalk});
+  void openInspection(lobbyInspect,{world,previousVisit,destination});
 }
 
 previousCityButton.addEventListener("click",()=>{
@@ -301,7 +302,7 @@ previousCityButton.addEventListener("click",()=>{
   void openInspection(lobbyInspect,{world:previousVisit.world,previousVisit,returning:true});
 });
 
-async function openInspection(opener,{world:destinationWorld,previousVisit=null,returning=false,startWalk=false}={}) {
+async function openInspection(opener,{world:destinationWorld,previousVisit=null,returning=false,destination="entrance"}={}) {
   if(inspection||connecting||!worldField.value||(socket&&(snapshot?.phase!=="waiting"||snapshot.players.length!==1)))return;
   const request=++inspectionRequest;
   const world=destinationWorld??identity?.roomConfig?.world??lobbyInspectionTarget().world;
@@ -312,8 +313,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   previousCityButton.hidden=!previousVisit;
   previousCityButton.disabled=returning;
   if(previousVisit)previousCityButton.textContent="Back to "+inspectionWorldName(previousVisit.world);
-  const destinations=opener===lobbyInspect && !socket ? new Set(worldChoices.map(choice=>choice.key)) : null;
-  journal.begin(world,destinations);
+  const destinations=opener===lobbyInspect && !socket ? new Map(worldChoices.map(choice=>[choice.key,choice.name])) : null;
+  journal.begin(world,current.name,destinations);
   // A reused canvas must not display the previous world while the next layout is loading.
   if(inspectionArena)inspectionView.getContext("2d").reset();
   updateInspectionHeading();
@@ -343,13 +344,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     const sameRevision=returning && previousVisit.revision===layout.mapRevision;
     const savedCamera=sameRevision ? previousVisit.camera : null;
-    const startPose=(fromJournal && place) || landmark || {
+    const startPose=(destination==="landmark" && scenicView) || (fromJournal && place) || landmark || {
       x:own.x+3*Math.sin(own.yaw),z:own.z+3*Math.cos(own.yaw),yaw:wrapYaw(own.yaw+Math.PI)
     };
     // Keep the original footing and heading only while the same geometry is loaded.
     const entranceCamera=savedCamera ?? new SoloCamera(layout,startPose);
     current.camera=entranceCamera;
-    current.atScenicView=Boolean(savedCamera && scenicView && previousVisit.atScenicView);
+    if(savedCamera && previousVisit.magnified)setMagnification(true);
+    current.atScenicView=Boolean(scenicView && (destination==="landmark" || (savedCamera && previousVisit.atScenicView)));
     function moveCamera(pose) {
       current.exhibitSwitch?.reset();
       clearExploreInput();
@@ -402,8 +404,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           pose.z>=mosaicRoom.z+.63 && pose.z<=mosaicRoom.z+2.31,
         position=>{petalButton.textContent=position===1 ? "Seat petal" : "Lift petal";},redrawExhibit);
     walkGuide.ready(layout,place,moveCamera);
-    const clue=journal.locate(layout,place,walkSurfaceHeight);
-    if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
+    const clue=journal.locate(layout,place,walkSurfaceHeight,scenicView);
+    if(destination==="landmark" && !scenicView)element("journal-status").textContent="This edition of "+current.name+" has no scenic view.";
+    if(destinationWorld && !returning && destination==="entrance" && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
     if(place){
       visitPlace.textContent="Visit "+place.name;
       visitPlace.onclick=()=>{
@@ -454,7 +457,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     const firstFrame=await new Promise(resolve=>requestAnimationFrame(resolve));
     if(request!==inspectionRequest)return;
-    if(startWalk && !walkGuide.startFromJournal()){
+    if(destination==="walk" && !walkGuide.startFromJournal()){
       element("journal-status").textContent="This edition of "+current.name+" has no guided walk.";
     }
     draw(firstFrame);
@@ -477,7 +480,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       if(previousVisit.camera && !sameRevision)
         element("journal-status").textContent="The city was updated. You are back at the entrance.";
     }
-    if(destinationWorld && !returning && !startWalk && clue && current.camera===entranceCamera){
+    if(destinationWorld && !returning && destination==="entrance" && clue && current.camera===entranceCamera){
       arrival.hidden=false;
       arrivalText.textContent=clue;
     }

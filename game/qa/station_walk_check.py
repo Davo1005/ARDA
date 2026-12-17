@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "kiln-arcade": {
+        "label": "Glaze walk", "start": [12, 18], "first_floor": 0, "journal_city": "Kiln Arcade",
+        "stops": [("Stamped greenware", [14, 19.35]), ("Fired glaze samples", [18.65, 22.31]),
+                  ("Left mosaic workboard", [25.61, 21.72])],
+    },
     "cloudbell-conservatory": {
         "label": "Overflow walk", "start": [21.8, 13.5], "first_floor": 0,
         "stops": [("Copper cups", [18.65, 19.05]), ("Trough overflow", [16.12, 28.65]),
@@ -92,6 +97,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     labels = [f"Stop {i} of {len(stops)} · {name}" for i, name in enumerate(names, start=1)]
     labels.append(route["label"] + " complete")
     viewport = {"width": 320, "height": 568} if phone else {"width": 1120, "height": 790}
+    if world == "kiln-arcade" and not phone:
+        viewport = {"width": 900, "height": 690}
     page = browser.new_page(viewport=viewport, is_mobile=phone, has_touch=phone)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -302,7 +309,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     else:
         open_walk()
     wait_at(stops[0][1])
-    if world in ("cloudbell-conservatory", "harbor", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+    if world in ("kiln-arcade", "cloudbell-conservatory", "harbor", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert abs(feet()[1] - route["first_floor"]) < .001
         check_scenic_return()
     follow_to(labels[2], stops[1][1], route.get("second_floor", 0))
@@ -341,6 +348,25 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             assert weave.is_visible() and weave.inner_text() == label and "SEDGE" in finish_clue
             weave.tap() if phone else weave.click()
         assert weave.get_attribute("aria-pressed") == "false"
+    if world == "kiln-arcade":
+        assert "Seat petal" in finish_clue and "Lift petal" in finish_clue
+        petal = page.locator("#inspect-petal")
+        tools = [page.locator("#inspect-heading"), page.locator("#inspect-magnify"), petal]
+        for tool in tools:
+            assert tool.evaluate("""(b, touch) => {
+                const r=b.getBoundingClientRect();
+                return (!touch || (r.width>=44 && r.height>=44)) && r.left>=0 && r.right<=innerWidth &&
+                    r.top>=0 && r.bottom<=innerHeight &&
+                    b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
+            }""", phone)
+        activate(tools[0])
+        assert tools[0].inner_text() == "Facing N"
+        activate(tools[1])
+        for label in ("Seat petal", "Lift petal"):
+            assert petal.inner_text() == label
+            activate(petal)
+        assert petal.get_attribute("aria-pressed") == "false" and tools[1].get_attribute("aria-pressed") == "true"
+        activate(tools[1])
     if world == "kestrel-cableway":
         dispatch = page.locator("#inspect-dispatch")
         for label in ("Send to summit", "Return to valley"):
@@ -352,12 +378,12 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         room_id, sign = yard_signs[world]
         rooms = page.request.get(origin + "/api/arena?world=" + world).json()["rooms"]
         assert (sign in finish_clue) == any(room["id"] == room_id for room in rooms)
-    if world in ("cloudbell-conservatory", "harbor", "yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+    if world in ("kiln-arcade", "cloudbell-conservatory", "harbor", "yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert len(scenic_detours) == 1
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        if world in ("cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+        if world in ("kiln-arcade", "cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",

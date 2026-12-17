@@ -487,10 +487,17 @@ Players can now reach the nursery through the overflow gate or from the conserva
 
 The worktable is inside the west MOSAIC door. The south door opens back onto the arcade. In Explore, Seat petal and Lift petal move the loose tile between its rack and the left board. The finished rosette stays in place for comparison. The field journal also lets players download any latest or pinned postcard from its preview. [Workshop photographs](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/player-walk.jpg) · [Two-team route](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/release-walk.json) · [Release checks](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/playtest.json)
 
-## Next in line
+## Glaze walk and the 24-world landmark directory
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | KILN-GLAZE-WALK | Exploration UI · PM 10 | Follow a three-stop walk from the stamped greenware to the fired glaze samples and the left mosaic workboard. At the fork, point to the matching door tiles. Resume after leaving for the journal on keyboard and portrait touch. At the workboard keep the direction, magnifier and Seat petal controls reachable together. |
+| JOURNAL-LANDMARK-DIRECTORY | Exploration UI · PM 10 | Show a photographed landmark for every available world in the field journal. Select a photograph to arrive facing the real landmark, keep a way back to the previous viewpoint, and verify keyboard, portrait touch and older editions. |
 
-The [three-stop route study](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/glaze-walk-study.json) traces the fork and the finished approach on the released map. The next implementation connects those stops to Explore and journal resume.
+Glaze walk follows the low clay board, the upright glazed samples and the left mosaic workboard. At the fork, the arrow tiles match the MOSAIC sign. Two invited players walked all three stops and used both doors in each direction. The journal’s Landmarks filter lets a visitor choose any of 24 photographed landmarks, cross into that world, and return to the previous camera and lens. [Walk in the local release](../../game/verification/arda-worlds/kiln-glaze-walk/player-walk.jpg) · [Two players](../../game/verification/arda-worlds/kiln-glaze-walk/team-walk.json) · [Directory and release checks](../../game/verification/arda-worlds/kiln-glaze-walk/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| MONTREAL-TRANSOM-STUDIO | World design · PM 06 | Open the existing north workshop as a stained-glass studio. Enter from the covered market and return toward the bicycle delivery yard by a second door. At standing eye height compare an amber and red maple-leaf transom with its full-size paper drawing. Find the same three veins and small asymmetric notch at 2×. Check both teams and doors, the original façade, Bicycle walk and the furnished home. |

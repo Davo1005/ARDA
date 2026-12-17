@@ -116,6 +116,12 @@ The Kiln scene adds the workshop when its room, counter, walls and both doors ar
 
 Players can download the original PNG from the latest or a pinned postcard’s preview. The pinned action reads the Blob and world key saved with that card in IndexedDB. The latest action keeps the same pair from the original capture. Run the [all-world postcard check](../game/qa/postcard_shortcut_check.py) and the [persistent journal check](../game/qa/pinned_postcards_check.py) against the local player to compare the downloads byte for byte.
 
+### Glaze walk and landmark travel
+
+Glaze walk uses the workshop room as its edition gate and its own session key. It starts at the public glaze-yard visit and ends inside the petal control’s standing area. On short desktop windows the open guide lets the canvas shrink so the compass and exhibit control stay reachable. [Walk definition](../game/work/full-game/PrismYard.Server/wwwroot/kiln-glaze-walk.js) · [Route and control checks](../game/verification/arda-worlds/kiln-glaze-walk/player-checks.json)
+
+The journal reads landmark names from the existing arena and city scenic-view definitions and uses the world choices available to the visitor. The 24 WebP thumbnails come from the camera rectangle of native 2× postcards. Cross-world landmark travel resolves the camera and clue from the loaded scene. Returning to the same world revision restores the departure pose and magnification. [Directory checks](../game/qa/journal_landmarks_check.py) · [Release evidence](../game/verification/arda-worlds/kiln-glaze-walk/playtest.json)
+
 ### Cinder Library endpaper court
 
 The bindery west door opens onto a chamfered paved yard. Its three furniture footprints define the marbling bath and the drying racks in both authoritative movement and Explore. The shared outline determines the edge of the paving and the postcard caption. **Visit Marbled Endpaper Court** places the camera on the approach facing the bath. **Scenic view** returns to the original *Bindery sewing frame*.
