@@ -1,3 +1,5 @@
+import {walkDestinations} from "./city-walk-guide.js";
+
 // Each stamp uses the authored room centre from the current arena. A separate
 // key for each room lets two tabs collect different stamps independently.
 const places = [
@@ -53,7 +55,7 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
       return;
     }
     let visible = places;
-    if (walksOnly) visible = places.filter(p => (p.world === currentWorld || destinations?.has(p.world)) && describeWalk(p.world));
+    if (walksOnly) visible = walkDestinations.filter(p => p.world === currentWorld || destinations?.has(p.world));
     if (album) visible = places.filter(place => stamps.has(place.room));
     if (filter.value === "remaining") visible = places.filter(place => !stamps.has(place.room));
     const rows = visible.map(place => {

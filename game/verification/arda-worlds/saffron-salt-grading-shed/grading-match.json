@@ -1,0 +1,259 @@
+{
+  "place": "Salt Grading Shed",
+  "world": "saffron-tideworks",
+  "gallery": "shed-walk.jpg",
+  "revision": "048bfed175cb08f9c7b5c37c080ae860d5292bf4a7975f0afef24d7ae150c9ef",
+  "publishedModulesSha256": {
+    "scene.js": "75d447e5f17685cbbaeb48efd062f05366d4000858186730a14a2ef9f7ac9a6c",
+    "art.js": "30f3e0960dcf4d3be99942753b63fd6009207dcec8ca7ce81b158a54f3d5d015",
+    "salt-grading-shed.js": "7a7fe8f05da67922515cab457a8fb46739125876353526fd6f26127c32a2e30e",
+    "salt-grading-line.js": "4bc667fbeb796d90e7edd12300131699b6d4ef49f113753bb582dd8bf9a3ec1d"
+  },
+  "shell": {
+    "faces": 1273,
+    "minimumTriangleOrNewell": 1.3999999999999346e-05
+  },
+  "millAndTrays": {
+    "faces": 3194,
+    "allMaterialBindingsAndMappedFootprintChecked": true,
+    "minimumTriangleOrNewellNormal": 1.2310714855276298e-05,
+    "nativeOpeningDimensions": {
+      "wideWire": {
+        "columns": 14,
+        "rows": 9,
+        "actualClearApertureM": 0.043
+      },
+      "fineWire": {
+        "columns": 37,
+        "rows": 24,
+        "actualClearApertureM": 0.015
+      }
+    },
+    "actualCrystalWidthsAcrossFlatFaces": {
+      "coarse": {
+        "count": 28,
+        "minimumM": 0.053553,
+        "medianM": 0.062982,
+        "maximumM": 0.070734
+      },
+      "medium": {
+        "count": 98,
+        "minimumM": 0.020268,
+        "medianM": 0.024615,
+        "maximumM": 0.028854
+      },
+      "fine": {
+        "count": 338,
+        "minimumM": 0.006,
+        "medianM": 0.007993,
+        "maximumM": 0.009992
+      }
+    },
+    "method": "Infer clear apertures from distances between successive wire-strip edges along both axes in each inclined screen. Measure the square top edge of every salt crystal in each labelled tray."
+  },
+  "exactStudyGeometry": {
+    "allNativeFacesEqual": 3194,
+    "allVerticesEqual": 12007,
+    "geometrySha256": "370c456dad687bddf8110600263a6263b27c0f4d54c118b5a949c02847202b85",
+    "allMaterialFinishesEqual": true
+  },
+  "doorFaceTests": [
+    {
+      "gateCentre": [
+        -18.1,
+        -8.64
+      ],
+      "insideClearSamples": 305,
+      "minimumHeight": 0.09,
+      "maximumHeight": 2.568,
+      "sampledClearWidth": 2.198,
+      "jambsAndLintelPresent": true
+    },
+    {
+      "gateCentre": [
+        -12.05,
+        -5.09
+      ],
+      "insideClearSamples": 305,
+      "minimumHeight": 0.09,
+      "maximumHeight": 2.568,
+      "sampledClearWidth": 2.198,
+      "jambsAndLintelPresent": true
+    }
+  ],
+  "baselineAndArchive": {
+    "allMeshesMaterialsInstancesIdenticalBeforeAndAfterAddingShedToActiveMap": true,
+    "archiveMapIsByteEquivalentToPreviousScene": true,
+    "priorHashes": {
+      "allMeshes": "3267ca41a5c9e3a5ac2d6433619a68c1405fdddd5d8d0a0ae04ed8cc2f40bd1d",
+      "allMaterials": "86d9fe5678cacfc7e63cec476c8c4c2e5b604930a3db700b2a8f2f9e870db090",
+      "allInstances": "fa65f081d861235c5cab43e750fd09e602f94e7155968425fdf96391f3de46e6",
+      "lane": "4f949752118cb080f54c611a2a9e3b8308cc92b5035c6352c9de83073c668ebd",
+      "yardMeshes": 0
+    }
+  },
+  "nativeGradeMeasurement": {
+    "method": "Mark each tray\u2019s grain top material only, then isolate the connected marked pixels at the fixed 2\u00d7 pose. Compare median widths and areas.",
+    "readingPositions": {
+      "coarse": [
+        -15.8,
+        -3.87,
+        0.0,
+        2
+      ],
+      "medium": [
+        -14.76,
+        -3.87,
+        0.0,
+        2
+      ],
+      "fine": [
+        -13.73,
+        -3.87,
+        0.0,
+        2
+      ]
+    },
+    "readings": [
+      {
+        "renderer": "normal",
+        "canvas": [
+          1024,
+          670
+        ],
+        "native2xGrainReading": {
+          "coarse": {
+            "distinctVisibleTopRegions": 12,
+            "medianRegionAreaPixels": 2778.5,
+            "medianHorizontalSpanPixels": 97.5
+          },
+          "medium": {
+            "distinctVisibleTopRegions": 62,
+            "medianRegionAreaPixels": 471.5,
+            "medianHorizontalSpanPixels": 37.5
+          },
+          "fine": {
+            "distinctVisibleTopRegions": 271,
+            "medianRegionAreaPixels": 51,
+            "medianHorizontalSpanPixels": 11
+          }
+        }
+      },
+      {
+        "renderer": "software",
+        "canvas": [
+          1024,
+          670
+        ],
+        "native2xGrainReading": {
+          "coarse": {
+            "distinctVisibleTopRegions": 10,
+            "medianRegionAreaPixels": 2917.5,
+            "medianHorizontalSpanPixels": 99.5
+          },
+          "medium": {
+            "distinctVisibleTopRegions": 58,
+            "medianRegionAreaPixels": 482.0,
+            "medianHorizontalSpanPixels": 37.0
+          },
+          "fine": {
+            "distinctVisibleTopRegions": 260,
+            "medianRegionAreaPixels": 54.0,
+            "medianHorizontalSpanPixels": 12.0
+          }
+        }
+      },
+      {
+        "renderer": "phone",
+        "canvas": [
+          390,
+          570
+        ],
+        "native2xGrainReading": {
+          "coarse": {
+            "distinctVisibleTopRegions": 9,
+            "medianRegionAreaPixels": 416,
+            "medianHorizontalSpanPixels": 37
+          },
+          "medium": {
+            "distinctVisibleTopRegions": 54,
+            "medianRegionAreaPixels": 74.0,
+            "medianHorizontalSpanPixels": 14.0
+          },
+          "fine": {
+            "distinctVisibleTopRegions": 242,
+            "medianRegionAreaPixels": 8.0,
+            "medianHorizontalSpanPixels": 4.0
+          }
+        }
+      }
+    ]
+  },
+  "playerPhotoMethod": "Walk from the Salt Pan Footbridge Visit using native SoloCamera collision, turn to each station and operate #inspect-magnify by touch or mouse. Each comparison keeps the original eye location.",
+  "nativeGalleryFrames": [
+    {
+      "native": "arrow-wide.png",
+      "pixels": [
+        1008,
+        681
+      ],
+      "rgbSha256": "5a2bb728a7bb67b62ad37fc9dfcc0dec7745b3be392d778db8d52cfc1cebe6d8"
+    },
+    {
+      "native": "front-wide.png",
+      "pixels": [
+        1008,
+        681
+      ],
+      "rgbSha256": "ee2a15391614a9ea4ed5b0560ce4b6e99fa8c4f66481f9c0327bba1d197dd510"
+    },
+    {
+      "native": "line-wide.png",
+      "pixels": [
+        1008,
+        681
+      ],
+      "rgbSha256": "cad2db1ad0a76dcd3059ea9b28ff48ac7155b0d3889007af12d0738ec985fa83"
+    },
+    {
+      "native": "coarse-2x.png",
+      "pixels": [
+        360,
+        541
+      ],
+      "rgbSha256": "45d723308e93400590e055db12994dacba4e96a09ad19aa092f3392556af9c4d"
+    },
+    {
+      "native": "medium-2x.png",
+      "pixels": [
+        360,
+        541
+      ],
+      "rgbSha256": "255c2fedfc1f944c644ca27bbaf209e3e53adc19224aa8d0ee9629fb7d352d61"
+    },
+    {
+      "native": "fine-2x.png",
+      "pixels": [
+        360,
+        541
+      ],
+      "rgbSha256": "aa8307520dfbb586407e0e7ecf5c7fdd5b7c20ec3cee4058e06fab15346bda5c"
+    },
+    {
+      "native": "sieve-2x.png",
+      "pixels": [
+        1008,
+        681
+      ],
+      "rgbSha256": "05c2030b83882b901ff9f8c10f033fc8bf9ac8db6ec80832a7e623056d925502"
+    },
+    {
+      "native": "hall-wide.png",
+      "pixels": [
+        1008,
+        681
+      ],
+      "rgbSha256": "69ca30caa22ede326b48851b6300c7ad1b5e3e5dad9ff298cd428f800dac4156"
+    }
+  ]
+}

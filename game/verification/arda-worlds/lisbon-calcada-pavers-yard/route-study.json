@@ -1,0 +1,84 @@
+{
+  "world": "lisbon",
+  "place": "Calçada Paver’s Yard",
+  "stage": "Isolated route, collision and sightline study",
+  "site": "An open workyard on the existing miradouro terrace. The east gate connects to the raised black-and-white calçada return from Casa do Azulejo. The south gate faces the lookout square and the Rua de Cima downhill route.",
+  "floorY": 3.6,
+  "baselineMapSha256": "2530a058a3d7a7c76218dcf21376e156d34160b5b0418f7eaa6f88f78279ea69",
+  "baselineRevision": "1b5c4f4e62ddd031a0f84689dcb74b0d96263e9fc5a6f1eb15086252576b3901",
+  "addedRoom": {"id": "calcada-pavers-yard", "x": 5.65, "z": 24.83},
+  "addedBlocks": [
+    {"id": "pavers-square-west", "kind": "paving-yard", "x": 3.38, "z": 23.54, "w": 0.32, "d": 0.2, "h": 4.38},
+    {"id": "pavers-square-east", "kind": "paving-yard", "x": 6.85, "z": 23.54, "w": 2.46, "d": 0.2, "h": 4.38},
+    {"id": "pavers-lane-south", "kind": "paving-yard", "x": 7.98, "z": 24.555, "w": 0.2, "d": 1.83, "h": 4.38},
+    {"id": "pavers-lane-north", "kind": "paving-yard", "x": 7.98, "z": 28.18, "w": 0.2, "d": 1.26, "h": 4.38},
+    {"id": "pavers-west-curb", "kind": "paving-yard", "x": 3.32, "z": 26.225, "w": 0.2, "d": 5.17, "h": 4.38},
+    {"id": "pavers-north-curb", "kind": "paving-yard", "x": 5.65, "z": 28.91, "w": 4.86, "d": 0.2, "h": 4.78},
+    {"id": "pavers-wave-bench", "kind": "furniture", "x": 5.65, "z": 28.12, "w": 3.94, "d": 1.12, "h": 5.65}
+  ],
+  "addedDoors": [
+    {"id": "pavers-calcada-gate", "x": 7.98, "z": 26.51, "axis": "z", "width": 2.08, "height": 2.6},
+    {"id": "pavers-lookout-gate", "x": 4.58, "z": 23.54, "axis": "x", "width": 2.08, "height": 2.6}
+  ],
+  "routeFixture": {
+    "city": "lisbon",
+    "room": "calcada-pavers-yard",
+    "solid": "pavers-wave-bench",
+    "additionalSolids": ["pavers-square-west", "pavers-square-east", "pavers-lane-south", "pavers-lane-north", "pavers-west-curb", "pavers-north-curb"],
+    "cyan": [[-3, -20], [-3, -12], [6, -12], [13, -12], [13, 22], [9, 29], [9, 32.5], [8.85, 34.6], [6.3, 35], [6.2, 36.55], [11.9, 36.55], [11.9, 34.2], [11.87, 31.6], [11.87, 31.1], [11.87, 30.85], [13, 30.85], [16.25, 30.85], [20.15, 30.85], [20.15, 28.5], [15.4, 28.5], [10.15, 28.5], [9.24, 26.51]],
+    "amber": [[9, 29], [9, 32.5], [8.85, 34.6], [6.3, 35], [6.2, 36.55], [11.9, 36.55], [11.9, 34.2], [11.87, 31.6], [11.87, 31.1], [11.87, 30.85], [13, 30.85], [16.25, 30.85], [20.15, 30.85], [20.15, 28.5], [15.4, 28.5], [10.15, 28.5], [9.24, 26.51]],
+    "walk": [[9.24, 26.51], [7.98, 26.51], [7.03, 26.51], [6.66, 26.8], [6.66, 25.58], [5.65, 24.83], [4.64, 25.58], [4.64, 26.8], [4.58, 24.64], [4.58, 23.54], [4.58, 22.42]],
+    "reverseApproaches": {
+      "cyan": [[-18, -29], [-18, -1], [-18, 16.9], [-15.65, 17.28], [-14, 18.15], [-14, 21.55], [-15.65, 21.55], [-18, 21.55], [-15.65, 21.55], [-14, 21.55], [4.58, 21.55]],
+      "amber": [[-13, 22], [-14, 21.55], [-15.65, 21.55], [-18, 21.55], [-15.65, 21.55], [-14, 21.55], [4.58, 21.55]]
+    }
+  },
+  "continuations": {
+    "fromSquareGateThroughLookoutToStreet": [[4.58, 21.55], [-14, 21.55], [-15.65, 21.55], [-18, 21.55], [-18, 18.6], [-18, 15.45], [-18, 8], [-18, -1], [-18, -12]],
+    "fromCalcadaGateThroughTileStudioToStreet": [[10.15, 26.51], [13, 22], [13, 17], [13, 8], [13, -1], [13, -3.5], [7.6, -3.5], [7.6, 2.25], [6.75, 2.25], [4.97, 2.25], [2.15, 2.25], [0.36, 1.1], [1.79, -0.4], [1.79, -1.77], [1.79, -2.87]]
+  },
+  "readingPositions": {"unfinished": [4.64, 26.8], "completed": [6.66, 26.8], "normalZ": 25.58, "overview": [5.65, 24.83], "floorY": 3.6, "headingRadians": 0},
+  "acceptance": ["Approach from the authentic Casa balcony stair and wave-inlaid lane; walk out the opposite opening to the funicular lookout and downhill street.", "From both original spawns reach, compare and inspect the work panels. Use the alternate direction to return through the painter’s studio to market street.", "From 2× see the unfinished wave’s empty socket and matching loose stone. Preserve the old bakery, bedrooms, cable views, scenic caravel and all sixteen spawns."],
+  "implementationNote": "Heights on collision blocks are world heights above datum; the work yard rests on the existing 3.60 m terrace. Five short curbs rise 0.78 m above the old paving, the north curb rises 1.18 m and both entrances are open above.",
+  "verification": {
+    "method": "The sealed 5364 WorldCatalog and Player.Move at 60 Hz against the isolated Lisbon plan (source world matches 5368). Walking continuous from real team spawns.",
+    "serverSha256": "62b4603576ef1b65c06233a7f257d04612793b1ef7e3f71e0b456d57979faf50",
+    "studyMapSha256": "bac5c4448c84d203a9886de2e826338d22feb5b5bef0748ac797a068f33599e6",
+    "traversals": [
+      {"team": "cyan", "entry": "calcada", "exit": "square", "approachPeak": 6.97, "stops": 11, "metres": 11.95, "ticks": 833, "returnKey": "fromSquareGateThroughLookoutToStreet", "returnStops": 9, "returnMetres": 57.33, "returnFeet": [-18, 0, -11.989]},
+      {"team": "cyan", "entry": "square", "exit": "calcada", "approachPeak": 3.6, "stops": 11, "metres": 12.81, "ticks": 876, "returnKey": "fromCalcadaGateThroughTileStudioToStreet", "returnStops": 15, "returnMetres": 55.31, "returnFeet": [1.79, 0, -2.858]},
+      {"team": "amber", "entry": "calcada", "exit": "square", "approachPeak": 6.97, "stops": 11, "metres": 11.95, "ticks": 833, "returnKey": "fromSquareGateThroughLookoutToStreet", "returnStops": 9, "returnMetres": 57.33, "returnFeet": [-18, 0, -11.989]},
+      {"team": "amber", "entry": "square", "exit": "calcada", "approachPeak": 3.6, "stops": 11, "metres": 12.81, "ticks": 876, "returnKey": "fromCalcadaGateThroughTileStudioToStreet", "returnStops": 15, "returnMetres": 55.31, "returnFeet": [1.79, 0, -2.858]}
+    ],
+    "jambProfiles": [
+      {"id": "pavers-calcada-gate", "physicalClearSpan": 2.08, "discCentreSpan": 1.18, "jambProbes": 4},
+      {"id": "pavers-lookout-gate", "physicalClearSpan": 2.08, "discCentreSpan": 1.18, "jambProbes": 4}
+    ],
+    "blockedSolidCentres": 7,
+    "workbenchPressure": [
+      {"x": 4.64, "ticks": 180, "stopZ": 27.11, "floor": 3.6},
+      {"x": 6.66, "ticks": 180, "stopZ": 27.11, "floor": 3.6}
+    ],
+    "originalVenues": [
+      {"team": "cyan", "venue": "lisbon", "reverse": false},
+      {"team": "cyan", "venue": "lisbon-tile-painter", "reverse": false},
+      {"team": "cyan", "venue": "lisbon-tile-painter", "reverse": true},
+      {"team": "cyan", "venue": "lisbon-bakery", "reverse": false},
+      {"team": "amber", "venue": "lisbon", "reverse": false},
+      {"team": "amber", "venue": "lisbon-tile-painter", "reverse": false},
+      {"team": "amber", "venue": "lisbon-tile-painter", "reverse": true},
+      {"team": "amber", "venue": "lisbon-bakery", "reverse": false}
+    ],
+    "originalSpawnSlots": 16,
+    "nearestSpawnClearanceMetres": 2.87,
+    "sceneCheck": {
+      "method": "Original Lisbon triangles plus raised work-line and open stone curb envelopes. Portal profiles are clear over the full raised walking plane. Panel rays test the defined solid work-line front.",
+      "freeOriginalVolumes": ["upper yard", "pavers' work surfaces", "eastern return", "south gate", "public way"],
+      "clearRaysPerGate": [2450, 2450],
+      "proposedPanelSightlines": 18,
+      "preservedNativeViews": ["funicular clock", "funicular platform rails", "departure board emblem", "original calçada wave", "belvedere copper lantern", "scenic caravel"],
+      "retainedVisit": "Miradouro do Ascensor",
+      "retainedScenic": "Caravel azulejos"
+    }
+  }
+}

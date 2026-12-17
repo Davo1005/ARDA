@@ -8,6 +8,7 @@ import math
 import re
 import tempfile
 from pathlib import Path
+from statistics import median
 
 from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
@@ -1663,6 +1664,121 @@ def check_chart_print_room(page, renderer, out):
     return records
 
 
+def sieve_openings(path, frame, pose):
+    """Count visible bright wires beside dark apertures in each real 2× screen."""
+    width, height = frame
+    focal = 2*min(.77*width, 1.25*height)
+    px, py, pz, yaw = pose
+    with Image.open(path) as image:
+        pixels = image.convert("RGB")
+    counts = []
+    for columns,pitch,centre,v in [(14,.049,1.564,0), (37,.0185,1.154,.00925)]:
+        rise = math.sqrt(1-.56**2)
+        dy = centre+.56*v+rise*.004-py-1.33
+        dz = -2.363+rise*v-.56*.004-pz
+        def light(column):
+            dx = -17.38 + (column-columns/2)*pitch-px
+            depth = dx*math.sin(yaw)+dz*math.cos(yaw)
+            x = round(width/2 + focal*(dx*math.cos(yaw)-dz*math.sin(yaw))/depth - .5)
+            y = round(height/2 - focal*dy/depth - .5)
+            return sum(pixels.getpixel((x,y)))
+        clear = sum(light(i)-light(i+.5)>38 for i in range(1,columns-1))
+        assert clear >= (columns-2)*.6, (path.name,columns,clear)
+        counts.append(clear)
+    return counts
+
+
+def grain_span(path, frame):
+    """Measure horizontal spans of naturally lit salt faces inside the actual postcard."""
+    width, height = frame
+    with Image.open(path) as image:
+        pixels = image.convert("RGB").load()
+    spans = []
+    for y in range(height//5,4*height//5):
+        row = (pixels[x,y] for x in range(width//14,13*width//14))
+        salt = bytes(150<=r<=180 and 150<=g<=180 and 126<=b<=165 and -2<=g-r<15 and g-b>=12 for r,g,b in row)
+        spans.extend(m.end()-m.start() for m in re.finditer(b"\x01{2,}",salt))
+    assert len(spans) > height*.18, (path.name,len(spans))
+    return median(spans)
+
+
+def check_salt_grading_shed(page, renderer, out):
+    world, room, bridge = "saffron-tideworks", "Salt Grading Shed", "Salt Pan Footbridge"
+    game = Path(__file__).resolve().parents[1]
+    fixtures = game / "work/full-game/checks/CityDistrictRoutes/place-routes.json"
+    passage = json.loads(fixtures.read_bytes())["saffron-salt-grading-shed"]["walk"]
+    study = game / "verification/arda-worlds/saffron-salt-grading-shed/route-study.json"
+    exits = json.loads(study.read_bytes())["continuations"]
+    records, grains = [], []
+    open_archive(page,world,bridge)
+
+    def photo(label, caption, heading=None):
+        if heading is not None:
+            face(page, heading)
+        card = download(page,world,caption,out/f"salt-grading-{label}.png")
+        records.append(card)
+        return card
+
+    page.locator("#inspect-scenic").click()
+    photo("drum","Tide tracing drum")
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]+16.5,postcardPose[2]+12)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer=="software")
+    walk(page,(-18.1,-12))
+    photo("landing",None,0)
+
+    for x,z in passage:
+        walk(page,(x,z))
+        if (x,z) in [(-18.1,-8.64),(-12.05,-5.09)]:
+            continue
+        expected = room if -19.75<x<-12.05 and -8.64<z<-1.27 else None
+        assert ground_caption(page) == [0,expected], (x,z,ground_caption(page))
+        if [x,z] == [-15.84,-6.5]:
+            photo("room",room,0)
+        if z != -3.59:
+            continue
+        screen = x == -17.38
+        label = {-17.38:"sieves",-15.8:"coarse",-14.76:"medium",-13.73:"fine"}[x]
+        walk(page,(x,-4.42 if screen else -3.87))
+        px,_,pz,_ = page.evaluate("postcardPose")
+        card = photo(label,room,math.atan2(x-px,-2.36-pz))
+        close,error = magnified_postcard(page,world,room,out/f"salt-grading-{label}-2x.png",card["pose"])
+        close["centeredCropError"] = error
+        if screen:
+            close["visibleWireAperturePairs"] = sieve_openings(out/close["file"],close["frame"],close["pose"])
+        else:
+            close["medianGrainSpanPixels"] = grain_span(out/close["file"],close["frame"])
+            grains.append(close["medianGrainSpanPixels"])
+        records.append(close)
+    assert grains[0]>1.6*grains[1] and grains[1]>1.55*grains[2], grains
+    photo("hall-door",None,-math.pi/2)
+    hall = exits["fromHallDoorThroughGaugeHall"]
+    # Stay clear of the masonry corner in the narrow passage beside the hall.
+    hall = [(-11.12,-7), (-11.12,-8.55), *hall]
+    for pt in hall:
+        walk(page,pt)
+        if pt == [-4,4]:
+            photo("gauge-hall",None,math.pi/2)
+    for pt in [*reversed(hall[:-1]),*reversed(passage),*exits["fromPanDoorAcrossFootbridge"]]:
+        walk(page,pt)
+        if pt == [-30.5,-12]:
+            assert ground_caption(page) == [2,bridge]
+            photo("bridge",bridge,-math.pi/2)
+    photo("west-bank",None,math.pi/2)
+    limits = page.evaluate("""async () => {
+      const {locatePostcardPlaces}=await import('/postcard-places.js');
+      const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+      const old=locatePostcardPlaces({...layout,rooms:layout.rooms.filter(r=>r.id!=='salt-grading-shed')},postcardLandmark);
+      return [[[-18.1,-8.66],[-18.1,-8.64],[-18.1,-8.62],[-12.07,-5.09],[-12.05,-5.09],[-12.03,-5.09],
+        [-15.84,-2.24],[-19.75,-4.95],[-15.84,-6.5,.1],[-15.84,-6.5,-.1]].map(([x,z,y=0])=>at({x,y,z})??null),
+        [[-15.84,-6.5,0],[-30.5,-12,2],[-4,4,0]].map(([x,z,y])=>old({x,y,z})??null)];
+    }""")
+    assert limits == [[None,None,room,room,None,None]+[None]*4,[None,bridge,None]], limits
+    records[-1]["gatesBenchGroundArchiveAndOriginalBridgeChecked"] = True
+    print(f"PASS {renderer} {room}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -1772,6 +1888,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_karas_yard(page,renderer,out))
     records.extend(check_instrument_bench(page,renderer,out))
     records.extend(check_chart_print_room(page,renderer,out))
+    records.extend(check_salt_grading_shed(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

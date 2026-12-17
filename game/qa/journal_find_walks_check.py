@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "saffron-tideworks": "Salt walk",
     "seoul": "Kiln walk",
     "montreal": "Bicycle walk",
     "gyumri": "Courtyard walk",
@@ -103,16 +104,28 @@ def check(browser, origin, width, height, output):
         }""")
         assert initial["firstButtonFullyVisible"] and initial["journalCanvas"]>=64 and initial["arrowsReachable"], initial
         # The last walk can be brought into view inside the scrolling journal and tapped.
-        action("lisbon").scroll_into_view_if_needed()
-        assert action("lisbon").evaluate("""b => {
+        action("saffron-tideworks").scroll_into_view_if_needed()
+        assert action("saffron-tideworks").evaluate("""b => {
             const r=b.getBoundingClientRect(), p=b.closest('#field-journal').getBoundingClientRect();
             return r.height>=44 && r.top>=p.top && r.bottom<=p.bottom+1 &&
                 b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
         }""")
+        photo("salt-directory")
     else:
         menu.focus()
         page.keyboard.press("Tab")
         assert page.evaluate("document.activeElement.dataset.walk") == "tokyo"
+
+    # A world without a stamp still has a round trip in the directory.
+    start("saffron-tideworks", "Saffron Tideworks")
+    expect(stop).to_have_text("Stop 1 of 4 · Pan bridge")
+    assert back.inner_text() == "Back to Seoul"
+    assert page.locator("#journal-progress").inner_text() == "0/11"
+    if touch:
+        photo("salt-walk")
+    activate(back)
+    ready(page, "Seoul")
+    assert pose() == original and page.locator("#world").input_value() == "seoul"
 
     # A visit to the entrance stays a visit, even for a city with a guide.
     journal("all")

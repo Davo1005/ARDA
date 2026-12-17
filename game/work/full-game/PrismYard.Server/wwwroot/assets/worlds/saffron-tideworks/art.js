@@ -55,7 +55,7 @@ for (const w of walls) {
   box(hall,"grout",w.x,.45,w.z,w.w+(horizontal?0:.035),.90,w.d+(horizontal?.035:0));
   box(hall,"lime",w.x,.93,w.z,w.w+(horizontal?0:.05),.06,w.d+(horizontal?.05:0));
 }
-for (const door of plan.doors) {
+for (const door of plan.doors.filter(d => d.id === "south-entry" || d.id === "east-return")) {
   const alongX=door.axis==="x", h=walls[0].h-door.height;
   box(hall,"plaster",door.x,door.height+h/2,door.z,alongX?door.width:.4,h,alongX?.4:door.width);
   box(hall,"ochre",door.x,door.height+.08,door.z,alongX?door.width:.58,.16,alongX?.58:door.width);

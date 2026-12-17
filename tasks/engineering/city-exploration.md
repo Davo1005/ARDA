@@ -387,10 +387,26 @@ From the chart table, take the island arrow to the TRYCK door. The uninked block
 
 Drag the scene to turn, or keep a finger on a movement arrow while dragging with the other hand. At 2× the same drag turns through half the angle. [Stockholm bench before and after one swipe](../../game/verification/arda-worlds/explore-drag-look/print-bench.jpg) · [All 24 worlds](../../game/verification/arda-worlds/explore-drag-look/playtest.json)
 
-## Next in line
+## Saffron salt grading shed
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | SAFFRON-SALT-GRADING-SHED | Environment art · PM 06 | Leave the salt-pan footbridge for a grading shed. Follow coarse, medium and fine salt from two sieves into three trays. Check at 2× that the grain sizes can be distinguished on a phone, then use the other door to return towards the tide hall. Walk both approaches from each team spawn. |
 
-The isolated site is north of the east bridge landing. Both teams walked the two gates, the 2 m bridge crest and the tide hall approach. A 2× phone comparison from the same viewing distance distinguishes each grain size in the original three-tray study. Next, integrate the grading shed with the existing salt works. [Grading bench](../../game/verification/arda-worlds/saffron-salt-grading-shed/grading-study.jpg) · [Site and routes](../../game/verification/arda-worlds/saffron-salt-grading-shed/route-study.json)
+The three-grain arrow at the east landing points to the SALT door. At the sorting bench, two stacked wire screens and three sample trays show how the salt is graded. Both teams can leave by the HALL door, reach the original gauge, and return to the bridge using the PANS door. [Shed photographs](../../game/verification/arda-worlds/saffron-salt-grading-shed/shed-walk.jpg) · [Two-team route checks](../../game/verification/arda-worlds/saffron-salt-grading-shed/release-walk.json)
+
+## Saffron Salt walk
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| SAFFRON-SALT-WALK | Exploration UI · PM 10 | Follow the deck above the salt pans to the two screens, the sample trays and the tide gauge. Launch from Explore or the journal, resume on the raised deck, and retain the existing stamps. Walk it on desktop and a 320-pixel phone. |
+
+The twelfth guided walk starts on the west side of the bridge and ends at the tide gauge. The journal offers it from all 24 worlds in lobby Explore. A saved bridge checkpoint returns to the 2 m deck, where the next clue points toward the grading shed. [Phone guide](../../game/verification/arda-worlds/saffron-salt-grading-shed/guide-phone.jpg) · [Release checks](../../game/verification/arda-worlds/saffron-salt-grading-shed/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| LISBON-CALCADA-PAVERS-YARD | Environment art · PM 06 | Follow the existing calçada lane from the tiled neighbourhood to a paver’s yard. Compare a partly laid black-and-white stone wave against a completed panel. At 2× identify the empty socket and its matching loose keystone. Check both entrances, the old lookout and a return to the street from each team spawn. |
+
+The trial yard occupies part of the 3.6 m lookout terrace. Both teams can approach from the original tiled house and return through the existing lookout or tile studio. Next, integrate the marked doors and paving exhibit with the playable Lisbon map. [Terrace study](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/route-study.json) · [Paving detail](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/paver-study.jpg)

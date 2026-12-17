@@ -9,20 +9,24 @@ import {rehearsalWalk} from "./rio-rehearsal-walk.js";
 import {bookWalk} from "./melbourne-book-walk.js";
 import {marketWalk} from "./tokyo-market-walk.js";
 import {stationWalk} from "./yerevan-station-walk.js";
+import {saltWalk} from "./saffron-salt-walk.js";
 
 const walks = {
-  seoul: kilnWalk,
-  montreal: bicycleWalk,
-  gyumri: courtyardWalk,
-  marrakesh: dyersWalk,
-  stockholm: ferryWalk,
-  lisbon: bakeryWalk,
-  "cape-town": harbourWalk,
-  yerevan: stationWalk,
   tokyo: marketWalk,
+  "rio-de-janeiro": rehearsalWalk,
+  stockholm: ferryWalk,
+  seoul: kilnWalk,
   melbourne: bookWalk,
-  "rio-de-janeiro": rehearsalWalk
+  "cape-town": harbourWalk,
+  montreal: bicycleWalk,
+  marrakesh: dyersWalk,
+  yerevan: stationWalk,
+  lisbon: bakeryWalk,
+  gyumri: courtyardWalk,
+  "saffron-tideworks": saltWalk
 };
+
+export const walkDestinations = Object.entries(walks).map(([world, walk]) => ({world, city:walk.city}));
 
 export function connectCityWalk({button, panel, stop, clue, bearing, arrow, distance, restart, focusView, onOpen}) {
   const progress = new Map();

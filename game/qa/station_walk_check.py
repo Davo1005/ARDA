@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "saffron-tideworks": {
+        "label": "Salt walk", "start": [-43, -12], "first_floor": 2,
+        "stops": [("Pan bridge", [-30.5, -12]), ("Grading screens", [-17.38, -3.75]),
+                  ("Salt trays", [-14.76, -3.75]), ("Tide gauge", [-4, 4])],
+    },
     "seoul": {
         "label": "Kiln walk", "start": [-3.5, -9],
         "stops": [("Paper hall", [-3.5, 1]), ("Moon-jar studio", [-16.35, 5.85]),
@@ -71,7 +76,13 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(origin, wait_until="domcontentloaded")
     page.locator("#arda-intro-skip").click()
-    page.locator("#world").select_option(world)
+    def select_world(key):
+        page.locator("#world option").first.wait_for(state="attached")
+        if not page.locator(f'#world option[value="{key}"]').count():
+            page.locator("#world-archive").click()
+        page.locator("#world").select_option(key)
+
+    select_world(world)
     # Read the resulting feet position without changing camera motion or timing.
     page.evaluate("""async () => {
       const {SoloCamera} = await import('/solo-camera.js');
@@ -232,7 +243,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     open_walk()
     wait_at(route["start"])
     assert title.inner_text() == labels[0]
-    follow_to(labels[1], stops[0][1])
+    follow_to(labels[1], stops[0][1], route.get("first_floor", 0))
 
     page.keyboard.press("Escape")
     assert panel.is_hidden() and page.locator("#inspect-panel").is_visible()
@@ -249,12 +260,15 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         assert title.inner_text() == "Stop 3 of 3 · Potters’ lane"
         wait_at(WALKS["yerevan"]["stops"][1][1])
         page.locator("#inspect-close").click()
-        page.locator("#world").select_option(world)
+        select_world(world)
     lobby.click()
     toggle.wait_for()
     assert toggle.inner_text() == "Resume walk"
     open_walk()
     wait_at(stops[0][1])
+    if world == "saffron-tideworks":
+        assert abs(feet()[1] - 2) < .001
+        check_scenic_return()
     follow_to(labels[2], stops[1][1], route.get("second_floor", 0))
     loft_return = None
     if world == "cape-town":
@@ -284,12 +298,12 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             wait_at(stops[index][1])
             assert title.inner_text() == labels[index + 1]
     assert page.locator("#station-walk-restart").is_visible()
-    if world in ("yerevan", "cape-town"):
+    if world in ("yerevan", "cape-town", "saffron-tideworks"):
         assert len(scenic_detours) == 1
     if phone:
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        if world in ("melbourne", "lisbon"):
+        if world in ("melbourne", "lisbon", "saffron-tideworks"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",
@@ -316,7 +330,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     page.reload(wait_until="domcontentloaded")
     if page.locator("#arda-intro-skip").is_visible():
         page.locator("#arda-intro-skip").click()
-    page.locator("#world").select_option(world)
+    select_world(world)
     lobby.click()
     toggle.wait_for()
     assert toggle.inner_text() == "Completed walk"
@@ -326,8 +340,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     page.locator("#inspect-place").click()
     assert panel.is_hidden() and toggle.inner_text() == "Resume walk"
     page.locator("#inspect-close").click()
-    page.locator("#world-archive").click()
-    page.locator("#world").select_option("depot")
+    select_world("depot")
     lobby.click()
     page.wait_for_function("document.querySelector('#inspect-title').textContent==='Explore Prism Yard' && !document.querySelector('#inspect-postcard').disabled")
     assert toggle.is_hidden() and panel.is_hidden()
