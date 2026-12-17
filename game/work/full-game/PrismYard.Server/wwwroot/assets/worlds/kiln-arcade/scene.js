@@ -1,3 +1,5 @@
+import plan from "../../maps/kiln-arcade.json" with {type:"json"};
+import {withMosaicWorkshop} from "./mosaic-workshop.js";
 import {withLandmark} from "./scenic-detail.js";
 import {box, face, instance, mesh} from "../../depot/geometry.js";
 import {kilnBuilding} from "./building.js";
@@ -30,14 +32,19 @@ const originalScene = {
 };
 
 const hall=withLandmark(originalScene);
-const exhibits=[buildGlazeYard(),buildGlazeSamples()];
-export const worldScene={
-  ...hall,
-  materials:{...hall.materials,...glazeYardMaterials,...glazeSampleMaterials},
-  meshes:[...hall.meshes,...exhibits],
-  instances:[...hall.instances,...exhibits.map(model=>instance(model.id,0,0,0))],
-  explorePlace:{
-    name:"Glaze Test Yard",x:12,z:18,yaw:Math.atan2(2,3.8),
-    arrivalClue:"Compare the stamped clay with the fired tiles. Look closely at the green glaze for a network of fine cracks."
-  }
-};
+function withGlazeYard(scene){
+  if(!plan.rooms?.some(r=>r.id==="glaze-test-yard"))return scene;
+  const fixtures=["glaze-greenware-board","glaze-fired-samples","glaze-sagger-crate"];
+  if(!fixtures.every(id=>plan.blocks.some(b=>b.id===id)))return scene;
+  const exhibits=[buildGlazeYard(),buildGlazeSamples()];
+  return {...scene,
+    materials:{...scene.materials,...glazeYardMaterials,...glazeSampleMaterials},
+    meshes:[...scene.meshes,...exhibits],
+    instances:[...scene.instances,...exhibits.map(model=>instance(model.id,0,0,0))],
+    explorePlace:{
+      name:"Glaze Test Yard",x:12,z:18,yaw:Math.atan2(2,3.8),
+      arrivalClue:"Compare the stamped clay with the fired tiles. Look closely at the green glaze for a network of fine cracks."
+    }
+  };
+}
+export const worldScene=withMosaicWorkshop(withGlazeYard(hall),plan);

@@ -155,6 +155,12 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
         }
 
         var directory = Path.Combine(webRoot, assetRoot);
+        // Kiln’s mosaic door signs use the same brush lettering as Lisbon’s street signs.
+        if (worldKey == "kiln-arcade" && File.Exists(Path.Combine(directory, "mosaic-workshop.js")))
+        {
+            paths.Add("assets/worlds/lisbon/painted-letters.js");
+        }
+
         if (Directory.Exists(directory))
         {
             foreach (var file in Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories))

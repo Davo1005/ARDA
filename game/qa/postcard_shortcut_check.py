@@ -7,7 +7,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from place_postcard_check import download
+from place_postcard_check import download, download_journal_copy
 from world_scenic_check import observe
 
 
@@ -51,6 +51,11 @@ def check(browser, origin, output, software):
         assert receipt["pose"] == start["pose"]
         expect(view).to_be_focused()
         expect(page.locator("#journal-postcard-label")).to_contain_text(label)
+        page.locator("#journal-toggle").click()
+        page.locator("#journal-filter").select_option("postcard")
+        page.locator("#journal-postcard-open").click()
+        receipt["journalCopy"] = download_journal_copy(page, receipt, lambda button: button.press("Enter"))
+        page.locator("#postcard-preview-close").click()
         receipts.append(receipt)
         page.locator("#inspect-close").click()
 

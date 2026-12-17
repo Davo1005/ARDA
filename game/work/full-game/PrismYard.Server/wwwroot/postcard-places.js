@@ -34,6 +34,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "mosaic-setters-workshop": enclosure(22.45, 29.73, 16.82, 23.78, 0, 3.10),
   "fern-nursery": enclosure(6.48, 13.40, 22.40, 28.77, 0, .025),
   "rush-weavers-shelter": enclosure(-18.90, -11.30, 25.60, 31.20, 0, .025),
   "cableway-dispatch-office": enclosure(23.90, 31.10, 22.50, 28.50, 0, .025),
@@ -88,6 +89,9 @@ export function locatePostcardPlaces(layout, landmark) {
   }
   const featured = journalPlaceForWorld(layout.world);
   if (featured && landmark?.name) add(featured.room, landmark.name);
+  if (layout.world === "kiln-arcade" && hasFurnishing(26.35, 23.1, 4.32, 1.08)) {
+    addFurnishedRoom("mosaic-setters-workshop", "Mosaic Setter’s Workshop");
+  }
   if (layout.world === "cloudbell-conservatory" && hasFurnishing(10, 27.97, 3.64, .94)) {
     addFurnishedRoom("fern-nursery", "Fern Propagation Nursery");
   }

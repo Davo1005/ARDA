@@ -7,7 +7,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from place_postcard_check import download, face, image_from_page, walk
+from place_postcard_check import download, download_journal_copy, face, image_from_page, walk
 from world_scenic_check import observe, pixel_error, thumbnail
 
 
@@ -79,7 +79,8 @@ class JournalPlayer:
                     byte=>byte.toString(16).padStart(2,'0')).join('')};
             }""")
             assert stored["sha256"] == card["sha256"], (label,stored,card)
-            result.append({"label":label,**stored})
+            filename = download_journal_copy(page, card, self.activate)
+            result.append({"label":label, "originalPng":filename, **stored})
             self.activate(page.locator("#postcard-preview-close"))
             expect(button).to_be_focused()
         return result

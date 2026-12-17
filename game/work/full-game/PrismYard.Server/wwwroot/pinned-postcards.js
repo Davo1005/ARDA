@@ -1,5 +1,7 @@
 import {pinPostcard, readPinnedPostcards, removePinnedPostcard} from "./postcard-store.js";
 
+import {downloadPostcard} from "./explore-postcard.js";
+
 export function connectPinnedPostcards({pin, list, empty, status, photoViewer, journalButton, filter, section, panel}) {
   let latest = null;
   let saving = null;
@@ -31,7 +33,8 @@ export function connectPinnedPostcards({pin, list, empty, status, photoViewer, j
     open.setAttribute("aria-label", "Open postcard · " + label);
     open.append(thumb, title);
     open.addEventListener("click", () => photoViewer.show({
-      src:url, label, alt:"Postcard from " + label, restoreFocus:() => open.focus({preventScroll:true})
+      src:url, label, alt:"Postcard from " + label, download:() => downloadPostcard(card.png, card.world),
+      restoreFocus:() => open.focus({preventScroll:true})
     }));
     remove.textContent = "Remove";
     remove.setAttribute("aria-label", "Remove pin · " + label);

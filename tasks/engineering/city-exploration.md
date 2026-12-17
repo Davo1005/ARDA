@@ -477,11 +477,20 @@ The playable landing joins the north gangway to the dry east ramp. Both teams ca
 
 Players can now reach the nursery through the overflow gate or from the conservatory. Overflow walk starts at the copper cups and follows the trough to the propagation bench. A photo from inside the gates carries the nursery name. Both teams walked the courtyard and returned to the old rain chain or fog chimes. [Nursery photographs](../../game/verification/arda-worlds/cloudbell-fern-nursery/nursery-walk.jpg) · [Team routes](../../game/verification/arda-worlds/cloudbell-fern-nursery/release-walk.json) · [World postcards and guided walk checks](../../game/verification/arda-worlds/cloudbell-fern-nursery/playtest.json)
 
-## Next in line
+## Kiln mosaic workshop and journal downloads
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | KILN-MOSAIC-SETTERS-WORKSHOP | World design · PM 06 | Walk from the glazed samples into a roofed mosaic workshop, then take a second door back to the kiln arcade. At a sloped worktable, compare a blue-and-honey rosette with a partly laid one. From standing eye height at 2× find the loose, shaped piece that fits its missing petal. Walk both entrances and exits from both team spawns and preserve the fired tiles and original cone display. |
 | KILN-ROSETTE-BENCH | Exploration UI · PM 10 | At the partly laid rosette, let the player seat the loose petal in its matching recess and lift it back onto the rack. Keep the reference rosette, lens and camera fixed and verify the grout line and complete motif at 2× on desktop and phone. |
+| JOURNAL-DOWNLOAD-POSTCARD | Exploration UI · PM 10 | From a latest or pinned postcard in any world, download the original PNG again. Check the original filename, caption and bytes after changing worlds and reopening the journal on keyboard and touch. Keep the stamp album controls available. |
 
-The isolated workshop connects the fired samples west of the worktable with the south return to the arcade. The sloped panels show seven and eight glazed petals. The loose tile fits the vacant recess on the left board. Next, integrate both doors and the roofed room, add the place caption and implement the bench interaction. [Two-door route study](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/route-study.json) · [Rosette and loose tile](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/mosaic-study.jpg)
+The worktable is inside the west MOSAIC door. The south door opens back onto the arcade. In Explore, Seat petal and Lift petal move the loose tile between its rack and the left board. The finished rosette stays in place for comparison. The field journal also lets players download any latest or pinned postcard from its preview. [Workshop photographs](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/player-walk.jpg) · [Two-team route](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/release-walk.json) · [Release checks](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| KILN-GLAZE-WALK | Exploration UI · PM 10 | Follow a three-stop walk from the stamped greenware to the fired glaze samples and the left mosaic workboard. At the fork, point to the matching door tiles. Resume after leaving for the journal on keyboard and portrait touch. At the workboard keep the direction, magnifier and Seat petal controls reachable together. |
+
+The [three-stop route study](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/glaze-walk-study.json) traces the fork and the finished approach on the released map. The next implementation connects those stops to Explore and journal resume.

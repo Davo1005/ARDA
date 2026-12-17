@@ -110,6 +110,12 @@ Follow the ceramic sign on the north cooling door to the greenware board, fired 
 
 The raw and fired tiles use the same relief grid. Merging the flat patches brought the sample exhibit from 13,500 faces to 4,204. In a 390 × 650 Chromium Canvas benchmark, the median frame draw time while turning at the green tile fell from 27.85 ms to 14.35 ms over 24 samples per version. The two clients agreed on both players' positions at 19 stops. The players photographed each other at the fired samples. [Two player views](../game/verification/arda-worlds/kiln-glaze-test-yard/two-players.jpg)
 
+### Mosaic setter’s workshop
+
+The Kiln scene adds the workshop when its room, counter, walls and both doors are present in the loaded map. Only the 26 faces of the loose petal change between the two workboard positions. The other 3,902 bench faces include the finished reference rosette. The new Kiln edition hashes the Lisbon brush lettering used on its door plaques. Earlier Kiln publications keep their original revision. [Geometry and archived views](../game/verification/arda-worlds/kiln-mosaic-setters-workshop/petal-fit.json) · [Physical player checks](../game/qa/mosaic_petal_check.py)
+
+Players can download the original PNG from the latest or a pinned postcard’s preview. The pinned action reads the Blob and world key saved with that card in IndexedDB. The latest action keeps the same pair from the original capture. Run the [all-world postcard check](../game/qa/postcard_shortcut_check.py) and the [persistent journal check](../game/qa/pinned_postcards_check.py) against the local player to compare the downloads byte for byte.
+
 ### Cinder Library endpaper court
 
 The bindery west door opens onto a chamfered paved yard. Its three furniture footprints define the marbling bath and the drying racks in both authoritative movement and Explore. The shared outline determines the edge of the paving and the postcard caption. **Visit Marbled Endpaper Court** places the camera on the approach facing the bath. **Scenic view** returns to the original *Bindery sewing frame*.

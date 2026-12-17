@@ -1,0 +1,265 @@
+{
+  "world": "kiln-arcade",
+  "place": "Mosaic Setter’s Workshop",
+  "mapRevision": "457bfd12319608dab0d88672ecb795cb6176340d6129f7bcad967eeca65a2daf",
+  "mapSha256": "0eba09069d988ff88b025561cba576e04c2fff925be44e821c8e801299a42534",
+  "serverSha256": "2e7e3b78ff2d5dee18e3aeb96e00415ea426f67a516f3f8bab9267ef2a4927d1",
+  "routeFixture": "kiln-mosaic-setters-workshop",
+  "method": "Use the released WorldCatalog and Player.Move at 60 Hz. Enter from both teams and walk through both doorways and both specimen stations; continue into the original arcade or glazed yard. In a single joined round, compare each browser’s feet with the other client’s report and confirm rendered avatars by removing and restoring the other player in a fixed frame.",
+  "traversals": [
+    {
+      "team": "cyan",
+      "entry": "glaze",
+      "routeStops": 10,
+      "walkingMetres": 14.49,
+      "continuation": "arcadeToConeRackAndCoolingHall",
+      "onwardStops": 13,
+      "onwardMetres": 94.81
+    },
+    {
+      "team": "cyan",
+      "entry": "arcade",
+      "routeStops": 10,
+      "walkingMetres": 14.48,
+      "continuation": "glazeDoorToFiredTilesAndGlazeYard",
+      "onwardStops": 16,
+      "onwardMetres": 81.14
+    },
+    {
+      "team": "amber",
+      "entry": "glaze",
+      "routeStops": 10,
+      "walkingMetres": 14.49,
+      "continuation": "arcadeToConeRackAndCoolingHall",
+      "onwardStops": 13,
+      "onwardMetres": 94.81
+    },
+    {
+      "team": "amber",
+      "entry": "arcade",
+      "routeStops": 10,
+      "walkingMetres": 14.48,
+      "continuation": "glazeDoorToFiredTilesAndGlazeYard",
+      "onwardStops": 16,
+      "onwardMetres": 81.14
+    }
+  ],
+  "collision": {
+    "gates": [
+      {
+        "id": "mosaic-glaze-door",
+        "clearWidth": 2.16,
+        "discCentreWidth": 1.26
+      },
+      {
+        "id": "mosaic-arcade-door",
+        "clearWidth": 2.16,
+        "discCentreWidth": 1.26
+      }
+    ],
+    "blockedCenters": 7,
+    "holdTestTicks": {
+      "loose petal": 180,
+      "complete rosette": 180,
+      "mosaic-glaze-south": 180,
+      "mosaic-glaze-north": 180,
+      "mosaic-arcade-west": 180,
+      "mosaic-arcade-east": 180,
+      "mosaic-east-wall": 180,
+      "mosaic-north-wall": 180
+    },
+    "originalSpawns": 16,
+    "minimumNewClearanceMetres": 9.926
+  },
+  "gridReachability": {
+    "gridSpacingMetres": 0.25,
+    "oldReachableCells": 143053,
+    "newReachableCells": 142505,
+    "removedByActualSolids": 548,
+    "formerlyReachableOpenCellsDisconnected": 0
+  },
+  "oldVenues": {
+    "currentKilnAndGlazedYardWalks": 14,
+    "officialKilnPlaceWalks": 12,
+    "archiveTeamWalks": 8,
+    "previousEditions": [
+      {
+        "edition": "arcade",
+        "oldMeshes": 12,
+        "oldPlacements": 12,
+        "fieldNoteAddedSinceArchive": true,
+        "originalDoors": [
+          "entry",
+          "inside",
+          "exit"
+        ],
+        "originalVisit": null,
+        "originalScenic": "Firing cone rack"
+      },
+      {
+        "edition": "glaze-yard",
+        "oldMeshes": 14,
+        "oldPlacements": 14,
+        "fieldNoteAddedSinceArchive": false,
+        "originalDoors": [
+          "entry",
+          "inside",
+          "exit"
+        ],
+        "originalVisit": "Glaze Test Yard",
+        "originalScenic": "Firing cone rack"
+      }
+    ]
+  },
+  "standingEye": {
+    "sourceAssetSha256": {
+      "painted-letters.js": "0777c3ad69d706025b802e809a250b1c0c7b4337bf35c84337cad97b542cf5dd",
+      "mosaic-bench.js": "2efad1b4b30b6ae15723678a00e50e21572228088db3791dff757fc259368ce0",
+      "mosaic-workshop.js": "2343ea0bbcf9b37ef829e715739bc77d5d3f44523dd4be4168fbc5ed356114d2",
+      "scene.js": "e2789ce753144968ab6d67ac35b2365925cd7f3db718342e7cc9c4b913ac50ed"
+    },
+    "gates": [
+      {
+        "id": "mosaic-glaze-door",
+        "rays": 2450
+      },
+      {
+        "id": "mosaic-arcade-door",
+        "rays": 2450
+      },
+      {
+        "id": "entry",
+        "rays": 18
+      },
+      {
+        "id": "inside",
+        "rays": 18
+      },
+      {
+        "id": "exit",
+        "rays": 18
+      }
+    ],
+    "approaches": [
+      {
+        "label": "fired glaze to west door",
+        "bodyHeightSightlines": 60
+      },
+      {
+        "label": "south door back to the east loop",
+        "bodyHeightSightlines": 60
+      }
+    ],
+    "roofSamples": 35,
+    "overheadRoofHitRangeMetres": [
+      3.2829,
+      4.051
+    ],
+    "doorHeaderHits": 12,
+    "originalMeshes": 14,
+    "originalPlacements": 14,
+    "nativeDetailFirstHits": [
+      "original firing cone 1/1",
+      "original firing cone 1/2",
+      "original firing cone 1/3",
+      "original firing cone 1/4",
+      "original firing cone 1/5",
+      "original firing cone 2/1",
+      "original firing cone 2/2",
+      "original firing cone 2/3",
+      "original firing cone 2/4",
+      "original firing cone 2/5",
+      "amber fired glaze",
+      "green crazing",
+      "cobalt fired glaze",
+      "west MOSAIC sign",
+      "inside GLAZE sign",
+      "south MOSAIC sign",
+      "inside ARCADE sign",
+      "vacant matching socket",
+      "vacant matching socket",
+      "loose cut petal",
+      "loose cut petal",
+      "seated comparison petal",
+      "seated comparison petal",
+      "tool ridges in the empty bed",
+      "mosaic floor waymark at the fired samples",
+      "mosaic floor waymark near the glaze threshold",
+      "mosaic floor waymark on the original glazed arcade",
+      "mosaic floor waymark on the south passage",
+      "mosaic floor waymark at the south threshold"
+    ],
+    "southArrow": {
+      "fromXZ": [
+        25.05,
+        9.9
+      ],
+      "arrowXZ": [
+        25.05,
+        15.54
+      ],
+      "size": [
+        860,
+        600
+      ],
+      "visiblePixels": 372,
+      "changedFrameControl": 0,
+      "rectanglePx": [
+        397,
+        454,
+        462,
+        465
+      ]
+    }
+  },
+  "petalComparison": {
+    "sharedStaticMeshes": 16,
+    "changedMesh": "kiln-mosaic-petal",
+    "socketLoose": "tessera-socket",
+    "socketAfterFitting": "tessera-loose",
+    "emptiedMountNowShows": "tessera-slate",
+    "incompleteFixtureInputs": 10,
+    "sharedPreparationCount": 1,
+    "bothPreparedEditionsCached": true,
+    "stablePreparedIdentity": true,
+    "numberOfReleasedStaticModels": 16
+  },
+  "twoPlayerRoom": {
+    "synchronizedStops": 14,
+    "maximumHorizontalStopErrorMetres": 0.064,
+    "peerXYZToleranceMetres": 0.002,
+    "observedFromOppositeRosettes": [
+      {
+        "changedPixels": 38998,
+        "centralPeerPixels": 34596,
+        "repeatFrameDifference": 0,
+        "size": [
+          881,
+          485
+        ]
+      },
+      {
+        "changedPixels": 39099,
+        "centralPeerPixels": 34722,
+        "repeatFrameDifference": 0,
+        "size": [
+          881,
+          485
+        ]
+      }
+    ],
+    "onExit": {
+      "cyan": [
+        0.0,
+        0,
+        15.9955
+      ],
+      "amber": [
+        -3.2463,
+        0,
+        -16.1477
+      ]
+    },
+    "browserErrors": []
+  }
+}

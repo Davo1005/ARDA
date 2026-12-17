@@ -1,4 +1,4 @@
-export function connectJournalPhotoViewer({dialog, image, title, close, zoom, viewport}) {
+export function connectJournalPhotoViewer({dialog, image, title, close, save, zoom, viewport}) {
   let restoreFocus;
 
   function updateZoomControl() {
@@ -28,6 +28,8 @@ export function connectJournalPhotoViewer({dialog, image, title, close, zoom, vi
   function finish(restore) {
     const focus = restoreFocus;
     restoreFocus = null;
+    save.onclick = null;
+    save.hidden = true;
     image.onerror = null;
     image.removeAttribute("src");
     image.alt = "";
@@ -57,11 +59,13 @@ export function connectJournalPhotoViewer({dialog, image, title, close, zoom, vi
   return {
     get source() { return dialog.open ? image.getAttribute("src") : null; },
     dismiss,
-    show({src, label, alt, album = false, fallback, restoreFocus:focus}) {
+    show({src, label, alt, album = false, fallback, download, restoreFocus:focus}) {
       if (dialog.open) return;
       restoreFocus = focus;
       dialog.classList.toggle("album-photo-view", album);
       title.textContent = label;
+      save.hidden = !download;
+      save.onclick = download ?? null;
       close.textContent = album ? "Close photograph" : "Close postcard";
       zoom.hidden = true;
       image.alt = alt;

@@ -249,6 +249,18 @@ def image_from_page(encoded):
     return Image.open(io.BytesIO(base64.b64decode(encoded.split(",", 1)[1]))).convert("RGB")
 
 
+def download_journal_copy(page, original, activate):
+    button = page.get_by_role("button", name="Download PNG", exact=True)
+    with page.expect_download() as pending:
+        activate(button)
+    copy = pending.value
+    assert copy.failure() is None
+    assert copy.suggested_filename == f"arda-{original['world']}-postcard.png"
+    assert hashlib.sha256(copy.path().read_bytes()).hexdigest() == original["sha256"]
+    assert page.locator("#postcard-preview").is_visible()
+    return copy.suggested_filename
+
+
 def download(page, world, place, path, trigger=None):
     with page.expect_download() as pending:
         if trigger is None:

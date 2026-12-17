@@ -170,6 +170,7 @@ def check(browser, origin, renderer, width, height, evidence):
     fit = full.bounding_box()
     assert fit["width"] > 0 and fit["width"] <= width and fit["height"] <= height
     expect(close).to_have_accessible_name("Close photograph")
+    expect(page.locator("#journal-download-png")).to_be_hidden()
     for control in (zoom,close):
         assert control.evaluate("""b=>{
             const r=b.getBoundingClientRect();

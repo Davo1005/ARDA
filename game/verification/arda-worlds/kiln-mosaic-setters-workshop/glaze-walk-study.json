@@ -1,0 +1,260 @@
+{
+  "ticket": "KILN-GLAZE-WALK",
+  "stage": "Release-bound route design study",
+  "world": "kiln-arcade",
+  "mapRevision": "457bfd12319608dab0d88672ecb795cb6176340d6129f7bcad967eeca65a2daf",
+  "start": {
+    "x": 12,
+    "z": 18,
+    "yaw": 0.48447793
+  },
+  "stops": [
+    {
+      "name": "Stamped greenware",
+      "clue": "Walk to the low board. Face north to find the rosette, leaves and waves pressed into the clay.",
+      "via": [
+        {
+          "x": 13.9,
+          "z": 18.72
+        }
+      ],
+      "x": 14,
+      "z": 19.35,
+      "floor": 0,
+      "radius": 0.33,
+      "lookAtXZ": [
+        14,
+        21.8
+      ],
+      "standingYaw": 0.0
+    },
+    {
+      "name": "Fired glaze samples",
+      "clue": "Pass the right end of the low board. The upright rack shows the same three stamps in honey, green and blue glaze.",
+      "via": [
+        {
+          "x": 16.32,
+          "z": 20.13
+        },
+        {
+          "x": 18.45,
+          "z": 21.12
+        }
+      ],
+      "x": 18.65,
+      "z": 22.31,
+      "floor": 0,
+      "radius": 0.33,
+      "lookAtXZ": [
+        18.65,
+        24.834
+      ],
+      "standingYaw": 0.0
+    },
+    {
+      "name": "Left mosaic workboard",
+      "clue": "Turn right from the fired rack. Follow the blue-and-honey floor arrows east to the matching MOSAIC door.",
+      "via": [
+        {
+          "x": 19.46,
+          "z": 22.28,
+          "clue": "Match the blue-and-honey tiles underfoot to the plaque beside the MOSAIC door."
+        },
+        {
+          "x": 21.3,
+          "z": 22.18
+        },
+        {
+          "x": 22.45,
+          "z": 22.1
+        },
+        {
+          "x": 23.75,
+          "z": 21.73
+        },
+        {
+          "x": 25.46,
+          "z": 20.48,
+          "clue": "Turn toward the left board. The loose honey petal rests on the dark ledge."
+        }
+      ],
+      "x": 25.61,
+      "z": 21.72,
+      "floor": 0,
+      "radius": 0.3,
+      "lookAtXZ": [
+        25.79,
+        23.13
+      ],
+      "standingYaw": 0.12697279
+    }
+  ],
+  "legBearingsDegreesClockwiseFromNorth": [
+    [
+      69.2,
+      9.0
+    ],
+    [
+      71.4,
+      65.1,
+      9.5
+    ],
+    [
+      92.1,
+      93.1,
+      94.0,
+      105.9,
+      126.2,
+      6.9
+    ]
+  ],
+  "finishClue": "Face the left board. Use Seat petal to fit the honey tile, then Lift petal to reveal the tool marks.",
+  "fork": {
+    "firstArrowXZ": [
+      19.46,
+      22.28
+    ],
+    "secondArrowXZ": [
+      21.3,
+      22.18
+    ],
+    "doorXZ": [
+      22.45,
+      22.1
+    ],
+    "bearingDegreesFromFirstArrowToDoor": 93.45,
+    "bearingFromFiredStopFacingNorthToFirstArrow": 92.12,
+    "doorClue": "Blue chevrons and a honey tip in the paving lead east to a blue-and-honey MOSAIC plaque.",
+    "sightCheckPose": [
+      17.1,
+      0,
+      22.5,
+      1.64542383
+    ]
+  },
+  "finishInsideButtonZone": {
+    "wholeStopCircleInside": true,
+    "stopRadiusM": 0.3,
+    "nearestButtonBoundaryFromStopCentreM": 0.74
+  },
+  "movementProof": {
+    "nativeClass": "SoloCamera",
+    "walkingInput": [
+      "KeyW",
+      "KeyA",
+      "KeyD",
+      "KeyS"
+    ],
+    "turnInput": [
+      "ArrowLeft",
+      "ArrowRight"
+    ],
+    "frameSeconds": "1/60, with an exact shorter last step per turn or segment",
+    "testedTraversals": 12,
+    "startAndResumeAnchors": [
+      "original Visit",
+      "stamped greenware",
+      "fired samples"
+    ],
+    "guideRadiusTraversals": [
+      {
+        "resumeStop": 0,
+        "walkTicks": 158,
+        "actualFinishXZ": [
+          25.4961,
+          21.5146
+        ]
+      },
+      {
+        "resumeStop": 1,
+        "walkTicks": 133,
+        "actualFinishXZ": [
+          25.4865,
+          21.5252
+        ]
+      },
+      {
+        "resumeStop": 2,
+        "walkTicks": 76,
+        "actualFinishXZ": [
+          25.4843,
+          21.5192
+        ]
+      }
+    ],
+    "walkingTicks": 1676,
+    "turningTicks": 3390,
+    "maxFootHeightErrorM": 0,
+    "minExtraWallClearanceM": 0.3647,
+    "maximumWaypointErrorM": 3.764032658966892e-14
+  },
+  "nativeSightChecks": {
+    "eyeHeightMetres": 1.33,
+    "horizontalLens": "1×",
+    "method": "Standing ArenaView renders. Individually recolour each cited finish in a second diagnostic frame to count visible pixels.",
+    "renders": {
+      "desktop": {
+        "greenware": {
+          "nativeRgbSha256": "5e6c625df6ad60bddb2aa110c27cf521f845380f73e0d250a6f093a31bf17ce8",
+          "visibleFinishPixels": {
+            "clayStamp": 2213
+          }
+        },
+        "fired": {
+          "nativeRgbSha256": "506734cbf2684438fb100232b48efaf63beef1d4e58e0fbf22a9a6626b72ed42",
+          "visibleFinishPixels": {
+            "honeyWax": 1705,
+            "celadonLeaf": 1909,
+            "cobaltMilk": 1254
+          }
+        },
+        "fork": {
+          "nativeRgbSha256": "2d92c3e398a1fd67a9c86b937bdeb468748e5dda27a436aed5f7b373b3b7a6eb",
+          "visibleFinishPixels": {
+            "setterInk": 6089,
+            "setterGold": 3214,
+            "setterLetter": 943
+          }
+        },
+        "finish": {
+          "nativeRgbSha256": "578a7e777160b637f913e8ffcdb82d0a5f6a3620e20ff74a21e82b44321e3153",
+          "visibleFinishPixels": {
+            "tessera-loose": 7278,
+            "tessera-socket": 5686
+          }
+        }
+      },
+      "portrait": {
+        "greenware": {
+          "nativeRgbSha256": "c5b836e46f30dc44f3ed351adbfb925ae938cd53a946289582829d0d9e6ce398",
+          "visibleFinishPixels": {
+            "clayStamp": 403
+          }
+        },
+        "fired": {
+          "nativeRgbSha256": "a21fabf96867fa83124e1065a9f93bd5843897146749fabd3318106f48d81331",
+          "visibleFinishPixels": {
+            "honeyWax": 301,
+            "celadonLeaf": 342,
+            "cobaltMilk": 226
+          }
+        },
+        "fork": {
+          "nativeRgbSha256": "6a444d4d1f6a54851c2720bd1ba842b25a987bf359152da158c5f78fb0f97ca0",
+          "visibleFinishPixels": {
+            "setterInk": 1772,
+            "setterGold": 916,
+            "setterLetter": 210
+          }
+        },
+        "finish": {
+          "nativeRgbSha256": "ba1d79ecf395631632b38993852549ddcc2005423a6f0d9133621bb97e2a5a64",
+          "visibleFinishPixels": {
+            "tessera-loose": 1220,
+            "tessera-socket": 962
+          }
+        }
+      }
+    }
+  }
+}

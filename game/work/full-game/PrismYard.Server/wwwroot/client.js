@@ -179,7 +179,7 @@ element("inspect-arrival-dismiss").addEventListener("click",()=>{
 });
 const photoViewer=connectJournalPhotoViewer({
   dialog:element("postcard-preview"), image:element("postcard-preview-image"), title:element("postcard-preview-label"),
-  close:element("postcard-preview-close"), zoom:element("journal-photo-zoom"), viewport:element("journal-photo-viewport")
+  save:element("journal-download-png"), close:element("postcard-preview-close"), zoom:element("journal-photo-zoom"), viewport:element("journal-photo-viewport")
 });
 const pinnedPostcards=connectPinnedPostcards({
   pin:element("journal-pin"), list:element("journal-pins"), empty:element("journal-pins-empty"),
@@ -375,6 +375,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const spokeButton=element("inspect-spoke");
     const dispatchButton=element("inspect-dispatch");
     const weaveButton=element("inspect-weave");
+    const petalButton=element("inspect-petal");
+    const mosaicRoom=layout.rooms?.find(room=>room.id==="mosaic-setters-workshop");
     const shelter=layout.rooms?.find(room=>room.id==="rush-weavers-shelter");
     const dispatchRoom=layout.rooms?.find(room=>room.id==="cableway-dispatch-office");
     const wheelYard=layout.rooms?.find(room=>room.id==="wheelwrights-yard");
@@ -394,7 +396,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       connectExhibitSwitch(weaveButton,inspectionArena,inspectionArena.scene?.weaveShelterScene,
         pose=>shelter && pose.x>=shelter.x-2.45 && pose.x<=shelter.x-.20 &&
           pose.z>=shelter.z+.42 && pose.z<=shelter.z+2.00 && postcardPlace(pose)==="Rush Weaver’s Shelter",
-        position=>{weaveButton.textContent=position===1 ? "Weave strip" : "Lift strip";},redrawExhibit);
+        position=>{weaveButton.textContent=position===1 ? "Weave strip" : "Lift strip";},redrawExhibit) ??
+      connectExhibitSwitch(petalButton,inspectionArena,inspectionArena.scene?.mosaicPetalScene,
+        pose=>mosaicRoom && pose.x>=mosaicRoom.x-2.16 && pose.x<=mosaicRoom.x &&
+          pose.z>=mosaicRoom.z+.63 && pose.z<=mosaicRoom.z+2.31,
+        position=>{petalButton.textContent=position===1 ? "Seat petal" : "Lift petal";},redrawExhibit);
     walkGuide.ready(layout,place,moveCamera);
     const clue=journal.locate(layout,place,walkSurfaceHeight);
     if(destinationWorld && !returning && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";

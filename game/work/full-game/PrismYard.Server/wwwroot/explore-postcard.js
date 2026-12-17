@@ -30,7 +30,7 @@ function composePostcard(view, city, place) {
   return postcard;
 }
 
-function downloadPostcard(blob, world) {
+export function downloadPostcard(blob, world) {
   const link = document.createElement("a");
   const url = URL.createObjectURL(blob);
   try {
@@ -47,28 +47,26 @@ function downloadPostcard(blob, world) {
 
 export function connectExplorePostcard(view, button, status, preview) {
   let current = null;
-  let latestUrl = null;
-  let latestAlt = "";
+  let latest = null;
 
   function releasePreview() {
-    if (latestUrl && preview.photoViewer.source === latestUrl) preview.photoViewer.dismiss();
+    if (latest && preview.photoViewer.source === latest.src) preview.photoViewer.dismiss();
     preview.thumb.removeAttribute("src");
-    if (latestUrl) URL.revokeObjectURL(latestUrl);
-    latestUrl = null;
+    if (latest) URL.revokeObjectURL(latest.src);
+    latest = null;
     preview.open.hidden = true;
     preview.empty.hidden = false;
     preview.label.textContent = "";
-    latestAlt = "";
     preview.pinnedPostcards.clear();
   }
 
   function remember(blob, world, city, place) {
     const url = URL.createObjectURL(blob);
     releasePreview();
-    latestUrl = url;
     const label = place ? city + " · " + place : city;
     preview.label.textContent = label;
-    latestAlt = "Explore postcard from " + (place ? place + ", " + city : city);
+    latest = {src:url, label, alt:"Explore postcard from " + (place ? place + ", " + city : city),
+      download:() => downloadPostcard(blob, world)};
     preview.thumb.src = url;
     preview.empty.hidden = true;
     preview.open.hidden = false;
@@ -76,8 +74,8 @@ export function connectExplorePostcard(view, button, status, preview) {
   }
 
   preview.open.addEventListener("click", () => {
-    if (latestUrl) preview.photoViewer.show({
-      src:latestUrl, label:preview.label.textContent, alt:latestAlt,
+    if (latest) preview.photoViewer.show({
+      ...latest,
       restoreFocus:() => preview.open.focus({preventScroll:true})
     });
   });
