@@ -3,7 +3,11 @@ export const rehearsalWalk = {
   city: "Rio de Janeiro",
   room: "patio-do-choro",
   progressKey: "arda.rio-rehearsal-walk.v1",
-  finishClue: "Facing the open score, take the side gate on your left into the western lane.",
+  finishClue(layout) {
+    return layout.rooms?.some(room => room.id === "instrument-makers-bench")
+      ? "At the score, take the left gate. Turn right up Beco to the luthier."
+      : "Facing the open score, take the side gate on your left into the western lane.";
+  },
   start: {x: -26.4, z: -15.7, yaw: Math.atan2(4,10.47)},
   stops: [
     {

@@ -1,0 +1,128 @@
+{
+  "scene": "Explore world",
+  "method": "Chromium keyboard and native touch events on the public Explore controls. Sample successive production camera steps, divide displacement by the frame duration used by that step and measure eye height above the feet. At each scenic spot, use forward or backward movement to obtain a clear stride.",
+  "metresPerSecond": {
+    "walk": 6.0,
+    "run": 8.4,
+    "crouch": 3.0
+  },
+  "eyeHeightMetres": {
+    "standing": 1.33,
+    "crouched": 0.95
+  },
+  "worlds": [
+    "cape-town",
+    "cinder-library",
+    "cloudbell-conservatory",
+    "depot",
+    "gyumri",
+    "harbor",
+    "kestrel-cableway",
+    "kiln-arcade",
+    "lisbon",
+    "marrakesh",
+    "melbourne",
+    "montreal",
+    "observatory",
+    "opal-viaduct",
+    "rain-gardens",
+    "reedline-conservatory",
+    "rio-de-janeiro",
+    "saffron-tideworks",
+    "salt-archive",
+    "seoul",
+    "stockholm",
+    "tideglass-works",
+    "tokyo",
+    "yerevan"
+  ],
+  "measuredBrowserRuns": {
+    "touch": [
+      {
+        "server": "isolated release",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "worlds": 24,
+        "modeChecks": 72,
+        "fullStrideFrames": 655,
+        "minimumFullStrideFramesInOneCheck": 8
+      },
+      {
+        "server": "local player",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "worlds": 24,
+        "modeChecks": 72,
+        "fullStrideFrames": 668,
+        "minimumFullStrideFramesInOneCheck": 8
+      }
+    ],
+    "keyboard": [
+      {
+        "server": "isolated release",
+        "viewport": {
+          "width": 900,
+          "height": 650
+        },
+        "worlds": 24,
+        "modeChecks": 72,
+        "fullStrideFrames": 645,
+        "minimumFullStrideFramesInOneCheck": 8
+      },
+      {
+        "server": "local player",
+        "viewport": {
+          "width": 900,
+          "height": 650
+        },
+        "worlds": 24,
+        "modeChecks": 72,
+        "fullStrideFrames": 647,
+        "minimumFullStrideFramesInOneCheck": 8
+      }
+    ]
+  },
+  "touchControls": {
+    "viewports": [
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "minimumTargetCssPixels": 44,
+    "simultaneousWalkAndTurn": true,
+    "releaseAndTouchCancel": true,
+    "newExplorationStartsWalking": true,
+    "regression": "game/qa/explore_touch_check.py"
+  },
+  "benchPhotographs": {
+    "file": "bench.jpg",
+    "sha256": "eb7e7fe5be24fd7b0e8d458383b153e9d6c57b69703e4da252a5fbb455808a57",
+    "view": "320 × 568, same feet, heading and zoom",
+    "feetXYZAndYaw": [
+      -21.669694674407744,
+      0,
+      5.333306215483107,
+      3.117892443094022
+    ]
+  },
+  "runtimeAssetsSha256": {
+    "explore-touch.js": "4beb0b1d2a837edb8c49d2d792651b3b20fedead9ae2a7a398738b5a69276a81",
+    "solo-camera.js": "d8c55254eea220d4fd20655541ecd9c3cbad4a3544a5aba519e2e6679d4a39cb",
+    "yard.css": "2301b7fdbc389eff6d6d027b2cc18c9423a17c4bc127a58b0d7a5fcd97ea4ea8",
+    "client.js": "f1e01c5e459b635fb2121f83833ce42e9339d67b273d6ecb4956f9b0df6435cb",
+    "index.html": "096410bb444c93cb2d496c6fddaa703a0ecc310eb0a71524b95457d61139e876"
+  }
+}

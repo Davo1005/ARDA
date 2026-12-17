@@ -1,4 +1,4 @@
-export function connectExploreTouch(group) {
+export function connectExploreTouch(group, pace) {
   const actions = new Map();
   for (const button of group.querySelectorAll("button[data-key]")) {
     const state = { pointers: new Map(), until: 0 };
@@ -24,6 +24,7 @@ export function connectExploreTouch(group) {
     });
   }
   return {
+    get pace() { return pace.value; },
     has(code) {
       const state = actions.get(code);
       return state !== undefined && (state.pointers.size > 0 || performance.now() < state.until);

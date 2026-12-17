@@ -34,6 +34,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "instrument-makers-bench": enclosure(-25.30, -19.80, 2.55, 7.53, 0, .025),
   "karas-jar-yard": {...karasYardBounds, floor:0, eaves:.025},
   "umbrella-repair-yard": enclosure(45.45, 52.05, -13.72, -9.95, 0, .025),
   "destination-blind-workshop": enclosure(-27.70, -23.40, -25.75, -18.60, 0, 3.00),
@@ -108,6 +109,7 @@ export function locatePostcardPlaces(layout, landmark) {
       Math.abs(b.x-x)<.001 && Math.abs(b.z+13.05)<.001 && Math.abs(b.w-2.08)<.001 && Math.abs(b.d-1.20)<.001));
     if (haveBothStands) addFurnishedRoom("umbrella-repair-yard", "Paper Umbrella Repair Yard");
   }
+  if (layout.world === "rio-de-janeiro") addFurnishedRoom("instrument-makers-bench", "Instrument Maker’s Bench");
   if (layout.world === "harbor") addFurnishedRoom("net-mending-shed", "Net Mending Shed");
   if (layout.world === "opal-viaduct") addFurnishedRoom("viaduct-camera-obscura", "Viaduct Camera Obscura");
   if (layout.world === "reedline-conservatory") {

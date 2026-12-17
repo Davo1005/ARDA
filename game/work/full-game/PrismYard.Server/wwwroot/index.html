@@ -352,8 +352,12 @@
     <p id="postcard-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-arrival-text inspect-hint"></canvas>
     <div id="inspect-touch" role="group" aria-label="Touch exploration controls">
-      <div role="group" aria-label="Walk">
-        <span aria-hidden="true">Walk</span>
+      <div role="group" aria-label="Movement">
+        <select id="inspect-pace" aria-label="Movement mode">
+          <option value="walk">Walk</option>
+          <option value="run">Run</option>
+          <option value="crouch">Crouch</option>
+        </select>
         <button type="button" class="dark-button" data-key="ArrowUp" aria-label="Walk forward">↑</button>
         <button type="button" class="dark-button" data-key="ArrowDown" aria-label="Walk backward">↓</button>
       </div>

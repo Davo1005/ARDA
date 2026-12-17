@@ -1,0 +1,84 @@
+{
+  "place": "Chart Print Room",
+  "world": "stockholm",
+  "stage": "Isolated route and collision study",
+  "site": "On the west granite quay, immediately behind the Chartmaker’s Pavilion. Its chart gable doubles as the rear wall. A quay door opens west and a second door opens north onto the bridge service lane.",
+  "ground": 0,
+  "retainedPartyWall": "chart-gable",
+  "baselineMapSha256": "d8f714bd3c7e13e616f0f5028894bcf0095ce69dae63c4c0adf6493278f23620",
+  "baselineRevision": "f900d40a54895b6ec5aefc8f374f7ce4753093f90466f1b6a6b5264eaeb3ab49",
+  "addedBlocks": [
+    {"id": "print-quay-south", "kind": "wall", "x": -8.81, "z": -2.565, "w": 0.18, "d": 2.03, "h": 3.03},
+    {"id": "print-quay-north", "kind": "wall", "x": -8.81, "z": 1.315, "w": 0.18, "d": 1.61, "h": 3.03},
+    {"id": "print-bank-wall", "kind": "wall", "x": -5.01, "z": -0.73, "w": 0.18, "d": 5.7, "h": 3.03},
+    {"id": "print-bridge-west", "kind": "wall", "x": -8.105, "z": 2.03, "w": 1.59, "d": 0.18, "h": 3.03},
+    {"id": "print-bridge-east", "kind": "wall", "x": -5.085, "z": 2.03, "w": 0.33, "d": 0.18, "h": 3.03},
+    {"id": "relief-print-bench", "kind": "furniture", "x": -6.91, "z": -2.97, "w": 3.34, "d": 1.08, "h": 2.46}
+  ],
+  "addedDoors": [
+    {"id": "print-quay-door", "x": -8.81, "z": -0.52, "axis": "z", "width": 2.06, "height": 2.53},
+    {"id": "print-bridge-door", "x": -6.28, "z": 2.03, "axis": "x", "width": 2.06, "height": 2.53}
+  ],
+  "addedRoom": {"id": "stockholm-chart-print-room", "x": -6.91, "z": 0.62},
+  "routeFixture": {
+    "city": "stockholm",
+    "room": "stockholm-chart-print-room",
+    "solid": "relief-print-bench",
+    "additionalSolids": ["print-quay-south", "print-quay-north", "print-bank-wall", "print-bridge-west", "print-bridge-east"],
+    "cyan": [[-10, -13], [-6.8, -12.8], [-6.8, -10.45], [-6.8, -6.3], [-7.1, -7.8], [-10.3, -7.8], [-10.3, -0.52]],
+    "amber": [[8, -22.25], [-10, -22.25], [-10, -17], [-10, -13], [-6.8, -12.8], [-6.8, -10.45], [-6.8, -6.3], [-7.1, -7.8], [-10.3, -7.8], [-10.3, -0.52]],
+    "walk": [[-10.3, -0.52], [-8.81, -0.52], [-7.73, -0.52], [-7.73, -1.8], [-7.73, -0.93], [-6.09, -0.93], [-6.09, -1.8], [-6.91, 0.62], [-6.28, 1.14], [-6.28, 2.03], [-6.28, 3.35]],
+    "reverseApproaches": {
+      "cyan": [[-10, -13], [-10, 3.35], [-6.28, 3.35]],
+      "amber": [[8, -22.25], [-10, -22.25], [-10, -17], [-10, -13], [-10, 3.35], [-6.28, 3.35]]
+    }
+  },
+  "continuations": {
+    "toFerryOffice": [[-10, 3.35], [-10, -13], [-10, -17.75], [-12.65, -17.75], [-14.85, -17.85], [-14.78, -15.2], [-14.78, -13.65]],
+    "toChartPavilion": [[-10.3, -7.8], [-7.1, -7.8], [-6.8, -6.3], [-6.8, -10.45], [-6.8, -12.8]]
+  },
+  "readingPositions": {"paired": [-6.91, 0.62], "relief": [-7.73, -0.93], "relief2x": [-7.73, -1.8], "print": [-6.09, -0.93], "print2x": [-6.09, -1.8], "headingRadians": 3.141593},
+  "acceptance": ["Enter and leave via opposite doors from each team spawn at grade.", "Continue from the quay door to the existing chart table; continue from the bridge door through the ferry office to the original covered porch.", "Keep the signed market crossing, raised bridge passage, pilot’s house, all 16 spawn slots and both existing sightseeing stops accessible.", "From each reading station inspect matching relief islands and their mirror image; identify three registration crosses with the 2× view."],
+  "verification": {
+    "method": "The 5360 server assembly WorldCatalog and Player.Move, fixed 60 Hz on the isolated Stockholm map. Walking continuous from real team spawns.",
+    "serverSha256": "ea496b9d780376a59ff79507f91eb0794a89eb64eec860bd6ea01137a9952ac7",
+    "studyMapSha256": "eed04700c3c6754f11293161fcd19c75627e83fc789dfd0bd12bbf331a5a8e48",
+    "traversals": [
+      {"team": "cyan", "entry": "quay", "exit": "bridge", "stops": 11, "metres": 12.71, "ticks": 840, "returnKey": "toFerryOffice", "returnStops": 7, "returnMetres": 33.83, "returnFeet": [-14.78, 0, -13.662]},
+      {"team": "cyan", "entry": "bridge", "exit": "quay", "stops": 11, "metres": 12.71, "ticks": 841, "returnKey": "toChartPavilion", "returnStops": 5, "returnMetres": 18.46, "returnFeet": [-6.8, 0, -12.788]},
+      {"team": "amber", "entry": "quay", "exit": "bridge", "stops": 11, "metres": 12.71, "ticks": 840, "returnKey": "toFerryOffice", "returnStops": 7, "returnMetres": 33.83, "returnFeet": [-14.78, 0, -13.662]},
+      {"team": "amber", "entry": "bridge", "exit": "quay", "stops": 11, "metres": 12.71, "ticks": 841, "returnKey": "toChartPavilion", "returnStops": 5, "returnMetres": 18.46, "returnFeet": [-6.8, 0, -12.788]}
+    ],
+    "doorProfiles": [
+      {"id": "print-quay-door", "physicalClearSpan": 2.06, "discCentreSpan": 1.16, "jambProbes": 4},
+      {"id": "print-bridge-door", "physicalClearSpan": 2.06, "discCentreSpan": 1.16, "jambProbes": 4}
+    ],
+    "blockedSolidCentres": 6,
+    "benchPressure": [
+      {"x": -7.73, "ticks": 180, "stopZ": -1.98},
+      {"x": -6.09, "ticks": 180, "stopZ": -1.98}
+    ],
+    "retainedPaths": [
+      {"team": "cyan", "route": "pilotHouse", "stops": 11, "peakFeetY": 3.22},
+      {"team": "cyan", "route": "market", "stops": 7, "peakFeetY": 0},
+      {"team": "cyan", "route": "bridge", "stops": 14, "peakFeetY": 3.2},
+      {"team": "amber", "route": "pilotHouse", "stops": 11, "peakFeetY": 3.22},
+      {"team": "amber", "route": "market", "stops": 7, "peakFeetY": 0},
+      {"team": "amber", "route": "bridge", "stops": 14, "peakFeetY": 3.2}
+    ],
+    "checkedSpawnSlots": 16,
+    "nearestSpawnClearanceMetres": 11.991,
+    "legacyHouseAndVenueChecks": {
+      "house": 1,
+      "chartAndFerryWalks": 6
+    },
+    "sceneCheck": {
+      "originalMeshesAndPlacementsRetained": [13, 13],
+      "publicVisit": "Chartmaker’s Pavilion",
+      "scenic": "Ferry water gauge",
+      "unoccupiedVolumes": ["pavilion rear room", "north turn", "west service lane", "reading bench"],
+      "clearSightlinesToProposedPlateAndPrint": 30,
+      "originalGeometryRaysClearAtEachProposedDoor": [2450, 2450]
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import map from "../../maps/rio-de-janeiro.json" with {type:"json"};
+import {furnishLuthierWorkshop} from "./luthier-workshop.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import {worldScene as legacyBay} from "./art.js";
 import {waterfrontDistrict as waterfront} from "./district.js";
@@ -5,6 +7,7 @@ import {loadBayBackground} from "./guanabara.js";
 
 // The old granite and inhabited shore stand in for the photograph. Water,
 // palms and the walkable promenade keep the same art in either lighting path.
+const city = furnishLuthierWorkshop(waterfront,map);
 const modeledDistance = new Set(["rio-bay-granite", "rio-inhabited-bay"]);
 const hasMooredLaunch = waterfront.instances.some(item => item.mesh === "rio-moored-launch");
 
@@ -20,15 +23,15 @@ function fallbackMesh(mesh) {
 }
 
 const fallback = {
-  ...waterfront,
+  ...city,
   skylineUrl: legacyBay.skylineUrl,
-  materials: {...legacyBay.materials, ...waterfront.materials},
+  materials: {...legacyBay.materials, ...city.materials},
   meshes: [
-    ...waterfront.meshes.filter(mesh => !modeledDistance.has(mesh.id)),
+    ...city.meshes.filter(mesh => !modeledDistance.has(mesh.id)),
     ...legacyBay.meshes.filter(mesh => modeledDistance.has(mesh.id)).map(fallbackMesh)
   ],
   instances: [
-    ...waterfront.instances.filter(item => !modeledDistance.has(item.mesh)),
+    ...city.instances.filter(item => !modeledDistance.has(item.mesh)),
     ...legacyBay.instances.filter(item => modeledDistance.has(item.mesh))
   ]
 };
@@ -43,7 +46,7 @@ const cityWithoutStreetDetail = {
       decodedBackground = undefined;
       return fallback;
     }
-    return {...waterfront, skylineUrl: legacyBay.skylineUrl, drawBackground};
+    return {...city, skylineUrl: legacyBay.skylineUrl, drawBackground};
   }
 };
 export const ambientUrl = new URL("./ambience.wav", import.meta.url).href;

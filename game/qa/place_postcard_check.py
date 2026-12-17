@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import math
+import re
 import tempfile
 from pathlib import Path
 
@@ -1436,6 +1437,113 @@ def check_karas_yard(page, renderer, out):
     return records
 
 
+def check_cavaquinho_detail(path, frame, detail):
+    width, height = frame
+    with Image.open(path) as image:
+        pixels = image.convert("RGB").load()
+    brace_rows, string_rows = [], 0
+    for y in range(height):
+        row = [pixels[x, y] for x in range(width//12, 11*width//12)]
+        if detail == "braces":
+            # The three light brace faces cut across the darker interior of the open back.
+            mask = bytes(r > 199 and g > 172 and r-b > 63 for r,g,b in row)
+            brace_rows.append(any(m.end()-m.start() > width*.045 for m in re.finditer(b"\x01+", mask)))
+        else:
+            # Four pale wire highlights run in parallel over the dark fingerboard and soundhole.
+            mask = bytes(g > 115 and 0 <= g-r <= 12 and g-b >= 15 for r,g,b in row)
+            runs = list(re.finditer(b"\x01+", mask))
+            if len(runs) == 4:
+                spacing = [b.start()-a.start() for a,b in zip(runs,runs[1:])]
+                separate = max(m.end()-m.start() for m in runs) < min(spacing)
+                if separate and max(spacing)-min(spacing) <= max(2, min(spacing)*.35):
+                    string_rows += 1
+    if detail == "braces":
+        bands = [m.span() for m in re.finditer(b"\x01{2,}", bytes(brace_rows))]
+        assert len(bands) == 3, (path.name, bands)
+        return {"visibleBraceBands":bands}
+    assert string_rows > height*.07, (path.name, string_rows)
+    return {"rowsShowingFourStrings":string_rows}
+
+
+def check_instrument_bench(page, renderer, out):
+    world, courtyard, workshop = "rio-de-janeiro", "Pátio do Choro", "Instrument Maker’s Bench"
+    fixtures = Path(__file__).resolve().parents[1] / "work/full-game/checks/CityDistrictRoutes/place-routes.json"
+    route = json.loads(fixtures.read_bytes())["rio-instrument-makers-bench"]
+    open_archive(page, world, courtyard)
+    records = []
+
+    def photo(label, caption, target=None):
+        if target:
+            x, _, z, _ = page.evaluate("postcardPose")
+            face(page, math.atan2(target[0] - x, target[1] - z))
+        card = download(page, world, caption, out / f"rio-bench-{label}.png")
+        records.append(card)
+        return card
+
+    page.locator("#inspect-scenic").click()
+    photo("scenic", "Roda de choro sign")
+    page.locator("#station-walk-toggle").click()
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    approach = route["cyan"]
+    # The third point is the public Rehearsal walk's start on the market side.
+    for point in approach[2:]:
+        walk(page, point)
+        if point == [-23.54, -.6]:
+            assert "luthier" in page.locator("#station-walk-clue").inner_text()
+            photo("score", courtyard, (-23.54, .34))
+            page.locator("#station-walk-toggle").click()
+        if point == [-27.65, 5.2]:
+            walk(page, (-28.22, 4.50))
+            photo("beco", None, (-25.3, 5.30))
+            walk(page, (-27.65, 5.2))
+
+    passage = route["walk"]
+    for outward, points in [(True, passage), (False, reversed(passage[:-1]))]:
+        for x,z in points:
+            walk(page, (x,4.58 if outward and z == 4.43 else z))
+            if (x,z) in [(-25.3,5.2), (-21.14,7.53)]:
+                continue
+            inside = -25.3 < x < -19.8 and 2.55 < z < 7.53
+            assert ground_caption(page) == [0, workshop if inside else None], (x,z,ground_caption(page))
+            if outward and x in [-23.48, -21.62]:
+                label = "braces" if x == -23.48 else "strings"
+                near = z < 5
+                card = photo(label if near else label+"-wide", workshop, (x,3.59))
+                if near:
+                    close, error = magnified_postcard(page, world, workshop, out/f"rio-bench-{label}-2x.png", card["pose"])
+                    close["centeredCropError"] = error
+                    close.update(check_cavaquinho_detail(out/close["file"], close["frame"], label))
+                    records.append(close)
+            elif outward and [x,z] == [-22.55,6.38]:
+                photo("pair", workshop, (-22.55,3.59))
+            elif outward and [x,z] == passage[-1]:
+                walk(page, (-21.14,11.55))
+                photo("cross-street", None, (-21.14,7.53))
+
+    for point in [[-27.65,5.2], [-27.65,-.15], [-25.34,-.15], [-24.3,-.15], [-23.54,-.6]]:
+        walk(page, point)
+    photo("back-to-courtyard", courtyard, (-23.54,.34))
+    boundary = page.evaluate("""async () => {
+      const {locatePostcardPlaces}=await import('/postcard-places.js');
+      const {rehearsalWalk}=await import('/rio-rehearsal-walk.js');
+      const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+      const old={...layout,rooms:layout.rooms.filter(r=>r.id!=='instrument-makers-bench')};
+      const earlier=locatePostcardPlaces(old,postcardLandmark);
+      return [
+        [[-25.32,5.2],[-25.3,5.2],[-25.28,5.2],[-21.14,7.51],[-21.14,7.53],[-21.14,7.55],
+         [-22.55,3.24],[-25.3,3.35],[-19.8,5.08],[-22.55,5.65,.1],[-22.55,5.65,-.1]]
+          .map(([x,z,y=0])=>at({x,y,z})??null),
+        [[-23.48,4.43],[-21.62,4.43],[-23.54,-.6]].map(([x,z])=>earlier({x,y:0,z})??null),
+        rehearsalWalk.finishClue(old)
+      ];
+    }""")
+    assert boundary == [[None,None,workshop,workshop,None,None]+[None]*5, [None,None,courtyard],
+                        "Facing the open score, take the side gate on your left into the western lane."], boundary
+    records[-1]["bothGatesBenchGroundAndArchiveChecked"] = True
+    print(f"PASS {renderer} {workshop}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -1543,6 +1651,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_destination_blind(page,renderer,out))
     records.extend(check_umbrella_yard(page,renderer,out))
     records.extend(check_karas_yard(page,renderer,out))
+    records.extend(check_instrument_bench(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

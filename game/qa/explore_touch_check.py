@@ -15,9 +15,18 @@ def check_touch(browser, origin):
     # Observe the production camera after each real input step.
     page.evaluate("""async () => {
       const {SoloCamera} = await import('/solo-camera.js');
+      const {eyeHeight} = await import('/movement-stance.js');
       const step = SoloCamera.prototype.step;
       SoloCamera.prototype.step = function(...args) {
+        const {x,z} = this;
         const pose = step.apply(this, args);
+        window.observedFeet = pose;
+        window.observedEye = eyeHeight(pose)-pose.y;
+        const elapsed = Math.min(.1, args[0]);
+        const distance = Math.hypot(pose.x-x, pose.z-z);
+        if (window.touchStride && elapsed > 0 && distance > 0) {
+          window.touchStride.push([distance / elapsed, pose.sprinting]);
+        }
         window.observedPose = [pose.x, pose.z, pose.yaw];
         return pose;
       };
@@ -26,7 +35,7 @@ def check_touch(browser, origin):
     page.locator("#inspect-lobby").tap()
     visit = page.locator("#inspect-place")
     visit.tap()
-    page.wait_for_function("document.querySelector('#inspect-hint').textContent.startsWith('Hold the Walk')")
+    page.wait_for_function("document.querySelector('#inspect-hint').textContent.startsWith('Choose Walk')")
     assert page.locator("#journal-progress").inner_text().startswith("0/")
     cdp = context.new_cdp_session(page)
 
@@ -60,6 +69,26 @@ def check_touch(browser, origin):
     touch("touchEnd", [])
     check_stopped()
 
+    pace = page.get_by_role("combobox", name="Movement mode")
+    assert pace.input_value() == "walk"
+    for mode, speed in [("walk", 6), ("run", 8.4), ("crouch", 3)]:
+        visit.tap()
+        pace.select_option(mode)
+        page.wait_for_function("crouch => observedFeet.crouching === crouch", arg=mode == "crouch")
+        assert abs(page.evaluate("observedEye") - (0.95 if mode == "crouch" else 1.33)) < 1e-9
+        page.evaluate("window.touchStride = []")
+        finger = point("Walk forward", 1)
+        touch("touchStart", [finger])
+        try:
+            page.wait_for_function("touchStride.length >= 2")
+            page.wait_for_timeout(140)  # Hold past the minimum short-tap step.
+        finally:
+            touch("touchEnd", [])
+        samples = page.evaluate("touchStride")
+        assert all(abs(s[0]-speed) < 1e-8 and s[1] == (mode == "run") for s in samples), (mode, samples)
+        check_stopped()
+    pace.select_option("walk")
+
     visit.tap()
     forward, right = point("Walk forward", 1), point("Turn right", 2)
     page.wait_for_timeout(180)
@@ -78,8 +107,16 @@ def check_touch(browser, origin):
         assert page.locator("#inspect-panel").evaluate("e => e.scrollWidth <= e.clientWidth+1"), width
         point("Walk forward", 1)
         point("Turn right", 2)
+        assert pace.evaluate("""el => {
+            const r=el.getBoundingClientRect();
+            return r.width>=44 && r.height>=44 && el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        }"""), width
+    pace.select_option("crouch")
     page.locator("#inspect-close").tap()
     assert not page.locator("#inspect-panel").is_visible()
+    page.locator("#inspect-lobby").tap()
+    assert pace.input_value() == "walk"
+    page.locator("#inspect-close").tap()
     assert not errors, errors
     context.close()
 

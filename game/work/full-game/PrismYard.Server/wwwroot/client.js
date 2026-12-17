@@ -147,7 +147,8 @@ function updateInspectionHeading(yaw) {
     inspectionHeading.hidden=!label;
   }
 }
-const exploreTouch=connectExploreTouch(element("inspect-touch"));
+const explorePace=element("inspect-pace");
+const exploreTouch=connectExploreTouch(element("inspect-touch"),explorePace);
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
 const scenicButton=element("inspect-scenic");
@@ -297,6 +298,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   const fromJournal=returning ? previousVisit.fromJournal : Boolean(destinationWorld);
   const current={opener,world,name:inspectionWorldName(world),fromJournal,previousVisit,ready:false,sample:false,camera:null,frame:0};
   inspection=current;
+  explorePace.value="walk";
   previousCityButton.hidden=!previousVisit;
   previousCityButton.disabled=returning;
   if(previousVisit)previousCityButton.textContent="Back to "+inspectionWorldName(previousVisit.world);
@@ -475,7 +477,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     postcard.ready(world,current.name,()=>current.atScenicView ? scenicView.name : postcardPlace(renderedPose));
     element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
-      ? "Hold the Walk arrows to move and the Turn arrows to look around."
+      ? "Choose Walk, Run or Crouch. Hold the arrows to move or turn."
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");
   }catch{
     if(inspection===current){

@@ -355,10 +355,26 @@ At the end of Station walk, face the shelf and follow the wall to the left. The 
 
 The return button keeps the original spot through repeated visits to the lookout. It restores an open guide at the same turn, including on the upper floor of Cape Town’s sail loft. [Portrait walk](../../game/verification/arda-worlds/scenic-return/cape-town.jpg) · [Player checks](../../game/verification/arda-worlds/scenic-return/playtest.json)
 
+## Rio instrument maker’s bench
+
+| Ticket | Owner | Acceptance |
+|---|---|---|
+| RIO-INSTRUMENT-MAKERS-BENCH | Environment art · PM 06 | Walk from the rehearsal courtyard along Beco to the open and finished cavaquinhos. Identify the three interior braces and four strings at 2×, then leave by either gate from both team spawns. |
+
+From the music stand, leave by the rehearsal court’s side gate. Turn right up Beco and follow the workshop sign. At the bench, compare the open body with the strung instrument. The cross-street door leads towards the repair hall. [Workshop photographs](../../game/verification/arda-worlds/rio-instrument-makers-bench/bench-walk.jpg) · [Route and two-player checks](../../game/verification/arda-worlds/rio-instrument-makers-bench/release-walk.json)
+
+## Touch movement in Explore
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| WORLD-TOUCH-MOVEMENT | Exploration UI | On a phone, select Walk, Run or Crouch, move and turn together, and compare the stride and crouched eye height with the keyboard. Fit the movement selector and four arrows on the 320-pixel screen. Check a key release, touch cancellation and reopening a world. |
+
+On touch and keyboard, Explore covers 6 m/s walking, 8.4 m/s running and 3 m/s crouching. The camera drops from 1.33 m to 0.95 m when crouching. [The same bench from both heights](../../game/verification/arda-worlds/explore-touch-movement/bench.jpg) · [All 24 worlds](../../game/verification/arda-worlds/explore-touch-movement/playtest.json)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| RIO-INSTRUMENT-MAKERS-BENCH | Environment art · PM 06 | From the rehearsal courtyard, find a luthier’s bench with an open cavaquinho body and a matching finished four-string instrument. Look for the wooden braces inside the open body, count the strings on the finished one at 2×, and find the return to the courtyard with either team. |
+| STOCKHOLM-CHART-PRINT-ROOM | Environment art · PM 06 | From the chart pavilion, find the print room. Match islands on an uninked relief block to their mirror image on a printed sheet, and find three registration crosses at 2×. Check a route back to both the pavilion and ferry office from either team spawn. |
 
-The isolated Rio study places the bench behind the rehearsal wall. Both team spawns reach the open body and the four strings, then return by the Beco gate or the cross street. Integrating the two gates and the visible bench into the main city is next. [Instrument comparison](../../game/verification/arda-worlds/rio-instrument-makers-bench/instrument-study.jpg) · [Proposed route](../../game/verification/arda-worlds/rio-instrument-makers-bench/route-study.json)
+The isolated study places the print room behind the pavilion. Both teams crossed each door, continued to the ferry ticket counter and returned to the chart table. The block and print share six mirrored islands and three registration crosses. Next, build the signed room and connect its two approaches in the playable Stockholm scene. [Print comparison](../../game/verification/arda-worlds/stockholm-chart-print-room/chart-study.jpg) · [Route study](../../game/verification/arda-worlds/stockholm-chart-print-room/route-study.json)
