@@ -159,7 +159,7 @@ const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
   if(inspection?.ready)inspection.camera.turn(inspectionArena.exploreMagnified ? delta/2 : delta);
 },on=>inspection?.magnify?.(on));
 const lobbyInspect=element("inspect-lobby");
-const visitPlace=element("inspect-place");
+const visitPlace=element("inspect-place"), sideVisit=element("inspect-side-place");
 const scenicButton=element("inspect-scenic");
 const scenicReturn=element("inspect-scenic-return");
 function clearScenicReturn() {
@@ -194,7 +194,7 @@ const journal=connectFieldJournal({
   button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),
   progress:element("journal-progress"), status:element("journal-status"),
   filter:element("journal-filter"), instruction:element("journal-instruction"), empty:element("journal-empty"), latestPostcard:element("journal-latest"),
-  photoViewer, travel:travelFromJournal, describeWalk:world=>walkGuide.describe(world)
+  landmarkSearch:element("journal-landmark-search"), photoViewer, travel:travelFromJournal, describeWalk:world=>walkGuide.describe(world)
 });
 const walkGuide=connectCityWalk({
   button:element("station-walk-toggle"), panel:element("station-walk"), stop:element("station-walk-stop"),
@@ -249,6 +249,13 @@ function focusInspectionAfterTravel() {
   inspection?.renderArrivalFrame?.();
 }
 
+function clearVisitPlaces() {
+  for(const button of [visitPlace,sideVisit]){
+    button.hidden=true;
+    button.onclick=null;
+  }
+}
+
 function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   ++inspectionRequest;
   const current=inspection;
@@ -263,8 +270,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   releaseExploreDrag();
   photoViewer.dismiss(false);
   postcard.clear(keepPostcard);
-  visitPlace.hidden=true;
-  visitPlace.onclick=null;
+  clearVisitPlaces();
   scenicButton.hidden=true;
   scenicButton.onclick=null;
   clearScenicReturn();
@@ -407,19 +413,22 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const clue=journal.locate(layout,place,walkSurfaceHeight,scenicView);
     if(destination==="landmark" && !scenicView)element("journal-status").textContent="This edition of "+current.name+" has no scenic view.";
     if(destinationWorld && !returning && destination==="entrance" && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
-    if(place){
-      visitPlace.textContent="Visit "+place.name;
-      visitPlace.onclick=()=>{
+    const sidePlace=inspectionArena.scene?.exploreSidePlace;
+    const offeredSide=sidePlace && layout.rooms?.some(room=>room.id===sidePlace.room) ? sidePlace : null;
+    for(const [button, stop] of [[visitPlace,place],[sideVisit,offeredSide]]){
+      if(!stop)continue;
+      button.textContent="Visit "+stop.name;
+      button.onclick=()=>{
         clearScenicReturn();
         walkGuide.leavePath();
-        moveCamera(place);
-        if(place.arrivalClue){
-          arrivalText.textContent=place.arrivalClue;
+        moveCamera(stop);
+        if(stop.arrivalClue){
+          arrivalText.textContent=stop.arrivalClue;
           arrival.hidden=false;
         }
         focusInspectionAfterTravel();
       };
-      visitPlace.hidden=false;
+      button.hidden=false;
     }
     current.name=layout.name??current.name;
     updateInspectionLabels();
@@ -529,6 +538,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   }catch{
     if(inspection===current){
       current.failed=true;
+      clearVisitPlaces();
       current.exhibitSwitch?.close();
       clearMagnifier();
       cancelAnimationFrame(current.frame);

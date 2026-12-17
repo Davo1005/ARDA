@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import tempfile
+import unicodedata
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -38,9 +39,12 @@ def check(browser, origin, folder, touch):
         page.wait_for_function("""key => window.scenicFrame?.world === key &&
             !document.querySelector('#inspect-postcard').disabled""", arg=world)
 
+    search = page.get_by_role("searchbox", name="Find a city or landmark")
+
     def directory():
         activate(page.locator("#journal-toggle"))
         page.locator("#journal-filter").select_option("landmarks")
+        search.fill("")
         expect(page.locator("button[data-landmark]")).to_have_count(len(views))
 
     activate(page.locator("#inspect-lobby"))
@@ -57,6 +61,24 @@ def check(browser, origin, folder, touch):
             first.scroll_into_view_if_needed()
             first.locator("img").evaluate("i=>i.decode()")
             page.screenshot(path=folder/"directory.png")
+            search.fill("not a place in the journal")
+            expect(page.locator("#journal-empty")).to_have_text("No matching landmarks.")
+            expect(page.locator("button[data-landmark]")).to_have_count(0)
+            page.locator("#journal-filter").select_option("walks")
+            expect(search).to_be_hidden()
+            page.locator("#journal-filter").select_option("landmarks")
+            search.fill("")
+            expect(page.locator("button[data-landmark]")).to_have_count(len(views))
+        # Players can omit accents and mix words from the landmark and city in either order.
+        parts = [landmark["name"].split()[-1], worlds[world]]
+        query = unicodedata.normalize("NFD", "  ".join(parts).upper())
+        query = "".join(c for c in query if not unicodedata.combining(c)).replace("’", "'")
+        search.fill(query)
+        expect(search).to_be_focused()
+        expect(page.locator("button[data-landmark]")).to_have_count(1)
+        if world == "montreal":
+            page.locator("button[data-landmark] img").evaluate("i=>i.decode()")
+            page.screenshot(path=folder/"montreal-search.png")
         button = page.locator(f'button[data-landmark="{world}"]')
         expect(button).to_have_accessible_name("Visit "+landmark["name"]+" · "+worlds[world])
         button.scroll_into_view_if_needed()
@@ -80,7 +102,7 @@ def check(browser, origin, folder, touch):
         assert page.evaluate("scenicFrame.pose") == base_pose
         assert page.locator("#world").input_value() == "kiln-arcade"
     assert not errors
-    result = {"viewport":viewport,"worlds":cards,"departure":base_pose,"returnedWithOriginalLens":True,"browserErrors":errors}
+    result = {"viewport":viewport,"worlds":cards,"departure":base_pose,"searchedCityAndLandmark":len(cards),"returnedWithOriginalLens":True,"browserErrors":errors}
     (folder/"results.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     context.close()
     print(f"PASS {viewport['width']}px: all 24 landmark images, arrivals, PNG captions and camera returns",flush=True)

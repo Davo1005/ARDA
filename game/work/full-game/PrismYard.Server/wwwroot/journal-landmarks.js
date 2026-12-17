@@ -3,9 +3,19 @@ import {cityScenicViews} from "./assets/worlds/city-scenic-views.js";
 
 const landmarks = {...arenaScenicViews, ...cityScenicViews};
 
-export function landmarkRows(worlds, currentWorld, canVisitCurrent, visit) {
+function searchText(value) {
+  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+    .replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+export function landmarkRows(worlds, currentWorld, canVisitCurrent, visit, query = "") {
+  const words = searchText(query).split(" ").filter(Boolean);
   return [...worlds]
-    .filter(([world]) => landmarks[world])
+    .filter(([world, city]) => {
+      if (!landmarks[world]) return false;
+      const label = searchText(city + " " + landmarks[world].name);
+      return words.every(word => label.includes(word));
+    })
     .sort(([,left], [,right]) => left.localeCompare(right, "en"))
     .map(([world, city]) => {
       const here = world === currentWorld;

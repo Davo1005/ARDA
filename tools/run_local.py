@@ -32,11 +32,11 @@ def draft_files(name, entry, integrated):
             raise ValueError(f"{name}: the game copy of {relative} has changed. Reconcile it before applying this draft.")
         if checksum(source) != hashes["draft"]:
             raise ValueError(f"{name}: draft file is missing or has changed: {relative}")
-        yield path, source
+        yield path, source if hashes["draft"] is not None else None
 
 
 def prepare_preview(name, entry, integrated, directory):
-    changes = list(draft_files(name, entry, integrated[entry["city"]]))
+    changes = {PROJECT / path: source for path, source in draft_files(name, entry, integrated[entry["city"]])}
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "--", PROJECT.as_posix(), PRICING.as_posix()], cwd=ROOT
     )
@@ -44,11 +44,10 @@ def prepare_preview(name, entry, integrated, directory):
     # Include all selected houses when previewing one variant in a fresh working tree.
     paths.update(PROJECT / relative for files in integrated.values() for relative in files)
     for path in sorted(paths):
+        source = changes.get(path, ROOT / path)
+        if source is None:  # The saved edition predates this asset.
+            continue
         target = directory / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / path, target)
-    for path, source in changes:
-        target = directory / PROJECT / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
     return directory / PROJECT

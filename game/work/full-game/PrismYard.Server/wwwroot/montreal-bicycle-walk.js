@@ -4,7 +4,11 @@ export const bicycleWalk = {
   room: "atelier-du-velo",
   progressKey: "arda.montreal-bicycle-walk.v1",
   start: {x: -3, z: -2, yaw: Math.PI / 2},
-  finishClue: "From the delivery yard, the amber lamp marks the way back to the mechanic.",
+  finishClue(layout) {
+    return layout.rooms?.some(room=>room.id==="transom-studio")
+      ? "Go west, then north to the ATELIER maple leaf. The amber lamp marks the mechanic."
+      : "From the delivery yard, the amber lamp marks the way back to the mechanic.";
+  },
   stops: [
     {
       name: "Market aisle",

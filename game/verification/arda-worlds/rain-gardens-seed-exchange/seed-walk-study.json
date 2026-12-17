@@ -1,0 +1,233 @@
+{
+  "world": "rain-gardens",
+  "ticket": "RAIN-GARDENS-SEED-WALK",
+  "stage": "Four-stop route study for the existing Seed Exchange",
+  "mapRevision": "94dd35be9c11b38ce19ea4da41f82041e8ca114c9cbd7722339fd73f22f2adce",
+  "mapSha256": "da33e1cd29e6f1343824f3333290d3850c70310d4c8b5b792032816e001d25ac",
+  "guide": {
+    "city": "Rain Gardens",
+    "label": "Seed walk",
+    "room": "seed-exchange",
+    "progressKey": "arda.rain-gardens-seed-walk.v1",
+    "start": {"x": 23, "z": 15, "yaw": 1.0381527195653795},
+    "stops": [
+      {
+        "name": "Seed packet cabinet",
+        "clue": "Go through the west gate. Find the three flower packets and count the short marks below each drawing.",
+        "via": [{"x": 24.15, "z": 15}, {"x": 26.15, "z": 15.0}],
+        "x": 27.75,
+        "z": 14.92,
+        "floor": 0,
+        "radius": 0.3
+      },
+      {
+        "name": "Calendula · one mark",
+        "clue": "Turn right from the packets and walk around the near end of the first bed. Look for one mark beneath the orange calendula.",
+        "via": [{"x": 28.45, "z": 12.85}, {"x": 28.68, "z": 11.17}],
+        "x": 29.12,
+        "z": 10.84,
+        "floor": 0,
+        "radius": 0.28
+      },
+      {
+        "name": "Cornflower · two marks",
+        "clue": "Double back along the beds’ west ends to the first timber crossing. Two marks identify the blue cornflowers.",
+        "via": [{"x": 29.66, "z": 12.09}, {"x": 29.66, "z": 13.62}],
+        "x": 29.16,
+        "z": 14.68,
+        "floor": 0,
+        "radius": 0.28
+      },
+      {
+        "name": "Cosmos · three marks",
+        "clue": "Cross the boards toward the far end of the cornflowers, turn left, then come back over the second timber crossing. Find the pink cosmos and the three marks.",
+        "via": [
+          {"x": 30.95, "z": 14.64},
+          {"x": 35.5, "z": 14.64},
+          {"x": 36.1, "z": 14.7, "clue": "Turn left around the end of the blue bed."},
+          {"x": 36.1, "z": 18.66},
+          {"x": 35.43, "z": 18.68, "clue": "Cross back over the boards toward the three-mark stake."},
+          {"x": 30.6, "z": 18.68},
+          {"x": 29.75, "z": 19.04}
+        ],
+        "x": 28.95,
+        "z": 19.07,
+        "floor": 0,
+        "radius": 0.28
+      }
+    ],
+    "finishClue": "The cosmos carries three marks. Keep its row on your right and follow the paving north through the gate."
+  },
+  "gateRoutes": {
+    "west": {
+      "doorXZ": [24.15, 15],
+      "doorWidthMetres": 2.46,
+      "fromTeamSpawn": {"cyan": [[-14, -3], [-7, -3], [-7, 3], [0, 3], [8, 3], [8, 8], [8, 15], [21, 15]], "amber": [[8, 15], [21, 15]]}
+    },
+    "north": {
+      "doorXZ": [32.0, 23.62],
+      "doorWidthMetres": 2.96,
+      "fromTeamSpawn": {"cyan": [[-20, 29], [32, 29]], "amber": [[8, 29], [32, 29]]},
+      "northboundAfterFinalStopXZ": [[29.72, 20.15], [29.76, 21.85], [30.55, 22.66], [32.0, 23.62], [32.0, 24.7]]
+    }
+  },
+  "readingPoses": [
+    {
+      "stop": "Seed packet cabinet",
+      "fromXZ": [27.75, 14.92],
+      "standingYaw": 0.0,
+      "lookAtXZ": [27.75, 17.55],
+      "visiblePacketOrBloomPixels": {"desktop": [4436, 4314, 4822], "portrait": [1078, 1033, 1140]},
+      "individualTallyStrokePixels": {"desktop": [48, 48, 48, 48, 48, 60], "portrait": [18, 18, 18, 18, 18, 12]}
+    },
+    {
+      "stop": "Calendula · one mark",
+      "fromXZ": [29.12, 10.84],
+      "standingYaw": 1.0375335,
+      "lookAtXZ": [31.39, 12.18],
+      "visiblePacketOrBloomPixels": {"desktop": [3912], "portrait": [1003]},
+      "individualTallyStrokePixels": {"desktop": [107], "portrait": [30]}
+    },
+    {
+      "stop": "Cornflower · two marks",
+      "fromXZ": [29.16, 14.68],
+      "standingYaw": 0.9633886,
+      "lookAtXZ": [31.39, 16.23],
+      "visiblePacketOrBloomPixels": {"desktop": [3107], "portrait": [812]},
+      "individualTallyStrokePixels": {"desktop": [105, 83], "portrait": [21, 29]}
+    },
+    {
+      "stop": "Cosmos · three marks",
+      "fromXZ": [28.95, 19.07],
+      "standingYaw": 1.11043278,
+      "lookAtXZ": [31.39, 20.28],
+      "visiblePacketOrBloomPixels": {"desktop": [4928], "portrait": [1204]},
+      "individualTallyStrokePixels": {"desktop": [85, 83, 62], "portrait": [21, 20, 29]}
+    }
+  ],
+  "physicalAcceptance": {
+    "serverAssemblySha256": "5b11cae305fb1031143f3b4bdff1454e31f1487ae2d7c26263c486e38c3d0ff8",
+    "ticksPerSecond": 60,
+    "bodyRadiusMetres": 0.45,
+    "traversals": [
+      {
+        "team": "cyan",
+        "entry": "west",
+        "exit": "north",
+        "ticks": 1882,
+        "lengthMetres": 38.26,
+        "guidingStopsReached": 4,
+        "minimumExtraBodyClearanceMetres": 0.353,
+        "maximumStopErrorMetres": 0.0119,
+        "finishedXZ": [32, 24.688]
+      },
+      {
+        "team": "cyan",
+        "entry": "north",
+        "exit": "west",
+        "ticks": 1883,
+        "lengthMetres": 38.26,
+        "guidingStopsReached": 4,
+        "minimumExtraBodyClearanceMetres": 0.349,
+        "maximumStopErrorMetres": 0.0119,
+        "finishedXZ": [23.011, 15]
+      },
+      {
+        "team": "amber",
+        "entry": "west",
+        "exit": "north",
+        "ticks": 1882,
+        "lengthMetres": 38.26,
+        "guidingStopsReached": 4,
+        "minimumExtraBodyClearanceMetres": 0.353,
+        "maximumStopErrorMetres": 0.0119,
+        "finishedXZ": [32, 24.688]
+      },
+      {
+        "team": "amber",
+        "entry": "north",
+        "exit": "west",
+        "ticks": 1883,
+        "lengthMetres": 38.26,
+        "guidingStopsReached": 4,
+        "minimumExtraBodyClearanceMetres": 0.349,
+        "maximumStopErrorMetres": 0.0119,
+        "finishedXZ": [23.011, 15]
+      }
+    ],
+    "groundedThroughout": true,
+    "minimumExtraClearanceMetres": 0.349,
+    "keyboardAndTouchResumeRuns": [
+      {
+        "mode": "keyboard",
+        "completedStopsBeforeResume": 0,
+        "remainingStopsReached": 4,
+        "walkTicks": 292,
+        "turnTicks": 278,
+        "finalXZ": [29.166, 19.041]
+      },
+      {
+        "mode": "keyboard",
+        "completedStopsBeforeResume": 1,
+        "remainingStopsReached": 3,
+        "walkTicks": 246,
+        "turnTicks": 306,
+        "finalXZ": [29.166, 19.041]
+      },
+      {
+        "mode": "keyboard",
+        "completedStopsBeforeResume": 2,
+        "remainingStopsReached": 2,
+        "walkTicks": 207,
+        "turnTicks": 173,
+        "finalXZ": [29.166, 19.041]
+      },
+      {
+        "mode": "keyboard",
+        "completedStopsBeforeResume": 3,
+        "remainingStopsReached": 1,
+        "walkTicks": 169,
+        "turnTicks": 136,
+        "finalXZ": [29.161, 19.042]
+      },
+      {
+        "mode": "touch",
+        "completedStopsBeforeResume": 0,
+        "remainingStopsReached": 4,
+        "walkTicks": 292,
+        "turnTicks": 278,
+        "finalXZ": [29.166, 19.041]
+      },
+      {
+        "mode": "touch",
+        "completedStopsBeforeResume": 1,
+        "remainingStopsReached": 3,
+        "walkTicks": 246,
+        "turnTicks": 306,
+        "finalXZ": [29.166, 19.041]
+      },
+      {
+        "mode": "touch",
+        "completedStopsBeforeResume": 2,
+        "remainingStopsReached": 2,
+        "walkTicks": 207,
+        "turnTicks": 173,
+        "finalXZ": [29.166, 19.041]
+      },
+      {
+        "mode": "touch",
+        "completedStopsBeforeResume": 3,
+        "remainingStopsReached": 1,
+        "walkTicks": 169,
+        "turnTicks": 136,
+        "finalXZ": [29.161, 19.042]
+      }
+    ]
+  },
+  "visibilityMethod": "Rendered each stop with the published ArenaView at normal standing eye height and 1×. Removed and restored each single ink stroke and each colored packet relief or bloom in its own frame. Counts are changed pixels on an 860×510 desktop canvas and a 390×490 portrait canvas. Repeat control frames matched exactly.",
+  "acceptance": [
+    "Visit the cabinet, calendula, cornflower and cosmos in order. See all illustrated packets and their corresponding one-, two- and three-mark stakes.",
+    "Follow the timber crossings around the east end of the cornflower bed and leave the cosmos toward the paved north gate.",
+    "Walk from each team spawn through the west gate and out the north gate, and from north to west on the same route at grade."
+  ]
+}

@@ -155,8 +155,9 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
         }
 
         var directory = Path.Combine(webRoot, assetRoot);
-        // Kiln’s mosaic door signs use the same brush lettering as Lisbon’s street signs.
-        if (worldKey == "kiln-arcade" && File.Exists(Path.Combine(directory, "mosaic-workshop.js")))
+        // These workshops share Lisbon’s lettering. Older editions did not use it.
+        if ((worldKey == "kiln-arcade" && File.Exists(Path.Combine(directory, "mosaic-workshop.js"))) ||
+            (worldKey == "montreal" && File.Exists(Path.Combine(directory, "transom-studio.js"))))
         {
             paths.Add("assets/worlds/lisbon/painted-letters.js");
         }

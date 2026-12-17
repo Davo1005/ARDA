@@ -496,10 +496,19 @@ The worktable is inside the west MOSAIC door. The south door opens back onto the
 
 Glaze walk follows the low clay board, the upright glazed samples and the left mosaic workboard. At the fork, the arrow tiles match the MOSAIC sign. Two invited players walked all three stops and used both doors in each direction. The journal’s Landmarks filter lets a visitor choose any of 24 photographed landmarks, cross into that world, and return to the previous camera and lens. [Walk in the local release](../../game/verification/arda-worlds/kiln-glaze-walk/player-walk.jpg) · [Two players](../../game/verification/arda-worlds/kiln-glaze-walk/team-walk.json) · [Directory and release checks](../../game/verification/arda-worlds/kiln-glaze-walk/playtest.json)
 
-## Next in line
+## Montréal stained-glass studio and landmark search
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | MONTREAL-TRANSOM-STUDIO | World design · PM 06 | Open the existing north workshop as a stained-glass studio. Enter from the covered market and return toward the bicycle delivery yard by a second door. At standing eye height compare an amber and red maple-leaf transom with its full-size paper drawing. Find the same three veins and small asymmetric notch at 2×. Check both teams and doors, the original façade, Bicycle walk and the furnished home. |
+| JOURNAL-FIND-LANDMARK | Exploration UI · PM 10 | In the landmark directory, find any available world or landmark by typing some of its name, including unaccented spellings. Check keyboard and portrait touch, clear a missed search and reach the actual photographed location. |
 
-The isolated Montréal studio now has a north window, a full-size paper drawing and two working doors. Both teams crossed from the market to the cycle yard and in reverse. Seven existing routes reproduced their original movement. Next, integrate the studio into the shipped Montréal map and repeat the walk in a live two-player room. [Studio and detail views](../../game/verification/arda-cities/montreal-transom-studio/transom-study.jpg) · [Routes through both doors](../../game/verification/arda-cities/montreal-transom-studio/route-study.json)
+Visit Maple Transom Studio opens at the market door. The red and amber glass and the full-size drawing share three veins and a notch on the right edge. The second door leads toward the bicycle delivery yard. Two players crossed both ways in one room, then retraced the four Bicycle walk stops. In the field journal, search either a city or a landmark name among the 24 photographed destinations. [Released studio](../../game/verification/arda-cities/montreal-transom-studio/studio-walk.jpg) · [Two-player visit](../../game/verification/arda-cities/montreal-transom-studio/two-player-route.json) · [Release checks](../../game/verification/arda-cities/montreal-transom-studio/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| RAIN-GARDENS-SEED-WALK | Exploration UI · PM 10 | Walk from the seed-packet cabinet to the calendula, cornflower and cosmos beds. Match the one, two and three tally marks on the packets to the plant labels. Lead both teams through the crossings to the north gate. Start and resume the walk from the field journal on desktop and phone. |
+
+The [four-stop route study](../../game/verification/arda-worlds/rain-gardens-seed-exchange/seed-walk-study.json) follows the timber crossings to the north gate. Both teams reached all four viewpoints in both directions. The next implementation connects these stops to the player’s guide and journal.

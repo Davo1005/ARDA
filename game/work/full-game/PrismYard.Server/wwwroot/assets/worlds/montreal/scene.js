@@ -6,6 +6,7 @@ import {repairStand,winterCycleWorkshop} from "./winter-cycle-workshop.js";
 import {materials} from "./materials.js";
 import {streetscape} from "./streetscape.js";
 import {marketHall} from "./market-hall.js";
+import {findTransomStudio, withTransomStudio} from "./transom-studio.js";
 import {drawMontrealHorizon} from "./horizon.js";
 
 const streets = mesh("montreal-streets");
@@ -123,8 +124,11 @@ for(const sign of [-1,1]){
     strut(tower,iron,[x+sign*.04,7.83,0],[x+sign*.04,8.40,-.16],.07);
     strut(tower,iron,[x+sign*.04,7.83,0],[x+sign*.04,7.7,.39],.08);
 }
-for(const b of layout.blocks.filter(b=>["boulangerie","north-workshop"].includes(b.id))) {
-    box(garden,"brick",b.x,b.h/2,b.z,b.w,b.h,b.d);
+const studio = findTransomStudio(layout);
+const outbuildings = layout.blocks.filter(b=>b.id==="boulangerie" || b.id==="north-workshop");
+if (layout.northWorkshop && !outbuildings.some(b=>b.id==="north-workshop")) outbuildings.push(layout.northWorkshop);
+for(const b of outbuildings) {
+    if (b!==studio?.envelope) box(garden,"brick",b.x,b.h/2,b.z,b.w,b.h,b.d);
     box(garden,"slate",b.x,b.h+.12,b.z,b.w+.34,.28,b.d+.34);
     for(const offset of [-.29,0,.29]) box(garden,"pane",b.x-b.w/2-.05,b.h*.62,b.z+offset*b.d,.12,1.8,1.2);
 }
@@ -153,4 +157,4 @@ const cityWithoutStreetDetail ={materials,meshes:[...parts,mountedBike],
     surfaceAtlas:{url:new URL("./triplex-surfaces.png",import.meta.url).href},
     lighting:{direction:[-.52,.74,-.33],color:"#ffe1ba",ambient:"#c6d0d7"}};
 
-export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "montreal");
+export const worldScene = withCityStreetDetail(withTransomStudio(cityWithoutStreetDetail, studio), "montreal");

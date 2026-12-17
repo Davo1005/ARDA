@@ -61,6 +61,7 @@ const rooms = {
   "feather-letterpress-floor": enclosure(17.07, 21, -3.93, 12, 0, 3.25),
   "quay-ice-house": enclosure(-19.86, -14.14, 11.14, 18.86, 0, 4.22),
   "harbour-sail-repair-loft": enclosure(-21.36, -14.74, -18, -10, 1.6, 5.45),
+  "transom-studio": enclosure(5.5, 11.5, 20.75, 25.25, 0, 3.08),
   "atelier-du-velo": enclosure(19.23, 25.07, 7.50, 16.50, 0, 3.26),
   "indigo-dye-court": enclosure(19.20, 26.30, -12.20, -2.80, 0, 3.26),
   "souk-weaving-room": enclosure(-16.86, -10.14, -3.66, 2.46, 0, 3.36),
@@ -99,6 +100,9 @@ export function locatePostcardPlaces(layout, landmark) {
   if (layout.world === "gyumri") {
     add("gyumri-coppersmith", "Gyumri Coppersmith");
     addFurnishedRoom("wheelwrights-yard", "Wheelwright’s Yard");
+  }
+  if (layout.world === "montreal" && hasFurnishing(8.5, 24.63, 3.98, .84)) {
+    addFurnishedRoom("transom-studio", "Maple Transom Studio");
   }
   if (layout.world === "marrakesh") add("souk-weaving-room", "Souk Weaving Room");
   if (layout.world === "melbourne") {

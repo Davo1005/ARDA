@@ -295,6 +295,7 @@
       <button id="inspect-scenic" class="dark-button" type="button" hidden>Scenic view</button>
       <button id="inspect-scenic-return" class="dark-button" type="button" aria-controls="inspect-view" hidden>Back to my spot</button>
       <button id="inspect-place" class="dark-button" type="button" hidden></button>
+      <button id="inspect-side-place" class="dark-button" type="button" aria-controls="inspect-view" hidden></button>
       <button id="station-walk-toggle" class="dark-button" type="button" aria-controls="station-walk" aria-expanded="false" hidden>Station walk</button>
       <button id="inspect-blind" class="dark-button exhibit-switch" type="button" aria-label="Turn destination blind" aria-controls="inspect-view" aria-pressed="false" title="Showing Glasswing Arcade" hidden>Turn blind</button>
       <button id="inspect-exposure" class="dark-button exhibit-switch" type="button" aria-label="Compare photographic exposures" aria-controls="inspect-view" aria-pressed="false" title="Switch the left plate between exposures I and II" hidden>Exposure I</button>
@@ -328,6 +329,7 @@
           <option value="postcard">Postcards</option>
         </select></label>
       </div>
+      <input id="journal-landmark-search" type="search" placeholder="Find a city or landmark" aria-label="Find a city or landmark" aria-controls="journal-places" autocomplete="off" hidden>
       <ul id="journal-places"></ul>
       <p id="journal-empty" role="status" hidden></p>
       <div id="journal-latest" hidden>

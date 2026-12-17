@@ -24,7 +24,7 @@ export function journalPlaceForWorld(world) {
 const prefix = "arda.field-journal.v1.";
 const stampKey = place => prefix + place.world + "." + place.room;
 
-export function connectFieldJournal({button, panel, list, progress, status, filter, instruction, empty, latestPostcard, photoViewer, travel, describeWalk}) {
+export function connectFieldJournal({button, panel, list, progress, status, filter, landmarkSearch, instruction, empty, latestPostcard, photoViewer, travel, describeWalk}) {
   let stamps = new Set();
   const sessionOnly = new Set();
   let currentWorld, currentCity, hasScenicView, target, sceneReady, loadFailed, destinations;
@@ -52,6 +52,7 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
     panel.classList.toggle("journal-walks", walksOnly);
     const landmarksOnly = filter.value === "landmarks";
     panel.classList.toggle("journal-landmarks", landmarksOnly);
+    landmarkSearch.hidden = !landmarksOnly;
     list.classList.toggle("journal-album", album);
     instruction.hidden = walksOnly || landmarksOnly || !latestPostcard.hidden;
     if (!latestPostcard.hidden) {
@@ -61,10 +62,10 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
     if (landmarksOnly) {
       const worlds = destinations ?? new Map([[currentWorld, currentCity]]);
       const canVisitCurrent = sceneReady ? hasScenicView : Boolean(loadFailed && destinations) || null;
-      const rows = landmarkRows(worlds, currentWorld, canVisitCurrent, travel);
+      const rows = landmarkRows(worlds, currentWorld, canVisitCurrent, travel, landmarkSearch.value);
       list.replaceChildren(...rows);
       empty.hidden = rows.length > 0;
-      if (!rows.length) empty.textContent = "No landmarks are available here.";
+      if (!rows.length) empty.textContent = landmarkSearch.value.trim() ? "No matching landmarks." : "No landmarks are available here.";
       if (focused.landmark) {
         const next = list.querySelector('[data-landmark="' + CSS.escape(focused.landmark) + '"]');
         (next?.disabled ? filter : next ?? filter).focus({preventScroll:true});
@@ -172,6 +173,7 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
   }
 
   filter.addEventListener("change", render);
+  landmarkSearch.addEventListener("input", render);
   button.addEventListener("click", () => {
     if (!panel.hidden) { collapse(); return; }
     readStamps();

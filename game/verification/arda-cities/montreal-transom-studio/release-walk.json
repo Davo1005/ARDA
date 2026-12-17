@@ -1,0 +1,350 @@
+{
+  "world": "montreal",
+  "place": "Maple Transom Studio",
+  "oldMapRevision": "024647c9d79e59137a1684c9812c04b94c407835ad65d8097ab4f8ca7f9cd6d6",
+  "mapRevision": "e8ac171109012361a205ab12aca6e0cca1537c706d28370b5b33d38fa06c007d",
+  "oldMapSha256": "762511870587a9acbc9f0ac14a5dbeab0e6bb29582f0e79c9d0fe913cb2a1aaf",
+  "sourceSha256": {
+    "assets/maps/montreal.json": "251d72caa97ec46a0b8924ab33e9e42c86d8854dce7b75333a886e51bef16f64",
+    "assets/worlds/montreal/scene.js": "30c8f4255c44a744fe721cb3970d77ad94322a8b7d9bf8e103831798990476ba",
+    "assets/worlds/montreal/transom-studio.js": "da86eaaa2460a01d985213e8b33d7e6d11bda293fa85ba0dc87ce7368a326ea4",
+    "assets/worlds/montreal/transom-bench.js": "860ee3eead580b2dff2fac09e304ba94bc7f01e4dc49db74ad894c55011cef96",
+    "assets/worlds/lisbon/painted-letters.js": "0777c3ad69d706025b802e809a250b1c0c7b4337bf35c84337cad97b542cf5dd"
+  },
+  "serverAssemblySha256": "5b11cae305fb1031143f3b4bdff1454e31f1487ae2d7c26263c486e38c3d0ff8",
+  "authoritativeWalk": {
+    "movementTicksPerSecond": 60,
+    "teamCrossings": [
+      {
+        "team": "cyan",
+        "entry": "market",
+        "exit": "cycle",
+        "crossingM": 10.88,
+        "continuation": "viaCycleYard",
+        "continuationMetres": 47.33,
+        "endXZ": [
+          7,
+          0.011
+        ],
+        "ticks": 3209
+      },
+      {
+        "team": "cyan",
+        "entry": "cycle",
+        "exit": "market",
+        "crossingM": 9.67,
+        "continuation": "viaMarket",
+        "continuationMetres": 34.47,
+        "endXZ": [
+          7,
+          0.011
+        ],
+        "ticks": 3208
+      },
+      {
+        "team": "amber",
+        "entry": "market",
+        "exit": "cycle",
+        "crossingM": 9.28,
+        "continuation": "viaCycleYard",
+        "continuationMetres": 47.33,
+        "endXZ": [
+          7,
+          0.011
+        ],
+        "ticks": 2347
+      },
+      {
+        "team": "amber",
+        "entry": "cycle",
+        "exit": "market",
+        "crossingM": 9.67,
+        "continuation": "viaMarket",
+        "continuationMetres": 34.47,
+        "endXZ": [
+          7,
+          0.011
+        ],
+        "ticks": 1646
+      }
+    ],
+    "gates": [
+      {
+        "door": "market",
+        "openingWidthM": 2.08,
+        "centreTravelWidthM": 1.18
+      },
+      {
+        "door": "cycle",
+        "openingWidthM": 2.04,
+        "centreTravelWidthM": 1.14
+      }
+    ],
+    "obstacles": 7,
+    "sustainedBenchContacts": [
+      {
+        "exhibit": "Maple-leaf stained glass",
+        "ticks": 180,
+        "stoppedZ": 23.76
+      },
+      {
+        "exhibit": "Full-size lead-line paper cartoon",
+        "ticks": 180,
+        "stoppedZ": 23.76
+      }
+    ],
+    "originalSpawnSlots": 16,
+    "originalRoutesWithIdenticalPositionsEachTick": [
+      {
+        "team": "cyan",
+        "route": "Bicycle walk",
+        "matchingTicks": 1736
+      },
+      {
+        "team": "cyan",
+        "route": "Bicycle walk reverse",
+        "matchingTicks": 2308
+      },
+      {
+        "team": "amber",
+        "route": "Bicycle walk",
+        "matchingTicks": 2218
+      },
+      {
+        "team": "amber",
+        "route": "Bicycle walk reverse",
+        "matchingTicks": 1536
+      },
+      {
+        "team": "cyan",
+        "route": "greenHome",
+        "matchingTicks": 873
+      },
+      {
+        "team": "cyan",
+        "route": "market",
+        "matchingTicks": 1058
+      },
+      {
+        "team": "cyan",
+        "route": "stairs",
+        "matchingTicks": 1648
+      }
+    ],
+    "officialPlacePasses": 12,
+    "officialHousePasses": [
+      "PASS montreal: spawn, rooms, 1.44 m upper floor, return via main entrance at Position { X = -8.511058672084514, Y = 0, Z = 9.429999999999993 }"
+    ]
+  },
+  "visibleGeometry": {
+    "originalMeshesEntirelyRetained": 13,
+    "oldInstances": 14,
+    "removedOriginalBrickFaces": 6,
+    "originalRoofAndWestWindows": true,
+    "clearDoorRays": [
+      {
+        "id": "transom-market-door",
+        "clearAcrossWidthHeightRays": 850
+      },
+      {
+        "id": "transom-cycle-door",
+        "clearAcrossWidthHeightRays": 850
+      }
+    ],
+    "clearSkyApertureRays": 49,
+    "playerEyeFirstHits": [
+      {
+        "label": "market door enamel lettering",
+        "eye": [
+          7.65,
+          1.62,
+          19.7
+        ],
+        "visibleMaterial": "studioLetter",
+        "firstHit": [
+          5.9131,
+          1.5576,
+          20.674
+        ]
+      },
+      {
+        "label": "cycle door enamel lettering",
+        "eye": [
+          12.68,
+          1.62,
+          23.28
+        ],
+        "visibleMaterial": "studioLetter",
+        "firstHit": [
+          11.576,
+          1.5576,
+          23.9331
+        ]
+      },
+      {
+        "label": "inside toward market",
+        "eye": [
+          7.08,
+          1.62,
+          21.69
+        ],
+        "visibleMaterial": "studioLetter",
+        "firstHit": [
+          6.2916,
+          1.5567,
+          21.061
+        ]
+      },
+      {
+        "label": "inside toward delivery yard",
+        "eye": [
+          10.41,
+          1.62,
+          23.28
+        ],
+        "visibleMaterial": "studioLetter",
+        "firstHit": [
+          11.189,
+          1.6185,
+          24.2915
+        ]
+      },
+      {
+        "label": "lead veins on stained-glass leaf",
+        "eye": [
+          7.47,
+          1.53,
+          22.92
+        ],
+        "visibleMaterial": "transom-vein",
+        "firstHit": [
+          7.7595,
+          1.6942,
+          24.748
+        ]
+      },
+      {
+        "label": "pencil veins on full-size drawing",
+        "eye": [
+          9.53,
+          1.53,
+          22.92
+        ],
+        "visibleMaterial": "transom-drawnVein",
+        "firstHit": [
+          9.8183,
+          1.6955,
+          24.754
+        ]
+      }
+    ]
+  },
+  "legacy": {
+    "previousMapInCurrentScene": {
+      "priorMapOriginalMeshes": 14,
+      "identicalPriorPlacements": 14,
+      "priorVisit": "Atelier du Vélo",
+      "priorScenic": "Wheelwright’s clock",
+      "partialLayoutsSkipped": [
+        "transom-assembly-bench",
+        "transom-west-wall",
+        "transom-north-sill",
+        "transom-market-left",
+        "transom-market-right",
+        "transom-cycle-south",
+        "transom-cycle-north",
+        "transom-studio",
+        "transom-market-door",
+        "transom-cycle-door"
+      ],
+      "readyBackgroundKeepsStudio": true,
+      "nativeGlassFaces": 80
+    },
+    "archivedLauncherEdition": {
+      "city": "montreal",
+      "signedAssetsVerified": 3,
+      "originalMapSha256": "97679254bb0d03d27e76fb90fca1fc33dab02bfd68746aab6ab62afbcd1f8b47",
+      "filesAbsent": [
+        "assets/worlds/montreal/transom-bench.js",
+        "assets/worlds/montreal/transom-studio.js"
+      ],
+      "originalSceneSha256": "8aec58ebe21a1ee21a99483c26282fa7cb07b40d533965f250ffa31247cb6815",
+      "preparedEntryModuleSha256": "8aec58ebe21a1ee21a99483c26282fa7cb07b40d533965f250ffa31247cb6815",
+      "originalRooms": [
+        "covered-market",
+        "green-parlour",
+        "green-kitchen"
+      ],
+      "preparedMeshes": 11,
+      "originalHouseMeshes": [
+        "montreal-green-door-home"
+      ],
+      "approachStops": 2,
+      "houseStops": 4,
+      "upperFloorXZ": [
+        -22.8,
+        9.43
+      ],
+      "upperFloorMetres": 1.44,
+      "completedWalk": "PASS montreal: spawn, rooms, 1.44 m upper floor, return via main entrance at Position { X = -8.511058672084514, Y = 0, Z = 9.429999999999993 }"
+    }
+  },
+  "joinedRound": {
+    "teams": [
+      "cyan",
+      "amber"
+    ],
+    "synchronizedCheckpointsPerTeam": 18,
+    "startingFeetXYZ": [
+      [
+        -6,
+        0,
+        -19
+      ],
+      [
+        13,
+        0,
+        17
+      ]
+    ],
+    "entrancesAndDepartures": {
+      "cyan": [
+        "market in",
+        "cycle out",
+        "cycle in",
+        "market out"
+      ],
+      "amber": [
+        "cycle in",
+        "market out",
+        "market in",
+        "cycle out"
+      ]
+    },
+    "lookedAtEachSpecimenTwicePerPlayer": true,
+    "maximumStopErrorMetres": 0.097,
+    "peerSettledFeetToleranceMetres": 0.002,
+    "visiblePeerPixels": [
+      31065,
+      39695
+    ],
+    "exitDestinations": [
+      "Covered market aisle",
+      "Bicycle delivery yard"
+    ],
+    "finalFeetXYZ": [
+      [
+        7.0,
+        0,
+        0.0018
+      ],
+      [
+        19.7925,
+        0,
+        18.6
+      ]
+    ],
+    "browserErrors": []
+  },
+  "method": "Four journeys started at the original team spawns using the published server’s WorldCatalog and Player.Move. The two joined browsers crossed the doors in opposite orders, viewed the glass and paper, met at the bench and returned. Each stable position was independently observed on the other client. Native scene rays checked the signed thresholds and the north window. The draft launcher prepared an older Montréal house edition and ran the original house route."
+}
