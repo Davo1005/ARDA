@@ -1,0 +1,201 @@
+{
+  "world": "saffron-tideworks",
+  "place": "Salt Grading Shed",
+  "stage": "Isolated sorting-bench study over the current 5364 world",
+  "sourceSha256": "da9255927ed344944034841a6add6b20fccebdef19675c0f67458200bc6654cc",
+  "gallery": "grading-study.jpg",
+  "routeFixture": "route-study.json",
+  "geometry": {
+    "faces": 3194,
+    "allMaterialBindingsAndMappedFootprintChecked": true,
+    "minimumTriangleOrNewellNormal": 1.2310714855276298e-05,
+    "nativeOpeningDimensions": {
+      "wideWire": {
+        "columns": 14,
+        "rows": 9,
+        "actualClearApertureM": 0.043
+      },
+      "fineWire": {
+        "columns": 37,
+        "rows": 24,
+        "actualClearApertureM": 0.015
+      }
+    },
+    "actualCrystalWidthsAcrossFlatFaces": {
+      "coarse": {
+        "count": 28,
+        "minimumM": 0.053553,
+        "medianM": 0.062982,
+        "maximumM": 0.070734
+      },
+      "medium": {
+        "count": 98,
+        "minimumM": 0.020268,
+        "medianM": 0.024615,
+        "maximumM": 0.028854
+      },
+      "fine": {
+        "count": 338,
+        "minimumM": 0.006,
+        "medianM": 0.007993,
+        "maximumM": 0.009992
+      }
+    },
+    "method": "Infer clear apertures from distances between successive wire-strip edges along both axes in each inclined screen. Measure the square top edge of every salt crystal in each labelled tray."
+  },
+  "photographTest": "Render the same native 2\u00d7 view again with only surfaces of the chosen grade marked. Calculate connected pixel regions of the visible grain tops and compare their median projected area and span.",
+  "nativeResults": [
+    {
+      "renderer": "normal",
+      "canvas": [
+        1024,
+        670
+      ],
+      "native2xGrainReading": {
+        "coarse": {
+          "distinctVisibleTopRegions": 12,
+          "medianRegionAreaPixels": 2778.5,
+          "medianHorizontalSpanPixels": 97.5
+        },
+        "medium": {
+          "distinctVisibleTopRegions": 62,
+          "medianRegionAreaPixels": 471.5,
+          "medianHorizontalSpanPixels": 37.5
+        },
+        "fine": {
+          "distinctVisibleTopRegions": 271,
+          "medianRegionAreaPixels": 51,
+          "medianHorizontalSpanPixels": 11
+        }
+      },
+      "nativeFrameSha256Rgb": {
+        "line": "87e31b3f1fdf9dfb1b7aa9577dd1b346354b2fe53da5302419fdd0355be3feab",
+        "angle": "4753faf96ae1845c91455376a5d30fb054f8af9fecee00fae142dcb6a9530add",
+        "machine": "1a6bb406d17294ab15fd86e0addc9984886e4e05148a9076cf4ce57ebdf695d5",
+        "mesh": "b86532e2188f51451ae3ca89d3a2e12fb4de8ddfe2b6358f3f4319002df08c87",
+        "three": "37ed8a45d2dc01342e2dd1427a841b66de74cc8ada23df6d107d01882fb3830a",
+        "coarse": "8379bbd7d92b8b3be7ca8e10afe1257c1c15c1d816a047f1f964cd927d78d29b",
+        "medium": "cc8138df40967f7f7f4acecbf509d8581ecaac243d2af5387243c8610bab7d7c",
+        "fine": "46fd91b404bfb7dc36fc5c807a8f16e6eab64077714216e422a04893fe033764"
+      }
+    },
+    {
+      "renderer": "software",
+      "canvas": [
+        1024,
+        670
+      ],
+      "native2xGrainReading": {
+        "coarse": {
+          "distinctVisibleTopRegions": 10,
+          "medianRegionAreaPixels": 2917.5,
+          "medianHorizontalSpanPixels": 99.5
+        },
+        "medium": {
+          "distinctVisibleTopRegions": 58,
+          "medianRegionAreaPixels": 482.0,
+          "medianHorizontalSpanPixels": 37.0
+        },
+        "fine": {
+          "distinctVisibleTopRegions": 260,
+          "medianRegionAreaPixels": 54.0,
+          "medianHorizontalSpanPixels": 12.0
+        }
+      },
+      "nativeFrameSha256Rgb": {
+        "line": "86ea6da06613167ca99a584524c92104fc18c8b804e09d6e4228876a9a777179",
+        "angle": "b6928d53d3d6c5c12fd55bccddd02f01f65e4e9cca22f956be05f32461b4f6f0",
+        "machine": "f64797a1e2a6594194399a5feae5f47d155a7c9d2ca504150ef4a085da9c2552",
+        "mesh": "a1bfecda23b9663979a2632baa9ce4800f73d6a6c5c6f6b71723516cb44d3169",
+        "three": "ef469d5e08c5e7c86f420f3fcd28f69a4b097bec994d464f5734663595355c4b",
+        "coarse": "74bdab140ecca4b5de0dc22c956550d48fde233701bb9180b2b64121b13185ce",
+        "medium": "215e73e974ffd35e023ecccb8aac38cb7dbd28c82cfd0bd139a5b55a6408d563",
+        "fine": "a6ef11f56f0bc92dc97bbaa441b04c4c7ac19f5bf698209783b9ad6d8d4b1eae"
+      }
+    },
+    {
+      "renderer": "phone",
+      "canvas": [
+        390,
+        570
+      ],
+      "native2xGrainReading": {
+        "coarse": {
+          "distinctVisibleTopRegions": 9,
+          "medianRegionAreaPixels": 416,
+          "medianHorizontalSpanPixels": 37
+        },
+        "medium": {
+          "distinctVisibleTopRegions": 54,
+          "medianRegionAreaPixels": 74.0,
+          "medianHorizontalSpanPixels": 14.0
+        },
+        "fine": {
+          "distinctVisibleTopRegions": 242,
+          "medianRegionAreaPixels": 8.0,
+          "medianHorizontalSpanPixels": 4.0
+        }
+      },
+      "nativeFrameSha256Rgb": {
+        "line": "a5d34f72d6ab1184f8437ed3b7f66a4209ac7cc6ea15f49f4e3c1bd88bb51e73",
+        "angle": "e478773193f569f94952c7839b1113f213622dafb275f0a4f509717decaad49a",
+        "machine": "116b6d452ce475a40eb98b2e77194201c7f4e590a2bab40228e6199bf2b72c77",
+        "mesh": "84e9b73230d557909a7ad9575c7bad47e1bcfd72b4bc549853a186f9af24f548",
+        "three": "016b924ac55df37ef86d8f901f5880b63566c28f045f1675d7a4c62844c8f363",
+        "coarse": "8036b6a4498fc9f3860c3dede7672353dae25b9386957f2dd69514d7d89b043a",
+        "medium": "83206c2d49167429a03fbfff1faa197cb7cb2687e96d09c4a16163ee38237910",
+        "fine": "3e6a63e8821bbc94d2f40af1b4ecf8d526b4bc5e2e3c284722edb321a676cc11"
+      }
+    }
+  ],
+  "cameraXZAndYawZoom": {
+    "line": [
+      -15.84,
+      -6.5,
+      0.0,
+      1
+    ],
+    "angle": [
+      -18.85,
+      -4.66,
+      0.7480711,
+      1
+    ],
+    "machine": [
+      -17.38,
+      -4.56,
+      0.0,
+      1
+    ],
+    "mesh": [
+      -17.38,
+      -4.42,
+      0.0,
+      2
+    ],
+    "three": [
+      -14.75,
+      -5.0,
+      0.0,
+      1
+    ],
+    "coarse": [
+      -15.8,
+      -3.87,
+      0.0,
+      2
+    ],
+    "medium": [
+      -14.76,
+      -3.87,
+      0.0,
+      2
+    ],
+    "fine": [
+      -13.73,
+      -3.87,
+      0.0,
+      2
+    ]
+  }
+}

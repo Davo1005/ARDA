@@ -1,0 +1,91 @@
+{
+  "place": "Salt Grading Shed",
+  "world": "saffron-tideworks",
+  "stage": "Isolated collision and sightline study",
+  "site": "Dry apron north of the eastern footbridge landing. The south doorway meets the pan crossing, while a separate east doorway joins the service alley around the measuring hall’s west shutters and onto the south approach.",
+  "ground": 0,
+  "baselineMapSha256": "f0529185ed13d46751a77aa01114c072783cb9f5f147a761d8b944168425c6f2",
+  "baselineRevision": "7f9098401b40e856a665f69544bdee91c927c149240b50857f094d037600788c",
+  "addedBlocks": [
+    {"id": "grading-south-west", "kind": "grading-shed", "x": -19.525, "z": -8.64, "w": 0.65, "d": 0.2, "h": 3.12},
+    {"id": "grading-south-east", "kind": "grading-shed", "x": -14.475, "z": -8.64, "w": 5.05, "d": 0.2, "h": 3.12},
+    {"id": "grading-east-south", "kind": "grading-shed", "x": -12.05, "z": -7.365, "w": 0.2, "d": 2.35, "h": 3.12},
+    {"id": "grading-east-north", "kind": "grading-shed", "x": -12.05, "z": -2.68, "w": 0.2, "d": 2.62, "h": 3.12},
+    {"id": "grading-bank-wall", "kind": "grading-shed", "x": -15.9, "z": -1.27, "w": 7.9, "d": 0.2, "h": 3.12},
+    {"id": "grading-pan-wall", "kind": "grading-shed", "x": -19.75, "z": -4.955, "w": 0.2, "d": 7.17, "h": 3.12},
+    {"id": "salt-grading-line", "kind": "furniture", "x": -15.84, "z": -2.24, "w": 5.56, "d": 1.34, "h": 2.36}
+  ],
+  "addedDoors": [
+    {"id": "grading-landing-door", "x": -18.1, "z": -8.64, "axis": "x", "width": 2.2, "height": 2.57},
+    {"id": "grading-hall-door", "x": -12.05, "z": -5.09, "axis": "z", "width": 2.2, "height": 2.57}
+  ],
+  "addedRoom": {"id": "salt-grading-shed", "x": -15.84, "z": -6.5},
+  "routeFixture": {
+    "city": "saffron-tideworks",
+    "room": "salt-grading-shed",
+    "solid": "salt-grading-line",
+    "additionalSolids": ["grading-south-west", "grading-south-east", "grading-east-south", "grading-east-north", "grading-bank-wall", "grading-pan-wall"],
+    "cyan": [[-4, -20], [-43, -20], [-43, -12], [-41, -12], [-38, -12], [-35, -12], [-30.5, -12], [-26, -12], [-23, -12], [-20, -12], [-18.1, -12]],
+    "amber": [[22, 4], [22, 15], [-43, 15], [-43, -12], [-41, -12], [-38, -12], [-35, -12], [-30.5, -12], [-26, -12], [-23, -12], [-20, -12], [-18.1, -12]],
+    "walk": [[-18.1, -10.02], [-18.1, -8.64], [-18.1, -7.45], [-15.84, -6.5], [-17.38, -3.59], [-15.8, -3.59], [-14.76, -3.59], [-13.73, -3.59], [-13.26, -5.09], [-12.05, -5.09], [-11.12, -5.09]],
+    "reverseApproaches": {
+      "cyan": [[-4, -12], [-4, -6], [-4, 4], [9, 4], [13, 4], [13, -10], [-11.1, -10], [-11.1, -5.09]],
+      "amber": [[16, 4], [9, 4], [-4, 4], [-4, -6], [-4, -10], [-11.1, -10], [-11.1, -5.09]]
+    }
+  },
+  "continuations": {
+    "fromHallDoorThroughGaugeHall": [[-11.12, -10], [-4, -10], [-4, -6], [-4, 4], [9, 4], [16, 4]],
+    "fromPanDoorAcrossFootbridge": [[-18.1, -12], [-20, -12], [-23, -12], [-26, -12], [-30.5, -12], [-35, -12], [-38, -12], [-41, -12], [-43, -12]]
+  },
+  "readingPositions": {"overview": [-15.84, -6.5], "sieve": [-17.38, -3.59], "coarse": [-15.8, -3.59], "middle": [-14.76, -3.59], "fine": [-13.73, -3.59], "allSamples": [-14.73, -5.0], "headingRadians": 0},
+  "acceptance": ["Both teams can walk between landing and hall approach using opposite doors without stepping off a ramp or crossing a rail.", "From the reading aisle inspect the two sieve meshes and three grades of salt.", "Keep the original gauge hall, tidal apron, full bridge and westward sluice view reachable; keep every original spawn clear."],
+  "integrationNote": "In the future playable integration, keep art.js’s hall lintel loop on south-entry and east-return; render each new door’s lower lintel on its own shed. The proposed walls use kind grading-shed to leave the hall wall, shutter and instrument builders unchanged.",
+  "verification": {
+    "method": "The 5364 server assembly WorldCatalog and Player.Move, fixed 60 Hz on the isolated Saffron map. Walking continuous from real team spawns.",
+    "serverSha256": "62b4603576ef1b65c06233a7f257d04612793b1ef7e3f71e0b456d57979faf50",
+    "studyMapSha256": "58a90a96f87acd2807b0279c4a5ce1352e3c39155e08b18d8b38d0a537c8305a",
+    "traversalsIncludingFirstStopApproach": [
+      {"team": "cyan", "bridgeCrestY": 2, "entry": "landing", "exit": "hall", "stops": 11, "metres": 17.59, "ticks": 930, "returnKey": "fromHallDoorThroughGaugeHall", "returnStops": 6, "returnMetres": 45.99, "returnFeet": [15.989, 0, 4]},
+      {"team": "cyan", "bridgeCrestY": 2, "entry": "hall", "exit": "landing", "stops": 11, "metres": 15.63, "ticks": 880, "returnKey": "fromPanDoorAcrossFootbridge", "returnStops": 9, "returnMetres": 27.52, "returnFeet": [-42.989, 0, -12]},
+      {"team": "amber", "bridgeCrestY": 2, "entry": "landing", "exit": "hall", "stops": 11, "metres": 17.59, "ticks": 930, "returnKey": "fromHallDoorThroughGaugeHall", "returnStops": 6, "returnMetres": 45.99, "returnFeet": [15.989, 0, 4]},
+      {"team": "amber", "bridgeCrestY": 2, "entry": "hall", "exit": "landing", "stops": 11, "metres": 15.63, "ticks": 880, "returnKey": "fromPanDoorAcrossFootbridge", "returnStops": 9, "returnMetres": 27.52, "returnFeet": [-42.989, 0, -12]}
+    ],
+    "doorProfiles": [
+      {"id": "grading-landing-door", "physicalClearSpan": 2.2, "discCentreSpan": 1.3, "jambProbes": 4},
+      {"id": "grading-hall-door", "physicalClearSpan": 2.2, "discCentreSpan": 1.3, "jambProbes": 4}
+    ],
+    "blockedSolidCentres": 7,
+    "benchPressure": [
+      {"x": -17.38, "ticks": 180, "stopZ": -3.36},
+      {"x": -15.8, "ticks": 180, "stopZ": -3.36},
+      {"x": -14.76, "ticks": 180, "stopZ": -3.36},
+      {"x": -13.73, "ticks": 180, "stopZ": -3.36}
+    ],
+    "existingBridgeRailPressure": [
+      {"side": -1, "ticks": 180, "z": -13.27, "y": 2},
+      {"side": 1, "ticks": 180, "z": -10.73, "y": 2}
+    ],
+    "retainedRoutes": [
+      {"team": "cyan", "route": "route", "stops": 6},
+      {"team": "cyan", "route": "exteriorRoutes", "stops": 5},
+      {"team": "amber", "route": "route", "stops": 6},
+      {"team": "amber", "route": "exteriorRoutes", "stops": 5}
+    ],
+    "activeSpawnSlots": 16,
+    "nearestSpawnClearanceMetres": 13.334,
+    "sceneCheck": {
+      "method": "5364 native scene triangles plus full proposed collision envelopes, clear-height lintels and continuous roof slab. The work-line front is a solid mock display for these site probes.",
+      "unoccupiedOriginalVolumes": ["work room", "sorter and bins", "bridge doorway approach", "hall service lane"],
+      "clearRaysPerDoor": [2450, 2450],
+      "unobstructedStudyBenchRays": 24,
+      "visibleOriginalLandmarks": [
+        {"label": "west sluice wheel", "from": [-30.5, 3.62, -12], "mesh": "saffron-west-salt-pan-vista"},
+        {"label": "west sluice wheel", "from": [-26, 3.62, -12], "mesh": "saffron-west-salt-pan-vista"},
+        {"label": "west sluice wheel", "from": [-35, 3.62, -12], "mesh": "saffron-west-salt-pan-vista"},
+        {"label": "old tide drum pen", "from": [2.8, 1.62, 13.4], "mesh": "saffron-tideworks-scenic-detail"}
+      ],
+      "retainedVisit": "Salt Pan Footbridge",
+      "retainedScenic": "Tide tracing drum"
+    }
+  }
+}

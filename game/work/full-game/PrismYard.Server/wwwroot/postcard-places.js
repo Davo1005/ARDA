@@ -34,6 +34,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "stockholm-chart-print-room": enclosure(-8.81, -5.01, -3.58, 2.03, 0, .025),
   "instrument-makers-bench": enclosure(-25.30, -19.80, 2.55, 7.53, 0, .025),
   "karas-jar-yard": {...karasYardBounds, floor:0, eaves:.025},
   "umbrella-repair-yard": enclosure(45.45, 52.05, -13.72, -9.95, 0, .025),
@@ -116,7 +117,10 @@ export function locatePostcardPlaces(layout, landmark) {
     add("sedge-pool-bird-hide", "Sedge Pool Bird Hide");
     addFurnishedRoom("sedge-mounting-house", "Sedge Mounting House");
   }
-  if (layout.world === "stockholm") add("stockholm-ferry-office", "Stockholm Ferry Office");
+  if (layout.world === "stockholm") {
+    add("stockholm-ferry-office", "Stockholm Ferry Office");
+    addFurnishedRoom("stockholm-chart-print-room", "Chart Print Room");
+  }
   if (layout.world === "lisbon") {
     add("padaria-do-mercado", "Padaria do Mercado");
     add("oficina-do-azulejo", "Oficina do Azulejo");

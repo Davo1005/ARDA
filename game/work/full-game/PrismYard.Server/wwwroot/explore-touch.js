@@ -37,3 +37,43 @@ export function connectExploreTouch(group, pace) {
     }
   };
 }
+
+export function connectExploreDragLook(view, turn) {
+  let pointerId = null;
+  let previousX;
+
+  // A quick camera swipe must not start a browser fling and swallow the next tap.
+  view.addEventListener("touchmove", event => {
+    if (event.cancelable) event.preventDefault();
+  }, {passive: false});
+
+  function release() {
+    if (pointerId === null) return;
+    const captured = pointerId;
+    pointerId = null;
+    delete view.dataset.dragging;
+    if (view.hasPointerCapture(captured)) view.releasePointerCapture(captured);
+  }
+
+  view.addEventListener("pointerdown", event => {
+    if (pointerId !== null || event.button !== 0) return;
+    event.preventDefault();
+    view.focus({preventScroll: true});
+    view.setPointerCapture(event.pointerId);
+    pointerId = event.pointerId;
+    previousX = event.clientX;
+    view.dataset.dragging = "";
+  });
+  view.addEventListener("pointermove", event => {
+    if (event.pointerId !== pointerId) return;
+    const dx = event.clientX - previousX;
+    previousX = event.clientX;
+    if (dx && view.clientWidth) turn(Math.PI * dx / view.clientWidth);
+  });
+  for (const signal of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    view.addEventListener(signal, event => {
+      if (event.pointerId === pointerId) release();
+    });
+  }
+  return release;
+}

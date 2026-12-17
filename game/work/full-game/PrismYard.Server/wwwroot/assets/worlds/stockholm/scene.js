@@ -1,3 +1,4 @@
+import {addChartPrintRoom} from "./chart-print-room.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/stockholm.json" with {type: "json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
@@ -302,4 +303,4 @@ const cityWithoutStreetDetail ={
   lighting:{direction:[-.52,.77,-.36],color:"#ffedce",ambient:"#dce7ee"}
 };
 
-export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "stockholm");
+export const worldScene = withCityStreetDetail(addChartPrintRoom(cityWithoutStreetDetail,layout), "stockholm");

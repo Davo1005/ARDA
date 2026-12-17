@@ -1544,6 +1544,125 @@ def check_instrument_bench(page, renderer, out):
     return records
 
 
+def print_registration_marks(path, frame, pose, printed, centres):
+    width, height = frame
+    focal = 2 * min(.77*width, 1.25*height)
+    px, py, pz, yaw = pose
+    side, depth = (-1, .007) if printed else (1, .032)
+    cx = -6.09 if printed else -7.73
+    pitch = .315
+    up = math.sqrt(1-pitch*pitch)
+    with Image.open(path) as image:
+        picture = image.convert("RGB")
+
+    def sample(u, v):
+        # Project the artwork at its actual tilt from the visitor's photographed pose.
+        dx = cx + side*u - px
+        dz = -2.715 - pitch*v + up*depth - pz
+        distance = dx*math.sin(yaw) + dz*math.cos(yaw)
+        x = round(width/2 + focal*(dx*math.cos(yaw)-dz*math.sin(yaw))/distance - .5)
+        y = round(height/2 - focal*(1.34 + up*v + pitch*depth - (py+1.33))/distance - .5)
+        assert 0 <= x < width and 0 <= y < height, (path.name, x, y)
+        return (x,y), sum(picture.getpixel((x,y)))
+
+    visible = []
+    for u, v in centres:
+        arms = [sample(u+du,v+dv)[1] for du,dv in [(0,0),(.017,0),(-.017,0),(0,.017),(0,-.017)]]
+        corners = [sample(u+a*.017,v+b*.017)[1] for a,b in [(1,1),(1,-1),(-1,1),(-1,-1)]]
+        contrast = min(corners)-max(arms) if printed else min(arms)-max(corners)
+        assert contrast > (95 if printed else 40), (path.name,u,v,contrast)
+        visible.append({"centre":sample(u,v)[0], "minimumRgbSumContrast":contrast})
+    assert len(visible) == 3
+    return visible
+
+
+def check_chart_print_room(page, renderer, out):
+    world, room = "stockholm", "Chart Print Room"
+    pavilion, office = "Chartmaker’s Pavilion", "Stockholm Ferry Office"
+    game = Path(__file__).resolve().parents[1]
+    fixtures = game / "work/full-game/checks/CityDistrictRoutes/place-routes.json"
+    passage = json.loads(fixtures.read_bytes())["stockholm-chart-print-room"]["walk"]
+    study = game / "verification/arda-worlds/stockholm-chart-print-room/chart-study.json"
+    centres = json.loads(study.read_bytes())["geometry"]["registrationCrossesOnBlockLocalMetres"]
+    open_archive(page, world, pavilion)
+    records = []
+
+    def photo(label, caption, target=None):
+        if target:
+            x, _, z, _ = page.evaluate("postcardPose")
+            face(page, math.atan2(target[0]-x, target[1]-z))
+        card = download(page, world, caption, out/f"chart-print-{label}.png")
+        records.append(card)
+        return card
+
+    page.locator("#inspect-scenic").click()
+    photo("gauge", "Ferry water gauge")
+    page.locator("#station-walk-toggle").click()
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    stops = page.evaluate("async () => (await import('/stockholm-ferry-walk.js')).ferryWalk.stops")
+    for stop in stops:
+        for point in [*stop.get("via", []), stop]:
+            walk(page, (point["x"], point["z"]))
+        if stop["name"] == "Ticket window":
+            photo("ticket", office, (-16.86,-19.075))
+    assert "print room" in page.locator("#station-walk-clue").inner_text().lower()
+    photo("table", pavilion, (-6.85,-4.25))
+    page.locator("#station-walk-toggle").click()
+    # Keep the visitor on the quay side of the middle pavilion post.
+    pavilion_exit = [(-7.1,-7.8),(-7.8,-8.12),(-9.46,-8.12),(-10.3,-7.8)]
+    for pt in [*pavilion_exit, passage[0]]:
+        walk(page, pt)
+    walk(page, (-12.0,-1.54))
+    photo("quay", None, (-8.81,-.52))
+
+    for outward, points in [(True, passage), (False, reversed(passage[:-1]))]:
+        for x,z in points:
+            walk(page, (x,z))
+            if (x,z) in [(-8.81,-.52), (-6.28,2.03)]:
+                continue
+            expected = room if -8.81 < x < -5.01 and -3.58 < z < 2.03 else None
+            assert ground_caption(page) == [0,expected], (x,z,ground_caption(page))
+            if outward and z == -.93:
+                label = "paper" if x > -6.9 else "wood"
+                photo(label+"-wide", room, (x,-2.715))
+                walk(page, (x,-.32))
+                card = photo(label, room, (x,-2.715))
+                close, error = magnified_postcard(page, world, room, out/f"chart-print-{label}-2x.png", card["pose"])
+                close["centeredCropError"] = error
+                close["threeRegistrationMarks"] = print_registration_marks(out/close["file"], close["frame"],
+                                                                           close["pose"], label=="paper", centres)
+                records.append(close)
+            elif outward and [x,z] == [-6.91,.62]:
+                photo("pair", room, (-6.91,-2.715))
+            elif outward and [x,z] == passage[-1]:
+                walk(page, (-8.38,3.81))
+                photo("bridge", None, (-6.28,2.03))
+                walk(page, (x,z))
+
+    for pt in [*reversed(pavilion_exit),(-6.8,-6.3)]:
+        walk(page, pt)
+    photo("returned-table", pavilion, (-6.85,-4.25))
+    boundary = page.evaluate("""async () => {
+      const {locatePostcardPlaces}=await import('/postcard-places.js');
+      const {ferryWalk}=await import('/stockholm-ferry-walk.js');
+      const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+      const old={...layout,rooms:layout.rooms.filter(r=>r.id!=='stockholm-chart-print-room')};
+      const prior=locatePostcardPlaces(old,postcardLandmark);
+      return [
+        [[-8.83,-.52],[-8.81,-.52],[-8.79,-.52],[-6.28,2.01],[-6.28,2.03],[-6.28,2.05],
+         [-6.91,-2.97],[-5.01,-.73],[-8.81,1.31],[-6.91,.62,-.1],[-6.91,.62,.1]]
+          .map(([x,z,y=0])=>at({x,y,z})??null),
+        [[-7.73,-.32],[-6.09,-.32],[-6.8,-6.3],[-14.85,-17.85]].map(([x,z])=>prior({x,y:0,z})??null),
+        ferryWalk.finishClue(old)
+      ];
+    }""")
+    assert boundary == [[None,None,room,room,None,None]+[None]*5,[None,None,pavilion,office],
+                        "You reached the chart table. The open side of the pavilion leads back to the quay."], boundary
+    records[-1]["gatesGroundBenchAndArchiveChecked"] = True
+    print(f"PASS {renderer} {room}", flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -1652,6 +1771,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_umbrella_yard(page,renderer,out))
     records.extend(check_karas_yard(page,renderer,out))
     records.extend(check_instrument_bench(page,renderer,out))
+    records.extend(check_chart_print_room(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

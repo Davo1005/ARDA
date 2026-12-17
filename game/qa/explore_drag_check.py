@@ -1,0 +1,137 @@
+"""Turn the Explore camera with a real mouse or touchscreen in every world."""
+import argparse
+import json
+import math
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def check(browser, origin, phone):
+    viewport = {"width": 320, "height": 568} if phone else {"width": 900, "height": 650}
+    context = browser.new_context(viewport=viewport, is_mobile=phone, has_touch=phone)
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    session = context.new_cdp_session(page) if phone else None
+
+    def press(selector):
+        control = page.locator(selector)
+        if phone:
+            control.tap()
+        else:
+            control.click()
+
+    def touch(event, points):
+        session.send("Input.dispatchTouchEvent", {"type": event, "touchPoints": points})
+
+    def pose():
+        return page.evaluate("window.dragPose")
+
+    def expect_turn(start, angle):
+        page.wait_for_function("""([start, angle]) => {
+            const d = dragPose[3] - start - angle;
+            return Math.abs(Math.atan2(Math.sin(d), Math.cos(d))) < .012;
+        }""", arg=[start[3], angle])
+        end = pose()
+        assert math.dist(start[:3], end[:3]) < .00001
+        d = end[3] - start[3]
+        return round(math.atan2(math.sin(d), math.cos(d)), 4)
+
+    page.goto(origin, wait_until="domcontentloaded")
+    press("#arda-intro-skip")
+    # Sample the displayed camera after production input and collision handling.
+    page.evaluate("""async () => {
+        const {SoloCamera} = await import('/solo-camera.js');
+        const step = SoloCamera.prototype.step;
+        SoloCamera.prototype.step = function(...args) {
+            const p = step.apply(this, args);
+            window.dragPose = [p.x,p.y,p.z,p.yaw];
+            return p;
+        };
+    }""")
+    catalog = page.request.get(origin + "/api/worlds").json()["worlds"]
+    press("#world-archive")
+    view = page.locator("#inspect-view")
+    records = []
+    for world in catalog:
+        page.locator("#world").select_option(world["key"])
+        press("#inspect-lobby")
+        expect(page.locator("#inspect-postcard")).to_be_enabled()
+        press("#inspect-scenic")
+        angles = []
+        for zoom in [1, 2]:
+            if zoom == 2:
+                press("#inspect-magnify")
+                expect(page.locator("#inspect-magnify")).to_have_attribute("aria-pressed", "true")
+            box = view.bounding_box()
+            width = view.evaluate("e => e.clientWidth")
+            y = round(box["y"] + box["height"] / 2)
+            left = round(box["x"] + box["width"] * .27)
+            right = round(box["x"] + box["width"] * .71)
+            x0, x1 = (left, right) if zoom == 1 else (right, left)
+            start = pose()
+            if phone:
+                touch("touchStart", [{"id": 1, "x": x0, "y": y}])
+                touch("touchMove", [{"id": 1, "x": x1, "y": y}])
+                touch("touchEnd" if zoom == 1 else "touchCancel", [])
+            else:
+                page.mouse.move(x0, y)
+                page.mouse.down()
+                page.mouse.move(x1, y, steps=4)
+                page.mouse.up()
+                page.mouse.move(x0, y)
+            angles.append(expect_turn(start, (x1 - x0) * math.pi / width / zoom))
+            assert view.get_attribute("data-dragging") is None
+        records.append({"world": world["key"], "revision": world["mapRevision"], "dragRadiansAt1xAnd2x": angles})
+        press("#inspect-close")
+    assert len(records) == len({r["world"] for r in records}) == 24
+    if phone:
+        page.locator("#world").select_option("stockholm")
+        press("#inspect-lobby")
+        press("#inspect-place")
+        forward = page.locator('#inspect-touch [data-key="ArrowUp"]').bounding_box()
+        box = view.bounding_box()
+        first = {"id": 1, "x": round(forward["x"]+forward["width"]/2), "y": round(forward["y"]+forward["height"]/2)}
+        second = {"id": 2, "x": round(box["x"]+box["width"]*.25), "y": round(box["y"]+box["height"]/2)}
+        start = pose()
+        touch("touchStart", [first])
+        touch("touchStart", [first,second])
+        second["x"] += round(box["width"]*.25)
+        touch("touchMove", [first,second])
+        page.wait_for_function("p => Math.hypot(dragPose[0]-p[0],dragPose[2]-p[2]) > .18 && Math.abs(dragPose[3]-p[3]) > .4", arg=start)
+        touch("touchCancel", [])
+        expect(view).not_to_have_attribute("data-dragging", "")
+        # A travel shortcut can be activated by a second contact mid-gesture.
+        # Subsequent events from the old view must leave the new camera alone.
+        finger = {**second, "id": 1}
+        touch("touchStart", [finger])
+        expect(view).to_have_attribute("data-dragging", "")
+        page.locator("#inspect-scenic").evaluate("button => button.click()")
+        expect(view).not_to_have_attribute("data-dragging", "")
+        start = pose()
+        finger["x"] += 20
+        touch("touchMove", [finger])
+        touch("touchEnd", [])
+        page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+        expect_turn(start, 0)
+    assert not errors, errors
+    context.close()
+    return {"viewport": viewport, "worlds": records, "browserErrors": errors}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("origin")
+    parser.add_argument("--channel")
+    parser.add_argument("--device", choices=["mouse", "touch"], required=True)
+    parser.add_argument("--evidence", type=Path)
+    args = parser.parse_args()
+    phone = args.device == "touch"
+    flag = "--disable-webgl" if phone else "--enable-unsafe-swiftshader"
+    with sync_playwright() as playwright, playwright.chromium.launch(channel=args.channel, args=[flag]) as browser:
+        result = check(browser, args.origin, phone)
+    if args.evidence:
+        args.evidence.parent.mkdir(exist_ok=True, parents=True)
+        args.evidence.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(f"PASS {args.device} drag turning at 1× and 2× in all {len(result['worlds'])} worlds")

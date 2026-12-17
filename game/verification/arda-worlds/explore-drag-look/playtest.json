@@ -1,0 +1,161 @@
+{
+  "worlds": [
+    "cape-town",
+    "cinder-library",
+    "cloudbell-conservatory",
+    "depot",
+    "gyumri",
+    "harbor",
+    "kestrel-cableway",
+    "kiln-arcade",
+    "lisbon",
+    "marrakesh",
+    "melbourne",
+    "montreal",
+    "observatory",
+    "opal-viaduct",
+    "rain-gardens",
+    "reedline-conservatory",
+    "rio-de-janeiro",
+    "saffron-tideworks",
+    "salt-archive",
+    "seoul",
+    "stockholm",
+    "tideglass-works",
+    "tokyo",
+    "yerevan"
+  ],
+  "measuredRuns": [
+    {
+      "device": "mouse",
+      "server": "sealed package",
+      "viewport": {
+        "width": 900,
+        "height": 650
+      },
+      "worlds": 24,
+      "measuredTurns": 48,
+      "rightward1xRadians": [
+        1.3874,
+        1.3874
+      ],
+      "leftward2xRadians": [
+        -0.6937,
+        -0.6937
+      ]
+    },
+    {
+      "device": "mouse",
+      "server": "local player",
+      "viewport": {
+        "width": 900,
+        "height": 650
+      },
+      "worlds": 24,
+      "measuredTurns": 48,
+      "rightward1xRadians": [
+        1.3874,
+        1.3874
+      ],
+      "leftward2xRadians": [
+        -0.6937,
+        -0.6937
+      ]
+    },
+    {
+      "device": "touch",
+      "server": "sealed package",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "worlds": 24,
+      "measuredTurns": 48,
+      "rightward1xRadians": [
+        1.3963,
+        1.3963
+      ],
+      "leftward2xRadians": [
+        -0.6981,
+        -0.6981
+      ]
+    },
+    {
+      "device": "touch",
+      "server": "local player",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "worlds": 24,
+      "measuredTurns": 48,
+      "rightward1xRadians": [
+        1.3963,
+        1.3963
+      ],
+      "leftward2xRadians": [
+        -0.6981,
+        -0.6981
+      ]
+    }
+  ],
+  "method": "Real mouse and native touch drags in Chromium. Measure the yaw and feet reported by the normal Explore camera at a scenic stop in every world, before and after a rightward drag and a leftward magnified drag.",
+  "controls": {
+    "oneFingerOnArrowWhileSecondFingerTurns": true,
+    "touchEndAndTouchCancel": true,
+    "shortcutReleasesOldDrag": true,
+    "magnifierRespondsToFirstTapAfterQuickSwipe": true,
+    "keyboardAndTouchPacesMetresPerSecond": {
+      "walk": 6,
+      "run": 8.4,
+      "crouch": 3
+    },
+    "viewportsUsedForTouchControls": [
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ]
+  },
+  "benchComparison": {
+    "gallery": "print-bench.jpg",
+    "sha256": "63688f8db2f8f996ed8672400aa9c55052c3b74b3a6249e19bb474e9ef789d64",
+    "zoom": 2,
+    "atStockholmBench": [
+      {
+        "server": "sealed package",
+        "footPosition": [
+          -6.888733395581991,
+          0,
+          -0.6412775742081205
+        ],
+        "startYaw": -2.739609857803515,
+        "finishYaw": 2.7745397477160707,
+        "horizontalCssPixels": -141,
+        "canvasWidth": 288
+      },
+      {
+        "server": "local player",
+        "footPosition": [
+          -6.712561954098595,
+          0,
+          -0.8024163864096296
+        ],
+        "startYaw": -2.623919857803498,
+        "finishYaw": 2.8247799007662993,
+        "horizontalCssPixels": -153,
+        "canvasWidth": 288
+      }
+    ]
+  },
+  "browserTest": "game/qa/explore_drag_check.py",
+  "touchControllerSha256": "f2fe6aea2017345ddfb9b209a82ecbca22ba51315912c561027815f5313aabd9"
+}

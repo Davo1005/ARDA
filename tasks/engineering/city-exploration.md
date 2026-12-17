@@ -371,10 +371,26 @@ From the music stand, leave by the rehearsal court’s side gate. Turn right up 
 
 On touch and keyboard, Explore covers 6 m/s walking, 8.4 m/s running and 3 m/s crouching. The camera drops from 1.33 m to 0.95 m when crouching. [The same bench from both heights](../../game/verification/arda-worlds/explore-touch-movement/bench.jpg) · [All 24 worlds](../../game/verification/arda-worlds/explore-touch-movement/playtest.json)
 
-## Next in line
+## Stockholm chart print room
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | STOCKHOLM-CHART-PRINT-ROOM | Environment art · PM 06 | From the chart pavilion, find the print room. Match islands on an uninked relief block to their mirror image on a printed sheet, and find three registration crosses at 2×. Check a route back to both the pavilion and ferry office from either team spawn. |
 
-The isolated study places the print room behind the pavilion. Both teams crossed each door, continued to the ferry ticket counter and returned to the chart table. The block and print share six mirrored islands and three registration crosses. Next, build the signed room and connect its two approaches in the playable Stockholm scene. [Print comparison](../../game/verification/arda-worlds/stockholm-chart-print-room/chart-study.jpg) · [Route study](../../game/verification/arda-worlds/stockholm-chart-print-room/route-study.json)
+From the chart table, take the island arrow to the TRYCK door. The uninked block and the blue impression show six mirrored islands and three registration crosses. Inside, KAJ returns to the quay and BRO leads to the bridge lane. Both team walks continue through the ferry office and the original pilot’s house. [Workshop photographs](../../game/verification/arda-worlds/stockholm-chart-print-room/print-room-walk.jpg) · [Routes](../../game/verification/arda-worlds/stockholm-chart-print-room/release-walk.json) · [Player checks](../../game/verification/arda-worlds/stockholm-chart-print-room/playtest.json)
+
+## Look around by dragging the world view
+
+| Ticket | Owner | Acceptance |
+|---|---|---|
+| WORLD-DRAG-TO-LOOK | Exploration UI · PM 10 | Drag horizontally in Explore with a mouse or one finger to turn in place. Walk with a second finger at the same time. Check both directions, the 2× lens, release, cancellation and switching views across all 24 worlds. |
+
+Drag the scene to turn, or keep a finger on a movement arrow while dragging with the other hand. At 2× the same drag turns through half the angle. [Stockholm bench before and after one swipe](../../game/verification/arda-worlds/explore-drag-look/print-bench.jpg) · [All 24 worlds](../../game/verification/arda-worlds/explore-drag-look/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| SAFFRON-SALT-GRADING-SHED | Environment art · PM 06 | Leave the salt-pan footbridge for a grading shed. Follow coarse, medium and fine salt from two sieves into three trays. Check at 2× that the grain sizes can be distinguished on a phone, then use the other door to return towards the tide hall. Walk both approaches from each team spawn. |
+
+The isolated site is north of the east bridge landing. Both teams walked the two gates, the 2 m bridge crest and the tide hall approach. A 2× phone comparison from the same viewing distance distinguishes each grain size in the original three-tray study. Next, integrate the grading shed with the existing salt works. [Grading bench](../../game/verification/arda-worlds/saffron-salt-grading-shed/grading-study.jpg) · [Site and routes](../../game/verification/arda-worlds/saffron-salt-grading-shed/route-study.json)

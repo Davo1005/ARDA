@@ -1,7 +1,11 @@
 export const ferryWalk = {
   city: "Stockholm", label: "Ferry walk", room: "stockholm-ferry-office",
   progressKey: "arda.stockholm-ferry-walk.v1",
-  finishClue: "You reached the chart table. The open side of the pavilion leads back to the quay.",
+  finishClue(layout) {
+    return layout.rooms?.some(room => room.id === "stockholm-chart-print-room")
+      ? "Follow the island arrow onto the quay. Look for TRYCK on the print room door."
+      : "You reached the chart table. The open side of the pavilion leads back to the quay.";
+  },
   start: {x: -10, z: -21.8, yaw: 0},
   stops: [
     {

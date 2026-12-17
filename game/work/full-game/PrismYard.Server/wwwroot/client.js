@@ -2,7 +2,7 @@ import {connectExhibitSwitch} from "./exhibit-switch.js";
 import {connectPlateExposure} from "./plate-exposure.js";
 import {connectPinnedPostcards} from "./pinned-postcards.js";
 import { ArenaView } from "./arena.js";
-import { connectExploreTouch } from "./explore-touch.js";
+import { connectExploreTouch, connectExploreDragLook } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
 import {connectCityWalk} from "./city-walk-guide.js";
 import {atDestinationBlind,locatePostcardPlaces} from "./postcard-places.js";
@@ -149,6 +149,9 @@ function updateInspectionHeading(yaw) {
 }
 const explorePace=element("inspect-pace");
 const exploreTouch=connectExploreTouch(element("inspect-touch"),explorePace);
+const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
+  if(inspection?.ready)inspection.camera.turn(inspectionArena.exploreMagnified ? delta/2 : delta);
+});
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
 const scenicButton=element("inspect-scenic");
@@ -251,6 +254,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   updateInspectionHeading();
   clearArrivalClue();
   exploreTouch.clear();
+  releaseExploreDrag();
   photoViewer.dismiss(false);
   postcard.clear(keepPostcard);
   visitPlace.hidden=true;
@@ -477,7 +481,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     postcard.ready(world,current.name,()=>current.atScenicView ? scenicView.name : postcardPlace(renderedPose));
     element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
-      ? "Choose Walk, Run or Crouch. Hold the arrows to move or turn."
+      ? "Choose Walk, Run or Crouch. Hold arrows to move. Drag the view to turn."
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");
   }catch{
     if(inspection===current){
@@ -515,10 +519,14 @@ inspectionView.addEventListener("keydown",event=>{
   }
 });
 window.addEventListener("keyup",event=>inspection?.camera?.setKey(event.code,false));
-inspectionView.addEventListener("blur",()=>inspection?.camera?.clear());
+inspectionView.addEventListener("blur",()=>{
+  inspection?.camera?.clear();
+  releaseExploreDrag();
+});
 function clearExploreInput() {
   inspection?.camera?.clear();
   exploreTouch.clear();
+  releaseExploreDrag();
 }
 window.addEventListener("blur",clearExploreInput);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)clearExploreInput()});
