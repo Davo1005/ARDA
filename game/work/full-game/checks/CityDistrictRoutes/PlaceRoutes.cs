@@ -5,7 +5,8 @@ internal static class PlaceRoutes
     private sealed record HeightSample(double X, double Z, double Y);
     private sealed record Visit(string Room, string Solid, double[][] Cyan, double[][] Amber, double[][] Walk,
         HeightSample[]? Heights = null, Dictionary<string, double[][]>? SignApproaches = null, string? City = null,
-        Dictionary<string, double[][]>? ReverseApproaches = null, string[]? AdditionalSolids = null);
+        Dictionary<string, double[][]>? ReverseApproaches = null, string[]? AdditionalSolids = null,
+        double[][]? ExitPath = null, double[][]? ReverseExitPath = null);
 
     internal static void Check(string publication)
     {
@@ -72,7 +73,8 @@ internal static class PlaceRoutes
             {
                 var player = physics.Spawn(team);
                 var path = reverse ? visit.Walk.Reverse() : visit.Walk;
-                foreach (var point in approach.Concat(path))
+                var exitPath = (reverse ? visit.ReverseExitPath : visit.ExitPath) ?? [];
+                foreach (var point in approach.Concat(path).Concat(exitPath))
                 {
                     var stop = new Stop(visit.Room, point[0], physics.GroundHeight(point[0], point[1]), point[1]);
                     RouteCheck.WalkAndStop(player, stop, physics);

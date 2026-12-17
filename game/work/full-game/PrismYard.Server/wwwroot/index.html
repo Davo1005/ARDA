@@ -360,6 +360,8 @@
     <p id="postcard-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="inspection-frame">
       <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-arrival-text inspect-hint"></canvas>
+      <button id="inspect-grid" type="button" class="dark-button" aria-label="Framing grid" aria-controls="inspect-view" aria-pressed="false" title="Framing grid">Grid</button>
+      <div class="framing-grid" aria-hidden="true"></div>
       <button id="inspect-expand" type="button" class="dark-button" aria-label="Expand view" aria-keyshortcuts="F" aria-controls="inspect-view" title="Expand view (F)" hidden>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path class="expand-icon" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>

@@ -50,6 +50,7 @@ const rooms = {
   "net-mending-shed": enclosure(8.25, 13.45, -3.60, 3.60, 0, 2.80),
   "gyumri-coppersmith": enclosure(-8.50, -4.70, -18.15, -11.95, 0, 3.55),
   "gyumri-pottery": enclosure(5, 15, -4, 5, 0, 3.18),
+  "arch-tracing-yard": enclosure(18.20, 25.65, 6.90, 12.40, 0, .025),
   "viaduct-camera-obscura": enclosure(18.10, 26.90, 19, 26, 0, 3.35),
   "sedge-mounting-house": enclosure(-31.80, -23.90, 5.40, 12.90, 0, 2.70),
   "sedge-pool-bird-hide": enclosure(4.79, 10.81, 35, 41.40, 0, 2.85),
@@ -144,7 +145,10 @@ export function locatePostcardPlaces(layout, landmark) {
       enclosure(floor.x-floor.width/2, floor.x+floor.width/2, floor.z-floor.depth/2, floor.z+floor.depth/2,
         floor.startY, floor.startY+.025));
   }
-  if (layout.world === "opal-viaduct") addFurnishedRoom("viaduct-camera-obscura", "Viaduct Camera Obscura");
+  if (layout.world === "opal-viaduct") {
+    addFurnishedRoom("viaduct-camera-obscura", "Viaduct Camera Obscura");
+    if (hasFurnishing(22, 7.82, 5.06, 1.03)) addFurnishedRoom("arch-tracing-yard", "Arch Tracing Yard");
+  }
   if (layout.world === "reedline-conservatory") {
     add("sedge-pool-bird-hide", "Sedge Pool Bird Hide");
     addFurnishedRoom("sedge-mounting-house", "Sedge Mounting House");

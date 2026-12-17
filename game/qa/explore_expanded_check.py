@@ -1,6 +1,7 @@
 """Expand and restore each world's scenic view, including its lens and postcard."""
 import argparse
 import json
+import math
 import tempfile
 from pathlib import Path
 
@@ -22,6 +23,8 @@ def check(browser, origin, folder, phone):
     view = page.locator("#inspect-view")
     toggle = page.locator("#inspect-expand")
     zoom = page.locator("#inspect-magnify")
+    grid = page.get_by_role("button", name="Framing grid", include_hidden=True)
+    lines = page.locator(".framing-grid")
     folder.mkdir(parents=True, exist_ok=True)
     worlds = page.request.get(origin + "/api/worlds").json()["worlds"]
 
@@ -34,6 +37,11 @@ def check(browser, origin, folder, phone):
 
     def size():
         return view.evaluate("c=>[c.width,c.height]")
+
+    def assert_same_pose(expected):
+        actual = page.evaluate("scenicFrame.pose")
+        assert actual[:3] == expected[:3], (expected, actual)
+        assert abs(math.remainder(actual[3] - expected[3], math.tau)) < 1e-12, (expected, actual)
 
     def on_screen(button):
         return button.evaluate("""b=>{
@@ -50,6 +58,7 @@ def check(browser, origin, folder, phone):
         page.locator("#world").select_option(key)
         activate(page.locator("#inspect-lobby"))
         expect(toggle).to_have_accessible_name("Expand view")
+        expect(grid).to_be_hidden()
         activate(page.locator("#inspect-scenic"))
         activate(zoom)
         pose = page.evaluate("scenicFrame.pose")
@@ -66,7 +75,7 @@ def check(browser, origin, folder, phone):
         expect(toggle).to_have_accessible_name("Restore view")
         expect(view).to_be_focused()
         expect(zoom).to_have_attribute("aria-pressed", "true")
-        assert pose == page.evaluate("scenicFrame.pose")
+        assert_same_pose(pose)
         wide = size()
         assert wide[0] >= normal[0] and wide[1] > normal[1], (key, normal, wide)
         assert wide[1] > viewport["height"] * .7 and on_screen(toggle)
@@ -74,6 +83,27 @@ def check(browser, origin, folder, phone):
             assert all(on_screen(b) for b in page.locator("#inspect-touch button").all())
         if key == "rain-gardens":
             page.screenshot(path=folder/"expanded.png")
+        expect(grid).to_have_attribute("aria-pressed", "false")
+        expect(lines).to_be_hidden()
+        assert on_screen(grid)
+        activate(grid)
+        expect(grid).to_have_attribute("aria-pressed", "true")
+        expect(lines).to_be_visible()
+        expect(view).to_be_focused()
+        assert lines.bounding_box() == view.bounding_box()
+        assert lines.evaluate("""g=>{
+            const r=g.getBoundingClientRect();
+            const vertical=getComputedStyle(g,'::before'), horizontal=getComputedStyle(g,'::after');
+            return [vertical.left,vertical.right].every(x=>Math.abs(parseFloat(x)-r.width/3)<1) &&
+                [horizontal.top,horizontal.bottom].every(y=>Math.abs(parseFloat(y)-r.height/3)<1) &&
+                document.elementFromPoint(r.left+r.width/3,r.top+r.height/3).id==='inspect-view';
+        }""")
+        if key == "yerevan":
+            page.screenshot(path=folder/"framing-grid.png")
+            activate(grid)
+            expect(lines).to_be_hidden()
+            activate(grid)
+            expect(lines).to_be_visible()
         photo = download(page, key, caption, folder/(key+".png"),
                          lambda: activate(page.locator("#inspect-postcard")))
         if phone:
@@ -83,7 +113,10 @@ def check(browser, origin, folder, phone):
         expect(toggle).to_have_accessible_name("Expand view")
         expect(view).to_be_focused()
         expect(zoom).to_have_attribute("aria-pressed", "true")
-        assert pose == page.evaluate("scenicFrame.pose") and size() == normal
+        assert_same_pose(pose)
+        assert size() == normal
+        expect(grid).to_be_hidden()
+        expect(lines).to_be_hidden()
         if key == "rain-gardens":
             activate(page.locator("#station-walk-toggle"))
             stop = page.locator("#station-walk-stop")
@@ -117,7 +150,7 @@ def check(browser, origin, folder, phone):
         results.append({"world":key,"normal":normal,"expanded":wide,"postcard":photo})
     assert len(results) == 24 and not errors
     (folder/"results.json").write_text(json.dumps({"viewport":viewport,"worlds":results,
-        "poseAndLensRestored":True,"browserErrors":errors}, indent=2, ensure_ascii=False)+"\n", encoding="utf8")
+        "poseAndLensRestored":True,"gridAtThirds":True,"browserErrors":errors}, indent=2, ensure_ascii=False)+"\n", encoding="utf8")
     context.close()
     print("PASS expanded view, current postcard and return in 24 worlds at", viewport, flush=True)
 

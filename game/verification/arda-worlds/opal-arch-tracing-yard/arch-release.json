@@ -1,0 +1,646 @@
+{
+  "world": "opal-viaduct",
+  "place": "Arch Tracing Yard",
+  "mapRevision": "39607ca04d934c6585a8fb534f70097527bbad9b23c45662e4409a30232b6c31",
+  "assetsSha256": {
+    "/assets/maps/opal-viaduct.json": "c1e7dcc41de74d767243fbafaf868980fc4305c26e7ac9f422cd930dd2c69bbb",
+    "/assets/worlds/opal-viaduct/tracing-art.js": "c28de811a99a9861dd32d68e473bf934613e770cc23cd9f0ed5b8f8183ef2bdd",
+    "/assets/worlds/opal-viaduct/tracing-yard.js": "86315c973c4d3afe4b6cea43f3f111603cfaa693de8cdc20fb031f3400a0832d",
+    "/assets/worlds/opal-viaduct/art.js": "7f6b092fd313a89ce6cd147aae528f4e3b7cff3013ab73812838a6d676e91eac",
+    "/assets/worlds/opal-viaduct/scene.js": "7b8583e62db3c9826c7d2ae8ac78e112566341284363fb37db7e748697f1b169",
+    "/postcard-places.js": "4259496697ab10bd29f53e64f4817d086e7ed272ce1984a8fc8e7f71925fbd26"
+  },
+  "signedModel": {
+    "reference": "arch-study.scene.js",
+    "identicalVertices": 1933,
+    "identicalFaces": 601,
+    "allMaterialsIdentical": true,
+    "studyMeasurements": "arch-match.json",
+    "matchingSectorBoundariesRadiansMaxError": 1.3877787807814457e-15
+  },
+  "method": "Follow the two public Visit buttons. Walk through both entrances, compare downloaded postcard pixels with the actual native canvas, and project the stone sectors, drawing joints, plumb and center onto the photographed pixels from the actual standing camera. West and north threshold samples are 2 cm outside/at/inside the signed west and north doorway planes, ordered by increasing coordinate.",
+  "previousEdition": {
+    "precedingMapSha256": "e75ab01695a9a98669040a7aa50256ac58606319a54a227d6fb8adb836bf05f7",
+    "identityAgainstGenuinePreviousBuild": {
+      "sceneSha256": "6e499e4d5192dd3f6a1bfa68014da4f7f99f8bee5a40aff1006030910d09fcc8",
+      "meshCount": 9,
+      "primary": "Viaduct Camera Obscura",
+      "scenic": "Bridge bearing",
+      "absentYard": null,
+      "oldPlaceCaption": "Viaduct Camera Obscura",
+      "absentYardCaption": null,
+      "frames": {
+        "bridge": "de64cf26e3c35f42893c7f83be3a8ef9567b3336510eda3ba17939ee907f0243",
+        "projection": "94a95d3b3c137962ad843dc11430bcc73b81fd991ea0c2fcb0490569f2ee76a9",
+        "before-yard": "fd0e7dd6e8dd69aeb1ed919fccb797582ffd4ce47715c3b22bd39fa56149aea4"
+      }
+    }
+  },
+  "playerChecks": {
+    "desktop": {
+      "viewport": [
+        930,
+        730
+      ],
+      "renderer": "WebGL",
+      "publicVisits": [
+        "Viaduct Camera Obscura",
+        "Arch Tracing Yard"
+      ],
+      "fullyGroundedWaypoints": 17,
+      "nativePostcards": 8,
+      "gridDefaultOffBeforeEveryDownload": true,
+      "portalsWestThenNorth": [
+        [
+          null,
+          null,
+          "Arch Tracing Yard"
+        ],
+        [
+          "Arch Tracing Yard",
+          null,
+          null
+        ]
+      ],
+      "solidAboveGroundAndAbsentRoomOrBenchWithoutYardCaption": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "archAndDrawingAt2x": {
+        "arch": {
+          "feetXYZYaw": [
+            22.97579514078864,
+            0,
+            11.596887146669742,
+            3.092654983558513
+          ],
+          "frame": [
+            916,
+            672
+          ]
+        },
+        "drawing": {
+          "feetXYZYaw": [
+            21.027830057136487,
+            0,
+            11.501482100303855,
+            -3.09026381488743
+          ],
+          "frame": [
+            916,
+            672
+          ]
+        }
+      },
+      "wedgeRgb": [
+        [
+          151,
+          144,
+          121
+        ],
+        [
+          167,
+          163,
+          140
+        ],
+        [
+          151,
+          144,
+          121
+        ],
+        [
+          138,
+          98,
+          58
+        ],
+        [
+          151,
+          144,
+          121
+        ],
+        [
+          167,
+          163,
+          140
+        ],
+        [
+          151,
+          144,
+          121
+        ]
+      ],
+      "radialLinesIncludingSpringingsRgb": [
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ]
+      ],
+      "plumbAndReticleRgb": [
+        [
+          143,
+          96,
+          51
+        ],
+        [
+          48,
+          53,
+          53
+        ]
+      ]
+    },
+    "canvas": {
+      "viewport": [
+        930,
+        730
+      ],
+      "renderer": "Canvas",
+      "publicVisits": [
+        "Viaduct Camera Obscura",
+        "Arch Tracing Yard"
+      ],
+      "fullyGroundedWaypoints": 17,
+      "nativePostcards": 8,
+      "gridDefaultOffBeforeEveryDownload": true,
+      "portalsWestThenNorth": [
+        [
+          null,
+          null,
+          "Arch Tracing Yard"
+        ],
+        [
+          "Arch Tracing Yard",
+          null,
+          null
+        ]
+      ],
+      "solidAboveGroundAndAbsentRoomOrBenchWithoutYardCaption": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "archAndDrawingAt2x": {
+        "arch": {
+          "feetXYZYaw": [
+            22.979932460809824,
+            0,
+            11.591998819668634,
+            3.0937497994797214
+          ],
+          "frame": [
+            916,
+            672
+          ]
+        },
+        "drawing": {
+          "feetXYZYaw": [
+            21.032463407100867,
+            0,
+            11.498755188004308,
+            -3.0888874418727976
+          ],
+          "frame": [
+            916,
+            672
+          ]
+        }
+      },
+      "wedgeRgb": [
+        [
+          151,
+          144,
+          121
+        ],
+        [
+          167,
+          163,
+          140
+        ],
+        [
+          151,
+          144,
+          121
+        ],
+        [
+          138,
+          98,
+          58
+        ],
+        [
+          151,
+          144,
+          121
+        ],
+        [
+          167,
+          163,
+          140
+        ],
+        [
+          151,
+          144,
+          121
+        ]
+      ],
+      "radialLinesIncludingSpringingsRgb": [
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ]
+      ],
+      "plumbAndReticleRgb": [
+        [
+          139,
+          94,
+          50
+        ],
+        [
+          48,
+          53,
+          53
+        ]
+      ]
+    },
+    "phone320": {
+      "viewport": [
+        320,
+        568
+      ],
+      "renderer": "WebGL",
+      "publicVisits": [
+        "Viaduct Camera Obscura",
+        "Arch Tracing Yard"
+      ],
+      "fullyGroundedWaypoints": 18,
+      "nativePostcards": 9,
+      "gridDefaultOffBeforeEveryDownload": true,
+      "portalsWestThenNorth": [
+        [
+          null,
+          null,
+          "Arch Tracing Yard"
+        ],
+        [
+          "Arch Tracing Yard",
+          null,
+          null
+        ]
+      ],
+      "solidAboveGroundAndAbsentRoomOrBenchWithoutYardCaption": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "archAndDrawingAt2x": {
+        "arch": {
+          "feetXYZYaw": [
+            23.307302068268633,
+            0,
+            11.549594960219546,
+            -3.0979594222899354
+          ],
+          "frame": [
+            306,
+            452
+          ]
+        },
+        "drawing": {
+          "feetXYZYaw": [
+            21.007502068268632,
+            0,
+            11.549594960219546,
+            -3.0979594222899354
+          ],
+          "frame": [
+            306,
+            452
+          ]
+        }
+      },
+      "wedgeRgb": [
+        [
+          151,
+          144,
+          121
+        ],
+        [
+          167,
+          163,
+          140
+        ],
+        [
+          151,
+          144,
+          121
+        ],
+        [
+          138,
+          98,
+          58
+        ],
+        [
+          151,
+          144,
+          121
+        ],
+        [
+          167,
+          163,
+          140
+        ],
+        [
+          151,
+          144,
+          121
+        ]
+      ],
+      "radialLinesIncludingSpringingsRgb": [
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ],
+        [
+          48,
+          53,
+          53
+        ]
+      ],
+      "plumbAndReticleRgb": [
+        [
+          132,
+          89,
+          48
+        ],
+        [
+          48,
+          53,
+          53
+        ]
+      ],
+      "controls": {
+        "approach-with-clue": {
+          "visible": 15,
+          "canvasHeightCss": 167.16,
+          "zeroOverflow": true,
+          "everyTouchTargetHitAnd44px": true
+        },
+        "pair": {
+          "visible": 14,
+          "canvasHeightCss": 244.72,
+          "zeroOverflow": true,
+          "everyTouchTargetHitAnd44px": true
+        },
+        "arch-2x": {
+          "visible": 9,
+          "canvasHeightCss": 454,
+          "zeroOverflow": true,
+          "everyTouchTargetHitAnd44px": true
+        },
+        "drawing-2x": {
+          "visible": 9,
+          "canvasHeightCss": 454,
+          "zeroOverflow": true,
+          "everyTouchTargetHitAnd44px": true
+        },
+        "return-west": {
+          "visible": 14,
+          "canvasHeightCss": 244.72,
+          "zeroOverflow": true,
+          "everyTouchTargetHitAnd44px": true
+        }
+      }
+    }
+  },
+  "gallery": {
+    "name": "yard-walk.jpg",
+    "sha256": "cf7c9b6a44ef4612d2ff7ac7ab1189f4c7e6686531be104e9b41f53de55a4db6",
+    "sources": {
+      "desktop/west-entry": {
+        "sourcePostcardSha256": "d2864148ca2c027e540a13e99fb40c0d3e306695d8cb441a813fb3baac53961a",
+        "feetXYZYaw": [
+          15.71538608229692,
+          0,
+          10.644786082296909,
+          1.9200258531733951
+        ],
+        "nativeFrame": [
+          860,
+          568
+        ],
+        "lens": 1,
+        "savedCaption": null
+      },
+      "desktop/pair": {
+        "sourcePostcardSha256": "5e9e46e7e531fd2229d6096c4b1903dd4b176eb0c787daab9e702fb34fa8de05",
+        "feetXYZYaw": [
+          21.826702833758933,
+          0,
+          11.539991453290133,
+          3.0921194596484343
+        ],
+        "nativeFrame": [
+          860,
+          568
+        ],
+        "lens": 1,
+        "savedCaption": "Arch Tracing Yard"
+      },
+      "desktop/north-entry": {
+        "sourcePostcardSha256": "d94c547146f3166823160ce68102428792222df77b2dee60f89f6193e9110cce",
+        "feetXYZYaw": [
+          23.914185860571994,
+          0,
+          15.092252356252805,
+          -2.885763813367119
+        ],
+        "nativeFrame": [
+          860,
+          568
+        ],
+        "lens": 1,
+        "savedCaption": null
+      },
+      "desktop/arch": {
+        "sourcePostcardSha256": "fb7d48f0d47d740d26b9a7a622fee45889191d7e91a166eecfcc8b2677da7ef6",
+        "feetXYZYaw": [
+          22.97579514078864,
+          0,
+          11.596887146669742,
+          3.092654983558513
+        ],
+        "nativeFrame": [
+          916,
+          672
+        ],
+        "lens": 2,
+        "savedCaption": "Arch Tracing Yard"
+      },
+      "canvas/drawing": {
+        "sourcePostcardSha256": "e49973a10f5120bf4a54edeeb34a4616638ff02031eb7331dffb006baa6ae851",
+        "feetXYZYaw": [
+          21.032463407100867,
+          0,
+          11.498755188004308,
+          -3.0888874418727976
+        ],
+        "nativeFrame": [
+          916,
+          672
+        ],
+        "lens": 2,
+        "savedCaption": "Arch Tracing Yard"
+      },
+      "desktop/stone-side": {
+        "sourcePostcardSha256": "0541f836454ad262c91f946a158d20bcf8e871241586d41d02c3d462dbbe898a",
+        "feetXYZYaw": [
+          21.896064638383827,
+          0,
+          9.800113408241565,
+          2.5225814094214827
+        ],
+        "nativeFrame": [
+          860,
+          568
+        ],
+        "lens": 2,
+        "savedCaption": "Arch Tracing Yard"
+      },
+      "phone320/plumb": {
+        "sourcePostcardSha256": "ed20ecea6c9670c102cdddddd555c85f8bef63d4dda317b3eaf23a03cdf6b4ec",
+        "feetXYZYaw": [
+          20.705673996122346,
+          0,
+          9.322100993969052,
+          3.032509575340147
+        ],
+        "nativeFrame": [
+          306,
+          452
+        ],
+        "lens": 2,
+        "savedCaption": "Arch Tracing Yard"
+      },
+      "desktop/obscura": {
+        "sourcePostcardSha256": "56d20bfd4727a4801c0c42eafcdba7f75b4f42c2a71365477d549c4a5aee6de3",
+        "feetXYZYaw": [
+          23.31936585438065,
+          0,
+          22.401827974626517,
+          -1.5630943987456065
+        ],
+        "nativeFrame": [
+          860,
+          568
+        ],
+        "lens": 1,
+        "savedCaption": "Viaduct Camera Obscura"
+      }
+    }
+  }
+}

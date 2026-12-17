@@ -514,10 +514,17 @@ Visit Maple Transom Studio opens at the market door. The red and amber glass and
 
 Seed walk follows the four reading points from the packet cabinet through the trial beds. The two outside corners clear the cornflower bed when players turn from either approach. The walk can be resumed from Guided walks. Expand view enlarges the native camera in all 24 worlds while keeping the lens, footing and current walk. [Seed walk photographs](../../game/verification/arda-worlds/rain-gardens-seed-walk/seed-walk.jpg) · [Touch view](../../game/verification/arda-worlds/rain-gardens-seed-walk/expanded-phone.png) · [Release tests](../../game/verification/arda-worlds/rain-gardens-seed-walk/playtest.json)
 
-## Next in line
+## Opal arch tracing yard and postcard framing grid
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | OPAL-ARCH-TRACING-YARD | World design · PM 06 | Open a sheltered stonecutter’s yard between the camera obscura terrace and the viaduct passage. Compare a seven-stone arch and its contrasting keystone with a full-size radial drawing. Count the joints and find the centerline on desktop and phone. Both teams must reach both entrances and continue to the obscura and bridge without blocking the old paths. |
+| WORLD-POSTCARD-GRID | Exploration UI · PM 10 | In all 24 worlds let players line up a postcard using thirds in the expanded camera. Keep the guides visible over light stone and dark scenery, and leave them out of the saved picture. Check keyboard and touch, including at 320 pixels. |
 
-The isolated Opal yard has a gate toward each landmark, a seven-stone arch with an ochre keystone, and a full-size drawing with a plumb line. Both teams crossed the yard in both directions. The original passage and camera obscura routes retained their footing across eight traversals. Next, integrate the site and limit the original bridgehouse renderer to its own walls and doors. [Player-eye study](../../game/verification/arda-worlds/opal-arch-tracing-yard/arch-study.jpg) · [Plan and routes](../../game/verification/arda-worlds/opal-arch-tracing-yard/route-study.json)
+Visit Arch Tracing Yard leads to the west gate. Inside, the seven cut stones sit beside a full-size tracing with a suspended plumb bob. Both teams walked from the passage to the camera obscura and in the opposite direction. The expanded camera offers a framing grid across all 24 worlds. [Yard photographs](../../game/verification/arda-worlds/opal-arch-tracing-yard/yard-walk.jpg) · [Player routes](../../game/verification/arda-worlds/opal-arch-tracing-yard/two-player-route.json) · [Release checks](../../game/verification/arda-worlds/opal-arch-tracing-yard/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| TIDEGLASS-GAUGE-WALK | World design · Exploration UI · PM 10 | From the south approach, read the 60 cm and 110 cm floats, cross the raised timber deck and descend the north ramp toward Float Hall. Choose distinct reading stops with room to turn. Verify the walk from both teams and the journal on keyboard and portrait touch. |

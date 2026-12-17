@@ -12,17 +12,17 @@ export const obscuraPavilionMaterials=Object.fromEntries(Object.entries(colours)
 const glyphs={
   A:["010","101","111","101","101"],B:["110","101","110","101","110"],C:["011","100","100","100","011"],
   D:["110","101","101","101","110"],E:["111","100","110","100","111"],M:["10001","11011","10101","10001","10001"],
-  O:["010","101","101","101","010"],R:["110","101","110","101","101"],S:["011","100","010","001","110"],
+  H:["101","101","111","101","101"],O:["010","101","101","101","010"],R:["110","101","110","101","101"],S:["011","100","010","001","110"],
   U:["101","101","101","101","111"]
 };
-function engraved(m,word,pitch,at){
+export function engraved(m,word,pitch,at,ink="chamberLeaf"){
   const letters=[...word].map(c=>glyphs[c]);
   let x=-(letters.reduce((sum,rows)=>sum+rows[0].length+1,0)-1)*pitch/2;
   for(const rows of letters){
     rows.forEach((bits,i)=>{
       for(const run of bits.matchAll(/1+/g)){
         const l=x+pitch*run.index,r=l+pitch*run[0].length,top=pitch*(2.5-i);
-        face(m,"chamberLeaf",[[l,top],[r,top],[r,top-pitch],[l,top-pitch]].map(([u,v])=>at(u,v)));
+        face(m,ink,[[l,top],[r,top],[r,top-pitch],[l,top-pitch]].map(([u,v])=>at(u,v)));
       }
     });
     x+=(rows[0].length+1)*pitch;

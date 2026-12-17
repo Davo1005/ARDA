@@ -6,8 +6,9 @@ import plan from "../../maps/opal-viaduct.json" with {type:"json"};
 import {colors, viaductLandscape} from "./landscape.js";
 
 // The bridgehouse drawing uses its own passage and portals.
-const layout = {...plan, blocks:plan.blocks.filter(block => !block.id.startsWith("camera-")),
-  doors:plan.doors.filter(door => !door.id.startsWith("camera-"))};
+const passageWalls = new Set(["south-west","south-east","west","east","north-west","north-east"]);
+const layout = {...plan, blocks:plan.blocks.filter(block => passageWalls.has(block.id)),
+  doors:plan.doors.filter(door => door.id === "entry" || door.id === "exit")};
 
 const deck = mesh("opal-inlaid-deck");
 const house = mesh("opal-bridgehouse-masonry");

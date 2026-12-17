@@ -154,6 +154,11 @@ inspectionHeading.addEventListener("click",()=>{
   inspectionView.focus({preventScroll:true});
 });
 const expandViewButton=element("inspect-expand");
+const gridButton=element("inspect-grid");
+gridButton.addEventListener("click",()=>{
+  gridButton.setAttribute("aria-pressed",String(gridButton.getAttribute("aria-pressed")!=="true"));
+  inspectionView.focus({preventScroll:true});
+});
 
 function setExpandedView(expanded) {
   inspectionPanel.classList.toggle("expanded-view",expanded);
@@ -277,6 +282,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   inspection=null;
   if(!current)return;
   setExpandedView(false);
+  gridButton.setAttribute("aria-pressed","false");
   expandViewButton.hidden=true;
   clearMagnifier();
   current.exhibitSwitch?.close();

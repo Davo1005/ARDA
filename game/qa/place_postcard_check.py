@@ -581,6 +581,25 @@ def check_obscura(page, renderer, out):
     return records
 
 
+def check_tracing_yard(page, renderer, out):
+    world, place = "opal-viaduct", "Arch Tracing Yard"
+    open_archive(page, world, "Viaduct Camera Obscura")
+    page.get_by_role("button", name="Visit " + place, exact=True).click()
+    assert ground_caption(page) == [0, None]
+    for point in [(18.2, 10.68), (19.22, 10.68), (22, 11.55)]:
+        walk(page, point)
+    face(page, math.pi)
+    assert ground_caption(page) == [0, place]
+    records = [download(page, world, place, out/"tracing-bench.png")]
+    for point in [(23.85, 11.62), (23.85, 12.4), (23.85, 13.46)]:
+        walk(page, point)
+    face(page, math.pi)
+    assert ground_caption(page) == [0, None]
+    records.append(download(page, world, None, out/"tracing-north-gate.png"))
+    print(f"PASS {renderer} {place}", flush=True)
+    return records
+
+
 def check_endpaper_court(page, renderer, out):
     world, place = "cinder-library", "Marbled Endpaper Court"
     open_archive(page,world,place)
@@ -2548,6 +2567,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_carrier(page,renderer,out))
     records.extend(check_rain_court(page,renderer,out))
     records.extend(check_obscura(page,renderer,out))
+    records.extend(check_tracing_yard(page,renderer,out))
     records.extend(check_endpaper_court(page,renderer,out))
     records.extend(check_glaze_yard(page,renderer,out))
     records.extend(check_seed_exchange(page,renderer,out))
