@@ -1,4 +1,5 @@
 import {kilnWalk} from "./seoul-kiln-walk.js";
+import {seedWalk} from "./rain-gardens-seed-walk.js";
 import {glazeWalk} from "./kiln-glaze-walk.js";
 import {bicycleWalk} from "./montreal-bicycle-walk.js";
 import {courtyardWalk} from "./gyumri-courtyard-walk.js";
@@ -33,7 +34,8 @@ const walks = {
   harbor: quayWalk,
   "cloudbell-conservatory": overflowWalk,
   "reedline-conservatory": weaverWalk,
-  "kiln-arcade": glazeWalk
+  "kiln-arcade": glazeWalk,
+  "rain-gardens": seedWalk
 };
 
 export const walkDestinations = Object.entries(walks).map(([world, walk]) => ({world, city:walk.city}));

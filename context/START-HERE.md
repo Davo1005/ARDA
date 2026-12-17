@@ -14,11 +14,17 @@
 
 **Field journal → Landmarks** բաժնում ընտրիր լուսանկարը՝ հենց այդ տեսարժան վայրի դիմաց հայտնվելու համար։ Երևանի կայարանի թևավոր անիվից կարող ես անցնել Մոնրեալի անվագործի ժամացույցի մոտ, հետո **Back to Yerevan** կոճակով վերադառնալ նույն դիրքին ու խոշորացմանը։ Ցանկում կան բոլոր 24 աշխարհները։ **Find a city or landmark** դաշտում գրիր քաղաքի կամ տեսարժան վայրի անվան մի մասը։ Օրինակ՝ `montreal clock` որոնումը գտնում է Մոնրեալի անվագործի ժամացույցը։ [Որոնումը հեռախոսով](../game/verification/arda-cities/montreal-transom-studio/search-phone.png) · [Լուսանկարների ցանկը](../game/verification/arda-worlds/kiln-glaze-walk/landmarks-desktop.png) · [Ցանկը հեռախոսով](../game/verification/arda-worlds/kiln-glaze-walk/landmarks-phone.png)։
 
-**Field journal → Guided walks** բաժնում կա 17 զբոսանք։ Ուղեցույցը բացելիս սլաքն ու հեռավորությունը ցույց են տալիս հաջորդ կետը՝ մինչև առաջին քայլը։
+**Field journal → Guided walks** բաժնում կա 18 զբոսանք։ Ուղեցույցը բացելիս սլաքն ու հեռավորությունը ցույց են տալիս հաջորդ կետը՝ մինչև առաջին քայլը։
 
 Զբոսնելիս մոտեցիր տեսարժան վայրին ու նայիր դրա կողմը։ Խաղը ցույց կտա անունը և մի մանրուք, որը կարող ես գտնել կադրում։ Երևանում փորձիր հաշվել կայարանի թևավոր անիվի ութ ճաղերը։ Մելբուռնում փնտրիր A և R տառերի միջև հինգ ոսկեգույն գծերը։ Խաղային տեսարանի վրա սեղմիր **P**, որ քայլելիս պահես հենց այդ պահին երևացող կադրը՝ վայրի անունով։ Հեռախոսով օգտվիր **Save postcard** կոճակից։ **Scenic view** կոճակն անմիջապես տանում է նույն դիրքը։ [P ստեղնով պահված 24 բացիկները](../game/verification/arda-worlds/cloudbell-fern-nursery/world-postcards.jpg) · [24 տեսարժան վայրերի կադրերը](../game/verification/arda-worlds/scenic-field-notes/landmarks.jpg) · [Առաջին այցը հեռախոսով](../game/verification/arda-worlds/scenic-field-notes/walk-in-phone.png)։
 
 Եթե ցանկանում ես նորից ներբեռնել բացիկը, մտիր **Field journal → Show → Postcards**։ Բացիր վերջին կամ ամրացված բացիկն ու ընտրիր **Download PNG**։ Ամրացված բացիկը հասանելի է նույն բրաուզերում նաև խաղից դուրս գալուց հետո։ [Ամրացված բացիկը հեռախոսով](../game/verification/arda-worlds/kiln-mosaic-setters-workshop/journal-download.png)։
+
+## Rain Gardens-ի սերմերի զբոսանքը
+
+Բացիր [Rain Gardens-ը](http://127.0.0.1:5081/?world=rain-gardens) ու ընտրիր **Explore world → Seed walk**։ Պահարանի երեք փաթեթների վրայի գծերը համեմատիր ծաղկանոցների ցուցանակների հետ․ մեկ գիծը նարնջագույն վաղենակինն է, երկուսը՝ կապույտ տերեփուկինը, երեքը՝ վարդագույն կոսմոսինը։ Փայտե անցումներով շրջանցիր կապույտ մարգը և վերջում սալապատ ճանապարհով դուրս եկ հյուսիսային դարպասից։ Ընդհատված զբոսանքը շարունակելու համար օրագրում ընտրիր **Guided walks → Rain Gardens → Resume walk**։ [Երթուղու կադրերը](../game/verification/arda-worlds/rain-gardens-seed-walk/seed-walk.jpg)։
+
+Բոլոր 24 աշխարհներում տեսարանի վերևի աջ անկյունում կա **Expand view** կոճակ։ Ստեղնաշարով նույնը կարող ես անել **F**-ով։ Մեծացված տեսարանում կարող ես շարժվել, միացնել **2×** խոշորացումը և **Save postcard** կոճակով պահել ամբողջ կադրը։ **Restore view**-ը կամ **Esc**-ը վերադարձնում է զբոսանքի հուշումներն ու օրագիրը։ [Մեծացված տեսարանը հեռախոսով](../game/verification/arda-worlds/rain-gardens-seed-walk/expanded-phone.png)։
 
 ## Alpine Observatory-ի լուսաթիթեղների պահարանը
 

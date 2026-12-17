@@ -153,6 +153,21 @@ inspectionHeading.addEventListener("click",()=>{
   inspection.faceNorth();
   inspectionView.focus({preventScroll:true});
 });
+const expandViewButton=element("inspect-expand");
+
+function setExpandedView(expanded) {
+  inspectionPanel.classList.toggle("expanded-view",expanded);
+  const action=expanded ? "Restore view" : "Expand view";
+  expandViewButton.setAttribute("aria-label",action);
+  expandViewButton.title=action+" (F)";
+}
+
+expandViewButton.addEventListener("click",()=>{
+  if(!inspection?.ready)return;
+  setExpandedView(!inspectionPanel.classList.contains("expanded-view"));
+  focusInspectionAfterTravel();
+});
+
 const explorePace=element("inspect-pace");
 const exploreTouch=connectExploreTouch(element("inspect-touch"),explorePace);
 const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
@@ -261,6 +276,8 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   const current=inspection;
   inspection=null;
   if(!current)return;
+  setExpandedView(false);
+  expandViewButton.hidden=true;
   clearMagnifier();
   current.exhibitSwitch?.close();
   previousCityButton.hidden=true;
@@ -471,6 +488,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     draw(firstFrame);
     current.ready=true;
+    expandViewButton.hidden=false;
     magnifyButton.disabled=false;
     current.magnify=on=>{
       if(inspectionArena.exploreMagnified===on)return;
@@ -538,6 +556,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   }catch{
     if(inspection===current){
       current.failed=true;
+      setExpandedView(false);
+      expandViewButton.hidden=true;
       clearVisitPlaces();
       current.exhibitSwitch?.close();
       clearMagnifier();
@@ -557,9 +577,17 @@ for(const id of ["inspect-lobby","inspect-waiting"]){
 element("inspect-close").addEventListener("click",()=>closeInspection());
 inspectionPanel.addEventListener("cancel",event=>{
   event.preventDefault();
-  if(!journal.escape()&&!walkGuide.escape())closeInspection();
+  if(inspectionPanel.classList.contains("expanded-view"))expandViewButton.click();
+  else if(!journal.escape()&&!walkGuide.escape())closeInspection();
 });
 inspectionPanel.addEventListener("close",()=>{if(!inspectionPanel.open&&inspection)closeInspection()});
+inspectionPanel.addEventListener("keydown",event=>{
+  if(event.code!=="KeyF" || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey ||
+     !inspection?.ready || !event.target.matches("button, canvas"))return;
+  event.preventDefault();
+  if(!event.repeat)expandViewButton.click();
+});
+
 inspectionView.addEventListener("keydown",event=>{
   if(event.altKey||event.metaKey)return;
   if(event.code==="KeyN" && !event.ctrlKey && inspection?.ready){

@@ -89,6 +89,8 @@ export function connectExplorePostcard(view, button, status, preview) {
   button.addEventListener("click", async () => {
     const visit = current;
     if (!visit || button.disabled) return;
+    // Keep walking and camera shortcuts available while the PNG is being encoded.
+    if (document.activeElement === button) view.focus({preventScroll:true});
     button.disabled = true;
     status.textContent = "";
     try {

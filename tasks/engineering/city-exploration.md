@@ -505,10 +505,17 @@ Glaze walk follows the low clay board, the upright glazed samples and the left m
 
 Visit Maple Transom Studio opens at the market door. The red and amber glass and the full-size drawing share three veins and a notch on the right edge. The second door leads toward the bicycle delivery yard. Two players crossed both ways in one room, then retraced the four Bicycle walk stops. In the field journal, search either a city or a landmark name among the 24 photographed destinations. [Released studio](../../game/verification/arda-cities/montreal-transom-studio/studio-walk.jpg) · [Two-player visit](../../game/verification/arda-cities/montreal-transom-studio/two-player-route.json) · [Release checks](../../game/verification/arda-cities/montreal-transom-studio/playtest.json)
 
-## Next in line
+## Rain Gardens seed walk and expanded camera
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | RAIN-GARDENS-SEED-WALK | Exploration UI · PM 10 | Walk from the seed-packet cabinet to the calendula, cornflower and cosmos beds. Match the one, two and three tally marks on the packets to the plant labels. Lead both teams through the crossings to the north gate. Start and resume the walk from the field journal on desktop and phone. |
+| WORLD-EXPANDED-VIEW | Exploration UI · PM 10 | Enlarge the walking view in every world with a camera button or F. Keep the same footing, heading, lens and current walk when returning. Let touch players move, magnify and save the enlarged native frame. Check the control in portrait, in a room preview and on keyboard. |
 
-The [four-stop route study](../../game/verification/arda-worlds/rain-gardens-seed-exchange/seed-walk-study.json) follows the timber crossings to the north gate. Both teams reached all four viewpoints in both directions. The next implementation connects these stops to the player’s guide and journal.
+Seed walk follows the four reading points from the packet cabinet through the trial beds. The two outside corners clear the cornflower bed when players turn from either approach. The walk can be resumed from Guided walks. Expand view enlarges the native camera in all 24 worlds while keeping the lens, footing and current walk. [Seed walk photographs](../../game/verification/arda-worlds/rain-gardens-seed-walk/seed-walk.jpg) · [Touch view](../../game/verification/arda-worlds/rain-gardens-seed-walk/expanded-phone.png) · [Release tests](../../game/verification/arda-worlds/rain-gardens-seed-walk/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| OPAL-ARCH-TRACING-YARD | World design · PM 06 | Open a sheltered stonecutter’s yard between the camera obscura terrace and the viaduct passage. Compare a seven-stone arch and its contrasting keystone with a full-size radial drawing. Count the joints and find the centerline on desktop and phone. Both teams must reach both entrances and continue to the obscura and bridge without blocking the old paths. |

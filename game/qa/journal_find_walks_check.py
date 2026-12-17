@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "rain-gardens": "Seed walk",
     "kiln-arcade": "Glaze walk",
     "cloudbell-conservatory": "Overflow walk",
     "harbor": "Quay walk",
@@ -109,13 +110,13 @@ def check(browser, origin, width, height, output):
         }""")
         assert initial["firstButtonFullyVisible"] and initial["journalCanvas"]>=64 and initial["arrowsReachable"], initial
         # The last walk can be brought into view inside the scrolling journal and tapped.
-        action("kiln-arcade").scroll_into_view_if_needed()
-        assert action("kiln-arcade").evaluate("""b => {
+        action("rain-gardens").scroll_into_view_if_needed()
+        assert action("rain-gardens").evaluate("""b => {
             const r=b.getBoundingClientRect(), p=b.closest('#field-journal').getBoundingClientRect();
             return r.height>=44 && r.top>=p.top && r.bottom<=p.bottom+1 &&
                 b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
         }""")
-        photo("glaze-directory")
+        photo("seed-directory")
     else:
         menu.focus()
         page.keyboard.press("Tab")
@@ -134,6 +135,12 @@ def check(browser, origin, width, height, output):
 
     start("kestrel-cableway", "Kestrel Cableway")
     expect(stop).to_have_text("Stop 1 of 3 · Carrier window")
+    activate(back)
+    ready(page, "Seoul")
+    assert pose() == original
+
+    start("rain-gardens", "Rain Gardens")
+    expect(stop).to_have_text("Stop 1 of 4 · Seed packet cabinet")
     activate(back)
     ready(page, "Seoul")
     assert pose() == original
@@ -243,7 +250,8 @@ def check(browser, origin, width, height, output):
         return archived
 
     for world, city, room_id in (("melbourne", "Melbourne", "book-exchange"),
-                                 ("kiln-arcade", "Kiln Arcade", "mosaic-setters-workshop")):
+                                 ("kiln-arcade", "Kiln Arcade", "mosaic-setters-workshop"),
+                                 ("rain-gardens", "Rain Gardens", "seed-exchange")):
         page.route("**/api/arena?world=" + world, without_room(room_id))
         journal("walks")
         activate(action(world))

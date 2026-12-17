@@ -358,7 +358,15 @@
     </dialog>
     <p id="journal-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p id="postcard-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-arrival-text inspect-hint"></canvas>
+    <div class="inspection-frame">
+      <canvas id="inspect-view" tabindex="0" aria-label="World exploration" aria-describedby="inspect-arrival-text inspect-hint"></canvas>
+      <button id="inspect-expand" type="button" class="dark-button" aria-label="Expand view" aria-keyshortcuts="F" aria-controls="inspect-view" title="Expand view (F)" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path class="expand-icon" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+          <path class="restore-icon" d="M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6"/>
+        </svg>
+      </button>
+    </div>
     <div id="inspect-touch" role="group" aria-label="Touch exploration controls">
       <div role="group" aria-label="Movement">
         <select id="inspect-pace" aria-label="Movement mode">

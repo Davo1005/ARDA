@@ -35,7 +35,7 @@ def check_touch(browser, origin):
     page.locator("#inspect-lobby").tap()
     visit = page.locator("#inspect-place")
     visit.tap()
-    page.wait_for_function("document.querySelector('#inspect-hint').textContent.startsWith('Choose Walk')")
+    page.wait_for_function("window.observedPose && !document.querySelector('#inspect-postcard').disabled")
     assert page.locator("#journal-progress").inner_text().startswith("0/")
     cdp = context.new_cdp_session(page)
 

@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "rain-gardens": {
+        "label": "Seed walk", "start": [23, 15], "first_floor": 0, "journal_city": "Rain Gardens",
+        "stops": [("Seed packet cabinet", [27.75, 14.92]), ("Calendula · one mark", [29.12, 10.84]),
+                  ("Cornflower · two marks", [29.16, 14.68]), ("Cosmos · three marks", [28.95, 19.07])],
+    },
     "kiln-arcade": {
         "label": "Glaze walk", "start": [12, 18], "first_floor": 0, "journal_city": "Kiln Arcade",
         "stops": [("Stamped greenware", [14, 19.35]), ("Fired glaze samples", [18.65, 22.31]),
@@ -309,7 +314,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     else:
         open_walk()
     wait_at(stops[0][1])
-    if world in ("kiln-arcade", "cloudbell-conservatory", "harbor", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+    if world in ("rain-gardens", "kiln-arcade", "cloudbell-conservatory", "harbor", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert abs(feet()[1] - route["first_floor"]) < .001
         check_scenic_return()
     follow_to(labels[2], stops[1][1], route.get("second_floor", 0))
@@ -331,8 +336,8 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         assert title.inner_text() == labels[2] and abs(feet()[1] - 1.6) < .01
     for index in range(2, len(stops)):
         follow_to(labels[index + 1], stops[index][1], route.get("third_floor", 0) if index == 2 else 0)
-        if world in ("marrakesh", "montreal", "seoul") and index == 2:
-            # The third stop is inside. Resume there and reach the fourth on foot.
+        if world in ("rain-gardens", "marrakesh", "montreal", "seoul") and index == 2:
+            # Resume at the third stop and reach the fourth on foot.
             page.locator("#inspect-close").click()
             lobby.click()
             toggle.wait_for()
@@ -378,12 +383,16 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         room_id, sign = yard_signs[world]
         rooms = page.request.get(origin + "/api/arena?world=" + world).json()["rooms"]
         assert (sign in finish_clue) == any(room["id"] == room_id for room in rooms)
-    if world in ("kiln-arcade", "cloudbell-conservatory", "harbor", "yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+    if world in ("rain-gardens", "kiln-arcade", "cloudbell-conservatory", "harbor", "yerevan", "cape-town", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
         assert len(scenic_detours) == 1
     if phone:
+        if world == "rain-gardens":
+            assert "north through the gate" in finish_clue
+            for phrase in ("the end of the blue bed", "the three-mark stake"):
+                assert any(phrase in cue for cue in checked_clues), (phrase, checked_clues)
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        if world in ("kiln-arcade", "cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+        if world in ("rain-gardens", "kiln-arcade", "cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",

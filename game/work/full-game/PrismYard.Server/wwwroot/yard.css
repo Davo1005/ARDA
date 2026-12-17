@@ -345,19 +345,27 @@ dialog dd{margin:0;font-size:14px}
 @media (any-pointer: coarse) {
   #journal-places button { min-height: 44px; }
 }
-#inspect-panel:has(#field-journal:not([hidden])) #inspect-view { height: clamp(120px, calc(65dvh - 160px), 650px); }
+#inspect-panel:has(#field-journal:not([hidden])) .inspection-frame { height: clamp(120px, calc(65dvh - 160px), 650px); }
 @media (min-width: 900px) and (pointer: fine) {
   #field-journal:is(.journal-walks,.journal-landmarks) { max-height: min(40dvh, 340px); }
-  #inspect-panel:has(#field-journal:is(.journal-walks,.journal-landmarks):not([hidden])) #inspect-view { height: clamp(120px, calc(59dvh - 160px), 650px); }
+  #inspect-panel:has(#field-journal:is(.journal-walks,.journal-landmarks):not([hidden])) .inspection-frame { height: clamp(120px, calc(59dvh - 160px), 650px); }
 }
 #journal-status, #postcard-status { margin: 0; color: var(--cyan); font: 13px/1.5 var(--mono); }
 #journal-status:not(:empty), #postcard-status:not(:empty) { margin-bottom: 8px; }
 #inspect-title { margin: 0 auto 0 0; font-size: clamp(24px,3vw,34px); }
-#inspect-view { display: block; width: 100%; height: clamp(180px,calc(100dvh - 160px),900px); background: var(--panel); cursor: grab; touch-action: none; user-select: none; }
+.inspection-frame { position: relative; width: 100%; height: clamp(180px,calc(100dvh - 160px),900px); }
+#inspect-expand {
+  position: absolute; top: 6px; right: 6px; display: grid; place-items: center;
+  width: 44px; height: 44px; margin: 0; padding: 0; color: #fff8e8;
+  background: #1a2825e8; border: 1px solid #a4b7ac; border-radius: 3px;
+}
+#inspect-expand .restore-icon, .expanded-view #inspect-expand .expand-icon { display: none; }
+.expanded-view #inspect-expand .restore-icon { display: block; }
+#inspect-view { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: var(--panel); cursor: grab; touch-action: none; user-select: none; }
 @media (pointer: fine) {
   #inspect-panel[open]:has(#station-walk:not([hidden])) { display: flex; flex-direction: column; }
-  #inspect-panel:has(#station-walk:not([hidden])) > :not(#inspect-view) { flex: none; }
-  #inspect-panel:has(#station-walk:not([hidden])) #inspect-view { flex: 0 1 auto; min-height: 64px; }
+  #inspect-panel:has(#station-walk:not([hidden])) > :not(.inspection-frame) { flex: none; }
+  #inspect-panel:has(#station-walk:not([hidden])) .inspection-frame { flex: 0 1 auto; min-height: 64px; }
 }
 #inspect-view[data-dragging] { cursor: grabbing; }
 #inspect-heading { min-width: 12ch; padding: 4px 6px; white-space: nowrap; font: 13px/1.5 var(--mono); color: var(--paper); }
@@ -403,8 +411,8 @@ dialog dd{margin:0;font-size:14px}
 #inspect-touch { display: none; }
 @media (any-pointer: coarse) {
   #inspect-panel[open] { display: flex; flex-direction: column; height: min(860px, calc(100dvh - 24px)); }
-  #inspect-panel > :not(#inspect-view):not(#field-journal) { flex: none; }
-  #inspect-panel #inspect-view { flex: 1 1 0; height: 0; min-height: 64px; }
+  #inspect-panel > :not(.inspection-frame):not(#field-journal) { flex: none; }
+  #inspect-panel .inspection-frame { flex: 1 1 0; height: 0; min-height: 64px; }
   #field-journal { min-height: 60px; flex-shrink: 1; }
   #inspect-touch, #inspect-touch > div { display: flex; align-items: center; gap: 5px; }
   #inspect-touch { flex-wrap: wrap; justify-content: space-between; margin-top: 8px; }
@@ -428,6 +436,17 @@ dialog dd{margin:0;font-size:14px}
   #station-walk-restart { position: absolute; top: 6px; right: 8px; min-height: 44px; }
 }
 
+#inspect-panel[open].expanded-view {
+  display: flex; flex-direction: column; box-sizing: border-box;
+  width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0;
+  padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  border: 0; border-radius: 0;
+}
+#inspect-panel.expanded-view .inspect-toolbar { flex: none; justify-content: flex-end; gap: 6px; margin: 0 0 6px; padding: 0; border: 0; }
+#inspect-panel.expanded-view .inspect-toolbar > :not(#inspect-magnify):not(#inspect-postcard):not(.exhibit-switch),
+#inspect-panel.expanded-view :is(#station-walk,#field-journal,#inspect-hint,#journal-status) { display: none; }
+#inspect-panel[open].expanded-view .inspection-frame { flex: 1 1 0; min-height: 0; }
 @media (any-pointer: coarse) and (max-width: 360px) {
   #inspect-title { font-size: 20px; line-height: 1.12; }
   .inspect-destination { gap: 2px 8px; }
