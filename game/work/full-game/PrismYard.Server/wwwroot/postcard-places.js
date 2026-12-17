@@ -34,6 +34,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "calcada-pavers-yard": enclosure(3.32, 7.98, 22.64, 28.01, 3.6, 3.625),
   "salt-grading-shed": enclosure(-19.75, -12.05, -8.64, -1.27, 0, .025),
   "stockholm-chart-print-room": enclosure(-8.81, -5.01, -3.58, 2.03, 0, .025),
   "instrument-makers-bench": enclosure(-25.30, -19.80, 2.55, 7.53, 0, .025),
@@ -124,6 +125,7 @@ export function locatePostcardPlaces(layout, landmark) {
     addFurnishedRoom("stockholm-chart-print-room", "Chart Print Room");
   }
   if (layout.world === "lisbon") {
+    addFurnishedRoom("calcada-pavers-yard", "Calçada Paver’s Yard");
     add("padaria-do-mercado", "Padaria do Mercado");
     add("oficina-do-azulejo", "Oficina do Azulejo");
   }

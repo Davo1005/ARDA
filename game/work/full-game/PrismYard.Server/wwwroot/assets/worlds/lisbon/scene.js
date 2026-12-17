@@ -1,3 +1,4 @@
+import {withPaversYard} from "./pavers-yard.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import { worldScene as district } from "./hillside-quarter.js";
 import { marketArchBacking } from "./market-arches.js";
@@ -44,7 +45,7 @@ const market = {
 };
 
 const studios = marketStudioSigns(tilePaintersStudio(market));
-const waterfront = upperSquareDirections(funicularLookout(riverfront(padariaDoMercado(casaDoAzulejo(studios)))));
+const waterfront = withPaversYard(upperSquareDirections(funicularLookout(riverfront(padariaDoMercado(casaDoAzulejo(studios))))));
 const oppositeBank = withOppositeBank(waterfront);
 // Align the bridge tower with the south arch as seen from the eastern street.
 const bankYawOffset = -0.49;

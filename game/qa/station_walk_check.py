@@ -298,6 +298,11 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             wait_at(stops[index][1])
             assert title.inner_text() == labels[index + 1]
     assert page.locator("#station-walk-restart").is_visible()
+    finish_clue = page.locator("#station-walk-clue").inner_text()
+    if world == "lisbon":
+        rooms = page.request.get(origin + "/api/arena?world=lisbon").json()["rooms"]
+        has_yard = any(room["id"] == "calcada-pavers-yard" for room in rooms)
+        assert ("PEDRA" in finish_clue) == has_yard
     if world in ("yerevan", "cape-town", "saffron-tideworks"):
         assert len(scenic_detours) == 1
     if phone:
@@ -348,7 +353,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
     if evidence:
         record = dict(world=world, input="touch" if phone else "keyboard", stops=names,
                       feet=positions, hiddenAndReopened=True, resumedFromFirstStop=True,
-                      reloadedCompleted=True, replayed=True, browserErrors=errors)
+                      reloadedCompleted=True, replayed=True, finishClue=finish_clue, browserErrors=errors)
         if scenic_detours:
             record["scenicDetours"] = scenic_detours
         if loft_return is not None:

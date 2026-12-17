@@ -28,6 +28,37 @@ def check(browser, origin, phone):
     def pose():
         return page.evaluate("window.dragPose")
 
+    def check_magnifier_gesture():
+        box = view.bounding_box()
+        cx = round(box["x"] + box["width"] / 2)
+        cy = round(box["y"] + box["height"] / 2)
+        zoom = page.locator("#inspect-magnify")
+        initial = pose()
+        expect(zoom).to_have_attribute("aria-pressed", "false")
+        if phone:
+            def pair(radius, offset=0):
+                return [{"id": 1, "x": cx-radius+offset, "y": cy},
+                        {"id": 2, "x": cx+radius+offset, "y": cy}]
+
+            touch("touchStart", pair(25))
+            # Two fingers moving together should neither turn nor magnify.
+            touch("touchMove", pair(25, 10))
+            expect(zoom).to_have_attribute("aria-pressed", "false")
+            touch("touchMove", pair(53, 10))
+            expect(zoom).to_have_attribute("aria-pressed", "true")
+            touch("touchMove", pair(25, 10))
+            expect(zoom).to_have_attribute("aria-pressed", "false")
+            touch("touchCancel", [])
+            assert page.evaluate("visualViewport.scale") == 1
+        else:
+            page.mouse.move(cx, cy)
+            page.mouse.wheel(0, -120)
+            expect(zoom).to_have_attribute("aria-pressed", "true")
+            page.mouse.wheel(0, -120)
+            page.mouse.wheel(0, 120)
+            expect(zoom).to_have_attribute("aria-pressed", "false")
+        expect_turn(initial, 0)
+
     def expect_turn(start, angle):
         page.wait_for_function("""([start, angle]) => {
             const d = dragPose[3] - start - angle;
@@ -59,6 +90,7 @@ def check(browser, origin, phone):
         press("#inspect-lobby")
         expect(page.locator("#inspect-postcard")).to_be_enabled()
         press("#inspect-scenic")
+        check_magnifier_gesture()
         angles = []
         for zoom in [1, 2]:
             if zoom == 2:
@@ -83,7 +115,8 @@ def check(browser, origin, phone):
                 page.mouse.move(x0, y)
             angles.append(expect_turn(start, (x1 - x0) * math.pi / width / zoom))
             assert view.get_attribute("data-dragging") is None
-        records.append({"world": world["key"], "revision": world["mapRevision"], "dragRadiansAt1xAnd2x": angles})
+        records.append({"world": world["key"], "revision": world["mapRevision"],
+                        "gestureZoomLevels": [1, 2, 1], "dragRadiansAt1xAnd2x": angles})
         press("#inspect-close")
     assert len(records) == len({r["world"] for r in records}) == 24
     if phone:
@@ -134,4 +167,4 @@ if __name__ == "__main__":
     if args.evidence:
         args.evidence.parent.mkdir(exist_ok=True, parents=True)
         args.evidence.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print(f"PASS {args.device} drag turning at 1× and 2× in all {len(result['worlds'])} worlds")
+    print(f"PASS {args.device} gesture zoom and drag turning at 1× and 2× in all {len(result['worlds'])} worlds")

@@ -1779,6 +1779,123 @@ def check_salt_grading_shed(page, renderer, out):
     return records
 
 
+def paver_stones(path, frame, pose, finished):
+    """Read the empty socket and the two basalt keys from the native magnified frame."""
+    samples = ({"seated key": (6.747741,5.027560,27.192050), "limestone": (6.735822,5.129731,27.246653)}
+               if finished else {"empty socket": (4.727741,4.999036,27.234498), "loose key": (5.169709,4.992307,27.168360)})
+    px,py,pz,yaw = pose
+    width,height = frame
+    focal = 2*min(.77*width,1.25*height)
+    with Image.open(path) as image:
+        image = image.convert("RGB")
+    readings = {}
+    for name,(x,y,z) in samples.items():
+        dx,dz = x-px,z-pz
+        depth = dx*math.sin(yaw)+dz*math.cos(yaw)
+        sx = round(width/2+focal*(dx*math.cos(yaw)-dz*math.sin(yaw))/depth-.5)
+        sy = round(height/2-focal*(y-py-1.33)/depth-.5)
+        assert 1<=sx<width-1 and 1<=sy<height-1, (path.name,name,sx,sy)
+        rgb = ImageStat.Stat(image.crop((sx-1,sy-1,sx+2,sy+2))).median
+        if name.endswith("key"):
+            assert max(rgb)<115 and max(rgb)-min(rgb)<22, (name,rgb)
+        else:
+            assert min(rgb)>90 and rgb[0]-rgb[2]>18, (name,rgb)
+        readings[name] = {"pixel":[sx,sy],"rgb":rgb}
+    return readings
+
+
+def check_pavers_yard(page, renderer, out):
+    world, yard, lookout = "lisbon", "Calçada Paver’s Yard", "Miradouro do Ascensor"
+    game = Path(__file__).resolve().parents[1]
+    fixtures = game / "work/full-game/checks/CityDistrictRoutes/place-routes.json"
+    fixture = json.loads(fixtures.read_bytes())["lisbon-calcada-pavers-yard"]
+    passage = fixture["walk"]
+    exits = json.loads((game/"verification/arda-worlds/lisbon-calcada-pavers-yard/route-study.json").read_bytes())["continuations"]
+    records = []
+    open_archive(page,world,lookout)
+
+    def photo(label,caption,heading=None):
+        if heading is not None:
+            face(page,heading)
+        card = download(page,world,caption,out/f"calcada-{label}.png")
+        records.append(card)
+        return card
+
+    page.locator("#inspect-scenic").click()
+    photo("caravel","Caravel azulejos")
+    page.locator("#inspect-place").click()
+    page.wait_for_function("Math.hypot(postcardPose[0]+18,postcardPose[2]-15.45)<.02")
+    assert page.evaluate("postcardSoftware") == (renderer=="software")
+    # Follow the original painted direction signs to Casa and return through its balcony stair.
+    from lisbon_wayfinding_check import EAST_READ, SIGN, WALK, WEST_READ
+    approach = [(-18,18.6),*WALK[:WALK.index(EAST_READ)+1],(7.98,28.8),(9,28.75),*fixture["amber"]]
+    for pt in approach:
+        if pt==[2.25,29.56]:
+            face(page,math.pi/2)
+            for tx in [-1.5,-.75,0,.75,1.5]:
+                walk(page,(tx,29.56))
+        # Recenter between the close rails before stepping off the balcony stair.
+        if pt==[20.15,30.85]:
+            for tx in [17.75,18.75,19.25,19.75]:
+                walk(page,(tx,30.85))
+        walk(page,pt)
+        if pt in [WEST_READ,EAST_READ]:
+            px,_,pz,_ = page.evaluate("postcardPose")
+            photo("sign-west" if pt==WEST_READ else "sign-east",None,math.atan2(SIGN[0]-px,SIGN[1]-pz))
+        if list(pt)==[11.87,31.6]:
+            y,place = ground_caption(page)
+            assert abs(y-6.97)<.025 and place is None, (pt,y,place)
+            photo("casa-balcony",None,math.pi/2)
+    photo("lane-gate",None,-math.pi/2)
+    for x,z in passage:
+        walk(page,(x,z))
+        if (x,z) in [(7.98,25.61),(4.58,22.64)]:
+            continue
+        expected = yard if 3.32<x<7.98 and 22.64<z<28.01 else None
+        y,place = ground_caption(page)
+        assert abs(y-3.6)<.025 and place==expected, (x,z,y,place)
+        if (x,z)==(5.65,23.93):
+            photo("pair",yard,0)
+        if z!=24.68:
+            continue
+        finished = x>5.65
+        label = "finished" if finished else "working"
+        photo(label+"-panel",yard,0)
+        cx = 6.88 if finished else 4.85
+        walk(page,(cx,25.45))
+        px,_,pz,_ = page.evaluate("postcardPose")
+        card = photo(label,yard,math.atan2(cx-px,27.22-pz))
+        close,error = magnified_postcard(page,world,yard,out/f"calcada-{label}-2x.png",card["pose"])
+        close["centeredCropError"] = error
+        close["stoneSamples"] = paver_stones(out/close["file"],close["frame"],close["pose"],finished)
+        records.append(close)
+    photo("square-gate",None,0)
+    street = exits["fromSquareGateThroughLookoutToStreet"]
+    for pt in street:
+        walk(page,pt)
+        if pt==[-18,21.55]:
+            photo("lookout",lookout,math.pi)
+    assert ground_caption(page)==[0,None],ground_caption(page)
+    for pt in [*reversed(street[:-1]),*reversed(passage),*exits["fromCalcadaGateThroughTileStudioToStreet"]]:
+        walk(page,pt)
+        if pt==[.36,1.1]:
+            photo("studio","Oficina do Azulejo",math.pi/2)
+    photo("market-street",None,0)
+    limits = page.evaluate("""async () => {
+      const {locatePostcardPlaces}=await import('/postcard-places.js');
+      const layout=postcardLayout,at=locatePostcardPlaces(layout,postcardLandmark);
+      const previous=locatePostcardPlaces({...layout,rooms:layout.rooms.filter(r=>r.id!=='calcada-pavers-yard')},postcardLandmark);
+      return [[[8,25.61],[7.98,25.61],[7.96,25.61],[4.58,22.66],[4.58,22.64],[4.58,22.62],
+        [5.65,27.22],[3.32,25.32],[5.65,23.93,0],[5.65,23.93,3.65],[5.65,23.93,3.55]]
+        .map(([x,z,y=3.6])=>at({x,y,z})??null),
+        [[4.85,25.45,3.6],[-18,21.55,3.6],[.36,1.1,0],[11.87,31.6,6.97]].map(([x,z,y])=>previous({x,y,z})??null)];
+    }""")
+    assert limits==[[None,None,yard,yard,None,None]+[None]*5,[None,lookout,"Oficina do Azulejo",None]],limits
+    records[-1]["gatesBenchFloorAndArchiveChecked"] = True
+    print(f"PASS {renderer} {yard}",flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -1889,6 +2006,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_instrument_bench(page,renderer,out))
     records.extend(check_chart_print_room(page,renderer,out))
     records.extend(check_salt_grading_shed(page,renderer,out))
+    records.extend(check_pavers_yard(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

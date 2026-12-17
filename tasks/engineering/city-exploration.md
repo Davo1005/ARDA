@@ -403,10 +403,24 @@ The three-grain arrow at the east landing points to the SALT door. At the sortin
 
 The twelfth guided walk starts on the west side of the bridge and ends at the tide gauge. The journal offers it from all 24 worlds in lobby Explore. A saved bridge checkpoint returns to the 2 m deck, where the next clue points toward the grading shed. [Phone guide](../../game/verification/arda-worlds/saffron-salt-grading-shed/guide-phone.jpg) · [Release checks](../../game/verification/arda-worlds/saffron-salt-grading-shed/playtest.json)
 
-## Next in line
+## Inspect details in all 24 worlds
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| WORLD-GESTURE-MAGNIFIER | Exploration UI · PM 10 | Spread two fingers on the world view to inspect detail at 2×, then pinch back to 1×. Use the wheel over the view on desktop. Preserve the player's feet, heading, scene and postcard framing. Check all 24 worlds, cancellation and walking while turning with one finger. |
+
+## Lisbon calçada paver’s yard
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | LISBON-CALCADA-PAVERS-YARD | Environment art · PM 06 | Follow the existing calçada lane from the tiled neighbourhood to a paver’s yard. Compare a partly laid black-and-white stone wave against a completed panel. At 2× identify the empty socket and its matching loose keystone. Check both entrances, the old lookout and a return to the street from each team spawn. |
 
-The trial yard occupies part of the 3.6 m lookout terrace. Both teams can approach from the original tiled house and return through the existing lookout or tile studio. Next, integrate the marked doors and paving exhibit with the playable Lisbon map. [Terrace study](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/route-study.json) · [Paving detail](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/paver-study.jpg)
+The playable yard links the 3.6 m lookout terrace to the calçada lane. Both PEDRA gates approach the paired wave panels. The old sign can still be read from the lookout and balcony approaches. The Bakery walk guides the player past the projecting house in the delivery lane, then points uphill to the yard. [Yard photographs](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/yard-walk.jpg) · [Two-team routes](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/release-walk.json) · [Release and archive checks](../../game/verification/arda-worlds/lisbon-calcada-pavers-yard/playtest.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| GYUMRI-WHEELWRIGHTS-YARD | Environment art · PM 06 | Walk from the carriage arch to a yard where a wheelwright fits a wooden carriage wheel. Match a loose tapered spoke to an empty socket in the hub, then compare the completed iron-rimmed wheel at 2×. Walk both gates from each team spawn and return past the apricot courtyard, copper shop or pottery workshop. |
+
+The isolated route joins the carriage arch and apricot court. Both teams can pass through either gate and continue to the potter’s wheel or the coppersmith’s lane. [Yard study](../../game/verification/arda-worlds/gyumri-wheelwrights-yard/route-study.json) · [Loose spoke and finished wheel](../../game/verification/arda-worlds/gyumri-wheelwrights-yard/wheel-study.jpg)

@@ -38,16 +38,12 @@ export function connectExploreTouch(group, pace) {
   };
 }
 
-export function connectExploreDragLook(view, turn) {
+export function connectExploreDragLook(view, turn, magnify) {
   let pointerId = null;
   let previousX;
+  let pinchDistance = null;
 
-  // A quick camera swipe must not start a browser fling and swallow the next tap.
-  view.addEventListener("touchmove", event => {
-    if (event.cancelable) event.preventDefault();
-  }, {passive: false});
-
-  function release() {
+  function releaseDrag() {
     if (pointerId === null) return;
     const captured = pointerId;
     pointerId = null;
@@ -55,8 +51,42 @@ export function connectExploreDragLook(view, turn) {
     if (view.hasPointerCapture(captured)) view.releasePointerCapture(captured);
   }
 
+  function separation(touches) {
+    const [a, b] = touches;
+    return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  }
+
+  view.addEventListener("touchstart", event => {
+    if (event.targetTouches.length === 2) {
+      releaseDrag();
+      pinchDistance = separation(event.targetTouches);
+    }
+  }, {passive: true});
+
+  view.addEventListener("touchmove", event => {
+    // Suppress browser fling so the next tap reaches the game.
+    if (event.cancelable) event.preventDefault();
+    if (pinchDistance === null || event.targetTouches.length !== 2) return;
+    const distance = separation(event.targetTouches);
+    const change = distance - pinchDistance;
+    if (Math.abs(change) < Math.max(14, pinchDistance * .18)) return;
+    magnify(change > 0);
+    pinchDistance = distance;
+  }, {passive: false});
+  for (const signal of ["touchend", "touchcancel"]) {
+    view.addEventListener(signal, event => {
+      if (event.targetTouches.length !== 2) pinchDistance = null;
+    });
+  }
+  view.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+        !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    magnify(event.deltaY < 0);
+  }, {passive: false});
+
   view.addEventListener("pointerdown", event => {
-    if (pointerId !== null || event.button !== 0) return;
+    if (pointerId !== null || pinchDistance !== null || event.button !== 0) return;
     event.preventDefault();
     view.focus({preventScroll: true});
     view.setPointerCapture(event.pointerId);
@@ -72,8 +102,11 @@ export function connectExploreDragLook(view, turn) {
   });
   for (const signal of ["pointerup", "pointercancel", "lostpointercapture"]) {
     view.addEventListener(signal, event => {
-      if (event.pointerId === pointerId) release();
+      if (event.pointerId === pointerId) releaseDrag();
     });
   }
-  return release;
+  return () => {
+    releaseDrag();
+    pinchDistance = null;
+  };
 }

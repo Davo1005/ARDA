@@ -151,7 +151,7 @@ const explorePace=element("inspect-pace");
 const exploreTouch=connectExploreTouch(element("inspect-touch"),explorePace);
 const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
   if(inspection?.ready)inspection.camera.turn(inspectionArena.exploreMagnified ? delta/2 : delta);
-});
+},on=>inspection?.magnify?.(on));
 const lobbyInspect=element("inspect-lobby");
 const visitPlace=element("inspect-place");
 const scenicButton=element("inspect-scenic");
@@ -424,10 +424,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     draw(firstFrame);
     current.ready=true;
     magnifyButton.disabled=false;
-    magnifyButton.onclick=()=>{
-      setMagnification(!inspectionArena.exploreMagnified);
+    current.magnify=on=>{
+      if(inspectionArena.exploreMagnified===on)return;
+      setMagnification(on);
       // Keep the camera and animation instant from the displayed frame, including for immediate postcards.
       renderPose(renderedPose,renderedAt);
+    };
+    magnifyButton.onclick=()=>{
+      current.magnify(!inspectionArena.exploreMagnified);
       inspectionView.focus({preventScroll:true});
     };
     current.revision=layout.mapRevision;
@@ -481,7 +485,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     postcard.ready(world,current.name,()=>current.atScenicView ? scenicView.name : postcardPlace(renderedPose));
     element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
-      ? "Choose Walk, Run or Crouch. Hold arrows to move. Drag the view to turn."
+      ? "Choose Walk, Run or Crouch. Hold ↑↓ to move. Drag to turn. Pinch to zoom."
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");
   }catch{
     if(inspection===current){
