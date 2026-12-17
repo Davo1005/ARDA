@@ -1,0 +1,190 @@
+{
+  "world": "montreal",
+  "place": "Maple Transom Studio",
+  "stage": "Isolated opening and route study",
+  "originalMapSha256": "762511870587a9acbc9f0ac14a5dbeab0e6bb29582f0e79c9d0fe913cb2a1aaf",
+  "removedBlock": {"id": "north-workshop", "kind": "building", "x": 8.5, "z": 23, "w": 6, "d": 4.5, "h": 5.7},
+  "addedBlocks": [
+    {"id": "transom-assembly-bench", "kind": "furniture", "x": 8.5, "z": 24.63, "w": 3.98, "d": 0.84, "h": 2.34},
+    {"id": "transom-west-wall", "kind": "studio-wall", "x": 5.62, "z": 23.0, "w": 0.24, "d": 4.02, "h": 5.7},
+    {"id": "transom-north-sill", "kind": "studio-wall", "x": 8.5, "z": 25.13, "w": 6.0, "d": 0.24, "h": 5.7},
+    {"id": "transom-market-left", "kind": "studio-wall", "x": 6.23, "z": 20.87, "w": 1.46, "d": 0.24, "h": 5.7},
+    {"id": "transom-market-right", "kind": "studio-wall", "x": 10.27, "z": 20.87, "w": 2.46, "d": 0.24, "h": 5.7},
+    {"id": "transom-cycle-south", "kind": "studio-wall", "x": 11.38, "z": 21.26, "w": 0.24, "d": 0.54, "h": 5.7},
+    {"id": "transom-cycle-north", "kind": "studio-wall", "x": 11.38, "z": 24.29, "w": 0.24, "d": 1.44, "h": 5.7}
+  ],
+  "addedDoors": [
+    {"id": "transom-market-door", "x": 8, "z": 20.75, "width": 2.08, "height": 2.48, "normal": [0, -1]},
+    {"id": "transom-cycle-door", "x": 11.5, "z": 22.55, "width": 2.04, "height": 2.48, "normal": [1, 0]}
+  ],
+  "addedRoom": {"id": "transom-studio", "x": 8.5, "z": 22.66},
+  "shell": {
+    "originalFootprintXZ": [5.5, 11.5, 20.75, 25.25],
+    "originalRoofElevation": 5.7,
+    "interiorCeilingUnder": 3.08,
+    "northAperture": {"xRange": [6.6, 8.34], "yRange": [0.89, 2.34], "zRange": [25.01, 25.25]}
+  },
+  "exhibits": [
+    {
+      "name": "Maple-leaf stained glass",
+      "centerXYZ": [7.47, 1.6, 24.76],
+      "maxWidth": 1.52,
+      "maxHeight": 1.2,
+      "readingXZ": [7.47, 22.92],
+      "closeXZ": [7.47, 23.52],
+      "yaw": 0
+    },
+    {
+      "name": "Full-size lead-line paper cartoon",
+      "centerXYZ": [9.53, 1.6, 24.76],
+      "maxWidth": 1.52,
+      "maxHeight": 1.2,
+      "readingXZ": [9.53, 22.92],
+      "closeXZ": [9.53, 23.52],
+      "yaw": 0
+    }
+  ],
+  "acceptance": [
+    "Walk from both original team spawns through both door orders and return on foot to the market aisle or winter bicycle workshop.",
+    "Retain the original roof, three west windows and all 16 spawn positions, as well as the green house and every Bicycle walk stop.",
+    "Stand in front of each eye-height panel and see through the left northern daylight opening. Keep the workbench, wall piers and the light-well sill impassable."
+  ],
+  "routeFixture": {
+    "city": "montreal",
+    "room": "transom-studio",
+    "solid": "transom-assembly-bench",
+    "cyan": [[-6, -2], [7, -2], [7, 3], [15.7, 3], [15.7, 15.0], [8, 17.0]],
+    "amber": [[13, 18.6], [8.0, 18.6]],
+    "walk": [[8.0, 19.85], [8.0, 20.75], [8.0, 21.4], [7.47, 22.92], [9.53, 22.92], [10.68, 22.55], [11.5, 22.55], [12.25, 22.55]],
+    "reverseApproaches": {
+      "cyan": [
+        [-6, -2],
+        [7, -2],
+        [7, 3],
+        [15.7, 3],
+        [22.15, 3],
+        [22.65, 7.5],
+        [22.65, 10.5],
+        [22.55, 13.35],
+        [23.62, 14.6],
+        [23.62, 16.5],
+        [23.62, 18.6],
+        [19.8, 18.6],
+        [15.8, 18.6],
+        [13.0, 21.1]
+      ],
+      "amber": [[13, 18.6], [13, 21.1]]
+    }
+  },
+  "continuations": {
+    "viaCycleYard": [
+      [13, 21.1],
+      [15.8, 18.6],
+      [19.8, 18.6],
+      [23.62, 18.6],
+      [23.62, 16.5],
+      [23.62, 14.6],
+      [22.55, 13.35],
+      [22.65, 10.5],
+      [22.65, 7.5],
+      [22.15, 3],
+      [15.7, 3],
+      [14, 3],
+      [7, 3],
+      [7, 0]
+    ],
+    "viaMarket": [[8.0, 17.0], [15.7, 15.0], [15.7, 3.0], [14, 3], [7, 3], [7, 0]]
+  },
+  "movementStudy": {
+    "baselineMapRevision": "024647c9d79e59137a1684c9812c04b94c407835ad65d8097ab4f8ca7f9cd6d6",
+    "isolatedMapRevision": "f8c5c5a4349b6b14af29435bb2aa90de0f95ac04bf39bed28cc91dd3efaa6d1c",
+    "serverAssemblySha256": "3f7061f18e03b5258f808fc22aea3f1b2078fc052f8261d2f9038430053fee2f",
+    "spawnsCompared": 16,
+    "hz": 60,
+    "blockedSolids": 7,
+    "apertureWidths": [
+      {"door": "market", "openingWidthM": 2.08, "centreTravelWidthM": 1.18},
+      {"door": "cycle", "openingWidthM": 2.04, "centreTravelWidthM": 1.14}
+    ],
+    "traversals": [
+      {
+        "team": "cyan",
+        "entry": "market",
+        "exit": "cycle",
+        "crossingM": 10.82,
+        "continuation": "viaCycleYard",
+        "continuationMetres": 47.33,
+        "endXZ": [7, 0.011],
+        "ticks": 3140
+      },
+      {
+        "team": "cyan",
+        "entry": "cycle",
+        "exit": "market",
+        "crossingM": 9.61,
+        "continuation": "viaMarket",
+        "continuationMetres": 34.47,
+        "endXZ": [7, 0.011],
+        "ticks": 3139
+      },
+      {
+        "team": "amber",
+        "entry": "market",
+        "exit": "cycle",
+        "crossingM": 9.22,
+        "continuation": "viaCycleYard",
+        "continuationMetres": 47.33,
+        "endXZ": [7, 0.011],
+        "ticks": 2278
+      },
+      {
+        "team": "amber",
+        "entry": "cycle",
+        "exit": "market",
+        "crossingM": 9.61,
+        "continuation": "viaMarket",
+        "continuationMetres": 34.47,
+        "endXZ": [7, 0.011],
+        "ticks": 1577
+      }
+    ],
+    "originalRoutes": [
+      {"team": "cyan", "route": "Bicycle walk", "matchingTicks": 1736},
+      {"team": "cyan", "route": "Bicycle walk reverse", "matchingTicks": 2308},
+      {"team": "amber", "route": "Bicycle walk", "matchingTicks": 2218},
+      {"team": "amber", "route": "Bicycle walk reverse", "matchingTicks": 1536},
+      {"team": "cyan", "route": "greenHome", "matchingTicks": 873},
+      {"team": "cyan", "route": "market", "matchingTicks": 1058},
+      {"team": "cyan", "route": "stairs", "matchingTicks": 1648}
+    ],
+    "benchContact": [
+      {"exhibit": "Maple-leaf stained glass", "ticks": 180, "stoppedZ": 23.76},
+      {"exhibit": "Full-size lead-line paper cartoon", "ticks": 180, "stoppedZ": 23.76}
+    ]
+  },
+  "nativeSightlines": {
+    "unchangedWholeOldMeshes": 13,
+    "retainedOldInstances": 14,
+    "originalGardenFaces": 352,
+    "removedOriginalBrickFaces": 6,
+    "originalGardenRoofAndWindowsKept": true,
+    "unchangedScenic": "Wheelwright’s clock",
+    "unchangedVisit": "Atelier du Vélo",
+    "newShellFaces": 813,
+    "minimumShellFaceNormal": 3.599999999998049e-05,
+    "gateRays": [
+      {"id": "transom-market-door", "clearAcrossWidthHeightRays": 850},
+      {"id": "transom-cycle-door", "clearAcrossWidthHeightRays": 850}
+    ],
+    "clearNorthLightRays": 49,
+    "views": [
+      {"label": "market door enamel lettering", "eye": [7.65, 1.62, 19.7], "visibleMaterial": "studioLetter", "firstHit": [5.9131, 1.5576, 20.674]},
+      {"label": "cycle door enamel lettering", "eye": [12.68, 1.62, 23.28], "visibleMaterial": "studioLetter", "firstHit": [11.576, 1.5576, 23.9331]},
+      {"label": "inside toward market", "eye": [7.08, 1.62, 21.69], "visibleMaterial": "studioLetter", "firstHit": [6.2916, 1.5567, 21.061]},
+      {"label": "inside toward delivery yard", "eye": [10.41, 1.62, 23.28], "visibleMaterial": "studioLetter", "firstHit": [11.189, 1.6185, 24.2915]},
+      {"label": "lead veins on stained-glass leaf", "eye": [7.47, 1.53, 22.92], "visibleMaterial": "transom-vein", "firstHit": [7.7595, 1.6942, 24.748]},
+      {"label": "pencil veins on full-size drawing", "eye": [9.53, 1.53, 22.92], "visibleMaterial": "transom-drawnVein", "firstHit": [9.8183, 1.6955, 24.754]}
+    ]
+  },
+  "verificationScope": "The tested map changes exist in an isolated copy loaded by the released WorldCatalog. Visual checks use the original scene with the study shell and artwork. Both team spawns, both door orders and all original routes were tested."
+}

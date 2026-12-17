@@ -501,3 +501,5 @@ Glaze walk follows the low clay board, the upright glazed samples and the left m
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | MONTREAL-TRANSOM-STUDIO | World design · PM 06 | Open the existing north workshop as a stained-glass studio. Enter from the covered market and return toward the bicycle delivery yard by a second door. At standing eye height compare an amber and red maple-leaf transom with its full-size paper drawing. Find the same three veins and small asymmetric notch at 2×. Check both teams and doors, the original façade, Bicycle walk and the furnished home. |
+
+The isolated Montréal studio now has a north window, a full-size paper drawing and two working doors. Both teams crossed from the market to the cycle yard and in reverse. Seven existing routes reproduced their original movement. Next, integrate the studio into the shipped Montréal map and repeat the walk in a live two-player room. [Studio and detail views](../../game/verification/arda-cities/montreal-transom-studio/transom-study.jpg) · [Routes through both doors](../../game/verification/arda-cities/montreal-transom-studio/route-study.json)
