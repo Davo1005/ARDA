@@ -1,0 +1,534 @@
+{
+  "place": "Paper Umbrella Repair Yard",
+  "world": "tokyo",
+  "stage": "Isolated walking and player-eye study",
+  "site": "Open strip between the south perimeter rail and the back of Lantern Court. The fish hall aisle reaches the west gate; the court loading lane reaches the east gate.",
+  "baselineMapSha256": "943cf5cada1af34751f35874fe8144e8a2dc807bd7ad79ffb60fb8a168db1dfc",
+  "addedRoom": {
+    "id": "umbrella-repair-yard",
+    "x": 48.72,
+    "z": -10.75
+  },
+  "addedBlocks": [
+    {
+      "id": "umbrella-yard-south",
+      "kind": "wall",
+      "x": 48.75,
+      "z": -13.81,
+      "w": 6.78,
+      "d": 0.18,
+      "h": 2.5
+    },
+    {
+      "id": "umbrella-yard-west-south",
+      "kind": "wall",
+      "x": 45.45,
+      "z": -13.14,
+      "w": 0.18,
+      "d": 1.52,
+      "h": 2.48
+    },
+    {
+      "id": "umbrella-yard-west-north",
+      "kind": "wall",
+      "x": 45.45,
+      "z": -10.145,
+      "w": 0.18,
+      "d": 0.39,
+      "h": 2.48
+    },
+    {
+      "id": "umbrella-yard-east-south",
+      "kind": "wall",
+      "x": 52.05,
+      "z": -13.14,
+      "w": 0.18,
+      "d": 1.52,
+      "h": 2.48
+    },
+    {
+      "id": "umbrella-yard-east-north",
+      "kind": "wall",
+      "x": 52.05,
+      "z": -10.145,
+      "w": 0.18,
+      "d": 0.39,
+      "h": 2.48
+    },
+    {
+      "id": "umbrella-bamboo-frame",
+      "kind": "furniture",
+      "x": 47.15,
+      "z": -13.05,
+      "w": 2.08,
+      "d": 1.2,
+      "h": 2.55
+    },
+    {
+      "id": "umbrella-paper-canopy",
+      "kind": "furniture",
+      "x": 50.28,
+      "z": -13.05,
+      "w": 2.08,
+      "d": 1.2,
+      "h": 2.55
+    }
+  ],
+  "addedDoors": [
+    {
+      "id": "umbrella-yard-fish-gate",
+      "x": 45.45,
+      "z": -11.36,
+      "axis": "z",
+      "width": 2.04,
+      "height": 2.4
+    },
+    {
+      "id": "umbrella-yard-lantern-gate",
+      "x": 52.05,
+      "z": -11.36,
+      "axis": "z",
+      "width": 2.04,
+      "height": 2.4
+    }
+  ],
+  "routeFixture": {
+    "city": "tokyo",
+    "room": "umbrella-repair-yard",
+    "solid": "umbrella-bamboo-frame",
+    "additionalSolids": [
+      "umbrella-paper-canopy",
+      "umbrella-yard-west-south",
+      "umbrella-yard-east-north",
+      "umbrella-yard-south"
+    ],
+    "cyan": [
+      [
+        0,
+        3
+      ],
+      [
+        31.6,
+        3
+      ],
+      [
+        39,
+        3
+      ],
+      [
+        39,
+        0
+      ],
+      [
+        39,
+        -4.5
+      ],
+      [
+        39,
+        -9
+      ],
+      [
+        39,
+        -11.36
+      ],
+      [
+        43.95,
+        -11.36
+      ]
+    ],
+    "amber": [
+      [
+        0,
+        3
+      ],
+      [
+        31.6,
+        3
+      ],
+      [
+        39,
+        3
+      ],
+      [
+        39,
+        0
+      ],
+      [
+        39,
+        -4.5
+      ],
+      [
+        39,
+        -9
+      ],
+      [
+        39,
+        -11.36
+      ],
+      [
+        43.95,
+        -11.36
+      ]
+    ],
+    "reverseApproaches": {
+      "cyan": [
+        [
+          0,
+          3
+        ],
+        [
+          31.6,
+          3
+        ],
+        [
+          48.75,
+          3
+        ],
+        [
+          53.12,
+          3
+        ],
+        [
+          53.12,
+          -3.66
+        ],
+        [
+          53.12,
+          -11.36
+        ]
+      ],
+      "amber": [
+        [
+          0,
+          3
+        ],
+        [
+          31.6,
+          3
+        ],
+        [
+          48.75,
+          3
+        ],
+        [
+          53.12,
+          3
+        ],
+        [
+          53.12,
+          -3.66
+        ],
+        [
+          53.12,
+          -11.36
+        ]
+      ]
+    },
+    "walk": [
+      [
+        43.95,
+        -11.36
+      ],
+      [
+        45.45,
+        -11.36
+      ],
+      [
+        46.5,
+        -11.36
+      ],
+      [
+        47.15,
+        -10.75
+      ],
+      [
+        48.72,
+        -10.75
+      ],
+      [
+        50.28,
+        -10.75
+      ],
+      [
+        51.28,
+        -11.36
+      ],
+      [
+        52.05,
+        -11.36
+      ],
+      [
+        53.12,
+        -11.36
+      ]
+    ]
+  },
+  "continuations": {
+    "towardLanternCourt": [
+      [
+        53.12,
+        -3.66
+      ],
+      [
+        52.1,
+        -3.66
+      ],
+      [
+        50.5,
+        -3.66
+      ],
+      [
+        48.75,
+        -3.45
+      ],
+      [
+        48.75,
+        2.6
+      ]
+    ],
+    "towardFishHall": [
+      [
+        39,
+        -11.36
+      ],
+      [
+        39,
+        -9
+      ],
+      [
+        39,
+        -4.5
+      ],
+      [
+        39,
+        0
+      ],
+      [
+        39,
+        3
+      ]
+    ]
+  },
+  "photoStops": [
+    {
+      "name": "Bamboo frame",
+      "x": 47.15,
+      "y": 0,
+      "z": -10.75,
+      "yaw": 3.14159265359
+    },
+    {
+      "name": "Paired umbrellas",
+      "x": 48.72,
+      "y": 0,
+      "z": -10.75,
+      "yaw": 3.14159265359
+    },
+    {
+      "name": "Paper canopy",
+      "x": 50.28,
+      "y": 0,
+      "z": -10.75,
+      "yaw": 3.14159265359
+    },
+    {
+      "name": "Both full canopies, oblique",
+      "x": 46.01,
+      "y": 0,
+      "z": -10.45,
+      "yaw": 2.565217433
+    }
+  ],
+  "floor": 0,
+  "acceptance": [
+    "Both teams walk through both open market gates in both directions with continuous 60 Hz ground contact.",
+    "The west entrance connects to the original fish-hall doors. The east entrance opens onto the existing Lantern Court service lane.",
+    "Both exhibits visibly fit inside the solid footprints at standing eye height. The roof stays open over the yard.",
+    "The original market, railway underpass, printmaker house, lanterns and all sixteen original spawns remain accessible."
+  ],
+  "proof": {
+    "method": "Arena Player.Move, fixed 1/60 second timestep",
+    "serverSha256": "99f1f9af9b1fa7ba21e04c87b7745205a92d6e6af4c1634de3df8f5be53e0946",
+    "isolatedMapSha256": "d8b741d13a72e3af5cfe61b4fc5e200c058e28f6f32960296cf5bd20d895608d",
+    "runtimeMapSha256": "943cf5cada1af34751f35874fe8144e8a2dc807bd7ad79ffb60fb8a168db1dfc",
+    "traversals": [
+      {
+        "team": "cyan",
+        "reverse": false,
+        "spawn": {
+          "X": 0,
+          "Y": 0,
+          "Z": -19
+        },
+        "approachTicks": 1354,
+        "walkTicks": 673,
+        "metres": 9.574
+      },
+      {
+        "team": "cyan",
+        "reverse": true,
+        "spawn": {
+          "X": 0,
+          "Y": 0,
+          "Z": -19
+        },
+        "approachTicks": 1307,
+        "walkTicks": 673,
+        "metres": 9.562
+      },
+      {
+        "team": "amber",
+        "reverse": false,
+        "spawn": {
+          "X": 0,
+          "Y": 0,
+          "Z": 19
+        },
+        "approachTicks": 1294,
+        "walkTicks": 673,
+        "metres": 9.574
+      },
+      {
+        "team": "amber",
+        "reverse": true,
+        "spawn": {
+          "X": 0,
+          "Y": 0,
+          "Z": 19
+        },
+        "approachTicks": 1247,
+        "walkTicks": 673,
+        "metres": 9.562
+      }
+    ],
+    "continuations": [
+      {
+        "team": "cyan",
+        "continuation": "towardLanternCourt",
+        "arrival": {
+          "X": 48.75002237399751,
+          "Y": 0,
+          "Z": 2.5884302702296904
+        }
+      },
+      {
+        "team": "cyan",
+        "continuation": "towardFishHall",
+        "arrival": {
+          "X": 39.00000000000127,
+          "Y": 0,
+          "Z": 2.9889413309164956
+        }
+      },
+      {
+        "team": "amber",
+        "continuation": "towardLanternCourt",
+        "arrival": {
+          "X": 48.75002237399751,
+          "Y": 0,
+          "Z": 2.5884302702296904
+        }
+      },
+      {
+        "team": "amber",
+        "continuation": "towardFishHall",
+        "arrival": {
+          "X": 39.00000000000127,
+          "Y": 0,
+          "Z": 2.9889413309164956
+        }
+      }
+    ],
+    "portalClearance": [
+      {
+        "id": "umbrella-yard-fish-gate",
+        "clearWidth": 2.04,
+        "effectiveWidth": 1.1400000000000001,
+        "probes": 4
+      },
+      {
+        "id": "umbrella-yard-lantern-gate",
+        "clearWidth": 2.04,
+        "effectiveWidth": 1.1400000000000001,
+        "probes": 4
+      }
+    ],
+    "blockedSolids": [
+      "umbrella-yard-south",
+      "umbrella-yard-west-south",
+      "umbrella-yard-west-north",
+      "umbrella-yard-east-south",
+      "umbrella-yard-east-north",
+      "umbrella-bamboo-frame",
+      "umbrella-paper-canopy"
+    ],
+    "sustainedDisplayContacts": [
+      {
+        "x": 47.15,
+        "ticks": 180,
+        "feet": {
+          "X": 47.14194506381188,
+          "Y": 0,
+          "Z": -12
+        }
+      },
+      {
+        "x": 50.28,
+        "ticks": 180,
+        "feet": {
+          "X": 50.268697677629504,
+          "Y": 0,
+          "Z": -12
+        }
+      }
+    ],
+    "clearOriginalSpawns": 16,
+    "nearestSpawnClearance": 38.975,
+    "retainedOriginalRailwayWalks": [
+      {
+        "team": "cyan",
+        "lane": 0,
+        "end": {
+          "X": 0,
+          "Y": 0,
+          "Z": 18.988941338012168
+        },
+        "stops": 6
+      },
+      {
+        "team": "cyan",
+        "lane": 1,
+        "end": {
+          "X": -1.297340206726135e-05,
+          "Y": 0,
+          "Z": 18.98919419775896
+        },
+        "stops": 6
+      },
+      {
+        "team": "amber",
+        "lane": 0,
+        "end": {
+          "X": -4.260732145816041e-21,
+          "Y": 0,
+          "Z": -18.988941338012168
+        },
+        "stops": 6
+      },
+      {
+        "team": "amber",
+        "lane": 1,
+        "end": {
+          "X": -9.73002405941307e-06,
+          "Y": 0,
+          "Z": -18.98919423179406
+        },
+        "stops": 6
+      }
+    ],
+    "retainedPrintmakerHouseUpperFloor": 3.56,
+    "retainedLanternCourtWalks": 2,
+    "originalArtworkAtEyeHeightInProposedYard": 0,
+    "visualStudy": "umbrella-study.jpg"
+  }
+}

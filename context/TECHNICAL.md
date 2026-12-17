@@ -193,3 +193,7 @@ The Observatory loads its authored map when present. Its archived layout still r
 ## Melbourne tram destination blind
 
 The blind and the Observatory plates share the Explore scene-switch controller. Switching redraws the same pose and zoom immediately, including a postcard taken on the same browser event. Each world checks its own operating position. In Melbourne the caption covers the workshop's walkable interior and the control appears in front of the display or next to its crank. Both scenes share the shell, street art, prepared background and every collision shape. The original three-stop Book walk still ends at the tram. Its final clue points to the new door when the current layout has the workshop. [Melbourne player checks](../game/verification/arda-worlds/melbourne-destination-blind/playtest.json)
+
+## Tokyo umbrella yard
+
+The Tokyo scene attaches the yard only when its layout contains the two exhibit stands and the matching enclosure. The prepared city keeps its scenic lighting, tea-house view and Lantern Court Visit. The exhibit meshes align the bare bamboo ribs with the paper ridges on the second stand. The yard caption uses the interior and both physical gate planes. The draft launcher verifies the current Tokyo and Melbourne map and scene files against the manifest before restoring the archived versions for a preview. [Rib registration](../game/verification/arda-worlds/tokyo-umbrella-yard/rib-match.json) · [Keyboard, touch and multiplayer checks](../game/verification/arda-worlds/tokyo-umbrella-yard/playtest.json)

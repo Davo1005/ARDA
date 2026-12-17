@@ -3,7 +3,12 @@ export const marketWalk = {
   city: "Tokyo",
   room: "lantern-court",
   progressKey: "arda.tokyo-market-walk.v1",
-  finishClue: "Leave by the white lantern to the left of the counter to reach the market lane.",
+  finishClue(layout) {
+    const exit = "Leave by the white lantern to the left of the counter to reach the market lane.";
+    return layout.rooms?.some(room => room.id === "umbrella-repair-yard")
+      ? exit + " Follow the lane around the back of Lantern Court to the umbrella yard."
+      : exit;
+  },
   start: {x: 39, z: -12.05, yaw: 0},
   stops: [
     {

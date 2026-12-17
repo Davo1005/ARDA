@@ -1262,6 +1262,100 @@ def check_destination_blind(page, renderer, out):
     return records
 
 
+def check_umbrella_yard(page, renderer, out):
+    world, yard = "tokyo", "Paper Umbrella Repair Yard"
+    open_archive(page,world,"Lantern Court")
+    progress = page.locator("#journal-progress").inner_text()
+    records = []
+
+    def photo(label, caption):
+        item = download(page,world,caption,out/("umbrella-"+label+".png"))
+        records.append(item)
+        return item
+
+    page.locator("#inspect-scenic").click()
+    photo("scenic","Tea-house lanterns")
+    page.locator("#inspect-place").click()
+    assert page.evaluate("postcardSoftware") == (renderer == "software")
+    page.wait_for_function("Math.hypot(postcardPose[0]-48.75,postcardPose[2]-2.6)<.02")
+    # Walk the restaurant's loading lane and both gates. Turn back from inside the market fish hall.
+    stops = [
+        (48.75,2.6,math.pi,"lantern-door",None), (48.75,-3.45,math.pi,"lantern","Lantern Court"),
+        (50.5,-3.66,None,None,"Lantern Court"), (53.12,-3.66,math.pi,None,None),
+        (53.12,-11.36,-math.pi/2,"loading",None), (51.28,-11.36,None,None,yard),
+        (50.28,-10.56,math.pi,"paper",yard), (51.44,-10.59,-2.49,"pair",yard),
+        (48.72,-10.75,None,None,yard), (47.15,-10.56,math.pi,"bamboo",yard), (46.50,-11.36,None,None,yard),
+        (43.95,-11.36,math.pi/2,"fish-gate",None), (39,-11.36,None,None,None),
+        (39,-9,None,None,None), (39,-4.5,0,"fish-hall",None),
+        (39,-11.36,None,None,None), (43.95,-11.36,None,None,None), (46.5,-11.36,None,None,yard),
+        (47.15,-10.75,None,None,yard), (48.72,-10.75,None,None,yard),(50.28,-10.75,None,None,yard),
+        (51.28,-11.36,None,None,yard),(53.12,-11.36,0,None,None),(53.12,-3.66,None,None,None),
+        (50.5,-3.66,None,None,"Lantern Court"),(48.75,-3.45,None,None,"Lantern Court"),
+    ]
+    for x,z,heading,label,expected in stops:
+        walk(page,(x,z))
+        assert ground_caption(page) == [0,expected], (x,z,ground_caption(page),expected)
+        if heading is not None:
+            face(page,heading)
+        if label:
+            item = photo(label,expected)
+        if label in ("bamboo","paper"):
+            closeup,error = magnified_postcard(page,world,yard,out/("umbrella-"+label+"-2x.png"),item["pose"])
+            closeup["umbrellaCenteredCropError"] = error
+            # The finished canopy covers the center with vermilion paper. Open bamboo ribs show the dark backing.
+            with Image.open(out/closeup["file"]) as image:
+                w,h = closeup["frame"]
+                center = ImageStat.Stat(image.crop((w//5,h//5,4*w//5,4*h//5)).convert("RGB"))
+            red,green,_ = center.mean
+            ratio = red/green
+            assert center.stddev[0] > 15 and (ratio > 1.7 if label == "paper" else 1 < ratio < 1.5), (label,ratio)
+            closeup["centralRedGreenRatio"] = ratio
+            records.append(closeup)
+        if label == "pair":
+            result = page.evaluate("""async () => {
+                const {locatePostcardPlaces}=await import('/postcard-places.js');
+                const layout=postcardLayout, at=locatePostcardPlaces(layout,postcardLandmark);
+                const pose={x:48.72,y:0,z:-10.75};
+                const old=locatePostcardPlaces({...layout,rooms:layout.rooms.filter(r=>r.id!=='umbrella-repair-yard')},postcardLandmark);
+                return [
+                    ...[45.43,45.45,45.47,52.03,52.05,52.07].map(x=>at({x,y:0,z:-11.36}) ?? null),
+                    ...[-13.73,-13.72,-13.71,-9.96,-9.95,-9.94].map(z=>at({...pose,z}) ?? null),
+                    ...[[47.15,-13.05],[50.28,-13.05],[45.48,-13.14],[52.03,-13.14]].map(([x,z])=>at({x,y:0,z}) ?? null),
+                    ...[-.1,0,.1].map(y=>at({...pose,y}) ?? null),
+                    old(pose) ?? null, old({x:48.75,y:0,z:-3.45}) ?? null,
+                    ...[47.15,50.28].map(x=>locatePostcardPlaces({...layout,blocks:layout.blocks.filter(b=>b.x!==x || b.z!==-13.05)},postcardLandmark)(pose) ?? null)
+                ];
+            }""")
+            assert result == [None,None,yard,yard,None,None,None,None,yard,yard,None,None,
+                              None,None,None,None,None,yard,None,None,"Lantern Court",None,None], result
+            item["bothGatesFloorFixturesAndOldCourt"] = True
+
+    def archived_layout(route):
+        response = route.fetch()
+        layout = response.json()
+        layout["rooms"] = [r for r in layout["rooms"] if r["id"] != "umbrella-repair-yard"]
+        layout["blocks"] = [b for b in layout["blocks"] if not (45.45 <= b["x"] <= 52.05 and -13.81 <= b["z"] <= -10.145)]
+        layout["mapRevision"] = "before-umbrella-repair-yard"
+        route.fulfill(response=response,json=layout)
+
+    page.locator("#inspect-close").click()
+    url = "**/api/arena?world=tokyo"
+    page.route(url,archived_layout)
+    try:
+        page.locator("#inspect-lobby").click()
+        page.wait_for_function("postcardLayout.mapRevision === 'before-umbrella-repair-yard'")
+        ready(page,world)
+        page.locator("#inspect-place").click()
+        for pt in [(48.75,-3.45),(50.5,-3.66),(53.12,-3.66),(53.12,-11.36),(48.72,-11.36)]:
+            walk(page,pt)
+        assert ground_caption(page) == [0,None]
+        assert page.locator("#journal-progress").inner_text() == progress
+    finally:
+        page.unroute(url,archived_layout)
+    print(f"PASS {renderer} {yard}",flush=True)
+    return records
+
+
 def check(browser, origin, renderer, out):
     context = browser.new_context(viewport={"width":790,"height":620}, accept_downloads=True)
     page = context.new_page()
@@ -1367,6 +1461,7 @@ def check(browser, origin, renderer, out):
     records.extend(check_net_mending_shed(page,renderer,out))
     records.extend(check_plate_cabinet(page,renderer,out))
     records.extend(check_destination_blind(page,renderer,out))
+    records.extend(check_umbrella_yard(page,renderer,out))
     assert not errors, errors
     (out/"results.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf-8")
     context.close()

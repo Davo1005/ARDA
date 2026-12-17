@@ -33,6 +33,7 @@ function insideCourt(outline, x, z) {
 }
 
 const rooms = {
+  "umbrella-repair-yard": enclosure(45.45, 52.05, -13.72, -9.95, 0, .025),
   "destination-blind-workshop": enclosure(-27.70, -23.40, -25.75, -18.60, 0, 3.00),
   "plate-cabinet-aisle": enclosure(-9.45, -3.05, 2.55, 5.915, 0, .025),
   "net-mending-shed": enclosure(8.25, 13.45, -3.60, 3.60, 0, 2.80),
@@ -99,6 +100,11 @@ export function locatePostcardPlaces(layout, landmark) {
     const cabinet = layout.blocks?.find(b => Math.abs(b.z-b.d/2-aisle.north)<.001 &&
       b.x-b.w/2 > aisle.west && b.x+b.w/2 < aisle.east);
     if (cabinet) addFurnishedRoom("plate-cabinet-aisle", landmark.name);
+  }
+  if (layout.world === "tokyo") {
+    const haveBothStands = [47.15,50.28].every(x => layout.blocks?.some(b =>
+      Math.abs(b.x-x)<.001 && Math.abs(b.z+13.05)<.001 && Math.abs(b.w-2.08)<.001 && Math.abs(b.d-1.20)<.001));
+    if (haveBothStands) addFurnishedRoom("umbrella-repair-yard", "Paper Umbrella Repair Yard");
   }
   if (layout.world === "harbor") addFurnishedRoom("net-mending-shed", "Net Mending Shed");
   if (layout.world === "opal-viaduct") addFurnishedRoom("viaduct-camera-obscura", "Viaduct Camera Obscura");

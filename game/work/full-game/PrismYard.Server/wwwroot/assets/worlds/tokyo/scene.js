@@ -1,3 +1,5 @@
+import plan from "../../maps/tokyo.json" with {type:"json"};
+import {withUmbrellaYard} from "./umbrella-yard.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import {addLanternCourt} from "./lantern-court.js";
 import { worldScene as street } from "./art.js";
@@ -21,4 +23,4 @@ const cityWithoutStreetDetail = addLanternCourt(neighborhood);
 export const ambientUrl = new URL("./station-street.wav", import.meta.url).href;
 export const entryRadioUrl = new URL("./tokyo-radio-performance.wav", import.meta.url).href;
 
-export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "tokyo");
+export const worldScene = withUmbrellaYard(withCityStreetDetail(cityWithoutStreetDetail, "tokyo"),plan);

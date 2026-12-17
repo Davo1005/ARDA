@@ -330,9 +330,18 @@ The station wheel in Yerevan has eight spokes. Melbourne’s type sampler shows 
 
 From the green tram stop, take the pavement-side workshop door. Turn the crank to compare the fanlight for Glasswing Arcade with the quill for Feather Press, then walk back by the crosswalk. The original Book walk leads to the tram stop and now points out the workshop door. [First-person photographs](../../game/verification/arda-worlds/melbourne-destination-blind/workshop-walk.jpg) · [Portrait touch walk](../../game/verification/arda-worlds/melbourne-destination-blind/phone.png) · [Playtest](../../game/verification/arda-worlds/melbourne-destination-blind/playtest.json)
 
+## Tokyo paper umbrella repair yard
+
+| Ticket | Owner | Acceptance |
+|---|---|---|
+| TOKYO-PAPER-UMBRELLA-COURT | Environment art · PM 06 | Walk from Lantern Court to the repair stands. Match the exposed ribs with the paper canopy, view the indigo repair at 2×, and return by the fish-hall or loading lane with either team. |
+
+Both umbrellas share 24 bamboo ribs. The repaired paper spans two panels. At close range the stitches trace the edge of the indigo patch. The Market walk ends at the soba counter and its final directions now point to the yard. [Yard and specimens](../../game/verification/arda-worlds/tokyo-umbrella-yard/umbrella-walk.jpg) · [Two players](../../game/verification/arda-worlds/tokyo-umbrella-yard/two-players.jpg) · [Playtest](../../game/verification/arda-worlds/tokyo-umbrella-yard/playtest.json)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| TOKYO-PAPER-UMBRELLA-COURT | Environment art · PM 06 | Follow the market lane by Lantern Court to an umbrella repair yard. Compare an exposed bamboo rib frame with a paper canopy on the drying rack. Show their matching radial pattern at player eye height and find two ways back to the market from either team spawn. |
 | YEREVAN-KARAS-POTTERY-YARD | Environment art · PM 06 | Continue from the potters’ shelf to a drying yard. Compare the exposed clay coils of an unfinished storage jar with the matching shoulder and open mouth of a finished karas. Verify the shelf, shutters and residential doorway remain accessible and both teams can return to the lane. |
+
+The isolated study uses two vessels with the same lower profile. Both gate routes lead back to the existing residential entrance. Integrating the visible shopfront and lane-end openings and taking a two-player walk in the main game are next. [Pottery study](../../game/verification/arda-worlds/yerevan-karas-yard/karas-study.jpg) · [Proposed route and physics](../../game/verification/arda-worlds/yerevan-karas-yard/karas-route.json)
