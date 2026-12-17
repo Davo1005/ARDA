@@ -1,0 +1,161 @@
+{
+  "world": "kiln-arcade",
+  "place": "Mosaic Setter’s Workshop",
+  "stage": "Isolated roofed workshop site and movement trial",
+  "site": "Just east of the glaze-test yard, below the southern end of the blue glazed paving strips. The west doorway opens toward the fired panels and the southern doorway returns along the historic east arcade loop to the cone rack.",
+  "floorY": 0,
+  "roof": {
+    "eaves": 3.18,
+    "ridge": 4.16,
+    "undersideAtEaves": 3.1
+  },
+  "baselineRevision": "1c9e3a437cee83ef51369811229627658f83646930061a5e49f36b8b5afd7eaa",
+  "baselineMapSha256": "434ff8effbc60e66d90ba24dc54e364cc4f5e72428d70a62e530aec5cae0dac3",
+  "addedRoom": {
+    "id": "mosaic-setters-workshop",
+    "x": 26.35,
+    "z": 20.25
+  },
+  "addedBlocks": [
+    {"id": "mosaic-setting-counter", "kind": "furniture", "x": 26.35, "z": 23.1, "w": 4.32, "d": 1.08, "h": 1.97},
+    {"id": "mosaic-glaze-south", "kind": "mosaic-wall", "x": 22.45, "z": 18.86, "w": 0.24, "d": 4.32, "h": 3.18},
+    {"id": "mosaic-glaze-north", "kind": "mosaic-wall", "x": 22.45, "z": 23.6, "w": 0.24, "d": 0.84, "h": 3.18},
+    {"id": "mosaic-arcade-west", "kind": "mosaic-wall", "x": 23.27, "z": 16.82, "w": 1.4, "d": 0.24, "h": 3.18},
+    {"id": "mosaic-arcade-east", "kind": "mosaic-wall", "x": 27.93, "z": 16.82, "w": 3.6, "d": 0.24, "h": 3.18},
+    {"id": "mosaic-east-wall", "kind": "mosaic-wall", "x": 29.85, "z": 20.36, "w": 0.24, "d": 7.32, "h": 3.18},
+    {"id": "mosaic-north-wall", "kind": "mosaic-wall", "x": 26.15, "z": 23.9, "w": 7.16, "d": 0.24, "h": 3.18}
+  ],
+  "addedDoors": [
+    {"id": "mosaic-glaze-door", "axis": "z", "x": 22.45, "z": 22.1, "width": 2.16, "height": 2.56},
+    {"id": "mosaic-arcade-door", "axis": "x", "x": 25.05, "z": 16.82, "width": 2.16, "height": 2.56}
+  ],
+  "routeFixture": {
+    "city": "kiln-arcade",
+    "room": "mosaic-setters-workshop",
+    "solid": "mosaic-setting-counter",
+    "additionalSolids": ["mosaic-glaze-south", "mosaic-glaze-north", "mosaic-arcade-west", "mosaic-arcade-east", "mosaic-east-wall", "mosaic-north-wall"],
+    "cyan": [[0, -12], [0, 0], [0, 6], [0, 12], [0, 16], [10, 16], [12, 18], [14.05, 19.6], [16.25, 20.5], [16.4, 23.25], [18.65, 22.65], [20.28, 22.4], [21.28, 22.1]],
+    "amber": [[10, 16], [12, 18], [14.05, 19.6], [16.25, 20.5], [16.4, 23.25], [18.65, 22.65], [20.28, 22.4], [21.28, 22.1]],
+    "walk": [[21.28, 22.1], [22.45, 22.1], [23.6, 22.02], [25.25, 21.72], [26.35, 20.25], [27.45, 21.72], [26.17, 19.35], [25.05, 18.05], [25.05, 16.82], [25.05, 15.6]],
+    "reverseApproaches": {
+      "cyan": [[0, -16], [-3.3, -16.15], [0, -16], [12, -16], [12, 15.2], [20.05, 15.2], [25.05, 15.6]],
+      "amber": [[0, 16], [0, 12], [0, 6], [0, 0], [0, -6], [0, -12], [0, -16], [0, -16], [-3.3, -16.15], [0, -16], [12, -16], [12, 15.2], [20.05, 15.2], [25.05, 15.6]]
+    }
+  },
+  "continuations": {
+    "arcadeToConeRackAndCoolingHall": [[20.05, 15.2], [12, 15.2], [12, -16], [0, -16], [-3.3, -16.15], [0, -16], [0, -16], [0, -12], [0, -6], [0, 0], [0, 6], [0, 12], [0, 16]],
+    "glazeDoorToFiredTilesAndGlazeYard": [[20.28, 22.4], [18.65, 22.65], [16.0, 23.65], [16.0, 25.85], [16.1, 27.0], [17.55, 29.1], [17.55, 31], [0, 31], [0, 16], [0, 12], [0, 6], [0, 0], [0, -6], [0, -12], [0, -16], [-3.3, -16.15]]
+  },
+  "readingPositions": {
+    "partialRosette": [25.25, 0, 21.72],
+    "finishedRosette": [27.45, 0, 21.72],
+    "bothPanels": [26.35, 0, 20.25],
+    "workingFaceToward": "south",
+    "standingEyeHeight": 1.62,
+    "benchCenter": [26.35, 23.1],
+    "firedGlaze": [18.65, 0, 22.65],
+    "oldConeRack": [-3.3, 0, -16.15]
+  },
+  "acceptance": [
+    "Walk from both team spawns via the fired samples and the separate arcade entrance. Visit both panels, exit through the other door and reach the original glaze yard or cone rack. Keep all 16 spawn positions, both main halls and both exterior walks traversable.",
+    "From standing height, see the open socket in the partly laid rosette, the loose cut piece and the corresponding seated petal in the finished rosette, plus readable waymarks for both exits.",
+    "A continuous roof covers the work surface and standing aisle. Both doors give 2.16 m by 2.56 m of unobstructed clearance. The blue glazed ground strips starting at z25 stay outside the roof."
+  ],
+  "verification": {
+    "method": "Production WorldCatalog and grounded Player.Move at 60 Hz on an isolated copy of the build. Test start from each real team, including both prior places, stop at each mosaic and trace the complete return.",
+    "studyMapSha256": "346bbb9a0809445e8d9493592791a660c2d7a1bfdfb50b369de29bfeb2895fbb",
+    "serverSha256": "2375d7fe64068fd5b7550e9b1e12bb000c36de81c66c1551ef52a303580bad04",
+    "runs": [
+      {
+        "team": "cyan",
+        "entry": "glaze",
+        "routeStops": 10,
+        "walkingMetres": 14.49,
+        "approachTicks": 1470,
+        "continuation": "arcadeToConeRackAndCoolingHall",
+        "onwardStops": 13,
+        "onwardMetres": 94.81,
+        "end": {"X": -1.0183676015099826e-18, "Y": 0, "Z": 15.988941337946178}
+      },
+      {
+        "team": "cyan",
+        "entry": "arcade",
+        "routeStops": 10,
+        "walkingMetres": 14.48,
+        "approachTicks": 1072,
+        "continuation": "glazeDoorToFiredTilesAndGlazeYard",
+        "onwardStops": 16,
+        "onwardMetres": 81.14,
+        "end": {"X": -3.2891171280158362, "Y": 0, "Z": -16.1494688543027}
+      },
+      {
+        "team": "amber",
+        "entry": "glaze",
+        "routeStops": 10,
+        "walkingMetres": 14.49,
+        "approachTicks": 805,
+        "continuation": "arcadeToConeRackAndCoolingHall",
+        "onwardStops": 13,
+        "onwardMetres": 94.81,
+        "end": {"X": -1.0183676015099826e-18, "Y": 0, "Z": 15.988941337946178}
+      },
+      {
+        "team": "amber",
+        "entry": "arcade",
+        "routeStops": 10,
+        "walkingMetres": 14.48,
+        "approachTicks": 1837,
+        "continuation": "glazeDoorToFiredTilesAndGlazeYard",
+        "onwardStops": 16,
+        "onwardMetres": 81.14,
+        "end": {"X": -3.2891171280158362, "Y": 0, "Z": -16.1494688543027}
+      }
+    ],
+    "gates": [
+      {"id": "mosaic-glaze-door", "clearWidth": 2.16, "discCentreWidth": 1.26},
+      {"id": "mosaic-arcade-door", "clearWidth": 2.16, "discCentreWidth": 1.26}
+    ],
+    "blockedCenters": 7,
+    "contacts": [
+      {
+        "specimen": "loose petal",
+        "ticks": 180,
+        "feet": {"X": 25.23827938391155, "Y": 0, "Z": 22.110000000000003}
+      },
+      {
+        "specimen": "complete rosette",
+        "ticks": 180,
+        "feet": {"X": 27.438253630867976, "Y": 0, "Z": 22.110000000000003}
+      }
+    ],
+    "oldRouteCount": 14,
+    "unchangedSpawns": 16,
+    "minimumNewSolidToSpawnMetres": 9.926,
+    "gridReachability": {"gridSpacingMetres": 0.25, "oldReachableCells": 143053, "newReachableCells": 142505, "removedByActualSolids": 548, "formerlyReachableOpenCellsDisconnected": 0},
+    "standingEye": {
+      "matchingOldMeshes": 14,
+      "matchingOldPlacements": 14,
+      "originalVisit": "Glaze Test Yard",
+      "originalScenic": "Firing cone rack",
+      "gates": [
+        {"id": "mosaic-glaze-door", "rays": 2450},
+        {"id": "mosaic-arcade-door", "rays": 2450},
+        {"id": "entry", "rays": 18},
+        {"id": "inside", "rays": 18},
+        {"id": "exit", "rays": 18}
+      ],
+      "paths": [
+        {"label": "fired glaze to west door", "bodyHeightSightlines": 60},
+        {"label": "south door back to the east loop", "bodyHeightSightlines": 60}
+      ],
+      "shellNormalMin": 7.200000000000273e-05,
+      "nativeCounterBounds": [[24.205000000000002, 28.495], [0, 1.941720445081259], [22.568, 23.632]],
+      "nativeRoofSamples": 35,
+      "lowestInteriorRoofFirstHitMetres": 3.2829,
+      "highestInteriorRoofFirstHitMetres": 4.051,
+      "aboveOpeningLintelHits": 12
+    },
+    "nativeViewTargets": ["original firing cone 1/1", "original firing cone 1/2", "original firing cone 1/3", "original firing cone 1/4", "original firing cone 1/5", "original firing cone 2/1", "original firing cone 2/2", "original firing cone 2/3", "original firing cone 2/4", "original firing cone 2/5", "amber fired glaze", "green crazing", "cobalt fired glaze", "west MOSAIC sign", "inside GLAZE sign", "south MOSAIC sign", "inside ARCADE sign", "vacant matching socket", "vacant matching socket", "loose cut petal", "loose cut petal", "seated comparison petal", "seated comparison petal", "tool ridges in the empty bed"],
+    "shellSha256": "da01ae608922e40386ed798343fff3f8e9dab337a93ff957d69d070043e1f3f8"
+  }
+}

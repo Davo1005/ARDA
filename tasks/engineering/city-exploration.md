@@ -477,8 +477,11 @@ The playable landing joins the north gangway to the dry east ramp. Both teams ca
 
 Players can now reach the nursery through the overflow gate or from the conservatory. Overflow walk starts at the copper cups and follows the trough to the propagation bench. A photo from inside the gates carries the nursery name. Both teams walked the courtyard and returned to the old rain chain or fog chimes. [Nursery photographs](../../game/verification/arda-worlds/cloudbell-fern-nursery/nursery-walk.jpg) · [Team routes](../../game/verification/arda-worlds/cloudbell-fern-nursery/release-walk.json) · [World postcards and guided walk checks](../../game/verification/arda-worlds/cloudbell-fern-nursery/playtest.json)
 
-## Next after Cloudbell
+## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | KILN-MOSAIC-SETTERS-WORKSHOP | World design · PM 06 | Walk from the glazed samples into a roofed mosaic workshop, then take a second door back to the kiln arcade. At a sloped worktable, compare a blue-and-honey rosette with a partly laid one. From standing eye height at 2× find the loose, shaped piece that fits its missing petal. Walk both entrances and exits from both team spawns and preserve the fired tiles and original cone display. |
+| KILN-ROSETTE-BENCH | Exploration UI · PM 10 | At the partly laid rosette, let the player seat the loose petal in its matching recess and lift it back onto the rack. Keep the reference rosette, lens and camera fixed and verify the grout line and complete motif at 2× on desktop and phone. |
+
+The isolated workshop connects the fired samples west of the worktable with the south return to the arcade. The sloped panels show seven and eight glazed petals. The loose tile fits the vacant recess on the left board. Next, integrate both doors and the roofed room, add the place caption and implement the bench interaction. [Two-door route study](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/route-study.json) · [Rosette and loose tile](../../game/verification/arda-worlds/kiln-mosaic-setters-workshop/mosaic-study.jpg)
