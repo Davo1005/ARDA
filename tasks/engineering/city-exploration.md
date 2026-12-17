@@ -467,8 +467,11 @@ The playable shelter now connects the bird hide to the mounting house. From the 
 
 The playable landing joins the north gangway to the dry east ramp. Both teams can walk up, meet at the raised staff and return to the net shed or breakwater. Quay walk begins at the torn net and resumes at the previous stop through the journal. A standing photo on the deck carries its own place name. [In-game views](../../game/verification/arda-worlds/harbor-pilot-landing/landing-walk.jpg) · [Two-team routes](../../game/verification/arda-worlds/harbor-pilot-landing/release-walk.json) · [Player checks](../../game/verification/arda-worlds/harbor-pilot-landing/playtest.json)
 
-## Next after Harbor
+## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | CLOUDBELL-FERN-NURSERY | World design · PM 06 | Follow the overflow from the rain-chain court to a fern nursery. At the propagation bench, compare a tightly curled fiddlehead with an open frond and find matching pairs of leaflets at 2×. Connect the bench to the court and the conservatory paths by separate gates, test both teams in both directions, and preserve the copper rain chain and fog chimes. |
+| CLOUDBELL-OVERFLOW-WALK | Exploration UI · PM 10 | Connect the hanging copper cups, the trough overflow and the new propagation bench in a three-stop walk. Give the player a clue at the overflow where the path leaves the court. Finish beside the two pots with a view of the open frond, and resume from the last stop through the journal on keyboard and touch. |
+
+In the isolated nursery both teams reached the bench from the overflow and the conservatory, then continued through the other gate. The prototype places a coiled young shoot next to an open frond with eight pairs of leaflets. The next release should connect the existing trough, both gate signs and the potting bench in the playable world, add its place caption and check that players can still reach the original Cloudbell rain chain and fog chimes. [Gate and route study](../../game/verification/arda-worlds/cloudbell-fern-nursery/route-study.json) · [Fern photographs](../../game/verification/arda-worlds/cloudbell-fern-nursery/fern-study.jpg)
