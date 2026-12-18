@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--coil-return", var coilBuild, var coilReport])
+{
+    await CoilReturn.Write(coilBuild, coilReport);
+    return 0;
+}
+
 if (args is ["--glaze-return", var glazeBuild, var glazeReport])
 {
     await GlazeReturn.Write(glazeBuild, glazeReport);

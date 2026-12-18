@@ -89,7 +89,7 @@ function courierBody(m){
   box(m,ink,-.493,.644,0,.013,.582,.789);
   omitBuriedSides(m,3);
   for(const side of [-1,1]){
-    const {rect,patch,seal}=flank(m,side);
+    const {rect,patch}=flank(m,side);
     const inward=side>0?0:1;
     for(const x of [-.476,.099]){
       box(m,alloy,x,.644,side*.443,.024,.615,.033);
@@ -117,7 +117,6 @@ function courierBody(m){
     for(let y=.89;y>lower;y-=.043)rect(cream,-.19,y,.542,.039,.467);
     box(m,vermilion,-.19,lower,side*.467,.548,.03,.028);
     for(const x of [-.4,.02])box(m,iron,x,.624,side*.477,.016,.574,.024);
-    if(side>0)seal(-.189,.65,.158,.217,.48);
     box(m,ink,.128,.727,side*.411,.038,.324,.027);
     omitBuriedSides(m,2,4,5);
     strut(m,cream,[.465,.575,side*.429],[.377,.868,side*.4],.029);
@@ -294,7 +293,7 @@ export function dispatchScreen(key,b,index){
           for(let k=0;k<6;k++)card(ink,-.334+k*.042,y+.033,k%3 ? .015 : .029,.043,.465);
           card(ink,-.132,y-.057,.465,.019,.463);
         }
-        if(n%3===1)seal(x-step*.081,.506,.34*step,.12,.466);
+        if(index!==0 && n%3===1)seal(x-step*.081,.506,.34*step,.12,.466);
       }else if(survey){
         card(patina,0,.51,.918,.672,.457);
         card(paper,0,.55,.651,.372,.463);
@@ -324,7 +323,8 @@ export function dispatchScreen(key,b,index){
 // All points on these instrument faces are measured from their own centre.
 // A negative step projects toward the player on the south side of the wall.
 function panel(m,cx,cy,cz,dir=-1){
-  const patch=(mat,h,points)=>face(m,mat,(dir<0?points.slice().reverse():points).map(([u,v])=>[cx+u,cy+v,cz+dir*h]));
+  // Local right points toward decreasing world X on the return approach.
+  const patch=(mat,h,points)=>face(m,mat,points.slice().reverse().map(([u,v])=>[cx-dir*u,cy+v,cz+dir*h]));
   const rect=(mat,x,y,w,d,h)=>patch(mat,h,[[x-w/2,y-d/2],[x+w/2,y-d/2],[x+w/2,y+d/2],[x-w/2,y+d/2]]);
   const arc=(mat,x,y,r,inner,a,b,h,n=16)=>{
     const p=(t,radius)=>[x+Math.cos(t)*radius,y+Math.sin(t)*radius];
@@ -534,6 +534,7 @@ export function addDispatchSite(scene,key,drum){
   }
   const m=mesh("frontline-dispatch"),fixture=mesh("frontline-workbench");
   build(m,fixture,drum);
+  scene.fitPostmark?.(scene.meshes,m);
   scene.meshes.push(m,fixture);
   scene.instances.push(instance(m.id,0,0,0),instance(fixture.id,0,0,0));
 }

@@ -310,6 +310,12 @@ const outpostViews={
       clue:"A gold seam runs down the ivory bowl from its chipped blue rim."},
     {from:"Reject lane",name:"Sorting belt",x:7.15,y:0,z:7.75,yaw:-1.36122,
       clue:"A red X marks the clamp above the cracked bowl on the belt."}
+  ],
+  tokyo:[
+    {from:"Sealed letter",name:"Locker row",x:5,y:0,z:-24,yaw:-.255,
+      clue:"Below gate 07, only one of the two locker letters has the van’s gold seal."},
+    {from:"Parcel hold",name:"Sorting tray",x:6,y:0,z:21.1,yaw:Math.PI,
+      clue:"Red clamps hold a paper letter between two cyan envelope signals."}
   ]
 };
 function withOutpostView(world,stop){

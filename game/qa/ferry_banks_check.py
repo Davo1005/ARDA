@@ -51,6 +51,13 @@ STOPS = [
     dict(world='seoul', city='Glaze Circuit', route_action='Visit machine', route_stop='Assembly arm',
          button='inspect-machine', origin='Reject lane', name='Sorting belt',
          position=(7.15, 0, 7.75, -1.36122), result='sorting-belt.json'),
+    dict(world='tokyo', city='Coil Market', route_action=None, route_stop='Coil Market',
+         button='inspect-crew', origin='Sealed letter', name='Locker row',
+         position=(5, 0, -24, -.255), result='locker-row.json',
+         next_action='Visit machine', next_clues=('Survey array · ',)),
+    dict(world='tokyo', city='Coil Market', route_action='Visit machine', route_stop='Survey array',
+         button='inspect-machine', origin='Parcel hold', name='Sorting tray',
+         position=(6, 0, 21.1, math.pi), result='sorting-tray.json'),
 ]
 
 
@@ -187,6 +194,11 @@ def inspect(browser, url, output, width, stop):
         expect(clue).to_contain_text('chipped blue rim')
     if stop['name'] == 'Sorting belt':
         expect(clue).to_contain_text('red X marks the clamp')
+    if stop['name'] == 'Locker row':
+        expect(clue).to_contain_text('gate 07')
+        expect(clue).to_contain_text('gold seal')
+    if stop['name'] == 'Sorting tray':
+        expect(clue).to_contain_text('paper letter between two cyan envelope signals')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -196,7 +208,7 @@ def inspect(browser, url, output, width, stop):
     phone_frames = []
 
     def record_phone_frame(zoom_level):
-        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul'):
+        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)

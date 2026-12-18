@@ -32,6 +32,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Sprout](../game/verification/arda-worlds/sprout/README.md) follows a chipped vessel from the red reject clamp to the growers’ cedar rack. The blue lip and diamonds identify both bowls. One has a dark fracture and one has a forked gold seam. Keep the original backing behind each. The open pilot revealed actors through the rack and sorter. Recessing the bowls restored all 72 silhouette checks. Only the inspection lens drops at 2× on Seed tray. The scripted crouch needed a new waypoint at the north studio jamb on each team. Both production bots crossed both ways on the first plan. Preserve live navigation while investigating this difference.
 
+[Postmark](../game/verification/arda-worlds/postmark/README.md) uses one paper letter in a red grip between two cyan signals. A stamped chevron identifies the hand-delivery seal on the truck and the sealed drawer. Keep the two closed drawers legible from either side. Read gate 07 in the viewer’s coordinates on the return approach. Apply the fittings to the prepared market scene so the late backdrop keeps the envelopes. On Glaze Circuit a straight crouched test grazes the north studio jamb. The production turn clears it by 23.98 mm, so retain the live route and keep the 6 mm clearance comparison in QA.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

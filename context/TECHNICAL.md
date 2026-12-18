@@ -27,6 +27,40 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Postmark checks
+
+[Release evidence](../game/verification/arda-worlds/postmark/README.md) compares Coil Market and Glaze Circuit with Sprout (`c9c51d6`). Publish the Sprout server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Postmark on 5081 with separate test profiles. From the Postmark repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/postmark-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet $runner --coil-return .local-check/review "$report/coil-return.json"
+dotnet $runner --glaze-return .local-check/review "$report/glaze-return.json"
+dotnet $runner --moving-sight tokyo .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight seoul .local-check/old .local-check/review "$report/seed-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/coil_check.py $old $new $report
+python game/qa/glaze_check.py $old $new "$report/seed-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed opal-viaduct saffron-tideworks tokyo seoul
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/postmark/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/postmark-bench --world tokyo --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Coil Market, Opal Viaduct and Saffron Tideworks share the dispatch module. Glaze Circuit has a local rendering change. The four changed revisions are listed explicitly in the frame comparison. The remaining 20 must have identical revisions and crossing images. Verify the gate by reading the zero and seven in camera order on both sides. All 52 Glaze Circuit comparison images should match Sprout. In `glaze-return.json`, compare the scripted `studioTurns` against `jambPass` and `jambContactTicks` for each bot.
+
 ### Sprout checks
 
 [Release evidence](../game/verification/arda-worlds/sprout/README.md) compares Glaze Circuit and Cerulean Lift with Hoist (`554f809`). Publish the server from a separate Hoist checkout to the current checkout’s `.local-check/old`. Use independent test profiles and run Hoist on 5082 and Sprout on 5081. Run these commands at the Sprout repository root with .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Use fresh output directories.

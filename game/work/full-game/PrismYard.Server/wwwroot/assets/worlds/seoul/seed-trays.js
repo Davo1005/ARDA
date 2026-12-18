@@ -35,12 +35,13 @@ function vessel(m,width,height,centre,base,growing){
     }
   }
   // The soil or dark interior sits under the lowest part of the broken rim.
-  const fill=Array.from({length:16},(_,i)=>at(i,.302,.207));
+  const inner=rim.at(-1),lining=rings.at(-1)[0];
+  const fill=Array.from({length:16},(_,i)=>m.vertices.push(at(i,.302,.207))-1);
   for(let i=0;i<16;i++){
     const j=(i+1)%16;
-    face(m,rings.at(-1)[0],[at(i,.308,lip(i)),fill[i],fill[j],at(j,.308,lip(j))]);
+    m.faces.push({material:lining,indices:[inner[i],fill[i],fill[j],inner[j]]});
   }
-  face(m,growing?"ink":"granite",fill.reverse());
+  m.faces.push({material:growing?"ink":"granite",indices:fill.reverse()});
   for(const side of [-1,1]){
     const p=panel(m,([x,y,z])=>cast([x,y,z*side]),side);
     // Trace the break down the curved outer wall, including the fork.
@@ -91,9 +92,14 @@ function fitSorter(m,drum){
   drum(m,"flGlow",-.183,.856,0,.046,.085,.894);
   drum(m,"flSteel",-.183,.856,0,.031,.062,.916);
   box(m,"flIron",0,.71,0,.666,.355,.527);
+  m.faces.splice(m.faces.length-2,1); // Base inside the drive frame.
   box(m,"flSteel",-.118,.911,0,.494,.155,.58);
   box(m,"flSteel",.168,.864,0,.19,.09,.534);
+  // The drive frame and upper housing cover the underside and inner cheek of the jaw.
+  const arm=m.faces.length;
   box(m,"flAluminium",.158,.858,0,.082,.175,.288);
+  m.faces.splice(arm+4,1);
+  m.faces.splice(arm+2,1);
   for(const side of [-1,1]){
     const p=panel(m,([x,y,z])=>[x/3.6,y/1.9,z*side/1.2],side);
     p.rect("flRubber",.506,.974,.496,1.535,.109);
@@ -154,8 +160,22 @@ function nursery(){
   return m;
 }
 
+// Keep the rack and bowl materials beside matching architectural finishes.
+function trayMaterials(materials){
+  const groups=[["timber", "boards"]];
+  const grouped={};
+  for(const [id,material] of Object.entries(materials)){
+    if(Object.hasOwn(grouped,id))continue;
+    const group=groups.find(names=>names.includes(id));
+    if(group){
+      for(const name of group)if(Object.hasOwn(materials,name))grouped[name]=materials[name];
+    }else grouped[id]=material;
+  }
+  return {...grouped,...finish};
+}
+
 export function withSeedTrays(city){
   const shed=nursery();
-  return {...city,fitSeedTray,fitSorter,materials:{...city.materials,...finish},
+  return {...city,fitSeedTray,fitSorter,materials:trayMaterials(city.materials),
     meshes:[...city.meshes,shed],instances:[...city.instances,instance(shed.id,-12.8,0,-19)]};
 }

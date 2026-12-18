@@ -38,19 +38,26 @@ internal static class GlazeReturn
         var mesh = await BotNavigationMesh.Load(world);
         var trips = new List<object>();
         var bots = new List<object>();
+        var studioTurns = new List<object>();
         foreach (var team in new[]{"cyan","amber"})
         {
-            foreach (var crouch in new[]{false,true}) trips.Add(Trip(world,mesh,map.RootElement,places.RootElement,home.RootElement.GetProperty("seoul"),team,crouch));
+            foreach (var crouch in new[]{false,true})
+            {
+                trips.Add(Trip(world,mesh,map.RootElement,places.RootElement,home.RootElement.GetProperty("seoul"),team,crouch));
+                // Repeat the identical prefix so the diagnostic sees the exact pose and
+                // velocity entering this leg without perturbing the archived circuit.
+                studioTurns.Add(Trip(world,mesh,map.RootElement,places.RootElement,home.RootElement.GetProperty("seoul"),team,crouch,traceJamb:true));
+            }
             bots.Add(BotTurns(world,mesh,team));
         }
-        var report = new { world = world.Key, revision = world.MapRevision, serverSha256 = server, mapSha256 = Hash(file), archiveSha256 = new { places=Hash(placeFile), home=Hash(homeFile) }, tickRate = 60, trips, bots };
+        var report = new { world = world.Key, revision = world.MapRevision, serverSha256 = server, mapSha256 = Hash(file), archiveSha256 = new { places=Hash(placeFile), home=Hash(homeFile) }, tickRate = 60, trips, bots, studioTurns };
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
         File.WriteAllText(output,JsonSerializer.Serialize(report,new JsonSerializerOptions(JsonSerializerDefaults.Web){WriteIndented=true})+"\n");
         Console.WriteLine("Glaze Circuit: four native team/stance circuits and two released bot turn circuits passed.");
     }
 
     private static object Trip(WorldDefinition world, BotNavigationMesh mesh, JsonElement map, JsonElement places,
-        JsonElement home, string team, bool crouch)
+        JsonElement home, string team, bool crouch, bool traceJamb=false)
     {
         var player = new Player("Kiln return",team);
         player.Respawn(world);
@@ -105,6 +112,7 @@ internal static class GlazeReturn
             var dz = alongX ? 0 : .65;
             BothWays(door.GetProperty("id").GetString()!,new(p.X-dx,p.Z-dz),p,new(p.X+dx,p.Z+dz));
         }
+        if (traceJamb) return StudioTurn(world,mesh,player,walker,team,crouch);
         var rooms = new List<object>();
         foreach (var room in world.Rooms)
         {
@@ -183,6 +191,51 @@ internal static class GlazeReturn
             totalTicks=walker.Ticks,totalMetres=Round(walker.Metres),spawnError=Round(BotPoint.At(player).Distance(spawn))};
     }
 
+    private static object StudioTurn(WorldDefinition world,BotNavigationMesh mesh,Player body,PublishedRouteWalker walker,string team,bool crouch)
+    {
+        var jamb = world.Blocks.Single(b => b.X == -14.3 && b.Z == 11.05);
+        var west = jamb.X-jamb.W/2-Arena.PlayerRadius;
+        var north = jamb.Z+jamb.D/2+Arena.PlayerRadius;
+        var start = BotPoint.At(body);
+        var goal = new BotPoint(-3.5,1);
+        var nodes = new List<object>();
+        var retry = Array.Empty<BotPoint>();
+        object? clearanceControl = null;
+        foreach (var cell in mesh.Plan(start,goal,new HashSet<int>()))
+        {
+            var from = BotPoint.At(body);
+            var raw = mesh.Point(cell);
+            var target = CoalclayTurn.ClearanceTarget(world,mesh,from,raw);
+            var blocked = false;
+            try { walker.Walk(target); }
+            catch (InvalidDataException e) when (e.Message.StartsWith("Blocked at ")) { blocked=true; }
+            var end = BotPoint.At(body);
+            if (raw.Distance(new(west,north)) < 1.2 || blocked)
+                nodes.Add(new {from,raw,target,end,blocked,remainingMetres=end.Distance(target),
+                    eastOfWestBoundary=end.X-west,northOfNorthBoundary=end.Z-north});
+            if (!blocked) continue;
+            retry = mesh.Plan(end,goal,new HashSet<int>(),cell).Take(6).Select(mesh.Point).ToArray();
+            if (retry.Length == 0) throw new InvalidDataException("No route around the north jamb.");
+            // Check the old fallback condition against a two-part turn on this
+            // diagnostic visitor only. The ordinary archived circuit still replans.
+            var northTarget = new BotPoint(raw.X,north+.006);
+            var clearFirst = new BotPoint(end.X,north+.006);
+            var continuous = mesh.CanWalk(from,northTarget);
+            var firstTicks = walker.Ticks;
+            walker.Walk(clearFirst);
+            var corner = BotPoint.At(body);
+            walker.Walk(northTarget);
+            var margin = body.Z-north;
+            walker.Walk(goal,approach:true);
+            clearanceControl = new { northTarget, targetOccupiable=world.CanOccupy(northTarget.X,northTarget.Z),
+                singleSegmentVerified=continuous, corner, margin, ticks=walker.Ticks-firstTicks,
+                hallError=Round(BotPoint.At(body).Distance(goal)) };
+            break;
+        }
+        return new {team,crouch,start,goal,block="glaze-studio-north-east",west,north,
+            radius=Arena.PlayerRadius,scriptedToleranceMetres=.002,nodes,retry,clearanceControl};
+    }
+
     private static object BotTurns(WorldDefinition world,BotNavigationMesh mesh,string team)
     {
         var body=new Player("Kiln bot",team);
@@ -205,21 +258,34 @@ internal static class GlazeReturn
             var origin=BotPoint.At(body);
             int plans=0;
             var crossedNorthDoor=false;
+            var nearJamb = new List<object>();
+            int lastNode=-1;
+            int jambContactTicks=0;
+            object? jambPass=null;
             for(int tick=0;;tick++)
             {
                 if(tick>=7200)throw new InvalidDataException($"Bot stalled at {BotPoint.At(body)} before {goal}.");
                 var now=TimeSpan.FromSeconds(tick/60d);
                 if(tick%24==0 && route.NeedsPlan(now,goal)) {route.Plan(mesh,BotPoint.At(body),goal,new HashSet<int>(),now);plans++;}
                 route.Steer(body,mesh,now,null);
+                if (route.Cursor < route.Cells.Count && route.Cells[route.Cursor] != lastNode &&
+                    BotPoint.At(body).Distance(new(-15.05,11.6)) < 1.4)
+                {
+                    lastNode = route.Cells[route.Cursor];
+                    nearJamb.Add(new {tick, position=BotPoint.At(body),target=mesh.Point(lastNode)});
+                }
                 var before=BotPoint.At(body);
                 body.Move(1d/60,world);
+                if (Math.Abs(body.X+15.05)<1e-7 && Math.Abs(body.Z-11.6)<.05) jambContactTicks++;
+                if (before.X<=-15.05 && body.X>-15.05 && Math.Abs(body.Z-11.6)<.2)
+                    jambPass=new {tick,before,after=BotPoint.At(body),northMargin=body.Z-11.6};
                 if ((before.Z-11.05)*(body.Z-11.05)<=0 && Math.Abs(body.X+15.7)<=.66) crossedNorthDoor=true;
                 if(!world.CanOccupy(body.X,body.Z) || !body.Grounded)throw new InvalidDataException("Bot left the ground.");
                 if(!route.Arrived)continue;
                 var error = BotPoint.At(body).Distance(goal);
                 if(error>.81)throw new InvalidDataException($"Bot missed {goal} by {error}.");
                 if (requireNorthDoor && !crossedNorthDoor) throw new InvalidDataException($"Bot missed the studio doorway on {name}.");
-                turns.Add(new {name,origin,goal,plans,ticks=tick+1,error=Round(error),crossedNorthDoor});
+                turns.Add(new {name,origin,goal,plans,ticks=tick+1,error=Round(error),crossedNorthDoor,nearJamb,jambContactTicks,jambPass});
                 break;
             }
         }
