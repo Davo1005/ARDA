@@ -1,3 +1,4 @@
+import {withSeedTrays} from "./seed-trays.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import {buildGlazeStudio, glazeMaterials, glazeVisit, glazeLighting} from "./glaze-studio.js";
 import {buildPineHanok} from "./pine-hanok.js";
@@ -211,4 +212,4 @@ const cityWithoutStreetDetail = {
   lighting:{direction:[-.48,.8,.35],color:"#ffe2b6",ambient:"#cbd7de"}
 };
 
-export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "seoul");
+export const worldScene = withCityStreetDetail(withSeedTrays(cityWithoutStreetDetail), "seoul");

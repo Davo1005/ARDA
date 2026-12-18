@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--glaze-return", var glazeBuild, var glazeReport])
+{
+    await GlazeReturn.Write(glazeBuild, glazeReport);
+    return 0;
+}
+
 if (args is ["--cerulean-return", var ceruleanBuild, var ceruleanReport])
 {
     await CeruleanReturn.Write(ceruleanBuild, ceruleanReport);

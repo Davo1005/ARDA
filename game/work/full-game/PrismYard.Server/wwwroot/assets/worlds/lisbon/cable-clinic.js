@@ -129,9 +129,15 @@ function incline(){
 function clinic(){
   const m=mesh("hoist-clinic"),z=-20.258;
   const p=panel(m,([x,y,d])=>[x,y,z-d],-1);
+  // The market wall encloses the rear (+Z) face of each projecting window trim.
+  function trim(material,x,y,w,h,d){
+    const first=m.faces.length;
+    box(m,material,x,y,z,w,h,d);
+    m.faces.splice(first+1,1);
+  }
   for(const x of [-9.9,-7.1,1.1,3.9]){
-    box(m,"cobalt",x,2.916,z,1.865,.141,.172);
-    box(m,"cornice",x,4.452,z,1.893,.143,.196);
+    trim("cobalt",x,2.916,1.865,.141,.172);
+    trim("cornice",x,4.452,1.893,.143,.196);
     for(const u of [x-.833,x+.833]){
       p.rect("cobalt",u,3.682,.013,.144,1.346);
       for(let i=0;i<5;i++)p.disk("tileWhite",u,3.184+i*.23,.019,.038,4);
@@ -221,7 +227,8 @@ function serviceBay(){
 
 export function withCableClinic(city){
   const mural=incline(),hall=clinic(),bay=serviceBay();
+  // The bay and stair mural run along the same terrace. Keep them adjacent in the vertex ranges.
   return {...city,fitReceiver,fitClinic,materials:{...city.materials,...pigments},
     meshes:[...city.meshes,mural,hall,bay],instances:[...city.instances,
-      instance(mural.id,16.855,0,0,-Math.PI/2),instance(hall.id,0,0,0),instance(bay.id,16.5,0,0,-Math.PI/2)]};
+      instance(bay.id,16.5,0,0,-Math.PI/2),instance(mural.id,16.855,0,0,-Math.PI/2),instance(hall.id,0,0,0)]};
 }

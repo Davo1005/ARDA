@@ -27,6 +27,40 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sprout checks
+
+[Release evidence](../game/verification/arda-worlds/sprout/README.md) compares Glaze Circuit and Cerulean Lift with Hoist (`554f809`). Publish the server from a separate Hoist checkout to the current checkout’s `.local-check/old`. Use independent test profiles and run Hoist on 5082 and Sprout on 5081. Run these commands at the Sprout repository root with .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Use fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/sprout-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet $runner --cerulean-return .local-check/review "$report/cerulean-return.json"
+dotnet $runner --glaze-return .local-check/review "$report/glaze-return.json"
+dotnet $runner --moving-sight seoul .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight lisbon .local-check/old .local-check/review "$report/lift-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/glaze_check.py $old $new $report
+python game/qa/cerulean_check.py $old $new "$report/lift-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/sprout/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/sprout-bench --world seoul --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+For the Cerulean Lift run, all 52 images should match Hoist. On Glaze Circuit the two vents fit at both zooms from the tile yard and reverse lane. The signed Kiln vents close view isolates one vent. Seed tray uses the existing low inspection lens at 2×. Verify the phone framing in the four 320 px PNGs from the detour check. A scripted crouched lap can replan once at the north studio door. Compare the real bot turns in `glaze-return.json` as a separate check.
+
 ### Hoist checks
 
 [Release evidence](../game/verification/arda-worlds/hoist/README.md) compares Cerulean Lift to Cadence (`12c6528`). From a separate checkout of Cadence, publish its server into the current checkout’s `.local-check/old` and run that edition on 5082. Use the current game on 5081. Use separate test profiles for these servers. Run the following from the Hoist repository root with .NET 10 SDK, Python 3, Playwright, Pillow and Chrome available. Use fresh output directories.

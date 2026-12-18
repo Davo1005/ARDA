@@ -41,7 +41,7 @@ function drum(m,color,x,y,z,rx,ry,length,segments=10) {
   face(m,color,front);face(m,color,back);
 }
 
-function resistance(type,key,{fitNursery,fitFieldRadio}) {
+function resistance(type,key,{fitNursery,fitFieldRadio,fitSeedTray}) {
   const m=mesh("frontline-salvage");
   const part=(...args)=>box(m,...args);
   const bar=(...args)=>strut(m,...args);
@@ -123,11 +123,12 @@ function resistance(type,key,{fitNursery,fitFieldRadio}) {
     }else if(grow){
       for(const y of [.619,.74])part(wood,.21,y,0,.537,.115,.808);
       fitNursery?.(m);
+      fitSeedTray?.(m);
       for(let i=0;i<13;i++){
         const x=.014+.036*i,z=Math.sin(i*1.97)*.281,y=.903+.087*Math.cos(i*4);
         const end=[x+.044*Math.cos(i*3),y,z+.11*Math.sin(i)];
         const a=[x-.051,.78,z],b=[x+.044,.78,z+.062];
-        face(m,plant,[a,b,end]);face(m,"flVine",[b,a,end]);
+        face(m,fitSeedTray?"seedLeaf":plant,[a,b,end]);face(m,fitSeedTray?(i%2?"seedVein":"seedLeaf"):"flVine",[b,a,end]);
       }
     }else{
       for(let i=0;i<3;i++){
@@ -175,7 +176,7 @@ function resistance(type,key,{fitNursery,fitFieldRadio}) {
   return m;
 }
 
-function automaton(type,key,fitReceiver) {
+function automaton(type,key,{fitReceiver,fitSorter}) {
   const m=mesh("frontline-foundry");
   const part=(...args)=>box(m,...args);
   const bar=(...args)=>strut(m,...args);
@@ -201,6 +202,8 @@ function automaton(type,key,fitReceiver) {
     drum(m,light,0,.731,0,.031,.067,.947,8);
     drum(m,pale,-.026,.78,0,.013,.024,.954,6);
     for(const x of [-.24,.24])part(light,x,.73,0,.095,.025,.713);
+  }else if(type==="forge" && fitSorter){
+    fitSorter(m,drum);
   }else if(type==="forge"){
     part(dark,0,.71,0,.666,.355,.527);
     part(rim,-.118,.911,0,.494,.155,.58);
@@ -899,7 +902,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const relief=key==="tokyo"||key==="opal-viaduct" ? fieldVehicle(key,drum) : resistance(profile.relief,key,base);
   enamelPlate(relief,key,line.cover[0]);
   if(key==="depot")evacCab(relief);
-  const machine=automaton(profile.machine,key,base.fitReceiver);
+  const machine=automaton(profile.machine,key,base);
   base.fitKilnEquipment?.(relief,machine);
   base.fitPressEquipment?.(relief,machine);
   base.fitPressRecovery?.(relief,machine);

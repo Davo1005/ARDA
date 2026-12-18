@@ -304,6 +304,12 @@ const outpostViews={
       clue:"The musicians’ field radio sits below the horn tower."},
     {from:"Carrier loop",name:"Centre strip",x:-.125,y:0,z:16.75,yaw:0,
       clue:"One cyan strip glows between two silent speakers."}
+  ],
+  seoul:[
+    {from:"Sprouting bowl",name:"Seed tray",x:-10.82,y:0,z:-19.85,yaw:Math.PI,lowPanel:true,
+      clue:"A gold seam runs down the ivory bowl from its chipped blue rim."},
+    {from:"Reject lane",name:"Sorting belt",x:7.15,y:0,z:7.75,yaw:-1.36122,
+      clue:"A red X marks the clamp above the cracked bowl on the belt."}
   ]
 };
 function withOutpostView(world,stop){

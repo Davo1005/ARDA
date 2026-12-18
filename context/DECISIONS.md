@@ -30,6 +30,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Hoist](../game/verification/arda-worlds/hoist/README.md) shows the locked lift as a stranded car behind a grille. Keep the red brake visible from either side of the drum. The porters’ medical bundles and clinic share the red cross above three gold steps. Keep the existing ramps and collision. Only the Clinic pulleys detail lens rises to 4.45 m. The player stays on the ground. Four matched tick schedules reproduce both two and three shooters at Dyer’s Cut in both releases. Keep the controlled clock in the QA runner and leave live bot timing and steering intact.
 
+[Sprout](../game/verification/arda-worlds/sprout/README.md) follows a chipped vessel from the red reject clamp to the growers’ cedar rack. The blue lip and diamonds identify both bowls. One has a dark fracture and one has a forked gold seam. Keep the original backing behind each. The open pilot revealed actors through the rack and sorter. Recessing the bowls restored all 72 silhouette checks. Only the inspection lens drops at 2× on Seed tray. The scripted crouch needed a new waypoint at the north studio jamb on each team. Both production bots crossed both ways on the first plan. Preserve live navigation while investigating this difference.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

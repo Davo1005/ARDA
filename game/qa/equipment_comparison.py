@@ -58,7 +58,8 @@ CAPTURE = """async ({world,poses,canvas,updated})=>{
     // Overhead inspection changes only the lens height. Footing and the
     // camera used for actor coverage remain at the signed ground position.
     const y=zoom===2 && p.detailHeight && p.y===0?p.detailHeight:p.y;
-    view.render({...p,y,id:'equipment-walk'},[],p.yaw,4500,false);
+    const crouching=zoom===2 && p.lowPanel && p.y===0;
+    view.render({...p,y,crouching,id:'equipment-walk'},[],p.yaw,4500,false);
     return ctx.getImageData(0,0,800,450).data;
   }
   await new Promise(r=>setTimeout(r,120));

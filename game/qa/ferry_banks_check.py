@@ -44,6 +44,13 @@ STOPS = [
          button='inspect-machine', origin='Lift brake', name='Brake drum',
          position=(22.6, 0, 20.3, -2.38743), result='brake-drum.json',
          next_action='Visit outpost', next_clues=('Aid station · Three gold steps', 'red cross')),
+    dict(world='seoul', city='Glaze Circuit', route_action=None, route_stop='Glaze Circuit',
+         button='inspect-crew', origin='Sprouting bowl', name='Seed tray',
+         position=(-10.82, 0, -19.85, math.pi), result='seed-tray.json',
+         next_action='Visit machine', next_clues=('Assembly arm · ',)),
+    dict(world='seoul', city='Glaze Circuit', route_action='Visit machine', route_stop='Assembly arm',
+         button='inspect-machine', origin='Reject lane', name='Sorting belt',
+         position=(7.15, 0, 7.75, -1.36122), result='sorting-belt.json'),
 ]
 
 
@@ -82,8 +89,11 @@ def inspect(browser, url, output, width, stop):
         return page.evaluate('visit')
 
     def restored(expected):
-        page.wait_for_function('p=>window.visit && Object.keys(p).every(k=>visit[k]===p[k])', arg=expected)
-        assert pose(expected['zoom']) == expected
+        # A zero turn can normalize the saved heading by one floating-point unit.
+        page.wait_for_function("""p=>window.visit && Object.keys(p).every(k=>
+            k==='yaw' ? Math.abs(Math.atan2(Math.sin(visit.yaw-p.yaw),Math.cos(visit.yaw-p.yaw)))<1e-12
+                      : visit[k]===p[k])""", arg=expected)
+        pose(expected['zoom'])
 
     def step_forward():
         start = pose(False)
@@ -173,6 +183,10 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Brake drum':
         assert 'red brake locks the cable drum' in origin_clue
         expect(clue).to_contain_text('red brake')
+    if stop['name'] == 'Seed tray':
+        expect(clue).to_contain_text('chipped blue rim')
+    if stop['name'] == 'Sorting belt':
+        expect(clue).to_contain_text('red X marks the clamp')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -182,7 +196,7 @@ def inspect(browser, url, output, width, stop):
     phone_frames = []
 
     def record_phone_frame(zoom_level):
-        if touch and world in ('rio-de-janeiro', 'lisbon'):
+        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
@@ -198,6 +212,8 @@ def inspect(browser, url, output, width, stop):
     press('inspect-magnify')
     detail = pose(True)
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
+    if stop['name'] == 'Seed tray':
+        assert detail['crouch'] and not viewpoint['crouch']
     if stop['name'] == 'Clinic pulleys':
         assert detail['y'] == 4.45
     record_phone_frame(2)
