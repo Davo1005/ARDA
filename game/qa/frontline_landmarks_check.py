@@ -33,7 +33,19 @@ SIGNAL = {
 }
 
 
+DISPATCH = {
+    "tokyo": ((3.265, 11.698, -3.11475), (0, -16, 0, 0)),
+    "observatory": ((11.359, -8.063, -.069088), (5.8, -13.7, -13, -1.5)),
+    "opal-viaduct": ((-1.506, -19.587, -.584325), (2, -37, 0, -14)),
+    "saffron-tideworks": ((21.135, -9.137, -2.464758), (2, -31, 4.5, -6)),
+}
+
+
 DETAILS = {
+    "tokyo": (-8.6, -3.55, 0),
+    "observatory": (-7.44, -7.51, -.079304),
+    "opal-viaduct": (4.602, -18, 0),
+    "saffron-tideworks": (6.11, -9.4, 0),
     "melbourne": (19, -.42, math.pi),
     "rio-de-janeiro": (-2.07, 3.27, math.atan2(-3.5+2.07, 6.46-3.27)),
     "lisbon": (2.55, -8.07, 0),
@@ -51,7 +63,7 @@ def capture(before, after, folder, key, shot, x, z, yaw):
             return Math.max(Math.abs(x),Math.abs(z))<=arena.halfSize-.45 &&
                 !arena.blocks.some(b=>Math.abs(b.x-x)<b.w/2+.45 && Math.abs(b.z-z)<b.d/2+.45);
         }""", pose), (key, shot, pose)
-    if shot in ("roof", "landmark", "detail"):
+    if shot in ("roof", "landmark", "detail", "vehicle"):
         # Reject a legal camera hidden behind a wall or inside a lower tunnel.
         difference = after.evaluate("""async ([old,now,detail])=>{
             const c=document.createElement('canvas');c.width=800;c.height=450;
@@ -65,7 +77,7 @@ def capture(before, after, folder, key, shot, x, z, yaw):
             for(let i=0;i<a.length;i+=4)
                 if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>55)changed++;
             return changed;
-        }""",[old['jpeg'], new['jpeg'], shot=="detail"])
+        }""",[old['jpeg'], new['jpeg'], shot in ("detail", "vehicle")])
         assert difference>500, (key, shot, "obscured", difference)
     name = new["name"]
     data = after.evaluate(PAIR, [old['jpeg'], new['jpeg'], name])
@@ -79,9 +91,9 @@ def main():
     parser.add_argument("current")
     parser.add_argument("prior")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--suite", choices=("sightlines", "relay", "signal"), default="sightlines")
+    parser.add_argument("--suite", choices=("sightlines", "relay", "signal", "dispatch"), default="sightlines")
     opts = parser.parse_args()
-    views = {"sightlines": VIEWS, "relay": RELAY, "signal": SIGNAL}[opts.suite]
+    views = {"sightlines": VIEWS, "relay": RELAY, "signal": SIGNAL, "dispatch": DISPATCH}[opts.suite]
     roof = opts.suite == "sightlines"
     opts.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel="chrome") as browser:
@@ -121,7 +133,7 @@ def main():
                 assert height >= 4, (key, height)
             far["minimumHeightM"] = round(height, 3)
             rows.append(far)
-            if opts.suite == "signal":
+            if opts.suite in ("signal", "dispatch"):
                 detail = capture(old, new, opts.output, key, "detail", *DETAILS[key])
                 detail["fixtureVertices"] = new.evaluate("""()=>{
                     const m=view.scene.meshes.find(m=>m.id==='frontline-workbench');
@@ -136,6 +148,9 @@ def main():
                     return m.vertices.length;
                 }""")
                 rows.append(detail)
+                if opts.suite == "dispatch" and key in ("tokyo", "opal-viaduct"):
+                    x, z, yaw = (-3.062, -20.318, -.174533) if key=="tokyo" else (-8.861, -17.25, -.261799)
+                    rows.append(capture(old, new, opts.output, key, "vehicle", x, z, yaw))
             print(near["name"], near.get("screens",0), height, flush=True)
         write(opts.output/'landmarks.json', rows)
 

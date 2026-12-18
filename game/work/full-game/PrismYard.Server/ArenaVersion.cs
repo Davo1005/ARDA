@@ -59,6 +59,14 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
             {
                 assetPaths.Add("assets/signal-works.js");
             }
+            if (worldKey == "observatory")
+            {
+                assetPaths.Add("assets/array-yard.js");
+            }
+            if (worldKey is "tokyo" or "opal-viaduct" or "saffron-tideworks")
+            {
+                assetPaths.Add("assets/dispatch-yard.js");
+            }
         }
         foreach (var assetPath in assetPaths)
         {

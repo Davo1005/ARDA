@@ -50,7 +50,8 @@ export function frontlineStops(world,scene){
   const slope=stand<0 ? low : high, across=slope.axis==="x";
   const offset=stand+Math.sign(stand)*(across?slope.width:slope.depth)/2;
   const sx=slope.x+(across?offset:0),sz=slope.z+(across?0:offset);
-  const [first]=fieldNotes[initial ? profile.machine : profile.relief];
+  const first=world==="tokyo" ? "Courier truck" : world==="opal-viaduct" ? "Survey van" :
+    fieldNotes[initial ? profile.machine : profile.relief][0];
   const [last,detail]=fieldNotes[initial ? profile.relief : profile.machine];
   return [
     {...approaches[world],name:first,action:"Visit front line",arrivalClue:profile.name+" · "+profile.dispatch},

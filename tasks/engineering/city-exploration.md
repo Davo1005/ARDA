@@ -602,7 +602,7 @@ The [three new settings](../../game/verification/arda-worlds/signal/index.html) 
 
 [All 24 sectors](../../game/verification/arda-worlds/signal/index.html#sector-01) have fresh comparisons with the original street views. Across 384 starts, 80 of 1,536 opposing pairs remain open. The static test now rejects empty images, resolves missing floor heights and aims four 3× boundary views at visible structures. Use the [corrected paired results](../../game/verification/arda-worlds/signal/views.json) for cost comparisons. The previous run had 192 potentially invalid frames. The new side-plane check saved 812,085 vertices at identical geometry. At Spindle Quay the [range audit](../../game/verification/arda-worlds/signal/performance.json) identified every removed triangle outside the frustum. [Limits and per-sector results](../../game/verification/arda-worlds/signal/README.md)
 
-## Next in line
+## Dispatch routes
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
@@ -610,3 +610,17 @@ The [three new settings](../../game/verification/arda-worlds/signal/index.html) 
 | PARALLAX-ARRAY | Gameplay · Art · QA | Reduce eleven direct pairs around the optical array. Make the repaired antenna recognisable from either lane. Keep sight through the dome entrances and check the two previously slow Low timestamps with the material tiles loaded. |
 | OPAL-PIER | Art · Level design · QA | Distinguish the survey van with levelling gear and a field survey rack. Break the eleven opening sightlines without obstructing the tracing yard, arch walk or the two pier routes. |
 | SAFFRON-CENTRE | Navigation · PM 10 | Compare all 16 centre arrivals and 128 side-swapped races before moving the deck. Test the 8 m grid gap, five remaining sightlines and both ways through the salt works. |
+
+[Four sectors released](../../game/verification/arda-worlds/dispatch/index.html). The courier truck and survey vehicle now carry distinct cargo. The array has a repaired antenna, a receiver and a working sightline through each dome approach. The tideworks deck moved after 16 centre trials found a 2.517 s median gap. The gap is now 0.050 s, with a 0.867 s gap at first flat entry. [Three approach trials](../../game/verification/arda-worlds/dispatch/races.json) · [Tideworks races](../../game/verification/arda-worlds/dispatch/saffron.json)
+
+The four layouts reduced exposed starting pairs from 37 to five. There are 48 across [all 24 sectors](../../game/verification/arda-worlds/dispatch/index.html#sector-01). All 512 swapped races, [96 access trips and 35 original dome views](../../game/verification/arda-worlds/dispatch/access.json) and [48 directed walks with 40,284 matching frames](../../game/verification/arda-worlds/dispatch/paths.json) passed. The [previous recording](../../game/verification/arda-worlds/dispatch/diagnostic.json) still shows a delay at 8.42 s, even with the material tiles loaded. The [new replay](../../game/verification/arda-worlds/dispatch/performance.json) has matching visibility across settings. The new sights add geometry at identical poses. [Measured costs and limitations](../../game/verification/arda-worlds/dispatch/README.md)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| RAIN-SEEDBANK | Art · Gameplay · Navigation | Shelter the start exposed to four opponents. Show where the resistance moved the seed stock when the survey head took the gardens. Keep the nursery, seed walk and both damp paths open. |
+| KILN-FOUNDRY | Level design · Art · QA | Give the furnace and the improvised first-aid post distinct silhouettes. Reduce the nine opening pairs while preserving the mosaic workshop, guide walk and equal median deck lengths. |
+| CLOUDBELL-CROWN | Art · Gameplay · QA | Make the occupied glass crown readable from each approach. Protect the water crew from the three-opponent peak without blocking the fern nursery. Retest the eight exposed pairs. |
+| DYE-CENTRE | Navigation · PM 10 | Check the 6 m grid gap with all 16 centre arrivals and 128 side-swapped races. Keep the dye yard and residential walks intact and measure first entry separately from the centre. |
+| ARRAY-FRAME | Rendering · QA | Retest the old 8.42 s delay using the same tape. Isolate the submitting thread and GPU wait before changing batching. Measure the extra detail at Coil Market and Parallax at fixed viewpoints. Preserve actor masks and cover silhouettes across all settings. |

@@ -6,6 +6,7 @@ import {pathToFileURL} from "node:url";
 
 const [prior, current, report] = process.argv.slice(2);
 const read = name => JSON.parse(fs.readFileSync(name, "utf8"));
+const archive = new URL("../../../../verification/arda-worlds/", import.meta.url);
 async function build(folder) {
   const {SoloCamera} = await import(pathToFileURL(path.resolve(folder, "solo-camera.js")));
   const sectors = read(path.join(folder, "assets/frontlines.json"));
@@ -53,9 +54,29 @@ for (const [key, front] of Object.entries(builds[1].sectors)) {
   const routes = Object.entries({main:map.route, ...map.routes});
   for (const [i, p] of (map.exteriorRoutes ?? []).entries()) routes.push(["side-" + (i+1), p]);
   if (key === "rio-de-janeiro") {
-    const study = read(new URL("../../../../verification/arda-worlds/rio-instrument-makers-bench/route-study.json", import.meta.url));
+    const study = read(new URL("rio-instrument-makers-bench/route-study.json", archive));
     routes.push(["radio district", map.district.route], ...map.district.routes.map(r => [r.id, r.points]),
       ...Object.entries(study.continuations));
+  }
+  if (key === "tokyo") {
+    const district = map.district;
+    routes.push(["market walk", district.walk], ...district.routes.map(r => [r.id, r.points]),
+      ...district.streets.map(street => [street.name, street.path]));
+  }
+  if (key === "saffron-tideworks") {
+    const shed = read(new URL("saffron-salt-grading-shed/route-study.json", archive));
+    const bridge = read(new URL("saffron-salt-pan-bridge/collision-prototype.json", archive));
+    const {saltWalk} = await import(pathToFileURL(path.resolve(prior, "saffron-salt-walk.js")));
+    routes.push(["salt guide", [saltWalk.start, ...saltWalk.stops.flatMap(stop => [...(stop.via ?? []), stop])]],
+      ...Object.entries(shed.continuations));
+    for (const [site, fixture] of [["shed", shed.routeFixture], ["bridge", bridge.routeFixture]]) {
+      const returnWalk = [...fixture.walk].reverse();
+      for (const team of ["cyan", "amber"]) {
+        const start = map.spawns[team][0];
+        routes.push([site + " " + team + " forward", [start, ...fixture[team], ...fixture.walk]],
+          [site + " " + team + " reverse", [start, ...fixture.reverseApproaches[team], ...returnWalk]]);
+      }
+    }
   }
   const seen = new Set();
   for (const [name, route] of routes) {

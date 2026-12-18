@@ -2,6 +2,12 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text.Json;
 
+if (args is ["--dispatch-access", var accessBaseline, var accessCandidate, var accessReport])
+{
+    DispatchAccess.Check(accessBaseline, accessCandidate, accessReport);
+    return 0;
+}
+
 if (args is ["--balance", var basePublication, var currentPublication, var metricsOutput])
 {
     CompetitiveBalance.Measure(basePublication, currentPublication, metricsOutput);
@@ -35,6 +41,7 @@ if (args is ["--compare", var previous, var candidate, var comparison])
 if (args.Length is not (5 or 6 or 7) || (args.Length == 7 && args[5] != "--probe"))
 {
     Console.Error.WriteLine("Usage: CityDistrictRoutes --houses|--places|--frontlines <published directory> OR CityDistrictRoutes <origin|offline> <server.dll> <wwwroot> <city> <receipt.json> [raised-stop | --probe district-layout.json]");
+    Console.Error.WriteLine("       CityDistrictRoutes --dispatch-access <prior publication> <current publication> <report.json>");
     return 2;
 }
 
