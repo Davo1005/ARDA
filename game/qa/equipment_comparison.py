@@ -1,0 +1,159 @@
+"""Shared controls for measuring painted details against normal game depth in both renderers."""
+import base64
+
+from playwright.sync_api import sync_playwright
+
+from frontline_render_check import OPEN, PAIR, write
+from platform_cover_check import actor_target, compare_actor
+
+
+LOAD = """async ({world,weather}) => {
+  const k=world,t=await import('/frontline-tour.js'),a=await(await fetch('/api/arena?world='+k)).json();
+  const native=window.Image,pending=[];
+  window.Image=class extends native{
+    constructor(...args){super(...args);pending.push(this);}
+  };
+  try{
+    await view.setArena(a);
+    await Promise.all(pending.filter(i=>i.src).map(i=>i.decode()));
+  }finally{window.Image=native;}
+  const s=view.scene,st=t.frontlineStops(k,s);
+  if(!view.depot?.gl || s.atmosphere.weather!==weather)throw Error('Unexpected scene or weather');
+  /* CAMERAS */
+  for(const [name,p] of Object.entries(poses)){
+    p.y??=0;
+    if(Math.abs((view.floorAt.heightAt.supportAt?.(p.x,p.z)??0)-p.y)>.001 ||
+       a.blocks.some(b=>Math.abs(p.x-b.x)<b.w/2+.45 && Math.abs(p.z-b.z)<b.d/2+.45 && b.h>p.y))
+      throw Error('Occupied camera '+name);
+  }
+  /* GEOMETRY */
+  return {poses,cover:s.frontline.cover,blocks:a.blocks,surfaces:a.walkSurfaces,revision:a.mapRevision,shapes};
+}"""
+
+CAPTURE = """async ({world,poses,canvas,updated})=>{
+  const s=view.scene,gpu=view.depot,ctx=view.ctx;
+  if(canvas)view.depot=null;
+  function apply(next){
+    view.scene=next;view.software=null;
+    if(!canvas){gpu.setScene(next,world);gpu.lastView=null;gpu.stillReady=false;}
+  }
+  /* TAGS */
+  function tint(coded){
+    const materials={...s.materials};
+    for(const [i,name] of tags.entries()){
+      const rgb=[1,2,4].map(n=>coded && ((i+1)&n)?'ff':'00').join('');
+      materials['mask'+name]={color:'#'+rgb};
+    }
+    const meshes=s.meshes.map(m=>{
+      /* SELECT */
+      return {...m,faces};
+    });
+    apply({...s,meshes,materials});
+  }
+  const trials=[],photos={},features=[];
+  for(const [name,p] of Object.entries(poses))for(const zoom of [1,2])for(const tier of [1,.5,0])
+      trials.push({name,p,zoom,tier});
+  function frame({p,zoom,tier}){
+    view.environmentDetail=tier;view.exploreMagnified=zoom===2;
+    view.render({...p,id:'equipment-walk'},[],p.yaw,4500,false);
+    return ctx.getImageData(0,0,800,450).data;
+  }
+  await new Promise(r=>setTimeout(r,120));
+  for(const t of trials)if(t.tier===1){
+    frame(t);photos[t.name+'-'+t.zoom]=view.canvas.toDataURL('image/jpeg',.93);
+  }
+  if(updated){
+    tint(false);const dark=trials.map(frame);tint(true);
+    for(const [i,t] of trials.entries()){
+      const a=dark[i],b=frame(t),hits=tags.map(()=>0),fuses=new Set();
+      for(let j=0;j<a.length;j+=4){
+        let code=0;
+        for(let k=0;k<3;k++)if(b[j+k]-a[j+k]>38)code|=1<<k;
+        if(code)hits[code-1]++;
+        if(code===7 && tags[6]==='cells')fuses.add((j/4)%800);
+      }
+      const bars=tags[6]==='cells'?[...fuses].filter(x=>!fuses.has(x-1)&&fuses.has(x+1)).length:undefined;
+      features.push({name:t.name,zoom:t.zoom,tier:t.tier,bars,...Object.fromEntries(tags.map((tag,j)=>[tag,hits[j]]))});
+    }
+    apply(s);
+  }
+  view.depot=gpu;
+  return {features,photos};
+}"""
+
+
+def cover_checks(pages, info, pairs, edges):
+    masks = []
+    for index, cameras in enumerate(pairs):
+        body = info['cover'][index]
+        for name in cameras:
+            eye = info['poses'][name]
+            for crouched in (False, True):
+                for pose, fraction in [('behind', 0), ('edge', .5), ('front', None)]:
+                    if fraction is None:
+                        t = .45
+                        target = {a: eye[a]+t*(body[a]-eye[a]) for a in ('x', 'z')}
+                        target.update(crouching=crouched)
+                    else:
+                        edge = edges.get(name, fraction) if pose == 'edge' else fraction
+                        target = actor_target(body, eye, edge, crouched)
+                    masks.append(dict(location=name, position=pose, **compare_actor(pages, eye, target)))
+    return masks
+
+
+def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
+                      tags, select, pairs, edges, validate, filename, method):
+    load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
+    capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
+    output.mkdir(parents=True, exist_ok=True)
+    issues = []
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        report = dict(browser=browser.version, world=title, issues=issues, renders={})
+        for mode in ('WebGL', 'Canvas'):
+            pages = [browser.new_page() for _ in range(2)]
+            info = []
+            for page, url in zip(pages, (before_url, after_url)):
+                page.goto(url.rstrip('/')+'/health')
+                page.evaluate(OPEN)
+                info.append(page.evaluate(load, dict(world=world, weather=weather)))
+            old, new = info
+            for field in ('cover', 'blocks', 'surfaces'):
+                assert old[field] == new[field], field
+            for name, cam in new['poses'].items():
+                assert all(cam[k] == old['poses'][name][k] for k in ('x','y','z','yaw'))
+            for name in ('frontline-salvage', 'frontline-foundry'):
+                assert old['shapes'][name]['bounds'] == new['shapes'][name]['bounds']
+            if mode == 'WebGL':
+                report.update(before=old['revision'], after=new['revision'], poses=new['poses'],
+                              models=[old['shapes'], new['shapes']], cover=new['cover'])
+                masks = cover_checks(pages, new, pairs, edges)
+                report['actorMasks'] = masks
+                for sample in masks:
+                    for t in sample['tiers']:
+                        if t['gained'] or t['lost']:
+                            issues.append(f"{sample['location']} {sample['position']} actor mask changed")
+                        if sample['position']=='edge' and not 0 < t['after'] < t['possible']:
+                            issues.append(f"{sample['location']} missing edge witness")
+            assert new['revision'] == report['after'] and old['revision'] == report['before']
+            a, b = [page.evaluate(capture, dict(world=world, poses=new['poses'], canvas=mode=='Canvas', updated=i==1))
+                    for i,page in enumerate(pages)]
+            photos = []
+            for key, prior in a['photos'].items():
+                current = b['photos'][key]
+                pair = pages[1].evaluate(PAIR, [prior, current, title+' '+key])
+                file = mode.lower()+'-'+key+'.jpg'
+                (output/file).write_bytes(base64.b64decode(pair))
+                photos.append(dict(image=file, changed=prior!=current))
+            report['renders'][mode] = dict(photos=photos, features=b['features'])
+            for row in b['features']:
+                validate(mode, row, issues)
+            for page in pages:
+                page.close()
+        report['method'] = ('Fixed 800 × 450 game view at 4500 ms, two zooms, three detail settings. '
+                            'Black and ID-colour passes retain weather and occlusion. '
+                            'Actor coverage uses the WebGL depth buffer. ' + method)
+        write(output/filename, report)
+    print(f'{2*len(photos)} paired frames, {2*len(b["features"])} feature views and {len(masks)*3} actor masks',
+          sorted(set(issues)))
+    if issues:
+        raise SystemExit(1)

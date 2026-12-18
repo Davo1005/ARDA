@@ -20,10 +20,17 @@ function surface(mesh,side){
     const l=x-w/2,r=x+w/2,t=y+h;
     patch(mat,[[l,y,z],[r,y,z],[r,t,z],[l,t,z]]);
   }
-  return {patch,rect};
+  // Adjacent jar panels share their profile vertices. Their winding matches patch().
+  function vertex([x,y,z]){
+    return mesh.vertices.push([x,y,side*z])-1;
+  }
+  function quad(material,indices){
+    mesh.faces.push({material,indices:side===1?indices:indices.reverse()});
+  }
+  return {patch,rect,vertex,quad};
 }
 
-function reliefJar({patch},cx,scale,mat){
+function reliefJar({patch,vertex,quad},cx,scale,mat){
   // Each row gives height above the shelf, horizontal radius and glaze.
   const rings=[[0,.045],[.025,.052,lead],[.095,.079,mat],[.156,.084,mat],
     [.17,.082,slip],[.212,.068,mat],[.245,.04,mat],[.266,.04,lead],
@@ -32,11 +39,10 @@ function reliefJar({patch},cx,scale,mat){
     const [h,r]=rings[i];
     return [cx+scale*(r+d)*Math.sin(a),.606+scale*h,.419+scale*(r+d)*.8*Math.cos(a)];
   };
-  for(let i=1;i<rings.length;i++){
-    for(let j=-4;j<4;j++){
-      const a=j*Math.PI/8,b=a+Math.PI/8;
-      patch(rings[i][2],[point(i-1,a),point(i-1,b),point(i,b),point(i,a)]);
-    }
+  const rows=rings.map((_,i)=>Array.from({length:9},(_,j)=>vertex(point(i,(j-4)*Math.PI/8))));
+  for(let i=1;i<rows.length;i++){
+    const lower=rows[i-1],upper=rows[i];
+    for(let j=0;j<8;j++)quad(rings[i][2],[lower[j],lower[j+1],upper[j+1],upper[j]]);
   }
   // Two hairline repairs follow the changing curvature at the shoulder.
   const seam=mat===slip?[-.26,-.21,.06,-.16,-.08,.25,.03,.08]:[.02,.12,.34,.09,.16,-.24,.06,.31];

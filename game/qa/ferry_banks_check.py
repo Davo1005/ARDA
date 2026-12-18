@@ -1,4 +1,4 @@
-"""Check both optional outpost viewpoints and their saved cameras on touch and keyboard."""
+"""Check the optional outpost viewpoints and their saved cameras on touch and keyboard."""
 import argparse
 import math
 from pathlib import Path
@@ -9,18 +9,24 @@ from frontline_render_check import write
 from platform_tour_check import OBSERVE, WALK
 
 
-STOPS = {
-    'stockholm': dict(city='Rime Ferry', route_action='Visit outpost', route_stop='Seed nursery',
-                      button='inspect-crew', origin='Winter ferry', name='Both banks',
-                      position=(-22.5, 0, -9, 1.77092), result='ferry-banks.json'),
-    'gyumri': dict(city='Coalclay', route_action='Visit machine', route_stop='Charge bank',
-                   button='inspect-machine', origin='Power diversion', name='Cold kilns',
-                   position=(16.78, 1.4, -23, 1.577), result='cold-kilns.json'),
-}
+STOPS = [
+    dict(world='stockholm', city='Rime Ferry', route_action='Visit outpost', route_stop='Seed nursery',
+         button='inspect-crew', origin='Winter ferry', name='Both banks',
+         position=(-22.5, 0, -9, 1.77092), result='ferry-banks.json'),
+    dict(world='gyumri', city='Coalclay', route_action='Visit machine', route_stop='Charge bank',
+         button='inspect-machine', origin='Power diversion', name='Cold kilns',
+         position=(16.78, 1.4, -23, 1.577), result='cold-kilns.json'),
+    dict(world='melbourne', city='Ink Junction', route_action=None, route_stop='Ink Junction',
+         button='inspect-machine', origin='Print embargo', name='On air',
+         position=(3, 0, 17.65, 0), result='on-air.json'),
+    dict(world='melbourne', city='Ink Junction', route_action='Visit outpost', route_stop='Press van',
+         button='inspect-crew', origin='Last edition', name='Delivery lane',
+         position=(-2.75, 0, -23.75, -.25), result='delivery-lane.json'),
+]
 
 
-def inspect(browser, url, output, width, world):
-    stop = STOPS[world]
+def inspect(browser, url, output, width, stop):
+    world = stop['world']
     slug = stop['name'].lower().replace(' ', '-')
     postcard = f"{stop['city']} · {stop['name']}"
     touch = width == 320
@@ -95,7 +101,10 @@ def inspect(browser, url, output, width, world):
     press('inspect-lobby')
     press('inspect-magnify')
     entrance = pose(True)
-    for action in ('Visit front line', 'Visit crossing', stop['route_action']):
+    route = ['Visit front line']
+    if stop['route_action']:
+        route.extend(['Visit crossing', stop['route_action']])
+    for action in route:
         expect(page.locator('#inspect-frontline')).to_have_text(action)
         press('inspect-frontline')
     expect(clue).to_contain_text(stop['route_stop'] + ' · ')
@@ -119,6 +128,11 @@ def inspect(browser, url, output, width, world):
     if world == 'gyumri':
         expect(clue).to_contain_text('three shuttered kiln doors')
         expect(clue).to_contain_text('cut wires')
+    if stop['name'] == 'On air':
+        expect(clue).to_contain_text('two brass horns')
+    if stop['name'] == 'Delivery lane':
+        expect(clue).to_contain_text('gold-edged sheet')
+        expect(clue).to_contain_text('relay')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -161,6 +175,15 @@ def inspect(browser, url, output, width, world):
     press('inspect-platform')
     press('inspect-frontline')
     expect(panel).to_be_hidden()
+    if not stop['route_action']:
+        # Its machine log leaves from the first route stop. Direct advance visits
+        # the raised crossing, then the signed van before returning to the entrance.
+        expect(clue).to_contain_text('Walk straight over')
+        expect(page.locator('#inspect-frontline')).to_have_text('Visit outpost')
+        press('inspect-frontline')
+        expect(clue).to_contain_text('Press van · The hand press')
+        expect(clue).to_contain_text('Gold-edged sheets')
+        press('inspect-frontline')
     restored(entrance)
     assert not errors, errors
     revision = page.evaluate('arena.mapRevision')
@@ -170,8 +193,12 @@ def inspect(browser, url, output, width, world):
                   directTourExit=True, postcard=postcard, pageErrors=errors)
     if world == 'stockholm':
         result.update(bank=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
-    else:
+    elif world == 'gyumri':
         result.update(deck=viewpoint, restoredMagnifiedMachine=origin, restoredMovedMachine=moved)
+    elif stop['name'] == 'On air':
+        result.update(clockHouse=viewpoint, restoredMagnifiedMachine=origin, restoredMovedMachine=moved)
+    else:
+        result.update(deliveryLane=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
     return result
 
 
@@ -182,7 +209,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
-        for world, stop in STOPS.items():
-            results = [inspect(browser, args.url, args.output, width, world) for width in (320, 1120)]
+        for stop in STOPS:
+            results = [inspect(browser, args.url, args.output, width, stop) for width in (320, 1120)]
             write(args.output / stop['result'], results)
             print(f"PASS {stop['name']} on touch and keyboard, two postcards, four outpost returns and both route exits.", flush=True)

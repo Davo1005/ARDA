@@ -163,7 +163,9 @@ export function frontlineStops(world,scene){
   const far=layout.cover[1-initial];
   const first=world==="tokyo" ? "Courier truck" : world==="opal-viaduct" ? "Survey van" :
     fieldNotes[initial ? profile.machine : profile.relief][0];
-  const [last,detail]=fieldNotes[initial ? profile.relief : profile.machine];
+  const [last,detail]=world==="melbourne"
+    ? ["Press van","The hand press still holds the last warning. Gold-edged sheets hang beside the rollers."]
+    : fieldNotes[initial ? profile.relief : profile.machine];
   return [
     {...approaches[world],name:first,action:"Visit front line",arrivalClue:profile.name+" · "+profile.dispatch},
     crossingView(world,layout,stand,false),
@@ -192,7 +194,7 @@ const coverViews={
   "gyumri": [16.091, 8.353, 1, "Street charger", "Under the brick balcony, five copper leads feed the blue cells. The three kiln switches are dark."],
   "lisbon": [-5.481, -26.231, 0, "Aid chest", "The market crew lashed the dressings to the chest and left the first-aid mark facing the lane."],
   "marrakesh": [9.755, -22.97, 2, "Dyed screens", "The dyers hid the water route behind nine woven diamonds. The alley opens behind the screens."],
-  "melbourne": [1.173, -3.477, 4, "Printer’s wall", "The printers left the same emblem on all three shutters. The orange arrows above mark the junction."],
+  "melbourne": [1.173, -3.477, 4, "Printer’s wall", "Three posted sheets carry the same warning. Look for the red diamond between the wings on each one."],
   "montreal": [-6.23, -11.145, 0, "Market first aid", "A pair of straps holds the bandages against the red chest. The stalls beyond it are empty."],
   "rio-de-janeiro": [2.13, 24.608, 6, "Speaker bank", "The three loudspeakers carry machine orders across the square. Only the middle strip still responds."],
   "seoul": [-2.407, -21.057, 2, "Kiln vents", "The tile setters left two circular vents open. Orange light still leaks through the grilles."],
@@ -260,7 +262,7 @@ const crewViews={
   "gyumri": [-24.982, -22.459, -1, "Mended jar", "The potters packed two mended jars in the van. Gold seams hold the clay together."],
   "lisbon": [-7.237, -25.591, -1, "Lift steps", "Three steps lead to the clinic. The porters carry patients up while the lift stays locked."],
   "marrakesh": [-10.323, -22.443, -1, "Heron seal", "The dyers traded the heron seal for water after the wash line started counting every jug."],
-  "melbourne": [-5.872, -17.737, -1, "Last edition", "The printers ran one last warning by hand. The gold edge identifies an uncensored sheet."],
+  "melbourne": [-5.872, -17.737, -1, "Last edition", "The hand press stamped a red diamond between two wings. The printers gave their last warning a gold edge."],
   "montreal": [-6.918, -13.779, 1, "Market wheel", "A wheel with gold spokes marks the medics who pulled workers from the stamping press."],
   "rio-de-janeiro": [-4.737, -8.706, -1, "Five beats", "The musicians send five beats before they speak. The relay can copy a voice."],
   "seoul": [-11.323, -25.351, -1, "Sprouting bowl", "The kiln crew plant food in chipped bowls. The sorting arms reject anything cracked."],
@@ -270,14 +272,20 @@ const crewViews={
 };
 
 const outpostViews={
-  stockholm:{from:"Winter ferry",name:"Both banks",x:-22.5,z:-9,yaw:1.77092,
-    clue:"Look past the nursery shelter to the receiver on the brick bank."},
-  gyumri:{from:"Power diversion",name:"Cold kilns",x:16.78,y:1.4,z:-23,yaw:1.577,
-    clue:"Snow rests on the three shuttered kiln doors. The cut wires hang above them."}
+  stockholm:[{from:"Winter ferry",name:"Both banks",x:-22.5,z:-9,yaw:1.77092,
+    clue:"Look past the nursery shelter to the receiver on the brick bank."}],
+  gyumri:[{from:"Power diversion",name:"Cold kilns",x:16.78,y:1.4,z:-23,yaw:1.577,
+    clue:"Snow rests on the three shuttered kiln doors. The cut wires hang above them."}],
+  melbourne:[
+    {from:"Print embargo",name:"On air",x:3,y:0,z:17.65,yaw:0,
+      clue:"The red lamp glows between two brass horns. The AI broadcasts from the clock house."},
+    {from:"Last edition",name:"Delivery lane",x:-2.75,y:0,z:-23.75,yaw:-.25,
+      clue:"Look for the handwheel and the gold-edged sheet on the van. Beyond the arcade, the relay is still lit."}
+  ]
 };
 function withOutpostView(world,stop){
-  const view=outpostViews[world];
-  if(view?.from!==stop.name)return stop;
+  const view=outpostViews[world]?.find(candidate=>candidate.from===stop.name);
+  if(!view)return stop;
   return {...stop,action:stop.name,alternate:{...view,action:view.name,arrivalClue:view.name+" · "+view.clue}};
 }
 
@@ -310,7 +318,7 @@ const machineLogs={
   "gyumri": [12.726, 7.922, "Power diversion", "The AI cut power to three kilns. Follow the arrow from their dark doors to the five live cells."],
   "lisbon": [23.797, 14.585, "Lift brake", "The lift stopped partway up. The porters are taking the injured up the steps beside it."],
   "marrakesh": [0.202, 20.793, "Water census", "The tanks dropped to different levels. The scanner missed the jugs beneath the dyers’ cloth."],
-  "melbourne": [3.108, 9.808, "Print embargo", "The relay cut off the last print run. The same warning still goes out by hand."],
+  "melbourne": [3.108, 9.808, "Print embargo", "The AI took over the airwaves when the press fell silent. Follow the signal to the horns below the clock."],
   "montreal": [7.226, 16.555, "Press cycle", "The upper die is stuck. The old wheel keeps turning above a line of empty moulds."],
   "rio-de-janeiro": [6.0, 2.381, "Carrier loop", "The receiver copied the opening beats. Its reply repeats four identical pulses."],
   "seoul": [-0.701, 9.798, "Reject lane", "The middle furnace sent back a cracked bowl. The growers collect rejects before the next firing."],

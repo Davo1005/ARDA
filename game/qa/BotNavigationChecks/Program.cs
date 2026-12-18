@@ -3,6 +3,18 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--ink-return", var inkBuild, var inkReport])
+{
+    await InkReturn.Write(inkBuild, inkReport);
+    return 0;
+}
+
+if (args is ["--coalclay-turn", var turnBuild, var turnReport])
+{
+    await CoalclayTurn.Write(turnBuild, turnReport);
+    return 0;
+}
+
 if (args is ["--coalclay-return", var coalclayBuild, var coalclayReport])
 {
     await CoalclayReturn.Write(coalclayBuild, coalclayReport);

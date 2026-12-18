@@ -205,7 +205,8 @@ function winterKilns({vessel,block,rect,brace,band}){
   // Three cold fireboxes on a common retaining wall beyond the truck lane.
   const door="clayShutter",wire="clayWire";
   block(iron,0,-10,2,43,10,14);
-  block(stone,0,-1.05,2.45,43,.95,1);
+  // Snow slabs cover the roofs of the wall sill, fireboxes and service hut.
+  block(stone,0,-1.05,2.45,43,.95,1,null);
   block(snow,0,-.12,2.55,43,.22,3);
   for(let i=-4;i<=4;i++){
     rect(carbon,i*4.8,-6,2.06,4.39,4.6);
@@ -216,7 +217,7 @@ function winterKilns({vessel,block,rect,brace,band}){
     vessel(x,-5,[[-1,r],[h*.49,r,copper],[h*.52,r+.14,iron],[h*.69,r*.62,paint],
       [h*.73,r*.54,snow],[h*.75,1.19,steel],[h-.88,.95,iron],[h-.49,1.1,copper],
       [h,1.07,iron],[h+.35,1.14,snow]]);
-    block(paint,x,-1,.1,5.42,6.1,3.4);
+    block(paint,x,-1,.1,5.42,6.1,3.4,null);
     block(steel,x,4.71,.26,5.87,.35,3.6);
     block(snow,x,5.04,.41,5.99,.34,3.8);
     for(let i=0;i<8;i++){
@@ -263,7 +264,7 @@ function winterKilns({vessel,block,rect,brace,band}){
       brace(wire,1.28,clip-.35*s,7.71,clip-.37*s,7.47,.17);
     }
   }
-  block(iron,15,-1,-1,8,4,5);
+  block(iron,15,-1,-1,8,4,5,null);
   block(snow,15,3,-.65,9,.58,6);
   for(let i=0;i<5;i++)rect(glass,12+i*1.36,.57,-.94,1.03,1.58);
 }

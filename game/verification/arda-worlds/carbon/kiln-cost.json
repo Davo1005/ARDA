@@ -1,0 +1,164 @@
+{
+  "sector": "gyumri",
+  "reference": "Ember",
+  "isolated": true,
+  "modules": {
+    "worlds/gyumri/kiln-rescue.js": [
+      "1a8341f2e0f7c6dc37c031ced9f0cf2a74306fe2e30d73078085d731513d2305",
+      "ac4851d36cb833be837d85ebef71e86bdb835f05a4bc0f70b4b062bbdb999942"
+    ],
+    "outer-works.js": [
+      "2d908d1c707314ffd4344e1ff67b66bfa9ee3d4709c02ceb2000083f54ba9577",
+      "f928cee388b7d4c1f53f6f048d482d285b80aeb34ad90e8c966267eeeaf290a4"
+    ]
+  },
+  "fixed": {
+    "multi": {
+      "views": 20,
+      "vertices": [
+        836862,
+        836496
+      ],
+      "calls": [
+        296,
+        296
+      ],
+      "perViewVertexSavings": [
+        18,
+        18,
+        18,
+        18,
+        24,
+        24,
+        24,
+        18,
+        0,
+        0,
+        0,
+        18,
+        24,
+        24,
+        24,
+        18,
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    "single": {
+      "views": 20,
+      "vertices": [
+        993534,
+        993168
+      ],
+      "calls": [
+        531,
+        531
+      ],
+      "perViewVertexSavings": [
+        18,
+        18,
+        18,
+        18,
+        24,
+        24,
+        24,
+        18,
+        0,
+        0,
+        0,
+        18,
+        24,
+        24,
+        24,
+        18,
+        24,
+        24,
+        24,
+        24
+      ]
+    }
+  },
+  "visual": {
+    "nativeCameras": [
+      "van",
+      "jars",
+      "charger",
+      "display",
+      "bank",
+      "approach",
+      "return",
+      "kilns"
+    ],
+    "resolution": [
+      800,
+      450
+    ],
+    "backend": [
+      "WebGL",
+      "Canvas"
+    ],
+    "lenses": [
+      1,
+      2
+    ],
+    "tiers": [
+      "High",
+      "Balanced",
+      "Low"
+    ],
+    "matchingNativeImages": 96,
+    "matchingWebGLStaticImages": 40,
+    "bakedShadowRgba512Sha256": "fb333b4bcf62049a8b7610e58f3ff19da6ee8d91068495a658981d0035a5f747",
+    "matchingActorMasks": 144,
+    "actorConfigurations": {
+      "cameras": [
+        "van",
+        "jars",
+        "charger",
+        "display"
+      ],
+      "stances": [
+        "standing",
+        "crouching"
+      ],
+      "targets": [
+        "behind",
+        "edge",
+        "front"
+      ],
+      "tiers": 3,
+      "passes": [
+        "occluded",
+        "depth cleared"
+      ]
+    }
+  },
+  "authored": {
+    "truckReliefPositions": [
+      1584,
+      700
+    ],
+    "vanDecorationFaces": 396,
+    "vanDecorationOrderedPointsAndMaterialsSha256": "057e95b775bcbf5027bcd79ff2b03d80f3ff6af16c67e58c1c6f57c1bd6b5489",
+    "chargerDecorationFaces": 142,
+    "chargerDecorationOrderedPointsAndMaterialsSha256": "5d2c4d891b80039f398ad1db8909e73b17ede563d75760ac3b805679e040135d",
+    "meshTriangles": {
+      "frontline-salvage": [
+        1704,
+        1704
+      ],
+      "frontline-foundry": [
+        1172,
+        1172
+      ],
+      "outer-works-E": [
+        1258,
+        1248
+      ]
+    },
+    "identicalBounds": true
+  },
+  "rejected": "Removing the additional three snow-covered steel roofs increased fixed-view submissions on both paths. Changing the drawing order of the kiln structures traded improvements for additional geometry at individual camera angles."
+}

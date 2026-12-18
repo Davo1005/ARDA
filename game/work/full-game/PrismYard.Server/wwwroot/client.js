@@ -416,11 +416,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const platform=[false,true].map(reverse=>platformViews(world,inspectionArena.scene,cover,reverse));
     const crew=crewView(world,inspectionArena.scene);
     const machine=machineLog(world,inspectionArena.scene);
-    const outpost=[crew,machine].find(stop=>stop?.alternate);
+    const outposts=[crew,machine].filter(stop=>stop?.alternate);
     function nextPanel(progress){
       const departure=progress?.departure;
-      if(departure?.outpostReturn)return outpost;
-      if(outpost && departure?.destination?.name===outpost.name)return outpost.alternate;
+      const name=departure?.destination?.name;
+      if(departure?.outpostReturn)return outposts.find(stop=>stop.alternate.name===name);
+      const outpost=outposts.find(stop=>stop.name===name);
+      if(outpost)return outpost.alternate;
       const stops=platform[progress?.reverse?1:0];
       const current=stops.indexOf(progress?.departure?.destination);
       return current<0 ? null : stops[(current+1)%stops.length];
@@ -564,7 +566,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       }
       if(district)districtVisit.onclick=()=>visitDetour(district);
       if(cover)coverVisit.onclick=()=>visitDetour(cover);
-      if(platform[0].length || outpost)platformVisit.onclick=()=>{
+      if(platform[0].length || outposts.length)platformVisit.onclick=()=>{
         const progress=current.frontline, destination=nextPanel(progress);
         if(!destination)return;
         journal.escape();
@@ -573,7 +575,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(outpostReturn){
           restoreDetourCamera(outpostReturn,{...progress,departure});
         }else{
-          if(destination===outpost?.alternate)departure.outpostReturn=saveDetourCamera();
+          if(outposts.some(stop=>stop.alternate===destination))departure.outpostReturn=saveDetourCamera();
           moveCamera(destination,{...progress,departure});
           arrivalText.textContent=destination.arrivalClue;
           arrival.hidden=false;

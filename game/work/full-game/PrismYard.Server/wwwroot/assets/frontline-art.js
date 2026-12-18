@@ -898,6 +898,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
   if(key==="depot")evacCab(relief);
   const machine=automaton(profile.machine,key,base.fitReceiver);
   base.fitKilnEquipment?.(relief,machine);
+  base.fitPressEquipment?.(relief,machine);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2);
   const custom=key==="yerevan" ? base.platformBarrier :
