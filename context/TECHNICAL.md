@@ -21,11 +21,79 @@ python tools/run_local.py --check-drafts
 python tools/run_local.py --port 5081
 ```
 
-Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Rime Ferry](http://127.0.0.1:5081/?world=stockholm), skip the film and select **Explore world → Visit front line**. Choose **Machine log → Hand release → 2×** to see the borrowed lever. Use **Sluice lock → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/thaw/index.html#2) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
+Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Switchyard](http://127.0.0.1:5081/?world=depot), skip the film and select **Explore world → Visit front line**. Choose **Crew mark → Taped lens → 2×** to visit the interlock. Use **Last tram → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/rail/index.html#2) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
 
 Windows supplies SQLite. On Linux, install the system SQLite 3 library and run the launcher with `python3`. The launcher sets loopback mail and uses `ARDA/local-game` beneath the user's local application data directory. A separate trial can use `--data-dir .local-check/test-profile`. Direct Windows starts without path overrides use `PrismYard/full-game` instead. Browser preferences and journals depend on the browser profile and origin, including the port. Keep private data outside Git.
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
+
+### Rail checks
+
+For the two test servers, give `tools/run_local.py` distinct `--data-dir` directories and use the corresponding `--port`. For a published server, set `ECONOMY_DB_PATH` to a fresh `economy.sqlite3` and `SOCIAL_DB_PATH` to a separate `social.json` in that server’s directory. The ranked store derives `economy.ranked.sqlite3` from the economy path. Use `Identity__Mail__Mode=Loopback` for the local test account. The waiting-room check now verifies that the signed-in profile can load its empty friends list before entering practice.
+
+[Release evidence](../game/verification/arda-worlds/rail/README.md) compares Switchyard with Thaw (`5354748`). Publish the Thaw server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Rail on 5081 with separate test profiles. From the Rail repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+$report = '.local-check/rail-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+foreach ($run in @(@('old','switchyard-earlier'),@('review','switchyard-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    New-Item -ItemType Directory -Path $copy | Out-Null
+    Copy-Item "$(Split-Path $runner)/*" $copy -Recurse
+    Copy-Item "$pub/PrismYard.Server.dll" $copy -Force
+    $leg = if ($run[0] -eq 'old') { 'earlier' } else { 'switchyard' }
+    dotnet "$copy/BotNavigationChecks.dll" --switchyard-sight $pub "$report/$leg-sight.json"
+    dotnet "$copy/BotNavigationChecks.dll" --switchyard-encounters $pub "$report/$($run[1]).json"
+}
+$prior = "$report/switchyard-earlier-checker/BotNavigationChecks.dll"
+dotnet $prior --switchyard-return .local-check/old "$report/earlier-return.json"
+dotnet $runner --switchyard-return --sheltered .local-check/review "$report/switchyard-return.json"
+dotnet $runner --boarding-sight .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner .local-check/review/wwwroot "$report/nav.json"
+foreach ($suite in 'coalclay','relay','dispatch') {
+    dotnet $prior --openings --suite $suite .local-check/old "$report/$suite-base.json"
+    dotnet $runner --openings --suite $suite "$report/$suite-base.json" "$report/$suite-races.json" .local-check/review "$report/nav.json"
+}
+dotnet $runner --coalclay-approaches .local-check/review "$report/coalclay-races.json" "$report/coalclay-turns.json"
+dotnet $runner --coil-return .local-check/review "$report/coil-return.json"
+dotnet $runner --moving-sight tokyo .local-check/old .local-check/review "$report/market-sight.json"
+dotnet $runner --moving-sight stockholm .local-check/old .local-check/review "$report/ferry-sight.json"
+dotnet $runner --moving-sight gyumri .local-check/old .local-check/review "$report/coalclay-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/switchyard_boarding_check.py $old $new $report
+python game/qa/switchyard_shield_check.py $old $new $report
+python game/qa/switchyard_tram_check.py $old $new "$report/tram"
+python game/qa/rosevault_fallback_check.py $old $new "$report/switchyard-repeat.json" --world depot
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed depot
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/rail/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/rail-bench --world depot --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+For Switchyard, the server and renderer share [boarding.json](../game/work/full-game/PrismYard.Server/wwwroot/assets/depot/boarding.json). A publication without it uses the old central starts. The new file participates in the Switchyard revision. Keep it beside the scene in packaged builds.
+
+Use `--switchyard-return` for the archived centre starts and `--switchyard-return --sheltered` for Rail. Both retain the straight 26 m centre route and its offset. [The boarding comparison](../game/verification/arda-worlds/rail/sight.json) accepts only the four designated moves, checks every unchanged pair, rejects visible starts and requires lower exposure for each mark assignment over the first second and six seconds. Use `--moving-sight` for fixed-track comparisons. Keep the race JSON unedited for the Coalclay replay, which records its digest.
 
 ### Thaw checks
 

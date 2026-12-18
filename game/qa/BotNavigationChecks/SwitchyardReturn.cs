@@ -20,7 +20,7 @@ internal static class SwitchyardReturn
         throw new FileNotFoundException("Run from the ARDA checkout with the signed Brass race archive.");
     }
 
-    internal static async Task Write(string publication, string output)
+    internal static async Task Write(string publication, string output, bool sheltered=false)
     {
         static string Hash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
         var server = Hash(Path.Combine(publication,"PrismYard.Server.dll"));
@@ -34,13 +34,47 @@ internal static class SwitchyardReturn
             .Single(s => s.GetProperty("name").GetString()=="Switchyard");
         var measured = OpeningRaces.SwitchyardReturnRaces(world);
         var summary = measured.GetProperty("summary");
-        foreach (var field in new[] {"legs","sides","summary"})
-            if (!JsonElement.DeepEquals(measured.GetProperty(field),reference.GetProperty(field)))
-                throw new InvalidDataException($"Published Switchyard {field} differ from the Brass reference.");
-        var matrix=measured.GetProperty("legs")[0].GetProperty("contactTicksByStartingSeat");
+        int matched=0;
+        if(sheltered)
+        {
+            if(summary.GetProperty("cyanFirstEntries").GetInt32()!=64 || summary.GetProperty("amberFirstEntries").GetInt32()!=64 ||
+                summary.GetProperty("tiedEntries").GetInt32()!=0)
+                throw new InvalidDataException("Sheltered starts require 64 deck entries first on each team.");
+            var sides=measured.GetProperty("sides");var oldSides=reference.GetProperty("sides");
+            for(int team=0;team<2;team++)
+                for(int slot=0;slot<8;slot++)
+                {
+                    var seat=sides[team].GetProperty("seats")[slot];
+                    if(seat.GetProperty("opponentsWithSight").GetInt32()!=0)
+                        throw new InvalidDataException($"Sheltered {team}/{slot+1} starts exposed.");
+                    if(slot is >0 and <7 && !JsonElement.DeepEquals(seat,oldSides[team].GetProperty("seats")[slot]))
+                        throw new InvalidDataException($"Unmoved seat {team}/{slot+1} changed its deck run.");
+                }
+            for(int leg=0;leg<2;leg++)
+            {
+                var current=measured.GetProperty("legs")[leg];
+                var old=reference.GetProperty("legs")[leg].GetProperty("contactTicksByStartingSeat");
+                if(current.GetProperty("spawnContacts").GetInt32()!=0)throw new InvalidDataException("An opening is still exposed.");
+                var matrix=current.GetProperty("contactTicksByStartingSeat");
+                for(int c=1;c<7;c++)for(int a=1;a<7;a++)
+                {
+                    if(!JsonElement.DeepEquals(matrix[c][a],old[c][a]))throw new InvalidDataException($"Unchanged seats {c+1}/{a+1} changed contact.");
+                    matched++;
+                }
+            }
+        }
+        else
+        {
+            foreach (var field in new[] {"legs","sides","summary"})
+                if (!JsonElement.DeepEquals(measured.GetProperty(field),reference.GetProperty(field)))
+                    throw new InvalidDataException($"Published Switchyard {field} differ from the Brass reference.");
+            matched=128;
+        }
+        var starts=measured.GetProperty("legs")[0].GetProperty("contactTicksByStartingSeat");
         var visibleStarts=from cyan in Enumerable.Range(0,8) from amber in Enumerable.Range(0,8)
-            where matrix[cyan][amber].GetInt32()==0 select new {cyan=cyan+1,amber=amber+1};
-        var races = new { referenceSha256=Hash(archive), contactTicksMatched=128, visibleStarts, summary,
+            where starts[cyan][amber].ValueKind==JsonValueKind.Number && starts[cyan][amber].GetInt32()==0
+            select new {cyan=cyan+1,amber=amber+1};
+        var races = new { referenceSha256=Hash(archive), contactTicksMatched=matched, visibleStarts, summary,
             legs=measured.GetProperty("legs"), sides=measured.GetProperty("sides") };
         var rails = new List<object>();
         var trips = new List<object>();
@@ -50,7 +84,7 @@ internal static class SwitchyardReturn
             foreach (var crouch in new[]{false,true})
             {
                 trips.Add(Trip(world,mesh,team,crouch));
-                rails.AddRange(RailTrips(world,mesh,team,crouch));
+                rails.AddRange(RailTrips(world,mesh,team,crouch,sheltered));
             }
             bots.Add(BotTurns(world,mesh,team));
         }
@@ -73,7 +107,7 @@ internal static class SwitchyardReturn
         Console.WriteLine("Switchyard: four native team/stance circuits and two released bot turn circuits passed.");
     }
 
-    private static IEnumerable<object> RailTrips(WorldDefinition world,BotNavigationMesh mesh,string team,bool crouch)
+    private static IEnumerable<object> RailTrips(WorldDefinition world,BotNavigationMesh mesh,string team,bool crouch,bool sheltered)
     {
         var dir = team=="cyan" ? 1 : -1;
         for (var slot=0;slot<8;slot++)
@@ -100,6 +134,14 @@ internal static class SwitchyardReturn
                 }
                 walker.Walk(entry);
                 turns.Add(entry);
+            }
+            else if(sheltered)
+            {
+                // The seat joins the historical centre rail at its signed end.
+                // Test the uninterrupted original 26 m segment in both directions.
+                var centreEnd=new BotPoint(0,-13*dir);
+                walker.Walk(centreEnd);
+                turns.Add(centreEnd);
             }
             walker.Walk(end);
             var far = BotPoint.At(body);

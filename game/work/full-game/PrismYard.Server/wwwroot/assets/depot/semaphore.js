@@ -1,3 +1,4 @@
+import {fitShields,repairMaterials,withBoardingMarks} from "./boarding.js";
 import {box, strut} from "./geometry.js";
 import {panel} from "./panel.js";
 
@@ -125,9 +126,10 @@ function fitSemaphore(m,models){
     lock(sidePanel(models,"frontline-foundry",side,2.45,1.9,.95));
   }
   foundry.faces.push(...cabinet);
+  fitShields(models);
   departure(m);
 }
 
 export function withSemaphore(scene){
-  return {...scene,fitSemaphore,materials:{...scene.materials,...colours}};
+  return withBoardingMarks({...scene,fitSemaphore,materials:{...scene.materials,...colours,...repairMaterials}});
 }

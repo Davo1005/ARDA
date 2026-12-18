@@ -172,6 +172,8 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
         if (worldKey == "depot")
         {
             paths.Add("assets/depot/surfaces.webp");
+            const string boarding = "assets/depot/boarding.json";
+            if (File.Exists(Path.Combine(webRoot, boarding))) paths.Add(boarding);
         }
         else
         {

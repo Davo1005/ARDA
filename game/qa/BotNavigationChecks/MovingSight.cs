@@ -40,13 +40,33 @@ internal static partial class OpeningRaces
         }
     }
 
-    internal static async Task CompareMovingSight(string key, string baseline, string candidate, string output)
+    internal static async Task CompareMovingSight(string key, string baseline, string candidate, string output, bool boarding = false)
     {
         const int ticks = 6 * Rate;
         var before = new WorldCatalog(Path.Combine(Path.GetFullPath(baseline), "wwwroot")).Get(key);
         var after = new WorldCatalog(Path.Combine(Path.GetFullPath(candidate), "wwwroot")).Get(key);
         var originalMesh = await BotNavigationMesh.Load(before);
         var revisedMesh = await BotNavigationMesh.Load(after);
+        // The boarding comparison deliberately changes four origins. Preserve
+        // the fixed-track comparison for all other releases and commands.
+        bool BoardingSeat(int index) => boarding && index % 8 is 0 or 7;
+        if (boarding)
+        {
+            if (key != "depot" || !before.Blocks.SequenceEqual(after.Blocks) ||
+                !before.WalkSurfaces.SequenceEqual(after.WalkSurfaces))
+                throw new InvalidDataException("The rail test requires the same yard and crossing.");
+            for (var seat = 0; seat < 16; seat++)
+            {
+                var team = seat < 8 ? "cyan" : "amber";
+                var a = before.Spawn(team, seat % 8);
+                var b = after.Spawn(team, seat % 8);
+                var valid = BoardingSeat(seat)
+                    ? a.X == 0 && b == (2.15, a.Z, a.Yaw)
+                    : a == b;
+                if (!valid) throw new InvalidDataException($"Unexpected start for {team} seat {seat % 8 + 1}.");
+            }
+        }
+        var openingChecks = new List<bool>();
         var pairs = new List<object>();
         var relocatedSamples = 0;
         int exposed = 0, screened = 0, unchangedVisible = 0, positionChanges = 0, samples = 0;
@@ -56,8 +76,7 @@ internal static partial class OpeningRaces
             var newLane = new MovingLane(after, revisedMesh, cyanAtA);
             oldLane.Start();
             newLane.Start();
-            // Only the relocated cyan racer can change its track. Still count all
-            // 16 seats and test every sight ray from their actual positions.
+            // Count all 16 seats and test every ray from actual positions.
             var relocated = key == "kiln-arcade" && oldLane.FirstCyan == (0, -16)
                 && newLane.FirstCyan == (2.25, -16);
             var original = new byte[8, 8, ticks];
@@ -70,13 +89,20 @@ internal static partial class OpeningRaces
                 {
                     if (!newLane.MovedFrom(oldLane, seat)) continue;
                     positionChanges++;
-                    if (relocated && seat == 0) relocatedSamples++;
+                    if ((relocated && seat == 0) || BoardingSeat(seat)) relocatedSamples++;
                 }
                 for (var i = 0; i < 8; i++)
                 for (var j = 0; j < 8; j++)
                 {
                     var a = original[i, j, tick] = (byte)oldLane.Directions(i, j);
                     var b = revised[i, j, tick] = (byte)newLane.Directions(i, j);
+                    if (boarding)
+                    {
+                        if (tick == 0 && (b != 0 || a != (BoardingSeat(i) && BoardingSeat(j) ? 3 : 0)))
+                            throw new InvalidDataException("Expected exactly four exposed pairs before boarding and none after.");
+                        if (!BoardingSeat(i) && !BoardingSeat(j) && a != b)
+                            throw new InvalidDataException("Unmoved pair changed its sightline.");
+                    }
                     for (int bit = 1; bit <= 2; bit <<= 1)
                     {
                         if ((a & b & bit) != 0) unchangedVisible++;
@@ -87,6 +113,22 @@ internal static partial class OpeningRaces
                 }
             }
 
+            if (boarding)
+            {
+                foreach (var end in new[] { Rate, ticks })
+                {
+                    int Visible(byte[,,] rays)
+                    {
+                        var count = 0;
+                        for (var i = 0; i < 8; i++)
+                        for (var j = 0; j < 8; j++)
+                        for (var tick = 0; tick < end; tick++)
+                            count += rays[i, j, tick] switch { 0 => 0, 3 => 2, _ => 1 };
+                        return count;
+                    }
+                    openingChecks.Add(Visible(revised) < Visible(original));
+                }
+            }
             // Include even unchanged starting lines, and report each swap separately.
             for (var i = 0; i < 8; i++)
             for (var j = 0; j < 8; j++)
@@ -113,6 +155,15 @@ internal static partial class OpeningRaces
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true }) + "\n");
         Console.WriteLine($"{key}: {samples} directional samples, {screened} screened, {exposed} exposed, {positionChanges} positions changed.");
+        if (boarding)
+        {
+            // Different routes can have sight at different times. Require less
+            // total exposure in both assignments and during the opening second.
+            if (positionChanges != relocatedSamples || relocatedSamples == 0 ||
+                !openingChecks.All(t => t) || screened <= exposed)
+                throw new InvalidDataException("Boarding shifted an unsigned track or failed to reduce exposure.");
+            return;
+        }
         if (exposed != 0 || positionChanges != relocatedSamples || (relocatedSamples > 0 && screened == 0))
             throw new InvalidDataException("Unexpected track change, new exposure or ineffective spawn relocation.");
     }

@@ -70,6 +70,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Thaw](../game/verification/arda-worlds/thaw/README.md) completes a crew visit and a machine visit in each of the 24 sectors. Use the angled Hand release view at (12.10, −8.15) to keep both funnels clear of the phone controls. Keep the closed shutters, waiting boat and nursery route. The wrapped handle is a visual clue. Both prop envelopes, all collision data and the saved audio mix are unchanged. Grouping the Coalclay houses reduces submissions without removing polygons. The next Switchyard study must separate the four existing exposed pairs from any change in cover. Use the 64/64 deck result and the signed rail routes as controls.
 
+[Rail](../game/verification/arda-worlds/rail/README.md) moves both lead and rear Switchyard starts to the shared boarding line at x = 2.15 m. Keep the original centre and offset walks, clear rays along those tracks, both 20 cm extensions and the 64/64 deck result. The earlier Semaphore contact matrix remains the control for the old starting positions. The four relocated seats intentionally change first sight. All 72 unaffected pairings still match and zero pairs have sight at spawn. Compare the first second as well as the first six seconds. Track the 12 earlier contacts before further changes. Preserve the two-way delivery street in the next Coil Market study.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

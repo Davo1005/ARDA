@@ -99,6 +99,24 @@ if (args is ["--cinder-return", var cinderBuild, var cinderReport])
     return 0;
 }
 
+if (args is ["--switchyard-encounters", var yardBuild, var yardRooms])
+{
+    await EncounterChecks.Write(yardBuild, yardRooms, "depot");
+    return 0;
+}
+
+if (args is ["--switchyard-sight", var switchSightBuild, var switchSightReport])
+{
+    await SwitchyardSight.Write(switchSightBuild, switchSightReport);
+    return 0;
+}
+
+if (args is ["--switchyard-return", "--sheltered", var shelterBuild, var shelterReport])
+{
+    await SwitchyardReturn.Write(shelterBuild, shelterReport, sheltered: true);
+    return 0;
+}
+
 if (args is ["--switchyard-return", var switchyardBuild, var switchyardReport])
 {
     await SwitchyardReturn.Write(switchyardBuild, switchyardReport);
@@ -240,6 +258,12 @@ if (args is ["--cloudbell-encounters", var greenhouse, var activityReport])
 if (args is ["--encounters", var publication, var encounters])
 {
     await EncounterChecks.Write(publication, encounters);
+    return 0;
+}
+
+if (args is ["--boarding-sight", var boardingBefore, var boardingAfter, var boardingOutput])
+{
+    await OpeningRaces.CompareMovingSight("depot", boardingBefore, boardingAfter, boardingOutput, boarding: true);
     return 0;
 }
 

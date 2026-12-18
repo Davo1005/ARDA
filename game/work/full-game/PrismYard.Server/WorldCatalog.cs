@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace PrismYard.Server;
 
 internal sealed class WorldCatalog
@@ -5,10 +7,11 @@ internal sealed class WorldCatalog
     public WorldCatalog(string webRoot)
     {
         var frontlines = FrontlineLayout.LoadAll(webRoot);
+        var platform = BoardingLine(webRoot);
         List<WorldDefinition> worlds =
         [
             new(webRoot, "depot", "Prism Yard", "prism-yard-tram-depot", Arena.HalfSize, Arena.Blocks,
-                [(0, -8), (-2.5, -9), (2.5, -9), (-7, -9), (7, -9), (-11, -11), (11, -11), (0, -13)], frontlines.GetValueOrDefault("depot")),
+                [(platform, -8), (-2.5, -9), (2.5, -9), (-7, -9), (7, -9), (-11, -11), (11, -11), (platform, -13)], frontlines.GetValueOrDefault("depot")),
             File.Exists(Path.Combine(webRoot, "assets", "maps", "observatory.json"))
                 ? SharedWorldMap.LoadWithFrontline(webRoot, "observatory", frontlines.GetValueOrDefault("observatory"))
                 : new(webRoot, "observatory", "Alpine Observatory", "prism-yard-observatory", 15,
@@ -29,6 +32,19 @@ internal sealed class WorldCatalog
         ];
         worlds.AddRange(SharedWorldMap.LoadCatalog(webRoot, frontlines));
         Worlds = worlds.AsReadOnly();
+    }
+
+    // Older publications put the lead and rear seats directly on the live rail.
+    // Read the same boarding stripe as the client so archived tours can be replayed.
+    private static double BoardingLine(string webRoot)
+    {
+        var path = Path.Combine(webRoot, "assets", "depot", "boarding.json");
+        if (!File.Exists(path)) return 0;
+        using var data = JsonDocument.Parse(File.ReadAllBytes(path));
+        var x = data.RootElement.GetProperty("x").GetDouble();
+        if (!double.IsFinite(x) || Math.Abs(x) > Arena.HalfSize - Arena.PlayerRadius)
+            throw new InvalidDataException($"Boarding line outside the yard in {path}.");
+        return x;
     }
 
     public IReadOnlyList<WorldDefinition> Worlds { get; }

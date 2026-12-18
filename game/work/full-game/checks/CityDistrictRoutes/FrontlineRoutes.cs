@@ -87,11 +87,14 @@ internal static class FrontlineRoutes
                 }
             }
 
-            // Slot eight faces directly down the central traction line.
+            // Join the same straight traction line from the rear boarding mark.
             var centre = world.Spawn(team, 7);
             var origin = centre.Feet;
+            var entry = new Stop("centre entry", 0, 0, origin.Z);
+            if (origin.X != 0) RouteCheck.WalkAndStop(centre, entry, world);
             RouteCheck.WalkAndStop(centre, new Stop("centre rail", 0, 0, 13 * direction), world);
             var opposite = centre.Feet;
+            if (origin.X != 0) RouteCheck.WalkAndStop(centre, entry, world);
             RouteCheck.WalkAndStop(centre, new Stop("centre return", origin.X, 0, origin.Z), world);
             trips.Add(new { team, slot = 8, flank = "centre", reached = opposite, returned = centre.Feet });
         }

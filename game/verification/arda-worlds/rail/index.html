@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Switchyard</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#afc4c2;--sea:#9befed;--line:#385254;--ink:#0b191c;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#12181d}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Switchyard</b><a href="README.md">Test results</a><a href="boarding.jpg">Starts</a></header>
+<main>
+<nav aria-label="Switchyard view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#5">Severed eye</a>
+<a href="#1">Repair shield</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Find the workshop side</summary>
+<p>Choose Switchyard → Explore world → Visit front line → Crew mark → Taped lens. Choose Last tram to return. Follow the open rail towards the new green panels.</p>
+<div class="row"><a href="taped-lens-320.jpg">Phone</a><a href="taped-lens-320-1x.png">1×</a><a href="taped-lens-320-2x.png">2×</a><a href="taped-lens-1120.jpg">Desktop</a></div></details>
+<details open><summary>Find the signal</summary>
+<p>Choose Visit front line → Visit crossing → Visit machine → Machine log → Raised signal. Choose Rail lock to return. Look back at the disconnected sensor on the tram side.</p>
+<div class="row"><a href="raised-signal-320.jpg">Phone</a><a href="raised-signal-1120.jpg">Desktop</a></div></details>
+<footer><a href="shields.json">Visibility</a><a href="switchyard-return.json">Team routes</a><a href="../thaw/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Crew", "name": "Repair shield", "clue": "Look for the open jaw of the wrench. The workshop crew reused a tram window to shield the platform after the crane took over.", "files": ["webgl-south-1.jpg", "canvas-south-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Repair shield at 2×", "clue": "Look for the open jaw of the wrench. The workshop crew reused a tram window to shield the platform after the crane took over.", "files": ["webgl-south-2.jpg", "canvas-south-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "North platform", "clue": "A matching enamel plate faces the opposite team. The amber brackets clamp it to the old window.", "files": ["webgl-north-1.jpg", "canvas-north-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "North platform at 2×", "clue": "A matching enamel plate faces the opposite team. The amber brackets clamp it to the old window.", "files": ["webgl-north-2.jpg", "canvas-north-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Severed eye", "clue": "Walk around the shield. The crane sensor faces the middle of the yard. Its two copper leads have been cut.", "files": ["webgl-innerSouth-1.jpg", "canvas-innerSouth-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Severed eye at 2×", "clue": "Walk around the shield. The crane sensor faces the middle of the yard. Its two copper leads have been cut.", "files": ["webgl-innerSouth-2.jpg", "canvas-innerSouth-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Siding lens", "clue": "A second lens watches the machine end of the track, with the same break below its red eye.", "files": ["webgl-innerNorth-1.jpg", "canvas-innerNorth-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Siding lens at 2×", "clue": "A second lens watches the machine end of the track, with the same break below its red eye.", "files": ["webgl-innerNorth-2.jpg", "canvas-innerNorth-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Cyan lead", "clue": "The view from the first boarding mark looks towards the repaired tram side. The centre track is still open to the left.", "files": ["webgl-cyan-1.jpg", "canvas-cyan-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Cyan lead at 2×", "clue": "The view from the first boarding mark looks towards the repaired tram side. The centre track is still open to the left.", "files": ["webgl-cyan-2.jpg", "canvas-cyan-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Amber lead", "clue": "The other platform shelters behind matching metal. Look to the right to find the open rail.", "files": ["webgl-amber-1.jpg", "canvas-amber-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Amber lead at 2×", "clue": "The other platform shelters behind matching metal. Look to the right to find the open rail.", "files": ["webgl-amber-2.jpg", "canvas-amber-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Cyan rear", "clue": "The painted corner marks in front of you show the lead boarding position beneath the crane.", "files": ["webgl-cyanRear-1.jpg", "canvas-cyanRear-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Cyan rear at 2×", "clue": "The painted corner marks in front of you show the lead boarding position beneath the crane.", "files": ["webgl-cyanRear-2.jpg", "canvas-cyanRear-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Amber rear", "clue": "Follow the ochre floor marks to the wrench panel at the end of the platform.", "files": ["webgl-amberRear-1.jpg", "canvas-amberRear-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Amber rear at 2×", "clue": "Follow the ochre floor marks to the wrench panel at the end of the platform.", "files": ["webgl-amberRear-2.jpg", "canvas-amberRear-2.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "Open track", "clue": "This was the old start. Both tram panels remain beside the track so players can still walk straight down it.", "files": ["webgl-centre-1.jpg", "canvas-centre-1.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "Open track at 2×", "clue": "This was the old start. Both tram panels remain beside the track so players can still walk straight down it.", "files": ["webgl-centre-2.jpg", "canvas-centre-2.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "South ramp", "clue": "The walkway and two flanking ground routes pass between the old equipment.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [true, true]}, {"area": "Crossing", "name": "South ramp at 2×", "clue": "The walkway and two flanking ground routes pass between the old equipment.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [true, true]}, {"area": "Crossing", "name": "North ramp", "clue": "Follow the overhead signal back towards the evacuation cab.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [true, true]}, {"area": "Crossing", "name": "North ramp at 2×", "clue": "Follow the overhead signal back towards the evacuation cab.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Last tram", "clue": "The crew saved a cab and painted two gold rails on the side panel.", "files": ["webgl-crew-1.jpg", "canvas-crew-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Last tram at 2×", "clue": "The crew saved a cab and painted two gold rails on the side panel.", "files": ["webgl-crew-2.jpg", "canvas-crew-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Rail lock", "clue": "The assembly arm keeps the siding locked even after the two workshop leads have been cut.", "files": ["webgl-arm-1.jpg", "canvas-arm-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Rail lock at 2×", "clue": "The assembly arm keeps the siding locked even after the two workshop leads have been cut.", "files": ["webgl-arm-2.jpg", "canvas-arm-2.jpg"], "same": [true, true]}, {"area": "Crossing", "name": "Service yard", "clue": "From the end of the yard, find the boarding marks between the sheds and the track.", "files": ["webgl-yard-1.jpg", "canvas-yard-1.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "Service yard at 2×", "clue": "From the end of the yard, find the boarding marks between the sheds and the track.", "files": ["webgl-yard-2.jpg", "canvas-yard-2.jpg"], "same": [false, false]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Thaw → Rail · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

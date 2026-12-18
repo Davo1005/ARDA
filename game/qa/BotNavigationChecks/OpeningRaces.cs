@@ -116,6 +116,7 @@ internal static partial class OpeningRaces
         internal double MetresToDeck { get; private set; }
         internal double MetresWalked { get; private set; }
         private readonly BotRoute route = new();
+        internal BotRoute Route => route;
         private readonly BotPoint mark;
         private readonly bool targetCentre;
 
