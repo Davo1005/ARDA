@@ -55,6 +55,10 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
             {
                 assetPaths.Add("assets/relay-yard.js");
             }
+            if (worldKey is "melbourne" or "rio-de-janeiro" or "lisbon")
+            {
+                assetPaths.Add("assets/signal-works.js");
+            }
         }
         foreach (var assetPath in assetPaths)
         {

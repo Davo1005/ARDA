@@ -1,4 +1,5 @@
 import lines from "./frontlines.json" with {type:"json"};
+import {addSignalSite,signalScreen,tileInlay} from "./signal-works.js";
 import {addRelayLandmark,relayScreen} from "./relay-yard.js";
 import {sectors,approaches} from "./sector-profiles.js";
 import {mesh,box,face,solid,strut,instance} from "./depot/geometry.js";
@@ -321,6 +322,7 @@ function deck(surfaces,profile,floorAt) {
         panel(k===1?signal:light,u-.042,u+.042,v-.073,v+.073,.017);
       }
     }
+    if(profile===sectors.lisbon)tileInlay(layer,w,d,plates,pitch,track,level);
     if(rescue){
       // Heated tracks through accumulated ice. Fit the bars inside the ramp.
       for(const side of [-1,1]){
@@ -881,7 +883,8 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const extra=line.cover.slice(2);
   const custom=["tideglass-works","reedline-conservatory","harbor"].includes(key) ? recoveredScreen :
     ["seoul","salt-archive"].includes(key) ? salvageWall :
-    ["depot","kestrel-cableway"].includes(key) ? relayScreen : null;
+    ["depot","kestrel-cableway"].includes(key) ? relayScreen :
+    ["melbourne","rio-de-janeiro"].includes(key) ? signalScreen : null;
   const shutters=custom ? extra.map((block,i)=>custom(key,block,i)) :
     extra.length ? [shutter("frontline-screen")] : [];
   const place=(model,{x,z,w,d,h})=>instance(model.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]);
@@ -907,6 +910,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
     scene.instances.push(instance(beacon.id,0,0,0));
   }
   addRelayLandmark(scene,key,drum);
+  addSignalSite(scene,key,drum);
   overhead(scene,arena);
   dressed.set(base,scene);
   return scene;

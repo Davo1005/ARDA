@@ -44,7 +44,17 @@ CHECK = """async input => {
         for(const i of [-.5,0,.5])for(const j of [-.5,0,.5])check(x+i*width,z+j*depth);
     const deck=view.scene.frontline.walkSurfaces[1];
     const top={x:deck.x,z:deck.z,y:deck.startY,yaw:stops[1].yaw};
-    const cameras=input.cameras??[...stops,top,{...top,yaw:top.yaw+Math.PI}];
+    // The reverse deck sight in three sectors and the forward sight in one
+    // face only sky beyond the boundary at 3x. Aim at nearby architecture.
+    // Explicit cross-publication poses already include this correction.
+    const forward={...top,yaw:top.yaw-(key==='seoul' ? .1 : 0)};
+    const turn=({'reedline-conservatory':.5,'cape-town':.5,gyumri:-.5})[key]??0;
+    const reverse={...top,yaw:top.yaw+Math.PI+turn};
+    const cameras=(input.cameras??[...stops,forward,reverse]).map(pose=>{
+        const y=Number.isFinite(pose.y) ? pose.y : view.floorAt.heightAt(pose.x,pose.z);
+        if(![pose.x,y,pose.z,pose.yaw].every(Number.isFinite))throw Error(key+' has a nonfinite camera');
+        return {...pose,y};
+    });
     const counts=Array.from({length:3},()=>({draws:0,ranges:0,vertices:0}));
     function frame(renderer,side,pose,lens,tier){
         renderer.lastView=null;
@@ -84,6 +94,8 @@ CHECK = """async input => {
     for(const [i,pose] of cameras.entries()){
         for(const [lens,tier] of [[1,1],[1,.5],[1,0],[3,1]]){
             const before=frame(reference,0,pose,lens,tier);
+            if(!new Uint8Array(before.buffer).some((byte,channel)=>channel%4===3 && byte>0))
+                throw Error(key+' '+i+' lens '+lens+' tier '+tier+' produced empty static coverage');
             const after=frame(view.depot,1,pose,lens,tier);
             const fallback=frame(view.depot,2,pose,lens,tier);
             let diff=0;
@@ -148,7 +160,7 @@ def main():
             rows.append(row)
             print(row['name'], row['reference'], row['candidate'], flush=True)
         report = dict(browser=browser.version, frame=[480, 270],
-                      method='Same current scene on both static renderers. Three tour poses and both headings on the deck. Each pose covers High, Balanced, Low and a 3x High view. Compare all RGBA pixels with and without WEBGL_multi_draw. Draws count API submissions. Ranges count triangle spans within submissions.',
+                      method='Same current scene on both static renderers. Three tour poses and two deck views, with floor height for omitted y. Four boundary views turn toward visible structures. Every reference frame requires nonzero coverage. Each pose covers High, Balanced, Low and a 3x High view. Compare all RGBA pixels with and without WEBGL_multi_draw. Draws count API submissions. Ranges count triangle spans within submissions.',
                       sectors=rows)
         args.output.parent.mkdir(exist_ok=True, parents=True)
         write(args.output, report)

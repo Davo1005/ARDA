@@ -52,6 +52,11 @@ for (const [key, front] of Object.entries(builds[1].sectors)) {
   const map = maps[0];
   const routes = Object.entries({main:map.route, ...map.routes});
   for (const [i, p] of (map.exteriorRoutes ?? []).entries()) routes.push(["side-" + (i+1), p]);
+  if (key === "rio-de-janeiro") {
+    const study = read(new URL("../../../../verification/arda-worlds/rio-instrument-makers-bench/route-study.json", import.meta.url));
+    routes.push(["radio district", map.district.route], ...map.district.routes.map(r => [r.id, r.points]),
+      ...Object.entries(study.continuations));
+  }
   const seen = new Set();
   for (const [name, route] of routes) {
     if (!route) continue;

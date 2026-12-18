@@ -164,6 +164,28 @@ def masks_equal(comparison):
     return all(comparison[k]==0 for k in ("staticAlphaMismatch","actorDepthMaskMismatch","actorUncoveredMaskMismatch"))
 
 
+def fixed_ranges(browser,origins,world):
+    probe=Path(__file__).with_name("frontline_range_probe.js").read_text(encoding="utf-8")
+    data={"method":"Capture every submitted triangle range at the five fixed tour and deck poses, using 480 × 270, the three detail settings and a 3× High lens. An offscreen triangle has all three vertices beyond the same frustum plane with a numeric margin. Other candidate triangles can still be occluded or miss a frustum corner. Pixel hashes cover the entire static RGBA framebuffer.","editions":{}}
+    for name,origin in origins.items():
+        page=browser.new_page()
+        try:
+            page.goto(origin+"/health")
+            rows=page.evaluate(probe,world)
+        finally:
+            page.close()
+        totals={k:sum(row[k] for row in rows) for k in
+                ("calls","ranges","vertices","provablyOffscreenVertices","frustumCandidateVertices")}
+        data["editions"][name]={"totals":totals,"poses":rows}
+    if "after" in data["editions"]:
+        left,right=(data["editions"][k]["poses"] for k in ("before","after"))
+        checks={"sameCamera":("x","y","z","yaw","lens","detail"),"samePixels":("rgbaSha256",),
+                "sameFrustumCandidateCount":("frustumCandidateVertices",)}
+        for name,columns in checks.items():
+            data[name]=len(left)==len(right)==20 and all(a[k]==b[k] for a,b in zip(left,right) for k in columns)
+    return data
+
+
 def toggle_diagnostic(report,scratch,focus,prior=None):
     """Relate preselected tape timestamps to native uploads and independent repeated timings."""
     before,after=(report["editions"][arm] for arm in ("before","after"))
@@ -226,6 +248,7 @@ def main():
     parser.add_argument("--toggle-multi-draw",action="store_true",help="Compare the same build using its fallback and native multi-draw paths")
     parser.add_argument("--capture-proof",type=Path,help="Prior receipt binding the input tape to its layout")
     parser.add_argument("--prior-timestamps",type=Path,help="Prior same-tape timing table for focused frame comparisons")
+    parser.add_argument("--fixed-range-audit",action="store_true",help="Measure offscreen triangles and pixels at the fixed tour cameras")
     parser.add_argument("--focus-frame",type=int,action="append",default=[],help="Also verify pixels and report timings at this zero-based tape frame")
     parser.add_argument("--channel",default="chrome")
     opts=parser.parse_args()
@@ -283,6 +306,9 @@ def main():
                     edition["layoutSha256"]=meta["layoutSha256"]
                     edition["mapRevision"]=meta["mapRevision"]
                     edition["driver"]=meta["driver"]
+                    if opts.fixed_range_audit and edition.get("materialTilesSha256",meta["materialTilesSha256"])!=meta["materialTilesSha256"]:
+                        raise ValueError("The material tile set changed between replay passes")
+                    edition["materialTilesSha256"]=meta["materialTilesSha256"]
                     edition["multiDrawEnabled"]=meta["multiDrawEnabled"]
                     result=edition["tiers"][tier]
                     if profile:
@@ -331,6 +357,8 @@ def main():
         if opts.toggle_multi_draw:
             prior=json.loads(opts.prior_timestamps.read_bytes()) if opts.prior_timestamps else None
             report["toggleDiagnostic"]=toggle_diagnostic(report,opts.scratch,opts.focus_frame,prior)
+        if opts.fixed_range_audit:
+            report["fixedRangeAudit"]=fixed_ranges(browser,origins,opts.world)
         opts.output.parent.mkdir(parents=True,exist_ok=True)
         opts.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8",newline="\n")
         for edition in editions.values():
@@ -343,6 +371,10 @@ def main():
             assert report["layoutMatches"],f"{opts.world} layout changed"
             assert all(masks_equal(c) for c in comparisons.values()),"Before/after visibility differs"
             assert all(c["worldPixelsOver3"]==0 and c["staticPixelsOver3"]==0 for c in comparisons.values()),"Before/after scene color differs"
+            if opts.fixed_range_audit:
+                assert editions["before"]["materialTilesSha256"]==editions["after"]["materialTilesSha256"],"Replay materials differ"
+                assert all(report["fixedRangeAudit"][k] for k in
+                           ("sameCamera","samePixels","sameFrustumCandidateCount")),"Fixed-pose range audit differs"
 
 
 if __name__=="__main__":

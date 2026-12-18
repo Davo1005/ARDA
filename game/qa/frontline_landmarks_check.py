@@ -1,4 +1,4 @@
-"""Verify fittings and compare six viewpoints on the old and new publications."""
+"""Verify fittings and compare viewpoints on the old and new publications."""
 import argparse
 import base64
 import math
@@ -26,6 +26,20 @@ RELAY = {
 }
 
 
+SIGNAL = {
+    "melbourne": ((.15, 17.435, -3.064573), (4, 10.25, 3.8, -32)),
+    "rio-de-janeiro": ((2.054, 25.721, -2.709203), (7, -18, -3.62, 7.39)),
+    "lisbon": ((24.897, -6.537, -2.629622), (24, -34, 6, -13.75)),
+}
+
+
+DETAILS = {
+    "melbourne": (19, -.42, math.pi),
+    "rio-de-janeiro": (-2.07, 3.27, math.atan2(-3.5+2.07, 6.46-3.27)),
+    "lisbon": (2.55, -8.07, 0),
+}
+
+
 def capture(before, after, folder, key, shot, x, z, yaw):
     pose = dict(x=x, y=0, z=z, yaw=yaw)
     scene = dict(world=key, pose=pose, software=False, updated=True)
@@ -37,22 +51,22 @@ def capture(before, after, folder, key, shot, x, z, yaw):
             return Math.max(Math.abs(x),Math.abs(z))<=arena.halfSize-.45 &&
                 !arena.blocks.some(b=>Math.abs(b.x-x)<b.w/2+.45 && Math.abs(b.z-z)<b.d/2+.45);
         }""", pose), (key, shot, pose)
-    if shot in ("roof", "landmark"):
+    if shot in ("roof", "landmark", "detail"):
         # Reject a legal camera hidden behind a wall or inside a lower tunnel.
-        difference = after.evaluate("""async ([old,now])=>{
+        difference = after.evaluate("""async ([old,now,detail])=>{
             const c=document.createElement('canvas');c.width=800;c.height=450;
             const g=c.getContext('2d',{willReadFrequently:true});
             async function roi(src){
                 const img=new Image();img.src=src;await img.decode();g.drawImage(img,0,0);
-                return g.getImageData(300,0,200,150).data;
+                return g.getImageData(300,detail?150:0,200,detail?260:150).data;
             }
             const a=await roi(old),b=await roi(now);
             let changed=0;
             for(let i=0;i<a.length;i+=4)
                 if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>55)changed++;
             return changed;
-        }""",[old['jpeg'], new['jpeg']])
-        assert difference>500, (key, "landmark obscured", difference)
+        }""",[old['jpeg'], new['jpeg'], shot=="detail"])
+        assert difference>500, (key, shot, "obscured", difference)
     name = new["name"]
     data = after.evaluate(PAIR, [old['jpeg'], new['jpeg'], name])
     image = shot+'-'+name.lower().replace(' ', '-')+'.jpg'
@@ -65,9 +79,10 @@ def main():
     parser.add_argument("current")
     parser.add_argument("prior")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--suite", choices=("sightlines", "relay"), default="sightlines")
+    parser.add_argument("--suite", choices=("sightlines", "relay", "signal"), default="sightlines")
     opts = parser.parse_args()
-    relay = opts.suite == "relay"
+    views = {"sightlines": VIEWS, "relay": RELAY, "signal": SIGNAL}[opts.suite]
+    roof = opts.suite == "sightlines"
     opts.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel="chrome") as browser:
         old, new = browser.new_page(), browser.new_page()
@@ -75,36 +90,52 @@ def main():
             page.goto(origin + '/health')
             page.evaluate(OPEN)
         rows = []
-        for key, (street, rooftop) in (RELAY if relay else VIEWS).items():
+        for key, (street, rooftop) in views.items():
             near = capture(old, new, opts.output, key, "street", *street)
-            if key not in ("montreal", "cape-town"):
+            if key not in ("montreal", "cape-town", "lisbon"):
                 near["screens"] = new.evaluate(COVER)
             rows.append(near)
             x, z, tx, tz = rooftop
-            far = capture(old, new, opts.output, key, "landmark" if relay else "roof", x, z, math.atan2(tx-x, tz-z))
-            height = new.evaluate("""relay=>{
-                const id=relay?'frontline-relay':'frontline-roof';
+            far = capture(old, new, opts.output, key, "roof" if roof else "landmark", x, z, math.atan2(tx-x, tz-z))
+            height = new.evaluate("""suite=>{
+                const id='frontline-'+(suite==='sightlines'?'roof':suite);
                 const m=view.scene.meshes.find(m=>m.id===id);
                 if(!m || m.vertices.flat().some(n=>!Number.isFinite(n)))throw Error('Invalid landmark');
-                // Reject any low fitting over a lane. The crane cladding sits
-                // on the original gantry blocks, and the boat is off the map.
-                if(relay){
+                // Keep low fittings within solid footprints. The market canopy clears 3.2 m.
+                if(suite!=='sightlines'){
+                    const clinic=suite==='signal' && view.layout.world==='lisbon';
+                    const clearance=clinic?3.2:3.5, relief=.001;
                     const {blocks,halfSize}=view.layout;
                     for(const face of m.faces){
                         const p=face.indices.map(i=>m.vertices[i]);
-                        if(p.every(v=>v[1]>=3.5))continue;
+                        if(p.every(v=>v[1]>=clearance))continue;
                         if([0,2].some(i=>[-1,1].some(s=>p.every(v=>s*v[i]>halfSize))))continue;
-                        if(blocks.some(b=>p.every(([x,y,z])=>Math.abs(x-b.x)<=b.w/2+.001 &&
-                            Math.abs(z-b.z)<=b.d/2+.001 && b.h>=Math.min(3,y))))continue;
+                        if(blocks.some(b=>p.every(([x,y,z])=>Math.abs(x-b.x)<=b.w/2+relief &&
+                            Math.abs(z-b.z)<=b.d/2+relief && b.h>=Math.min(3,y))))continue;
                         throw Error('Fitting in player space '+JSON.stringify(p));
                     }
                 }
                 return Math.min(...m.vertices.map(point=>point[1]));
-            }""", relay)
-            if not relay:
+            }""", opts.suite)
+            if roof:
                 assert height >= 4, (key, height)
             far["minimumHeightM"] = round(height, 3)
             rows.append(far)
+            if opts.suite == "signal":
+                detail = capture(old, new, opts.output, key, "detail", *DETAILS[key])
+                detail["fixtureVertices"] = new.evaluate("""()=>{
+                    const m=view.scene.meshes.find(m=>m.id==='frontline-workbench');
+                    if(!m?.vertices.length || m.vertices.flat().some(n=>!Number.isFinite(n)))
+                        throw Error('Missing or invalid interior fittings');
+                    // Allow up to 11 cm of relief on the front of a wall or counter.
+                    for(const [x,y,z] of m.vertices){
+                        if(!view.layout.blocks.some(b=>Math.abs(x-b.x)<=b.w/2+.111 &&
+                            Math.abs(z-b.z)<=b.d/2+.111 && y>=0 && y<=b.h+.001))
+                            throw Error('Detached interior fitting '+[x,y,z]);
+                    }
+                    return m.vertices.length;
+                }""")
+                rows.append(detail)
             print(near["name"], near.get("screens",0), height, flush=True)
         write(opts.output/'landmarks.json', rows)
 

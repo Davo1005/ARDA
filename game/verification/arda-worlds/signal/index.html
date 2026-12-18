@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA | Signal works</title>
+<style>
+:root{color-scheme:dark;--ink:#e9f3f6;--muted:#a0b3be;--line:#31434d;--mint:#83f0de;--amber:#ffbe74}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 4vw 40px;max-width:1450px;background:#0c131a;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header,nav,.row,.switch,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:18px 0}
+header{border-bottom:1px solid var(--line)}
+strong,.meta,th{font:600 13px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}
+strong{font-size:16px;letter-spacing:.12em}
+strong:before{content:"";background:linear-gradient(90deg,var(--amber) 37%,transparent 37% 63%,var(--amber) 63%);transform:skew(-21deg);width:13px;height:15px;display:inline-block;margin-right:12px}
+a,.meta{color:var(--mint);text-underline-offset:4px}
+button{background:#14222e;color:var(--ink);cursor:pointer;padding:10px 16px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:15px}
+button:hover{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d1d22}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2{letter-spacing:-.04em;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,3.6vw,54px)}
+h2{font-size:clamp(24px,2.4vw,32px)}
+main>.row{margin:22px 0 16px}
+.frame{display:flex;gap:3px}
+.frame a{display:block;overflow:hidden;flex:1;position:relative;aspect-ratio:16/9;background:#13202a}
+.frame img{position:absolute;width:200.25%;bottom:0}
+.frame a:last-child img{right:0}
+.frame b{position:absolute;top:14px;left:14px;background:#101b22e8;padding:6px 12px;font:600 13px ui-monospace,monospace;color:var(--ink);text-transform:uppercase;letter-spacing:.07em}
+.frame a:last-child b{color:var(--mint)}
+.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3vw;margin:20px 0 24px}
+.stat{font-variant-numeric:tabular-nums;font-size:clamp(23px,2.2vw,30px);letter-spacing:-.025em}
+em{font-style:normal;color:var(--muted)}
+.bar{display:flex;height:6px;background:#c6d2dc;gap:0;margin:7px 0}
+.bar span{background:var(--mint)}.bar span:last-child{background:var(--amber);margin-left:auto}
+p{margin:8px 0 0;max-width:72ch}
+small,footer{color:var(--muted);font-size:14px}
+details+details{border-top:0}details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-size:19px;cursor:pointer;color:var(--ink);font-weight:600}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 4px}
+th{color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto}
+.rise{color:var(--amber)}
+label{margin:14px 0;display:inline-flex;align-items:center;gap:8px}
+input{accent-color:var(--mint)}
+select{padding:8px 10px;font:inherit;border:1px solid var(--line);border-radius:4px;background:#13202a;color:var(--ink)}
+@media(max-width:850px){.numbers{grid-template-columns:1fr 1fr}.numbers div:last-child{grid-column:1/-1}.frame{display:grid;grid-template-columns:1fr}.frame b{top:6px;left:6px;font-size:11px}nav{width:100%}button{padding:9px 11px}td,th{white-space:nowrap}}
+@media(max-width:520px){button{font-size:14px}header{gap:8px}body{font-size:15px}small{font-size:13px}.numbers{grid-template-columns:1fr;gap:18px}h1{font-size:28px}}
+@media(max-width:510px){.switch{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}.switch button{padding:10px 6px}}
+[hidden]{display:none!important}
+#browse{display:flex;gap:8px;align-items:center;min-width:0;max-width:100%}
+#browse select{min-width:0;width:min(55vw,270px);padding:10px 4px}
+#browse button{min-width:42px}
+#scope{margin:0 0 11px;display:block}
+#next,#prev{font-size:18px;padding:9px}
+@media(max-width:600px){nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}nav button{padding:10px 4px;font-size:14px}}
+</style>
+<header>
+<strong>ARDA / Field review</strong>
+<nav aria-label="Sector"></nav>
+</header>
+<main>
+<div class="row">
+<div aria-live="polite"><div class="meta" id="tag"></div><h1 id="title"></h1></div>
+<div id="browse" hidden><button id="prev" aria-label="Previous sector">←</button><select aria-label="Choose sector" id="choose"></select><button id="next" aria-label="Next sector">→</button></div>
+<div class="switch"><button id="cover">Street</button><button id="roof">Landmark</button><button id="detail">Inside</button><button id="deck">Crossing</button></div>
+</div>
+<small id="scope"></small>
+<div class="frame">
+<a><img alt=""><b>Before</b></a>
+<a><img alt=""><b>After</b></a>
+</div>
+<section class="numbers">
+<div><div class="meta">Exposed starts</div><div class="stat" id="pairs"></div><small>Opposing pairs with a direct shot out of 64</small>
+<p id="timing"></p></div>
+<div id="structure" hidden><div class="meta">Field cover</div><div class="stat" id="defences"></div><small id="access"></small></div>
+<div id="results"><div class="meta">First on the deck</div><div class="stat" id="arrivals"></div>
+<div class="bar"><span></span><span></span></div>
+<small id="prior"></small></div>
+<div><div class="meta">Field notes</div><p id="note"></p></div>
+</section>
+<details id="routes">
+<summary>Starting positions and routes across 24 sectors</summary>
+<p>Open pairs count direct shots between opposing starts, out of 64 possible pairs. Peak exposure is the largest number of opponents visible from a single seat. Distances are median path lengths to the deck centre in the grid search. Races measure actual movement separately.</p>
+<label>Sort by <select id="order"><option value="2">Most open pairs</option><option value="3">Peak exposure</option><option value="6">Largest route gap</option></select></label>
+<div class="scroll"><table><thead><tr><th>Sector</th><th>Open pairs</th><th>Peak exposure</th><th>Cyan m</th><th>Amber m</th><th>Gap m</th></tr></thead><tbody></tbody></table></div>
+</details>
+<details id="render">
+<summary>Rendering checks across 24 sectors</summary>
+<p>Each link opens the paired approach frames. Both renderers draw the same updated scene from five positions using High, Balanced, Low and a 3× scope on High. The images matched pixel for pixel at 480 × 270. Counts show the work submitted across those 20 frames.</p>
+<label><input type="checkbox" id="rises"> Show only the three sectors updated here</label>
+<div class="scroll"><table><thead><tr><th>Sector</th><th>Old renderer calls</th><th>New</th><th>Old renderer vertices</th><th>New</th><th>Vertex change</th></tr></thead><tbody></tbody></table></div>
+</details>
+</main>
+<footer><span>128 simulated races per featured sector and build · 60 Hz</span>
+<a href="README.md">Results and limitations</a>
+</footer>
+<script>
+const album=[{"name": "Switchyard", "id": "sector-01", "tag": "Evacuation van / ash", "pic": "sector-01.jpg", "story": "The last evacuation cab stalled under the transfer crane. A fabrication press is stripping the line.", "pairs": [40, 4], "peak": 2, "cover": 7, "height": 0.8}, {"name": "Parallax", "id": "sector-02", "tag": "Survey array / snow", "pic": "sector-02.jpg", "story": "A splinted field antenna still reaches the big receiver between sweeps of the optical array.", "pairs": [16, 11], "peak": 2, "cover": 2, "height": 0.8}, {"name": "Breakwater", "id": "sector-03", "tag": "Water point / rain", "pic": "sector-03.jpg", "story": "Water crews tapped an idle tug. The machines kept its charge bank.", "pairs": [33, 4], "peak": 2, "cover": 7, "height": 0.8}, {"name": "Kiln Arcade", "id": "sector-04", "tag": "Assembly arm / ash", "pic": "sector-04.jpg", "story": "Bandages and splints arrived with the last shift. The furnaces now cast spare limbs.", "pairs": [10, 9], "peak": 2, "cover": 2, "height": 1.15}, {"name": "Rain Gardens", "id": "sector-05", "tag": "Seed nursery / rain", "pic": "sector-05.jpg", "story": "The seed bank is hidden under tarps. A survey head tracks the growing beds.", "pairs": [18, 7], "peak": 4, "cover": 5, "height": 1}, {"name": "Salt Archive", "id": "sector-06", "tag": "Charge bank / dust", "pic": "sector-06.jpg", "story": "A broken transmitter guards the record caches. The archive feeds a stolen battery stack.", "pairs": [64, 0], "peak": 0, "cover": 9, "height": 1.25}, {"name": "Tideglass Works", "id": "sector-07", "tag": "Water point / rain", "pic": "sector-07.jpg", "story": "A hand pump keeps the float crew supplied while the machines dismantle the gates.", "pairs": [14, 0], "peak": 0, "cover": 4, "height": 1.4}, {"name": "Reedline Conservatory", "id": "sector-08", "tag": "Charge bank / pollen", "pic": "sector-08.jpg", "story": "A portable nursery shelters cuttings from a blackout in the propagation hall.", "pairs": [13, 0], "peak": 0, "cover": 4, "height": 1.15}, {"name": "Opal Viaduct", "id": "sector-09", "tag": "Evacuation van / dust", "pic": "sector-09.jpg", "story": "An abandoned survey van marks the safe pier below a span watched by a sentry.", "pairs": [12, 11], "peak": 2, "cover": 2, "height": 1}, {"name": "Cinder Library", "id": "sector-10", "tag": "Signal relay / ash", "pic": "sector-10.jpg", "story": "A paperback rescue crew patched into a damaged mast. The relay scrambles their signal.", "pairs": [27, 3], "peak": 3, "cover": 4, "height": 1.25}, {"name": "Saffron Tideworks", "id": "sector-11", "tag": "Aid station / dust", "pic": "sector-11.jpg", "story": "A field clinic serves the loading crew. The stranded hoist still powers a charger.", "pairs": [64, 5], "peak": 3, "cover": 4, "height": 1.4}, {"name": "Cloudbell Conservatory", "id": "sector-12", "tag": "Signal relay / pollen", "pic": "sector-12.jpg", "story": "Water ration tanks stand below the glass crown. A relay has taken over climate control.", "pairs": [13, 8], "peak": 3, "cover": 2, "height": 1.15}, {"name": "Kestrel Cableway", "id": "sector-13", "tag": "Field radio / snow", "pic": "sector-13.jpg", "story": "A rescue beacon points to the stalled gondola. The cable terminus has an autonomous lookout.", "pairs": [64, 0], "peak": 0, "cover": 6, "height": 1}, {"name": "Spindle Quay", "id": "sector-14", "tag": "Signal relay / rain", "pic": "sector-14.jpg", "story": "The sail loft runs a fresh water point below a hijacked dock radio.", "pairs": [0, 0], "peak": 0, "cover": 2, "height": 1.25}, {"name": "Coalclay", "id": "sector-15", "tag": "Evacuation van / snow", "pic": "sector-15.jpg", "story": "A pottery truck was left in the cold when a charge bank cut power to the kilns.", "pairs": [0, 0], "peak": 0, "cover": 2, "height": 1.4}, {"name": "Cerulean Lift", "id": "sector-16", "tag": "Signal relay / rain", "pic": "sector-16.jpg", "story": "The lift queue became a triage lane after a repeater locked the cable controls.", "pairs": [0, 0], "peak": 0, "cover": 2, "height": 1.15}, {"name": "Dyer’s Cut", "id": "sector-17", "tag": "Water point / dust", "pic": "sector-17.jpg", "story": "Dyers hid drinking water from the scanning towers beside a dormant wash line.", "pairs": [8, 7], "peak": 3, "cover": 2, "height": 1}, {"name": "Ink Junction", "id": "sector-18", "tag": "Signal relay / rain", "pic": "sector-18.jpg", "story": "A press van carried the final printed warning before the broadcast takeover.", "pairs": [30, 0], "peak": 0, "cover": 6, "height": 1.25}, {"name": "Frostwheel", "id": "sector-19", "tag": "Aid station / snow", "pic": "sector-19.jpg", "story": "A first aid post faces a wheel press repurposed to stamp out chassis parts.", "pairs": [0, 0], "peak": 0, "cover": 2, "height": 1.4}, {"name": "Resonance", "id": "sector-20", "tag": "Signal relay / pollen", "pic": "sector-20.jpg", "story": "Musicians rebuilt a shortwave link. The machines answer every broadcast with a carrier tone.", "pairs": [35, 1], "peak": 1, "cover": 8, "height": 1.1}, {"name": "Glaze Circuit", "id": "sector-21", "tag": "Seed nursery / ash", "pic": "sector-21.jpg", "story": "Survivors reclaimed ceramic trays for seedlings while the assembly arms took over firing.", "pairs": [34, 0], "peak": 0, "cover": 7, "height": 1}, {"name": "Rime Ferry", "id": "sector-22", "tag": "Signal relay / snow", "pic": "sector-22.jpg", "story": "An insulated nursery waits for a ferry. The automated sluice no longer opens.", "pairs": [0, 0], "peak": 0, "cover": 2, "height": 1.1}, {"name": "Coil Market", "id": "sector-23", "tag": "Evacuation van / rain", "pic": "sector-23.jpg", "story": "A courier truck sits beneath a rail crane. The sentry checks every delivery.", "pairs": [64, 10], "peak": 4, "cover": 4, "height": 1.1}, {"name": "Rosevault", "id": "sector-24", "tag": "Assembly arm / dust", "pic": "sector-24.jpg", "story": "Station staff rewired a clock relay to call for help. A foundry arm now sorts the salvage.", "pairs": [64, 0], "peak": 0, "cover": 9, "height": 1.15}];
+const sectors=[{"name": "Ink Junction", "room": "Proofs at the press", "detailNote": "Follow the warning from the sketch on the left to the two-colour proof. The small swatches along the lower edge match the cabinets outside.", "deckNote": "The rails still meet the same landing. From the ramp, look for the wing on the cabinets to find the sheltered lane.", "detail": "detail-ink-junction.jpg", "roof": "landmark-ink-junction.jpg", "landmark": "The broken relay", "story": "Look above the chevrons for the machines’ suspended sign, wired through two exposed floors. The press crew use the same two colours in their warning posters.", "tag": "The print lane", "note": "Posters mark the four new cabinets at street level. They interrupt all twelve direct lines between opposing starts.", "id": "press", "cover": "street-ink-junction.jpg", "deck": "crossing-18.jpg", "old": [65, 63, 0], "now": [63, 65, 0], "pairs": [12, 0], "contact": [4.833, 5.15]}, {"name": "Resonance", "room": "The radio bench", "detailNote": "The radio operator has wired three analogue meters into the counter. Follow the two coloured leads into the centre meter.", "deckNote": "The new cases break sight across the square. Approaching the deck, expect first contact a little later than before.", "detail": "detail-resonance.jpg", "roof": "landmark-resonance.jpg", "landmark": "The horn array", "story": "The resistance wired copper horns into the roof of the kiosk. A cyan receiver above them picks up the same transmission.", "tag": "The speaker wall", "note": "Three new speaker cases leave one of eleven direct lines open. The remaining line runs along the old footpath to the radio terrace.", "id": "radio", "cover": "street-resonance.jpg", "deck": "crossing-20.jpg", "old": [72, 56, 0], "now": [63, 65, 0], "pairs": [11, 1], "contact": [1.8, 2.175]}, {"name": "Cerulean Lift", "room": "The supply counter", "detailNote": "The relief crew have turned a market counter into a dressing station. Strapped medical bags sit between salvaged drawers.", "deckNote": "The landing moved 2.08 metres. The median time gap to its centre fell from 0.867 to 0.325 seconds. Amber still follows the longer path.", "detail": "detail-cerulean-lift.jpg", "roof": "landmark-cerulean-lift.jpg", "landmark": "The market clinic", "story": "Find the striped awning beneath the machine winding gear. The old boat mural still marks the way inside.", "tag": "The tiled approach", "note": "Follow the blue diamonds from the market to the shifted deck. Both teams still start out of sight.", "id": "lift", "cover": "street-cerulean-lift.jpg", "deck": "crossing-16.jpg", "old": [79, 49, 0], "now": [63, 65, 0], "pairs": [0, 0], "contact": [2.55, 2.558]}];
+const checks=[["Switchyard", "crossing-01.jpg", 243, 242, 1066533, 1016913, false], ["Parallax", "crossing-02.jpg", 132, 132, 531210, 518346, false], ["Breakwater", "crossing-03.jpg", 151, 151, 742350, 718926, false], ["Kiln Arcade", "crossing-04.jpg", 167, 166, 606027, 589605, false], ["Rain Gardens", "crossing-05.jpg", 186, 185, 470910, 446316, false], ["Salt Archive", "crossing-06.jpg", 117, 117, 381114, 360186, false], ["Tideglass Works", "crossing-07.jpg", 175, 175, 452364, 447756, false], ["Reedline Conservatory", "crossing-08.jpg", 183, 171, 803829, 780795, false], ["Opal Viaduct", "crossing-09.jpg", 130, 130, 838581, 799413, false], ["Cinder Library", "crossing-10.jpg", 133, 133, 1217775, 1204503, false], ["Saffron Tideworks", "crossing-11.jpg", 493, 475, 1220151, 1173039, false], ["Cloudbell Conservatory", "crossing-12.jpg", 346, 346, 903906, 875496, false], ["Kestrel Cableway", "crossing-13.jpg", 226, 217, 872196, 853842, false], ["Spindle Quay", "crossing-14.jpg", 497, 478, 1246497, 1173111, false], ["Coalclay", "crossing-15.jpg", 311, 287, 848526, 787494, false], ["Cerulean Lift", "crossing-16.jpg", 377, 377, 1677066, 1661322, true], ["Dyer’s Cut", "crossing-17.jpg", 455, 452, 616356, 597228, false], ["Ink Junction", "crossing-18.jpg", 451, 451, 1330038, 1305078, true], ["Frostwheel", "crossing-19.jpg", 311, 293, 846696, 781641, false], ["Resonance", "crossing-20.jpg", 499, 480, 1947318, 1894878, true], ["Glaze Circuit", "crossing-21.jpg", 531, 527, 1002765, 961533, false], ["Rime Ferry", "crossing-22.jpg", 522, 514, 1242567, 1208499, false], ["Coil Market", "crossing-23.jpg", 920, 907, 2043609, 1989057, false], ["Rosevault", "crossing-24.jpg", 648, 637, 2862930, 2814252, false]];
+const $=s=>document.querySelector(s);
+let view="roof";
+const nav=$("nav");
+sectors.forEach(s=>{
+  const btn=document.createElement("button");
+  btn.textContent=s.name;
+  btn.onclick=()=>location.hash=s.id;
+  nav.append(btn);
+});
+const all=document.createElement('button');
+all.textContent="All 24";
+all.onclick=()=>location.hash=album[$("#choose").selectedIndex].id;
+nav.append(all);
+for(const [i,item] of album.entries()){
+ $("#choose").add(new Option(String(i+1).padStart(2,"0")+" / "+item.name,item.id));
+}
+$("#choose").onchange=e=>location.hash=e.target.value;
+for(const [id,step] of [["prev",-1],["next",1]]){
+ $("#"+id).onclick=()=>location.hash=album[($("#choose").selectedIndex+step+album.length)%album.length].id;
+}
+function display(){
+ const entry=album.find(s=>s.id===location.hash.slice(1));
+ const s=entry||sectors.find(s=>s.id===location.hash.slice(1))||sectors[0];
+ $("#browse").hidden=$("#structure").hidden=!entry;
+ $(".switch").hidden=$("#results").hidden=!!entry;
+ if(entry)$("#choose").value=entry.id;
+ $("#scope").textContent=entry?"Original game → current release · Same street view":"Previous release → current release · Same camera";
+ Array.from(nav.children).forEach(b=>b.setAttribute("aria-pressed",entry?b===all:b.textContent===s.name));
+ document.querySelectorAll(".switch button").forEach(b=>b.setAttribute("aria-pressed",view===b.id));
+ $("#title").textContent=s.name;
+ $("#tag").textContent=entry?entry.tag:view==="deck"?"Raised crossing":view==="roof"?s.landmark:view==="detail"?s.room:s.tag;
+ const pic=entry?entry.pic:s[view];
+ document.querySelectorAll(".frame a").forEach(link=>{
+    link.href=pic;
+    link.querySelector("img").src=pic;
+    link.setAttribute("aria-label","Open paired "+s.name+" image");
+ });
+ $("#pairs").textContent=s.pairs.join(" → ");
+ if(entry){
+   $("#note").textContent=entry.story;
+   $("#timing").textContent="At most "+entry.peak+" opposing "+(entry.peak===1?"start is":"starts are")+" visible from a single position.";
+   $("#defences").textContent=entry.cover+" solid structures";
+   $("#access").textContent="Two ramps to a "+entry.height+" m deck. Both teams can also pass at ground level.";
+   return;
+ }
+ $("#note").textContent=view==="roof"?s.story:view==="detail"?s.detailNote:view==="deck"?s.deckNote:s.note;
+ $("#timing").textContent="Median first sight moved from "+s.contact[0]+" to "+s.contact[1]+" seconds.";
+ const [a,b]=s.now;
+ $("#arrivals").innerHTML='<span style="color:var(--mint)">'+a+' Cyan</span> <em>/</em> <span style="color:var(--amber)">'+b+' Amber</span>';
+ $(".bar span").style.width=a/128*100+"%";
+ $(".bar span:last-child").style.width=b/128*100+"%";
+ $("#prior").textContent="Previous split · "+s.old[0]+" Cyan / "+s.old[1]+" Amber";
+}
+function table(){
+ const n=v=>v.toLocaleString("en-US");
+ $("#render tbody").innerHTML=checks.filter(r=>!$("#rises").checked||r[6]).map(([name,url,a,b,c,d])=>
+ '<tr><td><a href="'+url+'">'+name+'</a></td><td>'+n(a)+'</td><td class="'+(b>a?'rise':'')+'">'+n(b)+'</td><td>'+n(c)+'</td><td>'+n(d)+'</td><td>'+(d>c?'+':'')+((d-c)*100/c).toFixed(1)+'%</td></tr>').join("");
+}
+const routes=[["Switchyard", "crossing-01.jpg", 4, 2, 15.25, 15.25, 0.0], ["Parallax", "crossing-02.jpg", 11, 2, 20.5, 23.5, 3.0], ["Breakwater", "crossing-03.jpg", 4, 2, 17.5, 16.5, 1.0], ["Kiln Arcade", "crossing-04.jpg", 9, 2, 35.5, 35.5, 0.0], ["Rain Gardens", "crossing-05.jpg", 7, 4, 44.5, 44.5, 0.0], ["Salt Archive", "crossing-06.jpg", 0, 0, 26.0, 25.0, 1.0], ["Tideglass Works", "crossing-07.jpg", 0, 0, 41.75, 45.75, 4.0], ["Reedline Conservatory", "crossing-08.jpg", 0, 0, 43.0, 42.5, 0.5], ["Opal Viaduct", "crossing-09.jpg", 11, 2, 39.5, 40.5, 1.0], ["Cinder Library", "crossing-10.jpg", 3, 3, 27.5, 30.5, 3.0], ["Saffron Tideworks", "crossing-11.jpg", 5, 3, 24.0, 32.0, 8.0], ["Cloudbell Conservatory", "crossing-12.jpg", 8, 3, 43.5, 42.5, 1.0], ["Kestrel Cableway", "crossing-13.jpg", 0, 0, 31.0, 30.0, 1.0], ["Spindle Quay", "crossing-14.jpg", 0, 0, 38.35, 38.35, 0.0], ["Coalclay", "crossing-15.jpg", 0, 0, 52.0, 49.25, 2.75], ["Cerulean Lift", "crossing-16.jpg", 0, 0, 40.28, 45.38, 5.1], ["Dyer’s Cut", "crossing-17.jpg", 7, 3, 43.5, 49.5, 6.0], ["Ink Junction", "crossing-18.jpg", 0, 0, 29.5, 25.5, 4.0], ["Frostwheel", "crossing-19.jpg", 0, 0, 30.25, 34.75, 4.5], ["Resonance", "crossing-20.jpg", 1, 1, 24.0, 27.5, 3.5], ["Glaze Circuit", "crossing-21.jpg", 0, 0, 46.0, 46.5, 0.5], ["Rime Ferry", "crossing-22.jpg", 0, 0, 13.27, 15.52, 2.25], ["Coil Market", "crossing-23.jpg", 10, 4, 26.5, 27.0, 0.5], ["Rosevault", "crossing-24.jpg", 0, 0, 21.75, 24.25, 2.5]];
+function routeTable(){
+ const key=Number($("#order").value);
+ const ordered=[...routes].sort((a,b)=>b[key]-a[key]||b[2]-a[2]||b[3]-a[3]);
+ $("#routes tbody").innerHTML=ordered.map(([name,url,pairs,peak,cyan,amber,gap])=>
+ '<tr><td><a href="'+url+'">'+name+'</a></td><td>'+pairs+'</td><td>'+peak+'</td><td>'+cyan.toFixed(2)+'</td><td>'+amber.toFixed(2)+'</td><td>'+gap.toFixed(2)+'</td></tr>').join("");
+}
+$("#order").onchange=routeTable;
+routeTable();
+document.querySelectorAll(".switch button").forEach(b=>b.onclick=()=>{view=b.id;display()});
+$("#rises").onchange=table;
+window.onhashchange=display;
+display();
+table();
+</script>
+</html>

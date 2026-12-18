@@ -494,6 +494,10 @@ export class DepotRenderer {
       gl.vertexAttribPointer(this.surfaceNormal,3,gl.FLOAT,false,0,0);
     }
     const absSin=Math.abs(sine),absCos=Math.abs(cosine),tanY=height/(2*focal);
+    // Project each box onto each side plane directly. Its widest horizontal
+    // point and its furthest point need not occupy the same corner.
+    const rightX=Math.abs(cosine-sine*tanX),rightZ=Math.abs(sine+cosine*tanX);
+    const leftX=Math.abs(cosine+sine*tanX),leftZ=Math.abs(sine-cosine*tanX);
     const {rangeStarts,rangeCounts,multiDraw}=this;
     // The extension can skip longer gaps without a new CPU submission.
     const bridge=multiDraw?Math.min(768,this.splitThreshold):this.splitThreshold;
@@ -504,8 +508,10 @@ export class DepotRenderer {
       const dx=x-player.x,dz=z-player.z;
       const depth=dx*sine+dz*cosine, projectedRadius=radiusX*absSin+radiusZ*absCos;
       const far=depth+projectedRadius+.001;
+      const side=dx*cosine-dz*sine, edge=depth*tanX+.001;
       if(far<.06 || depth-projectedRadius>200.1 ||
-         Math.abs(dx*cosine-dz*sine)>far*tanX+radiusX*absCos+radiusZ*absSin ||
+         side>edge+radiusX*rightX+radiusZ*rightZ ||
+         -side>edge+radiusX*leftX+radiusZ*leftZ ||
          Math.abs(y-eye)>far*tanY+radiusY)continue;
       if(finish)batch.drawnTile=finish.tile;
       if(run && sameSurface(run,batch)){

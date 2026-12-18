@@ -13,12 +13,20 @@ internal static class OpeningRaces
         "exposed-approaches" => [("tideglass-works", "Tideglass Works"), ("reedline-conservatory", "Reedline Conservatory"), ("harbor", "Breakwater")],
         "sightlines" => [("seoul", "Glaze Circuit"), ("salt-archive", "Salt Archive"), ("montreal", "Frostwheel")],
         "relay" => [("depot", "Switchyard"), ("kestrel-cableway", "Kestrel Cableway"), ("cape-town", "Spindle Quay")],
-        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings, exposed-approaches, sightlines or relay.")
+        "signal" => [("melbourne", "Ink Junction"), ("rio-de-janeiro", "Resonance"), ("lisbon", "Cerulean Lift")],
+        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings, exposed-approaches, sightlines, relay or signal.")
     };
 
     internal static void Write(string suite, string baseline, string output, string? candidate, string? navReport)
     {
         var selected = SectorsFor(suite);
+        (string World, string Field)? centre = suite switch
+        {
+            "sightlines" => ("montreal", "frostwheelCentre"),
+            "relay" => ("cape-town", "spindleQuayCentre"),
+            "signal" => ("lisbon", "ceruleanLiftCentre"),
+            _ => null
+        };
         object Measure(string folder)
         {
             var assembly = Hash(Path.Combine(folder, "PrismYard.Server.dll"));
@@ -26,13 +34,14 @@ internal static class OpeningRaces
                 throw new InvalidDataException("Run the checker with the server DLL from the named publication.");
             var web = Path.Combine(folder, "wwwroot");
             var catalog = new WorldCatalog(web);
-            var geometrySha256 = Hash(Path.Combine(web, "assets", "frontlines.json"));
-            var sectors = selected.Select(s => MeasureSector(catalog.Get(s.Key), s.Name)).ToArray();
-            if (suite == "sightlines")
-                return new { serverSha256 = assembly, geometrySha256, sectors, frostwheelCentre = MeasureCentre(catalog.Get("montreal")) };
-            if (suite == "relay")
-                return new { serverSha256 = assembly, geometrySha256, sectors, spindleQuayCentre = MeasureCentre(catalog.Get("cape-town")) };
-            return new { serverSha256 = assembly, geometrySha256, sectors };
+            var capture = new Dictionary<string, object>
+            {
+                ["serverSha256"] = assembly,
+                ["geometrySha256"] = Hash(Path.Combine(web, "assets", "frontlines.json")),
+                ["sectors"] = selected.Select(s => MeasureSector(catalog.Get(s.Key), s.Name)).ToArray()
+            };
+            if (centre is { } target) capture.Add(target.Field, MeasureCentre(catalog.Get(target.World)));
+            return capture;
         }
         object ReadBaseline()
         {
@@ -47,10 +56,8 @@ internal static class OpeningRaces
             var names = capture.GetProperty("sectors").EnumerateArray().Select(s => s.GetProperty("name").GetString());
             if (!names.SequenceEqual(selected.Select(s => s.Name)))
                 throw new InvalidDataException("The recorded baseline belongs to a different sector suite.");
-            if (suite == "sightlines" && !capture.TryGetProperty("frostwheelCentre", out _))
-                throw new InvalidDataException("The sightlines baseline requires a Frostwheel centre measurement.");
-            if (suite == "relay" && !capture.TryGetProperty("spindleQuayCentre", out _))
-                throw new InvalidDataException("The relay baseline requires a Spindle Quay centre measurement.");
+            if (centre is { } target && !capture.TryGetProperty(target.Field, out _))
+                throw new InvalidDataException($"The {suite} baseline requires its {target.Field} measurement.");
             return capture.Clone();
         }
         var report = new

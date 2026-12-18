@@ -589,7 +589,7 @@ The three revised sectors passed all gameplay and route checks. Switchyard has f
 
 The [Parallax test](../../game/verification/arda-worlds/relay/diagnostic.json) reproduced both slow timestamps with and without multi-draw. All 101 effect uploads matched. The cause remains open. [Switchyard](../../game/verification/arda-worlds/relay/switchyard.json) retained actor visibility across all three settings. The [paired camera test](../../game/verification/arda-worlds/relay/views.json) isolates added scene cost from the new deck viewpoint. The 21 unchanged sectors retained their static counts. [Methods and limitations](../../game/verification/arda-worlds/relay/README.md)
 
-## Next in line
+## Signal works
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
@@ -597,3 +597,16 @@ The [Parallax test](../../game/verification/arda-worlds/relay/diagnostic.json) r
 | RESONANCE-SIGHT | Gameplay · Navigation | Reduce the 11 direct pairs and four-opponent peak on Resonance. Check moving contact and team-swapped deck arrivals while preserving access to the instrument maker’s bench and radio terrace. |
 | LIFT-ARRIVALS | Level design · Navigation · PM 10 | Test the 9.1 m difference in centre routes at Cerulean Lift before any relocation. Compare first deck entry, exact-centre travel and access to the tile workshop and pavers’ yard. |
 | QUAY-RENDERING | Rendering · QA | At fixed poses on Spindle Quay, separate visible work from hidden ranges in the new market view. Validate changes with a paired 16-seat replay, actor masks, all tiers and identical pixel checks. |
+
+The [three new settings](../../game/verification/arda-worlds/signal/index.html) are installed. Four print cabinets eliminated twelve opening pairs. Three speaker cases left only the line along the radio footpath. A 2.08 m move at the market clinic reduced the exact-centre median time gap from 0.867 to 0.325 s. Each sector recorded 63 Cyan and 65 Amber first entries over 128 side-swapped [races](../../game/verification/arda-worlds/signal/races.json). All [18 walk directions](../../game/verification/arda-worlds/signal/paths.json) matched 15,212 prior frames. Human win rates remain unknown.
+
+[All 24 sectors](../../game/verification/arda-worlds/signal/index.html#sector-01) have fresh comparisons with the original street views. Across 384 starts, 80 of 1,536 opposing pairs remain open. The static test now rejects empty images, resolves missing floor heights and aims four 3× boundary views at visible structures. Use the [corrected paired results](../../game/verification/arda-worlds/signal/views.json) for cost comparisons. The previous run had 192 potentially invalid frames. The new side-plane check saved 812,085 vertices at identical geometry. At Spindle Quay the [range audit](../../game/verification/arda-worlds/signal/performance.json) identified every removed triangle outside the frustum. [Limits and per-sector results](../../game/verification/arda-worlds/signal/README.md)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| COIL-COURIER | Level design · Art · Navigation | Give the courier vehicle a distinctive parcel rack and a depot dispatch point below the machine crane. Protect the seat exposed to four opponents and reduce ten direct pairs. Preserve the print walk, home entrances and covered market approaches. |
+| PARALLAX-ARRAY | Gameplay · Art · QA | Reduce eleven direct pairs around the optical array. Make the repaired antenna recognisable from either lane. Keep sight through the dome entrances and check the two previously slow Low timestamps with the material tiles loaded. |
+| OPAL-PIER | Art · Level design · QA | Distinguish the survey van with levelling gear and a field survey rack. Break the eleven opening sightlines without obstructing the tracing yard, arch walk or the two pier routes. |
+| SAFFRON-CENTRE | Navigation · PM 10 | Compare all 16 centre arrivals and 128 side-swapped races before moving the deck. Test the 8 m grid gap, five remaining sightlines and both ways through the salt works. |

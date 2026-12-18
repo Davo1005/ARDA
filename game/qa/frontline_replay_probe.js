@@ -2,7 +2,15 @@
 async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, loadControl=false, forceSingle=false, verifyUploads=false}) => {
   const NativeImage=window.Image, requested=[];
   window.Image=class extends NativeImage {
-    constructor(...args) {super(...args);requested.push(this);}
+    constructor(...args) {
+      super(...args);
+      // decode() may settle before the runtime's load handler has installed
+      // the decoded tile. Resolve on the task after that event dispatch.
+      const loaded=new Promise(resolve=>{
+        this.addEventListener('load',()=>setTimeout(resolve,0),{once:true});
+      });
+      requested.push({image:this,loaded});
+    }
   };
   const {ArenaView} = await import('/arena.js');
   const canvas = document.createElement('canvas');
@@ -21,10 +29,24 @@ async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, load
   // so deferred image handlers cannot leave an entire run on fallback tiles.
   const first=tape.frames[0].args.map(id=>id===-1?undefined:tape.refs[id]);
   view.render(...first);
-  await Promise.all(requested.filter(image=>image.src).map(image=>image.decode()));
+  await Promise.all(requested.filter(({image})=>image.src).map(({image,loaded})=>Promise.all([image.decode(),loaded])));
   await new Promise(resolve=>requestAnimationFrame(resolve));
   window.Image=NativeImage;
   gl.finish();
+  const finishes = new Map(), tiles = new Map();
+  for(const [index,batch] of renderer.batches.entries()) {
+    const slot=batch.slot??index;
+    if(!batch.finish || finishes.has(slot))continue;
+    const tile=batch.finish.tile;
+    if(!tiles.has(tile)){
+      const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',tile[0].values));
+      tiles.set(tile,Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join(''));
+    }
+    finishes.set(slot,tiles.get(tile));
+  }
+  const materialBytes=new TextEncoder().encode(JSON.stringify(Array.from(finishes)));
+  const materialHash=new Uint8Array(await crypto.subtle.digest('SHA-256',materialBytes));
+  const materialTilesSha256=Array.from(materialHash,x=>x.toString(16).padStart(2,'0')).join('');
   const info = gl.getExtension('WEBGL_debug_renderer_info');
   const driver = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
   const timer = profile ? gl.getExtension('EXT_disjoint_timer_query') : null;
@@ -194,7 +216,7 @@ async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, load
     }
   }
   const {mapRevision,...geometry}=layout;
-  const metadata={driver,mapRevision,geometry,multiDrawEnabled:Boolean(renderer.multiDraw)};
+  const metadata={driver,mapRevision,geometry,materialTilesSha256,multiDrawEnabled:Boolean(renderer.multiDraw)};
   if(blockFrames){
     if(profile)throw Error('Block timing must use the uninstrumented renderer');
     let cursor=0;
