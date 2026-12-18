@@ -222,9 +222,10 @@ export class ArenaView {
     this.ready=art.load().then(scene=>scene.prepareBackground?.() ?? scene).then(scene=>{
       if(this.layout!==arena)return;
       if(!art.skyline && scene.skylineUrl)loadSkyline(this,arena,scene.skylineUrl,scene.skyline360===true);
-      scene=dressSector(scene,arena);
-      this.scene=scene;
+      // Sample paving before equipment and debris can mask the original ground.
       this.floorAt=floorMaterialLookup(scene,arena.walkSurfaces);
+      scene=dressSector(scene,arena,this.floorAt.heightAt);
+      this.scene=scene;
       this.lightAt=createSceneLightLookup(scene);
       try{
         if(this.depot)this.depot.setScene(scene,world);

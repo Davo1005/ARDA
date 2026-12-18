@@ -47,7 +47,11 @@ function groundMaterial(view,player,weather) {
     // The portable inspection deck sits above the district's original paving.
     const onDeck=player.y>.04 && view.scene.frontline?.walkSurfaces?.some(surface=>
         Math.abs(player.x-surface.x)<=surface.width/2 && Math.abs(player.z-surface.z)<=surface.depth/2);
-    if(onDeck)return 'metal';
+    if(onDeck){
+        if(weather==='snow')return 'snow';
+        if(['vault','ribs'].includes(view.scene.atmosphere.skyline))return 'wood';
+        return 'metal';
+    }
     const name=view.floorAt?.(player.x,player.z) ?? '';
     if(/metal|grate|iron|steel|grill|rail|zinc/i.test(name))return 'metal';
     if(/timber|plank|board|ply|cedar|wood|oak/i.test(name))return 'wood';

@@ -95,12 +95,13 @@ export function connectExplorePostcard(view, button, status, preview) {
     status.textContent = "";
     try {
       const place = visit.place?.();
-      const postcard = composePostcard(view, visit.city, place);
+      const city = typeof visit.city === "function" ? visit.city() : visit.city;
+      const postcard = composePostcard(view, city, place);
       const blob = await new Promise(resolve => postcard.toBlob(resolve, "image/png"));
       if (visit !== current) return;
       if (!blob) throw new Error("PNG encoding failed");
       downloadPostcard(blob, visit.world);
-      remember(blob, visit.world, visit.city, place);
+      remember(blob, visit.world, city, place);
     } catch {
       if (visit === current) status.textContent = "Could not save the postcard. Try again.";
     } finally {

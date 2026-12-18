@@ -3,6 +3,13 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args.FirstOrDefault() == "--openings")
+{
+    if (args.Length is < 3 or > 5) throw new ArgumentException("Pass the baseline publication, output JSON, optional candidate publication and optional candidate navigation report.");
+    OpeningRaces.Write(args[1], args[2], args.Length >= 4 ? args[3] : null, args.Length == 5 ? args[4] : null);
+    return 0;
+}
+
 if (args.Length < 2) throw new ArgumentException("Pass the server wwwroot and output JSON path, optionally a world key.");
 var catalog = new WorldCatalog(args[0]);
 var pulseGeometry = PulseGeometryCheck.Run(args[0]);
@@ -54,12 +61,14 @@ Parallel.ForEach(worlds, new ParallelOptions {MaxDegreeOfParallelism = 3}, world
             var dx = deck.Axis == "z" ? direction : 0;
             var dz = deck.Axis == "x" ? direction : 0;
             var halfSpan = (dx == 0 ? deck.Depth : deck.Width) / 2;
-            var length = (halfSpan + .18) * 2;
+            // Isolate the deck faces even beside the original canal collision boundary.
+            const double outsideFace = .06;
+            var length = (halfSpan + outsideFace) * 2;
             var x = deck.X - dx * length / 2;
             var z = deck.Z - dz * length / 2;
             var face = world.TracePulse(x, deck.StartY - .05, z, dx, dz, 0, length);
             var above = world.TracePulse(x, deck.StartY + .05, z, dx, dz, 0, length);
-            if (face is not { } hit || Math.Abs(hit.Distance - .18) > 1e-7 || above is not null)
+            if (face is not { } hit || Math.Abs(hit.Distance - outsideFace) > 1e-7 || above is not null)
                 errors.Add($"{world.Key}: incorrect actual deck occlusion from direction {direction}.");
             else deckTraces += 2;
         }

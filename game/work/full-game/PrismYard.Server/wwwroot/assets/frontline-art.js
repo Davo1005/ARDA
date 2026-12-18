@@ -13,7 +13,7 @@ function palette(profile) {
     [dark]:"#38444c",[rim]:"#647279",[ink]:"#19252c",[trim]:"#a5b4b0",[paint]:profile.paint,
     [tarpaulin]:"#848660",[amber]:"#ff7336",[signal]:"#ffe0a2",[light]:profile.glow,[glass]:"#25485b",
     [pale]:"#ebdfc2",[wood]:"#886345",[plant]:"#759459",[brick]:"#807976",
-    flFrost:"#deeaf0",flCopper:"#b66d42",flChalk:"#ffbf42",flAsh:"#505258",flConcrete:"#acaaa3",flVine:"#3e674c"
+    flFrost:"#deeaf0",flCopper:"#b66d42",flChalk:"#ffbf42",flAsh:"#505258",flConcrete:"#acaaa3",flVine:"#3e674c",flCedar:"#af8455"
   };
   return Object.fromEntries(Object.entries(colors).map(([id,color])=>[id,{color}]));
 }
@@ -230,41 +230,122 @@ function automaton(type) {
   return m;
 }
 
-function deck(surfaces,profile) {
+// The surface height, axis and extent come straight from server movement data.
+// Keep every bolt, strip and guide inside the deck. Raised parts are paint-depth.
+function deck(surfaces,profile,floorAt) {
   const m=mesh("frontline-crossing");
-  for(const {x,z,width,depth,axis,startY,endY} of surfaces) {
-    // Local +Z is along the grade. Rotating about Y keeps face winding intact.
-    const across=axis==="x", w=(across?depth:width)/2,d=(across?width:depth)/2;
-    const at=(u,v,h=0)=>[x+(across?v:u),startY+(endY-startY)*(v+d)/(2*d)+h,z+(across?-u:v)];
-    const foot=(u,v)=>[x+(across?v:u),-.018,z+(across?-u:v)];
-    const top=(color,l,r,n,f,h)=>face(m,color,[at(l,n,h),at(l,f,h),at(r,f,h),at(r,n,h)]);
-    const level=startY===endY;
-    solid(m,level?rim:dark,[foot(-w,-d),foot(w,-d),at(w,-d),at(-w,-d),foot(-w,d),foot(w,d),at(w,d),at(-w,d)]);
-    const tone=profile.weather==="snow"?"flFrost":profile.weather==="pollen"?wood:
-      profile.weather==="ash"?rim:profile.weather==="rain"?"flCopper":"flConcrete";
-    top(tone,-w+.13,w-.13,-d,d,.004);
-    const plates=Math.ceil(2*d/.45);
+  const design=profile.skyline;
+  const timber=["ribs","vault"].includes(design);
+  const rail=["ruin","gantry","bridge","cable"].includes(design);
+  const dock=["derrick","sluice"].includes(design);
+  const frost=profile.weather==="snow";
+  const finish=frost?"flFrost":timber?wood:dock?"flCopper":rail?"flConcrete":rim;
+
+  for(const {x,z,width,depth,axis,startY,endY} of surfaces){
+    const alongX=axis==="x",w=(alongX?depth:width)/2,d=(alongX?width:depth)/2;
+    const at=(u,v,h=0)=>[x+(alongX?v:u),startY+(endY-startY)*(v+d)/(2*d)+h,z+(alongX?-u:v)];
+    // Some paving lies below the movement datum. Bury the skirt and taper
+    // the bottom edge into that paving without adding a step to the ramp.
+    const foot=(u,v)=>[x+(alongX?v:u),-.26,z+(alongX?-u:v)];
+    const layer=(mat,uv,h)=>face(m,mat,uv.map(([u,v])=>at(u,v,h)));
+    const panel=(mat,l,r,n,f,h)=>layer(mat,[[l,n],[l,f],[r,f],[r,n]],h);
+    const level=startY===endY, sign=endY>startY?1:-1;
+    solid(m,dark,[foot(-w,-d),foot(w,-d),at(w,-d),at(-w,-d),foot(-w,d),foot(w,d),at(w,d),at(-w,d)]);
+    if(!level){
+      const entry=-sign*d;
+      const skirt=u=>{
+        const p=at(u,entry-sign*.36);
+        p[1]=Math.min(0,floorAt(p[0],p[2]))-.008;
+        return p;
+      };
+      const l=skirt(-w),r=skirt(w);
+      if(l[1]<-.018||r[1]<-.018)
+        face(m,rim,[at(-w,entry),at(w,entry),r,l]);
+    }
+    const plates=Math.ceil(2*d/(timber ? .27 : .49)),pitch=2*d/plates;
+    const track=(w-.16)*.68;
     for(let i=0;i<plates;i++){
-      const v=-d+i*2*d/plates;
-      top(dark,-w+.13,w-.13,v,v+.029,.007);
-      if(!level)top(trim,-w+.21,w-.21,v+.034,v+.065,.008);
+      const v=-d+i*pitch;
+      const material=timber && i%3===2?"flCedar":finish;
+      panel(material,-w+.14,w-.14,v+.016,v+pitch,.004);
+      if(!level&&!timber){
+        for(const t of [-1,1]){
+          // Split treads appear as a climbing chevron from either end.
+          const reach=(w-.25)*t,n=v+pitch*.53;
+          layer(frost?rim:dark,[[0,n],[reach,n-sign*.095],[reach,n-sign*.095+.05],[0,n+.05]],.006);
+          layer(trim,[[0,n+.035],[reach,n-sign*.095+.035],[reach,n-sign*.095+.05],[0,n+.05]],.008);
+        }
+      }
       for(const k of [-1,1]){
-        top(i%2?"flChalk":ink,k*w-(k>0?.113:0),k*w+(k<0?.113:0),v,v+2*d/plates,.011);
+        const edge=k*(w-.075);
+        const v0=v+pitch*.17,v1=v+pitch*.8;
+        layer(i%2?ink:"flChalk",[[edge-.056,v0-.043],[edge-.056,v1-.043],
+          [edge+.056,v1+.043],[edge+.056,v0+.043]],.007);
+        const bolt=k*(w-.213);
+        panel(ink,bolt-.024,bolt+.024,v+.058,v+.11,.01);
+        panel(trim,bolt-.012,bolt+.012,v+.071,v+.096,.013);
         if(level){
-          const u=k*(w+.006),a=at(u,v,-.084),b=at(u,v+2*d/plates,-.084);
-          face(m,ink,[a,[a[0],.09,a[2]],[b[0],.09,b[2]],b]);
-          strut(m,i%2?paint:rim,[a[0],.1,a[2]],b,.046);
+          const u=k*w;
+          // Place the side paint 2 mm outside the collision face to prevent depth flicker.
+          const side=(color,points)=>face(m,color,points.map(([t,y])=>at(u+k*.002,t,y-startY)));
+          side(ink,[[v,.066],[v,startY-.064],[v+pitch,startY-.064],[v+pitch,.066]]);
+          const l=i%2?v:v+pitch,r=i%2?v+pitch:v;
+          side(i%3===0?paint:rim,[[l,.066],[r,startY-.156],[r,startY-.064],[l,.158]]);
+          side(trim,[[v,startY-.064],[v,startY-.044],[v+pitch,startY-.044],[v+pitch,startY-.064]]);
         }
       }
     }
-    if(level){
-      for(const k of [-1,1]){
-        top(ink,k*.63-.1,k*.63+.1,-d,d,.011);
-        for(let i=-1;i<=1;i++)top(k<0?signal:light,k*.63-.018,k*.63+.018,i*.68-.208,i*.68+.208,.015);
+    for(const k of [-1,1]){
+      const u=k*track;
+      panel(ink,u-.079,u+.079,-d,d,.011);
+      if(rail){
+        // Worn rail heads and the fishplates bolted across the joins.
+        panel(trim,u-.038,u+.038,-d,d,.013);
+        panel(rim,u-.021,u+.021,-d,d,.014);
+      }else if(dock){
+        // Recessed chain channels with alternating links and drain slots.
+        for(let i=0;i<plates*2;i++){
+          const link=-d+(i+.5)*pitch/2;
+          panel(i%2?rim:trim,u-.032,u+.032,link-.046,link+.046,.013);
+          panel(ink,u-.012,u+.012,link-.029,link+.029,.015);
+        }
+      }else{
+        panel(timber?"flCopper":paint,u-.049,u+.049,-d,d,.013);
       }
-      for(const side of [-1,1])for(const dir of [-1,1]){
-        face(m,side<0?paint:dark,[at(0,.56*side,.013),at(dir*.331,.131*side,.013),
-          at(dir*.331,.357*side,.013),at(0,.79*side,.013)]);
+      for(const edge of [-1,1]){
+        const v=edge*(d-.162);
+        panel(dark,u-.098,u+.098,v-.102,v+.102,.015);
+        panel(k===1?signal:light,u-.042,u+.042,v-.073,v+.073,.017);
+      }
+    }
+    if(level){
+      // Flush inspection port with a district emblem.
+      const radius=Math.min(track-.125,d*.32,.38);
+      const circle=(mat,r,h)=>{
+        const points=Array.from({length:16},(_,i)=>[r*Math.sin(i*Math.PI/8),r*Math.cos(i*Math.PI/8)]);
+        layer(mat,points,h);
+      };
+      circle(ink,radius,.009);
+      circle(dock?"flCopper":trim,radius*.87,.011);
+      circle(dark,radius*.71,.013);
+      const mark=(mat,points)=>layer(mat,points.map(([u,v])=>[u*radius,v*radius]),.016);
+      if(timber){
+        for(const k of [-1,1])mark(plant,[[0,-.48],[k*.46,-.06],[k*.41,.41],[k*.07,.18]]);
+      }else if(rail){
+        for(const k of [-1,1])mark(k===1?"flChalk":pale,[[k*.42,-.47],[k*.21,-.47],[0,.51],[k*.18,.51]]);
+      }else if(dock){
+        for(const v of [-.22,.19]){
+          mark(light,[[-.55,v],[-.55,v+.13],[0,v+.29],[0,v+.16]]);
+          mark(light,[[0,v+.16],[0,v+.29],[.55,v+.13],[.55,v]]);
+        }
+      }else{
+        circle(paint,radius*.5,.015);
+        circle(light,radius*.22,.017);
+      }
+      for(const k of [-1,1]){
+        const len=d*.72,side=Math.min(track-.122,.38);
+        for(const t of [-1,1])layer(k<0?paint:dark,[[0,k*len],[t*side,k*(len-.217)],
+          [t*side,k*(len-.068)],[0,k*(len+.149)]],.01);
       }
     }
   }
@@ -363,12 +444,19 @@ function landmark(kind) {
 
 // Flat damage, cable runs and the remnants of a surface treatment are in
 // metres. They never contribute collision or change a boot's contact material.
-function apron(profile,line){
+function apron(profile,line,floorAt){
   const m=mesh("frontline-ground");
   m.decoration=true;
+  for(const block of line.cover){
+    // A continuous plinth stops daylight under a block at paving seams.
+    box(m,ink,block.x,-.127,block.z,block.w*.986,.266,block.d*.986);
+  }
   for(const [i,unit] of line.cover.slice(0,2).entries()){
     const alongX=unit.w>=unit.d,span=Math.max(unit.w,unit.d)*.5,depth=Math.min(unit.w,unit.d)*.5;
-    const point=(u,v,y=.018)=>[unit.x+(alongX?u:v),y,unit.z+(alongX?v:-u)];
+    const point=(u,v,y=.018)=>{
+      const x=unit.x+(alongX?u:v),z=unit.z+(alongX?v:-u);
+      return [x,y+Math.min(.045,floorAt(x,z)),z];
+    };
     const strip=(color,u,v,a,b,t,y)=>{
       const length=Math.hypot(a-u,b-v);
       const x=t*(v-b)/length,z=t*(a-u)/length;
@@ -515,12 +603,12 @@ const dressed=new WeakMap();
 function matches(layout,parts){
   return parts.every(part=>layout?.some(item=>Object.keys(part).every(key=>item[key]===part[key])));
 }
-export function dressSector(base,arena) {
+export function dressSector(base,arena,floorAt=()=>0) {
   const key=arena.world??"depot", profile=sectors[key], line=lines[key];
   if(!profile||!line||!matches(arena.blocks,line.cover)||!matches(arena.walkSurfaces,line.walkSurfaces))return base;
   if(dressed.has(base))return dressed.get(base);
   const relief=resistance(profile.relief), machine=automaton(profile.machine);
-  const crossing=deck(line.walkSurfaces,profile), horizon=landmark(profile.skyline), ground=apron(profile,line);
+  const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2),shutters=extra.length?[shutter("frontline-screen")]:[];
   const place=(model,{x,z,w,d,h})=>instance(model.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]);
   const [a,b]=line.cover;
@@ -537,7 +625,7 @@ export function dressSector(base,arena) {
       instance(horizon.id,pose.x+Math.sin(angle)*span,0,pose.z+Math.cos(angle)*span,edge+Math.PI,[scale,scale,scale])]};
   for(const [key,change] of Object.entries(base)){
     if(key.endsWith("Scene")&&typeof change==="function")
-      scene[key]=(...args)=>dressSector(change.apply(base,args),arena);
+      scene[key]=(...args)=>dressSector(change.apply(base,args),arena,floorAt);
   }
   overhead(scene,arena);
   dressed.set(base,scene);

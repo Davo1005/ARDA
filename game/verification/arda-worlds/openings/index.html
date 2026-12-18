@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Raised crossings</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cyan:#8ee7d9;--orange:#ffb97c;--rule:#374445;--muted:#b1c5c3;--edge:clamp(14px,3vw,42px)}
+body{margin:0 auto;background:#11191d;color:#f3f4ed;max-width:1440px;padding:0 var(--edge) 24px;font:16px/1.45 system-ui,sans-serif}
+header,nav,aside,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding:18px 0;margin-bottom:var(--edge)}
+header b{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:.1em}
+header b::before{content:"";height:20px;width:19px;background:linear-gradient(120deg,transparent 31%,var(--orange) 32% 47%,transparent 48% 53%,var(--orange) 54% 69%,transparent 70%)}
+nav{flex-wrap:nowrap;max-width:100%;gap:6px}
+button,select{font:600 14px system-ui;min-height:44px;background:#1f2a2e;color:inherit;padding:9px 14px;border:1px solid #516568;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+select{min-width:0;flex:1}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(285px,1fr);gap:var(--edge);align-items:start}
+figure{margin:0;min-width:0}
+#compare{position:relative;aspect-ratio:16/9;cursor:ew-resize;touch-action:pan-y;overflow:hidden;background:#0b1012;border-radius:4px;--split:48%}
+#compare img{position:absolute;width:200.25%;height:auto;bottom:0;pointer-events:none;user-select:none;max-width:none}
+#after{right:0}
+#before{left:0;clip-path:inset(0 calc(100% - var(--split) / 2.0025) 0 0)}
+#rule{position:absolute;left:var(--split);inset-block:0;border-left:2px solid #fff;pointer-events:none;filter:drop-shadow(0 0 3px #0009)}
+#rule::before{display:grid;place-items:center;content:"↔";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:38px;height:38px;background:#f4f5f1;border-radius:50%;color:#172826;font-size:24px}
+#compare span{text-transform:uppercase;letter-spacing:.1em;padding:4px 9px;position:absolute;top:12px;left:12px;background:#091217d9;font:bold 12px monospace;pointer-events:none}
+#compare span:last-child{left:auto;right:12px;color:var(--cyan)}
+input{accent-color:var(--cyan);width:100%;margin:8px 0 2px;min-height:28px;cursor:ew-resize}
+aside,footer{font-size:14px;color:var(--muted)}
+a{color:var(--cyan);text-underline-offset:.22em}
+footer{margin-top:var(--edge);padding-top:16px;border-top:1px solid var(--rule)}
+h1{font-weight:640;letter-spacing:-.045em;font-size:clamp(34px,3.1vw,54px);line-height:1.05;margin:8px 0 20px}
+h2,#number{font:700 12px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--cyan)}
+p{color:#d0dddb;margin:12px 0;font-size:15px;line-height:1.5}
+#stops{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:0 0 20px}
+#stops i{font-style:normal;color:var(--orange)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:8px 0 8px 7px;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+th{color:var(--muted);font-weight:500}
+small{color:var(--muted);font-size:13px;display:block;margin-top:8px}
+h2{margin-top:24px}
+@media(max-width:930px){main{display:flex;flex-direction:column;gap:18px}figure,section{width:100%}header{margin-bottom:16px}}
+@media(max-width:620px){nav{width:100%}button{padding-inline:10px}header{padding-block:12px}h1{margin-bottom:14px}#compare span{top:7px;left:7px}#compare span:last-child{right:7px}}
+</style>
+<header>
+<b>ARDA / CROSSINGS</b>
+<nav aria-label="Select a crossing"><button id="prev" aria-label="Previous sector">←</button><select id="menu" aria-label="Sector"></select><button id="next" aria-label="Next sector">→</button></nav>
+</header>
+<main>
+<figure>
+<div id="compare"><img id="after" alt=""><img id="before" alt=""><div id="rule"></div><span>Before</span><span>After</span></div>
+<input id="split" aria-label="Amount of original image shown" min="0" max="100" type="range" value="48">
+<aside>Drag across the scene to compare <a id="full">Open paired image</a></aside>
+</figure>
+<section aria-live="polite">
+<div id="number"></div>
+<h1 id="title"></h1>
+<div id="stops"></div>
+<div id="results"></div>
+<p id="risk"></p>
+</section>
+</main>
+<footer><span>Same camera and heading in both builds · Captured in the player renderer</span><a href="README.md">Checks and limitations</a></footer>
+<script>
+const rows=[{"name":"Switchyard","pic":"crossing-01.jpg","height":0.8,"stops":["Evacuation van","Raised crossing","Assembly arm"],"frames":[["Walk",98],["Run",70],["Crouch",196]],"note":"The last evacuation cab stalled under the transfer crane. A fabrication press is stripping the line."},{"name":"Parallax","pic":"crossing-02.jpg","height":0.8,"stops":["Survey array","Raised crossing","Field radio"],"frames":[["Walk",98],["Run",70],["Crouch",196]],"note":"A splinted field antenna still reaches the big receiver between sweeps of the optical array."},{"name":"Breakwater","pic":"crossing-03.jpg","height":0.8,"stops":["Water point","Raised crossing","Charge bank"],"frames":[["Walk",98],["Run",70],["Crouch",196]],"note":"The crossing now runs through the centre of the quay. Both teams travel a median 16.5 m to reach it. The most exposed Amber position can still see five opponents at the start.","stats":[["Open pairs of 64",20,20],["First sight","1.392 s","1.375 s"],["Cyan arrival","7.133 s","6.2 s"],["Amber arrival","4.317 s","6.592 s"],["Cyan first",17,66],["Amber first",109,62]]},{"name":"Kiln Arcade","pic":"crossing-04.jpg","height":1.15,"stops":["Assembly arm","Raised crossing","Aid station"],"frames":[["Walk",126],["Run",90],["Crouch",251]],"note":"Bandages and splints arrived with the last shift. The furnaces now cast spare limbs."},{"name":"Rain Gardens","pic":"crossing-05.jpg","height":1,"stops":["Seed nursery","Raised crossing","Survey array"],"frames":[["Walk",133],["Run",95],["Crouch",266]],"note":"The seed bank is hidden under tarps. A survey head tracks the growing beds."},{"name":"Salt Archive","pic":"crossing-06.jpg","height":1.25,"stops":["Charge bank","Raised crossing","Field radio"],"frames":[["Walk",133],["Run",95],["Crouch",266]],"note":"A broken transmitter guards the record caches. The archive feeds a stolen battery stack."},{"name":"Tideglass Works","pic":"crossing-07.jpg","height":1.4,"stops":["Water point","Raised crossing","Assembly arm"],"frames":[["Walk",118],["Run",85],["Crouch",236]],"note":"A hand pump keeps the float crew supplied while the machines dismantle the gates."},{"name":"Reedline Conservatory","pic":"crossing-08.jpg","height":1.15,"stops":["Charge bank","Raised crossing","Seed nursery"],"frames":[["Walk",136],["Run",97],["Crouch",271]],"note":"A portable nursery shelters cuttings from a blackout in the propagation hall."},{"name":"Opal Viaduct","pic":"crossing-09.jpg","height":1,"stops":["Evacuation van","Raised crossing","Survey array"],"frames":[["Walk",128],["Run",92],["Crouch",256]],"note":"An abandoned survey van marks the safe pier below a span watched by a sentry."},{"name":"Cinder Library","pic":"crossing-10.jpg","height":1.25,"stops":["Signal relay","Raised crossing","Field radio"],"frames":[["Walk",128],["Run",92],["Crouch",256]],"note":"A paperback rescue crew patched into a damaged mast. The relay scrambles their signal."},{"name":"Saffron Tideworks","pic":"crossing-11.jpg","height":1.4,"stops":["Aid station","Raised crossing","Charge bank"],"frames":[["Walk",128],["Run",92],["Crouch",256]],"note":"A field clinic serves the loading crew. The stranded hoist still powers a charger."},{"name":"Cloudbell Conservatory","pic":"crossing-12.jpg","height":1.15,"stops":["Signal relay","Raised crossing","Water point"],"frames":[["Walk",131],["Run",94],["Crouch",261]],"note":"Water ration tanks stand below the glass crown. A relay has taken over climate control."},{"name":"Kestrel Cableway","pic":"crossing-13.jpg","height":1,"stops":["Field radio","Raised crossing","Survey array"],"frames":[["Walk",123],["Run",88],["Crouch",246]],"note":"A rescue beacon points to the stalled gondola. The cable terminus has an autonomous lookout."},{"name":"Spindle Quay","pic":"crossing-14.jpg","height":1.25,"stops":["Signal relay","Raised crossing","Water point"],"frames":[["Walk",138],["Run",99],["Crouch",276]],"note":"The sail loft runs a fresh water point below a hijacked dock radio."},{"name":"Coalclay","pic":"crossing-15.jpg","height":1.4,"stops":["Evacuation van","Raised crossing","Charge bank"],"frames":[["Walk",118],["Run",85],["Crouch",236]],"note":"A pottery truck was left in the cold when a charge bank cut power to the kilns."},{"name":"Cerulean Lift","pic":"crossing-16.jpg","height":1.15,"stops":["Signal relay","Raised crossing","Aid station"],"frames":[["Walk",126],["Run",90],["Crouch",251]],"note":"The lift queue became a triage lane after a repeater locked the cable controls."},{"name":"Dyer’s Cut","pic":"crossing-17.jpg","height":1,"stops":["Water point","Raised crossing","Survey array"],"frames":[["Walk",103],["Run",74],["Crouch",206]],"note":"Dyers hid drinking water from the scanning towers beside a dormant wash line."},{"name":"Ink Junction","pic":"crossing-18.jpg","height":1.25,"stops":["Signal relay","Raised crossing","Evacuation van"],"frames":[["Walk",133],["Run",95],["Crouch",266]],"note":"A press van carried the final printed warning before the broadcast takeover."},{"name":"Frostwheel","pic":"crossing-19.jpg","height":1.4,"stops":["Aid station","Raised crossing","Assembly arm"],"frames":[["Walk",118],["Run",85],["Crouch",236]],"note":"A first aid post faces a wheel press repurposed to stamp out chassis parts."},{"name":"Resonance","pic":"crossing-20.jpg","height":1.1,"stops":["Signal relay","Raised crossing","Field radio"],"frames":[["Walk",103],["Run",74],["Crouch",206]],"note":"Musicians rebuilt a shortwave link. The machines answer every broadcast with a carrier tone."},{"name":"Glaze Circuit","pic":"crossing-21.jpg","height":1,"stops":["Seed nursery","Raised crossing","Assembly arm"],"frames":[["Walk",103],["Run",74],["Crouch",206]],"note":"Survivors reclaimed ceramic trays for seedlings while the assembly arms took over firing."},{"name":"Rime Ferry","pic":"crossing-22.jpg","height":1.1,"stops":["Signal relay","Raised crossing","Seed nursery"],"frames":[["Walk",103],["Run",74],["Crouch",206]],"note":"The crossing moved along the waterfront. Neither side can shoot straight across the spawn area. Amber still took the deck first in 80 of 128 races.","stats":[["Open pairs of 64",0,0],["First sight","1.875 s","3.4 s"],["Cyan arrival","9.308 s","4.692 s"],["Amber arrival","4.258 s","4.25 s"],["Cyan first",0,48],["Amber first",128,80]]},{"name":"Coil Market","pic":"crossing-23.jpg","height":1.1,"stops":["Evacuation van","Raised crossing","Survey array"],"frames":[["Walk",103],["Run",74],["Crouch",206]],"note":"A courier truck sits beneath a rail crane. The sentry checks every delivery."},{"name":"Rosevault","pic":"crossing-24.jpg","height":1.15,"stops":["Assembly arm","Raised crossing","Field radio"],"frames":[["Walk",131],["Run",94],["Crouch",261]],"note":"The two exposed Amber positions now start behind staggered shutters. All 64 opposing starting pairs are screened. The central lane opens up once players leave cover.","stats":[["Open pairs of 64",18,0],["First sight","0.9 s","1.85 s"],["Cyan arrival","6.542 s","6.542 s"],["Amber arrival","6.283 s","6.808 s"],["Cyan first",61,64],["Amber first",65,64]]}];
+const $=id=>document.getElementById(id);
+const menu=$("menu"),viewport=$("compare"),slider=$("split");
+const number=i=>String(i+1).padStart(2,"0");
+rows.forEach((item,i)=>menu.add(new Option(number(i)+"   "+item.name,"view-"+number(i))));
+function split(value){
+  slider.value=value;
+  viewport.style.setProperty("--split",slider.value+"%");
+  slider.setAttribute("aria-valuetext",slider.value+"% before");
+}
+slider.oninput=()=>split(slider.value);
+function drag(event){
+  const bounds=viewport.getBoundingClientRect();
+  split(100*(event.clientX-bounds.left)/bounds.width);
+}
+viewport.onpointerdown=e=>{viewport.setPointerCapture(e.pointerId);drag(e)};
+viewport.onpointermove=e=>{if(viewport.hasPointerCapture(e.pointerId))drag(e)};
+function show(){
+  const pos=Math.max(0,rows.findIndex((r,i)=>menu.options[i].value===location.hash.slice(1)));
+  menu.selectedIndex=pos;
+  const row=rows[pos];
+  $("number").textContent="Sector "+number(pos)+" / 24    ·    "+row.height+" m";
+  $("title").textContent=row.name;
+  $("stops").innerHTML=row.stops.join(" <i>→</i> ");
+  $("before").src=$("after").src=$("full").href=row.pic;
+  $("after").alt=row.name+" on the approach to the new deck";
+  $("before").alt="Same view before the update";
+  const both=Boolean(row.stats);
+  const values=row.stats||row.frames.map(([name,time])=>[name,(time/60).toFixed(2)+" s"]);
+  $("results").innerHTML="<h2>"+(both?"128 automated races per build":"Approach to far ramp")+"</h2><table><tr><th>"+(both?"Measure":"Movement")+"</th>"+(both?"<th>Before</th><th>After</th>":"<th>Travel time</th>")+"</tr>"+values.map(cells=>"<tr>"+cells.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</table><small>"+(both?"Times are medians. First entries count who reached the deck first. Ties count for neither side.":"Solo camera at 60 Hz, starting from the tour viewpoint.")+"</small>";
+  $("risk").textContent=row.note;
+}
+function travel(delta){location.hash=menu.options[(menu.selectedIndex+delta+rows.length)%rows.length].value}
+$("prev").onclick=()=>travel(-1);
+$("next").onclick=()=>travel(1);
+menu.onchange=()=>travel(0);
+window.onhashchange=show;
+split(48);show();
+</script>
+</html>

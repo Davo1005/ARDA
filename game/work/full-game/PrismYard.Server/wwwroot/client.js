@@ -86,7 +86,8 @@ const modeField=element("game-mode"), modeHint=element("mode-hint");
 const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
-import {sectors,approaches} from "./assets/sector-profiles.js";
+import {sectors} from "./assets/sector-profiles.js";
+import {frontlineStops} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -337,6 +338,7 @@ function travelFromJournal(world, destination="entrance") {
   if((inspection.ready || (!previousVisit && !inspection.fromJournal)) && world!==inspection.world){
     previousVisit={world:inspection.world,fromJournal:inspection.fromJournal,
       camera:inspection.camera,revision:inspection.revision,atScenicView:inspection.atScenicView,
+      frontline:inspection.frontline,
       magnified:destination==="landmark" && inspectionArena?.exploreMagnified};
   }
   if(previousVisit?.world===world)previousVisit=null;
@@ -402,12 +404,18 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.camera=entranceCamera;
     if(savedCamera && previousVisit.magnified)setMagnification(true);
     current.atScenicView=Boolean(scenicView && (destination==="landmark" || (savedCamera && previousVisit.atScenicView)));
-    const sector=inspectionArena.scene?.atmosphere;
-    const line=sector && approaches[world] ? {...approaches[world],name:"front line",
-      arrivalClue:sector.name+" · "+sector.dispatch} : null;
-    function moveCamera(pose) {
-      current.frontline=pose===line;
+    const stops=frontlineStops(world,inspectionArena.scene);
+    function setTour(progress){
+      current.frontline=progress;
+      if(stops.length){
+        const step=progress ? progress.index+1 : 0;
+        frontlineVisit.textContent=stops[step]?.action??"Return to start";
+        frontlineVisit.title=stops[step]?.name??"Return to the view before the front line";
+      }
       updateInspectionLabels();
+    }
+    function moveCamera(pose,progress=null) {
+      setTour(progress);
       current.exhibitSwitch?.reset();
       clearExploreInput();
       clearArrivalClue();
@@ -464,7 +472,41 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     if(destinationWorld && !returning && destination==="entrance" && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
     const sidePlace=inspectionArena.scene?.exploreSidePlace;
     const offeredSide=sidePlace && layout.rooms?.some(room=>room.id===sidePlace.room) ? sidePlace : null;
-    for(const [button, stop] of [[visitPlace,place],[sideVisit,offeredSide],[frontlineVisit,line]]){
+    if(stops.length){
+      setTour(savedCamera ? previousVisit.frontline : null);
+      frontlineVisit.hidden=false;
+      frontlineVisit.onclick=()=>{
+        journal.escape();
+        const progress=current.frontline;
+        if(progress && progress.index===stops.length-1){
+          const {origin}=progress;
+          clearExploreInput();
+          current.exhibitSwitch?.reset();
+          current.camera=origin.camera;
+          current.atScenicView=origin.atScenicView;
+          current.scenicDeparture=origin.scenicDeparture;
+          scenicReturn.hidden=!origin.scenicDeparture;
+          setTour(null);
+          setMagnification(origin.magnified);
+          arrivalText.textContent=origin.clue;
+          arrival.hidden=!origin.clue;
+        }else{
+          const origin=progress?.origin??{
+            camera:current.camera,magnified:inspectionArena.exploreMagnified,
+            atScenicView:current.atScenicView,scenicDeparture:current.scenicDeparture,
+            clue:arrival.hidden?"":arrivalText.textContent
+          };
+          const index=progress ? progress.index+1 : 0;
+          clearScenicReturn();
+          walkGuide.leavePath();
+          moveCamera(stops[index],{origin,index});
+          arrivalText.textContent=stops[index].arrivalClue;
+          arrival.hidden=false;
+        }
+        focusInspectionAfterTravel();
+      };
+    }
+    for(const [button, stop] of [[visitPlace,place],[sideVisit,offeredSide]]){
       if(!stop)continue;
       button.textContent="Visit "+stop.name;
       button.onclick=()=>{
@@ -569,8 +611,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         clearArrivalClue();
         current.exhibitSwitch?.reset();
         current.camera=departure.camera;
-        current.frontline=departure.frontline;
-        updateInspectionLabels();
+        setTour(departure.frontline);
         current.atScenicView=departure.atScenicView;
         setMagnification(departure.magnified);
         if (departure.clue) {
@@ -583,7 +624,12 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       };
       scenicButton.hidden=false;
     }
-    postcard.ready(world,current.name,()=>current.atScenicView ? scenicView.name : postcardPlace(renderedPose));
+    postcard.ready(world,()=>current.frontline ? sectors[world].name : current.name,()=>{
+      if(current.atScenicView)return scenicView.name;
+      const stop=current.frontline && stops[current.frontline.index];
+      if(stop && Math.hypot(renderedPose.x-stop.x,renderedPose.z-stop.z)<1.5)return stop.name;
+      return postcardPlace(renderedPose);
+    });
     element("inspect-hint").textContent=matchMedia("(pointer: coarse)").matches
       ? "Hold ↑↓. Drag to turn. Pinch to zoom."
       : inspectionHelp+(layout.walkSurfaces?.length ? " · J to jump" : "");

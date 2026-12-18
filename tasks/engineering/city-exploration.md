@@ -541,9 +541,20 @@ The journal now finds 19 walks by city, title or stop and 24 landmarks by clue. 
 
 All 24 sectors have paired approach views, a human outpost, a machine installation, an elevated crossing and a ground return. The final layout has 76 new solids. Across 1,536 opposing spawn pairs, direct openings fell from 623 to 218. All 2,368 bot trips and 31 automated rooms passed. [Visual review](../../game/verification/arda-worlds/frontlines/index.html) · [Sector results and limits](../../game/verification/arda-worlds/frontlines/README.md)
 
-## Next in line
+## Opening tests and crossing tours
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | FRONTLINES-OPENINGS | Level design · QA | Alternate teams in matched rounds on Rosevault, Breakwater and Rime Ferry. Record exposure at the two most vulnerable seats, time to first contact and time to deck control. Separate bot observations from human results. |
 | FRONTLINES-LOAD | Rendering · QA | Measure sustained frame times on a moving route with a full room. Compare detail settings at consistent resolution. Keep cover, movement and player visibility unchanged across tiers. |
+| CROSSING-TOUR | Environment · Exploration UI · PM 10 | Give every crossing its own materials and a three-stop tour. Keep the tour local, restore the original camera and lens, and cross each deck on foot in three stances. |
+
+All 24 sectors passed the 72 movement trials and all 72 stops on each of desktop and portrait touch. The 78 solids screen 18 more opposing pairs at spawn. The team-swapped races now split first entries 64 to 64 on Rosevault, 66 to 62 on Breakwater and 48 to 80 on Rime Ferry. These are automated first arrivals. The full-room test measured three moving routes on one GPU and reproduced a slow frame interval on Rosevault. [Comparison gallery](../../game/verification/arda-worlds/openings/index.html) · [Measurements and limits](../../game/verification/arda-worlds/openings/README.md) · [Bot races](../../game/verification/arda-worlds/openings/races.json) · [Repeat measurement](../../game/verification/arda-worlds/openings/repeat.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| ROSEVAULT-FRAMES | Rendering · QA | Investigate the repeated 50.1 ms p95 interval in a 16-seat room. Profile the static pass and actor draws separately, reduce avoidable work and compare the same moving inputs before and after. Keep visible actors, cover and depth occlusion unchanged across settings. |
+| RIME-VISIBILITY | Gameplay · QA | Stage a visible approach and a retreat behind the ferry cover. Verify actual character pixels on all three settings and server line of sight at the same poses. Random moving-room samples caught no visible actors. |
+| EXPOSED-APPROACHES | Level design · Navigation · PM 10 | Improve the seven-opponent opening at Tideglass Works and the 12 m route gap at Reedline Conservatory. Keep access to both gauges and the bird hide. Repeat the swapped-team races and check the remaining five-opponent approach on Breakwater. |
