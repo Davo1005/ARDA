@@ -1,7 +1,7 @@
 import {box, face, mesh, strut} from "./depot/geometry.js";
 
 const iron="flIron", steel="flSteel", tyre="flRubber", brass="cwBrass", clay="cwClay",
-  firebrick="cwWine", bone="cwBone", soot="cwSoot", copper="flCopper", enamel="cwTile";
+  firebrick="cwWine", bone="cwBone", soot="cwSoot", copper="flCopper", enamel="cwTile", biscuit="flPlaster", kaolin="flFrost";
 const turn=2*Math.PI;
 
 // The outboard face and tread of a wheel or trunnion. The inboard face
@@ -36,9 +36,9 @@ export function kilnTrolley(key,block,index){
       face(m,typeof material==="string"?material:material[i],[lower[j],lower[i],upper[i],upper[j]]);
     }
   }
-  belt(heel,belly,iron);
-  belt(belly,shoulder,[firebrick,clay,clay,firebrick,clay,clay,firebrick,iron]);
-  belt(shoulder,rim,soot);
+  belt(heel,belly,biscuit);
+  belt(belly,shoulder,[bone,kaolin,biscuit,clay,bone,kaolin,biscuit,firebrick]);
+  belt(shoulder,rim,"saggerWash");
   for(let i=0;i<8;i++){
     const j=(i+1)%8;
     face(m,i===3?iron:i===1||i===5?bone:clay,[rim[i],inside[i],inside[j],rim[j]]);
@@ -50,7 +50,7 @@ export function kilnTrolley(key,block,index){
 
   box(m,iron,0,.172,0,.96,.185,.705);
   for(const s of [-1,1]){
-    box(m,steel,0,.229,s*.443,1,.096,.114);
+    box(m,bone,0,.229,s*.443,1,.096,.114);
     box(m,tyre,0,.201,s*.455,.956,.046,.077);
     const surface=(mat,z,points)=>{
       const panel=points.map(([x,y])=>[x,y,s*z]);
@@ -60,21 +60,22 @@ export function kilnTrolley(key,block,index){
     // The apron behind the axle reads solid from either lane. The brake shoes sit
     // below it and the bent runner above.
     box(m,soot,0,.388,s*.33,.88,.27,.091);
-    box(m,iron,0,.441,s*.377,.912,.145,.074);
+    box(m,soot,0,.441,s*.377,.912,.145,.074);
     for(const x of [-.339,.339]){
       wheel(m,s,x,.113,.485,.113*aspect,.113,.164,tyre,iron);
       wheel(m,s,x,.113,.491,.077*aspect,.077,.012,steel,steel);
       wheel(m,s,x,.113,.497,.034*aspect,.034,.013,brass,brass);
       strut(m,steel,[x,.26,s*.403],[x*.665,.514,s*.404],.047);
     }
-    // A riveted crucible jacket and its cast axle. The damaged jacket on
-    // the north face has a split and three bridging staples.
-    surface(enamel,.418,[[-.308,.49],[.277,.49],[.307,.752],[-.299,.786]]);
-    // Fireclay tiles seat against the steel rim. The cracked north-east
-    // tile has lost its corner; the interrupted edge catches the light.
+    // Pale refractory slabs sit above the dark cast-iron apron. The north
+    // jacket has a stitched crack; the south carries the workshop stamp.
+    surface(kaolin,.418,[[-.308,.49],[.277,.49],[.307,.752],[-.299,.786]]);
+    // The replacement celadon biscuit and the chipped tile were salvaged
+    // from different firings. The remaining copings are washed in kaolin.
     for(let j=0;j<6;j++){
       const x=-.302+j*.099,broken=s>0 && j===4;
-      surface(j%3===1?clay:bone,.432,[[x,.836],[x+.089,.836],[x+.089,.873],
+      const tile=broken?clay:s<0 && j===1?"testCeladon":j%3===1?bone:kaolin;
+      surface(tile,.432,[[x,.836],[x+.089,.836],[x+.089,.873],
         [x+(broken?.042:.084),.891],[x,.886]]);
     }
     surface(copper,.424,[[-.323,.763],[-.271,.745],[-.251,.568],[-.282,.633]]);
@@ -82,7 +83,7 @@ export function kilnTrolley(key,block,index){
       rect(steel,x,.455,.064,.044,.423);
       rect(brass,x,.457,.020,.016,.426);
     }
-    rect(iron,-.012,.649,.529,.16,.422);
+    rect(kaolin,-.012,.649,.529,.16,.422);
     wheel(m,s,-.167,.637,.458,.102*aspect,.102,.044,steel,iron);
     wheel(m,s,-.167,.637,.474,.047*aspect,.047,.026,copper,brass);
     strut(m,steel,[-.166,.636,s*.455],[-.31,.392,s*.454],.038);
@@ -90,10 +91,15 @@ export function kilnTrolley(key,block,index){
       surface(soot,.427,[[-.012,.716],[.031,.67],[.015,.632],[.092,.567],[.069,.629],[.082,.669],[.022,.722]]);
       for(const [x,y] of [[.016,.699],[.04,.658],[.061,.619]])rect(brass,x,y,.070,.011,.432);
     }else{
-      surface(bone,.427,[[-.027,.639],[.054,.712],[.133,.639],[.102,.639],[.054,.682],[.003,.639]]);
-      rect(bone,.054,.608,.095,.011,.427);
+      surface(enamel,.427,[[-.027,.639],[.054,.712],[.133,.639],[.102,.639],[.054,.682],[.003,.639]]);
+      rect(enamel,.054,.608,.095,.011,.427);
     }
-    for(const x of [-.255,.22])for(const y of [.532,.729])rect(brass,x,y,.016,.020,.425);
+    // A staggered expansion joint lets the cold tiles move separately.
+    // The copper staples on the north side cross the patched centre slab.
+    rect("saggerScorch",-.009,.621,.53,.008,.425);
+    rect("saggerScorch",-.096,.668,.006,.088,.425);
+    rect("saggerScorch",.146,.668,.006,.088,.425);
+    rect("saggerScorch",.062,.575,.006,.083,.425);
     // Worn lifting dogs rise to the rated top of the load.
     box(m,iron,-.276,.938,s*.312,.071,.124,.072);
     rect(bone,-.276,.967,.039,.029,.349);

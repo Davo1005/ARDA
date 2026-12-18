@@ -27,6 +27,29 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Enamel checks
+
+[Enamel photographs and results](../game/verification/arda-worlds/enamel/README.md) cover all 24 sectors. Visit the human outpost on the first or third leg. **Crew mark** brings the visitor to the plate. At that spot **2×** frames it from a crouch. Moving away restores the normal view. The original tour, camera and magnification return with **Back to route**.
+
+[crew-marks.js](../game/work/full-game/PrismYard.Server/wwwroot/assets/crew-marks.js) stamps two metal plates on the existing relief model. Coordinates are local to the server cover solid. Use the long axis for the artwork, keep both face normals pointing outwards and update the [tour poses](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) if a door moves. All maps include this shared module in their visual revision. The layout file, player controls and bot rules stayed byte-identical.
+
+Run the Capstan navigation and access commands below on the new checkout. The saved opening reports in `game/verification/arda-worlds/enamel` use Capstan as their baseline. Pass those reports as the first JSON arguments to compare new openings with Capstan. To check navigation in the browser with a single checkout, start the current game on 5081 and use a fresh folder. Use Playwright for Python and Chrome.
+
+```text
+python -c "from pathlib import Path; import shutil; p=Path('.local-check/enamel-tour'); p.mkdir(parents=True,exist_ok=True); [shutil.copyfile(Path('game/verification/arda-worlds/enamel')/name,p/name) for name in ('crossings.json','crew.json')]"
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/enamel-tour --phase desktop --districts --covers --crew --reference game/verification/arda-worlds/capstan
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/enamel-tour --phase phone --districts --covers --crew --reference game/verification/arda-worlds/capstan
+```
+
+For a paired run, start a separate copy of Capstan (`acd7fdb`) on 5082 with its own data directory. The trolley test takes the older URL first and requires Pillow. The plate and crossing tests take the current URL first. Use the historical Capstan poses for district and cover stops. The Kiln replay compares WebGL submission methods on the same build. Publish the package to `.local-check/review` first.
+
+```text
+python game/qa/crew_mark_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/enamel-tour
+python game/qa/kiln_contrast_check.py http://127.0.0.1:5082 http://127.0.0.1:5081 .local-check/enamel-tour
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/enamel-tour --phase frames --both-sides
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/kiln-replay --world kiln-arcade --output .local-check/enamel-tour/performance.json --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
 ### Capstan checks
 
 The [Capstan review](../game/verification/arda-worlds/capstan/README.md) covers all 24 sectors. The [shared layout](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json) changes collision only in Saffron Tideworks and Kiln Arcade. The new [cover views](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) use a camera position and the index of a cover block. Keep those indices aligned when reordering geometry. Use the [cover check](../game/qa/frontline_cover_tour_check.py) after a layout change.

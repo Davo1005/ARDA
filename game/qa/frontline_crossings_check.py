@@ -102,7 +102,8 @@ def capture(browser, current, prior, out, only, both_sides=False, original=False
           sectors=records))
 
 
-def inspect(browser, current, out, width, districts=False, covers=False):
+def inspect(browser, current, out, width, districts=False, covers=False, crew=False, reference=None):
+    reference = reference or out
     touch = width < 600
     page = browser.new_page(viewport={'width':width,'height':568 if touch else 780},
                             is_mobile=touch, has_touch=touch, accept_downloads=True)
@@ -123,20 +124,63 @@ def inspect(browser, current, out, width, districts=False, covers=False):
       const original=ArenaView.prototype.render;
       ArenaView.prototype.render=function(p,...args){
         const result=original.call(this,p,...args);
-        if(this.canvas.id==='inspect-view')window.visit={world:this.world,x:p.x,z:p.z,y:p.y,yaw:p.yaw};
+        if(this.canvas.id==='inspect-view')window.visit={world:this.world,x:p.x,z:p.z,y:p.y,yaw:p.yaw,crouching:!!p.crouching};
         return result;
       };
     }""")
-    wide = {r['name']:r['pose'] for r in json.loads((out / 'districts.json').read_bytes())} if districts else {}
+    wide = {r['name']:r['pose'] for r in json.loads((reference / 'districts.json').read_bytes())} if districts else {}
     detours = []
     district = page.locator('#inspect-district')
     route = '#inspect-frontline'
     verified = []
     changes = []
     reverse = page.locator('#inspect-reverse')
-    cover_stops = {r['key']: r['stop'] for r in json.loads((out / 'cover.json').read_bytes())} if covers else {}
+    cover_stops = {r['key']: r['stop'] for r in json.loads((reference / 'cover.json').read_bytes())} if covers else {}
     cover_visits = []
     cover_button = page.locator('#inspect-cover')
+
+    crew_stops = {r['key']: r['stop'] for r in json.loads((out / 'crew.json').read_bytes())} if crew else {}
+    crew_visits = []
+    crew_button = page.locator('#inspect-crew')
+
+    def inspect_mark(row, index, route_pose):
+        key = row['key']
+        target = crew_stops[key]
+        if target['index'] != index:
+            expect(crew_button).to_be_hidden()
+            return
+        expect(crew_button).to_be_in_viewport()
+        click('#inspect-crew')
+        expect(crew_button).to_be_hidden()
+        expect(cover_button).to_be_hidden()
+        expect(district).to_have_text('Back to route')
+        expect(page.locator('#inspect-arrival-text')).to_have_text(target['arrivalClue'])
+        expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','false')
+        view = page.evaluate('visit')
+        assert not view['crouching'] and all(abs(view[k]-target[k]) < 1e-5 for k in ('x','z','yaw'))
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        def verify_zoom(on):
+            expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed',str(on).lower())
+            now = page.evaluate('visit')
+            # SoloCamera normalizes yaw through atan2 on each animation frame.
+            assert abs(view['yaw']-now['yaw']) < 1e-10, (key,view,now)
+            assert now == dict(view, crouching=on, yaw=now['yaw']), (key,view,now,on)
+        click('#inspect-magnify')
+        verify_zoom(True)
+        if key in ('depot','yerevan','kiln-arcade','opal-viaduct'):
+            page.screenshot(path=out/f"crew-{key}-{width}.png")
+            with page.expect_download() as result:
+                click('#inspect-postcard')
+            assert result.value.failure() is None
+            expect(page.locator('#journal-postcard-label')).to_have_text(row['name']+' · '+target['name'])
+        click('#inspect-magnify')
+        verify_zoom(False)
+        click('#inspect-district')
+        assert page.evaluate('visit') == route_pose
+        expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','true')
+        expect(page.locator('#inspect-arrival-text')).to_have_text(row['stops'][index]['arrivalClue'])
+        expect(crew_button).to_be_visible()
+        crew_visits.append(dict(key=key,index=index,name=target['name']))
 
     def inspect_cover(row, route_pose, from_reverse):
         key = row['key']
@@ -229,6 +273,8 @@ def inspect(browser, current, out, width, districts=False, covers=False):
                         page.screenshot(path=out/f"heron-{width}.png")
             if districts:
                 click('#inspect-magnify')
+                if crew:
+                    inspect_mark(row, index, pose)
                 if covers and index == 1:
                     inspect_cover(row, pose, False)
                 expect(district).to_have_text('District view')
@@ -301,6 +347,7 @@ def inspect(browser, current, out, width, districts=False, covers=False):
     write(out / f'tour-{width}.json', dict(viewportWidth=width, touch=touch, sectors=verified,
           stops=len(verified)*3,originalCameraAndZoom=True, pageErrors=errors,
           **({'sideChanges':changes} if changes else {}),
+          **({'crewVisits':crew_visits} if crew else {}),
           **({'coverVisits':cover_visits} if covers else {}),
           **({'districtViews':detours,'detourReturns':len(verified)*3} if districts else {})))
 
@@ -317,7 +364,11 @@ def main():
     p.add_argument('--both-sides', action='store_true', help='Traverse and photograph both approaches')
     p.add_argument('--original', action='store_true', help='The prior build predates Frontlines')
     p.add_argument('--covers', action='store_true', help='Check both sides against cover.json during district visits')
+    p.add_argument('--crew', action='store_true', help='Check crew.json at each human outpost, including zoom and return')
+    p.add_argument('--reference', type=Path, help='Use saved district and cover poses from this directory')
     args = p.parse_args()
+    if args.crew and not args.districts:
+        p.error('--crew requires --districts')
     if args.covers and not args.districts:
         p.error('--covers requires --districts')
     args.output.mkdir(exist_ok=True,parents=True)
@@ -327,7 +378,7 @@ def main():
             capture(browser, args.current, args.prior, args.output, args.only, args.both_sides, args.original)
         for phase,width in [('desktop',1120),('phone',320)]:
             if args.phase in ('all',phase):
-                inspect(browser, args.current, args.output, width, args.districts, args.covers)
+                inspect(browser, args.current, args.output, width, args.districts, args.covers, args.crew, args.reference)
 
 
 if __name__=='__main__':

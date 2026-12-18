@@ -8,7 +8,9 @@ CO coordinates the team in the founder's single visible chat and reports in Arme
 
 Verify both teams' routes, cover and collisions, bot movement, sightlines, rendering costs and before/after views. Record the results and remaining limits with the task. Push verified game and context changes together to GitHub under the founder's standing instruction. Public game hosting remains separate.
 
-The [Capstan release](../game/verification/arda-worlds/capstan/README.md) adds Cover view at both crossing approaches on every tour. The clinic winch screens both Saffron Tideworks spawn pairs. At Kiln Arcade a central trolley blocked an existing walk, so the crew placed it off the centre line. Keep the signed approaches and both ground bypasses. Check actor contrast against the dark side panels next.
+The [Capstan release](../game/verification/arda-worlds/capstan/README.md) adds Cover view at both crossing approaches on every tour. The clinic winch screens both Saffron Tideworks spawn pairs. At Kiln Arcade a central trolley blocked an existing walk, so the crew placed it off the centre line. Keep the signed approaches and both ground bypasses. The [Enamel review](../game/verification/arda-worlds/enamel/README.md) confirmed that pale furnace tiles improve contrast on both faces of that trolley.
+
+Each human outpost now carries a distinct enamel plate. Crew mark and the low 2× view are optional Explore stops. Retain the Saffron winch and Breakwater landing. The proposed alternatives either advanced first sight for moving players or blocked an existing walk. Review rendering costs at Coil Market next.
 
 ## December 15 city work
 

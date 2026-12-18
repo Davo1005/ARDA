@@ -677,10 +677,21 @@ CO accepted [Capstan](../../game/verification/arda-worlds/capstan/README.md). [C
 | SALT-FALLBACK | Rendering · QA | [Collector grouping](../../game/verification/arda-worlds/capstan/salt.json) saves 23,808 vertices without multi-draw and 960 with it over the 20 standard views. Keep measuring boundary views separately. |
 | COVER-VIEW | Client · QA | [All 24 views](../../game/verification/arda-worlds/capstan/cover.json) give at least one metre of forward movement. Each viewport verified 48 side returns with zoom. |
 
+## Enamel · 18 December 2026
+
+CO accepted the CTO team’s [field review](../../game/verification/arda-worlds/enamel/README.md) for all 24 maps. The crew plates identify the human side of each outpost. The automation and navigation checks retain the Capstan layout.
+
+| Ticket | Owner | Outcome |
+|---|---|---|
+| KILN-CONTRAST | Art · QA | [Both sides](../../game/verification/arda-worlds/enamel/contrast.json) gained contrast for both teams and stances at three detail levels. The tile treatment retains 1,072 triangles, the same shadow under the trolley and the same actor masks. |
+| SAFFRON-ENTRY | Navigation · Gameplay | Retained the existing winch. Of [15,058 sampled footprints](../../game/verification/arda-worlds/enamel/entry.json), all 498 that improved entry with the required sight and timing brought at least one contact forward by 2.333 s or more. |
+| QUAY-RETURN | Level design · Art | [Eight configurations](../../game/verification/arda-worlds/enamel/quay.json) showed why a centre housing would stop the landing walk. Keep the tug, hose and single visible starting pair. A flat hatch could mark the ladder locker in a later art pass. |
+| CREW-MARKS | Web client · Art · QA | Added [24 two-sided plates](../../game/verification/arda-worlds/enamel/crew.json). A visitor can zoom, save a postcard and return to the previous view. [Keyboard](../../game/verification/arda-worlds/enamel/tour-1120.json) and [touch](../../game/verification/arda-worlds/enamel/tour-320.json) exercised both outpost orders. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| KILN-CONTRAST | Art · QA | Improve [foreground contrast](../../game/verification/arda-worlds/capstan/kiln.json) on both sides of the trolley with pale furnace tiles. Check both teams, standing and crouching silhouettes, shadows and three detail settings. Preserve all collision and movement data. |
-| SAFFRON-ENTRY | Navigation · Gameplay | Review the 60/68 opening split and five earlier contacts. Keep zero exposed starts and the centre timing gap at or below 0.050 s. Accept a change only if access, sight, signed paths and cover remain sound. |
-| QUAY-RETURN | Level design · Art | Review the single remaining Breakwater pair along the centre line. Try a removable pilot ladder housing beside the tug. Preserve every pier walk, the passenger sightline and the working hose connection. |
+| COIL-RACK | Rendering · Art | [Coil Market](../../game/verification/arda-worlds/enamel/views.json) gained 7,488 submitted vertices across 20 views. Reduce work on the parcel rack without changing visible shutters, mail seals, shadows or actor masks. Include both truck sides, 2× and 3×, all three detail settings, Canvas and both WebGL paths. |
+| SWITCHYARD-SIGHT | Navigation · Gameplay | Review the four remaining starting sightlines at Switchyard. Check the signed rail walks, both ramps, 34 rail returns and moving contacts before accepting a change. Preserve access to the evacuation cab. |
+| QUAY-HATCH | Environment art · QA | Refine the stowed pilot ladder as a flush hatch beside the tug using a small number of faces. Keep the shore hose visible, avoid shimmer at oblique angles, compare against the 17 archived landing views and repeat all 22 pier walks. |

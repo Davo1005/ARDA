@@ -1,3 +1,4 @@
+import {enamelPlate} from "./crew-marks.js";
 import {kilnTrolley} from "./kiln-trolley.js";
 import {addOuterWorks} from "./outer-works.js";
 import {addFolioSite,bookCase,evacCab,waterPost} from "./folio-works.js";
@@ -39,7 +40,7 @@ function drum(m,color,x,y,z,rx,ry,length,segments=10) {
   face(m,color,front);face(m,color,back);
 }
 
-function resistance(type) {
+function resistance(type,key) {
   const m=mesh("frontline-salvage");
   const part=(...args)=>box(m,...args);
   const bar=(...args)=>strut(m,...args);
@@ -145,16 +146,26 @@ function resistance(type) {
       }
     }
   }
-  // Hand-painted split chevron, mismatched rivets and bare scratches in the paint.
+  // Paint the split chevron directly on the side panel. The evacuation
+  // cab has a stretcher clipped to the rear, leaving a narrower strip.
   for(const side of [-1,1]){
-    const z=side*.463;
-    for(const x of [-.117,-.062])bar(pale,[x,.331,z],[x+.061,.471,z],.02);
-    bar("flChalk",[-.013,.464,z],[.041,.358,z],.019);
-    for(let i=0;i<6;i++){
-      const x=.087+i*.037,y=.392+Math.cos(3*i)*.037;
-      face(m,i%2?dark:trim,[[x,y,z],[x+.101,y+.037,z],[x+.022,y+.016,z]]);
+    const z=side*.455;
+    const stripe=(mat,x,u)=>{
+      const pts=[[x,.328,z],[x+.022,.332,z],[u+.022,.466,z],[u,.47,z]];
+      face(m,mat,side>0?pts:pts.reverse());
+    };
+    if(key==="depot"){
+      stripe(pale,-.181,-.132);
+      stripe("flChalk",-.069,-.11);
+    }else{
+      stripe(pale,-.131,-.073);
+      stripe(pale,-.077,-.019);
+      stripe("flChalk",.042,-.011);
     }
-    for(const x of [-.4,-.236,.376])part(trim,x,.474,z,.021,.024,.009);
+    for(const x of van?[-.412,.376]:[-.4,-.236,.376]){
+      const pts=[[x-.01,.461,z],[x+.01,.461,z],[x+.01,.485,z],[x-.01,.485,z]];
+      face(m,trim,side>0?pts:pts.reverse());
+    }
   }
   return m;
 }
@@ -888,7 +899,8 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const key=arena.world??"depot", profile=sectors[key], line=lines[key];
   if(!profile||!line||!matches(arena.blocks,line.cover)||!matches(arena.walkSurfaces,line.walkSurfaces))return base;
   if(dressed.has(base))return dressed.get(base);
-  const relief=key==="tokyo"||key==="opal-viaduct" ? fieldVehicle(key,drum) : resistance(profile.relief);
+  const relief=key==="tokyo"||key==="opal-viaduct" ? fieldVehicle(key,drum) : resistance(profile.relief,key);
+  enamelPlate(relief,key,line.cover[0]);
   if(key==="depot")evacCab(relief);
   const machine=automaton(profile.machine);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);

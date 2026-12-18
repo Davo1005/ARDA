@@ -1,3 +1,4 @@
+import {markPosition} from "./assets/crew-marks.js";
 import {approaches} from "./assets/sector-profiles.js";
 
 // The signed distance selects the ramp and the stand-off from its toe.
@@ -207,4 +208,42 @@ export function coverView(world,scene){
   const target=scene.frontline.cover[index];
   if(!target)return null;
   return {x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail};
+}
+
+// The crew plate belongs to the relief outpost, which can be the first
+// or the last stop. Use a walkable view of one of the two marked sides.
+const crewViews={
+  "depot": [-3.264, -4.577, 1, "Last tram", "The drivers painted two gold rails on the cab. It took the last children out after the switches locked."],
+  "observatory": [8.018, -9.245, -1, "Listening dish", "When the array sweeps past, the hill crew have time to send one short message."],
+  "harbor": [-3.529, -7.99, -1, "Water tug", "A gold stack marks the boat with a working pump. The crew fill the tanks between patrols."],
+  "kiln-arcade": [-7.737, -21.591, -1, "Night furnaces", "Two stacks and a spark. The medics still use the old shift signal to call the furnace crew home."],
+  "rain-gardens": [-20.443, -7.677, -1, "Rain leaf", "The drop marks seeds that germinate in rainwater. The pumps now belong to the survey station."],
+  "salt-archive": [14.661, -15.86, -1, "Salt peaks", "Two heaps of salt hide a copy of the register. The battery crew kept its location off the network."],
+  "tideglass-works": [-1.221, -16.082, -1, "Half gate", "One gate is stuck. The float crew send drinking water through the gap in sealed flasks."],
+  "reedline-conservatory": [-19.737, -11.706, -1, "Reed cuttings", "Three seed heads mark the cuttings the crew saved when the glasshouse went dark."],
+  "opal-viaduct": [-9.916, -16.105, -1, "Broken span", "The gap in the gold rail marks the break. The survey crew still cross below it on foot."],
+  "cinder-library": [-10.839, -16.337, -1, "Binders’ stamp", "The gold bookmark points to the page where the binders hid their radio schedule."],
+  "saffron-tideworks": [0.279, -20.197, -1, "Clinic case", "The port medics left this mark on the cases they slipped off the automatic hoist."],
+  "cloudbell-conservatory": [-22.114, -6.763, -1, "Glass dome", "The gold line marks the last safe fill level before the relay took over the pumps."],
+  "kestrel-cableway": [-10.328, -17.177, -1, "Rescue gondola", "One car is still on the wire. Its passengers answer the rescue team with a hand lamp."],
+  "cape-town": [-4.839, -19.952, -1, "Twin sails", "The sailmakers stitched two triangles onto the fresh water sacks to fool the dock scanners."],
+  "gyumri": [-24.982, -22.459, -1, "Mended jar", "A gold seam marks a pot repaired without a furnace. The machines cut the power three nights ago."],
+  "lisbon": [-7.237, -25.591, -1, "Lift steps", "Three steps lead to the clinic. The porters carry patients up while the lift stays locked."],
+  "marrakesh": [-10.323, -22.443, -1, "Heron seal", "The dyers traded the heron seal for water after the wash line started counting every jug."],
+  "melbourne": [-5.872, -17.737, -1, "Last edition", "The printers ran one last warning by hand. The gold edge identifies an uncensored sheet."],
+  "montreal": [-6.918, -13.779, 1, "Market wheel", "A wheel with gold spokes marks the medics who pulled workers from the stamping press."],
+  "rio-de-janeiro": [-4.737, -8.706, -1, "Five beats", "The musicians send five beats before they speak. The relay can copy a voice."],
+  "seoul": [-11.323, -25.351, -1, "Sprouting bowl", "The kiln crew plant food in chipped bowls. The sorting arms reject anything cracked."],
+  "stockholm": [-22.337, -10.661, -1, "Winter ferry", "Two gold funnels mark the ferry that carried the nursery out before the sluice closed."],
+  "tokyo": [-3.51, -17.829, -1, "Sealed letter", "A gold seal tells the couriers to deliver by hand. The sorting gantry opens every other letter."],
+  "yerevan": [-3.386, -15.263, 1, "Station clock", "The clock stopped at four. The porters still transmit at that hour through the old relay."]
+};
+
+export function crewView(world,scene){
+  const entry=crewViews[world], body=scene?.frontline?.cover[0];
+  if(!entry||!body)return null;
+  const [x,z,side,name,detail]=entry;
+  const target=markPosition(world,body,side);
+  return {x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail,
+    index:visits[world][0]===0 ? 0 : 2};
 }

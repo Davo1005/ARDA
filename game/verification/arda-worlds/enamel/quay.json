@@ -1,0 +1,277 @@
+{
+  "ticket": "QUAY-RETURN",
+  "baseline": "Capstan acd7fdb",
+  "sector": "Breakwater",
+  "revision": "f832ad412ea9327de62b81e4397ffe51af211d26486a2dfb416e6f654a53633a",
+  "verdict": "Retain the single standing pair and all colliders. The signed north gangway continuation crosses the same line. A flush, stowed ladder hatch is a scenery-only option.",
+  "native": {
+    "method": "Official server: loaded Harbor per trial, checked all 64 cyan/amber spawn combinations in both directions with PulseReaches and walked both seat-1 players for 360 ticks at 60 Hz. Spawn validator rejects occupied seats.",
+    "standingTorsoHeightM": 1.21,
+    "playerRadiusM": 0.45,
+    "singlePair": {
+      "cyanSeat": 1,
+      "cyanXZ": [
+        0,
+        -8
+      ],
+      "amberSeat": 1,
+      "amberXZ": [
+        0,
+        8
+      ],
+      "bothDirections": true
+    },
+    "trialBoxWidthDepthHeightM": [
+      0.68,
+      0.42,
+      1.55
+    ],
+    "trials": [
+      {
+        "label": "unchanged",
+        "centerXZ": null,
+        "directPairs": 1,
+        "clearSpawns": 16,
+        "firstChangedTickCyanAmber": [
+          null,
+          null
+        ],
+        "endZCyanAmber": [
+          9.89,
+          -9.69
+        ]
+      },
+      {
+        "label": "beside tug",
+        "centerXZ": [
+          -8.75,
+          -14.2
+        ],
+        "directPairs": 1,
+        "clearSpawns": 16,
+        "firstChangedTickCyanAmber": [
+          null,
+          null
+        ],
+        "endZCyanAmber": [
+          9.89,
+          -9.69
+        ]
+      },
+      {
+        "label": "outer harbour wall",
+        "centerXZ": [
+          -11.2,
+          -10.6
+        ],
+        "directPairs": 1,
+        "clearSpawns": 16,
+        "firstChangedTickCyanAmber": [
+          null,
+          null
+        ],
+        "endZCyanAmber": [
+          9.89,
+          -9.69
+        ]
+      },
+      {
+        "label": "outside center clearance",
+        "centerXZ": [
+          -0.82,
+          -4
+        ],
+        "directPairs": 1,
+        "clearSpawns": 16,
+        "firstChangedTickCyanAmber": [
+          null,
+          null
+        ],
+        "endZCyanAmber": [
+          9.89,
+          -9.69
+        ]
+      },
+      {
+        "label": "grazing center",
+        "centerXZ": [
+          -0.3,
+          -4
+        ],
+        "directPairs": 0,
+        "clearSpawns": 16,
+        "firstChangedTickCyanAmber": [
+          40,
+          120
+        ],
+        "endZCyanAmber": [
+          -4.66,
+          -3.34
+        ]
+      },
+      {
+        "label": "middle route",
+        "centerXZ": [
+          0,
+          0
+        ],
+        "directPairs": 0,
+        "clearSpawns": 16,
+        "firstChangedTickCyanAmber": [
+          80,
+          80
+        ],
+        "endZCyanAmber": [
+          -0.66,
+          0.66
+        ]
+      },
+      {
+        "label": "near cyan seat",
+        "centerXZ": [
+          0,
+          -7.45
+        ],
+        "rejectedAtLoad": "Loading harbor found an obstructed or overlapping spawn at WorldSpawn { X = 0, Z = -8, Yaw = 0 }."
+      },
+      {
+        "label": "near amber seat",
+        "centerXZ": [
+          0,
+          7.45
+        ],
+        "rejectedAtLoad": "Loading harbor found an obstructed or overlapping spawn at WorldSpawn { X = 0, Z = 8, Yaw = 3.141592653589793 }."
+      }
+    ]
+  },
+  "guidedWalks": {
+    "method": "Ran Folio archive in browser movement code against the original and the candidate harbor geometry. Compared every fixed tick.",
+    "names": [
+      "Quay walk",
+      "harbor-pilot-landing cyan forward",
+      "harbor-pilot-landing cyan reverse",
+      "harbor-pilot-landing amber forward",
+      "harbor-pilot-landing amber reverse",
+      "harbor-net-mending-shed cyan forward",
+      "harbor-net-mending-shed cyan reverse",
+      "harbor-net-mending-shed amber forward",
+      "harbor-net-mending-shed amber reverse",
+      "eastReturnThroughShedToBreakwaterMark",
+      "northGangwayToBreakwaterAndBackThroughShed"
+    ],
+    "besideTug": {
+      "directed": 22,
+      "matchingFrames": 7031
+    },
+    "centralLane": {
+      "x": 0,
+      "straightCenterZ": [
+        -7.75,
+        7.65
+      ],
+      "sweptZWithPlayerRadius": [
+        -8.2,
+        8.1
+      ],
+      "standingRayZ": [
+        -8,
+        8
+      ]
+    },
+    "firstArchiveFailure": {
+      "walk": "harbor-pilot-landing amber forward, outbound segment 2",
+      "middleBaselineCandidateZ": [
+        0.6,
+        0.66
+      ],
+      "grazingBaselineCandidateZ": [
+        -3.4,
+        -3.34
+      ]
+    }
+  },
+  "sightlines": {
+    "method": "Separating-axis overlap of each viewer/target-triangle tetrahedron with the housing. Includes hidden geometry; counts are possible obstructions, not pixels.",
+    "distinctEyes": 23,
+    "inputTriangles": {
+      "tug": 1552,
+      "hoseAndShoreMount": 320,
+      "pilotBoat": 472
+    },
+    "uprightBesideTug": {
+      "centerXYZ": [
+        -8.75,
+        0.775,
+        -14.2
+      ],
+      "dimensionsWHD": [
+        0.68,
+        1.55,
+        0.42
+      ],
+      "possibleTargetTriangles": {
+        "tug": 785,
+        "hoseAndShoreMount": 44,
+        "pilotBoat": 0
+      },
+      "eyesWithAnyPossibleOverlap": 20
+    },
+    "mooredPilotBoatObservationEyeXYZ": [
+      3.05,
+      2.16,
+      -13.58
+    ],
+    "workingHoseEndsXYZ": [
+      [
+        -14.64,
+        6.113,
+        -17.109
+      ],
+      [
+        -10.3,
+        7.187,
+        -1.559
+      ]
+    ]
+  },
+  "optionalScenery": {
+    "centerXZ": [
+      -8.75,
+      -14.2
+    ],
+    "sizeXZ": [
+      0.68,
+      0.42
+    ],
+    "originalTopY": -0.012,
+    "finishTopY": -0.011,
+    "collision": "None",
+    "appearance": "Existing granite face retained under dark iron rim, weathered zinc lid and recessed brass pull. Stowed position beside the tug.",
+    "camera": {
+      "x": -7,
+      "z": -9,
+      "eyeY": 1.33,
+      "yaw": -2.81696026
+    },
+    "webgl": {
+      "method": "Baseline/candidate RGB diff at identical static poses. Compared changed pixels against the projected hatch rectangle, including a 2-pixel antialias tolerance.",
+      "size": [
+        800,
+        450
+      ],
+      "browser": "159.0.8154.107",
+      "viewSets": {
+        "Capstan crossing": 5,
+        "Folio harbor landmark": 4,
+        "landing sightlines": 17,
+        "dedicated hatch": 1
+      },
+      "pairs": 27,
+      "exactPairs": 19,
+      "changedPixelsAcrossPairs": 2078,
+      "changedPixelsOutsideHatch": 0,
+      "dedicatedHatchPixels": 797
+    }
+  },
+  "followUp": "Retain the clear landing walk. A flush hatch can mark the ladder without adding collision. A housing beside the tug cannot shield the central pair."
+}

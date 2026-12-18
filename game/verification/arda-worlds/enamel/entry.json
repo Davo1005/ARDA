@@ -1,0 +1,300 @@
+{
+  "ticket": "SAFFRON-ENTRY",
+  "sector": "Saffron Tideworks",
+  "baselineCommit": "acd7fdb",
+  "recommendation": "Retain the Capstan cabinet. Every tested improvement that met the centre and spawn-sight requirements brought at least one moving contact forward by 2.333 s or more. The closest 63/65 alternative exceeded the centre limit.",
+  "serverSha256": "b351a4e97b04f75582914318cb1638c6eb95aa7f18482ff0e75b2a0dca8e9a8e",
+  "geometrySha256": "b2a9c317652c932cc4f64eab1ace0da608207c70a72f923af6edc8e6db1e162f",
+  "mapRevision": "911e495ccf1c76c8e13f08f34a8b85660f949611c55b82ade60366bb37130d71",
+  "retainedBlock": {
+    "x": 12.875,
+    "z": -15.25,
+    "w": 1.4,
+    "d": 0.7,
+    "h": 1.85
+  },
+  "baseline": {
+    "firstEntries": [
+      60,
+      68,
+      0
+    ],
+    "openPairs": 0,
+    "centreSeconds": [
+      10.342,
+      10.292
+    ],
+    "centreGapSeconds": 0.05,
+    "medianFirstMovingSightSeconds": 2.142,
+    "movingContactsLaterSameEarlier": [
+      0,
+      128,
+      0
+    ],
+    "largestAdvanceSeconds": 0.0,
+    "formerlyExposedContactsSeconds": [
+      2.733,
+      9.833,
+      2.733,
+      9.833
+    ],
+    "ofFiveHistoricallyEarlyRestored": 0,
+    "otherPairsNowEarlierThanSill": 0
+  },
+  "study": {
+    "distinctFootprints": 15058,
+    "closerFirstEntrySplits": 3128,
+    "closerWithCentreGapAtMost005AndNoSpawnSight": 498,
+    "leastNumberOfEarlierContactsAmongQualifying": 2,
+    "smallestWorstAdvanceSecondsAmongQualifying": 2.333,
+    "retainedDeckGapMetres": 1.55,
+    "method": "Each configuration uses original Saffron spawns, deck and server physics. Sweep 32 seat/mark trajectories at 60 Hz, compare both 8 by 8 entry matrices, then measure all 16 exact-centre arrivals for closer splits. Qualifiers run 128 full simultaneous paired races and reciprocal spawn sight. The named examples were re-run using the unmodified shipping race protocol.",
+    "formats": "First entries are Cyan, Amber, tied. Formerly exposed contacts are C7/A3 and C7/A5 on leg one, then both on leg two. Earlier means earlier than Capstan unless explicitly compared with Sill. Largest-advance entries are [leg, Cyan seat, Amber seat, prior seconds, trial seconds]."
+  },
+  "alternatives": [
+    {
+      "option": "near",
+      "block": {
+        "x": 12.77,
+        "z": -15.36,
+        "w": 1.6,
+        "d": 0.65,
+        "h": 1.85
+      },
+      "deckGapMetres": 1.555,
+      "firstEntries": [
+        63,
+        65,
+        0
+      ],
+      "openPairs": 0,
+      "centreSeconds": [
+        10.35,
+        10.292
+      ],
+      "centreGapSeconds": 0.058,
+      "medianFirstMovingSightSeconds": 2.142,
+      "movingContactsLaterSameEarlier": [
+        6,
+        120,
+        2
+      ],
+      "largestAdvanceSeconds": 0.5,
+      "formerlyExposedContactsSeconds": [
+        2.733,
+        9.833,
+        2.733,
+        9.833
+      ],
+      "ofFiveHistoricallyEarlyRestored": 1,
+      "otherPairsNowEarlierThanSill": 0,
+      "twoLargestAdvances": [
+        [
+          1,
+          5,
+          4,
+          7.233,
+          6.733
+        ],
+        [
+          1,
+          5,
+          6,
+          7.05,
+          6.733
+        ]
+      ],
+      "assessment": "Moved 0.152 m and changed the width and depth. Cyan seat 2 needed 591 ticks to the centre instead of 590. One seat-tick raises the two-seat median gap to 0.058 s."
+    },
+    {
+      "option": "southwest",
+      "block": {
+        "x": 12.3125,
+        "z": -16.8125,
+        "w": 1.4,
+        "d": 0.7,
+        "h": 1.85
+      },
+      "deckGapMetres": 2.112,
+      "firstEntries": [
+        62,
+        66,
+        0
+      ],
+      "openPairs": 0,
+      "centreSeconds": [
+        10.342,
+        10.292
+      ],
+      "centreGapSeconds": 0.05,
+      "medianFirstMovingSightSeconds": 2.167,
+      "movingContactsLaterSameEarlier": [
+        10,
+        108,
+        10
+      ],
+      "largestAdvanceSeconds": 2.333,
+      "formerlyExposedContactsSeconds": [
+        9.35,
+        9.833,
+        9.35,
+        9.833
+      ],
+      "ofFiveHistoricallyEarlyRestored": 1,
+      "otherPairsNowEarlierThanSill": 1,
+      "twoLargestAdvances": [
+        [
+          1,
+          2,
+          4,
+          7.417,
+          5.083
+        ],
+        [
+          1,
+          2,
+          8,
+          4.133,
+          2.033
+        ]
+      ],
+      "assessment": "The original-sized cabinet moved 1.661 m. Ten matches acquired sight sooner. C2/A4 in leg 1 gained 2.333 s of exposure."
+    },
+    {
+      "option": "wide",
+      "block": {
+        "x": 12.5835,
+        "z": -15.4035,
+        "w": 1.929,
+        "d": 1.103,
+        "h": 1.85
+      },
+      "deckGapMetres": 1.577,
+      "firstEntries": [
+        61,
+        67,
+        0
+      ],
+      "openPairs": 0,
+      "centreSeconds": [
+        10.317,
+        10.292
+      ],
+      "centreGapSeconds": 0.025,
+      "medianFirstMovingSightSeconds": 2.242,
+      "movingContactsLaterSameEarlier": [
+        19,
+        107,
+        2
+      ],
+      "largestAdvanceSeconds": 2.333,
+      "formerlyExposedContactsSeconds": [
+        9.35,
+        9.833,
+        9.35,
+        9.833
+      ],
+      "ofFiveHistoricallyEarlyRestored": 3,
+      "otherPairsNowEarlierThanSill": 0,
+      "twoLargestAdvances": [
+        [
+          1,
+          2,
+          4,
+          7.417,
+          5.083
+        ],
+        [
+          1,
+          2,
+          8,
+          4.133,
+          2.033
+        ]
+      ],
+      "assessment": "Improved the first-entry count for Cyan by one, restored three of the five historically early exchanges and delayed C7/A3. C2/A4 and C2/A8 now meet over two seconds sooner than under Capstan."
+    },
+    {
+      "option": "rotated",
+      "block": {
+        "x": 12.07,
+        "z": -17.36,
+        "w": 0.7,
+        "d": 1.4,
+        "h": 1.85
+      },
+      "deckGapMetres": 2.705,
+      "firstEntries": [
+        63,
+        65,
+        0
+      ],
+      "openPairs": 0,
+      "centreSeconds": [
+        10.3,
+        10.292
+      ],
+      "centreGapSeconds": 0.008,
+      "medianFirstMovingSightSeconds": 2.15,
+      "movingContactsLaterSameEarlier": [
+        12,
+        103,
+        13
+      ],
+      "largestAdvanceSeconds": 4.483,
+      "formerlyExposedContactsSeconds": [
+        0.167,
+        9.833,
+        0.167,
+        9.833
+      ],
+      "ofFiveHistoricallyEarlyRestored": 2,
+      "otherPairsNowEarlierThanSill": 2,
+      "twoLargestAdvances": [
+        [
+          1,
+          4,
+          6,
+          7.083,
+          2.6
+        ],
+        [
+          1,
+          7,
+          3,
+          2.733,
+          0.167
+        ]
+      ],
+      "assessment": "Nearly even first entries. C7/A3 would reacquire a sightline at 0.167 s on both marks, down from 2.733 s."
+    }
+  ],
+  "access": {
+    "walkingComparisonBuilds": [
+      "near",
+      "southwest",
+      "wide"
+    ],
+    "signedWalks": 286,
+    "identicalSignedFrames": 196022,
+    "saffronSignedWalks": 26,
+    "saffronIdenticalFrames": 19302,
+    "shoulderAndRampChecks": [
+      "southwest",
+      "wide"
+    ],
+    "physicalDeckCrossingsPerBuild": 32,
+    "physicalGroundBypassesPerBuild": 64,
+    "nativeStanceChecksPerShoulderBuild": 6,
+    "matchingCameraFrames": 952,
+    "coverApproach": "All four named alternatives and Capstan reached at least one metre forward from the native cover view, which faced the cabinet first.",
+    "baselineClassicRoom": {
+      "bots": 3,
+      "botsUsingDevice": 1,
+      "navigationTrips": 96,
+      "recovery": true,
+      "reachableCover": true
+    }
+  },
+  "limits": "Finite sampled footprints and automated fixed-mark routes. Only named alternatives received additional access checks. First sight is the first unobstructed standing aimed pulse in either direction, measured independently of human reaction or match results."
+}
