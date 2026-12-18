@@ -44,6 +44,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Selvedge](../game/verification/arda-worlds/selvedge/README.md) puts two unequal sails on each water sack, the scanner and the gantry load. Keep the amber stitching behind the original diagonal straps and inside the silhouette of the pack. The hoist trace stays visible beside the scanner’s green tick. Only the 2× crane inspection camera rises to the sling. The loading lanes are decorative. Preserve the market’s original paving and actor height at the water point. The saved sailmakers’ house preview still uses its archived scene.
 
+[Aperture](../game/verification/arda-worlds/aperture/README.md) aligns the radio needle, survey ring and existing star chart at one o’clock. The gap between scans is a static visual clue. Preserve the original stars, red hand, three mirror frames and both photographic exposures. Keep the marked lane decorative and the inspection lens offset local to the enlarged chart view. The two painted dome doors remain solid. The plate cabinet can be approached from both aisles.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

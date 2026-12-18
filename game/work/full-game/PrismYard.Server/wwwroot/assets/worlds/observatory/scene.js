@@ -1,3 +1,4 @@
+import {withAperture} from "./aperture.js";
 import plan from "../../maps/observatory.json" with {type:"json"};
 import {buildPlateCabinet, cabinetMaterials} from "./plate-cabinet.js";
 import {buildPhotographicPlates, photographicPlateMaterials} from "./photographic-plates.js";
@@ -254,7 +255,7 @@ const originalScene = {
   lighting: {direction: [-.55, .76, -.35], color: "#e4edff", ambient: "#c5dbed"}
 };
 
-const summit=withLandmark(originalScene);
+const summit=withAperture(withLandmark(originalScene));
 const cabinet=buildPlateCabinet(plan.blocks.find(b=>b.id==="plate-cabinet"));
 const fixedScene={...summit,
   materials:{...summit.materials,...cabinetMaterials,...photographicPlateMaterials},

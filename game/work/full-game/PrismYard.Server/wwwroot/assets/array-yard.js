@@ -247,6 +247,7 @@ export function arrayScreen(key,block,index){
 }
 
 export function addArraySite(scene,drum){
+  scene.fitSweep(scene.meshes);
   Object.assign(scene.materials,{
     [brass]:{color:"#d7a34f"},[vermilion]:{color:"#df563c"},[white]:{color:"#ede4ca"},
     [ice]:{color:"#a9e2e3"},[slate]:{color:"#4c6996"},[blue]:{color:"#438399"}

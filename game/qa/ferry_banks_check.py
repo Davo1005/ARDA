@@ -93,6 +93,13 @@ STOPS = [
          button='inspect-machine', origin='Dock carrier', name='Crane sling',
          position=(31, 0, -23, 2.495), result='crane-sling.json',
          next_action='Visit outpost', next_clues=('Water point · Three water sacks',)),
+    dict(world='observatory', city='Parallax', route_action='Visit outpost', route_stop='Field radio',
+         button='inspect-crew', origin='Listening dish', name='Mirror lane',
+         position=(-4.4, 0, -7.1, .42), result='mirror-lane.json'),
+    dict(world='observatory', city='Parallax', route_action=None, route_stop='Parallax',
+         button='inspect-machine', origin='Blind interval', name='Star dial',
+         position=(4.15, 0, -10.25, .375), result='star-dial.json',
+         next_action='Visit outpost', next_clues=('Field radio · ',)),
 ]
 
 
@@ -265,6 +272,10 @@ def inspect(browser, url, output, width, stop):
         expect(clue).to_contain_text('two cream sails')
     if stop['name'] == 'Crane sling':
         expect(clue).to_contain_text('striped load')
+    if stop['name'] == 'Mirror lane':
+        expect(clue).to_contain_text('Three gold triangles')
+    if stop['name'] == 'Star dial':
+        expect(clue).to_contain_text('gap at one o’clock')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -275,7 +286,7 @@ def inspect(browser, url, output, width, stop):
 
     def record_phone_frame(zoom_level):
         if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot',
-                              'cinder-library', 'kestrel-cableway', 'cape-town'):
+                              'cinder-library', 'kestrel-cableway', 'cape-town', 'observatory'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
@@ -301,6 +312,8 @@ def inspect(browser, url, output, width, stop):
         assert detail['y'] == 6.1
     if stop['name'] == 'Crane sling':
         assert detail['y'] == 7.8
+    if stop['name'] == 'Star dial':
+        assert detail['y'] == .56
     if stop['name'] == 'Clinic pulleys':
         assert detail['y'] == 4.45
     record_phone_frame(2)

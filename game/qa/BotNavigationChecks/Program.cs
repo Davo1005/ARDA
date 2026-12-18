@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--parallax-return", var parallaxBuild, var parallaxReport])
+{
+    await ParallaxReturn.Write(parallaxBuild, parallaxReport);
+    return 0;
+}
+
 if (args is ["--spindle-return", var spindleBuild, var spindleReport])
 {
     await SpindleReturn.Write(spindleBuild, spindleReport);

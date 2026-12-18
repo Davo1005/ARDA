@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  observatory:[
+    {from:"Listening dish",name:"Mirror lane",x:-4.4,y:0,z:-7.1,yaw:.42,
+      clue:"Three gold triangles mark the mirror crates. Follow the gold line to the dome."},
+    {from:"Blind interval",name:"Star dial",x:4.15,y:0,z:-10.25,yaw:.375,detailHeight:.56,
+      clue:"The star chart and the radio dial share a gap at one o’clock."}
+  ],
   "cape-town":[
     {from:"Twin sails",name:"Sail patches",x:-2.65,y:0,z:-13.8,yaw:-2.666,
       clue:"Amber stitches hold two cream sails on each water sack."},

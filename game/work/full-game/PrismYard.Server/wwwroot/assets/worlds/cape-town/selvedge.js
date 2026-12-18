@@ -77,10 +77,12 @@ function carrier(m){
     end.rect("svIvory",0,0,2.079,2.011,.434);
     for(const k of [-1,1])end.rect(iron,k*.874,0,2.093,.149,2.066);
     box(m,iron,4+s*1.5,10.24,0,.48,.52,.7);
+    m.faces.splice(m.faces.length-2,1); // The load encloses the foot of each hoist bracket.
     box(m,amber,4+s*1.5,10.32,0,.519,.13,.728);
     box(m,iron,4,7.958,s*.86,4.21,.177,.29);
     for(const k of [-1,1]){
       strut(m,iron,[4+s*1.5,10.48,0],[4+s*1.545,10.063,k*1.014],.093);
+      m.faces.splice(m.faces.length-6,1); // The brace begins inside the bracket.
     }
   }
 }

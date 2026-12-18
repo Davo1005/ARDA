@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Parallax</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#afc4c2;--sea:#9befed;--line:#385254;--ink:#0b191c;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#12181d}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Parallax</b><a href="README.md">Test results</a></header>
+<main>
+<nav aria-label="Parallax view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#5">Star dial</a>
+<a href="#3">Mirror lane</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Find the three mirrors</summary>
+<p>Choose Parallax → Explore world → Visit front line → Visit crossing → Visit outpost → Crew mark → Mirror lane. Use 2× to inspect the three gold tabs, then choose Listening dish to return.</p>
+<div class="row"><a href="mirror-lane-320.jpg">Phone</a><a href="mirror-lane-320-1x.png">1×</a><a href="mirror-lane-320-2x.png">2×</a><a href="mirror-lane-1120.jpg">Desktop</a></div></details>
+<details open><summary>Catch the gap</summary>
+<p>After Visit front line choose Machine log → Star dial. Use 2× to see the opening in the ring. Choose Blind interval to return to the scanner.</p>
+<div class="row"><a href="star-dial-320.jpg">Phone</a><a href="star-dial-320-1x.png">1×</a><a href="star-dial-320-2x.png">2×</a><a href="star-dial-1120.jpg">Desktop</a></div></details>
+<footer><a href="parallax.json">Visibility</a><a href="parallax-return.json">Team routes</a><a href="../selvedge/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Hill crew", "name": "Listening dish", "clue": "The brass scale on the radio has a gap at one o’clock. The needle points into the brief silence between machine scans.", "files": ["webgl-crew-1.jpg", "canvas-crew-1.jpg"], "same": [false, false]}, {"area": "Hill crew", "name": "Listening dish at 2×", "clue": "The brass scale on the radio has a gap at one o’clock. The needle points into the brief silence between machine scans.", "files": ["webgl-crew-2.jpg", "canvas-crew-2.jpg"], "same": [false, false]}, {"area": "Service lane", "name": "Mirror lane", "clue": "Look for three gold triangles over the cold glass. The markers in the snow bend toward the dome beyond the mirrors.", "files": ["webgl-lane-1.jpg", "canvas-lane-1.jpg"], "same": [false, false]}, {"area": "Service lane", "name": "Mirror lane at 2×", "clue": "Look for three gold triangles over the cold glass. The markers in the snow bend toward the dome beyond the mirrors.", "files": ["webgl-lane-2.jpg", "canvas-lane-2.jpg"], "same": [false, false]}, {"area": "Hill crew", "name": "Star dial", "clue": "Compare the large dial with the one on the field set. Both hands point to the same gap. Use 2× to see the fixed stars behind the hand.", "files": ["webgl-dial-1.jpg", "canvas-dial-1.jpg"], "same": [false, false]}, {"area": "Hill crew", "name": "Star dial at 2×", "clue": "Compare the large dial with the one on the field set. Both hands point to the same gap. Use 2× to see the fixed stars behind the hand.", "files": ["webgl-dial-2.jpg", "canvas-dial-2.jpg"], "same": [false, false]}, {"area": "Machines", "name": "Blind interval", "clue": "Three traces converge on each side of the survey lens. The opening in the brass ring marks when the hill crew can transmit.", "files": ["webgl-machine-1.jpg", "canvas-machine-1.jpg"], "same": [false, false]}, {"area": "Machines", "name": "Blind interval at 2×", "clue": "Three traces converge on each side of the survey lens. The opening in the brass ring marks when the hill crew can transmit.", "files": ["webgl-machine-2.jpg", "canvas-machine-2.jpg"], "same": [false, false]}, {"area": "Hill crew", "name": "Reverse dial", "clue": "Walk behind the radio. Both faces carry the same time reference, even though the tuning knobs change sides.", "files": ["webgl-back-1.jpg", "canvas-back-1.jpg"], "same": [false, false]}, {"area": "Hill crew", "name": "Reverse dial at 2×", "clue": "Walk behind the radio. Both faces carry the same time reference, even though the tuning knobs change sides.", "files": ["webgl-back-2.jpg", "canvas-back-2.jpg"], "same": [false, false]}, {"area": "Hill crew", "name": "Field radio", "clue": "The repaired antenna rises above the brass dial. The radio and the chart use the same scale.", "files": ["webgl-radio-1.jpg", "canvas-radio-1.jpg"], "same": [false, false]}, {"area": "Hill crew", "name": "Field radio at 2×", "clue": "The repaired antenna rises above the brass dial. The radio and the chart use the same scale.", "files": ["webgl-radio-2.jpg", "canvas-radio-2.jpg"], "same": [false, false]}, {"area": "Machines", "name": "Survey array", "clue": "Look for the interrupted ring around the blue lens. The repaired aerial and windsock mark the service roof behind it.", "files": ["webgl-array-1.jpg", "canvas-array-1.jpg"], "same": [false, false]}, {"area": "Machines", "name": "Survey array at 2×", "clue": "Look for the interrupted ring around the blue lens. The repaired aerial and windsock mark the service roof behind it.", "files": ["webgl-array-2.jpg", "canvas-array-2.jpg"], "same": [false, false]}, {"area": "Machines", "name": "South panel", "clue": "Read the three narrowing beams on either side of the instrument. The opening in the ring lines up with the radio needle.", "files": ["webgl-south-1.jpg", "canvas-south-1.jpg"], "same": [false, false]}, {"area": "Machines", "name": "South panel at 2×", "clue": "Read the three narrowing beams on either side of the instrument. The opening in the ring lines up with the radio needle.", "files": ["webgl-south-2.jpg", "canvas-south-2.jpg"], "same": [false, false]}, {"area": "Service lane", "name": "Mirror crates", "clue": "Each hexagonal mirror has a triangular tab above it. The reflections are cut into the existing glass panels.", "files": ["webgl-cover-1.jpg", "canvas-cover-1.jpg"], "same": [false, false]}, {"area": "Service lane", "name": "Mirror crates at 2×", "clue": "Each hexagonal mirror has a triangular tab above it. The reflections are cut into the existing glass panels.", "files": ["webgl-cover-2.jpg", "canvas-cover-2.jpg"], "same": [false, false]}, {"area": "Service lane", "name": "West of the mirrors", "clue": "The same three tabs identify the reverse side of the frames beside the service building.", "files": ["webgl-west-1.jpg", "canvas-west-1.jpg"], "same": [false, false]}, {"area": "Service lane", "name": "West of the mirrors at 2×", "clue": "The same three tabs identify the reverse side of the frames beside the service building.", "files": ["webgl-west-2.jpg", "canvas-west-2.jpg"], "same": [false, false]}, {"area": "Hill crew", "name": "Fixed stars", "clue": "Look through the gold ring on the large star chart. The old red arm still extends beyond its rim.", "files": ["webgl-chart-1.jpg", "canvas-chart-1.jpg"], "same": [false, false]}, {"area": "Hill crew", "name": "Fixed stars at 2×", "clue": "Look through the gold ring on the large star chart. The old red arm still extends beyond its rim.", "files": ["webgl-chart-2.jpg", "canvas-chart-2.jpg"], "same": [false, false]}, {"area": "Summit", "name": "Optical array", "clue": "From the service lane, the reflector stands opposite the repaired antenna. Follow the windsock back to the roof.", "files": ["webgl-line-1.jpg", "canvas-line-1.jpg"], "same": [false, false]}, {"area": "Summit", "name": "Optical array at 2×", "clue": "From the service lane, the reflector stands opposite the repaired antenna. Follow the windsock back to the roof.", "files": ["webgl-line-2.jpg", "canvas-line-2.jpg"], "same": [true, true]}, {"area": "Crossing", "name": "Dome approach", "clue": "The narrow crossing climbs to the receiver side of the station. The rails and the snow beyond them keep their original outline.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [true, true]}, {"area": "Crossing", "name": "Dome approach at 2×", "clue": "The narrow crossing climbs to the receiver side of the station. The rails and the snow beyond them keep their original outline.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [true, true]}, {"area": "Crossing", "name": "Summit return", "clue": "Face the other way for the mountain panorama above the snow. The cleared approaches remain open beside the ramp.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [true, true]}, {"area": "Crossing", "name": "Summit return at 2×", "clue": "Face the other way for the mountain panorama above the snow. The cleared approaches remain open beside the ramp.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [true, true]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Selvedge → Aperture · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>
