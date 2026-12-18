@@ -27,6 +27,44 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Rill checks
+
+[Release evidence](../game/verification/arda-worlds/rill/README.md) compares Rain Gardens and Kiln Arcade with Foundry (`23c891a`). Publish the Foundry server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Rill on 5081 with separate test profiles. From the Rill repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/rill-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+dotnet $runner --rain-return .local-check/old "$report/rain-prior.json"
+dotnet $runner --rain-return .local-check/review "$report/rain-return.json"
+dotnet $runner --kiln-return .local-check/review "$report/kiln-return.json"
+dotnet $runner --moving-sight rain-gardens .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight kiln-arcade .local-check/old .local-check/review "$report/kiln-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/rain_tray_check.py $old $new $report
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/kiln_splint_check.py $old $new "$report/kiln-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed kiln-arcade rain-gardens cloudbell-conservatory marrakesh
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/rill/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/rill-bench --world rain-gardens --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Compare [the previous circuits](../game/verification/arda-worlds/rill/rain-prior.json) with [the current run](../game/verification/arda-worlds/rill/rain-return.json). Only the server hash and map revision should differ. The exchange checks use the archived 36.10 m turn and the released 36.65 m turn. Keep the archive files in place. The [equipment check](../game/qa/rain_tray_check.py) reads the three scanner rows independently. At 2× the Hidden tray camera crouches while the Rain gauge inspection rises 5.85 m above the same ground point. The canopy suite compares the real starts on both publications.
+
 ### Foundry checks
 
 [Release evidence](../game/verification/arda-worlds/foundry/README.md) compares Kiln Arcade and Parallax with Aperture (`5f850d6`). Publish the Aperture server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Foundry on 5081 with separate test profiles. From the Foundry repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.

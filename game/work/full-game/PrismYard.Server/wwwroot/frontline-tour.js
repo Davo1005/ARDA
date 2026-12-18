@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "rain-gardens":[
+    {from:"Rain leaf",name:"Hidden tray",x:-1.32,y:0,z:8.86,yaw:-1.17,lowPanel:true,
+      clue:"A blue drop marks the stitched canvas over the bottom middle tray."},
+    {from:"Missing tray",name:"Rain gauge",x:-7.8,y:0,z:-34,yaw:.29,detailHeight:5.85,
+      clue:"The roof bowl feeds a blue water gauge beside the seven-leaf collector."}
+  ],
   "kiln-arcade":[
     {from:"Night furnaces",name:"Shift signal",x:-15.5,y:0,z:-34.5,yaw:.39,detailHeight:7.9,
       clue:"The night crew’s gold spark hangs between the two firing stacks."},

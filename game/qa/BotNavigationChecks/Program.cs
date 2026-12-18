@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--rain-return", var rainBuild, var rainReport])
+{
+    await RainReturn.Write(rainBuild, rainReport);
+    return 0;
+}
+
 if (args is ["--kiln-return", var kilnBuild, var kilnReport])
 {
     await KilnReturn.Write(kilnBuild, kilnReport);

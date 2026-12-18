@@ -107,11 +107,19 @@ STOPS = [
          button='inspect-machine', origin='Casting queue', name='Trolley splint',
          position=(3.55, 0, 18.7, .425), result='trolley-splint.json',
          next_action='Visit outpost', next_clues=('Aid station · ',)),
+    dict(world='rain-gardens', city='Rain Gardens', route_action=None, route_stop='Rain Gardens',
+         button='inspect-crew', origin='Rain leaf', name='Hidden tray',
+         position=(-1.32, 0, 8.86, -1.17), result='hidden-tray.json',
+         next_action='Visit machine', next_clues=('Survey array · ',)),
+    dict(world='rain-gardens', city='Rain Gardens', route_action='Visit machine', route_stop='Survey array',
+         button='inspect-machine', origin='Missing tray', name='Rain gauge',
+         position=(-7.8, 0, -34, .29), result='rain-gauge.json'),
 ]
 
 
 def inspect(browser, url, output, width, stop):
     world = stop['world']
+    muted = world in ('kiln-arcade', 'rain-gardens')
     slug = stop['name'].lower().replace(' ', '-')
     postcard = f"{stop['city']} · {stop['name']}"
     touch = width == 320
@@ -120,7 +128,7 @@ def inspect(browser, url, output, width, stop):
     page.set_default_timeout(30000)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    if world == 'kiln-arcade':
+    if muted:
         page.add_init_script("""localStorage.setItem('prism-yard.game-audio.v1',
             JSON.stringify({muted:true,volume:.41}));""")
     page.goto(url.rstrip('/') + '/?world=' + world, wait_until='domcontentloaded')
@@ -290,6 +298,10 @@ def inspect(browser, url, output, width, stop):
         expect(clue).to_contain_text('gold spark')
     if stop['name'] == 'Trolley splint':
         expect(clue).to_contain_text('white splint')
+    if stop['name'] == 'Hidden tray':
+        expect(clue).to_contain_text('blue drop')
+    if stop['name'] == 'Rain gauge':
+        expect(clue).to_contain_text('roof bowl')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -299,10 +311,11 @@ def inspect(browser, url, output, width, stop):
     phone_frames = []
 
     def record_phone_frame(zoom_level):
-        if world == 'kiln-arcade':
+        if muted:
             expect(page.locator('#mute-audio')).to_be_checked()
         if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot',
-                              'cinder-library', 'kestrel-cableway', 'cape-town', 'observatory', 'kiln-arcade'):
+                              'cinder-library', 'kestrel-cableway', 'cape-town', 'observatory',
+                              'kiln-arcade', 'rain-gardens'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
@@ -318,7 +331,7 @@ def inspect(browser, url, output, width, stop):
     press('inspect-magnify')
     detail = pose(True)
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
-    if stop['name'] in ('Seed tray', 'Trolley splint'):
+    if stop['name'] in ('Seed tray', 'Trolley splint', 'Hidden tray'):
         assert detail['crouch'] and not viewpoint['crouch']
     if stop['name'] == 'Battery feed':
         assert detail['y'] == 2.1
@@ -332,6 +345,8 @@ def inspect(browser, url, output, width, stop):
         assert detail['y'] == .56
     if stop['name'] == 'Shift signal':
         assert detail['y'] == 7.9
+    if stop['name'] == 'Rain gauge':
+        assert detail['y'] == 5.85
     if stop['name'] == 'Clinic pulleys':
         assert detail['y'] == 4.45
     record_phone_frame(2)
@@ -375,7 +390,7 @@ def inspect(browser, url, output, width, stop):
             expect(clue).to_contain_text(fragment)
         press('inspect-frontline')
     restored(entrance)
-    if world == 'kiln-arcade':
+    if muted:
         assert page.evaluate("JSON.parse(localStorage.getItem('prism-yard.game-audio.v1'))") == {
             'muted': True, 'volume': .41}
     assert not errors, errors
@@ -386,7 +401,7 @@ def inspect(browser, url, output, width, stop):
                   directTourExit=True, postcard=postcard, pageErrors=errors)
     if phone_frames:
         result['phoneFrames'] = phone_frames
-    if world == 'kiln-arcade':
+    if muted:
         result['muted'] = True
     if world == 'stockholm':
         result.update(bank=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)

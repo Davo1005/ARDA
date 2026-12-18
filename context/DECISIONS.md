@@ -48,6 +48,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Foundry](../game/verification/arda-worlds/foundry/README.md) keeps the seven original Kiln Arcade centreline points, including the old first cyan position, as walking destinations. Spawn only that seat at (2.25, −16). The side wall shields it from both previously visible amber seats. A screen across the corridor obstructed the main walk. The two gold ties connect the field dressing, the interrupted fourth mould and the trolley. The rooftop spark and all three splints are scenery. Keep the existing entrances, cover, firing rules and sound settings. The 62–66 split measures first deck arrival in scripted races. Human team balance remains open.
 
+[Rill](../game/verification/arda-worlds/rill/README.md) connects the growers’ rainwater seal to the concealed bottom-centre tray. The scanner shows eight green returns and one amber outline. Its two faces agree with the covered cell on both sides of the rack. The roof bowl and gauge use the existing collection rail. Keep the seven-leaf sensor, original rain effects, timber crossings, seed exhibits and independent sound preferences. Both teams followed identical tracks to the Foundry release. The 64–64 split records paired arrivals in Rain Gardens.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

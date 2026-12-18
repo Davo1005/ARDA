@@ -10,11 +10,15 @@ const finishes={
 
 // A shaped ceramic brace with a thumb opening and two cloth ties. Reuse the
 // outline in the last die so the interruption in the production run is visible.
+const splintOutline=[
+  [[-.49,-.29],[-.37,-.39],[.24,-.27],[.24,.29],[-.46,.42]],
+  [[.22,-.27],[.47,-.36],[.5,.08],[.22,.29]],
+  [[.03,.25],[.22,.52],[.29,.45],[.25,.13]]
+];
+
 function brace(p,x,y,z,w,h){
-  const part=(mat,d,pts)=>p.patch(mat,pts.map(([u,v])=>[x+w*u,y+h*v,z+d]));
-  part(chalk,0,[[-.49,-.29],[-.37,-.39],[.24,-.27],[.24,.29],[-.46,.42]]);
-  part(chalk,0,[[.22,-.27],[.47,-.36],[.5,.08],[.22,.29]]);
-  part(chalk,0,[[.03,.25],[.22,.52],[.29,.45],[.25,.13]]);
+  for(const piece of splintOutline)
+    p.patch(chalk,piece.map(([u,v])=>[x+w*u,y+h*v,z]));
   p.brace("flAluminium",x-w*.41,y,x+w*.43,y-h*.08,h*.15,z+.002);
   for(const u of [-.26,.12]){
     const v=x+u*w,l=h*(u<0?.77:.68);
@@ -41,7 +45,20 @@ function aid(m){
   }
 }
 
+// All six hinge pins use the same eight directions for the rim and bright centre.
+const pinCircle=Array.from({length:8},(_,i)=>{
+  const a=i*2*Math.PI/8;
+  return [Math.cos(a),Math.sin(a)];
+});
+function pin(p,x,y){
+  const disc=(material,z,r)=>p.patch(material,pinCircle.map(([u,v])=>[x+r*u,y+r*v,z]));
+  disc(iron,.395,.068);
+  disc(light,.399,.043);
+}
+
 function casting(m){
+  // Keep the two mould panels together in the vertex buffer before the housing.
+  const housing=m.faces.splice(0);
   // The raised elbow stops at the fourth mould. Keep the ready castings
   // below the rail, inside the original housing and support struts.
   for(const side of [-1,1]){
@@ -60,14 +77,14 @@ function casting(m){
         p.rect(cyan,u,1.188,.393,.038,j===1?.159:.121);
       }
       p.brace(cyan,x+.059,1.012,x+.176,1.126,.055,.394);
-      p.disk(iron,x-.027,1.052,.395,.068,8);
-      p.disk(light,x-.027,1.052,.399,.043,8);
+      pin(p,x-.027,1.052);
     }
     p.brace(rubber,-.86,1.47,.37,1.47,.076,.389);
     p.brace(cyan,-.81,1.47,.37,1.47,.022,.393);
     p.brace(copper,.35,1.47,.83,1.358,.065,.393);
     p.brace(gold,.35,1.47,.83,1.358,.025,.397);
   }
+  m.faces.push(...housing);
 }
 
 function splint(m){
@@ -86,6 +103,7 @@ function signal(){
   for(const [x,z] of [[-5.54,-5.03],[-1.96,-6.638]]){
     strut(m,iron,[x,8.72,z],[x,8.72,-7.78],.135);
     strut(m,copper,[x,7.12,z],[x,8.72,-7.78],.089);
+    m.faces.splice(m.faces.length-5,1); // The steel rail encloses the upper end of each copper brace.
   }
   box(m,steel,-3.75,8.72,-7.78,3.71,.184,.158);
   for(const side of [-1,1]){
