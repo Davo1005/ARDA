@@ -576,7 +576,7 @@ All three sectors passed the swapped-team runs with no direct opening pairs rema
 
 All 24 sectors now submit fewer static WebGL calls on browsers supporting multi-draw. Both rendering paths matched the reference across 480 views. Parallax’s median render time fell at all three settings. The p95 of the matched timestamp medians rose at all three, with the largest increase on Low. [Rendering results](../../game/verification/arda-worlds/sightlines/README.md) · [Parallax comparisons](../../game/verification/arda-worlds/sightlines/performance.json)
 
-## Next in line
+## Transfer routes
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
@@ -584,3 +584,16 @@ All 24 sectors now submit fewer static WebGL calls on browsers supporting multi-
 | KESTREL-OVERLOOK | Gameplay · Navigation | Protect the start with five opponents in sight on Kestrel Cableway. Compare first contact and paired deck arrivals from every start, including both return routes. |
 | SPINDLE-ARRIVALS | Level design · Navigation · PM 10 | Measure the 10 m difference in centre routes at Spindle Quay with exact-centre timing and side-swapped runs. Keep the sail loft, market exits and quay ramps open. Check the full authored walk in each direction. |
 | PARALLAX-TAIL | Rendering · QA | Isolate the Low spikes at 7.50 and 8.42 seconds on the [paired replay](../../game/verification/arda-worlds/sightlines/timestamps.json). Compare the same tape with the extension toggled and effect uploads held constant. Preserve depth, actor masks and the median improvement. |
+
+The three revised sectors passed all gameplay and route checks. Switchyard has four open pairs along the centre track and 34 full rail return trips. Kestrel has zero open pairs, though first moving contact occurs 0.184 s earlier. The Spindle crossing moved after the baseline recorded 127 / 1 first arrivals. The new deck split was 64 / 64. The exact-centre median time gap is now one simulation tick. Across all 24 sectors, exposed starts fell from 119 to 102 of 1,536 pairs. Human match results remain unmeasured. [Gallery](../../game/verification/arda-worlds/relay/index.html) · [Races](../../game/verification/arda-worlds/relay/races.json) · [Rail returns and routes](../../game/verification/arda-worlds/relay/routes.json)
+
+The [Parallax test](../../game/verification/arda-worlds/relay/diagnostic.json) reproduced both slow timestamps with and without multi-draw. All 101 effect uploads matched. The cause remains open. [Switchyard](../../game/verification/arda-worlds/relay/switchyard.json) retained actor visibility across all three settings. The [paired camera test](../../game/verification/arda-worlds/relay/views.json) isolates added scene cost from the new deck viewpoint. The 21 unchanged sectors retained their static counts. [Methods and limitations](../../game/verification/arda-worlds/relay/README.md)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| INK-JUNCTION-LANES | Level design · Art · QA | Reduce the 12 open starting pairs at Ink Junction. Keep the letterpress floor, book exchange and the original guide walk reachable. Verify both teams’ routes and photograph the new cover against the same camera. |
+| RESONANCE-SIGHT | Gameplay · Navigation | Reduce the 11 direct pairs and four-opponent peak on Resonance. Check moving contact and team-swapped deck arrivals while preserving access to the instrument maker’s bench and radio terrace. |
+| LIFT-ARRIVALS | Level design · Navigation · PM 10 | Test the 9.1 m difference in centre routes at Cerulean Lift before any relocation. Compare first deck entry, exact-centre travel and access to the tile workshop and pavers’ yard. |
+| QUAY-RENDERING | Rendering · QA | At fixed poses on Spindle Quay, separate visible work from hidden ranges in the new market view. Validate changes with a paired 16-seat replay, actor masks, all tiers and identical pixel checks. |

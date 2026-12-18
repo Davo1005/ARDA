@@ -8,7 +8,8 @@ from playwright.sync_api import sync_playwright
 from frontline_render_check import OPEN, write
 
 
-CHECK = """async key => {
+CHECK = """async input => {
+    const key=typeof input==='string'?input:input.key;
     const {DepotRenderer}=await import('/depot-renderer.js?reference');
     const {frontlineStops}=await import('/frontline-tour.js');
     const map=await(await fetch('/api/arena?world='+key)).json();
@@ -43,7 +44,7 @@ CHECK = """async key => {
         for(const i of [-.5,0,.5])for(const j of [-.5,0,.5])check(x+i*width,z+j*depth);
     const deck=view.scene.frontline.walkSurfaces[1];
     const top={x:deck.x,z:deck.z,y:deck.startY,yaw:stops[1].yaw};
-    const cameras=[...stops,top,{...top,yaw:top.yaw+Math.PI}];
+    const cameras=input.cameras??[...stops,top,{...top,yaw:top.yaw+Math.PI}];
     const counts=Array.from({length:3},()=>({draws:0,ranges:0,vertices:0}));
     function frame(renderer,side,pose,lens,tier){
         renderer.lastView=null;
@@ -94,6 +95,7 @@ CHECK = """async key => {
     }
     for(const r of [reference,view.depot])if(r.gl.getError()!==r.gl.NO_ERROR)throw Error('WebGL error');
     return {name:view.scene.atmosphere.name,revision:map.mapRevision,frames,differences,floorSamples,
+        ...(input.returnCameras?{cameras:cameras.map(({x,y,z,yaw})=>({x,y,z,yaw}))}:{}),
         multiDraw:!!view.depot.multiDraw,reference:counts[0],candidate:counts[1],fallback:counts[2]};
 }"""
 
@@ -102,12 +104,31 @@ def serve_reference(body, route):
     route.fulfill(body=body, content_type='text/javascript')
 
 
+def compare_poses(current, previous, keys):
+    """Separate moving the tour camera from changing the scene at that camera."""
+    result = []
+    for key in keys:
+        old = previous.evaluate(CHECK, dict(key=key, returnCameras=True))
+        new = current.evaluate(CHECK, dict(key=key, returnCameras=True))
+        common = old["cameras"] == new["cameras"]
+        old_at_new = old if common else previous.evaluate(CHECK, dict(key=key, cameras=new["cameras"]))
+        new_at_old = new if common else current.evaluate(CHECK, dict(key=key, cameras=old["cameras"]))
+        assert all(row["multiDraw"] and row["frames"] == 20 for row in (old, new, old_at_new, new_at_old))
+        result.append(dict(name=new["name"], before=old["revision"], after=new["revision"],
+                           beforeCameras=old["cameras"], afterCameras=new["cameras"],
+                           previousAtPrevious=old["candidate"], previousAtFinal=old_at_new["candidate"],
+                           finalAtPrevious=new_at_old["candidate"], finalAtFinal=new["candidate"]))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('current')
     parser.add_argument('prior')
     parser.add_argument('output', type=Path)
     parser.add_argument('--only', nargs='+')
+    parser.add_argument('--compare-poses', type=Path,
+                        help='Also sample each publication with both sets of camera inputs')
     args = parser.parse_args()
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         page = browser.new_page()
@@ -131,6 +152,12 @@ def main():
                       sectors=rows)
         args.output.parent.mkdir(exist_ok=True, parents=True)
         write(args.output, report)
+        if args.compare_poses:
+            previous = browser.new_page()
+            previous.goto(args.prior + '/health')
+            previous.evaluate(OPEN)
+            pairs = compare_poses(page, previous, keys)
+            write(args.compare_poses, dict(browser=browser.version, sectors=pairs))
 
 
 if __name__ == '__main__':

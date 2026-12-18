@@ -1,4 +1,5 @@
 import lines from "./frontlines.json" with {type:"json"};
+import {addRelayLandmark,relayScreen} from "./relay-yard.js";
 import {sectors,approaches} from "./sector-profiles.js";
 import {mesh,box,face,solid,strut,instance} from "./depot/geometry.js";
 
@@ -236,9 +237,10 @@ function automaton(type) {
 function deck(surfaces,profile,floorAt) {
   const m=mesh("frontline-crossing");
   const design=profile.skyline;
-  const timber=["ribs","vault"].includes(design);
-  const rail=["ruin","gantry","bridge","cable"].includes(design);
-  const dock=["derrick","sluice"].includes(design);
+  const quay=profile===sectors["cape-town"];
+  const timber=quay||["ribs","vault"].includes(design);
+  const rail=!quay && ["ruin","gantry","bridge","cable"].includes(design);
+  const dock=quay||["derrick","sluice"].includes(design);
   const frost=profile.weather==="snow", rescue=frost && design==="bridge";
   const finish=frost?"flFrost":timber?wood:dock?"flCopper":rail?"flConcrete":rim;
 
@@ -267,7 +269,7 @@ function deck(surfaces,profile,floorAt) {
     const track=(w-.16)*.68;
     for(let i=0;i<plates;i++){
       const v=-d+i*pitch;
-      const material=rescue && (i===0 || i===plates-1)?paint:timber && i%3===2?"flCedar":finish;
+      const material=(rescue||quay) && (i===0 || i===plates-1)?paint:timber && i%3===2?"flCedar":finish;
       panel(material,-w+.14,w-.14,v+.016,v+pitch,.004);
       if(!level&&!timber){
         for(const t of [-1,1]){
@@ -348,6 +350,10 @@ function deck(surfaces,profile,floorAt) {
         circle(paint,radius*.64,.014);
         mark(pale,[[-.121,-.5],[-.121,.5],[.121,.5],[.121,-.5]]);
         layer(pale,[[-.5,-.121],[-.5,.121],[.5,.121],[.5,-.121]].map(([x,y])=>[x*radius,y*radius]),.017);
+      }else if(quay){
+        mark(pale,[[-.47,-.31],[-.09,.55],[-.09,-.31]]);
+        mark(paint,[[.016,-.31],[.016,.56],[.483,-.31]]);
+        mark(trim,[[-.522,-.39],[-.41,-.51],[.41,-.51],[.522,-.39]]);
       }else if(timber){
         for(const k of [-1,1])mark(plant,[[0,-.48],[k*.46,-.06],[k*.41,.41],[k*.07,.18]]);
       }else if(rail){
@@ -874,7 +880,8 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2);
   const custom=["tideglass-works","reedline-conservatory","harbor"].includes(key) ? recoveredScreen :
-    ["seoul","salt-archive"].includes(key) ? salvageWall : null;
+    ["seoul","salt-archive"].includes(key) ? salvageWall :
+    ["depot","kestrel-cableway"].includes(key) ? relayScreen : null;
   const shutters=custom ? extra.map((block,i)=>custom(key,block,i)) :
     extra.length ? [shutter("frontline-screen")] : [];
   const place=(model,{x,z,w,d,h})=>instance(model.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]);
@@ -899,6 +906,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
     scene.meshes.push(beacon);
     scene.instances.push(instance(beacon.id,0,0,0));
   }
+  addRelayLandmark(scene,key,drum);
   overhead(scene,arena);
   dressed.set(base,scene);
   return scene;

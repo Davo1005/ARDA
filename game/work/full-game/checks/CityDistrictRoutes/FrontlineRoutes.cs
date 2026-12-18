@@ -19,6 +19,7 @@ internal static class FrontlineRoutes
         if (!maps.SetEquals(sectors.Keys))
             throw new InvalidDataException("Each published map requires a frontline layout.");
         var failures = new List<string>();
+        var railTrips = new List<object>();
         var records = new List<object>();
         foreach (var (key, sector) in sectors)
         {
@@ -26,6 +27,8 @@ internal static class FrontlineRoutes
             {
                 var world = new ServerPhysics(Path.Combine(root, "PrismYard.Server.dll"), webRoot, key);
                 var teams = CheckWorld(world, sector);
+                if (key == "depot")
+                    railTrips = CheckSwitchyardRails(world);
                 records.Add(new
                 {
                     world = key,
@@ -50,11 +53,50 @@ internal static class FrontlineRoutes
             {
                 layoutSha256 = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(geometry)),
                 method = "Authoritative Player.Move, 60 Hz. Each team walks to its cover, reaches the platform from spawn, crosses both ramps, stops on the deck and returns on a separate ground path. Clearance is measured to the nearest added cover footprint over all eight spawn slots per team.",
+                switchyardRails = railTrips,
                 worlds = records
             };
             var formatted = new JsonSerializerOptions(options) { WriteIndented = true };
             File.WriteAllText(receipt, JsonSerializer.Serialize(report, formatted) + "\n");
         }
+    }
+
+    // A pass through the nearest ramp cannot detect a wall cutting off the
+    // opposite end of a rail. Walk the length of both outside tracks and back.
+    private static List<object> CheckSwitchyardRails(ServerPhysics world)
+    {
+        var trips = new List<object>();
+        foreach (var team in new[] { "cyan", "amber" })
+        {
+            var direction = team == "cyan" ? 1 : -1;
+            for (var slot = 0; slot < 8; slot++)
+            {
+                foreach (var side in new[] { -1, 1 })
+                {
+                    var player = world.Spawn(team, slot);
+                    var start = new Point(player.Feet.X, player.Feet.Z);
+                    var entrance = new Point(side * 13, -12 * direction);
+                    var farEnd = new Point(side * 13, 12 * direction);
+                    var turns = FindPath(world, start, entrance, levelOnly: true, requireReverse: true);
+                    foreach (var p in turns.Append(farEnd))
+                        RouteCheck.WalkAndStop(player, new Stop("outer rail", p.X, 0, p.Z), world);
+                    var reached = player.Feet;
+                    foreach (var p in turns.AsEnumerable().Reverse())
+                        RouteCheck.WalkAndStop(player, new Stop("return rail", p.X, 0, p.Z), world);
+                    trips.Add(new { team, slot = slot + 1, flank = side < 0 ? "west" : "east", reached, returned = player.Feet });
+                }
+            }
+
+            // Slot eight faces directly down the central traction line.
+            var centre = world.Spawn(team, 7);
+            var origin = centre.Feet;
+            RouteCheck.WalkAndStop(centre, new Stop("centre rail", 0, 0, 13 * direction), world);
+            var opposite = centre.Feet;
+            RouteCheck.WalkAndStop(centre, new Stop("centre return", origin.X, 0, origin.Z), world);
+            trips.Add(new { team, slot = 8, flank = "centre", reached = opposite, returned = centre.Feet });
+        }
+        Console.WriteLine("PASS both outside rails from every start and two straight centre round trips");
+        return trips;
     }
 
     private static List<object> CheckWorld(ServerPhysics world, Sector sector)

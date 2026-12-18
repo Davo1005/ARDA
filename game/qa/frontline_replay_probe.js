@@ -1,5 +1,5 @@
 /* One fresh native renderer per run. The benchmark page replaces only measurement hooks. */
-async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, loadControl=false}) => {
+async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, loadControl=false, forceSingle=false, verifyUploads=false}) => {
   const NativeImage=window.Image, requested=[];
   window.Image=class extends NativeImage {
     constructor(...args) {super(...args);requested.push(this);}
@@ -16,6 +16,7 @@ async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, load
   view.environmentDetail = tier;
   const renderer = view.depot, gl = renderer?.gl;
   if (!gl) throw Error(world+' requires native WebGL for this comparison');
+  if(forceSingle)renderer.multiDraw=null;
   // Drain decoded atlases and first-person art before the synchronous replay,
   // so deferred image handlers cannot leave an entire run on fallback tiles.
   const first=tape.frames[0].args.map(id=>id===-1?undefined:tape.refs[id]);
@@ -66,7 +67,7 @@ async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, load
     };
     return;
   }
-  let frame, pass, query, start, reading, originalArgs, inRig=false;
+  let frame, pass, query, start, reading, originalArgs, inRig=false, uploads;
   function begin(name) {
     pass = name;
     if (!frame || !timer) return;
@@ -83,6 +84,18 @@ async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, load
     pass = null;
   }
   if (profile) {
+    if(verifyUploads){
+      const bufferData=gl.bufferData.bind(gl);
+      gl.bufferData=(target,data,usage,...tail)=>{
+        if(uploads && pass==='effects' && ArrayBuffer.isView(data)){
+          const bytes=new Uint8Array(data.buffer,data.byteOffset,data.byteLength);
+          let hash=2166136261;
+          for(const byte of bytes)hash=Math.imul(hash^byte,16777619);
+          uploads.push([bytes.length,hash>>>0]);
+        }
+        return bufferData(target,data,usage,...tail);
+      };
+    }
     renderer.draw = (...args) => {
       originalArgs = args;
       begin('static');
@@ -162,6 +175,18 @@ async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, load
     frame.ms=performance.now()-t;
     rows.push(frame);
     frame=null;
+    if(verifyUploads){
+      const saved=renderer.lastView,ready=renderer.stillReady;
+      uploads=[];
+      try{
+        renderer.lastView=null;renderer.stillReady=false;
+        drawWorld(auditCtx,...originalArgs.slice(1));
+        rows[i].effectUploads=uploads;
+      }finally{
+        uploads=null;renderer.lastView=saved;renderer.stillReady=ready;
+      }
+      gl.finish();
+    }
     if (selected.has(i)) {
       const sample={index:i};
       for (const name of ['world','static','covered','uncovered']) sample[name]=picture(name);

@@ -18,6 +18,14 @@ VIEWS = {
 }
 
 
+# Direct street and skyline views. The cutter lies beyond the south boundary.
+RELAY = {
+    "depot": ((-.418, -10.774, .296151), (13.7, 14.22, 1, 0)),
+    "kestrel-cableway": ((18, -29.66, -0.679029), (1, -29, 21.38, -13.45)),
+    "cape-town": ((24.869, .314, -2.350799), (17, -17, 14, -46)),
+}
+
+
 def capture(before, after, folder, key, shot, x, z, yaw):
     pose = dict(x=x, y=0, z=z, yaw=yaw)
     scene = dict(world=key, pose=pose, software=False, updated=True)
@@ -29,7 +37,7 @@ def capture(before, after, folder, key, shot, x, z, yaw):
             return Math.max(Math.abs(x),Math.abs(z))<=arena.halfSize-.45 &&
                 !arena.blocks.some(b=>Math.abs(b.x-x)<b.w/2+.45 && Math.abs(b.z-z)<b.d/2+.45);
         }""", pose), (key, shot, pose)
-    if shot == "roof":
+    if shot in ("roof", "landmark"):
         # Reject a legal camera hidden behind a wall or inside a lower tunnel.
         difference = after.evaluate("""async ([old,now])=>{
             const c=document.createElement('canvas');c.width=800;c.height=450;
@@ -57,7 +65,9 @@ def main():
     parser.add_argument("current")
     parser.add_argument("prior")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--suite", choices=("sightlines", "relay"), default="sightlines")
     opts = parser.parse_args()
+    relay = opts.suite == "relay"
     opts.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel="chrome") as browser:
         old, new = browser.new_page(), browser.new_page()
@@ -65,19 +75,34 @@ def main():
             page.goto(origin + '/health')
             page.evaluate(OPEN)
         rows = []
-        for key, (street, rooftop) in VIEWS.items():
+        for key, (street, rooftop) in (RELAY if relay else VIEWS).items():
             near = capture(old, new, opts.output, key, "street", *street)
-            if key != "montreal":
+            if key not in ("montreal", "cape-town"):
                 near["screens"] = new.evaluate(COVER)
             rows.append(near)
             x, z, tx, tz = rooftop
-            far = capture(old, new, opts.output, key, "roof", x, z, math.atan2(tx-x, tz-z))
-            height = new.evaluate("""()=>{
-                const m=view.scene.meshes.find(m=>m.id==='frontline-roof');
+            far = capture(old, new, opts.output, key, "landmark" if relay else "roof", x, z, math.atan2(tx-x, tz-z))
+            height = new.evaluate("""relay=>{
+                const id=relay?'frontline-relay':'frontline-roof';
+                const m=view.scene.meshes.find(m=>m.id===id);
                 if(!m || m.vertices.flat().some(n=>!Number.isFinite(n)))throw Error('Invalid landmark');
+                // Reject any low fitting over a lane. The crane cladding sits
+                // on the original gantry blocks, and the boat is off the map.
+                if(relay){
+                    const {blocks,halfSize}=view.layout;
+                    for(const face of m.faces){
+                        const p=face.indices.map(i=>m.vertices[i]);
+                        if(p.every(v=>v[1]>=3.5))continue;
+                        if([0,2].some(i=>[-1,1].some(s=>p.every(v=>s*v[i]>halfSize))))continue;
+                        if(blocks.some(b=>p.every(([x,y,z])=>Math.abs(x-b.x)<=b.w/2+.001 &&
+                            Math.abs(z-b.z)<=b.d/2+.001 && b.h>=Math.min(3,y))))continue;
+                        throw Error('Fitting in player space '+JSON.stringify(p));
+                    }
+                }
                 return Math.min(...m.vertices.map(point=>point[1]));
-            }""")
-            assert height >= 4, (key, height)
+            }""", relay)
+            if not relay:
+                assert height >= 4, (key, height)
             far["minimumHeightM"] = round(height, 3)
             rows.append(far)
             print(near["name"], near.get("screens",0), height, flush=True)

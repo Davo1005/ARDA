@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA | Transfer routes</title>
+<style>
+:root{color-scheme:dark;--ink:#e9f3f6;--muted:#a0b3be;--line:#31434d;--mint:#83f0de;--amber:#ffbe74}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 4vw 40px;max-width:1450px;background:#0c131a;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header,nav,.row,.switch,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:18px 0}
+header{border-bottom:1px solid var(--line)}
+strong,.meta,th{font:600 13px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}
+strong{font-size:16px;letter-spacing:.12em}
+strong:before{content:"";background:linear-gradient(90deg,var(--amber) 37%,transparent 37% 63%,var(--amber) 63%);transform:skew(-21deg);width:13px;height:15px;display:inline-block;margin-right:12px}
+a,.meta{color:var(--mint);text-underline-offset:4px}
+button{background:#14222e;color:var(--ink);cursor:pointer;padding:10px 16px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:15px}
+button:hover{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d1d22}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2{letter-spacing:-.04em;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,3.6vw,54px)}
+h2{font-size:clamp(24px,2.4vw,32px)}
+main>.row{margin:22px 0 16px}
+.frame{display:flex;gap:3px}
+.frame a{display:block;overflow:hidden;flex:1;position:relative;aspect-ratio:16/9;background:#13202a}
+.frame img{position:absolute;width:200.25%;bottom:0}
+.frame a:last-child img{right:0}
+.frame b{position:absolute;top:14px;left:14px;background:#101b22e8;padding:6px 12px;font:600 13px ui-monospace,monospace;color:var(--ink);text-transform:uppercase;letter-spacing:.07em}
+.frame a:last-child b{color:var(--mint)}
+.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3vw;margin:20px 0 24px}
+.stat{font-variant-numeric:tabular-nums;font-size:clamp(23px,2.2vw,30px);letter-spacing:-.025em}
+em{font-style:normal;color:var(--muted)}
+.bar{display:flex;height:6px;background:#c6d2dc;gap:0;margin:7px 0}
+.bar span{background:var(--mint)}.bar span:last-child{background:var(--amber);margin-left:auto}
+p{margin:8px 0 0;max-width:72ch}
+small,footer{color:var(--muted);font-size:14px}
+details+details{border-top:0}details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-size:19px;cursor:pointer;color:var(--ink);font-weight:600}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 4px}
+th{color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto}
+.rise{color:var(--amber)}
+label{margin:14px 0;display:inline-flex;align-items:center;gap:8px}
+input{accent-color:var(--mint)}
+select{padding:8px 10px;font:inherit;border:1px solid var(--line);border-radius:4px;background:#13202a;color:var(--ink)}
+@media(max-width:850px){.numbers{grid-template-columns:1fr 1fr}.numbers div:last-child{grid-column:1/-1}.frame{display:grid;grid-template-columns:1fr}.frame b{top:6px;left:6px;font-size:11px}nav{width:100%}button{padding:9px 11px}td,th{white-space:nowrap}}
+@media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}nav button:first-child{grid-column:1/-1}.switch{gap:5px}button{font-size:14px}header{gap:8px}body{font-size:15px}small{font-size:13px}.numbers{grid-template-columns:1fr;gap:18px}h1{font-size:28px}}
+</style>
+<header>
+<strong>ARDA / Field review</strong>
+<nav aria-label="Sector"></nav>
+</header>
+<main>
+<div class="row">
+<div aria-live="polite"><div class="meta" id="tag"></div><h1 id="title"></h1></div>
+<div class="switch"><button id="cover">Street</button><button id="roof">Landmark</button><button id="deck">Crossing</button></div>
+</div>
+<div class="frame">
+<a><img alt=""><b>Before</b></a>
+<a><img alt=""><b>After</b></a>
+</div>
+<section class="numbers">
+<div><div class="meta">Exposed starts</div><div class="stat" id="pairs"></div><small>Opposing pairs with a direct shot out of 64</small>
+<p id="timing"></p></div>
+<div><div class="meta">First on the deck</div><div class="stat" id="arrivals"></div>
+<div class="bar"><span></span><span></span></div>
+<small id="prior"></small></div>
+<div><div class="meta">Field notes</div><p id="note"></p></div>
+</section>
+<details id="routes">
+<summary>Starting positions and routes across 24 sectors</summary>
+<p>Open pairs count direct shots between opposing starts, out of 64 possible pairs. Peak exposure is the largest number of opponents visible from a single seat. Distances are median route lengths to the deck centre in metres.</p>
+<label>Sort by <select id="order"><option value="2">Most open pairs</option><option value="3">Peak exposure</option><option value="6">Largest route gap</option></select></label>
+<div class="scroll"><table><thead><tr><th>Sector</th><th>Open pairs</th><th>Peak exposure</th><th>Cyan m</th><th>Amber m</th><th>Gap m</th></tr></thead><tbody></tbody></table></div>
+</details>
+<details id="render">
+<summary>Rendering checks across 24 sectors</summary>
+<p>Each link opens the paired approach frames. Each row compares the 20 tour and deck views in the previous and current builds at three detail levels and with a 3× scope. A relocated deck also moves the camera. Counts include both effects. Each build passed its renderer checks at 480 × 270.</p>
+<label><input type="checkbox" id="rises"> Show only the three sectors updated here</label>
+<div class="scroll"><table><thead><tr><th>Sector</th><th>Calls before</th><th>After</th><th>Vertices before</th><th>After</th><th>Vertex change</th></tr></thead><tbody></tbody></table></div>
+</details>
+</main>
+<footer><span>128 simulated races per featured sector and build · 60 Hz</span>
+<a href="README.md">Results and limitations</a>
+</footer>
+<script>
+const sectors=[{"name": "Switchyard", "roof": "landmark-switchyard.jpg", "landmark": "Transfer crane", "story": "The crew cut up the old evacuation cars for cover. The claw above the traction wire hangs over the machine side of the yard.", "tag": "The centre rail", "note": "Cab panels protect the flanks. Both teams can still see down the straight rail. Every starting position has a tested return route on both sides.", "id": "crane", "cover": "street-switchyard.jpg", "deck": "crossing-01.jpg", "old": [64, 63, 1], "now": [64, 63, 1], "pairs": [14, 4], "contact": [1.5, 1.767]}, {"name": "Kestrel Cableway", "roof": "landmark-kestrel-cableway.jpg", "landmark": "Rescue line", "story": "Follow the cable from the winch hall to the stalled cabin. Its broken window is boarded over. The sled panels below still carry the rescue crew’s wing mark.", "tag": "Rescue panels", "note": "A fourth insulated panel closes seven direct lines of fire. Moving teams now see each other about 0.18 seconds sooner.", "id": "cable", "cover": "street-kestrel-cableway.jpg", "deck": "crossing-13.jpg", "old": [35, 93, 0], "now": [56, 72, 0], "pairs": [7, 0], "contact": [2.367, 2.183]}, {"name": "Spindle Quay", "roof": "landmark-spindle-quay.jpg", "landmark": "The patrol cutter", "story": "A machine receiver sits over the wheelhouse. Missing panels in the striped sail and the empty tender rack are visible from the quay.", "tag": "The new gangway", "note": "A timber crossing with chain tracks now sits closer to the market. The time gap to the centre dropped from 4.6 seconds to a single simulation tick.", "id": "cutter", "cover": "street-spindle-quay.jpg", "deck": "crossing-14.jpg", "old": [127, 1, 0], "now": [64, 64, 0], "pairs": [0, 0], "contact": [4.817, 5.192]}];
+const checks=[["Switchyard", "crossing-01.jpg", 222, 243, 894138, 1076370, true], ["Parallax", "crossing-02.jpg", 132, 132, 534474, 534474, false], ["Breakwater", "crossing-03.jpg", 151, 151, 751374, 751374, false], ["Kiln Arcade", "crossing-04.jpg", 167, 167, 607731, 607731, false], ["Rain Gardens", "crossing-05.jpg", 186, 186, 471618, 471618, false], ["Salt Archive", "crossing-06.jpg", 117, 117, 381114, 381114, false], ["Tideglass Works", "crossing-07.jpg", 175, 175, 452364, 452364, false], ["Reedline Conservatory", "crossing-08.jpg", 179, 179, 799509, 799509, false], ["Opal Viaduct", "crossing-09.jpg", 130, 130, 848031, 848031, false], ["Cinder Library", "crossing-10.jpg", 133, 133, 1217892, 1217892, false], ["Saffron Tideworks", "crossing-11.jpg", 493, 493, 1220151, 1220151, false], ["Cloudbell Conservatory", "crossing-12.jpg", 348, 348, 905529, 905529, false], ["Kestrel Cableway", "crossing-13.jpg", 220, 226, 711792, 890904, true], ["Spindle Quay", "crossing-14.jpg", 464, 473, 742812, 1209981, true], ["Coalclay", "crossing-15.jpg", 277, 277, 812571, 812571, false], ["Cerulean Lift", "crossing-16.jpg", 375, 375, 1603206, 1603206, false], ["Dyer’s Cut", "crossing-17.jpg", 456, 456, 640590, 640590, false], ["Ink Junction", "crossing-18.jpg", 441, 441, 1155246, 1155246, false], ["Frostwheel", "crossing-19.jpg", 311, 311, 847656, 847656, false], ["Resonance", "crossing-20.jpg", 515, 515, 1651014, 1651014, false], ["Glaze Circuit", "crossing-21.jpg", 517, 517, 986625, 986625, false], ["Rime Ferry", "crossing-22.jpg", 524, 524, 1248921, 1248921, false], ["Coil Market", "crossing-23.jpg", 922, 922, 2102607, 2102607, false], ["Rosevault", "crossing-24.jpg", 651, 651, 2884302, 2884302, false]];
+const $=s=>document.querySelector(s);
+let view="roof";
+const nav=$("nav");
+sectors.forEach(s=>{
+  const btn=document.createElement("button");
+  btn.textContent=s.name;
+  btn.onclick=()=>location.hash=s.id;
+  nav.append(btn);
+});
+function display(){
+ const s=sectors.find(s=>s.id===location.hash.slice(1))||sectors[0];
+ Array.from(nav.children).forEach(b=>b.setAttribute("aria-pressed",b.textContent===s.name));
+ document.querySelectorAll(".switch button").forEach(b=>b.setAttribute("aria-pressed",view===b.id));
+ $("#title").textContent=s.name;
+ $("#tag").textContent=view==="deck"?"Raised crossing":view==="roof"?s.landmark:s.tag;
+ const pic=s[view];
+ document.querySelectorAll(".frame a").forEach(link=>{
+    link.href=pic;
+    link.querySelector("img").src=pic;
+    link.setAttribute("aria-label","Open paired "+s.name+" image");
+ });
+ $("#pairs").textContent=s.pairs.join(" → ");
+ $("#note").textContent=view==="roof"?s.story:s.note;
+ $("#timing").textContent="Median first sight moved from "+s.contact[0]+" to "+s.contact[1]+" seconds.";
+ const [a,b,t]=s.now;
+ $("#arrivals").innerHTML='<span style="color:var(--mint)">'+a+' Cyan</span> <em>/</em> <span style="color:var(--amber)">'+b+' Amber</span>';
+ $(".bar span").style.width=a/128*100+"%";
+ $(".bar span:last-child").style.width=b/128*100+"%";
+ $("#prior").textContent=t+" tied. Previously "+s.old[0]+" Cyan, "+s.old[1]+" Amber and "+s.old[2]+" tied.";
+}
+function table(){
+ const n=v=>v.toLocaleString("en-US");
+ $("#render tbody").innerHTML=checks.filter(r=>!$("#rises").checked||r[6]).map(([name,url,a,b,c,d])=>
+ '<tr><td><a href="'+url+'">'+name+'</a></td><td>'+n(a)+'</td><td class="'+(b>a?'rise':'')+'">'+n(b)+'</td><td>'+n(c)+'</td><td>'+n(d)+'</td><td>'+(d>c?'+':'')+((d-c)*100/c).toFixed(1)+'%</td></tr>').join("");
+}
+const routes=[["Switchyard", "crossing-01.jpg", 4, 2, 15.25, 15.25, 0.0], ["Parallax", "crossing-02.jpg", 11, 2, 20.5, 23.5, 3.0], ["Breakwater", "crossing-03.jpg", 4, 2, 17.5, 16.5, 1.0], ["Kiln Arcade", "crossing-04.jpg", 9, 2, 35.5, 35.5, 0.0], ["Rain Gardens", "crossing-05.jpg", 7, 4, 44.5, 44.5, 0.0], ["Salt Archive", "crossing-06.jpg", 0, 0, 26.0, 25.0, 1.0], ["Tideglass Works", "crossing-07.jpg", 0, 0, 41.75, 45.75, 4.0], ["Reedline Conservatory", "crossing-08.jpg", 0, 0, 43.0, 42.5, 0.5], ["Opal Viaduct", "crossing-09.jpg", 11, 2, 39.5, 40.5, 1.0], ["Cinder Library", "crossing-10.jpg", 3, 3, 27.5, 30.5, 3.0], ["Saffron Tideworks", "crossing-11.jpg", 5, 3, 24.0, 32.0, 8.0], ["Cloudbell Conservatory", "crossing-12.jpg", 8, 3, 43.5, 42.5, 1.0], ["Kestrel Cableway", "crossing-13.jpg", 0, 0, 31.0, 30.0, 1.0], ["Spindle Quay", "crossing-14.jpg", 0, 0, 38.35, 38.35, 0.0], ["Coalclay", "crossing-15.jpg", 0, 0, 52.0, 49.25, 2.75], ["Cerulean Lift", "crossing-16.jpg", 0, 0, 37.0, 46.1, 9.1], ["Dyer’s Cut", "crossing-17.jpg", 7, 3, 43.5, 49.5, 6.0], ["Ink Junction", "crossing-18.jpg", 12, 3, 29.5, 25.5, 4.0], ["Frostwheel", "crossing-19.jpg", 0, 0, 30.25, 34.75, 4.5], ["Resonance", "crossing-20.jpg", 11, 4, 22.0, 24.5, 2.5], ["Glaze Circuit", "crossing-21.jpg", 0, 0, 46.0, 46.5, 0.5], ["Rime Ferry", "crossing-22.jpg", 0, 0, 13.27, 15.52, 2.25], ["Coil Market", "crossing-23.jpg", 10, 4, 26.5, 27.0, 0.5], ["Rosevault", "crossing-24.jpg", 0, 0, 21.75, 24.25, 2.5]];
+function routeTable(){
+ const key=Number($("#order").value);
+ const ordered=[...routes].sort((a,b)=>b[key]-a[key]||b[2]-a[2]||b[3]-a[3]);
+ $("#routes tbody").innerHTML=ordered.map(([name,url,pairs,peak,cyan,amber,gap])=>
+ '<tr><td><a href="'+url+'">'+name+'</a></td><td>'+pairs+'</td><td>'+peak+'</td><td>'+cyan.toFixed(2)+'</td><td>'+amber.toFixed(2)+'</td><td>'+gap.toFixed(2)+'</td></tr>').join("");
+}
+$("#order").onchange=routeTable;
+routeTable();
+document.querySelectorAll(".switch button").forEach(b=>b.onclick=()=>{view=b.id;display()});
+$("#rises").onchange=table;
+window.onhashchange=display;
+display();
+table();
+</script>
+</html>

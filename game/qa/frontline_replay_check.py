@@ -62,13 +62,14 @@ def take(browser, origin, path, world="yerevan"):
                  "sourceMapRevision":tape["revision"]}
 
 
-def run(browser,origin,tape,tier,profile,folder):
+def run(browser,origin,tape,tier,profile,folder,force_single=False,focus=(),verify_uploads=False):
     page=browser.new_page(viewport={"width":1040,"height":760})
     # Sample the same 12 positions on every build, including early and late cameras.
-    selected=np.linspace(0,len(tape["frames"])-1,12,dtype=int).tolist() if profile else []
+    selected=sorted(set(np.linspace(0,len(tape["frames"])-1,12,dtype=int).tolist())|set(focus)) if profile else []
     try:
         page.goto(origin+"/health")
-        result=page.evaluate(PROBE,{"tape":tape,"world":tape.get("world","yerevan"),"tier":TIERS[tier],"profile":profile,"sampleIndices":selected})
+        result=page.evaluate(PROBE,{"tape":tape,"world":tape.get("world","yerevan"),"tier":TIERS[tier],"profile":profile,"sampleIndices":selected,
+                                    "forceSingle":force_single,"verifyUploads":verify_uploads and profile})
     finally:
         page.close()
     samples=result.pop("pictures")
@@ -93,7 +94,7 @@ def run(browser,origin,tape,tier,profile,folder):
     return result,[r["ms"] for r in measured]
 
 
-def paired_blocks(browser,origins,tape,tier,order,block_frames,scratch,round_number,check_load):
+def paired_blocks(browser,origins,tape,tier,order,block_frames,scratch,round_number,check_load,toggle=False):
     """Keep both renderers warm and compare adjacent short slices in alternating order."""
     timings={name:[] for name in order}
     metadata={}
@@ -105,7 +106,7 @@ def paired_blocks(browser,origins,tape,tier,order,block_frames,scratch,round_num
             stack.callback(page.close)
             page.goto(origins[name]+"/health")
             meta=page.evaluate(PROBE,{"world":tape.get("world","yerevan"),"tape":tape,"tier":TIERS[tier],
-                                      "profile":False,"sampleIndices":[],"blockFrames":block_frames})
+                                      "profile":False,"sampleIndices":[],"blockFrames":block_frames,"forceSingle":toggle and name=="before"})
             meta["layoutSha256"]=sha(encode(meta.pop("geometry")))
             metadata[name]=meta
             pages[name]=page
@@ -163,6 +164,51 @@ def masks_equal(comparison):
     return all(comparison[k]==0 for k in ("staticAlphaMismatch","actorDepthMaskMismatch","actorUncoveredMaskMismatch"))
 
 
+def toggle_diagnostic(report,scratch,focus,prior=None):
+    """Relate preselected tape timestamps to native uploads and independent repeated timings."""
+    before,after=(report["editions"][arm] for arm in ("before","after"))
+    if before["multiDrawEnabled"] or not after["multiDrawEnabled"] or before["rendererSha256"]!=after["rendererSha256"]:
+        raise ValueError("Expected fallback and native paths of the same renderer")
+    if prior and prior["tapeSha256"]!=report["tape"]["sha256"]:
+        raise ValueError("Prior timestamps belong to a different recording")
+    details={}
+    for tier,state in before["tiers"].items():
+        count=len(state["rounds"])
+        runs=[json.loads((scratch/f"paired-{tier}-{k}.json").read_bytes())["frames"] for k in range(1,count+1)]
+        profiles=[json.loads((scratch/arm/tier/"profile.json").read_bytes()) for arm in ("before","after")]
+        off_uploads,on_uploads=([f["effectUploads"] for f in arm] for arm in profiles)
+        if off_uploads!=on_uploads or not any(on_uploads):
+            raise ValueError(f"{tier} effect uploads differed or were missing")
+        prior_frames={r[0]:r[2:] for r in prior["tiers"][tier]} if prior else {}
+        captured=[]
+        for index in focus:
+            row={"index":index,"seconds":round((runs[0][index]["now"]-runs[0][0]["now"])/1000,4),
+                 "effectUploadBytes":[size for size,_ in on_uploads[index]]}
+            if index in prior_frames:
+                row["priorReleaseMediansMs"]={"approaches":prior_frames[index][0],"sightlines":prior_frames[index][1]}
+            for arm,profile,label in zip(("before","after"),profiles,("forcedOff","nativeOn")):
+                times=[run[index][arm] for run in runs]
+                adjacent=[np.median([run[i][arm] for run in runs]) for i in
+                          range(max(index-2,0),min(index+3,len(runs[0]))) if i!=index]
+                event=profile[index]
+                row[label]={"roundMs":[round(v,2) for v in times],"medianMs":round(float(np.median(times)),2),
+                            "fourNeighbourMedianMs":round(float(np.median(adjacent)),2),
+                            "admittedActors":len(event["ids"]),
+                            "profile":{k:{key:round(value,3) for key,value in event[k].items()}
+                                       for k in ("static","actors","effects")}}
+            changes=[r[index]["after"]-r[index]["before"] for r in runs]
+            row["medianPairedOnMinusOffMs"]=round(float(np.median(changes)),2)
+            row["nativeFasterRepetitions"]=sum(c<0 for c in changes)
+            captured.append(row)
+        details[tier]={"effectUploadProof":{"frames":len(on_uploads),
+                     "uploads":sum(len(u) for u in on_uploads),
+                     "bytes":sum(size for frame in on_uploads for size,_ in frame),
+                     "uploadListSha256":sha(encode(on_uploads))},"frames":captured}
+    return {"before":"Forced off; shipping single-draw fallback","after":"Native WEBGL_multi_draw",
+            "method":"The same sealed package, tape, effect staging and frame order run in both arms. An untimed repeat of every frame checks the size and FNV-1a byte fingerprint of each ordered effect buffer upload. The profile is one separate instrumented observation; frame timing uses the uninstrumented repeats.",
+            "tiers":details}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline",type=Path)
@@ -177,12 +223,19 @@ def main():
     parser.add_argument("--check-load",action="store_true",
                         help="Time a fixed three-camera baseline GPU workload around adjacent block pairs")
     parser.add_argument("--tier",choices=TIERS,action="append")
+    parser.add_argument("--toggle-multi-draw",action="store_true",help="Compare the same build using its fallback and native multi-draw paths")
+    parser.add_argument("--capture-proof",type=Path,help="Prior receipt binding the input tape to its layout")
+    parser.add_argument("--prior-timestamps",type=Path,help="Prior same-tape timing table for focused frame comparisons")
+    parser.add_argument("--focus-frame",type=int,action="append",default=[],help="Also verify pixels and report timings at this zero-based tape frame")
     parser.add_argument("--channel",default="chrome")
     opts=parser.parse_args()
     if opts.block_frames<0 or (opts.check_load and not opts.block_frames):
         parser.error("Load checks require positive --block-frames; use zero for whole tapes")
     tiers=opts.tier or list(TIERS)
     packages={"before":opts.baseline}
+    if opts.toggle_multi_draw:
+        if opts.candidate or not opts.block_frames:parser.error("The toggle compares one package using paired blocks")
+        packages["after"]=opts.baseline
     if opts.candidate:
         packages["after"]=opts.candidate
     with sync_playwright() as pw, ExitStack() as stack:
@@ -192,6 +245,9 @@ def main():
         if not tape_name or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in tape_name):
             parser.error("The sector key must be a lowercase map identifier")
         tape,source=take(browser,origins["before"],opts.tape or opts.scratch/(tape_name+".json.gz"),opts.world)
+        proof=json.loads(opts.capture_proof.read_bytes()) if opts.capture_proof else None
+        if proof and proof["tape"]["sha256"]!=source["sha256"]:raise ValueError("Tape disagrees with capture proof")
+        if any(i<0 or i>=len(tape["frames"]) for i in opts.focus_frame):parser.error("Focus frame outside tape")
         editions={}
         for name,pkg in packages.items():
             root=pkg/"wwwroot"
@@ -210,7 +266,7 @@ def main():
                 paired={}
                 if opts.block_frames and not profile:
                     paired,control=paired_blocks(browser,origins,tape,tier,order,opts.block_frames,
-                                                 opts.scratch,replay+1,opts.check_load)
+                                                 opts.scratch,replay+1,opts.check_load,opts.toggle_multi_draw)
                     if control:
                         gpu=[s["gpuMs"] for s in control]
                         controls[tier].append({"samples":len(control),"gpuMs":summarize(gpu),
@@ -219,8 +275,10 @@ def main():
                 for name in order:
                     edition=editions[name]
                     folder=opts.scratch/name/tier
-                    meta,values=paired[name] if paired else run(browser,origins[name],tape,tier,profile,folder)
-                    if name=="before" and meta["mapRevision"]!=source["sourceMapRevision"]:
+                    meta,values=paired[name] if paired else run(browser,origins[name],tape,tier,profile,folder,
+                        opts.toggle_multi_draw and name=="before",opts.focus_frame,opts.toggle_multi_draw)
+                    if name=="before" and meta["mapRevision"]!=source["sourceMapRevision"] and not (
+                        proof and meta["layoutSha256"]==proof["editions"]["before"]["layoutSha256"]):
                         raise ValueError("Tape does not belong to this baseline")
                     edition["layoutSha256"]=meta["layoutSha256"]
                     edition["mapRevision"]=meta["mapRevision"]
@@ -236,7 +294,7 @@ def main():
                         result["rounds"].append(summary)
                         timings[name,tier].extend(values)
                         print(name,tier,"total",replay+1,summary,flush=True)
-        report={"method":"One immutable 16-seat recording, chronological timestamps, same 800 × 450 framebuffer. Whole frames use CPU wall time through WebGL finish, without pass hooks. Fresh renderers for each tier, edition and round. The first recorded second warms the renderer. Editions alternate order. A separate diagnostic replay measures static, actor and effect CPU submission and nonoverlapping GPU elapsed-time queries. Counters cover TRIANGLES during the static, actor, and opaque and translucent effect passes. One drawArrays or multiDrawArraysWEBGL call counts as one submission. Vertices are summed over its constituent ranges. Twelve untimed native world images, static images and paired actor-only renders with and without real world depth verify covered silhouettes. Color mismatch counts use at least four channel levels. Cross-tier color changes reflect environmental settings.",
+        report={"method":"One immutable 16-seat recording, chronological timestamps, same 800 × 450 framebuffer. Whole frames use CPU wall time through WebGL finish, without pass hooks. Fresh renderers for each tier, edition and round. The first recorded second warms the renderer. Editions alternate order. A separate diagnostic replay measures static, actor and effect CPU submission and nonoverlapping GPU elapsed-time queries. Counters cover TRIANGLES during the static, actor, and opaque and translucent effect passes. One drawArrays or multiDrawArraysWEBGL call counts as one submission. Vertices are summed over its constituent ranges. Untimed native world images, static images and paired actor-only renders with and without real world depth verify covered silhouettes. Color mismatch counts use at least four channel levels. Cross-tier color changes reflect environmental settings.",
                 "tape":source,"browser":browser.version,"editions":editions,"pairedBlockFrames":opts.block_frames}
         if opts.check_load:
             report["loadControl"]={"method":"A third renderer runs the same three fixed baseline camera draws around each adjacent pair of edition blocks. GPU elapsed queries report mean milliseconds per control camera. Edition order alternates in each block and each repetition.",
@@ -270,6 +328,9 @@ def main():
             report["layoutMatches"]=editions["before"]["layoutSha256"]==editions["after"]["layoutSha256"]
             if opts.world=="yerevan":
                 report["rosevaultLayoutMatches"]=report["layoutMatches"]
+        if opts.toggle_multi_draw:
+            prior=json.loads(opts.prior_timestamps.read_bytes()) if opts.prior_timestamps else None
+            report["toggleDiagnostic"]=toggle_diagnostic(report,opts.scratch,opts.focus_frame,prior)
         opts.output.parent.mkdir(parents=True,exist_ok=True)
         opts.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8",newline="\n")
         for edition in editions.values():

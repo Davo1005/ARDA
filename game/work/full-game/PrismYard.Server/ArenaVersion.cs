@@ -51,6 +51,10 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
         if (includesFrontline)
         {
             assetPaths.UnionWith(["assets/frontlines.json", "assets/frontline-art.js", "assets/sector-profiles.js"]);
+            if (worldKey is "depot" or "kestrel-cableway" or "cape-town")
+            {
+                assetPaths.Add("assets/relay-yard.js");
+            }
         }
         foreach (var assetPath in assetPaths)
         {

@@ -12,7 +12,8 @@ internal static class OpeningRaces
         "openings" => [("yerevan", "Rosevault"), ("harbor", "Breakwater"), ("stockholm", "Rime Ferry")],
         "exposed-approaches" => [("tideglass-works", "Tideglass Works"), ("reedline-conservatory", "Reedline Conservatory"), ("harbor", "Breakwater")],
         "sightlines" => [("seoul", "Glaze Circuit"), ("salt-archive", "Salt Archive"), ("montreal", "Frostwheel")],
-        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings, exposed-approaches or sightlines.")
+        "relay" => [("depot", "Switchyard"), ("kestrel-cableway", "Kestrel Cableway"), ("cape-town", "Spindle Quay")],
+        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings, exposed-approaches, sightlines or relay.")
     };
 
     internal static void Write(string suite, string baseline, string output, string? candidate, string? navReport)
@@ -29,6 +30,8 @@ internal static class OpeningRaces
             var sectors = selected.Select(s => MeasureSector(catalog.Get(s.Key), s.Name)).ToArray();
             if (suite == "sightlines")
                 return new { serverSha256 = assembly, geometrySha256, sectors, frostwheelCentre = MeasureCentre(catalog.Get("montreal")) };
+            if (suite == "relay")
+                return new { serverSha256 = assembly, geometrySha256, sectors, spindleQuayCentre = MeasureCentre(catalog.Get("cape-town")) };
             return new { serverSha256 = assembly, geometrySha256, sectors };
         }
         object ReadBaseline()
@@ -46,6 +49,8 @@ internal static class OpeningRaces
                 throw new InvalidDataException("The recorded baseline belongs to a different sector suite.");
             if (suite == "sightlines" && !capture.TryGetProperty("frostwheelCentre", out _))
                 throw new InvalidDataException("The sightlines baseline requires a Frostwheel centre measurement.");
+            if (suite == "relay" && !capture.TryGetProperty("spindleQuayCentre", out _))
+                throw new InvalidDataException("The relay baseline requires a Spindle Quay centre measurement.");
             return capture.Clone();
         }
         var report = new
