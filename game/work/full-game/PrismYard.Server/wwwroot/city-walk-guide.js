@@ -16,6 +16,7 @@ import {overflowWalk} from "./cloudbell-overflow-walk.js";
 import {quayWalk} from "./harbor-quay-walk.js";
 import {weaverWalk} from "./reedline-weaver-walk.js";
 import {saltWalk} from "./saffron-salt-walk.js";
+import {gaugeWalk} from "./tideglass-gauge-walk.js";
 
 const walks = {
   tokyo: marketWalk,
@@ -35,7 +36,8 @@ const walks = {
   "cloudbell-conservatory": overflowWalk,
   "reedline-conservatory": weaverWalk,
   "kiln-arcade": glazeWalk,
-  "rain-gardens": seedWalk
+  "rain-gardens": seedWalk,
+  "tideglass-works": gaugeWalk
 };
 
 export const walkDestinations = Object.entries(walks).map(([world, walk]) => ({world, city:walk.city}));

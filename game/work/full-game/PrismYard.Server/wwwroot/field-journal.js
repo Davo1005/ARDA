@@ -1,4 +1,4 @@
-import {landmarkRows} from "./journal-landmarks.js";
+import {journalMatcher, landmarkRows} from "./journal-landmarks.js";
 import {walkDestinations} from "./city-walk-guide.js";
 
 // Each stamp uses the authored room centre from the current arena. A separate
@@ -24,7 +24,7 @@ export function journalPlaceForWorld(world) {
 const prefix = "arda.field-journal.v1.";
 const stampKey = place => prefix + place.world + "." + place.room;
 
-export function connectFieldJournal({button, panel, list, progress, status, filter, landmarkSearch, instruction, empty, latestPostcard, photoViewer, travel, describeWalk}) {
+export function connectFieldJournal({button, panel, list, progress, status, filter, landmarkSearch, walkSearch, instruction, empty, latestPostcard, photoViewer, travel, describeWalk}) {
   let stamps = new Set();
   const sessionOnly = new Set();
   let currentWorld, currentCity, hasScenicView, target, sceneReady, loadFailed, destinations;
@@ -53,6 +53,7 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
     const landmarksOnly = filter.value === "landmarks";
     panel.classList.toggle("journal-landmarks", landmarksOnly);
     landmarkSearch.hidden = !landmarksOnly;
+    walkSearch.hidden = !walksOnly;
     list.classList.toggle("journal-album", album);
     instruction.hidden = walksOnly || landmarksOnly || !latestPostcard.hidden;
     if (!latestPostcard.hidden) {
@@ -73,7 +74,16 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
       return;
     }
     let visible = places;
-    if (walksOnly) visible = walkDestinations.filter(p => p.world === currentWorld || destinations?.has(p.world));
+    if (walksOnly) {
+      visible = walkDestinations.filter(p => p.world === currentWorld || destinations?.has(p.world));
+      if (walkSearch.value.trim()) {
+        const matches = journalMatcher(walkSearch.value);
+        visible = visible.filter(place => {
+          const walk = describeWalk(place.world);
+          return matches([place.city, walk.label, ...walk.stops.map(stop => stop.name)].join(" "));
+        });
+      }
+    }
     if (album) visible = places.filter(place => stamps.has(place.room));
     if (filter.value === "remaining") visible = places.filter(place => !stamps.has(place.room));
     const rows = visible.map(place => {
@@ -155,7 +165,7 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
     list.replaceChildren(...rows);
     empty.hidden = rows.length > 0;
     if (!rows.length) {
-      if (walksOnly) empty.textContent = "No guided walks are available here.";
+      if (walksOnly) empty.textContent = walkSearch.value.trim() ? "No matching walks." : "No guided walks are available here.";
       else empty.textContent = album ? "Earn a stamp to add its photograph to your album." : "You have a stamp from every place in the journal.";
     }
     for (const key of ["photo", "walk", "destination"]) {
@@ -174,6 +184,7 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
 
   filter.addEventListener("change", render);
   landmarkSearch.addEventListener("input", render);
+  walkSearch.addEventListener("input", render);
   button.addEventListener("click", () => {
     if (!panel.hidden) { collapse(); return; }
     readStamps();

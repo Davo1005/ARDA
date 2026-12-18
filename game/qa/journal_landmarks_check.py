@@ -69,6 +69,15 @@ def check(browser, origin, folder, touch):
             page.locator("#journal-filter").select_option("landmarks")
             search.fill("")
             expect(page.locator("button[data-landmark]")).to_have_count(len(views))
+        search.fill(landmark["note"])
+        clue = page.locator(f'button[data-landmark="{world}"] p')
+        expect(clue).to_have_text(landmark["note"])
+        expect(page.locator("button[data-landmark]")).to_have_count(1)
+        if world == "yerevan":
+            search.fill("eight spokes")
+            expect(clue).to_be_visible()
+            clue.scroll_into_view_if_needed()
+            page.screenshot(path=folder/"clue.png")
         # Players can omit accents and mix words from the landmark and city in either order.
         parts = [landmark["name"].split()[-1], worlds[world]]
         query = unicodedata.normalize("NFD", "  ".join(parts).upper())
@@ -102,7 +111,7 @@ def check(browser, origin, folder, touch):
         assert page.evaluate("scenicFrame.pose") == base_pose
         assert page.locator("#world").input_value() == "kiln-arcade"
     assert not errors
-    result = {"viewport":viewport,"worlds":cards,"departure":base_pose,"searchedCityAndLandmark":len(cards),"returnedWithOriginalLens":True,"browserErrors":errors}
+    result = {"viewport":viewport,"worlds":cards,"departure":base_pose,"searchedCityAndLandmark":len(cards),"searchedClues":len(cards),"returnedWithOriginalLens":True,"browserErrors":errors}
     (folder/"results.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     context.close()
     print(f"PASS {viewport['width']}px: all 24 landmark images, arrivals, PNG captions and camera returns",flush=True)

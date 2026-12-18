@@ -260,6 +260,7 @@ dialog dd{margin:0;font-size:14px}
 .journal-header label { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
 #journal-filter { width: auto; margin: 0; }
 #journal-landmark-search { margin: 0 0 8px; min-height: 44px; font-size: 16px; }
+#journal-walk-search { flex: 1 1 220px; min-width: 0; margin: 0; min-height: 44px; font-size: 16px; }
 #journal-latest-empty { margin: 4px 0 0; }
 #journal-postcard-open {
   display: inline-flex; align-items: center; gap: 12px; max-width: 100%;
@@ -311,7 +312,7 @@ dialog dd{margin:0;font-size:14px}
 #journal-places strong { font-size: 14px; }
 #journal-places span { font: 11px/1.5 var(--mono); color: var(--muted); }
 #journal-places .journal-stamped span { color: var(--cyan); }
-#inspect-panel:has(#field-journal.journal-landmarks:not([hidden])) #inspect-arrival { display: none; }
+#inspect-panel:has(#field-journal:is(.journal-landmarks,.journal-walks):not([hidden])) #inspect-arrival { display: none; }
 #field-journal.journal-landmarks #journal-places {
   grid-template-columns: repeat(auto-fit, minmax(min(218px, 100%), 1fr));
   gap: 6px;
@@ -427,6 +428,7 @@ dialog dd{margin:0;font-size:14px}
   #inspect-panel > :not(.inspection-frame):not(#field-journal) { flex: none; }
   #inspect-panel .inspection-frame { flex: 1 1 0; height: 0; min-height: 64px; }
   #field-journal { min-height: 60px; flex-shrink: 1; }
+  #field-journal.journal-walks { max-height: min(42dvh, 340px); padding: 6px 8px; }
   #inspect-touch, #inspect-touch > div { display: flex; align-items: center; gap: 5px; }
   #inspect-touch { flex-wrap: wrap; justify-content: space-between; margin-top: 8px; }
   #inspect-pace { width: 76px; height: 44px; margin: 0; padding: 0 3px; font-size: 14px; }
@@ -435,6 +437,10 @@ dialog dd{margin:0;font-size:14px}
 }
 
 @media (pointer: coarse) and (max-width: 520px) {
+  #field-journal.journal-walks li { align-items: center; }
+  #field-journal.journal-walks li > span { grid-column: 1; }
+  #field-journal.journal-walks .journal-actions { grid-column: 2; grid-row: 1 / 3; }
+  #field-journal.journal-walks button { margin-top: 0; }
   #inspect-panel[open] { width: calc(100vw - 12px); max-width: calc(100vw - 12px); padding: 8px; }
   .inspect-toolbar { gap: 4px 6px; justify-content: flex-start; margin-bottom: 6px; }
   .inspect-toolbar > button { min-height: 44px; padding-inline: 9px; }

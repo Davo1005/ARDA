@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "tideglass-works": "Gauge walk",
     "rain-gardens": "Seed walk",
     "kiln-arcade": "Glaze walk",
     "cloudbell-conservatory": "Overflow walk",
@@ -110,17 +111,37 @@ def check(browser, origin, width, height, output):
         }""")
         assert initial["firstButtonFullyVisible"] and initial["journalCanvas"]>=64 and initial["arrowsReachable"], initial
         # The last walk can be brought into view inside the scrolling journal and tapped.
-        action("rain-gardens").scroll_into_view_if_needed()
-        assert action("rain-gardens").evaluate("""b => {
+        action("tideglass-works").scroll_into_view_if_needed()
+        assert action("tideglass-works").evaluate("""b => {
             const r=b.getBoundingClientRect(), p=b.closest('#field-journal').getBoundingClientRect();
             return r.height>=44 && r.top>=p.top && r.bottom<=p.bottom+1 &&
                 b.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
         }""")
-        photo("seed-directory")
+        photo("gauge-directory")
     else:
         menu.focus()
         page.keyboard.press("Tab")
+        expect(page.locator("#journal-walk-search")).to_be_focused()
+        page.keyboard.press("Tab")
         assert page.evaluate("document.activeElement.dataset.walk") == "tokyo"
+
+    search = page.get_by_role("searchbox", name="Find a city, walk or stop")
+    search.fill("unlisted checkpoint")
+    expect(rows).to_have_count(0)
+    expect(page.locator("#journal-empty")).to_have_text("No matching walks.")
+    for query, world in [("montreal BICYCLE", "montreal"), ("110 cm gauge", "tideglass-works")]:
+        search.fill(query)
+        expect(rows).to_have_count(1)
+        expect(action(world)).to_be_visible()
+        expect(search).to_be_focused()
+    photo("search-walk")
+    journal("landmarks")
+    expect(search).to_be_hidden()
+    expect(page.locator("#journal-landmark-search")).to_have_value("")
+    journal("walks")
+    expect(search).to_have_value("110 cm gauge")
+    search.fill("")
+    expect(rows).to_have_count(len(ROUTES))
 
     # A world without a stamp still has a round trip in the directory.
     start("saffron-tideworks", "Saffron Tideworks")
@@ -141,6 +162,12 @@ def check(browser, origin, width, height, output):
 
     start("rain-gardens", "Rain Gardens")
     expect(stop).to_have_text("Stop 1 of 4 · Seed packet cabinet")
+    activate(back)
+    ready(page, "Seoul")
+    assert pose() == original
+
+    start("tideglass-works", "Tideglass Works")
+    expect(stop).to_have_text("Stop 1 of 4 · Sea-green float · 60 cm")
     activate(back)
     ready(page, "Seoul")
     assert pose() == original
@@ -251,7 +278,8 @@ def check(browser, origin, width, height, output):
 
     for world, city, room_id in (("melbourne", "Melbourne", "book-exchange"),
                                  ("kiln-arcade", "Kiln Arcade", "mosaic-setters-workshop"),
-                                 ("rain-gardens", "Rain Gardens", "seed-exchange")):
+                                 ("rain-gardens", "Rain Gardens", "seed-exchange"),
+                                 ("tideglass-works", "Tideglass Works", "float-gauging-channel")):
         page.route("**/api/arena?world=" + world, without_room(room_id))
         journal("walks")
         activate(action(world))

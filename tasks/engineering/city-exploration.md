@@ -523,10 +523,18 @@ Seed walk follows the four reading points from the packet cabinet through the tr
 
 Visit Arch Tracing Yard leads to the west gate. Inside, the seven cut stones sit beside a full-size tracing with a suspended plumb bob. Both teams walked from the passage to the camera obscura and in the opposite direction. The expanded camera offers a framing grid across all 24 worlds. [Yard photographs](../../game/verification/arda-worlds/opal-arch-tracing-yard/yard-walk.jpg) · [Player routes](../../game/verification/arda-worlds/opal-arch-tracing-yard/two-player-route.json) · [Release checks](../../game/verification/arda-worlds/opal-arch-tracing-yard/playtest.json)
 
-## Next in line
+## Gauge walk and journal search
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | TIDEGLASS-GAUGE-WALK | World design · Exploration UI · PM 10 | From the south approach, read the 60 cm and 110 cm floats, cross the raised timber deck and descend the north ramp toward Float Hall. Choose distinct reading stops with room to turn. Verify the walk from both teams and the journal on keyboard and portrait touch. |
+| JOURNAL-SEARCH-WALKS | Exploration UI · PM 10 | In Guided walks, search across the available cities, route names and stops. Open a matching walk, resume from a checkpoint and clear a missed search. Check keyboard and portrait touch, including unaccented spellings and independent landmark searches. |
+| JOURNAL-LANDMARK-CLUES | Exploration UI · PM 10 | Search the visual clues in all 24 worlds, for example “eight spokes”. Show the matching clue on its result, travel to the landmark and return with the original camera and lens. |
 
-The four-stop route study follows both measuring staffs, the raised crossing and the entrance to Float Hall. Two players walked the signed path in both directions. The 2× lens made the small numerals legible on a 320-pixel phone. Next, wire the route into Guided walks and test journal starting, resuming and completion. [Route study](../../game/verification/arda-worlds/tideglass-float-channel/gauge-walk-study.json) · [Staff readings](../../game/verification/arda-worlds/tideglass-float-channel/gauge-reading-study.jpg) · [Two players at the crossing](../../game/verification/arda-worlds/tideglass-float-channel/gauge-walk-peers.png)
+The journal now finds 19 walks by city, title or stop and 24 landmarks by clue. Both teams traversed the four stops in both directions. [Images](../../game/verification/arda-worlds/tideglass-gauge-walk/gauge-walk.jpg) · [Reading checks](../../game/verification/arda-worlds/tideglass-gauge-walk/reading-proof.json) · [Route](../../game/verification/arda-worlds/tideglass-gauge-walk/two-player-route.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| FRONTLINES | Environment · Navigation · Gameplay · QA | Rework all 24 existing sectors for the resistance and machine conflict. Preserve districts and controls, match cover and ramps to physics, verify team routes and bots, test rendering and opt-in sound, compare identical views and document limits for every sector. |

@@ -214,7 +214,8 @@ const journal=connectFieldJournal({
   button:element("journal-toggle"), panel:element("field-journal"), list:element("journal-places"),
   progress:element("journal-progress"), status:element("journal-status"),
   filter:element("journal-filter"), instruction:element("journal-instruction"), empty:element("journal-empty"), latestPostcard:element("journal-latest"),
-  landmarkSearch:element("journal-landmark-search"), photoViewer, travel:travelFromJournal, describeWalk:world=>walkGuide.describe(world)
+  landmarkSearch:element("journal-landmark-search"), walkSearch:element("journal-walk-search"),
+  photoViewer, travel:travelFromJournal, describeWalk:world=>walkGuide.describe(world)
 });
 const walkGuide=connectCityWalk({
   button:element("station-walk-toggle"), panel:element("station-walk"), stop:element("station-walk-stop"),

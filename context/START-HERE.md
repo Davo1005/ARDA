@@ -14,7 +14,7 @@
 
 **Field journal → Landmarks** բաժնում ընտրիր լուսանկարը՝ հենց այդ տեսարժան վայրի դիմաց հայտնվելու համար։ Երևանի կայարանի թևավոր անիվից կարող ես անցնել Մոնրեալի անվագործի ժամացույցի մոտ, հետո **Back to Yerevan** կոճակով վերադառնալ նույն դիրքին ու խոշորացմանը։ Ցանկում կան բոլոր 24 աշխարհները։ **Find a city or landmark** դաշտում գրիր քաղաքի կամ տեսարժան վայրի անվան մի մասը։ Օրինակ՝ `montreal clock` որոնումը գտնում է Մոնրեալի անվագործի ժամացույցը։ [Որոնումը հեռախոսով](../game/verification/arda-cities/montreal-transom-studio/search-phone.png) · [Լուսանկարների ցանկը](../game/verification/arda-worlds/kiln-glaze-walk/landmarks-desktop.png) · [Ցանկը հեռախոսով](../game/verification/arda-worlds/kiln-glaze-walk/landmarks-phone.png)։
 
-**Field journal → Guided walks** բաժնում կա 18 զբոսանք։ Ուղեցույցը բացելիս սլաքն ու հեռավորությունը ցույց են տալիս հաջորդ կետը՝ մինչև առաջին քայլը։
+**Field journal → Guided walks** բաժնում կա 19 զբոսանք։ Որոնիր անունով կամ կանգառով։ Ուղեցույցը բացելիս սլաքն ու հեռավորությունը ցույց են տալիս հաջորդ կետը՝ մինչև առաջին քայլը։
 
 Զբոսնելիս մոտեցիր տեսարժան վայրին ու նայիր դրա կողմը։ Խաղը ցույց կտա անունը և մի մանրուք, որը կարող ես գտնել կադրում։ Երևանում փորձիր հաշվել կայարանի թևավոր անիվի ութ ճաղերը։ Մելբուռնում փնտրիր A և R տառերի միջև հինգ ոսկեգույն գծերը։ Խաղային տեսարանի վրա սեղմիր **P**, որ քայլելիս պահես հենց այդ պահին երևացող կադրը՝ վայրի անունով։ Հեռախոսով օգտվիր **Save postcard** կոճակից։ **Scenic view** կոճակն անմիջապես տանում է նույն դիրքը։ [P ստեղնով պահված 24 բացիկները](../game/verification/arda-worlds/cloudbell-fern-nursery/world-postcards.jpg) · [24 տեսարժան վայրերի կադրերը](../game/verification/arda-worlds/scenic-field-notes/landmarks.jpg) · [Առաջին այցը հեռախոսով](../game/verification/arda-worlds/scenic-field-notes/walk-in-phone.png)։
 
@@ -114,7 +114,7 @@
 
 Բացիր [Tideglass Works-ը](http://127.0.0.1:5081/?world=tideglass-works), ընտրիր **Explore world → Visit Float Gauging Channel**։ Ձախ ավազանի կանաչ լողանի բրոնզե օղակը ջրի հետ նույն բարձրության վրա է՝ 60 սմ։ Աջ ավազանի սաթագույն լողանը ցույց է տալիս 110 սմ։ **2×** կոճակով մոտիկից երևում են չափաձողերի թվերն ու սլաքները։ Երկու ավազանների արանքում փայտե կամրջակն է։ Հյուսիսային թեքահարթակով իջնելիս արահետը տանում է դեպի լողանների սրահ։ **Scenic view**-ը վերադարձնում է պրիզմայի մոտ։ [Կայանը խաղացողի աչքերով](../game/verification/arda-worlds/tideglass-float-channel/channel-walk.jpg) · [Երկու լողանները հեռախոսով](../game/verification/arda-worlds/tideglass-float-channel/phone.png)։
 
-Հաջորդ **Gauge walk** զբոսանքի համար երկու թիմով փորձարկվել է չորս կանգառ․ կանաչ լողան, սաթագույն լողան, փայտե կամրջակ և Float Hall։ Հեռախոսի նեղ էկրանին երկու չափաձողերի թվերը հստակ կարդացվում են 2× խոշորացմամբ։ Հաջորդ թողարկման գործը երթուղին **Guided walks** ցանկում բացելն ու օրագրից շարունակելը ստուգելն է։ [Երթուղու փորձարկումը](../game/verification/arda-worlds/tideglass-float-channel/gauge-walk-study.json) · [Չափաձողերի կադրերը](../game/verification/arda-worlds/tideglass-float-channel/gauge-reading-study.jpg)։
+**Gauge walk** զբոսանքը հասանելի է օրագրում։ Երկու թիմով անցել ենք կանաչ և սաթագույն լողաններից մինչև կամրջակ ու Float Hall։ Հեռախոսով թվերը կարդալու համար օգտվիր 2× խոշորացումից։ [Կադրեր](../game/verification/arda-worlds/tideglass-gauge-walk/gauge-walk.jpg) · [Փորձարկում](../game/verification/arda-worlds/tideglass-gauge-walk/two-player-route.json)։
 
 ## Rain Gardens-ի սերմերի փոխանակման տաղավարը
 
