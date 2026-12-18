@@ -12,17 +12,50 @@ The canonical project is [PrismYard.Server](../game/work/full-game/PrismYard.Ser
 
 ### Verify a checkout
 
-From the repository root:
+Use the repository root containing `AGENTS.md`, `finance`, `game` and `tools`. The [new computer guide](START-HERE.md) uses 5081 so the saved links open the right server. The launcher defaults to 5080 when the port is omitted.
 
 ```text
+dotnet --list-sdks
 dotnet build game/work/full-game/PrismYard.Server
 python tools/run_local.py --check-drafts
-python tools/run_local.py --port 5080
+python tools/run_local.py --port 5081
 ```
 
-Open the root page and check the 66-second Last Hope film, Skip and the ARDA lobby. Open an original city through Explore, walk, turn and return with Escape. The local health check is `GET /health`; `GET /api/worlds` lists all 24 maps. For a room check, create separate test accounts in separate browser profiles, verify them from the local mailbox, use the same invite, then check a player's movement and the returning guest from both screens. Use a fresh `--data-dir` for independent trials.
+Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Cinder Library](http://127.0.0.1:5081/?world=cinder-library), skip the film and select **Explore world → Visit front line**. The next action should be **Visit crossing**. The [comparison page](../game/verification/arda-worlds/canopy/index.html#sector-10) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
 
-On Windows, the SQLite C API is supplied by the operating system. On Linux the Python launcher exposes the installed `libsqlite3` to the game under the native import name from the recorded build. Use a .NET 10 SDK environment with access to loopback. A Codex environment that cannot expose a browser can still build the server, inspect its HTTP responses and validate the drafts.
+Windows supplies SQLite. On Linux, install the system SQLite 3 library and run the launcher with `python3`. The launcher sets loopback mail and uses `ARDA/local-game` beneath the user's local application data directory. A separate trial can use `--data-dir .local-check/test-profile`. Direct Windows starts without path overrides use `PrismYard/full-game` instead. Browser preferences and journals depend on the browser profile and origin, including the port. Keep private data outside Git.
+
+To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
+
+### Cinder Library prototype
+
+The [Canopy build](../game/verification/arda-worlds/canopy/README.md) at `a8159ac` is the baseline. The next ticket is [CINDER-BINDERY](../tasks/engineering/city-exploration.md#next-in-line). No scratch folder or previous chat is required. [Map](../game/work/full-game/PrismYard.Server/wwwroot/assets/maps/cinder-library.json) · [Server and client cover](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json) · [Art](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontline-art.js) · [Map revisions](../game/work/full-game/PrismYard.Server/ArenaVersion.cs).
+
+To reproduce the isolated layout trial from the repository root, publish the unchanged baseline first. The local output directories below can be recreated on a new machine.
+
+```text
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/baseline
+```
+
+Append this one entry to `cinder-library.cover` in the source file `game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json`. Keep the existing four solids and three walk surfaces. The coordinates and dimensions are in metres.
+
+```json
+{"x": 6.9, "z": -20.9, "w": 1.15, "d": 0.72, "h": 1.85}
+```
+
+Publish the edited game and run the route checks. The last comparison uses Node.js, tested with version 24. The game itself runs without Node.
+
+```text
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/candidate
+dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --balance .local-check/baseline .local-check/candidate .local-check/balance.json
+dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --frontlines .local-check/candidate .local-check/routes.json
+dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --places .local-check/candidate
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/baseline/wwwroot .local-check/candidate/wwwroot .local-check/paths.json
+```
+
+The isolated trial reduced exposed pairs from three to zero. Cyan 7 could previously see Amber 4, 6 and 8. All 16 grid distances to the deck remained unchanged and the four recorded walk directions matched for 1,680 frames. This is a layout proposal. Before release, finish the human bindery and machine relay artwork, verify both reading hall approaches and the [paper court](../game/verification/arda-worlds/cinder-endpaper-court/), and check bot rooms, side-swapped races, visibility and rendering costs. Capture paired views and update the ticket. The existing Canopy race suite covers its four named sectors only.
+
+### Movement and city checks
 
 For the retained movement regression:
 

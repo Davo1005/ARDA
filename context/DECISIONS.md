@@ -1,5 +1,15 @@
 # Founder decisions and open commitments
 
+## December 18 · All 24 sectors
+
+The founder wants each existing environment to tell a distinct story about human resistance to AI control. Preserve the original gameplay, entrances, furnishings and guided walks. Use original or licensed art and fictional names for new scenes and player-facing text. Preserve legacy map keys and saved links. Keep ambience and footsteps muted on first launch and honour the player's independent audio settings.
+
+CO coordinates the team in the founder's single visible chat and reports in Armenian. Continue from the [active queue](../tasks/engineering/city-exploration.md#next-in-line). Check the latest instructions for a pause before continuing. When moving between machines, fetch the current branch and check for other active work before editing. Git carries the project handoff. Existing chats, running servers, private profiles and schedules stay in their original environments.
+
+Verify both teams' routes, cover and collisions, bot movement, sightlines, rendering costs and before/after views. Record the results and remaining limits with the task. Push verified game and context changes together to GitHub under the founder's standing instruction. Public game hosting remains separate.
+
+The [Canopy release](../game/verification/arda-worlds/canopy/README.md) is the December 18 checkpoint. Its 19 exposed pairs across 24 sectors include the three at Cinder Library. The [bindery prototype](TECHNICAL.md#cinder-library-prototype) is pending. Human win rates remain unmeasured.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)
