@@ -27,6 +27,35 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Porter checks
+
+In [Rosevault](http://127.0.0.1:5081/?world=yerevan) open **Explore world → Visit front line → Visit crossing → Cover view**. Both directions lead to the clock at four. Back to route restores the entrance you selected. The [two-sided album](../game/verification/arda-worlds/porter/index.html#5) works offline. [Porter results](../game/verification/arda-worlds/porter/README.md) cover the station, the truck and the survey cabinet under the bridge.
+
+The following examples run from the repository root with the .NET 10 SDK. For the optional Python browser checks install the Playwright package and Chrome. Use a separate directory for each publication. Serve the current build on 5081 and the preceding Brass checkout (`50d566a`) on 5082 with its own data. The examples use `.local-check/review` for Porter and `.local-check/brass-player` for the previous publication.
+
+```text
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet run --project game/qa/BotNavigationChecks -c Release --no-build -- .local-check/review/wwwroot .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release --no-build -- --moving-sight opal-viaduct .local-check/brass-player .local-check/review .local-check/moving-sight.json
+dotnet run --project game/qa/BotNavigationChecks -c Release --no-build -- --openings --suite openings game/verification/arda-worlds/porter/races.json .local-check/races.json .local-check/review .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release --no-build -- --openings --suite dispatch game/verification/arda-worlds/porter/truck-races.json .local-check/dispatch.json .local-check/review .local-check/navigation.json
+python game/qa/platform_cover_check.py http://127.0.0.1:5082 http://127.0.0.1:5081 .local-check/platform-check
+python game/qa/coil_rack_check.py http://127.0.0.1:5082 http://127.0.0.1:5081 .local-check/truck-check
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/porter-tour --phase frames --both-sides
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/station-replay --world yerevan --output .local-check/porter-tour/performance.json --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+The moving sight check uses the candidate server for both maps. It tests 360 ticks at 60 Hz across 64 pairs, two deck assignments and two sight directions. It writes the result before failing any added sight or changed player position. Compare the screened count to the saved receipt as well. Use `yerevan` and `tokyo` for unchanged movement and sight controls. For separate before and after server binaries follow the opening race protocol below.
+
+Use the new cover reference with the existing instrument, outpost and district stops. The commands below use the tour directory created by the frames pass.
+
+```text
+python -c "from pathlib import Path; import shutil; p=Path('.local-check/porter-tour'); root=Path('game/verification/arda-worlds'); [shutil.copyfile(root/v/name,p/name) for v,name in [('porter','cover.json'), ('brass','machine.json'), ('capstan','districts.json')]]"
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/porter-tour --phase desktop --districts --covers --crew --crew-reference game/verification/arda-worlds/enamel --machines
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/porter-tour --phase phone --districts --covers --crew --crew-reference game/verification/arda-worlds/enamel --machines
+```
+
 ### Brass checks
 
 [Brass](../game/verification/arda-worlds/brass/README.md) adds a machine stop to the opposite end of the tour from the crew stop. The 24 [instrument diagrams](../game/work/full-game/PrismYard.Server/wwwroot/assets/machine-panels.js) sit in the existing solid. [Machine log](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) and Crew mark use the same zoom framing. Both are optional detours in Explore. The [two Switchyard panels](../game/verification/arda-worlds/brass/switch.json) retain their west edge. The interlock camera still aims at the centre of panel 7, so its heading changes by about 1.44°. Use the new cover reference.

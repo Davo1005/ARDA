@@ -897,7 +897,8 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const machine=automaton(profile.machine,key);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2);
-  const custom=key==="cinder-library" ? bookCase :
+  const custom=key==="yerevan" ? base.platformBarrier :
+    key==="cinder-library" ? bookCase :
     ["tideglass-works","reedline-conservatory","harbor"].includes(key) ? recoveredScreen :
     ["seoul","salt-archive"].includes(key) ? salvageWall :
     ["depot","kestrel-cableway"].includes(key) ? relayScreen :

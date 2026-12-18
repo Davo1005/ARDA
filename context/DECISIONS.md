@@ -12,7 +12,9 @@ The [Capstan release](../game/verification/arda-worlds/capstan/README.md) adds C
 
 Each human outpost now carries a distinct enamel plate. Crew mark and the low 2× view are optional Explore stops. Retain the Saffron winch and Breakwater landing. The proposed alternatives either advanced first sight for moving players or blocked an existing walk. [Brass](../game/verification/arda-worlds/brass/README.md) retains the visible truck body and removes faces hidden inside it.
 
-The twenty-four machine displays correspond to the human outposts. Keep the panels silent and outside the match HUD. Widening two existing rail screens shortened initial exposure while preserving the signed walk. Leave the four direct starting lines open where blocking them would stop travel. The next scene is the Rosevault platform, where all auxiliary shutters still share one model.
+The twenty-four machine displays correspond to the human outposts. Keep the panels silent and outside the match HUD. Widening two existing rail screens shortened initial exposure while preserving the signed walk. Leave the four direct starting lines open where blocking them would stop travel.
+
+[Porter](../game/verification/arda-worlds/porter/README.md) keeps the station's seven cover volumes, concrete bases and amber edge lamps. The clock and radio share the existing Cover view. Use fictional lettering for the station board in the next pass. Keep the legacy map key and saved links. The survey cabinet at Opal Viaduct sits 0.9 m off the centreline at z = −6 m. The version at −8 m delayed one seat on both deck marks despite an unchanged median. Compare individual travel times, distances and moving visibility when reviewing new cover.
 
 ## December 15 city work
 

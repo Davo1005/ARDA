@@ -1,3 +1,4 @@
+import {platformBarrier} from "./platform-barriers.js";
 import {finishStationMesh} from "./station-meshes.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import {addStationWaitingRoom} from "./waiting-room.js";
@@ -46,7 +47,7 @@ const {skylineUrl, skylineFallbackMeshIds, ...station} = addPottersLane(furnishS
 const furnishedStation=addStationWaitingRoom(addStationWalkSigns(addClockmakersRoom(station)));
 const fallback = {
   ...furnishedStation, meshes:furnishedStation.meshes.map(finishStationMesh),
-  viewFaces:stationView
+  viewFaces:stationView, platformBarrier
 };
 
 let panorama;

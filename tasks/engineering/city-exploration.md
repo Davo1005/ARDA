@@ -699,10 +699,18 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | QUAY-HATCH | Environment art · QA | [46 isolated views](../../game/verification/arda-worlds/brass/quay.json) localised the change to the hatch. Access beside the tug and 22 pier walks remained clear. |
 | MACHINE-LOG | Web client · Environment art | [24 two-sided diagrams](../../game/verification/arda-worlds/brass/machine.json) in the existing machine bodies. Both tour orders, camera height, zoom, saved postcards and route returns passed on [keyboard](../../game/verification/arda-worlds/brass/tour-1120.json) and [touch](../../game/verification/arda-worlds/brass/tour-320.json). |
 
+## December 18 · Porter
+
+| Ticket | Owner | Outcome |
+|---|---|---|
+| ROSEVAULT-PLATFORM | Environment art · QA | Seven distinct fittings share the existing footprints. The [two sides of the relay](../../game/verification/arda-worlds/porter/index.html#5) are visible at the platform. All 42 sampled outlines and 78 actor masks match Brass. |
+| COIL-REVERSE | Rendering · QA | [Truck and undercarriage](../../game/verification/arda-worlds/porter/coil-summary.json) saved 222 vertices on the reverse 3× view on each path. The 20 views saved 8,472 multi-draw vertices and 6,360 ordinary ones. Multi-draw uses one extra range. |
+| OPAL-APPROACH | Navigation · Gameplay | An offset [survey cabinet](../../game/verification/arda-worlds/porter/opal-cabinet.jpg) shortens the first mutual sight window from 137 to 28 ticks on both deck assignments. The starting pair remains visible. All 32 seat/mark trips and 128 first contacts match. The [moving check](../../game/verification/arda-worlds/porter/sight-opal-viaduct.json) follows both directions over six seconds. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| ROSEVAULT-PLATFORM | Environment art · QA | The station uses the same shutter for each auxiliary solid. Give the platform ends individual signs, repaired ticket slots and the old relay cable. Keep the corrected concrete base, amber guide light, solid bounds, saved camera, station walks and actor visibility. Compare both platform directions and all three detail levels. |
-| COIL-REVERSE | Rendering · QA | Investigate the extra 450 vertices in [the reverse 3× view](../../game/verification/arda-worlds/brass/coil-rack.json). Compare grouping by shutter bay at frame boundaries, matching close views, shadow and actor masks. Keep the net gains on both paths. |
-| OPAL-APPROACH | Navigation · Gameplay | Review the one exposed pair under the railway. Test the duration of sight after moving, both team approaches, the cable and stranded car sightlines, and access to the survey van. Retain the current footprint unless the trial improves the combined result. |
+| ROSEVAULT-SIGN | Environment art · QA | The [second barrier](../../game/verification/arda-worlds/porter/barrier-1-near.jpg) frames the old place name. Letter the enamel board with the fictional station name Rosevault. Preserve mounting, proportions, readability from both approaches, mesh ID, legacy map key, opening film and guided stops. |
+| PLATFORM-COST | Rendering · QA | The seven barriers use 180 fewer triangles but [20 views](../../game/verification/arda-worlds/porter/views.json) submit 12,105 more vertices and four more calls. Test grouping by panel. Check both rendering paths against the clock, the ticket slots, all silhouettes and the shadow. |
+| OPAL-RETURN | Gameplay · Navigation | Test the centreline and opposite approach when players stop, crouch or cross the cabinet's sightline. The current [six-second test](../../game/verification/arda-worlds/porter/opal.json) follows standing deck routes. Retain the cable and car view, van access, both ground routes and all arrival times. |

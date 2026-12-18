@@ -198,7 +198,7 @@ const coverViews={
   "seoul": [-2.407, -21.057, 2, "Kiln vents", "The tile setters left two circular vents open. Orange light still leaks through the grilles."],
   "stockholm": [5.661, -4.914, 1, "Ferry receiver", "The ferry crew made the receiver visible from the brick lane. Its amber bars still carry a signal."],
   "tokyo": [6.557, -20.093, 2, "Courier lockers", "Two envelopes mark unopened compartments. Look above the market lockers for the mail gantry."],
-  "yerevan": [0.862, 0.312, 6, "Platform barrier", "The porters bolted the shutter to a concrete foot. A single amber lamp marks the end beside the tracks."]
+  "yerevan": [0.862, 0.312, 6, "Platform relay", "The clock stopped at four. The porters bridged the radio terminals with copper wire to keep one channel open."]
 };
 
 export function coverView(world,scene){

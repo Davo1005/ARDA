@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using PrismYard.Server;
 
-internal static class OpeningRaces
+internal static partial class OpeningRaces
 {
     private const int Rate = 60;
     private const string Protocol = "standing-deck-marks-v1";

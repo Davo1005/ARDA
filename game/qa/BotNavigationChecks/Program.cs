@@ -15,6 +15,12 @@ if (args is ["--encounters", var publication, var encounters])
     return 0;
 }
 
+if (args is ["--moving-sight", var sector, var oldBuild, var newBuild, var reportPath])
+{
+    await OpeningRaces.CompareMovingSight(sector, oldBuild, newBuild, reportPath);
+    return 0;
+}
+
 if (args.FirstOrDefault() == "--openings")
 {
     var paths = args[1..];

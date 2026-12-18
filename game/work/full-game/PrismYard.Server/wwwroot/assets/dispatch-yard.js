@@ -27,6 +27,12 @@ function omitBuriedSides(m,...sides){
 }
 
 function undercarriage(m,drum,courier){
+  // Each bumper pad and step is closed above its underside. Their bottoms are
+  // at most 0.37 m high on the courier, below a crouched eye on the lowest paving.
+  function lowPad(material,...dimensions){
+    box(m,material,...dimensions);
+    if(courier)m.faces.splice(m.faces.length-2,1); // Bottom is face 4 of 6.
+  }
   box(m,tyre,0,.191,0,.97,.198,.755);
   if(courier)omitBuriedSides(m,5);
   box(m,iron,0,.313,0,.988,.137,.88);
@@ -39,19 +45,21 @@ function undercarriage(m,drum,courier){
     drum(m,alloy,x,ry,0,r*.25,ry*.25,.965,8);
     for(const k of [-1,1]){
       const z=k*.461;
-      box(m,iron,s*.476,.158,z*.894,.048,.099,.128);
-      box(m,cream,s*.486,.231,z*.9,.027,.022,.106);
+      lowPad(iron,s*.476,.158,z*.894,.048,.099,.128);
+      lowPad(cream,s*.486,.231,z*.9,.027,.022,.106);
       box(m,s>0?cold:vermilion,s*.49,.366,k*.32,.018,.099,.167);
-      if(courier && s<0)omitBuriedSides(m,3);
-      box(m,amber,s*.49,.43,k*.32,.018,.028,.167);
       if(courier)omitBuriedSides(m,s>0?2:3);
+      box(m,amber,s*.49,.43,k*.32,.018,.028,.167);
+      // At the rear the inward lamp edge also enters the cargo rack.
+      if(courier && s<0)omitBuriedSides(m,3,k>0?0:1);
+      else if(courier)omitBuriedSides(m,2);
       const guard=(a,b)=>strut(m,iron,[x+a[0],a[1],z],[x+b[0],b[1],z],.023,.047);
       const y=ry*2+.024;
       guard([-.11,.198],[-.076,y]);
       guard([-.076,y],[.076,y]);
       guard([.076,y],[.11,.198]);
     }
-    box(m,iron,0,.156,s*.432,.402,.047,.092);
+    lowPad(iron,0,.156,s*.432,.402,.047,.092);
     box(m,alloy,0,.178,s*.44,.37,.012,.067);
     if(courier)omitBuriedSides(m,4);
   }
@@ -67,7 +75,7 @@ function undercarriage(m,drum,courier){
 function courierBody(m){
   // Compact cab and a deep parcel rack with one shutter caught halfway.
   box(m,paint,.294,.467,0,.39,.235,.88);
-  omitBuriedSides(m,4);
+  omitBuriedSides(m,2,4); // The rack uprights and chassis enclose the cab heel.
   solid(m,glass,[[.114,.569,-.422],[.477,.569,-.422],[.38,.872,-.391],[.114,.872,-.391],
     [.114,.569,.422],[.477,.569,.422],[.38,.872,.391],[.114,.872,.391]]);
   omitBuriedSides(m,2,4,5); // Windshield behind the rack, body and cab roof.

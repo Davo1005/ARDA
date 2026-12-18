@@ -1,4 +1,4 @@
-"""Compare isolated Enamel and candidate Coil Market builds with stock Chrome.
+"""Compare isolated baseline and candidate Coil Market builds with stock Chrome.
 
 Run: python game/qa/coil_rack_check.py BEFORE_URL AFTER_URL OUTPUT_DIR
 Both servers must serve the same scene except for the parcel truck.
@@ -20,8 +20,8 @@ RACK = r"""async () => {
       pending.push([this,loaded]);
     }
   };
-  const [{ArenaView},{worldTriangles},{SoftwareWorld}]=await Promise.all([
-    import('/arena.js'),import('/depot-renderer.js'),import('/world-renderer.js')
+  const [{ArenaView},{worldTriangles},{SoftwareWorld},{eyeHeight}]=await Promise.all([
+    import('/arena.js'),import('/depot-renderer.js'),import('/world-renderer.js'),import('/movement-stance.js')
   ]);
   const canvas=document.createElement('canvas');
   const width=640,height=360;
@@ -49,10 +49,10 @@ RACK = r"""async () => {
   gl.bindFramebuffer(gl.FRAMEBUFFER,saved);gl.deleteFramebuffer(fb);
   const actors=gpu.mechanics.draw.bind(gpu.mechanics);
   const shots={},masks={},samples={};
-  function pixels(renderer,camera,people,lens) {
+  function pixels(renderer,camera,people,lens,eye=1.33) {
     gpu.lastView=null;gpu.stillReady=false;
     ctx.clearRect(0,0,width,height);
-    renderer.draw(ctx,camera,people,camera.yaw,4500,height*1.25*lens,1.33,[],view.floorAt.heightAt);
+    renderer.draw(ctx,camera,people,camera.yaw,4500,height*1.25*lens,eye,[],view.floorAt.heightAt);
     return ctx.getImageData(0,0,width,height).data;
   }
   for(const side of [-1,1]) {
@@ -67,6 +67,13 @@ RACK = r"""async () => {
         for(const lens of [1,2,3])for(const [angle,pose] of [['flat',camera],['oblique',oblique]]) {
           const key=[side,path,detail,lens,angle].join('/');
           shots[key]=await hash(pixels(renderer,pose,[],lens));
+        }
+        // Check the lower sill and the two bumper corners from the native crouched eye.
+        const crouched={...oblique,y:view.floorAt.heightAt(oblique.x,oblique.z),crouching:true};
+        for(const lens of [1,2,3]){
+          shots[[side,path,detail,lens,'crouched'].join('/')]=await hash(pixels(renderer,crouched,[],lens,eyeHeight(crouched)));
+          // Deliberately lower than a native crouched camera to inspect the chassis edge.
+          shots[[side,path,detail,lens,'low-inspection'].join('/')]=await hash(pixels(renderer,oblique,[],lens,.38));
         }
         for(const [name,dx,dz,crouching] of [
           ['hidden',-.58,-1.05,true],['edge',-2.15,-1.05,false],['front',0,1.55,false]
@@ -151,7 +158,10 @@ def main():
         for i, (first, second) in enumerate(zip(rows, other)):
             if any(first[k] != second[k] for k in ("x","y","z","yaw","lens","detail","rgbaSha256")):
                 mismatches.append(f"fixed/{path}/{i}")
+        reverse_pair = [next(r for r in v if r["name"] == "Deck reverse" and r["lens"] == 3)
+                        for v in (rows, other)]
         fixed[path] = {
+            "reverseDeck3x": {k: [r[k] for r in reverse_pair] for k in ("vertices", "calls", "ranges")},
             "vertices": [sum(r["vertices"] for r in v) for v in (rows, other)],
             "calls": [sum(r["calls"] for r in v) for v in (rows, other)],
             "ranges": [sum(r["ranges"] for r in v) for v in (rows, other)],
@@ -175,7 +185,7 @@ def main():
     result = {"world":"Coil Market", "browser":version, "moduleSha256":[a["module"],b["module"]],
               "measurement":"Actual world GL_TRIANGLES submissions at 480x270, including ranges joined by the renderer. Fewer authored truck faces can also change which neighboring triangle chunks are submitted.",
               "truckTriangles":[a["triangles"],b["triangles"]], "cover":a["cover"], "accepted20":fixed,
-              "rack":{"size":[640,360], "sides":2, "angles":["normal","oblique"], "lenses":[1,2,3],
+              "rack":{"size":[640,360], "sides":2, "angles":["normal","oblique","crouched oblique","0.38 m inspection"], "lenses":[1,2,3],
                       "tiers":{"multi":[1,.5,0],"single":[1,.5,0],"canvas":["native shared detail"]},
                       "rgbaFrames":len(a["shots"]),"rgbaSha256":digest(a["shots"])},
               "bakedShadowSha256":a["shadow"], "maskComparisons":len(a["masks"]),
