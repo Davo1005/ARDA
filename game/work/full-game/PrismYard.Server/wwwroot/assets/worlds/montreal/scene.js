@@ -4,6 +4,7 @@ import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {greenDoorHome} from "./residence.js";
 import {repairStand,winterCycleWorkshop} from "./winter-cycle-workshop.js";
 import {materials} from "./materials.js";
+import {bayFour, fitPressRecovery, recoveryMaterials, winterMarket} from "./press-recovery.js";
 import {streetscape} from "./streetscape.js";
 import {marketHall} from "./market-hall.js";
 import {findTransomStudio, withTransomStudio} from "./transom-studio.js";
@@ -146,11 +147,11 @@ for(const b of layout.blocks.filter(b=>b.id.includes("maple"))) {
         }
     }
 }
-const parts=[streets,houses,market,stairs,tower,garden,...streetscape(layout),marketHall(layout),greenDoorHome(layout),winterCycleWorkshop(layout)];
+const parts=[streets,houses,market,winterMarket(),bayFour(),stairs,tower,garden,...streetscape(layout),marketHall(layout),greenDoorHome(layout),winterCycleWorkshop(layout)];
 // Turn the commuter across the street sightline and place it on its collision footprint.
 const mountedBike=repairStand();
 const stand=layout.blocks.find(block=>block.id==="velo-repair-stand");
-const cityWithoutStreetDetail ={materials,meshes:[...parts,mountedBike],
+const cityWithoutStreetDetail ={fitPressRecovery,materials:{...materials,...recoveryMaterials},meshes:[...parts,mountedBike],
     instances:[...parts.map(p=>instance(p.id,0,0,0)),instance(mountedBike.id,stand.x,0,stand.z,Math.PI/2)],
     explorePlace:{name:"Atelier du Vélo",x:23.1,z:-.65,yaw:Math.atan2(-.95,8.15)},
     drawBackground:drawMontrealHorizon,

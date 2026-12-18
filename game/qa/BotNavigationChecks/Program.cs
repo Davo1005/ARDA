@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--frostwheel-return", var frostwheelBuild, var frostwheelReport])
+{
+    await FrostwheelReturn.Write(frostwheelBuild, frostwheelReport);
+    return 0;
+}
+
 if (args is ["--ink-return", var inkBuild, var inkReport])
 {
     await InkReturn.Write(inkBuild, inkReport);

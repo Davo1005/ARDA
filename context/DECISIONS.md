@@ -24,6 +24,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Carbon](../game/verification/arda-worlds/carbon/README.md) reproduced the Coalclay stall in the exact-stop test driver. Keep 6 mm of clearance at affected intermediate test nodes. The 12 shipped bot steering trials passed, so player collision, movement and live steering stay as released. Preserve the press warning’s red diamond, gold edge and matching posted sheets in Ink Junction. Last edition and Print embargo have independent optional views. Keep the Delivery lane pose at z −23.75 for full 2× flywheel coverage. The new speaker array is purely visual. Background sound and footsteps remain opt-in.
 
+[Spindle](../game/verification/arda-worlds/spindle/README.md) gives the medics a gold-spoked clasp to match the rooftop marker. Keep the four chassis moulds empty under the jammed die. The two new views are optional. Market stoops frames both wheels at 1× and Rescue steps looks across the rear face of the press. Keep the strap inside the blanket silhouette and Bay 04 outside the arena. Use the existing 1× and 2× views plus actor masks to evaluate future cost reductions. The 59 m rescue path, both market doorways and the level bypass remain open.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

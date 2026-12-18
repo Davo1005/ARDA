@@ -18,10 +18,18 @@ STOPS = [
          position=(16.78, 1.4, -23, 1.577), result='cold-kilns.json'),
     dict(world='melbourne', city='Ink Junction', route_action=None, route_stop='Ink Junction',
          button='inspect-machine', origin='Print embargo', name='On air',
-         position=(3, 0, 17.65, 0), result='on-air.json'),
+         position=(3, 0, 17.65, 0), result='on-air.json',
+         next_action='Visit outpost', next_clues=('Press van · The hand press', 'Gold-edged sheets')),
     dict(world='melbourne', city='Ink Junction', route_action='Visit outpost', route_stop='Press van',
          button='inspect-crew', origin='Last edition', name='Delivery lane',
          position=(-2.75, 0, -23.75, -.25), result='delivery-lane.json'),
+    dict(world='montreal', city='Frostwheel', route_action=None, route_stop='Frostwheel',
+         button='inspect-crew', origin='Market wheel', name='Market stoops',
+         position=(-13, 0, -16.7, .77091), result='market-stoops.json',
+         next_action='Visit machine', next_clues=('Stamping press · ', 'angular die', 'Four empty chassis moulds')),
+    dict(world='montreal', city='Frostwheel', route_action='Visit machine', route_stop='Stamping press',
+         button='inspect-machine', origin='Press cycle', name='Rescue steps',
+         position=(13, 0, 9.25, -1.06795), result='rescue-steps.json'),
 ]
 
 
@@ -52,9 +60,7 @@ def inspect(browser, url, output, width, stop):
                         break
                     page.keyboard.press('Tab')
                 expect(button).to_be_focused()
-            else:
-                button.focus()
-            page.keyboard.press('Enter')
+            button.press('Enter')
 
     def pose(magnified):
         page.wait_for_function('z=>window.visit?.zoom===z', arg=magnified)
@@ -98,7 +104,9 @@ def inspect(browser, url, output, width, stop):
 
     press('arda-intro-skip')
     page.evaluate(OBSERVE)
+    expect(page.locator('#inspect-lobby')).to_have_attribute('data-world-key', world)
     press('inspect-lobby')
+    page.wait_for_function('world=>window.arena?.world===world && window.visit?.zoom===false', arg=world)
     press('inspect-magnify')
     entrance = pose(True)
     route = ['Visit front line']
@@ -133,6 +141,12 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Delivery lane':
         expect(clue).to_contain_text('gold-edged sheet')
         expect(clue).to_contain_text('relay')
+    if stop['name'] == 'Market stoops':
+        assert 'gold-spoked wheel' in origin_clue
+        expect(clue).to_contain_text('wheel above the market roof')
+    if stop['name'] == 'Rescue steps':
+        assert 'angular die' in origin_clue and 'four chassis moulds' in origin_clue
+        expect(clue).to_contain_text('brick steps')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -176,13 +190,13 @@ def inspect(browser, url, output, width, stop):
     press('inspect-frontline')
     expect(panel).to_be_hidden()
     if not stop['route_action']:
-        # Its machine log leaves from the first route stop. Direct advance visits
-        # the raised crossing, then the signed van before returning to the entrance.
+        # From the first outpost, direct advance still visits the crossing and
+        # the opposite outpost before restoring the entrance camera.
         expect(clue).to_contain_text('Walk straight over')
-        expect(page.locator('#inspect-frontline')).to_have_text('Visit outpost')
+        expect(page.locator('#inspect-frontline')).to_have_text(stop['next_action'])
         press('inspect-frontline')
-        expect(clue).to_contain_text('Press van · The hand press')
-        expect(clue).to_contain_text('Gold-edged sheets')
+        for fragment in stop['next_clues']:
+            expect(clue).to_contain_text(fragment)
         press('inspect-frontline')
     restored(entrance)
     assert not errors, errors
@@ -197,8 +211,12 @@ def inspect(browser, url, output, width, stop):
         result.update(deck=viewpoint, restoredMagnifiedMachine=origin, restoredMovedMachine=moved)
     elif stop['name'] == 'On air':
         result.update(clockHouse=viewpoint, restoredMagnifiedMachine=origin, restoredMovedMachine=moved)
-    else:
+    elif stop['name'] == 'Delivery lane':
         result.update(deliveryLane=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
+    elif stop['name'] == 'Market stoops':
+        result.update(stoops=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
+    else:
+        result.update(steps=viewpoint, restoredMagnifiedMachine=origin, restoredMovedMachine=moved)
     return result
 
 
@@ -206,10 +224,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('url')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--world', choices=sorted({stop['world'] for stop in STOPS}))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         for stop in STOPS:
+            if args.world and args.world != stop['world']:
+                continue
             results = [inspect(browser, args.url, args.output, width, stop) for width in (320, 1120)]
             write(args.output / stop['result'], results)
             print(f"PASS {stop['name']} on touch and keyboard, two postcards, four outpost returns and both route exits.", flush=True)

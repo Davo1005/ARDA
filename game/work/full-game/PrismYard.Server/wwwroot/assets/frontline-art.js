@@ -832,7 +832,7 @@ function roofBeacon(key){
       bar(paint,point(i,2.08),point(i+1,2.08),.284);
       bar(trim,point(i,1.82),point(i+1,1.82),.091);
       if(i<12)bar("flFrost",point(i,2.24),point(i+1,2.24),.062);
-      if(i%2===0)bar(dark,point(i,1.82),point(i+1,.53),.079);
+      if(i%2===0)bar("fwGold",point(i,1.82),point(i+1,.53),.079);
       if(i%3===0)box(m,light,...point(i,2.08),.131,.131,.31);
     }
     drum(m,rim,7,8.14,-4.7,.87,.87,.55,24);
@@ -899,6 +899,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const machine=automaton(profile.machine,key,base.fitReceiver);
   base.fitKilnEquipment?.(relief,machine);
   base.fitPressEquipment?.(relief,machine);
+  base.fitPressRecovery?.(relief,machine);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2);
   const custom=key==="yerevan" ? base.platformBarrier :

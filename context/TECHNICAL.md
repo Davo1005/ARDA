@@ -27,6 +27,42 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Spindle checks
+
+[Explore Frostwheel](http://127.0.0.1:5081/?world=montreal). Choose **Explore world → Visit front line → Crew mark → Market stoops**. Look for both wheels before zooming in. Choose **Market wheel → Back to route → Visit crossing → Visit machine → Machine log → Rescue steps**. Move, zoom and use **Press cycle** to return. [Offline comparisons](../game/verification/arda-worlds/spindle/index.html).
+
+For optional comparisons use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Serve Spindle on port 5081 and Carbon (`277010e`) from a separate checkout and profile on port 5082. Publish Carbon to the absolute location of the Spindle checkout's `.local-check/old` directory before running the sight comparisons. Run these commands from the Spindle root.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/spindle-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet $runner --frostwheel-return .local-check/review "$report/frostwheel-return.json"
+dotnet $runner --ink-return .local-check/review "$report/ink-return.json"
+dotnet $runner --moving-sight montreal .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight melbourne .local-check/old .local-check/review "$report/ink-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/frostwheel_check.py $old $new $report
+python game/qa/ink_press_check.py $old $new "$report/ink-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/spindle/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/spindle-bench --world montreal --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+The [rescue test](../game/verification/arda-worlds/spindle/frostwheel-return.json) uses authoritative movement for both teams and stances. Its final two circuits exercise the shipped standing bot steering. The [image test](../game/verification/arda-worlds/spindle/frostwheel.json) checks native snow, both renderers and WebGL actor depth. From Rescue steps the line through the near corner falls inside the press. Project to the far corner to verify an actor partially in view. Check the side-by-side images locally with `game/verification/arda-worlds/spindle/index.html`.
+
 ### Carbon checks
 
 [Open Ink Junction](http://127.0.0.1:5081/?world=melbourne) and choose **Explore world → Visit front line**. Choose **Machine log → On air** for the clock horns. Choose **Print embargo → Back to route → Visit crossing → Visit outpost → Crew mark → Delivery lane** for the press. Try a postcard at 2×, then choose **Last edition** and verify that position and zoom return. [Offline album](../game/verification/arda-worlds/carbon/index.html).

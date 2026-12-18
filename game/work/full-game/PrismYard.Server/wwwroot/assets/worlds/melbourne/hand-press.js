@@ -1,4 +1,5 @@
-import {box,face,mesh,strut} from "../../depot/geometry.js";
+import {panel} from "../../depot/panel.js";
+import {box,mesh,strut} from "../../depot/geometry.js";
 
 const iron="flIron", steel="flSteel", rim="flAluminium", wood="flTimber", soot="flRubber",
   teal="flGlazedDark", lamp="flGlow", ivory="flPlaster", copper="flCopper",
@@ -9,36 +10,6 @@ export const pressMaterials=Object.fromEntries(Object.entries({
   [paper]:"#ffedbd",[red]:"#d54323",[gold]:"#ffbd38",[spoke]:"#c78b42",
   [ink]:"#172e37",[bell]:"#ce954e",[throat]:"#503426"
 }).map(([key,color])=>[key,{color}]));
-
-// Front-facing metalwork, drawn in metres from the foot of each cabinet.
-// Both sides use the same castings. Each face is wound toward the street.
-function panel(m,project,facing){
-  function patch(mat,pts){
-    const vs=pts.map(project);
-    const [[a,b],[c,d],[e,f]]=vs;
-    if(((c-a)*(f-b)-(d-b)*(e-a))*facing<0)vs.reverse();
-    face(m,mat,vs);
-  }
-  function rect(mat,x,y,z,w,h){
-    const l=x-w/2,r=x+w/2,b=y-h/2,t=y+h/2;
-    patch(mat,[[l,b,z],[r,b,z],[r,t,z],[l,t,z]]);
-  }
-  function brace(mat,x,y,u,v,w,z){
-    const h=.5*w/Math.hypot(u-x,v-y),a=(v-y)*h,b=(x-u)*h;
-    patch(mat,[[x+a,y+b,z],[u+a,v+b,z],[u-a,v-b,z],[x-a,y-b,z]]);
-  }
-  function disk(mat,x,y,z,r,n=10){
-    patch(mat,Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return [x+r*Math.cos(a),y+r*Math.sin(a),z];
-    }));
-  }
-  function band(mat,x,y,r,s,back,front,n){
-    const at=(i,d,z)=>[x+d*Math.cos(i*2*Math.PI/n),y+d*Math.sin(i*2*Math.PI/n),z];
-    for(let i=0;i<n;i++)patch(mat,[at(i,r,back),at(i,s,front),at(i+1,s,front),at(i+1,r,back)]);
-  }
-  return {patch,rect,brace,disk,band};
-}
 
 // The hand-fed impression carries the diamond and wings from the three
 // shutters on the approach. The lower corner curls away from the platen.
@@ -194,6 +165,7 @@ export function radioStudio(){
   const studio=panel(m,([u,v,d])=>[x+u,v,z-2.9-d],-1);
   const {rect}=studio;
   box(m,iron,x,3.2,z,8.2,7.6,5.8);
+  m.faces.pop(); // The steel fascia encloses this roof.
   box(m,steel,x,7,z,8.6,.29,6.16);
   for(const y of [2.52,5.08]){
     rect(ink,0,y,.026,7.56,1.99);
@@ -207,6 +179,7 @@ export function radioStudio(){
   for(const s of [-1,1]){
     box(m,copper,x+s*3.92,3.46,z-3.035,.143,6.88,.16);
     box(m,soot,x+s*3.35,7.51,z,.82,.87,4.25);
+    m.faces.splice(m.faces.length-2,1); // Vent base inside the roof slab.
   }
   const levels=[7.15,9.72,12.29,14.86,17.43];
   function leg(k,i){
@@ -218,7 +191,11 @@ export function radioStudio(){
     for(let i=0;i<4;i++){
       const a=leg(k,i),b=leg(k+1,i),c=leg(k+1,i+1),d=leg(k,i+1);
       strut(m,i%2?iron:copper,a,b,.148);
+      // Above the roof, each horizontal rail terminates inside the two legs.
+      if(i>0)m.faces.splice(m.faces.length-6,2);
       strut(m,iron,i%2?b:a,i%2?d:c,.106);
+      // The two middle stays likewise have fully embedded ends.
+      if(i===1 || i===2)m.faces.splice(m.faces.length-6,2);
     }
   }
   box(m,iron,x,17.44,z,1.75,.29,1.75);
