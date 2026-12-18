@@ -19,8 +19,16 @@ function flank(m,side){
   return {rect,patch,seal};
 }
 
+// Box order is -Z, +Z, -X, +X, bottom, top; on a strut the first two are its end caps.
+// Remove only faces buried in an adjoining opaque component. Preserve exterior winding and order.
+function omitBuriedSides(m,...sides){
+  const first=m.faces.length-6;
+  for(const side of sides.sort((a,b)=>b-a))m.faces.splice(first+side,1);
+}
+
 function undercarriage(m,drum,courier){
   box(m,tyre,0,.191,0,.97,.198,.755);
+  if(courier)omitBuriedSides(m,5);
   box(m,iron,0,.313,0,.988,.137,.88);
   for(const s of [-1,1]){
     const x=s*.321,ry=courier ? .164 : .19,r=.081;
@@ -34,7 +42,9 @@ function undercarriage(m,drum,courier){
       box(m,iron,s*.476,.158,z*.894,.048,.099,.128);
       box(m,cream,s*.486,.231,z*.9,.027,.022,.106);
       box(m,s>0?cold:vermilion,s*.49,.366,k*.32,.018,.099,.167);
+      if(courier && s<0)omitBuriedSides(m,3);
       box(m,amber,s*.49,.43,k*.32,.018,.028,.167);
+      if(courier)omitBuriedSides(m,s>0?2:3);
       const guard=(a,b)=>strut(m,iron,[x+a[0],a[1],z],[x+b[0],b[1],z],.023,.047);
       const y=ry*2+.024;
       guard([-.11,.198],[-.076,y]);
@@ -43,9 +53,13 @@ function undercarriage(m,drum,courier){
     }
     box(m,iron,0,.156,s*.432,.402,.047,.092);
     box(m,alloy,0,.178,s*.44,.37,.012,.067);
+    if(courier)omitBuriedSides(m,4);
   }
   box(m,tyre,.494,.325,0,.012,.142,.433);
-  for(let i=0;i<3;i++)box(m,steel,.499,.284+.04*i,0,.002,.012,.411);
+  for(let i=0;i<3;i++){
+    box(m,steel,.499,.284+.04*i,0,.002,.012,.411);
+    if(courier)omitBuriedSides(m,0,1,2,4,5); // Only the outward face is proud of the grille.
+  }
   box(m,brass,.494,.207,0,.011,.078,.237);
   box(m,iron,-.497,.253,0,.006,.06,.702);
 }
@@ -53,17 +67,28 @@ function undercarriage(m,drum,courier){
 function courierBody(m){
   // Compact cab and a deep parcel rack with one shutter caught halfway.
   box(m,paint,.294,.467,0,.39,.235,.88);
+  omitBuriedSides(m,4);
   solid(m,glass,[[.114,.569,-.422],[.477,.569,-.422],[.38,.872,-.391],[.114,.872,-.391],
     [.114,.569,.422],[.477,.569,.422],[.38,.872,.391],[.114,.872,.391]]);
+  omitBuriedSides(m,2,4,5); // Windshield behind the rack, body and cab roof.
   box(m,cream,.251,.889,0,.298,.044,.851);
+  omitBuriedSides(m,2);
   box(m,vermilion,.249,.917,0,.266,.017,.778);
+  omitBuriedSides(m,4);
   box(m,steel,-.187,.632,0,.603,.664,.877);
+  omitBuriedSides(m,4,5); // Rack floor and ceiling overlap the chassis and roof cap.
   box(m,cream,-.187,.978,0,.61,.044,.922);
   box(m,ink,-.493,.644,0,.013,.582,.789);
+  omitBuriedSides(m,3);
   for(const side of [-1,1]){
     const {rect,patch,seal}=flank(m,side);
-    for(const x of [-.476,.099])box(m,alloy,x,.644,side*.443,.024,.615,.033);
+    const inward=side>0?0:1;
+    for(const x of [-.476,.099]){
+      box(m,alloy,x,.644,side*.443,.024,.615,.033);
+      omitBuriedSides(m,inward);
+    }
     box(m,vermilion,-.189,.934,side*.444,.566,.048,.025);
+    omitBuriedSides(m,inward,5);
     rect(ink,-.19,.618,.542,.546,.445);
     for(let row=0;row<3;row++){
       const y=.43+row*.176;
@@ -78,6 +103,7 @@ function courierBody(m){
         if(odd===0)rect(vermilion,x-.057,y-.035,.023,.032,.456);
       }
       box(m,steel,-.19,y-.085,side*.452,.538,.014,.045);
+      omitBuriedSides(m,inward);
     }
     const lower=side<0 ? .73 : .415;
     for(let y=.89;y>lower;y-=.043)rect(cream,-.19,y,.542,.039,.467);
@@ -85,16 +111,24 @@ function courierBody(m){
     for(const x of [-.4,.02])box(m,iron,x,.624,side*.477,.016,.574,.024);
     if(side>0)seal(-.189,.65,.158,.217,.48);
     box(m,ink,.128,.727,side*.411,.038,.324,.027);
+    omitBuriedSides(m,2,4,5);
     strut(m,cream,[.465,.575,side*.429],[.377,.868,side*.4],.029);
     strut(m,steel,[.36,.577,side*.434],[.346,.875,side*.406],.012);
+    omitBuriedSides(m,0,1);
     box(m,tyre,.401,.64,side*.46,.053,.102,.04);
     box(m,steel,.389,.606,side*.434,.057,.014,.066);
+    omitBuriedSides(m,inward);
     rect(iron,.151,.494,.06,.018,.451);
     rect(cream,.295,.552,.349,.019,.448);
     patch(steel,.427,[[.17,.599],[.278,.841],[.307,.841],[.201,.599]]);
     box(m,alloy,-.498,.683,side*.22,.004,.481,.022);
-    for(const y of [.49,.851])box(m,iron,-.498,y,side*.22,.004,.022,.086);
+    omitBuriedSides(m,3);
+    for(const y of [.49,.851]){
+      box(m,iron,-.498,y,side*.22,.004,.022,.086);
+      omitBuriedSides(m,3);
+    }
     strut(m,tyre,[.481,.58,side*.363],[.45,.682,side*.104],.009);
+    omitBuriedSides(m,0);
   }
 }
 

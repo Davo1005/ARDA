@@ -16,7 +16,7 @@ VIEWS = {
 COVER = """() => {
     const {frontline,meshes,instances}=view.scene;
     const blocks=frontline.cover.slice(2);
-    const panels=instances.filter(i=>i.mesh.startsWith("frontline-screen-"));
+    const panels=instances.filter(i=>i.mesh==="frontline-screen" || i.mesh.startsWith("frontline-screen-"));
     if(!blocks.length || panels.length!==blocks.length)throw Error('Missing cover');
     for(const [i,{x,z,w,d,h}] of blocks.entries()){
         const p=panels[i];

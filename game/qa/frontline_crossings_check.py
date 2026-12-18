@@ -102,7 +102,7 @@ def capture(browser, current, prior, out, only, both_sides=False, original=False
           sectors=records))
 
 
-def inspect(browser, current, out, width, districts=False, covers=False, crew=False, reference=None):
+def inspect(browser, current, out, width, districts=False, covers=False, crew=False, reference=None, machines=False, crew_reference=None):
     reference = reference or out
     touch = width < 600
     page = browser.new_page(viewport={'width':width,'height':568 if touch else 780},
@@ -139,19 +139,22 @@ def inspect(browser, current, out, width, districts=False, covers=False, crew=Fa
     cover_visits = []
     cover_button = page.locator('#inspect-cover')
 
-    crew_stops = {r['key']: r['stop'] for r in json.loads((out / 'crew.json').read_bytes())} if crew else {}
+    crew_stops = {r['key']: r['stop'] for r in json.loads(((crew_reference or out) / 'crew.json').read_bytes())} if crew else {}
     crew_visits = []
-    crew_button = page.locator('#inspect-crew')
+    machine_stops = {r['key']: r['stop'] for r in json.loads((out / 'machine.json').read_bytes())} if machines else {}
+    machine_visits = []
 
-    def inspect_mark(row, index, route_pose):
+    def inspect_mark(row, index, route_pose, kind, stops, visits):
         key = row['key']
-        target = crew_stops[key]
+        target = stops[key]
+        selector = '#inspect-' + kind
+        button = page.locator(selector)
         if target['index'] != index:
-            expect(crew_button).to_be_hidden()
+            expect(button).to_be_hidden()
             return
-        expect(crew_button).to_be_in_viewport()
-        click('#inspect-crew')
-        expect(crew_button).to_be_hidden()
+        expect(button).to_be_in_viewport()
+        click(selector)
+        expect(button).to_be_hidden()
         expect(cover_button).to_be_hidden()
         expect(district).to_have_text('Back to route')
         expect(page.locator('#inspect-arrival-text')).to_have_text(target['arrivalClue'])
@@ -168,7 +171,7 @@ def inspect(browser, current, out, width, districts=False, covers=False, crew=Fa
         click('#inspect-magnify')
         verify_zoom(True)
         if key in ('depot','yerevan','kiln-arcade','opal-viaduct'):
-            page.screenshot(path=out/f"crew-{key}-{width}.png")
+            page.screenshot(path=out/f"{kind}-{key}-{width}.png")
             with page.expect_download() as result:
                 click('#inspect-postcard')
             assert result.value.failure() is None
@@ -179,8 +182,8 @@ def inspect(browser, current, out, width, districts=False, covers=False, crew=Fa
         assert page.evaluate('visit') == route_pose
         expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','true')
         expect(page.locator('#inspect-arrival-text')).to_have_text(row['stops'][index]['arrivalClue'])
-        expect(crew_button).to_be_visible()
-        crew_visits.append(dict(key=key,index=index,name=target['name']))
+        expect(button).to_be_visible()
+        visits.append(dict(key=key,index=index,name=target['name']))
 
     def inspect_cover(row, route_pose, from_reverse):
         key = row['key']
@@ -274,7 +277,9 @@ def inspect(browser, current, out, width, districts=False, covers=False, crew=Fa
             if districts:
                 click('#inspect-magnify')
                 if crew:
-                    inspect_mark(row, index, pose)
+                    inspect_mark(row, index, pose, 'crew', crew_stops, crew_visits)
+                if machines:
+                    inspect_mark(row, index, pose, 'machine', machine_stops, machine_visits)
                 if covers and index == 1:
                     inspect_cover(row, pose, False)
                 expect(district).to_have_text('District view')
@@ -347,6 +352,7 @@ def inspect(browser, current, out, width, districts=False, covers=False, crew=Fa
     write(out / f'tour-{width}.json', dict(viewportWidth=width, touch=touch, sectors=verified,
           stops=len(verified)*3,originalCameraAndZoom=True, pageErrors=errors,
           **({'sideChanges':changes} if changes else {}),
+          **({'machineVisits':machine_visits} if machines else {}),
           **({'crewVisits':crew_visits} if crew else {}),
           **({'coverVisits':cover_visits} if covers else {}),
           **({'districtViews':detours,'detourReturns':len(verified)*3} if districts else {})))
@@ -365,8 +371,12 @@ def main():
     p.add_argument('--original', action='store_true', help='The prior build predates Frontlines')
     p.add_argument('--covers', action='store_true', help='Check both sides against cover.json during district visits')
     p.add_argument('--crew', action='store_true', help='Check crew.json at each human outpost, including zoom and return')
+    p.add_argument('--machines', action='store_true', help='Check machine.json, display framing and return')
+    p.add_argument('--crew-reference', type=Path, help='Use saved crew positions from this directory')
     p.add_argument('--reference', type=Path, help='Use saved district and cover poses from this directory')
     args = p.parse_args()
+    if args.machines and not args.districts:
+        p.error('--machines requires --districts')
     if args.crew and not args.districts:
         p.error('--crew requires --districts')
     if args.covers and not args.districts:
@@ -378,7 +388,8 @@ def main():
             capture(browser, args.current, args.prior, args.output, args.only, args.both_sides, args.original)
         for phase,width in [('desktop',1120),('phone',320)]:
             if args.phase in ('all',phase):
-                inspect(browser, args.current, args.output, width, args.districts, args.covers, args.crew, args.reference)
+                inspect(browser, args.current, args.output, width, args.districts, args.covers, args.crew,
+                        args.reference, args.machines, args.crew_reference)
 
 
 if __name__=='__main__':

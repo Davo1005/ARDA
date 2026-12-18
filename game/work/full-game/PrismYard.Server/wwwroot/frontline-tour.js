@@ -247,3 +247,40 @@ export function crewView(world,scene){
   return {x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail,
     index:visits[world][0]===0 ? 0 : 2};
 }
+
+// The machine is the opposite stop from the crew. Each view is on clear
+// ground, close enough to read the panel without standing on a ramp.
+const machineLogs={
+  "depot": [1.414, 4.202, "Rail lock", "The main line is live. The amber stop blocks the siding where the drivers hid the evacuation cab."],
+  "observatory": [-0.392, 12.077, "Blind interval", "Three beams meet at the sensor. The hill crew send their messages through the gap between sweeps."],
+  "harbor": [-4.274, 6.463, "Tug reserve", "The tug is almost dry. The charge bank still draws power while the last tank empties."],
+  "kiln-arcade": [0.077, 7.155, "Casting queue", "Three moulds are full. The arm has stopped over a fourth where the night shift left a splint."],
+  "rain-gardens": [11.202, 16.793, "Missing tray", "The camera found eight growing beds. One amber square marks the tray hidden under canvas."],
+  "salt-archive": [13.108, 18.192, "Missing record", "One slot is unreadable. The last unscanned register is buried between the salt heaps."],
+  "tideglass-works": [18.445, -4.274, "Gate fault", "The middle gate stopped halfway. The float crew push their flasks through before each reset."],
+  "reedline-conservatory": [-4.845, 23.038, "Nursery feed", "The main line is dark beyond the break. One amber pulse comes from a portable seed bed."],
+  "opal-viaduct": [-1.701, 8.702, "Span survey", "The white block is the stranded car. The scanner keeps plotting a path across the broken track."],
+  "cinder-library": [17.669, 7.108, "Index fault", "The relay counted four volumes. The binders kept the bookmarked copy off the shelf."],
+  "saffron-tideworks": [17.226, 5.33, "Hoist hold", "The cable stopped above a clinic case. A medic has taken the controls at the hand wheel."],
+  "cloudbell-conservatory": [22.446, -1.845, "Pressure spike", "A sharp peak follows each seal check. The growers prop one petal open to vent the glasshouse."],
+  "kestrel-cableway": [15.322, 9.202, "Stalled car", "The cabin is still on the line. The survey lens counts the flashes from a passenger’s lamp."],
+  "cape-town": [16.784, -1.392, "Dock carrier", "The lift is locked above the quay. The sailmakers can still hear its motor through the relay."],
+  "gyumri": [12.726, 7.922, "Power diversion", "Three furnaces have gone cold. Their last charge went to the machine bank across the yard."],
+  "lisbon": [23.797, 14.585, "Lift brake", "The lift stopped partway up. The porters are taking the injured up the steps beside it."],
+  "marrakesh": [0.202, 20.793, "Water census", "The tanks dropped to different levels. The scanner missed the jugs beneath the dyers’ cloth."],
+  "melbourne": [3.108, 9.808, "Print embargo", "The relay cut off the last print run. The same warning still goes out by hand."],
+  "montreal": [7.226, 16.555, "Press cycle", "The upper die is stuck. The old wheel keeps turning above a line of empty moulds."],
+  "rio-de-janeiro": [6.0, 2.381, "Carrier loop", "The receiver copied the opening beats. Its reply repeats four identical pulses."],
+  "seoul": [-0.701, 9.798, "Reject lane", "The middle furnace sent back a cracked bowl. The growers collect rejects before the next firing."],
+  "stockholm": [13.507, -9.55, "Sluice lock", "Both shutters are locked. The ferry signal comes from the wrong side of the channel."],
+  "tokyo": [5.226, 10.33, "Parcel hold", "The sorter flagged the middle letter. A courier replaced its address with a gold seal."],
+  "yerevan": [-23.446, 12.155, "Clock echo", "The feed drops at four each day. The porters use the gap to reach the station radio."]
+};
+
+export function machineLog(world,scene){
+  const entry=machineLogs[world],body=scene?.frontline?.cover[1];
+  if(!entry||!body)return null;
+  const [x,z,name,detail]=entry;
+  const yaw=Math.atan2(body.x-x,body.z-z);
+  return {x,z,yaw,name,arrivalClue:name+" · "+detail,index:visits[world][0]===1 ? 0 : 2};
+}

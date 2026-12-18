@@ -87,7 +87,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {coverView,crewView,districtView,frontlineStops,returnCrossing} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,returnCrossing} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -200,6 +200,7 @@ const frontlineVisit=element("inspect-frontline");
 const districtVisit=element("inspect-district");
 const coverVisit=element("inspect-cover");
 const crewVisit=element("inspect-crew");
+const machineVisit=element("inspect-machine");
 const reverseVisit=element("inspect-reverse");
 const visitPlace=element("inspect-place"), sideVisit=element("inspect-side-place");
 const scenicButton=element("inspect-scenic");
@@ -294,7 +295,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
-  for(const button of [visitPlace,sideVisit,frontlineVisit,districtVisit,reverseVisit,coverVisit,crewVisit]){
+  for(const button of [visitPlace,sideVisit,frontlineVisit,districtVisit,reverseVisit,coverVisit,crewVisit,machineVisit]){
     button.hidden=true;
     button.onclick=null;
   }
@@ -412,6 +413,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const district=districtView(world);
     const cover=coverView(world,inspectionArena.scene);
     const crew=crewView(world,inspectionArena.scene);
+    const machine=machineLog(world,inspectionArena.scene);
     const reverseStop=returnCrossing(world,inspectionArena.scene);
     function setTour(progress){
       current.frontline=progress;
@@ -420,6 +422,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       coverVisit.title=cover?.name??"";
       crewVisit.hidden=!crew || progress?.index!==crew.index || !!progress.departure;
       crewVisit.title=crew?.name??"";
+      machineVisit.hidden=!machine || progress?.index!==machine.index || !!progress.departure;
+      machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       districtVisit.hidden=!district || !progress;
       districtVisit.textContent=progress?.departure ? "Back to route" : "District view";
@@ -445,8 +449,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       // At 2× a standing camera crops off the low plates. Frame the
       // inspection from a crouch without changing the visitor's stance.
       const detail=current.frontline?.departure?.destination;
-      const lowView=crew && detail?.name===crew.name && inspectionArena.exploreMagnified &&
-        pose.x===crew.x && pose.z===crew.z && pose.y===0;
+      const lowView=detail && (detail.name===crew?.name || detail.name===machine?.name) &&
+        inspectionArena.exploreMagnified && pose.x===detail.x && pose.z===detail.z && pose.y===0;
       inspectionArena.render(lowView?{...pose,crouching:true}:pose,[own],pose.yaw,now,false);
       renderedPose=pose;
       renderedAt=now;
@@ -535,6 +539,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       if(district)districtVisit.onclick=()=>visitDetour(district);
       if(cover)coverVisit.onclick=()=>visitDetour(cover);
       if(crew)crewVisit.onclick=()=>visitDetour(crew);
+      if(machine)machineVisit.onclick=()=>visitDetour(machine);
       frontlineVisit.hidden=false;
       frontlineVisit.onclick=()=>{
         journal.escape();

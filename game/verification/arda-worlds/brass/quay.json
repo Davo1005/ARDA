@@ -1,0 +1,97 @@
+{
+  "ticket": "QUAY-HATCH",
+  "baseline": "Enamel d5e92ea",
+  "baselineMapRevision": "7962cf517c011a2ba932a2243ff17e97834382c81bcc4d393bc26033213b2301",
+  "comparison": "Isolated Enamel client and server with only the authored harbor scene replaced. Original map and frontlines data byte-identical.",
+  "sceneSha256": "86748fcc07d6e1480c2fe9fc63b3298378c5ecadb60a62e7d20b764492113051",
+  "geometry": {
+    "centerXZ": [
+      -8.75,
+      -14.2
+    ],
+    "footprintM": [
+      0.68,
+      0.42
+    ],
+    "graniteTopY": -0.012,
+    "topHingeY": 0.007,
+    "reliefAboveGraniteM": 0.019,
+    "faces": 32,
+    "triangles": 66,
+    "feature": "Beveled cast-iron frame around a zinc lid, recessed brass pull, two tapered straps and hinge pins, painted ladder tally.",
+    "collision": "Scenery only; preserves the existing seat-1 sightline."
+  },
+  "approaches": {
+    "method": "Published SoloCamera at 60 Hz, identical inbound and return frames; includes the pilot landing, net shed, quay tour, and both continuations.",
+    "harborDirectedWalks": 22,
+    "harborMatchingFrames": 7031,
+    "folioSuiteDirectedWalks": 42,
+    "folioSuiteMatchingFrames": 19547
+  },
+  "matchedViews": {
+    "method": "High WebGL RGB comparison at identical pose and time; stencil projected from the hatch footprint with up to five pixels of antialias and height allowance.",
+    "browser": "159.0.8154.107",
+    "frameSize": [
+      800,
+      450
+    ],
+    "comparisonCount": 46,
+    "archivedLandingViews": 17,
+    "archivedExactFrames": 12,
+    "archivedOutsideHatchPixelChanges": 0,
+    "otherHistoricViews": {
+      "crossing": 5,
+      "landmarks": 4
+    },
+    "outsideHatchPixelChangesAll": 0
+  },
+  "obliqueMotion": {
+    "method": "15 positions over a 35 cm lateral traverse in 2.5 cm increments; compared eroded hatch interior with the original stone and sampled recessed pocket, lid, hinge and ring.",
+    "samples": 15,
+    "changedInteriorCoverageMin": 1.0,
+    "wholeHatchPixelRange": [
+      871,
+      1048
+    ],
+    "coverageMonotonicallyDecreases": true,
+    "samePoseRepeatExact": true,
+    "pocketRGB": [
+      47,
+      69,
+      72
+    ],
+    "brassStayedWarmOnAllSamples": true,
+    "observation": "Narrow brass edges antialias as the camera moves. No stone breakthrough or same-pose flicker was observed."
+  },
+  "photos": {
+    "mode": "Published Explore renderer, regular magnification, 1440 by 810. Both photographed after 10 forward ticks at 60 Hz.",
+    "regular": {
+      "startXZ": [
+        -8.95,
+        -9.4
+      ],
+      "yawRad": 3.09995007,
+      "eyeM": 1.33,
+      "forwardStepM": 1.0,
+      "photoXZ": [
+        -8.90836946,
+        -10.39913307
+      ],
+      "sha256": "7deae6c23f3f7a6c4e86edd5c8b42635d60e50e5a6978f1b03f1579c37e7c079"
+    },
+    "oblique": {
+      "startXZ": [
+        -3.8,
+        -12.55
+      ],
+      "yawRad": -1.89254688,
+      "eyeM": 1.33,
+      "forwardStepM": 1.0,
+      "photoXZ": [
+        -4.7486833,
+        -12.86622777
+      ],
+      "sha256": "0a80235f94b76d72dd47048eb5c1875eb3f85c06edecfa28bf2c5ef457c76351"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {instrumentFaces} from "./machine-panels.js";
 import {enamelPlate} from "./crew-marks.js";
 import {kilnTrolley} from "./kiln-trolley.js";
 import {addOuterWorks} from "./outer-works.js";
@@ -170,7 +171,7 @@ function resistance(type,key) {
   return m;
 }
 
-function automaton(type) {
+function automaton(type,key) {
   const m=mesh("frontline-foundry");
   const part=(...args)=>box(m,...args);
   const bar=(...args)=>strut(m,...args);
@@ -232,22 +233,13 @@ function automaton(type) {
   // Removable service panels with an identification code on the short ends.
   for(const k of [-1,1]){
     part(ink,.484*k,.264,0,.012,.205,.694);
-    for(let i=0;i<7;i++)part(i===3?light:rim,.493*k,.263,(i-3)*.083,.011,.123,.026);
     part(rim,.42*k,.546,0,.031,.127,.694);
     for(const j of [-1,1]){
       bar(ink,[k*.44,.48,j*.334],[k*.357,.911,j*.334],.027);
       bar(light,[k*.442,.506,j*.35],[k*.414,.63,j*.35],.013);
     }
   }
-  // Recessed light bars and a shield-shaped status panel on both approaches.
-  for(const k of [-1,1]){
-    const z=k*.463;
-    for(let i=0;i<7;i++)part(i===5?amber:light,-.124+.041*i,.183,z,.028,.012,.009);
-    bar(trim,[-.23,.353,z],[-.171,.225,z],.018);
-    bar(trim,[.23,.353,z],[.171,.225,z],.018);
-    part(glass,0,.291,z,.316,.086,.029);
-    for(const j of [-1,1])bar(light,[.073*j,.306,z*1.047],[0,.263,z*1.047],.012);
-  }
+  instrumentFaces(m,key);
   return m;
 }
 
@@ -597,7 +589,7 @@ function serviceWing(m,kind){
 function shutter(id) {
   const m=mesh(id);
   box(m,dark,0,.47,0,.956,.91,.72);
-  box(m,"flConcrete",0,.124,0,1,.244,1);
+  box(m,"flConcrete",0,.123,0,1,.246,1);
   box(m,rim,0,.962,0,1,.076,.84);
   for(const x of [-.475,0,.475])box(m,paint,x,.602,0,.037,.728,.894);
   for(let i=0;i<6;i++){
@@ -902,7 +894,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const relief=key==="tokyo"||key==="opal-viaduct" ? fieldVehicle(key,drum) : resistance(profile.relief,key);
   enamelPlate(relief,key,line.cover[0]);
   if(key==="depot")evacCab(relief);
-  const machine=automaton(profile.machine);
+  const machine=automaton(profile.machine,key);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2);
   const custom=key==="cinder-library" ? bookCase :

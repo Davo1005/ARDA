@@ -27,6 +27,32 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Brass checks
+
+[Brass](../game/verification/arda-worlds/brass/README.md) adds a machine stop to the opposite end of the tour from the crew stop. The 24 [instrument diagrams](../game/work/full-game/PrismYard.Server/wwwroot/assets/machine-panels.js) sit in the existing solid. [Machine log](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) and Crew mark use the same zoom framing. Both are optional detours in Explore. The [two Switchyard panels](../game/verification/arda-worlds/brass/switch.json) retain their west edge. The interlock camera still aims at the centre of panel 7, so its heading changes by about 1.44°. Use the new cover reference.
+
+Start the local game on 5081 and run the following from the project root. Use Python, Playwright and Chrome for browser checks. The saved views allow a single current checkout to exercise all 24 tours. Store fresh results under `.local-check`.
+
+```text
+python -c "from pathlib import Path; import shutil; p=Path('.local-check/brass-tour'); p.mkdir(parents=True,exist_ok=True); root=Path('game/verification/arda-worlds'); [shutil.copyfile(root/'brass'/name,p/name) for name in ('crossings.json','machine.json','cover.json')]; shutil.copyfile(root/'capstan'/'districts.json',p/'districts.json')"
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/brass-tour --phase desktop --districts --covers --crew --crew-reference game/verification/arda-worlds/enamel --machines
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/brass-tour --phase phone --districts --covers --crew --crew-reference game/verification/arda-worlds/enamel --machines
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet run --project game/qa/BotNavigationChecks -c Release -- .local-check/review/wwwroot .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release -- --openings --suite folio game/verification/arda-worlds/brass/races.json .local-check/folio.json .local-check/review .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release -- --openings --suite dispatch game/verification/arda-worlds/brass/truck-races.json .local-check/dispatch.json .local-check/review .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release -- --encounters .local-check/review .local-check/encounters.json
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/coil-replay --world tokyo --output .local-check/brass-tour/performance.json --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+For paired photos serve Enamel (`d5e92ea`) on 5082 with separate local data. The next commands check the active build against those cameras. The last command needs an isolated Enamel publication on 5083 whose only change is the current `wwwroot/assets/dispatch-yard.js`. This separates the parcel rack from the new machine display, which also affects the shadow map.
+
+```text
+python game/qa/crew_mark_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/brass-tour --machine
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/brass-tour --phase frames --both-sides
+python game/qa/coil_rack_check.py http://127.0.0.1:5082 http://127.0.0.1:5083 .local-check/brass-tour
+```
+
 ### Enamel checks
 
 [Enamel photographs and results](../game/verification/arda-worlds/enamel/README.md) cover all 24 sectors. Visit the human outpost on the first or third leg. **Crew mark** brings the visitor to the plate. At that spot **2×** frames it from a crouch. Moving away restores the normal view. The original tour, camera and magnification return with **Back to route**.

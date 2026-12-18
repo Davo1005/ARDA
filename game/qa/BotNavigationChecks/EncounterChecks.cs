@@ -9,6 +9,7 @@ internal static class EncounterChecks
     // and report observations before the short-room cutoff separately.
     private sealed class Activity(string team, BotPoint origin)
     {
+        private readonly BotPoint start = origin;
         private BotPoint last = origin;
         private double earlyMetres, observedMetres;
         private double? firstUse;
@@ -27,7 +28,7 @@ internal static class EncounterChecks
             last = point;
         }
 
-        public object Report() => new {team, origin, advances, observedMetres = Math.Round(observedMetres,3),
+        public object Report() => new {team, origin = start, advances, observedMetres = Math.Round(observedMetres,3),
             first14SecondsMetres = Math.Round(earlyMetres,3), firstUseSeconds = firstUse};
     }
 

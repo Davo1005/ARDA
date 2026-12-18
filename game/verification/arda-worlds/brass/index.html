@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Machine logs</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#afc4c2;--sea:#ffcf79;--line:#385254;--ink:#0b191c;--amber:#90e5e2}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#081316}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"//";margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Machine logs</b><a href="README.md">Test results</a></header>
+<main>
+<nav aria-label="Sector">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous sector">←</button><select id="choose" aria-label="Select sector"></select><button id="next" aria-label="Next sector">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="View">
+<button id="machine">Machine log</button><button id="detail">2×</button><button id="first">First side</button><button id="other">Other side</button>
+</div>
+<a href="../enamel/index.html" id="crew">Crew mark</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:32%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="32" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="stop"></p>
+<p id="local"></p>
+<section class="numbers" aria-label="Solo camera checks">
+<div><small>Deck height</small><strong id="height"></strong></div>
+<div><small>Walk</small><strong id="walk"></strong></div>
+<div><small>Run</small><strong id="run"></strong></div>
+<div><small>Crouch</small><strong id="crouch"></strong></div>
+</section>
+<details><summary>Rail, hatch and truck details</summary>
+<p>Each link opens a pair photographed from the same position.</p>
+<div class="row"><a href="rail-north.jpg">North rail</a><a href="rail-south.jpg">South rail</a><a href="hatch-regular.jpg">Ladder hatch</a><a href="hatch-oblique.jpg">Hinge detail</a><a href="rack-front.jpg">Parcel rack</a><a href="rack-back.jpg">Rear shutter</a></div>
+</details>
+<details><summary>How to take this route</summary>
+<p>Choose a sector and open Explore world. Follow the front line to the machine. Choose Machine log to read the display, then 2× for the lower camera angle. Crew mark opens the corresponding outpost in the earlier field album. Save a postcard or go Back to route to restore the previous camera.</p>
+<p>Times start at the selected approach and end just past the far ramp. They include the run-up, which varies to keep the route clear. The checks use the solo camera at 60 Hz. In Machine log view the table continues to show the last selected approach.</p>
+</details>
+<footer><a href="machine.json">Camera positions</a><a href="../enamel/index.html">Human outposts</a></footer>
+</main>
+<script>
+const data=[{"name": "Switchyard", "first": {"file": "crossing-01.jpg", "clue": "Walk straight over the 0.8 m deck. Keep the red carriage on your left. The signal box is straight ahead.", "walk": 98, "run": 70, "crouch": 196}, "other": {"file": "return-01.jpg", "clue": "Walk straight over the 0.8 m deck. The tram crew taped over the scanner on your right. Follow the ramp to the signal box.", "walk": 78, "run": 56, "crouch": 156}, "machine": {"file": "machine-01.jpg", "clue": "Rail lock · The main line is live. The amber stop blocks the siding where the drivers hid the evacuation cab."}, "detail": {"file": "detail-01.jpg", "clue": "Rail lock · The main line is live. The amber stop blocks the siding where the drivers hid the evacuation cab."}, "height": 0.8, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Parallax", "first": {"file": "crossing-02.jpg", "clue": "Walk straight over the 0.8 m deck. The patched aerial stands beyond the blue shelter. Keep the dish on your right.", "walk": 98, "run": 70, "crouch": 196}, "other": {"file": "return-02.jpg", "clue": "Walk straight over the 0.8 m deck. Follow the snow fence toward the split in the ridge.", "walk": 83, "run": 60, "crouch": 166}, "machine": {"file": "machine-02.jpg", "clue": "Blind interval · Three beams meet at the sensor. The hill crew send their messages through the gap between sweeps."}, "detail": {"file": "detail-02.jpg", "clue": "Blind interval · Three beams meet at the sensor. The hill crew send their messages through the gap between sweeps."}, "height": 0.8, "path": "Explore world → Visit front line → Machine log"}, {"name": "Breakwater", "first": {"file": "crossing-03.jpg", "clue": "Walk straight over the 0.8 m deck. The tug feeds the tank past the mooring posts. Look for the hose over the water.", "walk": 98, "run": 70, "crouch": 196}, "other": {"file": "return-03.jpg", "clue": "Walk straight over the 0.8 m deck. The striped lighthouse marks the far side of the pilot landing.", "walk": 98, "run": 70, "crouch": 196}, "machine": {"file": "machine-03.jpg", "clue": "Tug reserve · The tug is almost dry. The charge bank still draws power while the last tank empties."}, "detail": {"file": "detail-03.jpg", "clue": "Tug reserve · The tug is almost dry. The charge bank still draws power while the last tank empties."}, "height": 0.8, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Kiln Arcade", "first": {"file": "crossing-04.jpg", "clue": "Walk straight over the 1.15 m deck. Head toward the tall brick stack. The rescue screens are beside the red paving.", "walk": 126, "run": 90, "crouch": 251}, "other": {"file": "return-04.jpg", "clue": "Walk straight over the 1.15 m deck. Keep the casting shed on your left and follow the red paving back.", "walk": 126, "run": 90, "crouch": 251}, "machine": {"file": "machine-04.jpg", "clue": "Casting queue · Three moulds are full. The arm has stopped over a fourth where the night shift left a splint."}, "detail": {"file": "detail-04.jpg", "clue": "Casting queue · Three moulds are full. The arm has stopped over a fourth where the night shift left a splint."}, "height": 1.15, "path": "Explore world → Visit front line → Machine log"}, {"name": "Rain Gardens", "first": {"file": "crossing-05.jpg", "clue": "Walk straight over the 1 m deck. Look for the three seed cases beside the nursery. The collector is above them.", "walk": 133, "run": 95, "crouch": 266}, "other": {"file": "return-05.jpg", "clue": "Walk straight over the 1 m deck. The row of pruned trees marks the outside of the wet garden.", "walk": 133, "run": 95, "crouch": 266}, "machine": {"file": "machine-05.jpg", "clue": "Missing tray · The camera found eight growing beds. One amber square marks the tray hidden under canvas."}, "detail": {"file": "detail-05.jpg", "clue": "Missing tray · The camera found eight growing beds. One amber square marks the tray hidden under canvas."}, "height": 1, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Salt Archive", "first": {"file": "crossing-06.jpg", "clue": "Walk straight over the 1.25 m deck. Follow the sloping conveyor to the three salt bins. Watch the level strips.", "walk": 133, "run": 95, "crouch": 266}, "other": {"file": "return-06.jpg", "clue": "Walk straight over the 1.25 m deck. The middle collector has lost half its panels. The crew salvaged them for the radio.", "walk": 133, "run": 95, "crouch": 266}, "machine": {"file": "machine-06.jpg", "clue": "Missing record · One slot is unreadable. The last unscanned register is buried between the salt heaps."}, "detail": {"file": "detail-06.jpg", "clue": "Missing record · One slot is unreadable. The last unscanned register is buried between the salt heaps."}, "height": 1.25, "path": "Explore world → Visit front line → Machine log"}, {"name": "Tideglass Works", "first": {"file": "crossing-07.jpg", "clue": "Walk straight over the 1.4 m deck. Look for the flag over the two sluice gates. One gate is jammed halfway up.", "walk": 118, "run": 85, "crouch": 236}, "other": {"file": "return-07.jpg", "clue": "Walk straight over the 1.4 m deck. Follow the rusted plates back past the pump shed.", "walk": 118, "run": 85, "crouch": 236}, "machine": {"file": "machine-07.jpg", "clue": "Gate fault · The middle gate stopped halfway. The float crew push their flasks through before each reset."}, "detail": {"file": "detail-07.jpg", "clue": "Gate fault · The middle gate stopped halfway. The float crew push their flasks through before each reset."}, "height": 1.4, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Reedline Conservatory", "first": {"file": "crossing-08.jpg", "clue": "Walk straight over the 1.15 m deck. Keep the low growing shed on your right. The nursery carts are across the yard.", "walk": 136, "run": 97, "crouch": 271}, "other": {"file": "return-08.jpg", "clue": "Walk straight over the 1.15 m deck. Three glass fans mark the seed house beyond the reeds.", "walk": 136, "run": 97, "crouch": 271}, "machine": {"file": "machine-08.jpg", "clue": "Nursery feed · The main line is dark beyond the break. One amber pulse comes from a portable seed bed."}, "detail": {"file": "detail-08.jpg", "clue": "Nursery feed · The main line is dark beyond the break. One amber pulse comes from a portable seed bed."}, "height": 1.15, "path": "Explore world → Visit front line → Machine log"}, {"name": "Opal Viaduct", "first": {"file": "crossing-09.jpg", "clue": "Walk straight over the 1 m deck. Find the stranded rail car above the arches. A cable hangs from the broken span.", "walk": 128, "run": 92, "crouch": 256}, "other": {"file": "return-09.jpg", "clue": "Walk straight over the 1 m deck. Use the tunnel mouth below the suspension cables to line up the return.", "walk": 128, "run": 92, "crouch": 256}, "machine": {"file": "machine-09.jpg", "clue": "Span survey · The white block is the stranded car. The scanner keeps plotting a path across the broken track."}, "detail": {"file": "detail-09.jpg", "clue": "Span survey · The white block is the stranded car. The scanner keeps plotting a path across the broken track."}, "height": 1, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Cinder Library", "first": {"file": "crossing-10.jpg", "clue": "Walk straight over the 1.25 m deck. The patched mast leans over the copper dome of the manuscript vault.", "walk": 128, "run": 92, "crouch": 256}, "other": {"file": "return-10.jpg", "clue": "Walk straight over the 1.25 m deck. The wheel over the bindery door marks the other end of the court.", "walk": 128, "run": 92, "crouch": 256}, "machine": {"file": "machine-10.jpg", "clue": "Index fault · The relay counted four volumes. The binders kept the bookmarked copy off the shelf."}, "detail": {"file": "detail-10.jpg", "clue": "Index fault · The relay counted four volumes. The binders kept the bookmarked copy off the shelf."}, "height": 1.25, "path": "Explore world → Visit front line → Machine log"}, {"name": "Saffron Tideworks", "first": {"file": "crossing-11.jpg", "clue": "Walk straight over the 1.4 m deck. Aim for the gap between the loading cranes. A cabin still hangs from the line.", "walk": 128, "run": 92, "crouch": 256}, "other": {"file": "return-11.jpg", "clue": "Walk straight over the 1.4 m deck. The brine wheel stands beside the clinic. The old channel still feeds it.", "walk": 128, "run": 92, "crouch": 256}, "machine": {"file": "machine-11.jpg", "clue": "Hoist hold · The cable stopped above a clinic case. A medic has taken the controls at the hand wheel."}, "detail": {"file": "detail-11.jpg", "clue": "Hoist hold · The cable stopped above a clinic case. A medic has taken the controls at the hand wheel."}, "height": 1.4, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Cloudbell Conservatory", "first": {"file": "crossing-12.jpg", "clue": "Walk straight over the 1.15 m deck. Look above the ridge. One of the three wind turbines is missing a blade.", "walk": 131, "run": 94, "crouch": 261}, "other": {"file": "return-12.jpg", "clue": "Walk straight over the 1.15 m deck. Keep the long greenhouse on your right and head back toward the garden.", "walk": 131, "run": 94, "crouch": 261}, "machine": {"file": "machine-12.jpg", "clue": "Pressure spike · A sharp peak follows each seal check. The growers prop one petal open to vent the glasshouse."}, "detail": {"file": "detail-12.jpg", "clue": "Pressure spike · A sharp peak follows each seal check. The growers prop one petal open to vent the glasshouse."}, "height": 1.15, "path": "Explore world → Visit front line → Machine log"}, {"name": "Kestrel Cableway", "first": {"file": "crossing-13.jpg", "clue": "Walk straight over the 1 m deck. Follow the overhead cable toward the station and its dark gate.", "walk": 123, "run": 88, "crouch": 246}, "other": {"file": "return-13.jpg", "clue": "Walk straight over the 1 m deck. The cable rises between the pines to the old rock face.", "walk": 110, "run": 78, "crouch": 219}, "machine": {"file": "machine-13.jpg", "clue": "Stalled car · The cabin is still on the line. The survey lens counts the flashes from a passenger’s lamp."}, "detail": {"file": "detail-13.jpg", "clue": "Stalled car · The cabin is still on the line. The survey lens counts the flashes from a passenger’s lamp."}, "height": 1, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Spindle Quay", "first": {"file": "crossing-14.jpg", "clue": "Walk straight over the 1.25 m deck. The timber ramp faces the sail loft. The water crew left the passage open.", "walk": 138, "run": 99, "crouch": 276}, "other": {"file": "return-14.jpg", "clue": "Walk straight over the 1.25 m deck. The patrol hull is still in its repair cradle. Look for the red light on the mast.", "walk": 138, "run": 99, "crouch": 276}, "machine": {"file": "machine-14.jpg", "clue": "Dock carrier · The lift is locked above the quay. The sailmakers can still hear its motor through the relay."}, "detail": {"file": "detail-14.jpg", "clue": "Dock carrier · The lift is locked above the quay. The sailmakers can still hear its motor through the relay."}, "height": 1.25, "path": "Explore world → Visit front line → Machine log"}, {"name": "Coalclay", "first": {"file": "crossing-15.jpg", "clue": "Walk straight over the 1.4 m deck. The loading door at the end of the brick lane faces the truck yard.", "walk": 118, "run": 85, "crouch": 236}, "other": {"file": "return-15.jpg", "clue": "Walk straight over the 1.4 m deck. Three kilns are still hot beyond the lane. Follow the line of glowing doors.", "walk": 110, "run": 78, "crouch": 219}, "machine": {"file": "machine-15.jpg", "clue": "Power diversion · Three furnaces have gone cold. Their last charge went to the machine bank across the yard."}, "detail": {"file": "detail-15.jpg", "clue": "Power diversion · Three furnaces have gone cold. Their last charge went to the machine bank across the yard."}, "height": 1.4, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Cerulean Lift", "first": {"file": "crossing-16.jpg", "clue": "Walk straight over the 1.15 m deck. The tiled edge of the market leads out toward the water.", "walk": 112, "run": 80, "crouch": 224}, "other": {"file": "return-16.jpg", "clue": "Walk straight over the 1.15 m deck. Follow the diamond pattern into the lane beneath the clock tower.", "walk": 112, "run": 80, "crouch": 224}, "machine": {"file": "machine-16.jpg", "clue": "Lift brake · The lift stopped partway up. The porters are taking the injured up the steps beside it."}, "detail": {"file": "detail-16.jpg", "clue": "Lift brake · The lift stopped partway up. The porters are taking the injured up the steps beside it."}, "height": 1.15, "path": "Explore world → Visit front line → Machine log"}, {"name": "Dyer’s Cut", "first": {"file": "crossing-17.jpg", "clue": "Walk straight over the 1 m deck. The heron marks the dyers’ hidden water supply.", "walk": 96, "run": 69, "crouch": 191}, "other": {"file": "return-17.jpg", "clue": "Walk straight over the 1 m deck. The water meter faces the old pottery. Machines control both tanks.", "walk": 71, "run": 51, "crouch": 141}, "machine": {"file": "machine-17.jpg", "clue": "Water census · The tanks dropped to different levels. The scanner missed the jugs beneath the dyers’ cloth."}, "detail": {"file": "detail-17.jpg", "clue": "Water census · The tanks dropped to different levels. The scanner missed the jugs beneath the dyers’ cloth."}, "height": 1, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Ink Junction", "first": {"file": "crossing-18.jpg", "clue": "Walk straight over the 1.25 m deck. Follow the brick cutting to the two amber chevrons.", "walk": 133, "run": 95, "crouch": 266}, "other": {"file": "return-18.jpg", "clue": "Walk straight over the 1.25 m deck. The clock above the brick wall marks the return to the tram stop.", "walk": 133, "run": 95, "crouch": 266}, "machine": {"file": "machine-18.jpg", "clue": "Print embargo · The relay cut off the last print run. The same warning still goes out by hand."}, "detail": {"file": "detail-18.jpg", "clue": "Print embargo · The relay cut off the last print run. The same warning still goes out by hand."}, "height": 1.25, "path": "Explore world → Visit front line → Machine log"}, {"name": "Frostwheel", "first": {"file": "crossing-19.jpg", "clue": "Walk straight over the 1.4 m deck. Keep the high brick wall on your left. The loading shed closes off the far end.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-19.jpg", "clue": "Walk straight over the 1.4 m deck. The covered market and its wheel mark the end of the brick lane.", "walk": 103, "run": 74, "crouch": 206}, "machine": {"file": "machine-19.jpg", "clue": "Press cycle · The upper die is stuck. The old wheel keeps turning above a line of empty moulds."}, "detail": {"file": "detail-19.jpg", "clue": "Press cycle · The upper die is stuck. The old wheel keeps turning above a line of empty moulds."}, "height": 1.4, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Resonance", "first": {"file": "crossing-20.jpg", "clue": "Walk straight over the 1.1 m deck. The charge bank stands between the palm trees. The clinic is beyond it.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-20.jpg", "clue": "Walk straight over the 1.1 m deck. Follow the railing past the benches toward the machine tower.", "walk": 87, "run": 62, "crouch": 174}, "machine": {"file": "machine-20.jpg", "clue": "Carrier loop · The receiver copied the opening beats. Its reply repeats four identical pulses."}, "detail": {"file": "detail-20.jpg", "clue": "Carrier loop · The receiver copied the opening beats. Its reply repeats four identical pulses."}, "height": 1.1, "path": "Explore world → Visit front line → Machine log"}, {"name": "Glaze Circuit", "first": {"file": "crossing-21.jpg", "clue": "Walk straight over the 1 m deck. Look for the three tiers of glowing kiln windows beyond the end of the wall.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-21.jpg", "clue": "Walk straight over the 1 m deck. Head back along the cream wall, with the dark hillside ahead.", "walk": 103, "run": 74, "crouch": 206}, "machine": {"file": "machine-21.jpg", "clue": "Reject lane · The middle furnace sent back a cracked bowl. The growers collect rejects before the next firing."}, "detail": {"file": "detail-21.jpg", "clue": "Reject lane · The middle furnace sent back a cracked bowl. The growers collect rejects before the next firing."}, "height": 1, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Rime Ferry", "first": {"file": "crossing-22.jpg", "clue": "Walk straight over the 1.1 m deck. Walk toward the striped post. The timber landing follows the water.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-22.jpg", "clue": "Walk straight over the 1.1 m deck. Look for the gap between the two waterfront storehouses.", "walk": 103, "run": 74, "crouch": 206}, "machine": {"file": "machine-22.jpg", "clue": "Sluice lock · Both shutters are locked. The ferry signal comes from the wrong side of the channel."}, "detail": {"file": "detail-22.jpg", "clue": "Sluice lock · Both shutters are locked. The ferry signal comes from the wrong side of the channel."}, "height": 1.1, "path": "Explore world → Visit front line → Machine log"}, {"name": "Coil Market", "first": {"file": "crossing-23.jpg", "clue": "Walk straight over the 1.1 m deck. The vending machine stands beside the support for the overhead rail.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-23.jpg", "clue": "Walk straight over the 1.1 m deck. Follow the underside of the track toward the two machines beside the market.", "walk": 103, "run": 74, "crouch": 206}, "machine": {"file": "machine-23.jpg", "clue": "Parcel hold · The sorter flagged the middle letter. A courier replaced its address with a gold seal."}, "detail": {"file": "detail-23.jpg", "clue": "Parcel hold · The sorter flagged the middle letter. A courier replaced its address with a gold seal."}, "height": 1.1, "path": "Explore world → Visit front line → Visit crossing → Visit machine → Machine log"}, {"name": "Rosevault", "first": {"file": "crossing-24.jpg", "clue": "Walk straight over the 1.15 m deck. Walk under the clock. The luggage is stacked by the arches beside the ramp.", "walk": 131, "run": 94, "crouch": 261}, "other": {"file": "return-24.jpg", "clue": "Walk straight over the 1.15 m deck. The porter’s cart is beside the entrance. Keep the arches on your right.", "walk": 113, "run": 81, "crouch": 226}, "machine": {"file": "machine-24.jpg", "clue": "Clock echo · The feed drops at four each day. The porters use the gap to reach the station radio."}, "detail": {"file": "detail-24.jpg", "clue": "Clock echo · The feed drops at four each day. The porters use the gap to reach the station radio."}, "height": 1.15, "path": "Explore world → Visit front line → Machine log"}];
+const $=id=>document.getElementById(id);
+let index=22,mode="detail",side="first";
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:22;
+ const item=data[index],file=item[mode].file;
+ $("scope").textContent="Enamel → Brass · 800 × 450";
+ $("stop").textContent=(mode==="machine"||mode==="detail") ? item.path+(mode==="detail"?" → 2×":"") : "";
+ $("crew").href="../enamel/index.html#"+(index+1);
+ document.querySelector("h1").textContent=item.name;
+ $("local").textContent="Crossing times · "+(side==="first"?"first side":"other side");
+ $("counter").textContent="Sector "+String(index+1).padStart(2,"0")+" / "+data.length;
+ $("choose").value=index;
+ $("story").textContent=item[mode].clue;
+ for(const button of ["machine","detail","first","other"])$(button).setAttribute("aria-pressed",mode===button);
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+ $("height").textContent=item.height+" m";
+ for(const k of ["walk","run","crouch"])$(k).textContent=(item[side][k]/60).toFixed(2)+" s";
+
+}
+for(const v of ["machine","detail","first","other"])$(v).onclick=()=>{mode=v;if(v==="first"||v==="other")side=v;draw()};
+
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

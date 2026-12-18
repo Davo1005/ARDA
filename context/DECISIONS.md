@@ -10,7 +10,9 @@ Verify both teams' routes, cover and collisions, bot movement, sightlines, rende
 
 The [Capstan release](../game/verification/arda-worlds/capstan/README.md) adds Cover view at both crossing approaches on every tour. The clinic winch screens both Saffron Tideworks spawn pairs. At Kiln Arcade a central trolley blocked an existing walk, so the crew placed it off the centre line. Keep the signed approaches and both ground bypasses. The [Enamel review](../game/verification/arda-worlds/enamel/README.md) confirmed that pale furnace tiles improve contrast on both faces of that trolley.
 
-Each human outpost now carries a distinct enamel plate. Crew mark and the low 2× view are optional Explore stops. Retain the Saffron winch and Breakwater landing. The proposed alternatives either advanced first sight for moving players or blocked an existing walk. Review rendering costs at Coil Market next.
+Each human outpost now carries a distinct enamel plate. Crew mark and the low 2× view are optional Explore stops. Retain the Saffron winch and Breakwater landing. The proposed alternatives either advanced first sight for moving players or blocked an existing walk. [Brass](../game/verification/arda-worlds/brass/README.md) retains the visible truck body and removes faces hidden inside it.
+
+The twenty-four machine displays correspond to the human outposts. Keep the panels silent and outside the match HUD. Widening two existing rail screens shortened initial exposure while preserving the signed walk. Leave the four direct starting lines open where blocking them would stop travel. The next scene is the Rosevault platform, where all auxiliary shutters still share one model.
 
 ## December 15 city work
 

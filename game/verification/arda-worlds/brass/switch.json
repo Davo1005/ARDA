@@ -1,0 +1,274 @@
+{
+  "ticket": "SWITCHYARD-SIGHT",
+  "baselineCommit": "d5e92ea",
+  "sector": "Switchyard",
+  "serverSha256": "89fd5ab2cbf99dcc795286c58d67629b9af982af8924b42cbb4a0731fba7cfcc",
+  "baselineLayoutSha256": "b2a9c317652c932cc4f64eab1ace0da608207c70a72f923af6edc8e6db1e162f",
+  "candidateLayoutSha256": "d536d228c416e33458146aba76e503f30e4eb5b9288080c5bfe0051022bd6688",
+  "mapRevisions": [
+    "35471c0b7949c6426eaf903e4bd2f65be60a1310aef87dfb4a182aa086940973",
+    "ba09f577b06b079086321eca008fb456016e37eb974e84512cfe2de6e2d4890f"
+  ],
+  "decision": "Widen the rail-facing side of the two existing contiguous panels by 0.20 m. Each of the four starting pairs breaks sight sooner after moving. All four can still see one another at spawn on the signed straight rail.",
+  "geometry": {
+    "operation": "replace",
+    "zeroBasedCoverIndices": [
+      6,
+      7
+    ],
+    "selected": [
+      {
+        "x": -1.1,
+        "z": 2.12,
+        "w": 0.95,
+        "d": 4.55,
+        "h": 1.85
+      },
+      {
+        "x": -1.1,
+        "z": -1.355,
+        "w": 0.95,
+        "d": 2.4,
+        "h": 1.85
+      }
+    ],
+    "priorX": -1.2,
+    "priorWidth": 0.75,
+    "westFaceX": -1.575,
+    "priorEastFaceX": -0.825,
+    "selectedEastFaceX": -0.625,
+    "playerRadius": 0.45,
+    "centreClearancePriorAndSelected": [
+      0.375,
+      0.175
+    ],
+    "clearanceAtXMinus012": 0.055,
+    "solidsAdded": 0
+  },
+  "sight": {
+    "method": "Each of four opposing seat pairs walks toward quarter-deck marks with real 60 Hz standing input. Swap marks and repeat, eight paired sessions. Test the standing torso ray and aimed server pulse separately in both directions every tick through three seconds. Tick zero is spawn. Times to first loss and counts over the first 120 ticks are listed Enamel then widened. Both directions and both marks agreed for these four pairs.",
+    "targetPairs": [
+      {
+        "cyan": 1,
+        "amber": 1,
+        "firstLossOfSightTicks": [
+          48,
+          42
+        ],
+        "firstLossOfSightSeconds": [
+          0.8,
+          0.7
+        ],
+        "visibleTicksDuringFirst2Seconds": [
+          59,
+          53
+        ],
+        "nextContactTickBoth": 109,
+        "thinCaseVisibleTicks": 53
+      },
+      {
+        "cyan": 1,
+        "amber": 8,
+        "firstLossOfSightTicks": [
+          75,
+          54
+        ],
+        "firstLossOfSightSeconds": [
+          1.25,
+          0.9
+        ],
+        "visibleTicksDuringFirst2Seconds": [
+          81,
+          60
+        ],
+        "nextContactTickBoth": 114,
+        "thinCaseVisibleTicks": 60
+      },
+      {
+        "cyan": 8,
+        "amber": 1,
+        "firstLossOfSightTicks": [
+          47,
+          42
+        ],
+        "firstLossOfSightSeconds": [
+          0.783,
+          0.7
+        ],
+        "visibleTicksDuringFirst2Seconds": [
+          47,
+          42
+        ],
+        "nextContactTickBoth": 166,
+        "thinCaseVisibleTicks": 42
+      },
+      {
+        "cyan": 8,
+        "amber": 8,
+        "firstLossOfSightTicks": [
+          61,
+          52
+        ],
+        "firstLossOfSightSeconds": [
+          1.017,
+          0.867
+        ],
+        "visibleTicksDuringFirst2Seconds": [
+          61,
+          52
+        ],
+        "nextContactTickBoth": 167,
+        "thinCaseVisibleTicks": 53
+      }
+    ],
+    "firstSightAtSpawn": 4,
+    "reciprocalDirectionsAtSpawn": 8,
+    "initialUninterruptedVisibleTicksAcross8": [
+      462,
+      380
+    ],
+    "visibleTicksThrough2SecondsAcross8": [
+      496,
+      414
+    ],
+    "visibleTicksThrough3SecondsAcross8": [
+      790,
+      708
+    ]
+  },
+  "firstContactAndDeck": {
+    "races": 128,
+    "entryOrderCyanAmberTied": [
+      64,
+      64,
+      0
+    ],
+    "firstContactMedianSeconds": 1.892,
+    "firstDeckMedianSeconds": 3.7,
+    "matchingFirstContactTicks": 128,
+    "matchingAllSeatAndMarkDeckEntryTimes": true,
+    "matchingAllSeatAndMarkDistances": true
+  },
+  "routes": {
+    "railRoundTrips": 34,
+    "identicalRailFrames": 65809,
+    "rampTraversalsFrom16Starts": 32,
+    "directedSignedWalks": 286,
+    "matchingSignedFrames": 196022,
+    "nativeRampStanceAndSideRuns": 6,
+    "matchingRampCameraFrames": 654,
+    "offsetRailLongitudinalSpan": [
+      -13,
+      13
+    ],
+    "railX": [
+      0,
+      -0.12
+    ],
+    "pairedOffsetStandingAndCrouchingTraces": 8,
+    "ticksStandingAndCrouching": [
+      267,
+      523
+    ],
+    "allOffsetFramesMatched": true,
+    "returnDistanceAndTicks": {
+      "cyan": [
+        10.433,
+        557
+      ],
+      "amber": [
+        10.433,
+        557
+      ],
+      "allReturnFramesMatchedEnamelForWideningAndThinCase": true
+    },
+    "minimumCoverClearanceAtEightSpawnsPerSide": [
+      1.584,
+      2.205
+    ]
+  },
+  "gameplay": {
+    "worlds": 1,
+    "authoritativeNavigationTrips": 32,
+    "alternateLaneCells": 42,
+    "coverReachable": true,
+    "replansAfterStall": true,
+    "roomMode": "classic",
+    "roomDurationSeconds": 4.158,
+    "botCount": 3,
+    "botsUsingDevice": 3,
+    "highestScore": 3,
+    "errors": []
+  },
+  "viewpoints": {
+    "method": "An isolated native browser compared identical pose and render time on both builds. Reported pixel counts cover the sampled central region of each image. Ground clearance, first solid and forward travel use the published candidate geometry.",
+    "machineStartXZ": [
+      1.414,
+      4.202
+    ],
+    "machineFirstSolidXZ": [
+      6,
+      5
+    ],
+    "machineForwardMetres": 1,
+    "crewStartXZ": [
+      -3.264,
+      -4.577
+    ],
+    "crewAndCabFirstSolidXZ": [
+      -6.5,
+      -5
+    ],
+    "crewForwardMetres": 1,
+    "originalCabForwardMetres": 1,
+    "oldMachineControlAndBothCrossingStopsForwardMetres": 1,
+    "pixelsSampledPerView": 26240,
+    "changedPixels": {
+      "crew": 0,
+      "machine": 0,
+      "cab": 0
+    }
+  },
+  "controls": {
+    "positions": "Player feet at x=0 on the signed rail cover the full longitudinal extent of every remaining start ray. Any ordinary solid high enough to intercept a standing ray at x=0 also intersects the moving player.",
+    "onRailTestSizeWDH": [
+      0.32,
+      0.4,
+      1.85
+    ],
+    "outcomes": [
+      {
+        "z": -10.5,
+        "remainingPairs": 2,
+        "haltZ": -11.15
+      },
+      {
+        "z": 0,
+        "remainingPairs": 0,
+        "haltZ": -0.65
+      },
+      {
+        "z": 10.5,
+        "remainingPairs": 2,
+        "haltZ": 9.85
+      }
+    ],
+    "thinCase": {
+      "block": {
+        "x": -0.725,
+        "z": 4.0,
+        "w": 0.2,
+        "d": 0.45,
+        "h": 1.45
+      },
+      "visibleTicksDuringFirst2SecondsAcross8": 416,
+      "difference": "The compact case gives one fewer protected tick on each C8/A8 leg, adds a solid and leaves a local protrusion in the rail-facing edge. Its two measured ground-return distances matched the selected panels."
+    },
+    "largerWidth": {
+      "additionalWidth": 0.35,
+      "centreClearance": 0.025,
+      "reason": "Leaves insufficient clearance for the requested x=−0.12 bypass."
+    }
+  },
+  "limits": "Simulated routes run toward fixed marks. A stationary player on the central line remains exposed. The three-second samples measure geometric opportunity, not player reaction, impacts or human results. The new machine comparison uses the specified pose against Enamel visuals, before the Brass visual pass."
+}

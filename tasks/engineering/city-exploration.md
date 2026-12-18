@@ -688,10 +688,21 @@ CO accepted the CTO team’s [field review](../../game/verification/arda-worlds/
 | QUAY-RETURN | Level design · Art | [Eight configurations](../../game/verification/arda-worlds/enamel/quay.json) showed why a centre housing would stop the landing walk. Keep the tug, hose and single visible starting pair. A flat hatch could mark the ladder locker in a later art pass. |
 | CREW-MARKS | Web client · Art · QA | Added [24 two-sided plates](../../game/verification/arda-worlds/enamel/crew.json). A visitor can zoom, save a postcard and return to the previous view. [Keyboard](../../game/verification/arda-worlds/enamel/tour-1120.json) and [touch](../../game/verification/arda-worlds/enamel/tour-320.json) exercised both outpost orders. |
 
+## Brass · 18 December 2026
+
+The CTO team and CO reviewed the [Brass comparisons](../../game/verification/arda-worlds/brass/README.md). Machine log is available opposite Crew mark at every outpost. The service screens are part of the scene, with no extra effects or audio in a match.
+
+| Ticket | Owner | Accepted evidence |
+|---|---|---|
+| COIL-RACK | Rendering · Art | [67 buried faces removed](../../game/verification/arda-worlds/brass/coil-rack.json). Both truck sides, the survey van, shadow, 72 actor masks and controls and 130 frames matched. One 3× reverse view submitted 450 more vertices. All 20 views together saved 17,496 with multi-draw. |
+| SWITCHYARD-SIGHT | Navigation · Gameplay | [Two continuous faces](../../game/verification/arda-worlds/brass/switch.json) widened 20 cm toward the rail. Eight approaches spent 380 ticks in the initial line of sight, down from 462. The four starting pairs remain visible. Retain both offsets, 34 rail trips, all 128 first-contact times and the 64/64 entry split. |
+| QUAY-HATCH | Environment art · QA | [46 isolated views](../../game/verification/arda-worlds/brass/quay.json) localised the change to the hatch. Access beside the tug and 22 pier walks remained clear. |
+| MACHINE-LOG | Web client · Environment art | [24 two-sided diagrams](../../game/verification/arda-worlds/brass/machine.json) in the existing machine bodies. Both tour orders, camera height, zoom, saved postcards and route returns passed on [keyboard](../../game/verification/arda-worlds/brass/tour-1120.json) and [touch](../../game/verification/arda-worlds/brass/tour-320.json). |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-RACK | Rendering · Art | [Coil Market](../../game/verification/arda-worlds/enamel/views.json) gained 7,488 submitted vertices across 20 views. Reduce work on the parcel rack without changing visible shutters, mail seals, shadows or actor masks. Include both truck sides, 2× and 3×, all three detail settings, Canvas and both WebGL paths. |
-| SWITCHYARD-SIGHT | Navigation · Gameplay | Review the four remaining starting sightlines at Switchyard. Check the signed rail walks, both ramps, 34 rail returns and moving contacts before accepting a change. Preserve access to the evacuation cab. |
-| QUAY-HATCH | Environment art · QA | Refine the stowed pilot ladder as a flush hatch beside the tug using a small number of faces. Keep the shore hose visible, avoid shimmer at oblique angles, compare against the 17 archived landing views and repeat all 22 pier walks. |
+| ROSEVAULT-PLATFORM | Environment art · QA | The station uses the same shutter for each auxiliary solid. Give the platform ends individual signs, repaired ticket slots and the old relay cable. Keep the corrected concrete base, amber guide light, solid bounds, saved camera, station walks and actor visibility. Compare both platform directions and all three detail levels. |
+| COIL-REVERSE | Rendering · QA | Investigate the extra 450 vertices in [the reverse 3× view](../../game/verification/arda-worlds/brass/coil-rack.json). Compare grouping by shutter bay at frame boundaries, matching close views, shadow and actor masks. Keep the net gains on both paths. |
+| OPAL-APPROACH | Navigation · Gameplay | Review the one exposed pair under the railway. Test the duration of sight after moving, both team approaches, the cable and stranded car sightlines, and access to the survey van. Retain the current footprint unless the trial improves the combined result. |

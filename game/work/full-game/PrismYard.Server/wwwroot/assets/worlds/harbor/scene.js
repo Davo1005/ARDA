@@ -117,6 +117,42 @@ function serviceHouse() {
   return m;
 }
 
+function pilotLadderHatch() {
+  const m=mesh("stowed-pilot-ladder-hatch");
+  const rect=(left,right,near,far)=>[[left,near],[left,far],[right,far],[right,near]];
+  function plate(material,outline,y) {
+    face(m,material,outline.map(([x,z])=>[x,y,z]));
+  }
+  function rim(material,outer,outerY,inner,innerY) {
+    for(let i=0;i<outer.length;i++) {
+      const j=(i+1)%outer.length;
+      face(m,material,[[outer[i][0],outerY,outer[i][1]],[outer[j][0],outerY,outer[j][1]],
+        [inner[j][0],innerY,inner[j][1]],[inner[i][0],innerY,inner[i][1]]]);
+    }
+  }
+  // The cast frame is let into the last stone flag. A folded ring sits in a
+  // finger pocket; the two tapered hinge straps point toward the water hinge.
+  const edge=rect(-.34,.34,-.21,.21), bezel=rect(-.325,.325,-.195,.195);
+  const lid=rect(-.30,.30,-.17,.17), pocket=rect(.018,.257,-.095,.093);
+  rim("iron",edge,-.011,bezel,.002);
+  rim("iron",bezel,.002,lid,.001);
+  rim("zinc",lid,.001,pocket,.001);
+  const bottom=rect(.031,.244,-.082,.080);
+  rim("patina",pocket,.001,bottom,-.007);
+  plate("iron",bottom,-.007);
+  const pull=[[.056,-.048],[.056,.018],[.081,.052],[.190,.052],[.216,.018],[.216,-.048]];
+  const grip=[[.079,-.027],[.079,.009],[.092,.028],[.179,.028],[.193,.009],[.193,-.027]];
+  rim("brass",pull,-.001,grip,-.001);
+  for(const x of [-.213,.173]) {
+    plate("iron",[[x-.028,-.164],[x-.023,-.103],[x,-.080],[x+.023,-.103],[x+.028,-.164]],.004);
+    plate("brass",rect(x-.044,x+.044,-.188,-.160),.007);
+  }
+  // A painted ladder tally identifies the stowed gear even when the lid is shut.
+  for(const x of [-.241,-.129]) plate("ochre",rect(x,x+.023,-.056,.126),.004);
+  for(const z of [-.033,.024,.081]) plate("ochre",rect(-.218,-.129,z,z+.019),.004);
+  return m;
+}
+
 function workingPier() {
   const m=mesh("granite-quay-and-timber-pier");
   box(m,"tideLine",-9,-1.18,0,12,2.25,30);
@@ -262,14 +298,15 @@ export const harborLayout={
   blocks:plan.blocks.map(({x,z,w,d,h})=>({x,z,w,d,h})),
   clearLanes:[-4,0,10],waterEdge:{x:15,z:0}
 };
-const models=[workingPier(),harborWater(),breakwater(),lighthouse(),serviceHouse(),netCrate(),pilotBoat(),stage];
+const models=[workingPier(),harborWater(),breakwater(),lighthouse(),serviceHouse(),netCrate(),pilotBoat(),stage,pilotLadderHatch()];
 const originalScene={
   materials,meshes:models,
   instances:[
     instance("granite-quay-and-timber-pier",0,0,0),instance("tidal-basin",0,0,0),
     instance("granite-breakwater",5.3,0,26.8),instance("north-breakwater-light",5.3,.24,26.8),
     instance("harbormasters-net-loft",-10,0,0),instance("net-locker",6,0,-5),instance("net-locker",6,0,5),
-    instance("shore-and-channel",0,0,0),instance("moored-pilot-boat",-2.3,waterLevel+.36,-22.8,1.08)
+    instance("shore-and-channel",0,0,0),instance("moored-pilot-boat",-2.3,waterLevel+.36,-22.8,1.08),
+    instance("stowed-pilot-ladder-hatch",-8.75,0,-14.2)
   ],
   lighting:{direction:[-.52,.71,-.47],color:"#ffe4ba",ambient:"#c8dedd"},
   skylineUrl:new URL("./skyline.webp",import.meta.url).href
