@@ -9,13 +9,14 @@ from playwright.sync_api import expect, sync_playwright
 from frontline_render_check import FRAME, OPEN, PAIR, write
 
 
-TRAVERSE = """async key=>{
-  const {frontlineStops}=await import('/frontline-tour.js');
+TRAVERSE = """async ([key,reverse])=>{
+  const {frontlineStops,returnCrossing}=await import('/frontline-tour.js');
   const {SoloCamera,walkSurfaceHeight}=await import('/solo-camera.js');
   const a=await (await fetch('/api/arena?world='+key)).json();
   await view.setArena(a);
   const stops=frontlineStops(key,view.scene);
   if(stops.length!==3)throw Error('Missing front-line visits '+key);
+  if(reverse)stops[1]=returnCrossing(key,view.scene);
   const clear=(x,z)=>Math.max(Math.abs(x),Math.abs(z))<=a.halfSize-.45 &&
     !a.blocks.some(b=>Math.abs(x-b.x)<b.w*.5+.45&&Math.abs(z-b.z)<b.d*.5+.45);
   for(const p of stops)if(!clear(p.x,p.z))throw Error('Arrival obstructed '+key+' '+p.name);
@@ -55,7 +56,7 @@ TRAVERSE = """async key=>{
 }"""
 
 
-def capture(browser, current, prior, out, only):
+def capture(browser, current, prior, out, only, both_sides=False, original=False):
     def viewer(url):
         page = browser.new_page()
         page.goto(url+'/health')
@@ -68,16 +69,30 @@ def capture(browser, current, prior, out, only):
     for serial, key in enumerate(keys, 1):
         if only and key not in only:
             continue
-        row = page.evaluate(TRAVERSE, key)
-        pose = dict(y=0, **{k:row['stops'][1][k] for k in ('x','z','yaw')})
-        args = dict(world=key, pose=pose, software=False, updated=True)
-        latest = page.evaluate(FRAME, args)
-        original = old.evaluate(FRAME, args)
-        assert latest['revision'] != original['revision']
-        pair = page.evaluate(PAIR, [original['jpeg'], latest['jpeg'], row['name']])
-        image = f'crossing-{serial:02}.jpg'
-        (out / image).write_bytes(base64.b64decode(pair))
-        row.update(comparison=image, priorRevision=original['revision'], revision=latest['revision'])
+        def approach(reverse):
+            row = page.evaluate(TRAVERSE, [key, reverse])
+            pose = dict(y=0, **{k:row['stops'][1][k] for k in ('x','z','yaw')})
+            args = dict(world=key, pose=pose, software=False, updated=True)
+            latest = page.evaluate(FRAME, args)
+            prior_frame = old.evaluate(FRAME, dict(args, updated=not original))
+            assert latest['revision'] != prior_frame['revision']
+            pair = page.evaluate(PAIR, [prior_frame['jpeg'], latest['jpeg'], row['name']])
+            image = ('return' if reverse else 'crossing') + f'-{serial:02}.jpg'
+            (out / image).write_bytes(base64.b64decode(pair))
+            row.update(comparison=image, priorRevision=prior_frame['revision'], revision=latest['revision'])
+            return row
+
+        row = approach(False)
+        if both_sides:
+            other = approach(True)
+            assert row['revision']==other['revision'] and row['priorRevision']==other['priorRevision']
+            front, back = row['stops'][1], other['stops'][1]
+            assert abs(abs(front['yaw']-back['yaw'])-3.141592653589793)<1e-6
+            # A step landing on a slope endpoint can be a few ulps above the flat deck.
+            for outbound, inbound in zip(row['trips'], other['trips']):
+                assert abs(outbound['peakM']-inbound['peakM']) < 1e-9, (key, outbound, inbound)
+            row['returnApproach'] = dict(stop=back, trips=other['trips'], comparison=other['comparison'],
+                                         lowestSurface=other['lowestSurface'])
         records.append(row)
         print('CROSS', row['name'], [r['frames'] for r in row['trips']], flush=True)
     old.close()
@@ -117,6 +132,8 @@ def inspect(browser, current, out, width, districts=False):
     district = page.locator('#inspect-district')
     route = '#inspect-frontline'
     verified = []
+    changes = []
+    reverse = page.locator('#inspect-reverse')
     for row in data['sectors']:
         key = row['key']
         page.locator('#world').select_option(key)
@@ -132,6 +149,42 @@ def inspect(browser, current, out, width, districts=False):
             expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','false')
             pose = page.evaluate('visit')
             assert abs(pose['x']-step['x']) < 1e-5 and abs(pose['z']-step['z']) < 1e-5, (key,step,pose)
+            if 'returnApproach' in row:
+                if index!=1:
+                    expect(reverse).to_be_hidden()
+                else:
+                    other = row['returnApproach']['stop']
+                    expect(reverse).to_have_text('Other side')
+                    expect(reverse).to_be_in_viewport()
+                    click('#inspect-reverse')
+                    expect(reverse).to_have_text('First side')
+                    back = page.evaluate('visit')
+                    assert all(abs(back[c]-other[c])<1e-5 for c in ('x','z','yaw')), (key,back,other)
+                    expect(page.locator('#inspect-arrival-text')).to_have_text(other['arrivalClue'])
+                    if key=='marrakesh':
+                        page.screenshot(path=out/f"meter-{width}.png")
+                        click('#inspect-scenic')
+                        expect(reverse).to_be_hidden()
+                        click('#inspect-scenic-return')
+                        assert page.evaluate('visit') == back
+                        with page.expect_download() as result:
+                            click('#inspect-postcard')
+                        assert result.value.failure() is None
+                        expect(page.locator('#journal-postcard-label')).to_have_text(row['name']+' · Return crossing')
+                    click('#inspect-magnify')
+                    click('#inspect-district')
+                    expect(reverse).to_be_hidden()
+                    click('#inspect-district')
+                    expect(reverse).to_have_text('First side')
+                    expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','true')
+                    assert page.evaluate('visit')==back
+                    click('#inspect-reverse')
+                    expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','false')
+                    expect(page.locator('#inspect-arrival-text')).to_have_text(step['arrivalClue'])
+                    assert page.evaluate('visit')==pose
+                    changes.append(row['name'])
+                    if key=='marrakesh':
+                        page.screenshot(path=out/f"heron-{width}.png")
             if districts:
                 click('#inspect-magnify')
                 expect(district).to_have_text('District view')
@@ -187,6 +240,8 @@ def inspect(browser, current, out, width, districts=False):
                     click('#inspect-postcard')
                 assert result.value.failure() is None
                 expect(page.locator('#journal-postcard-label')).to_have_text(row['name']+' · Raised crossing')
+            if 'returnApproach' in row and index==1 and key=='marrakesh':
+                click('#inspect-reverse')
         expect(page.locator(route)).to_have_text('Return to start')
         click(route)
         assert page.evaluate('visit') == initial, key
@@ -201,6 +256,7 @@ def inspect(browser, current, out, width, districts=False):
     page.close()
     write(out / f'tour-{width}.json', dict(viewportWidth=width, touch=touch, sectors=verified,
           stops=len(verified)*3,originalCameraAndZoom=True, pageErrors=errors,
+          **({'sideChanges':changes} if changes else {}),
           **({'districtViews':detours,'detourReturns':len(verified)*3} if districts else {})))
 
 
@@ -213,12 +269,14 @@ def main():
     p.add_argument('--channel', default='chrome')
     p.add_argument('--phase', choices=['all','frames','desktop','phone'], default='all')
     p.add_argument('--districts', action='store_true', help='Check the detour against the wide photographs in districts.json')
+    p.add_argument('--both-sides', action='store_true', help='Traverse and photograph both approaches')
+    p.add_argument('--original', action='store_true', help='The prior build predates Frontlines')
     args = p.parse_args()
     args.output.mkdir(exist_ok=True,parents=True)
     with sync_playwright() as driver, driver.chromium.launch(channel=args.channel,
             args=['--enable-unsafe-swiftshader']) as browser:
         if args.phase in ('all','frames'):
-            capture(browser, args.current, args.prior, args.output, args.only)
+            capture(browser, args.current, args.prior, args.output, args.only, args.both_sides, args.original)
         for phase,width in [('desktop',1120),('phone',320)]:
             if args.phase in ('all',phase):
                 inspect(browser, args.current, args.output, width, args.districts)

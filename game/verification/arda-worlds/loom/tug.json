@@ -1,0 +1,268 @@
+{
+  "sector": "Breakwater",
+  "baseline": "e802472 / folio-player",
+  "prior": "canopy-player",
+  "file": "assets/folio-works.js",
+  "moduleSha256": {
+    "folio": "b52209962646b6f091f41b08e385b57502ed7f7e098a8cd802acc2616e547861",
+    "candidate": "71f01df56ea4200b0d4b26e1d4a16acdc3f36c29240c4f96b17d5ee963980376"
+  },
+  "unit": "Submitted GL_TRIANGLES vertices over five fixed cameras at 480×270, in the order High, Balanced, Low (1×), High (3×). Each physical drawArrays/multiDrawArrays call counted once. A multi-draw call may submit multiple disjoint ranges.",
+  "submitted20": {
+    "canopy": {
+      "rawSceneVertices": 98292,
+      "vertices": 718926,
+      "calls": 151,
+      "ranges": 330,
+      "provablyOffscreenVertices": 349605
+    },
+    "folio": {
+      "rawSceneVertices": 110394,
+      "vertices": 847770,
+      "calls": 151,
+      "ranges": 337,
+      "provablyOffscreenVertices": 390792
+    },
+    "candidate": {
+      "rawSceneVertices": 109116,
+      "vertices": 835158,
+      "calls": 151,
+      "ranges": 354,
+      "provablyOffscreenVertices": 390810
+    }
+  },
+  "attribution20": {
+    "canopy": {
+      "tugHoseTank": 0,
+      "tideDial": 0,
+      "threeShoreConnections": 0,
+      "remainingScene": 718926
+    },
+    "folio": {
+      "tugHoseTank": 108444,
+      "tideDial": 1326,
+      "threeShoreConnections": 21984,
+      "remainingScene": 716016
+    },
+    "candidate": {
+      "tugHoseTank": 93018,
+      "tideDial": 4080,
+      "threeShoreConnections": 21264,
+      "remainingScene": 716796
+    }
+  },
+  "priorIncreaseBySource": {
+    "tugHoseTank": 108444,
+    "tideDial": 1326,
+    "threeShoreConnections": 21984,
+    "remainingScene": -2910
+  },
+  "priorIncrease": 128844,
+  "trim": {
+    "authoredRawTrianglesRemoved": 426,
+    "submittedVerticesSaved20": 12612,
+    "percentageOfPriorIncreaseRecovered": 9.79,
+    "perViewChanges": [
+      {
+        "name": "Water point",
+        "change": [
+          -864,
+          -864,
+          -864,
+          -864
+        ]
+      },
+      {
+        "name": "Raised crossing",
+        "change": [
+          -864,
+          -864,
+          -864,
+          96
+        ]
+      },
+      {
+        "name": "Charge bank",
+        "change": [
+          -1248,
+          -1248,
+          -1248,
+          -864
+        ]
+      },
+      {
+        "name": "Deck forward",
+        "change": [
+          -864,
+          -864,
+          -864,
+          108
+        ]
+      },
+      {
+        "name": "Deck reverse",
+        "change": [
+          108,
+          108,
+          108,
+          108
+        ]
+      }
+    ],
+    "note": "Dropped enclosed fitting faces and strut ends, including the final hose end inside the roof tank. The four seaward fenders retain all rims and quay-facing lids. Their reverse lids are behind convex opaque shells from every playable position. The dial has the original 408 raw vertices. Material batch boundaries account for redistributed counts, including the higher dial submissions, six small per-view increases and 17 more disjoint ranges. No frame timing was measured."
+  },
+  "visuals": {
+    "equalStaticFrames": 52,
+    "testedPixels": 14112000,
+    "changedPixels": 0,
+    "staticFrameHashListSha256": "62d84faa539d526c273af0dff279c401d87db47830f1e9e7c7b9193d86188a02",
+    "posesXYZYaw": {
+      "Water point": [
+        -0.403,
+        0,
+        -0.577,
+        -2.530727
+      ],
+      "Raised crossing": [
+        1.5,
+        -0.03,
+        6.5,
+        3.141592653589793
+      ],
+      "Charge bank": [
+        -1.704,
+        -0.004,
+        6.933,
+        -2.7924310695254793
+      ],
+      "Deck forward": [
+        1.5,
+        0.8,
+        0,
+        3.141592653589793
+      ],
+      "Deck reverse": [
+        1.5,
+        0.8,
+        0,
+        6.283185307179586
+      ],
+      "street": [
+        -2.179,
+        0,
+        -6.511,
+        1.098407
+      ],
+      "landmark": [
+        -3,
+        0,
+        -11,
+        -2.279422598922567
+      ],
+      "detail": [
+        -4,
+        0,
+        0,
+        -1.5707963267948966
+      ],
+      "building": [
+        0,
+        0,
+        14,
+        -2.5213431676069717
+      ],
+      "transfer-hose": [
+        1.4,
+        0,
+        -3.8,
+        -2.04
+      ],
+      "tank-oblique": [
+        3.1,
+        0,
+        11.2,
+        -2.29
+      ],
+      "quay-near": [
+        -12.1,
+        0,
+        -14.2,
+        -3.02
+      ],
+      "fenders": [
+        0.8,
+        0,
+        -11.7,
+        -2.06
+      ]
+    },
+    "additionalViews": "Each of eight further poses at 800×450 uses the same four quality/lens combinations. Native street, tug, dial and roof tank were also redrawn at 800×450 with scene compositing and identical fixed weather time.",
+    "nativeScreenshots": {
+      "street": {
+        "rgba": "2e3274ccb63fb96a1a3c791c79f3e8b6c8e7f5740d9bb97a4ec35dba362bf299"
+      },
+      "landmark": {
+        "rgba": "91006b662e2d83c680be0c0ba166fc4d7e806a9c0f59bfecee3bee4f07753107"
+      },
+      "detail": {
+        "rgba": "f14fb52fa254977db35780a08ec3c546cdee0a23e3e1a4a524bdab7ce27b4441"
+      },
+      "building": {
+        "rgba": "a5c7eaf61de920138c533c329cc7e6cd3ca59fb4f81ab61855135dab805612ad"
+      }
+    },
+    "bakedShadow512x512Sha256": "b4bde4a1923e429c3b3caaecd2de314f5aaba1d47b2ed55a6db72d30d2a69a60"
+  },
+  "actors": {
+    "cameraXYZYaw": [
+      4.11,
+      0,
+      7.9,
+      3.141592653589793
+    ],
+    "cover": "middle shore connection at (4.11, 2.55)",
+    "tiers": [
+      "High",
+      "Balanced",
+      "Low"
+    ],
+    "cases": [
+      {
+        "state": "hidden",
+        "visiblePixels": 0,
+        "withoutDepth": 5520
+      },
+      {
+        "state": "edge",
+        "visiblePixels": 3111,
+        "withoutDepth": 6262
+      },
+      {
+        "state": "exposed",
+        "visiblePixels": 18219,
+        "withoutDepth": 18219
+      }
+    ],
+    "bodyAndColorHashesMatched": true,
+    "pairedDepthModes": 18,
+    "actorHashListSha256": "306672ba2582140f42136fa9254e666b7f18e4db1f6f2fad0d3b81f4617b3e54"
+  },
+  "otherFolioMaps": {
+    "depot": {
+      "staticImagesAndCountsMatched": 20,
+      "vertexBufferSha256": "36fd499784314778003cc2ca309affe0677437ed13f4ab50e2f3d152e602c1e5",
+      "shadowTextureSha256": "c31b667113f474f05773a8afb567479b1afc5ff34fe12112dc080fb147d320d3"
+    },
+    "cinder-library": {
+      "staticImagesAndCountsMatched": 20,
+      "vertexBufferSha256": "0f07e6b8c4ed61917aaf43629f02c8343c8ab60527e568eba2418cf30cd6679b",
+      "shadowTextureSha256": "4b43d9ec520a7346cf660213deb5f5a8b4204a7d7b19bf97715e5a8290289832"
+    }
+  },
+  "rawEvidence": [
+    "prior.json",
+    "before.json",
+    "final.json",
+    "native.json"
+  ]
+}

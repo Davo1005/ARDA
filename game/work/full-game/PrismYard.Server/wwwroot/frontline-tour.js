@@ -77,22 +77,46 @@ export function districtView(world){
   return {x,z,yaw:Math.atan2(tx-x,tz-z),name,arrivalClue:name+" · "+note};
 }
 
+// Distance from the ramp toe to the camera on the return approach.
+// At these seven crossings a wall, cab or market building cuts across
+// the longer run-up. The full segment to the ramp must stay clear.
+const returnDistances={
+  depot:1.25,observatory:1.75,"kestrel-cableway":1.875,gyumri:1.875,
+  marrakesh:.75,"rio-de-janeiro":1.625,yerevan:1.5
+};
+
+function crossingView(world,layout,stand,reverse){
+  const [low,deck,high]=layout.walkSurfaces;
+  const slope=stand<0 ? low : high, across=slope.axis==="x";
+  const offset=stand+Math.sign(stand)*(across?slope.width:slope.depth)/2;
+  const x=slope.x+(across?offset:0),z=slope.z+(across?0:offset);
+  let arrivalClue=reverse
+    ? "Walk straight back over the "+deck.startY+" m deck. Check the lower route from this side."
+    : "Walk straight up the ramp to the "+deck.startY+" m deck. Continue down the other side or circle it at ground level.";
+  if(world==="marrakesh")arrivalClue=reverse
+    ? "Walk up the patterned ramp toward the water meter. The machines took over the old pottery."
+    : "Walk straight over the 1 m deck toward the heron. The dyers marked their hidden water supply here.";
+  return {x,z,yaw:Math.atan2(deck.x-x,deck.z-z),name:reverse?"Return crossing":"Raised crossing",
+    action:"Visit crossing",arrivalClue};
+}
+
+export function returnCrossing(world,scene){
+  if(!scene?.frontline || !visits[world])return null;
+  const stand=-Math.sign(visits[world][1])*(returnDistances[world]??3.25);
+  return crossingView(world,scene.frontline,stand,true);
+}
+
 export function frontlineStops(world,scene){
   const layout=scene?.frontline,profile=scene?.atmosphere;
   if(!layout || !profile || !visits[world])return [];
   const [initial,stand,x,z]=visits[world];
-  const [low,deck,high]=layout.walkSurfaces;
   const far=layout.cover[1-initial];
-  const slope=stand<0 ? low : high, across=slope.axis==="x";
-  const offset=stand+Math.sign(stand)*(across?slope.width:slope.depth)/2;
-  const sx=slope.x+(across?offset:0),sz=slope.z+(across?0:offset);
   const first=world==="tokyo" ? "Courier truck" : world==="opal-viaduct" ? "Survey van" :
     fieldNotes[initial ? profile.machine : profile.relief][0];
   const [last,detail]=fieldNotes[initial ? profile.relief : profile.machine];
   return [
     {...approaches[world],name:first,action:"Visit front line",arrivalClue:profile.name+" · "+profile.dispatch},
-    {x:sx,z:sz,yaw:Math.atan2(deck.x-sx,deck.z-sz),name:"Raised crossing",action:"Visit crossing",
-      arrivalClue:"Walk straight up the ramp to the "+deck.startY+" m deck. Continue down the other side or circle it at ground level."},
+    crossingView(world,layout,stand,false),
     {x,z,yaw:Math.atan2(far.x-x,far.z-z),name:last,action:initial?"Visit outpost":"Visit machine",
       arrivalClue:last+" · "+detail}
   ];

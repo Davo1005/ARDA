@@ -99,7 +99,7 @@ def capture(before, after, folder, key, shot, x, z, yaw):
             return Math.max(Math.abs(x),Math.abs(z))<=arena.halfSize-.45 &&
                 !arena.blocks.some(b=>Math.abs(b.x-x)<b.w/2+.45 && Math.abs(b.z-z)<b.d/2+.45);
         }""", pose), (key, shot, pose)
-    if shot in ("roof", "landmark", "detail", "vehicle", "district", "building"):
+    if shot in ("roof", "landmark", "detail", "vehicle", "district", "building", "meter", "heron", "east-bank", "pottery"):
         # Reject a legal camera hidden behind a wall or inside a lower tunnel.
         difference = after.evaluate("""async ([old,now,detail,wide])=>{
             const c=document.createElement('canvas');c.width=800;c.height=450;
@@ -114,7 +114,7 @@ def capture(before, after, folder, key, shot, x, z, yaw):
             for(let i=0;i<a.length;i+=4)
                 if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>55)changed++;
             return changed;
-        }""",[old['jpeg'], new['jpeg'], shot in ("detail", "vehicle"), shot == "district"])
+        }""",[old['jpeg'], new['jpeg'], shot in ("detail", "vehicle"), shot in ("district", "meter", "heron", "east-bank", "pottery")])
         assert difference>500, (key, shot, "obscured", difference)
     name = new["name"]
     data = after.evaluate(PAIR, [old['jpeg'], new['jpeg'], name])
@@ -123,12 +123,49 @@ def capture(before, after, folder, key, shot, x, z, yaw):
     return dict(name=name, shot=shot, image=image, pose=pose, before=old['revision'], after=new['revision'])
 
 
+def water_route(old, new, output):
+    key = 'marrakesh'
+    views = {
+        'heron': (-20.125, -8.125, -20.125, 2.84),
+        'meter': (-20.125, 2.125, -20.125, -17.4),
+        'east-bank': (-25.75, -10, -19.32, 2.84),
+        'pottery': (-23.72, -10.1, -20, -17.4)
+    }
+    photos = []
+    for name, (x, z, tx, tz) in views.items():
+        shot = capture(old, new, output, key, name, x, z, math.atan2(tx-x, tz-z))
+        photos.append(shot)
+    fixtures = new.evaluate("""()=>{
+        const fields = {};
+        for (const [id, x, z, w, d, h, side] of [
+            ['heron',-18.55,3.02,8.30,.36,4.48,-1],
+            ['meter',-20,-20,8,5.2,5.4,1]
+        ]){
+            const block=view.layout.blocks.find(b=>b.x===x && b.z===z);
+            if(!block || block.w!==w || block.d!==d || block.h!==h)throw Error('Different host wall '+id);
+            const m=view.scene.meshes.find(m=>m.id==='frontline-'+id);
+            if(!m?.vertices.length)throw Error('Missing mark '+id);
+            let relief=0;
+            for(const [a,b,c] of m.vertices){
+                const offset=(c-z)*side-d/2;
+                if(![a,b,c].every(Number.isFinite) || b<0 || Math.abs(a-x)>w/2 ||
+                   (b<h && offset>.105) || (b>=h && Math.abs(c-z)>d/2))
+                    throw Error('Detached fitting '+id+' '+[a,b,c]);
+                relief=Math.max(relief,offset);
+            }
+            fields[id]={vertices:m.vertices.length, reliefM:+relief.toFixed(4)};
+        }
+        return fields;
+    }""")
+    write(output/'landmarks.json', dict(photos=photos, fixtures=fixtures))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("current")
     parser.add_argument("prior")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--suite", choices=("sightlines", "relay", "signal", "dispatch", "canopy", "folio", "districts"), default="sightlines")
+    parser.add_argument("--suite", choices=("sightlines", "relay", "signal", "dispatch", "canopy", "folio", "districts", "loom"), default="sightlines")
     opts = parser.parse_args()
     roof = opts.suite == "sightlines"
     opts.output.mkdir(parents=True, exist_ok=True)
@@ -138,6 +175,9 @@ def main():
             page.goto(origin + '/health')
             page.evaluate(OPEN)
         rows = []
+        if opts.suite == "loom":
+            water_route(old, new, opts.output)
+            return
         if opts.suite == "districts":
             assert len(DISTRICTS) == 24
             for key, (x, z, tx, tz) in DISTRICTS.items():

@@ -182,7 +182,34 @@ internal static class FrontlineRoutes
     internal static List<Point> FindPath(ServerPhysics world, Point from, Point to, bool levelOnly, bool requireReverse = false)
     {
         const double step = .5;
-        Point Grid(Point p) => new(Math.Round(p.X / step) * step, Math.Round(p.Z / step) * step);
+        const double margin = .045;
+        bool Clear(Point p) =>
+            (!levelOnly || world.GroundHeight(p.X, p.Z) == 0) &&
+            world.CanOccupy(p.X, p.Z) &&
+            world.CanOccupy(p.X - margin, p.Z - margin) && world.CanOccupy(p.X + margin, p.Z - margin) &&
+            world.CanOccupy(p.X - margin, p.Z + margin) && world.CanOccupy(p.X + margin, p.Z + margin);
+
+        // A legal stop can round into a wall (the pottery lane ends at z=2.39).
+        // Search only the enclosing cell's corners. Callers still walk to the
+        // exact endpoint with server physics, including the final off-grid leg.
+        Point Grid(Point p)
+        {
+            var nearest = new Point(Math.Round(p.X / step) * step, Math.Round(p.Z / step) * step);
+            if (Clear(nearest)) return nearest;
+            var corners = from x in new[] {Math.Floor(p.X / step), Math.Ceiling(p.X / step)}
+                          from z in new[] {Math.Floor(p.Z / step), Math.Ceiling(p.Z / step)}
+                          let corner = new Point(x * step, z * step)
+                          where Clear(corner)
+                          orderby double.Hypot(corner.X - p.X, corner.Z - p.Z)
+                          select corner;
+            foreach (var corner in corners)
+            {
+                if (world.CanWalkEdge(p.X, p.Z, corner.X, true) && world.CanWalkEdge(corner.X, p.Z, corner.Z, false)
+                    && world.CanWalkEdge(corner.X, corner.Z, p.X, true) && world.CanWalkEdge(p.X, corner.Z, p.Z, false))
+                    return corner;
+            }
+            throw new InvalidDataException($"No clear grid corner at {p}.");
+        }
         var start = Grid(from);
         var end = Grid(to);
         var visited = new Dictionary<Point, Point> { [start] = start };
@@ -212,10 +239,7 @@ internal static class FrontlineRoutes
                     continue;
                 var alongX = next.X != current.X;
                 var height = world.GroundHeight(next.X, next.Z);
-                const double margin = .045;
-                if ((levelOnly && height != 0) || Math.Abs(height - world.GroundHeight(current.X, current.Z)) > .55
-                    || !world.CanOccupy(next.X - margin, next.Z - margin) || !world.CanOccupy(next.X + margin, next.Z - margin)
-                    || !world.CanOccupy(next.X - margin, next.Z + margin) || !world.CanOccupy(next.X + margin, next.Z + margin) ||
+                if (!Clear(next) || Math.Abs(height - world.GroundHeight(current.X, current.Z)) > .55 ||
                     !world.CanWalkEdge(current.X, current.Z, alongX ? next.X : next.Z, alongX) ||
                     (requireReverse && !world.CanWalkEdge(next.X, next.Z, alongX ? current.X : current.Z, alongX)))
                     continue;

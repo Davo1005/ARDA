@@ -639,10 +639,16 @@ The Parallax effect now samples an offscreen wrist without building its mesh. Th
 
 The [long-room check](../../game/verification/arda-worlds/folio/encounters.json) now records first sight and impact coordinates in Cinder Library and Dyer’s Cut. Dyer’s opening sight was at a separation of 37.19 metres. First impacts came at 2.85 metres after 19.529 s in both samples. [Reproduce on another machine](../../context/TECHNICAL.md#folio-checks).
 
+## Loom · December 18
+
+[DYE-APPROACH](../../game/verification/arda-worlds/loom/dye.json) moved the western deck 0.280 m, reducing Amber’s median centre distance by 0.504 m and the timing gap to 0.008 s. Both absolute medians rose slightly. We verified the new grounding and a complete return at the wall, all 30 signed walks and the hanging cloth from two angles. [TUG-DETAIL](../../game/verification/arda-worlds/loom/tug.json) removed 426 concealed triangles and retained the actor masks. [RAIL-APPROACH](../../game/verification/arda-worlds/loom/rail.json) retained both original starts because the off-axis tests changed accepted movement.
+
+[Other side](../../game/verification/arda-worlds/loom/index.html#17) now faces along the return ramp on every map. The two approaches in Dyer’s Cut point toward the heron tilework and the water meter. [All 144 traversals](../../game/verification/arda-worlds/loom/crossings.json) passed, including the shorter approaches by walls. [Keyboard](../../game/verification/arda-worlds/loom/tour-1120.json) and [touch](../../game/verification/arda-worlds/loom/tour-320.json) preserve the side through a district visit. [Reproduction](../../context/TECHNICAL.md#loom-checks).
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| DYE-APPROACH | PM 10 · Navigation | Compare a shorter Amber route against 40.224 / 49.829 m median centre trips, 15.492 / 15.425 s travel, zero exposed starts and the two recorded encounter traces. Retain the guided walks and cloth sightlines. Keep the current geometry if the timing gap grows. |
-| TUG-DETAIL | Rendering · QA | Account for the 128,844 additional vertices in Breakwater at the same 20 views. Check the hose, tank, dial and player silhouettes on all tiers before trimming any concealed faces. |
-| RAIL-APPROACH | Gameplay · QA | Compare off-axis start positions on a scratch copy of Switchyard. Preserve the straight rail, 34 return trips, the evacuation route and both ramp choices. Review the 64 / 63 / 1 first-entry split before moving any start. |
+| ROSE-COST | Rendering · Art | Attribute [Rosevault’s 2,814,252 submitted vertices](../../game/verification/arda-worlds/loom/views.json) over 20 views. Start by measuring the station and clockmaker. Keep the pottery walk, arch silhouettes, interior light and player visibility. |
+| DYE-CONTACT | Navigation · Gameplay | Compare [sampled bot movement](../../game/verification/arda-worlds/loom/activity.json) and sight distance before the first impact. Isolate route choice, aim and range. Keep the zero exposure and 0.008 s centre gap when testing alternatives. |
+| COIL-SUBMISSIONS | Rendering · QA | Investigate Coil Market’s 907 calls over 20 views. Check material changes, storefront visibility and the overhead rail in all detail tiers. Keep the same camera poses for both runs. |

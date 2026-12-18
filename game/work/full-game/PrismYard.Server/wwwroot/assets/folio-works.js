@@ -202,11 +202,26 @@ function archive(m,detail,drum){
   print.disc(ink,0,.217,.063,61,10);
 }
 
+// A mounted drum keeps its rim and outward lid. The reverse lid is either
+// inside its mount or, on the tug's fenders, hidden from the entire quay.
+function mountedDrum(m,drum,side,...dimensions){
+  drum(m,...dimensions);
+  // The final two faces are the positive and negative Z lids, respectively.
+  m.faces.splice(m.faces.length-(side>0?1:2),1);
+}
+
+// Only remove solid faces enclosed by adjoining pieces. The box face order
+// is -Z, +Z, -X, +X, bottom, top. On struts the first two faces are ends.
+function omitInsetFaces(m,first,count=1){
+  m.faces.splice(m.faces.length-6+first,count);
+}
+
 // The three shore connections are narrow enough to read as vertical hose
 // stations. Their cap, base and side rails describe the full server envelope.
 export function waterPost(key,block,index){
   const m=mesh("frontline-screen-"+index);
   box(m,iron,0,.5,0,.948,.965,.948);
+  omitInsetFaces(m,4,2);
   box(m,black,0,.051,0,1,.102,1);
   box(m,jade,0,.953,0,1,.094,1);
   box(m,paper,0,.89,0,.973,.029,.973);
@@ -258,16 +273,22 @@ function harborTug(m,drum){
     face(m,pine,[[x,y,z-w],[x,y,z+w],[x,-1.773,z+w*.84],[x,-1.773,z-w*.84]]);
   for(const [x,w] of [[-14.876,2.03],[-12.466,2.247],[-9.977,2.348],[-7.823,2.03]]){
     strut(m,black,[x,.493,z+w-.029],[x,-.5,z+w+.129],.092);
-    drum(m,black,x,-.402,z+w,.493,.493,.35,14);
-    drum(m,steel,x,-.402,z+w,.244,.244,.371,14);
-    drum(m,ink,x,-.402,z+w,.167,.167,.386,12);
+    omitInsetFaces(m,1);
+    mountedDrum(m,drum,1,black,x,-.402,z+w,.493,.493,.35,14);
+    mountedDrum(m,drum,1,steel,x,-.402,z+w,.244,.244,.371,14);
+    mountedDrum(m,drum,1,ink,x,-.402,z+w,.167,.167,.386,12);
   }
   // Angled wheelhouse glazing, radar, exhaust stack and a striped lifebuoy.
   box(m,rust,-10.869,.944,z,4.846,1.308,2.809);
+  omitInsetFaces(m,5);
   box(m,paper,-10.83,1.624,z,5.021,.205,3.097);
   box(m,glass,-10.502,2.2,z,3.882,1.147,2.767);
+  omitInsetFaces(m,4,2);
   for(const x of [-12.572,-11.46,-10.42,-9.39,-8.34]){
-    for(const side of [-1,1])strut(m,paper,[x-.112,1.657,z+side*1.431],[x+.014,2.73,z+side*1.581],.133);
+    for(const side of [-1,1]){
+      strut(m,paper,[x-.112,1.657,z+side*1.431],[x+.014,2.73,z+side*1.581],.133);
+      omitInsetFaces(m,0,2);
+    }
   }
   for(const s of [-1,1]){
     for(let j=0;j<4;j++){
@@ -278,19 +299,25 @@ function harborTug(m,drum){
   }
   box(m,ink,-10.413,2.79,z,4.877,.186,3.453);
   box(m,honey,-10.413,2.926,z,4.793,.102,3.419);
+  omitInsetFaces(m,4);
   box(m,iron,-13.539,1.767,z,.972,3.091,1.37);
+  omitInsetFaces(m,5);
   box(m,rust,-13.539,2.701,z,1.012,.535,1.403);
   box(m,black,-13.539,3.342,z,1.187,.346,1.597);
-  for(const s of [-1,1])strut(m,steel,[-10.952+s*.73,2.98,z],[-10.952,4.662,z],.12);
+  for(const s of [-1,1]){
+    strut(m,steel,[-10.952+s*.73,2.98,z],[-10.952,4.662,z],.12);
+    omitInsetFaces(m,1);
+  }
   box(m,black,-10.952,4.187,z,.134,2.594,.134);
+  omitInsetFaces(m,4,2);
   box(m,zinc,-10.952,4.551,z,2.437,.194,.148);
   box(m,ember,-10.952,5.481,z,.207,.241,.207);
-  drum(m,paper,-10.01,.998,z+1.48,.449,.449,.174,16);
-  drum(m,rust,-10.01,.998,z+1.48,.325,.325,.197,16);
-  drum(m,ink,-10.01,.998,z+1.48,.24,.24,.201,16);
+  mountedDrum(m,drum,1,paper,-10.01,.998,z+1.48,.449,.449,.174,16);
+  mountedDrum(m,drum,1,rust,-10.01,.998,z+1.48,.325,.325,.197,16);
+  mountedDrum(m,drum,1,ink,-10.01,.998,z+1.48,.24,.24,.201,16);
   for(const x of [-12.68,-11.94,-11.18,-8.991]){
-    drum(m,brass,x,1.115,z+1.42,.204,.204,.09,12);
-    drum(m,glass,x,1.115,z+1.42,.142,.142,.109,12);
+    mountedDrum(m,drum,1,brass,x,1.115,z+1.42,.204,.204,.09,12);
+    mountedDrum(m,drum,1,glass,x,1.115,z+1.42,.142,.142,.109,12);
   }
 }
 
@@ -301,19 +328,22 @@ function desalination(m,detail,drum){
   const line=t=>[-14.64+4.34*t,6.113+1.074*t-1.457*Math.sin(Math.PI*t),-17.109+15.55*t];
   for(let j=0;j<18;j++)
     strut(m,j%5===0?paper:jade,line(j/18),line((j+1)/18),.169);
+  omitInsetFaces(m,1); // Only the last hose section enters the tank.
   strut(m,iron,[-14.64,.236,-17.109],line(0),.202);
   strut(m,iron,[-15.87,.321,-18.464],[-14.64,5.28,-17.109],.148);
+  omitInsetFaces(m,1);
   for(let i=0;i<7;i++)box(m,brass,-14.64,.981+i*.71,-17.109,.232,.145,.245);
   const x=-10.05;
   for(const t of [-1,1]){
     box(m,iron,x+1.264*t,5.024,0,.236,1.547,2.86);
+    omitInsetFaces(m,5);
     strut(m,steel,[x+1.264*t,4.914,1.524],[x+1.264*t,4.298,2.19],.157);
   }
   drum(m,pine,x,6.063,0,1.534,1.543,3.38,20);
   for(const z of [-1.537,0,1.537])drum(m,zinc,x,6.063,z,1.597,1.597,.127,20);
   for(const s of [-1,1]){
-    drum(m,brass,x,6.063,s*1.7,1.38,1.38,.126,20);
-    drum(m,ink,x,6.063,s*1.763,1.207,1.207,.07,20);
+    mountedDrum(m,drum,s,brass,x,6.063,s*1.7,1.38,1.38,.126,20);
+    mountedDrum(m,drum,s,ink,x,6.063,s*1.763,1.207,1.207,.07,20);
     const p=panel(m,x,6.063,s*1.813,s);
     p.disc(jade,0,-.291,.547,5,18);
     p.fill(jade,8,[[-.524,-.143],[0,.939],[.524,-.143]]);
@@ -323,7 +353,10 @@ function desalination(m,detail,drum){
   }
   // An automated valve controller intercepts the outgoing pipe.
   box(m,iron,-8.304,5.138,.354,.741,2.088,1.223);
-  for(let j=0;j<5;j++)box(m,j===3?ember:frost,-7.919,4.621+j*.235,.414,.046,.067,.76);
+  for(let j=0;j<5;j++){
+    box(m,j===3?ember:frost,-7.919,4.621+j*.235,.414,.046,.067,.76);
+    omitInsetFaces(m,2);
+  }
   strut(m,steel,[-8.324,5.948,-.23],[-7.021,3.994,-.163],.168);
 
   // Brass tide clock on the east-facing shed door, with a manual shutoff.

@@ -5,6 +5,32 @@ using PrismYard.Server;
 
 internal static class EncounterChecks
 {
+    // Consecutive snapshots can include respawns. Count modest advances only,
+    // and report observations before the short-room cutoff separately.
+    private sealed class Activity(string team, BotPoint origin)
+    {
+        private BotPoint last = origin;
+        private double earlyMetres, observedMetres;
+        private double? firstUse;
+        private int advances;
+
+        public void Sample(BotPoint point, double now, bool used)
+        {
+            var step = last.Distance(point);
+            if (step is > .01 and <= 1.5)
+            {
+                observedMetres += step;
+                if (now <= 14) earlyMetres += step;
+                advances++;
+            }
+            if (used) firstUse ??= now;
+            last = point;
+        }
+
+        public object Report() => new {team, origin, advances, observedMetres = Math.Round(observedMetres,3),
+            first14SecondsMetres = Math.Round(earlyMetres,3), firstUseSeconds = firstUse};
+    }
+
     internal static async Task Write(string publication, string output)
     {
         static string Hash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
@@ -17,7 +43,7 @@ internal static class EncounterChecks
         var observations = await Task.WhenAll(from sector in sectors
             from sample in new[]{1, 2} select Observe(catalog.Get(sector.Item1), sector.Item2, sample));
         var receipt = new {
-            method = "Two independent 90-second classic rooms per sector. A stationary host adds three normal bots with team size two. Times start at the console command. Playing-state snapshots supply positions, stance and event sequence. Sight uses the navigation mesh torso ray without aim or range limits. Impacts require a server event between opponents. Locations are the first published bot positions for each event, in x and z metres.",
+            method = "Two independent 90-second classic rooms per sector. A stationary host adds three normal bots with team size two. Times start at the console command. Playing-state snapshots supply positions, stance and event sequence. Sight uses the navigation mesh torso ray without aim or range limits. Impacts require a server event between opponents. Locations are the first published bot positions for each event, in x and z metres. Per-bot activity sums consecutive horizontal steps over 0.01 and up to 1.5 metres, excluding larger jumps such as respawns. Sampled distances can undercount long steps.",
             rendererSha256 = Hash(Path.Combine(web, "world-renderer.js")),
             serverSha256 = server,
             layoutSha256 = Hash(Path.Combine(web, "assets/frontlines.json")),
@@ -37,6 +63,7 @@ internal static class EncounterChecks
         var clock = Stopwatch.StartNew();
         var fired = new HashSet<string>();
         var pulses = new Dictionary<string,int>();
+        var activity = new Dictionary<string,Activity>();
         var impacts = new HashSet<string>();
         var elapsed = new Dictionary<string,double>();
         var locations = new Dictionary<string,object>();
@@ -63,7 +90,11 @@ internal static class EncounterChecks
                     if (bot)
                     {
                         var n = p.GetProperty("pulseSequence").GetInt32();
-                        if (n > pulses.GetValueOrDefault(id))
+                        if (!activity.TryGetValue(id, out var track))
+                            activity.Add(id, track = new Activity(team,point));
+                        var used = n > pulses.GetValueOrDefault(id);
+                        track.Sample(point,now,used);
+                        if (used)
                         {
                             fired.Add(id);
                             elapsed.TryAdd("firstBotDeviceUse",now);
@@ -111,6 +142,6 @@ internal static class EncounterChecks
         Console.WriteLine($"{sector} sample {repeat} {snapshots} states, {fired.Count} device users, {botHits} bot-on-bot impacts");
         return new {sector,world.Key,world.MapRevision,sample=repeat,elapsedSeconds=Math.Round(clock.Elapsed.TotalSeconds,3),
             snapshots,firstObservedSeconds=elapsed,locations,deviceUsers=fired.Count,botToBotImpacts=botHits,
-            botToStationaryHostImpacts=hostHits,peakTeamScores=score};
+            botToStationaryHostImpacts=hostHits,peakTeamScores=score,activity=activity.Values.Select(a=>a.Report()).ToArray()};
     }
 }

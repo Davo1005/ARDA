@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Crossing atlas</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#afc4c2;--sea:#8aedda;--line:#385254;--ink:#0b191c;--amber:#ffc777}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#081316}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"//";margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:22px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{display:flex;gap:16px;flex-wrap:wrap}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Crossing atlas</b><a href="README.md">Test results</a></header>
+<main>
+<nav aria-label="Sector">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous sector">←</button><select id="choose" aria-label="Select sector"></select><button id="next" aria-label="Next sector">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="View">
+<button id="first">First side</button><button id="other">Other side</button><button id="wide">District</button>
+</div>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:32%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="32" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p>Before Frontlines → Loom · 800 × 450</p></div>
+<p id="story"></p>
+<section class="numbers" aria-label="Solo camera checks">
+<div><small>Deck height</small><strong id="height"></strong></div>
+<div><small>Walk</small><strong id="walk"></strong></div>
+<div><small>Run</small><strong id="run"></strong></div>
+<div><small>Crouch</small><strong id="crouch"></strong></div>
+</section>
+<details><summary>How to take this route</summary>
+<p>In the lobby, choose this sector. Open Explore world, Visit front line and Visit crossing. Walk straight ahead or choose Other side. District view takes you to the wider scene and Back to route returns you to the same approach.</p>
+<p>Times start at the selected approach and end just past the far ramp. They include the run-up, which varies to keep the route clear. The checks use the solo camera at 60 Hz. In District view the table continues to show the last selected approach.</p>
+</details>
+<footer><div id="local"><a href="heron-dyer’s-cut.jpg">Heron</a><a href="meter-dyer’s-cut.jpg">Meter</a><a href="east-bank-dyer’s-cut.jpg">Water house</a><a href="pottery-dyer’s-cut.jpg">Pottery</a></div><a href="../folio/index.html">Earlier field review</a></footer>
+</main>
+<script>
+const data=[{"name": "Switchyard", "first": {"file": "crossing-01.jpg", "clue": "Walk straight up the ramp to the 0.8 m deck. Continue down the other side or circle it at ground level.", "walk": 98, "run": 70, "crouch": 196}, "other": {"file": "return-01.jpg", "clue": "Walk straight back over the 0.8 m deck. Check the lower route from this side.", "walk": 78, "run": 56, "crouch": 156}, "wide": {"file": "district-switchyard.jpg", "clue": "Transfer clock · The clock stopped above the centre rails. One set of semaphore arms is still up."}, "height": 0.8}, {"name": "Parallax", "first": {"file": "crossing-02.jpg", "clue": "Walk straight up the ramp to the 0.8 m deck. Continue down the other side or circle it at ground level.", "walk": 98, "run": 70, "crouch": 196}, "other": {"file": "return-02.jpg", "clue": "Walk straight back over the 0.8 m deck. Check the lower route from this side.", "walk": 83, "run": 60, "crouch": 166}, "wide": {"file": "district-parallax.jpg", "clue": "Optical array · The crew repaired the aerial opposite the receiver. Follow the wind sock."}, "height": 0.8}, {"name": "Breakwater", "first": {"file": "crossing-03.jpg", "clue": "Walk straight up the ramp to the 0.8 m deck. Continue down the other side or circle it at ground level.", "walk": 98, "run": 70, "crouch": 196}, "other": {"file": "return-03.jpg", "clue": "Walk straight back over the 0.8 m deck. Check the lower route from this side.", "walk": 98, "run": 70, "crouch": 196}, "wide": {"file": "district-breakwater.jpg", "clue": "Water tug · Look past the pilot landing. The hose on the tug’s stern climbs to the water tank."}, "height": 0.8}, {"name": "Kiln Arcade", "first": {"file": "crossing-04.jpg", "clue": "Walk straight up the ramp to the 1.15 m deck. Continue down the other side or circle it at ground level.", "walk": 126, "run": 90, "crouch": 251}, "other": {"file": "return-04.jpg", "clue": "Walk straight back over the 1.15 m deck. Check the lower route from this side.", "walk": 126, "run": 90, "crouch": 251}, "wide": {"file": "district-kiln-arcade.jpg", "clue": "Casting hall · The metal hand marks the aid post below the twin firing stacks."}, "height": 1.15}, {"name": "Rain Gardens", "first": {"file": "crossing-05.jpg", "clue": "Walk straight up the ramp to the 1 m deck. Continue down the other side or circle it at ground level.", "walk": 133, "run": 95, "crouch": 266}, "other": {"file": "return-05.jpg", "clue": "Walk straight back over the 1 m deck. Check the lower route from this side.", "walk": 133, "run": 95, "crouch": 266}, "wide": {"file": "district-rain-gardens.jpg", "clue": "Seed exchange · A watching eye draws power from the seven leaves above the seed store."}, "height": 1}, {"name": "Salt Archive", "first": {"file": "crossing-06.jpg", "clue": "Walk straight up the ramp to the 1.25 m deck. Continue down the other side or circle it at ground level.", "walk": 133, "run": 95, "crouch": 266}, "other": {"file": "return-06.jpg", "clue": "Walk straight back over the 1.25 m deck. Check the lower route from this side.", "walk": 133, "run": 95, "crouch": 266}, "wide": {"file": "district-salt-archive.jpg", "clue": "Broken receiver · The transmitter above the records lost part of its rim."}, "height": 1.25}, {"name": "Tideglass Works", "first": {"file": "crossing-07.jpg", "clue": "Walk straight up the ramp to the 1.4 m deck. Continue down the other side or circle it at ground level.", "walk": 118, "run": 85, "crouch": 236}, "other": {"file": "return-07.jpg", "clue": "Walk straight back over the 1.4 m deck. Check the lower route from this side.", "walk": 118, "run": 85, "crouch": 236}, "wide": {"file": "district-tideglass-works.jpg", "clue": "Float cranes · The hoist casts a round shadow beside the float hall."}, "height": 1.4}, {"name": "Reedline Conservatory", "first": {"file": "crossing-08.jpg", "clue": "Walk straight up the ramp to the 1.15 m deck. Continue down the other side or circle it at ground level.", "walk": 136, "run": 97, "crouch": 271}, "other": {"file": "return-08.jpg", "clue": "Walk straight back over the 1.15 m deck. Check the lower route from this side.", "walk": 136, "run": 97, "crouch": 271}, "wide": {"file": "district-reedline-conservatory.jpg", "clue": "Nursery gate · The crew left a portable seed bed outside the propagation hall."}, "height": 1.15}, {"name": "Opal Viaduct", "first": {"file": "crossing-09.jpg", "clue": "Walk straight up the ramp to the 1 m deck. Continue down the other side or circle it at ground level.", "walk": 128, "run": 92, "crouch": 256}, "other": {"file": "return-09.jpg", "clue": "Walk straight back over the 1 m deck. Check the lower route from this side.", "walk": 128, "run": 92, "crouch": 256}, "wide": {"file": "district-opal-viaduct.jpg", "clue": "Survey arch · An iris watches the scale above the bridge survey station."}, "height": 1}, {"name": "Cinder Library", "first": {"file": "crossing-10.jpg", "clue": "Walk straight up the ramp to the 1.25 m deck. Continue down the other side or circle it at ground level.", "walk": 128, "run": 92, "crouch": 256}, "other": {"file": "return-10.jpg", "clue": "Walk straight back over the 1.25 m deck. Check the lower route from this side.", "walk": 128, "run": 92, "crouch": 256}, "wide": {"file": "district-cinder-library.jpg", "clue": "Reading hall · Find the patched window below the receiver. The open book also marks the bindery."}, "height": 1.25}, {"name": "Saffron Tideworks", "first": {"file": "crossing-11.jpg", "clue": "Walk straight up the ramp to the 1.4 m deck. Continue down the other side or circle it at ground level.", "walk": 128, "run": 92, "crouch": 256}, "other": {"file": "return-11.jpg", "clue": "Walk straight back over the 1.4 m deck. Check the lower route from this side.", "walk": 128, "run": 92, "crouch": 256}, "wide": {"file": "district-saffron-tideworks.jpg", "clue": "Scoop wheel · A missing vane interrupts the wheel above the clinic."}, "height": 1.4}, {"name": "Cloudbell Conservatory", "first": {"file": "crossing-12.jpg", "clue": "Walk straight up the ramp to the 1.15 m deck. Continue down the other side or circle it at ground level.", "walk": 131, "run": 94, "crouch": 261}, "other": {"file": "return-12.jpg", "clue": "Walk straight back over the 1.15 m deck. Check the lower route from this side.", "walk": 131, "run": 94, "crouch": 261}, "wide": {"file": "district-cloudbell-conservatory.jpg", "clue": "Glass crown · The machine blower holds two of the glass petals open."}, "height": 1.15}, {"name": "Kestrel Cableway", "first": {"file": "crossing-13.jpg", "clue": "Walk straight up the ramp to the 1 m deck. Continue down the other side or circle it at ground level.", "walk": 123, "run": 88, "crouch": 246}, "other": {"file": "return-13.jpg", "clue": "Walk straight back over the 1 m deck. Check the lower route from this side.", "walk": 110, "run": 78, "crouch": 219}, "wide": {"file": "district-kestrel-cableway.jpg", "clue": "Rescue line · The cabin stalled above the marked rescue barriers."}, "height": 1}, {"name": "Spindle Quay", "first": {"file": "crossing-14.jpg", "clue": "Walk straight up the ramp to the 1.25 m deck. Continue down the other side or circle it at ground level.", "walk": 138, "run": 99, "crouch": 276}, "other": {"file": "return-14.jpg", "clue": "Walk straight back over the 1.25 m deck. Check the lower route from this side.", "walk": 138, "run": 99, "crouch": 276}, "wide": {"file": "district-spindle-quay.jpg", "clue": "Patrol cutter · A red stripe identifies the patrol boat beyond the quay."}, "height": 1.25}, {"name": "Coalclay", "first": {"file": "crossing-15.jpg", "clue": "Walk straight up the ramp to the 1.4 m deck. Continue down the other side or circle it at ground level.", "walk": 118, "run": 85, "crouch": 236}, "other": {"file": "return-15.jpg", "clue": "Walk straight back over the 1.4 m deck. Check the lower route from this side.", "walk": 110, "run": 78, "crouch": 219}, "wide": {"file": "district-coalclay.jpg", "clue": "Kiln yard · A charge bank blocks the lane beyond the potters’ tree."}, "height": 1.4}, {"name": "Cerulean Lift", "first": {"file": "crossing-16.jpg", "clue": "Walk straight up the ramp to the 1.15 m deck. Continue down the other side or circle it at ground level.", "walk": 112, "run": 80, "crouch": 224}, "other": {"file": "return-16.jpg", "clue": "Walk straight back over the 1.15 m deck. Check the lower route from this side.", "walk": 112, "run": 80, "crouch": 224}, "wide": {"file": "district-cerulean-lift.jpg", "clue": "Market clinic · Follow the tiled ramp to the clock above the emergency lane."}, "height": 1.15}, {"name": "Dyer’s Cut", "first": {"file": "crossing-17.jpg", "clue": "Walk straight over the 1 m deck toward the heron. The dyers marked their hidden water supply here.", "walk": 96, "run": 69, "crouch": 191}, "other": {"file": "return-17.jpg", "clue": "Walk up the patterned ramp toward the water meter. The machines took over the old pottery.", "walk": 71, "run": 51, "crouch": 141}, "wide": {"file": "district-dyer’s-cut.jpg", "clue": "Drying line · A sorter has taken the place of one strip of cloth above the gate."}, "height": 1}, {"name": "Ink Junction", "first": {"file": "crossing-18.jpg", "clue": "Walk straight up the ramp to the 1.25 m deck. Continue down the other side or circle it at ground level.", "walk": 133, "run": 95, "crouch": 266}, "other": {"file": "return-18.jpg", "clue": "Walk straight back over the 1.25 m deck. Check the lower route from this side.", "walk": 133, "run": 95, "crouch": 266}, "wide": {"file": "district-ink-junction.jpg", "clue": "Broken relay · Compare the signal on the wall with the relay above the brick lane."}, "height": 1.25}, {"name": "Frostwheel", "first": {"file": "crossing-19.jpg", "clue": "Walk straight up the ramp to the 1.4 m deck. Continue down the other side or circle it at ground level.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-19.jpg", "clue": "Walk straight back over the 1.4 m deck. Check the lower route from this side.", "walk": 103, "run": 74, "crouch": 206}, "wide": {"file": "district-frostwheel.jpg", "clue": "Wheel press · The wheel above the covered market marks the old stamping hall."}, "height": 1.4}, {"name": "Resonance", "first": {"file": "crossing-20.jpg", "clue": "Walk straight up the ramp to the 1.1 m deck. Continue down the other side or circle it at ground level.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-20.jpg", "clue": "Walk straight back over the 1.1 m deck. Check the lower route from this side.", "walk": 87, "run": 62, "crouch": 174}, "wide": {"file": "district-resonance.jpg", "clue": "Horn array · The horns face the lane where musicians restored their shortwave link."}, "height": 1.1}, {"name": "Glaze Circuit", "first": {"file": "crossing-21.jpg", "clue": "Walk straight up the ramp to the 1 m deck. Continue down the other side or circle it at ground level.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-21.jpg", "clue": "Walk straight back over the 1 m deck. Check the lower route from this side.", "walk": 103, "run": 74, "crouch": 206}, "wide": {"file": "district-glaze-circuit.jpg", "clue": "Firing plant · The twin furnaces stand behind the reclaimed ceramic trays."}, "height": 1}, {"name": "Rime Ferry", "first": {"file": "crossing-22.jpg", "clue": "Walk straight up the ramp to the 1.1 m deck. Continue down the other side or circle it at ground level.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-22.jpg", "clue": "Walk straight back over the 1.1 m deck. Check the lower route from this side.", "walk": 103, "run": 74, "crouch": 206}, "wide": {"file": "district-rime-ferry.jpg", "clue": "Frozen sluice · The channel leads past the insulated nursery toward the ferry."}, "height": 1.1}, {"name": "Coil Market", "first": {"file": "crossing-23.jpg", "clue": "Walk straight up the ramp to the 1.1 m deck. Continue down the other side or circle it at ground level.", "walk": 103, "run": 74, "crouch": 206}, "other": {"file": "return-23.jpg", "clue": "Walk straight back over the 1.1 m deck. Check the lower route from this side.", "walk": 103, "run": 74, "crouch": 206}, "wide": {"file": "district-coil-market.jpg", "clue": "Dispatch gate · Look for gate 07 beneath the rail line. The couriers used the lockers nearby."}, "height": 1.1}, {"name": "Rosevault", "first": {"file": "crossing-24.jpg", "clue": "Walk straight up the ramp to the 1.15 m deck. Continue down the other side or circle it at ground level.", "walk": 131, "run": 94, "crouch": 261}, "other": {"file": "return-24.jpg", "clue": "Walk straight back over the 1.15 m deck. Check the lower route from this side.", "walk": 113, "run": 81, "crouch": 226}, "wide": {"file": "district-rosevault.jpg", "clue": "Station relay · The crew patched the clock circuit into the field radio under the arches."}, "height": 1.15}];
+const $=id=>document.getElementById(id);
+let index=16, mode="first",side="first";
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:16;
+ const item=data[index],file=item[mode].file;
+ document.querySelector("h1").textContent=item.name;
+ $("counter").textContent="Sector "+String(index+1).padStart(2,"0")+" / "+data.length;
+ $("choose").value=index;
+ $("story").textContent=item[mode].clue;
+ for(const button of ["first","other","wide"])$(button).setAttribute("aria-pressed",mode===button);
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+ $("height").textContent=item.height+" m";
+ for(const k of ["walk","run","crouch"])$(k).textContent=(item[side][k]/60).toFixed(2)+" s";
+ $("local").hidden=index!==16;
+}
+for(const v of ["first","other","wide"])$(v).onclick=()=>{mode=v;if(v!=="wide")side=v;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

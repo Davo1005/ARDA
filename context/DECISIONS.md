@@ -8,7 +8,7 @@ CO coordinates the team in the founder's single visible chat and reports in Arme
 
 Verify both teams' routes, cover and collisions, bot movement, sightlines, rendering costs and before/after views. Record the results and remaining limits with the task. Push verified game and context changes together to GitHub under the founder's standing instruction. Public game hosting remains separate.
 
-The [Folio release](../game/verification/arda-worlds/folio/README.md) is the current December 18 checkpoint. The bindery screen and crossing adjustment are in the game. Thirteen opposing pairs still have an opening line. Preserve the centre rails and pilot gangway when investigating them. All 24 sectors have a District view detour. [Resume DYE-APPROACH](../tasks/engineering/city-exploration.md#next-in-line) from the measured encounters. Human win rates remain unmeasured.
+The [Loom release](../game/verification/arda-worlds/loom/README.md) adds the return approach in all 24 sectors. The western crossing in Dyer’s Cut moved 0.280 m, with all guided walks and cloth sightlines retained. Keep the normal Switchyard starts and the pilot gangway. Thirteen opposing pairs still have an opening line. Human match outcomes remain unmeasured. [Next work](../tasks/engineering/city-exploration.md#next-in-line) starts with Rosevault’s high geometry cost.
 
 ## December 15 city work
 

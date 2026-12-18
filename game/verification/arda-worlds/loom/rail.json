@@ -1,0 +1,583 @@
+{
+  "ticket": "RAIL-APPROACH",
+  "world": "depot",
+  "baselineCommit": "e802472",
+  "baseline": {
+    "serverSha256": "8c59b14db2bb72811e5b96807e813fb56b40f60e16832d790fe137f9ca37a43b",
+    "layoutSha256": "8eb4f2e1f8c249150c94cc83477d6a0bc75d29f9438002062c419886a97567fc",
+    "mapRevision": "4fecd631425b788bab2dc9a1a3f488bc79a34f4e382337c6249894bb0de0e42f",
+    "cyanSeatsXZ": [
+      [
+        0,
+        -8
+      ],
+      [
+        -2.5,
+        -9
+      ],
+      [
+        2.5,
+        -9
+      ],
+      [
+        -7,
+        -9
+      ],
+      [
+        7,
+        -9
+      ],
+      [
+        -11,
+        -11
+      ],
+      [
+        11,
+        -11
+      ],
+      [
+        0,
+        -13
+      ]
+    ],
+    "amber": "Same X, mirrored Z. Yaws are 0 for cyan and pi for amber."
+  },
+  "decision": "Retain the Folio starting slots. Slot 1 supplies the accepted first two normal-Join poses. Slot 8 is the start of the signed straight rail. With both fixed, their four mutually visible pairings remain.",
+  "nearestOnePairTrial": {
+    "cyanSeat1XZ": [
+      -1.75,
+      -7.5
+    ],
+    "amberSeat1XZ": [
+      -1.75,
+      7.5
+    ],
+    "openingPairs": "4 to 1, C8/A8 remains",
+    "deckFirst": "64/63/1 to 60/68/0",
+    "railTrips": "34 completed; only 30 movement traces stayed identical. The changed traces are the west and east approaches from seat 1 on both teams.",
+    "defaultForward": "After 600 standing forward ticks, cyan stopped at (-1.75,-6.3) and amber at (-1.75,4.845). The baseline reached (0,14.55) and (0,-14.55)."
+  },
+  "dependencies": [
+    {
+      "source": "game/work/full-game/PrismYard.Server/WorldCatalog.cs:11",
+      "finding": "The code-defined depot passes one eight-point table to the actual WorldDefinition constructor. It mirrors Z for amber and keeps X unchanged. The collision overlay and the rail do not define the starts."
+    },
+    {
+      "source": "game/work/full-game/PrismYard.Server/GameRoom.Console.cs:20",
+      "finding": "SelectSeat assigns the first free slot on each team; ordinary first joiners therefore use seat 1. GameRoom.cs passes that slot to Player, and Player.Respawn reads WorldDefinition.Spawn."
+    },
+    {
+      "source": "tasks/engineering/series/qa-ops-pm.md:306",
+      "finding": "The accepted first playing state after the second join starts cyan at (0,-8), yaw 0 and amber at (0,8), yaw pi. Product describes this transition in tasks/engineering/series/mechanics-queue.md:28; historical two-client observations confirm both exact positions in tasks/engineering/ux/UX-02.md:109."
+    },
+    {
+      "source": "tasks/engineering/series/visual-depot.md:63",
+      "finding": "The signed natural first-person capture and two-client movement use the original first spawn. The local display fallback at client.js:385 and SoloCamera default at solo-camera.js:77 do not change multiplayer respawns."
+    },
+    {
+      "source": "game/work/full-game/checks/CityDistrictRoutes/FrontlineRoutes.cs:66",
+      "finding": "The signed 32 outer round trips originate at all sixteen starts; the two straight returns originate in seat 8 at (0,±13). Changing seat 1 altered four complete per-tick traces even when all 34 trips completed. Moving seat 8 can prevent its centre return."
+    },
+    {
+      "source": "game/work/full-game/PrismYard.Server/WorldCatalog.cs:77",
+      "finding": "The compiled depot passes no spawn data into ComputeMapRevision; the physical candidates kept the baseline map revision even as their starts changed. A future intentional spawn change needs an explicit revision decision."
+    }
+  ],
+  "method": {
+    "native": "Original row used WorldCatalog.Get(\"depot\"). Variants instantiated the sealed assembly’s actual code-defined-map constructor with the same world ID, Arena.Blocks, dimensions, frontline, all other slots and team mirroring. No files in the published baseline were changed.",
+    "openings": "Direct torso-to-torso PulseReaches in both directions for all 64 seat pairings. For physical candidates, verified tick-zero pairs match the archived Folio 60 Hz crossover runner. Each raced candidate ran 128 trials.",
+    "movement": "Authoritative Player.Move at 60 Hz; replay the original CheckSwitchyardRails and compare every X/Y/Z sample, including the starting pose. Independent additional trips from every seat traverse both ramp choices, 32 total. Seat 1 then holds forward for 600 ticks on its normal spawn yaw.",
+    "scope": "Offline world and player objects; the accepted network Join dependencies were verified against the source and signed records."
+  },
+  "grid": {
+    "seat1CandidatesIncludingOriginal": 459,
+    "seat1DeltaX": [
+      -3.25,
+      3.25
+    ],
+    "cyanSeat1DeltaZ": [
+      -2,
+      2
+    ],
+    "stepM": 0.25,
+    "seat8HeldFixed": true,
+    "clearanceFilter": "Native occupiable ground, minimum 1.4 m to new cover, and study sample spacing ≥1.6 m between teammate centres.",
+    "qualifying": 101,
+    "qualifyingByDirectPairCount": {
+      "1": 6,
+      "2": 4,
+      "3": 14,
+      "4": 21,
+      "5": 32,
+      "6": 22,
+      "7": 2
+    },
+    "seat8Controls": 140,
+    "seat8ControlsDescription": "With seat 1 at (-1.75,-7.5), screened nonzero seat-8 X offsets -2.5 through 2.5 and seat-8 Z offsets -0.75 through 0.75 at 0.25 m. The closest eligible zero-pair control was run against the signed rails."
+  },
+  "columns": {
+    "delta": "[seat1 delta-X, seat1 delta-Z, seat8 delta-X, seat8 delta-Z] in metres on cyan; amber mirrors Z. Other seats fixed.",
+    "open": "Direct pairs with 1-based seats.",
+    "clearance": "Smallest spawn-to-frontline-cover footprint distance, metres.",
+    "teamSpacing": "Smallest teammate centre-to-centre distance, metres.",
+    "deckFirst": "[cyan first, amber first, tied] of 128.",
+    "medianDeckS": "[cyan,amber] in seconds.",
+    "seat1ForwardEndXZ": "[cyan,amber] at the end of the default-forward check.",
+    "railsIdentical": "Number of signed rail trips matching baseline X/Y/Z at every frame. Unfinished rail trials have no deck-race claim."
+  },
+  "trials": [
+    {
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "open": [
+        "C1/A1",
+        "C1/A8",
+        "C8/A1",
+        "C8/A8"
+      ],
+      "clearance": 1.584,
+      "teamSpacing": 2.693,
+      "seat1ForwardEndXZ": [
+        [
+          0,
+          14.55
+        ],
+        [
+          0,
+          -14.55
+        ]
+      ],
+      "deckFirst": [
+        64,
+        63,
+        1
+      ],
+      "medianDeckS": [
+        4.517,
+        4.85
+      ],
+      "medianFirstSightS": 1.767,
+      "railsCompleted": 34,
+      "railsIdentical": 34,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        -1.75,
+        0.5,
+        0,
+        0
+      ],
+      "open": [
+        "C8/A8"
+      ],
+      "clearance": 1.65,
+      "teamSpacing": 1.677,
+      "seat1ForwardEndXZ": [
+        [
+          -1.75,
+          -6.3
+        ],
+        [
+          -1.75,
+          4.845
+        ]
+      ],
+      "deckFirst": [
+        60,
+        68,
+        0
+      ],
+      "medianDeckS": [
+        4.517,
+        4.85
+      ],
+      "medianFirstSightS": 1.867,
+      "railsCompleted": 34,
+      "railsIdentical": 30,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        -2.25,
+        0.75,
+        0,
+        0
+      ],
+      "open": [
+        "C8/A8"
+      ],
+      "clearance": 1.4,
+      "teamSpacing": 1.768,
+      "seat1ForwardEndXZ": [
+        [
+          -2.25,
+          -6.3
+        ],
+        [
+          -2.25,
+          -4.7
+        ]
+      ],
+      "deckFirst": [
+        60,
+        68,
+        0
+      ],
+      "medianDeckS": [
+        4.517,
+        4.85
+      ],
+      "medianFirstSightS": 1.767,
+      "railsCompleted": 34,
+      "railsIdentical": 30,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        -2.75,
+        0.75,
+        0,
+        0
+      ],
+      "open": [
+        "C8/A8"
+      ],
+      "clearance": 1.4,
+      "teamSpacing": 1.768,
+      "seat1ForwardEndXZ": [
+        [
+          -2.75,
+          -6.3
+        ],
+        [
+          -2.75,
+          -4.7
+        ]
+      ],
+      "deckFirst": [
+        60,
+        68,
+        0
+      ],
+      "medianDeckS": [
+        4.517,
+        4.85
+      ],
+      "medianFirstSightS": 1.767,
+      "railsCompleted": 34,
+      "railsIdentical": 30,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        3.25,
+        0.5,
+        0,
+        0
+      ],
+      "open": [
+        "C8/A8"
+      ],
+      "clearance": 1.425,
+      "teamSpacing": 1.677,
+      "seat1ForwardEndXZ": [
+        [
+          3.25,
+          -3.825
+        ],
+        [
+          3.25,
+          6.525
+        ]
+      ],
+      "deckFirst": [
+        56,
+        70,
+        2
+      ],
+      "medianDeckS": [
+        4.908,
+        4.85
+      ],
+      "medianFirstSightS": 1.967,
+      "railsCompleted": 34,
+      "railsIdentical": 30,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        1.5,
+        0,
+        0,
+        0
+      ],
+      "open": [
+        "C1/A6",
+        "C8/A8"
+      ],
+      "clearance": 1.401,
+      "teamSpacing": 1.414,
+      "seat1ForwardEndXZ": [
+        [
+          1.5,
+          -7.05
+        ],
+        [
+          1.5,
+          6.525
+        ]
+      ],
+      "deckFirst": [
+        68,
+        60,
+        0
+      ],
+      "medianDeckS": [
+        4.517,
+        4.85
+      ],
+      "medianFirstSightS": 1.767,
+      "railsCompleted": 34,
+      "railsIdentical": 30,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        -1.5,
+        0,
+        0,
+        0
+      ],
+      "open": [
+        "C3/A1",
+        "C7/A1",
+        "C8/A8"
+      ],
+      "clearance": 2.15,
+      "teamSpacing": 1.414,
+      "seat1ForwardEndXZ": [
+        [
+          -1.5,
+          -6.3
+        ],
+        [
+          -1.5,
+          4.845
+        ]
+      ],
+      "deckFirst": [
+        60,
+        68,
+        0
+      ],
+      "medianDeckS": [
+        4.517,
+        4.85
+      ],
+      "medianFirstSightS": 1.808,
+      "railsCompleted": 34,
+      "railsIdentical": 30,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        0.75,
+        0,
+        0,
+        0
+      ],
+      "open": [
+        "C1/A4",
+        "C1/A8",
+        "C8/A1",
+        "C8/A8"
+      ],
+      "clearance": 1.4,
+      "teamSpacing": 2.016,
+      "seat1ForwardEndXZ": [
+        [
+          0.75,
+          -7.05
+        ],
+        [
+          0.75,
+          6.525
+        ]
+      ],
+      "deckFirst": [
+        67,
+        61,
+        0
+      ],
+      "medianDeckS": [
+        4.517,
+        4.85
+      ],
+      "medianFirstSightS": 1.767,
+      "railsCompleted": 34,
+      "railsIdentical": 30,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        -1,
+        -0.75,
+        0,
+        0
+      ],
+      "open": [
+        "C1/A8",
+        "C3/A1",
+        "C4/A1",
+        "C8/A1",
+        "C8/A8"
+      ],
+      "clearance": 2.616,
+      "teamSpacing": 1.521,
+      "seat1ForwardEndXZ": [
+        [
+          -1,
+          -6.3
+        ],
+        [
+          -1,
+          4.845
+        ]
+      ],
+      "deckFirst": [
+        65,
+        63,
+        0
+      ],
+      "medianDeckS": [
+        4.517,
+        4.85
+      ],
+      "medianFirstSightS": 1.783,
+      "railsCompleted": 34,
+      "railsIdentical": 30,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        -0.75,
+        0,
+        0,
+        0
+      ],
+      "open": [
+        "C1/A1",
+        "C1/A8",
+        "C3/A1",
+        "C4/A1",
+        "C8/A1",
+        "C8/A8"
+      ],
+      "clearance": 2.045,
+      "teamSpacing": 2.016,
+      "seat1ForwardEndXZ": [
+        [
+          -0.75,
+          -6.3
+        ],
+        [
+          -0.75,
+          4.845
+        ]
+      ],
+      "deckFirst": [
+        62,
+        66,
+        0
+      ],
+      "medianDeckS": [
+        4.517,
+        4.85
+      ],
+      "medianFirstSightS": 1.767,
+      "railsCompleted": 34,
+      "railsIdentical": 30,
+      "rampApproaches": 32
+    },
+    {
+      "delta": [
+        -1.75,
+        0.5,
+        -1,
+        0
+      ],
+      "open": [],
+      "clearance": 1.65,
+      "teamSpacing": 1.677,
+      "seat1ForwardEndXZ": [
+        [
+          -1.75,
+          -6.3
+        ],
+        [
+          -1.75,
+          4.845
+        ]
+      ],
+      "railFailure": "Walking from Position { X = -0.00029139195430742497, Y = 0, Z = 12.988979595649646 } to Stop { Name = centre return, X = -1, Y = 0, Z = -13 } stopped progressing at Position { X = -0.9999999999956368, Y = 0, Z = -4.7 }."
+    },
+    {
+      "delta": [
+        1.25,
+        0,
+        1.25,
+        0
+      ],
+      "open": [
+        "C1/A4",
+        "C1/A6",
+        "C4/A8"
+      ],
+      "clearance": 1.4,
+      "teamSpacing": 1.601,
+      "seat1ForwardEndXZ": [
+        [
+          1.25,
+          -7.05
+        ],
+        [
+          1.25,
+          6.525
+        ]
+      ],
+      "railFailure": "Walking from Position { X = 0.00016199731526596526, Y = 0, Z = 12.988426163649995 } to Stop { Name = centre return, X = 1.25, Y = 0, Z = -13 } stopped progressing at Position { X = 1.249999999992892, Y = 0, Z = -4.55 }."
+    },
+    {
+      "delta": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "open": [
+        "C1/A1",
+        "C1/A8",
+        "C4/A8",
+        "C8/A1"
+      ],
+      "clearance": 1.584,
+      "teamSpacing": 2.693,
+      "seat1ForwardEndXZ": [
+        [
+          0,
+          14.55
+        ],
+        [
+          0,
+          -14.55
+        ]
+      ],
+      "railFailure": "Walking from Position { X = 0.00016202984417532085, Y = 0, Z = 12.988426156130956 } to Stop { Name = centre return, X = 1, Y = 0, Z = -13 } stopped progressing at Position { X = 0.9999999999942405, Y = 0, Z = -4.55 }."
+    }
+  ]
+}

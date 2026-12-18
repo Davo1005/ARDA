@@ -319,6 +319,123 @@ function firingHall(m,detail,drum){
   }
 }
 
+// The two ends of the western crossing have opposite wayfinding marks.
+// Relief stays against the original walls. The machinery sits on the roof.
+function riverHouse(m){
+  const x=-19.32,z=2.84;
+  const p=board(m,x,0,z,-1);
+  const fan=(mat,d,points)=>p.patch(mat,d,points);
+  const strip=(mat,t,a,b,w)=>{
+    const [u,v]=a,[r,s]=b,l=Math.hypot(s-v,r-u);
+    const h=(v-s)*w/(2*l),k=(r-u)*w/(2*l);
+    fan(mat,t,[[u-h,v-k],[r-h,s-k],[r+h,s+k],[u+h,v+k]]);
+  };
+
+  // Hand-laid tiles frame the last public well. Two repaired stones carry
+  // the blues of the weaving house instead of the old cream glaze.
+  const arch=(r,i)=>[r*Math.cos(Math.PI*i/16),1.69+.94*r*Math.sin(Math.PI*i/16)];
+  p.rect(soot,-2.14,.26,4.28,1.43,12);
+  fan(soot,12,Array.from({length:17},(_,i)=>arch(2.14,i)));
+  for(let i=0;i<16;i++){
+    const fill=i===3||i===12 ? blue : i%2 ? brass : bone;
+    fan(fill,24,[arch(2.15,i),arch(2.42,i),arch(2.42,i+1),arch(2.15,i+1)]);
+    fan(tile,18,[arch(2.01,i),arch(2.11,i),arch(2.11,i+1),arch(2.01,i+1)]);
+  }
+  for(const s of [-1,1]){
+    const u=s*2.29;
+    p.rect(tile,u-.135,.21,.27,1.48,26);
+    p.rect(bone,u-.204,1.585,.408,.111,33);
+    p.rect(oak,u-.214,.219,.428,.174,34);
+    for(let i=0;i<3;i++){
+      const v=.58+i*.395;
+      fan(brass,33,[[u-.115,v],[u,v-.17],[u+.115,v],[u,v+.17]]);
+    }
+    // The lines of the reed bed continue the green border.
+    for(let j=0;j<4;j++){
+      const a=s*(1.32+j*.152),b=1.27+.285*(j%3);
+      strip(tile,42,[a,.45],[a+s*.092,b],.043);
+      fan(green,46,[[a,.69],[a+s*.158,.943],[a+s*.22,1.221]]);
+      strip(brass,47,[a+s*.092,b-.04],[a+s*.129,b+.178],.072);
+    }
+  }
+  p.disc(clay,.17,2.415,.944,22,28);
+  p.disc(brass,.17,2.415,.794,24,24);
+  for(let j=0;j<4;j++){
+    const y=.44+j*.183,w=1.98-.215*(j%2);
+    for(const s of [-1,1]){
+      fan(j%2?blue:tile,28,[[0,y+.11],[s*w,y],[s*w,y+.106],[0,y+.216]]);
+      p.rect(j%2?tile:bone,s*(.88-.1*j)-.277,y+.11,.554,.029,36);
+    }
+    p.rect(brass,-.27+.052*j,y+.137,.54-.104*j,.047,38);
+  }
+  // A long-legged white heron with a folded wing and a bent neck.
+  strip(brass,50,[-.53,.87],[-.42,1.73],.05);
+  strip(brass,50,[-.29,.91],[-.259,1.702],.05);
+  fan(bone,55,[[-1.46,1.57],[-.72,1.956],[.35,1.893],[.104,1.57],[-.395,1.432]]);
+  fan(tile,60,[[-1.595,1.48],[-.62,1.992],[-.082,1.909],[-.601,1.689]]);
+  fan(ice,63,[[-1.118,1.638],[-.559,1.909],[-.27,1.884]]);
+  fan(bone,56,[[.012,1.588],[.402,1.94],[.023,2.308],[-.178,2.289],[-.114,1.858]]);
+  fan(bone,58,[[-.178,2.289],[.19,2.812],[.428,2.798],[.017,2.142]]);
+  p.disc(bone,.405,2.738,.18,63);
+  p.disc(soot,.465,2.779,.052,67,8);
+  fan(brass,66,[[.536,2.671],[.518,2.806],[1.239,2.586]]);
+  // Copper rain pipe and a repaired joint beside the mural.
+  const u=x+2.897;
+  p.rect(soot,2.783,.148,.227,4.136,15);
+  p.rect(copper,2.807,.159,.18,4.12,38);
+  p.rect(brass,2.849,.177,.03,4.08,46);
+  for(const h of [.441,1.422,3.594])box(m,steel,u,h,z-.043,.261,.091,.081);
+  p.rect(bone,2.801,1.618,.209,.241,53);
+  strip(wine,57,[2.806,1.65],[3.014,1.789],.052);
+  box(m,oak,x+.173,4.294,z-.033,6.797,.144,.117);
+}
+
+function meteringStation(m){
+  // The old pottery now feeds a machine-controlled pair of settling tanks.
+  const x=-20,z=-17.4;
+  const p=board(m,x,0,z);
+  p.rect(iron,-2.594,.126,5.188,4.478,14);
+  p.rect(soot,-2.217,.22,4.434,4.166,22);
+  p.rect(black,-1.26,.245,2.52,4.106,26);
+  for(const s of [-1,1]){
+    const u=s*1.742;
+    p.rect(steel,u-.286,.647,.572,3.345,29);
+    for(let i=0;i<10;i++)p.rect(i===8?ice:iron,u-.27,.813+.306*i,.54,.165,32);
+    p.rect(copper,3.058*s-.096,.172,.192,4.888,37);
+    p.rect(brass,3.058*s-.034,.179,.038,4.882,42);
+    for(const h of [.533,2.34,4.32])p.rect(steel,3.058*s-.154,h,.308,.144,51);
+    p.rect(iron,3.058*s-.216,.043,.432,.345,55);
+    const cx=x+s*2.109;
+    turned(m,cx,-19.07,[[.95,5.376],[.95,5.69,iron],[.765,5.853,copper],
+      [.765,6.881,steel],[.811,6.913,ice],[.811,7.038,iron],[.579,7.245,steel],[.193,7.4,iron]],10);
+    box(m,black,cx,7.401,-19.07,.42,.111,.416);
+    strut(m,copper,[cx,6.375,-18.976],[x+s*3.058,6.375,-18.976],.202);
+    strut(m,copper,[x+s*3.058,6.453,-18.976],[x+s*3.058,5.38,-18.976],.202);
+  }
+  box(m,iron,x,4.739,z-.035,5.791,.216,.263);
+  p.rect(ice,-.811,4.547,1.622,.073,49);
+  // The ring and drop can be read even from the far end of the crossing.
+  p.disc(steel,0,2.666,1.343,39,24);
+  p.disc(soot,0,2.666,1.169,46,24);
+  const radial=(i,r)=>[Math.cos(tau*i/12)*r,2.666+Math.sin(tau*i/12)*r];
+  for(let i=0;i<12;i++){
+    p.patch(i===7||i===8?copper:ice,58,[
+      radial(i,.891),radial(i,1.055),radial(i+.84,1.055),radial(i+.84,.891)]);
+  }
+  p.disc(ice,0,2.493,.369,59,14);
+  p.patch(ice,60,[[-.332,2.619],[.332,2.619],[0,3.343]]);
+  for(let j=0;j<3;j++)p.rect(steel,-.653,.563+j*.184,1.306,.103,51);
+}
+
+function addWaterRoute(scene){
+  for(const [id,build] of [["heron",riverHouse],["meter",meteringStation]]){
+    const panel=mesh("frontline-"+id);
+    build(panel);
+    scene.meshes.push(panel);
+    scene.instances.push(instance(panel.id,0,0,0));
+  }
+}
+
 function dyersCourt(m,detail,drum){
   // Two roof winches still hold the old drying line above the souk gate.
   // The warp of each cloth follows the sag in the upper cable. Keep even
@@ -422,6 +539,7 @@ export function addCanopySite(scene,key,drum){
   });
   const m=mesh("frontline-canopy"),detail=mesh("frontline-workbench");
   build(m,detail,drum);
+  if(key==="marrakesh")addWaterRoute(scene);
   scene.meshes.push(m,detail);
   scene.instances.push(instance(m.id,0,0,0),instance(detail.id,0,0,0));
 }
