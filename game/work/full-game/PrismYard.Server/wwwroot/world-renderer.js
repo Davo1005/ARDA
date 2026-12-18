@@ -52,6 +52,7 @@ export const worldArt={
 export function floorMaterialLookup(scene, walkSurfaces = []) {
   const floors = new Map();
   for (const mesh of scene.meshes) {
+    if(mesh.decoration){floors.set(mesh.id,[]);continue;}
     floors.set(mesh.id, mesh.faces.flatMap(({indices, material}) => {
       const points = indices.map(index => mesh.vertices[index]);
       const y = points[0][1];
@@ -487,6 +488,15 @@ export class MechanicRenderer {
   }
 }
 
+// The six-metre envelope covers the full articulated rig, carried equipment,
+// and its projected boot shadows, including a body straddling a screen edge.
+export function actorInView(actor,camera,sine,cosine,tanX) {
+  if(actor.id===camera.id)return false;
+  const dx=actor.x-camera.x,dz=actor.z-camera.z;
+  const depth=dx*sine+dz*cosine, side=dx*cosine-dz*sine;
+  return depth>=-6 && depth<=206 && Math.abs(side)<=Math.max(0,depth)*tanX+6*(1+tanX);
+}
+
 const rgba=new Uint8ClampedArray(4);
 function deviceExposure(rival,lookup){
   if(!lookup || !gripCenterForSlot(rival.activeSlot))return 1;
@@ -622,10 +632,13 @@ export class SoftwareWorld {
     const r=color&255,g=(color>>>8)&255,b=(color>>>16)&255;
     const vy=(y+.5-this.h*.5)/this.f;
     for(let start=begin;start<end;start+=8){
-      const vx=(this.w*.5-start-.5)/this.f, norm=1/Math.hypot(vx,vy,1);
-      const grazing=1-Math.min(1,Math.abs((normal[0]*vx+normal[1]*vy-normal[2])*norm));
-      const highlight=Math.max(0,(reflection[0]*vx+reflection[1]*vy-reflection[2])*norm);
-      const sheen=255*finish.specular*(.36*Math.pow(highlight,68-63*finish.roughness)+.15*grazing*grazing);
+      let sheen=0;
+      if(!finish.inferred || finish.specular>.15){
+        const vx=(this.w*.5-start-.5)/this.f, norm=1/Math.hypot(vx,vy,1);
+        const grazing=1-Math.min(1,Math.abs((normal[0]*vx+normal[1]*vy-normal[2])*norm));
+        const highlight=Math.max(0,(reflection[0]*vx+reflection[1]*vy-reflection[2])*norm);
+        sheen=255*finish.specular*(.36*Math.pow(highlight,68-63*finish.roughness)+.15*grazing*grazing);
+      }
       const footprint=Math.max(Math.abs(du*depth-u*dd),Math.abs(dv*depth-v*dd))/(depth*depth);
       const vertical=1/(Math.max(.0001,depth)*this.f*finish.metres);
       const level=Math.min(tile.length-1,Math.max(0,Math.round(Math.log2(tile[0].size*Math.max(footprint,vertical)))));
@@ -691,7 +704,7 @@ export class SoftwareWorld {
     }
     const shadows=[];
     for(const rival of players){
-      if(rival.id===player.id)continue;
+      if(!actorInView(rival,player,this.sin,this.cos,this.w/(2*this.f)))continue;
       const rig=rigFor(rival);
       const matrices=poseMatrices(rival,now,rig,heightAt);
       const gain=deviceExposure(rival,this.exposure);

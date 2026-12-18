@@ -86,6 +86,7 @@ const modeField=element("game-mode"), modeHint=element("mode-hint");
 const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
+import {sectors,approaches} from "./assets/sector-profiles.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -99,6 +100,21 @@ let hostConfig=null;
 let roomConfig=defaultConfig, layoutReady=false, pendingState=null;
 const arena=new ArenaView(canvas);
 const audio=new GameAudio();
+const detail=element("sector-detail");
+try {
+  const saved=localStorage.getItem("arda.environment.detail");
+  if(["1","0.5","0"].includes(saved))detail.value=saved;
+}catch{}
+function configureScene(view) {
+  view.environmentDetail=Number(detail.value);
+  view.environmentAudio=audio.environment;
+}
+configureScene(arena);
+detail.addEventListener("change",()=>{
+  try{localStorage.setItem("arda.environment.detail",detail.value);}catch{}
+  configureScene(arena);
+  if(inspectionArena)configureScene(inspectionArena);
+});
 const mute=element("mute-audio"), volume=element("audio-volume");
 mute.checked=audio.muted;
 volume.value=String(Math.round(audio.volume*100));
@@ -179,6 +195,7 @@ const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
   if(inspection?.ready)inspection.camera.turn(inspectionArena.exploreMagnified ? delta/2 : delta);
 },on=>inspection?.magnify?.(on));
 const lobbyInspect=element("inspect-lobby");
+const frontlineVisit=element("inspect-frontline");
 const visitPlace=element("inspect-place"), sideVisit=element("inspect-side-place");
 const scenicButton=element("inspect-scenic");
 const scenicReturn=element("inspect-scenic-return");
@@ -251,7 +268,7 @@ function lobbyInspectionTarget() {
 }
 function updateInspectionLabels() {
   const {world,kind}=lobbyInspectionTarget();
-  const worldName=inspectionWorldName(world);
+  const worldName=sectors[world]?.name??inspectionWorldName(world);
   lobbyInspect.dataset.worldKey=world;
   lobbyInspect.dataset.worldName=worldName;
   lobbyInspect.dataset.previewKind=kind;
@@ -259,7 +276,8 @@ function updateInspectionLabels() {
     ? (kind==="sample"?"Explore sample world · ":"Explore world · ")+worldName : "Explore world";
   if(!inspection)return;
   if(inspection.opener===lobbyInspect && !inspection.fromJournal)inspection.sample=inspection.world!==world || kind==="sample";
-  const title=(inspection.sample?"Sample world · ":"Explore ")+inspection.name;
+  const display=inspection.frontline ? sectors[inspection.world].name : inspection.name;
+  const title=(inspection.sample?"Sample world · ":"Explore ")+display;
   element("inspect-title").textContent=title;
   inspectionView.setAttribute("aria-label",title);
 }
@@ -271,7 +289,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
-  for(const button of [visitPlace,sideVisit]){
+  for(const button of [visitPlace,sideVisit,frontlineVisit]){
     button.hidden=true;
     button.onclick=null;
   }
@@ -282,6 +300,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   const current=inspection;
   inspection=null;
   if(!current)return;
+  audio.environment.stop();
   setExpandedView(false);
   gridButton.setAttribute("aria-pressed","false");
   expandViewButton.hidden=true;
@@ -357,6 +376,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     if(request!==inspectionRequest)return;
     const landmark=opener===lobbyInspect ? lobbyLandmarkPose(layout.mapId) : null;
     inspectionArena??=new ArenaView(inspectionView);
+    configureScene(inspectionArena);
     await inspectionArena.setArena(layout);
     if(request!==inspectionRequest)return;
     const displayPose=inspectionArena.scene?.exploreDisplayPose ?? {x:0,z:-8,yaw:0};
@@ -382,7 +402,12 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.camera=entranceCamera;
     if(savedCamera && previousVisit.magnified)setMagnification(true);
     current.atScenicView=Boolean(scenicView && (destination==="landmark" || (savedCamera && previousVisit.atScenicView)));
+    const sector=inspectionArena.scene?.atmosphere;
+    const line=sector && approaches[world] ? {...approaches[world],name:"front line",
+      arrivalClue:sector.name+" · "+sector.dispatch} : null;
     function moveCamera(pose) {
+      current.frontline=pose===line;
+      updateInspectionLabels();
       current.exhibitSwitch?.reset();
       clearExploreInput();
       clearArrivalClue();
@@ -439,7 +464,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     if(destinationWorld && !returning && destination==="entrance" && !place)element("journal-status").textContent="This edition of the city has no journal entrance.";
     const sidePlace=inspectionArena.scene?.exploreSidePlace;
     const offeredSide=sidePlace && layout.rooms?.some(room=>room.id===sidePlace.room) ? sidePlace : null;
-    for(const [button, stop] of [[visitPlace,place],[sideVisit,offeredSide]]){
+    for(const [button, stop] of [[visitPlace,place],[sideVisit,offeredSide],[frontlineVisit,line]]){
       if(!stop)continue;
       button.textContent="Visit "+stop.name;
       button.onclick=()=>{
@@ -527,7 +552,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         journal.escape();
         current.scenicDeparture ??= {
           camera:current.camera, magnified:inspectionArena.exploreMagnified,
-          atScenicView:current.atScenicView, clue:arrival.hidden ? "" : arrivalText.textContent,
+          atScenicView:current.atScenicView, frontline:current.frontline, clue:arrival.hidden ? "" : arrivalText.textContent,
           resumeWalk:walkGuide.pauseForScenicView()
         };
         moveCamera(scenicView);
@@ -544,6 +569,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         clearArrivalClue();
         current.exhibitSwitch?.reset();
         current.camera=departure.camera;
+        current.frontline=departure.frontline;
+        updateInspectionLabels();
         current.atScenicView=departure.atScenicView;
         setMagnification(departure.magnified);
         if (departure.clue) {
@@ -785,8 +812,7 @@ function updateModeChoices(){
       const group=document.createElement("optgroup");
       group.label=label;
       for(const world of worlds){
-        const country=cityCountries.get(world.key);
-        group.append(new Option(country?world.name+" · "+country:world.name,world.key));
+        group.append(new Option(sectors[world.key]?.name??world.name,world.key));
       }
       groups.push(group);
     }
@@ -1412,6 +1438,7 @@ function leaveRoom(reason="",focusTarget=element("join")) {
   const previousPlayer=snapshot?.players.find(player=>player.id===identity?.id);
   const equippedPreview=previewDevices.find(device=>device.slot===previousPlayer?.activeSlot);
   if(equippedPreview)previewPicker.value=equippedPreview.key;
+  audio.environment.stop();
   audio.reset();
   arena.longEmitterFeedback.reset();
   socialReturnChannel?.close();
@@ -1656,7 +1683,7 @@ async function loadRoomArena(connection,welcome) {
        (welcome.mapRevision&&layout.mapRevision!==welcome.mapRevision))throw new Error("Map changed");
     await arena.setArena(layout);
     if(socket!==connection)return;
-    element("room-settings-display").textContent=(layout.name??worldName)+" · "+roomConfig.teamSize+"v"+roomConfig.teamSize;
+    element("room-settings-display").textContent=(sectors[world]?.name??layout.name??worldName)+" · "+roomConfig.teamSize+"v"+roomConfig.teamSize;
     layoutReady=true;
     joinLabel.textContent=connected+"Waiting for player state…";
     if(pendingState){const first=pendingState;pendingState=null;displayState(first)}
@@ -2181,6 +2208,8 @@ function frame(now) {
     const label=deviceStatus(player,now-lastPulse<180);
     if(element("pulse-status").textContent!==label)element("pulse-status").textContent=label;
   }
+  if(!active && !inspection && arena.environmentAudio)audio.environment.stop();
+  arena.environmentAudio=active && !inspection ? audio.environment : null;
   arena.render(player,remotePlayers.sample(snapshot.players,now),yaw,now,active,snapshot.echoMarks,snapshot.deviceEffects,snapshot.teamPings,snapshot.zone);
   lastFrame=now;
   frameId=requestAnimationFrame(frame);

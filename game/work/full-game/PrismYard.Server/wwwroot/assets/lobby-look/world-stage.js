@@ -1,3 +1,4 @@
+import { approaches } from "../sector-profiles.js";
 import { lobbyLandmarkPose } from "./landmark-poses.js";
 import { walkSurfaceHeight } from "../../solo-camera.js";
 
@@ -70,7 +71,7 @@ if (stage && explore && dock) {
       arena ??= new ArenaView(thumbnail);
       await arena.setArena(layout);
       if (request.signal.aborted) return;
-      const pose = lobbyLandmarkPose(layout.mapId) ?? arena.scene?.scenicView ?? defaultPose;
+      const pose = (arena.scene?.frontline && approaches[worldKey]) ?? lobbyLandmarkPose(layout.mapId) ?? arena.scene?.scenicView ?? defaultPose;
       const camera = { id: "lobby-camera", ...pose, y: walkSurfaceHeight(layout.walkSurfaces, pose.x, pose.z) ?? 0 };
       renderFrame = () => {
         arena.render(camera, [], camera.yaw, performance.now(), false);

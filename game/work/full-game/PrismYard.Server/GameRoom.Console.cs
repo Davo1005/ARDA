@@ -76,6 +76,7 @@ internal sealed partial class GameRoom
         }
 
         var fillsRoom = count == freeSeats && returns.HeldCount == 0;
+        _ = BotNavigationMesh.Load(world);
         for (var index = 0; index < count; index++)
         {
             var (team, slot) = NextConsoleSeat();
@@ -136,21 +137,6 @@ internal sealed partial class GameRoom
         return (true, $"Round {series.Round} started.");
     }
 
-    private void PrepareBotMovement(TimeSpan stepEnd)
-    {
-        if (GameMode == ZoneControlMode && ZoneCatalog.ForWorld(world.Key) is { } zone)
-        {
-            foreach (var bot in consoleBots) SteerBotToZone(bot, zone);
-            return;
-        }
-        foreach (var bot in consoleBots)
-        {
-            var spawn = world.Spawn(bot.Team, bot.Slot);
-            var forward = Math.Sin(stepEnd.TotalSeconds * 2 + bot.Slot);
-            bot.SetInput(forward, 0, spawn.Yaw);
-        }
-    }
-
     private void RemoveUnattendedBots()
     {
         if (consoleBots.Count == players.Count)
@@ -165,6 +151,7 @@ internal sealed partial class GameRoom
     private void RemoveConsoleBot(Player bot)
     {
         consoleBots.Remove(bot);
+        botMinds.Remove(bot);
         players.Remove(bot);
         bot.Complete();
     }

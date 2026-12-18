@@ -74,8 +74,7 @@ internal sealed partial class GameRoom
         return (source.X + right * cos + forward * sin, source.Y + up - source.StanceLowering, source.Z - right * sin + forward * cos);
     }
 
-    private static double TorsoHeight(Player player) =>
-        (player.Model switch { "wayfinder" => 1.25, "signal" => 1.24, _ => 1.21 }) - player.StanceLowering;
+    private static double TorsoHeight(Player player) => player.TorsoHeight;
 
     private static object ExpansionSnapshot(TimedDevice effect, ExpansionUse use, TimeSpan now) => new
     {

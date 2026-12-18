@@ -1,0 +1,151 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
+using System.Text.Json;
+using PrismYard.Server;
+
+if (args.Length < 2) throw new ArgumentException("Pass the server wwwroot and output JSON path, optionally a world key.");
+var catalog = new WorldCatalog(args[0]);
+var pulseGeometry = PulseGeometryCheck.Run(args[0]);
+var sectors = FrontlineLayout.LoadAll(args[0]);
+var rows = new ConcurrentBag<object>();
+var errors = new ConcurrentBag<string>();
+var worlds = catalog.Worlds.Where(w => args.Length < 3 || w.Key == args[2]).ToArray();
+if (worlds.Length == 0) throw new ArgumentException("The selected world does not exist.");
+Parallel.ForEach(worlds, new ParallelOptions {MaxDegreeOfParallelism = 3}, world =>
+{
+    var watch = Stopwatch.StartNew();
+    var mesh = BotNavigationMesh.Load(world).GetAwaiter().GetResult();
+    var buildMs = watch.Elapsed.TotalMilliseconds;
+    var empty = new HashSet<int>();
+    var spawn = world.Spawn("cyan", 0);
+    var enemySpawn = world.Spawn("amber", 0);
+    var position = new BotPoint(spawn.X, spawn.Z);
+    var opposite = new BotPoint(enemySpawn.X, enemySpawn.Z);
+    var firstLane = mesh.Plan(position, opposite, empty);
+    var otherLane = mesh.Plan(position, opposite, firstLane.ToHashSet());
+    var alternateCells = otherLane.Except(firstLane).Count();
+    if (alternateCells == 0) errors.Add($"{world.Key}: no alternate lane from cyan spawn.");
+    var held = new Player("Recovery visitor", "cyan");
+    held.Respawn(world);
+    var obstructed = new BotRoute();
+    obstructed.Plan(mesh, position, opposite, empty, TimeSpan.Zero);
+    for (var i = 0; i <= 70; i++) obstructed.Steer(held, mesh, TimeSpan.FromSeconds(i/60.0), null);
+    var recovery = obstructed.NeedsPlan(TimeSpan.FromSeconds(2), opposite);
+    if (recovery)
+    {
+        obstructed.Plan(mesh, position, opposite, firstLane.ToHashSet(), TimeSpan.FromSeconds(2));
+        for (var tick = 120; tick < 7200 && !obstructed.Arrived; tick++)
+        {
+            obstructed.Steer(held, mesh, TimeSpan.FromSeconds(tick / 60.0), null);
+            held.Move(1.0/60, world);
+        }
+        recovery = obstructed.Arrived && BotPoint.At(held).Distance(opposite) < .8;
+    }
+    if (!recovery) errors.Add($"{world.Key}: did not replan after failing to advance.");
+    var probes = world.Rooms.Select(r => (r.Id, new BotPoint(r.X, r.Z))).ToList();
+    var covered = false;
+    var deckTraces = 0;
+    if (sectors.TryGetValue(world.Key, out var sector))
+    {
+        var deck = sector.WalkSurfaces.Single(s => s.StartY == s.EndY);
+        probes.Add(("frontline-deck", new(deck.X, deck.Z)));
+        foreach (var direction in new[] {-1,1})
+        {
+            var dx = deck.Axis == "z" ? direction : 0;
+            var dz = deck.Axis == "x" ? direction : 0;
+            var halfSpan = (dx == 0 ? deck.Depth : deck.Width) / 2;
+            var length = (halfSpan + .18) * 2;
+            var x = deck.X - dx * length / 2;
+            var z = deck.Z - dz * length / 2;
+            var face = world.TracePulse(x, deck.StartY - .05, z, dx, dz, 0, length);
+            var above = world.TracePulse(x, deck.StartY + .05, z, dx, dz, 0, length);
+            if (face is not { } hit || Math.Abs(hit.Distance - .18) > 1e-7 || above is not null)
+                errors.Add($"{world.Key}: incorrect actual deck occlusion from direction {direction}.");
+            else deckTraces += 2;
+        }
+        foreach (var block in sector.Cover)
+        {
+            var origin = new BotPoint(block.X - block.W / 2 - 1, block.Z + block.D / 2 + 1);
+            var threat = new BotPoint(block.X + block.W / 2 + 1, block.Z + block.D / 2 + 1);
+            if (!world.CanOccupy(origin.X, origin.Z) || !mesh.Visible(origin, threat)) continue;
+            if (mesh.CoverNear(origin, threat) is { } cover && !mesh.Visible(cover, threat) &&
+                mesh.Plan(origin, cover, empty).Count > 0) covered = true;
+        }
+        if (!covered) errors.Add($"{world.Key}: no reachable sight-blocking cover from sector probes.");
+    }
+    if (ZoneCatalog.ForWorld(world.Key) is { } zone) probes.Add(("zone",new(zone.X, zone.Z)));
+    if (RelayCatalog.ForWorld(world.Key) is { } relay)
+        foreach (var (name, point) in new[] {("beacon", relay.Beacon), ("cyan-target", relay.Targets.Cyan), ("amber-target", relay.Targets.Amber)})
+            probes.Add((name, new(point.X, point.Z)));
+    var visits = new List<object>();
+    var maximumDistance = 0.0;
+    foreach (var team in new[] {"cyan", "amber"})
+        for (var slot = 0; slot < 8; slot++)
+        {
+            var opposing = world.Spawn(team == "cyan" ? "amber" : "cyan", slot);
+            foreach (var (name, target) in probes.Append(("opposing-spawn", new BotPoint(opposing.X, opposing.Z))))
+            {
+                var bot = new Player("Navigation visitor", team, slot:slot);
+                bot.Respawn(world);
+                var route = new BotRoute();
+                var replans = 0;
+                var stayedOnWalkableFloor = true;
+                var tick = 0;
+                for (; tick < 7200; tick++)
+                {
+                    var now = TimeSpan.FromSeconds(tick / 60.0);
+                    if (route.NeedsPlan(now, target))
+                    {
+                        route.Plan(mesh, BotPoint.At(bot), target, empty, now);
+                        replans++;
+                        if (replans > 5 || route.Cells.Count == 0) break;
+                    }
+                    route.Steer(bot, mesh, now, null);
+                    bot.Move(1.0/60, world);
+                    if (!world.CanOccupy(bot.X, bot.Z) || !bot.Grounded)
+                    {
+                        stayedOnWalkableFloor = false;
+                        break;
+                    }
+                    if (route.Arrived) break;
+                }
+                var miss = BotPoint.At(bot).Distance(target);
+                maximumDistance = Math.Max(maximumDistance, miss);
+                if (!route.Arrived || !stayedOnWalkableFloor || miss > .8 ||
+                    Math.Abs(bot.Y - world.GroundHeight(target.X, target.Z)) > .35)
+                {
+                    var message = $"{world.Key} {team}/{slot} -> {name}: arrived={route.Arrived} miss={miss:F2} XZ=({bot.X:F2},{bot.Z:F2}) grounded={bot.Grounded} ticks={tick} plans={replans}";
+                    errors.Add(message);
+                    Console.Error.WriteLine(message);
+                }
+                visits.Add(new {team, slot, target=name, arrived=route.Arrived, missMetres=Math.Round(miss,3), ticks=tick, plans=replans});
+            }
+        }
+    Console.WriteLine($"{world.Key}: {visits.Count} visits, max offset {maximumDistance:F2} m, mesh {buildMs:F0} ms");
+    rows.Add(new {world=world.Key, geometryRevision=world.MapRevision, meshBuildMs=Math.Round(buildMs,1),
+        alternateLaneCells=alternateCells, stalledRouteReplans=recovery, reachableCover=covered, deckTraces, visits});
+});
+var rooms = new ConcurrentBag<object>();
+var games = worlds.Select((world, index) => (world, mode: (index % 3) switch { 0 => "classic", 1 => "casual", _ => "gun-game" })).ToList();
+foreach (var world in worlds)
+{
+    if (ZoneCatalog.ForWorld(world.Key) != null) games.Add((world, "zone-control"));
+    if (RelayCatalog.ForWorld(world.Key) != null) games.Add((world, "relay-run"));
+}
+await Parallel.ForEachAsync(games, new ParallelOptions { MaxDegreeOfParallelism = 6 }, async (game, _) =>
+{
+    try { rooms.Add(await BotRoomCheck.Run(game.world, game.mode)); }
+    catch (Exception e) { errors.Add($"{game.world.Key} {game.mode}: {e.Message}"); }
+    if (game.mode is "zone-control" or "relay-run")
+        try { rooms.Add(await BotRoomCheck.Run(game.world, game.mode, teamSize:1)); }
+        catch (Exception e) { errors.Add($"{game.world.Key} objective scoring: {e.Message}"); }
+});
+foreach (var world in worlds.Where(w => w.Key == "yerevan"))
+{
+    try { rooms.Add(await BotRoomCheck.Run(world, "classic", teamSize:8)); }
+    catch (Exception e) { errors.Add($"Rosevault full room: {e.Message}"); }
+}
+var evidence = new {worldCount=worlds.Length, physicsHz=60, teams=2, seatsPerTeam=8, errors=errors.Order().ToArray(), pulseGeometry, results=rows, liveRooms=rooms};
+File.WriteAllText(args[1],JsonSerializer.Serialize(evidence,new JsonSerializerOptions{WriteIndented=true}));
+foreach (var message in errors.Order().Take(30)) Console.Error.WriteLine(message);
+return errors.IsEmpty ? 0 : 1;

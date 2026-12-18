@@ -36,7 +36,6 @@ function overhead(x, z, floor) {
         // Ignore the decorative paving and threshold above the walking datum.
         if (height > .12) lowest=Math.min(lowest,height);
     }
-    assert.ok(Number.isFinite(lowest), `Missing overhead mesh at (${x},${z}).`);
     return lowest;
 }
 
@@ -51,14 +50,35 @@ const doors = layout.doors.map(door => {
 });
 const room = layout.hall;
 const clearances = [];
+// The souk's solid roof ends before the last run of cedar battens. Check each beam
+// and skylight independently, then continue testing clearance under the entire walking route.
+const battenStart = -2.2, firstBatten = -2.05, pitch = .61, halfBatten = .105;
+const battens = [];
+if (layout.id === "dyers-souk-and-riad") {
+    for (let z = firstBatten; z < room.maxZ; z += pitch) battens.push(z);
+    for (const z of battens) {
+        for (const x of [room.minX + .2, (room.minX + room.maxX) / 2, room.maxX - .2]) {
+            const metres = overhead(x, z, 0);
+            assert.ok(Math.abs(metres - room.height) < .03, `Missing cedar batten at (${x},${z}).`);
+            if (z + pitch < room.maxZ) {
+                assert.equal(overhead(x, z + pitch / 2, 0), Infinity, "Cedar canopy skylight is obstructed.");
+            }
+        }
+    }
+}
 for (let i=1; i<primary.length; i++) {
     const [,x0,y0,z0]=primary[i-1], [,x1,y1,z1]=primary[i];
     const count=Math.ceil(Math.hypot(x1-x0,z1-z0)/.25);
     for (let j=0; j<count; j++) {
         const t=j/count, x=x0+(x1-x0)*t, z=z0+(z1-z0)*t;
         if (x <= room.minX || x >= room.maxX || z <= room.minZ || z >= room.maxZ) continue;
-        clearances.push(overhead(x,z,y0+(y1-y0)*t));
+        const clear = overhead(x,z,y0+(y1-y0)*t);
+        const betweenBattens = battens.length > 0 && z > battenStart &&
+            battens.every(centre => Math.abs(z-centre) > halfBatten + 1e-8);
+        if (betweenBattens && !Number.isFinite(clear)) continue;
+        assert.ok(Number.isFinite(clear), `Missing overhead mesh at (${x},${z}).`);
+        clearances.push(clear);
     }
 }
 assert.ok(clearances.length && Math.min(...clearances) >= Math.min(...layout.doors.map(d=>d.height))-.03, "Insufficient hall clearance on the traversed route.");
-console.log(JSON.stringify({doors, hallSamples:clearances.length, minimumHallClearMetres:Math.min(...clearances), maximumHallClearMetres:Math.max(...clearances)}));
+console.log(JSON.stringify({doors, ...(battens.length ? {battens: battens.length, skylights: battens.length - 1} : {}), hallSamples:clearances.length, minimumHallClearMetres:Math.min(...clearances), maximumHallClearMetres:Math.max(...clearances)}));

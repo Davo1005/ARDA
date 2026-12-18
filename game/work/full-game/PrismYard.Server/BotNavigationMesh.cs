@@ -1,0 +1,251 @@
+using System.Buffers;
+using System.Runtime.CompilerServices;
+
+namespace PrismYard.Server;
+
+internal readonly record struct BotPoint(double X, double Z)
+{
+    internal double Distance(BotPoint other) => double.Hypot(other.X - X, other.Z - Z);
+    internal static BotPoint At(Player player) => new(player.X, player.Z);
+}
+
+// A cardinal square mesh in player-foot coordinates. Each edge is usable in both
+// directions, so a route never asks a grounded bot to climb the side of a deck.
+internal sealed class BotNavigationMesh
+{
+    private const double Cell = .4;
+    private const double LimitTolerance = 1e-8;
+    private static readonly ConditionalWeakTable<WorldDefinition, Lazy<Task<BotNavigationMesh>>> meshes = new();
+    private readonly WorldDefinition world;
+    private readonly int half;
+    private readonly int width;
+    private readonly int[] offsets;
+    private readonly byte[] edges;
+    private readonly byte[] narrow;
+    private readonly int[] component;
+    private readonly bool[] nearCover;
+
+    internal static Task<BotNavigationMesh> Load(WorldDefinition world) =>
+        meshes.GetValue(world, w => new(() => Task.Run(() => new BotNavigationMesh(w)))).Value;
+
+    private BotNavigationMesh(WorldDefinition world)
+    {
+        this.world = world;
+        half = (int)Math.Floor((world.HalfSize - Arena.PlayerRadius) / Cell);
+        width = half * 2 + 1;
+        offsets = [1, width, -1, -width];
+        edges = new byte[width * width];
+        narrow = new byte[edges.Length];
+        component = new int[edges.Length];
+        nearCover = new bool[edges.Length];
+        var open = new bool[edges.Length];
+        var surfaceEdge = new bool[edges.Length];
+        for (var i = 0; i < open.Length; i++)
+        {
+            var p = Point(i);
+            open[i] = world.CanOccupy(p.X, p.Z);
+            surfaceEdge[i] = world.WalkSurfaces.Any(s =>
+                Math.Abs(p.X - s.X) <= s.Width / 2 + Cell + Arena.PlayerRadius &&
+                Math.Abs(p.Z - s.Z) <= s.Depth / 2 + Cell + Arena.PlayerRadius);
+        }
+        for (var i = 0; i < open.Length; i++)
+        {
+            if (!open[i]) continue;
+            if (i % width < width - 1) Link(i, 0);
+            if (i / width < width - 1) Link(i, 1);
+        }
+        void Link(int i, int direction)
+        {
+            var next = i + offsets[direction];
+            if (!open[next]) return;
+            // A radius-expanded wall is at least .9 m wide. Flat .4 m edges
+            // with free endpoints therefore cannot cross an unseen wall.
+            if (surfaceEdge[i] || surfaceEdge[next])
+            {
+                var a = Point(i);
+                var b = Point(next);
+                if (!CanWalk(a, b) || !CanWalk(b, a)) return;
+                // Human movement has inertia. Keep a small margin for a turn
+                // beside a vertical drop, including the two sides of a ramp toe.
+                const double margin = .17;
+                for (var side = -1; side <= 1; side += 2)
+                {
+                    var dx = direction == 1 ? side * margin : 0;
+                    var dz = direction == 0 ? side * margin : 0;
+                    var from = new BotPoint(a.X + dx, a.Z + dz);
+                    var to = new BotPoint(b.X + dx, b.Z + dz);
+                    if (!CanWalk(from, to) || !CanWalk(to, from))
+                    {
+                        narrow[i] |= (byte)(1 << direction);
+                        narrow[next] |= (byte)(1 << (direction + 2));
+                        break;
+                    }
+                }
+            }
+            edges[i] |= (byte)(1 << direction);
+            edges[next] |= (byte)(1 << (direction + 2));
+        }
+        var queue = new Queue<int>();
+        var region = 0;
+        for (var start = 0; start < edges.Length; start++)
+        {
+            if (edges[start] == 0 || component[start] != 0) continue;
+            component[start] = ++region;
+            queue.Enqueue(start);
+            while (queue.TryDequeue(out var current))
+                for (var d = 0; d < 4; d++)
+                {
+                    if ((edges[current] & (1 << d)) == 0) continue;
+                    var next = current + offsets[d];
+                    if (component[next] != 0) continue;
+                    component[next] = region;
+                    queue.Enqueue(next);
+                }
+        }
+        foreach (var block in world.Blocks)
+        {
+            var bounds = Bounds(new(block.X, block.Z), block.W / 2 + 1.8, block.D / 2 + 1.8);
+            for (var row = bounds.Top; row <= bounds.Bottom; row++)
+                for (var col = bounds.Left; col <= bounds.Right; col++)
+                {
+                    var id = row * width + col;
+                    var p = Point(id);
+                    if (component[id] != 0 && block.H > world.GroundHeight(p.X, p.Z) + .6)
+                        nearCover[id] = true;
+                }
+        }
+    }
+
+    internal BotPoint Point(int cell) => new((cell % width - half) * Cell, (cell / width - half) * Cell);
+
+    private (int Left, int Right, int Top, int Bottom) Bounds(BotPoint p, double rx, double rz)
+    {
+        int Index(double position) => Math.Clamp((int)Math.Round(position / Cell) + half, 0, width - 1);
+        return (Index(p.X-rx), Index(p.X+rx), Index(p.Z-rz), Index(p.Z+rz));
+    }
+
+    internal bool CanWalk(BotPoint a, BotPoint b)
+    {
+        var count = Math.Max(1, (int)Math.Ceiling(a.Distance(b) / .23));
+        var p = a;
+        for (var i = 1; i <= count; i++)
+        {
+            var x = double.Lerp(a.X, b.X, (double)i / count);
+            var z = double.Lerp(a.Z, b.Z, (double)i / count);
+            var floor = world.GroundHeight(p.X, p.Z);
+            var wx = Arena.SweepPlayerAxis(p.X, x, p.Z, true, world, floor);
+            var sx = world.SweepGround(p.X, wx, p.Z, true, floor, out var dropX);
+            var wz = Arena.SweepPlayerAxis(p.Z, z, x, false, world, floor);
+            var sz = world.SweepGround(p.Z, wz, x, false, floor, out var dropZ);
+            if (dropX || dropZ || Math.Abs(x - sx) + Math.Abs(z - sz) > LimitTolerance) return false;
+            p = new(x, z);
+        }
+        return true;
+    }
+
+    private int Anchor(BotPoint point, int region)
+    {
+        for (var radius = .5; radius <= 128; radius *= 2)
+        {
+            var bounds = Bounds(point, radius, radius);
+            var closest = -1;
+            var distance = double.PositiveInfinity;
+            for (var r = bounds.Top; r <= bounds.Bottom; r++)
+                for (var c = bounds.Left; c <= bounds.Right; c++)
+                {
+                    var cell = r * width + c;
+                    if (component[cell] == 0 || (region != 0 && component[cell] != region)) continue;
+                    var p = Point(cell);
+                    var d = p.Distance(point);
+                    if (d >= distance || (region == 0 && !CanWalk(point, p))) continue;
+                    closest = cell;
+                    distance = d;
+                }
+            if (closest >= 0) return closest;
+            if (region == 0 && radius >= 2) break;
+        }
+        return -1;
+    }
+
+    internal List<int> Plan(BotPoint position, BotPoint target, IReadOnlySet<int> busy, int avoid = -1)
+    {
+        var start = Anchor(position, 0);
+        if (start < 0) return [];
+        var finish = Anchor(target, component[start]);
+        if (finish < 0) return [];
+        var cost = ArrayPool<int>.Shared.Rent(edges.Length);
+        var parent = ArrayPool<int>.Shared.Rent(edges.Length);
+        try
+        {
+            Array.Fill(cost, int.MaxValue, 0, edges.Length);
+            cost[start] = 0;
+            var queue = new PriorityQueue<int, int>();
+            queue.Enqueue(start, 0);
+            while (queue.TryDequeue(out var current, out _))
+            {
+                if (current == finish)
+                {
+                    var path = new List<int> { finish };
+                    while (current != start)
+                    {
+                        current = parent[current];
+                        path.Add(current);
+                    }
+                    path.Reverse();
+                    return path;
+                }
+                for (var dir = 0; dir < 4; dir++)
+                {
+                    if ((edges[current] & (1 << dir)) == 0) continue;
+                    var next = current + offsets[dir];
+                    var score = cost[current] + 10 + (edges[next] == 15 ? 0 : 3) +
+                        ((narrow[current] & (1 << dir)) == 0 ? 0 : 26) +
+                        (busy.Contains(next) ? 6 : 0) + (next == avoid ? 100 : 0);
+                    if (score >= cost[next]) continue;
+                    cost[next] = score;
+                    parent[next] = current;
+                    var estimate = Math.Abs(next % width - finish % width) + Math.Abs(next / width - finish / width);
+                    queue.Enqueue(next, score + estimate * 10);
+                }
+            }
+            return [];
+        }
+        finally
+        {
+            ArrayPool<int>.Shared.Return(parent);
+            ArrayPool<int>.Shared.Return(cost);
+        }
+    }
+
+    internal bool Visible(BotPoint from, BotPoint to, double? fromY = null, double? toY = null)
+    {
+        var length = from.Distance(to);
+        if (length < .001) return true;
+        var dx = (to.X - from.X) / length;
+        var dz = (to.Z - from.Z) / length;
+        var start = fromY ?? world.GroundHeight(from.X, from.Z) + 1.21;
+        var end = toY ?? world.GroundHeight(to.X, to.Z) + 1.21;
+        return world.TracePulse(from.X, start, from.Z, dx, dz, (end - start) / length, length) == null;
+    }
+
+    internal BotPoint? CoverNear(BotPoint position, BotPoint opponent, double? enemyY = null, double torsoHeight = 1.21)
+    {
+        var start = Anchor(position, 0);
+        if (start < 0) return null;
+        var bounds = Bounds(position, 6, 6);
+        BotPoint? closest = null;
+        var distance = 6.0;
+        for (var r = bounds.Top; r <= bounds.Bottom; r++)
+            for (var c = bounds.Left; c <= bounds.Right; c++)
+            {
+                var id = r * width + c;
+                if (!nearCover[id] || component[id] != component[start]) continue;
+                var point = Point(id);
+                var d = point.Distance(position);
+                if (d >= distance || Visible(opponent, point, enemyY, world.GroundHeight(point.X, point.Z) + torsoHeight)) continue;
+                closest = point;
+                distance = d;
+            }
+        return closest;
+    }
+}

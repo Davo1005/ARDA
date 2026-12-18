@@ -1,3 +1,4 @@
+import {dressSector,gradeSky,airborne,machineSignal} from "./assets/frontline-art.js";
 import { isFirearm, scopeSlot } from "./assets/loadout/ui/device-tiles.js";
 import {worldArt, SoftwareWorld, floorMaterialLookup, worldEffectFaces, longEmitterTip, catalogReleaseFaces} from "./world-renderer.js";
 import {DepotRenderer,worldTriangles} from "./depot-renderer.js";
@@ -183,6 +184,8 @@ export class ArenaView {
     this.canvas=canvas;
     this.ctx=canvas.getContext("2d",{alpha:false});
     this.sky=paintSky();
+    this.environmentDetail=1;
+    this.reducedMotion=globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
     this.world=null;
     this.exploreMagnified=false;
     this.pulseAt=-Infinity;
@@ -219,6 +222,7 @@ export class ArenaView {
     this.ready=art.load().then(scene=>scene.prepareBackground?.() ?? scene).then(scene=>{
       if(this.layout!==arena)return;
       if(!art.skyline && scene.skylineUrl)loadSkyline(this,arena,scene.skylineUrl,scene.skyline360===true);
+      scene=dressSector(scene,arena);
       this.scene=scene;
       this.floorAt=floorMaterialLookup(scene,arena.walkSurfaces);
       this.lightAt=createSceneLightLookup(scene);
@@ -266,6 +270,7 @@ export class ArenaView {
     ground.addColorStop(0,this.art.ground[0]);ground.addColorStop(.36,this.art.ground[1]);ground.addColorStop(1,this.art.ground[2]);
     ctx.fillStyle=ground;ctx.fillRect(0,horizon,width,height-horizon);
     this.scene?.drawBackground?.(ctx,width,horizon,baseFocal,yaw);
+    gradeSky(ctx,width,horizon,this.scene?.atmosphere,yaw,baseFocal);
     if(magnified)ctx.restore();
     if(!this.scene)return;
     const focal=magnified?2*baseFocal:baseFocal;
@@ -314,10 +319,21 @@ export class ArenaView {
     const carrierOrigin=this.heldDevice.takeCarrierOrigin(ctx,longFrame,camera,yaw,eye,focal);
     const longTrace=this.longEmitterFeedback.faces(now,carrierOrigin,{camera,yaw,eye,focal,width,height});
     if(longTrace.length)faces=faces.concat(longTrace);
+    if(this.scene.frontline && !scoped && !magnified && this.environmentDetail===1 && !this.reducedMotion?.matches){
+      const signal=machineSignal(this.scene,camera,yaw,now);
+      if(signal.length)faces=faces.concat(signal);
+    }
     const heightAt = this.floorAt.heightAt;
+    if(this.depot)this.depot.environmentDetail=this.environmentDetail;
     if(!this.depot?.draw(ctx,camera,visiblePlayers,yaw,now,focal,eye,faces,heightAt)){
       this.software??=new SoftwareWorld(worldTriangles(this.scene,this.world));
       this.software.draw(ctx,camera,visiblePlayers,yaw,now,focal,eye,faces,heightAt);
+    }
+    if(this.scene.frontline){
+      this.sheltered=this.scene.shelterAt(camera.x,camera.z,eye);
+      if(!this.sheltered && !scoped && !magnified && !this.reducedMotion?.matches && this.environmentDetail)
+        airborne(ctx,width,height,this.scene.atmosphere,yaw,now,this.environmentDetail);
+      this.environmentAudio?.update(this,player,yaw,active);
     }
     if(active && effects?.beacons.length)labelBeacons(ctx,effects.beacons,camera,yaw,eye,focal);
     if(longMotion)ctx.restore();

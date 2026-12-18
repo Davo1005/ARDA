@@ -21,14 +21,10 @@ internal sealed partial class GameRoom
         }
         var (dx, dz) = Math.SinCos(source.Yaw);
         var distance = Math.Min(DistanceToEdge(source.X, dx), DistanceToEdge(source.Z, dz));
-        var height = source.Y + TorsoHeight(source);
-        var endY = height;
-        foreach (var block in world.Blocks)
-        {
-            if (Arena.PulseBlockEntry(source.X, source.Z, dx, dz, distance, block) is not { } entry) continue;
-            distance = entry;
-            endY = Math.Min(height, block.H);
-        }
+        var height = source.TorsoY;
+        var hit = world.TracePulse(source.X, height, source.Z, dx, dz, 0, distance);
+        distance = hit?.Distance ?? distance;
+        var endY = hit?.Y ?? height;
         lastLongUses[source] = new(source.Id, source.Loadout.PulseSequence, source.Loadout.ActiveSlot,
             source.Loadout.DeviceKey, source.ActiveSkinId, null,
             source.X + dx * distance, endY, source.Z + dz * distance);

@@ -533,8 +533,17 @@ Visit Arch Tracing Yard leads to the west gate. Inside, the seven cut stones sit
 
 The journal now finds 19 walks by city, title or stop and 24 landmarks by clue. Both teams traversed the four stops in both directions. [Images](../../game/verification/arda-worlds/tideglass-gauge-walk/gauge-walk.jpg) · [Reading checks](../../game/verification/arda-worlds/tideglass-gauge-walk/reading-proof.json) · [Route](../../game/verification/arda-worlds/tideglass-gauge-walk/two-player-route.json)
 
-## Next in line
+## Frontlines · 24 sectors
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | FRONTLINES | Environment · Navigation · Gameplay · QA | Rework all 24 existing sectors for the resistance and machine conflict. Preserve districts and controls, match cover and ramps to physics, verify team routes and bots, test rendering and opt-in sound, compare identical views and document limits for every sector. |
+
+All 24 sectors have paired approach views, a human outpost, a machine installation, an elevated crossing and a ground return. The final layout has 76 new solids. Across 1,536 opposing spawn pairs, direct openings fell from 623 to 218. All 2,368 bot trips and 31 automated rooms passed. [Visual review](../../game/verification/arda-worlds/frontlines/index.html) · [Sector results and limits](../../game/verification/arda-worlds/frontlines/README.md)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| FRONTLINES-OPENINGS | Level design · QA | Alternate teams in matched rounds on Rosevault, Breakwater and Rime Ferry. Record exposure at the two most vulnerable seats, time to first contact and time to deck control. Separate bot observations from human results. |
+| FRONTLINES-LOAD | Rendering · QA | Measure sustained frame times on a moving route with a full room. Compare detail settings at consistent resolution. Keep cover, movement and player visibility unchanged across tiers. |

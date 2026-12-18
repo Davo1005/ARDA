@@ -262,6 +262,8 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
         if (phase != "playing") return;
 
         lastMove = stepEnd;
+        AdvanceBotActions(stepEnd);
+        if (phase != "playing") return;
         remaining = stepEnd >= roundEnd ? 0 : (int)Math.Ceiling((roundEnd - stepEnd).TotalSeconds);
         if (phase == "playing" && GameMode == ZoneControlMode) AdvanceZoneControl(stepEnd);
         if (phase == "playing" && GameMode == RelayMode) AdvanceRelay();

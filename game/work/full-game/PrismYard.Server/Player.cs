@@ -43,6 +43,8 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     public bool Sprinting { get; private set; }
     public double StanceSpeedScale => Crouching ? .5 : Sprinting ? 1.4 : 1;
     public double StanceLowering => Crouching ? .38 : 0;
+    internal double TorsoHeight => (Model switch { "wayfinder" => 1.25, "signal" => 1.24, _ => 1.21 }) - StanceLowering;
+    internal double TorsoY => Y + TorsoHeight;
     public int LandingSequence => movement.LandingSequence;
     public int WallContactSequence => movement.WallContactSequence;
     public double Yaw { get; private set; }

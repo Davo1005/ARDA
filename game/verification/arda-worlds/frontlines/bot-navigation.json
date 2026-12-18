@@ -1,0 +1,1092 @@
+{
+  "source": "game/qa/BotNavigationChecks",
+  "execution": "Automated C# checks of the published server DLL and its shipped map assets. Movement trials issue physical player input at 60 Hz. Mode trials join a host, issue the public bot add command, tick real elapsed time and read the host snapshots.",
+  "serverAssemblySha256": "99426f84234dbeded3f0dda6f9f6fb6b808d545c5d320171f065b7e33e2bbee3",
+  "sectorGeometrySha256": "232f42070e2c248e3756e321e980e236d68c4fe88a48572674318d04e7fa72c0",
+  "sectors": 24,
+  "coverSolids": 76,
+  "raisedDecks": 24,
+  "distinctTeamSpawnSeats": 384,
+  "traversals": 2368,
+  "maximumTargetOffsetMetres": 0.328,
+  "ordinaryTripsRequiringReplan": 0,
+  "runtimeMeshCellMetres": 0.4,
+  "coverage": "Each team seat walks to every authored room, the new raised deck, its opposing spawn and applicable mode objectives. Every tick checks player occupancy and grounded state. Arrival includes the expected elevation. Reserved-path comparisons exercise alternate lanes; a held stationary player exercises stall detection, replanning and arrival after release.",
+  "virtualPulseGeometry": {
+    "actualSectorDeckRays": 96,
+    "fixtureChecks": [
+      "interior ramp intersection -1",
+      "above both ramps -1",
+      "descending ray meets deck -1",
+      "legacy block -1",
+      "interior ramp intersection 1",
+      "above both ramps 1",
+      "descending ray meets deck 1",
+      "legacy block 1",
+      "actual standing pulse 0 cyan",
+      "standing bot sight 0 cyan",
+      "crouched behind cover 0 cyan",
+      "actual standing pulse 0 amber",
+      "standing bot sight 0 amber",
+      "crouched behind cover 0 amber",
+      "actual standing pulse 1 cyan",
+      "standing bot sight 1 cyan",
+      "crouched behind cover 1 cyan",
+      "actual standing pulse 1 amber",
+      "standing bot sight 1 amber",
+      "crouched behind cover 1 amber",
+      "miss endpoint on actual deck face cyan",
+      "miss endpoint on actual deck face amber"
+    ]
+  },
+  "regressions": {
+    "walkingUsesPreviousGamePhysics": true,
+    "oldFlatTrajectorySamples": 85,
+    "maximumFlatCoordinateDifference": 0,
+    "stanceRatesMetresPerSecond": {
+      "walk": 6,
+      "sprint": 8.4,
+      "crouch": 3,
+      "bothModifiers": 3,
+      "knifeWalk": 7.08,
+      "knifeSprint": 9.912,
+      "knifeCrouch": 3.54
+    },
+    "originalPlaceRouteChecks": 224,
+    "residentialChecksPassed": true
+  },
+  "observationScope": "Live-room figures come from short in-process sessions with a stationary host and three bots, three solo-bot objective matches, and a full 15-bot Rosevault match. Subjective difficulty, bot believability in human matches, and multi-hour concurrent-server performance require separate playtesting.",
+  "worlds": [
+    {
+      "world": "cape-town",
+      "mapRevision": "0ff2012f0f5171df70d7b853809c347626a9148a32ab5ccc431dad18809637d7",
+      "teamSeats": 16,
+      "targets": [
+        "auction-bay",
+        "frontline-deck",
+        "harbour-sail-repair-loft",
+        "opposing-spawn",
+        "produce-hall",
+        "quay-ice-house",
+        "sailmakers-kitchen",
+        "sailmakers-loft"
+      ],
+      "traversals": 128,
+      "maxOffsetMetres": 0.326,
+      "alternateLaneCells": 123,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "cinder-library",
+      "mapRevision": "151e5340604894514855df1c254ee9a1fd7bb3def21c77b75ec18c80d816e8bb",
+      "teamSeats": 16,
+      "targets": [
+        "bindery",
+        "frontline-deck",
+        "marbled-endpaper-court",
+        "open-courtyard",
+        "opposing-spawn",
+        "reading-hall",
+        "zone"
+      ],
+      "traversals": 112,
+      "maxOffsetMetres": 0.328,
+      "alternateLaneCells": 103,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "cloudbell-conservatory",
+      "mapRevision": "75b0519a3df9b0934f2a5bb383c0db7cf11660db677407c76ad09c224f418d6e",
+      "teamSeats": 16,
+      "targets": [
+        "fern-nursery",
+        "frontline-deck",
+        "opposing-spawn",
+        "rain-chain-court",
+        "seed-hall"
+      ],
+      "traversals": 80,
+      "maxOffsetMetres": 0.326,
+      "alternateLaneCells": 127,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "depot",
+      "mapRevision": "bc6edda2224553153a41d4b8bd644bb82b813796f7e57f4e5aaf0d01f45c2575",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "opposing-spawn"
+      ],
+      "traversals": 32,
+      "maxOffsetMetres": 0.327,
+      "alternateLaneCells": 41,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "gyumri",
+      "mapRevision": "e0b34d91d33b93586c7a425c720e22dd9b842f86044718d094fef7fe9f0a5c45",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "gyumri-coppersmith",
+        "gyumri-pottery",
+        "opposing-spawn",
+        "wheelwrights-yard"
+      ],
+      "traversals": 80,
+      "maxOffsetMetres": 0.325,
+      "alternateLaneCells": 131,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "harbor",
+      "mapRevision": "91e62984bacad0cd135d486028c565b45f8b1948f6fbd0124b8d4da43c748040",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "net-mending-shed",
+        "opposing-spawn",
+        "pilot-landing"
+      ],
+      "traversals": 64,
+      "maxOffsetMetres": 0.257,
+      "alternateLaneCells": 41,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "kestrel-cableway",
+      "mapRevision": "60e8ae697fa00a103e191b1ba60f87d35c6bc12478e7fe8d34e9cb387030fa90",
+      "teamSeats": 16,
+      "targets": [
+        "cableway-dispatch-office",
+        "frontline-deck",
+        "opposing-spawn",
+        "parked-inspection-carrier",
+        "winch-hall"
+      ],
+      "traversals": 80,
+      "maxOffsetMetres": 0.327,
+      "alternateLaneCells": 129,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "kiln-arcade",
+      "mapRevision": "c9faa5307b5856d9f1cff04475e92501d667dbd96ca0d9698382eec975707253",
+      "teamSeats": 16,
+      "targets": [
+        "cooling-hall",
+        "firing-hall",
+        "frontline-deck",
+        "glaze-test-yard",
+        "mosaic-setters-workshop",
+        "opposing-spawn"
+      ],
+      "traversals": 96,
+      "maxOffsetMetres": 0.259,
+      "alternateLaneCells": 81,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "lisbon",
+      "mapRevision": "b149dc030f75f93906c3cdd575b325150ac14c422609182d12763531cde36f06",
+      "teamSeats": 16,
+      "targets": [
+        "calcada-pavers-yard",
+        "casa-kitchen",
+        "casa-sewing-room",
+        "frontline-deck",
+        "mercado-da-encosta",
+        "miradouro-do-ascensor",
+        "oficina-do-azulejo",
+        "opposing-spawn",
+        "padaria-do-mercado"
+      ],
+      "traversals": 144,
+      "maxOffsetMetres": 0.323,
+      "alternateLaneCells": 165,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "marrakesh",
+      "mapRevision": "1f0f3d848bd355c834153e183a0f9b5ce38a89c8ef035dfd184371372e1f6354",
+      "teamSeats": 16,
+      "targets": [
+        "covered-souk",
+        "dyers-family-kitchen",
+        "dyers-family-tea-room",
+        "frontline-deck",
+        "indigo-dye-court",
+        "opposing-spawn",
+        "orange-blossom-riad",
+        "souk-weaving-room"
+      ],
+      "traversals": 128,
+      "maxOffsetMetres": 0.327,
+      "alternateLaneCells": 141,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "melbourne",
+      "mapRevision": "6edd73c6ea9dfaf217978b7959710b7d0b4bbb643e43c2bd48f84da15fd4a05f",
+      "teamSeats": 16,
+      "targets": [
+        "binder-kitchen",
+        "binder-workroom",
+        "book-exchange",
+        "colour-mixing-room",
+        "destination-blind-workshop",
+        "feather-letterpress-floor",
+        "frontline-deck",
+        "glasswing-arcade",
+        "opposing-spawn"
+      ],
+      "traversals": 144,
+      "maxOffsetMetres": 0.323,
+      "alternateLaneCells": 93,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "montreal",
+      "mapRevision": "7109d17a24c6e36c6abc7eefc8d8c7cf72c570312c34a23c55b033f3ca360a07",
+      "teamSeats": 16,
+      "targets": [
+        "atelier-du-velo",
+        "covered-market",
+        "frontline-deck",
+        "green-kitchen",
+        "green-parlour",
+        "opposing-spawn",
+        "transom-studio"
+      ],
+      "traversals": 112,
+      "maxOffsetMetres": 0.326,
+      "alternateLaneCells": 144,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "observatory",
+      "mapRevision": "57b359cbf74e070c5cfe013b0a76e89f8f2db49274d8c0224e9f96713dbde9f1",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "opposing-spawn",
+        "plate-cabinet-aisle"
+      ],
+      "traversals": 48,
+      "maxOffsetMetres": 0.257,
+      "alternateLaneCells": 57,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "opal-viaduct",
+      "mapRevision": "dd3400e29db4bb7d0073b80a2773b7198be0a8b908e146ce6cf6a3c11fa559d4",
+      "teamSeats": 16,
+      "targets": [
+        "amber-target",
+        "arch-tracing-yard",
+        "beacon",
+        "bridge-passage",
+        "cyan-target",
+        "frontline-deck",
+        "opposing-spawn",
+        "viaduct-camera-obscura",
+        "zone"
+      ],
+      "traversals": 144,
+      "maxOffsetMetres": 0.326,
+      "alternateLaneCells": 101,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "rain-gardens",
+      "mapRevision": "845c425a7554f5d7070b4bdb6f9e39851dbdedd0d6d060caa27df595b2c87e0e",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "opposing-spawn",
+        "seed-exchange",
+        "seed-hall",
+        "water-measuring-hall"
+      ],
+      "traversals": 80,
+      "maxOffsetMetres": 0.325,
+      "alternateLaneCells": 113,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "reedline-conservatory",
+      "mapRevision": "ad742041f6ec7b5d345041c728baae3b156c19e3c4b352d13e43e04015be7ea9",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "mist-gallery",
+        "opposing-spawn",
+        "rush-weavers-shelter",
+        "sedge-mounting-house",
+        "sedge-pool-bird-hide",
+        "seed-library"
+      ],
+      "traversals": 112,
+      "maxOffsetMetres": 0.294,
+      "alternateLaneCells": 118,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "rio-de-janeiro",
+      "mapRevision": "86bbee33bb1002e0072186fff165e65e57f568508a3128358117dc5abb470c9c",
+      "teamSeats": 16,
+      "targets": [
+        "cisterna-square",
+        "estaleiro-workshop",
+        "frontline-deck",
+        "instrument-makers-bench",
+        "opposing-spawn",
+        "patio-do-choro",
+        "radio-terrace"
+      ],
+      "traversals": 112,
+      "maxOffsetMetres": 0.326,
+      "alternateLaneCells": 83,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "saffron-tideworks",
+      "mapRevision": "718f72afb01ec65be88af58228f643bedcf1b3b608ef06f7c44e1446572b5ca1",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "gauge-hall",
+        "opposing-spawn",
+        "salt-grading-shed",
+        "salt-pan-footbridge",
+        "tidal-apron"
+      ],
+      "traversals": 96,
+      "maxOffsetMetres": 0.325,
+      "alternateLaneCells": 124,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "salt-archive",
+      "mapRevision": "9c0022dccfafa9e3f21b1175cb599717e181d1e0ce929e4f7e95470f6501050d",
+      "teamSeats": 16,
+      "targets": [
+        "core-gallery",
+        "frontline-deck",
+        "imprint-hall",
+        "opposing-spawn",
+        "sample-hall"
+      ],
+      "traversals": 80,
+      "maxOffsetMetres": 0.326,
+      "alternateLaneCells": 25,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "seoul",
+      "mapRevision": "05c49ad968c82f779ec73592fdf388994c038bd1112291c761512c757aca3962",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "hanok-family-dining",
+        "hanok-ondol-bedroom",
+        "moon-jar-studio",
+        "opposing-spawn",
+        "paper-hall"
+      ],
+      "traversals": 96,
+      "maxOffsetMetres": 0.277,
+      "alternateLaneCells": 124,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "stockholm",
+      "mapRevision": "428068aaad8016eed25ccb08e27c70e1ed54bf3ba685e88029d9fd9feee8d6ad",
+      "teamSeats": 16,
+      "targets": [
+        "chartmakers-pavilion",
+        "frontline-deck",
+        "opposing-spawn",
+        "stockholm-chart-print-room",
+        "stockholm-ferry-office"
+      ],
+      "traversals": 80,
+      "maxOffsetMetres": 0.254,
+      "alternateLaneCells": 61,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "tideglass-works",
+      "mapRevision": "87d1ec1f8968ba6a7ef384971de56273a04a1425ba296b60547930e162d58070",
+      "teamSeats": 16,
+      "targets": [
+        "chart-loft",
+        "float-gauging-channel",
+        "float-hall",
+        "frontline-deck",
+        "opposing-spawn"
+      ],
+      "traversals": 80,
+      "maxOffsetMetres": 0.326,
+      "alternateLaneCells": 114,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "tokyo",
+      "mapRevision": "ebe68ba02ff8ebc795131eb3adf36552d58635dd0fd9618c38b884e799d81193",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "lantern-court",
+        "market-fish-hall",
+        "market-print-workshop",
+        "market-tea-house",
+        "opposing-spawn",
+        "printmakers-kitchen",
+        "printmakers-tatami",
+        "umbrella-repair-yard",
+        "under-the-railway"
+      ],
+      "traversals": 160,
+      "maxOffsetMetres": 0.325,
+      "alternateLaneCells": 95,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    },
+    {
+      "world": "yerevan",
+      "mapRevision": "07d926f2029187b8a5ce5510bbef1fb3a5451ed2d4dc2f60133fe6045d7c9443",
+      "teamSeats": 16,
+      "targets": [
+        "frontline-deck",
+        "karas-jar-yard",
+        "opposing-spawn",
+        "station-clockmakers-room",
+        "station-waiting-room"
+      ],
+      "traversals": 80,
+      "maxOffsetMetres": 0.275,
+      "alternateLaneCells": 80,
+      "reachableCover": true,
+      "stalledRouteReplans": true,
+      "deckRays": 4
+    }
+  ],
+  "liveRooms": [
+    {
+      "world": "cape-town",
+      "mode": "classic",
+      "botCount": 3,
+      "elapsedSeconds": 6.314,
+      "snapshots": 139,
+      "measuredTicks": 136,
+      "p95TickMs": 0.104,
+      "travelMetres": {
+        "Bot 1": 13.523,
+        "Bot 2": 18.558,
+        "Bot 3": 13.679
+      },
+      "botsUsingDevice": 2,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "cinder-library",
+      "mode": "classic",
+      "botCount": 3,
+      "elapsedSeconds": 4.156,
+      "snapshots": 94,
+      "measuredTicks": 90,
+      "p95TickMs": 0.108,
+      "travelMetres": {
+        "Bot 1": 21.983,
+        "Bot 2": 7.955,
+        "Bot 3": 6.737
+      },
+      "botsUsingDevice": 2,
+      "botsEnteringZone": 1,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "cinder-library",
+      "mode": "zone-control",
+      "botCount": 3,
+      "elapsedSeconds": 4.149,
+      "snapshots": 95,
+      "measuredTicks": 90,
+      "p95TickMs": 0.108,
+      "travelMetres": {
+        "Bot 1": 20.768,
+        "Bot 2": 8.677,
+        "Bot 3": 8.832
+      },
+      "botsUsingDevice": 2,
+      "botsEnteringZone": 1,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "cinder-library",
+      "mode": "zone-control",
+      "botCount": 1,
+      "elapsedSeconds": 4.315,
+      "snapshots": 98,
+      "measuredTicks": 93,
+      "p95TickMs": 0.139,
+      "travelMetres": {
+        "Bot 1": 20.786
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 1,
+      "relayCarrierTeams": [],
+      "highestScore": 1
+    },
+    {
+      "world": "cloudbell-conservatory",
+      "mode": "gun-game",
+      "botCount": 3,
+      "elapsedSeconds": 14.014,
+      "snapshots": 301,
+      "measuredTicks": 300,
+      "p95TickMs": 0.101,
+      "travelMetres": {
+        "Bot 1": 23.141,
+        "Bot 2": 25.369,
+        "Bot 3": 24.654
+      },
+      "botsUsingDevice": 0,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "depot",
+      "mode": "classic",
+      "botCount": 3,
+      "elapsedSeconds": 4.159,
+      "snapshots": 100,
+      "measuredTicks": 90,
+      "p95TickMs": 0.337,
+      "travelMetres": {
+        "Bot 1": 16.738,
+        "Bot 2": 5.981,
+        "Bot 3": 12.885
+      },
+      "botsUsingDevice": 3,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 2
+    },
+    {
+      "world": "gyumri",
+      "mode": "gun-game",
+      "botCount": 3,
+      "elapsedSeconds": 9.292,
+      "snapshots": 202,
+      "measuredTicks": 200,
+      "p95TickMs": 0.106,
+      "travelMetres": {
+        "Bot 1": 16.785,
+        "Bot 2": 13.364,
+        "Bot 3": 22.253
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "harbor",
+      "mode": "gun-game",
+      "botCount": 3,
+      "elapsedSeconds": 4.159,
+      "snapshots": 100,
+      "measuredTicks": 90,
+      "p95TickMs": 0.264,
+      "travelMetres": {
+        "Bot 1": 6.875,
+        "Bot 2": 7.188,
+        "Bot 3": 4.433
+      },
+      "botsUsingDevice": 3,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 2
+    },
+    {
+      "world": "kestrel-cableway",
+      "mode": "classic",
+      "botCount": 3,
+      "elapsedSeconds": 4.808,
+      "snapshots": 106,
+      "measuredTicks": 104,
+      "p95TickMs": 0.098,
+      "travelMetres": {
+        "Bot 1": 26.667,
+        "Bot 2": 9.415,
+        "Bot 3": 19.552
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "kiln-arcade",
+      "mode": "classic",
+      "botCount": 3,
+      "elapsedSeconds": 4.159,
+      "snapshots": 95,
+      "measuredTicks": 90,
+      "p95TickMs": 0.27,
+      "travelMetres": {
+        "Bot 1": 21.929,
+        "Bot 2": 6.386,
+        "Bot 3": 6.21
+      },
+      "botsUsingDevice": 2,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "lisbon",
+      "mode": "gun-game",
+      "botCount": 3,
+      "elapsedSeconds": 10.114,
+      "snapshots": 220,
+      "measuredTicks": 217,
+      "p95TickMs": 0.108,
+      "travelMetres": {
+        "Bot 1": 24.508,
+        "Bot 2": 21.351,
+        "Bot 3": 30.593
+      },
+      "botsUsingDevice": 2,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "marrakesh",
+      "mode": "gun-game",
+      "botCount": 3,
+      "elapsedSeconds": 14.046,
+      "snapshots": 301,
+      "measuredTicks": 300,
+      "p95TickMs": 0.122,
+      "travelMetres": {
+        "Bot 1": 26.795,
+        "Bot 2": 28.339,
+        "Bot 3": 27.486
+      },
+      "botsUsingDevice": 0,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "melbourne",
+      "mode": "casual",
+      "botCount": 3,
+      "elapsedSeconds": 9.87,
+      "snapshots": 214,
+      "measuredTicks": 212,
+      "p95TickMs": 0.106,
+      "travelMetres": {
+        "Bot 1": 30.059,
+        "Bot 2": 28.05,
+        "Bot 3": 26.995
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "montreal",
+      "mode": "gun-game",
+      "botCount": 3,
+      "elapsedSeconds": 8.895,
+      "snapshots": 194,
+      "measuredTicks": 191,
+      "p95TickMs": 0.105,
+      "travelMetres": {
+        "Bot 1": 13.792,
+        "Bot 2": 16.597,
+        "Bot 3": 17.791
+      },
+      "botsUsingDevice": 2,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "observatory",
+      "mode": "casual",
+      "botCount": 3,
+      "elapsedSeconds": 4.159,
+      "snapshots": 99,
+      "measuredTicks": 90,
+      "p95TickMs": 0.252,
+      "travelMetres": {
+        "Bot 1": 6.798,
+        "Bot 2": 6.684,
+        "Bot 3": 11.361
+      },
+      "botsUsingDevice": 3,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 2
+    },
+    {
+      "world": "opal-viaduct",
+      "mode": "gun-game",
+      "botCount": 3,
+      "elapsedSeconds": 4.156,
+      "snapshots": 92,
+      "measuredTicks": 90,
+      "p95TickMs": 0.118,
+      "travelMetres": {
+        "Bot 1": 19.944,
+        "Bot 2": 8.007,
+        "Bot 3": 16.454
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 1,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "opal-viaduct",
+      "mode": "relay-run",
+      "botCount": 1,
+      "elapsedSeconds": 5.968,
+      "snapshots": 135,
+      "measuredTicks": 129,
+      "p95TickMs": 0.161,
+      "travelMetres": {
+        "Bot 1": 34.681
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 1,
+      "relayCarrierTeams": [
+        "amber"
+      ],
+      "highestScore": 1
+    },
+    {
+      "world": "opal-viaduct",
+      "mode": "relay-run",
+      "botCount": 3,
+      "elapsedSeconds": 14.003,
+      "snapshots": 326,
+      "measuredTicks": 299,
+      "p95TickMs": 0.22,
+      "travelMetres": {
+        "Bot 1": 32.757,
+        "Bot 2": 14.651,
+        "Bot 3": 35.909
+      },
+      "botsUsingDevice": 3,
+      "botsEnteringZone": 2,
+      "relayCarrierTeams": [
+        "amber"
+      ],
+      "highestScore": 0
+    },
+    {
+      "world": "opal-viaduct",
+      "mode": "zone-control",
+      "botCount": 1,
+      "elapsedSeconds": 4.726,
+      "snapshots": 105,
+      "measuredTicks": 102,
+      "p95TickMs": 0.111,
+      "travelMetres": {
+        "Bot 1": 20.0
+      },
+      "botsUsingDevice": 0,
+      "botsEnteringZone": 1,
+      "relayCarrierTeams": [],
+      "highestScore": 1
+    },
+    {
+      "world": "opal-viaduct",
+      "mode": "zone-control",
+      "botCount": 3,
+      "elapsedSeconds": 4.159,
+      "snapshots": 94,
+      "measuredTicks": 90,
+      "p95TickMs": 0.092,
+      "travelMetres": {
+        "Bot 1": 19.779,
+        "Bot 2": 8.679,
+        "Bot 3": 10.895
+      },
+      "botsUsingDevice": 2,
+      "botsEnteringZone": 1,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "rain-gardens",
+      "mode": "casual",
+      "botCount": 3,
+      "elapsedSeconds": 4.159,
+      "snapshots": 92,
+      "measuredTicks": 90,
+      "p95TickMs": 0.26,
+      "travelMetres": {
+        "Bot 1": 10.08,
+        "Bot 2": 11.701,
+        "Bot 3": 12.222
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "reedline-conservatory",
+      "mode": "casual",
+      "botCount": 3,
+      "elapsedSeconds": 4.389,
+      "snapshots": 97,
+      "measuredTicks": 95,
+      "p95TickMs": 0.108,
+      "travelMetres": {
+        "Bot 1": 21.925,
+        "Bot 2": 13.388,
+        "Bot 3": 12.083
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "rio-de-janeiro",
+      "mode": "casual",
+      "botCount": 3,
+      "elapsedSeconds": 4.382,
+      "snapshots": 97,
+      "measuredTicks": 95,
+      "p95TickMs": 0.104,
+      "travelMetres": {
+        "Bot 1": 13.119,
+        "Bot 2": 7.962,
+        "Bot 3": 10.898
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "saffron-tideworks",
+      "mode": "casual",
+      "botCount": 3,
+      "elapsedSeconds": 4.389,
+      "snapshots": 97,
+      "measuredTicks": 95,
+      "p95TickMs": 0.099,
+      "travelMetres": {
+        "Bot 1": 25.638,
+        "Bot 2": 9.164,
+        "Bot 3": 7.598
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "salt-archive",
+      "mode": "gun-game",
+      "botCount": 3,
+      "elapsedSeconds": 4.158,
+      "snapshots": 97,
+      "measuredTicks": 90,
+      "p95TickMs": 0.308,
+      "travelMetres": {
+        "Bot 1": 7.138,
+        "Bot 2": 11.444,
+        "Bot 3": 11.26
+      },
+      "botsUsingDevice": 3,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 1
+    },
+    {
+      "world": "seoul",
+      "mode": "classic",
+      "botCount": 3,
+      "elapsedSeconds": 5.251,
+      "snapshots": 115,
+      "measuredTicks": 113,
+      "p95TickMs": 0.092,
+      "travelMetres": {
+        "Bot 1": 15.569,
+        "Bot 2": 17.477,
+        "Bot 3": 9.752
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "stockholm",
+      "mode": "casual",
+      "botCount": 3,
+      "elapsedSeconds": 4.171,
+      "snapshots": 92,
+      "measuredTicks": 90,
+      "p95TickMs": 0.118,
+      "travelMetres": {
+        "Bot 1": 13.371,
+        "Bot 2": 7.062,
+        "Bot 3": 7.093
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "tideglass-works",
+      "mode": "classic",
+      "botCount": 3,
+      "elapsedSeconds": 5.65,
+      "snapshots": 124,
+      "measuredTicks": 122,
+      "p95TickMs": 0.1,
+      "travelMetres": {
+        "Bot 1": 21.736,
+        "Bot 2": 10.912,
+        "Bot 3": 17.483
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "tokyo",
+      "mode": "classic",
+      "botCount": 3,
+      "elapsedSeconds": 4.389,
+      "snapshots": 97,
+      "measuredTicks": 95,
+      "p95TickMs": 0.085,
+      "travelMetres": {
+        "Bot 1": 16.584,
+        "Bot 2": 5.778,
+        "Bot 3": 9.785
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "yerevan",
+      "mode": "casual",
+      "botCount": 3,
+      "elapsedSeconds": 12.811,
+      "snapshots": 277,
+      "measuredTicks": 275,
+      "p95TickMs": 0.126,
+      "travelMetres": {
+        "Bot 1": 26.466,
+        "Bot 2": 48.497,
+        "Bot 3": 32.85
+      },
+      "botsUsingDevice": 1,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    },
+    {
+      "world": "yerevan",
+      "mode": "classic",
+      "botCount": 15,
+      "elapsedSeconds": 4.166,
+      "snapshots": 93,
+      "measuredTicks": 90,
+      "p95TickMs": 0.262,
+      "travelMetres": {
+        "Bot 1": 22.733,
+        "Bot 2": 19.104,
+        "Bot 3": 13.919,
+        "Bot 4": 17.431,
+        "Bot 5": 8.405,
+        "Bot 6": 15.975,
+        "Bot 7": 10.94,
+        "Bot 8": 24.395,
+        "Bot 9": 18.8,
+        "Bot 10": 9.057,
+        "Bot 11": 10.463,
+        "Bot 12": 10.978,
+        "Bot 13": 7.912,
+        "Bot 14": 5.008,
+        "Bot 15": 10.244
+      },
+      "botsUsingDevice": 2,
+      "botsEnteringZone": 0,
+      "relayCarrierTeams": [],
+      "highestScore": 0
+    }
+  ],
+  "failures": []
+}

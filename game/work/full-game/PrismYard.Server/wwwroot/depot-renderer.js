@@ -1,6 +1,7 @@
-import {MechanicRenderer} from "./world-renderer.js";
+import {actorInView,MechanicRenderer} from "./world-renderer.js";
 import {emitterGrainAxes} from "./remote-emitter.js";
 import {sceneSurfaces,createSceneLightLookup} from "./world-surfaces.js";
+import {WorldSunlight, sampleSunlight, shaderProgram} from "./world-sunlight.js";
 
 // Atlas cells are ordered left to right, top to bottom. Repeat lengths are in metres.
 const surfaces = [
@@ -15,13 +16,24 @@ export function worldTriangles(scene,world) {
   const meshes = new Map(scene.meshes.map(mesh => [mesh.id, mesh]));
   const flatGroup = surfaces.length;
   const groups = Array.from({length: flatGroup+1}, () => []);
-  const authored=sceneSurfaces(scene);
   const finishes=[];
-  const normals=[];
+  const normals=groups.map(()=>[]);
   const materialGroups = new Map(surfaces.flatMap((surface, i) => surface.materials.map(id => [id, i])));
-  for(const [id,finish] of authored){
+  const sharedFinishes=new Map();
+  for(const [id,finish] of sceneSurfaces(scene,world==="depot"?materialGroups:null)){
+    if(sharedFinishes.has(finish)){
+      materialGroups.set(id,sharedFinishes.get(finish));
+      continue;
+    }
     const index=groups.length;
+    sharedFinishes.set(finish,index);
     materialGroups.set(id,index);finishes[index]=finish;groups.push([]);normals[index]=[];
+  }
+  const glowGroup=groups.length;
+  for(const id of ["flLamp","flSignal","flGlow"]){
+    if(!scene.materials[id])continue;
+    if(!groups[glowGroup]){groups.push([]);normals.push([]);}
+    materialGroups.set(id,glowGroup);
   }
   const exposure=createSceneLightLookup(scene);
   const light = scene.lighting.direction;
@@ -46,9 +58,12 @@ export function worldTriangles(scene,world) {
       const diffuse=Math.max(0,(nx*light[0]+ny*light[1]+nz*light[2])/normalLength);
       const shade=0.76+0.31*diffuse;
       const rgb=parseInt(scene.materials[material].color.slice(1), 16);
+      const assigned=materialGroups.get(material) ?? flatGroup;
+      // Tiny fasteners and lettering keep their painted colour. Their physical
+      // footprint cannot resolve an architectural grain repeat at walking scale.
+      const group=finishes[assigned]?.inferred && normalLength<.12 ? flatGroup : assigned;
       const color=[rgb>>16,(rgb>>8)&255,rgb&255].map((channel,i) =>
-        channel*(world==="depot"?shade:.12+.65*ambient[i]+.36*diffuse*sun[i])/255);
-      const group=materialGroups.get(material) ?? flatGroup;
+        channel*(group===glowGroup?1:world==="depot"?shade:.12+.65*ambient[i]+.36*diffuse*sun[i])/255);
       const finish=finishes[group];
       const metres=finish?.metres ?? surfaces[group]?.metres ?? 1;
       const normal=[nx/normalLength,ny/normalLength,nz/normalLength];
@@ -60,24 +75,30 @@ export function worldTriangles(scene,world) {
           const [x,y,z]=points[index];
           const u=horizontal || !side ? x : z;
           const v=horizontal ? z : -y;
-          if(finish){
+          if(finish && !finish.inferred){
             const visibility=.58+.42*exposure(x+normal[0]*.06,z+normal[2]*.06,y+normal[1]*.06);
             groups[group].push(x,y,z,...color.map(c=>c*visibility),u/metres,v/metres);
-            normals[group].push(...normal);
           }else groups[group].push(x,y,z,...color,u/metres,v/metres);
+          normals[group].push(...normal);
         }
       }
     }
   }
   const data=new Float32Array(groups.reduce((length,group) => length+group.length,0));
   let offset=0;
-  const normalData=authored.size ? new Float32Array(data.length/8*3) : null;
+  const normalData=new Float32Array(data.length/8*3);
   const batches=groups.map((group,index) => {
     const first=offset/8;
     data.set(group,offset);
-    if(finishes[index])normalData.set(normals[index],first*3);
+    normalData.set(normals[index],first*3);
+    let left=Infinity,right=-Infinity,near=Infinity,far=-Infinity;
+    for(let i=0;i<group.length;i+=8){
+      left=Math.min(left,group[i]);right=Math.max(right,group[i]);
+      near=Math.min(near,group[i+2]);far=Math.max(far,group[i+2]);
+    }
     offset+=group.length;
-    return {first,count:group.length/8,finish:finishes[index]};
+    return {first,count:group.length/8,finish:finishes[index],emissive:index===glowGroup,x:(left+right)/2,z:(near+far)/2,
+      radiusX:(right-left)/2,radiusZ:(far-near)/2};
   });
   return {data,batches,normalData,light,exposure};
 }
@@ -98,12 +119,19 @@ const vertexSource = `
   varying vec2 texCoord;
   varying vec3 surfaceView;
   varying vec3 surfaceNormal;
+  varying vec3 shadowCoord;
+  varying vec3 terrainPoint;
+  uniform vec4 shadowExtent;
+  uniform mediump vec4 shadowLight;
   varying float emitterChannel;
   void main() {
     vec3 world = isMechanic ? (jointWorld * vec4(position,1.0)).xyz : position;
     vec3 delta = world - camera;
     surfaceView = -delta;
     surfaceNormal = normal;
+    terrainPoint = world;
+    shadowCoord = vec3((world.xz-world.y*shadowLight.xy-shadowExtent.xy)*shadowExtent.zw,
+                       (world.y-shadowLight.z)*shadowLight.w);
     float right = dot(delta.xz, vec2(heading.y, -heading.x));
     float depth = dot(delta.xz, heading);
     // Perspective depth for a near plane of 0.06 m and a far plane of 200 m.
@@ -128,7 +156,11 @@ const vertexSource = `
     }
   }`;
 const fragmentSource = `
-  precision mediump float;
+  #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+  #else
+    precision mediump float;
+  #endif
   uniform sampler2D colorMap;
   uniform sampler2D emitterGrainMap;
   uniform bool textured;
@@ -137,11 +169,24 @@ const fragmentSource = `
   uniform float surfaceStrength;
   uniform vec2 finishResponse;
   uniform vec3 surfaceSun;
+  uniform bool environment;
+  uniform float environmentDetail;
+  uniform vec4 atmosphere;
+  uniform vec4 reliefFootprint;
+  uniform vec4 machineFootprint;
+  uniform vec3 wetAccent;
+  ${sampleSunlight}
   varying vec3 surfaceView;
   varying vec3 surfaceNormal;
+  varying vec3 shadowCoord;
+  varying vec3 terrainPoint;
   varying vec3 tint;
   varying vec2 texCoord;
   varying float emitterChannel;
+  float groundDistanceSquared(vec4 footprint) {
+    vec2 gap=max(abs(terrainPoint.xz-footprint.xy)-footprint.zw,vec2(0.0));
+    return dot(gap,gap);
+  }
   void main() {
     if (translucentEffect) {
       gl_FragColor = vec4(tint, texCoord.x);
@@ -156,30 +201,40 @@ const fragmentSource = `
     } else {
       vec3 grain = texture2D(colorMap, texCoord).rgb / max(surfaceMean, vec3(0.08));
       vec3 base = tint * mix(vec3(1.0), clamp(grain,0.40,1.75), surfaceStrength);
-      if (finishResponse.y > 0.0) {
-        vec3 n=normalize(surfaceNormal), v=normalize(surfaceView);
-        float gloss=pow(max(0.0,dot(reflect(-surfaceSun,n),v)),mix(68.0,5.0,finishResponse.x));
-        float edge=1.0-abs(dot(n,v));
-        base+=vec3(.86,.91,.94)*finishResponse.y*(.36*gloss+.15*edge*edge);
+      vec3 n = surfaceNormal;
+      vec3 v = normalize(surfaceView);
+      vec2 occlusion = vec2(0.0);
+      if(environment && environmentDetail>0.0){
+        occlusion=shadeAt(shadowCoord,n)*environmentDetail;
+        // Compare the true receiver and occluder heights. Close contacts retain
+        // less scattered sky light than an opening under a distant canopy.
+        base*=vec3(1.0)-vec3(.30,.265,.22)*occlusion.x-.075*occlusion.y;
+        // Two known equipment plinths meet the pavement. Limit their contact
+        // shadows and reflected lamp colour to nearby upward-facing surfaces.
+        if(n.y>.65 && terrainPoint.y<.65){
+          float relief=groundDistanceSquared(reliefFootprint);
+          float machine=groundDistanceSquared(machineFootprint);
+          float floorWeight=(1.0-smoothstep(.10,.65,abs(terrainPoint.y)))*environmentDetail;
+          float contact=1.0-smoothstep(0.0,.78,min(relief,machine));
+          base*=1.0-.25*contact*floorWeight;
+          base+=wetAccent*(1.0-smoothstep(.05,6.4,machine))*floorWeight*(.60+.40*abs(v.z));
+        }
+        if(surfaceStrength>0.0){
+          float broad=texture2D(colorMap,texCoord*.213+vec2(.31,.17)).g/max(surfaceMean.g,.08)-1.0;
+          base*=1.0+clamp(broad,-.35,.35)*surfaceStrength*.39*environmentDetail;
+        }
       }
+      if (finishResponse.y > 0.0) {
+        vec3 halfVector=normalize(surfaceSun+v);
+        float gloss=pow(max(0.0,dot(n,halfVector)),mix(130.0,12.0,finishResponse.x));
+        float edge=1.0-min(1.0,abs(dot(n,v)));
+        base+=finishResponse.y*(vec3(1.0,.93,.78)*.40*gloss*(1.0-occlusion.x)
+                              +vec3(.77,.89,.98)*.19*edge*edge);
+      }
+      if(environment)base=mix(base,atmosphere.rgb,atmosphere.a*environmentDetail*smoothstep(12.0,96.0,length(surfaceView)));
       gl_FragColor = vec4(base,1.0);
     }
   }`;
-
-function linkProgram(gl) {
-  const program = gl.createProgram();
-  for (const [kind, source] of [[gl.VERTEX_SHADER, vertexSource],[gl.FRAGMENT_SHADER, fragmentSource]]) {
-    const shader = gl.createShader(kind);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-  return program;
-}
 
 function uploadSurfaces(gl, atlas) {
   // Independent repeatable tiles prevent filtering across material borders in distant mips.
@@ -211,6 +266,7 @@ export class DepotRenderer {
     if (!gl) throw Error("WebGL unavailable for depot geometry");
     this.gl = gl;
     this.scene=scene;this.world=world;
+    this.environmentDetail=1;
     this.surface.addEventListener("webglcontextlost", event => event.preventDefault());
     this.surface.addEventListener("webglcontextrestored", () => this.initialize());
     this.initialize();
@@ -230,14 +286,17 @@ export class DepotRenderer {
 
   initialize() {
     const gl = this.gl;
-    const program = linkProgram(gl);
+    const program = shaderProgram(gl,vertexSource,fragmentSource);
+    this.program=program;
     gl.useProgram(program);
     this.attributes = ["position","color","uv"].map(name => gl.getAttribLocation(program,name));
     for (const location of this.attributes) gl.enableVertexAttribArray(location);
-    this.uniforms = Object.fromEntries(["camera","heading","projection","textured","surfaceMean","surfaceStrength","translucentEffect","finishResponse","surfaceSun"].map(name => [name,gl.getUniformLocation(program,name)]));
+    this.uniforms = Object.fromEntries(["camera","heading","projection","textured","surfaceMean","surfaceStrength","translucentEffect","finishResponse","surfaceSun","shadowLight","shadowExtent","shadowMap","environment","environmentDetail","atmosphere","reliefFootprint","machineFootprint","wetAccent"].map(name => [name,gl.getUniformLocation(program,name)]));
+    this.sunlight=new WorldSunlight(gl);
     this.surfaceNormal=gl.getAttribLocation(program,"normal");
     this.normalBuffer=gl.createBuffer();
     this.worldTiles=new Map();
+    this.anisotropy=gl.getExtension("EXT_texture_filter_anisotropic");
     this.staticBuffer = gl.createBuffer();
     this.effectBuffer = gl.createBuffer();
     this.mechanics = new MechanicRenderer(gl,program);
@@ -253,6 +312,8 @@ export class DepotRenderer {
 
   setScene(scene,world) {
     this.scene=scene;this.world=world;
+    this.lastView=null;
+    this.stillReady=false;
     const gl=this.gl;
     if(gl.isContextLost())return;
     for(const texture of this.worldTiles.values())gl.deleteTexture(texture);
@@ -270,6 +331,23 @@ export class DepotRenderer {
     this.hasWorldNormals=Boolean(geometry.normalData);
     const length=Math.hypot(...geometry.light)||1;
     gl.uniform3fv(this.uniforms.surfaceSun,geometry.light.map(n=>n/length));
+    this.sunlight.bake(this.staticBuffer,geometry,this.program,this.attributes);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D,this.sunlight.texture);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1i(this.uniforms.shadowMap,2);
+    gl.uniform4fv(this.uniforms.shadowLight,this.sunlight.light);
+    gl.uniform4fv(this.uniforms.shadowExtent,this.sunlight.extent);
+    const mist=scene.atmosphere?.hazeColor ?? scene.lighting.ambient;
+    const haze=Math.min(.35,Math.max(0,scene.atmosphere?.hazeStrength ?? .23));
+    gl.uniform4fv(this.uniforms.atmosphere,[...[1,3,5].map(i=>parseInt(mist.slice(i,i+2),16)/255),haze]);
+    const footprint=block=>block ? [block.x,block.z,block.w/2,block.d/2] : [0,0,-1000,-1000];
+    const cover=scene.frontline?.cover ?? [];
+    gl.uniform4fv(this.uniforms.reliefFootprint,footprint(cover[0]));
+    gl.uniform4fv(this.uniforms.machineFootprint,footprint(cover[1]));
+    const lamp=scene.atmosphere?.glow ?? "#ffffff";
+    const bounce=scene.atmosphere?.weather==="rain" ? .060 : 0;
+    gl.uniform3fv(this.uniforms.wetAccent,[1,3,5].map(i=>bounce*parseInt(lamp.slice(i,i+2),16)/255));
     this.loadDepotAtlas();
   }
 
@@ -290,6 +368,10 @@ export class DepotRenderer {
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    if(this.anisotropy){
+      gl.texParameterf(gl.TEXTURE_2D,this.anisotropy.TEXTURE_MAX_ANISOTROPY_EXT,
+        Math.min(4,gl.getParameter(this.anisotropy.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    }
     this.worldTiles.set(tile,texture);
     return texture;
   }
@@ -326,27 +408,47 @@ export class DepotRenderer {
     const gl=this.gl;
     if (gl.isContextLost()) return false;
     const {width,height}=ctx.canvas;
+    const sine=Math.sin(yaw), cosine=Math.cos(yaw), tanX=width/(2*focal);
+    const visible=players.filter(peer=>actorInView(peer,player,sine,cosine,tanX));
+    const solo=!effectFaces.length && !visible.length;
+    const last=this.lastView;
+    const steady=solo && last && last.x===player.x && last.z===player.z && last.eye===eye && last.yaw===yaw &&
+      last.focal===focal && last.width===width && last.height===height && last.detail===this.environmentDetail &&
+      last.surfaces===this.surfaceTiles && this.batches.every(batch=>!batch.drawnTile || batch.drawnTile===batch.finish.tile);
+    if(steady && this.stillReady){
+      ctx.drawImage(this.stillCanvas,0,0);
+      return true;
+    }
     if (this.surface.width!==width || this.surface.height!==height) {
       this.surface.width=width; this.surface.height=height;
     }
     gl.viewport(0,0,width,height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const sine=Math.sin(yaw), cosine=Math.cos(yaw);
     gl.uniform3f(this.uniforms.camera,player.x,eye,player.z);
     gl.uniform2f(this.uniforms.heading,sine,cosine);
     gl.uniform2f(this.uniforms.projection,2*focal/width,2*focal/height);
     gl.uniform1i(this.uniforms.textured,0);
+    gl.uniform1i(this.uniforms.environment,1);
+    gl.uniform1f(this.uniforms.environmentDetail,this.environmentDetail);
     this.bind(this.staticBuffer);
     if(this.hasWorldNormals){
       gl.bindBuffer(gl.ARRAY_BUFFER,this.normalBuffer);
       gl.enableVertexAttribArray(this.surfaceNormal);
       gl.vertexAttribPointer(this.surfaceNormal,3,gl.FLOAT,false,0,0);
     }
+    const absSin=Math.abs(sine),absCos=Math.abs(cosine);
     for (let i=0;i<this.batches.length;i++) {
-      const {first,count,finish}=this.batches[i];
+      const {first,count,finish,x,z,radiusX,radiusZ}=this.batches[i];
+      this.batches[i].drawnTile=null;
       if(!count)continue;
+      const dx=x-player.x,dz=z-player.z;
+      const depth=dx*sine+dz*cosine, projectedRadius=radiusX*absSin+radiusZ*absCos;
+      const far=depth+projectedRadius;
+      if(far<.06 || depth-projectedRadius>200 || Math.abs(dx*cosine-dz*sine)>far*tanX+radiusX*absCos+radiusZ*absSin)continue;
+      gl.uniform1i(this.uniforms.environment,this.batches[i].emissive?0:1);
       if(finish){
-        gl.bindTexture(gl.TEXTURE_2D,this.worldTexture(finish.tile));
+        this.batches[i].drawnTile=finish.tile;
+        gl.bindTexture(gl.TEXTURE_2D,this.worldTexture(this.batches[i].drawnTile));
         gl.uniform3f(this.uniforms.surfaceMean,128/255,128/255,128/255);
         gl.uniform1f(this.uniforms.surfaceStrength,finish.strength);
         gl.uniform2f(this.uniforms.finishResponse,finish.roughness,finish.specular);
@@ -362,14 +464,28 @@ export class DepotRenderer {
     }
 
     if(this.hasWorldNormals)gl.disableVertexAttribArray(this.surfaceNormal);
+    gl.uniform1i(this.uniforms.environment,0);
     gl.uniform2f(this.uniforms.finishResponse,0,0);
     gl.bindTexture(gl.TEXTURE_2D,this.plainSurface.texture);
     gl.uniform3fv(this.uniforms.surfaceMean,this.plainSurface.mean);
     gl.uniform1f(this.uniforms.surfaceStrength,0);
     this.drawEffects(effectFaces);
-    const shadows = this.mechanics.draw(player,players,now,heightAt);
+    const shadows = this.mechanics.draw(player,visible,now,heightAt);
     this.drawEffects(shadows.concat(effectFaces),true);
     ctx.drawImage(this.surface,0,0);
+    // Store only the transparent geometry layer after a camera has settled.
+    // Sky animation and canvas overlays continue to be composed by ArenaView.
+    this.stillReady=false;
+    if(steady){
+      this.stillCanvas??=document.createElement("canvas");
+      if(this.stillCanvas.width!==width)this.stillCanvas.width=width;
+      if(this.stillCanvas.height!==height)this.stillCanvas.height=height;
+      const layer=this.stillCanvas.getContext("2d");
+      layer.globalCompositeOperation="copy";
+      layer.drawImage(this.surface,0,0);
+      this.stillReady=true;
+    }
+    this.lastView=solo ? {x:player.x,z:player.z,eye,yaw,focal,width,height,detail:this.environmentDetail,surfaces:this.surfaceTiles} : null;
     return true;
   }
 }

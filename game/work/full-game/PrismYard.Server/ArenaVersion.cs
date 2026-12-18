@@ -23,10 +23,14 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
     }
 
     public static string ComputeRevision(string webRoot, double halfSize, IEnumerable<ArenaBlock> blocks)
-        => ComputeMapRevision(webRoot, "depot", DepotMapId, halfSize, blocks);
+    {
+        var frontline = FrontlineLayout.LoadAll(webRoot).GetValueOrDefault("depot");
+        return ComputeMapRevision(webRoot, "depot", DepotMapId, halfSize, blocks.Concat(frontline?.Cover ?? []),
+            includesFrontline: frontline is not null);
+    }
 
     internal static string ComputeMapRevision(string webRoot, string worldKey, string mapId,
-        double halfSize, IEnumerable<ArenaBlock> blocks, byte[]? mapData = null)
+        double halfSize, IEnumerable<ArenaBlock> blocks, byte[]? mapData = null, bool includesFrontline = false)
     {
         var geometryHash = ComputeGeometryHash(halfSize, blocks);
         using var manifest = new MemoryStream();
@@ -43,7 +47,12 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
 
         // The base renderer also contains the Canvas fallback and procedural sky.
         var requiredScene = $"assets/worlds/{worldKey}/scene.js";
-        foreach (var assetPath in GetVisualAssetPaths(webRoot, worldKey, mapData is not null))
+        var assetPaths = GetVisualAssetPaths(webRoot, worldKey, mapData is not null);
+        if (includesFrontline)
+        {
+            assetPaths.UnionWith(["assets/frontlines.json", "assets/frontline-art.js", "assets/sector-profiles.js"]);
+        }
+        foreach (var assetPath in assetPaths)
         {
             writer.Write(assetPath);
             var fullPath = Path.Combine(webRoot, assetPath);

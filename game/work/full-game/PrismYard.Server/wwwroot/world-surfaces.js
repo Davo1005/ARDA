@@ -5,6 +5,26 @@ const proceduralTiles = new Map();
 const atlases = new Map();
 const lightLookups = new WeakMap();
 const unit = (value,fallback) => Number.isFinite(value) ? Math.min(1,Math.max(0,value)) : fallback;
+const stockFinishes = new Map();
+const buildingFabric = [
+  {match:/timber|wood|plank|cedar|pinewood|walnut|oakbeam|oakfloor|floorboard|woodgrain/i, kind:"timber", metres:2.4, strength:.79, roughness:.78, specular:.11},
+  {match:/granite|stone|basalt|tuff|mortar|brick|concrete|asphalt|pavement|cobble|paving|slate/i, kind:"aggregate", metres:2.9, strength:.72, roughness:.91, specular:.07},
+  {match:/plaster|stucco|chalkwall|firstWall|secondWall|renderWall|limewash/i, kind:"plaster", metres:3.6, strength:.61, roughness:.92, specular:.04},
+  {match:/earth|loam|gravel|soil|sandbed|firstFloor|secondFloor/i, kind:"earth", metres:4.1, strength:.75, roughness:.94, specular:.035},
+  {match:/cloth|canvas|linen|burlap|tarpaulin/i, kind:"cloth", metres:.8, strength:.48, roughness:.93, specular:.04},
+  {match:/paintsteel|paintedmetal/i, kind:"brushed-metal", metres:1.7, strength:.27, roughness:.54, specular:.23},
+  {match:/iron|steel|copper|brass|bronze|zinc|aluminium|aluminum|galvanized|patina|metal/i, kind:"brushed-metal", metres:1.3, strength:.45, roughness:.36, specular:.44},
+  {match:/glass|glazed|wetTile|ceramic/i, kind:"glass", metres:1.8, strength:.34, roughness:.24, specular:.33}
+];
+
+function architecturalFinish(id) {
+  // Preserve the deliberate flat paint and contrasting strokes in reading exhibits.
+  if(/glyph|letter|numeral|ink|sign|staff|mark|dial|chart|socket|notch/i.test(id))return null;
+  const fabric=buildingFabric.find(candidate=>candidate.match.test(id));
+  if(!fabric)return null;
+  if(!stockFinishes.has(fabric))stockFinishes.set(fabric,{...fabric,tile:fallbackTile(fabric.kind),inferred:true});
+  return stockFinishes.get(fabric);
+}
 
 // Keep one repeating cell per texture so filtering cannot bleed into adjacent materials.
 function readTile(rgba, size) {
@@ -38,15 +58,38 @@ function tileCanvas(size) {
   return canvas.getContext("2d",{willReadFrequently:true});
 }
 
+function grainAt(x,y) {
+  let h=Math.imul(x+457,0x1f1f1f1f)^Math.imul(y+109,0x7feb352d);
+  h=Math.imul(h^(h>>>16),0x85ebca6b);
+  return ((h^(h>>>13))>>>0)/4294967295-.5;
+}
+
+function mottling(u,v,columns,rows=columns) {
+  const x=u*columns,y=v*rows,i=Math.floor(x),j=Math.floor(y);
+  const nextI=(i+1)%columns,nextJ=(j+1)%rows;
+  let fx=x-i,fy=y-j;
+  fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);
+  const low=grainAt(i,j)*(1-fx)+grainAt(nextI,j)*fx;
+  const high=grainAt(i,nextJ)*(1-fx)+grainAt(nextI,nextJ)*fx;
+  return low*(1-fy)+high*fy;
+}
+
 function fallbackTile(kind) {
   if(proceduralTiles.has(kind))return proceduralTiles.get(kind);
-  const size=64, pixels=new Uint8ClampedArray(size*size*4);
+  const size=128, pixels=new Uint8ClampedArray(size*size*4);
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
     const u=x*Math.PI*2/size, v=y*Math.PI*2/size;
-    const hash=Math.imul(x+1,73856093)^Math.imul(y+1,19349663);
-    const grain=((hash^(hash>>>17))&255)/255-.5;
+    const grain=grainAt(x,y);
     let detail;
-    if(kind==="brushed-metal")detail=20*Math.sin(19*v+Math.sin(u))+13*grain;
+    const drift=mottling(x/size,y/size,4), grit=mottling(x/size,y/size,13);
+    if(kind==="timber"){
+      const growth=36*v+3.0*Math.sin(u)+1.8*Math.sin(2*u+v)+.65*Math.sin(5*u-2*v);
+      detail=13*drift+5*Math.sin(3*v+Math.sin(u))+10*Math.sin(growth)-12*Math.pow(.5+.5*Math.cos(2*growth),8)+8*grain;
+    }else if(kind==="aggregate")detail=24*drift+13*grit+34*grain;
+    else if(kind==="plaster")detail=15*drift+12*grit+21*grain;
+    else if(kind==="earth")detail=26*drift+18*grit+24*grain;
+    else if(kind==="cloth")detail=13*Math.sin(24*u+.22*Math.sin(v))+9*Math.cos(24*v+.21*Math.sin(u))+11*drift+9*grain;
+    else if(kind==="brushed-metal")detail=13*mottling(x/size,y/size,3,57)+9*drift+8*grain;
     else if(kind==="glass")detail=9*Math.sin(2*u+v)+3*grain;
     else if(kind==="wet-tile")detail=13*Math.cos(2*u+Math.sin(v))+9*Math.sin(3*v-u)+4*grain;
     else detail=12*Math.cos(3*v+.7*Math.sin(u))+15*grain+5*Math.sin(9*v+2*u);
@@ -86,11 +129,15 @@ function loadAtlas(url, across=2) {
   return atlas;
 }
 
-export function sceneSurfaces(scene) {
+export function sceneSurfaces(scene, depotAtlasMaterials) {
   const result=new Map();
   for(const [id,material] of Object.entries(scene.materials)){
     const surface=material.surface;
-    if(!surface || !Object.hasOwn(finishes,surface.kind))continue;
+    if(!surface || !Object.hasOwn(finishes,surface.kind)){
+      const inferred=!depotAtlasMaterials?.has(id) && architecturalFinish(id);
+      if(inferred)result.set(id,inferred);
+      continue;
+    }
     const {kind,cell}=surface, [roughness,specular]=finishes[kind];
     const fallback=fallbackTile(kind);
     const url=scene.surfaceAtlas?.url;

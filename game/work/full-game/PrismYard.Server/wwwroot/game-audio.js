@@ -1,6 +1,7 @@
 import {usesGleamFeedback} from './catalog-use-feedback.js';
 import { createExpansionBuffers } from './assets/audio/expansion/cues.js';
 import { isAcceptedLongUse } from './long-emitter-feedback.js';
+import { SectorAudio } from './sector-audio.js';
 
 const settingsKey = 'prism-yard.game-audio.v1';
 const cueIndex = new URL('./assets/audio/kiln-arcade/cues.json', import.meta.url);
@@ -44,6 +45,7 @@ export class GameAudio {
         this.voices = new Set();
         this.seenTeamPings = new Set();
         this.context = null;
+        this.environment = new SectorAudio(this);
     }
 
     async activate(event) {
@@ -92,6 +94,7 @@ export class GameAudio {
 
     saveSettings() {
         if (this.master) this.master.gain.value = this.muted ? 0 : this.volume;
+        if (this.muted || this.volume === 0) this.environment.stop();
         try { globalThis.localStorage.setItem(settingsKey, JSON.stringify({ muted: this.muted, volume: this.volume })); }
         catch { /* The current page still uses the selected mix when storage is unavailable. */ }
     }
@@ -120,6 +123,7 @@ export class GameAudio {
             this.voices.delete(source);
         };
         const contextTime = this.context.currentTime;
+        this.environment.duck(buffer.duration/rate);
         source.start(contextTime);
         const epochMs = performance.timeOrigin + performance.now();
         globalThis.dispatchEvent?.(new CustomEvent('prism:audio-cue', { detail: {

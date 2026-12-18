@@ -52,11 +52,11 @@ internal sealed class ServerPhysics
         return sweepGround == null || sweepGround(start, end, across, alongX, feet, out _) == end;
     }
 
-    internal SimulatedPlayer Spawn(string team = "cyan")
+    internal SimulatedPlayer Spawn(string team = "cyan", int slot = 0)
     {
         var constructor = playerType.GetConstructors().Single();
         var model = constructor.GetParameters()[2].DefaultValue;
-        var player = constructor.Invoke(["District check", team, model, 0]);
+        var player = constructor.Invoke(["District check", team, model, slot]);
         playerType.GetMethod("Respawn")!.Invoke(player, [World]);
         return new SimulatedPlayer(player, World);
     }
@@ -70,6 +70,10 @@ internal sealed class SimulatedPlayer(object player, object world)
         .CreateDelegate<Action<double, double, double>>(player);
     private readonly MethodInvoker move = MethodInvoker.Create(player.GetType().GetMethod("Move")!);
     private readonly Func<bool> jump = player.GetType().GetMethod("TryJump")!.CreateDelegate<Func<bool>>(player);
+    private object Actor => player;
+    internal bool PulseReaches(SimulatedPlayer target) =>
+        (bool)world.GetType().GetMethod("PulseReaches")!.Invoke(world, [player, target.Actor])!;
+
     internal Position Feet => new(ServerPhysics.Property<double>(player, "X"), ServerPhysics.Property<double>(player, "Y"),
         ServerPhysics.Property<double>(player, "Z"));
     internal bool Grounded => ServerPhysics.Property<bool>(player, "Grounded");

@@ -147,6 +147,14 @@
           <h2>Settings</h2>
           <label><input type="checkbox" id="lobby-mute"> Mute game audio</label>
           <label for="lobby-volume">Game volume</label><input id="lobby-volume" type="range" min="0" max="100">
+          <label><input type="checkbox" id="sector-bed"> Weather and machinery</label>
+          <label><input type="checkbox" id="sector-steps"> My footsteps</label>
+          <label for="sector-detail">Environment detail</label>
+          <select id="sector-detail">
+            <option value="1">High</option>
+            <option value="0.5">Balanced</option>
+            <option value="0">Low · no particles</option>
+          </select>
         </section>
         <section id="panorama-friends" data-panel="friends" aria-label="Friends" hidden>
           <h2>Friends</h2>
@@ -294,6 +302,7 @@
       </div>
       <button id="inspect-scenic" class="dark-button" type="button" hidden>Scenic view</button>
       <button id="inspect-scenic-return" class="dark-button" type="button" aria-controls="inspect-view" hidden>Back to my spot</button>
+      <button id="inspect-frontline" class="dark-button" type="button" aria-controls="inspect-view" hidden></button>
       <button id="inspect-place" class="dark-button" type="button" hidden></button>
       <button id="inspect-side-place" class="dark-button" type="button" aria-controls="inspect-view" hidden></button>
       <button id="station-walk-toggle" class="dark-button" type="button" aria-controls="station-walk" aria-expanded="false" hidden>Station walk</button>

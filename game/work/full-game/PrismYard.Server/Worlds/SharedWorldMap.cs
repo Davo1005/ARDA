@@ -21,7 +21,10 @@ internal sealed record SharedWorldMap(string Key, string Name, string MapId, dou
         RespectRequiredConstructorParameters = true
     };
 
-    internal static IEnumerable<WorldDefinition> LoadAll(string webRoot)
+    internal static IEnumerable<WorldDefinition> LoadAll(string webRoot) =>
+        LoadCatalog(webRoot, FrontlineLayout.LoadAll(webRoot));
+
+    internal static IEnumerable<WorldDefinition> LoadCatalog(string webRoot, IReadOnlyDictionary<string, FrontlineLayout> frontlines)
     {
         var directory = Path.Combine(webRoot, "assets", "maps");
         if (!Directory.Exists(directory))
@@ -37,11 +40,14 @@ internal sealed record SharedWorldMap(string Key, string Name, string MapId, dou
             File.Exists(Path.Combine(webRoot, "assets", "worlds", key, "scene.js")));
         foreach (var key in CatalogKeys.Concat(cities))
         {
-            yield return Load(webRoot, key);
+            yield return LoadWithFrontline(webRoot, key, frontlines.GetValueOrDefault(key));
         }
     }
 
-    internal static WorldDefinition Load(string webRoot, string key)
+    internal static WorldDefinition Load(string webRoot, string key) =>
+        LoadWithFrontline(webRoot, key, FrontlineLayout.LoadAll(webRoot).GetValueOrDefault(key));
+
+    internal static WorldDefinition LoadWithFrontline(string webRoot, string key, FrontlineLayout? frontline)
     {
         var path = Path.Combine(webRoot, "assets", "maps", key + ".json");
         var bytes = File.ReadAllBytes(path);
@@ -53,7 +59,7 @@ internal sealed record SharedWorldMap(string Key, string Name, string MapId, dou
         }
 
         var world = new WorldDefinition(webRoot, map.Key, map.Name, map.MapId, map.HalfSize, map.Blocks,
-            map.Spawns.Cyan, map.Spawns.Amber, bytes, map.WalkSurfaces, map.Rooms);
+            map.Spawns.Cyan, map.Spawns.Amber, bytes, map.WalkSurfaces, map.Rooms, frontline);
         map.CheckSpawns(world);
         return world;
     }

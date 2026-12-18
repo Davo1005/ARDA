@@ -2,6 +2,18 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text.Json;
 
+if (args is ["--balance", var basePublication, var currentPublication, var metricsOutput])
+{
+    CompetitiveBalance.Measure(basePublication, currentPublication, metricsOutput);
+    return 0;
+}
+
+if (args.Length is 2 or 3 && args[0] == "--frontlines")
+{
+    FrontlineRoutes.Check(args[1], args.Length == 3 ? args[2] : null);
+    return 0;
+}
+
 if (args is ["--places", var placesPublication])
 {
     PlaceRoutes.Check(placesPublication);
@@ -22,7 +34,7 @@ if (args is ["--compare", var previous, var candidate, var comparison])
 
 if (args.Length is not (5 or 6 or 7) || (args.Length == 7 && args[5] != "--probe"))
 {
-    Console.Error.WriteLine("Usage: CityDistrictRoutes --houses|--places <published directory> OR CityDistrictRoutes <origin|offline> <server.dll> <wwwroot> <city> <receipt.json> [raised-stop | --probe district-layout.json]");
+    Console.Error.WriteLine("Usage: CityDistrictRoutes --houses|--places|--frontlines <published directory> OR CityDistrictRoutes <origin|offline> <server.dll> <wwwroot> <city> <receipt.json> [raised-stop | --probe district-layout.json]");
     return 2;
 }
 

@@ -107,9 +107,17 @@ internal static class Arena
     {
         var directionX = Math.Sin(source.Yaw);
         var directionZ = Math.Cos(source.Yaw);
+        return TryTargetDistance(source, target, directionX, directionZ, out var distance, out _) &&
+            !blocks.Any(block => PulseBlockEntry(source.X, source.Z, directionX, directionZ, distance, block).HasValue);
+    }
+
+    internal static bool TryTargetDistance(Player source, Player target, double directionX, double directionZ,
+        out double distance, out double alongRay)
+    {
+        distance = 0;
         var offsetX = target.X - source.X;
         var offsetZ = target.Z - source.Z;
-        var alongRay = offsetX * directionX + offsetZ * directionZ;
+        alongRay = offsetX * directionX + offsetZ * directionZ;
         var perpendicular = offsetX * directionZ - offsetZ * directionX;
         if (Math.Abs(perpendicular) > PlayerRadius)
         {
@@ -122,8 +130,8 @@ internal static class Arena
             return false;
         }
 
-        var targetDistance = Math.Max(0, alongRay - halfChord);
-        return !blocks.Any(block => PulseBlockEntry(source.X, source.Z, directionX, directionZ, targetDistance, block).HasValue);
+        distance = Math.Max(0, alongRay - halfChord);
+        return true;
     }
 
     internal static double? PulseBlockEntry(double x, double z, double dx, double dz, double distance, ArenaBlock block)
@@ -134,7 +142,7 @@ internal static class Arena
             && ClipToAxis(z, dz, block.Z - block.D / 2, block.Z + block.D / 2, ref entry, ref exit) ? entry : null;
     }
 
-    private static bool ClipToAxis(double origin, double direction, double min, double max, ref double entry, ref double exit)
+    internal static bool ClipToAxis(double origin, double direction, double min, double max, ref double entry, ref double exit)
     {
         if (Math.Abs(direction) < 1e-12)
         {

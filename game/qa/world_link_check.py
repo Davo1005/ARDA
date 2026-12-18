@@ -31,7 +31,13 @@ def check_links(page, origin, catalog):
             page.locator("#inspect-lobby").click()
         expect(page.locator("#inspect-title")).to_have_text("Explore " + name)
         expect(page.locator("#inspect-postcard")).to_be_enabled()
+        sector = page.evaluate("""async key => (await import('/assets/sector-profiles.js')).sectors[key]""", key)
+        expect(selector.locator("option:checked")).to_have_text(sector["name"])
+        page.locator("#inspect-frontline").tap()
+        expect(page.locator("#inspect-title")).to_have_text("Explore " + sector["name"])
+        expect(page.locator("#inspect-arrival-text")).to_contain_text(sector["dispatch"])
         page.locator("#inspect-scenic").click()
+        expect(page.locator("#inspect-title")).to_have_text("Explore " + name)
         expect(page.locator("#inspect-arrival")).to_be_visible()
         if key == "rain-gardens":
             page.get_by_role("button", name="Visit Seed Exchange").click()

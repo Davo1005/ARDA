@@ -241,6 +241,30 @@ body:has(#panorama-stage):has(#lobby:not([hidden])) > .masthead {
   color: var(--menu-ink);
   color-scheme: dark;
 }
+#lobby #panorama-settings label:has(input[type="checkbox"]) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+#lobby #panorama-desk #panorama-settings input[type="checkbox"] {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 0;
+  accent-color: #ffc08a;
+}
+#lobby #panorama-desk #lobby-volume { margin: 0; padding: 0; accent-color: #ffc08a; }
+#panorama-settings label[for="sector-detail"] {
+  display: block;
+  margin-top: 10px;
+  border-top: 1px solid #53635e;
+  padding-top: 14px;
+}
 #panorama-desk input::placeholder, #panorama-social input::placeholder { color: #b8bcb4; }
 #lobby #panorama-desk :is(.dark-button,.text-button), #lobby #panorama-social :is(button,a) {
   min-height: 36px;
