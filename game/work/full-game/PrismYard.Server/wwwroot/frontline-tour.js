@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "cloudbell-conservatory":[
+    {from:"Glass dome",name:"Twin gauges",x:20.05,y:0,z:4.875,yaw:-1.5,lowPanel:true,
+      clue:"Compare the blue and red needles with the gold fill line."},
+    {from:"Pressure spike",name:"Roof vent",x:33,y:0,z:32,yaw:-2.37314201999875,detailHeight:9.8,
+      clue:"A gold strut holds one glass petal open beside the blower."}
+  ],
   "rain-gardens":[
     {from:"Rain leaf",name:"Hidden tray",x:-1.32,y:0,z:8.86,yaw:-1.17,lowPanel:true,
       clue:"A blue drop marks the stitched canvas over the bottom middle tray."},

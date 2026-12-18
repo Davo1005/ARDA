@@ -1,4 +1,4 @@
-import {box,face,strut} from "../../depot/geometry.js";
+import {box,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
 const wet="rgWater",foam="rgFoam",navy="rgInk",edge="rgHem",flax="rgCloth",fold="rgFold";
@@ -11,10 +11,11 @@ const materials={
 
 // The growers' rainwater seal. The rounded base and the hand-painted glint
 // repeat on the nursery chest, the waterproof cover and the collector.
+const dropOutline=[[0,1.51],[-.763,.27],[-.841,-.241],[-.611,-.734],[-.223,-.958],
+  [.297,-.911],[.719,-.631],[.841,-.123],[.72,.314]];
+
 function drop(p,x,y,r,d){
-  const at=(u,v)=>[x+u*r,y+v*r,d];
-  p.patch(wet,[[0,1.51],[-.763,.27],[-.841,-.241],[-.611,-.734],[-.223,-.958],
-    [.297,-.911],[.719,-.631],[.841,-.123],[.72,.314]].map(([u,v])=>at(u,v)));
+  p.patch(wet,dropOutline.map(([u,v])=>[x+u*r,y+v*r,d]));
   p.brace(foam,x-.498*r,y-.104*r,x-.305*r,y-.511*r,.17*r,d+.002);
 }
 
@@ -96,6 +97,8 @@ function collector(m){
   for(const s of [-1,1]){
     box(m,copper,x+.747*s,7.25,z,.167,2.49,1.026);
     strut(m,iron,[x+1.767*s,5.95,z],[x+.714*s,7.626,z],.157);
+    // The upright encloses this brace end where the two irons meet.
+    m.faces.splice(m.faces.length-5,1);
     const p=panel(m,([u,v,d])=>[x+u,v,z+s*d],s);
     p.rect(navy,0,7.27,.46,1.305,2.41);
     p.rect(flax,-.213,7.27,.476,.711,2.167);
@@ -109,12 +112,19 @@ function collector(m){
     p.disk(navy,-.21,6.968,.514,.315,12);
     drop(p,-.21,6.912,.191,.52);
   }
-  const point=(i,r,h)=>[x+r*Math.cos(i*Math.PI/6),h,z+r*Math.sin(i*Math.PI/6)];
   const sections=[[.728,8.413],[1.65,9.41],[1.716,9.58],[1.716,9.786],[1.52,9.786],[.622,8.621]];
-  for(let i=0;i<12;i++)for(let j=0;j<sections.length-1;j++){
-    const a=sections[j],b=sections[j+1];
-    face(m,[i%3?copper:flax,iron,edge,copper,navy][j],
-      [point(i,...a),point(i,...b),point(i+1,...b),point(i+1,...a)]);
+  const start=m.vertices.length, stride=sections.length;
+  for(let i=0;i<=12;i++){
+    const a=i*Math.PI/6,dx=Math.cos(a),dz=Math.sin(a);
+    for(const [r,h] of sections)m.vertices.push([x+r*dx,h,z+r*dz]);
+  }
+  // Adjacent basin faces share the same rim, lip and liner vertices.
+  for(let i=0;i<12;i++){
+    const band=[i%3?copper:flax,iron,edge,copper,navy];
+    for(let j=0;j<stride-1;j++){
+      const a=start+i*stride+j,b=a+stride;
+      m.faces.push({material:band[j],indices:[a,a+1,b+1,b]});
+    }
   }
 }
 

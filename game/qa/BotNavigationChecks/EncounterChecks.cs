@@ -32,7 +32,7 @@ internal static class EncounterChecks
             first14SecondsMetres = Math.Round(earlyMetres,3), firstUseSeconds = firstUse};
     }
 
-    internal static async Task Write(string publication, string output)
+    internal static async Task Write(string publication, string output, bool cloudbell = false)
     {
         static string Hash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
         var server = Hash(Path.Combine(publication, "PrismYard.Server.dll"));
@@ -40,11 +40,18 @@ internal static class EncounterChecks
             throw new InvalidDataException("Run the checker with the server DLL from the named publication.");
         var web = Path.Combine(publication, "wwwroot");
         var catalog = new WorldCatalog(web);
-        var sectors = new[]{("cinder-library", "Cinder Library"), ("marrakesh", "Dyer’s Cut")};
+        // The short Cloudbell room can end before any bot fires. Use the same
+        // three bots and clock for both modes so delayed activity is visible.
+        (string Key, string Name, string Mode)[] sectors = cloudbell
+            ? [("cloudbell-conservatory", "Cloudbell Conservatory", "gun-game"),
+               ("cloudbell-conservatory", "Cloudbell Conservatory", "classic")]
+            : [("cinder-library", "Cinder Library", "classic"), ("marrakesh", "Dyer’s Cut", "classic")];
         var observations = await Task.WhenAll(from sector in sectors
-            from sample in new[]{1, 2} select Observe(catalog.Get(sector.Item1), sector.Item2, sample));
+            from sample in new[]{1, 2} select Observe(catalog.Get(sector.Key), sector.Name, sector.Mode, sample));
         var receipt = new {
-            method = "Two independent 90-second classic rooms per sector. A stationary host adds three normal bots with team size two. Times start at the console command. Playing-state snapshots supply positions, stance and event sequence. Sight uses the navigation mesh torso ray without aim or range limits. Impacts require a server event between opponents. Locations are the first published bot positions for each event, in x and z metres. Per-bot activity sums consecutive horizontal steps over 0.01 and up to 1.5 metres, excluding larger jumps such as respawns. Sampled distances can undercount long steps.",
+            method = (cloudbell ? "Two independent 90-second rooms per mode, classic and gun-game."
+                                : "Two independent 90-second classic rooms per sector.") +
+                " A stationary host adds three normal bots with team size two. Times start at the console command. Playing-state snapshots supply positions, stance and event sequence. Sight uses the navigation mesh torso ray without aim or range limits. Impacts require a server event between opponents. Locations are the first published bot positions for each event, in x and z metres. Per-bot activity sums consecutive horizontal steps over 0.01 and up to 1.5 metres, excluding larger jumps such as respawns. Sampled distances can undercount long steps.",
             rendererSha256 = Hash(Path.Combine(web, "world-renderer.js")),
             serverSha256 = server,
             layoutSha256 = Hash(Path.Combine(web, "assets/frontlines.json")),
@@ -55,10 +62,10 @@ internal static class EncounterChecks
             new JsonSerializerOptions{WriteIndented=true, NewLine="\n"})+"\n");
     }
 
-    private static async Task<object> Observe(WorldDefinition world, string sector, int repeat)
+    private static async Task<object> Observe(WorldDefinition world, string sector, string mode, int repeat)
     {
         var mesh = await BotNavigationMesh.Load(world);
-        var room = new GameRoom("encounter-" + world.Key + "-" + repeat, world, 2, mode:"classic");
+        var room = new GameRoom("encounter-" + world.Key + "-" + mode + "-" + repeat, world, 2, mode:mode);
         var host = room.TryJoin("Stationary host") ?? throw new InvalidOperationException("Host failed to join");
         room.Apply(host, new ClientCommand("console", null, null, null, Command:"bot add 3"));
         var clock = Stopwatch.StartNew();
@@ -140,8 +147,8 @@ internal static class EncounterChecks
             await Task.Delay(35);
         }
         if (pulses.Count!=3 || snapshots==0) throw new InvalidOperationException("Missing bots or states");
-        Console.WriteLine($"{sector} sample {repeat} {snapshots} states, {fired.Count} device users, {botHits} bot-on-bot impacts");
-        return new {sector,world.Key,world.MapRevision,sample=repeat,elapsedSeconds=Math.Round(clock.Elapsed.TotalSeconds,3),
+        Console.WriteLine($"{sector} {mode} sample {repeat} {snapshots} states, {fired.Count} device users, {botHits} bot-on-bot impacts");
+        return new {sector,mode,world.Key,world.MapRevision,sample=repeat,elapsedSeconds=Math.Round(clock.Elapsed.TotalSeconds,3),
             snapshots,firstObservedSeconds=elapsed,locations,deviceUsers=fired.Count,botToBotImpacts=botHits,
             botToStationaryHostImpacts=hostHits,peakTeamScores=score,activity=activity.Values.Select(a=>a.Report()).ToArray()};
     }

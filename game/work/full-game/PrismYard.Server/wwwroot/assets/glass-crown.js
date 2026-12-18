@@ -7,7 +7,7 @@ const iron="flIron",steel="flSteel",copper="flCopper",brass="brassLight",rim="pa
 const tau=2*Math.PI;
 const ring=(n,point)=>Array.from({length:n},(_,i)=>point(i*tau/n));
 
-function glassCrown(m){
+function glassCrown(m,fitVentStay){
   const x=-.65;
   const point=(a,r,y)=>[x+6.35*r*Math.cos(a),y,4.32*r*Math.sin(a)];
   const sill=(a,r)=>7.96-.224*Math.abs(4.32*r*Math.sin(a));
@@ -70,6 +70,7 @@ function glassCrown(m){
       const piston=anchor.map((n,j)=>n+(tip[j]-n)*.57);
       strut(m,iron,anchor,piston,.32);
       strut(m,rim,piston,tip,.147);
+      if(i===0)fitVentStay?.(m,point(Math.PI/4,1.018,8.32),edge(.83,1));
     }
   }
 }
@@ -306,7 +307,8 @@ export function addCrownSite(scene,drum){
     [leaf]:"#67854e",[leafBack]:"#3c6851",[ink]:"#263c42"};
   for(const [id,color] of Object.entries(colours))scene.materials[id]={color};
   const site=mesh("frontline-canopy"),detail=mesh("frontline-workbench");
-  glassCrown(site);climateFan(site);shelter(site);herbarium(detail);
+  scene.fitPressure?.(scene.meshes);
+  glassCrown(site,scene.fitVentStay);climateFan(site);shelter(site);herbarium(detail);
   scene.meshes.push(site,detail);
   scene.instances.push(instance(site.id,0,0,0),instance(detail.id,0,0,0));
 }

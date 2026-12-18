@@ -50,6 +50,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Rill](../game/verification/arda-worlds/rill/README.md) connects the growers’ rainwater seal to the concealed bottom-centre tray. The scanner shows eight green returns and one amber outline. Its two faces agree with the covered cell on both sides of the rack. The roof bowl and gauge use the existing collection rail. Keep the seven-leaf sensor, original rain effects, timber crossings, seed exhibits and independent sound preferences. Both teams followed identical tracks to the Foundry release. The 64–64 split records paired arrivals in Rain Gardens.
 
+[Vent](../game/verification/arda-worlds/vent/README.md) follows a pressure surge from three ration tanks to the gauges and the roof. The growers brace one of the two open glass leaves with a gold locking wheel. The inspection rises above the same footprint at 2×. Keep the original fan, pumps, cover, glass silhouette, player movement, sound settings and fern gate path. The guide accepts a turn within 0.55 m of its marker. For the existing bend by the propagation bench, test the walked line in each direction before changing any tolerance. Both releases passed with 0.0303 m to spare on the closest standing approach. Allow enough time for the remote spawns to meet in the bot check. In eight 90-second rooms the first bot hits came after the short 14-second check.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

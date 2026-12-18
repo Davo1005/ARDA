@@ -1,0 +1,328 @@
+{
+  "method": "Two independent 90-second rooms per mode, classic and gun-game. A stationary host adds three normal bots with team size two. Times start at the console command. Playing-state snapshots supply positions, stance and event sequence. Sight uses the navigation mesh torso ray without aim or range limits. Impacts require a server event between opponents. Locations are the first published bot positions for each event, in x and z metres. Per-bot activity sums consecutive horizontal steps over 0.01 and up to 1.5 metres, excluding larger jumps such as respawns. Sampled distances can undercount long steps.",
+  "rendererSha256": "0c17c5c6add504ec5bf33fece4096fb79a62d9ad8e4e2cd55a2e2db31250bf31",
+  "serverSha256": "bd8e0cadda198477853d47a2c9efc121b991febc8cadbb68368e16fe13466229",
+  "layoutSha256": "c750e0ca843889248bbbf157b0d05bf44d80cff77cefe28654c15a3d6c314f5d",
+  "observations": [
+    {
+      "sector": "Cloudbell Conservatory",
+      "mode": "gun-game",
+      "Key": "cloudbell-conservatory",
+      "MapRevision": "3ea04b131bae94802dbe21784d1547d7e812f17573a7f7081346c8ab4074fe91",
+      "sample": 1,
+      "elapsedSeconds": 90.036,
+      "snapshots": 944,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.019,
+        "firstBotToBotSight": 1.095,
+        "firstBotDeviceUse": 14.978,
+        "firstBotToBotImpact": 14.978,
+        "firstPositiveTeamScore": 16.47
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": -24.780803739041765,
+            "Z": -5.068583896987153
+          },
+          "amber": {
+            "X": 25.562978123090733,
+            "Z": 9.111626371437792
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": -11.490137656988743,
+            "Z": 17.244092708299206
+          },
+          "amber": {
+            "X": 7.21723404330187,
+            "Z": 20.786491153179437
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 15,
+      "botToStationaryHostImpacts": 0,
+      "peakTeamScores": {
+        "cyan": 2,
+        "amber": 2
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 23,
+            "Z": 3
+          },
+          "advances": 912,
+          "observedMetres": 151.521,
+          "first14SecondsMetres": 42.596,
+          "firstUseSeconds": 16.562
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": -26,
+            "Z": -6
+          },
+          "advances": 925,
+          "observedMetres": 109.508,
+          "first14SecondsMetres": 33.366,
+          "firstUseSeconds": 14.978
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 26,
+            "Z": 6
+          },
+          "advances": 890,
+          "observedMetres": 118.717,
+          "first14SecondsMetres": 39.771,
+          "firstUseSeconds": 14.98
+        }
+      ]
+    },
+    {
+      "sector": "Cloudbell Conservatory",
+      "mode": "gun-game",
+      "Key": "cloudbell-conservatory",
+      "MapRevision": "3ea04b131bae94802dbe21784d1547d7e812f17573a7f7081346c8ab4074fe91",
+      "sample": 2,
+      "elapsedSeconds": 90.036,
+      "snapshots": 1194,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.027,
+        "firstBotToBotSight": 1.095,
+        "firstBotDeviceUse": 15.43,
+        "firstBotToBotImpact": 15.43,
+        "firstPositiveTeamScore": 16.546
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": -24.81000879626369,
+            "Z": -5.167569458012734
+          },
+          "amber": {
+            "X": 25.564750878508548,
+            "Z": 9.128638030412036
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": -9.221850852787739,
+            "Z": 17.23701193822171
+          },
+          "amber": {
+            "X": 6.7901955079698615,
+            "Z": 19.77946352404261
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 20,
+      "botToStationaryHostImpacts": 1,
+      "peakTeamScores": {
+        "cyan": 2,
+        "amber": 4
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 23,
+            "Z": 3
+          },
+          "advances": 1156,
+          "observedMetres": 160.067,
+          "first14SecondsMetres": 42.685,
+          "firstUseSeconds": 16.546
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": -26,
+            "Z": -6
+          },
+          "advances": 1168,
+          "observedMetres": 135.343,
+          "first14SecondsMetres": 33.019,
+          "firstUseSeconds": 16.174
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 26,
+            "Z": 6
+          },
+          "advances": 1128,
+          "observedMetres": 159.162,
+          "first14SecondsMetres": 39.791,
+          "firstUseSeconds": 15.43
+        }
+      ]
+    },
+    {
+      "sector": "Cloudbell Conservatory",
+      "mode": "classic",
+      "Key": "cloudbell-conservatory",
+      "MapRevision": "3ea04b131bae94802dbe21784d1547d7e812f17573a7f7081346c8ab4074fe91",
+      "sample": 1,
+      "elapsedSeconds": 90.036,
+      "snapshots": 835,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.019,
+        "firstBotToBotSight": 1.095,
+        "firstBotDeviceUse": 15.007,
+        "firstBotToBotImpact": 15.007,
+        "firstPositiveTeamScore": 16.5
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": -24.780431756581173,
+            "Z": -5.068726906999408
+          },
+          "amber": {
+            "X": 25.563573658287236,
+            "Z": 9.119988138177241
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": -11.210385699937019,
+            "Z": 17.24398850279448
+          },
+          "amber": {
+            "X": 7.033612220422111,
+            "Z": 20.792512607519786
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 16,
+      "botToStationaryHostImpacts": 0,
+      "peakTeamScores": {
+        "cyan": 2,
+        "amber": 2
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 23,
+            "Z": 3
+          },
+          "advances": 806,
+          "observedMetres": 119.833,
+          "first14SecondsMetres": 42.684,
+          "firstUseSeconds": 16.547
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": -26,
+            "Z": -6
+          },
+          "advances": 814,
+          "observedMetres": 97.153,
+          "first14SecondsMetres": 33.364,
+          "firstUseSeconds": 15.007
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 26,
+            "Z": 6
+          },
+          "advances": 795,
+          "observedMetres": 111.398,
+          "first14SecondsMetres": 39.801,
+          "firstUseSeconds": 15.007
+        }
+      ]
+    },
+    {
+      "sector": "Cloudbell Conservatory",
+      "mode": "classic",
+      "Key": "cloudbell-conservatory",
+      "MapRevision": "3ea04b131bae94802dbe21784d1547d7e812f17573a7f7081346c8ab4074fe91",
+      "sample": 2,
+      "elapsedSeconds": 90.036,
+      "snapshots": 878,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.019,
+        "firstBotToBotSight": 1.095,
+        "firstBotDeviceUse": 14.978,
+        "firstBotToBotImpact": 14.978,
+        "firstPositiveTeamScore": 16.469
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": -24.780545168562103,
+            "Z": -5.0687326996997015
+          },
+          "amber": {
+            "X": 25.563964165159664,
+            "Z": 9.116155918825827
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": -11.48914653873252,
+            "Z": 17.244230211309176
+          },
+          "amber": {
+            "X": 7.217718578911406,
+            "Z": 20.786484307605587
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 16,
+      "botToStationaryHostImpacts": 0,
+      "peakTeamScores": {
+        "cyan": 2,
+        "amber": 2
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 23,
+            "Z": 3
+          },
+          "advances": 845,
+          "observedMetres": 123.139,
+          "first14SecondsMetres": 42.596,
+          "firstUseSeconds": 16.562
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": -26,
+            "Z": -6
+          },
+          "advances": 858,
+          "observedMetres": 101.242,
+          "first14SecondsMetres": 33.362,
+          "firstUseSeconds": 14.978
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 26,
+            "Z": 6
+          },
+          "advances": 841,
+          "observedMetres": 111.234,
+          "first14SecondsMetres": 39.77,
+          "firstUseSeconds": 14.98
+        }
+      ]
+    }
+  ]
+}

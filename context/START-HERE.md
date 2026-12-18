@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 19 · Rill**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/rill/README.md)։
+**2026 թ. դեկտեմբերի 19 · Vent**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/vent/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Rain Gardens-ը](http://127.0.0.1:5081/?world=rain-gardens)։ **Skip → Explore world → Visit front line → Crew mark → Hidden tray → Rain leaf → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Cloudbell Conservatory-ն](http://127.0.0.1:5081/?world=cloudbell-conservatory)։ **Skip → Explore world → Visit front line → Machine log → Roof vent → Pressure spike → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր CLOUDBELL-PRESSURE-ից և CLOUDBELL-RETURN-ից, հետո անցիր RAIN-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր DYER-JUGS-ից ու DYER-RETURN-ից, հետո անցիր CLOUDBELL-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Cloudbell Conservatory](http://127.0.0.1:5081/?world=cloudbell-conservatory) քարտեզն է։** ԱԲ-ն ջերմոցի պոմպերն է կառավարում։ Ամեն անգամ, երբ համակարգը ստուգում է փականները, ճնշումը կտրուկ բարձրանում է։ Ապակե տանիքի թերթիկներից մեկը այգեպանները կիսաբաց են ամրացրել։ Ցույց տուր, թե ինչպես են կապված ջրի տարայի ոսկեգույն գիծը, երկու ճնշաչափերն ու բացված թերթիկը։ [Վեց փորձնական տեսարաններից](../game/verification/arda-worlds/rill/cloudbell-views.jpg) ընտրել ենք [երկու խոշորացումներով ստուգված](../game/verification/arda-worlds/rill/cloudbell-zoom.jpg) [nextPoses դիրքերը](../game/verification/arda-worlds/rill/cloudbell-views.json)։ Ստուգիր ջերմոցի և պտերների տնկարանի երկու մոտեցումները։ Հետո չափիր Rain Gardens-ի ջրաչափն ու վահանակները նկարելու ծախսը։ [Ստուգման հրամաններ](TECHNICAL.md#rill-checks)։
+**Հաջորդը [Dyer’s Cut](http://127.0.0.1:5081/?world=marrakesh) քարտեզն է։** ԱԲ-ն հաշվում է ներկարարների ջրի պաշարը։ Նրանք կարասները թաքցրել են նախշազարդ կտորի հետևում։ Heron seal-ից գտիր կտորի հակառակ կողմը, իսկ Water census-ից նայիր պարանին կախված սկաներին։ [Վեց տեսանկյուն](../game/verification/arda-worlds/vent/dyer-views.jpg) փորձելուց հետո սկաները նկարել ենք ավելի հեռվից, որ ամբողջությամբ երևա նաև գետնից։ [Երկու խոշորացումները](../game/verification/arda-worlds/vent/dyer-zoom.jpg) և [ընտրված դիրքերը](../game/verification/arda-worlds/vent/dyer-views.json) պահված են։ Հաջորդ քայլը կարասներն ավելացնելն ու երկու թիմերի ուղիները ստուգելն է։ Հետո չափիր Cloudbell-ի նոր գործիքները նկարելու ծախսը։ [Ստուգման հրամաններ](TECHNICAL.md#vent-checks)։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -120,12 +120,19 @@ Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փոր�
 - **Visit front line → Visit crossing → Visit outpost → Crew mark → Sail patches** քայլերով հասիր [ջրի կետին](../game/verification/arda-worlds/selvedge/sail-patches-320.jpg)։ [Կարկատանների եզրերին](../game/verification/arda-worlds/selvedge/sail-patches-320-2x.png) երևում են ոսկեգույն կարերը։ **Twin sails** կոճակով վերադարձիր արկղի մոտ։
 - [Երկու թիմերով](../game/verification/arda-worlds/selvedge/spindle-return.json) ստուգել ենք 136 երթուղի, վեց շենքերի ներսն ու դռներով 224 գնալ-վերադարձ։ Բոտերը հաղթահարել են 70 հատված՝ առանց երթուղին փոխելու։ [Kestrel Cableway-ի](../game/verification/arda-worlds/selvedge/kestrel-cost.json) լեռնաշղթաների 208 եռանկյունիներն այժմ օգտագործում են 162 կետ՝ նախկին 624-ի փոխարեն։
 
+**Vent · Cloudbell Conservatory**։ ԱԲ-ն ստուգում է պոմպերը։ Երկու փոքր կապույտ գծերից հետո կարմիր գագաթներն անցնում են ճնշման ոսկեգույն սահմանը։ Այգեպանները ձեռքով ամրացրել են տանիքի բաց փեղկը։
+
+- **Visit front line → Machine log → Roof vent → Pressure spike**։ 2× խոշորացմամբ նայիր [օդափոխիչի կողքի հենակին](../game/verification/arda-worlds/vent/roof-vent-320-2x.png)։
+- **Visit front line → Visit crossing → Visit outpost → Crew mark → Twin gauges → Glass dome**։ Համեմատիր [երկու սլաքները](../game/verification/arda-worlds/vent/twin-gauges-320-2x.png) և ջրի նշագիծը։
+
+[Նոր ալբոմը](../game/verification/arda-worlds/vent/index.html) բացվում է նաև առանց սերվերի։ [Երկու թիմերն էլ](../game/verification/arda-worlds/vent/cloudbell-return.json) անցել են պտերների սեղանի կողքով։ Կանգնած դիրքում ամենափոքր բացը 3 սմ է։ Ուղեցույցի շրջադարձի կետն ընկնում է սեղանի շուրջ սահմանված գոտու մեջ։ Պահպանիր անցման շառավիղը և ստուգիր երկու ուղղությամբ։ [Բոտերի առաջին խոցումները](../game/verification/arda-worlds/vent/glass-rooms.json) գրանցվել են մոտ 15-րդ վայրկյանին։ Կարճ փորձից հետո ստուգիր նաև 90 վայրկյանանոց խաղերը։
+
 **Rill · Rain Gardens**։ ԱԲ-ի տեսախցիկը ջերմոցի պատին ութ կանաչ նշան է գրանցել։ Ստորին շարքի կենտրոնում սաթագույն դատարկ վանդակն է։ Այգեպաններն իններորդ սածիլատուփը թաքցրել են կարված բրեզենտի տակ։ Կապույտ կաթիլը ցույց է տալիս, թե որ սերմերին է անձրևաջուր պետք։
 
 - **Visit front line → Crew mark → Hidden tray** ճանապարհով անցիր պատի հետևը։ Կքանստած **2×** տեսքում գտիր [կաթիլը և պղնձե օղակները](../game/verification/arda-worlds/rill/hidden-tray-320-2x.png)։ **Rain leaf** կոճակով վերադարձիր սածիլների մոտ։
 - **Visit front line → Visit crossing → Visit machine → Machine log → Rain gauge** ճանապարհով գտիր [ջրահավաք թասն ու չափիչը](../game/verification/arda-worlds/rill/rain-gauge-320-2x.png) տանիքի յոթ թերթիկով սարքի կողքին։ **Missing tray** կոճակով վերադարձիր տեսախցիկի մոտ ու հաշվի՛ր [վահանակի ութ նշանները](../game/verification/arda-worlds/rill/webgl-machine-2.jpg)։
 
-[Երկու թիմերն էլ](../game/verification/arda-worlds/rill/canopy-races.json) հարթակին առաջինը հասել են 64-ական անգամ։ Պահպանվել են սերմերի փոխանակման բակի երկու մուտքերը, տնկիների երեք ցուցանմուշներն ու ջերմոցի միջանցքները։ [Նոր ալբոմը](../game/verification/arda-worlds/rill/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/rill/README.md)։
+[Երկու թիմերն էլ](../game/verification/arda-worlds/rill/canopy-races.json) հարթակին առաջինը հասել են 64-ական անգամ։ Պահպանվել են սերմերի փոխանակման բակի երկու մուտքերը, տնկիների երեք ցուցանմուշներն ու ջերմոցի միջանցքները։ [Սածիլանոցի ալբոմը](../game/verification/arda-worlds/rill/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/rill/README.md)։
 
 **Foundry · Kiln Arcade**։ Գիշերային հերթափոխի բուժակները չորրորդ կաղապարում սպիտակ բեկակալ են թողել։ Ոսկեգույն երկու կապերով այն ճանաչելի է բուժկետում, ձուլման գծի վրա և սայլակի կողքին։
 

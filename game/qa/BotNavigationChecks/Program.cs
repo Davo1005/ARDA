@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--cloudbell-return", var cloudbellBuild, var cloudbellReport])
+{
+    await CloudbellReturn.Write(cloudbellBuild, cloudbellReport);
+    return 0;
+}
+
 if (args is ["--rain-return", var rainBuild, var rainReport])
 {
     await RainReturn.Write(rainBuild, rainReport);
@@ -120,6 +126,12 @@ if (args is ["--opal-return", var opalBuild, var opalReport])
 if (args is ["--ferry-cover", var web, var capture])
 {
     FerryCover.Capture(web, capture);
+    return 0;
+}
+
+if (args is ["--cloudbell-encounters", var greenhouse, var activityReport])
+{
+    await EncounterChecks.Write(greenhouse, activityReport, cloudbell:true);
     return 0;
 }
 

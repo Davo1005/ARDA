@@ -1,3 +1,4 @@
+import {withVent} from "./vent.js";
 import {instance} from "../../depot/geometry.js";
 import plan from "../../maps/cloudbell-conservatory.json" with {type:"json"};
 import {worldScene as hall} from "./art.js";
@@ -41,4 +42,4 @@ function withFernNursery(scene){
   return nursery;
 }
 
-export const worldScene=withFernNursery(rainCourtScene());
+export const worldScene=withVent(withFernNursery(rainCourtScene()));
