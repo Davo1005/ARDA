@@ -34,6 +34,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Postmark](../game/verification/arda-worlds/postmark/README.md) uses one paper letter in a red grip between two cyan signals. A stamped chevron identifies the hand-delivery seal on the truck and the sealed drawer. Keep the two closed drawers legible from either side. Read gate 07 in the viewer’s coordinates on the return approach. Apply the fittings to the prepared market scene so the late backdrop keeps the envelopes. On Glaze Circuit a straight crouched test grazes the north studio jamb. The production turn clears it by 23.98 mm, so retain the live route and keep the 6 mm clearance comparison in QA.
 
+[Drawdown](../game/verification/arda-worlds/drawdown/README.md) connects the water crew’s red stern wheel to the roof tank with a striped hose. The last orange segment repeats on the water cans and beside the machine cells. Keep the uprights and stone coping outside the playable quay. The district postcard and the crew stop both say Water tug. Only the crew stop offers Transfer hose, so check that the destination has a scenic alternate before looking it up by name. Battery feed lifts the inspection lens at 2× while leaving the player on the quay. The next Switchyard pass keeps the 20 cm rail offsets and 64/64 first entries.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

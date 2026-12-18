@@ -3,6 +3,7 @@ import {buildMendingShed, mendingShedMaterials} from "./mending-shed.js";
 import {buildMendingNets, mendingNetMaterials} from "./mending-nets.js";
 import {buildLandingShell,landingShellMaterials} from "./pilot-landing.js";
 import {buildRaisedStaff,buildTideWitness,tideMaterials} from "./tide-staff.js";
+import {westQuay,withDrawdown} from "./drawdown.js";
 import {withLandmark} from "./scenic-detail.js";
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
@@ -284,11 +285,7 @@ for (const side of [-1,1]) {
   // Outside the playing square, a stone return and wooden coping mark the end of the pier.
   for(let x=-13.8;x<15;x+=2.5)box(stage,"graniteWarm",x,.125,side*15.23,2.43,.25,.44);
 }
-for(let i=0;i<9;i++){
-  const x=-17.5-i*.63,z=-19+i*5.2;
-  face(stage,"grass",[[x,-.2,z-3],[x,-.2,z+3],[x-6,1.8+.7*Math.sin(i),z+4],
-    [x-6,1.4+.5*Math.cos(i),z-3]]);
-}
+westQuay(stage);
 
 // Server contract. All solid props inside the playable square use exactly these plan bounds.
 export const harborLayout={
@@ -342,4 +339,4 @@ function withPilotLanding(scene){
     arrivalClue:scene.explorePlace.arrivalClue+" Outside the south door, follow the quay south to the PILOT rails."};
   return landing;
 }
-export const worldScene=withPilotLanding(withMendingShed(harbor));
+export const worldScene=withDrawdown(withPilotLanding(withMendingShed(harbor)));

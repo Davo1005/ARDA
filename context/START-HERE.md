@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 18 · Postmark**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/postmark/README.md)։
+**2026 թ. դեկտեմբերի 18 · Drawdown**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/drawdown/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Coil Market-ը](http://127.0.0.1:5081/?world=tokyo)։ **Skip → Explore world → Visit front line → Crew mark → Locker row → Sealed letter → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Breakwater-ը](http://127.0.0.1:5081/?world=harbor)։ **Skip → Explore world → Visit front line → Crew mark → Transfer hose → Water tug → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր BREAKWATER-PUMP-ից, ապա անցիր COIL-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր SWITCHYARD-TRAM-ից, ապա անցիր BREAKWATER-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Breakwater](http://127.0.0.1:5081/?world=harbor) քարտեզն է։** Ոսկեգույն ծխնելույզով նավակի պոմպից հետևիր խողովակին մինչև ջրի բաքը։ Երկու ափից էլ պետք է պարզ լինի, թե որտեղից են մարդիկ ջուր վերցնում, և ինչու է ԱԲ-ի լիցքավորման կայանը դեռ աշխատում։ Ստուգիր փրկօղակն ու անցումները։ Հետո չափիր Coil Market-ի երկաթուղու ու պահարանների նոր դետալների բեռնվածությունը։ [Ստուգման հրամաններ](TECHNICAL.md#postmark-checks)։
+**Հաջորդը [Switchyard](http://127.0.0.1:5081/?world=depot) քարտեզն է։** Համեմատիր վերջին տրամվայի ոսկեգույն գծերը, կանգնած ժամացույցն ու ԱԲ-ի փակած գիծը։ Մարդկանց հեռանալու կողմը պետք է հասկանալի լինի երկու մոտեցումից։ Պահպանիր ռելսերի կողքի պատնեշները, երկու թիմերի հավասար մեկնարկն ու առկա երթուղիները։ Հետո չափիր Breakwater-ի նոր խողովակի ու քարե եզրի բեռնվածությունը։ [Ստուգման հրամաններ](TECHNICAL.md#drawdown-checks)։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -90,7 +90,13 @@ Dyer’s Cut-ի երկու տարբերակում նույն ժամանակայ�
 
 Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փորձարկիչի ուղին գրեթե հպվում է անկյանը։ [Երկու բոտերն էլ](../game/verification/arda-worlds/postmark/glaze-return.json) անցան մոտ 24 մմ բացվածքով ու առանց վերահաշվարկի։ [Գրաֆիկական ստուգման](../game/verification/arda-worlds/postmark/glaze-cost.json) 20 դիտանկյունում խնայեցինք նկարման 18 կանչ։
 
-[Նոր ալբոմը](../game/verification/arda-worlds/postmark/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/postmark/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/sprout/index.html)
+**Ջրի վերջին պաշարը։** [Breakwater-ում](http://127.0.0.1:5081/?world=harbor) անձնակազմը քարշակից ջուր է մղում տանիքի բաքը։ ԱԲ-ի լիցքավորման կայանը դեռ աշխատում է։ Նավակի ծխնելույզը ոսկեգույն է, պոմպի անիվը՝ կարմիր։ Արևմտյան ափի օդում կախված շերտերը փոխարինեցինք քարե եզրով ու պարաններով։
+
+- **Visit front line → Crew mark → Transfer hose** ճանապարհով մոտեցիր քարշակին։ **Water tug** կոճակով վերադարձիր ջրի տարաների մոտ։ Նույն անունով **District view** բացիկը պահպանում է իր առանձին վերադարձը։
+- **Visit front line → Visit crossing → Visit machine → Machine log → Battery feed** ճանապարհով համեմատիր տանիքի բաքի ու լիցքավորման կայանի նարնջագույն ցուցիչները։ **Tug reserve** կոճակով վերադարձիր կայանի մոտ։ [Նավակը](../game/verification/arda-worlds/drawdown/transfer-hose-320.jpg) · [Բաքը և կայանը](../game/verification/arda-worlds/drawdown/battery-feed-320.jpg)։
+- [Coil Market-ում](../game/verification/arda-worlds/drawdown/coil-cost.json) 20 դիտանկյան համար նկարման կանչերը 779-ից նվազեցին 761-ի։ [Breakwater-ում](../game/verification/arda-worlds/drawdown/views.json) նույն չափման ժամանակ 151 կանչը պահպանվեց, բայց մշակվող գագաթների թիվն ավելացավ 42 216-ով։
+
+[Նոր ալբոմը](../game/verification/arda-worlds/drawdown/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/drawdown/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/postmark/index.html)
 
 Երկու ուղղություններով ստուգել ենք 24 անցումները՝ քայլելով, վազելով ու կքանստած։ Պահպանվել են 286 գրանցված երթուղիների 196 022 կադրերի շարժումները։ Ստուգել ենք 384 մեկնարկային դիրք, 2 368 բոտային երթուղի ու 31 խաղասենյակ։ Ֆոնն ու քայլերը սկզբում լուռ են։ Խաղացողի ընտրությունը պահպանվում է նույն դիտարկիչում։ Մարդկանց խաղերի արդյունքները դեռ չենք չափել։
 

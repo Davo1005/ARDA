@@ -58,6 +58,13 @@ STOPS = [
     dict(world='tokyo', city='Coil Market', route_action='Visit machine', route_stop='Survey array',
          button='inspect-machine', origin='Parcel hold', name='Sorting tray',
          position=(6, 0, 21.1, math.pi), result='sorting-tray.json'),
+    dict(world='harbor', city='Breakwater', route_action=None, route_stop='Breakwater',
+         button='inspect-crew', origin='Water tug', name='Transfer hose',
+         position=(-9.1, 0, -5, -2.95), result='transfer-hose.json',
+         next_action='Visit machine', next_clues=('Charge bank · ',)),
+    dict(world='harbor', city='Breakwater', route_action='Visit machine', route_stop='Charge bank',
+         button='inspect-machine', origin='Tug reserve', name='Battery feed',
+         position=(5, 0, -10.1, -.80), result='battery-feed.json'),
 ]
 
 
@@ -151,6 +158,14 @@ def inspect(browser, url, output, width, stop):
     press('inspect-magnify')
     outpost = pose(True)
     outpost_clue = clue.inner_text()
+    if world == 'harbor':
+        # The district postcard and the crew mark both say Water tug.
+        press('inspect-district')
+        expect(clue).to_contain_text('Water tug · Look past the pilot landing')
+        expect(panel).to_be_hidden()
+        press('inspect-district')
+        restored(outpost)
+        expect(clue).to_have_text(outpost_clue)
     press(stop['button'])
     expect(clue).to_contain_text(stop['origin'] + ' · ')
     origin_clue = clue.inner_text()
@@ -199,6 +214,12 @@ def inspect(browser, url, output, width, stop):
         expect(clue).to_contain_text('gold seal')
     if stop['name'] == 'Sorting tray':
         expect(clue).to_contain_text('paper letter between two cyan envelope signals')
+    if stop['name'] == 'Transfer hose':
+        expect(clue).to_contain_text('gold stack')
+        expect(clue).to_contain_text('red pump wheel')
+    if stop['name'] == 'Battery feed':
+        expect(clue).to_contain_text('orange bar')
+        expect(clue).to_contain_text('roof tank')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -208,7 +229,7 @@ def inspect(browser, url, output, width, stop):
     phone_frames = []
 
     def record_phone_frame(zoom_level):
-        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo'):
+        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
@@ -226,6 +247,8 @@ def inspect(browser, url, output, width, stop):
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
     if stop['name'] == 'Seed tray':
         assert detail['crouch'] and not viewpoint['crouch']
+    if stop['name'] == 'Battery feed':
+        assert detail['y'] == 2.1
     if stop['name'] == 'Clinic pulleys':
         assert detail['y'] == 4.45
     record_phone_frame(2)

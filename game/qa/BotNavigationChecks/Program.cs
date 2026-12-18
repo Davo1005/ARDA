@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--breakwater-return", var breakwaterBuild, var breakwaterReport])
+{
+    await BreakwaterReturn.Write(breakwaterBuild, breakwaterReport);
+    return 0;
+}
+
 if (args is ["--coil-return", var coilBuild, var coilReport])
 {
     await CoilReturn.Write(coilBuild, coilReport);

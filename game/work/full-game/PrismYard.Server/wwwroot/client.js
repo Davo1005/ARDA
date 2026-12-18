@@ -421,7 +421,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const departure=progress?.departure;
       const name=departure?.destination?.name;
       if(departure?.outpostReturn)return outposts.find(stop=>stop.alternate.name===name);
-      const outpost=outposts.find(stop=>stop.name===name);
+      const outpost=departure?.destination?.alternate && outposts.find(stop=>stop.name===name);
       if(outpost)return outpost.alternate;
       const stops=platform[progress?.reverse?1:0];
       const current=stops.indexOf(progress?.departure?.destination);

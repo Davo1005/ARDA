@@ -277,6 +277,12 @@ const crewViews={
 };
 
 const outpostViews={
+  harbor:[
+    {from:"Water tug",name:"Transfer hose",x:-9.1,y:0,z:-5,yaw:-2.95,
+      clue:"Past the gold stack, a red pump wheel feeds the striped hose at the stern."},
+    {from:"Tug reserve",name:"Battery feed",x:5,y:0,z:-10.1,yaw:-.80,detailHeight:2.1,
+      clue:"One orange bar remains on the charge bank. Find its match on the roof tank."}
+  ],
   stockholm:[{from:"Winter ferry",name:"Both banks",x:-22.5,z:-9,yaw:1.77092,
     clue:"Look past the nursery shelter to the receiver on the brick bank."}],
   gyumri:[{from:"Power diversion",name:"Cold kilns",x:16.78,y:1.4,z:-23,yaw:1.577,

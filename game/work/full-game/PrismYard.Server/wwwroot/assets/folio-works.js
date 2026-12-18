@@ -302,7 +302,7 @@ function harborTug(m,drum){
   omitInsetFaces(m,4);
   box(m,iron,-13.539,1.767,z,.972,3.091,1.37);
   omitInsetFaces(m,5);
-  box(m,rust,-13.539,2.701,z,1.012,.535,1.403);
+  box(m,"ddGold",-13.539,2.701,z,1.012,.535,1.403);
   box(m,black,-13.539,3.342,z,1.187,.346,1.597);
   for(const s of [-1,1]){
     strut(m,steel,[-10.952+s*.73,2.98,z],[-10.952,4.662,z],.12);
@@ -321,14 +321,12 @@ function harborTug(m,drum){
   }
 }
 
-function desalination(m,detail,drum){
+function desalination(m,detail,drum,scene){
   harborTug(m,drum);
   // The transfer hose rises on the tug's stern and crosses high above the
   // signed lane. A pair of straps takes the load at the loft roof.
   const line=t=>[-14.64+4.34*t,6.113+1.074*t-1.457*Math.sin(Math.PI*t),-17.109+15.55*t];
-  for(let j=0;j<18;j++)
-    strut(m,j%5===0?paper:jade,line(j/18),line((j+1)/18),.169);
-  omitInsetFaces(m,1); // Only the last hose section enters the tank.
+  scene.fitDrawdown(m,line,scene.meshes);
   strut(m,iron,[-14.64,.236,-17.109],line(0),.202);
   strut(m,iron,[-15.87,.321,-18.464],[-14.64,5.28,-17.109],.148);
   omitInsetFaces(m,1);
@@ -480,7 +478,7 @@ export function addFolioSite(scene,key,drum){
   if(!build)return;
   for(const [id,color] of Object.entries(colours))scene.materials[id]={color};
   const m=mesh("frontline-folio"),detail=mesh("frontline-workbench");
-  build(m,detail,drum);
+  build(m,detail,drum,scene);
   scene.meshes.push(m,detail);
   scene.instances.push(instance(m.id,0,0,0),instance(detail.id,0,0,0));
 }

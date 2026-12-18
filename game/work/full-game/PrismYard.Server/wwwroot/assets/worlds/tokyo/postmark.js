@@ -120,9 +120,12 @@ function mailCarrier(m,side){
     p.band("flAluminium",u,4.553,.127,.091,.24,.265,12);
     p.disk(enamel,u,4.553,.267,.085,12);
     p.disk("flGlow",u,4.553,.269,.037,8);
+    const firstCap=m.faces.length;
     strut(m,"flSteel",[x+u,4.376,z],[x+u*1.24,4.207,z],.073,.112);
+    m.faces.splice(firstCap,2); // Both ends seat inside the steel trolley and the lid.
   }
   box(m,enamel,x,4.007,z,.953,.508,.231);
+  m.faces.pop(); // The steel-edged lid encloses the top of the case.
   box(m,shade,x,4.229,z,.992,.088,.271);
   p.rect("dyLacquer",0,3.835,.12,.936,.083);
   envelope(p,0,4.002,.126,.572,.307,false);
@@ -139,16 +142,30 @@ function fitPostmark(models,gate){
   const truck=models.find(m=>m.id==="frontline-salvage");
   const array=models.find(m=>m.id==="frontline-foundry");
   const row=models.find(m=>m.id==="frontline-screen-0");
+  const firstFitting=array.faces.length;
   for(const side of [-1,1]){
     van(truck,side);
     lockers(row,side);
     sorter(array,side);
     mailCarrier(gate,side);
   }
+  // Keep the near-face readers and jaws together at the start of the sorter batches.
+  const fittings=array.faces.splice(firstFitting);
+  array.faces.unshift(...fittings);
+}
+
+function mailMaterials(materials={}){
+  // Adjacent brushed-metal finishes share a draw while retaining their individual colours.
+  const ordered={};
+  for(const [key,material] of Object.entries(materials)){
+    ordered[key]=material;
+    if(key==="bearingPlate" && materials.latch)ordered.latch=materials.latch;
+  }
+  return {...ordered,...pigments};
 }
 
 export function withPostmark(city){
-  const dress=base=>({...base,fitPostmark,materials:{...base.materials,...pigments}});
+  const dress=base=>({...base,fitPostmark,materials:mailMaterials(base.materials)});
   const scene=dress(city);
   if(city.prepareBackground)scene.prepareBackground=async()=>dress(await city.prepareBackground());
   return scene;
