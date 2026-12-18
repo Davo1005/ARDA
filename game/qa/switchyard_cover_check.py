@@ -25,13 +25,14 @@ PIXELS = """async ()=>{
 
 # Isolate the actor pass twice. First retain scene depth, then clear it to get
 # the full reference silhouette without changing actor or camera placement.
-ACTORS = """() => {
+ACTORS = """config => {
     const renderer=view.depot,gl=renderer.gl,mechanics=renderer.mechanics;
     const draw=mechanics.draw;
     const canvas=document.createElement('canvas');
     canvas.width=480;canvas.height=270;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
-    const camera={id:'observer',x:.65,y:0,z:-1.7,yaw:-Math.PI/2-.36};
+    const camera=config?.camera??{id:'observer',x:.65,y:0,z:-1.7,yaw:-Math.PI/2-.36};
+    const targets=config?.targets??[-1.7,-3.8,-4.86].map(z=>({x:-3,z,crouching:z===-1.7}));
     let clearDepth;
     const samples=[];
     try{
@@ -39,10 +40,10 @@ ACTORS = """() => {
             gl.clear(gl.COLOR_BUFFER_BIT|(clearDepth?gl.DEPTH_BUFFER_BIT:0));
             return draw.apply(this,args);
         };
-        for(const z of [-1.7,-3.8,-4.86]){
-            const x=-3,y=view.floorAt.heightAt(x,z);
+        for(const {x,z,crouching} of targets){
+            const y=view.floorAt.heightAt(x,z);
             const player={id:'target',x,y,z,yaw:1.31,team:'cyan',modelId:'wayfinder',
-                grounded:true,crouching:z===-1.7,walkAmount:0,walkPhase:0,activeSlot:19};
+                grounded:true,crouching,walkAmount:0,walkPhase:0,activeSlot:19};
             for(const tier of [1,.5,0]){
                 const sample={tier,x,y,z,crouching:player.crouching};
                 for(clearDepth of [false,true]){

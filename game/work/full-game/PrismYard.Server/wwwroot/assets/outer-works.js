@@ -61,20 +61,26 @@ function saltElevator({block,rect,vessel,brace}){
   for(let j=0;j<5;j++)brace(steel,.16,-16+j*6.5,0,-16+j*6.5,9+j*1.41,.48);
 }
 
-function saltCollectors({block,rect,brace,panel}){
-  // One rotating panel has lost its right-hand bank.
-  for(const [x,y] of [[-19,10],[1,13],[19,8]]){
-    block(steel,x,-1,-3,1.25,y+1,1.3);
-    block(iron,x,-1,-1,5.41,3.21,6.13);
-    brace(iron,-.7,x-3,0,x,y,.66);
-    for(let j=-3;j<(x===1?1:3);j++){
-      const u=x+j*2.31,b=y+1-j*.42;
-      panel(glass,0,[[u,b-5],[u+2.17,b-5.4],[u+2.17,b],[u,b+.4]]);
-      for(const v of [1.04,2.17,3.3,4.43])brace(mist,.04,u,b-v,u+2.17,b-v-.4,.083);
-    }
-    brace(iron,.09,x-7,y-4,x+7,y-6.55,.41);
-    rect(red,x,y-3,.2,.59,.58);
+function saltCollector({block,rect,brace,panel},x,y){
+  block(steel,x,-1,-3,1.25,y+1,1.3);
+  block(iron,x,-1,-1,5.41,3.21,6.13);
+  brace(iron,-.7,x-3,0,x,y,.66);
+  for(let j=-3;j<(x===1?1:3);j++){
+    const u=x+j*2.31,b=y+1-j*.42;
+    panel(glass,0,[[u,b-5],[u+2.17,b-5.4],[u+2.17,b],[u,b+.4]]);
+    for(const v of [1.04,2.17,3.3,4.43])brace(mist,.04,u,b-v,u+2.17,b-v-.4,.083);
   }
+  brace(iron,.09,x-7,y-4,x+7,y-6.55,.41);
+  rect(red,x,y-3,.2,.59,.58);
+}
+
+function saltCollectors(tools){
+  saltCollector(tools,19,8);
+}
+function saltField(tools){
+  saltCollector(tools,-19,10);
+  // The middle collector is missing half its panels.
+  saltCollector(tools,1,13);
 }
 
 function binderyStack({rect,block,brace,vessel}){
@@ -308,7 +314,7 @@ function aerator({block,rect,brace,band}){
 // Direction of the boundary, offset along it, standoff, scale and landmark.
 // Keep the installations behind the play volume, including each return lane.
 const outerSites={
-  "salt-archive":[["S",37,10,1.35,saltElevator],["N",37,15,1.35,saltCollectors]],
+  "salt-archive":[["N",37,15,1.35,saltCollectors],["S",37,10,1.35,saltElevator]],
   "cinder-library":[["S",14,16,.91,binderyStack]],
   "opal-viaduct":[["S",14,9,1.18,oldSpans]],
   "reedline-conservatory":[["W",15,14,.63,wetNursery]],
@@ -333,8 +339,14 @@ export function addOuterWorks(scene,arena){
     }[edge];
     scene.meshes.push(m);
     const site=instance(m.id,x,0,z,yaw,[scale,scale,scale]);
-    // Keep the distant elevator and collectors at opposite ends of the static
-    // buffer. The north panels retain their draw order against the skyline.
+    // The two free-standing collector banks can share a range with the elevator.
+    // The west bank overlaps the old skyline and keeps its original draw order.
+    if(build===saltCollectors){
+      const field=mesh("outer-works-collector-field-N");
+      saltField(workshop(field));
+      scene.meshes.push(field);
+      scene.instances.unshift(instance(field.id,x,0,z,yaw,site.scale));
+    }
     if(build===saltElevator)scene.instances.unshift(site);
     else scene.instances.push(site);
   }

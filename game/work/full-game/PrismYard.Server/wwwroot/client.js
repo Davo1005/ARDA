@@ -87,7 +87,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {districtView,frontlineStops,returnCrossing} from "./frontline-tour.js";
+import {coverView,districtView,frontlineStops,returnCrossing} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -198,6 +198,7 @@ const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
 const lobbyInspect=element("inspect-lobby");
 const frontlineVisit=element("inspect-frontline");
 const districtVisit=element("inspect-district");
+const coverVisit=element("inspect-cover");
 const reverseVisit=element("inspect-reverse");
 const visitPlace=element("inspect-place"), sideVisit=element("inspect-side-place");
 const scenicButton=element("inspect-scenic");
@@ -292,7 +293,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
-  for(const button of [visitPlace,sideVisit,frontlineVisit,districtVisit,reverseVisit]){
+  for(const button of [visitPlace,sideVisit,frontlineVisit,districtVisit,reverseVisit,coverVisit]){
     button.hidden=true;
     button.onclick=null;
   }
@@ -408,10 +409,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.atScenicView=Boolean(scenicView && (destination==="landmark" || (savedCamera && previousVisit.atScenicView)));
     const stops=frontlineStops(world,inspectionArena.scene);
     const district=districtView(world);
+    const cover=coverView(world,inspectionArena.scene);
     const reverseStop=returnCrossing(world,inspectionArena.scene);
     function setTour(progress){
       current.frontline=progress;
       reverseVisit.hidden=!reverseStop || progress?.index!==1 || !!progress.departure;
+      coverVisit.hidden=!cover || progress?.index!==1 || !!progress.departure;
+      coverVisit.title=cover?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       districtVisit.hidden=!district || !progress;
       districtVisit.textContent=progress?.departure ? "Back to route" : "District view";
@@ -494,8 +498,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         arrival.hidden=false;
         focusInspectionAfterTravel();
       };
-      // The district trip preserves the active side, camera, zoom and original start.
-      if(district)districtVisit.onclick=()=>{
+      // Both detours restore the exact crossing side, camera and zoom.
+      function visitDetour(destination){
         const progress=current.frontline;
         if(!progress)return;
         journal.escape();
@@ -510,15 +514,17 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           arrivalText.textContent=departure.clue;
           arrival.hidden=!departure.clue;
         }else{
-          const saved={camera:current.camera,magnified:inspectionArena.exploreMagnified,
+          const saved={destination,camera:current.camera,magnified:inspectionArena.exploreMagnified,
             atScenicView:current.atScenicView,clue:arrival.hidden?"":arrivalText.textContent};
           walkGuide.leavePath();
-          moveCamera(district,{...leg,departure:saved});
-          arrivalText.textContent=district.arrivalClue;
+          moveCamera(destination,{...leg,departure:saved});
+          arrivalText.textContent=destination.arrivalClue;
           arrival.hidden=false;
         }
         focusInspectionAfterTravel();
-      };
+      }
+      if(district)districtVisit.onclick=()=>visitDetour(district);
+      if(cover)coverVisit.onclick=()=>visitDetour(cover);
       frontlineVisit.hidden=false;
       frontlineVisit.onclick=()=>{
         journal.escape();
@@ -671,8 +677,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     postcard.ready(world,()=>current.frontline ? sectors[world].name : current.name,()=>{
       if(current.atScenicView)return scenicView.name;
-      const stop=current.frontline?.departure ? district : current.frontline?.reverse ? reverseStop :
-        current.frontline && stops[current.frontline.index];
+      const stop=current.frontline?.departure?.destination ?? (current.frontline?.reverse ? reverseStop :
+        current.frontline && stops[current.frontline.index]);
       if(stop && Math.hypot(renderedPose.x-stop.x,renderedPose.z-stop.z)<1.5)return stop.name;
       return postcardPlace(renderedPose);
     });

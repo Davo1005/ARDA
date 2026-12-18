@@ -1,0 +1,600 @@
+{
+  "task": "KILN-RETURN",
+  "sector": "Kiln Arcade",
+  "baseline": "315a584 / Sill",
+  "cover": {
+    "x": 5.4,
+    "z": 22.75,
+    "w": 2.3,
+    "d": 0.85,
+    "h": 1.75
+  },
+  "extraMeshIndex": 3,
+  "source": "assets/kiln-trolley.js",
+  "sourceSha256": "0f3c04f5dbdf6fa271968d7561544fb2be1060a4952601504f2a6ad9e388e332",
+  "serverSha256": "abf577aecfe5b438835e4a0fbcd10d786b4d5ace5d793e947b9a8bdf537d0618",
+  "nativeMapSha256": "0eba09069d988ff88b025561cba576e04c2fff925be44e821c8e801299a42534",
+  "scope": "Independent Sill package with unchanged spawn positions, tested against a local integration of the selected block and artwork.",
+  "art": {
+    "faces": 461,
+    "triangles": 1072,
+    "bounds": [
+      [
+        -0.5,
+        0.5
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -0.5,
+        0.5
+      ]
+    ]
+  },
+  "openingRaces": {
+    "baseline": {
+      "initialPairs": 2,
+      "firstEntries": [
+        67,
+        61,
+        0
+      ],
+      "medianObservedContactS": 5.508,
+      "medianPositiveContactS": 5.75,
+      "medianFirstDeckS": 10.583,
+      "sideMediansM": [
+        32.135,
+        32.239
+      ],
+      "sideMediansS": [
+        14.067,
+        13.792
+      ],
+      "legs": [
+        {
+          "cyanFirst": 33,
+          "amberFirst": 31,
+          "initialContacts": 2,
+          "medianContactS": 5.442
+        },
+        {
+          "cyanFirst": 34,
+          "amberFirst": 30,
+          "initialContacts": 2,
+          "medianContactS": 5.75
+        }
+      ]
+    },
+    "candidate": {
+      "initialPairs": 2,
+      "firstEntries": [
+        65,
+        63,
+        0
+      ],
+      "medianObservedContactS": 6.1,
+      "medianPositiveContactS": 6.425,
+      "medianFirstDeckS": 10.583,
+      "sideMediansM": [
+        32.135,
+        32.239
+      ],
+      "sideMediansS": [
+        14.067,
+        13.792
+      ],
+      "legs": [
+        {
+          "cyanFirst": 32,
+          "amberFirst": 32,
+          "initialContacts": 2,
+          "medianContactS": 5.792
+        },
+        {
+          "cyanFirst": 33,
+          "amberFirst": 31,
+          "initialContacts": 2,
+          "medianContactS": 6.425
+        }
+      ]
+    },
+    "initialSightPairs": [
+      {
+        "cyan": 1,
+        "amber": 1,
+        "cyanXZ": [
+          0,
+          -16
+        ],
+        "amberXZ": [
+          0,
+          16
+        ],
+        "cyanSeesAmber": true,
+        "amberSeesCyan": true
+      },
+      {
+        "cyan": 1,
+        "amber": 8,
+        "cyanXZ": [
+          0,
+          -16
+        ],
+        "amberXZ": [
+          0,
+          29
+        ],
+        "cyanSeesAmber": true,
+        "amberSeesCyan": true
+      }
+    ],
+    "method": "64 seat pairings on both team marks, 128 standing-walk races at 60 Hz. Positive contact median excludes the four initial contacts. First entries are Cyan, Amber, tied. Every pair had a measured contact.",
+    "limitations": "The remaining two spawn rays coincide exactly with the signed centre and the Amber glaze-yard return along x=0. The selected trolley delays moving contact while preserving those straight routes."
+  },
+  "alternatives": {
+    "central-control": {
+      "footprint": [
+        {
+          "x": 0.875,
+          "z": 6,
+          "w": 2.3,
+          "d": 0.85,
+          "h": 1.75
+        }
+      ],
+      "initialPairs": 0,
+      "firstEntries": [
+        68,
+        60,
+        0
+      ],
+      "medianObservedContactS": 6.567,
+      "newCoverNearestSpawnM": 9.575,
+      "decision": "Rejected: interrupts the signed centre between the two furnace doors."
+    },
+    "north-24": {
+      "footprint": [
+        {
+          "x": 0.875,
+          "z": 24,
+          "w": 2.3,
+          "d": 0.85,
+          "h": 1.75
+        }
+      ],
+      "initialPairs": 1,
+      "firstEntries": [
+        65,
+        63,
+        0
+      ],
+      "medianObservedContactS": 6.458,
+      "newCoverNearestSpawnM": 4.575,
+      "decision": "Rejected: interrupts the signed Amber reverse walk from the cooling hall to the north glaze yard."
+    },
+    "shift-control": {
+      "footprint": [],
+      "initialPairs": 0,
+      "firstEntries": [
+        63,
+        65,
+        0
+      ],
+      "medianObservedContactS": 5.25,
+      "newCoverNearestSpawnM": null,
+      "decision": "Diagnostic only: moves Cyan seat 1 to (-2.25,-16) and lengthens the Cyan median deck trip."
+    },
+    "offset_3.0_7.0": {
+      "footprint": [
+        {
+          "x": 3,
+          "z": 7,
+          "w": 2.3,
+          "d": 0.85,
+          "h": 1.75
+        }
+      ],
+      "initialPairs": 2,
+      "firstEntries": [
+        72,
+        56,
+        0
+      ],
+      "medianObservedContactS": 6.333,
+      "newCoverNearestSpawnM": 8.772,
+      "decision": "Rejected: faster contact delay comes with a wider first-arrival split."
+    },
+    "offset_5.5_22.75": {
+      "footprint": [
+        {
+          "x": 5.5,
+          "z": 22.75,
+          "w": 2.3,
+          "d": 0.85,
+          "h": 1.75
+        }
+      ],
+      "initialPairs": 2,
+      "firstEntries": [
+        65,
+        63,
+        0
+      ],
+      "medianObservedContactS": 6.1,
+      "newCoverNearestSpawnM": 1.389,
+      "decision": "Rejected: 1.389 m radius clearance at Amber seat 4 falls below the 1.4 m native limit."
+    },
+    "near_5.5_22.5": {
+      "footprint": [
+        {
+          "x": 5.5,
+          "z": 22.5,
+          "w": 2.3,
+          "d": 0.85,
+          "h": 1.75
+        }
+      ],
+      "initialPairs": 2,
+      "firstEntries": [
+        66,
+        62,
+        0
+      ],
+      "medianObservedContactS": 5.792,
+      "newCoverNearestSpawnM": 1.352,
+      "decision": "Rejected: nearest spawn is only 1.352 m away."
+    },
+    "offset_3.0_28.0": {
+      "footprint": [
+        {
+          "x": 3,
+          "z": 28,
+          "w": 2.3,
+          "d": 0.85,
+          "h": 1.75
+        }
+      ],
+      "initialPairs": 2,
+      "firstEntries": [
+        65,
+        63,
+        0
+      ],
+      "medianObservedContactS": 6.1,
+      "newCoverNearestSpawnM": 1.937,
+      "decision": "Feasible fallback: all routes pass and 65/63 first-arrival split. The selected position keeps the trolley closer to the furnace."
+    },
+    "near_5.5_22.85": {
+      "footprint": [
+        {
+          "x": 5.5,
+          "z": 22.85,
+          "w": 2.3,
+          "d": 0.85,
+          "h": 1.75
+        }
+      ],
+      "initialPairs": 2,
+      "firstEntries": [
+        65,
+        63,
+        0
+      ],
+      "medianObservedContactS": 6.1,
+      "newCoverNearestSpawnM": 1.415,
+      "decision": "Feasible numerical alternative, with 1.415 m minimum clearance."
+    }
+  },
+  "clearanceAndAccess": {
+    "bothTeams": [
+      {
+        "team": "cyan",
+        "spawnSlots": 8,
+        "minimumNewCoverClearanceM": 2.425,
+        "coverApproach": {
+          "x": -5.6,
+          "z": -19
+        },
+        "rampEntry": {
+          "x": 16,
+          "z": -5.625
+        },
+        "rampExit": {
+          "x": 16,
+          "z": 5.625
+        },
+        "deckY": 1.15,
+        "returnY": 0
+      },
+      {
+        "team": "amber",
+        "spawnSlots": 8,
+        "minimumNewCoverClearanceM": 1.486,
+        "coverApproach": {
+          "x": 5,
+          "z": 10.575000000000001
+        },
+        "rampEntry": {
+          "x": 16,
+          "z": 5.625
+        },
+        "rampExit": {
+          "x": 16,
+          "z": -5.625
+        },
+        "deckY": 1.15,
+        "returnY": 0
+      }
+    ],
+    "competitiveBalance": {
+      "world": "kiln-arcade",
+      "baseLines": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "sectorLines": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "distances": [
+        [
+          32,
+          39,
+          31,
+          46,
+          30,
+          53,
+          29,
+          45
+        ],
+        [
+          32,
+          31,
+          39,
+          30,
+          46,
+          30,
+          53,
+          45
+        ]
+      ]
+    },
+    "checkedFramesByMainRoute": {
+      "main": [
+        320,
+        320
+      ],
+      "side-1": [
+        560,
+        560
+      ],
+      "side-2": [
+        560,
+        560
+      ]
+    },
+    "uniqueSignedDirectedWalks": 36,
+    "matchedSignedFrames": 22495,
+    "signedWalkSequencesSha256": "4ffe1fcc13b5524980e0e581551f928cf0189100af3950acd38153d435088410",
+    "entranceReturnTrips": 32,
+    "entrances": [
+      "glaze yard entry",
+      "workshop alley"
+    ],
+    "spawnSeatsPerTeam": 8,
+    "signedAxialDiagnostic": {
+      "clear": [
+        {
+          "section": "signed centre",
+          "arrived": true,
+          "endZ": 16,
+          "frames": 320
+        },
+        {
+          "section": "glaze-yard reverse",
+          "arrived": true,
+          "endZ": 31,
+          "frames": 150
+        }
+      ],
+      "axial": [
+        {
+          "section": "signed centre",
+          "arrived": false,
+          "endZ": 5.125,
+          "frames": 720
+        },
+        {
+          "section": "glaze-yard reverse",
+          "arrived": true,
+          "endZ": 31,
+          "frames": 150
+        }
+      ],
+      "north": [
+        {
+          "section": "signed centre",
+          "arrived": true,
+          "endZ": 16,
+          "frames": 320
+        },
+        {
+          "section": "glaze-yard reverse",
+          "arrived": false,
+          "endZ": 23.125,
+          "frames": 720
+        }
+      ],
+      "offset": [
+        {
+          "section": "signed centre",
+          "arrived": true,
+          "endZ": 16,
+          "frames": 320
+        },
+        {
+          "section": "glaze-yard reverse",
+          "arrived": true,
+          "endZ": 31,
+          "frames": 150
+        }
+      ]
+    }
+  },
+  "nativeVisualTests": {
+    "resolution": [
+      800,
+      450
+    ],
+    "views": {
+      "south": {
+        "poseXYZYaw": [
+          2.75,
+          0,
+          18.52,
+          0.5596611115043145
+        ],
+        "changedPixels": 50160,
+        "top160RowsChangedPixels": 0,
+        "baselineRgbaSha256": "8fae1f95b37134a7c1267dfd56ed203ce1cfd30e8fea215456864f1f432e5a56",
+        "candidateRgbaSha256": "02712526c4c4a26b9fbcec7656e308ac7bd62f97a3e78e63c1ae9a3c6b3b18e5"
+      },
+      "north": {
+        "poseXYZYaw": [
+          8,
+          0,
+          26.9,
+          -2.5819110875865143
+        ],
+        "changedPixels": 65537,
+        "top160RowsChangedPixels": 0,
+        "baselineRgbaSha256": "c0e3ceaeefd18d84d9394200e7b654639c0e9867ed201edc4c0de19c055a49ab",
+        "candidateRgbaSha256": "42fbb993ee2c83c576ad8bd5bc25df957fda730b01b4d14bf19b52e15e5238ec"
+      },
+      "cyan": {
+        "poseXYZYaw": [
+          0,
+          0,
+          -16,
+          0
+        ],
+        "changedPixels": 0,
+        "top160RowsChangedPixels": 0,
+        "baselineRgbaSha256": "487a549edaca07209a74dd663a032109826991a5626b1a8be0e452936da077b7",
+        "candidateRgbaSha256": "487a549edaca07209a74dd663a032109826991a5626b1a8be0e452936da077b7"
+      },
+      "amber": {
+        "poseXYZYaw": [
+          0,
+          0,
+          16,
+          3.141592653589793
+        ],
+        "changedPixels": 0,
+        "top160RowsChangedPixels": 0,
+        "baselineRgbaSha256": "3776f3718e0034bcee5a56f32fd935fe5eaa414b62927a2c6c71d0e2514a859b",
+        "candidateRgbaSha256": "3776f3718e0034bcee5a56f32fd935fe5eaa414b62927a2c6c71d0e2514a859b"
+      }
+    },
+    "masksBothSides": {
+      "north": {
+        "hidden": {
+          "baselinePixels": 5568,
+          "newPixels": 0,
+          "withoutDepth": 5568,
+          "medianLumaDeltaBaselineCandidate": [
+            48.2,
+            null
+          ]
+        },
+        "edge": {
+          "baselinePixels": 6419,
+          "newPixels": 3677,
+          "withoutDepth": 6419,
+          "medianLumaDeltaBaselineCandidate": [
+            48.4,
+            45.6
+          ]
+        },
+        "exposed": {
+          "baselinePixels": 15931,
+          "newPixels": 15931,
+          "withoutDepth": 15931,
+          "medianLumaDeltaBaselineCandidate": [
+            42,
+            33.8
+          ]
+        }
+      },
+      "south": {
+        "hidden": {
+          "baselinePixels": 5328,
+          "newPixels": 0,
+          "withoutDepth": 5328,
+          "medianLumaDeltaBaselineCandidate": [
+            72.1,
+            null
+          ]
+        },
+        "edge": {
+          "baselinePixels": 6411,
+          "newPixels": 3794,
+          "withoutDepth": 6411,
+          "medianLumaDeltaBaselineCandidate": [
+            68.3,
+            64.3
+          ]
+        },
+        "exposed": {
+          "baselinePixels": 15959,
+          "newPixels": 15959,
+          "withoutDepth": 15984,
+          "medianLumaDeltaBaselineCandidate": [
+            75.8,
+            32.3
+          ]
+        }
+      }
+    },
+    "method": "Measured RGBA actor masks with the same native grounded player poses and with world depth retained or cleared. High, Balanced and Low each passed the hidden, edge and exposed tests on both sides. Pixel counts and median absolute Rec.709 luma differences (0–255 code values, actor versus its static backdrop) shown for High. Both team-start views are pixel-identical.",
+    "rawMaskResultsSha256": "cc580c0480cbf0a3d704e3fa68f332c7799ca86e028044c871d82091790efe2a"
+  }
+}

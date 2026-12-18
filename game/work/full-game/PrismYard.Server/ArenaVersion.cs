@@ -76,6 +76,10 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
             {
                 assetPaths.Add("assets/outer-works.js");
             }
+            if (worldKey == "kiln-arcade")
+            {
+                assetPaths.Add("assets/kiln-trolley.js");
+            }
             if (worldKey == "cloudbell-conservatory")
             {
                 assetPaths.Add("assets/glass-crown.js");

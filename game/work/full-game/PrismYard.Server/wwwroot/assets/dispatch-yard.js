@@ -154,8 +154,78 @@ export function fieldVehicle(key,drum){
 
 // Packing lockers, extensible survey targets and salt-bleached tide markers.
 // Only the long faces vary with length. Feet and rails touch the exact bounds.
+// The clinic crew has bolted a hand winch over the automatic hoist controls.
+// Local +Z faces the wheel. The opposite side still carries the machine readout.
+function salvageWinch(m,b){
+  const ratio=Math.max(b.w,b.d)/b.h;
+  const radius=.164/ratio;
+  const disc=(mat,x,y,z,r,n=16)=>{
+    const points=[];
+    for(let j=0;j<n;j++){
+      const a=j*Math.PI*2/n;
+      points.push([x+r*Math.cos(a),y+ratio*r*Math.sin(a),z]);
+    }
+    face(m,mat,z>0?points:points.reverse());
+  };
+  box(m,ink,0,.507,0,.922,.942,.73);
+  box(m,steel,0,.061,0,1,.122,1);
+  box(m,teal,0,.176,0,.987,.124,.899);
+  box(m,brass,0,.96,0,1,.08,1);
+  box(m,iron,0,.994,0,.81,.012,.82);
+  for(const side of [-1,1]){
+    const panel=(mat,x,y,z,w,h,d)=>box(m,mat,x,y,side*z,w,h,d);
+    const {rect,patch}=flank(m,side);
+    for(const x of [-.438,.438]){
+      panel(patina,x,.573,.412,.097,.695,.159);
+      for(const y of [.262,.867])rect(alloy,x,y,.045,.022,.494);
+    }
+    panel(steel,0,.346,.38,.765,.231,.084);
+    for(let j=0;j<4;j++)rect(ink,0,.267+j*.049,.574,.022,.425);
+    panel(brass,0,.456,.421,.76,.042,.074);
+    panel(teal,0,.688,.373,.752,.409,.042);
+    panel(ink,0,.866,.413,.754,.082,.067);
+    for(let j=0;j<4;j++){
+      const x=-.362+.174*j;
+      patch(brass,.449,[[x,.836],[x+.088,.836],[x+.147,.895],[x+.059,.895]]);
+    }
+    if(side<0){
+      rect(ink,0,.689,.622,.193,.399);
+      for(let j=0;j<8;j++)rect(j<5?cold:steel,-.237+.068*j,.683,.039,.039+.023*(j%4),.402);
+      rect(alloy,0,.543,.387,.044,.4);
+      panel(vermilion,.215,.543,.431,.118,.053,.068);
+    }
+    // Plated side doors, manual release lever and the clinic's two white bars.
+    box(m,patina,side*.468,.569,0,.05,.673,.682);
+    box(m,ink,side*.49,.685,0,.016,.231,.447);
+    box(m,paper,side*.499,.685,0,.002,.142,.094);
+    for(const k of [-1,1])box(m,paper,side*.499,.685,k*.108,.002,.039,.122);
+    box(m,steel,side*.485,.434,0,.026,.186,.394);
+    box(m,vermilion,side*.495,.434,0,.01,.032,.319);
+  }
+  disc(iron,0,.646,.399,radius);
+  disc(alloy,0,.646,.408,radius*.92);
+  disc(tyre,0,.646,.416,radius*.79);
+  // A corroded cable on the drum, with an unwound end hooked to the base.
+  for(let j=0;j<4;j++){
+    disc(j%2?iron:copper,0,.646,.42+j*.005,radius*(.73-j*.073));
+  }
+  const rim=(i,r)=>[r*radius*Math.cos(i*Math.PI/9),.646+r*.164*Math.sin(i*Math.PI/9),.469];
+  for(let j=0;j<18;j++){
+    face(m,j<6?brass:paint,[rim(j,.86),rim(j+1,.86),rim(j+1,.75),rim(j,.75)]);
+    if(j%3===0)strut(m,brass,[0,.646,.455],rim(j,.81),.021,.029);
+  }
+  disc(ink,0,.646,.483,radius*.34,8);
+  disc(brass,0,.646,.488,radius*.22,8);
+  box(m,vermilion,.81*radius,.646,.464,.076,.041,.068);
+  strut(m,copper,[-.74*radius,.65,.455],[-.328,.36,.483],.018);
+  strut(m,copper,[-.328,.36,.483],[-.242,.305,.483],.018);
+  strut(m,copper,[-.242,.305,.483],[-.192,.341,.483],.018);
+  return m;
+}
+
 export function dispatchScreen(key,b,index){
   const m=mesh("frontline-screen-"+index),length=Math.max(b.w,b.d);
+  if(key==="saffron-tideworks" && index===2)return salvageWinch(m,b);
   const depot=key==="tokyo",survey=key==="opal-viaduct";
   const colour=depot?vermilion:survey?patina:teal;
   box(m,iron,0,.5,0,.984,.955,.897);

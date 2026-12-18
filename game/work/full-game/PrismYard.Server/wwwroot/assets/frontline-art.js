@@ -1,3 +1,4 @@
+import {kilnTrolley} from "./kiln-trolley.js";
 import {addOuterWorks} from "./outer-works.js";
 import {addFolioSite,bookCase,evacCab,waterPost} from "./folio-works.js";
 import {addCrownSite,crownScreen} from "./glass-crown.js";
@@ -901,8 +902,11 @@ export function dressSector(base,arena,floorAt=()=>0) {
     ["tokyo","opal-viaduct","saffron-tideworks"].includes(key) ? dispatchScreen :
     key==="cloudbell-conservatory" ? crownScreen :
     ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
-  const shutters=custom ? extra.map((block,i)=>key==="harbor" && i>=5
-    ? waterPost(key,block,i) : custom(key,block,i)) :
+  const shutters=custom ? extra.map((block,i)=>{
+    if(key==="harbor" && i>=5)return waterPost(key,block,i);
+    if(key==="kiln-arcade" && i===3)return kilnTrolley(key,block,i);
+    return custom(key,block,i);
+  }) :
     extra.length ? [shutter("frontline-screen")] : [];
   const place=(model,{x,z,w,d,h})=>instance(model.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]);
   const [a,b]=line.cover;

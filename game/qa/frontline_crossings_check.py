@@ -102,7 +102,7 @@ def capture(browser, current, prior, out, only, both_sides=False, original=False
           sectors=records))
 
 
-def inspect(browser, current, out, width, districts=False):
+def inspect(browser, current, out, width, districts=False, covers=False):
     touch = width < 600
     page = browser.new_page(viewport={'width':width,'height':568 if touch else 780},
                             is_mobile=touch, has_touch=touch, accept_downloads=True)
@@ -134,6 +134,44 @@ def inspect(browser, current, out, width, districts=False):
     verified = []
     changes = []
     reverse = page.locator('#inspect-reverse')
+    cover_stops = {r['key']: r['stop'] for r in json.loads((out / 'cover.json').read_bytes())} if covers else {}
+    cover_visits = []
+    cover_button = page.locator('#inspect-cover')
+
+    def inspect_cover(row, route_pose, from_reverse):
+        key = row['key']
+        target = cover_stops[key]
+        expect(cover_button).to_be_in_viewport()
+        click('#inspect-cover')
+        expect(cover_button).to_be_hidden()
+        expect(reverse).to_be_hidden()
+        expect(district).to_have_text('Back to route')
+        expect(district).to_be_in_viewport()
+        expect(page.locator('#inspect-arrival-text')).to_have_text(target['arrivalClue'])
+        expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','false')
+        actual = page.evaluate('visit')
+        assert all(abs(actual[k]-target[k]) < 1e-5 for k in ('x','z','yaw')), (key,target,actual)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        if from_reverse and key in ('saffron-tideworks','kiln-arcade'):
+            page.screenshot(path=out/f"cover-{key}-{width}.png")
+            with page.expect_download() as result:
+                click('#inspect-postcard')
+            assert result.value.failure() is None
+            expect(page.locator('#journal-postcard-label')).to_have_text(row['name']+' · '+target['name'])
+            click('#inspect-scenic')
+            expect(cover_button).to_be_hidden()
+            click('#inspect-scenic-return')
+            assert page.evaluate('visit') == actual
+            expect(page.locator('#inspect-arrival-text')).to_have_text(target['arrivalClue'])
+        click('#inspect-district')
+        expect(cover_button).to_be_visible()
+        expect(reverse).to_have_text('First side' if from_reverse else 'Other side')
+        expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','true')
+        assert page.evaluate('visit') == route_pose
+        origin = row['returnApproach']['stop'] if from_reverse else row['stops'][1]
+        expect(page.locator('#inspect-arrival-text')).to_have_text(origin['arrivalClue'])
+        cover_visits.append(dict(key=key, reverse=from_reverse, name=target['name']))
+
     for row in data['sectors']:
         key = row['key']
         page.locator('#world').select_option(key)
@@ -152,6 +190,8 @@ def inspect(browser, current, out, width, districts=False):
             if 'returnApproach' in row:
                 if index!=1:
                     expect(reverse).to_be_hidden()
+                    if covers:
+                        expect(cover_button).to_be_hidden()
                 else:
                     other = row['returnApproach']['stop']
                     expect(reverse).to_have_text('Other side')
@@ -172,6 +212,8 @@ def inspect(browser, current, out, width, districts=False):
                         assert result.value.failure() is None
                         expect(page.locator('#journal-postcard-label')).to_have_text(row['name']+' · Return crossing')
                     click('#inspect-magnify')
+                    if covers:
+                        inspect_cover(row, back, True)
                     click('#inspect-district')
                     expect(reverse).to_be_hidden()
                     click('#inspect-district')
@@ -187,6 +229,8 @@ def inspect(browser, current, out, width, districts=False):
                         page.screenshot(path=out/f"heron-{width}.png")
             if districts:
                 click('#inspect-magnify')
+                if covers and index == 1:
+                    inspect_cover(row, pose, False)
                 expect(district).to_have_text('District view')
                 expect(district).to_be_in_viewport()
                 click('#inspect-district')
@@ -257,6 +301,7 @@ def inspect(browser, current, out, width, districts=False):
     write(out / f'tour-{width}.json', dict(viewportWidth=width, touch=touch, sectors=verified,
           stops=len(verified)*3,originalCameraAndZoom=True, pageErrors=errors,
           **({'sideChanges':changes} if changes else {}),
+          **({'coverVisits':cover_visits} if covers else {}),
           **({'districtViews':detours,'detourReturns':len(verified)*3} if districts else {})))
 
 
@@ -271,7 +316,10 @@ def main():
     p.add_argument('--districts', action='store_true', help='Check the detour against the wide photographs in districts.json')
     p.add_argument('--both-sides', action='store_true', help='Traverse and photograph both approaches')
     p.add_argument('--original', action='store_true', help='The prior build predates Frontlines')
+    p.add_argument('--covers', action='store_true', help='Check both sides against cover.json during district visits')
     args = p.parse_args()
+    if args.covers and not args.districts:
+        p.error('--covers requires --districts')
     args.output.mkdir(exist_ok=True,parents=True)
     with sync_playwright() as driver, driver.chromium.launch(channel=args.channel,
             args=['--enable-unsafe-swiftshader']) as browser:
@@ -279,7 +327,7 @@ def main():
             capture(browser, args.current, args.prior, args.output, args.only, args.both_sides, args.original)
         for phase,width in [('desktop',1120),('phone',320)]:
             if args.phase in ('all',phase):
-                inspect(browser, args.current, args.output, width, args.districts)
+                inspect(browser, args.current, args.output, width, args.districts, args.covers)
 
 
 if __name__=='__main__':

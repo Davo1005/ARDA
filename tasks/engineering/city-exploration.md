@@ -666,10 +666,21 @@ CO accepted the [release review](../../game/verification/arda-worlds/sill/README
 | SALT-DISTANCE | Art · Rendering | [Southern elevator](../../game/verification/arda-worlds/sill/salt.json) saved 3,102 vertices at the same 129 calls across 20 views. Preserve collector order. A rejected ordering changed eight pixels. Without multi-draw the selected version saves 16 calls and submits 16,098 more vertices. |
 | SIGNAL-READ | Level design · QA | A 2.4 m cabinet shields the ramp without blocking the centre rail. [Screen tests](../../game/verification/arda-worlds/sill/cabinet.json) cover three levels of detail. [Opening trials](../../game/verification/arda-worlds/sill/nav.json) showed 37 later contacts and none earlier, with 64 first entries per side. Four spawn pairs still see one another. |
 
+## Capstan · December 18
+
+CO accepted [Capstan](../../game/verification/arda-worlds/capstan/README.md). [Cover view](../../game/verification/arda-worlds/capstan/index.html#11) opens a different defensive position in each sector. [Reproduction](../../context/TECHNICAL.md#capstan-checks).
+
+| Ticket | Owner and review | Result |
+|---|---|---|
+| SAFFRON-SIGHT | Level design · Navigation | [Clinic winch](../../game/verification/arda-worlds/capstan/latest-11.jpg) blocks both starting rays in both directions. First entries changed from 61/67 to 60/68. The centre gap held at 0.050 s. [Five of 128 moving contacts](../../game/verification/arda-worlds/capstan/nav.json) occurred earlier. |
+| KILN-RETURN | Art · Gameplay | [Casting trolley](../../game/verification/arda-worlds/capstan/latest-04.jpg) delays ten of 128 contacts. It leaves the centre route and both exposed spawn pairs intact. The 10 cm correction brings minimum starting clearance to 1.486 m. |
+| SALT-FALLBACK | Rendering · QA | [Collector grouping](../../game/verification/arda-worlds/capstan/salt.json) saves 23,808 vertices without multi-draw and 960 with it over the 20 standard views. Keep measuring boundary views separately. |
+| COVER-VIEW | Client · QA | [All 24 views](../../game/verification/arda-worlds/capstan/cover.json) give at least one metre of forward movement. Each viewport verified 48 side returns with zoom. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SAFFRON-SIGHT | Level design · Navigation | Test both lines from cyan seat 7 to amber seats 3 and 5 at Saffron Tideworks. Try a human salvage hoist beside the brine channel. Reduce exposure in both directions, preserve all authored walks, both bypasses and device use, and run the saffron race suite. |
-| SALT-FALLBACK | Rendering · QA | Profile the additional 16,098 vertices on hardware without multi-draw. Test a tighter range around the southern elevator. Keep the level markings, the missing panels and identical full-size shadows. |
-| KILN-RETURN | Art · Gameplay | Review the two visible pairs along the centre of Kiln Arcade. Compare a damaged casting trolley at the edge of the route with a clear central path. Test the furnace skyline and player contrast from both sides before changing cover. |
+| KILN-CONTRAST | Art · QA | Improve [foreground contrast](../../game/verification/arda-worlds/capstan/kiln.json) on both sides of the trolley with pale furnace tiles. Check both teams, standing and crouching silhouettes, shadows and three detail settings. Preserve all collision and movement data. |
+| SAFFRON-ENTRY | Navigation · Gameplay | Review the 60/68 opening split and five earlier contacts. Keep zero exposed starts and the centre timing gap at or below 0.050 s. Accept a change only if access, sight, signed paths and cover remain sound. |
+| QUAY-RETURN | Level design · Art | Review the single remaining Breakwater pair along the centre line. Try a removable pilot ladder housing beside the tug. Preserve every pier walk, the passenger sightline and the working hose connection. |

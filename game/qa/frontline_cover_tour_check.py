@@ -1,0 +1,105 @@
+"""Visit all cover positions and compare them with the same camera on the previous build."""
+import argparse
+import base64
+import math
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from frontline_cover_check import COVER
+from switchyard_cover_check import ACTORS
+from frontline_render_check import OPEN, FRAME, PAIR, write
+
+
+VISIT = """async key=>{
+    const {coverView}=await import('/frontline-tour.js');
+    const {SoloCamera}=await import('/solo-camera.js');
+    const map=await (await fetch('/api/arena?world='+key)).json();
+    await view.setArena(map);
+    const stop=coverView(key,view.scene);
+    const {x,z,yaw}=stop;
+    const camera=new SoloCamera(map,stop);
+    const clearance=Math.min(map.halfSize-Math.max(Math.abs(x),Math.abs(z)),...map.blocks.map(b=>
+        Math.max(Math.abs(x-b.x)-b.w/2,Math.abs(z-b.z)-b.d/2)));
+    if(clearance<=.45||camera.y!==0)throw Error(key+' blocked arrival');
+    const target=view.scene.frontline.cover.findIndex(b=>Math.abs(Math.atan2(b.x-x,b.z-z)-yaw)<1e-6);
+    if(target<0)throw Error(key+' missing target');
+    camera.setKey('KeyW',true);
+    for(let i=0;i<10;i++)camera.step(1/60);
+    const moved=Math.hypot(camera.x-x,camera.z-z);
+    if(!Number.isFinite(moved)||moved<.75)throw Error(key+' blocked movement '+moved);
+    return {stop,target,clearance,moved};
+}"""
+
+
+def check_hoist(pages):
+    # These were the two exposed Sill pairs. Keep the camera on the original
+    # spawn and compare the depth-tested actor with its full silhouette.
+    result = []
+    for endpoint in ((25, 7), (28, 10)):
+        for a, b in [((5, -29), endpoint), (endpoint, (5, -29))]:
+            yaw = math.atan2(b[0]-a[0], b[1]-a[1])
+            camera = dict(id='observer', x=a[0], y=0, z=a[1], yaw=yaw)
+            target = dict(x=b[0], z=b[1], crouching=False)
+            config = dict(camera=camera, targets=[target])
+            before, after = [page.evaluate(ACTORS, config)['samples'] for page in pages]
+            assert len(before) == len(after) == 3
+            for old, new in zip(before, after):
+                assert old['silhouette'] == new['silhouette'] > 0
+                assert old['visible'] > 0 and new['visible'] == 0
+            result.append(dict(camera=camera, before=before, after=after))
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('current')
+    parser.add_argument('prior')
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--original', help='Pre-Frontlines server for the historical slider')
+    args = parser.parse_args()
+    args.output.mkdir(exist_ok=True, parents=True)
+    rows = []
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        pages = [browser.new_page(), browser.new_page()]
+        for page, url in zip(pages, [args.prior, args.current]):
+            page.goto(url.rstrip('/') + '/health')
+            page.evaluate(OPEN)
+        current = pages[1]
+        if args.original:
+            original = browser.new_page()
+            original.goto(args.original.rstrip('/') + '/health')
+            original.evaluate(OPEN)
+        keys = current.evaluate("async()=>Object.keys((await import('/assets/sector-profiles.js')).approaches)")
+        assert len(keys) == 24
+        for n, key in enumerate(keys, 1):
+            row = current.evaluate(VISIT, key)
+            pose = {k: row['stop'][k] for k in ('x', 'z', 'yaw')}
+            frame = dict(world=key, pose=dict(y=0, **pose), software=False, updated=True)
+            old, new = [page.evaluate(FRAME, frame) for page in pages]
+            row['name'] = new['name']
+            row['key'] = key
+            row['before'] = old['revision']
+            row['after'] = new['revision']
+            row['comparison'] = f'cover-{n:02}.jpg'
+            if key in ('saffron-tideworks', 'kiln-arcade'):
+                assert new['jpeg'] != old['jpeg']
+                row['alignedPanels'] = current.evaluate(COVER)
+            if key == 'saffron-tideworks':
+                row['spawnVisibility'] = check_hoist(pages)
+            if args.original:
+                if key in ('saffron-tideworks', 'kiln-arcade', 'salt-archive'):
+                    row['latest'] = f'latest-{n:02}.jpg'
+                    pair = current.evaluate(PAIR, [old['jpeg'], new['jpeg'], new['name']])
+                    (args.output / row['latest']).write_bytes(base64.b64decode(pair))
+                old = original.evaluate(FRAME, dict(frame, updated=False))
+                row['originalRevision'] = old['revision']
+            pair = current.evaluate(PAIR, [old['jpeg'], new['jpeg'], new['name']])
+            (args.output / row['comparison']).write_bytes(base64.b64decode(pair))
+            rows.append(row)
+            print('PASS', key, row['target'], round(row['moved'], 3), flush=True)
+    write(args.output / 'cover.json', rows)
+
+
+if __name__ == '__main__':
+    main()

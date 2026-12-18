@@ -170,3 +170,41 @@ export function frontlineStops(world,scene){
       arrivalClue:last+" · "+detail}
   ];
 }
+
+// Each walkable viewpoint faces a specific solid in the sector layout.
+// Entries contain camera X/Z, cover index, postcard title and a local clue.
+const coverViews={
+  "depot": [0.04, -4.94, 7, "Tram interlock", "The scanner still watches the rail. The crew taped over the lens on the ramp side."],
+  "observatory": [0.862, -5.311, 4, "Mirror crates", "The crew salvaged three hexagonal mirrors. Line them up with the dome to find the service lane."],
+  "harbor": [-6.988, -5.662, 3, "Life ring locker", "The pilots left one flotation ring here. The tug lies beyond the mooring posts."],
+  "kiln-arcade": [8.0, 26.9, 5, "Casting trolley", "The foundry crew patched the cracked casing. The firing stacks still feed the assembly line."],
+  "rain-gardens": [-2.943, 15.093, 2, "Nursery trays", "Nine seed trays survived the purge. The growers moved them behind the wall."],
+  "salt-archive": [32.655, -9.758, 6, "Archive drawers", "The labels are handwritten. The blue strip shows which drawers the machines have scanned."],
+  "tideglass-works": [20.047, -10.208, 2, "Sluice wheel", "The crew kept the manual wheel. The small gauge beside it records the last safe water level."],
+  "reedline-conservatory": [-9.479, 19.854, 2, "Seed freight", "A white sprout marks the crates the greenhouse crew saved from the sorting line."],
+  "opal-viaduct": [-0.81, -20.955, 2, "Survey panels", "Inspectors sealed the lane with four survey panels. The rail arches stand beyond them."],
+  "cinder-library": [1.443, -14.907, 3, "Book barricade", "The binders strapped the last volumes to a shelf below the damaged mast."],
+  "saffron-tideworks": [10.72, -11.93, 4, "Clinic winch", "The clinic crew fitted a hand wheel over the hoist controls. The cable hangs loose."],
+  "cloudbell-conservatory": [18.928, 6.783, 2, "Pressure cabinet", "The two gauges tell the growers which glasshouse line still holds pressure."],
+  "kestrel-cableway": [8.943, -14.907, 3, "Rescue cases", "The wing marks belong to the rescue crew. The blue bars show the one case still drawing power."],
+  "cape-town": [8.917, 2.471, 1, "Harbour receiver", "The crew can hear the lift motors on this band. The machines still operate the dock."],
+  "gyumri": [16.091, 8.353, 1, "Street charger", "The charger below the brick balcony is still live. Five columns of light mark its cells."],
+  "lisbon": [-5.481, -26.231, 0, "Aid chest", "The market crew lashed the dressings to the chest and left the first-aid mark facing the lane."],
+  "marrakesh": [9.755, -22.97, 2, "Dyed screens", "The dyers hid the water route behind nine woven diamonds. The alley opens behind the screens."],
+  "melbourne": [1.173, -3.477, 4, "Printer’s wall", "The printers left the same emblem on all three shutters. The orange arrows above mark the junction."],
+  "montreal": [-6.23, -11.145, 0, "Market first aid", "A pair of straps holds the bandages against the red chest. The stalls beyond it are empty."],
+  "rio-de-janeiro": [2.13, 24.608, 6, "Speaker bank", "The three loudspeakers carry machine orders across the square. Only the middle strip still responds."],
+  "seoul": [-2.407, -21.057, 2, "Kiln vents", "The tile setters left two circular vents open. Orange light still leaks through the grilles."],
+  "stockholm": [5.661, -4.914, 1, "Ferry receiver", "The ferry crew made the receiver visible from the brick lane. Its amber bars still carry a signal."],
+  "tokyo": [6.557, -20.093, 2, "Courier lockers", "Two envelopes mark unopened compartments. Look above the market lockers for the mail gantry."],
+  "yerevan": [0.862, 0.312, 6, "Platform barrier", "The porters bolted the shutter to a concrete foot. A single amber lamp marks the end beside the tracks."]
+};
+
+export function coverView(world,scene){
+  const entry=coverViews[world];
+  if(!entry || !scene?.frontline)return null;
+  const [x,z,index,name,detail]=entry;
+  const target=scene.frontline.cover[index];
+  if(!target)return null;
+  return {x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail};
+}

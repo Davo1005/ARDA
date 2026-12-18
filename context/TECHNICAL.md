@@ -21,17 +21,17 @@ python tools/run_local.py --check-drafts
 python tools/run_local.py --port 5081
 ```
 
-Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Switchyard](http://127.0.0.1:5081/?world=depot), skip the film and select **Explore world → Visit front line**. Choose **Visit crossing** for the parked tram, then **Other side** for the taped scanner. The [comparison page](../game/verification/arda-worlds/sill/index.html#1) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
+Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Saffron Tideworks](http://127.0.0.1:5081/?world=saffron-tideworks), skip the film and select **Explore world → Visit front line**. Choose **Visit crossing** for the raised ramp, then **Cover view** for the clinic winch. **Back to route** restores your last crossing approach. The [comparison page](../game/verification/arda-worlds/capstan/index.html#11) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
 
 Windows supplies SQLite. On Linux, install the system SQLite 3 library and run the launcher with `python3`. The launcher sets loopback mail and uses `ARDA/local-game` beneath the user's local application data directory. A separate trial can use `--data-dir .local-check/test-profile`. Direct Windows starts without path overrides use `PrismYard/full-game` instead. Browser preferences and journals depend on the browser profile and origin, including the port. Keep private data outside Git.
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
-### Sill checks
+### Capstan checks
 
-The [Sill release](../game/verification/arda-worlds/sill/README.md) adds one full-height cabinet beside the central rail at Switchyard. See the [server layout](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json) and the [tram workshop](../game/work/full-game/PrismYard.Server/wwwroot/assets/relay-yard.js). The shared layout changes every map revision. Only Switchyard has a collision change. Use [the player visibility check](../game/qa/switchyard_cover_check.py) to audit silhouettes on all three detail settings.
+The [Capstan review](../game/verification/arda-worlds/capstan/README.md) covers all 24 sectors. The [shared layout](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json) changes collision only in Saffron Tideworks and Kiln Arcade. The new [cover views](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) use a camera position and the index of a cover block. Keep those indices aligned when reordering geometry. Use the [cover check](../game/qa/frontline_cover_tour_check.py) after a layout change.
 
-Use a fresh output directory from the repository root. The two .NET projects build against the local server. The final race command reads Transfer’s results from the committed Sill receipt and recomputes the candidate locally. This avoids needing a previous binary or local database. Never compare DLL hashes across unrelated builds as a proxy for map parity. Check the world revisions in the HTTP catalogue against [crossings.json](../game/verification/arda-worlds/sill/crossings.json).
+Use a fresh output directory from the repository root. The two .NET projects build against the local server. Both race commands take the Sill baseline from Capstan’s reports and recompute the current results locally. This avoids needing a previous binary or local database. Never compare DLL hashes across unrelated builds as a proxy for map parity. Check the world revisions in the HTTP catalogue against [crossings.json](../game/verification/arda-worlds/capstan/crossings.json).
 
 ```text
 dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
@@ -39,31 +39,36 @@ dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release --
 dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --folio-access .local-check/review .local-check/pier.json
 dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --canopy-access .local-check/review .local-check/access.json
 dotnet run --project game/qa/BotNavigationChecks -c Release -- .local-check/review/wwwroot .local-check/navigation.json
-dotnet run --project game/qa/BotNavigationChecks -c Release -- --openings --suite relay game/verification/arda-worlds/sill/races.json .local-check/races.json .local-check/review .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release -- --openings --suite saffron game/verification/arda-worlds/capstan/races.json .local-check/races.json .local-check/review .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release -- --openings --suite canopy game/verification/arda-worlds/capstan/kiln-races.json .local-check/kiln-races.json .local-check/review .local-check/navigation.json
 dotnet run --project game/qa/BotNavigationChecks -c Release -- --encounters .local-check/review .local-check/encounters.json
 ```
 
-The last command observes three bots and a stationary host in two 90-second classic rooms per sector for Cinder Library and Dyer’s Cut. Wall-clock event times vary. The first sight sample is an unrestricted torso ray. The first impact requires a server event. The relay suite compares Switchyard, Kestrel Cableway and Spindle Quay. The separate encounter command is optional. The activity section of the encounter report counts horizontal advances over 1 cm and up to 1.5 m between snapshots. Archive the initial build and its timings separately when the server assembly changes.
+The last command observes three bots and a stationary host in two 90-second classic rooms per sector for Cinder Library and Dyer’s Cut. Wall-clock event times vary. The first sight sample is an unrestricted torso ray. The first impact requires a server event. The saffron suite checks the clinic winch. The canopy suite includes the casting trolley. The separate encounter command is optional. The activity section of the encounter report counts horizontal advances over 1 cm and up to 1.5 m between snapshots. Archive the initial build and its timings separately when the server assembly changes.
 
 For a browser check, start the Python launcher on 5081 and install Playwright for Python with Chrome available. Run these from the root. Both tour phases use the committed poses as an independent reference. The second URL is only used for paired image capture in the frames phase. The commands write new receipts locally.
 
 ```text
-python -c "from pathlib import Path; import shutil; p=Path('.local-check/tour'); p.mkdir(parents=True,exist_ok=True); [shutil.copyfile(Path('game/verification/arda-worlds/sill')/name,p/name) for name in ('crossings.json','districts.json')]"
-python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/tour --phase desktop --districts
-python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/tour --phase phone --districts
+python -c "from pathlib import Path; import shutil; p=Path('.local-check/tour'); p.mkdir(parents=True,exist_ok=True); [shutil.copyfile(Path('game/verification/arda-worlds/capstan')/name,p/name) for name in ('crossings.json','districts.json','cover.json')]"
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/tour --phase desktop --districts --covers
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/tour --phase phone --districts --covers
 ```
 
 To regenerate crossing pairs against a local pre-Frontlines build on 5082, run `python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/tour --phase frames --both-sides --original`. Without that second build, the keyboard and touch checks above use the committed pairs. Use separate scratch folders for gallery regeneration and comparisons with Loom.
 
-For a comparison with Transfer, publish commit `75efc82` to `.local-check/transfer` and start that package on 5083 in a separate test profile. The Node.js test replays all recorded paths. The [startup test](../game/qa/station_startup_check.py) alternates six new browser contexts for each build. Run the measurements separately from other rendering work. They start at the scene load, after the generic view and map layout are ready. The multi-draw comparison needs only the new package and a fresh scratch directory.
+For a direct comparison with Sill, publish commit `315a584` to `.local-check/sill` and run it on 5083 with separate test data. Use Node.js for recorded paths. The cover check compares both sides of the former spawn lines, then checks the cover position and a short walk on every map. Append `--original http://127.0.0.1:5082` for pre-Frontlines photographs. The full room replay compares two submission methods on the same current build. Run it in a fresh scratch directory.
 
 ```text
-node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/transfer/wwwroot .local-check/review/wwwroot .local-check/paths.json --all
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/sill/wwwroot .local-check/review/wwwroot .local-check/paths.json --all
 node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot
-python game/qa/switchyard_cover_check.py http://127.0.0.1:5081 http://127.0.0.1:5083 .local-check/cabinet
-python game/qa/station_startup_check.py http://127.0.0.1:5081 http://127.0.0.1:5083 .local-check/startup.json
-python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/bench --world depot --output .local-check/performance.json --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+python game/qa/frontline_cover_tour_check.py http://127.0.0.1:5081 http://127.0.0.1:5083 .local-check/cover
+python game/qa/frontline_static_check.py http://127.0.0.1:5081 http://127.0.0.1:5083 .local-check/static.json --compare-poses .local-check/views.json
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/bench --world saffron-tideworks --output .local-check/performance.json --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
 ```
+
+### Sill checks
+
+The [Sill release](../game/verification/arda-worlds/sill/README.md) adds one full-height cabinet beside the central rail at Switchyard. See the [server layout](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json) and the [tram workshop](../game/work/full-game/PrismYard.Server/wwwroot/assets/relay-yard.js). The shared layout changes every map revision. At that release only Switchyard changed collision. Use [the player visibility check](../game/qa/switchyard_cover_check.py) to audit silhouettes on all three detail settings.
 
 ### Transfer checks
 

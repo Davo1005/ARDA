@@ -8,7 +8,7 @@ CO coordinates the team in the founder's single visible chat and reports in Arme
 
 Verify both teams' routes, cover and collisions, bot movement, sightlines, rendering costs and before/after views. Record the results and remaining limits with the task. Push verified game and context changes together to GitHub under the founder's standing instruction. Public game hosting remains separate.
 
-The [Sill release](../game/verification/arda-worlds/sill/README.md) adds a covered position beside the Switchyard tram and keeps the straight rail open. An on-axis panel stopped the signed walk. The chosen position delayed first sight in 37 of 128 moving races while retaining the four exposed spawn pairs. Station preparation now checks nearby structures. Salt Archive keeps the original collector order to preserve the skyline. Review the [remaining sightlines](../game/verification/arda-worlds/sill/nav.json) starting with Saffron Tideworks.
+The [Capstan release](../game/verification/arda-worlds/capstan/README.md) adds Cover view at both crossing approaches on every tour. The clinic winch screens both Saffron Tideworks spawn pairs. At Kiln Arcade a central trolley blocked an existing walk, so the crew placed it off the centre line. Keep the signed approaches and both ground bypasses. Check actor contrast against the dark side panels next.
 
 ## December 15 city work
 

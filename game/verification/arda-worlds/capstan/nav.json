@@ -1,0 +1,518 @@
+{
+  "ticket": "SAFFRON-SIGHT",
+  "sector": "Saffron Tideworks",
+  "baselineCommit": "315a584",
+  "serverSha256": "abf577aecfe5b438835e4a0fbcd10d786b4d5ace5d793e947b9a8bdf537d0618",
+  "baselineLayoutSha256": "c00c139666049717ec7234d0aafa539debaedb556152704e5e6901160bb7e79d",
+  "candidateLayoutSha256": "e7996644b50da53360c53a24aa4a9f8f9e46135ec5560f2369a2fe7f1a84701d",
+  "mapRevisions": [
+    "37e8fd86ebb8675c4ab9a5941b19ffb10cb6746677036c8d65222a8aacf475cd",
+    "95a98606827488b56edaf59a7bc555de6563f94ff901ded1cecebf8e142f9e35"
+  ],
+  "selection": {
+    "appendTo": "saffron-tideworks.cover",
+    "block": {
+      "x": 12.875,
+      "z": -15.25,
+      "w": 1.4,
+      "d": 0.7,
+      "h": 1.85
+    },
+    "footprintXZ": [
+      [
+        12.175,
+        -15.6
+      ],
+      [
+        13.575,
+        -14.9
+      ]
+    ],
+    "location": "On the paved apron west of the raised deck, about 5.2 m from the nearest corner of the eastern grated channel.",
+    "deckEdgeGapMetres": 1.55,
+    "existingCoverChanges": 0,
+    "spawnChanges": 0,
+    "rampAndDeckChanges": 0,
+    "differentCandidateFootprints": 284,
+    "rejected": [
+      {
+        "block": {
+          "x": 13.72,
+          "z": -13.6,
+          "w": 0.8,
+          "d": 0.65,
+          "h": 1.85
+        },
+        "openPairs": 0,
+        "entries": [
+          61,
+          67,
+          0
+        ],
+        "centreGapS": 0.05,
+        "reason": "Matched the old entry split but interrupted the signed Amber salt-pan bridge approach beside x=14. The z coordinate diverged from −12.900 to −12.825."
+      },
+      {
+        "block": {
+          "x": 10.125,
+          "z": -20,
+          "w": 1.25,
+          "d": 0.8,
+          "h": 1.85
+        },
+        "openPairs": 0,
+        "entries": [
+          49,
+          79,
+          0
+        ],
+        "centreGapS": 0.041,
+        "reason": "Both starting pairs closed, but deck entries shifted strongly toward Amber."
+      },
+      {
+        "block": {
+          "x": 13.625,
+          "z": -14,
+          "w": 1.25,
+          "d": 0.8,
+          "h": 1.85
+        },
+        "openPairs": 0,
+        "entries": [
+          60,
+          68,
+          0
+        ],
+        "centreGapS": 0.559,
+        "reason": "The team median centre gap grew to 0.559 s."
+      }
+    ]
+  },
+  "openingAudit": {
+    "method": "All 64 standing seat pairs per map, each aimed in both directions, on each build. Actual navigation torso visibility plus server PulseReaches. Listed baselines are [Cyan seat, Amber seat, [Cyan x,z], [Amber x,z]]. Every listed pair is reciprocal. Seventeen other maps have zero on both builds.",
+    "sectorsPerBuild": 24,
+    "pairsPerBuild": 1536,
+    "directionsPerBuild": 3072,
+    "openPairs": [
+      13,
+      11
+    ],
+    "visibleDirections": [
+      26,
+      22
+    ],
+    "otherSectorsChanged": 0,
+    "remainingAndRemoved": [
+      {
+        "sector": "Switchyard",
+        "baseline": [
+          [
+            1,
+            1,
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          [
+            1,
+            8,
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          [
+            8,
+            1,
+            [
+              0,
+              -13
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          [
+            8,
+            8,
+            [
+              0,
+              -13
+            ],
+            [
+              0,
+              13
+            ]
+          ]
+        ],
+        "candidateSeatPairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "sector": "Breakwater",
+        "baseline": [
+          [
+            1,
+            1,
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        ],
+        "candidateSeatPairs": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "sector": "Kiln Arcade",
+        "baseline": [
+          [
+            1,
+            1,
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          [
+            1,
+            8,
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              29
+            ]
+          ]
+        ],
+        "candidateSeatPairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "sector": "Opal Viaduct",
+        "baseline": [
+          [
+            1,
+            1,
+            [
+              0,
+              -20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        ],
+        "candidateSeatPairs": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "sector": "Saffron Tideworks",
+        "baseline": [
+          [
+            7,
+            3,
+            [
+              5,
+              -29
+            ],
+            [
+              25,
+              7
+            ]
+          ],
+          [
+            7,
+            5,
+            [
+              5,
+              -29
+            ],
+            [
+              28,
+              10
+            ]
+          ]
+        ],
+        "candidateSeatPairs": []
+      },
+      {
+        "sector": "Coil Market",
+        "baseline": [
+          [
+            1,
+            1,
+            [
+              0,
+              -19
+            ],
+            [
+              0,
+              19
+            ]
+          ],
+          [
+            1,
+            8,
+            [
+              0,
+              -19
+            ],
+            [
+              0,
+              24
+            ]
+          ]
+        ],
+        "candidateSeatPairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "sector": "Resonance",
+        "baseline": [
+          [
+            1,
+            1,
+            [
+              1,
+              -14
+            ],
+            [
+              1,
+              19
+            ]
+          ]
+        ],
+        "candidateSeatPairs": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "selectedFirstObstructions": [
+      {
+        "edition": "candidate",
+        "cyanSeat": 7,
+        "amberSeat": 3,
+        "from": "amber",
+        "clear": false,
+        "contactXYZ": [
+          12.8333,
+          1.21,
+          -14.9
+        ]
+      },
+      {
+        "edition": "candidate",
+        "cyanSeat": 7,
+        "amberSeat": 3,
+        "from": "cyan",
+        "clear": false,
+        "contactXYZ": [
+          12.4444,
+          1.21,
+          -15.6
+        ]
+      },
+      {
+        "edition": "candidate",
+        "cyanSeat": 7,
+        "amberSeat": 5,
+        "from": "amber",
+        "clear": false,
+        "contactXYZ": [
+          13.3154,
+          1.21,
+          -14.9
+        ]
+      },
+      {
+        "edition": "candidate",
+        "cyanSeat": 7,
+        "amberSeat": 5,
+        "from": "cyan",
+        "clear": false,
+        "contactXYZ": [
+          12.9026,
+          1.21,
+          -15.6
+        ]
+      }
+    ]
+  },
+  "races": {
+    "suite": "saffron",
+    "method": "All 8 × 8 opposing seats swap marks and run twice at 60 Hz, using authoritative grounded movement. First sight requires an aimed clear pulse. Centre trials drive each individual seat to within 4 cm of the raised deck centre.",
+    "racesPerBuild": 128,
+    "centreTripsPerBuild": 16,
+    "baseline": {
+      "firstEntriesCyanAmberTied": [
+        61,
+        67,
+        0
+      ],
+      "medianFirstSightSeconds": 2.1,
+      "medianFirstDeckSeconds": 8.167,
+      "teamMedianDeckSeconds": [
+        10.2,
+        9.333
+      ],
+      "centreMedianSeconds": [
+        10.342,
+        10.292
+      ],
+      "centreMedianMetres": [
+        28.697,
+        26.588
+      ]
+    },
+    "candidate": {
+      "firstEntriesCyanAmberTied": [
+        60,
+        68,
+        0
+      ],
+      "medianFirstSightSeconds": 2.142,
+      "medianFirstDeckSeconds": 8.05,
+      "teamMedianDeckSeconds": [
+        10.2,
+        9.333
+      ],
+      "centreMedianSeconds": [
+        10.342,
+        10.292
+      ],
+      "centreMedianMetres": [
+        28.698,
+        26.588
+      ]
+    },
+    "formerlyExposedFirstSightSecondsByLeg": {
+      "C7/A3": [
+        2.733,
+        2.733
+      ],
+      "C7/A5": [
+        9.833,
+        9.833
+      ]
+    },
+    "later": 14,
+    "unchanged": 109,
+    "earlier": 5,
+    "largestAdvanceSeconds": 0.683
+  },
+  "routes": {
+    "allDirectedSignedWalks": 286,
+    "identicalFrames": 196022,
+    "saffronDirectedSignedWalks": 26,
+    "saffronIdenticalFrames": 19302,
+    "signedFixtures": "Main and exterior, salt guide, grading-shed continuations, and both teams’ signed approaches to the shed and salt-pan bridge, forward and reversed.",
+    "allSeatDeckTrips": 32,
+    "allSeatGroundBypassTrips": 64,
+    "groundBypassX": [
+      14.4,
+      19.1
+    ],
+    "groundBypassToeZ": [
+      -20.5,
+      -9
+    ],
+    "allSeatBypassMethod": "Every one of 16 starting seats approaches each end, walks around the deck on its west side and back on its east side at ground height, then crosses the deck on both ramps. Additional published route checks reach cover, deck and a ground return from both teams.",
+    "crossingViewsAndStances": 6,
+    "matchedNativeCrossingFrames": 952,
+    "minimumCoverClearanceAmongSpawnsByTeam": [
+      3.218,
+      5.572
+    ]
+  },
+  "bots": {
+    "worlds": 24,
+    "allWorldNavigationTrips": 2368,
+    "rooms": 31,
+    "errors": [],
+    "saffronDirectedTrips": 96,
+    "alternateLaneCells": 124,
+    "recoveryReplans": true,
+    "coverReachable": true,
+    "saffronMode": "casual",
+    "botCount": 3,
+    "seconds": 4.411,
+    "botsUsingDevice": 1,
+    "botTravelMetres": [
+      25.725,
+      9.213,
+      7.647
+    ],
+    "highestScore": 0
+  },
+  "isolatedHttp": {
+    "port": 5642,
+    "health": "ok",
+    "candidateBlockAndRevisionMatched": true
+  },
+  "limitations": "The 128 fixed-mark simulated races measure movement and aimed sight, not human match outcomes. Five other races saw earlier contact, by at most 0.683 s. The Saffron casual room used one default three-bot arrangement. Custom hoist artwork and the combined release are separate from this collision study."
+}
