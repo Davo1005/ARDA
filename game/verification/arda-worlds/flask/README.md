@@ -35,6 +35,8 @@ Across the 24 worlds, [286 routes](paths.json) matched over 196,217 movement fra
 
 The [320 px](tour-320.json) and [1120 px](tour-1120.json) tours each covered 72 stops, 24 crew visits, 24 machine visits and 48 cover visits. All 40 optional detours across 21 worlds passed their return, postcard and exit checks at both widths. [Ambience and footsteps](audio.json) start muted on a fresh profile and respect saved choices.
 
+The [waiting-room repeat](audio.json) used a fresh local account and separate social and ranked files. The first test server had pointed both stores at the same SQLite file. The audio test could pass while the friends panel failed to load. The [check](../../../qa/frontline_audio_check.py) now requires a successful profile response and an empty friends list on the newly registered account. The repeat returned HTTP 200 with no server errors in either browser session.
+
 ## Amber seat
 
 In the [first four Trestle rooms](tideglass-earlier.json), all three bots used a device. In [Flask’s initial run](tideglass-rooms.json), first bot hits occurred at 5.545–5.673 s. Both Gun Game rooms recorded all three bots using devices. Each Classic room recorded ten bot hits but only two device users. Amber slot 1 started at (23, 1) and travelled 42.097 m and 48.707 m without a recorded shot.

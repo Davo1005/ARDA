@@ -164,6 +164,14 @@ def check_waiting_room(page, origin):
     locate("#mail-link").click()
     locate("#confirm-proof button").click()
     expect(locate("#join")).to_be_visible()
+    # The lobby can stay playable after its friends panel encounters a server error.
+    # Check the signed-in profile before accepting this test server as healthy.
+    profile = page.request.get(origin + "/api/social/me")
+    assert profile.ok, (
+        f"Waiting-room profile returned HTTP {profile.status}. "
+        "Keep SOCIAL_DB_PATH separate from the ranked SQLite file."
+    )
+    assert profile.json()["friends"] == [], "Expected a fresh waiting-room account"
     page.evaluate(OBSERVE)
     page.evaluate("""async () => {
         const {SectorAudio}=await import('/sector-audio.js');
@@ -189,7 +197,7 @@ def check_waiting_room(page, origin):
     page.wait_for_timeout(350)
     assert page.evaluate("!mix.scene && !mix.sources.length && !mix.nodes.length")
     locate("#leave").click()
-    return {"audioCameraIds":cameras, "roomAfterClosingExplore":"silent"}
+    return {"audioCameraIds":cameras, "roomAfterClosingExplore":"silent", "profileStatus":profile.status}
 
 
 if __name__ == "__main__":

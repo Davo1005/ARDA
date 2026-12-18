@@ -29,6 +29,8 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Flask checks
 
+For the two test servers, give `tools/run_local.py` distinct `--data-dir` directories and use the corresponding `--port`. For a published server, set `ECONOMY_DB_PATH` to a fresh `economy.sqlite3` and `SOCIAL_DB_PATH` to a separate `social.json` in that server’s directory. The ranked store derives `economy.ranked.sqlite3` from the economy path. Use `Identity__Mail__Mode=Loopback` for the local test account. The waiting-room check now verifies that the signed-in profile can load its empty friends list before entering practice.
+
 [Release evidence](../game/verification/arda-worlds/flask/README.md) compares Tideglass Works and Opal Viaduct with Trestle (`976ca76`). Publish the Trestle server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Flask on 5081 with separate test profiles. From the Flask repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
 
 ```powershell
