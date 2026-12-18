@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 19 · Flask**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/flask/README.md)։
+**2026 թ. դեկտեմբերի 19 · Reed**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/reed/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Tideglass Works-ը](http://127.0.0.1:5081/?world=tideglass-works)։ **Skip → Explore world → Visit front line → Crew mark → Sealed flasks → Half gate → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Reedline Conservatory-ն](http://127.0.0.1:5081/?world=reedline-conservatory)։ **Skip → Explore world → Visit front line → Machine log → Broken feed → 2× → Nursery feed → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր REEDLINE-POWER-ից ու REEDLINE-RETURN-ից, հետո անցիր TIDEGLASS-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր SAFFRON-HOIST-ից ու SAFFRON-RETURN-ից, հետո անցիր REEDLINE-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Reedline Conservatory](http://127.0.0.1:5081/?world=reedline-conservatory) քարտեզն է։** Ջերմոցը հոսանքազրկվել է։ Մարդիկ փրկել են երեք եղեգի կտրոն։ ԱԲ-ն դեռ մեկ ազդանշան է ստանում շարժական տնկարանից։ Ցույց տուր, թե որ լամպն է վառ մնացել և որտեղ է սնուցման գիծն ընդհատվել։ [Վեց փորձնական տեսարանից](../game/verification/arda-worlds/flask/reedline-views.jpg) ընտրվել է [երկու դիտակետ](../game/verification/arda-worlds/flask/reedline-zoom.jpg)։ Նախ ստուգիր [նրանց դիրքերը](../game/verification/arda-worlds/flask/reedline-views.json) երկու թիմերով ու երկու խոշորացմամբ։
+**Հաջորդը [Saffron Tideworks](http://127.0.0.1:5081/?world=saffron-tideworks) քարտեզն է։** Բուժաշխատողները ձեռքով իջեցնում են մի արկղ, մինչ ԱԲ-ի վերամբարձ սարքը կանգնած է։ Պետք է ցույց տալ, թե որ փականն են բացել և ինչու է անիվի մի թիակը բացակայում։ [Վեց դիտանկյունից](../game/verification/arda-worlds/reed/saffron-views.jpg) ընտրվել են [այս երկուսը](../game/verification/arda-worlds/reed/saffron-zoom.jpg)։ Նախ ստուգիր [նրանց դիրքերը](../game/verification/arda-worlds/reed/saffron-views.json) սերվերում երկու թիմերով։ Պահպանիր բուժկետի ճախարակը և դրա հետևում պաշտպանված մեկնարկերը։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -40,7 +40,7 @@ python tools/run_local.py --port 5081
 
 Բացիր [լոբբին](http://127.0.0.1:5081/), ընտրիր քարտեզ, ապա **Explore world → Visit front line → Visit crossing**։ Անցման մոտ քայլիր ուղիղ կամ **Other side**-ով անցիր մյուս ծայրը։ **First side**-ը վերադարձնում է սկզբնական կողմը։ **Visit machine** կամ **Visit outpost** կոճակը տանում է երրորդ կանգառ։ **Return to start** կոճակով վերադառնում ես նույն դիրքին, դիտանկյանն ու խոշորացմանը։ Կանգառների միջև ակնթարթային տեղափոխումը գործում է միայն շրջայցի ժամանակ։ Մարտական ընտրացանկի ու նոր շրջայցերի 24 անունները հորինված են։ Հին ցուցանակները, օրագիրն ու նախկին հղումները պահպանված են։ **Settings** բաժնում առանձին միացվում են միջավայրի ձայներն ու սեփական քայլերը։ Սկզբում երկուսն էլ անջատված են։ Անցման երկու կողմերից **Cover view** կոճակը տանում է տվյալ քարտեզի պատսպարանի մոտ։ Յուրաքանչյուր կանգառից **District view** կոճակով անցիր լայն դիտակետին։ **Back to route**-ը վերականգնում է դիրքը, խոշորացումն ու հուշումը։
 
-24 քարտեզների տվյալներում գրանցված է 132 պատսպարման հատված և երկու թեքահարթակով 24 բարձր անցում։ Բոլոր անցումները հնարավոր է նաև գետնով շրջանցել։ 1 536 մեկնարկային զույգից [ուղիղ կրակագիծ ունեն 9-ը](../game/verification/arda-worlds/flask/balance.json)։ 19 քարտեզում հակառակ թիմերը մեկնարկին իրար չեն տեսնում։
+24 քարտեզների տվյալներում գրանցված է 132 պատսպարման հատված և երկու թեքահարթակով 24 բարձր անցում։ Բոլոր անցումները հնարավոր է նաև գետնով շրջանցել։ 1 536 մեկնարկային զույգից [ուղիղ կրակագիծ ունեն 9-ը](../game/verification/arda-worlds/reed/balance.json)։ 19 քարտեզում հակառակ թիմերը մեկնարկին իրար չեն տեսնում։
 
 **Saffron Tideworks**-ում բուժկետի ճախարակը ծածկում է երկու նախկինում տեսանելի մեկնարկային զույգերը։ **Kiln Arcade**-ի ձուլարանի սայլակը կանգնած է կենտրոնական ուղուց դուրս։ Այն փոխում է շարժվելիս առաջին հանդիպման պահը։ Երկու մեկնարկային զույգերը շարունակում են տեսնել իրար։
 
@@ -120,12 +120,19 @@ Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փոր�
 - **Visit front line → Visit crossing → Visit outpost → Crew mark → Sail patches** քայլերով հասիր [ջրի կետին](../game/verification/arda-worlds/selvedge/sail-patches-320.jpg)։ [Կարկատանների եզրերին](../game/verification/arda-worlds/selvedge/sail-patches-320-2x.png) երևում են ոսկեգույն կարերը։ **Twin sails** կոճակով վերադարձիր արկղի մոտ։
 - [Երկու թիմերով](../game/verification/arda-worlds/selvedge/spindle-return.json) ստուգել ենք 136 երթուղի, վեց շենքերի ներսն ու դռներով 224 գնալ-վերադարձ։ Բոտերը հաղթահարել են 70 հատված՝ առանց երթուղին փոխելու։ [Kestrel Cableway-ի](../game/verification/arda-worlds/selvedge/kestrel-cost.json) լեռնաշղթաների 208 եռանկյունիներն այժմ օգտագործում են 162 կետ՝ նախկին 624-ի փոխարեն։
 
+**Reed · Reedline Conservatory**։ Ջերմոցը հոսանքազրկվել է։ Մարդիկ փրկել են երեք եղեգի կտրոն։ ԱԲ-ի սարքը շարունակում է մեկ ազդանշան ստանալ։
+
+- **Visit front line → Machine log → Broken feed → 2×**։ Կենտրոնական կամարի մուգ վահանակի վրա երևում են կտրված մալուխի ծայրերը։ Ներքևում վառված է սաթագույն ցուցիչը։
+- **Visit front line → Visit crossing → Visit outpost → Crew mark → Nursery lamp → 2×**։ Բռնակից հետևիր լարին ու գտիր վառ մնացած լամպը։
+
+[Նոր ալբոմը](../game/verification/arda-worlds/reed/index.html) բացվում է նաև առանց սերվերի։ 22 քարտեզում կա 42 լրացուցիչ շրջայց։ [Երկու թիմերն էլ](../game/verification/arda-worlds/reed/reedline-return.json) հասել են երկու դիտակետերին ու վերադարձել։ [Բոտերի փորձերում](../game/verification/arda-worlds/reed/README.md#amber-seat) նախկին ու նոր տարբերակներում էլ եղել է մեկ խաղ, որտեղ սաթագույն բոտը շարժվել է առանց կրակելու։ Կրակելու պահին նշանոցը շեղված էր։
+
 **Flask · Tideglass Works**։ Ջրարգելակի փեղկը կիսաբաց է մնացել։ Մարդիկ դրա տակով ջուր են փոխանցում, իսկ ԱԲ-ի սարքն արձանագրում է խափանումը։
 
 - **Visit front line → Crew mark → Sealed flasks → 2×**։ Պոմպի մոտ գտիր ոսկեգույն կաթիլով երեք տարաները։
 - **Visit front line → Visit crossing → Visit machine → Machine log → Half-raised gate → 2×**։ Համեմատիր սարքի երկու գծերը փեղկի նշանի հետ։ Ներքևում երևում է նույն կնիքով տարան՝ պարանով ամրացված լաստի վրա։
 
-[Նոր ալբոմը](../game/verification/arda-worlds/flask/index.html) բացվում է նաև առանց սերվերի։ [Երկու թիմերով](../game/verification/arda-worlds/flask/tideglass-return.json) ստուգվել են պոմպի, անցումների և ջրաչափերի ճանապարհները։ Խոշորացնելիս դիտակետը բարձրանում է 4,55 մետրով, որպեսզի ամբողջությամբ երևան դրոշն ու ջրի վրայի տարան։ [Բոտի դիտարկումները](../game/verification/arda-worlds/flask/README.md#amber-seat) պահիր նախորդ փորձերի հետ։
+[Ջրարգելակի ալբոմը](../game/verification/arda-worlds/flask/index.html) բացվում է նաև առանց սերվերի։ [Երկու թիմերով](../game/verification/arda-worlds/flask/tideglass-return.json) ստուգվել են պոմպի, անցումների և ջրաչափերի ճանապարհները։ Խոշորացնելիս դիտակետը բարձրանում է 4,55 մետրով, որպեսզի ամբողջությամբ երևան դրոշն ու ջրի վրայի տարան։ [Բոտի դիտարկումները](../game/verification/arda-worlds/flask/README.md#amber-seat) պահիր նախորդ փորձերի հետ։
 
 **Trestle · Opal Viaduct**։ ԱԲ-ն շարունակում է ուղի գծել կոտրված ռելսի վրայով։ Մարդկանց կարմիր գիծն անցնում է կամարների տակով։
 

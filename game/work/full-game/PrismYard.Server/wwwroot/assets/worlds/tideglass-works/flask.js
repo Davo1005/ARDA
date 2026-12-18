@@ -12,12 +12,25 @@ const finishes={
   [foam]:{color:"#a2d9cd"}
 };
 
+// Flask seals, collars, hex bolts and hinge pins use the same paint profiles.
+const circles=new Map();
+for(const n of [6,7,12]){
+  const points=Array.from({length:n},(_,i)=>{
+    const a=i*2*Math.PI/n;
+    return [Math.cos(a),Math.sin(a)];
+  });
+  circles.set(n,points);
+}
+function disk(p,mat,x,y,d,r,n){
+  p.patch(mat,circles.get(n).map(([u,v])=>[x+r*u,y+r*v,d]));
+}
+
 // A single die stamps the crew's brass drop into every enamel face.
 // Keep the silhouette convex for the two triangle fans used in the renderers.
 const drop=[[0,.83],[.51,.125],[.49,-.222],[.29,-.474],[0,-.56],
   [-.29,-.474],[-.49,-.222],[-.51,.125]];
 function mark(p,r,d){
-  p.disk(ink,0,0,d,r,12);
+  disk(p,ink,0,0,d,r,12);
   p.patch(seal,drop.map(([x,y])=>[x*r,y*r,d+.003]));
   p.brace(paper,-.23*r,-.066*r,-.12*r,-.247*r,.115*r,d+.006);
 }
@@ -46,7 +59,7 @@ function flasks(m){
     const p=panel(m,([x,y,d])=>[-.267+x/3.5,.763+y/1.65,side*d],side);
     for(let j=0;j<5;j++){
       const a=(j+.25)*Math.PI*2/5;
-      p.disk(paper,.241*Math.cos(a),.187*Math.sin(a),.472,.023,6);
+      disk(p,paper,.241*Math.cos(a),.187*Math.sin(a),.472,.023,6);
     }
     p.rect(ink,0,0,.477,.17,.156);
     p.rect(brass,0,0,.481,.139,.048);
@@ -58,9 +71,9 @@ function flasks(m){
 function arm(m){
   for(const side of [-1,1]){
     const p=panel(m,([x,y,d])=>[.161+x/3.85,.725+y/2,side*d],side);
-    p.disk(ink,0,0,.425,.164,12);
-    p.disk(amber,0,0,.427,.141,12);
-    p.disk(ink,0,0,.429,.118,12);
+    disk(p,ink,0,0,.425,.164,12);
+    disk(p,amber,0,0,.427,.141,12);
+    disk(p,ink,0,0,.429,.118,12);
     for(const x of [-.047,.047])p.rect(amber,x,0,.431,.048,.142);
     const strip=panel(m,([x,y,d])=>[x,y,side*d],side);
     for(const s of [-1,1]){
@@ -101,7 +114,7 @@ function passage(m){
       const u=x+s*2;
       p.rect(ink,u,bottom+3.848,-1.47,.714,1.182);
       p.rect(copper,u,bottom+4.065,-1.419,.433,.659);
-      p.disk(paper,u,bottom+3.993,-1.406,.118,7);
+      disk(p,paper,u,bottom+3.993,-1.406,.118,7);
     }
   }
   p.rect(ink,4,4.41,-1.513,2.47,2.077);
@@ -154,24 +167,37 @@ function basin(m){
     const x=(i*17%47)-23,z=-51-(i*23%39);
     ripple(i%4?foam:shade,x,z,.61+(i%5)*.34,.064+(i%3)*.042,.011,.28);
   }
+  // Bound adjacent batches to shorter strips across the width of the pool.
+  const strips=m.faces.map(face=>{
+    const sum=face.indices.reduce((total,i)=>total+m.vertices[i][0],0);
+    return {face,x:sum/face.indices.length};
+  });
+  strips.sort((a,b)=>a.x-b.x);
+  m.faces=strips.map(strip=>strip.face);
 }
 
 export function withFlasks(scene){
   const meshes=[...scene.meshes],instances=[...scene.instances];
   const [pump,machine,scale]=lines["tideglass-works"].cover;
+  const equipment={};
   for(const [id,draw,{x,z,w,h,d}] of [["pump",flasks,pump],["arm",arm,machine],["wheel",wheel,scale]]){
     const m=mesh("tideglass-"+id);
     draw(m);
     meshes.push(m);
-    instances.push(instance(m.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]));
+    equipment[id]=instance(m.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]);
   }
   const gate=mesh("tideglass-passage");
   passage(gate);
   meshes.push(gate);
-  instances.push(instance(gate.id,-2,0,-71,0,[.83,.83,.83]));
+  const gateSite=instance(gate.id,-2,0,-71,0,[.83,.83,.83]);
   const pool=mesh("tideglass-upper-pool");
   basin(pool);
   meshes.push(pool);
-  instances.push(instance(pool.id,0,0,0));
+  const poolSite=instance(pool.id,0,0,0);
+  // Put the gate, its reflection and the three instruments next to the quay
+  // in the static geometry. The renderer can cull their material ranges together.
+  const waterfront=instances.findIndex(site=>site.mesh==="tg-outer-waterfront");
+  instances.splice(waterfront<0?instances.length:waterfront,0,
+    equipment.arm,equipment.wheel,equipment.pump,gateSite,poolSite);
   return {...scene,meshes,instances,materials:{...scene.materials,...finishes}};
 }

@@ -1,3 +1,4 @@
+import {withNurseryPower} from "./power.js";
 import {withWeavingShelter} from "./rush-shelter.js";
 import {withLandmark} from "./scenic-detail.js";
 import plan from "../../maps/reedline-conservatory.json" with {type:"json"};
@@ -61,4 +62,4 @@ const sedgeGarden={...originalGarden,
   instances:[...originalGarden.instances,instance(mountingHouse.id,0,0,0),instance(specimens.id,0,0,0)]
 };
 
-export const worldScene=withWeavingShelter(sedgeGarden,plan);
+export const worldScene=withNurseryPower(withWeavingShelter(sedgeGarden,plan));

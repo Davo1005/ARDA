@@ -60,6 +60,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Flask](../game/verification/arda-worlds/flask/README.md) follows the crew’s marked flasks to a tethered float under the half-raised gate. Repeat the amber lock on the assembly arm. Paint the original caps in place. Enlarging them obscured the standing actor in both pump views. Keep the upper pool beyond the southern boundary and lift the inspection lens by 4.55 m at 2× to retain both the flag and waterline. Preserve the working gauge route, deck, crew stamp, rain, spawn protection and audio preferences. Keep the second amber seat trace in QA only.
 
+[Reed](../game/verification/arda-worlds/reed/README.md) links a working lamp above the middle cutting to the remaining amber signal on the machine. Mount the separated cable ends above the glasshouse fan. At the hub they appeared connected on a 320 px display. Retain the original three seed heads, freight sprout, five cells, both crossing lanes and sheltered starts. The inspection camera rises 2.98 m at the shed. The crank and wiring are visual details. Do not infer a combat regression from the single non-firing amber seat in each release. Compare its scheduled actions with the target trace. Tideglass retains all original polygons while grouping the upper-pool reflections by position.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

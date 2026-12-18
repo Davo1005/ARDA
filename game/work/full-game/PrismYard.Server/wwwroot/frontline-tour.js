@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "reedline-conservatory":[
+    {from:"Reed cuttings",name:"Nursery lamp",x:-20,y:0,z:-2.4,yaw:Math.PI,
+      clue:"Three cuttings share the portable bed. Only the middle emergency lamp still glows amber."},
+    {from:"Nursery feed",name:"Broken feed",x:-26,y:0,z:15,yaw:-Math.PI/2,detailHeight:2.98,
+      clue:"Follow the broken cable to the last amber signal on the dark nursery shed."}
+  ],
   "tideglass-works":[
     {from:"Half gate",name:"Sealed flasks",x:-1.5,y:0,z:-19.25,yaw:0,lowPanel:true,
       clue:"Three water flasks carry the crew’s gold drop seal."},

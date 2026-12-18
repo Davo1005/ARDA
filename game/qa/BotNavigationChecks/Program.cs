@@ -3,6 +3,18 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--reedline-return", var reedBuild, var reedReport])
+{
+    await ReedlineReturn.Write(reedBuild, reedReport);
+    return 0;
+}
+
+if (args is ["--reedline-encounters", var reedRooms, var reedTimes])
+{
+    await EncounterChecks.Write(reedRooms, reedTimes, "reedline-conservatory");
+    return 0;
+}
+
 if (args is ["--tideglass-return", var tideglassBuild, var tideglassReport])
 {
     await TideglassReturn.Write(tideglassBuild, tideglassReport);
