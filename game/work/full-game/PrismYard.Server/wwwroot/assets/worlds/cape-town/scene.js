@@ -1,3 +1,4 @@
+import {withSelvedge} from "./selvedge.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/cape-town.json" with {type:"json"};
 import {box, face, instance, mesh, solid, strut} from "../../depot/geometry.js";
@@ -248,7 +249,7 @@ const cityWithoutStreetDetail =applyRepairLoft(applySailmakerFurnishings(applyCa
   skyline360:true,
   materials:{...materials,...iceHouseMaterials,...iceFittingsMaterials},meshes,instances:meshes.map(m=>instance(m.id,0,0,0))
 })),layout);
-export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "cape-town");
+export const worldScene = withSelvedge(withCityStreetDetail(cityWithoutStreetDetail, "cape-town"));
 const exposure=createSceneLightLookup(worldScene);
 samplePanelLight(streets,exposure,4,{brick:.85,paving:.85});
 samplePanelLight(buildings,exposure,1.75);

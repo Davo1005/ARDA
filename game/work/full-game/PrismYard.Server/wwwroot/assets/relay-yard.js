@@ -251,7 +251,8 @@ function rescueLine(m,drum,scene){
 
 // A commandeered patrol cutter lies in the south basin. Hull stations taper
 // towards the bow. Reef points bow the sail away from the mast between seams.
-function signalCutter(m,drum){
+function signalCutter(m,drum,scene){
+  scene.fitSails?.(scene.meshes);
   const x=14,z=-46;
   const bar=(mat,a,b,w)=>strut(m,mat,a,b,w);
   const stations=[[-10,.08,2.12],[-8.5,1.33,1.96],[-5.3,2.13,1.73],[-1,2.4,1.51],

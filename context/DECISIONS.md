@@ -42,6 +42,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Lamplight](../game/verification/arda-worlds/lamplight/README.md) keeps the passenger’s lamp steady. The rescue radio, powered case and survey lens record the same short, long, short sequence. Neither sound nor timing is required to read it. Keep both inspection stops on level ground and raise only the 2× camera toward the cabin. The signal should remain distinct at that zoom on a 320 px screen. The ridge line is beyond the firs. Keep these snow colours local to Kestrel Cableway and preserve the carrier walk and rope splice.
 
+[Selvedge](../game/verification/arda-worlds/selvedge/README.md) puts two unequal sails on each water sack, the scanner and the gantry load. Keep the amber stitching behind the original diagonal straps and inside the silhouette of the pack. The hoist trace stays visible beside the scanner’s green tick. Only the 2× crane inspection camera rises to the sling. The loading lanes are decorative. Preserve the market’s original paving and actor height at the water point. The saved sailmakers’ house preview still uses its archived scene.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

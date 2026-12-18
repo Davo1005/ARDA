@@ -43,6 +43,7 @@ const fieldNotes={
 };
 
 const localOutpostNotes={
+  "cape-town":["Water point","Three water sacks wait beside the hose reel. The sailmakers stitched their mark on each."],
   melbourne:["Press van","The hand press still holds the last warning. Gold-edged sheets hang beside the rollers."],
   montreal:["Stamping press","An angular die has jammed the press open. Four empty chassis moulds wait below it."],
   "rio-de-janeiro":["Field radio","Five amber keys sit below five notes of different heights. The musicians play their call by hand."],
@@ -277,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "cape-town":[
+    {from:"Twin sails",name:"Sail patches",x:-2.65,y:0,z:-13.8,yaw:-2.666,
+      clue:"Amber stitches hold two cream sails on each water sack."},
+    {from:"Dock carrier",name:"Crane sling",x:31,y:0,z:-23,yaw:2.495,detailHeight:7.8,
+      clue:"The striped load beneath the crane carries the scanner’s twin sails."}
+  ],
   "kestrel-cableway":[
     {from:"Rescue gondola",name:"Rescue watch",x:7,y:0,z:-30.5,yaw:.708,detailHeight:6.1,
       clue:"The passenger holds a lamp. The marks below read short, long, short."},

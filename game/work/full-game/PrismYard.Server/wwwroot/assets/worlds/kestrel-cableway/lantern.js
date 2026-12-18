@@ -1,4 +1,4 @@
-import {box,face,instance,mesh} from "../../depot/geometry.js";
+import {box,instance,mesh} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
 const creamPaint="relayCanvas";
@@ -69,7 +69,10 @@ function cabin(m,x,foot,z){
   }
   // The lower sill carries two steel runners. Keep the underside at the
   // original cabin height and the hanger attached to the existing cable.
-  for(const k of [-1,1])box(m,steel,x,foot+.108,z+k*1.076,3.422,.145,.11);
+  for(const k of [-1,1]){
+    box(m,steel,x,foot+.108,z+k*1.076,3.422,.145,.11);
+    m.faces.pop(); // The cabin shell encloses the runner top.
+  }
 }
 
 function fittings(models,side){
@@ -108,21 +111,24 @@ function fittings(models,side){
 // Two receding ridges sit beyond the existing fir line. Winding faces the
 // plateau. Cut the snowline into unequal spurs instead of a horizontal cap.
 function ridge(m,east){
-  const point=(u,h,r)=>east?[r,h,u]:[u,h,-r];
+  // Neighbouring facets share the base, snowline and summit vertices.
+  const vertex=(u,h,r)=>m.vertices.push(east?[r,h,u]:[u,h,-r])-1;
+  const triangle=(material,a,b,c)=>m.faces.push({material,indices:[a,b,c]});
   const top=[],edge=[],base=[];
   for(let j=0;j<=26;j++){
     const u=(j-13)*7.6,t=j+(east?7:0),r=73+5*Math.sin(t*2.017);
     const h=11+3*Math.sin(t*.93)+4*Math.cos(t*1.84)+4*Math.cos(t*2.7);
-    top.push(point(u,h,r));
-    edge.push(point(u+1.9*Math.sin(t),h*(j%2?.88:.45),r-3.1));
-    base.push(point(u,-2,59+3*Math.cos(t*1.47)));
+    top.push(vertex(u,h,r));
+    edge.push(vertex(u+1.9*Math.sin(t),h*(j%2?.88:.45),r-3.1));
+    base.push(vertex(u,-2,59+3*Math.cos(t*1.47)));
   }
   for(let j=0;j<26;j++){
     const k=j+1;
-    face(m,j%3?"ltRidge":"ltCrag",[base[j],base[k],edge[k]]);
-    face(m,j%2?"ltCrag":"ltRidge",[base[j],edge[k],edge[j]]);
-    face(m,top[j][1]>top[k][1]?"ltSun":"ltShade",[edge[j],edge[k],top[j]]);
-    face(m,j%3?"ltShade":"ltSun",[top[j],edge[k],top[k]]);
+    triangle(j%3?"ltRidge":"ltCrag",base[j],base[k],edge[k]);
+    triangle(j%2?"ltCrag":"ltRidge",base[j],edge[k],edge[j]);
+    const sunward=m.vertices[top[j]][1]>m.vertices[top[k]][1];
+    triangle(sunward?"ltSun":"ltShade",edge[j],edge[k],top[j]);
+    triangle(j%3?"ltShade":"ltSun",top[j],edge[k],top[k]);
   }
 }
 
