@@ -34,6 +34,10 @@ function meters(m){
   // The two original dials share a scale but point in opposite directions.
   // Keep both brass bezels and the exposed valve gear under the lenses.
   const bay=2.4*.465;
+  const ticks=Array.from({length:7},(_,i)=>{
+    const j=i-3,a=j*.435;
+    return [Math.sin(a),Math.cos(a),j>1?red:j< -1?blue:ink];
+  });
   for(const side of [-1,1]){
     const p=panel(m,([x,y,d])=>[x/2.4,y/1.85,side*d/.75],side);
     for(const s of [-1,1]){
@@ -42,9 +46,8 @@ function meters(m){
       p.rect(gold,tank,.575*1.85,.358,.427,.03);
       p.rect(ink,tank-.112,1.059,.36,.04,.013);
       p.disk(dial,x,y,.357,.111,16);
-      for(let j=-3;j<=3;j++){
-        const a=j*.435,u=Math.sin(a),v=Math.cos(a);
-        p.brace(j>1?red:j< -1?blue:ink,x+.076*u,y+.076*v,x+.102*u,y+.102*v,.013,.359);
+      for(const [u,v,finish] of ticks){
+        p.brace(finish,x+.076*u,y+.076*v,x+.102*u,y+.102*v,.013,.359);
       }
       const dx=hot?.058:-.049;
       // Keep the needle root under the spindle to avoid a second floating tip.
@@ -84,9 +87,14 @@ function trace(m){
 // the outside rib of a raised petal. Use both endpoints from the crown mesh.
 function stay(m,a,b){
   const along=t=>a.map((v,i)=>v+(b[i]-v)*t);
+  // Both ends of the rod sit inside the anchor blocks. Each sleeve ends
+  // inside a wider black collar, so only its lower cap is exposed.
   strut(m,steel,a,b,.218);
-  strut(m,brass,along(.044),along(.628),.352);
-  strut(m,rim,along(.664),along(.935),.236);
+  m.faces.splice(m.faces.length-6,2);
+  for(const [finish,lo,hi,width] of [[brass,.044,.628,.352],[rim,.664,.935,.236]]){
+    strut(m,finish,along(lo),along(hi),width);
+    m.faces.splice(m.faces.length-5,1);
+  }
   for(const t of [.106,.55,.624,.912])strut(m,ink,along(t),along(t+.036),.382);
   for(const [i,at] of [a,b].entries()){
     box(m,steel,...at,.622,.489,.593);
@@ -99,8 +107,12 @@ function stay(m,a,b){
   const [x,y,z]=along(.402);
   const p=panel(m,([u,v,d])=>[x+u*.72+d*.694,y+v,z-u*.694+d*.72],1);
   strut(m,steel,[x,y,z],[x+.23,y,z+.238],.146);
+  m.faces.splice(m.faces.length-6,1); // The wheel axle starts inside the stay.
   p.disk(ink,0,0,.326,.408,14);
+  const wheel=m.faces.length;
   p.band(brass,0,0,.384,.29,.331,.374,14);
+  // The rod and brass sleeve completely cover the inside triangle of this wedge.
+  m.faces[wheel+2].indices.pop();
   for(let i=0;i<3;i++){
     const a=i*2*Math.PI/3;
     p.brace(brass,0,0,.305*Math.sin(a),.305*Math.cos(a),.075,.373);

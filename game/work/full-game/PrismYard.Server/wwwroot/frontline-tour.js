@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  marrakesh:[
+    {from:"Heron seal",name:"Hidden jars",x:7.4,y:0,z:-14.25,yaw:Math.PI,lowPanel:true,
+      clue:"Three water jars stand behind the blue diamond cloth."},
+    {from:"Water census",name:"Census lens",x:-8.64,y:0,z:-27.54,yaw:.659,detailHeight:4.55,
+      clue:"The scanner counts two blue drops. A hollow amber drop marks the missing jar."}
+  ],
   "cloudbell-conservatory":[
     {from:"Glass dome",name:"Twin gauges",x:20.05,y:0,z:4.875,yaw:-1.5,lowPanel:true,
       clue:"Compare the blue and red needles with the gold fill line."},

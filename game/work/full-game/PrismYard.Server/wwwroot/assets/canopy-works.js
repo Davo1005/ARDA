@@ -89,12 +89,14 @@ export function canopyScreen(key,block,index){
   const rain=key==="rain-gardens",kiln=key==="kiln-arcade",trim=rain?tile:kiln?clay:blue;
   const bays=Math.max(1,Math.round(length/(kiln ? 1.64 : 1.15))),pitch=.87/bays;
   const clad=(material,x,y,z,w,h,d,hidden)=>rain?gardenBox(m,material,x,y,z,w,h,d,hidden):box(m,material,x,y,z,w,h,d);
+  const waterCache=key==="marrakesh" && index===0;
   clad(iron,0,.501,0,.976,.947,.899,[bottom,top]);
+  if(waterCache)omitSides(m,[plusZ]);
   box(m,black,0,.063,0,1,.126,1);
   box(m,trim,0,.946,0,1,.108,.98);
   for(const s of [-1,1]){
     const p=board(m,0,0,s*.45,s);
-    for(let i=0;i<bays;i++){
+    for(let i=0;i<bays && !(waterCache && s>0);i++){
       const u=-.435+i*pitch,w=pitch-.008;
       if(rain)seedTray(p,u,w,index+i);
       else if(kiln)firingCase(p,u,w,index+i);
@@ -503,6 +505,7 @@ function dyersCourt(m,detail,drum){
     for(const s of [-1,1])p.disc(brass,u+s*.302,.829,.065,26,8);
   }
   box(detail,brass,x,2.734,12.514,3.308,.06,.041);
+  return [sx,sy,sz];
 }
 
 // Reuse the grade of each ramp and keep the central deck port uncovered.
@@ -538,10 +541,13 @@ export function addCanopySite(scene,key,drum){
     [shade]:{color:"#255240"},[clay]:{color:"#da633f"},[blue]:{color:"#33499e"}
   });
   const m=mesh("frontline-canopy"),detail=mesh("frontline-workbench");
-  build(m,detail,drum);
+  const scanner=build(m,detail,drum);
   scene.fitCastingTrolley?.(scene.meshes);
   scene.fitRainGarden?.(scene.meshes,m);
-  if(key==="marrakesh")addWaterRoute(scene);
+  if(key==="marrakesh"){
+    addWaterRoute(scene);
+    scene.fitCistern(scene.meshes,m,scanner);
+  }
   scene.meshes.push(m,detail);
   scene.instances.push(instance(m.id,0,0,0),instance(detail.id,0,0,0));
 }

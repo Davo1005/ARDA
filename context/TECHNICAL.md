@@ -27,6 +27,67 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Cistern checks
+
+[Release evidence](../game/verification/arda-worlds/cistern/README.md) compares Dyer’s Cut and Cloudbell Conservatory with Vent (`a29c3e0`). Publish the Vent server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Cistern on 5081 with separate test profiles. From the Cistern repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/cistern-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+foreach ($run in @(@('old','dyer-earlier'),@('review','dyer-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    New-Item -ItemType Directory -Path $copy | Out-Null
+    Copy-Item "$(Split-Path $runner)/*" $copy -Recurse
+    Copy-Item "$pub/PrismYard.Server.dll" $copy -Force
+    $clip = if ($run[0] -eq 'old') { 'dyer-prior' } else { 'dyer-return' }
+    dotnet "$copy/BotNavigationChecks.dll" --dyer-return $pub "$report/$clip.json"
+}
+dotnet $runner --cloudbell-return .local-check/review "$report/cloudbell-return.json"
+dotnet $runner --moving-sight marrakesh .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight cloudbell-conservatory .local-check/old .local-check/review "$report/cloudbell-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/dyer_census_check.py $old $new $report
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/cloudbell_pressure_check.py $old $new "$report/cloudbell-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed kiln-arcade rain-gardens cloudbell-conservatory marrakesh
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/cistern/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/cistern-bench --world marrakesh --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Compare [the prior walks](../game/verification/arda-worlds/cistern/dyer-prior.json) with [the current walks](../game/verification/arda-worlds/cistern/dyer-return.json). Only the server hash and map revision should differ. Check `boundaryProbe`, the metre of travel and the sight tests at the corrected reader position. The ground zoom shows the gateway. Census lens raises the inspection camera by 4.55 m. Hidden jars crouches at 2×. The district carries the same fittings when either archived house is loaded. Use `python tools/run_local.py --city-draft marrakesh` or `--city-draft marrakesh-later` with a fresh profile to review them.
+
+The 14-second room can stop before anyone fires. Run two 90-second rooms per mode on each build. Give each checker a separate copy of its own server DLL. The runner verifies the hash before loading any rooms.
+
+```powershell
+foreach ($run in @(@('old','dyer-earlier'),@('review','dyer-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    dotnet "$copy/BotNavigationChecks.dll" --dyer-encounters $pub "$report/$($run[1]).json"
+}
+```
+
+Compare [Vent](../game/verification/arda-worlds/cistern/dyer-earlier.json) with [Cistern](../game/verification/arda-worlds/cistern/dyer-rooms.json). Check all three bots’ device use and confirmed hits on opposing bots. Torso rays alone say nothing about range or aim.
+
 ### Vent checks
 
 [Release evidence](../game/verification/arda-worlds/vent/README.md) compares Cloudbell Conservatory and Rain Gardens with Rill (`4bcaaa9`). Publish the Rill server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Vent on 5081 with separate test profiles. From the Vent repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.

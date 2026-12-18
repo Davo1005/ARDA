@@ -32,7 +32,7 @@ internal static class EncounterChecks
             first14SecondsMetres = Math.Round(earlyMetres,3), firstUseSeconds = firstUse};
     }
 
-    internal static async Task Write(string publication, string output, bool cloudbell = false)
+    internal static async Task Write(string publication, string output, string? sectorKey = null)
     {
         static string Hash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
         var server = Hash(Path.Combine(publication, "PrismYard.Server.dll"));
@@ -40,16 +40,21 @@ internal static class EncounterChecks
             throw new InvalidDataException("Run the checker with the server DLL from the named publication.");
         var web = Path.Combine(publication, "wwwroot");
         var catalog = new WorldCatalog(web);
-        // The short Cloudbell room can end before any bot fires. Use the same
-        // three bots and clock for both modes so delayed activity is visible.
-        (string Key, string Name, string Mode)[] sectors = cloudbell
-            ? [("cloudbell-conservatory", "Cloudbell Conservatory", "gun-game"),
-               ("cloudbell-conservatory", "Cloudbell Conservatory", "classic")]
-            : [("cinder-library", "Cinder Library", "classic"), ("marrakesh", "Dyer’s Cut", "classic")];
+        // Short samples can end before either side has fired on these maps.
+        // Use the same three bots and clock across modes and publications.
+        var label = sectorKey switch {
+            "cloudbell-conservatory" => "Cloudbell Conservatory",
+            "marrakesh" => "Dyer’s Cut",
+            null => "",
+            _ => throw new ArgumentOutOfRangeException(nameof(sectorKey))
+        };
+        (string Key, string Name, string Mode)[] sectors = sectorKey is null
+            ? [("cinder-library", "Cinder Library", "classic"), ("marrakesh", "Dyer’s Cut", "classic")]
+            : [(sectorKey, label, "gun-game"), (sectorKey, label, "classic")];
         var observations = await Task.WhenAll(from sector in sectors
             from sample in new[]{1, 2} select Observe(catalog.Get(sector.Key), sector.Name, sector.Mode, sample));
         var receipt = new {
-            method = (cloudbell ? "Two independent 90-second rooms per mode, classic and gun-game."
+            method = (sectorKey is not null ? "Two independent 90-second rooms per mode, classic and gun-game."
                                 : "Two independent 90-second classic rooms per sector.") +
                 " A stationary host adds three normal bots with team size two. Times start at the console command. Playing-state snapshots supply positions, stance and event sequence. Sight uses the navigation mesh torso ray without aim or range limits. Impacts require a server event between opponents. Locations are the first published bot positions for each event, in x and z metres. Per-bot activity sums consecutive horizontal steps over 0.01 and up to 1.5 metres, excluding larger jumps such as respawns. Sampled distances can undercount long steps.",
             rendererSha256 = Hash(Path.Combine(web, "world-renderer.js")),

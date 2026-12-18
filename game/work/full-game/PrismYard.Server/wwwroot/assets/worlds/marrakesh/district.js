@@ -1,3 +1,4 @@
+import {withCistern} from "./cistern.js";
 import {box, instance, mesh} from "../../depot/geometry.js";
 import {riadPortal} from "./architecture.js";
 import {materials} from "./materials.js";
@@ -21,6 +22,6 @@ export function applyDistrict(scene, layout) {
   for(let z=roofBreak+.15;z<hall.maxZ;z+=.61) {
     box(portals,"cedar",centreX,hall.height+.07,z,width,.16,.21);
   }
-  return {...scene, materials:{...scene.materials,...materials}, meshes:[...scene.meshes,portals],
-    instances:[...scene.instances,instance(portals.id,0,0,0)]};
+  return withCistern({...scene, materials:{...scene.materials,...materials}, meshes:[...scene.meshes,portals],
+    instances:[...scene.instances,instance(portals.id,0,0,0)]});
 }

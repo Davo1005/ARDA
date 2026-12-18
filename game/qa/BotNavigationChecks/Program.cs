@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--dyer-return", var dyerBuild, var dyerReport])
+{
+    await DyerReturn.Write(dyerBuild, dyerReport);
+    return 0;
+}
+
 if (args is ["--cloudbell-return", var cloudbellBuild, var cloudbellReport])
 {
     await CloudbellReturn.Write(cloudbellBuild, cloudbellReport);
@@ -129,9 +135,15 @@ if (args is ["--ferry-cover", var web, var capture])
     return 0;
 }
 
+if (args is ["--dyer-encounters", var dyerRooms, var dyerTimes])
+{
+    await EncounterChecks.Write(dyerRooms, dyerTimes, "marrakesh");
+    return 0;
+}
+
 if (args is ["--cloudbell-encounters", var greenhouse, var activityReport])
 {
-    await EncounterChecks.Write(greenhouse, activityReport, cloudbell:true);
+    await EncounterChecks.Write(greenhouse, activityReport, "cloudbell-conservatory");
     return 0;
 }
 
