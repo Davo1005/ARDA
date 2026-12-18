@@ -56,6 +56,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Ledger](../game/verification/arda-worlds/ledger/README.md) connects the red register on the crew radio to one dark drawer and the missing return in row two, column three of both readers. Keep the battery display split across the four stacks. A continuous display hid 62 of 104 visible player pixels from a crouching test angle. The split restores the entire silhouette. Only the optional 2× Dish reader inspection rises 7.19 m. Keep the original ground views, route, collision, saved sound choices and three missing mirror petals. Recheck the amber bot from (22, 6) in Gun Game before drawing conclusions about its aim.
 
+[Trestle](../game/verification/arda-worlds/trestle/README.md) connects the survey crew’s red path below the arches to the machine’s cyan forecast over a broken rail. Keep the Stranded car position at (14.45, 22), yaw π + 0.095, with the 11.5 m lift only at 2×. This clears the phone controls and keeps the cable loop in a 16∶9 frame. Preserve the original chart scale, first open seat pair, objective, cover and bot behaviour. Inspect bot decisions during active play. The room may finish well before the observation window ends.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

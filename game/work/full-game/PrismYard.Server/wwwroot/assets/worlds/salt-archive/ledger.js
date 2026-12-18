@@ -61,7 +61,6 @@ function drawers(m){
     for(let col=0;col<4;col++)for(let row=0;row<3;row++){
       const bay=side<0?col:4-col;
       const x=-.425+(bay+.48)*pitch,y=.16+row*.235;
-      const u=(a,b,d)=>[x-side*a,y+b,d];
       if(!missing(col,row)){
         // Two short slanting pen strokes complete the existing ruled tag.
         const l=x-.052+(row%2)*.004;
@@ -75,6 +74,7 @@ function drawers(m){
       p.rect(brass,x,y+.03,.464,.139,.009);
       // A folded corner is trapped under the old pull. The wax seal
       // matches the cloth register stitched to the field radio.
+      const u=(a,b,d)=>[x-side*a,y+b,d];
       p.patch(paper,[u(-.05,.072,.466),u(.043,.072,.466),u(.054,.163,.466),
         u(-.025,.157,.466),u(-.047,.121,.466)]);
       p.patch(fold,[u(-.047,.121,.468),u(-.025,.157,.468),u(-.025,.121,.468)]);
@@ -110,6 +110,7 @@ function receiver(m){
     strut(m,"flIron",[s*1.55,-.849,-.113],[s*1.3,-1.24,-.72],.146);
     strut(m,"flIron",[s*1.55,.854,-.113],[s*.926,1.373,-1.455],.132);
     box(m,"flCopper",s*1.874,0,.128,.08,1.903,.056);
+    m.faces.splice(m.faces.length-6,1); // Back of the strip sits inside the steel plate.
   }
   const p=panel(m,([x,y,d])=>[-x,y,d],1);
   p.rect(ink,0,0,.125,3.602,1.929);
@@ -121,15 +122,16 @@ function receiver(m){
 export function withLedger(scene){
   const meshes=[...scene.meshes],instances=[...scene.instances];
   const cover=lines["salt-archive"].cover;
-  for(const [id,build,index] of [["radio",peaks,0],["bank",chargeBank,1],["case",drawers,6]]){
-    const m=mesh("archive-register-"+id),{x,z,w,h,d}=cover[index];
+  const mount=({x,z,w,h,d})=>[x,0,z,0,[w,h,d]];
+  // Keep the bank and cabinet together in the static material ranges.
+  for(const [id,build,placement] of [
+    ["bank",chargeBank,mount(cover[1])],["case",drawers,mount(cover[6])],
+    ["reader",receiver,[10.36,6.19,2.58,Math.PI/2]],["radio",peaks,mount(cover[0])]
+  ]){
+    const m=mesh("archive-register-"+id);
     build(m);
     meshes.push(m);
-    instances.push(instance(m.id,x,0,z,0,[w,h,d]));
+    instances.push(instance(m.id,...placement));
   }
-  const m=mesh("archive-register-reader");
-  receiver(m);
-  meshes.push(m);
-  instances.push(instance(m.id,10.36,6.19,2.58,Math.PI/2));
   return {...scene,meshes,instances,materials:{...scene.materials,...finishes}};
 }

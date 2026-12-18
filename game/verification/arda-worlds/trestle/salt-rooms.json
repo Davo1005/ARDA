@@ -1,0 +1,2262 @@
+{
+  "method": "Two independent 90-second rooms per mode, classic and gun-game. A stationary host adds three normal bots with team size two. Times start at the console command. Playing-state snapshots supply positions, stance and event sequence. Sight uses the navigation mesh torso ray without aim or range limits. Impacts require a server event between opponents. Locations are the first published bot positions for each event, in x and z metres. Per-bot activity sums consecutive horizontal steps over 0.01 and up to 1.5 metres, excluding larger jumps such as respawns. Sampled distances can undercount long steps.",
+  "rendererSha256": "0c17c5c6add504ec5bf33fece4096fb79a62d9ad8e4e2cd55a2e2db31250bf31",
+  "serverSha256": "0dbfdd28f92a3dc1b2a3eb972abbd8ccb4e4acb4e094c32a7c1c409282fbdbc3",
+  "layoutSha256": "c750e0ca843889248bbbf157b0d05bf44d80cff77cefe28654c15a3d6c314f5d",
+  "observations": [
+    {
+      "sector": "Salt Archive",
+      "mode": "gun-game",
+      "Key": "salt-archive",
+      "MapRevision": "057b9a4965b7953e4bc1a2cf1da9204b73774500e294689a6b4f34dc6fd46068",
+      "sample": 1,
+      "elapsedSeconds": 90.049,
+      "amberSeat": {
+        "method": "Amber slot 1 at (22, 6). Post-tick state changes, action intervals and pulses during play. Cyan slot 0 is the host. Visibility is torso sight to the chosen opponent. Aligned tests aim. Clear includes world occlusion. An action tick is a scheduled opportunity and can pass without firing.",
+        "first": 0.028,
+        "last": 14.967,
+        "phase": "finished",
+        "playingTicks": 317,
+        "targetTicks": 179,
+        "visibleTicks": 144,
+        "alignedTicks": 151,
+        "clearTicks": 111,
+        "resets": 1,
+        "events": [
+          {
+            "now": 0.028,
+            "phase": "playing"
+          },
+          {
+            "now": 0.028,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 22,
+            "z": 6,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 0.734,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 18.304,
+            "z": 6,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 1.497,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 16.376,
+            "z": 5.581,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 2.199,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.188,
+            "z": 5.598,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 2.852,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.567,
+            "z": 4.827,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 2.899,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.452,
+            "z": 4.836,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 3.086,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 10.491,
+            "z": 4.899,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 3.739,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 11.025,
+            "z": 4.8,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 4.374,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.603,
+            "z": 4.517,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.466,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.601,
+            "z": 4.433,
+            "visible": true,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.514,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.6,
+            "z": 4.424,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.56,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.599,
+            "z": 4.48,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.883,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.308,
+            "z": 4.816,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 5.027,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 10.504,
+            "z": 4.823,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 5.261,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.132,
+            "z": 4.82,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 5.943,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.592,
+            "z": 4.535,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 6.55,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.035,
+            "z": 4.377,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 6.838,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.246,
+            "z": 4.711,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 6.972,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.076,
+            "z": 4.773,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 7.112,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.832,
+            "z": 4.808,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 7.203,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.384,
+            "z": 4.813,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 7.3,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 10.8,
+            "z": 4.813,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 7.409,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 10.192,
+            "z": 4.812,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 8.054,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 11.091,
+            "z": 4.806,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 8.745,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.235,
+            "z": 5.575,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 9.402,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.802,
+            "z": 5.871,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 9.632,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 13.039,
+            "z": 6.071,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 10.147,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 13.232,
+            "z": 7.576,
+            "visible": true,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 10.287,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 13.224,
+            "z": 8.417,
+            "visible": true,
+            "aligned": true,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 10.521,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 13.212,
+            "z": 9.821,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 10.989,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 13.065,
+            "z": 11.233,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 11.454,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.994,
+            "z": 11.325,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 11.874,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.683,
+            "z": 11.601,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 12.109,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.551,
+            "z": 12.121,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 12.155,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.541,
+            "z": 12.434,
+            "visible": true,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 12.298,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.54,
+            "z": 13.375,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 12.952,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.178,
+            "z": 14.534,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 13.139,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.177,
+            "z": 15.454,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 13.185,
+            "spawn": 1,
+            "hp": 50,
+            "cyanSlot": 1,
+            "x": 11.185,
+            "z": 15.654,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 13.329,
+            "spawn": 1,
+            "hp": 50,
+            "cyanSlot": 1,
+            "x": 11.196,
+            "z": 15.915,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 13.559,
+            "spawn": 1,
+            "hp": 50,
+            "cyanSlot": 1,
+            "x": 10.93,
+            "z": 16.001,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 13.7,
+            "spawn": 1,
+            "hp": 50,
+            "cyanSlot": 1,
+            "x": 10.805,
+            "z": 15.97,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 13.92,
+            "spawn": 2,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 22,
+            "z": 6,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 13.968,
+            "spawn": 2,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 21.964,
+            "z": 6,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 14.201,
+            "spawn": 2,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 20.911,
+            "z": 6,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 14.396,
+            "spawn": 2,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 19.742,
+            "z": 6,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 14.642,
+            "spawn": 2,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 18.265,
+            "z": 6,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 15.01,
+            "phase": "finished"
+          }
+        ]
+      },
+      "snapshots": 336,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.028,
+        "firstBotToBotSight": 2.059,
+        "firstBotDeviceUse": 2.769,
+        "firstBotToBotImpact": 2.769,
+        "firstPositiveTeamScore": 3.462
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": 17.865796705474178,
+            "Z": -4.387669727325557
+          },
+          "amber": {
+            "X": 13.00395898562225,
+            "Z": 5.594294973502174
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": 16.67984549563883,
+            "Z": -3.996799836611794
+          },
+          "amber": {
+            "X": 15.595220966511901,
+            "Z": -0.5624192243266306
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 14,
+      "botToStationaryHostImpacts": 4,
+      "peakTeamScores": {
+        "cyan": 2,
+        "amber": 3
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 18,
+            "Z": 5
+          },
+          "advances": 312,
+          "observedMetres": 44.204,
+          "first14SecondsMetres": 40.636,
+          "firstUseSeconds": 2.769
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": 22,
+            "Z": -6
+          },
+          "advances": 311,
+          "observedMetres": 36.953,
+          "first14SecondsMetres": 34.528,
+          "firstUseSeconds": 2.853
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 22,
+            "Z": 6
+          },
+          "advances": 307,
+          "observedMetres": 47.406,
+          "first14SecondsMetres": 41.843,
+          "firstUseSeconds": 2.853
+        }
+      ]
+    },
+    {
+      "sector": "Salt Archive",
+      "mode": "gun-game",
+      "Key": "salt-archive",
+      "MapRevision": "057b9a4965b7953e4bc1a2cf1da9204b73774500e294689a6b4f34dc6fd46068",
+      "sample": 2,
+      "elapsedSeconds": 90.048,
+      "amberSeat": {
+        "method": "Amber slot 1 at (22, 6). Post-tick state changes, action intervals and pulses during play. Cyan slot 0 is the host. Visibility is torso sight to the chosen opponent. Aligned tests aim. Clear includes world occlusion. An action tick is a scheduled opportunity and can pass without firing.",
+        "first": 0.017,
+        "last": 23.096,
+        "phase": "finished",
+        "playingTicks": 491,
+        "targetTicks": 177,
+        "visibleTicks": 137,
+        "alignedTicks": 152,
+        "clearTicks": 114,
+        "resets": 0,
+        "events": [
+          {
+            "now": 0.017,
+            "phase": "playing"
+          },
+          {
+            "now": 0.017,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 22,
+            "z": 6,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 0.734,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 18.305,
+            "z": 6,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 1.497,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 16.371,
+            "z": 5.581,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 2.199,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.188,
+            "z": 5.598,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 2.852,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.567,
+            "z": 4.826,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 2.899,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.45,
+            "z": 4.836,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 3.086,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 10.492,
+            "z": 4.898,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 3.739,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 11.025,
+            "z": 4.8,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 4.373,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.603,
+            "z": 4.517,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.466,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.601,
+            "z": 4.433,
+            "visible": true,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.514,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.6,
+            "z": 4.424,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.559,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.599,
+            "z": 4.479,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.882,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.311,
+            "z": 4.815,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 5.026,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 10.504,
+            "z": 4.823,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 5.261,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.134,
+            "z": 4.82,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 5.943,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.592,
+            "z": 4.536,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 6.55,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.037,
+            "z": 4.376,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 6.787,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.3,
+            "z": 4.398,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 6.972,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.771,
+            "z": 4.4,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 7.202,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.613,
+            "z": 4.608,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 7.498,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 10.974,
+            "z": 4.946,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 7.608,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 10.315,
+            "z": 4.944,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 7.852,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 8.877,
+            "z": 4.927,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 8.512,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 8.991,
+            "z": 4.798,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 9.267,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 4.588,
+            "z": 4.798,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 10.002,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 0.175,
+            "z": 4.799,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 10.751,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": -4.317,
+            "z": 4.8,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 11.499,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": -5.827,
+            "z": 4.8,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 12.25,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": -3.989,
+            "z": 5.45,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 12.998,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": -0.69,
+            "z": 5.627,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 13.139,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 0.155,
+            "z": 5.626,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 13.232,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 0.712,
+            "z": 5.624,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 13.419,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 1.836,
+            "z": 5.622,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 13.825,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 4.269,
+            "z": 5.617,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 14.012,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 5.258,
+            "z": 5.641,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 14.685,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.26,
+            "z": 5.623,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 15.301,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 12.639,
+            "z": 5.601,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 15.952,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 13.157,
+            "z": 6.001,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 16.189,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 13.187,
+            "z": 6.954,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 16.838,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 13.198,
+            "z": 10.805,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 17.127,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.628,
+            "z": 11.359,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 17.308,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.122,
+            "z": 11.237,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 17.496,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.992,
+            "z": 11.311,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 17.916,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.687,
+            "z": 11.6,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 18.153,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.557,
+            "z": 12.149,
+            "visible": true,
+            "aligned": true,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 18.342,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.592,
+            "z": 13.003,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 18.893,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.16,
+            "z": 13.479,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 18.941,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.138,
+            "z": 13.748,
+            "visible": true,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 19.318,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.18,
+            "z": 16.031,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 19.552,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.167,
+            "z": 16.38,
+            "visible": false,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 19.644,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 10.989,
+            "z": 16.397,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 19.691,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 10.915,
+            "z": 16.439,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 20.343,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 10.798,
+            "z": 18.353,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 21.084,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.599,
+            "z": 18.748,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 21.837,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 7.189,
+            "z": 19.097,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 22.587,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 6.765,
+            "z": 20.314,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 23.143,
+            "phase": "finished"
+          }
+        ]
+      },
+      "snapshots": 513,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.02,
+        "firstBotToBotSight": 2.059,
+        "firstBotDeviceUse": 2.769,
+        "firstBotToBotImpact": 2.769,
+        "firstPositiveTeamScore": 3.462
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": 17.8647463073784,
+            "Z": -4.387647479926842
+          },
+          "amber": {
+            "X": 13.000929580388345,
+            "Z": 5.594357881945269
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": 16.679563790617593,
+            "Z": -3.9968571745027353
+          },
+          "amber": {
+            "X": 15.597485974613639,
+            "Z": -0.6816609851282818
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 17,
+      "botToStationaryHostImpacts": 4,
+      "peakTeamScores": {
+        "cyan": 1,
+        "amber": 4
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 18,
+            "Z": 5
+          },
+          "advances": 479,
+          "observedMetres": 84.517,
+          "first14SecondsMetres": 44.074,
+          "firstUseSeconds": 2.769
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": 22,
+            "Z": -6
+          },
+          "advances": 445,
+          "observedMetres": 55.845,
+          "first14SecondsMetres": 36.232,
+          "firstUseSeconds": 2.852
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 22,
+            "Z": 6
+          },
+          "advances": 483,
+          "observedMetres": 83.202,
+          "first14SecondsMetres": 53.56,
+          "firstUseSeconds": 2.852
+        }
+      ]
+    },
+    {
+      "sector": "Salt Archive",
+      "mode": "classic",
+      "Key": "salt-archive",
+      "MapRevision": "057b9a4965b7953e4bc1a2cf1da9204b73774500e294689a6b4f34dc6fd46068",
+      "sample": 1,
+      "elapsedSeconds": 90.05,
+      "amberSeat": {
+        "method": "Amber slot 1 at (22, 6). Post-tick state changes, action intervals and pulses during play. Cyan slot 0 is the host. Visibility is torso sight to the chosen opponent. Aligned tests aim. Clear includes world occlusion. An action tick is a scheduled opportunity and can pass without firing.",
+        "first": 0.017,
+        "last": 8.886,
+        "phase": "finished",
+        "playingTicks": 188,
+        "targetTicks": 46,
+        "visibleTicks": 26,
+        "alignedTicks": 36,
+        "clearTicks": 26,
+        "resets": 0,
+        "events": [
+          {
+            "now": 0.017,
+            "phase": "playing"
+          },
+          {
+            "now": 0.017,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 22,
+            "z": 6,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 0.734,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 18.303,
+            "z": 6,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 1.497,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 16.376,
+            "z": 5.58,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 2.198,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.193,
+            "z": 5.598,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 2.852,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.568,
+            "z": 4.826,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 2.899,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.451,
+            "z": 4.836,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 3.04,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 10.801,
+            "z": 4.883,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 3.694,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 11.473,
+            "z": 4.801,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 3.882,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.585,
+            "z": 4.708,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 3.979,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.363,
+            "z": 4.634,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.327,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.404,
+            "z": 4.642,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.981,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.882,
+            "z": 4.8,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 5.702,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 11.296,
+            "z": 4.446,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 6.46,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.287,
+            "z": 4.802,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 7.202,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 10.098,
+            "z": 4.8,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 7.807,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.998,
+            "z": 4.513,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 8.236,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.729,
+            "z": 4.807,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 8.466,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 10.414,
+            "z": 4.816,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 8.698,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.054,
+            "z": 4.814,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 8.932,
+            "phase": "finished"
+          }
+        ]
+      },
+      "snapshots": 201,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.02,
+        "firstBotToBotSight": 2.059,
+        "firstBotDeviceUse": 2.769,
+        "firstBotToBotImpact": 2.769,
+        "firstPositiveTeamScore": 3.462
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": 17.86647303091746,
+            "Z": -4.387866384364699
+          },
+          "amber": {
+            "X": 13.008067430050646,
+            "Z": 5.594087980926029
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": 16.67725405140658,
+            "Z": -3.9964901602697114
+          },
+          "amber": {
+            "X": 15.597420654923932,
+            "Z": -0.6826952903403001
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 10,
+      "botToStationaryHostImpacts": 2,
+      "peakTeamScores": {
+        "cyan": 1,
+        "amber": 2
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 18,
+            "Z": 5
+          },
+          "advances": 184,
+          "observedMetres": 23.19,
+          "first14SecondsMetres": 23.19,
+          "firstUseSeconds": 2.769
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": 22,
+            "Z": -6
+          },
+          "advances": 183,
+          "observedMetres": 21.062,
+          "first14SecondsMetres": 21.062,
+          "firstUseSeconds": 2.852
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 22,
+            "Z": 6
+          },
+          "advances": 185,
+          "observedMetres": 29.038,
+          "first14SecondsMetres": 29.038,
+          "firstUseSeconds": 2.852
+        }
+      ]
+    },
+    {
+      "sector": "Salt Archive",
+      "mode": "classic",
+      "Key": "salt-archive",
+      "MapRevision": "057b9a4965b7953e4bc1a2cf1da9204b73774500e294689a6b4f34dc6fd46068",
+      "sample": 2,
+      "elapsedSeconds": 90.049,
+      "amberSeat": {
+        "method": "Amber slot 1 at (22, 6). Post-tick state changes, action intervals and pulses during play. Cyan slot 0 is the host. Visibility is torso sight to the chosen opponent. Aligned tests aim. Clear includes world occlusion. An action tick is a scheduled opportunity and can pass without firing.",
+        "first": 0.017,
+        "last": 7.607,
+        "phase": "finished",
+        "playingTicks": 161,
+        "targetTicks": 52,
+        "visibleTicks": 39,
+        "alignedTicks": 48,
+        "clearTicks": 34,
+        "resets": 0,
+        "events": [
+          {
+            "now": 0.017,
+            "phase": "playing"
+          },
+          {
+            "now": 0.017,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 22,
+            "z": 6,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 0.734,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 18.303,
+            "z": 6,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 1.497,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 16.376,
+            "z": 5.58,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 2.198,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.192,
+            "z": 5.598,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 2.852,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.567,
+            "z": 4.826,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": true,
+            "fired": true
+          },
+          {
+            "now": 2.899,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 11.451,
+            "z": 4.836,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 3.086,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 10.491,
+            "z": 4.899,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 3.739,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 11.025,
+            "z": 4.8,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 4.373,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.603,
+            "z": 4.516,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.466,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.601,
+            "z": 4.432,
+            "visible": true,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.513,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.6,
+            "z": 4.423,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.56,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.599,
+            "z": 4.479,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 4.882,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 11.31,
+            "z": 4.815,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 5.026,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 0,
+            "x": 10.506,
+            "z": 4.823,
+            "visible": false,
+            "aligned": true,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 5.261,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.136,
+            "z": 4.82,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 5.943,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 9.245,
+            "z": 4.8,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 6.69,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": null,
+            "x": 10.717,
+            "z": 4.8,
+            "visible": false,
+            "aligned": false,
+            "clear": false,
+            "action": true,
+            "fired": false
+          },
+          {
+            "now": 6.972,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.385,
+            "z": 4.8,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 7.202,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.68,
+            "z": 4.8,
+            "visible": true,
+            "aligned": false,
+            "clear": false,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 7.408,
+            "spawn": 1,
+            "hp": 100,
+            "cyanSlot": 1,
+            "x": 12.138,
+            "z": 4.8,
+            "visible": true,
+            "aligned": true,
+            "clear": true,
+            "action": false,
+            "fired": false
+          },
+          {
+            "now": 7.674,
+            "phase": "finished"
+          }
+        ]
+      },
+      "snapshots": 175,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.02,
+        "firstBotToBotSight": 2.06,
+        "firstBotDeviceUse": 2.769,
+        "firstBotToBotImpact": 2.769,
+        "firstPositiveTeamScore": 3.462
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": 17.860560271601,
+            "Z": -4.387935824829981
+          },
+          "amber": {
+            "X": 13.001360706784023,
+            "Z": 5.59421194320097
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": 16.67745339214986,
+            "Z": -3.9967094391018345
+          },
+          "amber": {
+            "X": 15.595392659915094,
+            "Z": -0.5713896508542002
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 10,
+      "botToStationaryHostImpacts": 3,
+      "peakTeamScores": {
+        "cyan": 1,
+        "amber": 2
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 18,
+            "Z": 5
+          },
+          "advances": 156,
+          "observedMetres": 18.34,
+          "first14SecondsMetres": 18.34,
+          "firstUseSeconds": 2.769
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": 22,
+            "Z": -6
+          },
+          "advances": 158,
+          "observedMetres": 19.64,
+          "first14SecondsMetres": 19.64,
+          "firstUseSeconds": 2.852
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 22,
+            "Z": 6
+          },
+          "advances": 154,
+          "observedMetres": 23.597,
+          "first14SecondsMetres": 23.597,
+          "firstUseSeconds": 2.852
+        }
+      ]
+    }
+  ]
+}

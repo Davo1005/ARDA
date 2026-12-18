@@ -27,6 +27,69 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Trestle checks
+
+[Release evidence](../game/verification/arda-worlds/trestle/README.md) compares Opal Viaduct and Salt Archive with Ledger (`0a57e11`). Publish the Ledger server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Trestle on 5081 with separate test profiles. From the Trestle repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/trestle-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+foreach ($run in @(@('old','opal-earlier'),@('review','opal-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    New-Item -ItemType Directory -Path $copy | Out-Null
+    Copy-Item "$(Split-Path $runner)/*" $copy -Recurse
+    Copy-Item "$pub/PrismYard.Server.dll" $copy -Force
+    $clip = if ($run[0] -eq 'old') { 'opal-prior' } else { 'opal-return' }
+    dotnet "$copy/BotNavigationChecks.dll" --opal-return $pub "$report/$clip.json"
+}
+dotnet $runner --salt-return .local-check/review "$report/salt-return.json"
+dotnet $runner --moving-sight opal-viaduct .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight salt-archive .local-check/old .local-check/review "$report/salt-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/opal_span_check.py $old $new $report
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/salt_register_check.py $old $new "$report/salt-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed opal-viaduct salt-archive
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/trestle/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/trestle-bench --world opal-viaduct --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Compare [the prior walks](../game/verification/arda-worlds/trestle/opal-prior.json) with [the current walks](../game/verification/arda-worlds/trestle/opal-return.json). Only the server hash and map revision should differ. Inspect `views[].cameraSight` and the gameplay pulse results separately. The original pavilion footprint stops eight pulses toward the elevated car. Check both zooms on a phone and at 800 × 450. The selected 11.5 m detail lift keeps the loop and all five windows visible.
+
+The first bot hits in Opal Viaduct arrive close to the short room cutoff. Test both modes on each release. The second command traces the amber bot from (22, 6) in Salt Archive. Read `amberSeat.events` as post-tick samples. A 90-second observation can include a finished round.
+
+```powershell
+foreach ($run in @(@('old','opal-earlier'),@('review','opal-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    dotnet "$copy/BotNavigationChecks.dll" --opal-encounters $pub "$report/$($run[1]).json"
+    $trace = $run[1] -replace "opal", "salt"
+    dotnet "$copy/BotNavigationChecks.dll" --salt-encounters $pub "$report/$trace.json"
+}
+```
+
+Compare [Ledger](../game/verification/arda-worlds/trestle/opal-earlier.json) with [Trestle](../game/verification/arda-worlds/trestle/opal-rooms.json). Check all three bots’ device use and confirmed hits on opposing bots. Torso rays alone say nothing about range or aim.
+
 ### Ledger checks
 
 [Release evidence](../game/verification/arda-worlds/ledger/README.md) compares Salt Archive and Dyer’s Cut with Cistern (`fa3a464`). Publish the Cistern server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Ledger on 5081 with separate test profiles. From the Ledger repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.

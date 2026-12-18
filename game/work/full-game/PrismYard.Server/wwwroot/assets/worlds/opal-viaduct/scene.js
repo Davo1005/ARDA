@@ -1,3 +1,4 @@
+import {withTrestle} from "./trestle.js";
 import {instance} from "../../depot/geometry.js";
 import plan from "../../maps/opal-viaduct.json" with {type:"json"};
 import {worldScene as hall} from "./art.js";
@@ -20,4 +21,4 @@ function withChamber(base) {
   };
   return withArcadeFinder(withLandmark(chamber));
 }
-export const worldScene=withTracingYard(withChamber(hall),plan);
+export const worldScene=withTrestle(withTracingYard(withChamber(hall),plan));

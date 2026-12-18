@@ -135,12 +135,20 @@ STOPS = [
          button='inspect-machine', origin='Missing record', name='Dish reader',
          position=(35.5, 0, 12.5, -1.9391690133095505), result='dish-reader.json',
          next_action='Visit outpost', next_clues=('Field radio · ',)),
+    dict(world='opal-viaduct', city='Opal Viaduct', route_action=None, route_stop='Opal Viaduct',
+         button='inspect-crew', origin='Broken span', name='Footpath chart',
+         position=(4.602, 0, -20.26, 0), result='footpath-chart.json',
+         next_action='Visit machine', next_clues=('Survey array · ',)),
+    dict(world='opal-viaduct', city='Opal Viaduct', route_action='Visit machine', route_stop='Survey array',
+         button='inspect-machine', origin='Span survey', name='Stranded car',
+         position=(14.45, 0, 22, math.pi + .095), result='stranded-car.json'),
 ]
 
 
 def inspect(browser, url, output, width, stop):
     world = stop['world']
-    muted = world in ('kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh', 'salt-archive')
+    muted = world in ('kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh', 'salt-archive',
+                      'opal-viaduct')
     slug = stop['name'].lower().replace(' ', '-')
     postcard = f"{stop['city']} · {stop['name']}"
     touch = width == 320
@@ -252,7 +260,8 @@ def inspect(browser, url, output, width, stop):
     viewpoint = pose(False)
     x, height, z, yaw = stop['position']
     assert (viewpoint['x'], viewpoint['z']) == (x, z)
-    assert math.isclose(viewpoint['y'], height, abs_tol=1e-6) and math.isclose(viewpoint['yaw'], yaw, abs_tol=1e-6)
+    assert math.isclose(viewpoint['y'], height, abs_tol=1e-6)
+    assert abs(math.remainder(viewpoint['yaw'] - yaw, math.tau)) < 1e-6
     if world == 'gyumri':
         expect(clue).to_contain_text('three shuttered kiln doors')
         expect(clue).to_contain_text('cut wires')
@@ -339,28 +348,34 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Dish reader':
         expect(clue).to_contain_text('eleven blue returns')
         expect(clue).to_contain_text('hollow amber mark')
+    if stop['name'] == 'Footpath chart':
+        expect(clue).to_contain_text('red footpath')
+    if stop['name'] == 'Stranded car':
+        expect(clue).to_contain_text('cable hangs from the break')
+        expect(clue).to_contain_text('scanner still plots')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
     normal = f'{slug}-{width}.jpg'
     page.screenshot(path=output / normal, quality=91)
     photos = [normal]
-    phone_frames = []
+    frames = []
 
-    def record_phone_frame(zoom_level):
+    def record_frame(zoom_level):
         if muted:
             expect(page.locator('#mute-audio')).to_be_checked()
-        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot',
-                              'cinder-library', 'kestrel-cableway', 'cape-town', 'observatory',
-                              'kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh', 'salt-archive'):
+        if world == 'opal-viaduct' or (touch and world in (
+                'rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot', 'cinder-library',
+                'kestrel-cableway', 'cape-town', 'observatory', 'kiln-arcade', 'rain-gardens',
+                'cloudbell-conservatory', 'marrakesh', 'salt-archive')):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
             size = canvas.evaluate('c=>[c.width,c.height]')
-            phone_frames.append(dict(zoom=zoom_level, size=size, image=filename))
+            frames.append(dict(zoom=zoom_level, size=size, image=filename))
             photos.append(filename)
 
-    record_phone_frame(1)
+    record_frame(1)
     with page.expect_download() as download:
         press('inspect-postcard')
     assert download.value.failure() is None and download.value.suggested_filename == f'arda-{world}-postcard.png'
@@ -390,9 +405,11 @@ def inspect(browser, url, output, width, stop):
         assert detail['y'] == 4.55
     if stop['name'] == 'Dish reader':
         assert detail['y'] == 7.19
+    if stop['name'] == 'Stranded car':
+        assert detail['y'] == 11.5
     if stop['name'] == 'Clinic pulleys':
         assert detail['y'] == 4.45
-    record_phone_frame(2)
+    record_frame(2)
     press('inspect-scenic')
     expect(panel).to_be_hidden()
     press('inspect-scenic-return')
@@ -442,8 +459,8 @@ def inspect(browser, url, output, width, stop):
     result = dict(width=width, touch=touch, revision=revision, world=world, destination=stop['name'],
                   travel=travel, photographs=photos, scenicReturn=True, directOutpostReturn=True,
                   directTourExit=True, postcard=postcard, pageErrors=errors)
-    if phone_frames:
-        result['phoneFrames'] = phone_frames
+    if frames:
+        result['phoneFrames' if touch else 'desktopFrames'] = frames
     if muted:
         result['muted'] = True
     if world == 'stockholm':

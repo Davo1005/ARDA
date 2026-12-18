@@ -141,6 +141,12 @@ if (args is ["--ferry-cover", var web, var capture])
     return 0;
 }
 
+if (args is ["--opal-encounters", var opalRooms, var opalTimes])
+{
+    await EncounterChecks.Write(opalRooms, opalTimes, "opal-viaduct");
+    return 0;
+}
+
 if (args is ["--salt-encounters", var saltRooms, var saltTimes])
 {
     await EncounterChecks.Write(saltRooms, saltTimes, "salt-archive");

@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "opal-viaduct":[
+    {from:"Broken span",name:"Footpath chart",x:4.602,y:0,z:-20.26,yaw:0,
+      clue:"The red footpath on the station chart runs under the arches."},
+    {from:"Span survey",name:"Stranded car",x:14.45,y:0,z:22,yaw:Math.PI+.095,detailHeight:11.5,
+      clue:"A cable hangs from the break. The scanner still plots the car’s path across it."}
+  ],
   "salt-archive":[
     {from:"Salt peaks",name:"Paper drawer",x:30.4,y:0,z:-11.41,yaw:0,lowPanel:true,
       clue:"One of twelve drawers is dark. Its latch holds a folded paper corner."},

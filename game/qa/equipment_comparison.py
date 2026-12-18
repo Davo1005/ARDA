@@ -106,10 +106,14 @@ CAPTURE = """async ({world,poses,canvas,updated})=>{
 }"""
 
 
-def cover_checks(pages, info, pairs, edges):
+def cover_checks(pages, info, pairs, edges, walls):
     masks = []
-    for index, cameras in enumerate(pairs):
-        body = info['cover'][index]
+    bodies = list(info['cover'][:len(pairs)])
+    # A sign can be fixed to an existing building wall outside the cover list.
+    for point in walls:
+        body, = [b for b in info['blocks'] if (b['x'], b['z']) == point]
+        bodies.append(body)
+    for body, cameras in zip(bodies, [*pairs, *walls.values()], strict=True):
         for name in cameras:
             eye = info['poses'][name]
             for crouched in (False, True):
@@ -126,7 +130,7 @@ def cover_checks(pages, info, pairs, edges):
 
 
 def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
-                      tags, select, pairs, edges, validate, filename, method):
+                      tags, select, pairs, edges, validate, filename, method, walls=None):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -150,7 +154,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
             if mode == 'WebGL':
                 report.update(before=old['revision'], after=new['revision'], poses=new['poses'],
                               models=[old['shapes'], new['shapes']], cover=new['cover'])
-                masks = cover_checks(pages, new, pairs, edges)
+                masks = cover_checks(pages, new, pairs, edges, walls or {})
                 report['actorMasks'] = masks
                 for sample in masks:
                     for t in sample['tiers']:

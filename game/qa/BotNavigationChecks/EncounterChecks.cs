@@ -45,6 +45,7 @@ internal static class EncounterChecks
         var label = sectorKey switch {
             "cloudbell-conservatory" => "Cloudbell Conservatory",
             "marrakesh" => "Dyer’s Cut",
+            "opal-viaduct" => "Opal Viaduct",
             "salt-archive" => "Salt Archive",
             null => "",
             _ => throw new ArgumentOutOfRangeException(nameof(sectorKey))
@@ -83,9 +84,11 @@ internal static class EncounterChecks
         var locations = new Dictionary<string,object>();
         var score = new Dictionary<string,int>{{"cyan",0},{"amber",0}};
         int snapshots=0, botHits=0, hostHits=0;
+        var seat = world.Key == "salt-archive" ? new SaltSeatTrace() : null;
         while (clock.Elapsed.TotalSeconds < 90)
         {
             room.Tick();
+            seat?.Observe(room, world, mesh, Math.Round(clock.Elapsed.TotalSeconds, 3));
             while (host.Outbox.TryRead(out var raw))
             {
                 using var json = JsonDocument.Parse(raw);
@@ -155,7 +158,7 @@ internal static class EncounterChecks
         if (pulses.Count!=3 || snapshots==0) throw new InvalidOperationException("Missing bots or states");
         Console.WriteLine($"{sector} {mode} sample {repeat} {snapshots} states, {fired.Count} device users, {botHits} bot-on-bot impacts");
         return new {sector,mode,world.Key,world.MapRevision,sample=repeat,elapsedSeconds=Math.Round(clock.Elapsed.TotalSeconds,3),
-            snapshots,firstObservedSeconds=elapsed,locations,deviceUsers=fired.Count,botToBotImpacts=botHits,
+            amberSeat = seat?.Report(), snapshots,firstObservedSeconds=elapsed,locations,deviceUsers=fired.Count,botToBotImpacts=botHits,
             botToStationaryHostImpacts=hostHits,peakTeamScores=score,activity=activity.Values.Select(a=>a.Report()).ToArray()};
     }
 }
