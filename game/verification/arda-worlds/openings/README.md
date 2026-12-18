@@ -75,8 +75,16 @@ Chrome on Intel UHD 770 ran one keyboard-controlled client and 15 server bots at
 | Rime Ferry | 16.7 / 16.8 | 3.10 | 3.40 | 3.30 |
 | Rosevault repeat | 16.7 / 50.1 | 50.81 | 46.41 | 43.60 |
 
-All tiers admitted the same actor IDs, submitted the same geometry counts per frame and matched static coverage at five sampled views. Visible actor pixels were confirmed on Rosevault and Breakwater. On Rime Ferry up to 14 actors entered the camera frustum but none contributed visible pixels in the five sampled views. A close encounter there still needs a dedicated visibility check.
+All tiers admitted the same actor IDs, submitted the same geometry counts per frame and matched static coverage at five sampled views. Visible actor pixels were confirmed on Rosevault and Breakwater. On Rime Ferry up to 14 actors entered the camera frustum but none contributed visible pixels in the five sampled views. The separate ferry check below isolates one close encounter.
 
 Rosevault reached 195 static draw calls at p95 in the first run. The previous build also reached 195. Its live p95 varied from 16.8 to 66.7 ms across runs. Distinct matches and changing system load limit comparisons across releases. The slow frames on Rosevault warrant further profiling. These results cover one computer and three full-room routes.
 
 [Original runs](load.json) · [Repeat in reverse build order](repeat.json) · [Capture and replay test](../../../qa/frontline_load_check.py)
+
+### Rime Ferry cover check
+
+The [fixed camera test](../../../qa/ferry_cover_check.py) starts five metres west of the target lane. An Amber courier walks and then crouch-walks behind the 1.85 m screen in separate runs. [Server movement](../../../qa/BotNavigationChecks/FerryCover.cs) supplies both tracks. The camera holds its heading while the server independently aims a pulse at the courier's torso on each tick. Bot sight and the targeted pulse agree throughout both runs.
+
+All 22 sampled positions agreed on whether any character pixels were visible across High, Balanced and Low. At the open end, the walking pose contributed 7,576 pixels and the crouched pose contributed 6,948. At the covered end, both contributed zero on every tier. At the edge, a limb or equipment can remain visible when a torso shot is already blocked. The test compares the rig pass at fixed poses and omits nameplates. It covers this screen and one character model. It cannot reconstruct why each actor in the earlier random match was outside the visible image.
+
+[Walking pair](ferry-walk.jpg) · [Crouching pair](ferry-crouch.jpg) · [Per-pose results](ferry.json)

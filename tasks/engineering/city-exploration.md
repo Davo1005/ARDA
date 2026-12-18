@@ -551,10 +551,13 @@ All 24 sectors have paired approach views, a human outpost, a machine installati
 
 All 24 sectors passed the 72 movement trials and all 72 stops on each of desktop and portrait touch. The 78 solids screen 18 more opposing pairs at spawn. The team-swapped races now split first entries 64 to 64 on Rosevault, 66 to 62 on Breakwater and 48 to 80 on Rime Ferry. These are automated first arrivals. The full-room test measured three moving routes on one GPU and reproduced a slow frame interval on Rosevault. [Comparison gallery](../../game/verification/arda-worlds/openings/index.html) · [Measurements and limits](../../game/verification/arda-worlds/openings/README.md) · [Bot races](../../game/verification/arda-worlds/openings/races.json) · [Repeat measurement](../../game/verification/arda-worlds/openings/repeat.json)
 
+### RIME-VISIBILITY · Gameplay and QA
+
+The moving-room sample missed exposed actors on Rime Ferry. A repeatable close encounter now checks server and bot sight while Amber moves behind the tall screen. All three settings drew the courier in the open and hid it behind cover on both tracks. This adds a regression check for the screened lane. [Walking](../../game/verification/arda-worlds/openings/ferry-walk.jpg) · [Crouching](../../game/verification/arda-worlds/openings/ferry-crouch.jpg) · [Results](../../game/verification/arda-worlds/openings/ferry.json)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | ROSEVAULT-FRAMES | Rendering · QA | Investigate the repeated 50.1 ms p95 interval in a 16-seat room. Profile the static pass and actor draws separately, reduce avoidable work and compare the same moving inputs before and after. Keep visible actors, cover and depth occlusion unchanged across settings. |
-| RIME-VISIBILITY | Gameplay · QA | Stage a visible approach and a retreat behind the ferry cover. Verify actual character pixels on all three settings and server line of sight at the same poses. Random moving-room samples caught no visible actors. |
 | EXPOSED-APPROACHES | Level design · Navigation · PM 10 | Improve the seven-opponent opening at Tideglass Works and the 12 m route gap at Reedline Conservatory. Keep access to both gauges and the bird hide. Repeat the swapped-team races and check the remaining five-opponent approach on Breakwater. |

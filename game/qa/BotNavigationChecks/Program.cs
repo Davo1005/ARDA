@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--ferry-cover", var web, var capture])
+{
+    FerryCover.Capture(web, capture);
+    return 0;
+}
+
 if (args.FirstOrDefault() == "--openings")
 {
     if (args.Length is < 3 or > 5) throw new ArgumentException("Pass the baseline publication, output JSON, optional candidate publication and optional candidate navigation report.");

@@ -18,6 +18,8 @@
 
 [24 անցումների համեմատություն](../game/verification/arda-worlds/openings/index.html) · [Թիմերի հասանելիություն և արագություն](../game/verification/arda-worlds/openings/README.md) · [Նախորդ թողարկման 24 տեսարանները](../game/verification/arda-worlds/frontlines/index.html) · [Սկզբնական աշխատանքն ըստ քարտեզի](../game/verification/arda-worlds/frontlines/README.md)։
 
+Rime Ferry-ում [պատնեշի փորձը](../game/verification/arda-worlds/openings/ferry.json) նույն արդյունքն է տվել գրաֆիկայի երեք կարգավորումներով։ Բաց հատվածում կերպարը տեսանելի է, պատնեշի հետևում ամբողջությամբ ծածկվում է։
+
 Հաջորդը չափել ու նվազեցնել Rosevault-ի դանդաղ կադրերի թիվը՝ պահպանելով կերպարների տեսանելիությունը։ Ստուգել Tideglass Works-ի ամենաբաց մեկնարկային դիրքը, որտեղ տեսանելի են յոթ հակառակորդ, և Reedline Conservatory-ի հարթակին հասնելու ուղիների 12 մ տարբերությունը։ Պահպանել չափիչների ու թռչնադիտարանի հին երթուղիները։
 
 ## Բոլոր 24 աշխարհների տեսարժան վայրերը
