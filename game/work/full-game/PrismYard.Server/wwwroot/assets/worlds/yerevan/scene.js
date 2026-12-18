@@ -1,3 +1,4 @@
+import {finishStationMesh} from "./station-meshes.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import {addStationWaitingRoom} from "./waiting-room.js";
 import {addStationWalkSigns} from "./station-walk-signs.js";
@@ -42,8 +43,9 @@ function stationView(camera, eye, context = {}) {
 const finishedPlatform = applyArcadeFinish(applyPlatformLight(applyStationMaterials(platform)));
 const district = applyDistrict(finishedPlatform, districtLayout);
 const {skylineUrl, skylineFallbackMeshIds, ...station} = addPottersLane(furnishStudioRooms(addResidentialStructure(finishExchange(district, districtLayout))));
+const furnishedStation=addStationWaitingRoom(addStationWalkSigns(addClockmakersRoom(station)));
 const fallback = {
-  ...addStationWaitingRoom(addStationWalkSigns(addClockmakersRoom(station))),
+  ...furnishedStation, meshes:furnishedStation.meshes.map(finishStationMesh),
   viewFaces:stationView
 };
 

@@ -645,10 +645,21 @@ The [long-room check](../../game/verification/arda-worlds/folio/encounters.json)
 
 [Other side](../../game/verification/arda-worlds/loom/index.html#17) now faces along the return ramp on every map. The two approaches in Dyer’s Cut point toward the heron tilework and the water meter. [All 144 traversals](../../game/verification/arda-worlds/loom/crossings.json) passed, including the shorter approaches by walls. [Keyboard](../../game/verification/arda-worlds/loom/tour-1120.json) and [touch](../../game/verification/arda-worlds/loom/tour-320.json) preserve the side through a district visit. [Reproduction](../../context/TECHNICAL.md#loom-checks).
 
+## Transfer · December 18
+
+CO accepted the [24-sector review](../../game/verification/arda-worlds/transfer/README.md). The [atlas](../../game/verification/arda-worlds/transfer/index.html#24) opens at Rosevault. Use **Latest changes** on either station approach to see where the luggage moved. [Reproduction](../../context/TECHNICAL.md#transfer-checks).
+
+| Ticket | Owner and review | Result |
+|---|---|---|
+| ROSE-COST | Rendering · Art | [Station geometry](../../game/verification/arda-worlds/transfer/rose.json) saved 86,370 submitted vertices in isolation. With the relocated benches, cases and cart the net saving is 86,178. The crossing lane has zero furniture faces in its clearance volume. |
+| DYE-CONTACT | Navigation · Gameplay | [Six rooms](../../game/verification/arda-worlds/transfer/contact.json) had active patrols but no visible opponent in range through 14 s. Retain the 22 m rule and the existing layout. |
+| COIL-SUBMISSIONS | Rendering · QA | [Grouped paving finishes](../../game/verification/arda-worlds/transfer/coil.json) took 907 calls down to 779 over 20 views. Rail pier occlusion, shadows and storefront pixels matched. |
+| OUTER-WORKS | Art · Level design | [Eleven landmarks](../../game/verification/arda-worlds/transfer/perimeter.json) remain at least 6.218 m beyond ten play areas. The 48 crossing clues describe the view in each direction. All 286 recorded walks and 144 crossing tests passed. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| ROSE-COST | Rendering · Art | Attribute [Rosevault’s 2,814,252 submitted vertices](../../game/verification/arda-worlds/loom/views.json) over 20 views. Start by measuring the station and clockmaker. Keep the pottery walk, arch silhouettes, interior light and player visibility. |
-| DYE-CONTACT | Navigation · Gameplay | Compare [sampled bot movement](../../game/verification/arda-worlds/loom/activity.json) and sight distance before the first impact. Isolate route choice, aim and range. Keep the zero exposure and 0.008 s centre gap when testing alternatives. |
-| COIL-SUBMISSIONS | Rendering · QA | Investigate Coil Market’s 907 calls over 20 views. Check material changes, storefront visibility and the overhead rail in all detail tiers. Keep the same camera poses for both runs. |
+| ROSE-IMPORT | Rendering · QA | Recheck the [87.9 ms station preparation sample](../../game/verification/arda-worlds/transfer/rose.json) with six fresh browser contexts per build. Separate the carriage from masonry. Compare first playable frame and mesh preparation. Keep the same station pixels, shadows, actor masks, luggage clearance and signed walks. |
+| SALT-DISTANCE | Art · Rendering | The salt works added 28,515 submitted vertices across 20 views, the largest increase in this review. Inspect the rear faces of the bins and collectors. Preserve the level strips, missing panels and shadows at all three detail settings and 3×. |
+| SIGNAL-READ | Level design · QA | Review the [13 remaining exposed pairs](../../game/verification/arda-worlds/transfer/balance.json) from both ends, starting at Switchyard. Try a sight screen outside the signed walks. Ship only with improved first sight, working bypasses, unchanged path frames and paired bot races. |

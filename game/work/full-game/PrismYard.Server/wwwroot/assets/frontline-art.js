@@ -1,3 +1,4 @@
+import {addOuterWorks} from "./outer-works.js";
 import {addFolioSite,bookCase,evacCab,waterPost} from "./folio-works.js";
 import {addCrownSite,crownScreen} from "./glass-crown.js";
 import {addCanopySite,canopyScreen,canopyTreads} from "./canopy-works.js";
@@ -932,6 +933,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
   if(key==="cloudbell-conservatory")addCrownSite(scene,drum);
   addCanopySite(scene,key,drum);
   addFolioSite(scene,key,drum);
+  addOuterWorks(scene,arena);
   overhead(scene,arena);
   dressed.set(base,scene);
   return scene;

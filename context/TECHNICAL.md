@@ -21,17 +21,17 @@ python tools/run_local.py --check-drafts
 python tools/run_local.py --port 5081
 ```
 
-Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Dyer’s Cut](http://127.0.0.1:5081/?world=marrakesh), skip the film and select **Explore world → Visit front line**. Choose **Visit crossing** for the heron wall, then **Other side** for the water meter. The [comparison page](../game/verification/arda-worlds/loom/index.html#17) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
+Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Rosevault](http://127.0.0.1:5081/?world=yerevan), skip the film and select **Explore world → Visit front line**. Choose **Visit crossing** for the station clock, then **Other side** for the porter’s cart. The [comparison page](../game/verification/arda-worlds/transfer/index.html#24) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
 
 Windows supplies SQLite. On Linux, install the system SQLite 3 library and run the launcher with `python3`. The launcher sets loopback mail and uses `ARDA/local-game` beneath the user's local application data directory. A separate trial can use `--data-dir .local-check/test-profile`. Direct Windows starts without path overrides use `PrismYard/full-game` instead. Browser preferences and journals depend on the browser profile and origin, including the port. Keep private data outside Git.
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
-### Loom checks
+### Transfer checks
 
-The [current release](../game/verification/arda-worlds/loom/README.md) adds both crossing approaches to every [tour](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js). Dyer’s Cut has two wall markers in [canopy-works.js](../game/work/full-game/PrismYard.Server/wwwroot/assets/canopy-works.js), a deck at (−20.125, −1.75) in the [shared layout](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json) and a 0.75 m return run-up. The last metre beyond this ramp ends beside a house. The [route checker](../game/work/full-game/checks/CityDistrictRoutes/FrontlineRoutes.cs) validates grid anchors and still walks to the exact off-grid entrance and exit.
+The [release report](../game/verification/arda-worlds/transfer/README.md) compares the current game with Loom at `92f7d23`. [Outer works](../game/work/full-game/PrismYard.Server/wwwroot/assets/outer-works.js) adds 11 installations outside ten arenas. [Station mesh finishing](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/yerevan/station-meshes.js) runs once on import. Measure it separately from rendering and network time. The [perimeter test](../game/qa/frontline_perimeter_check.py) compares original platform clutter with the cleared lane and checks both market views for visual equality.
 
-Use a fresh output directory from the repository root. The two .NET projects build against the local server. The final race command reads Folio’s results from the committed Loom receipt and recomputes the candidate locally. This avoids needing a previous binary or local database. Never compare DLL hashes across unrelated builds as a proxy for map parity. Check the world revisions in the HTTP catalogue against [crossings.json](../game/verification/arda-worlds/loom/crossings.json).
+Use a fresh output directory from the repository root. The two .NET projects build against the local server. The final race command reads Loom’s results from the committed Transfer receipt and recomputes the candidate locally. This avoids needing a previous binary or local database. Never compare DLL hashes across unrelated builds as a proxy for map parity. Check the world revisions in the HTTP catalogue against [crossings.json](../game/verification/arda-worlds/transfer/crossings.json).
 
 ```text
 dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
@@ -39,21 +39,34 @@ dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release --
 dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --folio-access .local-check/review .local-check/pier.json
 dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --canopy-access .local-check/review .local-check/access.json
 dotnet run --project game/qa/BotNavigationChecks -c Release -- .local-check/review/wwwroot .local-check/navigation.json
-dotnet run --project game/qa/BotNavigationChecks -c Release -- --openings --suite canopy game/verification/arda-worlds/loom/races.json .local-check/races.json .local-check/review .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release -- --openings game/verification/arda-worlds/transfer/races.json .local-check/races.json .local-check/review .local-check/navigation.json
 dotnet run --project game/qa/BotNavigationChecks -c Release -- --encounters .local-check/review .local-check/encounters.json
 ```
 
-The last command observes three bots and a stationary host in two 90-second classic rooms per sector for Cinder Library and Dyer’s Cut. Wall-clock event times vary. The first sight sample is an unrestricted torso ray. The first impact requires a server event. The canopy suite includes Dyer’s Cut. The activity section of the encounter report counts horizontal advances over 1 cm and up to 1.5 m between snapshots. Archive the initial build and its timings separately when the server assembly changes.
+The last command observes three bots and a stationary host in two 90-second classic rooms per sector for Cinder Library and Dyer’s Cut. Wall-clock event times vary. The first sight sample is an unrestricted torso ray. The first impact requires a server event. The default opening suite compares Rosevault, Breakwater and Rime Ferry. The separate encounter command is optional. The activity section of the encounter report counts horizontal advances over 1 cm and up to 1.5 m between snapshots. Archive the initial build and its timings separately when the server assembly changes.
 
 For a browser check, start the Python launcher on 5081 and install Playwright for Python with Chrome available. Run these from the root. Both tour phases use the committed poses as an independent reference. The second URL is only used for paired image capture in the frames phase. The commands write new receipts locally.
 
 ```text
-python -c "from pathlib import Path; import shutil; p=Path('.local-check/tour'); p.mkdir(parents=True,exist_ok=True); [shutil.copyfile(Path('game/verification/arda-worlds/folio')/name,p/name) for name in ('crossings.json','districts.json')]"
+python -c "from pathlib import Path; import shutil; p=Path('.local-check/tour'); p.mkdir(parents=True,exist_ok=True); [shutil.copyfile(Path('game/verification/arda-worlds/transfer')/name,p/name) for name in ('crossings.json','districts.json')]"
 python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/tour --phase desktop --districts
 python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/tour --phase phone --districts
 ```
 
-To regenerate crossing pairs against a local pre-Frontlines build on 5082, run `python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/tour --phase frames --both-sides --original`. Without that second build, the keyboard and touch checks above use the committed pairs.
+To regenerate crossing pairs against a local pre-Frontlines build on 5082, run `python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/tour --phase frames --both-sides --original`. Without that second build, the keyboard and touch checks above use the committed pairs. Use separate scratch folders for gallery regeneration and comparisons with Loom.
+
+With Loom published to `.local-check/loom` and running on port 5083, run the following additional comparisons. Use the same browser and machine for both builds. The path test needs Node.js. The replay command only needs the new build and an unused scratch directory. It compares WebGL submission modes in that build.
+
+```text
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/loom/wwwroot .local-check/review/wwwroot .local-check/paths.json --all
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot
+python game/qa/frontline_perimeter_check.py http://127.0.0.1:5081 http://127.0.0.1:5083 .local-check/perimeter
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/bench --world yerevan --output .local-check/performance.json --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+### Loom checks
+
+The [Loom release](../game/verification/arda-worlds/loom/README.md) adds both crossing approaches to every [tour](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js). Dyer’s Cut has two wall markers in [canopy-works.js](../game/work/full-game/PrismYard.Server/wwwroot/assets/canopy-works.js), a deck at (−20.125, −1.75) in the [shared layout](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json) and a 0.75 m return run-up. The last metre beyond this ramp ends beside a house. The [route checker](../game/work/full-game/checks/CityDistrictRoutes/FrontlineRoutes.cs) validates grid anchors and still walks to the exact off-grid entrance and exit.
 
 ### Folio checks
 

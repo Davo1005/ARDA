@@ -8,7 +8,7 @@ CO coordinates the team in the founder's single visible chat and reports in Arme
 
 Verify both teams' routes, cover and collisions, bot movement, sightlines, rendering costs and before/after views. Record the results and remaining limits with the task. Push verified game and context changes together to GitHub under the founder's standing instruction. Public game hosting remains separate.
 
-The [Loom release](../game/verification/arda-worlds/loom/README.md) adds the return approach in all 24 sectors. The western crossing in Dyer’s Cut moved 0.280 m, with all guided walks and cloth sightlines retained. Keep the normal Switchyard starts and the pilot gangway. Thirteen opposing pairs still have an opening line. Human match outcomes remain unmeasured. [Next work](../tasks/engineering/city-exploration.md#next-in-line) starts with Rosevault’s high geometry cost.
+The [Transfer release](../game/verification/arda-worlds/transfer/README.md) clears the Rosevault crossing, gives every approach a landmark clue and adds scenery beyond ten arena boundaries. Keep Loom’s collision layout, bot acquisition distance and movement rules. Six [Dyer’s Cut observations](../game/verification/arda-worlds/transfer/contact.json) traced quiet openings to range and occlusion along active patrols. The longer range trial stayed in an isolated test. Rendering will measure station loading separately from steady play.
 
 ## December 15 city work
 
@@ -62,4 +62,3 @@ On December 14 the founder resumed local work in one CO chat. All ten furnished 
 | Product economics | CFO → Biz Lead/Fin. Pass and test purchases have actual QA receipts. Monthly hosting cost still needs measured use and a billed provider rate. [Economy decision](../finance/monetization-decision.md) · [Ten worlds and workload](../finance/arda-ten-worlds.md). |
 | Production rights | Legal Lead reviews provenance and the scope of publication. Keep the film credits, asset records and original design references with their corresponding sources. |
 | Release | CO and CTO. The founder paused work; prior standing assignments and local timers are historical. When directed to resume, start with the named ticket and its QA owner. Publishing this Git repository was a source handoff. Public game hosting and the native release stages are separate decisions. |
-

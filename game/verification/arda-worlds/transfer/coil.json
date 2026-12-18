@@ -1,0 +1,367 @@
+{
+  "world": "tokyo",
+  "name": "Coil Market",
+  "baselineCommit": "92f7d23",
+  "baselineRevision": "9ab8aa4a378c977b83edac1892982d65562a3d8642adb3a00ea0206117648c0a",
+  "method": "Chrome on loopback with the immutable Loom publication. Substitute only the candidate Tokyo modules on requests. Count actual drawArrays and multiDrawArraysWEBGL submissions after texture decode at matching camera and eye height (y + 1.33 m). Draw-order changes are limited to pavement material registration. Times and GPU power were not measured.",
+  "browser": "159.0.8154.107",
+  "source": {
+    "east-paving.js": {
+      "baselineSha256": "94c706f3100692d46ef2cf57418d1743bfeb3cf2a3d6b8d55a7da489ef3ee840",
+      "candidateSha256": "929705324e0fac04a8136a993b14392a4925fa4229997158a8949f3f174471ca"
+    },
+    "market-window-light.js": {
+      "baselineSha256": "a28b93353ed21a47ac3f46ee1a1b1e79726d8090dc72eb1bff12bc6fb106063c",
+      "candidateSha256": "144dd537f0c17cb0c9327d708fb8fac2f3b68f71ea1c5b0824263360d6b80f7d"
+    }
+  },
+  "fixedViews": {
+    "resolution": [
+      480,
+      270
+    ],
+    "order": [
+      "High",
+      "Balanced",
+      "Low",
+      "3x High"
+    ],
+    "frames": 20,
+    "cameras": [
+      {
+        "name": "Courier truck",
+        "x": -3.062,
+        "y": 0,
+        "z": -20.318,
+        "yaw": -0.174533,
+        "beforeCalls": [
+          60,
+          60,
+          60,
+          49
+        ],
+        "afterCalls": [
+          48,
+          48,
+          48,
+          44
+        ]
+      },
+      {
+        "name": "Raised crossing",
+        "x": -3.5,
+        "y": -0.04,
+        "z": 6.75,
+        "yaw": 3.141592653589793,
+        "beforeCalls": [
+          44,
+          44,
+          44,
+          37
+        ],
+        "afterCalls": [
+          34,
+          34,
+          34,
+          34
+        ]
+      },
+      {
+        "name": "Survey array",
+        "x": 7.796,
+        "y": 0.025,
+        "z": 19.933,
+        "yaw": -2.7924310695254793,
+        "beforeCalls": [
+          57,
+          57,
+          57,
+          49
+        ],
+        "afterCalls": [
+          45,
+          45,
+          45,
+          37
+        ]
+      },
+      {
+        "name": "Deck forward",
+        "x": -3.5,
+        "y": 1.1,
+        "z": 0,
+        "yaw": 3.141592653589793,
+        "beforeCalls": [
+          35,
+          35,
+          35,
+          29
+        ],
+        "afterCalls": [
+          33,
+          33,
+          33,
+          29
+        ]
+      },
+      {
+        "name": "Deck reverse",
+        "x": -3.5,
+        "y": 1.1,
+        "z": 0,
+        "yaw": 6.283185307179586,
+        "beforeCalls": [
+          43,
+          43,
+          43,
+          26
+        ],
+        "afterCalls": [
+          43,
+          43,
+          43,
+          26
+        ]
+      }
+    ],
+    "totals": {
+      "before": {
+        "withMultiDraw": {
+          "calls": 907,
+          "ranges": 1817,
+          "vertices": 2172585
+        },
+        "withoutMultiDraw": {
+          "calls": 1429,
+          "ranges": 1429,
+          "vertices": 2485161
+        },
+        "byFirstMaterialOfDraw": {
+          "tintedFootways": 176,
+          "eastInlays": 110,
+          "other": 621
+        }
+      },
+      "after": {
+        "withMultiDraw": {
+          "calls": 779,
+          "ranges": 1689,
+          "vertices": 2172585
+        },
+        "withoutMultiDraw": {
+          "calls": 1301,
+          "ranges": 1301,
+          "vertices": 2485161
+        },
+        "byFirstMaterialOfDraw": {
+          "tintedFootways": 69,
+          "eastInlays": 89,
+          "other": 621
+        }
+      }
+    },
+    "verticesPreservedEachFrame": true,
+    "identicalRgbaFrames": 20,
+    "identicalRgbaWithExtensionDisabled": 20,
+    "rgbaSequenceFingerprint": "008e24e9aa8c068fed5721218ea97bf2c6c89cf5cc2f7f7e6ca89c82aa453a78"
+  },
+  "isolation": {
+    "footwayOnly": {
+      "calls": 800,
+      "ranges": 1710,
+      "vertices": 2172585
+    },
+    "combinedReductionPercent": 14.11
+  },
+  "extraViews": {
+    "cameras": [
+      {
+        "name": "street",
+        "x": 3.265,
+        "y": 0,
+        "z": 11.698,
+        "yaw": -3.11475
+      },
+      {
+        "name": "landmark",
+        "x": 0,
+        "y": 0,
+        "z": -16,
+        "yaw": 0.0
+      },
+      {
+        "name": "detail",
+        "x": -8.6,
+        "y": 0,
+        "z": -3.55,
+        "yaw": 0
+      },
+      {
+        "name": "vehicle",
+        "x": -3.062,
+        "y": 0,
+        "z": -20.318,
+        "yaw": -0.174533
+      },
+      {
+        "name": "under-the-railway",
+        "x": 0,
+        "z": 3,
+        "y": 0,
+        "yaw": 0.27
+      },
+      {
+        "name": "market-tea-house",
+        "x": 37.0,
+        "z": 10.0,
+        "y": 0,
+        "yaw": 0.27
+      },
+      {
+        "name": "market-print-workshop",
+        "x": 48.0,
+        "z": 10.0,
+        "y": 0,
+        "yaw": 0.27
+      },
+      {
+        "name": "market-fish-hall",
+        "x": 39.0,
+        "z": -4.5,
+        "y": 0,
+        "yaw": 0.27
+      },
+      {
+        "name": "printmakers-kitchen",
+        "x": 46.5,
+        "z": 23,
+        "y": 0,
+        "yaw": 0.27
+      },
+      {
+        "name": "printmakers-tatami",
+        "x": 50.7,
+        "z": 22,
+        "y": 0,
+        "yaw": 0.27
+      },
+      {
+        "name": "lantern-court",
+        "x": 48.75,
+        "z": -5.05,
+        "y": 0,
+        "yaw": 0.27
+      },
+      {
+        "name": "umbrella-repair-yard",
+        "x": 48.72,
+        "z": -10.75,
+        "y": 0,
+        "yaw": 0.27
+      },
+      {
+        "name": "east shop threshold",
+        "x": 14.89,
+        "y": 0,
+        "z": 4.1,
+        "yaw": 0
+      },
+      {
+        "name": "potter forecourt",
+        "x": -6,
+        "y": 0,
+        "z": 10,
+        "yaw": -1.5708
+      }
+    ],
+    "staticFrames": 56,
+    "staticResolution": [
+      480,
+      270
+    ],
+    "sameStaticRGBA": 56,
+    "staticRGBASeries": "4dc77f13d75a23f300b82217d6d71b6729d921501704356ebb93bb9a2a907a45",
+    "beforeSubmissions": {
+      "calls": 2377,
+      "ranges": 4486,
+      "vertices": 4759314
+    },
+    "afterSubmissions": {
+      "calls": 2227,
+      "ranges": 4338,
+      "vertices": 4759314
+    },
+    "composedFrames": 42,
+    "composedResolution": [
+      800,
+      450
+    ],
+    "sameComposedRGBA": 42,
+    "composedRGBASeries": "83c263e978367405476dba3c5f7e5c1e71d3f2d2ffac010e2286daa75c29a4b3",
+    "softwareCanvas2D": {
+      "matchingFrames": 42,
+      "resolution": [
+        800,
+        450
+      ],
+      "rgbaSequenceFingerprint": "307327a489c0fda7f2dc790c3b6f5f8c2aa23d3cbfd055a463408275dbd58226"
+    }
+  },
+  "sceneIdentity": {
+    "meshes": "51046bd704c13dd03d24a165cd65e5eaf084ad4e5c1dfe578d03961f4d8b6715",
+    "instances": "6c4d3e374f6ad48ceb9d6ecb3ffd17ade8297a8a991e25a0a0c75d0424159988",
+    "canonicalMaterials": "a342b243ed4b613109f941b1657aed8626f20957087e4f1aa4404c65a2559125",
+    "lightingAtmosphereAndFrontline": "cf62f125f088378b28dbcbce93078cd138a8468fc6fa76e4f98bbaed3f9c5c09",
+    "bakedSunlight512Squared": "f3411359ef7850ebfc09dbd147f33cc68a6042be388b57efd100a04e6c9a7754"
+  },
+  "railPierActors": {
+    "camera": {
+      "id": "observer",
+      "x": -8.6,
+      "y": 0,
+      "z": -3.55,
+      "yaw": 0
+    },
+    "resolution": [
+      480,
+      270
+    ],
+    "detail": [
+      1,
+      0.5,
+      0
+    ],
+    "targets": {
+      "hidden": {
+        "x": -8.6,
+        "z": 1.28,
+        "crouching": true,
+        "visibleAndUncoveredPixels": [
+          0,
+          3290
+        ]
+      },
+      "edge": {
+        "x": -7.94,
+        "z": 1.28,
+        "crouching": false,
+        "visibleAndUncoveredPixels": [
+          749,
+          3924
+        ]
+      },
+      "exposed": {
+        "x": -7,
+        "z": 0.8,
+        "crouching": false,
+        "visibleAndUncoveredPixels": [
+          5076,
+          5076
+        ]
+      }
+    },
+    "matchedDepthCases": 9,
+    "matchedCoveredAndClearedRGBA": 18,
+    "rgbaSequenceFingerprint": "4036ae43c439f6ee5f0bb407a8c935a3027ca711445f8cd90c5c2d5a40313181"
+  }
+}

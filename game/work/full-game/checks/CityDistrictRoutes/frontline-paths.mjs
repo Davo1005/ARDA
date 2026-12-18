@@ -1,12 +1,13 @@
 // Compare the same authored walks on two publications. Pass their wwwroot folders.
-// After the JSON report path, --folio also replays the library and harbor on an unchanged layout.
+// After the report path, --folio includes the library and harbor even on an
+// unchanged layout. --all also checks authored paths on art-only releases.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 
 const [prior, current, report, suite] = process.argv.slice(2);
-assert.ok(!suite || suite === "--folio", "Optional route suite: --folio");
+assert.ok(!suite || ["--folio","--all"].includes(suite), "Optional route suite: --folio or --all");
 const read = name => JSON.parse(fs.readFileSync(name, "utf8"));
 const archive = new URL("../../../../verification/arda-worlds/", import.meta.url);
 const guides = {
@@ -73,7 +74,7 @@ function addPlaces(routes, key, map) {
 for (const [key, front] of Object.entries(builds[1].sectors)) {
   const old = builds[0].sectors[key];
   const folio = suite === "--folio" && (key === "cinder-library" || key === "harbor");
-  if (!folio && JSON.stringify([old.cover, old.walkSurfaces]) === JSON.stringify([front.cover, front.walkSurfaces])) continue;
+  if (suite !== "--all" && !folio && JSON.stringify([old.cover, old.walkSurfaces]) === JSON.stringify([front.cover, front.walkSurfaces])) continue;
   // The depot is assembled in code and has no JSON walk definitions.
   if (key === "depot" && !fs.existsSync(path.join(prior, "assets/maps/depot.json"))) continue;
   const maps = builds.map(b => layout(b, key));

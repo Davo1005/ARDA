@@ -110,10 +110,12 @@ function portersCart(model,x,z) {
 export function platformDetails() {
   const model=mesh("platform-clock-benches-and-concourse");
   clock(model);
-  for(const z of [-13.2,-5.4,5.4,14.2])bench(model,-6.29,z);
-  caseOnPlatform(model,-5.37,-8.1,.80,.53,.35);
-  caseOnPlatform(model,-5.66,-7.62,.47,.59,.26);
-  portersCart(model,-5.15,2.3);
+  // Use the arcade bays between the columns. The central strip carries
+  // the raised crossing and both ground approaches, including the cart end.
+  for(const z of [-12.8,-5.4,6.1,14.2])bench(model,-7.64,z);
+  caseOnPlatform(model,-7.44,-8.1,.80,.53,.35);
+  caseOnPlatform(model,-7.83,-7.62,.47,.59,.26);
+  portersCart(model,-7.61,2.15);
   farConcourse(model);
   return model;
 }

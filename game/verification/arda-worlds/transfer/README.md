@@ -1,0 +1,64 @@
+# Transfer · 18 December 2026
+
+In Rosevault the station clock now frames a clear path over the ramp. Porters have left their cases and cart in the arch bays, freeing the deck from both directions. Across ten more sectors, surviving utilities, damaged transport and improvised power supplies mark the way home. Each of the 48 approaches now describes a landmark the player faces.
+
+[Open the crossing atlas](index.html#24) from a local checkout. Select **First side**, **Other side** or **District**. Drag the divider or use the arrow keys. The default pairs compare the game before Frontlines (`568ef29`) with Transfer. **Latest changes** switches 15 approaches to the previous release, [Loom](../loom/README.md) (`92f7d23`). Both market controls should look identical. For the live view choose **Explore world → Visit front line → Visit crossing → Other side**.
+
+[Station, first side](approach-rosevault.jpg) · [Station, return](approach-rosevault-return.jpg) · [Phone](visit-24-320.png) · [Desktop](visit-24-1120.png) · [Test commands](../../../../context/TECHNICAL.md#transfer-checks)
+
+## What changed on each route
+
+The view columns link to all 72 [crossing](crossings.json) and [district](districts.json) pairs. The last column lists [comparisons with Loom](perimeter.json). Each exposure uses the same camera in both builds. Calls and vertices are totals over the [same 20 renders per sector](views.json) on each build. A plus sign means the new scene costs more.
+
+| Sector | First side | Other side | District | Δ calls | Δ vertices | Latest changes |
+|---|---|---|---:|---:|---:|---|
+| [Switchyard](index.html#1) | [Keep the red carriage on your left. The signal box is straight ahead.](crossing-01.jpg) | [Look for the truss behind the booth. The crane clock hangs above the gap.](return-01.jpg) | [View](district-switchyard.jpg) | 0 | 0 | — |
+| [Parallax](index.html#2) | [The patched aerial stands beyond the blue shelter. Keep the dish on your right.](crossing-02.jpg) | [Follow the snow fence toward the split in the ridge.](return-02.jpg) | [View](district-parallax.jpg) | 0 | 0 | — |
+| [Breakwater](index.html#3) | [The tug feeds the tank past the mooring posts. Look for the hose over the water.](crossing-03.jpg) | [The striped lighthouse marks the far side of the pilot landing.](return-03.jpg) | [View](district-breakwater.jpg) | 0 | 0 | — |
+| [Kiln Arcade](index.html#4) | [Head toward the tall brick stack. The rescue screens are beside the red paving.](crossing-04.jpg) | [Keep the casting shed on your left and follow the red paving back.](return-04.jpg) | [View](district-kiln-arcade.jpg) | 0 | 0 | — |
+| [Rain Gardens](index.html#5) | [Look for the three seed cases beside the nursery. The collector is above them.](crossing-05.jpg) | [The row of pruned trees marks the outside of the wet garden.](return-05.jpg) | [View](district-rain-gardens.jpg) | 0 | 0 | — |
+| [Salt Archive](index.html#6) | [Follow the sloping conveyor to the three salt bins. Watch the level strips.](crossing-06.jpg) | [The middle collector has lost half its panels. The crew salvaged them for the radio.](return-06.jpg) | [View](district-salt-archive.jpg) | +12 | +28,515 | [first](approach-salt-archive.jpg) · [return](approach-salt-archive-return.jpg) |
+| [Tideglass Works](index.html#7) | [Look for the flag over the two sluice gates. One gate is jammed halfway up.](crossing-07.jpg) | [Follow the rusted plates back past the pump shed.](return-07.jpg) | [View](district-tideglass-works.jpg) | 0 | +4,236 | [first](approach-tideglass-works.jpg) |
+| [Reedline Conservatory](index.html#8) | [Keep the low growing shed on your right. The nursery carts are across the yard.](crossing-08.jpg) | [Three glass fans mark the seed house beyond the reeds.](return-08.jpg) | [View](district-reedline-conservatory.jpg) | +4 | +17,796 | [return](approach-reedline-conservatory-return.jpg) |
+| [Opal Viaduct](index.html#9) | [Find the stranded rail car above the arches. A cable hangs from the broken span.](crossing-09.jpg) | [Use the tunnel mouth below the suspension cables to line up the return.](return-09.jpg) | [View](district-opal-viaduct.jpg) | +14 | +19,851 | [first](approach-opal-viaduct.jpg) |
+| [Cinder Library](index.html#10) | [The patched mast leans over the copper dome of the manuscript vault.](crossing-10.jpg) | [The wheel over the bindery door marks the other end of the court.](return-10.jpg) | [View](district-cinder-library.jpg) | +13 | +21,456 | [first](approach-cinder-library.jpg) |
+| [Saffron Tideworks](index.html#11) | [Aim for the gap between the loading cranes. A cabin still hangs from the line.](crossing-11.jpg) | [The brine wheel stands beside the clinic. The old channel still feeds it.](return-11.jpg) | [View](district-saffron-tideworks.jpg) | +4 | +5,658 | [return](approach-saffron-tideworks-return.jpg) |
+| [Cloudbell Conservatory](index.html#12) | [Look above the ridge. One of the three wind turbines is missing a blade.](crossing-12.jpg) | [Keep the long greenhouse on your right and head back toward the garden.](return-12.jpg) | [View](district-cloudbell-conservatory.jpg) | 0 | +13,620 | [first](approach-cloudbell-conservatory.jpg) |
+| [Kestrel Cableway](index.html#13) | [Follow the overhead cable toward the station and its dark gate.](crossing-13.jpg) | [The cable rises between the pines to the old rock face.](return-13.jpg) | [View](district-kestrel-cableway.jpg) | 0 | 0 | — |
+| [Spindle Quay](index.html#14) | [The timber ramp faces the sail loft. The water crew left the passage open.](crossing-14.jpg) | [The patrol hull is still in its repair cradle. Look for the red light on the mast.](return-14.jpg) | [View](district-spindle-quay.jpg) | +6 | +6,144 | [return](approach-spindle-quay-return.jpg) |
+| [Coalclay](index.html#15) | [The loading door at the end of the brick lane faces the truck yard.](crossing-15.jpg) | [Three kilns are still hot beyond the lane. Follow the line of glowing doors.](return-15.jpg) | [View](district-coalclay.jpg) | +2 | +20,892 | [return](approach-coalclay-return.jpg) |
+| [Cerulean Lift](index.html#16) | [The tiled edge of the market leads out toward the water.](crossing-16.jpg) | [Follow the diamond pattern into the lane beneath the clock tower.](return-16.jpg) | [View](district-cerulean-lift.jpg) | 0 | 0 | — |
+| [Dyer’s Cut](index.html#17) | [The heron marks the dyers’ hidden water supply.](crossing-17.jpg) | [The water meter faces the old pottery. Machines control both tanks.](return-17.jpg) | [View](district-dyer’s-cut.jpg) | 0 | 0 | — |
+| [Ink Junction](index.html#18) | [Follow the brick cutting to the two amber chevrons.](crossing-18.jpg) | [The clock above the brick wall marks the return to the tram stop.](return-18.jpg) | [View](district-ink-junction.jpg) | 0 | 0 | — |
+| [Frostwheel](index.html#19) | [Keep the high brick wall on your left. The loading shed closes off the far end.](crossing-19.jpg) | [The covered market and its wheel mark the end of the brick lane.](return-19.jpg) | [View](district-frostwheel.jpg) | 0 | 0 | — |
+| [Resonance](index.html#20) | [The charge bank stands between the palm trees. The clinic is beyond it.](crossing-20.jpg) | [Follow the railing past the benches toward the machine tower.](return-20.jpg) | [View](district-resonance.jpg) | 0 | 0 | — |
+| [Glaze Circuit](index.html#21) | [Look for the three tiers of glowing kiln windows beyond the end of the wall.](crossing-21.jpg) | [Head back along the cream wall, with the dark hillside ahead.](return-21.jpg) | [View](district-glaze-circuit.jpg) | +2 | +14,154 | [first](approach-glaze-circuit.jpg) |
+| [Rime Ferry](index.html#22) | [Walk toward the striped post. The timber landing follows the water.](crossing-22.jpg) | [Look for the gap between the two waterfront storehouses.](return-22.jpg) | [View](district-rime-ferry.jpg) | 0 | 0 | — |
+| [Coil Market](index.html#23) | [The vending machine stands beside the support for the overhead rail.](crossing-23.jpg) | [Follow the underside of the track toward the two machines beside the market.](return-23.jpg) | [View](district-coil-market.jpg) | -128 | 0 | [first](approach-coil-market.jpg) · [return](approach-coil-market-return.jpg) |
+| [Rosevault](index.html#24) | [Walk under the clock. The luggage is stacked by the arches beside the ramp.](crossing-24.jpg) | [The porter’s cart is beside the entrance. Keep the arches on your right.](return-24.jpg) | [View](district-rosevault.jpg) | 0 | -86,178 | [first](approach-rosevault.jpg) · [return](approach-rosevault-return.jpg) |
+
+## Space and visibility
+
+- **Station clearance.** The [lane test](../../../qa/frontline_perimeter_check.py) includes the run-ups and a 17.5 cm lateral margin per side. Furniture bounds overlapping the lane fell from 226 faces to zero, and vertices inside it fell from 264 to zero. All 2,672 furniture vertices remain. The fix moves visible props. Collision and ramp geometry stayed fixed.
+- **Perimeter.** The closest vertex among eleven new [structures](../../../work/full-game/PrismYard.Server/wwwroot/assets/outer-works.js) was 6.218 m outside the play area. The two ends of Salt Archive face distinct installations. The other nine sectors gained one each. These structures are scenery beyond the map boundary.
+- **Routes.** The [24 route reports](routes.json) and [opening sightlines](balance.json) match Loom. Both teams have access to the ramps and ground bypasses. There are 128 cover pieces, 384 starting positions and 13 visible pairs out of 1,536 at spawn. Seventeen sectors have zero exposed pairs. The [pier and rail checks](pier.json) covered 176 doorway and 34 rail round trips. The [Canopy checks](access.json) added 128 return trips.
+- **Movement.** All 144 crossing trips passed, walking, running and crouching in each direction. The [recorded walks](paths.json) cover 286 directed paths on the 22 maps with authored paths, matching all 196,022 movement frames. A separate guide replay covered 19 walks, 63 stops and 7,387 camera frames. The native route test covers all 24 maps.
+- **Bots.** The [server check](races.json) passed 2,368 navigation trips, 96 deck rays and 22 pulse geometry checks in a run including 31 rooms. The summaries of all three opening comparisons matched Loom across 128 controlled races each in Rosevault, Breakwater and Rime Ferry per build. These checks leave human match balance unmeasured.
+- **Dyer’s Cut.** The [Loom diagnostic](contact.json) found no visible opponent within 22 m in 2,247 sampled ticks across six rooms through 14 s. Patrols continued. A longer range shortened first contact in a separate experiment. The release preserves the existing rule and crossing position.
+- **Controls.** At [1,120 px](tour-1120.json) and [320 px](tour-320.json) the tour visited 72 stops per viewport, changed sides in every sector and kept the camera and zoom on return. [Audio](audio.json) starts with ambience and steps off, retains the player’s choice, respects mute and stops when the page is hidden.
+
+## Rendering and limits
+
+Over 480 fixed renders the [WebGL totals](views.json) went from 7,932 to 7,861 calls, 16,964 to 17,019 ranges and 25,295,298 to 25,361,442 submitted vertices. Salt Archive has the largest increase. Submission counts alone cannot predict frame rate. [Static reference images](static.json) matched the shipping path on all 480 renders within this build. [Lighting](lighting.json) and [software rendering](fallback.json) checks cover all 24 sectors.
+
+**Coil Market.** Grouping materials by paving finish removed 128 calls (907 → 779) at the same 2,172,585 vertices. The [market comparison](coil.json) covers the shopfront, shadow texture and nine rail-pier occlusion cases, including fully hidden, partially exposed and unobstructed actors.
+
+**Rosevault.** Removing buried faces and grouping the carriage by bay saved 86,370 submitted vertices in [isolation](rose.json) at unchanged luggage positions. All 72 static images, the shadow texture and 144 replay images matched. See [before](before.json), [geometry alone](final.json) and [actor samples](actors-final.json). After moving the furniture the net savings are **86,178 vertices** (2,814,252 → 2,728,074), still 637 calls, with 1,732 → 1,756 ranges. A single cold Chrome sample took 87.9 ms for seven mesh preparations, including 45.3 ms for the carriage. Measure first playable frame separately before claiming a loading improvement.
+
+The [16-seat replay](performance.json) compares ordinary WebGL calls and multi-draw on **the same Transfer build**. A host and 15 bots share the same recording. Timings are local wall time through WebGL completion at 800 × 450 over two rounds. Sampled pixels, actor identities and depth masks matched in all tiers. Timing varies by machine.
+
+| Detail | Ordinary p50 / p95 (ms) | Multi-draw p50 / p95 (ms) |
+|---|---:|---:|
+| High | 2.2 / 4.8 | 2.1 / 4.0 |
+| Balanced | 2.0 / 4.8 | 2.0 / 3.0 |
+| Low | 1.9 / 2.9 | 2.0 / 2.9 |

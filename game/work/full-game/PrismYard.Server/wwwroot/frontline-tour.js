@@ -85,17 +85,66 @@ const returnDistances={
   marrakesh:.75,"rio-de-janeiro":1.625,yerevan:1.5
 };
 
+// The landmarks are keyed to the actual view from each ramp toe. These
+// are directions for Explore. They never appear over an active match.
+const crossingClues={
+  depot:["Keep the red carriage on your left. The signal box is straight ahead.",
+    "Look for the truss behind the booth. The crane clock hangs above the gap."],
+  observatory:["The patched aerial stands beyond the blue shelter. Keep the dish on your right.",
+    "Follow the snow fence toward the split in the ridge."],
+  harbor:["The tug feeds the tank past the mooring posts. Look for the hose over the water.",
+    "The striped lighthouse marks the far side of the pilot landing."],
+  "kiln-arcade":["Head toward the tall brick stack. The rescue screens are beside the red paving.",
+    "Keep the casting shed on your left and follow the red paving back."],
+  "rain-gardens":["Look for the three seed cases beside the nursery. The collector is above them.",
+    "The row of pruned trees marks the outside of the wet garden."],
+  "salt-archive":["Follow the sloping conveyor to the three salt bins. Watch the level strips.",
+    "The middle collector has lost half its panels. The crew salvaged them for the radio."],
+  "tideglass-works":["Look for the flag over the two sluice gates. One gate is jammed halfway up.",
+    "Follow the rusted plates back past the pump shed."],
+  "reedline-conservatory":["Keep the low growing shed on your right. The nursery carts are across the yard.",
+    "Three glass fans mark the seed house beyond the reeds."],
+  "opal-viaduct":["Find the stranded rail car above the arches. A cable hangs from the broken span.",
+    "Use the tunnel mouth below the suspension cables to line up the return."],
+  "cinder-library":["The patched mast leans over the copper dome of the manuscript vault.",
+    "The wheel over the bindery door marks the other end of the court."],
+  "saffron-tideworks":["Aim for the gap between the loading cranes. A cabin still hangs from the line.",
+    "The brine wheel stands beside the clinic. The old channel still feeds it."],
+  "cloudbell-conservatory":["Look above the ridge. One of the three wind turbines is missing a blade.",
+    "Keep the long greenhouse on your right and head back toward the garden."],
+  "kestrel-cableway":["Follow the overhead cable toward the station and its dark gate.",
+    "The cable rises between the pines to the old rock face."],
+  "cape-town":["The timber ramp faces the sail loft. The water crew left the passage open.",
+    "The patrol hull is still in its repair cradle. Look for the red light on the mast."],
+  gyumri:["The loading door at the end of the brick lane faces the truck yard.",
+    "Three kilns are still hot beyond the lane. Follow the line of glowing doors."],
+  lisbon:["The tiled edge of the market leads out toward the water.",
+    "Follow the diamond pattern into the lane beneath the clock tower."],
+  marrakesh:["The heron marks the dyers’ hidden water supply.",
+    "The water meter faces the old pottery. Machines control both tanks."],
+  melbourne:["Follow the brick cutting to the two amber chevrons.",
+    "The clock above the brick wall marks the return to the tram stop."],
+  montreal:["Keep the high brick wall on your left. The loading shed closes off the far end.",
+    "The covered market and its wheel mark the end of the brick lane."],
+  "rio-de-janeiro":["The charge bank stands between the palm trees. The clinic is beyond it.",
+    "Follow the railing past the benches toward the machine tower."],
+  seoul:["Look for the three tiers of glowing kiln windows beyond the end of the wall.",
+    "Head back along the cream wall, with the dark hillside ahead."],
+  stockholm:["Walk toward the striped post. The timber landing follows the water.",
+    "Look for the gap between the two waterfront storehouses."],
+  tokyo:["The vending machine stands beside the support for the overhead rail.",
+    "Follow the underside of the track toward the two machines beside the market."],
+  yerevan:["Walk under the clock. The luggage is stacked by the arches beside the ramp.",
+    "The porter’s cart is beside the entrance. Keep the arches on your right."]
+};
+
 function crossingView(world,layout,stand,reverse){
   const [low,deck,high]=layout.walkSurfaces;
   const slope=stand<0 ? low : high, across=slope.axis==="x";
   const offset=stand+Math.sign(stand)*(across?slope.width:slope.depth)/2;
   const x=slope.x+(across?offset:0),z=slope.z+(across?0:offset);
-  let arrivalClue=reverse
-    ? "Walk straight back over the "+deck.startY+" m deck. Check the lower route from this side."
-    : "Walk straight up the ramp to the "+deck.startY+" m deck. Continue down the other side or circle it at ground level.";
-  if(world==="marrakesh")arrivalClue=reverse
-    ? "Walk up the patterned ramp toward the water meter. The machines took over the old pottery."
-    : "Walk straight over the 1 m deck toward the heron. The dyers marked their hidden water supply here.";
+  const clue=crossingClues[world][reverse?1:0];
+  const arrivalClue="Walk straight over the "+deck.startY+" m deck. "+clue;
   return {x,z,yaw:Math.atan2(deck.x-x,deck.z-z),name:reverse?"Return crossing":"Raised crossing",
     action:"Visit crossing",arrivalClue};
 }

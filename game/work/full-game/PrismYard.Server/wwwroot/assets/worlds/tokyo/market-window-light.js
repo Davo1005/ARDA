@@ -144,6 +144,9 @@ function skyline(original) {
 }
 
 function footway(original,materials) {
+  // Register the tints for each paving finish together. Their faces keep the
+  // clipped shadow polygons and still meet the rail piers in the same order.
+  const tints=new Map();
   const faces=original.faces.map(polygon=>{
     const match=/^(?:east-)?market-(?:stone|curb|joint|brass)-(\d)$/.exec(polygon.material);
     if(!match)return polygon;
@@ -151,7 +154,10 @@ function footway(original,materials) {
     const side=Math.sign(points[0][0]);
     if(!points.every(([x,y,z])=>x*side>=5.15 && x*side<=11.51 && y>=.024 && y<=.041 && Math.abs(z)<=27.2))return polygon;
     const id="row-walk-"+(side>0?"east-":"west-")+polygon.material;
-    if(!materials[id]){
+    const finish=polygon.material.replace(/-\d$/, "");
+    if(!tints.has(finish))tints.set(finish,{});
+    const palette=tints.get(finish);
+    if(!palette[id]){
       // Existing cast-shadow polygons already meet the pier and shop edges.
       // Tint only the skylight/side-light response, retaining their UV and grain.
       const old=materials[polygon.material], shade=Number(match[1])/4;
@@ -161,10 +167,11 @@ function footway(original,materials) {
         const c=parseInt(old.color.slice(1+i*2,3+i*2),16);
         return Math.min(255,Math.round(c*(value+(sky[i]-value)*shade))).toString(16).padStart(2,"0");
       });
-      materials[id]={...old,color:"#"+channels.join("")};
+      palette[id]={...old,color:"#"+channels.join("")};
     }
     return {...polygon,material:id};
   });
+  Object.assign(materials,...tints.values());
   return {...original,faces};
 }
 

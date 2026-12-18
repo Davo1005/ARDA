@@ -130,7 +130,7 @@ function multiplyColor(hex, ratio) {
   return "#" + scaled.join("");
 }
 
-function pavement(street, materials) {
+function pavement(street, materials, inlays) {
   const result = {...street, vertices: [...street.vertices], faces: []};
   for (const original of street.faces) {
     const id = original.material, kind = id.replace(/^market-/, "").replace(/-\d+$/, "");
@@ -147,7 +147,7 @@ function pavement(street, materials) {
         const {inside, outside} = partition(polygon, zone);
         beyond.push(...outside);
         if (!inside.length) continue;
-        materials[base] ??= {...materials[id], surface: finishes[kind]};
+        inlays[base] ??= {...materials[id], surface: finishes[kind]};
         let ground = [inside];
         for (const mark of wear) {
           if (mark.material !== kind) continue;
@@ -159,7 +159,7 @@ function pavement(street, materials) {
             const worn = base + "-" + mark.finish;
             const substrate = mark.finish === "bare" ? materials[id.replace("stripe", "asphalt")] : materials[id];
             const {tint, surface} = infill[mark.finish];
-            materials[worn] ??= {color: multiplyColor(substrate.color, tint), surface};
+            inlays[worn] ??= {color: multiplyColor(substrate.color, tint), surface};
             face(result, worn, strip.inside);
           }
           ground = unmarked;
@@ -177,7 +177,16 @@ function pavement(street, materials) {
 }
 
 export function applyEastPaving(scene) {
-  const materials = {...scene.materials};
-  return {...scene, materials, meshes: scene.meshes.map(mesh =>
-    mesh.id === "tokyo-station-street" ? pavement(mesh, materials) : mesh)};
+  const inlayMaterials = {};
+  const meshes = scene.meshes.map(mesh =>
+    mesh.id === "tokyo-station-street" ? pavement(mesh, scene.materials, inlayMaterials) : mesh);
+  // Inlays share the street plane. Keep the cut polygons intact and register
+  // each finish's sun and shade tints together when constructing the palette.
+  const finishes = new Map();
+  for (const [id, material] of Object.entries(inlayMaterials)) {
+    const finish = id.replace(/-\d+(?=-|$)/, "");
+    if (!finishes.has(finish)) finishes.set(finish, {});
+    finishes.get(finish)[id] = material;
+  }
+  return {...scene, meshes, materials: Object.assign({...scene.materials}, ...finishes.values())};
 }

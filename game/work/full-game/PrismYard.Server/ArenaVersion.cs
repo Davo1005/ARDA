@@ -71,6 +71,11 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
             {
                 assetPaths.Add("assets/folio-works.js");
             }
+            if (worldKey is "salt-archive" or "cinder-library" or "opal-viaduct" or "reedline-conservatory"
+                or "cloudbell-conservatory" or "gyumri" or "seoul" or "tideglass-works" or "cape-town" or "saffron-tideworks")
+            {
+                assetPaths.Add("assets/outer-works.js");
+            }
             if (worldKey == "cloudbell-conservatory")
             {
                 assetPaths.Add("assets/glass-crown.js");

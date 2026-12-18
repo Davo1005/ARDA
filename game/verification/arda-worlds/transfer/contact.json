@@ -1,0 +1,829 @@
+{
+  "task": "DYE-CONTACT",
+  "sector": "Dyer’s Cut",
+  "release": "Loom",
+  "commit": "92f7d23",
+  "serverSha256": "073466084bedfb5ed13ce03ab0699d6d5a98361c3b42ed849e004531d0aad8d3",
+  "layoutSha256": "0ff3a5747800b863b068f7cdbb23485d2926ea5d8c681e11849ec5cb1529ab7c",
+  "rendererSha256": "0c17c5c6add504ec5bf33fece4096fb79a62d9ad8e4e2cd55a2e2db31250bf31",
+  "mapRevision": "a935d1fb7721512d8677e8a17c7681796980bdfe9aa2155ea375a613e23c512d",
+  "findings": [
+    "All six sealed rooms were quiet through 14 s. In each, opponents were visible outside 22 m or near but occluded. No opponent satisfied both conditions. All three bots were following patrol routes.",
+    "In the four 35 ms requested-delay rooms, first eligible contact was the stationary host at 16.00–16.04 s; the first impacts were opposing bots at 19.56–19.60 s. At 16 ms requested delay, both rooms first hit the host at 17.53–17.54 s and an opposing bot at 20.37–20.41 s.",
+    "In the representative classic room, a clear torso line to the host and an aimed body intersection coexisted with a blocked pulse when the first action came due. After the host was lost, the two opposing bots later entered each other’s sight close together. The selected target changed and the ordinary reaction interval elapsed before the impact.",
+    "A radius-only 40 m scratch diagnostic moved first opposing-bot impacts to 4.095–4.139 s, versus 19.551–19.601 s in the 22 m rebuild. The 14 s observation is consistent with the shipped acquisition range and occlusion along the patrols. These samples give no evidence of a stuck route or a firing failure."
+  ],
+  "method": {
+    "rooms": "Six sealed, two 22 m scratch controls, two 40 m diagnostic rooms. One stationary host (cyan seat 1), three console-added normal bots. Team size two; all use the same authored default spawns. Stopwatch starts after bot add; navigation mesh is preloaded. Tick uses real elapsed time. Stop after first opposing-bot impact and all three bots use a pulse, or at 40 s.",
+    "measures": "Each tick records post-movement player positions, selected opponent, original torso-to-torso visibility, horizontal distance, yaw intersection, actual aimed PulseReaches, per-bot pulse sequence and authoritative device impact. Before/after mind decisions and due-action edges are read without modifying a room. Measured paths accumulate horizontal displacement without crossing respawns.",
+    "rules": "When a 400/419 ms decision is due (seat one/two), acquire the nearest opposing player within 22 m and a clear torso line. A new opponent gets a 600/643 ms first reaction. Between decisions the bot aims at the last observed point. Subsequent opportunities are 680/717 ms apart and require a clear aimed server pulse.",
+    "formats": "Sight/eligibility/acquisition arrays are [elapsed seconds, observer, opponent, horizontal metres]. Use arrays are [elapsed seconds, actor]. Impact arrays add recipient. Route positions are [x,z] at spawn, 3 s, 8 s, 14 s, first room impact; opponent samples at 14 s are [name, horizontal metres, torso visible]."
+  },
+  "through14": {
+    "sealedRooms": 6,
+    "botPlayers": 18,
+    "elapsedRoomTicks": 2247,
+    "eligibleOpponentSamples": 0,
+    "selectedBotTickSamples": 0,
+    "pulsePositiveBotTickSamples": 0
+  },
+  "sealedSamples": [
+    {
+      "mode": "gun-game",
+      "requestedDelayMs": 35,
+      "ticks": 509,
+      "seconds": 23.845,
+      "medianObservedTickMs": 46.8,
+      "firstBotTorsoSight": [
+        3.261,
+        "Bot 2",
+        "Bot 3",
+        37.222
+      ],
+      "firstAnyEligible": [
+        16.03,
+        "Bot 1",
+        "Host",
+        16.965
+      ],
+      "firstBotEligible": [
+        18.838,
+        "Bot 1",
+        "Bot 2",
+        6.138
+      ],
+      "firstSelected": [
+        16.452,
+        "Bot 1",
+        "Host",
+        16.003
+      ],
+      "firstOpposingBotSelected": [
+        18.98,
+        "Bot 1",
+        "Bot 2",
+        5.235
+      ],
+      "firstUse": [
+        19.591,
+        "Bot 1"
+      ],
+      "firstImpact": [
+        19.591,
+        "Bot 1",
+        "Bot 2"
+      ],
+      "firstBotImpact": [
+        19.591,
+        "Bot 1",
+        "Bot 2"
+      ]
+    },
+    {
+      "mode": "gun-game",
+      "requestedDelayMs": 35,
+      "ticks": 502,
+      "seconds": 23.448,
+      "medianObservedTickMs": 46.8,
+      "firstBotTorsoSight": [
+        3.241,
+        "Bot 2",
+        "Bot 3",
+        37.219
+      ],
+      "firstAnyEligible": [
+        16.009,
+        "Bot 1",
+        "Host",
+        16.967
+      ],
+      "firstBotEligible": [
+        18.817,
+        "Bot 1",
+        "Bot 2",
+        8.075
+      ],
+      "firstSelected": [
+        16.43,
+        "Bot 1",
+        "Host",
+        16.004
+      ],
+      "firstOpposingBotSelected": [
+        18.959,
+        "Bot 1",
+        "Bot 2",
+        7.188
+      ],
+      "firstUse": [
+        19.57,
+        "Bot 1"
+      ],
+      "firstImpact": [
+        19.57,
+        "Bot 1",
+        "Bot 2"
+      ],
+      "firstBotImpact": [
+        19.57,
+        "Bot 1",
+        "Bot 2"
+      ]
+    },
+    {
+      "mode": "classic",
+      "requestedDelayMs": 35,
+      "ticks": 511,
+      "seconds": 23.86,
+      "medianObservedTickMs": 46.8,
+      "firstBotTorsoSight": [
+        3.324,
+        "Bot 2",
+        "Bot 3",
+        37.186
+      ],
+      "firstAnyEligible": [
+        15.999,
+        "Bot 1",
+        "Host",
+        16.967
+      ],
+      "firstBotEligible": [
+        18.807,
+        "Bot 1",
+        "Bot 2",
+        5.576
+      ],
+      "firstSelected": [
+        16.419,
+        "Bot 1",
+        "Host",
+        16.005
+      ],
+      "firstOpposingBotSelected": [
+        18.948,
+        "Bot 1",
+        "Bot 2",
+        4.672
+      ],
+      "firstUse": [
+        19.559,
+        "Bot 1"
+      ],
+      "firstImpact": [
+        19.559,
+        "Bot 1",
+        "Bot 2"
+      ],
+      "firstBotImpact": [
+        19.559,
+        "Bot 1",
+        "Bot 2"
+      ]
+    },
+    {
+      "mode": "classic",
+      "requestedDelayMs": 35,
+      "ticks": 573,
+      "seconds": 26.803,
+      "medianObservedTickMs": 46.8,
+      "firstBotTorsoSight": [
+        3.222,
+        "Bot 2",
+        "Bot 3",
+        37.219
+      ],
+      "firstAnyEligible": [
+        16.038,
+        "Bot 1",
+        "Host",
+        16.965
+      ],
+      "firstBotEligible": [
+        18.846,
+        "Bot 1",
+        "Bot 2",
+        5.578
+      ],
+      "firstSelected": [
+        16.457,
+        "Bot 1",
+        "Host",
+        16.006
+      ],
+      "firstOpposingBotSelected": [
+        18.94,
+        "Bot 2",
+        "Bot 1",
+        4.967
+      ],
+      "firstUse": [
+        19.596,
+        "Bot 1"
+      ],
+      "firstImpact": [
+        19.596,
+        "Bot 1",
+        "Bot 2"
+      ],
+      "firstBotImpact": [
+        19.596,
+        "Bot 1",
+        "Bot 2"
+      ]
+    },
+    {
+      "mode": "classic",
+      "requestedDelayMs": 16,
+      "ticks": 896,
+      "seconds": 23.906,
+      "medianObservedTickMs": 30.7,
+      "firstBotTorsoSight": [
+        3.384,
+        "Bot 2",
+        "Bot 3",
+        37.205
+      ],
+      "firstAnyEligible": [
+        16.7,
+        "Bot 1",
+        "Host",
+        17.044
+      ],
+      "firstBotEligible": [
+        19.651,
+        "Bot 1",
+        "Bot 2",
+        3.441
+      ],
+      "firstSelected": [
+        16.887,
+        "Bot 1",
+        "Host",
+        16.316
+      ],
+      "firstOpposingBotSelected": [
+        19.758,
+        "Bot 1",
+        "Bot 2",
+        2.586
+      ],
+      "firstUse": [
+        17.538,
+        "Bot 1"
+      ],
+      "firstImpact": [
+        17.538,
+        "Bot 1",
+        "Host"
+      ],
+      "firstBotImpact": [
+        20.367,
+        "Bot 1",
+        "Bot 2"
+      ]
+    },
+    {
+      "mode": "classic",
+      "requestedDelayMs": 16,
+      "ticks": 893,
+      "seconds": 23.861,
+      "medianObservedTickMs": 30.7,
+      "firstBotTorsoSight": [
+        3.37,
+        "Bot 2",
+        "Bot 3",
+        37.205
+      ],
+      "firstAnyEligible": [
+        16.747,
+        "Bot 1",
+        "Host",
+        16.972
+      ],
+      "firstBotEligible": [
+        19.713,
+        "Bot 1",
+        "Bot 2",
+        5.223
+      ],
+      "firstSelected": [
+        16.92,
+        "Bot 1",
+        "Host",
+        16.309
+      ],
+      "firstOpposingBotSelected": [
+        19.745,
+        "Bot 2",
+        "Bot 1",
+        4.997
+      ],
+      "firstUse": [
+        17.531,
+        "Bot 1"
+      ],
+      "firstImpact": [
+        17.531,
+        "Bot 1",
+        "Host"
+      ],
+      "firstBotImpact": [
+        20.414,
+        "Bot 2",
+        "Bot 1"
+      ]
+    }
+  ],
+  "representativeClassic": {
+    "sealedSample": 3,
+    "roomFirstImpactS": 19.559,
+    "routes": [
+      {
+        "bot": "Bot 1",
+        "team": "amber",
+        "seat": 1,
+        "routeGoalsThrough14": [
+          [
+            0.007,
+            "souk-weaving-room"
+          ],
+          [
+            10.952,
+            "indigo-dye-court"
+          ]
+        ],
+        "positionXZ": [
+          [
+            0,
+            22
+          ],
+          [
+            -2.405,
+            17.024
+          ],
+          [
+            -8.406,
+            1.779
+          ],
+          [
+            -8.529,
+            -2.402
+          ],
+          [
+            -4.799,
+            -14.318
+          ]
+        ],
+        "walkedMetresBy14": 43.803,
+        "walkedMetresByFirstImpact": 59.094,
+        "opponentsAt14": [
+          [
+            "Host",
+            21.373,
+            false
+          ],
+          [
+            "Bot 2",
+            32.471,
+            false
+          ]
+        ],
+        "firstTaggedTarget": {
+          "s": 16.419,
+          "op": "Host",
+          "m": 16.005,
+          "torsoVisible": true,
+          "yawErrorDeg": 0.283,
+          "bodyIntersects": true,
+          "aimedPulseClear": true,
+          "nextActionInS": 0.6
+        },
+        "firstPulseSeconds": 19.559
+      },
+      {
+        "bot": "Bot 2",
+        "team": "cyan",
+        "seat": 2,
+        "routeGoalsThrough14": [
+          [
+            0.007,
+            "indigo-dye-court"
+          ],
+          [
+            12.536,
+            "covered-souk"
+          ]
+        ],
+        "positionXZ": [
+          [
+            -3,
+            -21
+          ],
+          [
+            4.026,
+            -18.556
+          ],
+          [
+            13.993,
+            -15.169
+          ],
+          [
+            21.998,
+            -13.471
+          ],
+          [
+            -4.203,
+            -14.402
+          ]
+        ],
+        "walkedMetresBy14": 42.506,
+        "walkedMetresByFirstImpact": 69.513,
+        "opponentsAt14": [
+          [
+            "Bot 1",
+            32.471,
+            false
+          ],
+          [
+            "Bot 3",
+            20.212,
+            false
+          ]
+        ],
+        "firstTaggedTarget": {
+          "s": 18.948,
+          "op": "Bot 1",
+          "m": 4.672,
+          "torsoVisible": true,
+          "yawErrorDeg": -0.684,
+          "bodyIntersects": true,
+          "aimedPulseClear": true,
+          "nextActionInS": 0.643
+        },
+        "firstPulseSeconds": 19.604
+      },
+      {
+        "bot": "Bot 3",
+        "team": "amber",
+        "seat": 2,
+        "routeGoalsThrough14": [
+          [
+            0.007,
+            "indigo-dye-court"
+          ]
+        ],
+        "positionXZ": [
+          [
+            -3,
+            21
+          ],
+          [
+            3.733,
+            19.178
+          ],
+          [
+            14.046,
+            15.984
+          ],
+          [
+            20.448,
+            6.681
+          ],
+          [
+            22.4,
+            -8.367
+          ]
+        ],
+        "walkedMetresBy14": 36.573,
+        "walkedMetresByFirstImpact": 54.209,
+        "opponentsAt14": [
+          [
+            "Host",
+            35.224,
+            false
+          ],
+          [
+            "Bot 2",
+            20.212,
+            false
+          ]
+        ],
+        "firstTaggedTarget": {
+          "s": 22.358,
+          "op": "Bot 2",
+          "m": 18.988,
+          "torsoVisible": true,
+          "yawErrorDeg": -0.201,
+          "bodyIntersects": true,
+          "aimedPulseClear": true,
+          "nextActionInS": 0.643
+        },
+        "firstPulseSeconds": 23.86
+      }
+    ],
+    "amberSeat1Timeline": [
+      {
+        "event": "acquired",
+        "s": 16.419,
+        "op": "Host",
+        "m": 16.005,
+        "torsoVisible": true,
+        "yawErrorDeg": 0.283,
+        "bodyIntersects": true,
+        "aimedPulseClear": true,
+        "nextActionInS": 0.6
+      },
+      {
+        "event": "opportunity without use",
+        "s": 17.027,
+        "op": "Host",
+        "m": 15.445,
+        "torsoVisible": true,
+        "yawErrorDeg": 0.202,
+        "bodyIntersects": true,
+        "aimedPulseClear": false,
+        "nextActionInS": 0.68
+      },
+      {
+        "event": "lost",
+        "s": 17.262,
+        "previous": "Host"
+      },
+      {
+        "event": "acquired",
+        "s": 18.523,
+        "op": "Host",
+        "m": 11.518,
+        "torsoVisible": true,
+        "yawErrorDeg": -0.63,
+        "bodyIntersects": true,
+        "aimedPulseClear": true,
+        "nextActionInS": 0.6
+      },
+      {
+        "event": "acquired",
+        "s": 18.948,
+        "op": "Bot 2",
+        "m": 4.672,
+        "torsoVisible": true,
+        "yawErrorDeg": -0.684,
+        "bodyIntersects": true,
+        "aimedPulseClear": true,
+        "nextActionInS": 0.6
+      },
+      {
+        "event": "used and hit",
+        "s": 19.559,
+        "op": "Bot 2",
+        "m": 0.602,
+        "torsoVisible": true,
+        "yawErrorDeg": 4.231,
+        "bodyIntersects": true,
+        "aimedPulseClear": true,
+        "nextActionInS": 0.68
+      }
+    ]
+  },
+  "scratchComparison": {
+    "change": "Only the nearest-opponent acquisition radius in GameRoom.Bots.cs changes from 22 to 40 m. Both isolated server builds use the Loom webroot and unchanged pulse checks. Both run two classic rooms with 35 ms requested delay. Designed to test causation; no candidate was published.",
+    "byRadiusMetres": {
+      "22": [
+        {
+          "mode": "classic",
+          "requestedDelayMs": 35,
+          "ticks": 489,
+          "seconds": 22.932,
+          "medianObservedTickMs": 46.8,
+          "firstBotTorsoSight": [
+            3.288,
+            "Bot 2",
+            "Bot 3",
+            37.194
+          ],
+          "firstAnyEligible": [
+            16.031,
+            "Bot 1",
+            "Host",
+            16.953
+          ],
+          "firstBotEligible": [
+            18.746,
+            "Bot 1",
+            "Bot 2",
+            5.643
+          ],
+          "firstSelected": [
+            16.452,
+            "Bot 1",
+            "Host",
+            15.987
+          ],
+          "firstOpposingBotSelected": [
+            18.888,
+            "Bot 2",
+            "Bot 1",
+            4.693
+          ],
+          "firstUse": [
+            19.551,
+            "Bot 2"
+          ],
+          "firstImpact": [
+            19.551,
+            "Bot 2",
+            "Bot 1"
+          ],
+          "firstBotImpact": [
+            19.551,
+            "Bot 2",
+            "Bot 1"
+          ]
+        },
+        {
+          "mode": "classic",
+          "requestedDelayMs": 35,
+          "ticks": 517,
+          "seconds": 24.244,
+          "medianObservedTickMs": 46.8,
+          "firstBotTorsoSight": [
+            3.34,
+            "Bot 2",
+            "Bot 3",
+            37.194
+          ],
+          "firstAnyEligible": [
+            15.988,
+            "Bot 1",
+            "Host",
+            16.954
+          ],
+          "firstBotEligible": [
+            18.892,
+            "Bot 1",
+            "Bot 2",
+            6.958
+          ],
+          "firstSelected": [
+            16.035,
+            "Bot 1",
+            "Host",
+            16.704
+          ],
+          "firstOpposingBotSelected": [
+            18.987,
+            "Bot 1",
+            "Bot 2",
+            6.35
+          ],
+          "firstUse": [
+            16.653,
+            "Bot 1"
+          ],
+          "firstImpact": [
+            16.653,
+            "Bot 1",
+            "Host"
+          ],
+          "firstBotImpact": [
+            19.601,
+            "Bot 1",
+            "Bot 2"
+          ]
+        }
+      ],
+      "40": [
+        {
+          "mode": "classic",
+          "requestedDelayMs": 35,
+          "ticks": 515,
+          "seconds": 24.198,
+          "medianObservedTickMs": 46.9,
+          "firstBotTorsoSight": [
+            3.272,
+            "Bot 2",
+            "Bot 3",
+            37.193
+          ],
+          "firstAnyEligible": [
+            3.272,
+            "Bot 2",
+            "Bot 3",
+            37.193
+          ],
+          "firstBotEligible": [
+            3.272,
+            "Bot 2",
+            "Bot 3",
+            37.193
+          ],
+          "firstSelected": [
+            3.462,
+            "Bot 2",
+            "Bot 3",
+            37.17
+          ],
+          "firstOpposingBotSelected": [
+            3.462,
+            "Bot 2",
+            "Bot 3",
+            37.17
+          ],
+          "firstUse": [
+            4.139,
+            "Bot 3"
+          ],
+          "firstImpact": [
+            4.139,
+            "Bot 3",
+            "Bot 2"
+          ],
+          "firstBotImpact": [
+            4.139,
+            "Bot 3",
+            "Bot 2"
+          ]
+        },
+        {
+          "mode": "classic",
+          "requestedDelayMs": 35,
+          "ticks": 409,
+          "seconds": 19.145,
+          "medianObservedTickMs": 46.8,
+          "firstBotTorsoSight": [
+            3.324,
+            "Bot 2",
+            "Bot 3",
+            37.192
+          ],
+          "firstAnyEligible": [
+            3.324,
+            "Bot 2",
+            "Bot 3",
+            37.192
+          ],
+          "firstBotEligible": [
+            3.324,
+            "Bot 2",
+            "Bot 3",
+            37.192
+          ],
+          "firstSelected": [
+            3.418,
+            "Bot 2",
+            "Bot 3",
+            37.191
+          ],
+          "firstOpposingBotSelected": [
+            3.418,
+            "Bot 2",
+            "Bot 3",
+            37.191
+          ],
+          "firstUse": [
+            4.095,
+            "Bot 3"
+          ],
+          "firstImpact": [
+            4.095,
+            "Bot 3",
+            "Bot 2"
+          ],
+          "firstBotImpact": [
+            4.095,
+            "Bot 3",
+            "Bot 2"
+          ]
+        }
+      ]
+    }
+  },
+  "sealedMovementCheck": {
+    "pairedRounds": 64,
+    "teamSwappedRaces": 128,
+    "openingPairsWithLine": 0,
+    "maxVisibleOpponentsForAnyOf16Seats": 0,
+    "firstEntries": [
+      63,
+      65,
+      0
+    ],
+    "order": "cyan, amber, tied",
+    "centreTrials": 16,
+    "centreTarget": {
+      "x": -20.125,
+      "z": -1.75,
+      "y": 1
+    },
+    "centreMedianMetres": [
+      40.222,
+      49.325
+    ],
+    "centreMedianSeconds": [
+      15.592,
+      15.6
+    ],
+    "centreMedianGapSeconds": 0.008
+  },
+  "limits": "One map, default four-player arrangement and two modes. OS scheduling and selection on decision boundaries can change outcomes even at the same requested delay. No human-controlled matches, alternate seats, or navigation changes were exercised in the bot-room sample. The separate all-seat controlled race uses no bot combat decisions."
+}
