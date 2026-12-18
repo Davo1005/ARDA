@@ -27,6 +27,40 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Lamplight checks
+
+[Release evidence](../game/verification/arda-worlds/lamplight/README.md) compares Kestrel Cableway and Cinder Library with Bookmark (`874f81e`). Publish the Bookmark server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Lamplight on 5081 with separate test profiles. From the Lamplight repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/lamplight-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet $runner --cinder-return .local-check/review "$report/cinder-return.json"
+dotnet $runner --kestrel-return .local-check/review "$report/kestrel-return.json"
+dotnet $runner --moving-sight kestrel-cableway .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight cinder-library .local-check/old .local-check/review "$report/library-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/kestrel_lamp_check.py $old $new $report
+python game/qa/cinder_bookmark_check.py $old $new "$report/library-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed depot cinder-library kestrel-cableway cape-town
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/lamplight/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/lamplight-bench --world kestrel-cableway --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Run the navigation checks from the repository root so the carrier walk archive is available. [Kestrel Cableway](../game/verification/arda-worlds/lamplight/kestrel.json) needs three amber marks on each face of the radio and powered case, with two sets on each survey panel. The scenic 2× camera is elevated. Test walking and actor cover on the ground. Check [all three relay maps](../game/verification/arda-worlds/lamplight/relay-races.json) against Bookmark. The performance replay switches multi-draw on and off on the same Lamplight build.
+
 ### Bookmark checks
 
 [Release evidence](../game/verification/arda-worlds/bookmark/README.md) compares Cinder Library and Switchyard with Semaphore (`06b0d80`). Publish the Semaphore server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Bookmark on 5081 with separate test profiles. From the Bookmark repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.

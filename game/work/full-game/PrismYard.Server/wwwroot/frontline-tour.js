@@ -277,6 +277,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "kestrel-cableway":[
+    {from:"Rescue gondola",name:"Rescue watch",x:7,y:0,z:-30.5,yaw:.708,detailHeight:6.1,
+      clue:"The passenger holds a lamp. The marks below read short, long, short."},
+    {from:"Stalled car",name:"Return flash",x:29.5,y:0,z:6.75,yaw:-2.791,detailHeight:6.1,
+      clue:"The survey lens counted three amber marks. Read them short, long, short."}
+  ],
   "cinder-library":[
     {from:"Binders’ stamp",name:"Empty shelf",x:4,y:0,z:-26.4,yaw:0,
       clue:"Four teal spines with ivory labels fill the upper bay. The fifth slot is empty."},

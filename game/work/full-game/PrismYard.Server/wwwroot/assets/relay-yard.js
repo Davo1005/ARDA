@@ -194,7 +194,7 @@ function transferCrane(m,drum){
 
 // A short rescue line leaves the south lip of the winch hall. Each grip
 // samples the cable itself so the hanger meets the sloped strand at both ends.
-function rescueLine(m,drum){
+function rescueLine(m,drum,scene){
   treeline(m);
   const cable=t=>[3+49*t,8.9+t*6.7-4.54*t*(1-t),-6.7-18*t];
   for(const t of [0,1]){
@@ -212,6 +212,7 @@ function rescueLine(m,drum){
   }
   for(let i=0;i<48;i++)strut(m,iron,cable(i/48),cable((i+1)/48),.063);
   const [x,y,z]=cable(18/48), foot=y-4.29;
+  scene.fitLantern(m,scene.meshes,x,foot,z);
   for(const side of [-1,1]){
     const [a,b,c]=cable((18+side)/48);
     box(m,steel,a,b,c,.51,.24,.36);
@@ -393,7 +394,7 @@ export function addRelayLandmark(scene,key,drum){
     snowBanks(scene);
   }
   const model=mesh("frontline-relay");
-  build(model,drum);
+  build(model,drum,scene);
   scene.meshes.push(model);
   scene.instances.push(instance(model.id,0,0,0));
 }

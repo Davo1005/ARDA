@@ -79,6 +79,13 @@ STOPS = [
          button='inspect-machine', origin='Index fault', name='Patched window',
          position=(-1.3, 0, -17, .43), result='patched-window.json',
          next_action='Visit outpost', next_clues=('Field radio · ',)),
+    dict(world='kestrel-cableway', city='Kestrel Cableway', route_action=None, route_stop='Kestrel Cableway',
+         button='inspect-crew', origin='Rescue gondola', name='Rescue watch',
+         position=(7, 0, -30.5, .708), result='rescue-watch.json',
+         next_action='Visit machine', next_clues=('Survey array · ',)),
+    dict(world='kestrel-cableway', city='Kestrel Cableway', route_action='Visit machine', route_stop='Survey array',
+         button='inspect-machine', origin='Stalled car', name='Return flash',
+         position=(29.5, 0, 6.75, -2.791), result='return-flash.json'),
 ]
 
 
@@ -245,6 +252,8 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Patched window':
         expect(clue).to_contain_text('gold ribbon')
         expect(clue).to_contain_text('braced window')
+    if world == 'kestrel-cableway':
+        expect(clue).to_contain_text('short, long, short')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -254,7 +263,8 @@ def inspect(browser, url, output, width, stop):
     phone_frames = []
 
     def record_phone_frame(zoom_level):
-        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot', 'cinder-library'):
+        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot',
+                              'cinder-library', 'kestrel-cableway'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
@@ -276,6 +286,8 @@ def inspect(browser, url, output, width, stop):
         assert detail['y'] == 2.1
     if stop['name'] == 'Raised signal':
         assert detail['y'] == 2.85
+    if world == 'kestrel-cableway':
+        assert detail['y'] == 6.1
     if stop['name'] == 'Clinic pulleys':
         assert detail['y'] == 4.45
     record_phone_frame(2)

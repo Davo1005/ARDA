@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--kestrel-return", var kestrelBuild, var kestrelReport])
+{
+    await KestrelReturn.Write(kestrelBuild, kestrelReport);
+    return 0;
+}
+
 if (args is ["--cinder-return", var cinderBuild, var cinderReport])
 {
     await CinderReturn.Write(cinderBuild, cinderReport);

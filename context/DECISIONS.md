@@ -40,6 +40,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Bookmark](../game/verification/arda-worlds/bookmark/README.md) pairs the binders’ three-line broadcast schedule with the copy in the repaired window. The top middle bay and the machine index show four volumes and a vacant fifth slot on the viewer’s right from either side. Keep the bindings visually separate at both zooms and both widths. The eight-point forecourt motifs lead to the reading hall and the east crossing. The tile layer is decorative. Preserve the underlying ash support and keep the inlays within 3 mm of it. Higher courses obscured part of the actors’ feet in the comparison views.
 
+[Lamplight](../game/verification/arda-worlds/lamplight/README.md) keeps the passenger’s lamp steady. The rescue radio, powered case and survey lens record the same short, long, short sequence. Neither sound nor timing is required to read it. Keep both inspection stops on level ground and raise only the 2× camera toward the cabin. The signal should remain distinct at that zoom on a 320 px screen. The ridge line is beyond the firs. Keep these snow colours local to Kestrel Cableway and preserve the carrier walk and rope splice.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

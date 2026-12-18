@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 18 · Bookmark**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/bookmark/README.md)։
+**2026 թ. դեկտեմբերի 18 · Lamplight**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/lamplight/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Cinder Library-ն](http://127.0.0.1:5081/?world=cinder-library)։ **Skip → Explore world → Visit front line → Machine log → Patched window → Index fault → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Kestrel Cableway-ը](http://127.0.0.1:5081/?world=kestrel-cableway)։ **Skip → Explore world → Visit front line → Crew mark → Rescue watch → Rescue gondola → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր KESTREL-LAMP-ից, ապա անցիր CINDER-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր SPINDLE-SAILS-ից, ապա անցիր KESTREL-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Kestrel Cableway](http://127.0.0.1:5081/?world=kestrel-cableway) քարտեզն է։** Կանգ առած խցիկում ուղևորները լապտերով ազդանշան են տալիս փրկարարներին։ Ցույց տուր՝ ինչպես են փրկարարներն ու ԱԲ-ի դիտարկման սարքը նույն լույսը նկատում հակառակ կողմերից։ Ստուգիր ճոպանի միացումները, փրկարարական արկղերն ու ճանապարհը դեպի կայարան։ Հետո չափիր Cinder Library-ի սալահատակի ու գրքերի նոր դետալների բեռնվածությունը։ [Ստուգման հրամաններ](TECHNICAL.md#bookmark-checks)։
+**Հաջորդը [Spindle Quay](http://127.0.0.1:5081/?world=cape-town) քարտեզն է։** Ջրի տարաների վրա երկու առագաստ կա միայն մեծ արկղի նշանի մեջ։ Ցույց տուր՝ ինչպես են առագաստագործները նույն զույգ եռանկյունիները կարել առանձին պարկերին՝ ԱԲ-ի սկաները խաբելու համար։ Կապիր դրանք կռունկի տակ մնացած բեռի և նավամատույցի ընդունիչի հետ։ Պահպանիր արհեստանոցը, պարեկային նավն ու փայտե անցումը։ Հետո չափիր Kestrel-ի լանջերի և խցիկի բեռնվածությունը։ [Ստուգման հրամաններ](TECHNICAL.md#lamplight-checks)։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -108,7 +108,13 @@ Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փոր�
 - **Visit front line → Visit crossing → Visit outpost → Crew mark → Empty shelf** ճանապարհով գնա ռադիոյից մինչև [գրադարակը](../game/verification/arda-worlds/bookmark/empty-shelf-320.jpg)։ Վերևի միջին բաժնում երևում են չորս բաց պիտակներն ու հինգերորդ գրքի դատարկ տեղը։ **Binders’ stamp** կոճակով վերադարձիր ռադիոյի մոտ։
 - [Երկու թիմերի ստուգումը](../game/verification/arda-worlds/bookmark/cinder-return.json) ներառում է չորս դռներով 128 գնալ-վերադարձ ու բոտերի 34 հատված։ Մեկնարկին հակառակորդներն իրար չեն տեսնում։ [Switchyard-ի](../game/verification/arda-worlds/bookmark/switchyard-cost.json) 20 դիտանկյան համար մշակվող գագաթների թիվը նվազել է 1 200-ով։
 
-[Նոր ալբոմը](../game/verification/arda-worlds/bookmark/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/bookmark/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/semaphore/index.html)
+**Lamplight · Kestrel Cableway**։ Ձյունածածկ լանջերի դիմաց կարմիր խցիկում ուղևորը լապտեր է պահում։ Նույն ազդանշանը կա փրկարարների ռադիոյի, սնուցում ստացող արկղի և ԱԲ-ի երկու հաշվիչների վրա։ Մեջտեղի գիծը երկար է, եզրերինը՝ կարճ։ Լույսը չի թարթում։
+
+- **Visit front line → Crew mark → Rescue watch** քայլերով հասիր [խցիկի դիմաց](../game/verification/arda-worlds/lamplight/rescue-watch-320.jpg)։ Հեռախոսով **2×** խոշորացմամբ երևում են [ուղևորի ձեռնոցն ու լապտերը](../game/verification/arda-worlds/lamplight/rescue-watch-320-2x.png)։ **Rescue gondola** կոճակով վերադարձիր ռադիոյի մոտ։
+- **Visit front line → Visit crossing → Visit machine → Machine log → Return flash** քայլերով նայիր [հակառակ կողմից](../game/verification/arda-worlds/lamplight/return-flash-320.jpg)։ **Stalled car** կոճակով վերադարձիր դիտարկման սարքի մոտ։
+- [Երկու թիմերով](../game/verification/arda-worlds/lamplight/kestrel-return.json) ստուգել ենք 128 երթուղի ու դռներով 192 գնալ-վերադարձ։ Բոտերը հասել են 50 նպատակակետի՝ առանց երթուղին վերահաշվարկելու։ [Cinder Library-ում](../game/verification/arda-worlds/lamplight/cinder-cost.json) 20 դիտանկյան համար մշակվող գագաթների թիվը նվազել է 2 706-ով։
+
+[Նոր ալբոմը](../game/verification/arda-worlds/lamplight/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/lamplight/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/bookmark/index.html)
 
 Երկու ուղղություններով ստուգել ենք 24 անցումները՝ քայլելով, վազելով ու կքանստած։ Պահպանվել են 286 գրանցված երթուղիների 196 022 կադրերի շարժումները։ Ստուգել ենք 384 մեկնարկային դիրք, 2 368 բոտային երթուղի ու 31 խաղասենյակ։ Ֆոնն ու քայլերը սկզբում լուռ են։ Խաղացողի ընտրությունը պահպանվում է նույն դիտարկիչում։ Մարդկանց խաղերի արդյունքները դեռ չենք չափել։
 

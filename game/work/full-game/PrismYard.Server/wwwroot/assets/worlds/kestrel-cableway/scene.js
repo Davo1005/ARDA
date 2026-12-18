@@ -1,3 +1,4 @@
+import {withLantern} from "./lantern.js";
 import {instance} from "../../depot/geometry.js";
 import plan from "../../maps/kestrel-cableway.json" with {type:"json"};
 import {worldScene as hall} from "./art.js";
@@ -16,4 +17,4 @@ const carrierYard={...hall,
     arrivalClue:"Walk up the boarding plate and look through the west window for the red drive sheave."}
 };
 
-export const worldScene=withDispatchOffice(withYardWaymarks(withLandmark(carrierYard)),plan);
+export const worldScene=withDispatchOffice(withYardWaymarks(withLandmark(withLantern(carrierYard))),plan);

@@ -87,6 +87,7 @@ function hall(m){
   const p=panel(m,([u,v,d])=>[2+u,v,-10.2-d],-1);
   box(m,"clOak",2,.631,-10.28,2.528,.154,.275);
   box(m,ink,2,.725,-10.301,1.444,.051,.202);
+  m.faces.splice(m.faces.length-2,1); // The oak ledge encloses the bottom of the ink tray.
   schedule(p,0,1.08,.215,1.184);
   for(const s of [-1,1]){
     p.rect(patch,s*1.058,1.379,.086,.113,1.312);
@@ -107,7 +108,7 @@ function hall(m){
 function forecourt(){
   const m=mesh("cl-reading-hall-forecourt");
   m.decoration=true;
-  // Successive inlay layers sit 1–3 mm above the ash bed, below the
+  // Successive inlay layers sit 1Ã¢â‚¬â€œ3 mm above the ash bed, below the
   // existing ground markings. All rail approaches keep their floor height.
   function slab(mat,x,z,w,d,y=-.0739){
     face(m,mat,[[x,y,z],[x,y,z+d],[x+w,y,z+d],[x+w,y,z]]);
@@ -152,16 +153,24 @@ function forecourt(){
       face(m,i%2?"clClay":"clGreen",[at(i,.24),at(i+.5,.449),at(i,1.163),at(i-.5,.449)]);
     }
   }
+  // Keep each paving column in one run from the hall out to the yard.
+  m.faces.sort((a,b)=>{
+    const left=m.vertices[a.indices[0]],right=m.vertices[b.indices[0]];
+    return left[0]-right[0] || right[2]-left[2];
+  });
   return m;
 }
 
 function fitBookmark(m,models){
+  const index=models.find(model=>model.id==="frontline-foundry");
+  const cabinet=index.faces.splice(0); // Submit the two index panels together before their housing.
   const surface=(id,w,h,d,s)=>panel(models.find(model=>model.id===id),([x,y,z])=>[x/w,y/h,s*z/d],s);
   for(const s of [-1,1]){
     fieldCase(surface("frontline-salvage",2.75,1.85,1.15,s));
     bindings(surface("frontline-screen-1",3.8,1.85,.75,s),s);
     reader(surface("frontline-foundry",3.1,1.3,1.15,s),s);
   }
+  index.faces.push(...cabinet);
   hall(m);
 }
 

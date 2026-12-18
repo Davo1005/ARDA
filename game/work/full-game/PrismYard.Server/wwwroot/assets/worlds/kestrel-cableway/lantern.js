@@ -1,0 +1,144 @@
+import {box,face,instance,mesh} from "../../depot/geometry.js";
+import {panel} from "../../depot/panel.js";
+
+const creamPaint="relayCanvas";
+const coal="flRubber",iron="flIron",steel="flSteel",rim="flAluminium",snow="flFrost";
+const gold="ltBrass",coat="ltCoat",glove="ltGlove",light="ltAmber";
+const colours={
+  [gold]:{color:"#efa33e"},[coat]:{color:"#112936"},[glove]:{color:"#d46a36"},
+  [light]:{color:"#ffaf28"},ltRidge:{color:"#718597"},ltCrag:{color:"#485e70"},
+  ltSun:{color:"#edd9bf"},ltShade:{color:"#b3cbd7"}
+};
+
+// The three marks record the last transmission. A static pattern stays
+// readable with the sound muted and with the camera stopped on either side.
+function code(p,x,y,z,r){
+  p.rect(coal,x,y,z,1.13*r,.356*r);
+  for(const k of [-1,0,1]){
+    const u=x+k*.382*r,w=(k?.161:.381)*r;
+    p.rect(light,u,y,z+.003,w,.199*r);
+    p.rect("flSignal",u,y+.014*r,z+.005,w*.78,.065*r);
+  }
+}
+
+function passenger(p,x,y){
+  // A coat, cap and raised mitten behind the boarded pane's neighbour.
+  p.patch(coat,[[x-.263,y-.41,1.181],[x-.25,y-.168,1.181],[x-.12,y-.032,1.181],
+    [x+.061,y-.066,1.181],[x+.246,y-.309,1.181],[x+.252,y-.41,1.181]]);
+  p.disk(coat,x-.073,y+.074,1.184,.167,12);
+  p.rect(iron,x-.074,y+.158,1.186,.373,.077);
+  p.brace(glove,x+.033,y-.084,x+.289,y-.203,.099,1.188);
+  p.brace(coat,x+.288,y-.202,x+.455,y+.017,.12,1.189);
+  p.disk(glove,x+.458,y+.025,1.192,.085,8);
+}
+
+function handLamp(p,x,y){
+  for(const s of [-1,1]){
+    p.brace(iron,x+s*.168,y+.105,x+s*.125,y+.294,.049,1.189);
+    p.brace(gold,x+s*.125,y+.294,x,y+.314,.038,1.19);
+  }
+  p.rect(coal,x,y-.005,1.192,.445,.461);
+  p.rect(light,x,y,1.197,.37,.373);
+  p.rect("flSignal",x,y+.012,1.2,.25,.311);
+  for(const k of [-1,1]){
+    p.rect(gold,x,y+k*.234,1.202,.464,.061);
+    p.brace(iron,x+k*.15,y-.17,x+k*.15,y+.17,.024,1.203);
+  }
+  p.rect(coal,x,y-.284,1.205,.335,.048);
+}
+
+function cabin(m,x,foot,z){
+  for(const s of [-1,1]){
+    const p=panel(m,([u,v,d])=>[x+u,foot+v,z+s*d],s);
+    passenger(p,0,1.63);
+    handLamp(p,.744,1.618);
+    code(p,.958,.656,1.179,1.121);
+    // Weather seals, enamel fasteners and the old lower edge of the door.
+    for(const k of [-1,1]){
+      p.rect(iron,k*1.093,.222,1.155,1.626,.068);
+      p.rect(creamPaint,k*1.764,.685,1.158,.046,.525);
+      for(const u of [.419,1.599])p.disk(rim,k*u,.224,1.164,.042,6);
+      p.rect(steel,k*1.507,1.044,1.178,.311,.043);
+    }
+    // The end windows are visible from the field radio along the cable.
+    const end=panel(m,([u,v,d])=>[x+s*d,foot+v,z-s*u],1);
+    end.rect(iron,0,1.611,1.916,.103,1.018);
+    end.rect(snow,0,1.048,1.965,2.12,.102);
+    code(end,0,.624,1.966,1.194);
+    for(const k of [-1,1])end.rect("flLamp",k*.839,.548,1.969,.143,.123);
+  }
+  // The lower sill carries two steel runners. Keep the underside at the
+  // original cabin height and the hanger attached to the existing cable.
+  for(const k of [-1,1])box(m,steel,x,foot+.108,z+k*1.076,3.422,.145,.11);
+}
+
+function fittings(models,side){
+  function plate(id,w,h,d){
+    return panel(models.find(m=>m.id===id),([x,y,z])=>[x/w,y/h,side*z/d],side);
+  }
+  const p=plate("frontline-salvage",3.25,1.45,1.15);
+  p.rect(gold,.492,1.119,.467,1.066,.264);
+  code(p,.492,1.119,.469,.682);
+  for(const x of [.146,.39,.878]){
+    p.band(rim,x,.916,.081,.063,.466,.471,12);
+    p.brace(snow,x,.916,x+.026,.957,.016,.474);
+  }
+  const lens=plate("frontline-foundry",3.6,1.9,1.15);
+  for(const k of [-1,1]){
+    lens.rect(iron,k*.889,1.383,.459,.494,.516);
+    lens.rect("flGlow",k*.889,1.51,.462,.364,.041);
+    for(const u of [-1,1])lens.disk(rim,k*.889+u*.199,1.592,.462,.026,6);
+    code(lens,k*.889,1.316,.465,.405);
+  }
+  lens.band(steel,0,1.389,.458,.403,.456,.472,24);
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4;
+    lens.disk(gold,.43*Math.cos(a),1.389+.43*Math.sin(a),.475,.019,6);
+  }
+  // Bay zero is the only powered section of this three-part rescue case.
+  const battery=plate("frontline-screen-1",3.8,1.85,.75);
+  battery.rect(gold,-1.14,1.422,.367,.668,.191);
+  code(battery,-1.14,1.422,.368,.492);
+  for(const k of [-1,1]){
+    battery.brace(rim,-1.14+k*.267,1.264,-1.14+k*.267,.671,.035,.369);
+    battery.disk(iron,-1.14+k*.267,.671,.372,.044,8);
+  }
+}
+
+// Two receding ridges sit beyond the existing fir line. Winding faces the
+// plateau. Cut the snowline into unequal spurs instead of a horizontal cap.
+function ridge(m,east){
+  const point=(u,h,r)=>east?[r,h,u]:[u,h,-r];
+  const top=[],edge=[],base=[];
+  for(let j=0;j<=26;j++){
+    const u=(j-13)*7.6,t=j+(east?7:0),r=73+5*Math.sin(t*2.017);
+    const h=11+3*Math.sin(t*.93)+4*Math.cos(t*1.84)+4*Math.cos(t*2.7);
+    top.push(point(u,h,r));
+    edge.push(point(u+1.9*Math.sin(t),h*(j%2?.88:.45),r-3.1));
+    base.push(point(u,-2,59+3*Math.cos(t*1.47)));
+  }
+  for(let j=0;j<26;j++){
+    const k=j+1;
+    face(m,j%3?"ltRidge":"ltCrag",[base[j],base[k],edge[k]]);
+    face(m,j%2?"ltCrag":"ltRidge",[base[j],edge[k],edge[j]]);
+    face(m,top[j][1]>top[k][1]?"ltSun":"ltShade",[edge[j],edge[k],top[j]]);
+    face(m,j%3?"ltShade":"ltSun",[top[j],edge[k],top[k]]);
+  }
+}
+
+function fitLantern(m,models,x,foot,z){
+  cabin(m,x,foot,z);
+  for(const s of [-1,1])fittings(models,s);
+}
+
+export function withLantern(scene){
+  const materials={...scene.materials,...colours};
+  for(const [key,color] of Object.entries({scree:"#bbcbd5",dust:"#e1e6e2",rubble:"#869eab",
+    shale:"#778999",gravel:"#9eacb0",ledge:"#667888"}))
+    materials[key]={...materials[key],color};
+  const peaks=mesh("kestrel-snow-ridges");
+  ridge(peaks,false);
+  ridge(peaks,true);
+  return {...scene,fitLantern,materials,meshes:[...scene.meshes,peaks],
+    instances:[...scene.instances,instance(peaks.id,0,0,0)]};
+}
