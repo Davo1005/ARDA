@@ -196,7 +196,7 @@ const coverViews={
   "montreal": [-6.23, -11.145, 0, "Market first aid", "A pair of straps holds the bandages against the red chest. The stalls beyond it are empty."],
   "rio-de-janeiro": [2.13, 24.608, 6, "Speaker bank", "The three loudspeakers carry machine orders across the square. Only the middle strip still responds."],
   "seoul": [-2.407, -21.057, 2, "Kiln vents", "The tile setters left two circular vents open. Orange light still leaks through the grilles."],
-  "stockholm": [5.661, -4.914, 1, "Ferry receiver", "The ferry crew made the receiver visible from the brick lane. Its amber bars still carry a signal."],
+  "stockholm": [5.661, -4.914, 1, "Ferry receiver", "The crew can read three amber bars from the brick lane. The ferry is calling from the far bank."],
   "tokyo": [6.557, -20.093, 2, "Courier lockers", "Two envelopes mark unopened compartments. Look above the market lockers for the mail gantry."],
   "yerevan": [0.862, 0.312, 6, "Platform relay", "The clock stopped at four. The porters bridged the radio terminals with copper wire to keep one channel open."]
 };
@@ -204,7 +204,15 @@ const coverViews={
 // The platform panels reuse the two approaches to the same cover detour.
 // Aim at the server solid, so each face stays framed from the selected side.
 export function platformViews(world,scene,relay,reverse){
-  if(world!=="yerevan" || !relay)return [];
+  if(!relay)return [];
+  if(world==="stockholm")return [
+    relay,
+    {name:"Frozen gate",x:0,z:-22.25,yaw:Math.PI,action:"Trace signal",
+      arrivalClue:"Frozen gate · The red bolt holds both shutters shut. Two gold funnels rise beyond the gate."},
+    {name:"Waiting ferry",x:6,z:-27,yaw:Math.atan2(-6.35,-19),action:"Quay view",
+      arrivalClue:"Waiting ferry · The lights are on in the wheelhouse. The crew is waiting for the seedlings."}
+  ];
+  if(world!=="yerevan")return [];
   const signs = [
     [1,[.0125,6.2],[1.6,14.2],"Departure board","The machines froze the timetable. The porters use 04 and 17 as call signs."],
     [6,[-1,11],[-1,18],"Points levers","The handles are set by hand. One track still leads out of the station."],
@@ -256,7 +264,7 @@ const crewViews={
   "montreal": [-6.918, -13.779, 1, "Market wheel", "A wheel with gold spokes marks the medics who pulled workers from the stamping press."],
   "rio-de-janeiro": [-4.737, -8.706, -1, "Five beats", "The musicians send five beats before they speak. The relay can copy a voice."],
   "seoul": [-11.323, -25.351, -1, "Sprouting bowl", "The kiln crew plant food in chipped bowls. The sorting arms reject anything cracked."],
-  "stockholm": [-22.337, -10.661, -1, "Winter ferry", "Two gold funnels mark the ferry that carried the nursery out before the sluice closed."],
+  "stockholm": [-22.337, -10.661, -1, "Winter ferry", "Two gold funnels mark the ferry across the channel. The seedlings are still here in two insulated trays."],
   "tokyo": [-3.51, -17.829, -1, "Sealed letter", "A gold seal tells the couriers to deliver by hand. The sorting gantry opens every other letter."],
   "yerevan": [-3.386, -15.263, 1, "Station clock", "The clock stopped at four. The porters still transmit at that hour through the old relay."]
 };
@@ -294,7 +302,7 @@ const machineLogs={
   "montreal": [7.226, 16.555, "Press cycle", "The upper die is stuck. The old wheel keeps turning above a line of empty moulds."],
   "rio-de-janeiro": [6.0, 2.381, "Carrier loop", "The receiver copied the opening beats. Its reply repeats four identical pulses."],
   "seoul": [-0.701, 9.798, "Reject lane", "The middle furnace sent back a cracked bowl. The growers collect rejects before the next firing."],
-  "stockholm": [13.507, -9.55, "Sluice lock", "Both shutters are locked. The ferry signal comes from the wrong side of the channel."],
+  "stockholm": [13.507, -9.55, "Sluice lock", "The ferry keeps calling. The AI has bolted both shutters across the channel."],
   "tokyo": [5.226, 10.33, "Parcel hold", "The sorter flagged the middle letter. A courier replaced its address with a gold seal."],
   "yerevan": [-23.446, 12.155, "Clock echo", "The feed drops at four each day. The porters use the gap to reach the station radio."]
 };

@@ -205,12 +205,13 @@ const fittings=[platformNumber,departures,cases,punch,clockRelay,opticalGate,poi
 export function platformBarrier(key,block,index){
   const m=mesh("frontline-screen-"+index);
   box(m,"flIron",0,.47,0,.956,.91,.72);
-  m.faces.splice(-2,2); // The box ends with bottom and top, enclosed by the sill and top rail.
+  // The sill and roof enclose the last two box faces. End posts enclose the
+  // preceding pair. Keep that pair on the rotated clock case: its material
+  // ranges otherwise bridge more offscreen geometry from the deck.
+  const enclosed=block.w>block.d?4:2;
+  m.faces.splice(-enclosed,enclosed);
   box(m,"flConcrete",0,.123,0,1,.246,1);
   m.faces.splice(m.faces.length-2,1); // The concrete sill rests at ground level.
-  box(m,"flSteel",0,.962,0,1,.076,.84);
-  for(const x of [-.475,0,.475])box(m,paint,x,.602,0,.037,.728,.894);
-  for(const x of [-.474,.474])box(m,signal,x,.899,0,.022,.045,.913);
   for(const side of [-1,1]){
     const p=workshop(m,side,block.h/Math.max(block.w,block.d));
     // Each folded strip faces outwards, with a sloped catch for the sun.
@@ -224,5 +225,12 @@ export function platformBarrier(key,block,index){
     }
     fittings[index](p,side);
   }
+  // Keep cassette faces together before adding the continuous frame.
+  box(m,"flSteel",0,.962,0,1,.076,.84);
+  for(const x of [-.475,0,.475]){
+    box(m,paint,x,.602,0,.037,.728,.894);
+    m.faces.splice(m.faces.length-2,1); // The post foot sits entirely within the concrete sill.
+  }
+  for(const x of [-.474,.474])box(m,signal,x,.899,0,.022,.045,.913);
   return m;
 }

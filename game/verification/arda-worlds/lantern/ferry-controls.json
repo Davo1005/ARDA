@@ -1,0 +1,103 @@
+{
+  "world": "Rime Ferry",
+  "revision": "0a6c99e496b423527cd4f6ccd00bb49d6d382ea8ee86f12473188c8491397ade",
+  "serverSha256": "1ebf1cfc9980a7815254223b9d370ccb446158fda8172a3a3ad792b856a5f527",
+  "layoutSha256": "c750e0ca843889248bbbf157b0d05bf44d80cff77cefe28654c15a3d6c314f5d",
+  "routeFixtureSha256": "6a50e80f4a4055989115a2a95d1512778dda79ef3dae47bd8968a063236d3e3a",
+  "physicsHz": 60,
+  "method": "The first seat in each team completes the whole circuit both standing and crouched. Grounded server movement runs throughout the approaches, signed walks and returns. A separately staged courier checks pulse and bot visibility.",
+  "circuits": 4,
+  "teamStarts": [
+    "cyan",
+    "amber"
+  ],
+  "crossings": {
+    "traversals": 8,
+    "deckHeightMetres": 1.1,
+    "toeX": [
+      -5.25,
+      3.75
+    ],
+    "centreZ": -20.9,
+    "groundReturns": 8,
+    "groundReturnZ": [
+      -22.25,
+      -23.5
+    ],
+    "groundReturnHeight": 0,
+    "canalFacingGapMetres": 0.125,
+    "groundReturnExplanation": "Both lines use the southern ground corridor. A northward attempt from the east toe stops at z=-20.45 against the existing canal."
+  },
+  "dock": {
+    "stops": [
+      "Ticket window",
+      "Waiting porch",
+      "Chart table"
+    ],
+    "signedWaypoints": 11,
+    "fixtureWaypoints": 17,
+    "directedTrips": 8,
+    "largestWaypointErrorMetres": 0.008,
+    "largestReturnErrorMetres": 0.0079,
+    "stanceResults": {
+      "standing": {
+        "dockOutTicks": 705,
+        "dockBackTicks": 703,
+        "firstNurseryOcclusionTick": 24,
+        "courierZ": -9.05,
+        "lastSampleTick": 39
+      },
+      "crouched": {
+        "dockOutTicks": 1238,
+        "dockBackTicks": 1237,
+        "firstNurseryOcclusionTick": 39,
+        "courierZ": -9.05,
+        "lastSampleTick": 68
+      }
+    }
+  },
+  "outposts": [
+    {
+      "name": "Brick lane receiver",
+      "x": 5.661,
+      "z": -4.914,
+      "firstHitRangeMetres": [
+        3.265,
+        3.265
+      ]
+    },
+    {
+      "name": "Sluice lock machine stop",
+      "x": 13.507,
+      "z": -9.55,
+      "firstHitRangeMetres": [
+        4.525,
+        4.525
+      ]
+    },
+    {
+      "name": "Dock nursery crew stop",
+      "x": -22.337,
+      "z": -10.661,
+      "firstHitRangeMetres": [
+        2.269,
+        2.269
+      ]
+    },
+    {
+      "name": "Dock nursery outpost",
+      "x": -24.433,
+      "z": -12.296,
+      "firstHitRangeMetres": [
+        4.637,
+        4.638
+      ]
+    }
+  ],
+  "forwardChecks": 16,
+  "negativeControls": [
+    "A test obstruction across the signed ground line stops the westward return at x=0.775.",
+    "A test obstruction across the porch door stops the signed ferry walk at z=-15.86."
+  ],
+  "scope": "The clocks include deceleration at scripted waypoints. This is a collision, access and sight study, with renderer coverage handled separately."
+}

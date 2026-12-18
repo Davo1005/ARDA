@@ -1,0 +1,213 @@
+{
+  "world": "Rosevault",
+  "baseline": "Marquee b2162ba",
+  "moduleSha256": [
+    "056bcf37bc712dc97dca4935a83010188e5d50a95c69d17ae300d06396203b30",
+    "daa52c13d9ae676a0e1531178c80c29394b297194463a2b920bbe6637ed9fc63"
+  ],
+  "isolation": "Both packages contain the live Marquee sign, station geometry and layout. Only the platform barrier module differs.",
+  "geometry": {
+    "triangles": [
+      2130,
+      2064
+    ],
+    "removedQuads": 33,
+    "change": "Emit the cassette faces before the rail, posts and lamps. Omit 21 post feet within the concrete sill and 12 backing ends enclosed by the six parallel housings. The rotated clock case retains its end pair to avoid joining offscreen spans."
+  },
+  "accepted20": {
+    "multi": {
+      "vertices": [
+        2718957,
+        2716893
+      ],
+      "calls": [
+        641,
+        641
+      ],
+      "ranges": [
+        1762,
+        1763
+      ],
+      "savedVerticesByView": [
+        72,
+        72,
+        72,
+        1032,
+        6,
+        6,
+        6,
+        132,
+        0,
+        0,
+        0,
+        0,
+        198,
+        198,
+        198,
+        72,
+        0,
+        0,
+        0,
+        0
+      ],
+      "deckForward3x": {
+        "vertices": [
+          138882,
+          138810
+        ],
+        "calls": [
+          36,
+          36
+        ],
+        "ranges": [
+          122,
+          122
+        ]
+      },
+      "rgbaSha256": "3b327b0b62ea49626ba6945b6b2e782945b87e348bea3047ad2e0a7228e57ae4"
+    },
+    "single": {
+      "vertices": [
+        2909421,
+        2907741
+      ],
+      "calls": [
+        1500,
+        1500
+      ],
+      "ranges": [
+        1500,
+        1500
+      ],
+      "savedVerticesByView": [
+        72,
+        72,
+        72,
+        72,
+        198,
+        198,
+        198,
+        132,
+        0,
+        0,
+        0,
+        0,
+        198,
+        198,
+        198,
+        72,
+        0,
+        0,
+        0,
+        0
+      ],
+      "deckForward3x": {
+        "vertices": [
+          160194,
+          160122
+        ],
+        "calls": [
+          94,
+          94
+        ],
+        "ranges": [
+          94,
+          94
+        ]
+      },
+      "rgbaSha256": "3b327b0b62ea49626ba6945b6b2e782945b87e348bea3047ad2e0a7228e57ae4"
+    }
+  },
+  "method": "Actual GL_TRIANGLES submissions at five native cameras, 480x270, for 1x High, Balanced, Low and 3x High. Multi-draw ranges include the renderer’s bridges. Ordinary controls force the extension off.",
+  "parity": {
+    "browser": "159.0.8154.107",
+    "fixedWebGLFrames": 40,
+    "closeViews": {
+      "screenApproaches": 14,
+      "crossingApproaches": 2,
+      "stationBoardControls": 6,
+      "size": [
+        640,
+        360
+      ],
+      "webglFrames": 220,
+      "canvasFrames": 66,
+      "method": "Both WebGL paths at 1x High, Balanced, Low plus 2x/3x High. Canvas at 1x/2x/3x. Board probes cover departure, straight, reverse, matched reverse, diagonal and facing away.",
+      "rgbaSha256": "c00c909ea525c8bf5b5bf456b26a0a47b2e51b4ec5b5f50f8b9fb86bb642f796"
+    },
+    "isolatedPanelOutlines": {
+      "viewsPerLens": 42,
+      "lenses": [
+        1,
+        3
+      ],
+      "masks": 84,
+      "alphaSha256": "17da9e28f13384d3ae16ccdfd3390bb5ab4386d46281029a28e54eee585d4016"
+    },
+    "actors": {
+      "poses": 26,
+      "tiers": 3,
+      "perWebGLPath": 78,
+      "paths": 2,
+      "coveredAndDepthClearedMasks": 312,
+      "maskSha256": "918aef0c67d70b791df740a09c8fead3c2842e24ef0846114289d485b38c098c",
+      "approachPixels": {
+        "3/approach/covered": [
+          0,
+          505
+        ],
+        "3/approach/crouched": [
+          0,
+          421
+        ],
+        "3/approach/edge": [
+          259,
+          461
+        ],
+        "3/approach/crouched-edge": [
+          222,
+          397
+        ],
+        "3/approach/clear": [
+          432,
+          433
+        ],
+        "3/approach/deck": [
+          747,
+          758
+        ],
+        "4/approach/covered": [
+          0,
+          3968
+        ],
+        "4/approach/crouched": [
+          0,
+          3471
+        ],
+        "4/approach/edge": [
+          1529,
+          2349
+        ],
+        "4/approach/crouched-edge": [
+          1311,
+          2046
+        ],
+        "4/approach/clear": [
+          1438,
+          1438
+        ],
+        "4/approach/deck": [
+          1166,
+          1191
+        ]
+      }
+    },
+    "whole512ShadowMapSha256": "50bce703af154ea1b65eaa3ea809f2485722469c5a65628eb4b6bd10ec5ee850",
+    "mismatches": 0
+  },
+  "controls": {
+    "removeFeetInPriorOrder": "At forward 3x the extension path submitted 960 additional vertices.",
+    "lateFrameAndFeetOnly": "Saved 816 over 20 views on each path, with forward 3x unchanged.",
+    "removeBothEndsEverywhere": "The return-view range boundary changed; at the third guide stop multi-draw submitted 768 additional vertices for each 1x tier."
+  }
+}

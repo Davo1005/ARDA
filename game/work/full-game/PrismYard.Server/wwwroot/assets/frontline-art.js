@@ -41,7 +41,7 @@ function drum(m,color,x,y,z,rx,ry,length,segments=10) {
   face(m,color,front);face(m,color,back);
 }
 
-function resistance(type,key) {
+function resistance(type,key,fitNursery) {
   const m=mesh("frontline-salvage");
   const part=(...args)=>box(m,...args);
   const bar=(...args)=>strut(m,...args);
@@ -119,6 +119,7 @@ function resistance(type,key) {
       drum(m,dark,-.267,.763,0,.054,.085,.949);
     }else if(grow){
       for(const y of [.619,.74])part(wood,.21,y,0,.537,.115,.808);
+      fitNursery?.(m);
       for(let i=0;i<13;i++){
         const x=.014+.036*i,z=Math.sin(i*1.97)*.281,y=.903+.087*Math.cos(i*4);
         const end=[x+.044*Math.cos(i*3),y,z+.11*Math.sin(i)];
@@ -171,7 +172,7 @@ function resistance(type,key) {
   return m;
 }
 
-function automaton(type,key) {
+function automaton(type,key,fitReceiver) {
   const m=mesh("frontline-foundry");
   const part=(...args)=>box(m,...args);
   const bar=(...args)=>strut(m,...args);
@@ -224,7 +225,8 @@ function automaton(type,key) {
     part(rim,0,.734,0,.704,.447,.643);
     part(glass,0,.734,0,.66,.382,.727);
     part(ink,0,.968,0,.611,.056,.523);
-    for(let i=-7;i<=7;i++){
+    if(fitReceiver)fitReceiver(m);
+    else for(let i=-7;i<=7;i++){
       const h=.055+.211*Math.cos(i*1.7)**2*(1-Math.abs(i)/9);
       part(light,.039*i,.735,0,.016,h,.742);
     }
@@ -891,10 +893,10 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const key=arena.world??"depot", profile=sectors[key], line=lines[key];
   if(!profile||!line||!matches(arena.blocks,line.cover)||!matches(arena.walkSurfaces,line.walkSurfaces))return base;
   if(dressed.has(base))return dressed.get(base);
-  const relief=key==="tokyo"||key==="opal-viaduct" ? fieldVehicle(key,drum) : resistance(profile.relief,key);
+  const relief=key==="tokyo"||key==="opal-viaduct" ? fieldVehicle(key,drum) : resistance(profile.relief,key,base.fitNursery);
   enamelPlate(relief,key,line.cover[0]);
   if(key==="depot")evacCab(relief);
-  const machine=automaton(profile.machine,key);
+  const machine=automaton(profile.machine,key,base.fitReceiver);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2);
   const custom=key==="yerevan" ? base.platformBarrier :

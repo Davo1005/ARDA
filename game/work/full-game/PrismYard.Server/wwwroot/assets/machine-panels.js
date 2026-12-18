@@ -160,13 +160,15 @@ const diagrams={
     }
   },
   stockholm({line,rect}){
-    line(muted,4,6,15,3,30,3,39,7);
-    rect(live,5,9,30,3);
-    rect(live,12,13,14,4);
-    line(live,45,9,64,9);
-    rect(trip,68,2,5,16);
-    rect(trip,78,2,5,16);
-    rect(muted,87,8,9,2);
+    // The service strip follows the same bank order as the receiver above.
+    for(const x of [6,16])rect(trip,x,2,6,16);
+    rect(label,4,8,20,3);
+    line(muted,28,10,35,10);
+    for(const [x,h] of [[37,6],[44,11],[51,16]])rect(live,x,10-h/2,4,h);
+    line(muted,57,10,64,10);
+    line(label,67,8,73,4,88,4,95,8);
+    rect(label,71,10,20,3);
+    for(const x of [74,84])rect(live,x,13,4,4);
   },
   tokyo({line,rect}){
     for(const x of [6,34,62]){
