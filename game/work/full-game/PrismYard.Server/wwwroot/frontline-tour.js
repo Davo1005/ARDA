@@ -42,6 +42,13 @@ const fieldNotes={
   cell:["Charge bank","Five insulated cells feed the light strip above the armoured base."]
 };
 
+const localOutpostNotes={
+  melbourne:["Press van","The hand press still holds the last warning. Gold-edged sheets hang beside the rollers."],
+  montreal:["Stamping press","An angular die has jammed the press open. Four empty chassis moulds wait below it."],
+  "rio-de-janeiro":["Field radio","Five amber keys sit below five notes of different heights. The musicians play their call by hand."],
+  lisbon:["Aid station","Three gold steps beneath a red cross mark the aid bundles. The porters took them up the clinic stairs."]
+};
+
 // A wider, walkable view of each district. Store a target rather than an
 // angle so that the player and the comparison photographs face the same point.
 const districtViews={
@@ -163,13 +170,7 @@ export function frontlineStops(world,scene){
   const far=layout.cover[1-initial];
   const first=world==="tokyo" ? "Courier truck" : world==="opal-viaduct" ? "Survey van" :
     fieldNotes[initial ? profile.machine : profile.relief][0];
-  const [last,detail]=world==="melbourne"
-    ? ["Press van","The hand press still holds the last warning. Gold-edged sheets hang beside the rollers."]
-    : world==="montreal"
-    ? ["Stamping press","An angular die has jammed the press open. Four empty chassis moulds wait below it."]
-    : world==="rio-de-janeiro"
-    ? ["Field radio","Five amber keys sit below five notes of different heights. The musicians play their call by hand."]
-    : fieldNotes[initial ? profile.relief : profile.machine];
+  const [last,detail]=localOutpostNotes[world] ?? fieldNotes[initial ? profile.relief : profile.machine];
   return [
     {...approaches[world],name:first,action:"Visit front line",arrivalClue:profile.name+" · "+profile.dispatch},
     crossingView(world,layout,stand,false),
@@ -196,7 +197,7 @@ const coverViews={
   "kestrel-cableway": [8.943, -14.907, 3, "Rescue cases", "The wing marks belong to the rescue crew. The blue bars show the one case still drawing power."],
   "cape-town": [8.917, 2.471, 1, "Harbour receiver", "The crew can hear the lift motors on this band. The machines still operate the dock."],
   "gyumri": [16.091, 8.353, 1, "Street charger", "Under the brick balcony, five copper leads feed the blue cells. The three kiln switches are dark."],
-  "lisbon": [-5.481, -26.231, 0, "Aid chest", "The market crew lashed the dressings to the chest and left the first-aid mark facing the lane."],
+  "lisbon": [-5.481, -26.231, 0, "Aid chest", "Look at the bundled dressings. Each bears the porters’ mark of three gold steps beneath a red cross."],
   "marrakesh": [9.755, -22.97, 2, "Dyed screens", "The dyers hid the water route behind nine woven diamonds. The alley opens behind the screens."],
   "melbourne": [1.173, -3.477, 4, "Printer’s wall", "Three posted sheets carry the same warning. Look for the red diamond between the wings on each one."],
   "montreal": [-6.23, -11.145, 0, "Market first aid", "The medics strapped bandages to the red chest. Its gold-spoked wheel marks the way back from the press."],
@@ -264,7 +265,7 @@ const crewViews={
   "kestrel-cableway": [-10.328, -17.177, -1, "Rescue gondola", "One car is still on the wire. Its passengers answer the rescue team with a hand lamp."],
   "cape-town": [-4.839, -19.952, -1, "Twin sails", "The sailmakers stitched two triangles onto the fresh water sacks to fool the dock scanners."],
   "gyumri": [-24.982, -22.459, -1, "Mended jar", "The potters packed two mended jars in the van. Gold seams hold the clay together."],
-  "lisbon": [-7.237, -25.591, -1, "Lift steps", "Three steps lead to the clinic. The porters carry patients up while the lift stays locked."],
+  "lisbon": [-7.237, -25.591, -1, "Lift steps", "Three gold steps lead up to the red cross. The porters carry the marked bundles upstairs while the lift is locked."],
   "marrakesh": [-10.323, -22.443, -1, "Heron seal", "The dyers traded the heron seal for water after the wash line started counting every jug."],
   "melbourne": [-5.872, -17.737, -1, "Last edition", "The hand press stamped a red diamond between two wings. The printers gave their last warning a gold edge."],
   "montreal": [-6.918, -13.779, 1, "Market wheel", "The medics fixed a gold-spoked wheel to their chest. Workers coming down from the press could find it through the snow."],
@@ -291,6 +292,12 @@ const outpostViews={
       clue:"Find the wheel above the market roof. The smaller gold-spoked wheel below it marks the medics’ chest."},
     {from:"Press cycle",name:"Rescue steps",x:13,y:0,z:9.25,yaw:-1.06795,
       clue:"Beyond the jammed press, the brick steps lead back to the market. The medics carried the injured down those steps."}
+  ],
+  lisbon:[
+    {from:"Lift steps",name:"Clinic pulleys",x:21.75,y:0,z:-30,yaw:-.76093,detailHeight:4.45,
+      clue:"Two pulleys stand over the clinic’s tiled entrance."},
+    {from:"Lift brake",name:"Brake drum",x:22.6,y:0,z:20.3,yaw:-2.38743,
+      clue:"A red brake holds the drum below the tiled tram’s stop sign."}
   ],
   "rio-de-janeiro":[
     {from:"Five beats",name:"Radio lane",x:-7,y:0,z:-13.5,yaw:.22,
@@ -332,7 +339,7 @@ const machineLogs={
   "kestrel-cableway": [15.322, 9.202, "Stalled car", "The cabin is still on the line. The survey lens counts the flashes from a passenger’s lamp."],
   "cape-town": [16.784, -1.392, "Dock carrier", "The lift is locked above the quay. The sailmakers can still hear its motor through the relay."],
   "gyumri": [12.726, 7.922, "Power diversion", "The AI cut power to three kilns. Follow the arrow from their dark doors to the five live cells."],
-  "lisbon": [23.797, 14.585, "Lift brake", "The lift stopped partway up. The porters are taking the injured up the steps beside it."],
+  "lisbon": [23.797, 14.585, "Lift brake", "The red brake locks the cable drum against the relay. The lift is stuck halfway up the hill."],
   "marrakesh": [0.202, 20.793, "Water census", "The tanks dropped to different levels. The scanner missed the jugs beneath the dyers’ cloth."],
   "melbourne": [3.108, 9.808, "Print embargo", "The AI took over the airwaves when the press fell silent. Follow the signal to the horns below the clock."],
   "montreal": [7.226, 16.555, "Press cycle", "Look for the angular die wedged under the press head. The cycle stopped before it filled any of the four chassis moulds."],

@@ -37,6 +37,13 @@ STOPS = [
          button='inspect-machine', origin='Carrier loop', name='Centre strip',
          position=(-.125, 0, 16.75, 0), result='centre-strip.json',
          next_action='Visit outpost', next_clues=('Field radio · Five amber keys', 'five notes of different heights')),
+    dict(world='lisbon', city='Cerulean Lift', route_action='Visit outpost', route_stop='Aid station',
+         button='inspect-crew', origin='Lift steps', name='Clinic pulleys',
+         position=(21.75, 0, -30, -.76093), result='clinic-pulleys.json'),
+    dict(world='lisbon', city='Cerulean Lift', route_action=None, route_stop='Cerulean Lift',
+         button='inspect-machine', origin='Lift brake', name='Brake drum',
+         position=(22.6, 0, 20.3, -2.38743), result='brake-drum.json',
+         next_action='Visit outpost', next_clues=('Aid station · Three gold steps', 'red cross')),
 ]
 
 
@@ -160,6 +167,12 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Centre strip':
         assert 'Four identical cyan pulses' in origin_clue
         expect(clue).to_contain_text('One cyan strip')
+    if stop['name'] == 'Clinic pulleys':
+        assert 'Three gold steps' in origin_clue and 'red cross' in origin_clue
+        expect(clue).to_contain_text('tiled entrance')
+    if stop['name'] == 'Brake drum':
+        assert 'red brake locks the cable drum' in origin_clue
+        expect(clue).to_contain_text('red brake')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -169,7 +182,7 @@ def inspect(browser, url, output, width, stop):
     phone_frames = []
 
     def record_phone_frame(zoom_level):
-        if touch and world == 'rio-de-janeiro':
+        if touch and world in ('rio-de-janeiro', 'lisbon'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
@@ -185,6 +198,8 @@ def inspect(browser, url, output, width, stop):
     press('inspect-magnify')
     detail = pose(True)
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
+    if stop['name'] == 'Clinic pulleys':
+        assert detail['y'] == 4.45
     record_phone_frame(2)
     press('inspect-scenic')
     expect(panel).to_be_hidden()

@@ -28,6 +28,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Cadence](../game/verification/arda-worlds/cadence/README.md) carries the musicians’ five unequal marks from the field radio to the horn tower and the offshore trawler. The AI relay repeats four equal square pulses. Keep the two outer channels of the three-cabinet bank dark on both faces. The visual signals work with audio muted. Radio lane and Centre strip retain separate return cameras. The seawall stops a player at x = 9.6. The vessel remains beyond the arena. When removing hidden geometry, check each camera in both draw paths. Removing all 24 candidate faces from Frostwheel increased submissions.
 
+[Hoist](../game/verification/arda-worlds/hoist/README.md) shows the locked lift as a stranded car behind a grille. Keep the red brake visible from either side of the drum. The porters’ medical bundles and clinic share the red cross above three gold steps. Keep the existing ramps and collision. Only the Clinic pulleys detail lens rises to 4.45 m. The player stays on the ground. Four matched tick schedules reproduce both two and three shooters at Dyer’s Cut in both releases. Keep the controlled clock in the QA runner and leave live bot timing and steering intact.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

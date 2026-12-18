@@ -55,7 +55,10 @@ CAPTURE = """async ({world,poses,canvas,updated})=>{
       trials.push({name,p,zoom,tier});
   function frame({p,zoom,tier}){
     view.environmentDetail=tier;view.exploreMagnified=zoom===2;
-    view.render({...p,id:'equipment-walk'},[],p.yaw,4500,false);
+    // Overhead inspection changes only the lens height. Footing and the
+    // camera used for actor coverage remain at the signed ground position.
+    const y=zoom===2 && p.detailHeight && p.y===0?p.detailHeight:p.y;
+    view.render({...p,y,id:'equipment-walk'},[],p.yaw,4500,false);
     return ctx.getImageData(0,0,800,450).data;
   }
   await new Promise(r=>setTimeout(r,120));

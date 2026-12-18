@@ -903,6 +903,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
   base.fitKilnEquipment?.(relief,machine);
   base.fitPressEquipment?.(relief,machine);
   base.fitPressRecovery?.(relief,machine);
+  base.fitClinic?.(relief);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2);
   const custom=key==="yerevan" ? base.platformBarrier :

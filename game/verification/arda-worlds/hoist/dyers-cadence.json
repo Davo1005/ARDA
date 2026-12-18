@@ -1,0 +1,1959 @@
+{
+  "sector": "marrakesh",
+  "mapRevision": "bda30aea2fe3d6e769d411b986b3df84053bb90f773e82dd8b179bda11572d76",
+  "serverSha256": "8bff84ee360968ed7256550699585d8df1b6313ca4e5a68c7f8da85a1f2030ca",
+  "mapSha256": "f9fa72924db2a41e5dcff446446ae2b3f1fc5dc8d4a254ac4bbf9e48c58ab138",
+  "layoutSha256": "c750e0ca843889248bbbf157b0d05bf44d80cff77cefe28654c15a3d6c314f5d",
+  "method": "Native classic room, stationary cyan slot 0 host, three console bots and identical spawns. Advance the stopped QA room clock by the specified millisecond pattern before GameRoom.Tick. Read production bot selection and action timers and cumulative pulse sequence. Distances and signed yaw errors use end-of-tick torso positions. Sight alone has no range limit. Target acquisition examines opponents within 22 m; aim intersection and unobstructed pulse reach use native collision. Action counts partition scheduled checks. Positions on a respawn tick are flagged. FirstShot records the selected opponent at emission. FirstPublishedImpact records the victim named by the server. The historical metric only counts playing-state pulse sequences. It is measured independently from the host outbox. The 40 and 41 ms rooms must each repeat identically.",
+  "limits": "Synthetic tick schedules control elapsed time. These reproduce possible room outcomes and can be compared between publications; they do not identify the wall-clock history of an earlier uninstrumented match.",
+  "matchedRepeatPatternsMs": [
+    40,
+    41
+  ],
+  "trials": [
+    {
+      "tickPatternMs": [
+        35
+      ],
+      "starts": [
+        {
+          "seat": "cyan/0",
+          "name": "Stationary host",
+          "model": "fitter",
+          "x": 0,
+          "z": -22,
+          "yaw": 0,
+          "activeSlot": 19
+        },
+        {
+          "seat": "amber/0",
+          "name": "Bot 1",
+          "model": "fitter",
+          "x": 0,
+          "z": 22,
+          "yaw": 3.141592653589793,
+          "activeSlot": 19
+        },
+        {
+          "seat": "cyan/1",
+          "name": "Bot 2",
+          "model": "fitter",
+          "x": -3,
+          "z": -21,
+          "yaw": 0,
+          "activeSlot": 19
+        },
+        {
+          "seat": "amber/1",
+          "name": "Bot 3",
+          "model": "fitter",
+          "x": -3,
+          "z": 21,
+          "yaw": 3.141592653589793,
+          "activeSlot": 19
+        }
+      ],
+      "ticks": 731,
+      "elapsedMs": 25585,
+      "finalPhase": "finished",
+      "scores": {
+        "cyan": 0,
+        "amber": 3
+      },
+      "deviceUsersAt14Seconds": 0,
+      "deviceUsers": 3,
+      "playingStateDeviceUsers": 3,
+      "bots": {
+        "amber/0": {
+          "firstSight": {
+            "milliseconds": 9590,
+            "target": "cyan/0",
+            "metres": 23.0035,
+            "yawErrorDegrees": -116.295,
+            "perpendicularMissMetres": 20.6232,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -9.8682,
+              -1.2207
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 16485,
+            "target": "cyan/0",
+            "metres": 17.0328,
+            "yawErrorDegrees": -25.4178,
+            "perpendicularMissMetres": 7.3107,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -7.192,
+              -6.56
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 16835,
+            "target": "cyan/0",
+            "metres": 16.1437,
+            "yawErrorDegrees": -0.0505,
+            "perpendicularMissMetres": 0.0142,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -7.1996,
+              -7.5507
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquisitionActionDueMs": 17435,
+          "firstShot": {
+            "milliseconds": 17465,
+            "target": "cyan/0",
+            "metres": 15.5406,
+            "yawErrorDegrees": 0.151,
+            "perpendicularMissMetres": 0.041,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -6.7288,
+              -7.9917
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstPublishedPlayingShotMs": 17465,
+          "firstPublishedImpact": {
+            "milliseconds": 17465,
+            "victim": "cyan/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 20370,
+            "target": "cyan/1",
+            "metres": 0.0103,
+            "yawErrorDegrees": 0.4494,
+            "perpendicularMissMetres": 0.0001,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.7271,
+              -14.3996
+            ],
+            "targetXZ": [
+              -4.7168,
+              -14.4002
+            ]
+          },
+          "visibleTicks": 245,
+          "visibleInRangeTicks": 226,
+          "targetHeldTicks": 215,
+          "acquisitionChanges": 5,
+          "shots": 9,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 25,
+            "emitted": 9
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 17465,
+              "target": "cyan/0",
+              "metres": 15.5406,
+              "yawErrorDegrees": 0.151,
+              "perpendicularMissMetres": 0.041,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -6.7288,
+                -7.9917
+              ],
+              "targetXZ": [
+                0,
+                -22
+              ]
+            }
+          }
+        },
+        "cyan/1": {
+          "firstSight": {
+            "milliseconds": 3325,
+            "target": "amber/1",
+            "metres": 37.1945,
+            "yawErrorDegrees": -87.0304,
+            "perpendicularMissMetres": 37.1446,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              4.0724,
+              -17.9954
+            ],
+            "targetXZ": [
+              5.0662,
+              19.1858
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 19460,
+            "target": "amber/0",
+            "metres": 5.1607,
+            "yawErrorDegrees": 12.9188,
+            "perpendicularMissMetres": 1.1538,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -0.1659,
+              -14.4114
+            ],
+            "targetXZ": [
+              -5.1931,
+              -13.2452
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 19775,
+            "target": "amber/0",
+            "metres": 3.1564,
+            "yawErrorDegrees": 0.0607,
+            "perpendicularMissMetres": 0.0033,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -2.0559,
+              -14.4068
+            ],
+            "targetXZ": [
+              -5.1818,
+              -13.9693
+            ]
+          },
+          "firstAcquisitionActionDueMs": 20418,
+          "firstShot": {
+            "milliseconds": 20440,
+            "target": "amber/0",
+            "metres": 0.2396,
+            "yawErrorDegrees": 117.3689,
+            "perpendicularMissMetres": 0.2128,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.7757,
+              -14.3821
+            ],
+            "targetXZ": [
+              -4.5409,
+              -14.4298
+            ]
+          },
+          "firstPublishedPlayingShotMs": 20440,
+          "firstPublishedImpact": {
+            "milliseconds": 20440,
+            "victim": "amber/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 20370,
+            "target": "amber/0",
+            "metres": 0.0103,
+            "yawErrorDegrees": -55.3123,
+            "perpendicularMissMetres": 0.0085,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.7168,
+              -14.4002
+            ],
+            "targetXZ": [
+              -4.7271,
+              -14.3996
+            ]
+          },
+          "visibleTicks": 169,
+          "visibleInRangeTicks": 54,
+          "targetHeldTicks": 48,
+          "acquisitionChanges": 1,
+          "shots": 2,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 32,
+            "emitted": 2
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 20440,
+              "target": "amber/0",
+              "metres": 0.2396,
+              "yawErrorDegrees": 117.3689,
+              "perpendicularMissMetres": 0.2128,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -4.7757,
+                -14.3821
+              ],
+              "targetXZ": [
+                -4.5409,
+                -14.4298
+              ]
+            }
+          }
+        },
+        "amber/1": {
+          "firstSight": {
+            "milliseconds": 3325,
+            "target": "cyan/1",
+            "metres": 37.1945,
+            "yawErrorDegrees": 93.0531,
+            "perpendicularMissMetres": 37.1417,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              5.0662,
+              19.1858
+            ],
+            "targetXZ": [
+              4.0724,
+              -17.9954
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 23590,
+            "target": "cyan/0",
+            "metres": 16.2955,
+            "yawErrorDegrees": -29.5674,
+            "perpendicularMissMetres": 8.041,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              14.2026,
+              -14.0106
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 23975,
+            "target": "cyan/0",
+            "metres": 14.3469,
+            "yawErrorDegrees": -0.4244,
+            "perpendicularMissMetres": 0.1063,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              11.911,
+              -14.0024
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquisitionActionDueMs": 24618,
+          "firstShot": {
+            "milliseconds": 24640,
+            "target": "cyan/0",
+            "metres": 14.1411,
+            "yawErrorDegrees": -0.2892,
+            "perpendicularMissMetres": 0.0714,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": true,
+            "sourceXZ": [
+              11.6607,
+              -14.0001
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstPublishedPlayingShotMs": 24640,
+          "firstPublishedImpact": {
+            "milliseconds": 24640,
+            "victim": "cyan/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 25585,
+            "target": "cyan/0",
+            "metres": 12.6125,
+            "yawErrorDegrees": -0.5658,
+            "perpendicularMissMetres": 0.1246,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": true,
+            "sourceXZ": [
+              10.0328,
+              -14.3568
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "visibleTicks": 173,
+          "visibleInRangeTicks": 58,
+          "targetHeldTicks": 47,
+          "acquisitionChanges": 1,
+          "shots": 2,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 33,
+            "emitted": 2
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 24640,
+              "target": "cyan/0",
+              "metres": 14.1411,
+              "yawErrorDegrees": -0.2892,
+              "perpendicularMissMetres": 0.0714,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": true,
+              "sourceXZ": [
+                11.6607,
+                -14.0001
+              ],
+              "targetXZ": [
+                0,
+                -22
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tickPatternMs": [
+        40
+      ],
+      "starts": [
+        {
+          "seat": "cyan/0",
+          "name": "Stationary host",
+          "model": "fitter",
+          "x": 0,
+          "z": -22,
+          "yaw": 0,
+          "activeSlot": 19
+        },
+        {
+          "seat": "amber/0",
+          "name": "Bot 1",
+          "model": "fitter",
+          "x": 0,
+          "z": 22,
+          "yaw": 3.141592653589793,
+          "activeSlot": 19
+        },
+        {
+          "seat": "cyan/1",
+          "name": "Bot 2",
+          "model": "fitter",
+          "x": -3,
+          "z": -21,
+          "yaw": 0,
+          "activeSlot": 19
+        },
+        {
+          "seat": "amber/1",
+          "name": "Bot 3",
+          "model": "fitter",
+          "x": -3,
+          "z": 21,
+          "yaw": 3.141592653589793,
+          "activeSlot": 19
+        }
+      ],
+      "ticks": 641,
+      "elapsedMs": 25640,
+      "finalPhase": "finished",
+      "scores": {
+        "cyan": 0,
+        "amber": 3
+      },
+      "deviceUsersAt14Seconds": 0,
+      "deviceUsers": 3,
+      "playingStateDeviceUsers": 3,
+      "bots": {
+        "amber/0": {
+          "firstSight": {
+            "milliseconds": 9600,
+            "target": "cyan/0",
+            "metres": 22.992,
+            "yawErrorDegrees": -116.8009,
+            "perpendicularMissMetres": 20.5222,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -9.866,
+              -1.2324
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 16360,
+            "target": "cyan/0",
+            "metres": 17.0075,
+            "yawErrorDegrees": -25.7302,
+            "perpendicularMissMetres": 7.3835,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -7.187,
+              -6.5856
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 16440,
+            "target": "cyan/0",
+            "metres": 16.5978,
+            "yawErrorDegrees": -0.3281,
+            "perpendicularMissMetres": 0.095,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -7.1929,
+              -7.0417
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquisitionActionDueMs": 17040,
+          "firstShot": {
+            "milliseconds": 17040,
+            "target": "cyan/0",
+            "metres": 15.8421,
+            "yawErrorDegrees": -0.0579,
+            "perpendicularMissMetres": 0.016,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -6.8031,
+              -7.693
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstPublishedPlayingShotMs": 17040,
+          "firstPublishedImpact": {
+            "milliseconds": 17040,
+            "victim": "cyan/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 20160,
+            "target": "cyan/1",
+            "metres": 0.0188,
+            "yawErrorDegrees": -63.0727,
+            "perpendicularMissMetres": 0.0168,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.7763,
+              -14.3837
+            ],
+            "targetXZ": [
+              -4.7625,
+              -14.3709
+            ]
+          },
+          "visibleTicks": 221,
+          "visibleInRangeTicks": 203,
+          "targetHeldTicks": 191,
+          "acquisitionChanges": 4,
+          "shots": 8,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 27,
+            "emitted": 8,
+            "yawMiss": 1
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 17040,
+              "target": "cyan/0",
+              "metres": 15.8421,
+              "yawErrorDegrees": -0.0579,
+              "perpendicularMissMetres": 0.016,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -6.8031,
+                -7.693
+              ],
+              "targetXZ": [
+                0,
+                -22
+              ]
+            },
+            "yawMiss": {
+              "milliseconds": 20920,
+              "target": "cyan/1",
+              "metres": 4.6653,
+              "yawErrorDegrees": 5.5535,
+              "perpendicularMissMetres": 0.4515,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": false,
+              "pulseReaches": false,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -0.7764,
+                -14.4647
+              ],
+              "targetXZ": [
+                -5.3186,
+                -13.4003
+              ]
+            }
+          }
+        },
+        "cyan/1": {
+          "firstSight": {
+            "milliseconds": 3320,
+            "target": "amber/1",
+            "metres": 37.209,
+            "yawErrorDegrees": -86.2188,
+            "perpendicularMissMetres": 37.128,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              4.0949,
+              -17.9993
+            ],
+            "targetXZ": [
+              5.28,
+              19.1908
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 19280,
+            "target": "amber/0",
+            "metres": 4.4834,
+            "yawErrorDegrees": 17.3137,
+            "perpendicularMissMetres": 1.3343,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -0.9138,
+              -14.4105
+            ],
+            "targetXZ": [
+              -5.1904,
+              -13.0647
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 19400,
+            "target": "amber/0",
+            "metres": 3.6371,
+            "yawErrorDegrees": -1.6683,
+            "perpendicularMissMetres": 0.1059,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -1.6338,
+              -14.4086
+            ],
+            "targetXZ": [
+              -5.1967,
+              -13.6777
+            ]
+          },
+          "firstAcquisitionActionDueMs": 20043,
+          "firstShot": {
+            "milliseconds": 20080,
+            "target": "amber/0",
+            "metres": 0.1041,
+            "yawErrorDegrees": -11.2183,
+            "perpendicularMissMetres": 0.0203,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.7403,
+              -14.4002
+            ],
+            "targetXZ": [
+              -4.8005,
+              -14.3152
+            ]
+          },
+          "firstPublishedPlayingShotMs": 20080,
+          "firstPublishedImpact": {
+            "milliseconds": 20080,
+            "victim": "amber/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 20160,
+            "target": "amber/0",
+            "metres": 0.0188,
+            "yawErrorDegrees": -115.5198,
+            "perpendicularMissMetres": 0.017,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.7625,
+              -14.3709
+            ],
+            "targetXZ": [
+              -4.7763,
+              -14.3837
+            ]
+          },
+          "visibleTicks": 142,
+          "visibleInRangeTicks": 44,
+          "targetHeldTicks": 44,
+          "acquisitionChanges": 1,
+          "shots": 2,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 33,
+            "emitted": 2
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 20080,
+              "target": "amber/0",
+              "metres": 0.1041,
+              "yawErrorDegrees": -11.2183,
+              "perpendicularMissMetres": 0.0203,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -4.7403,
+                -14.4002
+              ],
+              "targetXZ": [
+                -4.8005,
+                -14.3152
+              ]
+            }
+          }
+        },
+        "amber/1": {
+          "firstSight": {
+            "milliseconds": 3320,
+            "target": "cyan/1",
+            "metres": 37.209,
+            "yawErrorDegrees": 93.4711,
+            "perpendicularMissMetres": 37.1407,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              5.28,
+              19.1908
+            ],
+            "targetXZ": [
+              4.0949,
+              -17.9993
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 23960,
+            "target": "cyan/0",
+            "metres": 16.216,
+            "yawErrorDegrees": -29.5602,
+            "perpendicularMissMetres": 8,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              14.1053,
+              -14
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 24240,
+            "target": "cyan/0",
+            "metres": 14.7982,
+            "yawErrorDegrees": -0.4466,
+            "perpendicularMissMetres": 0.1154,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              12.4493,
+              -14
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquisitionActionDueMs": 24883,
+          "firstShot": {
+            "milliseconds": 24920,
+            "target": "cyan/0",
+            "metres": 14.8323,
+            "yawErrorDegrees": -0.273,
+            "perpendicularMissMetres": 0.0707,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              12.4899,
+              -14
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstPublishedPlayingShotMs": 24920,
+          "firstPublishedImpact": {
+            "milliseconds": 24920,
+            "victim": "cyan/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 25640,
+            "target": "cyan/0",
+            "metres": 13.5617,
+            "yawErrorDegrees": 0.1248,
+            "perpendicularMissMetres": 0.0295,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": true,
+            "sourceXZ": [
+              11.2004,
+              -14.3533
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "visibleTicks": 141,
+          "visibleInRangeTicks": 43,
+          "targetHeldTicks": 36,
+          "acquisitionChanges": 1,
+          "shots": 2,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 34,
+            "emitted": 2
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 24920,
+              "target": "cyan/0",
+              "metres": 14.8323,
+              "yawErrorDegrees": -0.273,
+              "perpendicularMissMetres": 0.0707,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                12.4899,
+                -14
+              ],
+              "targetXZ": [
+                0,
+                -22
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tickPatternMs": [
+        41
+      ],
+      "starts": [
+        {
+          "seat": "cyan/0",
+          "name": "Stationary host",
+          "model": "fitter",
+          "x": 0,
+          "z": -22,
+          "yaw": 0,
+          "activeSlot": 19
+        },
+        {
+          "seat": "amber/0",
+          "name": "Bot 1",
+          "model": "fitter",
+          "x": 0,
+          "z": 22,
+          "yaw": 3.141592653589793,
+          "activeSlot": 19
+        },
+        {
+          "seat": "cyan/1",
+          "name": "Bot 2",
+          "model": "fitter",
+          "x": -3,
+          "z": -21,
+          "yaw": 0,
+          "activeSlot": 19
+        },
+        {
+          "seat": "amber/1",
+          "name": "Bot 3",
+          "model": "fitter",
+          "x": -3,
+          "z": 21,
+          "yaw": 3.141592653589793,
+          "activeSlot": 19
+        }
+      ],
+      "ticks": 666,
+      "elapsedMs": 27306,
+      "finalPhase": "finished",
+      "scores": {
+        "cyan": 0,
+        "amber": 3
+      },
+      "deviceUsersAt14Seconds": 0,
+      "deviceUsers": 2,
+      "playingStateDeviceUsers": 2,
+      "bots": {
+        "amber/0": {
+          "firstSight": {
+            "milliseconds": 9348,
+            "target": "cyan/0",
+            "metres": 23.0251,
+            "yawErrorDegrees": -116.2188,
+            "perpendicularMissMetres": 20.6561,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -9.9094,
+              -1.2164
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 16195,
+            "target": "cyan/0",
+            "metres": 16.9238,
+            "yawErrorDegrees": -25.5015,
+            "perpendicularMissMetres": 7.2863,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -7.1945,
+              -6.6815
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 16441,
+            "target": "cyan/0",
+            "metres": 16.1813,
+            "yawErrorDegrees": -0.0614,
+            "perpendicularMissMetres": 0.0174,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -7.1995,
+              -7.5085
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquisitionActionDueMs": 17041,
+          "firstShot": {
+            "milliseconds": 17056,
+            "target": "cyan/0",
+            "metres": 15.6015,
+            "yawErrorDegrees": -0.0606,
+            "perpendicularMissMetres": 0.0165,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -6.7994,
+              -7.9581
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstPublishedPlayingShotMs": 17056,
+          "firstPublishedImpact": {
+            "milliseconds": 17056,
+            "victim": "cyan/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 19967,
+            "target": "cyan/1",
+            "metres": 0.015,
+            "yawErrorDegrees": -94.2315,
+            "perpendicularMissMetres": 0.015,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.7392,
+              -14.4152
+            ],
+            "targetXZ": [
+              -4.7401,
+              -14.4002
+            ]
+          },
+          "visibleTicks": 197,
+          "visibleInRangeTicks": 181,
+          "targetHeldTicks": 186,
+          "acquisitionChanges": 5,
+          "shots": 8,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 28,
+            "emitted": 8,
+            "lineBlocked": 1
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 17056,
+              "target": "cyan/0",
+              "metres": 15.6015,
+              "yawErrorDegrees": -0.0606,
+              "perpendicularMissMetres": 0.0165,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -6.7994,
+                -7.9581
+              ],
+              "targetXZ": [
+                0,
+                -22
+              ]
+            },
+            "lineBlocked": {
+              "milliseconds": 17753,
+              "target": "cyan/0",
+              "metres": 14.9699,
+              "yawErrorDegrees": 0.2239,
+              "perpendicularMissMetres": 0.0585,
+              "torsoVisible": false,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": false,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -6.2979,
+                -8.4193
+              ],
+              "targetXZ": [
+                0,
+                -22
+              ]
+            }
+          }
+        },
+        "cyan/1": {
+          "firstSight": {
+            "milliseconds": 3280,
+            "target": "amber/1",
+            "metres": 37.2083,
+            "yawErrorDegrees": -85.6662,
+            "perpendicularMissMetres": 37.1019,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              4.1002,
+              -18.0081
+            ],
+            "targetXZ": [
+              5.1491,
+              19.1854
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 19024,
+            "target": "amber/0",
+            "metres": 5.3369,
+            "yawErrorDegrees": 13,
+            "perpendicularMissMetres": 1.2005,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              0.0008,
+              -14.4151
+            ],
+            "targetXZ": [
+              -5.1954,
+              -13.1982
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 19434,
+            "target": "amber/0",
+            "metres": 2.5952,
+            "yawErrorDegrees": 0.9511,
+            "perpendicularMissMetres": 0.0431,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -2.4592,
+              -14.4074
+            ],
+            "targetXZ": [
+              -5.0214,
+              -13.9953
+            ]
+          },
+          "firstAcquisitionActionDueMs": 20077,
+          "firstShot": null,
+          "firstPublishedPlayingShotMs": null,
+          "firstPublishedImpact": null,
+          "closestVisible": {
+            "milliseconds": 19967,
+            "target": "amber/0",
+            "metres": 0.015,
+            "yawErrorDegrees": -133.0307,
+            "perpendicularMissMetres": 0.011,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.7401,
+              -14.4002
+            ],
+            "targetXZ": [
+              -4.7392,
+              -14.4152
+            ]
+          },
+          "visibleTicks": 139,
+          "visibleInRangeTicks": 44,
+          "targetHeldTicks": 44,
+          "acquisitionChanges": 1,
+          "shots": 0,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 35,
+            "yawMiss": 1,
+            "lineBlocked": 1
+          },
+          "firstActionExample": {
+            "yawMiss": {
+              "milliseconds": 20090,
+              "target": "amber/0",
+              "metres": 0.5366,
+              "yawErrorDegrees": -93.2773,
+              "perpendicularMissMetres": 0.5358,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": false,
+              "pulseReaches": false,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -4.7928,
+                -14.2209
+              ],
+              "targetXZ": [
+                -4.3041,
+                -14.4425
+              ]
+            },
+            "lineBlocked": {
+              "milliseconds": 20828,
+              "target": "amber/0",
+              "metres": 5.6034,
+              "yawErrorDegrees": 0.0395,
+              "perpendicularMissMetres": 0.0039,
+              "torsoVisible": false,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": false,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -5.2164,
+                -13.0816
+              ],
+              "targetXZ": [
+                0.2185,
+                -14.4451
+              ]
+            }
+          }
+        },
+        "amber/1": {
+          "firstSight": {
+            "milliseconds": 3280,
+            "target": "cyan/1",
+            "metres": 37.2083,
+            "yawErrorDegrees": 93.4687,
+            "perpendicularMissMetres": 37.1401,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              5.1491,
+              19.1854
+            ],
+            "targetXZ": [
+              4.1002,
+              -18.0081
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 24108,
+            "target": "cyan/0",
+            "metres": 16.7,
+            "yawErrorDegrees": 174.2768,
+            "perpendicularMissMetres": 1.6654,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              14.5567,
+              -13.8151
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 24846,
+            "target": "cyan/0",
+            "metres": 16.106,
+            "yawErrorDegrees": -0.4486,
+            "perpendicularMissMetres": 0.1261,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              13.738,
+              -13.5935
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquisitionActionDueMs": 25489,
+          "firstShot": {
+            "milliseconds": 25502,
+            "target": "cyan/0",
+            "metres": 14.1853,
+            "yawErrorDegrees": 0.1998,
+            "perpendicularMissMetres": 0.0495,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": true,
+            "sourceXZ": [
+              11.6037,
+              -13.8405
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstPublishedPlayingShotMs": 25502,
+          "firstPublishedImpact": {
+            "milliseconds": 25502,
+            "victim": "cyan/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 27306,
+            "target": "cyan/0",
+            "metres": 10.0942,
+            "yawErrorDegrees": -1.0382,
+            "perpendicularMissMetres": 0.1829,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": true,
+            "sourceXZ": [
+              6.5072,
+              -14.2832
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "visibleTicks": 166,
+          "visibleInRangeTicks": 71,
+          "targetHeldTicks": 61,
+          "acquisitionChanges": 1,
+          "shots": 3,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 34,
+            "emitted": 3
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 25502,
+              "target": "cyan/0",
+              "metres": 14.1853,
+              "yawErrorDegrees": 0.1998,
+              "perpendicularMissMetres": 0.0495,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": true,
+              "sourceXZ": [
+                11.6037,
+                -13.8405
+              ],
+              "targetXZ": [
+                0,
+                -22
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tickPatternMs": [
+        35,
+        44,
+        42,
+        37,
+        36,
+        43
+      ],
+      "starts": [
+        {
+          "seat": "cyan/0",
+          "name": "Stationary host",
+          "model": "fitter",
+          "x": 0,
+          "z": -22,
+          "yaw": 0,
+          "activeSlot": 19
+        },
+        {
+          "seat": "amber/0",
+          "name": "Bot 1",
+          "model": "fitter",
+          "x": 0,
+          "z": 22,
+          "yaw": 3.141592653589793,
+          "activeSlot": 19
+        },
+        {
+          "seat": "cyan/1",
+          "name": "Bot 2",
+          "model": "fitter",
+          "x": -3,
+          "z": -21,
+          "yaw": 0,
+          "activeSlot": 19
+        },
+        {
+          "seat": "amber/1",
+          "name": "Bot 3",
+          "model": "fitter",
+          "x": -3,
+          "z": 21,
+          "yaw": 3.141592653589793,
+          "activeSlot": 19
+        }
+      ],
+      "ticks": 680,
+      "elapsedMs": 26860,
+      "finalPhase": "finished",
+      "scores": {
+        "cyan": 0,
+        "amber": 3
+      },
+      "deviceUsersAt14Seconds": 0,
+      "deviceUsers": 2,
+      "playingStateDeviceUsers": 2,
+      "bots": {
+        "amber/0": {
+          "firstSight": {
+            "milliseconds": 9559,
+            "target": "cyan/0",
+            "metres": 23.0007,
+            "yawErrorDegrees": -116.5521,
+            "perpendicularMissMetres": 20.5748,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -9.8733,
+              -1.2262
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 16237,
+            "target": "cyan/0",
+            "metres": 17.0344,
+            "yawErrorDegrees": -25.6487,
+            "perpendicularMissMetres": 7.3734,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -7.1874,
+              -6.5562
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 16669,
+            "target": "cyan/0",
+            "metres": 16.055,
+            "yawErrorDegrees": 0.2,
+            "perpendicularMissMetres": 0.056,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -7.1109,
+              -7.6056
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquisitionActionDueMs": 17269,
+          "firstShot": {
+            "milliseconds": 17301,
+            "target": "cyan/0",
+            "metres": 15.4655,
+            "yawErrorDegrees": 0.2268,
+            "perpendicularMissMetres": 0.0612,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -6.5695,
+              -7.9992
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstPublishedPlayingShotMs": 17301,
+          "firstPublishedImpact": {
+            "milliseconds": 17301,
+            "victim": "cyan/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 19987,
+            "target": "cyan/1",
+            "metres": 0.0837,
+            "yawErrorDegrees": -15.3208,
+            "perpendicularMissMetres": 0.0221,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.873,
+              -14.3231
+            ],
+            "targetXZ": [
+              -4.7904,
+              -14.3094
+            ]
+          },
+          "visibleTicks": 184,
+          "visibleInRangeTicks": 166,
+          "targetHeldTicks": 152,
+          "acquisitionChanges": 3,
+          "shots": 7,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 29,
+            "emitted": 7
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 17301,
+              "target": "cyan/0",
+              "metres": 15.4655,
+              "yawErrorDegrees": 0.2268,
+              "perpendicularMissMetres": 0.0612,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -6.5695,
+                -7.9992
+              ],
+              "targetXZ": [
+                0,
+                -22
+              ]
+            }
+          }
+        },
+        "cyan/1": {
+          "firstSight": {
+            "milliseconds": 3318,
+            "target": "amber/1",
+            "metres": 37.2194,
+            "yawErrorDegrees": -85.1289,
+            "perpendicularMissMetres": 37.085,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              4.0932,
+              -18.0111
+            ],
+            "targetXZ": [
+              5.258,
+              19.1901
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 19154,
+            "target": "amber/0",
+            "metres": 4.368,
+            "yawErrorDegrees": 15.6837,
+            "perpendicularMissMetres": 1.1808,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -0.9937,
+              -14.4089
+            ],
+            "targetXZ": [
+              -5.1963,
+              -13.2183
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 19592,
+            "target": "amber/0",
+            "metres": 1.4065,
+            "yawErrorDegrees": 2.701,
+            "perpendicularMissMetres": 0.0663,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -3.6217,
+              -14.4027
+            ],
+            "targetXZ": [
+              -4.9683,
+              -13.9967
+            ]
+          },
+          "firstAcquisitionActionDueMs": 20235,
+          "firstShot": null,
+          "firstPublishedPlayingShotMs": null,
+          "firstPublishedImpact": null,
+          "closestVisible": {
+            "milliseconds": 19987,
+            "target": "amber/0",
+            "metres": 0.0837,
+            "yawErrorDegrees": -65.9278,
+            "perpendicularMissMetres": 0.0765,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              -4.7904,
+              -14.3094
+            ],
+            "targetXZ": [
+              -4.873,
+              -14.3231
+            ]
+          },
+          "visibleTicks": 145,
+          "visibleInRangeTicks": 44,
+          "targetHeldTicks": 33,
+          "acquisitionChanges": 1,
+          "shots": 0,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 35,
+            "yawMiss": 1
+          },
+          "firstActionExample": {
+            "yawMiss": {
+              "milliseconds": 20266,
+              "target": "amber/0",
+              "metres": 0.8438,
+              "yawErrorDegrees": -70.6315,
+              "perpendicularMissMetres": 0.796,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": false,
+              "pulseReaches": false,
+              "respawnOnTick": false,
+              "sourceXZ": [
+                -4.907,
+                -14.0083
+              ],
+              "targetXZ": [
+                -4.1614,
+                -14.4035
+              ]
+            }
+          }
+        },
+        "amber/1": {
+          "firstSight": {
+            "milliseconds": 3318,
+            "target": "cyan/1",
+            "metres": 37.2194,
+            "yawErrorDegrees": 93.4564,
+            "perpendicularMissMetres": 37.1517,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": false,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              5.258,
+              19.1901
+            ],
+            "targetXZ": [
+              4.0932,
+              -18.0111
+            ]
+          },
+          "firstVisibleInRange": {
+            "milliseconds": 23657,
+            "target": "cyan/0",
+            "metres": 15.4013,
+            "yawErrorDegrees": -29.857,
+            "perpendicularMissMetres": 7.6674,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": false,
+            "pulseReaches": false,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              13.4,
+              -14.4079
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquired": {
+            "milliseconds": 23937,
+            "target": "cyan/0",
+            "metres": 14.3029,
+            "yawErrorDegrees": -0.1649,
+            "perpendicularMissMetres": 0.0412,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              12.1171,
+              -14.4007
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstAcquisitionActionDueMs": 24580,
+          "firstShot": {
+            "milliseconds": 24605,
+            "target": "cyan/0",
+            "metres": 11.7368,
+            "yawErrorDegrees": -0.6733,
+            "perpendicularMissMetres": 0.1379,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": true,
+            "sourceXZ": [
+              8.9437,
+              -14.3998
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "firstPublishedPlayingShotMs": 24605,
+          "firstPublishedImpact": {
+            "milliseconds": 24605,
+            "victim": "cyan/0",
+            "pulseSequence": 1,
+            "outcome": "hit"
+          },
+          "closestVisible": {
+            "milliseconds": 26105,
+            "target": "cyan/0",
+            "metres": 7.7299,
+            "yawErrorDegrees": -1.5524,
+            "perpendicularMissMetres": 0.2094,
+            "torsoVisible": true,
+            "withinAcquisitionRadius": true,
+            "aimIntersects": true,
+            "pulseReaches": true,
+            "respawnOnTick": false,
+            "sourceXZ": [
+              0.1726,
+              -14.272
+            ],
+            "targetXZ": [
+              0,
+              -22
+            ]
+          },
+          "visibleTicks": 183,
+          "visibleInRangeTicks": 82,
+          "targetHeldTicks": 75,
+          "acquisitionChanges": 1,
+          "shots": 4,
+          "respawns": 0,
+          "actionChecks": {
+            "noSelectedTarget": 32,
+            "emitted": 4
+          },
+          "firstActionExample": {
+            "emitted": {
+              "milliseconds": 24605,
+              "target": "cyan/0",
+              "metres": 11.7368,
+              "yawErrorDegrees": -0.6733,
+              "perpendicularMissMetres": 0.1379,
+              "torsoVisible": true,
+              "withinAcquisitionRadius": true,
+              "aimIntersects": true,
+              "pulseReaches": true,
+              "respawnOnTick": true,
+              "sourceXZ": [
+                8.9437,
+                -14.3998
+              ],
+              "targetXZ": [
+                0,
+                -22
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
