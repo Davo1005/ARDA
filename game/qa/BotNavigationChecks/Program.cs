@@ -153,6 +153,12 @@ if (args is ["--ink-return", var inkBuild, var inkReport])
     return 0;
 }
 
+if (args is ["--coalclay-approaches", var traceBuild, var traceRaces, var traceReport])
+{
+    await OpeningRaces.CoalclayApproaches(traceBuild, traceRaces, traceReport);
+    return 0;
+}
+
 if (args is ["--coalclay-turn", var turnBuild, var turnReport])
 {
     await CoalclayTurn.Write(turnBuild, turnReport);
@@ -168,6 +174,18 @@ if (args is ["--coalclay-encounters", var coalRooms, var coalTimes])
 if (args is ["--coalclay-return", var coalclayBuild, var coalclayReport])
 {
     await CoalclayReturn.Write(coalclayBuild, coalclayReport);
+    return 0;
+}
+
+if (args is ["--rime-return", var rimeBuild, var rimeReport])
+{
+    await FerryReturn.Rime(rimeBuild, rimeReport);
+    return 0;
+}
+
+if (args is ["--rime-encounters", var rimeRooms, var rimeTimes])
+{
+    await EncounterChecks.Write(rimeRooms, rimeTimes, "stockholm");
     return 0;
 }
 

@@ -1,8 +1,10 @@
+import {emptyClips,handRelease} from "./hand-release.js";
 import {face} from "../../depot/geometry.js";
 
 // The ferry emblem connects the nursery to the automated lock.
 // All paint and hardware stay inside the original cover.
 export const signalMaterials = {
+  rimeBrass:{color:"#ffcc73"}, rimeTwine:{color:"#32a081"},
   rimeInsulation:{color:"#dbecdd"}, rimeTray:{color:"#347b72"},
   rimeLeaf:{color:"#bfd97a"}, rimeSeal:{color:"#bd4c32"},
   rimeGate:{color:"#8ab6cc"}, rimeLatch:{color:"#ff5137"},
@@ -29,6 +31,7 @@ function painter(m,point) {
 
 export function fitNursery(m){
   for(const side of [-1,1]){
+    emptyClips(m,side);
     // The long faces of the two wooden trays sit 0.404 units out.
     // Leave their rails visible around the insulating liners.
     const panels=painter(m,(x,y,d)=>[.21-side*(x-50)*.0052,.57+y*.0055,side*d]);
@@ -72,6 +75,7 @@ export function fitNursery(m){
 // square units after the 3.10 m by 1.30 m receiver is scaled into the world.
 export function fitReceiver(m){
   for(const side of [-1,1]){
+    handRelease(m,side);
     const {rect,patch}=painter(m,(x,y,d)=>[-side*(x-60)*.0053,.555+y*.0128,side*d]);
     rect(black,.367,0,0,120,28);
     for(const x of [3,21]){

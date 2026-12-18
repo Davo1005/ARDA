@@ -68,6 +68,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Frost](../game/verification/arda-worlds/frost/README.md) fills the empty Coalclay views from the van. Keep the street extension outside the playable square and its snow rail unbroken. The eight repaired pots and two empty pads account for the pair in the truck. The five live lines and three severed leads connect to the earlier bank and shuttered kilns. Keep the Drying yard visit at (−24.55, −18.39). The old camera remains a useful visual test, but its metre step stops at the boundary. Preserve the existing deck timings. Investigate the amber lead separately before changing gameplay. Rosevault submits both clock bezels separately with the same artwork.
 
+[Thaw](../game/verification/arda-worlds/thaw/README.md) completes a crew visit and a machine visit in each of the 24 sectors. Use the angled Hand release view at (12.10, −8.15) to keep both funnels clear of the phone controls. Keep the closed shutters, waiting boat and nursery route. The wrapped handle is a visual clue. Both prop envelopes, all collision data and the saved audio mix are unchanged. Grouping the Coalclay houses reduces submissions without removing polygons. The next Switchyard study must separate the four existing exposed pairs from any change in cover. Use the 64/64 deck result and the signed rail routes as controls.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

@@ -13,6 +13,9 @@ STOPS = [
     dict(world='stockholm', city='Rime Ferry', route_action='Visit outpost', route_stop='Seed nursery',
          button='inspect-crew', origin='Winter ferry', name='Both banks',
          position=(-22.5, 0, -9, 1.77092), result='ferry-banks.json'),
+    dict(world='stockholm', city='Rime Ferry', route_action=None, route_stop='Rime Ferry',
+         button='inspect-machine', origin='Sluice lock', name='Hand release', position=(12.1, 0, -8.15, -1.1985654647482151),
+         result='hand-release.json', next_action='Visit outpost', next_clues=('Seed nursery · ',)),
     dict(world='gyumri', city='Coalclay', route_action='Visit machine', route_stop='Charge bank',
          button='inspect-machine', origin='Power diversion', name='Cold kilns',
          position=(16.78, 1.4, -23, 1.577), result='cold-kilns.json'),
@@ -176,7 +179,7 @@ STOPS = [
 
 def inspect(browser, url, output, width, stop):
     world = stop['world']
-    muted = world in ('gyumri', 'kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh', 'salt-archive',
+    muted = world in ('stockholm', 'gyumri', 'kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh', 'salt-archive',
                       'opal-viaduct', 'tideglass-works', 'reedline-conservatory', 'saffron-tideworks', 'yerevan')
     slug = stop['name'].lower().replace(' ', '-')
     postcard = f"{stop['city']} · {stop['name']}"
@@ -291,6 +294,10 @@ def inspect(browser, url, output, width, stop):
     assert (viewpoint['x'], viewpoint['z']) == (x, z)
     assert math.isclose(viewpoint['y'], height, abs_tol=1e-6)
     assert abs(math.remainder(viewpoint['yaw'] - yaw, math.tau)) < 1e-6
+    if stop['name'] == 'Hand release':
+        expect(clue).to_contain_text('Both shutters are locked')
+        expect(clue).to_contain_text('nursery crew')
+        expect(clue).to_contain_text('brass lever')
     if stop['name'] == 'Drying yard':
         expect(clue).to_contain_text('AI cut kiln power')
         expect(clue).to_contain_text('gold seams like the two in the van')
@@ -421,7 +428,7 @@ def inspect(browser, url, output, width, stop):
     def record_frame(zoom_level):
         if muted:
             expect(page.locator('#mute-audio')).to_be_checked()
-        if world in ('gyumri', 'opal-viaduct', 'tideglass-works', 'reedline-conservatory', 'saffron-tideworks', 'yerevan') or (touch and world in (
+        if world in ('stockholm', 'gyumri', 'opal-viaduct', 'tideglass-works', 'reedline-conservatory', 'saffron-tideworks', 'yerevan') or (touch and world in (
                 'rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot', 'cinder-library',
                 'kestrel-cableway', 'cape-town', 'observatory', 'kiln-arcade', 'rain-gardens',
                 'cloudbell-conservatory', 'marrakesh', 'salt-archive')):
@@ -441,7 +448,7 @@ def inspect(browser, url, output, width, stop):
     detail = pose(True)
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
     if stop['name'] in ('Seed tray', 'Trolley splint', 'Hidden tray', 'Twin gauges', 'Hidden jars', 'Paper drawer',
-                         'Sealed flasks', 'Open latch', 'Radio link', 'Sorter pause', 'Drying yard'):
+                         'Sealed flasks', 'Open latch', 'Radio link', 'Sorter pause', 'Drying yard', 'Hand release'):
         assert detail['crouch'] and not viewpoint['crouch']
     if stop['name'] == 'Battery feed':
         assert detail['y'] == 2.1
@@ -529,7 +536,7 @@ def inspect(browser, url, output, width, stop):
         result['phoneFrames' if touch else 'desktopFrames'] = frames
     if muted:
         result['muted'] = True
-    if world == 'stockholm':
+    if stop['name'] == 'Both banks':
         result.update(bank=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
     elif stop['name'] == 'Cold kilns':
         result.update(deck=viewpoint, restoredMagnifiedMachine=origin, restoredMovedMachine=moved)

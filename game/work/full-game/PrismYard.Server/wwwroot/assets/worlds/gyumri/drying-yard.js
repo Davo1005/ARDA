@@ -19,15 +19,20 @@ function front(m,mat,x,b,z,w,h){
 
 // A low flared foot, thick belly, neck, contrasting lip and hollow mouth.
 // Join each ring to the previous one before laying gold along the curved wall.
+const ringDirections=Array.from({length:12},(_,j)=>{
+  const a=j*Math.PI/6;
+  return [Math.sin(a),Math.cos(a)];
+});
+
 function vessel(m,x,y,z,scale,glaze,tilt){
   const profile=[[0,.146],[.06,.162,lead],[.24,.263,glaze],[.38,.282,glaze],
     [.419,.277,slip],[.555,.208,glaze],[.625,.115,glaze],[.69,.113,lead],
     [.705,.151,glaze],[.746,.15,slip],[.747,.117,slip],[.672,.103,lead]];
-  const point=(i,a,raise=0)=>{
+  const point=(i,s,c,raise=0)=>{
     const [v,r]=profile[i];
-    return [x+scale*(r+raise)*Math.sin(a),y+scale*v,z+scale*(r+raise)*Math.cos(a)];
+    return [x+scale*(r+raise)*s,y+scale*v,z+scale*(r+raise)*c];
   };
-  const rings=profile.map((_,i)=>Array.from({length:12},(_,j)=>m.vertices.push(point(i,j*Math.PI/6))-1));
+  const rings=profile.map((_,i)=>ringDirections.map(([s,c])=>m.vertices.push(point(i,s,c))-1));
   for(let i=1;i<rings.length;i++){
     const row=rings[i],below=rings[i-1];
     for(let j=0;j<12;j++){
@@ -38,7 +43,10 @@ function vessel(m,x,y,z,scale,glaze,tilt){
   m.faces.push({material:dark,indices:rings.at(-1)});
   const seam=[-.22,-.13,.24,-.06,.02,-.28,.14,.02].map(a=>a*tilt);
   for(let i=1;i<seam.length;i++){
-    const at=(row,d)=>point(row,seam[row]+d,.007);
+    const at=(row,d)=>{
+      const a=seam[row]+d;
+      return point(row,Math.sin(a),Math.cos(a),.007);
+    };
     face(m,gold,[at(i-1,-.077),at(i-1,.077),at(i,.077),at(i,-.077)]);
   }
 }
@@ -199,10 +207,20 @@ export function dryingYard(limit){
     face(m,snow,[[x-w*.46,0,z-d*.32],[x-w*.48,0,z+d*.21],[x-w*.19,0,z+d*.5],
       [x+w*.5,0,z+d*.38],[x+w*.38,0,z-d*.48],[x,0,z-d*.5]]);
   }
-  return [m,wall("west",-limit-.27,-7.2,Math.PI/2,38.37),wall("north",-3.15,-limit-.27,0,45.86),
-    rowHouse(-37,-22,Math.PI/2,8.5,5.7,rose),rowHouse(-37,-14,Math.PI/2,7.38,3.47,coal),
-    rowHouse(-40,-4.6,Math.PI/2,11,5.65,stone),rowHouse(-35.8,6,Math.PI/2,9.4,4.31,rose),
-    rowHouse(-30,-32,0,8.17,4.08,stone),rowHouse(-17,-32,0,11.83,5.64,"wineTuff"),
-    rowHouse(-7,-34,0,7.98,3.21,rose),rowHouse(4,-35,0,12,5.69,coal),
-    dryingHouse(),substation()];
+  // Submit adjacent rows together so distant street fronts can be culled in one range.
+  return [
+    wall("west",-limit-.27,-7.2,Math.PI/2,38.37),
+    substation(),
+    m,
+    rowHouse(-17,-32,0,11.83,5.64,"wineTuff"),
+    rowHouse(-7,-34,0,7.98,3.21,rose),
+    rowHouse(4,-35,0,12,5.69,coal),
+    wall("north",-3.15,-limit-.27,0,45.86),
+    rowHouse(-30,-32,0,8.17,4.08,stone),
+    dryingHouse(),
+    rowHouse(-37,-22,Math.PI/2,8.5,5.7,rose),
+    rowHouse(-37,-14,Math.PI/2,7.38,3.47,coal),
+    rowHouse(-40,-4.6,Math.PI/2,11,5.65,stone),
+    rowHouse(-35.8,6,Math.PI/2,9.4,4.31,rose)
+  ];
 }

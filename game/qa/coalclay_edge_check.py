@@ -33,7 +33,7 @@ MEASURE = """async poses=>{
 }"""
 
 
-def compare(before, after, output):
+def compare(before, after, output, same_depth=False):
     poses = dict(west=dict(x=-25.33, z=-19.032, yaw=4.023461),
                  north=dict(x=-25.33, z=-19.032, yaw=5.603461),
                  yard=dict(x=-24.55, z=-18.39, yaw=4.023461))
@@ -48,7 +48,7 @@ def compare(before, after, output):
                     page.evaluate(DECODE)
                     record = page.evaluate(MEASURE, poses)
                     for shot in record['surfaces']:
-                        if edition == 'after':
+                        if same_depth or edition == 'after':
                             assert shot['pixels'] > shot['width'] * shot['height'] * .5, shot
                         elif shot['name'] in ('west', 'north'):
                             assert shot['pixels'] == 0, shot
@@ -60,6 +60,8 @@ def compare(before, after, output):
             assert len({r['revision'] for r in rows}) == 1
             assert all(r['surfaces'] == rows[0]['surfaces'] for r in rows)
             print(edition, rows[0]['surfaces'])
+        if same_depth:
+            assert trials[0]['surfaces'] == trials[1]['surfaces'], 'Changed depth counts'
         output.parent.mkdir(exist_ok=True, parents=True)
         write(output, dict(browser=browser.version, poses=poses, trials=trials,
                            method='Four alternating pairs with a fresh browser context each time. Prepare includes '
@@ -73,5 +75,7 @@ if __name__ == '__main__':
     parser.add_argument('before')
     parser.add_argument('after')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--same-depth', action='store_true',
+                        help='Compare two furnished yards. Require identical nonzero coverage counts.')
     options = parser.parse_args()
-    compare(options.before, options.after, options.output)
+    compare(options.before, options.after, options.output, options.same_depth)

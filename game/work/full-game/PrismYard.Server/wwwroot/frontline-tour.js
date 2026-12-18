@@ -374,8 +374,12 @@ const outpostViews={
     {from:"Tug reserve",name:"Battery feed",x:5,y:0,z:-10.1,yaw:-.80,detailHeight:2.1,
       clue:"One orange bar remains on the charge bank. Find its match on the roof tank."}
   ],
-  stockholm:[{from:"Winter ferry",name:"Both banks",x:-22.5,z:-9,yaw:1.77092,
-    clue:"Look past the nursery shelter to the receiver on the brick bank."}],
+  stockholm:[
+    {from:"Winter ferry",name:"Both banks",x:-22.5,z:-9,yaw:1.77092,
+      clue:"Look past the nursery shelter to the receiver on the brick bank."},
+    {from:"Sluice lock",name:"Hand release",x:12.1,y:0,z:-8.15,yaw:-1.1985654647482151,lowPanel:true,
+      clue:"Both shutters are locked. The nursery crew are easing one free with a brass lever."}
+  ],
   gyumri:[
     {from:"Power diversion",name:"Cold kilns",x:16.78,y:1.4,z:-23,yaw:1.577,
       clue:"Snow rests on the three shuttered kiln doors. The cut wires hang above them."},
