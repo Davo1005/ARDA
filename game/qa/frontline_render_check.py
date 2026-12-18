@@ -14,7 +14,7 @@ OPEN = """async () => {
   window.view=new ArenaView(canvas);
 }"""
 
-FRAME = """async ({world,pose,updated,software}) => {
+FRAME = """async ({world,pose,updated,software,profile=false}) => {
   const arena=await (await fetch('/api/arena?world='+world)).json();
   if(arena.world!==world)throw Error('Mismatched layout');
   await view.setArena(arena);
@@ -44,13 +44,25 @@ FRAME = """async ({world,pose,updated,software}) => {
     frame(.31);
     v.environmentDetail=1;
   }
-  const times=[];
+  const times=[],phases=profile?[]:undefined;
+  const sw=v.software,submit=sw?.draw;
+  let raster;
+  if(profile)sw.draw=function(...args){
+    const stamp=performance.now();
+    submit.apply(this,args);
+    raster=performance.now()-stamp;
+  };
   for(const a of (software?[.08,0]:[.09,-.07,.025,0])){
     const start=performance.now();
     frame(a);
+    const submitted=profile?performance.now():0;
     g.getImageData(400,225,1,1);
-    times.push(Math.round((performance.now()-start)*10)/10);
+    const read=performance.now();
+    times.push(Math.round((read-start)*10)/10);
+    if(profile)phases.push({renderMs:+(submitted-start).toFixed(2),softwareMs:+raster.toFixed(2),
+                            readbackMs:+(read-submitted).toFixed(2)});
   }
+  if(profile)sw.draw=submit;
   if(v.depot?.gl.getError())throw Error('GL error '+world);
   if(software&&!v.software)throw Error('Missing fallback '+world);
   const pixels=g.getImageData(0,0,800,450).data;
@@ -58,7 +70,7 @@ FRAME = """async ({world,pose,updated,software}) => {
   for(let i=0;i<pixels.length;i+=404)colors.add(pixels[i]*65536+pixels[i+1]*256+pixels[i+2]);
   if(colors.size<24)throw Error('Empty view '+world);
   return {jpeg:software?null:c.toDataURL('image/jpeg',.93), revision:arena.mapRevision,
-    pose, times, colors:colors.size, name:v.scene.atmosphere?.name, weather:v.scene.atmosphere?.weather,
+    pose, times, phases, colors:colors.size, name:v.scene.atmosphere?.name, weather:v.scene.atmosphere?.weather,
     sheltered:v.sheltered};
 }"""
 

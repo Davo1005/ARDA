@@ -64,6 +64,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Vane](../game/verification/arda-worlds/vane/README.md) gives Saffron Tideworks nineteen folded scoops and one bare mount at twelve o’clock. Preserve the original drive ring and salt pan walkway. Use the same two ivory bars on the clinic cradle, hand winch, stalled hoist and bare saddle. The first continuous panel covered actor pixels in the parcel seams. Fit each piece individually. Keep both protected seat pairs and retain the 8.58 m inspection lift for the wheel. The water and new wheel geometry sit beyond the north wall. The Reedline rendering pass keeps all 402 authored polygons.
 
+[Chime](../game/verification/arda-worlds/chime/README.md) links both Rosevault clocks at four. Keep the three receiver bands, the copper repair at the platform relay and the lower sorter trace visible. Radio link and Sorter pause use the existing crouched inspection height at 2×. The new hardware stays inside the old cover. Preserve the station panorama preparation path as well as its fallback. The software renderer now rejects triangles entirely outside a common view plane and skips fully hidden texture samples. Keep all eight samples aligned with the original grid. Retain the archived revision inputs in ArenaVersion. The two existing world keys and all saved routes stay valid.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

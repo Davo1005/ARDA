@@ -633,6 +633,7 @@ export class SoftwareWorld {
       }
       if(right<=left)continue;
       const begin=Math.max(0,Math.ceil(left-.5)),stop=Math.min(this.w,Math.ceil(right-.5));
+      if(begin>=stop)continue;
       const slope=(dr-dl)/(right-left);
       let depth=dl+(begin+.5-left)*slope;
       if(material){
@@ -662,6 +663,19 @@ export class SoftwareWorld {
     const r=color&255,g=(color>>>8)&255,b=(color>>>16)&255;
     const vy=(y+.5-this.h*.5)/this.f;
     for(let start=begin;start<end;start+=8){
+      // Preserve the original eight-pixel sampling grid and step depth and
+      // texture coordinates identically when nearer geometry hides a span.
+      const stop=Math.min(end,start+8);
+      const index=y*this.w+start;
+      if(depth<=this.depth[index]){
+        let z=depth,x=start;
+        while(x<stop && z<=this.depth[index+x-start]){z+=dd;x++;}
+        if(x===stop){
+          for(let j=start;j<stop;j++){u+=du;v+=dv;}
+          depth=z;
+          continue;
+        }
+      }
       let sheen=0;
       if(!finish.inferred || finish.specular>.15){
         const vx=(this.w*.5-start-.5)/this.f, norm=1/Math.hypot(vx,vy,1);
@@ -673,7 +687,6 @@ export class SoftwareWorld {
       const vertical=1/(Math.max(.0001,depth)*this.f*finish.metres);
       const level=Math.min(tile.length-1,Math.max(0,Math.round(Math.log2(tile[0].size*Math.max(footprint,vertical)))));
       const {size,values}=tile[level], mask=size-1;
-      const stop=Math.min(end,start+8);
       for(let x=start,index=y*this.w+x;x<stop;x++,index++,depth+=dd,u+=du,v+=dv){
         if(depth<=this.depth[index])continue;
         const tx=Math.floor(u/depth*size)&mask,ty=Math.floor(v/depth*size)&mask;
@@ -718,8 +731,19 @@ export class SoftwareWorld {
         if(far<.06 || Math.abs(cx)>far*tanX+run.rx*cosAbs+run.rz*sinAbs || Math.abs(cy)>far*tanY+run.ry)continue;
         const finish=batch.finish;
         for(let i=run.first;i<run.end;i+=24){
-          const points=[this.cameraPoint(data[i],data[i+1],data[i+2]),
-            this.cameraPoint(data[i+8],data[i+9],data[i+10]),this.cameraPoint(data[i+16],data[i+17],data[i+18])];
+          // Runs can cross large parts of a scene. Reject individual triangles only
+          // when all three corners lie outside the same frustum plane.
+          const ax=data[i]-this.x,az=data[i+2]-this.z,bx=data[i+8]-this.x,bz=data[i+10]-this.z,
+            tx=data[i+16]-this.x,tz=data[i+18]-this.z;
+          const za=ax*this.sin+az*this.cos,zb=bx*this.sin+bz*this.cos,zc=tx*this.sin+tz*this.cos;
+          if(za<.06 && zb<.06 && zc<.06)continue;
+          const xa=ax*this.cos-az*this.sin,xb=bx*this.cos-bz*this.sin,xc=tx*this.cos-tz*this.sin;
+          if((xa>za*tanX && xb>zb*tanX && xc>zc*tanX) ||
+            (xa<-za*tanX && xb<-zb*tanX && xc<-zc*tanX))continue;
+          const ya=data[i+1]-eye,yb=data[i+9]-eye,yc=data[i+17]-eye;
+          if((ya>za*tanY && yb>zb*tanY && yc>zc*tanY) ||
+            (ya<-za*tanY && yb<-zb*tanY && yc<-zc*tanY))continue;
+          const points=[[xa,ya,za],[xb,yb,zb],[xc,yc,zc]];
           if(!finish){this.polygon(points,this.colors[i/24]);continue;}
           for(let j=0;j<3;j++)points[j].push(data[i+j*8+6],data[i+j*8+7]);
           this.polygon(points,this.colors[i/24],1,this.faceMaterials[i/24]);

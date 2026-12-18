@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "yerevan":[
+    {from:"Station clock",name:"Radio link",x:.86,y:0,z:-15,yaw:-Math.PI/2,lowPanel:true,
+      clue:"The porters bridged the radio terminals with copper wire to send their signal at four."},
+    {from:"Clock echo",name:"Sorter pause",x:-25.45,y:0,z:13,yaw:Math.PI/2,lowPanel:true,
+      clue:"The sorter pauses with a four o’clock token in its jaws, matching the radio clock."}
+  ],
   "saffron-tideworks":[
     {from:"Clinic case",name:"Open latch",x:0,y:0,z:-10.15,yaw:Math.PI,lowPanel:true,
       clue:"The red latch is open. Match the scoop’s two ivory stripes to the winch and hoist."},

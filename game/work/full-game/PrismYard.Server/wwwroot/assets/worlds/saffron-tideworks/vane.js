@@ -89,7 +89,9 @@ function paddles(m){
   const p=panel(m,pt=>pt,1);
   // Retain the whole drive ring. Nineteen folded buckets project beyond it.
   // At twelve o'clock only a foot and two empty bolt holes remain.
-  for(let i=1;i<20;i++){
+  // Start in the lower quadrant to keep neighboring scoops in one culling range.
+  for(let step=0;step<19;step++){
+    const i=(11+step)%19+1;
     const a=i*Math.PI/10,c=Math.cos(a),s=Math.sin(a);
     const point=(u,r,d)=>[u*c-r*s,6.55+u*s+r*c,d];
     const scoop=panel(m,([u,r,d])=>point(u,r,d),1);
@@ -154,15 +156,16 @@ export function withHandHoist(scene){
     meshes.push(m);
     instances.push(instance(m.id,x,y,z,angle,scale));
   }
-  for(const [i,id,make] of [[0,"case",caseLift],[1,"hoist",hoist],[4,"winch",winch]]){
-    const {x,z,w,d,h}=mounts[i],m=mesh("saffron-"+id);
-    for(const s of [-1,1])make(panel(m,([u,v,depth])=>[u,v,s*depth],s));
-    install(m,x,0,z,0,[w,h,d]);
-  }
   const wheel=mesh("saffron-scoops"),pool=mesh("saffron-brine");
   paddles(wheel);
   channel(pool);
   install(wheel,15,0,56,Math.PI,[1.33,1.33,1.33]);
   install(pool,0,0,0,0,[1,1,1]);
+  // Keep the north wheel and water together ahead of equipment on the quay.
+  for(const [i,id,make] of [[1,"hoist",hoist],[4,"winch",winch],[0,"case",caseLift]]){
+    const {x,z,w,d,h}=mounts[i],m=mesh("saffron-"+id);
+    for(const s of [-1,1])make(panel(m,([u,v,depth])=>[u,v,s*depth],s));
+    install(m,x,0,z,0,[w,h,d]);
+  }
   return {...scene,materials:{...scene.materials,...materials},meshes,instances};
 }

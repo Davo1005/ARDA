@@ -162,13 +162,19 @@ STOPS = [
     dict(world='saffron-tideworks', city='Saffron Tideworks', route_action='Visit machine', route_stop='Charge bank',
          button='inspect-machine', origin='Hoist hold', name='Missing vane', position=(15, 0, -2, 0),
          result='missing-vane.json'),
+    dict(world='yerevan', city='Rosevault', route_action='Visit outpost', route_stop='Field radio',
+         button='inspect-crew', origin='Station clock', name='Radio link', position=(.86, 0, -15, -math.pi/2),
+         result='radio-link.json'),
+    dict(world='yerevan', city='Rosevault', route_action=None, route_stop='Rosevault',
+         button='inspect-machine', origin='Clock echo', name='Sorter pause', position=(-25.45, 0, 13, math.pi/2),
+         result='sorter-pause.json', next_action='Visit outpost', next_clues=('Field radio · ',)),
 ]
 
 
 def inspect(browser, url, output, width, stop):
     world = stop['world']
     muted = world in ('kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh', 'salt-archive',
-                      'opal-viaduct', 'tideglass-works', 'reedline-conservatory', 'saffron-tideworks')
+                      'opal-viaduct', 'tideglass-works', 'reedline-conservatory', 'saffron-tideworks', 'yerevan')
     slug = stop['name'].lower().replace(' ', '-')
     postcard = f"{stop['city']} · {stop['name']}"
     touch = width == 320
@@ -374,6 +380,12 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Broken feed':
         expect(clue).to_contain_text('broken cable')
         expect(clue).to_contain_text('last amber signal')
+    if stop['name'] == 'Radio link':
+        expect(clue).to_contain_text('copper wire')
+        expect(clue).to_contain_text('signal at four')
+    if stop['name'] == 'Sorter pause':
+        expect(clue).to_contain_text('four o’clock token in its jaws')
+        expect(clue).to_contain_text('matching the radio clock')
     if stop['name'] == 'Open latch':
         expect(clue).to_contain_text('red latch is open')
         expect(clue).to_contain_text('two ivory stripes')
@@ -403,7 +415,7 @@ def inspect(browser, url, output, width, stop):
     def record_frame(zoom_level):
         if muted:
             expect(page.locator('#mute-audio')).to_be_checked()
-        if world in ('opal-viaduct', 'tideglass-works', 'reedline-conservatory', 'saffron-tideworks') or (touch and world in (
+        if world in ('opal-viaduct', 'tideglass-works', 'reedline-conservatory', 'saffron-tideworks', 'yerevan') or (touch and world in (
                 'rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot', 'cinder-library',
                 'kestrel-cableway', 'cape-town', 'observatory', 'kiln-arcade', 'rain-gardens',
                 'cloudbell-conservatory', 'marrakesh', 'salt-archive')):
@@ -423,7 +435,7 @@ def inspect(browser, url, output, width, stop):
     detail = pose(True)
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
     if stop['name'] in ('Seed tray', 'Trolley splint', 'Hidden tray', 'Twin gauges', 'Hidden jars', 'Paper drawer',
-                         'Sealed flasks', 'Open latch'):
+                         'Sealed flasks', 'Open latch', 'Radio link', 'Sorter pause'):
         assert detail['crouch'] and not viewpoint['crouch']
     if stop['name'] == 'Battery feed':
         assert detail['y'] == 2.1

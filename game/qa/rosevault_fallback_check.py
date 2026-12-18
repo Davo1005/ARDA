@@ -30,7 +30,7 @@ def sample(browser, host, pose):
     page.on("pageerror", lambda error: errors.append(str(error)))
     try:
         page.goto(host.rstrip("/") + "/health")
-        options = dict(world="yerevan", pose=pose, software=True, updated=True)
+        options = dict(world="yerevan", pose=pose, software=True, updated=True, profile=True)
         page.evaluate(OPEN)
         first = page.evaluate(FRAME, options)
         page.evaluate(OPEN)
@@ -39,6 +39,7 @@ def sample(browser, host, pose):
         assert not errors, errors
         assert first["revision"] == ready["revision"], "World changed between timings"
         return dict(revision=first["revision"], times=first["times"], colors=first["colors"],
+                    phases=first["phases"], decodedPhases=ready["phases"],
                     decodedTimes=ready["times"], decodedColors=ready["colors"])
     finally:
         page.close()
@@ -67,7 +68,8 @@ def compare(before, after, output, channel):
         output.parent.mkdir(parents=True, exist_ok=True)
         write(output, dict(world="yerevan", browser=browser.version, pose=pose, trials=trials,
                            method="Four alternating pairs, Canvas at 800 x 450. Times include scheduling and "
-                                  "a one-pixel readback. The second view on each page waits for image decoding. "
+                                  "a one-pixel readback. Software draw is part of renderMs. The second view on "
+                                  "each page waits for image decoding. "
                                   "Browser caches can be warm. Sampled colour counts are diagnostics."))
 
 

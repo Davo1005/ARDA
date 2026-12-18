@@ -3,6 +3,18 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--rosevault-return", var rosevaultBuild, var rosevaultReport])
+{
+    await RosevaultReturn.Write(rosevaultBuild, rosevaultReport);
+    return 0;
+}
+
+if (args is ["--rosevault-encounters", var rosevaultRooms, var rosevaultTimes])
+{
+    await EncounterChecks.Write(rosevaultRooms, rosevaultTimes, "yerevan");
+    return 0;
+}
+
 if (args is ["--saffron-return", var saffronBuild, var saffronReport])
 {
     await SaffronReturn.Write(saffronBuild, saffronReport);

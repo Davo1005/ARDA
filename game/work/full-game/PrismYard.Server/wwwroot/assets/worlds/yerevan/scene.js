@@ -1,3 +1,4 @@
+import {withClockSignal} from "./chime.js";
 import {platformBarrier} from "./platform-barriers.js";
 import {finishStationMesh} from "./station-meshes.js";
 import {withCityStreetDetail} from "../city-street-details.js";
@@ -45,10 +46,10 @@ const finishedPlatform = applyArcadeFinish(applyPlatformLight(applyStationMateri
 const district = applyDistrict(finishedPlatform, districtLayout);
 const {skylineUrl, skylineFallbackMeshIds, ...station} = addPottersLane(furnishStudioRooms(addResidentialStructure(finishExchange(district, districtLayout))));
 const furnishedStation=addStationWaitingRoom(addStationWalkSigns(addClockmakersRoom(station)));
-const fallback = {
+const fallback = withClockSignal({
   ...furnishedStation, meshes:furnishedStation.meshes.map(finishStationMesh),
   viewFaces:stationView, platformBarrier
-};
+});
 
 let panorama;
 const cityWithoutStreetDetail = {
