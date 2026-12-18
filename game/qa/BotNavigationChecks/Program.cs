@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--salt-return", var saltBuild, var saltReport])
+{
+    await SaltReturn.Write(saltBuild, saltReport);
+    return 0;
+}
+
 if (args is ["--dyer-return", var dyerBuild, var dyerReport])
 {
     await DyerReturn.Write(dyerBuild, dyerReport);
@@ -132,6 +138,12 @@ if (args is ["--opal-return", var opalBuild, var opalReport])
 if (args is ["--ferry-cover", var web, var capture])
 {
     FerryCover.Capture(web, capture);
+    return 0;
+}
+
+if (args is ["--salt-encounters", var saltRooms, var saltTimes])
+{
+    await EncounterChecks.Write(saltRooms, saltTimes, "salt-archive");
     return 0;
 }
 

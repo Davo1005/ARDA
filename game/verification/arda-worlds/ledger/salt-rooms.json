@@ -1,0 +1,328 @@
+{
+  "method": "Two independent 90-second rooms per mode, classic and gun-game. A stationary host adds three normal bots with team size two. Times start at the console command. Playing-state snapshots supply positions, stance and event sequence. Sight uses the navigation mesh torso ray without aim or range limits. Impacts require a server event between opponents. Locations are the first published bot positions for each event, in x and z metres. Per-bot activity sums consecutive horizontal steps over 0.01 and up to 1.5 metres, excluding larger jumps such as respawns. Sampled distances can undercount long steps.",
+  "rendererSha256": "0c17c5c6add504ec5bf33fece4096fb79a62d9ad8e4e2cd55a2e2db31250bf31",
+  "serverSha256": "34087138e5c11913279b5102ea2410423ecc9fc1e60ea1b9ce9124255be0020b",
+  "layoutSha256": "c750e0ca843889248bbbf157b0d05bf44d80cff77cefe28654c15a3d6c314f5d",
+  "observations": [
+    {
+      "sector": "Salt Archive",
+      "mode": "gun-game",
+      "Key": "salt-archive",
+      "MapRevision": "c360213812d7aa20c29bc12286680d0c7647db47c70b9387ae6dae15ff085de4",
+      "sample": 1,
+      "elapsedSeconds": 90.023,
+      "snapshots": 228,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.016,
+        "firstBotToBotSight": 2.121,
+        "firstBotDeviceUse": 2.832,
+        "firstBotToBotImpact": 2.832,
+        "firstPositiveTeamScore": 4.551
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": 17.84677605086389,
+            "Z": -4.386300535530156
+          },
+          "amber": {
+            "X": 12.945622981964316,
+            "Z": 5.589349764207192
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": 16.67873120729536,
+            "Z": -3.997997936178854
+          },
+          "amber": {
+            "X": 11.592167182980837,
+            "Z": 4.905352198017052
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 10,
+      "botToStationaryHostImpacts": 3,
+      "peakTeamScores": {
+        "cyan": 1,
+        "amber": 2
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 18,
+            "Z": 5
+          },
+          "advances": 212,
+          "observedMetres": 25.693,
+          "first14SecondsMetres": 25.693,
+          "firstUseSeconds": 3.148
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": 22,
+            "Z": -6
+          },
+          "advances": 211,
+          "observedMetres": 25.69,
+          "first14SecondsMetres": 25.69,
+          "firstUseSeconds": 3.987
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 22,
+            "Z": 6
+          },
+          "advances": 211,
+          "observedMetres": 40.621,
+          "first14SecondsMetres": 40.621,
+          "firstUseSeconds": 2.832
+        }
+      ]
+    },
+    {
+      "sector": "Salt Archive",
+      "mode": "gun-game",
+      "Key": "salt-archive",
+      "MapRevision": "c360213812d7aa20c29bc12286680d0c7647db47c70b9387ae6dae15ff085de4",
+      "sample": 2,
+      "elapsedSeconds": 90.023,
+      "snapshots": 250,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.016,
+        "firstBotToBotSight": 2.121,
+        "firstBotDeviceUse": 3.148,
+        "firstBotToBotImpact": 3.148,
+        "firstPositiveTeamScore": 5.244
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": 17.84690353057246,
+            "Z": -4.386296283091485
+          },
+          "amber": {
+            "X": 12.947052629223668,
+            "Z": 5.589328848755142
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": 16.360764774653717,
+            "Z": -3.7107744118896298
+          },
+          "amber": {
+            "X": 14.95356268969166,
+            "Z": -0.8105867678772394
+          }
+        }
+      },
+      "deviceUsers": 2,
+      "botToBotImpacts": 11,
+      "botToStationaryHostImpacts": 2,
+      "peakTeamScores": {
+        "cyan": 1,
+        "amber": 2
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 18,
+            "Z": 5
+          },
+          "advances": 233,
+          "observedMetres": 29.455,
+          "first14SecondsMetres": 29.455,
+          "firstUseSeconds": 3.148
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": 22,
+            "Z": -6
+          },
+          "advances": 233,
+          "observedMetres": 27.745,
+          "first14SecondsMetres": 27.745,
+          "firstUseSeconds": 3.94
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 22,
+            "Z": 6
+          },
+          "advances": 228,
+          "observedMetres": 43.882,
+          "first14SecondsMetres": 43.882,
+          "firstUseSeconds": null
+        }
+      ]
+    },
+    {
+      "sector": "Salt Archive",
+      "mode": "classic",
+      "Key": "salt-archive",
+      "MapRevision": "c360213812d7aa20c29bc12286680d0c7647db47c70b9387ae6dae15ff085de4",
+      "sample": 1,
+      "elapsedSeconds": 90.023,
+      "snapshots": 228,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.016,
+        "firstBotToBotSight": 2.121,
+        "firstBotDeviceUse": 2.832,
+        "firstBotToBotImpact": 2.832,
+        "firstPositiveTeamScore": 4.55
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": 17.84483623358684,
+            "Z": -4.386335678250656
+          },
+          "amber": {
+            "X": 12.944452447060314,
+            "Z": 5.589425420552806
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": 16.678532679058073,
+            "Z": -3.997910041211687
+          },
+          "amber": {
+            "X": 11.592122038758951,
+            "Z": 4.905212668708658
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 11,
+      "botToStationaryHostImpacts": 3,
+      "peakTeamScores": {
+        "cyan": 2,
+        "amber": 2
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 18,
+            "Z": 5
+          },
+          "advances": 210,
+          "observedMetres": 24.672,
+          "first14SecondsMetres": 24.672,
+          "firstUseSeconds": 3.148
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": 22,
+            "Z": -6
+          },
+          "advances": 210,
+          "observedMetres": 25.374,
+          "first14SecondsMetres": 25.374,
+          "firstUseSeconds": 3.987
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 22,
+            "Z": 6
+          },
+          "advances": 210,
+          "observedMetres": 40.577,
+          "first14SecondsMetres": 40.577,
+          "firstUseSeconds": 2.832
+        }
+      ]
+    },
+    {
+      "sector": "Salt Archive",
+      "mode": "classic",
+      "Key": "salt-archive",
+      "MapRevision": "c360213812d7aa20c29bc12286680d0c7647db47c70b9387ae6dae15ff085de4",
+      "sample": 2,
+      "elapsedSeconds": 90.022,
+      "snapshots": 259,
+      "firstObservedSeconds": {
+        "firstPlayingSnapshot": 0.026,
+        "firstBotToBotSight": 2.137,
+        "firstBotDeviceUse": 3.148,
+        "firstBotToBotImpact": 3.148,
+        "firstPositiveTeamScore": 5.244
+      },
+      "locations": {
+        "firstBotToBotSight": {
+          "cyan": {
+            "X": 17.846541797377775,
+            "Z": -4.386308804733509
+          },
+          "amber": {
+            "X": 12.949356766095114,
+            "Z": 5.589247776516434
+          }
+        },
+        "firstBotToBotImpact": {
+          "cyan": {
+            "X": 16.376533766994207,
+            "Z": -3.712194204699758
+          },
+          "amber": {
+            "X": 15.032100111757554,
+            "Z": -0.8112763291030737
+          }
+        }
+      },
+      "deviceUsers": 3,
+      "botToBotImpacts": 11,
+      "botToStationaryHostImpacts": 2,
+      "peakTeamScores": {
+        "cyan": 1,
+        "amber": 2
+      },
+      "activity": [
+        {
+          "team": "amber",
+          "origin": {
+            "X": 18,
+            "Z": 5
+          },
+          "advances": 243,
+          "observedMetres": 32.646,
+          "first14SecondsMetres": 32.646,
+          "firstUseSeconds": 3.148
+        },
+        {
+          "team": "cyan",
+          "origin": {
+            "X": 22,
+            "Z": -6
+          },
+          "advances": 242,
+          "observedMetres": 31,
+          "first14SecondsMetres": 31,
+          "firstUseSeconds": 3.987
+        },
+        {
+          "team": "amber",
+          "origin": {
+            "X": 22,
+            "Z": 6
+          },
+          "advances": 236,
+          "observedMetres": 47.692,
+          "first14SecondsMetres": 47.692,
+          "firstUseSeconds": 6.27
+        }
+      ]
+    }
+  ]
+}

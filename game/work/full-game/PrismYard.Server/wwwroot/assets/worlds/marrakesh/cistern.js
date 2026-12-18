@@ -11,10 +11,11 @@ const materials={
 };
 
 // The hand-painted mark has the same silhouette as the census lights.
+const dropOutline=[[0,1.37],[-.79,.12],[-.83,-.42],[-.55,-.83],[0,-1],
+  [.55,-.83],[.83,-.42],[.79,.12]];
+
 function drop(p,mat,x,y,d,r){
-  const outline=[[0,1.37],[-.79,.12],[-.83,-.42],[-.55,-.83],[0,-1],
-    [.55,-.83],[.83,-.42],[.79,.12]];
-  p.patch(mat,outline.map(([a,b])=>[x+r*a,y+r*b,d]));
+  p.patch(mat,dropOutline.map(([a,b])=>[x+r*a,y+r*b,d]));
 }
 
 function tally(p,x,y,d,pitch){
@@ -46,6 +47,19 @@ function fieldMarks(cart,meter){
   }
 }
 
+// Each jug has the same wheel-thrown profile and handle. Work out the
+// twelve rim directions and ten handle sections once for all three sizes.
+const ring=Array.from({length:12},(_,i)=>{
+  const a=(i+.5)*Math.PI*2/12;
+  return [Math.sin(a),Math.cos(a)];
+});
+const handle=Array.from({length:10},(_,i)=>{
+  const a=2.29-i*3.70/9,c=Math.cos(a),s=Math.sin(a);
+  const u=.202+.16*c,v=.968+.127*s;
+  return [[1,.025],[0,.045],[-1,.025],[-1,-.025],[0,-.045],[1,-.025]]
+    .map(([b,d])=>[u+.031*b*c,v+.031*b*s,d]);
+});
+
 // Turned earthenware in metres. Keep each handle, lip and stopper inside
 // the existing screen. Adjacent bands share their ring of vertices.
 function jug(m,x,scale,body){
@@ -55,11 +69,8 @@ function jug(m,x,scale,body){
     [.113,1.13,clay],[.15,1.14,gold],[.15,1.21,glaze],[.101,1.212,salt],
     [.101,1.253,"flCedar"],[.004,1.259,"flCedar"]];
   const point=(u,v,d)=>[(x+u)/3.5,(.278+v*scale)/1.85,d/.72];
-  const n=12,start=m.vertices.length;
-  for(const [r,h] of bands)for(let i=0;i<n;i++){
-    const a=(i+.5)*Math.PI*2/n;
-    m.vertices.push(point(r*Math.sin(a),h,r*Math.cos(a)));
-  }
+  const n=ring.length,start=m.vertices.length;
+  for(const [r,h] of bands)for(const [u,d] of ring)m.vertices.push(point(r*u,h,r*d));
   for(let j=1;j<bands.length;j++)for(let i=0;i<n;i++){
     const a=start+(j-1)*n+i,b=start+(j-1)*n+(i+1)%n;
     m.faces.push({material:bands[j][2],indices:[a,b,b+n,a+n]});
@@ -68,12 +79,8 @@ function jug(m,x,scale,body){
   // metres before applying the non-uniform scale of the screen instance.
   for(const s of [-1,1]){
     const first=m.vertices.length;
-    for(let i=0;i<=9;i++){
-      const a=2.29-i*3.70/9;
-      const u=.202+.16*Math.cos(a),v=.968+.127*Math.sin(a);
-      for(const [b,d] of [[1,.025],[0,.045],[-1,.025],[-1,-.025],[0,-.045],[1,-.025]]){
-        m.vertices.push(point(s*(u+.031*b*Math.cos(a)),v+.031*b*Math.sin(a),d));
-      }
+    for(const [i,section] of handle.entries()){
+      for(const [u,v,d] of section)m.vertices.push(point(s*u,v,d));
       if(i===0)continue;
       for(let j=0;j<6;j++){
         const l=first+(i-1)*6+j,r=first+(i-1)*6+(j+1)%6;
@@ -93,6 +100,10 @@ function hideJars(m){
   const p=panel(m,([x,y,d])=>[x/3.5,y/1.85,d/.72],1);
   p.rect(ink,0,.934,-.307,3.418,1.58);
   box(m,"flCedar",0,.138,0,.88,.026,.895);
+  // The surrounding frame hides both long edges and the underside of the shelf.
+  const shelf=m.faces.length-6;
+  m.faces.splice(shelf+4,1);
+  m.faces.splice(shelf,2);
   for(const s of [-1,1]){
     const cloth=(mat,d,points)=>p.patch(mat,points.map(([x,y])=>[s*x,y,d]));
     cloth("cwIndigo",.331,[[1.041,1.58],[1.534,1.58],[1.534,.874],[1.392,.874]]);
@@ -110,8 +121,10 @@ function hideJars(m){
 
 function scanner(m,[x,y,z]){
   // The gauge rides on the existing carriage, suspended between two cloths.
-  for(const s of [-1,1])
+  for(const s of [-1,1]){
     strut(m,"flSteel",[x+s*.61,y-1.03,z],[x+s*.728,y-1.643,z],.099);
+    m.faces.splice(m.faces.length-5,1); // The reader housing encloses this end.
+  }
   box(m,"flIron",x,y-1.78,z,2.017,.794,.287);
   for(const s of [-1,1]){
     const p=panel(m,([u,v,d])=>[x+s*u,y-1.78+v,z+s*d],s);

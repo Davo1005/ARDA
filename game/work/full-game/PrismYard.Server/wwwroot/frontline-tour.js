@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "salt-archive":[
+    {from:"Salt peaks",name:"Paper drawer",x:30.4,y:0,z:-11.41,yaw:0,lowPanel:true,
+      clue:"One of twelve drawers is dark. Its latch holds a folded paper corner."},
+    {from:"Missing record",name:"Dish reader",x:35.5,y:0,z:12.5,yaw:-1.9391690133095505,detailHeight:7.19,
+      clue:"The dish shows eleven blue returns and one hollow amber mark."}
+  ],
   marrakesh:[
     {from:"Heron seal",name:"Hidden jars",x:7.4,y:0,z:-14.25,yaw:Math.PI,lowPanel:true,
       clue:"Three water jars stand behind the blue diamond cloth."},

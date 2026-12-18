@@ -70,12 +70,18 @@ CAPTURE = """async ({world,poses,canvas,updated})=>{
     tint(false);const dark=trials.map(frame);tint(true);
     for(const [i,t] of trials.entries()){
       const a=dark[i],b=frame(t),hits=tags.map(()=>0),columns=tags.map(()=>new Uint16Array(800));
+      // Two devices can display the same pattern in one shot. A camera
+      // may restrict the count to its own subject in the 800px frame.
+      // Both renders and their occlusion tests still use the entire scene.
+      const [left,right]=t.p.featureColumns??[0,800];
       for(let j=0;j<a.length;j+=4){
         let code=0;
         for(let k=0;k<3;k++)if(b[j+k]-a[j+k]>38)code|=1<<k;
         if(code && code<=tags.length){
+          const x=(j/4)%800;
+          if(x<left || x>=right)continue;
           hits[code-1]++;
-          columns[code-1][(j/4)%800]++;
+          columns[code-1][x]++;
         }
       }
       // A thin antialiased edge of another tint can share an ID. Count only

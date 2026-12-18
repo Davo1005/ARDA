@@ -54,6 +54,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Cistern](../game/verification/arda-worlds/cistern/README.md) ties the pump marks to three glazed water jars on the alley side of the screen. The street side retains all nine diamonds and hides the jars. Show the same two filled drops and an amber outline on the suspended reader, survey array and pottery gate. The old ground zoom still frames the doorway. The optional Census lens inspection rises 4.55 m at 2×. Its ground position moved 0.58 m along the sightline to stay inside the playable boundary. Keep both historical house drafts intact by attaching the fittings through their shared district. Preserve the routes, gameplay and individual sound choices.
 
+[Ledger](../game/verification/arda-worlds/ledger/README.md) connects the red register on the crew radio to one dark drawer and the missing return in row two, column three of both readers. Keep the battery display split across the four stacks. A continuous display hid 62 of 104 visible player pixels from a crouching test angle. The split restores the entire silhouette. Only the optional 2× Dish reader inspection rises 7.19 m. Keep the original ground views, route, collision, saved sound choices and three missing mirror petals. Recheck the amber bot from (22, 6) in Gun Game before drawing conclusions about its aim.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

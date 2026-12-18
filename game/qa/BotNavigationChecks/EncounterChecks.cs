@@ -45,6 +45,7 @@ internal static class EncounterChecks
         var label = sectorKey switch {
             "cloudbell-conservatory" => "Cloudbell Conservatory",
             "marrakesh" => "Dyer’s Cut",
+            "salt-archive" => "Salt Archive",
             null => "",
             _ => throw new ArgumentOutOfRangeException(nameof(sectorKey))
         };

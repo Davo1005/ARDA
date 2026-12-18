@@ -128,12 +128,19 @@ STOPS = [
     dict(world='marrakesh', city='Dyer’s Cut', route_action='Visit machine', route_stop='Survey array',
          button='inspect-machine', origin='Water census', name='Census lens',
          position=(-8.64, 0, -27.54, .659), result='census-lens.json'),
+    dict(world='salt-archive', city='Salt Archive', route_action='Visit outpost', route_stop='Field radio',
+         button='inspect-crew', origin='Salt peaks', name='Paper drawer',
+         position=(30.4, 0, -11.41, 0), result='paper-drawer.json'),
+    dict(world='salt-archive', city='Salt Archive', route_action=None, route_stop='Salt Archive',
+         button='inspect-machine', origin='Missing record', name='Dish reader',
+         position=(35.5, 0, 12.5, -1.9391690133095505), result='dish-reader.json',
+         next_action='Visit outpost', next_clues=('Field radio · ',)),
 ]
 
 
 def inspect(browser, url, output, width, stop):
     world = stop['world']
-    muted = world in ('kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh')
+    muted = world in ('kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh', 'salt-archive')
     slug = stop['name'].lower().replace(' ', '-')
     postcard = f"{stop['city']} · {stop['name']}"
     touch = width == 320
@@ -326,6 +333,12 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Census lens':
         expect(clue).to_contain_text('two blue drops')
         expect(clue).to_contain_text('hollow amber drop')
+    if stop['name'] == 'Paper drawer':
+        expect(clue).to_contain_text('twelve drawers')
+        expect(clue).to_contain_text('folded paper corner')
+    if stop['name'] == 'Dish reader':
+        expect(clue).to_contain_text('eleven blue returns')
+        expect(clue).to_contain_text('hollow amber mark')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -339,7 +352,7 @@ def inspect(browser, url, output, width, stop):
             expect(page.locator('#mute-audio')).to_be_checked()
         if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot',
                               'cinder-library', 'kestrel-cableway', 'cape-town', 'observatory',
-                              'kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh'):
+                              'kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh', 'salt-archive'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
@@ -355,7 +368,7 @@ def inspect(browser, url, output, width, stop):
     press('inspect-magnify')
     detail = pose(True)
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
-    if stop['name'] in ('Seed tray', 'Trolley splint', 'Hidden tray', 'Twin gauges', 'Hidden jars'):
+    if stop['name'] in ('Seed tray', 'Trolley splint', 'Hidden tray', 'Twin gauges', 'Hidden jars', 'Paper drawer'):
         assert detail['crouch'] and not viewpoint['crouch']
     if stop['name'] == 'Battery feed':
         assert detail['y'] == 2.1
@@ -375,6 +388,8 @@ def inspect(browser, url, output, width, stop):
         assert detail['y'] == 9.8
     if stop['name'] == 'Census lens':
         assert detail['y'] == 4.55
+    if stop['name'] == 'Dish reader':
+        assert detail['y'] == 7.19
     if stop['name'] == 'Clinic pulleys':
         assert detail['y'] == 4.45
     record_phone_frame(2)
