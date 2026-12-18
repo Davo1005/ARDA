@@ -414,13 +414,17 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const district=districtView(world);
     const cover=coverView(world,inspectionArena.scene);
     const platform=[false,true].map(reverse=>platformViews(world,inspectionArena.scene,cover,reverse));
+    const crew=crewView(world,inspectionArena.scene);
+    const machine=machineLog(world,inspectionArena.scene);
+    const outpost=[crew,machine].find(stop=>stop?.alternate);
     function nextPanel(progress){
+      const departure=progress?.departure;
+      if(departure?.outpostReturn)return outpost;
+      if(outpost && departure?.destination?.name===outpost.name)return outpost.alternate;
       const stops=platform[progress?.reverse?1:0];
       const current=stops.indexOf(progress?.departure?.destination);
       return current<0 ? null : stops[(current+1)%stops.length];
     }
-    const crew=crewView(world,inspectionArena.scene);
-    const machine=machineLog(world,inspectionArena.scene);
     const reverseStop=returnCrossing(world,inspectionArena.scene);
     function setTour(progress){
       current.frontline=progress;
@@ -527,6 +531,20 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         arrival.hidden=false;
         focusInspectionAfterTravel();
       };
+      function saveDetourCamera(){
+        return {camera:current.camera,magnified:inspectionArena.exploreMagnified,
+          atScenicView:current.atScenicView,clue:arrival.hidden?"":arrivalText.textContent};
+      }
+      function restoreDetourCamera(saved,leg){
+        clearExploreInput();
+        current.exhibitSwitch?.reset();
+        current.camera=saved.camera;
+        current.atScenicView=saved.atScenicView;
+        setTour(leg);
+        setMagnification(saved.magnified);
+        arrivalText.textContent=saved.clue;
+        arrival.hidden=!saved.clue;
+      }
       // Detours restore the exact route stop, camera and zoom.
       function visitDetour(destination){
         const progress=current.frontline;
@@ -534,17 +552,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         journal.escape();
         const {departure,...leg}=progress;
         if(departure){
-          clearExploreInput();
-          current.exhibitSwitch?.reset();
-          current.camera=departure.camera;
-          current.atScenicView=departure.atScenicView;
-          setTour(leg);
-          setMagnification(departure.magnified);
-          arrivalText.textContent=departure.clue;
-          arrival.hidden=!departure.clue;
+          restoreDetourCamera(departure,leg);
         }else{
-          const saved={destination,camera:current.camera,magnified:inspectionArena.exploreMagnified,
-            atScenicView:current.atScenicView,clue:arrival.hidden?"":arrivalText.textContent};
+          const saved={destination,...saveDetourCamera()};
           walkGuide.leavePath();
           moveCamera(destination,{...leg,departure:saved});
           arrivalText.textContent=destination.arrivalClue;
@@ -554,14 +564,20 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       }
       if(district)districtVisit.onclick=()=>visitDetour(district);
       if(cover)coverVisit.onclick=()=>visitDetour(cover);
-      if(platform[0].length)platformVisit.onclick=()=>{
+      if(platform[0].length || outpost)platformVisit.onclick=()=>{
         const progress=current.frontline, destination=nextPanel(progress);
         if(!destination)return;
         journal.escape();
-        // Keep a single return point, even when the visitor completes a loop.
-        moveCamera(destination,{...progress,departure:{...progress.departure,destination}});
-        arrivalText.textContent=destination.arrivalClue;
-        arrival.hidden=false;
+        const {outpostReturn,...departure}=progress.departure;
+        departure.destination=destination;
+        if(outpostReturn){
+          restoreDetourCamera(outpostReturn,{...progress,departure});
+        }else{
+          if(destination===outpost?.alternate)departure.outpostReturn=saveDetourCamera();
+          moveCamera(destination,{...progress,departure});
+          arrivalText.textContent=destination.arrivalClue;
+          arrival.hidden=false;
+        }
         focusInspectionAfterTravel();
       };
       if(crew)crewVisit.onclick=()=>visitDetour(crew);

@@ -1,0 +1,707 @@
+{
+  "world": "stockholm",
+  "revision": "f4e6f89883613dff82b6d6184c5ffd923636d703f3680bb3e5e641d645becb24",
+  "serverSha256": "40bddcd8615216e72390aaaca2f774548cfa1e1855387b83b949fb78df1d6cb7",
+  "layoutSha256": "c750e0ca843889248bbbf157b0d05bf44d80cff77cefe28654c15a3d6c314f5d",
+  "routeFixtureSha256": "6a50e80f4a4055989115a2a95d1512778dda79ef3dae47bd8968a063236d3e3a",
+  "tickRate": 60,
+  "method": "Grounded movement from the first team seat. Walk each ramp and both ground returns, inspect the receiver and nursery, walk the dock in both directions and return to spawn. Then approach Winter ferry, walk directly to Both banks, advance and backpedal one metre at its signed yaw, and return via Winter ferry to spawn. Sight uses eye-to-fitting segments against server solids and ramp heights. The separate pulse trace includes the canal movement barrier. Tick counts include slowing at waypoints.",
+  "trips": [
+    {
+      "team": "cyan",
+      "crouch": false,
+      "spawn": {
+        "x": -10,
+        "z": -17
+      },
+      "crossings": [
+        {
+          "bypassZ": -22.25,
+          "deckHeight": 1.1,
+          "crossingTicks": 150,
+          "bypassTicks": 142
+        },
+        {
+          "bypassZ": -23.5,
+          "deckHeight": 1.1,
+          "crossingTicks": 147,
+          "bypassTicks": 187
+        }
+      ],
+      "outposts": [
+        {
+          "name": "Brick lane receiver",
+          "x": 5.661,
+          "z": -4.914,
+          "firstHitMetres": 3.265,
+          "forwardMetres": 1.007
+        },
+        {
+          "name": "Sluice lock machine stop",
+          "x": 13.507,
+          "z": -9.55,
+          "firstHitMetres": 4.525,
+          "forwardMetres": 1.007
+        },
+        {
+          "name": "Dock nursery crew stop",
+          "x": -22.337,
+          "z": -10.661,
+          "firstHitMetres": 2.269,
+          "forwardMetres": 1.007
+        },
+        {
+          "name": "Dock nursery outpost",
+          "x": -24.433,
+          "z": -12.296,
+          "firstHitMetres": 4.638,
+          "forwardMetres": 1.007
+        }
+      ],
+      "signedDockWaypoints": 17,
+      "bothBanks": {
+        "crew": {
+          "x": -22.337,
+          "z": -10.661
+        },
+        "bend": {
+          "x": -22.5,
+          "z": -9
+        },
+        "yaw": 1.77092,
+        "crewStart": {
+          "x": -22.340023947733386,
+          "z": -10.667518694672387
+        },
+        "atBend": {
+          "x": -22.49995428581881,
+          "z": -9.000470981887911
+        },
+        "advanced": {
+          "x": -21.52040222390111,
+          "z": -9.199162140633126
+        },
+        "returned": {
+          "x": -22.49946466340999,
+          "z": -9.000570296306767
+        },
+        "crewReturn": {
+          "x": -22.337046064967456,
+          "z": -10.660529394755581
+        },
+        "forwardMetres": 0.9995,
+        "backwardMetres": 0.999,
+        "wallContacts": 0,
+        "crewApproachTicks": 1313,
+        "directWalkTicks": 160,
+        "forwardTicks": 128,
+        "backwardTicks": 128,
+        "crewReturnTicks": 148,
+        "spawnReturnTicks": 1313,
+        "bendSight": [
+          {
+            "name": "Nursery tray",
+            "eyeY": 1.33,
+            "targetX": -19.5,
+            "targetZ": -11.0775,
+            "targetY": 1.2025000000000001,
+            "firstVisibleSolidMetres": 2.9494,
+            "horizontalOffsetRad": 0.4055,
+            "insideDoubleZoom": false,
+            "firstPulseContactMetres": 2.9494,
+            "firstPulseBlock": {
+              "x": -19.5,
+              "z": -10.5,
+              "w": 1.15,
+              "d": 2.75,
+              "h": 1.85
+            }
+          },
+          {
+            "name": "Ferry receiver bars",
+            "eyeY": 1.33,
+            "targetX": 9,
+            "targetZ": -7,
+            "targetY": 0.9555,
+            "firstVisibleSolidMetres": 30.9873,
+            "horizontalOffsetRad": -0.2635,
+            "insideDoubleZoom": true,
+            "firstPulseContactMetres": 18.0362,
+            "firstPulseBlock": {
+              "x": 0,
+              "z": -7.45,
+              "w": 9,
+              "d": 25.1,
+              "h": 0.1
+            }
+          }
+        ],
+        "stepSight": [
+          {
+            "name": "Nursery tray",
+            "eyeY": 1.33,
+            "targetX": -19.5,
+            "targetZ": -11.0775,
+            "targetY": 1.2025000000000001,
+            "firstVisibleSolidMetres": 1.9736,
+            "horizontalOffsetRad": 0.5489,
+            "insideDoubleZoom": false,
+            "firstPulseContactMetres": 1.9736,
+            "firstPulseBlock": {
+              "x": -19.5,
+              "z": -10.5,
+              "w": 1.15,
+              "d": 2.75,
+              "h": 1.85
+            }
+          },
+          {
+            "name": "Ferry receiver bars",
+            "eyeY": 1.33,
+            "targetX": 9,
+            "targetZ": -7,
+            "targetY": 0.9555,
+            "firstVisibleSolidMetres": 30.023,
+            "horizontalOffsetRad": -0.2721,
+            "insideDoubleZoom": true,
+            "firstPulseContactMetres": 17.0645,
+            "firstPulseBlock": {
+              "x": 0,
+              "z": -7.45,
+              "w": 9,
+              "d": 25.1,
+              "h": 0.1
+            }
+          }
+        ]
+      },
+      "outwardTicks": 705,
+      "returnTicks": 703,
+      "totalTicks": 13550,
+      "largestArrivalErrorMetres": 0.008,
+      "spawnReturnErrorMetres": 0.0065
+    },
+    {
+      "team": "cyan",
+      "crouch": true,
+      "spawn": {
+        "x": -10,
+        "z": -17
+      },
+      "crossings": [
+        {
+          "bypassZ": -22.25,
+          "deckHeight": 1.1,
+          "crossingTicks": 244,
+          "bypassTicks": 330
+        },
+        {
+          "bypassZ": -23.5,
+          "deckHeight": 1.1,
+          "crossingTicks": 244,
+          "bypassTicks": 380
+        }
+      ],
+      "outposts": [
+        {
+          "name": "Brick lane receiver",
+          "x": 5.661,
+          "z": -4.914,
+          "firstHitMetres": 3.265,
+          "forwardMetres": 0.992
+        },
+        {
+          "name": "Sluice lock machine stop",
+          "x": 13.507,
+          "z": -9.55,
+          "firstHitMetres": 4.525,
+          "forwardMetres": 0.992
+        },
+        {
+          "name": "Dock nursery crew stop",
+          "x": -22.337,
+          "z": -10.661,
+          "firstHitMetres": 2.269,
+          "forwardMetres": 0.992
+        },
+        {
+          "name": "Dock nursery outpost",
+          "x": -24.433,
+          "z": -12.296,
+          "firstHitMetres": 4.637,
+          "forwardMetres": 0.992
+        }
+      ],
+      "signedDockWaypoints": 17,
+      "bothBanks": {
+        "crew": {
+          "x": -22.337,
+          "z": -10.661
+        },
+        "bend": {
+          "x": -22.5,
+          "z": -9
+        },
+        "yaw": 1.77092,
+        "crewStart": {
+          "x": -22.340238428761396,
+          "z": -10.667805097128033
+        },
+        "atBend": {
+          "x": -22.49995335743763,
+          "z": -9.000485584733074
+        },
+        "advanced": {
+          "x": -21.520396573358333,
+          "z": -9.199177701315845
+        },
+        "returned": {
+          "x": -22.499468527665606,
+          "z": -9.000583927019267
+        },
+        "crewReturn": {
+          "x": -22.337048499350573,
+          "z": -10.660504387709134
+        },
+        "forwardMetres": 0.9995,
+        "backwardMetres": 0.999,
+        "wallContacts": 0,
+        "crewApproachTicks": 2501,
+        "directWalkTicks": 308,
+        "forwardTicks": 257,
+        "backwardTicks": 257,
+        "crewReturnTicks": 295,
+        "spawnReturnTicks": 2501,
+        "bendSight": [
+          {
+            "name": "Nursery tray",
+            "eyeY": 0.9500000000000001,
+            "targetX": -19.5,
+            "targetZ": -11.0775,
+            "targetY": 1.2025000000000001,
+            "firstVisibleSolidMetres": 2.9494,
+            "horizontalOffsetRad": 0.4054,
+            "insideDoubleZoom": false,
+            "firstPulseContactMetres": 2.9494,
+            "firstPulseBlock": {
+              "x": -19.5,
+              "z": -10.5,
+              "w": 1.15,
+              "d": 2.75,
+              "h": 1.85
+            }
+          },
+          {
+            "name": "Ferry receiver bars",
+            "eyeY": 0.9500000000000001,
+            "targetX": 9,
+            "targetZ": -7,
+            "targetY": 0.9555,
+            "firstVisibleSolidMetres": 30.9873,
+            "horizontalOffsetRad": -0.2635,
+            "insideDoubleZoom": true,
+            "firstPulseContactMetres": 18.0362,
+            "firstPulseBlock": {
+              "x": 0,
+              "z": -7.45,
+              "w": 9,
+              "d": 25.1,
+              "h": 0.1
+            }
+          }
+        ],
+        "stepSight": [
+          {
+            "name": "Nursery tray",
+            "eyeY": 0.9500000000000001,
+            "targetX": -19.5,
+            "targetZ": -11.0775,
+            "targetY": 1.2025000000000001,
+            "firstVisibleSolidMetres": 1.9735,
+            "horizontalOffsetRad": 0.5488,
+            "insideDoubleZoom": false,
+            "firstPulseContactMetres": 1.9735,
+            "firstPulseBlock": {
+              "x": -19.5,
+              "z": -10.5,
+              "w": 1.15,
+              "d": 2.75,
+              "h": 1.85
+            }
+          },
+          {
+            "name": "Ferry receiver bars",
+            "eyeY": 0.9500000000000001,
+            "targetX": 9,
+            "targetZ": -7,
+            "targetY": 0.9555,
+            "firstVisibleSolidMetres": 30.023,
+            "horizontalOffsetRad": -0.2721,
+            "insideDoubleZoom": true,
+            "firstPulseContactMetres": 17.0645,
+            "firstPulseBlock": {
+              "x": 0,
+              "z": -7.45,
+              "w": 9,
+              "d": 25.1,
+              "h": 0.1
+            }
+          }
+        ]
+      },
+      "outwardTicks": 1238,
+      "returnTicks": 1237,
+      "totalTicks": 25532,
+      "largestArrivalErrorMetres": 0.008,
+      "spawnReturnErrorMetres": 0.0077
+    },
+    {
+      "team": "amber",
+      "crouch": false,
+      "spawn": {
+        "x": 8,
+        "z": -19
+      },
+      "crossings": [
+        {
+          "bypassZ": -22.25,
+          "deckHeight": 1.1,
+          "crossingTicks": 150,
+          "bypassTicks": 142
+        },
+        {
+          "bypassZ": -23.5,
+          "deckHeight": 1.1,
+          "crossingTicks": 147,
+          "bypassTicks": 187
+        }
+      ],
+      "outposts": [
+        {
+          "name": "Brick lane receiver",
+          "x": 5.661,
+          "z": -4.914,
+          "firstHitMetres": 3.265,
+          "forwardMetres": 1.007
+        },
+        {
+          "name": "Sluice lock machine stop",
+          "x": 13.507,
+          "z": -9.55,
+          "firstHitMetres": 4.525,
+          "forwardMetres": 1.007
+        },
+        {
+          "name": "Dock nursery crew stop",
+          "x": -22.337,
+          "z": -10.661,
+          "firstHitMetres": 2.269,
+          "forwardMetres": 1.007
+        },
+        {
+          "name": "Dock nursery outpost",
+          "x": -24.433,
+          "z": -12.296,
+          "firstHitMetres": 4.638,
+          "forwardMetres": 1.007
+        }
+      ],
+      "signedDockWaypoints": 17,
+      "bothBanks": {
+        "crew": {
+          "x": -22.337,
+          "z": -10.661
+        },
+        "bend": {
+          "x": -22.5,
+          "z": -9
+        },
+        "yaw": 1.77092,
+        "crewStart": {
+          "x": -22.340023947733386,
+          "z": -10.667518694672387
+        },
+        "atBend": {
+          "x": -22.49995428581881,
+          "z": -9.000470981887911
+        },
+        "advanced": {
+          "x": -21.52040222390111,
+          "z": -9.199162140633126
+        },
+        "returned": {
+          "x": -22.49946466340999,
+          "z": -9.000570296306767
+        },
+        "crewReturn": {
+          "x": -22.337046064967456,
+          "z": -10.660529394755581
+        },
+        "forwardMetres": 0.9995,
+        "backwardMetres": 0.999,
+        "wallContacts": 0,
+        "crewApproachTicks": 2594,
+        "directWalkTicks": 160,
+        "forwardTicks": 128,
+        "backwardTicks": 128,
+        "crewReturnTicks": 148,
+        "spawnReturnTicks": 2594,
+        "bendSight": [
+          {
+            "name": "Nursery tray",
+            "eyeY": 1.33,
+            "targetX": -19.5,
+            "targetZ": -11.0775,
+            "targetY": 1.2025000000000001,
+            "firstVisibleSolidMetres": 2.9494,
+            "horizontalOffsetRad": 0.4055,
+            "insideDoubleZoom": false,
+            "firstPulseContactMetres": 2.9494,
+            "firstPulseBlock": {
+              "x": -19.5,
+              "z": -10.5,
+              "w": 1.15,
+              "d": 2.75,
+              "h": 1.85
+            }
+          },
+          {
+            "name": "Ferry receiver bars",
+            "eyeY": 1.33,
+            "targetX": 9,
+            "targetZ": -7,
+            "targetY": 0.9555,
+            "firstVisibleSolidMetres": 30.9873,
+            "horizontalOffsetRad": -0.2635,
+            "insideDoubleZoom": true,
+            "firstPulseContactMetres": 18.0362,
+            "firstPulseBlock": {
+              "x": 0,
+              "z": -7.45,
+              "w": 9,
+              "d": 25.1,
+              "h": 0.1
+            }
+          }
+        ],
+        "stepSight": [
+          {
+            "name": "Nursery tray",
+            "eyeY": 1.33,
+            "targetX": -19.5,
+            "targetZ": -11.0775,
+            "targetY": 1.2025000000000001,
+            "firstVisibleSolidMetres": 1.9736,
+            "horizontalOffsetRad": 0.5489,
+            "insideDoubleZoom": false,
+            "firstPulseContactMetres": 1.9736,
+            "firstPulseBlock": {
+              "x": -19.5,
+              "z": -10.5,
+              "w": 1.15,
+              "d": 2.75,
+              "h": 1.85
+            }
+          },
+          {
+            "name": "Ferry receiver bars",
+            "eyeY": 1.33,
+            "targetX": 9,
+            "targetZ": -7,
+            "targetY": 0.9555,
+            "firstVisibleSolidMetres": 30.023,
+            "horizontalOffsetRad": -0.2721,
+            "insideDoubleZoom": true,
+            "firstPulseContactMetres": 17.0645,
+            "firstPulseBlock": {
+              "x": 0,
+              "z": -7.45,
+              "w": 9,
+              "d": 25.1,
+              "h": 0.1
+            }
+          }
+        ]
+      },
+      "outwardTicks": 705,
+      "returnTicks": 703,
+      "totalTicks": 16369,
+      "largestArrivalErrorMetres": 0.008,
+      "spawnReturnErrorMetres": 0.0065
+    },
+    {
+      "team": "amber",
+      "crouch": true,
+      "spawn": {
+        "x": 8,
+        "z": -19
+      },
+      "crossings": [
+        {
+          "bypassZ": -22.25,
+          "deckHeight": 1.1,
+          "crossingTicks": 244,
+          "bypassTicks": 330
+        },
+        {
+          "bypassZ": -23.5,
+          "deckHeight": 1.1,
+          "crossingTicks": 244,
+          "bypassTicks": 380
+        }
+      ],
+      "outposts": [
+        {
+          "name": "Brick lane receiver",
+          "x": 5.661,
+          "z": -4.914,
+          "firstHitMetres": 3.265,
+          "forwardMetres": 0.992
+        },
+        {
+          "name": "Sluice lock machine stop",
+          "x": 13.507,
+          "z": -9.55,
+          "firstHitMetres": 4.525,
+          "forwardMetres": 0.992
+        },
+        {
+          "name": "Dock nursery crew stop",
+          "x": -22.337,
+          "z": -10.661,
+          "firstHitMetres": 2.269,
+          "forwardMetres": 0.992
+        },
+        {
+          "name": "Dock nursery outpost",
+          "x": -24.433,
+          "z": -12.296,
+          "firstHitMetres": 4.637,
+          "forwardMetres": 0.992
+        }
+      ],
+      "signedDockWaypoints": 17,
+      "bothBanks": {
+        "crew": {
+          "x": -22.337,
+          "z": -10.661
+        },
+        "bend": {
+          "x": -22.5,
+          "z": -9
+        },
+        "yaw": 1.77092,
+        "crewStart": {
+          "x": -22.340238428761396,
+          "z": -10.667805097128033
+        },
+        "atBend": {
+          "x": -22.49995335743763,
+          "z": -9.000485584733074
+        },
+        "advanced": {
+          "x": -21.520396573358333,
+          "z": -9.199177701315845
+        },
+        "returned": {
+          "x": -22.499468527665606,
+          "z": -9.000583927019267
+        },
+        "crewReturn": {
+          "x": -22.337048499350573,
+          "z": -10.660504387709134
+        },
+        "forwardMetres": 0.9995,
+        "backwardMetres": 0.999,
+        "wallContacts": 0,
+        "crewApproachTicks": 4941,
+        "directWalkTicks": 308,
+        "forwardTicks": 257,
+        "backwardTicks": 257,
+        "crewReturnTicks": 295,
+        "spawnReturnTicks": 4941,
+        "bendSight": [
+          {
+            "name": "Nursery tray",
+            "eyeY": 0.9500000000000001,
+            "targetX": -19.5,
+            "targetZ": -11.0775,
+            "targetY": 1.2025000000000001,
+            "firstVisibleSolidMetres": 2.9494,
+            "horizontalOffsetRad": 0.4054,
+            "insideDoubleZoom": false,
+            "firstPulseContactMetres": 2.9494,
+            "firstPulseBlock": {
+              "x": -19.5,
+              "z": -10.5,
+              "w": 1.15,
+              "d": 2.75,
+              "h": 1.85
+            }
+          },
+          {
+            "name": "Ferry receiver bars",
+            "eyeY": 0.9500000000000001,
+            "targetX": 9,
+            "targetZ": -7,
+            "targetY": 0.9555,
+            "firstVisibleSolidMetres": 30.9873,
+            "horizontalOffsetRad": -0.2635,
+            "insideDoubleZoom": true,
+            "firstPulseContactMetres": 18.0362,
+            "firstPulseBlock": {
+              "x": 0,
+              "z": -7.45,
+              "w": 9,
+              "d": 25.1,
+              "h": 0.1
+            }
+          }
+        ],
+        "stepSight": [
+          {
+            "name": "Nursery tray",
+            "eyeY": 0.9500000000000001,
+            "targetX": -19.5,
+            "targetZ": -11.0775,
+            "targetY": 1.2025000000000001,
+            "firstVisibleSolidMetres": 1.9735,
+            "horizontalOffsetRad": 0.5488,
+            "insideDoubleZoom": false,
+            "firstPulseContactMetres": 1.9735,
+            "firstPulseBlock": {
+              "x": -19.5,
+              "z": -10.5,
+              "w": 1.15,
+              "d": 2.75,
+              "h": 1.85
+            }
+          },
+          {
+            "name": "Ferry receiver bars",
+            "eyeY": 0.9500000000000001,
+            "targetX": 9,
+            "targetZ": -7,
+            "targetY": 0.9555,
+            "firstVisibleSolidMetres": 30.023,
+            "horizontalOffsetRad": -0.2721,
+            "insideDoubleZoom": true,
+            "firstPulseContactMetres": 17.0645,
+            "firstPulseBlock": {
+              "x": 0,
+              "z": -7.45,
+              "w": 9,
+              "d": 25.1,
+              "h": 0.1
+            }
+          }
+        ]
+      },
+      "outwardTicks": 1238,
+      "returnTicks": 1237,
+      "totalTicks": 30901,
+      "largestArrivalErrorMetres": 0.008,
+      "spawnReturnErrorMetres": 0.0077
+    }
+  ]
+}

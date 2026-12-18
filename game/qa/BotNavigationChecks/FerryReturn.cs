@@ -25,11 +25,11 @@ internal static class FerryReturn
             trips.Add(Trip(world, mesh, team, crouch, dock));
         var report = new { world = world.Key, revision = world.MapRevision, serverSha256 = serverHash,
             layoutSha256 = Hash(Path.Combine(web, "assets", "frontlines.json")), routeFixtureSha256 = Hash(routeFixture),
-            tickRate = Rate, method = "Grounded movement from the first team seat. Approach using the navigation mesh. Walk each ramp and both ground returns, inspect both signed views of the receiver and nursery, then walk the dock fixture in both directions and return to spawn. Tick counts include slowing at scripted waypoints.", trips };
+            tickRate = Rate, method = "Grounded movement from the first team seat. Walk each ramp and both ground returns, inspect the receiver and nursery, walk the dock in both directions and return to spawn. Then approach Winter ferry, walk directly to Both banks, advance and backpedal one metre at its signed yaw, and return via Winter ferry to spawn. Sight uses eye-to-fitting segments against server solids and ramp heights. The separate pulse trace includes the canal movement barrier. Tick counts include slowing at waypoints.", trips };
         var file = Path.GetFullPath(output);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         File.WriteAllText(file, JsonSerializer.Serialize(report, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }) + "\n");
-        Console.WriteLine($"Rime Ferry: {trips.Count} standing/crouched team circuits, eight raised crossings, eight ground returns and eight directed dock walks passed.");
+        Console.WriteLine($"Rime Ferry: {trips.Count} standing/crouched team circuits, eight raised crossings, eight ground returns, eight directed dock walks and four market-bend returns passed.");
     }
 
     private static object Trip(WorldDefinition world, BotNavigationMesh mesh, string team, bool crouch, BotPoint[] dock)
@@ -40,19 +40,21 @@ internal static class FerryReturn
         var ticks = 0;
         var maxError = 0d;
 
-        void Walk(BotPoint target, bool flat = false)
+        void Walk(BotPoint target, bool flat = false, double? fixedYaw = null, bool backward = false, bool precise = false)
         {
             for (var step = 0; step < 2400; step++)
             {
                 var current = BotPoint.At(visitor);
                 var distance = current.Distance(target);
-                if (distance <= Tolerance)
+                var measuredStep = precise || fixedYaw.HasValue;
+                if (distance <= (measuredStep ? .0005 : Tolerance))
                 {
                     maxError = Math.Max(maxError, distance);
                     return;
                 }
-                visitor.SetMovementInput(Math.Min(1, distance * 2), 0,
-                    Math.Atan2(target.X - current.X, target.Z - current.Z), crouch, false);
+                var yaw = fixedYaw ?? Math.Atan2(target.X - current.X, target.Z - current.Z);
+                var speed = measuredStep ? Math.Min(.35, distance * .6) : Math.Min(1, distance * 2);
+                visitor.SetMovementInput(backward ? -speed : speed, 0, yaw, crouch, false);
                 visitor.Move(1d / Rate, world);
                 ticks++;
                 if (!visitor.Grounded || visitor.Crouching != crouch || !world.CanOccupy(visitor.X, visitor.Z) ||
@@ -125,8 +127,101 @@ internal static class FerryReturn
         foreach (var point in dock.Reverse().Skip(1)) Walk(point, flat: true);
         var returnTicks = ticks - dockStart - outwardTicks;
         Approach(spawn);
-        return new { team, crouch, spawn, crossings, outposts, signedDockWaypoints = dock.Length,
+        const double bendYaw = 1.77092;
+        var crew = new BotPoint(-22.337, -10.661);
+        var bend = new BotPoint(-22.5, -9);
+        var startDetour = ticks;
+        Approach(crew);
+        var crewStart = BotPoint.At(visitor);
+        var crewTick = ticks;
+        var contactsBefore = visitor.WallContactSequence;
+        Walk(bend, flat: true, precise: true);
+        visitor.SetMovementInput(0, 0, bendYaw, crouch, false);
+        for (var i = 0; i < 12; i++)
+        {
+            visitor.Move(1d / Rate, world);
+            ticks++;
+        }
+        var atBend = BotPoint.At(visitor);
+        var bendTick = ticks;
+        object[] Views() =>
+        [
+            Sight(world, visitor, "Nursery tray", sector.Cover[0], -.21 * sector.Cover[0].D, .65),
+            Sight(world, visitor, "Ferry receiver bars", sector.Cover[1], 0, .735)
+        ];
+        var bendSight = Views();
+        var (sin, cos) = Math.SinCos(bendYaw);
+        Walk(new(atBend.X + sin, atBend.Z + cos), flat: true, fixedYaw: bendYaw);
+        var advanced = BotPoint.At(visitor);
+        var advanceTick = ticks;
+        var stepSight = Views();
+        Walk(atBend, flat: true, fixedYaw: bendYaw, backward: true);
+        var returned = BotPoint.At(visitor);
+        var backTick = ticks;
+        var advance = atBend.Distance(advanced);
+        var retreat = advanced.Distance(returned);
+        if (Math.Abs(advance - 1) > .0011 || Math.Abs(retreat - 1) > .0011 ||
+            atBend.Distance(bend) > .001 || returned.Distance(bend) > .0011 || visitor.Yaw != bendYaw)
+            throw new InvalidDataException($"{team} failed the signed step: outbound {advance:F5}, back {retreat:F5}, bend error {returned.Distance(bend):F5}, yaw {visitor.Yaw:F5}, start {atBend}.");
+        Walk(crew, flat: true, precise: true);
+        var crewReturn = BotPoint.At(visitor);
+        var crewReturnTick = ticks;
+        var wallContacts = visitor.WallContactSequence - contactsBefore;
+        if (wallContacts != 0) throw new InvalidDataException($"{team} contacted a wall between Winter ferry and Both banks.");
+        Approach(spawn);
+        var bothBanks = new { crew, bend, yaw = bendYaw, crewStart, atBend, advanced, returned, crewReturn,
+            forwardMetres = Math.Round(advance, 4), backwardMetres = Math.Round(retreat, 4), wallContacts,
+            crewApproachTicks = crewTick - startDetour, directWalkTicks = bendTick - crewTick,
+            forwardTicks = advanceTick - bendTick, backwardTicks = backTick - advanceTick,
+            crewReturnTicks = crewReturnTick - backTick, spawnReturnTicks = ticks - crewReturnTick,
+            bendSight, stepSight };
+        return new { team, crouch, spawn, crossings, outposts, signedDockWaypoints = dock.Length, bothBanks,
             outwardTicks, returnTicks, totalTicks = ticks, largestArrivalErrorMetres = Math.Round(maxError, 4),
             spawnReturnErrorMetres = Math.Round(BotPoint.At(visitor).Distance(spawn), 4) };
+    }
+
+    private static object Sight(WorldDefinition world, Player viewer, string name, ArenaBlock body,
+        double targetZOffset, double heightFraction)
+    {
+        var x = viewer.X;
+        var z = viewer.Z;
+        var eyeY = viewer.Y + 1.33 - viewer.StanceLowering;
+        var targetZ = body.Z + targetZOffset;
+        var targetY = body.H * heightFraction;
+        var distance = double.Hypot(body.X - x, targetZ - z);
+        var dx = (body.X - x) / distance;
+        var dz = (targetZ - z) / distance;
+        var slope = (targetY - eyeY) / distance;
+        var toFace = Arena.PulseBlockEntry(x, z, dx, dz, distance, body)
+            ?? throw new InvalidDataException($"Sight missed the {name} footprint.");
+        foreach (var block in world.Blocks)
+        {
+            if (block == body) continue;
+            double entry = 0, exit = toFace;
+            if (Arena.ClipToAxis(x, dx, block.X - block.W / 2, block.X + block.W / 2, ref entry, ref exit) &&
+                Arena.ClipToAxis(z, dz, block.Z - block.D / 2, block.Z + block.D / 2, ref entry, ref exit) &&
+                Arena.ClipToAxis(eyeY, slope, 0, block.H, ref entry, ref exit))
+                throw new InvalidDataException($"{name} hidden by solid at ({block.X},{block.Z}) from ({x},{z}).");
+        }
+        foreach (var surface in world.WalkSurfaces)
+        {
+            double entry = 0, exit = toFace;
+            if (!Arena.ClipToAxis(x, dx, surface.X - surface.Width / 2, surface.X + surface.Width / 2, ref entry, ref exit) ||
+                !Arena.ClipToAxis(z, dz, surface.Z - surface.Depth / 2, surface.Z + surface.Depth / 2, ref entry, ref exit))
+                continue;
+            double Clearance(double t) => eyeY + t * slope - surface.HeightAt(x + t * dx, z + t * dz);
+            if (Math.Min(Clearance(entry), Clearance(exit)) <= 0)
+                throw new InvalidDataException($"{name} hidden by a walking surface from ({x},{z}).");
+        }
+        var headingOffset = Math.IEEERemainder(Math.Atan2(dx, dz) - viewer.Yaw, 2 * Math.PI);
+        if (Math.Abs(headingOffset) >= Math.Atan(400d / 562.5))
+            throw new InvalidDataException($"{name} leaves the normal 800 by 450 view at the signed heading.");
+        var pulse = world.TracePulse(x, eyeY, z, dx, dz, slope, distance);
+        var firstPulseBlock = pulse is { } impact ? world.Blocks.FirstOrDefault(block =>
+            Arena.PulseBlockEntry(x, z, dx, dz, distance, block) is { } entry &&
+            Math.Abs(entry - impact.Distance) < .001) : null;
+        return new { name, eyeY, targetX = body.X, targetZ, targetY, firstVisibleSolidMetres = Math.Round(toFace, 4),
+            horizontalOffsetRad = Math.Round(headingOffset, 4), insideDoubleZoom = Math.Abs(headingOffset) < Math.Atan(400d / 1125),
+            firstPulseContactMetres = pulse is { } hit ? Math.Round(hit.Distance, 4) : (double?)null, firstPulseBlock };
     }
 }

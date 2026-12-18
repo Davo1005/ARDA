@@ -202,26 +202,70 @@ function coolingFarm({block,rect,brace,panel}){
 }
 
 function winterKilns({vessel,block,rect,brace,band}){
+  // Three cold fireboxes on a common retaining wall beyond the truck lane.
+  const door="clayShutter",wire="clayWire";
+  block(iron,0,-10,2,43,10,14);
+  block(stone,0,-1.05,2.45,43,.95,1);
+  block(snow,0,-.12,2.55,43,.22,3);
+  for(let i=-4;i<=4;i++){
+    rect(carbon,i*4.8,-6,2.06,4.39,4.6);
+    rect(stone,i*4.8,-5.96,2.09,4.07,4.18);
+    rect(steel,i*4.8,-3.29,2.16,4.07,.17);
+  }
   for(const [x,h,r] of [[-12,11,3.58],[-4,14,4.25],[7,9,3.93]]){
     vessel(x,-5,[[-1,r],[h*.49,r,copper],[h*.52,r+.14,iron],[h*.69,r*.62,paint],
-      [h*.73,r*.54,snow],[h*.75,1.19,steel],[h,.95,iron],[h+.4,1.14,snow]]);
+      [h*.73,r*.54,snow],[h*.75,1.19,steel],[h-.88,.95,iron],[h-.49,1.1,copper],
+      [h,1.07,iron],[h+.35,1.14,snow]]);
     block(paint,x,-1,.1,5.42,6.1,3.4);
-    block(snow,x,4.99,.41,5.99,.44,3.8);
-    rect(carbon,x,.3,.19,2.8,3.16);
-    rect(red,x,.42,.23,2.23,2.13);
-    rect(gold,x,.52,.26,1.62,.92);
-    for(const u of [-1,1])rect(steel,x+u*1.65,.35,.18,.23,3.9);
-    for(let i=0;i<8;i++)band(iron,.31,x,2.01,1.36,1.8,i*tau/16,(i+1)*tau/16);
+    block(steel,x,4.71,.26,5.87,.35,3.6);
+    block(snow,x,5.04,.41,5.99,.34,3.8);
+    for(let i=0;i<8;i++){
+      const a=i*tau/16,b=(i+1)*tau/16;
+      band(i%2?stone:copper,.23,x,2.01,1.36,1.86,a,b-.022);
+      band(iron,.27,x,2.01,1.27,1.46,a,b);
+    }
+    rect(carbon,x,.12,.29,2.67,2.95);
+    for(const u of [-1,1]){
+      rect(iron,x+u*1.59,.12,.21,.34,2.18);
+      rect(door,x+u*.624,.21,.32,1.16,2.73);
+      rect(steel,x+u*.99,.25,.35,.115,2.65);
+      for(const y of [.47,2.42])rect(steel,x+u*1.21,y,.37,.89,.23);
+      for(let j=0;j<5;j++)rect(j%2?stone:copper,x+u*(2.36-.14*(j%2)),.7+j*.76,.16,.52,.18);
+      brace(wire,.46,x+u*.66,1.81,x+u*.26,1.43,.14);
+    }
+    rect(steel,x,1.26,.39,2.99,.33);
+    rect(carbon,x,1.02,.45,.72,.77);
+    rect(wire,x,1.21,.49,.43,.32);
+    rect(snow,x,.09,.62,3.4,.24);
+    for(const y of [3.93,4.25])rect(carbon,x,y,.18,1.55,.14);
   }
+  // A frost-covered service walk. Hang both severed leads from their insulators.
   block(iron,0,5.61,.52,32,.71,2.2);
+  rect(snow,0,6.26,.62,32,.16);
+  rect(steel,0,7.34,.71,32,.115);
+  for(let x=-16;x<=16;x+=2)rect(steel,x,6.38,.72,.097,1);
   for(const x of [-15,1.48,12.5]){
     block(steel,x,0,1,1.05,9,2);
-    rect(red,x,8.44,1.29,.63,.38);
+    for(let i=0;i<3;i++)rect(jade,x,8.43+i*.25,1.14,.83,.15);
+    rect(snow,x,9.02,1.15,1.38,.22);
+    rect(carbon,x,.42,1.1,.54,4.6);
   }
-  brace(carbon,1.18,-15,9,1.48,7.26,.137);
-  brace(carbon,1.18,1.48,7.26,12.5,9,.137);
+  for(const [a,b] of [[-15,1.48],[1.48,12.5]]){
+    const mid=(a+b)*.5;
+    for(const s of [-1,1]){
+      const pole=s<0?a:b,clip=mid+s*1.75;
+      rect(steel,clip,6.39,1.17,.16,1.85);
+      rect(jade,clip,8.11,1.2,.46,.21);
+      const bend=(pole+clip)/2;
+      brace(carbon,1.26,pole,8.83,bend,8,.134);
+      brace(carbon,1.26,bend,8,clip,8.21,.134);
+      brace(carbon,1.26,clip,8.21,clip-.35*s,7.71,.14);
+      brace(wire,1.28,clip-.35*s,7.71,clip-.37*s,7.47,.17);
+    }
+  }
   block(iron,15,-1,-1,8,4,5);
   block(snow,15,3,-.65,9,.58,6);
+  for(let i=0;i<5;i++)rect(glass,12+i*1.36,.57,-.94,1.03,1.58);
 }
 
 function roofFurnace({block,rect,brace,panel}){

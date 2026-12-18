@@ -27,6 +27,41 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Ember checks
+
+[Open Coalclay](http://127.0.0.1:5081/?world=gyumri) and choose **Explore world → Visit front line → Visit crossing → Visit machine → Machine log → Cold kilns**. Use **2×**, then **Power diversion**. At [Rime Ferry](http://127.0.0.1:5081/?world=stockholm) choose **Visit outpost → Crew mark → Both banks** after the crossing. Both detours preserve the outpost camera. [Review the comparisons](../game/verification/arda-worlds/ember/index.html) in a local browser.
+
+For optional QA use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Serve Ember on 5081 and Lantern (`e6ca16e`) from a separate checkout and profile on 5082. For sight tests publish Lantern into the absolute path of the Ember checkout's `.local-check/old` first. Run from the Ember root.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/ember-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet $runner --ferry-return .local-check/review game/work/full-game/checks/CityDistrictRoutes/place-routes.json "$report/ferry-return.json"
+dotnet $runner --coalclay-return .local-check/review "$report/coalclay-return.json"
+dotnet $runner --moving-sight stockholm .local-check/old .local-check/review "$report/ferry-sight.json"
+dotnet $runner --moving-sight gyumri .local-check/old .local-check/review "$report/sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/ferry_tour_check.py $new $report
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/coalclay_check.py $old $new $report
+python game/qa/ferry_lock_check.py $old $new $report
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/ember/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+```
+
+The [Coalclay circuits](../game/verification/arda-worlds/ember/coalclay-return.json) include the wheelwright arch, all three room markers and both stances. When a scripted walker stops for 30 consecutive ticks on an intermediate mesh cell it can request one new path that avoids the cell. The report records each retry. Signed stops and archived route legs cannot skip or reroute. The test driver uses exact stops. Live BotRoute steering follows longer runs. Measure that steering separately at the reported corner before modifying game physics.
+
 ### Lantern checks
 
 [Open Rime Ferry](http://127.0.0.1:5081/?world=stockholm). Choose **Explore world → Visit front line → Visit crossing → Cover view → Trace signal → Quay view**. Return with **Back to route**, choose **Other side** and repeat. Check the [album](../game/verification/arda-worlds/lantern/index.html) offline.

@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--coalclay-return", var coalclayBuild, var coalclayReport])
+{
+    await CoalclayReturn.Write(coalclayBuild, coalclayReport);
+    return 0;
+}
+
 if (args is ["--ferry-return", var ferryBuild, var dockFixture, var ferryReport])
 {
     await FerryReturn.Write(ferryBuild, dockFixture, ferryReport);

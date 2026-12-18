@@ -18,7 +18,9 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Marquee](../game/verification/arda-worlds/marquee/README.md) replaces the old station lettering with Rosevault on both faces. Keep the legacy key, mounting and saved links. The eight optional Explore stops share one return camera. Preserve the two tested one-metre approaches that differ from the original photo poses. A magnified view frames the high board without moving the player. Opal Viaduct keeps the same geometry after both team returns and the crouched crossings passed.
 
-[Lantern](../game/verification/arda-worlds/lantern/README.md) keeps the seedlings ashore at Rime Ferry. Two gold funnels identify the ferry on the receiver and across the water. The AI has locked both shutters. Keep the vessel and lock outside play. Explore can visit the gate and quay and return to either approach with the same zoom. Both ground lines use one southern corridor. Keep the original harbour sight blocker. Test the view from the market bend before adding a stop. Rosevault keeps its two-sided board and loses 66 hidden triangles.
+[Lantern](../game/verification/arda-worlds/lantern/README.md) keeps the seedlings ashore at Rime Ferry. Two gold funnels identify the ferry on the receiver and across the water. The AI has locked both shutters. Keep the vessel and lock outside play. Explore can visit the gate and quay and return to either approach with the same zoom. Both ground lines use one southern corridor. Keep the original harbour sight blocker. Rosevault keeps its two-sided board and loses 66 hidden triangles.
+
+[Ember](../game/verification/arda-worlds/ember/README.md) keeps the kilns cold at Coalclay, including the return clue. The AI diverted the electricity into five cells. The potters display two repaired vessels. Frame the three locks at both magnifications from x 16.78 on the deck. Rime Ferry keeps the shelter. Both banks and Cold kilns restore the outpost camera after visitors walk or zoom. A test walker needed a new path around one exact corner. Compare the live steering before changing navigation or collision.
 
 ## December 15 city work
 

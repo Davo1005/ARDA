@@ -118,7 +118,7 @@ const crossingClues={
   "cape-town":["The timber ramp faces the sail loft. The water crew left the passage open.",
     "The patrol hull is still in its repair cradle. Look for the red light on the mast."],
   gyumri:["The loading door at the end of the brick lane faces the truck yard.",
-    "Three kilns are still hot beyond the lane. Follow the line of glowing doors."],
+    "Follow the cut wires above the three shuttered kilns. Snow has settled on the sills."],
   lisbon:["The tiled edge of the market leads out toward the water.",
     "Follow the diamond pattern into the lane beneath the clock tower."],
   marrakesh:["The heron marks the dyers’ hidden water supply.",
@@ -189,7 +189,7 @@ const coverViews={
   "cloudbell-conservatory": [18.928, 6.783, 2, "Pressure cabinet", "The two gauges tell the growers which glasshouse line still holds pressure."],
   "kestrel-cableway": [8.943, -14.907, 3, "Rescue cases", "The wing marks belong to the rescue crew. The blue bars show the one case still drawing power."],
   "cape-town": [8.917, 2.471, 1, "Harbour receiver", "The crew can hear the lift motors on this band. The machines still operate the dock."],
-  "gyumri": [16.091, 8.353, 1, "Street charger", "The charger below the brick balcony is still live. Five columns of light mark its cells."],
+  "gyumri": [16.091, 8.353, 1, "Street charger", "Under the brick balcony, five copper leads feed the blue cells. The three kiln switches are dark."],
   "lisbon": [-5.481, -26.231, 0, "Aid chest", "The market crew lashed the dressings to the chest and left the first-aid mark facing the lane."],
   "marrakesh": [9.755, -22.97, 2, "Dyed screens", "The dyers hid the water route behind nine woven diamonds. The alley opens behind the screens."],
   "melbourne": [1.173, -3.477, 4, "Printer’s wall", "The printers left the same emblem on all three shutters. The orange arrows above mark the junction."],
@@ -257,7 +257,7 @@ const crewViews={
   "cloudbell-conservatory": [-22.114, -6.763, -1, "Glass dome", "The gold line marks the last safe fill level before the relay took over the pumps."],
   "kestrel-cableway": [-10.328, -17.177, -1, "Rescue gondola", "One car is still on the wire. Its passengers answer the rescue team with a hand lamp."],
   "cape-town": [-4.839, -19.952, -1, "Twin sails", "The sailmakers stitched two triangles onto the fresh water sacks to fool the dock scanners."],
-  "gyumri": [-24.982, -22.459, -1, "Mended jar", "A gold seam marks a pot repaired without a furnace. The machines cut the power three nights ago."],
+  "gyumri": [-24.982, -22.459, -1, "Mended jar", "The potters packed two mended jars in the van. Gold seams hold the clay together."],
   "lisbon": [-7.237, -25.591, -1, "Lift steps", "Three steps lead to the clinic. The porters carry patients up while the lift stays locked."],
   "marrakesh": [-10.323, -22.443, -1, "Heron seal", "The dyers traded the heron seal for water after the wash line started counting every jug."],
   "melbourne": [-5.872, -17.737, -1, "Last edition", "The printers ran one last warning by hand. The gold edge identifies an uncensored sheet."],
@@ -269,13 +269,25 @@ const crewViews={
   "yerevan": [-3.386, -15.263, 1, "Station clock", "The clock stopped at four. The porters still transmit at that hour through the old relay."]
 };
 
+const outpostViews={
+  stockholm:{from:"Winter ferry",name:"Both banks",x:-22.5,z:-9,yaw:1.77092,
+    clue:"Look past the nursery shelter to the receiver on the brick bank."},
+  gyumri:{from:"Power diversion",name:"Cold kilns",x:16.78,y:1.4,z:-23,yaw:1.577,
+    clue:"Snow rests on the three shuttered kiln doors. The cut wires hang above them."}
+};
+function withOutpostView(world,stop){
+  const view=outpostViews[world];
+  if(view?.from!==stop.name)return stop;
+  return {...stop,action:stop.name,alternate:{...view,action:view.name,arrivalClue:view.name+" · "+view.clue}};
+}
+
 export function crewView(world,scene){
   const entry=crewViews[world], body=scene?.frontline?.cover[0];
   if(!entry||!body)return null;
   const [x,z,side,name,detail]=entry;
   const target=markPosition(world,body,side);
-  return {x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail,
-    index:visits[world][0]===0 ? 0 : 2};
+  return withOutpostView(world,{x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail,
+    index:visits[world][0]===0 ? 0 : 2});
 }
 
 // The machine is the opposite stop from the crew. Each view is on clear
@@ -295,7 +307,7 @@ const machineLogs={
   "cloudbell-conservatory": [22.446, -1.845, "Pressure spike", "A sharp peak follows each seal check. The growers prop one petal open to vent the glasshouse."],
   "kestrel-cableway": [15.322, 9.202, "Stalled car", "The cabin is still on the line. The survey lens counts the flashes from a passenger’s lamp."],
   "cape-town": [16.784, -1.392, "Dock carrier", "The lift is locked above the quay. The sailmakers can still hear its motor through the relay."],
-  "gyumri": [12.726, 7.922, "Power diversion", "Three furnaces have gone cold. Their last charge went to the machine bank across the yard."],
+  "gyumri": [12.726, 7.922, "Power diversion", "The AI cut power to three kilns. Follow the arrow from their dark doors to the five live cells."],
   "lisbon": [23.797, 14.585, "Lift brake", "The lift stopped partway up. The porters are taking the injured up the steps beside it."],
   "marrakesh": [0.202, 20.793, "Water census", "The tanks dropped to different levels. The scanner missed the jugs beneath the dyers’ cloth."],
   "melbourne": [3.108, 9.808, "Print embargo", "The relay cut off the last print run. The same warning still goes out by hand."],
@@ -312,5 +324,5 @@ export function machineLog(world,scene){
   if(!entry||!body)return null;
   const [x,z,name,detail]=entry;
   const yaw=Math.atan2(body.x-x,body.z-z);
-  return {x,z,yaw,name,arrivalClue:name+" · "+detail,index:visits[world][0]===1 ? 0 : 2};
+  return withOutpostView(world,{x,z,yaw,name,arrivalClue:name+" · "+detail,index:visits[world][0]===1 ? 0 : 2});
 }

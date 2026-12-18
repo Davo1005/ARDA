@@ -108,11 +108,15 @@ const diagrams={
     spot(label,54,10,3);
   },
   gyumri({line,rect}){
-    for(const x of [6,22,38])line(muted,x,3,x,13,x+5,17,x+11,13,x+11,3);
-    line(trip,59,4,68,16);
-    rect(label,77,3,14,14);
-    rect(well,79,5,10,10);
-    rect(live,80,6,8,3);
+    // Shuttered fireboxes, cut feed and the five cells above this display.
+    for(const x of [4,18,32]){
+      line(muted,x,3,x,13,x+5,17,x+10,13,x+10,3);
+      rect(muted,x+2,7,6,2);
+    }
+    line(trip,48,4,53,16);
+    line(live,57,10,66,10,62,14);
+    line(live,62,6,66,10);
+    for(let i=0;i<5;i++)rect(live,71+i*5,4,3,12);
   },
   lisbon({line,rect}){
     line(live,5,3,34,3,67,16,94,16);

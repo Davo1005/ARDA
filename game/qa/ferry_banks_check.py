@@ -1,0 +1,188 @@
+"""Check both optional outpost viewpoints and their saved cameras on touch and keyboard."""
+import argparse
+import math
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+from frontline_render_check import write
+from platform_tour_check import OBSERVE, WALK
+
+
+STOPS = {
+    'stockholm': dict(city='Rime Ferry', route_action='Visit outpost', route_stop='Seed nursery',
+                      button='inspect-crew', origin='Winter ferry', name='Both banks',
+                      position=(-22.5, 0, -9, 1.77092), result='ferry-banks.json'),
+    'gyumri': dict(city='Coalclay', route_action='Visit machine', route_stop='Charge bank',
+                   button='inspect-machine', origin='Power diversion', name='Cold kilns',
+                   position=(16.78, 1.4, -23, 1.577), result='cold-kilns.json'),
+}
+
+
+def inspect(browser, url, output, width, world):
+    stop = STOPS[world]
+    slug = stop['name'].lower().replace(' ', '-')
+    postcard = f"{stop['city']} · {stop['name']}"
+    touch = width == 320
+    page = browser.new_page(viewport={'width': width, 'height': 568 if touch else 790},
+                            is_mobile=touch, has_touch=touch, accept_downloads=True)
+    page.set_default_timeout(30000)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(url.rstrip('/') + '/?world=' + world, wait_until='domcontentloaded')
+    panel = page.locator('#inspect-platform')
+    clue = page.locator('#inspect-arrival-text')
+    zoom = page.locator('#inspect-magnify')
+
+    def press(control):
+        button = page.locator('#' + control)
+        expect(button).to_be_in_viewport()
+        if touch:
+            button.tap()
+        else:
+            if control == 'inspect-platform':
+                for _ in range(100):
+                    if page.evaluate('document.activeElement.id') == control:
+                        break
+                    page.keyboard.press('Tab')
+                expect(button).to_be_focused()
+            else:
+                button.focus()
+            page.keyboard.press('Enter')
+
+    def pose(magnified):
+        page.wait_for_function('z=>window.visit?.zoom===z', arg=magnified)
+        expect(zoom).to_have_attribute('aria-pressed', str(magnified).lower())
+        return page.evaluate('visit')
+
+    def restored(expected):
+        page.wait_for_function('p=>window.visit && Object.keys(p).every(k=>visit[k]===p[k])', arg=expected)
+        assert pose(expected['zoom']) == expected
+
+    def step_forward():
+        start = pose(False)
+        button = page.get_by_role('button', name='Walk forward')
+        if touch:
+            touch_input = page.context.new_cdp_session(page)
+            box = button.bounding_box()
+            point = {'x': box['x'] + box['width']/2, 'y': box['y'] + box['height']/2, 'id': 1}
+            touch_input.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [point]})
+        else:
+            page.locator('#inspect-view').focus()
+            page.keyboard.down('w')
+        try:
+            page.wait_for_function('p=>Math.hypot(visit.x-p.x,visit.z-p.z)>.18', arg=start)
+        finally:
+            if touch:
+                touch_input.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+                touch_input.detach()
+            else:
+                page.keyboard.up('w')
+        # Touch input and rendering can run at different frame rates. Wait for three
+        # independently rendered, stationary frames before comparing the saved camera.
+        page.wait_for_function("""()=>{
+            const v=window.visit, last=window.stationaryFrames;
+            if(!last || v!==last.frame){
+                const same=last && v.x===last.frame.x && v.z===last.frame.z && v.yaw===last.frame.yaw;
+                window.stationaryFrames={frame:v, count:same?last.count+1:1};
+            }
+            return window.stationaryFrames.count>=3;
+        }""")
+        return pose(False)
+
+    press('arda-intro-skip')
+    page.evaluate(OBSERVE)
+    press('inspect-lobby')
+    press('inspect-magnify')
+    entrance = pose(True)
+    for action in ('Visit front line', 'Visit crossing', stop['route_action']):
+        expect(page.locator('#inspect-frontline')).to_have_text(action)
+        press('inspect-frontline')
+    expect(clue).to_contain_text(stop['route_stop'] + ' · ')
+    expect(panel).to_be_hidden()
+    press('inspect-magnify')
+    outpost = pose(True)
+    outpost_clue = clue.inner_text()
+    press(stop['button'])
+    expect(clue).to_contain_text(stop['origin'] + ' · ')
+    origin_clue = clue.inner_text()
+    expect(panel).to_have_text(stop['name'])
+    press('inspect-magnify')
+    origin = pose(True)
+    press('inspect-platform')
+    expect(clue).to_contain_text(stop['name'] + ' · ')
+    expect(panel).to_have_text(stop['origin'])
+    viewpoint = pose(False)
+    x, height, z, yaw = stop['position']
+    assert (viewpoint['x'], viewpoint['z']) == (x, z)
+    assert math.isclose(viewpoint['y'], height, abs_tol=1e-6) and math.isclose(viewpoint['yaw'], yaw, abs_tol=1e-6)
+    if world == 'gyumri':
+        expect(clue).to_contain_text('three shuttered kiln doors')
+        expect(clue).to_contain_text('cut wires')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    travel = page.evaluate(WALK)
+    assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
+    normal = f'{slug}-{width}.jpg'
+    page.screenshot(path=output / normal, quality=91)
+    with page.expect_download() as download:
+        press('inspect-postcard')
+    assert download.value.failure() is None and download.value.suggested_filename == f'arda-{world}-postcard.png'
+    expect(page.locator('#journal-postcard-label')).to_have_text(postcard)
+    press('inspect-magnify')
+    detail = pose(True)
+    assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
+    press('inspect-scenic')
+    expect(panel).to_be_hidden()
+    press('inspect-scenic-return')
+    restored(detail)
+    press('inspect-platform')
+    expect(clue).to_have_text(origin_clue)
+    restored(origin)
+    # Leave the authored camera on foot before saving a second return at normal zoom.
+    press('inspect-magnify')
+    moved = step_forward()
+    moved_clue = clue.inner_text() if clue.is_visible() else None
+    press('inspect-platform')
+    restored(viewpoint)
+    press('inspect-magnify')
+    pose(True)
+    press('inspect-platform')
+    restored(moved)
+    if moved_clue is None:
+        expect(page.locator('#inspect-arrival')).to_be_hidden()
+    else:
+        expect(clue).to_have_text(moved_clue)
+    press('inspect-platform')
+    press('inspect-district')
+    expect(panel).to_be_hidden()
+    expect(clue).to_have_text(outpost_clue)
+    restored(outpost)
+    press(stop['button'])
+    press('inspect-platform')
+    press('inspect-frontline')
+    expect(panel).to_be_hidden()
+    restored(entrance)
+    assert not errors, errors
+    revision = page.evaluate('arena.mapRevision')
+    page.close()
+    result = dict(width=width, touch=touch, revision=revision, world=world, destination=stop['name'],
+                  travel=travel, photographs=[normal], scenicReturn=True, directOutpostReturn=True,
+                  directTourExit=True, postcard=postcard, pageErrors=errors)
+    if world == 'stockholm':
+        result.update(bank=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
+    else:
+        result.update(deck=viewpoint, restoredMagnifiedMachine=origin, restoredMovedMachine=moved)
+    return result
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('url')
+    parser.add_argument('output', type=Path)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        for world, stop in STOPS.items():
+            results = [inspect(browser, args.url, args.output, width, world) for width in (320, 1120)]
+            write(args.output / stop['result'], results)
+            print(f"PASS {stop['name']} on touch and keyboard, two postcards, four outpost returns and both route exits.", flush=True)

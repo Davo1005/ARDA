@@ -1,3 +1,4 @@
+import {fitKilnEquipment,kilnMaterials} from "./kiln-rescue.js";
 import {withWheelwrightYard} from "./wheelwright-yard.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import plan from "../../maps/gyumri.json" with {type:"json"};
@@ -12,7 +13,8 @@ const meshes=[...buildDistrict(plan),makePotteryWorkshop(plan),makeCoppersmithSh
 const cityWithoutStreetDetail ={
   exploreDisplayPose:{x:-8.6,z:-5.75,yaw:.66},
   explorePlace:{name:"Gyumri Pottery Workshop",x:8,z:-8.15,yaw:0},
-  materials:{...districtMaterials,...potteryMaterials,...smithMaterials,...copperwareMaterials},
+  fitKilnEquipment,
+  materials:{...kilnMaterials,...districtMaterials,...potteryMaterials,...smithMaterials,...copperwareMaterials},
   meshes,
   instances:meshes.map(model=>instance(model.id,0,0,0)),
   skylineUrl:new URL("./skyline.webp",import.meta.url).href,

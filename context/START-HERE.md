@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 18 · Lantern**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/lantern/README.md)։
+**2026 թ. դեկտեմբերի 18 · Ember**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/ember/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Rime Ferry-ն](http://127.0.0.1:5081/?world=stockholm)։ **Skip → Explore world → Visit front line → Visit crossing → Cover view → Trace signal → Quay view → Receiver → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Coalclay-ը](http://127.0.0.1:5081/?world=gyumri)։ **Skip → Explore world → Visit front line → Visit crossing → Visit machine → Machine log → Cold kilns → Power diversion → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր FERRY-BANKS-ից։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր COALCLAY-TURN-ից, ապա անցիր INK-PRESS-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը երկու ափերի դիտակետն է։** [Rime Ferry](http://127.0.0.1:5081/?world=stockholm) քարտեզի կամրջից տնկարանը ծածկված է, իսկ [շուկայի շրջադարձից](../game/verification/arda-worlds/lantern/detour-1.jpg) երևում են և՛ սածիլները, և՛ դիմացի ընդունիչը։ Երկու թիմերով ստուգիր այդ դիրքին հասնելն ու հետ գալը։ Այնուհետև անցիր [Coalclay](http://127.0.0.1:5081/?world=gyumri) քարտեզին։ Ցույց տուր, թե ինչու են բրուտների երեք վառարանները սառել, իսկ մեքենաների մարտկոցի հինգ սյուները դեռ վառվում են։ [Ստուգման հրամաններ](TECHNICAL.md#lantern-checks)։
+**Հաջորդը սայլագործի բակի շրջադարձն է։** [Coalclay-ի ստուգման ժամանակ](../game/verification/arda-worlds/ember/coalclay-return.json) երկնագույն թիմի կքանստած փորձարկողը կանգ առավ դարպասի անկյունում։ Փորձարկման ծրագիրը մեկ անգամ վերահաշվեց ճանապարհը և ավարտեց երթը։ Համեմատիր նույն ճանապարհը խաղի բոտի բնական շարժման հետ։ Ապա անցիր [Ink Junction](http://127.0.0.1:5081/?world=melbourne) քարտեզի տպագրական մեքենային ու ԱԲ-ի վերահսկած հաղորդիչին։ [Ստուգման հրամաններ](TECHNICAL.md#ember-checks)։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -58,7 +58,9 @@ python tools/run_local.py --port 5081
 
 **Լաստանավի ազդանշանը։** Սածիլները մնացել են ջերմամեկուսացված երկու արկղերում։ Ընդունիչից հետևիր երեք սաթագույն գծերին։ ԱԲ-ն փակել է ջրարգելակը։ Նավամատույցից երևում է սպասող նավը՝ երկու ոսկեգույն ծխնելույզներով։ **Back to route** կոճակը վերականգնում է անցման ընտրված կողմն ու խոշորացումը։
 
-[Նոր ալբոմը](../game/verification/arda-worlds/lantern/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/lantern/README.md) · [Կայարանի ալբոմը](../game/verification/arda-worlds/marquee/index.html)
+**Երկու նոր դիտակետ։** [Rime Ferry](http://127.0.0.1:5081/?world=stockholm) քարտեզում անցումից ընտրիր **Visit outpost → Crew mark → Both banks**։ Սածիլների հետևում երևում է մյուս ափի ընդունիչը։ **Winter ferry** կոճակով վերադարձիր նախկին դիրքին։ [Coalclay](http://127.0.0.1:5081/?world=gyumri) քարտեզում կավե անոթները բրուտների մեքենայի մեջ են։ Անցումից ընտրիր **Visit machine → Machine log → Cold kilns**։ Կամրջից 2× խոշորացմամբ էլ երևում են երեք կողպված դռները։ **Power diversion** կոճակը վերադարձնում է հոսանքի վահանակի մոտ ու վերականգնում խոշորացումը։
+
+[Նոր ալբոմը](../game/verification/arda-worlds/ember/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/ember/README.md) · [Լաստանավի ալբոմը](../game/verification/arda-worlds/lantern/index.html)
 
 Երկու ուղղություններով ստուգել ենք 24 անցումները՝ քայլելով, վազելով ու կքանստած։ Պահպանվել են 286 գրանցված երթուղիների 196 022 կադրերի շարժումները։ Ստուգել ենք 384 մեկնարկային դիրք, 2 368 բոտային երթուղի ու 31 խաղասենյակ։ Ֆոնն ու քայլերը սկզբում լուռ են։ Խաղացողի ընտրությունը պահպանվում է նույն դիտարկիչում։ Մարդկանց խաղերի արդյունքները դեռ չենք չափել։
 
