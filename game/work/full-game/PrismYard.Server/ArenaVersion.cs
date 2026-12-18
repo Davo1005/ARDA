@@ -67,6 +67,14 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
             {
                 assetPaths.Add("assets/dispatch-yard.js");
             }
+            if (worldKey == "cloudbell-conservatory")
+            {
+                assetPaths.Add("assets/glass-crown.js");
+            }
+            if (worldKey is "rain-gardens" or "kiln-arcade" or "marrakesh" or "cloudbell-conservatory")
+            {
+                assetPaths.Add("assets/canopy-works.js");
+            }
         }
         foreach (var assetPath in assetPaths)
         {

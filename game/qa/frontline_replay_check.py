@@ -94,7 +94,7 @@ def run(browser,origin,tape,tier,profile,folder,force_single=False,focus=(),veri
     return result,[r["ms"] for r in measured]
 
 
-def paired_blocks(browser,origins,tape,tier,order,block_frames,scratch,round_number,check_load,toggle=False):
+def paired_blocks(browser,origins,tape,tier,order,block_frames,scratch,round_number,check_load,toggle=False,split_wall=False):
     """Keep both renderers warm and compare adjacent short slices in alternating order."""
     timings={name:[] for name in order}
     metadata={}
@@ -106,7 +106,7 @@ def paired_blocks(browser,origins,tape,tier,order,block_frames,scratch,round_num
             stack.callback(page.close)
             page.goto(origins[name]+"/health")
             meta=page.evaluate(PROBE,{"world":tape.get("world","yerevan"),"tape":tape,"tier":TIERS[tier],
-                                      "profile":False,"sampleIndices":[],"blockFrames":block_frames,"forceSingle":toggle and name=="before"})
+                                      "profile":False,"sampleIndices":[],"blockFrames":block_frames,"splitWall":split_wall,"forceSingle":toggle and name=="before"})
             meta["layoutSha256"]=sha(encode(meta.pop("geometry")))
             metadata[name]=meta
             pages[name]=page
@@ -125,7 +125,19 @@ def paired_blocks(browser,origins,tape,tier,order,block_frames,scratch,round_num
         if check_load:
             calibration.append(control.evaluate("window.frontlineControlLoad()"))
     frames=tape["frames"]
-    raw=[{"now":f["now"],**{k:v[i] for k,v in timings.items()}} for i,f in enumerate(frames)]
+    raw=[]
+    for i,f in enumerate(frames):
+        row={"now":f["now"]}
+        for arm,samples in timings.items():
+            if split_wall:
+                total,parts=samples[i]["ms"],{k:v for k,v in samples[i].items() if k!="ms"}
+                if abs(sum(parts.values())-total)>.00001 or min(parts.values())<-.00001:
+                    raise ValueError("Wall-clock intervals disagree with frame time")
+                row[arm]=total
+                row[arm+"Wall"]=parts
+            else:
+                row[arm]=samples[i]
+        raw.append(row)
     scratch.mkdir(parents=True,exist_ok=True)
     (scratch/f"paired-{tier}-{round_number}.json").write_bytes(encode({"frames":raw,"control":calibration}))
     result={name:(metadata[name],[r[name] for r in raw if r["now"]>=frames[0]["now"]+1000]) for name in order}
@@ -218,6 +230,8 @@ def toggle_diagnostic(report,scratch,focus,prior=None):
                             "admittedActors":len(event["ids"]),
                             "profile":{k:{key:round(value,3) for key,value in event[k].items()}
                                        for k in ("static","actors","effects")}}
+                phases=[run[index][arm+"Wall"] for run in runs]
+                row[label]["wallMs"]={key:[round(sample[key],3) for sample in phases] for key in phases[0]}
             changes=[r[index]["after"]-r[index]["before"] for r in runs]
             row["medianPairedOnMinusOffMs"]=round(float(np.median(changes)),2)
             row["nativeFasterRepetitions"]=sum(c<0 for c in changes)
@@ -226,7 +240,8 @@ def toggle_diagnostic(report,scratch,focus,prior=None):
                      "uploads":sum(len(u) for u in on_uploads),
                      "bytes":sum(size for frame in on_uploads for size,_ in frame),
                      "uploadListSha256":sha(encode(on_uploads))},"frames":captured}
-    return {"before":"Forced off; shipping single-draw fallback","after":"Native WEBGL_multi_draw",
+    return {"wallClock":"Focused runs split elapsed time into renderer.draw excluding its surface copy (scene), the WebGL canvas copy into the game canvas (blit), held equipment frame preparation and drawing (hand), the rest of view.render (other) and the trailing gl.finish call (finish). These intervals can include driver waits. Separate GPU pass queries measure device time.",
+            "before":"Forced off; shipping single-draw fallback","after":"Native WEBGL_multi_draw",
             "method":"The same sealed package, tape, effect staging and frame order run in both arms. An untimed repeat of every frame checks the size and FNV-1a byte fingerprint of each ordered effect buffer upload. The profile is one separate instrumented observation; frame timing uses the uninstrumented repeats.",
             "tiers":details}
 
@@ -289,7 +304,8 @@ def main():
                 paired={}
                 if opts.block_frames and not profile:
                     paired,control=paired_blocks(browser,origins,tape,tier,order,opts.block_frames,
-                                                 opts.scratch,replay+1,opts.check_load,opts.toggle_multi_draw)
+                                                 opts.scratch,replay+1,opts.check_load,opts.toggle_multi_draw,
+                                                 bool(opts.toggle_multi_draw and opts.focus_frame))
                     if control:
                         gpu=[s["gpuMs"] for s in control]
                         controls[tier].append({"samples":len(control),"gpuMs":summarize(gpu),

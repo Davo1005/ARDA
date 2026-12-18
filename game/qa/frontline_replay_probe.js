@@ -1,5 +1,5 @@
 /* One fresh native renderer per run. The benchmark page replaces only measurement hooks. */
-async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, loadControl=false, forceSingle=false, verifyUploads=false}) => {
+async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, loadControl=false, forceSingle=false, verifyUploads=false, splitWall=false}) => {
   const NativeImage=window.Image, requested=[];
   window.Image=class extends NativeImage {
     constructor(...args) {
@@ -188,13 +188,51 @@ async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, load
   }
   const rows=[], pictures=[], selected=new Set(sampleIndices);
   const blank = () => ({draws:0,ranges:0,multiDraws:0,vertices:0,cpuMs:0,gpuMs:0});
+  // Optional wall-clock boundaries in a non-profiled replay. drawImage can
+  // synchronize the Canvas and WebGL contexts before the final finish call.
+  if(splitWall){
+    if(!blockFrames||profile)throw Error("Wall timing requires paired blocks");
+    for(const method of ['frame','draw']){
+      const paint=view.heldDevice[method].bind(view.heldDevice);
+      view.heldDevice[method]=(...args)=>{
+        if(frame.inHand)return paint(...args);
+        frame.inHand=true;
+        const start=performance.now();
+        try{return paint(...args);}
+        finally{
+          frame.handMs+=performance.now()-start;
+          frame.inHand=false;
+        }
+      };
+    }
+    const draw=view.ctx.drawImage.bind(view.ctx);
+    view.ctx.drawImage=(image,...args)=>{
+      if(image!==renderer.surface)return draw(image,...args);
+      const begin=performance.now();
+      draw(image,...args);
+      frame.blitMs+=performance.now()-begin;
+    };
+    renderer.draw=(...args)=>{
+      const begin=performance.now();
+      const result=drawWorld(...args);
+      frame.worldMs+=performance.now()-begin;
+      return result;
+    };
+  }
   function renderFrame(i,f) {
     const args=f.args.map(id=>id===-1?undefined:tape.refs[id]);
     frame={static:blank(),actors:blank(),effects:blank(),ids:[]};
+    if(splitWall)frame.handMs=frame.blitMs=frame.worldMs=0;
     const t=performance.now();
     view.render(...args);
+    const returned=splitWall?performance.now():0;
     gl.finish();
     frame.ms=performance.now()-t;
+    if(splitWall){
+      const renderMs=returned-t;
+      frame.wall={sceneMs:frame.worldMs-frame.blitMs,blitMs:frame.blitMs,
+        handMs:frame.handMs,otherMs:renderMs-frame.worldMs-frame.handMs,finishMs:frame.ms-renderMs};
+    }
     rows.push(frame);
     frame=null;
     if(verifyUploads){
@@ -225,7 +263,7 @@ async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, load
       while(cursor<end){renderFrame(cursor,tape.frames[cursor]);cursor++;}
       if(gl.getError()!==gl.NO_ERROR || canvas.width!==width || canvas.height!==height)
         throw Error('WebGL error or framebuffer resize');
-      return rows.slice(begin,end).map(row=>row.ms);
+      return rows.slice(begin,end).map(row=>splitWall?{ms:row.ms,...row.wall}:row.ms);
     };
     return metadata;
   }

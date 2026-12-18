@@ -615,7 +615,7 @@ The [three new settings](../../game/verification/arda-worlds/signal/index.html) 
 
 The four layouts reduced exposed starting pairs from 37 to five. There are 48 across [all 24 sectors](../../game/verification/arda-worlds/dispatch/index.html#sector-01). All 512 swapped races, [96 access trips and 35 original dome views](../../game/verification/arda-worlds/dispatch/access.json) and [48 directed walks with 40,284 matching frames](../../game/verification/arda-worlds/dispatch/paths.json) passed. The [previous recording](../../game/verification/arda-worlds/dispatch/diagnostic.json) still shows a delay at 8.42 s, even with the material tiles loaded. The [new replay](../../game/verification/arda-worlds/dispatch/performance.json) has matching visibility across settings. The new sights add geometry at identical poses. [Measured costs and limitations](../../game/verification/arda-worlds/dispatch/README.md)
 
-## Next in line
+## Canopy routes
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
@@ -624,3 +624,19 @@ The four layouts reduced exposed starting pairs from 37 to five. There are 48 ac
 | CLOUDBELL-CROWN | Art · Gameplay · QA | Make the occupied glass crown readable from each approach. Protect the water crew from the three-opponent peak without blocking the fern nursery. Retest the eight exposed pairs. |
 | DYE-CENTRE | Navigation · PM 10 | Check the 6 m grid gap with all 16 centre arrivals and 128 side-swapped races. Keep the dye yard and residential walks intact and measure first entry separately from the centre. |
 | ARRAY-FRAME | Rendering · QA | Retest the old 8.42 s delay using the same tape. Isolate the submitting thread and GPU wait before changing batching. Measure the extra detail at Coil Market and Parallax at fixed viewpoints. Preserve actor masks and cover silhouettes across all settings. |
+
+[Four sectors released](../../game/verification/arda-worlds/canopy/index.html). The seed exchange, casting hall, glass crown and dye court now have distinct skylines and interior fittings. Eight additional solids reduced direct starting pairs from 31 to two on these maps. Both remaining pairs look along Kiln Arcade's central walk. [All 24 sectors](../../game/verification/arda-worlds/canopy/index.html#sector-01) together retain 19 direct starting pairs. The comparison now shows the district, street and crossing for each one.
+
+[512 races](../../game/verification/arda-worlds/canopy/races.json), [128 entrance trips](../../game/verification/arda-worlds/canopy/access.json) and [132 walks](../../game/verification/arda-worlds/canopy/paths.json) passed. Cloudbell and Dyer’s Cut reached 63 / 65 and 65 / 63 first entries. Dyer’s centre time gap fell to 0.067 s, with Amber covering 9.605 m more. [Longer bot rooms](../../game/verification/arda-worlds/canopy/encounters.json) confirmed contact after the short tests ended. Human balance remains open.
+
+The Parallax effect now samples an offscreen wrist without building its mesh. The [original 8.42 s sample](../../game/verification/arda-worlds/canopy/frames.json) fell from 2.80 to 0.35 ms over six repetitions. [Release geometry](../../game/verification/arda-worlds/canopy/parity.json) matched in all 21,210 cases. [Fixed views](../../game/verification/arda-worlds/dispatch/views.json) put the previous additions at 183,528 vertices in Coil Market and 116,010 in Parallax. Both costs were unchanged in Canopy. [Measured costs and limits](../../game/verification/arda-worlds/canopy/README.md)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| CINDER-BINDERY | Art · Level design · QA | Shield the single start exposed to three opponents. Distinguish the rescue crew's bindery from the signal relay. Preserve both reading hall approaches and the paper court walk. |
+| BREAKWATER-PILOT | Gameplay · Art · Navigation | Follow the water line between the stranded tug and the pilots. Check all four remaining shots without closing the shed or blocking the landing. |
+| SWITCHYARD-RAILS | Navigation · Gameplay | Trace the four exposed pairs against the 34 protected rail checks. Keep both outside routes and the evacuation cab visible. Document any lines that must stay open. |
+| DYE-APPROACH | PM 10 · Navigation | Measure encounters on the two long approaches. Preserve the two-way walks and the centre timing gain. Test a shorter Amber path without forcing earlier spawns or moving an existing entrance. |
+| GARDEN-DETAIL | Rendering · QA | Profile the extra 134,937 vertices in Rain Gardens over 20 matching views. Check the plant silhouettes, wall relief and visibility on lower tiers before changing detail. |

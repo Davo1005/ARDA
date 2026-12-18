@@ -16,7 +16,8 @@ internal static class OpeningRaces
         "signal" => [("melbourne", "Ink Junction"), ("rio-de-janeiro", "Resonance"), ("lisbon", "Cerulean Lift")],
         "dispatch" => [("tokyo", "Coil Market"), ("observatory", "Parallax"), ("opal-viaduct", "Opal Viaduct")],
         "saffron" => [("saffron-tideworks", "Saffron Tideworks")],
-        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings, exposed-approaches, sightlines, relay, signal, dispatch or saffron.")
+        "canopy" => [("rain-gardens", "Rain Gardens"), ("kiln-arcade", "Kiln Arcade"), ("cloudbell-conservatory", "Cloudbell Conservatory"), ("marrakesh", "Dyer’s Cut")],
+        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings, exposed-approaches, sightlines, relay, signal, dispatch, saffron or canopy.")
     };
 
     internal static void Write(string suite, string baseline, string output, string? candidate, string? navReport)
@@ -28,6 +29,7 @@ internal static class OpeningRaces
             "relay" => ("cape-town", "spindleQuayCentre"),
             "signal" => ("lisbon", "ceruleanLiftCentre"),
             "saffron" => ("saffron-tideworks", "saffronTideworksCentre"),
+            "canopy" => ("marrakesh", "dyersCutCentre"),
             _ => null
         };
         object Measure(string folder)

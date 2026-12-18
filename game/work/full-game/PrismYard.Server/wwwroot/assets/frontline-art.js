@@ -1,3 +1,5 @@
+import {addCrownSite,crownScreen} from "./glass-crown.js";
+import {addCanopySite,canopyScreen,canopyTreads} from "./canopy-works.js";
 import {addArraySite,arrayScreen} from "./array-yard.js";
 import {addDispatchSite,dispatchScreen,fieldVehicle,saltTreads} from "./dispatch-yard.js";
 import lines from "./frontlines.json" with {type:"json"};
@@ -325,6 +327,8 @@ function deck(surfaces,profile,floorAt) {
       }
     }
     if(profile===sectors["saffron-tideworks"])saltTreads(layer,w,d,plates,pitch,track,level);
+    if(profile===sectors.marrakesh || profile===sectors["cloudbell-conservatory"])
+      canopyTreads(layer,profile===sectors.marrakesh,plates,pitch,d,w,level);
     if(profile===sectors.lisbon)tileInlay(layer,w,d,plates,pitch,track,level);
     if(rescue){
       // Heated tracks through accumulated ice. Fit the bars inside the ramp.
@@ -890,7 +894,9 @@ export function dressSector(base,arena,floorAt=()=>0) {
     ["depot","kestrel-cableway"].includes(key) ? relayScreen :
     ["melbourne","rio-de-janeiro"].includes(key) ? signalScreen :
     key==="observatory" ? arrayScreen :
-    ["tokyo","opal-viaduct","saffron-tideworks"].includes(key) ? dispatchScreen : null;
+    ["tokyo","opal-viaduct","saffron-tideworks"].includes(key) ? dispatchScreen :
+    key==="cloudbell-conservatory" ? crownScreen :
+    ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
   const shutters=custom ? extra.map((block,i)=>custom(key,block,i)) :
     extra.length ? [shutter("frontline-screen")] : [];
   const place=(model,{x,z,w,d,h})=>instance(model.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]);
@@ -919,6 +925,8 @@ export function dressSector(base,arena,floorAt=()=>0) {
   addSignalSite(scene,key,drum);
   if(key==="observatory")addArraySite(scene,drum);
   addDispatchSite(scene,key,drum);
+  if(key==="cloudbell-conservatory")addCrownSite(scene,drum);
+  addCanopySite(scene,key,drum);
   overhead(scene,arena);
   dressed.set(base,scene);
   return scene;

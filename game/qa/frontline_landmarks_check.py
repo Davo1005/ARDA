@@ -41,7 +41,19 @@ DISPATCH = {
 }
 
 
+CANOPY = {
+    "rain-gardens": ((-12.692, 9.107, -1.141593), (5, -36, 1, -8)),
+    "kiln-arcade": ((7.302, -13.789, 2.618407), (2, -38, 0, -10)),
+    "cloudbell-conservatory": ((5.289, -1.468, 1.098465), (40, -20, 2.4, 0)),
+    "marrakesh": ((4.827, -14.739, 2.618407), (12, -27, 1, -13)),
+}
+
+
 DETAILS = {
+    "rain-gardens": (7.22, -3.06, math.pi),
+    "kiln-arcade": (-4.976, -7.792, math.pi),
+    "cloudbell-conservatory": (-16.35, 4.09, 1.544480),
+    "marrakesh": (-3.72, 8.547, 0),
     "tokyo": (-8.6, -3.55, 0),
     "observatory": (-7.44, -7.51, -.079304),
     "opal-viaduct": (4.602, -18, 0),
@@ -52,10 +64,25 @@ DETAILS = {
 }
 
 
+# Wide views across every district, compared with the pre-Frontlines game.
+DISTRICTS = {key: target for views in (VIEWS, RELAY, SIGNAL, DISPATCH, CANOPY)
+             for key, (_, target) in views.items()}
+DISTRICTS.update({
+    "harbor": (2, -11, -4, 1),
+    "tideglass-works": (20, -23, 18, -2),
+    "reedline-conservatory": (-31, -16, -8, -3),
+    "cinder-library": (-22, -26, 0, -3),
+    "gyumri": (18, 9, 11, 12),
+    "stockholm": (11.5, 3, 9, -7),
+    "yerevan": (4, -9, -5, -16),
+})
+
+
 def capture(before, after, folder, key, shot, x, z, yaw):
     pose = dict(x=x, y=0, z=z, yaw=yaw)
     scene = dict(world=key, pose=pose, software=False, updated=True)
-    old, new = (page.evaluate(FRAME, scene) for page in (before, after))
+    old = before.evaluate(FRAME, dict(scene, updated=shot != "district"))
+    new = after.evaluate(FRAME, scene)
     assert old["revision"] != new["revision"]
     for page in (before, after):
         assert page.evaluate("""({x,z})=>{
@@ -63,13 +90,14 @@ def capture(before, after, folder, key, shot, x, z, yaw):
             return Math.max(Math.abs(x),Math.abs(z))<=arena.halfSize-.45 &&
                 !arena.blocks.some(b=>Math.abs(b.x-x)<b.w/2+.45 && Math.abs(b.z-z)<b.d/2+.45);
         }""", pose), (key, shot, pose)
-    if shot in ("roof", "landmark", "detail", "vehicle"):
+    if shot in ("roof", "landmark", "detail", "vehicle", "district"):
         # Reject a legal camera hidden behind a wall or inside a lower tunnel.
-        difference = after.evaluate("""async ([old,now,detail])=>{
+        difference = after.evaluate("""async ([old,now,detail,wide])=>{
             const c=document.createElement('canvas');c.width=800;c.height=450;
             const g=c.getContext('2d',{willReadFrequently:true});
             async function roi(src){
                 const img=new Image();img.src=src;await img.decode();g.drawImage(img,0,0);
+                if(wide)return g.getImageData(70,40,660,330).data;
                 return g.getImageData(300,detail?150:0,200,detail?260:150).data;
             }
             const a=await roi(old),b=await roi(now);
@@ -77,7 +105,7 @@ def capture(before, after, folder, key, shot, x, z, yaw):
             for(let i=0;i<a.length;i+=4)
                 if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>55)changed++;
             return changed;
-        }""",[old['jpeg'], new['jpeg'], shot in ("detail", "vehicle")])
+        }""",[old['jpeg'], new['jpeg'], shot in ("detail", "vehicle"), shot == "district"])
         assert difference>500, (key, shot, "obscured", difference)
     name = new["name"]
     data = after.evaluate(PAIR, [old['jpeg'], new['jpeg'], name])
@@ -91,9 +119,8 @@ def main():
     parser.add_argument("current")
     parser.add_argument("prior")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--suite", choices=("sightlines", "relay", "signal", "dispatch"), default="sightlines")
+    parser.add_argument("--suite", choices=("sightlines", "relay", "signal", "dispatch", "canopy", "districts"), default="sightlines")
     opts = parser.parse_args()
-    views = {"sightlines": VIEWS, "relay": RELAY, "signal": SIGNAL, "dispatch": DISPATCH}[opts.suite]
     roof = opts.suite == "sightlines"
     opts.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel="chrome") as browser:
@@ -102,7 +129,15 @@ def main():
             page.goto(origin + '/health')
             page.evaluate(OPEN)
         rows = []
-        for key, (street, rooftop) in views.items():
+        if opts.suite == "districts":
+            assert len(DISTRICTS) == 24
+            for key, (x, z, tx, tz) in DISTRICTS.items():
+                rows.append(capture(old, new, opts.output, key, "district", x, z, math.atan2(tx-x, tz-z)))
+                print(rows[-1]["name"], flush=True)
+            write(opts.output/'districts.json', rows)
+            return
+        views = {"sightlines": VIEWS, "relay": RELAY, "signal": SIGNAL, "dispatch": DISPATCH, "canopy": CANOPY}
+        for key, (street, rooftop) in views[opts.suite].items():
             near = capture(old, new, opts.output, key, "street", *street)
             if key not in ("montreal", "cape-town", "lisbon"):
                 near["screens"] = new.evaluate(COVER)
@@ -133,7 +168,7 @@ def main():
                 assert height >= 4, (key, height)
             far["minimumHeightM"] = round(height, 3)
             rows.append(far)
-            if opts.suite in ("signal", "dispatch"):
+            if opts.suite in ("signal", "dispatch", "canopy"):
                 detail = capture(old, new, opts.output, key, "detail", *DETAILS[key])
                 detail["fixtureVertices"] = new.evaluate("""()=>{
                     const m=view.scene.meshes.find(m=>m.id==='frontline-workbench');

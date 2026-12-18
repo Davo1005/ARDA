@@ -274,12 +274,16 @@ function bootSole(vertices) {
   return {center:[(left+right)/2, y, (heel+toe)/2], width:right-left, length:toe-heel};
 }
 
-function compileRig(model) {
+function compileRig(model, poseOnly=false) {
   const data=[];
   const parents=new Map();
   const joints=model.parts.map((part,i)=>{
     const first=data.length/rigVertexFloats;
     const vertices=part.mesh.vertices;
+    const parent=parents.get(part.parent);
+    parents.set(part.id,i);
+    const sole = part.id === "footL" || part.id === "footR" ? bootSole(vertices) : null;
+    if(poseOnly)return {id:part.id,pivot:part.pivot,parent,sole};
     const faces=part.mesh.faces.map(({indices,material})=>{
       const [a,b,c]=indices;
       const normal=faceNormal(vertices[a],vertices[b],vertices[c]);
@@ -295,10 +299,7 @@ function compileRig(model) {
       }
       return {indices,normal,color,emitterLight,grainMaterial};
     });
-    const parent=parents.get(part.parent);
-    parents.set(part.id,i);
     const grainUVs=faces.some(face=>face.grainMaterial) ? vertices.map(emitterGrainUV) : null;
-    const sole = part.id === "footL" || part.id === "footR" ? bootSole(vertices) : null;
     return {id:part.id,pivot:part.pivot,parent,vertices,faces,grainUVs,sole,first,count:data.length/rigVertexFloats-first};
   });
   return {joints,data:new Float32Array(data)};
@@ -322,9 +323,7 @@ function rigFor(rival) {
       }
     }
     const rig=compileRig({...model,materials});
-    if(supportHandForSlot(rival.activeSlot)) {
-      rig.longHands=createLongHandPose(rig.joints,jointTransform,transformPoint,compose,rival.activeSlot,gripCenterForSlot(rival.activeSlot));
-    }
+    attachHandPose(rig,rival.activeSlot);
     if (isFirearm(rival.activeSlot)) {
       const prop = selectedProp(rival.activeSlot, skinId);
       const tip = frontFaceCenter(prop.mesh.vertices);
@@ -334,6 +333,29 @@ function rigFor(rival) {
     rigs.set(key,rig);
   }
   return rigs.get(key);
+}
+
+function attachHandPose(rig,slot){
+  if(supportHandForSlot(slot)){
+    rig.longHands=createLongHandPose(rig.joints,jointTransform,transformPoint,compose,slot,gripCenterForSlot(slot));
+  }
+}
+
+// Pulse origins are needed even for actors outside the frustum. Attachments
+// change the vest and hand meshes, but not joint pivots or the boot soles.
+// Keep only the pose data here and let the visible actor path build its mesh.
+const pulsePoses=new WeakMap();
+function pulseRig(peer){
+  const model=getAvatarModel(peer.modelId ?? peer.model ?? "fitter",peer.team);
+  if(!pulsePoses.has(model))pulsePoses.set(model,new Map());
+  const cache=pulsePoses.get(model);
+  const grip=supportHandForSlot(peer.activeSlot) ? peer.activeSlot : null;
+  if(!cache.has(grip)){
+    const rig=compileRig(model,true);
+    if(grip!==null)attachHandPose(rig,grip);
+    cache.set(grip,rig);
+  }
+  return cache.get(grip);
 }
 
 function poseMatrices(rival,now,rig,heightAt) {
@@ -398,7 +420,7 @@ export function catalogReleaseFaces(peers, now, heightAt) {
   const faces = [];
   for (const peer of peers) {
     if (!(peer.catalogUsePulse > 0) || peer.radioInHand) continue;
-    const rig = rigFor(peer);
+    const rig = pulseRig(peer);
     const hand = rig.joints.findIndex(joint => joint.id === "handR");
     if (hand < 0) continue;
     const wrist = poseMatrices(peer, now, rig, heightAt)[hand];
