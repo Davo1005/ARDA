@@ -27,6 +27,71 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Flask checks
+
+[Release evidence](../game/verification/arda-worlds/flask/README.md) compares Tideglass Works and Opal Viaduct with Trestle (`976ca76`). Publish the Trestle server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Flask on 5081 with separate test profiles. From the Flask repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/flask-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+foreach ($run in @(@('old','tideglass-earlier'),@('review','tideglass-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    New-Item -ItemType Directory -Path $copy | Out-Null
+    Copy-Item "$(Split-Path $runner)/*" $copy -Recurse
+    Copy-Item "$pub/PrismYard.Server.dll" $copy -Force
+    $clip = if ($run[0] -eq 'old') { 'tideglass-prior' } else { 'tideglass-return' }
+    dotnet "$copy/BotNavigationChecks.dll" --tideglass-return $pub "$report/$clip.json"
+}
+dotnet $runner --opal-return .local-check/review "$report/opal-return.json"
+dotnet $runner --moving-sight tideglass-works .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight opal-viaduct .local-check/old .local-check/review "$report/opal-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/tideglass_flasks_check.py $old $new $report
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/opal_span_check.py $old $new "$report/opal-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed tideglass-works opal-viaduct
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/flask/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/flask-bench --world tideglass-works --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Compare [the prior walks](../game/verification/arda-worlds/flask/tideglass-prior.json) with [the current walks](../game/verification/arda-worlds/flask/tideglass-return.json). Only the server hash and map revision should differ. Check `views[].sight` for the pump seal, the signal flag tip and the waterline under the flask. The camera crouches at the pump and rises 4.55 m at the sluice at 2×. The pool stays south of the playable area. In `tideglass.json`, compare the standing actors behind the pump from both sides.
+
+Use the current checker with each publication’s own DLL. `--tideglass-encounters` records amber slot 1 at (23, 1). The first observations preceded the trace. Keep the first and repeat reports separate. `--salt-encounters` uses Salt Archive’s corresponding slot at (22, 6). A room can finish before its 90-second observation ends.
+
+```powershell
+foreach ($run in @(@('old','tideglass-earlier'),@('review','tideglass-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    $trace = $run[1] -replace "tideglass", "lift"
+    dotnet "$copy/BotNavigationChecks.dll" --tideglass-encounters $pub "$report/$trace.json"
+    $opal = $run[1] -replace "tideglass", "opal"
+    dotnet "$copy/BotNavigationChecks.dll" --opal-encounters $pub "$report/$opal.json"
+}
+dotnet $runner --salt-encounters .local-check/review "$report/amber-control.json"
+```
+
+Compare [Trestle](../game/verification/arda-worlds/flask/lift-earlier.json) with [Flask](../game/verification/arda-worlds/flask/lift-rooms.json). Check target selection, round duration and visibility on each sampled action tick. After a hit the target may already have respawned when the sample is taken.
+
 ### Trestle checks
 
 [Release evidence](../game/verification/arda-worlds/trestle/README.md) compares Opal Viaduct and Salt Archive with Ledger (`0a57e11`). Publish the Ledger server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Trestle on 5081 with separate test profiles. From the Trestle repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.

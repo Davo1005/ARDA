@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Tideglass Works</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#afc4c2;--sea:#9befed;--line:#385254;--ink:#0b191c;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#12181d}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Tideglass Works</b><a href="README.md">Test results</a></header>
+<main>
+<nav aria-label="Tideglass Works view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#5">Half-raised gate</a>
+<a href="#3">Sealed flasks</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Find the seals</summary>
+<p>Choose Tideglass Works → Explore world → Visit front line → Crew mark → Sealed flasks. Use 2× to see the three brass drops, then choose Half gate to return.</p>
+<div class="row"><a href="sealed-flasks-320.jpg">Phone</a><a href="sealed-flasks-320-1x.png">1×</a><a href="sealed-flasks-320-2x.png">2×</a><a href="sealed-flasks-1120.jpg">Desktop</a></div></details>
+<details open><summary>Follow the float</summary>
+<p>Choose Visit front line → Visit crossing → Visit machine → Machine log → Half-raised gate. Use 2× to inspect the flask under the raised gate. Choose Gate fault to return.</p>
+<div class="row"><a href="half-raised-gate-320.jpg">Phone</a><a href="half-raised-gate-320-1x.png">1×</a><a href="half-raised-gate-320-2x.png">2×</a><a href="half-raised-gate-1120.jpg">Desktop</a></div></details>
+<footer><a href="tideglass.json">Visibility</a><a href="tideglass-return.json">Team routes</a><a href="../trestle/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Crew", "name": "Half gate", "clue": "The crew kept three flasks at the pump. Each carries a brass drop above the original two-leaf gate badge.", "files": ["webgl-crew-1.jpg", "canvas-crew-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Half gate at 2×", "clue": "The crew kept three flasks at the pump. Each carries a brass drop above the original two-leaf gate badge.", "files": ["webgl-crew-2.jpg", "canvas-crew-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Sealed flasks", "clue": "Look for three gold drops set in dark enamel. The pump beside them has a brass slot and five bolts.", "files": ["webgl-jugs-1.jpg", "canvas-jugs-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Sealed flasks at 2×", "clue": "Look for three gold drops set in dark enamel. The pump beside them has a brass slot and five bolts.", "files": ["webgl-jugs-2.jpg", "canvas-jugs-2.jpg"], "same": [false, false]}, {"area": "Survey", "name": "Half-raised gate", "clue": "Follow the cables down to the amber lock. A single sealed flask sits on a tethered float in the opening. The gate flag and both height strips are visible at 2×.", "files": ["webgl-gates-1.jpg", "canvas-gates-1.jpg"], "same": [false, false]}, {"area": "Survey", "name": "Half-raised gate at 2×", "clue": "Follow the cables down to the amber lock. A single sealed flask sits on a tethered float in the opening. The gate flag and both height strips are visible at 2×.", "files": ["webgl-gates-2.jpg", "canvas-gates-2.jpg"], "same": [false, false]}, {"area": "Survey", "name": "Gate fault", "clue": "The striped readout below the arm still shows a stalled lift. The two amber bars on its upper joint also mark the jammed gate.", "files": ["webgl-machine-1.jpg", "canvas-machine-1.jpg"], "same": [false, false]}, {"area": "Survey", "name": "Gate fault at 2×", "clue": "The striped readout below the arm still shows a stalled lift. The two amber bars on its upper joint also mark the jammed gate.", "files": ["webgl-machine-2.jpg", "canvas-machine-2.jpg"], "same": [false, false]}, {"area": "Survey", "name": "Assembly arm", "clue": "Two groups of blue marks flank the old fault reading, beneath the orange band of the robot.", "files": ["webgl-arm-1.jpg", "canvas-arm-1.jpg"], "same": [false, false]}, {"area": "Survey", "name": "Assembly arm at 2×", "clue": "Two groups of blue marks flank the old fault reading, beneath the orange band of the robot.", "files": ["webgl-arm-2.jpg", "canvas-arm-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Water point", "clue": "The pump stands on the timber apron outside the hall. All three marked flasks travel on its working side.", "files": ["webgl-pump-1.jpg", "canvas-pump-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Water point at 2×", "clue": "The pump stands on the timber apron outside the hall. All three marked flasks travel on its working side.", "files": ["webgl-pump-2.jpg", "canvas-pump-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Service side", "clue": "Step between the wall and the pump to see its fasteners. The nearest flasks fill the edge of the frame.", "files": ["webgl-back-1.jpg", "canvas-back-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Service side at 2×", "clue": "Step between the wall and the pump to see its fasteners. The nearest flasks fill the edge of the frame.", "files": ["webgl-back-2.jpg", "canvas-back-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Reverse seals", "clue": "Move along the wall to line up the three seals across the back of the pump.", "files": ["webgl-seals-1.jpg", "canvas-seals-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Reverse seals at 2×", "clue": "Move along the wall to line up the three seals across the back of the pump.", "files": ["webgl-seals-2.jpg", "canvas-seals-2.jpg"], "same": [false, false]}, {"area": "Survey", "name": "Reverse joint", "clue": "The jammed collar is visible on both sides of the assembly arm.", "files": ["webgl-opposite-1.jpg", "canvas-opposite-1.jpg"], "same": [false, false]}, {"area": "Survey", "name": "Reverse joint at 2×", "clue": "The jammed collar is visible on both sides of the assembly arm.", "files": ["webgl-opposite-2.jpg", "canvas-opposite-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Sluice wheel", "clue": "The brass arrow stops at the old waterline. Three bindings hold one of the four spokes.", "files": ["webgl-cover-1.jpg", "canvas-cover-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Sluice wheel at 2×", "clue": "The brass arrow stops at the old waterline. Three bindings hold one of the four spokes.", "files": ["webgl-cover-2.jpg", "canvas-cover-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Rear gauge", "clue": "The second arrow faces the opposite approach. Both gauges still mark the same level.", "files": ["webgl-rear-1.jpg", "canvas-rear-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Rear gauge at 2×", "clue": "The second arrow faces the opposite approach. Both gauges still mark the same level.", "files": ["webgl-rear-2.jpg", "canvas-rear-2.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "Float cranes", "clue": "Look past the float hall to the original hoist. The pump and wheel still leave the central passage open.", "files": ["webgl-crane-1.jpg", "canvas-crane-1.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "Float cranes at 2×", "clue": "Look past the float hall to the original hoist. The pump and wheel still leave the central passage open.", "files": ["webgl-crane-2.jpg", "canvas-crane-2.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "Lower approach", "clue": "The timber crossing leads toward the rain basin. The roofline hides part of the gates at this angle.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "Lower approach at 2×", "clue": "The timber crossing leads toward the rain basin. The roofline hides part of the gates at this angle.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "Return crossing", "clue": "The reverse approach looks toward the other bank. At 2× the image still matches Trestle.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [false, false]}, {"area": "Crossing", "name": "Return crossing at 2×", "clue": "The reverse approach looks toward the other bank. At 2× the image still matches Trestle.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [true, true]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Trestle → Flask · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

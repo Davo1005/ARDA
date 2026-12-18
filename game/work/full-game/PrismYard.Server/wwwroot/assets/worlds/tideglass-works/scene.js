@@ -1,3 +1,4 @@
+import {withFlasks} from "./flask.js";
 import {buildFloatChannel,floatChannelMaterials} from "./float-channel.js";
 import {buildChannelExhibits,channelExhibitMaterials} from "./channel-exhibits.js";
 import {withLandmark} from "./scenic-detail.js";
@@ -33,7 +34,7 @@ const originalScene = interiorScene(hallPlan,style,authoredArt,({rooms,yard,port
 
 const works=withLandmark(originalScene);
 const channel=[buildFloatChannel(plan),buildChannelExhibits()];
-export const worldScene={
+export const worldScene=withFlasks({
   ...works,
   materials:{...works.materials,...floatChannelMaterials,...channelExhibitMaterials},
   meshes:[...works.meshes,...channel],
@@ -42,4 +43,4 @@ export const worldScene={
     name:"Float Gauging Channel",x:-26.1,z:-30.5,yaw:0,
     arrivalClue:"Cross the timber deck between the floats. Use each marked staff to compare the 60 cm and 110 cm waterlines."
   }
-};
+});

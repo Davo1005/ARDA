@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "tideglass-works":[
+    {from:"Half gate",name:"Sealed flasks",x:-1.5,y:0,z:-19.25,yaw:0,lowPanel:true,
+      clue:"Three water flasks carry the crew’s gold drop seal."},
+    {from:"Gate fault",name:"Half-raised gate",x:3,y:0,z:-37,yaw:Math.PI+.146,detailHeight:4.55,
+      clue:"Look below the half-raised gate for the same gold drop seal."}
+  ],
   "opal-viaduct":[
     {from:"Broken span",name:"Footpath chart",x:4.602,y:0,z:-20.26,yaw:0,
       clue:"The red footpath on the station chart runs under the arches."},

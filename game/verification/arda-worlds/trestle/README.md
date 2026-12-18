@@ -23,7 +23,7 @@ The [first position](../ledger/opal-zoom.jpg) put the last windows behind the ph
 
 ## Salt Archive investigation
 
-The [new observer](../../../qa/BotNavigationChecks/SaltSeatTrace.cs) follows amber slot 1 at (22, 6). It records changes in the chosen opponent, health, spawn, torso sight and aim after simulation ticks. A 90-second observation can include a finished round. A post-tick line of sight can change after a hit or respawn.
+The [new observer](../../../qa/BotNavigationChecks/AmberSeatTrace.cs) follows amber slot 1 at (22, 6). It records changes in the chosen opponent, health, spawn, torso sight and aim after simulation ticks. A 90-second observation can include a finished round. A post-tick line of sight can change after a hit or respawn.
 
 On [Ledger](salt-earlier.json), both Classic rounds ended within 13 seconds. The amber bot had an opponent at two scheduled action times, around 3.26 and 6.15 seconds. Both times the path was blocked. In the longer Gun Game rounds the same seat first fired around 14.71 seconds. In all four [Trestle rooms](salt-rooms.json) it fired around 2.85 seconds. These samples explain how a moving bot can finish without firing. They do not establish what happened in the earlier uninstrumented rounds. No gameplay rules changed.
 

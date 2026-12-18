@@ -142,13 +142,20 @@ STOPS = [
     dict(world='opal-viaduct', city='Opal Viaduct', route_action='Visit machine', route_stop='Survey array',
          button='inspect-machine', origin='Span survey', name='Stranded car',
          position=(14.45, 0, 22, math.pi + .095), result='stranded-car.json'),
+    dict(world='tideglass-works', city='Tideglass Works', route_action=None, route_stop='Tideglass Works',
+         button='inspect-crew', origin='Half gate', name='Sealed flasks',
+         position=(-1.5, 0, -19.25, 0), result='sealed-flasks.json',
+         next_action='Visit machine', next_clues=('Assembly arm · ',)),
+    dict(world='tideglass-works', city='Tideglass Works', route_action='Visit machine', route_stop='Assembly arm',
+         button='inspect-machine', origin='Gate fault', name='Half-raised gate',
+         position=(3, 0, -37, math.pi + .146), result='half-raised-gate.json'),
 ]
 
 
 def inspect(browser, url, output, width, stop):
     world = stop['world']
     muted = world in ('kiln-arcade', 'rain-gardens', 'cloudbell-conservatory', 'marrakesh', 'salt-archive',
-                      'opal-viaduct')
+                      'opal-viaduct', 'tideglass-works')
     slug = stop['name'].lower().replace(' ', '-')
     postcard = f"{stop['city']} · {stop['name']}"
     touch = width == 320
@@ -348,6 +355,12 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Dish reader':
         expect(clue).to_contain_text('eleven blue returns')
         expect(clue).to_contain_text('hollow amber mark')
+    if stop['name'] == 'Sealed flasks':
+        expect(clue).to_contain_text('Three water flasks')
+        expect(clue).to_contain_text('gold drop seal')
+    if stop['name'] == 'Half-raised gate':
+        expect(clue).to_contain_text('below the half-raised gate')
+        expect(clue).to_contain_text('gold drop seal')
     if stop['name'] == 'Footpath chart':
         expect(clue).to_contain_text('red footpath')
     if stop['name'] == 'Stranded car':
@@ -364,7 +377,7 @@ def inspect(browser, url, output, width, stop):
     def record_frame(zoom_level):
         if muted:
             expect(page.locator('#mute-audio')).to_be_checked()
-        if world == 'opal-viaduct' or (touch and world in (
+        if world in ('opal-viaduct', 'tideglass-works') or (touch and world in (
                 'rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot', 'cinder-library',
                 'kestrel-cableway', 'cape-town', 'observatory', 'kiln-arcade', 'rain-gardens',
                 'cloudbell-conservatory', 'marrakesh', 'salt-archive')):
@@ -383,7 +396,8 @@ def inspect(browser, url, output, width, stop):
     press('inspect-magnify')
     detail = pose(True)
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
-    if stop['name'] in ('Seed tray', 'Trolley splint', 'Hidden tray', 'Twin gauges', 'Hidden jars', 'Paper drawer'):
+    if stop['name'] in ('Seed tray', 'Trolley splint', 'Hidden tray', 'Twin gauges', 'Hidden jars', 'Paper drawer',
+                         'Sealed flasks'):
         assert detail['crouch'] and not viewpoint['crouch']
     if stop['name'] == 'Battery feed':
         assert detail['y'] == 2.1
@@ -405,6 +419,8 @@ def inspect(browser, url, output, width, stop):
         assert detail['y'] == 4.55
     if stop['name'] == 'Dish reader':
         assert detail['y'] == 7.19
+    if stop['name'] == 'Half-raised gate':
+        assert detail['y'] == 4.55
     if stop['name'] == 'Stranded car':
         assert detail['y'] == 11.5
     if stop['name'] == 'Clinic pulleys':

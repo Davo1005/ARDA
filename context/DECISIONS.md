@@ -58,6 +58,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Trestle](../game/verification/arda-worlds/trestle/README.md) connects the survey crew’s red path below the arches to the machine’s cyan forecast over a broken rail. Keep the Stranded car position at (14.45, 22), yaw π + 0.095, with the 11.5 m lift only at 2×. This clears the phone controls and keeps the cable loop in a 16∶9 frame. Preserve the original chart scale, first open seat pair, objective, cover and bot behaviour. Inspect bot decisions during active play. The room may finish well before the observation window ends.
 
+[Flask](../game/verification/arda-worlds/flask/README.md) follows the crew’s marked flasks to a tethered float under the half-raised gate. Repeat the amber lock on the assembly arm. Paint the original caps in place. Enlarging them obscured the standing actor in both pump views. Keep the upper pool beyond the southern boundary and lift the inspection lens by 4.55 m at 2× to retain both the flag and waterline. Preserve the working gauge route, deck, crew stamp, rain, spawn protection and audio preferences. Keep the second amber seat trace in QA only.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

@@ -4,10 +4,11 @@ using PrismYard.Server;
 
 // Read the actual choices of the amber seat after each simulation tick.
 // Keep this observer in the test assembly so both published servers can run unchanged.
-internal sealed class SaltSeatTrace
+internal sealed class AmberSeatTrace(WorldDefinition arena)
 {
     private const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
 
+    private readonly (double X, double Z, double Yaw) origin = arena.Spawn("amber", 1);
     private readonly List<object> events = [];
     private string? lastState;
     private TimeSpan nextAction;
@@ -34,7 +35,7 @@ internal sealed class SaltSeatTrace
         var minds = Field<IDictionary>(room, "botMinds");
         seat ??= minds.Keys.Cast<Player>().SingleOrDefault(p => p.Team == "amber" && p.Slot == 1);
         if (seat is null || minds[seat] is not { } mind) return;
-        if (first is null && BotPoint.At(seat).Distance(new(22, 6)) > 1.5)
+        if (first is null && BotPoint.At(seat).Distance(new(origin.X, origin.Z)) > 1.5)
             throw new InvalidDataException("Unexpected start for the amber bot under test.");
         first ??= now;
         last = now;
@@ -76,7 +77,8 @@ internal sealed class SaltSeatTrace
         if (playingTicks == 0) throw new InvalidDataException("No active samples for the second amber seat.");
         return new
         {
-            method = "Amber slot 1 at (22, 6). Post-tick state changes, action intervals and pulses during play. Cyan slot 0 is the host. Visibility is torso sight to the chosen opponent. Aligned tests aim. Clear includes world occlusion. An action tick is a scheduled opportunity and can pass without firing.",
+            origin = new { origin.X, origin.Z },
+            method = "Amber slot 1. Post-tick state changes, action intervals and pulses during play. Cyan slot 0 is the host. Visibility is torso sight to the chosen opponent. Aligned tests aim. Clear includes world occlusion. An action tick is a scheduled opportunity and can pass without firing.",
             first, last, phase, playingTicks, targetTicks, visibleTicks, alignedTicks, clearTicks, resets, events
         };
     }

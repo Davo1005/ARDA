@@ -10,6 +10,19 @@ const finishes={
   [saffron]:{color:"#ffdc74"},[glass]:{color:"#234960"},[flag]:{color:"#d83722"}
 };
 
+// The survey pins, wheels and cable loop reuse four painted circle profiles.
+const circles=new Map();
+for(const n of [6,7,8,10]){
+  const points=Array.from({length:n},(_,i)=>{
+    const a=i*2*Math.PI/n;
+    return [Math.cos(a),Math.sin(a)];
+  });
+  circles.set(n,points);
+}
+function disk(p,material,x,y,d,r,n=10){
+  p.patch(material,circles.get(n).map(([u,v])=>[x+r*u,y+r*v,d]));
+}
+
 // Surveyors traced a lower crossing over the scaled section. The cyan
 // centreline on the upper rail still leads straight across the break.
 function chart(m){
@@ -24,10 +37,10 @@ function chart(m){
   }
   for(const i of [0,4,8]){
     const [x,y]=route[i];
-    p.disk(black,x,y,.034,.08);
-    p.disk(pin,x,y,.036,.063);
-    p.disk(vermilion,x,y,.038,.033);
-    p.disk(chalk,x-.016,y+.021,.04,.014,6);
+    disk(p,black,x,y,.034,.08);
+    disk(p,pin,x,y,.036,.063);
+    disk(p,vermilion,x,y,.038,.033);
+    disk(p,chalk,x-.016,y+.021,.04,.014,6);
   }
   p.patch(vermilion,[[.999,-.093,.036],[1.18,-.171,.036],[.999,-.253,.036]]);
   // White paint on a little railway carriage and five illuminated windows.
@@ -35,7 +48,7 @@ function chart(m){
   p.rect(chalk,-.156,.422,.031,.621,.113);
   p.rect(jade,-.156,.356,.032,.621,.044);
   for(let i=0;i<5;i++)p.rect(glass,-.391+i*.117,.423,.035,.085,.078);
-  for(const x of [-.363,.045])p.disk(black,x,.319,.036,.043,8);
+  for(const x of [-.363,.045])disk(p,black,x,.319,.036,.043,8);
   for(let i=0;i<6;i++)p.rect(ice,.277+i*.136,.403,.034,.087,.039);
   p.patch(ice,[[1.045,.473,.035],[1.191,.403,.035],[1.045,.333,.035]]);
   for(const s of [-1,1])p.brace(vermilion,.326,.229+s*.074,.466,.229-s*.074,.042,.039);
@@ -51,7 +64,7 @@ function crew(m){
       p.brace(vermilion,x,y,u,v,.021,.453);
     }
     p.patch(vermilion,[[.061,.56,.457],[.093,.535,.457],[.061,.51,.457]]);
-    for(const [x,y] of [[-.089,.538],[-.063,.508],[.012,.535]])p.disk(pin,x,y,.459,.009,7);
+    for(const [x,y] of [[-.089,.538],[-.063,.508],[.012,.535]])disk(p,pin,x,y,.459,.009,7);
   }
 }
 
@@ -101,8 +114,15 @@ function railway(m){
   // Windings and a loop hang from the end of the original thin cable.
   p.rect(pin,15.61,4.78,.132,.49,.81);
   for(let i=0;i<3;i++)p.rect(black,15.61,4.54+i*.24,.15,.5,.085);
-  p.disk(black,15.6,4.04,.129,.485);
-  p.disk(pin,15.6,4.04,.145,.227);
+  disk(p,black,15.6,4.04,.129,.485);
+  disk(p,pin,15.6,4.04,.145,.227);
+  // Bound each static batch to a shorter section of the long arcade.
+  const spans=m.faces.map(face=>{
+    const sum=face.indices.reduce((total,i)=>total+m.vertices[i][0],0);
+    return {face,x:sum/face.indices.length};
+  });
+  spans.sort((a,b)=>b.x-a.x);
+  m.faces=spans.map(span=>span.face);
 }
 
 export function withTrestle(scene){
@@ -115,8 +135,8 @@ export function withTrestle(scene){
     instances.push(instance(m.id,x,0,z,yaw,scale));
   };
   add("chart",chart);
-  add("van",crew,van.x,van.z,0,[van.w,van.h,van.d]);
   add("scanner",scanner,lens.x,lens.z,Math.PI/2,[lens.d,lens.h,lens.w]);
   add("arcade",railway,14,-57,0,[1.18,1.18,1.18]);
+  add("van",crew,van.x,van.z,0,[van.w,van.h,van.d]);
   return {...scene,meshes,instances,materials:{...scene.materials,...finishes}};
 }

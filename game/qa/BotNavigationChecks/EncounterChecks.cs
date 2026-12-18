@@ -45,6 +45,7 @@ internal static class EncounterChecks
         var label = sectorKey switch {
             "cloudbell-conservatory" => "Cloudbell Conservatory",
             "marrakesh" => "Dyer’s Cut",
+            "tideglass-works" => "Tideglass Works",
             "opal-viaduct" => "Opal Viaduct",
             "salt-archive" => "Salt Archive",
             null => "",
@@ -84,7 +85,7 @@ internal static class EncounterChecks
         var locations = new Dictionary<string,object>();
         var score = new Dictionary<string,int>{{"cyan",0},{"amber",0}};
         int snapshots=0, botHits=0, hostHits=0;
-        var seat = world.Key == "salt-archive" ? new SaltSeatTrace() : null;
+        var seat = world.Key is "salt-archive" or "tideglass-works" ? new AmberSeatTrace(world) : null;
         while (clock.Elapsed.TotalSeconds < 90)
         {
             room.Tick();
