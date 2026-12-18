@@ -1,4 +1,4 @@
-"""Compare one Rosevault 8v8 recording on two Windows player packages.
+"""Compare one sector's 8v8 recording on two Windows player packages.
 
 Requires Chrome, Playwright, Pillow and NumPy. Run from the repository root with
     python game/qa/frontline_replay_check.py BASELINE --candidate CANDIDATE --output performance.json
@@ -31,12 +31,12 @@ def encode(value):
     return json.dumps(value,sort_keys=True,separators=(",",":")).encode()
 
 
-def take(browser, origin, path):
+def take(browser, origin, path, world="yerevan"):
     if not path.exists():
         page=browser.new_page(viewport={"width":1040,"height":760})
         try:
             register(page,origin)
-            captured,distance=record(page,origin,"yerevan")
+            captured,distance=record(page,origin,world)
         finally:
             page.close()
         path.parent.mkdir(parents=True,exist_ok=True)
@@ -44,11 +44,19 @@ def take(browser, origin, path):
     raw=gzip.decompress(path.read_bytes())
     doc=json.loads(raw)
     tape=doc["capture"]
+    if tape.get("world","yerevan")!=world:
+        raise ValueError(f"Tape belongs to another sector, expected {world}")
     frames=tape["frames"]
     if len(frames)<45 or any(f["count"]!=16 or f["bots"]!=15 for f in frames):
         raise ValueError("Expected a moving full-room capture")
-    return tape,{"sha256":sha(raw),"frames":len(frames),"seconds":round((frames[-1]["now"]-frames[0]["now"])/1000,2),
+    route=[]
+    for i in np.linspace(0,len(frames)-1,6,dtype=int):
+        f=frames[i]
+        route.append({"seconds":round((f["now"]-frames[0]["now"])/1000,2),
+                      "x":round(f["x"],2),"z":round(f["z"],2),"yawRadians":round(tape["refs"][f["args"][2]],3)})
+    return tape,{"world":world,"sha256":sha(raw),"frames":len(frames),"seconds":round((frames[-1]["now"]-frames[0]["now"])/1000,2),
                  "distanceM":doc["distance"],"hostSeats":1,"botSeats":15,"framebuffer":tape["size"],
+                 "sampledRoute":route,"hostRespawns":sum(a["spawn"]!=b["spawn"] for a,b in zip(frames,frames[1:])),
                  "captureHighFrameIntervalMs":summarize(tape["intervals"]),
                  "captureHighSubmissionMs":summarize(tape["cpu"]),
                  "sourceMapRevision":tape["revision"]}
@@ -60,7 +68,7 @@ def run(browser,origin,tape,tier,profile,folder):
     selected=np.linspace(0,len(tape["frames"])-1,12,dtype=int).tolist() if profile else []
     try:
         page.goto(origin+"/health")
-        result=page.evaluate(PROBE,{"tape":tape,"tier":TIERS[tier],"profile":profile,"sampleIndices":selected})
+        result=page.evaluate(PROBE,{"tape":tape,"world":tape.get("world","yerevan"),"tier":TIERS[tier],"profile":profile,"sampleIndices":selected})
     finally:
         page.close()
     samples=result.pop("pictures")
@@ -75,13 +83,52 @@ def run(browser,origin,tape,tier,profile,folder):
     warm=tape["frames"][0]["now"]+1000
     measured=[row for row,f in zip(rows,tape["frames"]) if f["now"]>=warm]
     if profile:
+        (folder/"profile.json").write_bytes(encode([{"now":f["now"],**row} for f,row in zip(tape["frames"],rows)]))
         result["passes"]={name:{key:summarize([r[name][key] for r in measured])
-                                 for key in ("cpuMs","gpuMs","draws","vertices")}
-                           for name in ("static","actors")}
+                                 for key in ("cpuMs","gpuMs","draws","vertices","ranges","multiDraws")}
+                           for name in ("static","actors","effects")}
         result["actorIdsEveryFrameSha256"]=sha(encode([r["ids"] for r in rows]))
         result["admittedActorRange"]=[min(len(r["ids"]) for r in measured),max(len(r["ids"]) for r in measured)]
         result["sampleIndices"]=selected
     return result,[r["ms"] for r in measured]
+
+
+def paired_blocks(browser,origins,tape,tier,order,block_frames,scratch,round_number,check_load):
+    """Keep both renderers warm and compare adjacent short slices in alternating order."""
+    timings={name:[] for name in order}
+    metadata={}
+    calibration=[]
+    with ExitStack() as stack:
+        pages={}
+        for name in order:
+            page=browser.new_page(viewport={"width":1040,"height":760})
+            stack.callback(page.close)
+            page.goto(origins[name]+"/health")
+            meta=page.evaluate(PROBE,{"world":tape.get("world","yerevan"),"tape":tape,"tier":TIERS[tier],
+                                      "profile":False,"sampleIndices":[],"blockFrames":block_frames})
+            meta["layoutSha256"]=sha(encode(meta.pop("geometry")))
+            metadata[name]=meta
+            pages[name]=page
+        if check_load:
+            control=browser.new_page(viewport={"width":1040,"height":760})
+            stack.callback(control.close)
+            control.goto(origins["before"]+"/health")
+            control.evaluate(PROBE,{"world":tape.get("world","yerevan"),"tape":tape,"tier":TIERS[tier],
+                                    "profile":False,"loadControl":True,"sampleIndices":[]})
+            control.evaluate("window.frontlineControlLoad()")
+        for block,_ in enumerate(range(0,len(tape["frames"]),block_frames)):
+            if check_load:
+                calibration.append(control.evaluate("window.frontlineControlLoad()"))
+            for name in order if block%2==0 else reversed(order):
+                timings[name].extend(pages[name].evaluate("window.frontlineReplayBlock()"))
+        if check_load:
+            calibration.append(control.evaluate("window.frontlineControlLoad()"))
+    frames=tape["frames"]
+    raw=[{"now":f["now"],**{k:v[i] for k,v in timings.items()}} for i,f in enumerate(frames)]
+    scratch.mkdir(parents=True,exist_ok=True)
+    (scratch/f"paired-{tier}-{round_number}.json").write_bytes(encode({"frames":raw,"control":calibration}))
+    result={name:(metadata[name],[r[name] for r in raw if r["now"]>=frames[0]["now"]+1000]) for name in order}
+    return result,calibration
 
 
 def read(folder,index,kind):
@@ -122,11 +169,18 @@ def main():
     parser.add_argument("--candidate",type=Path)
     parser.add_argument("--scratch",type=Path,default=Path(".local-check/approaches-bench"))
     parser.add_argument("--tape",type=Path,help="Reuse this gzip JSON capture, or create it from the baseline")
+    parser.add_argument("--world",default="yerevan",help="Sector key, defaults to Rosevault (yerevan)")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--rounds",type=int,choices=range(1,7),default=2)
+    parser.add_argument("--block-frames",type=int,default=0,
+                        help="Interleave both builds in blocks of N chronological frames; zero replays whole tapes")
+    parser.add_argument("--check-load",action="store_true",
+                        help="Time a fixed three-camera baseline GPU workload around adjacent block pairs")
     parser.add_argument("--tier",choices=TIERS,action="append")
     parser.add_argument("--channel",default="chrome")
     opts=parser.parse_args()
+    if opts.block_frames<0 or (opts.check_load and not opts.block_frames):
+        parser.error("Load checks require positive --block-frames; use zero for whole tapes")
     tiers=opts.tier or list(TIERS)
     packages={"before":opts.baseline}
     if opts.candidate:
@@ -134,7 +188,10 @@ def main():
     with sync_playwright() as pw, ExitStack() as stack:
         origins={label:stack.enter_context(local_build(pkg)) for label,pkg in packages.items()}
         browser=stack.enter_context(pw.chromium.launch(channel=opts.channel))
-        tape,source=take(browser,origins["before"],opts.tape or opts.scratch/"rosevault.json.gz")
+        tape_name="rosevault" if opts.world=="yerevan" else opts.world
+        if not tape_name or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in tape_name):
+            parser.error("The sector key must be a lowercase map identifier")
+        tape,source=take(browser,origins["before"],opts.tape or opts.scratch/(tape_name+".json.gz"),opts.world)
         editions={}
         for name,pkg in packages.items():
             root=pkg/"wwwroot"
@@ -143,21 +200,32 @@ def main():
                 "rendererSha256":{f:sha((root/f).read_bytes()) for f in ("arena.js","depot-renderer.js","world-renderer.js")},
                 "tiers":{tier:{"rounds":[]} for tier in tiers}}
         timings={(name,tier):[] for name in packages for tier in tiers}
+        controls={tier:[] for tier in tiers}
         for replay in range(opts.rounds+1):
             profile=replay==opts.rounds
             for i,tier in enumerate(tiers if replay%2==0 else tiers[::-1]):
                 order=list(packages)
                 if (i+replay)%2:
                     order.reverse()
+                paired={}
+                if opts.block_frames and not profile:
+                    paired,control=paired_blocks(browser,origins,tape,tier,order,opts.block_frames,
+                                                 opts.scratch,replay+1,opts.check_load)
+                    if control:
+                        gpu=[s["gpuMs"] for s in control]
+                        controls[tier].append({"samples":len(control),"gpuMs":summarize(gpu),
+                            "wallMs":summarize([s["wallMs"] for s in control]),
+                            "absoluteGpuChangeBetweenPairsMs":summarize([abs(a-b) for a,b in zip(gpu,gpu[1:])])})
                 for name in order:
                     edition=editions[name]
                     folder=opts.scratch/name/tier
-                    meta,values=run(browser,origins[name],tape,tier,profile,folder)
+                    meta,values=paired[name] if paired else run(browser,origins[name],tape,tier,profile,folder)
                     if name=="before" and meta["mapRevision"]!=source["sourceMapRevision"]:
                         raise ValueError("Tape does not belong to this baseline")
                     edition["layoutSha256"]=meta["layoutSha256"]
                     edition["mapRevision"]=meta["mapRevision"]
                     edition["driver"]=meta["driver"]
+                    edition["multiDrawEnabled"]=meta["multiDrawEnabled"]
                     result=edition["tiers"][tier]
                     if profile:
                         for key in ("passes","actorIdsEveryFrameSha256","admittedActorRange","sampleIndices"):
@@ -168,8 +236,11 @@ def main():
                         result["rounds"].append(summary)
                         timings[name,tier].extend(values)
                         print(name,tier,"total",replay+1,summary,flush=True)
-        report={"method":"One immutable 16-seat recording, chronological timestamps, same 800 × 450 framebuffer. Whole frames use CPU wall time through WebGL finish, without pass hooks. Fresh renderers for each tier, edition and round. The first recorded second warms the renderer. Editions alternate order. A separate diagnostic replay measures static and actor CPU submission and nonoverlapping GPU elapsed-time queries. Counters include TRIANGLES submitted between world setup and first dynamic effects, and between actor pass entry and exit. Twelve untimed native world images, static images and paired actor-only renders with and without real world depth verify covered silhouettes. Color mismatch counts use at least four channel levels. Cross-tier color changes reflect environmental settings.",
-                "tape":source,"browser":browser.version,"editions":editions}
+        report={"method":"One immutable 16-seat recording, chronological timestamps, same 800 × 450 framebuffer. Whole frames use CPU wall time through WebGL finish, without pass hooks. Fresh renderers for each tier, edition and round. The first recorded second warms the renderer. Editions alternate order. A separate diagnostic replay measures static, actor and effect CPU submission and nonoverlapping GPU elapsed-time queries. Counters cover TRIANGLES during the static, actor, and opaque and translucent effect passes. One drawArrays or multiDrawArraysWEBGL call counts as one submission. Vertices are summed over its constituent ranges. Twelve untimed native world images, static images and paired actor-only renders with and without real world depth verify covered silhouettes. Color mismatch counts use at least four channel levels. Cross-tier color changes reflect environmental settings.",
+                "tape":source,"browser":browser.version,"editions":editions,"pairedBlockFrames":opts.block_frames}
+        if opts.check_load:
+            report["loadControl"]={"method":"A third renderer runs the same three fixed baseline camera draws around each adjacent pair of edition blocks. GPU elapsed queries report mean milliseconds per control camera. Edition order alternates in each block and each repetition.",
+                                   "rounds":controls}
         comparisons={}
         for name,edition in editions.items():
             ref=edition["tiers"][tiers[0]]
@@ -196,16 +267,19 @@ def main():
                     comparisons[tier]=pair
         if comparisons:
             report["beforeAfterPixels"]=comparisons
-            report["rosevaultLayoutMatches"]=editions["before"]["layoutSha256"]==editions["after"]["layoutSha256"]
+            report["layoutMatches"]=editions["before"]["layoutSha256"]==editions["after"]["layoutSha256"]
+            if opts.world=="yerevan":
+                report["rosevaultLayoutMatches"]=report["layoutMatches"]
         opts.output.parent.mkdir(parents=True,exist_ok=True)
         opts.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8",newline="\n")
         for edition in editions.values():
             for tier in edition["tiers"].values():
                 assert tier["actorIdsMatchReferenceTier"] and masks_equal(tier["tierMaskVerification"]), "Cross-tier visibility mismatch"
                 assert any(tier["visibleActorPixels"]) and any(tier["occludedActorPixels"]), "Tape needs visible and occluded examples"
-                assert all(p["gpuMs"]["p95"]>0 and p["draws"]["p95"]>0 for p in tier["passes"].values()), "Missing pass timing"
+                assert all(tier["passes"][name]["gpuMs"]["p95"]>0 and tier["passes"][name]["draws"]["p95"]>0
+                           for name in ("static","actors")), "Missing pass timing"
         if comparisons:
-            assert report["rosevaultLayoutMatches"],"Rosevault layout changed"
+            assert report["layoutMatches"],f"{opts.world} layout changed"
             assert all(masks_equal(c) for c in comparisons.values()),"Before/after visibility differs"
             assert all(c["worldPixelsOver3"]==0 and c["staticPixelsOver3"]==0 for c in comparisons.values()),"Before/after scene color differs"
 

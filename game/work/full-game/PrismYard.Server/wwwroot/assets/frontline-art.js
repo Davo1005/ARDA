@@ -13,6 +13,7 @@ function palette(profile) {
     [dark]:"#38444c",[rim]:"#647279",[ink]:"#19252c",[trim]:"#a5b4b0",[paint]:profile.paint,
     [tarpaulin]:"#848660",[amber]:"#ff7336",[signal]:"#ffe0a2",[light]:profile.glow,[glass]:"#25485b",
     [pale]:"#ebdfc2",[wood]:"#886345",[plant]:"#759459",[brick]:"#807976",
+    flGlazedJade:"#327e79",flGlazedMist:"#a0c3b0",flGlazedDark:"#255453",flArchiveZinc:"#94735b",
     flFrost:"#deeaf0",flCopper:"#b66d42",flChalk:"#ffbf42",flAsh:"#505258",flConcrete:"#acaaa3",flVine:"#3e674c",flCedar:"#af8455"
   };
   return Object.fromEntries(Object.entries(colors).map(([id,color])=>[id,{color}]));
@@ -238,7 +239,7 @@ function deck(surfaces,profile,floorAt) {
   const timber=["ribs","vault"].includes(design);
   const rail=["ruin","gantry","bridge","cable"].includes(design);
   const dock=["derrick","sluice"].includes(design);
-  const frost=profile.weather==="snow";
+  const frost=profile.weather==="snow", rescue=frost && design==="bridge";
   const finish=frost?"flFrost":timber?wood:dock?"flCopper":rail?"flConcrete":rim;
 
   for(const {x,z,width,depth,axis,startY,endY} of surfaces){
@@ -266,7 +267,7 @@ function deck(surfaces,profile,floorAt) {
     const track=(w-.16)*.68;
     for(let i=0;i<plates;i++){
       const v=-d+i*pitch;
-      const material=timber && i%3===2?"flCedar":finish;
+      const material=rescue && (i===0 || i===plates-1)?paint:timber && i%3===2?"flCedar":finish;
       panel(material,-w+.14,w-.14,v+.016,v+pitch,.004);
       if(!level&&!timber){
         for(const t of [-1,1]){
@@ -318,6 +319,20 @@ function deck(surfaces,profile,floorAt) {
         panel(k===1?signal:light,u-.042,u+.042,v-.073,v+.073,.017);
       }
     }
+    if(rescue){
+      // Heated tracks through accumulated ice. Fit the bars inside the ramp.
+      for(const side of [-1,1]){
+        const edge=(w-.31)*side,tread=track*side;
+        for(let j=0;j<plates*3;j++){
+          const v=-d+.061+j*pitch/3;
+          panel(j%3===1?trim:rim,tread-.071,tread+.071,v,v+.045,.016);
+        }
+        for(let j=0;j<plates;j++){
+          const v=-d+j*pitch+.109;
+          layer("flFrost",[[edge,v],[edge+side*.112,v+.09],[edge,v+.217],[edge-side*.042,v+.175]],.014);
+        }
+      }
+    }
     if(level){
       // Flush inspection port with a district emblem.
       const radius=Math.min(track-.125,d*.32,.38);
@@ -329,7 +344,11 @@ function deck(surfaces,profile,floorAt) {
       circle(dock?"flCopper":trim,radius*.87,.011);
       circle(dark,radius*.71,.013);
       const mark=(mat,points)=>layer(mat,points.map(([u,v])=>[u*radius,v*radius]),.016);
-      if(timber){
+      if(rescue){
+        circle(paint,radius*.64,.014);
+        mark(pale,[[-.121,-.5],[-.121,.5],[.121,.5],[.121,-.5]]);
+        layer(pale,[[-.5,-.121],[-.5,.121],[.5,.121],[.5,-.121]].map(([x,y])=>[x*radius,y*radius]),.017);
+      }else if(timber){
         for(const k of [-1,1])mark(plant,[[0,-.48],[k*.46,-.06],[k*.41,.41],[k*.07,.18]]);
       }else if(rail){
         for(const k of [-1,1])mark(k===1?"flChalk":pale,[[k*.42,-.47],[k*.21,-.47],[0,.51],[k*.18,.51]]);
@@ -633,6 +652,177 @@ function recoveredScreen(key,block,index) {
   return m;
 }
 
+// The old kilns and the records stacks both provided heavy armour. The long
+// axis is local X, so adjust circular fittings for each block's aspect ratio.
+function salvageWall(key,block,index){
+  const m=mesh("frontline-screen-"+index);
+  const width=Math.max(block.w,block.d), aspect=block.h/width;
+  const kiln=key==="seoul";
+  const body=kiln?"flGlazedJade":"flArchiveZinc";
+  box(m,ink,0,.52,0,.984,.918,.826);
+  box(m,"flConcrete",0,.067,0,1,.134,1);
+  box(m,dark,0,.936,0,.998,.128,.961);
+  box(m,body,0,.951,0,.976,.078,.982);
+  for(const k of [-1,1]){
+    box(m,rim,k*.466,.501,0,.063,.75,.981);
+    box(m,ink,k*.484,.538,0,.032,.531,.76);
+    for(const y of [.246,.764])box(m,trim,k*.488,y,0,.024,.048,.965);
+    for(const y of [.174,.858])drum(m,ink,k*.465,y,0,.011*aspect,.011,.992,6);
+  }
+  for(const side of [-1,1]){
+    const patch=(mat,z,points)=>face(m,mat,points.map(([x,y])=>[x,y,z*side]));
+    const strip=(mat,x,y,w,h,z)=>patch(mat,z,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
+    if(kiln){
+      // Glazed refractory blocks. Damaged corners expose the dark backing.
+      const cols=Math.max(4,Math.round(width/.295)),dx=.86/cols,dy=.138;
+      for(let row=0;row<5;row++)for(let col=0;col<cols;col++){
+        const x=-.43+dx*col,y=.155+row*dy,chip=(col*7+row*11+index*3)%13;
+        const tile=[body,"flGlazedMist",paint,body,"flGlazedDark"][(col+row*3+index)%5];
+        const r=x+dx*.955,t=y+dy*.934;
+        patch(tile,.424,chip===0?[[x,y],[r,y],[r,t-.05],[r-dx*.44,t],[x,t]]:[[x,y],[r,y],[r,t],[x,t]]);
+        strip(trim,x,y,dx*.955,.004,.427);
+        if(chip===2 || chip===8){
+          patch(ink,.428,[[x,y+.08],[x+dx*.53,y+.056],[r,y+.03],[r,y+.037]]);
+          patch("flCopper",.429,[[x+dx*.53,y+.055],[x+dx*.49,y+.12],[x+dx*.58,y+.07]]);
+        }
+      }
+      // A circular kiln door with a split firebrick lining and a sliding latch.
+      const r=Math.min(.24,.333/aspect);
+      const arc=(i,scale)=>[Math.cos(i*Math.PI/12)*r*scale*aspect,.505+Math.sin(i*Math.PI/12)*r*scale];
+      for(let i=0;i<24;i++){
+        const band=(mat,inner,outer,z)=>patch(mat,z,[arc(i,inner),arc(i,outer),arc(i+1,outer),arc(i+1,inner)]);
+        patch(ink,.432,[[0,.505],arc(i,1.10),arc(i+1,1.10)]);
+        band(i%3?rim:trim,.88,1.03,.443);
+        band(i%4?brick:pale,.61,.84,.45);
+        band("flCopper",.42,.57,.452);
+      }
+      for(let j=-1;j<=1;j++)strip(j===0?signal:amber,-r*.22*aspect,.499+j*.048,r*.44*aspect,.014,.462);
+      box(m,dark,.88*r*aspect,.505,.457*side,.049*aspect,.254,.058);
+      for(const h of [.408,.602])box(m,trim,.891*r*aspect,h,.478*side,.061*aspect,.025,.022);
+    }else{
+      // Salvaged archive drawers, paper seals and a bank of machine readers.
+      const cols=Math.max(2,Math.round(width/.63)),dx=.85/cols;
+      for(let col=0;col<cols;col++){
+        const x=-.425+col*dx;
+        const scanner=col===(index+(side>0?1:0))%cols;
+        if(scanner){
+          strip(body,x,.158,.958*dx,.702,.416);
+          strip(ink,x+dx*.144,.224,.67*dx,.556,.429);
+          for(let j=0;j<11;j++){
+            const fraction=.14+.031*((index*3+j*7)%12);
+            strip(j===index%11?signal:light,x+dx*.231,.302+.035*j,fraction*dx,.012,.437);
+          }
+          strip(trim,x+dx*.209,.698,.518*dx,.031,.437);
+        }else for(let row=0;row<3;row++){
+          const y=.16+row*.235;
+          const id=(index+col*5+row*3)%7;
+          box(m,id===4?rim:body,x+dx*.48,y+.108,side*.428,dx*.957,.216,.043);
+          strip(id===1?trim:pale,x+dx*.128,y+.113,.48*dx,.068,.453);
+          strip(ink,x+dx*.184,y+.136,.321*dx,.008,.457);
+          box(m,dark,x+dx*.477,y+.057,side*.464,dx*.503,.028,.046);
+          strip(id===6?amber:paint,x+dx*.714,y+.113,.098*dx,.068,.457);
+        }
+      }
+    }
+    for(const x of [-.422,.422])strip("flChalk",x-.005,.91,.01,.077,.495);
+  }
+  return m;
+}
+
+// Distinct rooftop silhouettes mark the workshops from the surrounding lanes.
+// Their supports land on the roofs, above traversable floors and door lintels.
+function roofBeacon(key){
+  const m=mesh("frontline-roof");
+  const bar=(mat,a,b,w)=>strut(m,mat,a,b,w);
+  if(key==="seoul"){
+    // The firing plant now vents through two ceramic-lined flues. The lower
+    // stack lost its cap and the catwalk stops at a buckled guard rail.
+    const z=-17.3;
+    for(const [x,top,broken] of [[2.09,10.7,false],[4.18,8.72,true]]){
+      const ring=(i,r,y)=>[x+r*Math.cos(i*Math.PI/6),y,z+r*Math.sin(i*Math.PI/6)];
+      const band=(mat,y0,y1,r0,r1)=>{
+        for(let i=0;i<12;i++)face(m,mat,[ring(i,r0,y0),ring(i,r1,y1),ring(i+1,r1,y1),ring(i+1,r0,y0)]);
+      };
+      band(dark,4.5,6.1,.974,.765);
+      band("flGlazedDark",6.1,top-.33,.75,.53);
+      for(let j=0;j<4;j++){
+        const h=6.13+(top-6.55)*j/4,r=.772-.055*j;
+        band("flCopper",h,h+.11,r,r);
+      }
+      for(let i=0;i<12;i+=3)bar(rim,ring(i,.762,6.18),ring(i,.544,top-.37),.075);
+      band(amber,top-.34,top-.19,.53,.53);
+      band(dark,top-.19,top,.641,.617);
+      band(ink,top,top,.617,.417);
+      if(!broken){
+        for(let i=0;i<12;i+=3)bar(rim,ring(i,.54,top),ring(i,.546,top+.39),.074);
+        band("flCopper",top+.38,top+.613,.766,.064);
+      }
+    }
+    box(m,rim,3.14,6.04,z,5.18,.18,2.57);
+    for(const side of [-1,1]){
+      const edge=z+side*1.21;
+      for(const x of [.64,1.88,3.12,4.36,5.6])bar(dark,[x,6,edge],[x,6.89,edge],.061);
+      bar(paint,[.64,6.89,edge],[4.36,6.89,edge],.077);
+      bar(paint,[4.36,6.89,edge],[5.6,6.24,edge],.077);
+      for(const x of [.72,5.47])bar(dark,[x,4.2,edge],[x,6,edge],.21);
+    }
+  }else if(key==="salt-archive"){
+    // An optical dish looks over the salt pan. Three missing petals expose
+    // the lattice and the warm pickup suspended in front of the mirror.
+    const point=(i,r)=>{
+      const a=i*Math.PI/12,alt=r*Math.sin(a),sag=.179*r*r;
+      return [8.42+.94*sag-.342*alt,8.25+.342*sag+.94*alt,2.58+r*Math.cos(a)];
+    };
+    for(const x of [7.12,9.65])for(const z of [.94,4.23]){
+      box(m,dark,x,4.72,z,.64,.98,.67);
+      bar(rim,[x,5.06,z],[8.35,8.36,2.6],.235);
+    }
+    box(m,paint,8.32,7.68,2.57,1.06,.947,1.18);
+    const focus=[10.81,9.12,2.58];
+    for(let i=0;i<24;i++){
+      if(![5,6,15].includes(i)){
+        face(m,i%3?trim:rim,[point(i,0),point(i+1,1.12),point(i,1.12)]);
+        face(m,i%3?rim:trim,[point(i,1.12),point(i+1,1.12),point(i+1,2.34),point(i,2.34)]);
+      }
+      bar(dark,point(i,2.34),point(i+1,2.34),.089);
+      bar(ink,point(i,0),point(i,1.12),.055);
+      bar(ink,point(i,1.12),point(i,2.34),.055);
+      if(i%8===1)bar(paint,point(i,2.34),focus,.067);
+    }
+    box(m,ink,...focus,.395,.395,.397);
+    box(m,light,11.02,9.12,2.58,.051,.22,.22);
+    for(let i=0;i<3;i++){
+      const z=-5.6+i*1.02;
+      box(m,rim,10.93,5.77,z,.76,2.72,.88);
+      for(let j=0;j<7;j++)box(m,j===i+1?light:ink,11.32,5+j*.285,z,.042,.125,.77);
+    }
+  }else if(key==="montreal"){
+    // A wheel rescued from the press marks the former field hospital.
+    const point=(i,r)=>[7+r*Math.cos(i*Math.PI/12),8.14+r*Math.sin(i*Math.PI/12),-4.7];
+    for(const side of [-1,1]){
+      const x=7+2.02*side;
+      bar(dark,[x,5.04,-5.81],[7,8.14,-4.7],.254);
+      bar(dark,[x,5.74,-3.41],[7,8.14,-4.7],.254);
+      box(m,"flFrost",x,5.48,-5.81,.93,.154,.696);
+    }
+    for(let i=0;i<24;i++){
+      bar(paint,point(i,2.08),point(i+1,2.08),.284);
+      bar(trim,point(i,1.82),point(i+1,1.82),.091);
+      if(i<12)bar("flFrost",point(i,2.24),point(i+1,2.24),.062);
+      if(i%2===0)bar(dark,point(i,1.82),point(i+1,.53),.079);
+      if(i%3===0)box(m,light,...point(i,2.08),.131,.131,.31);
+    }
+    drum(m,rim,7,8.14,-4.7,.87,.87,.55,24);
+    drum(m,paint,7,8.14,-4.7,.774,.774,.589,24);
+    for(const side of [-1,1]){
+      const z=-4.7+side*.314;
+      box(m,pale,7,8.14,z,.322,1.146,.043);
+      box(m,pale,7,8.14,z,1.146,.322,.045);
+    }
+  }
+  return m;
+}
+
 // Hang an emergency strip or an optical pickup from an actual ceiling.
 // Do not bridge an open skylight or lower the clearance of an elevated floor.
 function overhead(scene,arena) {
@@ -683,8 +873,9 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const relief=resistance(profile.relief), machine=automaton(profile.machine);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2);
-  const custom=["tideglass-works","reedline-conservatory","harbor"].includes(key);
-  const shutters=custom ? extra.map((block,i)=>recoveredScreen(key,block,i)) :
+  const custom=["tideglass-works","reedline-conservatory","harbor"].includes(key) ? recoveredScreen :
+    ["seoul","salt-archive"].includes(key) ? salvageWall : null;
+  const shutters=custom ? extra.map((block,i)=>custom(key,block,i)) :
     extra.length ? [shutter("frontline-screen")] : [];
   const place=(model,{x,z,w,d,h})=>instance(model.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]);
   const [a,b]=line.cover;
@@ -702,6 +893,11 @@ export function dressSector(base,arena,floorAt=()=>0) {
   for(const [key,change] of Object.entries(base)){
     if(key.endsWith("Scene")&&typeof change==="function")
       scene[key]=(...args)=>dressSector(change.apply(base,args),arena,floorAt);
+  }
+  if(["seoul","salt-archive","montreal"].includes(key)){
+    const beacon=roofBeacon(key);
+    scene.meshes.push(beacon);
+    scene.instances.push(instance(beacon.id,0,0,0));
   }
   overhead(scene,arena);
   dressed.set(base,scene);

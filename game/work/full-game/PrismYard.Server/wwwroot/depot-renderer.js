@@ -326,6 +326,7 @@ export class DepotRenderer {
     this.normalBuffer=gl.createBuffer();
     this.worldTiles=new Map();
     this.anisotropy=gl.getExtension("EXT_texture_filter_anisotropic");
+    this.multiDraw=gl.getExtension("WEBGL_multi_draw");
     this.staticBuffer = gl.createBuffer();
     this.effectBuffer = gl.createBuffer();
     this.mechanics = new MechanicRenderer(gl,program);
@@ -351,6 +352,9 @@ export class DepotRenderer {
     this.mechanics.exposure=geometry.exposure;
     this.count=geometry.data.length/8;
     this.batches=cameraBatches(geometry);
+    // Disjoint visible ranges reuse these two lists for every material and frame.
+    this.rangeStarts=new Int32Array(this.batches.length);
+    this.rangeCounts=new Int32Array(this.batches.length);
     // Split a draw only if it skips roughly one material's worth of geometry.
     // Keep the threshold between two and 32 chunks, including on sparse maps.
     const materials=geometry.batches.filter(batch=>batch.count).length;
@@ -409,27 +413,48 @@ export class DepotRenderer {
     return texture;
   }
 
+  drawRanges(length) {
+    const {gl,rangeStarts,rangeCounts}=this;
+    if(length===1)gl.drawArrays(gl.TRIANGLES,rangeStarts[0],rangeCounts[0]);
+    else this.multiDraw.multiDrawArraysWEBGL(gl.TRIANGLES,rangeStarts,0,rangeCounts,0,length);
+  }
+
   drawEffects(faces, translucent=false) {
     if (!faces.length) return;
-    const data = [];
-    for (const {points,color,opacity=1} of faces) {
-      if ((opacity<1)!==translucent) continue;
-      const rgb = color.map(channel => channel/255);
-      for (let i=1;i<points.length-1;i++) {
-        for (const point of [points[0],points[i],points[i+1]]) data.push(...point,...rgb,opacity,0);
+    // Foot shadows alone can emit thousands of vertices in a full room.
+    // Reuse the upload buffer and preserve the translucent triangle order.
+    let size=0;
+    for(const {points,opacity=1} of faces){
+      if((opacity<1)===translucent && points.length>=3)size+=(points.length-2)*24;
+    }
+    if(!size)return;
+    if(!this.effectData || this.effectData.length<size){
+      this.effectData=new Float32Array(2**Math.ceil(Math.log2(size)));
+    }
+    const data=this.effectData;
+    let cursor=0;
+    for(const {points,color,opacity=1} of faces){
+      if((opacity<1)!==translucent)continue;
+      const r=color[0]/255,g=color[1]/255,b=color[2]/255;
+      for(let i=1;i<points.length-1;i++){
+        for(let corner=0;corner<3;corner++){
+          const p=points[corner===0?0:i+corner-1];
+          data[cursor++]=p[0];data[cursor++]=p[1];data[cursor++]=p[2];
+          data[cursor++]=r;data[cursor++]=g;data[cursor++]=b;
+          data[cursor++]=opacity;data[cursor++]=0;
+        }
       }
     }
-    if (!data.length) return;
     const gl = this.gl;
     this.bind(this.effectBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STREAM_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0,cursor), gl.STREAM_DRAW);
     if (translucent) {
       gl.uniform1i(this.uniforms.translucentEffect,1);
       gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
     }
-    gl.drawArrays(gl.TRIANGLES, 0, data.length/8);
+    gl.drawArrays(gl.TRIANGLES, 0, cursor/8);
     if (translucent) {
       gl.depthMask(true);
       gl.disable(gl.BLEND);
@@ -469,7 +494,10 @@ export class DepotRenderer {
       gl.vertexAttribPointer(this.surfaceNormal,3,gl.FLOAT,false,0,0);
     }
     const absSin=Math.abs(sine),absCos=Math.abs(cosine),tanY=height/(2*focal);
-    let run=null,end=0;
+    const {rangeStarts,rangeCounts,multiDraw}=this;
+    // The extension can skip longer gaps without a new CPU submission.
+    const bridge=multiDraw?Math.min(768,this.splitThreshold):this.splitThreshold;
+    let run=null,end=0,length=0;
     for(const batch of this.batches){
       batch.drawnTile=null;
       const {first,count,finish,x,y,z,radiusX,radiusY,radiusZ}=batch;
@@ -480,13 +508,27 @@ export class DepotRenderer {
          Math.abs(dx*cosine-dz*sine)>far*tanX+radiusX*absCos+radiusZ*absSin ||
          Math.abs(y-eye)>far*tanY+radiusY)continue;
       if(finish)batch.drawnTile=finish.tile;
-      // Bridge short invisible gaps within one material when that saves a draw.
-      if(run && (end===first ? sameSurface(run,batch) : run.slot===batch.slot && first-end<=this.splitThreshold)){
-        end=first+count;
-        continue;
+      if(run && sameSurface(run,batch)){
+        const gap=first-end;
+        // Keep short gaps in one contiguous range. A larger hidden interval
+        // can be omitted without changing material or reordering triangles.
+        if(!gap || (run.slot===batch.slot && gap<=bridge)){
+          rangeCounts[length-1]+=gap+count;
+          end=first+count;
+          continue;
+        }
+        if(multiDraw){
+          rangeStarts[length]=first;
+          rangeCounts[length++]=count;
+          end=first+count;
+          continue;
+        }
       }
-      if(run)gl.drawArrays(gl.TRIANGLES,run.first,end-run.first);
+      if(length)this.drawRanges(length);
       run=batch;
+      rangeStarts[0]=first;
+      rangeCounts[0]=count;
+      length=1;
       end=first+count;
       gl.uniform1i(this.uniforms.environment,batch.emissive?0:1);
       if(finish){
@@ -502,7 +544,7 @@ export class DepotRenderer {
       gl.uniform3fv(this.uniforms.surfaceMean,surface.mean);
       gl.uniform1f(this.uniforms.surfaceStrength,surface.strength);
     }
-    if(run)gl.drawArrays(gl.TRIANGLES,run.first,end-run.first);
+    if(length)this.drawRanges(length);
 
     if(this.hasWorldNormals)gl.disableVertexAttribArray(this.surfaceNormal);
     gl.uniform1i(this.uniforms.environment,0);

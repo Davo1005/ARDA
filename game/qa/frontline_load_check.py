@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import time
 from urllib.request import urlopen
+from urllib.parse import urlencode
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -104,6 +105,7 @@ RECORD = """async ([width,height]) => {
                 count:players.length,bots:players.filter(p=>p.isBot).length,now});
             take.size=[arena.width,arena.height];
             take.revision=this.layout.mapRevision;
+            take.world=this.layout.world;
             take.detail=this.environmentDetail;
         }
         return result;
@@ -112,7 +114,7 @@ RECORD = """async ([width,height]) => {
 
 
 def record_round(page, origin, world):
-    page.goto(f"{origin}/?world={world}", wait_until="domcontentloaded")
+    page.goto(f"{origin}/?{urlencode({'world':world})}", wait_until="domcontentloaded")
     pick = page.locator
     if pick("#arda-intro-skip").is_visible():
         pick("#arda-intro-skip").click()
@@ -183,14 +185,24 @@ REPLAY = """async ({take, world, tier, width, height}) => {
     const draw=gl.drawArrays.bind(gl), bind=gl.bindBuffer.bind(gl), pointer=gl.vertexAttribPointer.bind(gl);
     gl.bindBuffer=(target,buffer)=>{if(target===gl.ARRAY_BUFFER)bound=buffer;return bind(target,buffer);};
     gl.vertexAttribPointer=(index,...rest)=>{if(index===renderer.attributes[0])positions=bound;return pointer(index,...rest);};
-    gl.drawArrays=(type,first,count)=>{
+    function countSubmission(type,count){
         if(omitRig && inRig)return;
         if(current && type===gl.TRIANGLES){
             if(inRig){current.actorDraws++;current.actorVertices+=count;}
             else if(positions===renderer.staticBuffer){current.worldDraws++;current.worldVertices+=count;}
         }
-        return draw(type,first,count);
-    };
+        return true;
+    }
+    gl.drawArrays=(type,first,count)=>{if(countSubmission(type,count))return draw(type,first,count);};
+    const multiple=renderer.multiDraw;
+    if(multiple){
+        const multiDraw=multiple.multiDrawArraysWEBGL.bind(multiple);
+        multiple.multiDrawArraysWEBGL=(type,firsts,firstOffset,counts,countOffset,ranges)=>{
+            let vertices=0;
+            for(let i=0;i<ranges;i++)vertices+=counts[countOffset+i];
+            if(countSubmission(type,vertices))return multiDraw(type,firsts,firstOffset,counts,countOffset,ranges);
+        };
+    }
     const mechanics=MechanicRenderer.prototype.draw;
     MechanicRenderer.prototype.draw=function(player,actors,...rest){
         if(current)current.actors=actors.filter(p=>p.id!==player.id).map(p=>p.id).sort();
@@ -267,8 +279,8 @@ def measure(origin, worlds, channel, save):
         host=context.new_page()
         register(host,origin)
         records={}
-        for world in worlds:
-            index=WORLDS.index(world)
+        for position,world in enumerate(worlds):
+            index=WORLDS.index(world) if world in WORLDS else position
             take,distance=record(host,origin,world)
             print(f"{world}: recorded {len(take['frames'])} full-room samples, walked {distance:.1f} m",flush=True)
             frames=take["frames"]
@@ -320,7 +332,7 @@ def main():
     parser.add_argument("package",type=Path,help="A local, self-contained Windows player package")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--edition",required=True)
-    parser.add_argument("--world",choices=WORLDS,action="append")
+    parser.add_argument("--world",action="append",help="Sector key; defaults to yerevan, harbor and stockholm")
     parser.add_argument("--channel",default="chrome")
     opts=parser.parse_args()
     report=json.loads(opts.output.read_bytes()) if opts.output.exists() else {

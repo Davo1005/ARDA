@@ -11,7 +11,8 @@ internal static class OpeningRaces
     {
         "openings" => [("yerevan", "Rosevault"), ("harbor", "Breakwater"), ("stockholm", "Rime Ferry")],
         "exposed-approaches" => [("tideglass-works", "Tideglass Works"), ("reedline-conservatory", "Reedline Conservatory"), ("harbor", "Breakwater")],
-        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings or exposed-approaches.")
+        "sightlines" => [("seoul", "Glaze Circuit"), ("salt-archive", "Salt Archive"), ("montreal", "Frostwheel")],
+        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings, exposed-approaches or sightlines.")
     };
 
     internal static void Write(string suite, string baseline, string output, string? candidate, string? navReport)
@@ -24,11 +25,11 @@ internal static class OpeningRaces
                 throw new InvalidDataException("Run the checker with the server DLL from the named publication.");
             var web = Path.Combine(folder, "wwwroot");
             var catalog = new WorldCatalog(web);
-            return new
-            {
-                serverSha256 = assembly, geometrySha256 = Hash(Path.Combine(web, "assets", "frontlines.json")),
-                sectors = selected.Select(s => MeasureSector(catalog.Get(s.Key), s.Name)).ToArray()
-            };
+            var geometrySha256 = Hash(Path.Combine(web, "assets", "frontlines.json"));
+            var sectors = selected.Select(s => MeasureSector(catalog.Get(s.Key), s.Name)).ToArray();
+            if (suite == "sightlines")
+                return new { serverSha256 = assembly, geometrySha256, sectors, frostwheelCentre = MeasureCentre(catalog.Get("montreal")) };
+            return new { serverSha256 = assembly, geometrySha256, sectors };
         }
         object ReadBaseline()
         {
@@ -43,6 +44,8 @@ internal static class OpeningRaces
             var names = capture.GetProperty("sectors").EnumerateArray().Select(s => s.GetProperty("name").GetString());
             if (!names.SequenceEqual(selected.Select(s => s.Name)))
                 throw new InvalidDataException("The recorded baseline belongs to a different sector suite.");
+            if (suite == "sightlines" && !capture.TryGetProperty("frostwheelCentre", out _))
+                throw new InvalidDataException("The sightlines baseline requires a Frostwheel centre measurement.");
             return capture.Clone();
         }
         var report = new
@@ -91,14 +94,17 @@ internal static class OpeningRaces
         internal Player Body { get; }
         internal int? Entered { get; private set; }
         internal double MetresToDeck { get; private set; }
+        internal double MetresWalked { get; private set; }
         private readonly BotRoute route = new();
         private readonly BotPoint mark;
+        private readonly bool targetCentre;
 
-        internal Racer(WorldDefinition world, WalkSurface deck, string team, int slot, bool markA)
+        internal Racer(WorldDefinition world, WalkSurface deck, string team, int slot, bool markA, bool targetCentre = false)
         {
             Body = new Player(markA ? "A" : "B", team, slot:slot);
             Body.Respawn(world);
-            var offset = markA ? -.25 : .25;
+            this.targetCentre = targetCentre;
+            var offset = targetCentre ? 0 : markA ? -.25 : .25;
             mark = new(deck.X + (deck.Axis == "x" ? deck.Width * offset : 0),
                 deck.Z + (deck.Axis == "z" ? deck.Depth * offset : 0));
             ObserveDeck(deck, 0);
@@ -114,8 +120,14 @@ internal static class OpeningRaces
             }
             route.Steer(Body, mesh, now, null);
             var previous = BotPoint.At(Body);
+            if (targetCentre && route.Arrived)
+            {
+                var yaw = Math.Atan2(mark.X - Body.X, mark.Z - Body.Z);
+                Body.SetInput(Math.Clamp(previous.Distance(mark) / .95, .15, 1), 0, yaw);
+            }
             Body.Move(1d / Rate, world);
-            if (!Entered.HasValue) MetresToDeck += previous.Distance(BotPoint.At(Body));
+            MetresWalked += previous.Distance(BotPoint.At(Body));
+            if (!Entered.HasValue) MetresToDeck = MetresWalked;
             if (!Body.Grounded || !world.CanOccupy(Body.X, Body.Z))
                 throw new InvalidDataException($"Invalid footing in {world.Key} at tick {tick}.");
             ObserveDeck(deck, tick);
@@ -126,6 +138,35 @@ internal static class OpeningRaces
             if (Entered is null && deck.Contains(Body.X, Body.Z) && Math.Abs(Body.Y - deck.StartY) < 1e-7)
                 Entered = tick;
         }
+    }
+
+    private static object MeasureCentre(WorldDefinition world)
+    {
+        const double tolerance = .04;
+        var deck = world.Frontline!.WalkSurfaces.Single(s => s.StartY > 0 && s.StartY == s.EndY);
+        var centre = new BotPoint(deck.X, deck.Z);
+        var mesh = BotNavigationMesh.Load(world).GetAwaiter().GetResult();
+        var sides = new[] { "cyan", "amber" }.Select(team =>
+        {
+            var seats = Enumerable.Range(0, 8).Select(slot =>
+            {
+                var racer = new Racer(world, deck, team, slot, markA:true, targetCentre:true);
+                for (var tick = 0; tick <= 90 * Rate; tick++)
+                {
+                    if (tick > 0) racer.Move(world, mesh, deck, tick);
+                    var error = BotPoint.At(racer.Body).Distance(centre);
+                    if (error <= tolerance && racer.Body.Grounded && Math.Abs(racer.Body.Y - deck.StartY) < 1e-7)
+                        return new { slot = slot + 1, ticks = tick, metres = Math.Round(racer.MetresWalked, 3),
+                            offsetMetres = Math.Round(error, 4) };
+                }
+                throw new InvalidDataException($"Missed the deck centre in {world.Key} from {team} seat {slot + 1}.");
+            }).ToArray();
+            var lengths = seats.Select(s => s.metres).Order().ToArray();
+            return new { team, medianMetres = Math.Round((lengths[3] + lengths[4]) / 2, 3),
+                medianSeconds = MedianSeconds(seats.Select(s => s.ticks)), seats };
+        }).ToArray();
+        return new { method = "Each standing seat follows a route to the same deck centre at 60 Hz, then walks from the final navigation cell towards the centre until within tolerance and grounded at deck height. Single-seat centre trials measure time and horizontal distance. Paired quarter-deck races measure first contact and first flat-deck entry.",
+            target = new { deck.X, deck.Z, Y = deck.StartY }, toleranceMetres = tolerance, sides };
     }
 
     private static bool Sight(WorldDefinition world, BotNavigationMesh mesh, Player observer, Player other)

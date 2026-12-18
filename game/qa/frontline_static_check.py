@@ -44,13 +44,24 @@ CHECK = """async key => {
     const deck=view.scene.frontline.walkSurfaces[1];
     const top={x:deck.x,z:deck.z,y:deck.startY,yaw:stops[1].yaw};
     const cameras=[...stops,top,{...top,yaw:top.yaw+Math.PI}];
-    const counts=[{draws:0,vertices:0},{draws:0,vertices:0}];
+    const counts=Array.from({length:3},()=>({draws:0,ranges:0,vertices:0}));
     function frame(renderer,side,pose,lens,tier){
         renderer.lastView=null;
         renderer.environmentDetail=tier;
         ctx.clearRect(0,0,480,270);
         const gl=renderer.gl,draw=gl.drawArrays;
+        const extension=renderer.multiDraw;
+        if(side===2)renderer.multiDraw=null;
+        else if(extension)renderer.multiDraw={
+            multiDrawArraysWEBGL(mode,starts,offset,sizes,begin,length){
+                counts[side].draws++;
+                counts[side].ranges+=length;
+                for(let i=0;i<length;i++)counts[side].vertices+=sizes[begin+i];
+                return extension.multiDrawArraysWEBGL(mode,starts,offset,sizes,begin,length);
+            }
+        };
         gl.drawArrays=function(mode,start,count){
+            counts[side].ranges++;
             counts[side].draws++;
             counts[side].vertices+=count;
             draw.call(gl,mode,start,count);
@@ -60,6 +71,7 @@ CHECK = """async key => {
                 throw Error('WebGL context lost');
         }finally{
             gl.drawArrays=draw;
+            renderer.multiDraw=extension;
         }
         return new Uint32Array(ctx.getImageData(0,0,480,270).data.buffer);
     }
@@ -72,8 +84,9 @@ CHECK = """async key => {
         for(const [lens,tier] of [[1,1],[1,.5],[1,0],[3,1]]){
             const before=frame(reference,0,pose,lens,tier);
             const after=frame(view.depot,1,pose,lens,tier);
+            const fallback=frame(view.depot,2,pose,lens,tier);
             let diff=0;
-            for(let j=0;j<after.length;j++)if(before[j]!==after[j])diff++;
+            for(let j=0;j<after.length;j++)if(before[j]!==after[j] || before[j]!==fallback[j])diff++;
             if(diff)throw Error(key+' '+i+' lens '+lens+' tier '+tier+' changed pixels '+diff);
             differences+=diff;
             frames++;
@@ -81,7 +94,7 @@ CHECK = """async key => {
     }
     for(const r of [reference,view.depot])if(r.gl.getError()!==r.gl.NO_ERROR)throw Error('WebGL error');
     return {name:view.scene.atmosphere.name,revision:map.mapRevision,frames,differences,floorSamples,
-        reference:counts[0],candidate:counts[1]};
+        multiDraw:!!view.depot.multiDraw,reference:counts[0],candidate:counts[1],fallback:counts[2]};
 }"""
 
 
@@ -114,7 +127,7 @@ def main():
             rows.append(row)
             print(row['name'], row['reference'], row['candidate'], flush=True)
         report = dict(browser=browser.version, frame=[480, 270],
-                      method='Same current scene on both static renderers. Three tour poses and both headings on the deck. Each pose covers High, Balanced, Low and a 3x High view. Compare all RGBA pixels and count submitted triangles by vertex and draw call.',
+                      method='Same current scene on both static renderers. Three tour poses and both headings on the deck. Each pose covers High, Balanced, Low and a 3x High view. Compare all RGBA pixels with and without WEBGL_multi_draw. Draws count API submissions. Ranges count triangle spans within submissions.',
                       sectors=rows)
         args.output.parent.mkdir(exist_ok=True, parents=True)
         write(args.output, report)

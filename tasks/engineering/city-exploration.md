@@ -564,10 +564,23 @@ The moving-room sample missed exposed actors on Rime Ferry. A repeatable close e
 
 Both tickets have a verified local build. The renderer passed 480 pixel comparisons and 139,152 floor samples across 24 sectors. Static vertex submissions fell 53.4% and total draw calls fell 16.8%. Eleven sectors needed more draw calls. In the three revised sectors, exposed spawn pairs fell from 39 to four. First arrivals in the swapped-team runs were 56 / 72 on Tideglass, 62 / 66 on Reedline and 65 / 61 with two ties on Breakwater. The Tideglass time gap narrowed while the actual distance gap grew. [Gallery and sector tables](../../game/verification/arda-worlds/approaches/index.html) · [Results and scope](../../game/verification/arda-worlds/approaches/README.md) · [Same-tape measurements](../../game/verification/arda-worlds/approaches/performance.json)
 
-## Next in line
+## Opening sightlines and Frostwheel
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | OPENING-SIGHTLINES | Level design · Gameplay · PM 10 | Reduce exposure on Glaze Circuit and Salt Archive, now at 24 and 22 of 64 pairs. Protect the four Glaze Circuit seats facing six opponents. Compare team-swapped arrivals and first sight while retaining side routes and room access. |
 | FROSTWHEEL-CROSSING | Navigation · QA | Test the 10.5 m gap to the deck centre with paired movement. Relocate the crossing only if the controlled timings improve. Preserve both ramps, bypasses, the journal route and house entrances. |
 | SMALL-SCENE-COST | Rendering · QA | Profile the 11 sectors with more draw calls in the comparison table. Reuse matched camera movement on the most affected routes. Accept further batching only with stable coverage, actor masks and frame timing. |
+
+All three sectors passed the swapped-team runs with no direct opening pairs remaining. Six new cover pieces fit the collision geometry. The Frostwheel crossing moved and the previous 128 / 0 first-arrival split became 62 / 66. Amber’s path to the exact centre remains 5.372 m longer. Direct openings across all 24 sectors fell from 165 to 119. All 16 distinct directed walks in the affected sectors retained their original movement. [Street and roof comparisons](../../game/verification/arda-worlds/sightlines/index.html) · [Paired trials](../../game/verification/arda-worlds/sightlines/races.json) · [Original paths](../../game/verification/arda-worlds/sightlines/paths.json)
+
+All 24 sectors now submit fewer static WebGL calls on browsers supporting multi-draw. Both rendering paths matched the reference across 480 views. Parallax’s median render time fell at all three settings. The p95 of the matched timestamp medians rose at all three, with the largest increase on Low. [Rendering results](../../game/verification/arda-worlds/sightlines/README.md) · [Parallax comparisons](../../game/verification/arda-worlds/sightlines/performance.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| SWITCHYARD-OPENINGS | Level design · Art · QA | Reduce the 14 exposed pairs at Switchyard. Use the stripped evacuation cab and machine press to orient the player. Check that a new arrival can reach either flank and that cover fits the server geometry. |
+| KESTREL-OVERLOOK | Gameplay · Navigation | Protect the start with five opponents in sight on Kestrel Cableway. Compare first contact and paired deck arrivals from every start, including both return routes. |
+| SPINDLE-ARRIVALS | Level design · Navigation · PM 10 | Measure the 10 m difference in centre routes at Spindle Quay with exact-centre timing and side-swapped runs. Keep the sail loft, market exits and quay ramps open. Check the full authored walk in each direction. |
+| PARALLAX-TAIL | Rendering · QA | Isolate the Low spikes at 7.50 and 8.42 seconds on the [paired replay](../../game/verification/arda-worlds/sightlines/timestamps.json). Compare the same tape with the extension toggled and effect uploads held constant. Preserve depth, actor masks and the median improvement. |

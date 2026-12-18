@@ -1,5 +1,5 @@
 /* One fresh native renderer per run. The benchmark page replaces only measurement hooks. */
-async ({tape, tier, profile, sampleIndices}) => {
+async ({tape, world='yerevan', tier, profile, sampleIndices, blockFrames=0, loadControl=false}) => {
   const NativeImage=window.Image, requested=[];
   window.Image=class extends NativeImage {
     constructor(...args) {super(...args);requested.push(this);}
@@ -9,12 +9,13 @@ async ({tape, tier, profile, sampleIndices}) => {
   const [width,height] = tape.size;
   canvas.style.cssText = 'width:'+width+'px;height:'+height+'px';
   document.body.replaceChildren(canvas);
-  const layout = await (await fetch('/api/arena?world=yerevan')).json();
+  const layout = await (await fetch('/api/arena?'+new URLSearchParams({world}))).json();
+  if(layout.world!==world)throw Error('Unknown sector '+world);
   const view = new ArenaView(canvas);
   await view.setArena(layout);
   view.environmentDetail = tier;
   const renderer = view.depot, gl = renderer?.gl;
-  if (!gl) throw Error('Rosevault requires native WebGL for this comparison');
+  if (!gl) throw Error(world+' requires native WebGL for this comparison');
   // Drain decoded atlases and first-person art before the synchronous replay,
   // so deferred image handlers cannot leave an entire run on fallback tiles.
   const first=tape.frames[0].args.map(id=>id===-1?undefined:tape.refs[id]);
@@ -30,21 +31,53 @@ async ({tape, tier, profile, sampleIndices}) => {
   if (timer) gl.getParameter(timer.GPU_DISJOINT_EXT);
 
   const draws = gl.drawArrays.bind(gl);
-  const world = renderer.draw.bind(renderer);
+  const drawWorld = renderer.draw.bind(renderer);
   const effects = renderer.drawEffects.bind(renderer);
   const actors = renderer.mechanics.draw.bind(renderer.mechanics);
+  if(loadControl){
+    const controlTimer=gl.getExtension('EXT_disjoint_timer_query');
+    if(!controlTimer)throw Error('GPU load control needs EXT_disjoint_timer_query');
+    const fixed=[];
+    renderer.draw=(...args)=>{fixed.push(args);return drawWorld(...args);};
+    for(const ratio of [.12,.52,.9]){
+      const f=tape.frames[Math.floor((tape.frames.length-1)*ratio)];
+      view.render(...f.args.map(id=>id===-1?undefined:tape.refs[id]));
+    }
+    renderer.draw=drawWorld;
+    if(fixed.length!==3)throw Error('Expected all three reference cameras to render');
+    gl.finish();
+    gl.getParameter(controlTimer.GPU_DISJOINT_EXT);
+    window.frontlineControlLoad=async()=>{
+      const q=controlTimer.createQueryEXT();
+      const start=performance.now();
+      controlTimer.beginQueryEXT(controlTimer.TIME_ELAPSED_EXT,q);
+      for(const args of fixed)drawWorld(...args);
+      controlTimer.endQueryEXT(controlTimer.TIME_ELAPSED_EXT);
+      gl.finish();
+      const wall=(performance.now()-start)/fixed.length;
+      try {
+        while(!controlTimer.getQueryObjectEXT(q,controlTimer.QUERY_RESULT_AVAILABLE_EXT)){
+          if(performance.now()-start>10000)throw Error('Load calibration timed out');
+          await new Promise(resolve=>setTimeout(resolve,1));
+        }
+        if(gl.getParameter(controlTimer.GPU_DISJOINT_EXT))throw Error('Disjoint load calibration');
+        return {wallMs:wall,gpuMs:controlTimer.getQueryObjectEXT(q,controlTimer.QUERY_RESULT_EXT)/1e6/fixed.length};
+      } finally {controlTimer.deleteQueryEXT(q);}
+    };
+    return;
+  }
   let frame, pass, query, start, reading, originalArgs, inRig=false;
   function begin(name) {
     pass = name;
     if (!frame || !timer) return;
     query = timer.createQueryEXT();
-    frame[name].query = query;
+    (frame[name].queries??=[]).push(query);
     timer.beginQueryEXT(timer.TIME_ELAPSED_EXT, query);
     start = performance.now();
   }
   function end() {
     if (frame && timer && pass) {
-      frame[pass].cpuMs = performance.now()-start;
+      frame[pass].cpuMs += performance.now()-start;
       timer.endQueryEXT(timer.TIME_ELAPSED_EXT);
     }
     pass = null;
@@ -53,12 +86,14 @@ async ({tape, tier, profile, sampleIndices}) => {
     renderer.draw = (...args) => {
       originalArgs = args;
       begin('static');
-      try { return world(...args); }
+      try { return drawWorld(...args); }
       finally { end(); }
     };
     renderer.drawEffects = (...args) => {
       if (pass === 'static') end();
-      return effects(...args);
+      begin('effects');
+      try {return effects(...args);}
+      finally {end();}
     };
     renderer.mechanics.draw = (self, peers, ...args) => {
       if (pass === 'static') end();
@@ -68,19 +103,31 @@ async ({tape, tier, profile, sampleIndices}) => {
       try { return actors(self,peers,...args); }
       finally { inRig = false; end(); }
     };
-    gl.drawArrays = (type,first,count) => {
+    function submit(type,vertices,ranges,multi,draw) {
       if (frame && pass && type===gl.TRIANGLES) {
         frame[pass].draws++;
-        frame[pass].vertices += count;
+        frame[pass].vertices+=vertices;
+        frame[pass].ranges+=ranges;
+        if(multi)frame[pass].multiDraws++;
       }
       if (!inRig && reading==='uncovered') return;
       if (!inRig && reading==='covered') {
         gl.colorMask(false,false,false,false);
-        try { return draws(type,first,count); }
+        try { return draw(); }
         finally { gl.colorMask(true,true,true,true); }
       }
-      return draws(type,first,count);
-    };
+      return draw();
+    }
+    gl.drawArrays=(type,first,count)=>submit(type,count,1,false,()=>draws(type,first,count));
+    const extension=renderer.multiDraw;
+    if(extension){
+      const multiple=extension.multiDrawArraysWEBGL.bind(extension);
+      extension.multiDrawArraysWEBGL=(type,firsts,firstOffset,counts,countOffset,ranges)=>{
+        let vertices=0;
+        for(let i=0;i<ranges;i++)vertices+=counts[countOffset+i];
+        return submit(type,vertices,ranges,true,()=>multiple(type,firsts,firstOffset,counts,countOffset,ranges));
+      };
+    }
   }
   const auditCanvas = document.createElement('canvas');
   auditCanvas.width=width;
@@ -96,7 +143,7 @@ async ({tape, tier, profile, sampleIndices}) => {
       renderer.lastView=null;
       renderer.stillReady=false;
       auditCtx.clearRect(0,0,width,height);
-      world(...args);
+      drawWorld(...args);
       return auditCanvas.toDataURL('image/png').split(',')[1];
     } finally {
       renderer.lastView=savedView;
@@ -105,10 +152,10 @@ async ({tape, tier, profile, sampleIndices}) => {
     }
   }
   const rows=[], pictures=[], selected=new Set(sampleIndices);
-  const blank = () => ({draws:0,vertices:0,cpuMs:0,gpuMs:0});
-  for (const [i,f] of tape.frames.entries()) {
+  const blank = () => ({draws:0,ranges:0,multiDraws:0,vertices:0,cpuMs:0,gpuMs:0});
+  function renderFrame(i,f) {
     const args=f.args.map(id=>id===-1?undefined:tape.refs[id]);
-    frame={static:blank(),actors:blank(),ids:[]};
+    frame={static:blank(),actors:blank(),effects:blank(),ids:[]};
     const t=performance.now();
     view.render(...args);
     gl.finish();
@@ -121,23 +168,40 @@ async ({tape, tier, profile, sampleIndices}) => {
       pictures.push(sample);
     }
   }
+  const {mapRevision,...geometry}=layout;
+  const metadata={driver,mapRevision,geometry,multiDrawEnabled:Boolean(renderer.multiDraw)};
+  if(blockFrames){
+    if(profile)throw Error('Block timing must use the uninstrumented renderer');
+    let cursor=0;
+    window.frontlineReplayBlock=()=>{
+      const begin=cursor, end=Math.min(begin+blockFrames,tape.frames.length);
+      while(cursor<end){renderFrame(cursor,tape.frames[cursor]);cursor++;}
+      if(gl.getError()!==gl.NO_ERROR || canvas.width!==width || canvas.height!==height)
+        throw Error('WebGL error or framebuffer resize');
+      return rows.slice(begin,end).map(row=>row.ms);
+    };
+    return metadata;
+  }
+  for(const [i,f] of tape.frames.entries())renderFrame(i,f);
   if (timer) {
     gl.flush();
-    const pending = rows.flatMap(f=>[f.static,f.actors]).filter(p=>p.query);
+    const passes=rows.flatMap(f=>[f.static,f.actors,f.effects]).filter(p=>p.queries);
+    const pending=passes.flatMap(p=>p.queries);
     const deadline=performance.now()+15000;
-    while (!pending.every(p=>timer.getQueryObjectEXT(p.query,timer.QUERY_RESULT_AVAILABLE_EXT))) {
+    while (!pending.every(q=>timer.getQueryObjectEXT(q,timer.QUERY_RESULT_AVAILABLE_EXT))) {
       if (performance.now()>deadline) throw Error('GPU timing result stalled');
       await new Promise(resolve=>setTimeout(resolve,12));
     }
     if (gl.getParameter(timer.GPU_DISJOINT_EXT)) throw Error('Discarded disjoint GPU timings');
-    for (const p of pending) {
-      p.gpuMs=timer.getQueryObjectEXT(p.query,timer.QUERY_RESULT_EXT)/1e6;
-      timer.deleteQueryEXT(p.query);
-      delete p.query;
+    for (const p of passes) {
+      for(const q of p.queries){
+        p.gpuMs+=timer.getQueryObjectEXT(q,timer.QUERY_RESULT_EXT)/1e6;
+        timer.deleteQueryEXT(q);
+      }
+      delete p.queries;
     }
   }
   if (gl.getError()!==gl.NO_ERROR || canvas.width!==width || canvas.height!==height)
     throw Error('WebGL error or framebuffer resize');
-  const {mapRevision,...geometry}=layout;
-  return {rows,pictures,driver,mapRevision,geometry};
+  return {rows,pictures,...metadata};
 }

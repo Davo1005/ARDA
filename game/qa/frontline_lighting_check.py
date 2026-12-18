@@ -11,7 +11,10 @@ CHECK = """async ({world, pose}) => {
     await view.setArena(map);
     const renderer = view.depot;
     if (!renderer) throw Error('The WebGL renderer did not initialize in ' + world);
-    const {gl, program, uniforms} = renderer;
+    const {gl, program, uniforms, multiDraw} = renderer;
+    if(multiDraw)renderer.multiDraw={
+        multiDrawArraysWEBGL(...args){draws++;return multiDraw.multiDrawArraysWEBGL(...args);}
+    };
     const player = {id:'photographer', x:pose.x, y:0, z:pose.z, yaw:pose.yaw};
     const context = document.querySelector('#comparison').getContext('2d', {willReadFrequently:true});
     function frame(yaw) {
@@ -59,6 +62,7 @@ CHECK = """async ({world, pose}) => {
             stillDraws:still.calls, cachedPixelDifferences:compareCache, highLowDifferentPixels:different(fresh.pixels,low.pixels)});
     }
     if(!headings.some(h=>h.highLowDifferentPixels>200))throw Error('Missing environment lighting in '+world);
+    renderer.multiDraw=multiDraw;
     if(gl.getError()!==gl.NO_ERROR)throw Error('WebGL error in '+world);
     return {world, name:view.scene.atmosphere.name, revision:map.mapRevision, weather:view.scene.atmosphere.weather,
         coverFootprintsChecked:2, rainBounce:rain, unlitBatches:renderer.batches.filter(b=>b.emissive && b.count).length,
