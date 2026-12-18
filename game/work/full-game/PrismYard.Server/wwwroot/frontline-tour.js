@@ -376,8 +376,12 @@ const outpostViews={
   ],
   stockholm:[{from:"Winter ferry",name:"Both banks",x:-22.5,z:-9,yaw:1.77092,
     clue:"Look past the nursery shelter to the receiver on the brick bank."}],
-  gyumri:[{from:"Power diversion",name:"Cold kilns",x:16.78,y:1.4,z:-23,yaw:1.577,
-    clue:"Snow rests on the three shuttered kiln doors. The cut wires hang above them."}],
+  gyumri:[
+    {from:"Power diversion",name:"Cold kilns",x:16.78,y:1.4,z:-23,yaw:1.577,
+      clue:"Snow rests on the three shuttered kiln doors. The cut wires hang above them."},
+    {from:"Mended jar",name:"Drying yard",x:-24.55,y:0,z:-18.39,yaw:4.023461,lowPanel:true,
+      clue:"The AI cut kiln power. Pots drying beyond the fence bear gold seams like the two in the van."}
+  ],
   melbourne:[
     {from:"Print embargo",name:"On air",x:3,y:0,z:17.65,yaw:0,
       clue:"The red lamp glows between two brass horns. The AI broadcasts from the clock house."},

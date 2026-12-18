@@ -97,7 +97,26 @@ CAPTURE = """async ({world,poses,canvas,updated})=>{
       }
       const groups=Object.fromEntries(tags.map((tag,j)=>[tag,runs(columns[j],hits[j]*.01)]));
       const bars=tags[6]==='cells'?runs(columns[6],0):undefined;
-      features.push({name:t.name,zoom:t.zoom,tier:t.tier,groups,bars,...Object.fromEntries(tags.map((tag,j)=>[tag,hits[j]]))});
+      const result={name:t.name,zoom:t.zoom,tier:t.tier,groups,bars,...Object.fromEntries(tags.map((tag,j)=>[tag,hits[j]]))};
+      if(t.p.witnesses){
+        // Count tagged pixels within 12 cm of each projected marker. For
+        // repeated objects, require separate windows to prevent double counts.
+        const {x,z,yaw}=t.p,c=Math.cos(yaw),s=Math.sin(yaw);
+        result.witnesses={};
+        for(const [name,points] of Object.entries(t.p.witnesses)){
+          const windows=[],xs=columns[tags.indexOf(name)];
+          result.witnesses[name]=points.map(([u,v])=>{
+            const distance=(u-x)*s+(v-z)*c;
+            if(distance<=.06)throw Error('Marker behind camera '+name);
+            const scale=562.5*t.zoom/distance,mid=400+((u-x)*c-(v-z)*s)*scale;
+            const lo=Math.max(0,Math.floor(mid-.12*scale)),hi=Math.min(800,Math.ceil(mid+.12*scale));
+            if(lo>=hi || windows.some(([a,b])=>lo<b && hi>a))throw Error('Bad marker window '+name);
+            windows.push([lo,hi]);
+            return xs.subarray(lo,hi).reduce((a,b)=>a+b,0);
+          });
+        }
+      }
+      features.push(result);
     }
     apply(s);
   }

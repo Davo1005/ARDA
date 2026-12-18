@@ -159,6 +159,12 @@ if (args is ["--coalclay-turn", var turnBuild, var turnReport])
     return 0;
 }
 
+if (args is ["--coalclay-encounters", var coalRooms, var coalTimes])
+{
+    await EncounterChecks.Write(coalRooms, coalTimes, "gyumri");
+    return 0;
+}
+
 if (args is ["--coalclay-return", var coalclayBuild, var coalclayReport])
 {
     await CoalclayReturn.Write(coalclayBuild, coalclayReport);

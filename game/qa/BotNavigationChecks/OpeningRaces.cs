@@ -15,10 +15,11 @@ internal static partial class OpeningRaces
         "relay" => [("depot", "Switchyard"), ("kestrel-cableway", "Kestrel Cableway"), ("cape-town", "Spindle Quay")],
         "signal" => [("melbourne", "Ink Junction"), ("rio-de-janeiro", "Resonance"), ("lisbon", "Cerulean Lift")],
         "dispatch" => [("tokyo", "Coil Market"), ("observatory", "Parallax"), ("opal-viaduct", "Opal Viaduct")],
+        "coalclay" => [("gyumri", "Coalclay")],
         "saffron" => [("saffron-tideworks", "Saffron Tideworks")],
         "canopy" => [("rain-gardens", "Rain Gardens"), ("kiln-arcade", "Kiln Arcade"), ("cloudbell-conservatory", "Cloudbell Conservatory"), ("marrakesh", "Dyer’s Cut")],
         "folio" => [("cinder-library", "Cinder Library"), ("harbor", "Breakwater"), ("depot", "Switchyard")],
-        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings, exposed-approaches, sightlines, relay, signal, dispatch, saffron, canopy or folio.")
+        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings, exposed-approaches, sightlines, relay, signal, dispatch, coalclay, saffron, canopy or folio.")
     };
 
     internal static void Write(string suite, string baseline, string output, string? candidate, string? navReport)

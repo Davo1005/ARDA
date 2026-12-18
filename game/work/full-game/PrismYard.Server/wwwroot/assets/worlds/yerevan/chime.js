@@ -8,10 +8,11 @@ const ink="flRubber",iron="flSteel",steel="flAluminium",copper="flCopper",jade="
 // The porters' radio and the sorting arm hold matching brass clock tokens.
 // Use metres for the dial so the long faces of both housings keep it round.
 // Local X runs right to left on the positive face.
-function clockToken(m,side,block,x,y,z,r){
-  const p=panel(m,([u,v,d])=>[x-side*u*r/block.d,y+v*r/block.h,side*d],side);
-  p.band(ink,0,0,1.1,1.02,z-.018,z,12);
-  p.band(copper,0,0,1.02,.88,z,z+.008,12);
+function clockToken(m,rims,side,block,x,y,z,r){
+  const project=([u,v,d])=>[x-side*u*r/block.d,y+v*r/block.h,side*d];
+  const p=panel(m,project,side),rim=panel(rims,project,side);
+  rim.band(ink,0,0,1.1,1.02,z-.018,z,12);
+  rim.band(copper,0,0,1.02,.88,z,z+.008,12);
   p.disk(gold,0,0,z+.009,.88,12);
   p.disk(ink,0,0,z+.012,.75,12);
   for(const sign of [-1,1])p.rect(ivory,.62*sign,0,z+.015,.14,.1);
@@ -20,14 +21,14 @@ function clockToken(m,side,block,x,y,z,r){
   p.disk(gold,0,0,z+.02,.136,6);
 }
 
-function receiver(m,side,block){
+function receiver(m,rims,side,block){
   const p=panel(m,([x,y,d])=>[x,y,side*d],side);
   // A leather strap holds the clock token between the two packing straps.
   p.rect(ink,-.27,.768,.44,.196,.252);
   p.rect(jade,-.27,.768,.444,.181,.231);
   p.rect(copper,-.27,.871,.448,.049,.091);
   p.rect(gold,-.27,.88,.452,.026,.022);
-  clockToken(m,side,block,-.27,.746,.461,.186);
+  clockToken(m,rims,side,block,-.27,.746,.461,.186);
 
   p.rect(ink,.146,.633,.403,.312,.09);
   // Leave the three lit bands alone. A slack lead splices the two outer
@@ -46,7 +47,7 @@ function receiver(m,side,block){
   for(const x of [.014,.286])p.rect(steel,x,.777,.402,.008,.125);
 }
 
-function sorter(m,side,block){
+function sorter(m,rims,side,block){
   const p=panel(m,([x,y,d])=>[x,y,side*d],side);
   // The arm stalls above the orange bed. Keep the original pivot and the
   // trace on the plinth exposed, with a second, interrupted trace on the arm.
@@ -64,16 +65,27 @@ function sorter(m,side,block){
     p.rect(ink,x,.636,.434,.023,.037);
     p.rect(red,x,.636,.436,.015,.019);
   }
-  clockToken(m,side,block,.162,.607,.441,.15);
+  clockToken(m,rims,side,block,.162,.607,.441,.15);
 }
 
 export function withClockSignal(scene){
   const meshes=[...scene.meshes],instances=[...scene.instances];
+  const fittings=[];
   for(const [i,name,install] of [[0,"radio",receiver],[1,"sorter",sorter]]){
-    const block=lines.yerevan.cover[i],{x,z,d,w,h}=block,m=mesh("rosevault-"+name);
-    for(const side of [-1,1])install(m,side,block);
-    meshes.push(m);
-    instances.push(instance(m.id,x,0,z,Math.PI/2,[d,h,w]));
+    const block=lines.yerevan.cover[i],{x,z,d,w,h}=block,m=mesh("rosevault-"+name),rims=mesh(m.id+"-bezels");
+    for(const side of [-1,1])install(m,rims,side,block);
+    meshes.push(m,rims);
+    fittings.push(instance(m.id,x,0,z,Math.PI/2,[d,h,w]),instance(rims.id,x,0,z,Math.PI/2,[d,h,w]));
   }
+  const [radio,receiverBezels,sortingArm,armBezels]=fittings;
+  // Keep the small brass profiles near their surrounding station geometry in the vertex buffer.
+  function beside(mesh,...parts){
+    const index=instances.findIndex(site=>site.mesh===mesh);
+    instances.splice(index<0?instances.length:index,0,...parts);
+  }
+  beside("rose-stone-arcade",radio);
+  beside("yerevan-station-street",sortingArm);
+  beside("shut-carriage-and-passengers",receiverBezels);
+  beside("yerevan-clockmakers-room",armBezels);
   return {...scene,meshes,instances};
 }
