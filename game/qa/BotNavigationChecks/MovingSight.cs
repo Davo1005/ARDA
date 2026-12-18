@@ -23,12 +23,14 @@ internal static partial class OpeningRaces
                 foreach (var runner in runners) runner.Move(world, mesh, deck, tick);
         }
 
-        internal int PositionChanges(MovingLane other) => runners.Zip(other.runners).Count(pair =>
+        internal (double X, double Z) FirstCyan => (runners[0].Body.X, runners[0].Body.Z);
+
+        internal bool MovedFrom(MovingLane other, int seat)
         {
-            var a = pair.First.Body;
-            var b = pair.Second.Body;
+            var a = runners[seat].Body;
+            var b = other.runners[seat].Body;
             return (a.X, a.Y, a.Z) != (b.X, b.Y, b.Z);
-        });
+        }
 
         internal int Directions(int cyan, int amber)
         {
@@ -46,6 +48,7 @@ internal static partial class OpeningRaces
         var originalMesh = await BotNavigationMesh.Load(before);
         var revisedMesh = await BotNavigationMesh.Load(after);
         var pairs = new List<object>();
+        var relocatedSamples = 0;
         int exposed = 0, screened = 0, unchangedVisible = 0, positionChanges = 0, samples = 0;
         foreach (var cyanAtA in new[] { true, false })
         {
@@ -53,13 +56,22 @@ internal static partial class OpeningRaces
             var newLane = new MovingLane(after, revisedMesh, cyanAtA);
             oldLane.Start();
             newLane.Start();
+            // Only the relocated cyan racer can change its track. Still count all
+            // 16 seats and test every sight ray from their actual positions.
+            var relocated = key == "kiln-arcade" && oldLane.FirstCyan == (0, -16)
+                && newLane.FirstCyan == (2.25, -16);
             var original = new byte[8, 8, ticks];
             var revised = new byte[8, 8, ticks];
             for (var tick = 0; tick < ticks; tick++)
             {
                 oldLane.Advance(tick);
                 newLane.Advance(tick);
-                positionChanges += newLane.PositionChanges(oldLane);
+                for (var seat = 0; seat < 16; seat++)
+                {
+                    if (!newLane.MovedFrom(oldLane, seat)) continue;
+                    positionChanges++;
+                    if (relocated && seat == 0) relocatedSamples++;
+                }
                 for (var i = 0; i < 8; i++)
                 for (var j = 0; j < 8; j++)
                 {
@@ -95,13 +107,13 @@ internal static partial class OpeningRaces
         {
             key, priorRevision = before.MapRevision, revision = after.MapRevision,
             serverSha256 = Hash(typeof(WorldCatalog).Assembly.Location),
-            ticks, rate = Rate, samples, screened, exposed, unchangedVisible, positionChanges, pairs
+            ticks, rate = Rate, samples, screened, exposed, unchangedVisible, positionChanges, relocatedSamples, pairs
         };
         var path = Path.GetFullPath(output);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true }) + "\n");
         Console.WriteLine($"{key}: {samples} directional samples, {screened} screened, {exposed} exposed, {positionChanges} positions changed.");
-        if (exposed != 0 || positionChanges != 0)
-            throw new InvalidDataException("Expected unchanged movement and no new visible samples.");
+        if (exposed != 0 || positionChanges != relocatedSamples || (relocatedSamples > 0 && screened == 0))
+            throw new InvalidDataException("Unexpected track change, new exposure or ineffective spawn relocation.");
     }
 }

@@ -100,6 +100,13 @@ STOPS = [
          button='inspect-machine', origin='Blind interval', name='Star dial',
          position=(4.15, 0, -10.25, .375), result='star-dial.json',
          next_action='Visit outpost', next_clues=('Field radio · ',)),
+    dict(world='kiln-arcade', city='Kiln Arcade', route_action='Visit outpost', route_stop='Aid station',
+         button='inspect-crew', origin='Night furnaces', name='Shift signal',
+         position=(-15.5, 0, -34.5, .39), result='shift-signal.json'),
+    dict(world='kiln-arcade', city='Kiln Arcade', route_action=None, route_stop='Kiln Arcade',
+         button='inspect-machine', origin='Casting queue', name='Trolley splint',
+         position=(3.55, 0, 18.7, .425), result='trolley-splint.json',
+         next_action='Visit outpost', next_clues=('Aid station · ',)),
 ]
 
 
@@ -113,6 +120,9 @@ def inspect(browser, url, output, width, stop):
     page.set_default_timeout(30000)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
+    if world == 'kiln-arcade':
+        page.add_init_script("""localStorage.setItem('prism-yard.game-audio.v1',
+            JSON.stringify({muted:true,volume:.41}));""")
     page.goto(url.rstrip('/') + '/?world=' + world, wait_until='domcontentloaded')
     panel = page.locator('#inspect-platform')
     clue = page.locator('#inspect-arrival-text')
@@ -276,6 +286,10 @@ def inspect(browser, url, output, width, stop):
         expect(clue).to_contain_text('Three gold triangles')
     if stop['name'] == 'Star dial':
         expect(clue).to_contain_text('gap at one o’clock')
+    if stop['name'] == 'Shift signal':
+        expect(clue).to_contain_text('gold spark')
+    if stop['name'] == 'Trolley splint':
+        expect(clue).to_contain_text('white splint')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -285,8 +299,10 @@ def inspect(browser, url, output, width, stop):
     phone_frames = []
 
     def record_phone_frame(zoom_level):
+        if world == 'kiln-arcade':
+            expect(page.locator('#mute-audio')).to_be_checked()
         if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot',
-                              'cinder-library', 'kestrel-cableway', 'cape-town', 'observatory'):
+                              'cinder-library', 'kestrel-cableway', 'cape-town', 'observatory', 'kiln-arcade'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
@@ -302,7 +318,7 @@ def inspect(browser, url, output, width, stop):
     press('inspect-magnify')
     detail = pose(True)
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
-    if stop['name'] == 'Seed tray':
+    if stop['name'] in ('Seed tray', 'Trolley splint'):
         assert detail['crouch'] and not viewpoint['crouch']
     if stop['name'] == 'Battery feed':
         assert detail['y'] == 2.1
@@ -314,6 +330,8 @@ def inspect(browser, url, output, width, stop):
         assert detail['y'] == 7.8
     if stop['name'] == 'Star dial':
         assert detail['y'] == .56
+    if stop['name'] == 'Shift signal':
+        assert detail['y'] == 7.9
     if stop['name'] == 'Clinic pulleys':
         assert detail['y'] == 4.45
     record_phone_frame(2)
@@ -357,6 +375,9 @@ def inspect(browser, url, output, width, stop):
             expect(clue).to_contain_text(fragment)
         press('inspect-frontline')
     restored(entrance)
+    if world == 'kiln-arcade':
+        assert page.evaluate("JSON.parse(localStorage.getItem('prism-yard.game-audio.v1'))") == {
+            'muted': True, 'volume': .41}
     assert not errors, errors
     revision = page.evaluate('arena.mapRevision')
     page.close()
@@ -365,6 +386,8 @@ def inspect(browser, url, output, width, stop):
                   directTourExit=True, postcard=postcard, pageErrors=errors)
     if phone_frames:
         result['phoneFrames'] = phone_frames
+    if world == 'kiln-arcade':
+        result['muted'] = True
     if world == 'stockholm':
         result.update(bank=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
     elif world == 'gyumri':

@@ -11,22 +11,37 @@ const finishes={
 
 // The chart's original hand points thirty degrees clockwise from noon.
 // Carry its single missing sector across all three instruments.
-function scale(p,x,y,z,r){
-  const point=(tick,rad,d=z)=>{
-    const a=tick*Math.PI/12;
-    return [x+Math.sin(a)*r*rad,y+Math.cos(a)*r*rad,d];
-  };
-  for(let j=3;j<25;j++){
-    p.patch(brass,[point(j,.88),point(j+1,.88),point(j+1,1),point(j,1)]);
-    if(j%3===0){
-      const [u,v]=point(j,.71),[a,b]=point(j,.86);
-      p.brace(trim,u,v,a,b,r*.049,z+.001);
+function instrument(m,project){
+  const p=panel(m,project,-1);
+  p.scale=(x,y,z,r)=>{
+    const point=(tick,rad,d=z)=>{
+      const a=tick*Math.PI/12;
+      return [x+Math.sin(a)*r*rad,y+Math.cos(a)*r*rad,d];
+    };
+    // Each brass sector shares its two radial endpoints with the next.
+    const edge=tick=>{
+      const first=m.vertices.length;
+      m.vertices.push(project(point(tick,.88)),project(point(tick,1)));
+      return first;
+    };
+    const reversed=project([1,0,0])[0]>project([0,0,0])[0];
+    let first=edge(3);
+    for(let j=3;j<25;j++){
+      const next=edge(j+1),indices=[first,next,next+1,first+1];
+      if(reversed)indices.reverse();
+      m.faces.push({material:brass,indices});
+      first=next;
+      if(j%3===0){
+        const [u,v]=point(j,.71),[a,b]=point(j,.86);
+        p.brace(trim,u,v,a,b,r*.049,z+.001);
+      }
     }
-  }
-  for(const j of [1,3]){
-    const [u,v]=point(j,.95);
-    p.disk(needle,u,v,z+.002,r*.073,8);
-  }
+    for(const j of [1,3]){
+      const [u,v]=point(j,.95);
+      p.disk(needle,u,v,z+.002,r*.073,8);
+    }
+  };
+  return p;
 }
 
 function pointer(p,x,y,z,r){
@@ -44,8 +59,8 @@ function fieldRadio(m){
     p.band(trim,x,y,.276,.249,.357,.365,24);
     p.disk(glass,x,y,.366,.248,24);
     // Keep the dial readable from either face of the radio case.
-    const dial=panel(m,([u,v,d])=>[(x-side*u)/2.1,(y+v)/1.85,side*d/.95],-1);
-    scale(dial,0,0,.37,.226);
+    const dial=instrument(m,([u,v,d])=>[(x-side*u)/2.1,(y+v)/1.85,side*d/.95]);
+    dial.scale(0,0,.37,.226);
     pointer(dial,0,0,.374,.218);
     p.rect(rubber,.618,1.442,.363,.245,.21);
     for(const k of [-1,0,1])p.rect(beam,.615,1.44+.054*k,.368,k?.138:.201,.022);
@@ -58,9 +73,9 @@ function fieldRadio(m){
 
 function sensor(m){
   for(const side of [-1,1]){
-    const p=panel(m,([u,v,d])=>[-side*u/2.45,v/1.3,side*d/.95],-1);
+    const p=instrument(m,([u,v,d])=>[-side*u/2.45,v/1.3,side*d/.95]);
     p.band(rubber,0,.949,.345,.258,.412,.427,32);
-    scale(p,0,.949,.438,.324);
+    p.scale(0,.949,.438,.324);
     // The three scan traces on each cheek cut out next to the lens.
     for(const k of [-1,1]){
       p.rect(rubber,k*.598,.934,.361,.445,.308);
@@ -93,15 +108,17 @@ function mirrors(m){
 function alignment(){
   const m=mesh("parallax-alignment");
   m.decoration=true;
-  const p=panel(m,([x,y,z])=>[x+5.5,1.77+y,-3.65-z],-1);
-  scale(p,0,0,.211,.654);
+  const p=instrument(m,([x,y,z])=>[x+5.5,1.77+y,-3.65-z]);
+  p.scale(0,0,.211,.654);
   pointer(p,0,0,.223,.669);
   // Extend the calibrated ring onto the old chart without covering its stars.
   for(let i=0;i<3;i++)p.rect(beam,-.088+i*.087,-.366,.227,.05,.022);
   // Small enamel arrows let the crew follow the ploughed lane in the snow.
   const route=[[-.59,-2.19],[-.59,-3.25],[-.59,-4.32],[.58,-4.32],
     [1.73,-4.32],[2.88,-4.32],[4.03,-4.32]];
-  for(const [i,[x,z]] of route.entries()){
+  // Assemble the markers from the chart back to the approach lane.
+  for(let i=route.length-1;i>=0;i--){
+    const [x,z]=route[i];
     const at=(u,v,d)=>i<2?[x+u,d,z-v]:[x+v,d,z+u];
     const ring=(r,d)=>Array.from({length:6},(_,j)=>at(Math.cos(j*Math.PI/3)*r,Math.sin(j*Math.PI/3)*r,d));
     face(m,"apShadow",ring(.24,-.009));

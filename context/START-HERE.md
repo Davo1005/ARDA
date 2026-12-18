@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 19 · Aperture**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/aperture/README.md)։
+**2026 թ. դեկտեմբերի 19 · Foundry**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/foundry/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Parallax-ը](http://127.0.0.1:5081/?world=observatory)։ **Skip → Explore world → Visit front line → Machine log → Star dial → Blind interval → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Kiln Arcade-ը](http://127.0.0.1:5081/?world=kiln-arcade)։ **Skip → Explore world → Visit front line → Machine log → Trolley splint → Casting queue → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր KILN-SPLINT-ից և KILN-OPENINGS-ից, ապա անցիր PARALLAX-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր RAIN-TRAY-ից ու RAIN-RETURN-ից, հետո ստուգիր KILN-COST-ը։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Kiln Arcade](http://127.0.0.1:5081/?world=kiln-arcade) քարտեզն է։** Ձուլարանի գիշերային հերթափոխը կանգնեցրել է մեքենան չորրորդ կաղապարի վերևում։ Ցույց տուր, թե ինչ կապ ունի այնտեղ թողած բժշկական բեկակալը բուժկետի տուփի ու զույգ ծխնելույզների նշանի հետ։ [Մեկնարկային չափումներում](../game/verification/arda-worlds/aperture/balance.json) երկու զույգ հակառակորդ տեսնում են իրար։ Միջանցքում փորձարկված պատնեշը փակեց նաև գլխավոր երթուղին, ուստի այն չի մտել խաղի մեջ։ Բաց պահիր ուղիղ ճանապարհը և համեմատիր երկու թիմերի առաջին շփման պահը։ Հետո չափիր դիտարանի նոր գործիքների բեռնվածությունը։ [Ստուգման հրամաններ](TECHNICAL.md#aperture-checks)։
+**Հաջորդը [Rain Gardens](http://127.0.0.1:5081/?world=rain-gardens) քարտեզն է։** ԱԲ-ի տեսախցիկը նկատել է ութ սածիլատուփ։ Այգեպանները իններորդը թաքցրել են բրեզենտի տակ։ Կապիր տերևի վրա անձրևի կաթիլը, ծածկված տուփն ու տեսախցիկի սաթագույն նշանը։ Ստուգիր երկու թիմերի ճանապարհը դեպի ջերմոց և հետ։ Համեմատիր ձուլարանի նկարման ծախսը՝ պահելով բեկակալի երկու կապերն ու երեք ձուլվածքները։ [Ստուգման հրամաններ](TECHNICAL.md#foundry-checks)։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -120,13 +120,20 @@ Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փոր�
 - **Visit front line → Visit crossing → Visit outpost → Crew mark → Sail patches** քայլերով հասիր [ջրի կետին](../game/verification/arda-worlds/selvedge/sail-patches-320.jpg)։ [Կարկատանների եզրերին](../game/verification/arda-worlds/selvedge/sail-patches-320-2x.png) երևում են ոսկեգույն կարերը։ **Twin sails** կոճակով վերադարձիր արկղի մոտ։
 - [Երկու թիմերով](../game/verification/arda-worlds/selvedge/spindle-return.json) ստուգել ենք 136 երթուղի, վեց շենքերի ներսն ու դռներով 224 գնալ-վերադարձ։ Բոտերը հաղթահարել են 70 հատված՝ առանց երթուղին փոխելու։ [Kestrel Cableway-ի](../game/verification/arda-worlds/selvedge/kestrel-cost.json) լեռնաշղթաների 208 եռանկյունիներն այժմ օգտագործում են 162 կետ՝ նախկին 624-ի փոխարեն։
 
+**Foundry · Kiln Arcade**։ Գիշերային հերթափոխի բուժակները չորրորդ կաղապարում սպիտակ բեկակալ են թողել։ Ոսկեգույն երկու կապերով այն ճանաչելի է բուժկետում, ձուլման գծի վրա և սայլակի կողքին։
+
+- **Visit front line → Machine log → Trolley splint** ճանապարհով հասիր [սայլակին](../game/verification/arda-worlds/foundry/trolley-splint-320-2x.png)։ **2×** տեսքում խաղացողը կքանստում է։ **Casting queue** կոճակով վերադարձիր երեք ձուլվածքների մոտ։
+- **Visit front line → Visit crossing → Visit outpost → Crew mark → Shift signal** ճանապարհով գտիր [ոսկեգույն կայծը](../game/verification/arda-worlds/foundry/shift-signal-320.jpg) ծխնելույզների միջև։ **Night furnaces** կոճակով վերադարձիր բուժկետ։
+
+Կապույտ թիմի առաջին մեկնարկը 2,25 մ դեպի արևելք տեղափոխելուց հետո երկու թիմերից էլ հակառակորդին անմիջապես խոցելու հնարավորությունը վերացել է։ Հիմնական միջանցքի յոթ կետերը պահպանվել են։ [128 մրցավազքում](../game/verification/arda-worlds/foundry/canopy-races.json) թիմերը հարթակին առաջինը հասել են 62 և 66 անգամ։ [Նոր ալբոմը](../game/verification/arda-worlds/foundry/index.html) աշխատում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/foundry/README.md)։
+
 **Aperture · Parallax**։ Լեռան թիմը հաղորդագրությունն ուղարկում է ԱԲ-ի երկու սկանավորումների միջև։ Ռադիոյի ու մեծ աստղային ժամացույցի սլաքները ցույց են տալիս ոսկեգույն օղակի բացվածքը՝ ժամը մեկի ուղղությամբ։ Նույն բացվածքը կա ԱԲ-ի ոսպնյակի շուրջը։
 
 - **Visit front line → Machine log → Star dial** ճանապարհով համեմատիր [երկու սանդղակները](../game/verification/arda-worlds/aperture/star-dial-320-1x.png)։ **2×** խոշորացմամբ ուսումնասիրիր [աստղային ժամացույցը](../game/verification/arda-worlds/aperture/star-dial-320-2x.png)։ **Blind interval** կոճակով վերադարձիր սարքի մոտ։
 - **Visit front line → Visit crossing → Visit outpost → Crew mark → Mirror lane** ճանապարհով հասիր [երեք վեցանկյուն հայելիներին](../game/verification/arda-worlds/aperture/mirror-lane-320.jpg)։ Ձյան վրա նշված սլաքները տանում են դեպի գմբեթը։ **Listening dish** կոճակով վերադարձիր ռադիոյի մոտ։
 - **Visit Photographic Plate Cabinet → Exposure I → Exposure II** քայլերով հետևիր [մի աստղի տեղաշարժին](../game/verification/arda-worlds/aperture/plates-320-2x.png)։ [Երթուղիների ստուգումը](../game/verification/arda-worlds/aperture/parallax-return.json) ներառում է պահարանի երկու բաց միջանցքները և գմբեթի երկու նկարված դռների մոտեցումները։ Բոտերն անցել են 62 հատված՝ առանց երթուղին վերահաշվարկելու։
 
-[Նոր ալբոմը](../game/verification/arda-worlds/aperture/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/aperture/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/selvedge/index.html)
+[Դիտարանի ալբոմը](../game/verification/arda-worlds/aperture/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/aperture/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/selvedge/index.html)
 
 Երկու ուղղություններով ստուգել ենք 24 անցումները՝ քայլելով, վազելով ու կքանստած։ Պահպանվել են 286 գրանցված երթուղիների 196 022 կադրերի շարժումները։ Ստուգել ենք 384 մեկնարկային դիրք, 2 368 բոտային երթուղի ու 31 խաղասենյակ։ Ֆոնն ու քայլերը սկզբում լուռ են։ Խաղացողի ընտրությունը պահպանվում է նույն դիտարկիչում։ Մարդկանց խաղերի արդյունքները դեռ չենք չափել։
 

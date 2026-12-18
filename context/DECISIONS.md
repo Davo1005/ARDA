@@ -46,6 +46,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Aperture](../game/verification/arda-worlds/aperture/README.md) aligns the radio needle, survey ring and existing star chart at one o’clock. The gap between scans is a static visual clue. Preserve the original stars, red hand, three mirror frames and both photographic exposures. Keep the marked lane decorative and the inspection lens offset local to the enlarged chart view. The two painted dome doors remain solid. The plate cabinet can be approached from both aisles.
 
+[Foundry](../game/verification/arda-worlds/foundry/README.md) keeps the seven original Kiln Arcade centreline points, including the old first cyan position, as walking destinations. Spawn only that seat at (2.25, −16). The side wall shields it from both previously visible amber seats. A screen across the corridor obstructed the main walk. The two gold ties connect the field dressing, the interrupted fourth mould and the trolley. The rooftop spark and all three splints are scenery. Keep the existing entrances, cover, firing rules and sound settings. The 62–66 split measures first deck arrival in scripted races. Human team balance remains open.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

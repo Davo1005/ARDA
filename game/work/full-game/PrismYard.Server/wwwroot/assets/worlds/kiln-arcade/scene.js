@@ -1,3 +1,4 @@
+import {withFoundry} from "./foundry.js";
 import plan from "../../maps/kiln-arcade.json" with {type:"json"};
 import {withMosaicWorkshop} from "./mosaic-workshop.js";
 import {withLandmark} from "./scenic-detail.js";
@@ -47,4 +48,4 @@ function withGlazeYard(scene){
     }
   };
 }
-export const worldScene=withMosaicWorkshop(withGlazeYard(hall),plan);
+export const worldScene=withFoundry(withMosaicWorkshop(withGlazeYard(hall),plan));

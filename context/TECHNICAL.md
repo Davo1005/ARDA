@@ -27,6 +27,44 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Foundry checks
+
+[Release evidence](../game/verification/arda-worlds/foundry/README.md) compares Kiln Arcade and Parallax with Aperture (`5f850d6`). Publish the Aperture server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Foundry on 5081 with separate test profiles. From the Foundry repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/foundry-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+dotnet $runner --kiln-return .local-check/old "$report/kiln-prior.json"
+dotnet $runner --kiln-return .local-check/review "$report/kiln-return.json"
+dotnet $runner --parallax-return .local-check/review "$report/parallax-return.json"
+dotnet $runner --moving-sight kiln-arcade .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight observatory .local-check/old .local-check/review "$report/peak-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/kiln_splint_check.py $old $new $report
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/parallax_sweep_check.py $old $new "$report/peak-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed observatory kiln-arcade rain-gardens cloudbell-conservatory marrakesh
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/foundry/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/foundry-bench --world kiln-arcade --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+The [signed movement run](../game/verification/arda-worlds/foundry/paths.json) starts at the old walking points. Use [KilnReturn](../game/qa/BotNavigationChecks/KilnReturn.cs) to check the real spawn connector separately. The balance check accepts one reviewed difference, cyan seat zero moving from (0, −16) to (2.25, −16). The [six-second comparison](../game/verification/arda-worlds/foundry/sight.json) counts that runner separately, requires fewer exposed samples and rejects any newly visible sample or any other runner changing track. Race reports use one-based seat numbers. Use the canopy suite to compare both publications. Keep the archive files at their original repository paths for the workshop walks.
+
 ### Aperture checks
 
 [Release evidence](../game/verification/arda-worlds/aperture/README.md) compares Parallax and Spindle Quay with Selvedge (`a58e220`). Publish the Selvedge server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Aperture on 5081 with separate test profiles. From the Aperture repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.

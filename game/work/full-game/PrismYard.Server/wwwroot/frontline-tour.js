@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "kiln-arcade":[
+    {from:"Night furnaces",name:"Shift signal",x:-15.5,y:0,z:-34.5,yaw:.39,detailHeight:7.9,
+      clue:"The night crew’s gold spark hangs between the two firing stacks."},
+    {from:"Casting queue",name:"Trolley splint",x:3.55,y:0,z:18.7,yaw:.425,lowPanel:true,
+      clue:"Gold straps hold a white splint against the trolley’s cracked casing."}
+  ],
   observatory:[
     {from:"Listening dish",name:"Mirror lane",x:-4.4,y:0,z:-7.1,yaw:.42,
       clue:"Three gold triangles mark the mirror crates. Follow the gold line to the dome."},

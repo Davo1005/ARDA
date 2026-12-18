@@ -1,8 +1,23 @@
+using System.Text.Json.Nodes;
 using System.Text.Json;
 
 internal static class CompetitiveBalance
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
+
+    // Foundry moved just the first cyan seat clear of the centreline.
+    // Compare both real publications and reject any other map edit.
+    private static bool SameLayout(string key, byte[] before, byte[] after)
+    {
+        if (before.SequenceEqual(after)) return true;
+        if (key != "kiln-arcade") return false;
+        var original = JsonNode.Parse(before);
+        var seat = original?["spawns"]?["cyan"]?[0];
+        if (seat?["x"]?.GetValue<double>() != 0 || seat["z"]?.GetValue<double>() != -16)
+            return false;
+        seat["x"] = 2.25;
+        return JsonNode.DeepEquals(original, JsonNode.Parse(after));
+    }
 
     internal static void Measure(string baseline, string publication, string output)
     {
@@ -18,7 +33,7 @@ internal static class CompetitiveBalance
             var prior = new ServerPhysics(server, baseRoot, sector.Name);
             var map = Path.Combine("assets", "maps", sector.Name + ".json");
             if (File.Exists(Path.Combine(currentRoot, map)) &&
-                !File.ReadAllBytes(Path.Combine(baseRoot, map)).SequenceEqual(File.ReadAllBytes(Path.Combine(currentRoot, map))))
+                !SameLayout(sector.Name, File.ReadAllBytes(Path.Combine(baseRoot, map)), File.ReadAllBytes(Path.Combine(currentRoot, map))))
                 throw new InvalidDataException($"Different base maps in {sector.Name}.");
             var deck = sector.Value.GetProperty("walkSurfaces")[1];
             var centre = new FrontlineRoutes.Point(deck.GetProperty("x").GetDouble(), deck.GetProperty("z").GetDouble());

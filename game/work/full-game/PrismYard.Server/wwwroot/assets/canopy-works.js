@@ -539,6 +539,7 @@ export function addCanopySite(scene,key,drum){
   });
   const m=mesh("frontline-canopy"),detail=mesh("frontline-workbench");
   build(m,detail,drum);
+  scene.fitCastingTrolley?.(scene.meshes);
   if(key==="marrakesh")addWaterRoute(scene);
   scene.meshes.push(m,detail);
   scene.instances.push(instance(m.id,0,0,0),instance(detail.id,0,0,0));

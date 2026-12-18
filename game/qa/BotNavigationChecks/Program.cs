@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--kiln-return", var kilnBuild, var kilnReport])
+{
+    await KilnReturn.Write(kilnBuild, kilnReport);
+    return 0;
+}
+
 if (args is ["--parallax-return", var parallaxBuild, var parallaxReport])
 {
     await ParallaxReturn.Write(parallaxBuild, parallaxReport);
