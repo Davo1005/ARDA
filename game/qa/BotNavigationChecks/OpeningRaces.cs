@@ -7,11 +7,16 @@ internal static class OpeningRaces
     private const int Rate = 60;
     private const string Protocol = "standing-deck-marks-v1";
     private static readonly HashSet<int> EmptyLane = [];
-    private static readonly (string Key, string Name)[] Sectors =
-        [("yerevan", "Rosevault"), ("harbor", "Breakwater"), ("stockholm", "Rime Ferry")];
-
-    internal static void Write(string baseline, string output, string? candidate, string? navReport)
+    private static (string Key, string Name)[] SectorsFor(string suite) => suite switch
     {
+        "openings" => [("yerevan", "Rosevault"), ("harbor", "Breakwater"), ("stockholm", "Rime Ferry")],
+        "exposed-approaches" => [("tideglass-works", "Tideglass Works"), ("reedline-conservatory", "Reedline Conservatory"), ("harbor", "Breakwater")],
+        _ => throw new ArgumentException($"Unknown opening suite '{suite}'. Choose openings or exposed-approaches.")
+    };
+
+    internal static void Write(string suite, string baseline, string output, string? candidate, string? navReport)
+    {
+        var selected = SectorsFor(suite);
         object Measure(string folder)
         {
             var assembly = Hash(Path.Combine(folder, "PrismYard.Server.dll"));
@@ -22,7 +27,7 @@ internal static class OpeningRaces
             return new
             {
                 serverSha256 = assembly, geometrySha256 = Hash(Path.Combine(web, "assets", "frontlines.json")),
-                sectors = Sectors.Select(s => MeasureSector(catalog.Get(s.Key), s.Name)).ToArray()
+                sectors = selected.Select(s => MeasureSector(catalog.Get(s.Key), s.Name)).ToArray()
             };
         }
         object ReadBaseline()
@@ -34,26 +39,31 @@ internal static class OpeningRaces
             if (saved.RootElement.GetProperty("protocol").GetString() != Protocol ||
                 saved.RootElement.GetProperty("tickRate").GetInt32() != Rate)
                 throw new InvalidDataException("The recorded baseline uses a different race protocol.");
-            return saved.RootElement.GetProperty("baseline").Clone();
+            var capture = saved.RootElement.GetProperty("baseline");
+            var names = capture.GetProperty("sectors").EnumerateArray().Select(s => s.GetProperty("name").GetString());
+            if (!names.SequenceEqual(selected.Select(s => s.Name)))
+                throw new InvalidDataException("The recorded baseline belongs to a different sector suite.");
+            return capture.Clone();
         }
         var report = new
         {
-            protocol = Protocol,
+            protocol = Protocol, suite,
             method = "Every A/B seat pairing runs twice. A and B swap teams while keeping their seat numbers and their marks, one quarter of the deck length to each side of its centre. Both use standing walk input, the same navigator and authoritative grounded movement at 60 Hz. Slot numbers in this report start at one.",
-            metrics = "Exposure counts the opposing standing seats with unobstructed torso sight and an aimed server pulse at spawn. The worst-two list orders equal counts by seat number, then team. Contact is the first tick either racer has that line to the other, including tick zero. Deck control is first grounded occupancy of the raised flat footprint. Earliest entry wins the race; simultaneous entries tie. Tick matrices have cyan seats as rows and amber seats as columns. A null contact means the racers remained occluded through both arrivals.",
+            metrics = "Exposure counts the opposing standing seats with unobstructed torso sight and an aimed server pulse at spawn. The worst-two list orders equal counts by seat number, then team. Contact is the first tick either racer has that line to the other, including tick zero. Deck control is first grounded occupancy of the raised flat footprint. Distance to deck sums horizontal movement through that tick. Earliest entry wins the race; simultaneous entries tie. Tick matrices have cyan seats as rows and amber seats as columns. A null contact means the racers remained occluded through both arrivals.",
             scope = "These paired races do not deal damage. Elapsed-time bot-room gameplay is measured separately by BotNavigationChecks. The race clock and spawn exposure do not measure human reaction, aim, decision making or match win rates.",
-            command = "BotNavigationChecks --openings <baseline-publication-or-baseline-report.json> <output.json> [candidate-publication [candidate-navigation-report.json]]. Use each publication's server DLL when capturing it.",
+            command = $"BotNavigationChecks --openings --suite {suite} <baseline-publication-or-baseline-report.json> <output.json> [candidate-publication [candidate-navigation-report.json]]. Use each publication's server DLL when capturing it.",
             tickRate = Rate, baseline = ReadBaseline(), candidate = candidate == null ? null : Measure(candidate),
-            candidateBotGameplay = navReport == null ? null : ReadGameplay(candidate!, navReport)
+            candidateBotGameplay = navReport == null ? null : ReadGameplay(candidate!, navReport, selected)
         };
         var fullPath = Path.GetFullPath(output);
         Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-        File.WriteAllText(fullPath, JsonSerializer.Serialize(report, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }) + Environment.NewLine);
+        var format = new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true, NewLine = "\n" };
+        File.WriteAllText(fullPath, JsonSerializer.Serialize(report, format) + "\n");
     }
 
     private static string Hash(string file) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(file)));
 
-    private static object ReadGameplay(string publication, string navReport)
+    private static object ReadGameplay(string publication, string navReport, (string Key, string Name)[] selected)
     {
         using var data = JsonDocument.Parse(File.ReadAllBytes(navReport));
         var root = data.RootElement;
@@ -63,7 +73,7 @@ internal static class OpeningRaces
             sectors.Any(s => catalog.Get(s.GetProperty("world").GetString()!).MapRevision != s.GetProperty("geometryRevision").GetString()))
             throw new InvalidDataException("The gameplay report must pass all worlds of the candidate publication.");
         var rooms = root.GetProperty("liveRooms").EnumerateArray().ToArray();
-        var matches = from sector in Sectors from room in rooms
+        var matches = from sector in selected from room in rooms
                       where room.GetProperty("world").GetString() == sector.Key
                       select new {sector = sector.Name, mode = room.GetProperty("mode").GetString(),
                           bots = room.GetProperty("botCount").GetInt32(), elapsedSeconds = Math.Round(room.GetProperty("elapsedSeconds").GetDouble(), 2),
@@ -80,6 +90,7 @@ internal static class OpeningRaces
     {
         internal Player Body { get; }
         internal int? Entered { get; private set; }
+        internal double MetresToDeck { get; private set; }
         private readonly BotRoute route = new();
         private readonly BotPoint mark;
 
@@ -102,7 +113,9 @@ internal static class OpeningRaces
                 if (route.Cells.Count == 0) throw new InvalidDataException($"No route in {world.Key} from {Body.Team} seat {Body.Slot + 1}.");
             }
             route.Steer(Body, mesh, now, null);
+            var previous = BotPoint.At(Body);
             Body.Move(1d / Rate, world);
+            if (!Entered.HasValue) MetresToDeck += previous.Distance(BotPoint.At(Body));
             if (!Body.Grounded || !world.CanOccupy(Body.X, Body.Z))
                 throw new InvalidDataException($"Invalid footing in {world.Key} at tick {tick}.");
             ObserveDeck(deck, tick);
@@ -129,13 +142,23 @@ internal static class OpeningRaces
         public int OpponentsWithSight { get; set; }
         public int MarkADeckTicks { get; private set; } = -1;
         public int MarkBDeckTicks { get; private set; } = -1;
+        public double MarkADeckMetres { get; private set; }
+        public double MarkBDeckMetres { get; private set; }
 
-        internal void RecordArrival(bool markA, int tick)
+        internal void RecordArrival(bool markA, int tick, double metres)
         {
             var prior = markA ? MarkADeckTicks : MarkBDeckTicks;
             if (prior >= 0 && prior != tick) throw new InvalidDataException("A seat's route time changed with the opposing seat.");
-            if (markA) MarkADeckTicks = tick;
-            else MarkBDeckTicks = tick;
+            if (markA)
+            {
+                MarkADeckTicks = tick;
+                MarkADeckMetres = Math.Round(metres, 3);
+            }
+            else
+            {
+                MarkBDeckTicks = tick;
+                MarkBDeckMetres = Math.Round(metres, 3);
+            }
         }
     }
 
@@ -185,8 +208,8 @@ internal static class OpeningRaces
                     }
                     if (cyan.Entered is not int cyanTick || amber.Entered is not int amberTick)
                         throw new InvalidDataException($"Unfinished deck race in {name}, cyan seat {c + 1}, amber seat {a + 1}.");
-                    seats[c].RecordArrival(cyanIsA, cyanTick);
-                    seats[8 + a].RecordArrival(!cyanIsA, amberTick);
+                    seats[c].RecordArrival(cyanIsA, cyanTick, cyan.MetresToDeck);
+                    seats[8 + a].RecordArrival(!cyanIsA, amberTick, amber.MetresToDeck);
                     contacts[c][a] = contact;
                     deckTicks.Add(Math.Min(cyanTick, amberTick));
                     if (cyanTick < amberTick) cyanFirst++;
@@ -208,8 +231,10 @@ internal static class OpeningRaces
         {
             var group = seats.Skip(index * 8).Take(8).ToArray();
             var ranked = group.OrderByDescending(s => s.OpponentsWithSight).ThenBy(s => s.Slot);
+            var lengths = group.SelectMany(s => new[] {s.MarkADeckMetres, s.MarkBDeckMetres}).Order().ToArray();
             return new {team, worstTwoSlots = ranked.Take(2).Select(s => s.Slot).ToArray(),
-                medianDeckSeconds = MedianSeconds(group.SelectMany(s => new[] {s.MarkADeckTicks, s.MarkBDeckTicks})), seats = group};
+                medianDeckSeconds = MedianSeconds(group.SelectMany(s => new[] {s.MarkADeckTicks, s.MarkBDeckTicks})),
+                medianDeckMetres = Math.Round((lengths[7] + lengths[8]) / 2, 3), seats = group};
         });
         var worst = seats.Select((s, i) => new {team = i < 8 ? "cyan" : "amber", s.Slot, s.OpponentsWithSight})
             .OrderByDescending(s => s.OpponentsWithSight).ThenBy(s => s.Slot).ThenBy(s => s.team, StringComparer.Ordinal)

@@ -555,9 +555,19 @@ All 24 sectors passed the 72 movement trials and all 72 stops on each of desktop
 
 The moving-room sample missed exposed actors on Rime Ferry. A repeatable close encounter now checks server and bot sight while Amber moves behind the tall screen. All three settings drew the courier in the open and hid it behind cover on both tracks. This adds a regression check for the screened lane. [Walking](../../game/verification/arda-worlds/openings/ferry-walk.jpg) · [Crouching](../../game/verification/arda-worlds/openings/ferry-crouch.jpg) · [Results](../../game/verification/arda-worlds/openings/ferry.json)
 
-## Next in line
+## Opening routes and Rosevault rendering
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | ROSEVAULT-FRAMES | Rendering · QA | Investigate the repeated 50.1 ms p95 interval in a 16-seat room. Profile the static pass and actor draws separately, reduce avoidable work and compare the same moving inputs before and after. Keep visible actors, cover and depth occlusion unchanged across settings. |
 | EXPOSED-APPROACHES | Level design · Navigation · PM 10 | Improve the seven-opponent opening at Tideglass Works and the 12 m route gap at Reedline Conservatory. Keep access to both gauges and the bird hide. Repeat the swapped-team races and check the remaining five-opponent approach on Breakwater. |
+
+Both tickets have a verified local build. The renderer passed 480 pixel comparisons and 139,152 floor samples across 24 sectors. Static vertex submissions fell 53.4% and total draw calls fell 16.8%. Eleven sectors needed more draw calls. In the three revised sectors, exposed spawn pairs fell from 39 to four. First arrivals in the swapped-team runs were 56 / 72 on Tideglass, 62 / 66 on Reedline and 65 / 61 with two ties on Breakwater. The Tideglass time gap narrowed while the actual distance gap grew. [Gallery and sector tables](../../game/verification/arda-worlds/approaches/index.html) · [Results and scope](../../game/verification/arda-worlds/approaches/README.md) · [Same-tape measurements](../../game/verification/arda-worlds/approaches/performance.json)
+
+## Next in line
+
+| Ticket | Owner | Player experience and acceptance |
+|---|---|---|
+| OPENING-SIGHTLINES | Level design · Gameplay · PM 10 | Reduce exposure on Glaze Circuit and Salt Archive, now at 24 and 22 of 64 pairs. Protect the four Glaze Circuit seats facing six opponents. Compare team-swapped arrivals and first sight while retaining side routes and room access. |
+| FROSTWHEEL-CROSSING | Navigation · QA | Test the 10.5 m gap to the deck centre with paired movement. Relocate the crossing only if the controlled timings improve. Preserve both ramps, bypasses, the journal route and house entrances. |
+| SMALL-SCENE-COST | Rendering · QA | Profile the 11 sectors with more draw calls in the comparison table. Reuse matched camera movement on the most affected routes. Accept further batching only with stable coverage, actor masks and frame timing. |

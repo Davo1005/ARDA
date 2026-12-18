@@ -75,14 +75,22 @@ export function floorMaterialLookup(scene, walkSurfaces = []) {
     }
   }
   patches.sort((a,b) => b.y - a.y);
-  // Nearby samples (including every boot edge) can share the same height-sorted shortlist.
-  let cellX, cellZ, nearby;
-  const patchAt = (x,z) => {
-    const left=Math.floor(x/2)*2, near=Math.floor(z/2)*2;
-    if(left!==cellX || near!==cellZ){
-      cellX=left;cellZ=near;
-      nearby=patches.filter(p=>p.right>=left && p.left<left+2 && p.far>=near && p.near<near+2);
+  // A boot shadow crosses a cell edge many times per frame. Index each
+  // two-metre cell once, retaining the top-first order at paving seams.
+  const columns = new Map();
+  for (const patch of patches) {
+    for(let i=Math.floor(patch.left/2);i<=Math.floor(patch.right/2);i++){
+      if(!columns.has(i))columns.set(i,new Map());
+      const column=columns.get(i);
+      for(let j=Math.floor(patch.near/2);j<=Math.floor(patch.far/2);j++){
+        if(!column.has(j))column.set(j,[]);
+        column.get(j).push(patch);
+      }
     }
+  }
+  const patchAt = (x,z) => {
+    const nearby=columns.get(Math.floor(x/2))?.get(Math.floor(z/2));
+    if(!nearby)return null;
     for (const patch of nearby) {
       if (x < patch.left || x > patch.right || z < patch.near || z > patch.far) continue;
       let inside = false;

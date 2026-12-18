@@ -103,6 +103,40 @@ export function worldTriangles(scene,world) {
   return {data,batches,normalData,light,exposure};
 }
 
+// Preserve triangle order for coplanar decals. Large materials can span several
+// buildings, so test smaller runs against the camera before submitting them.
+function cameraBatches({data,batches}) {
+  const ranges=[];
+  for(const [slot,batch] of batches.entries()){
+    if(!batch.count)continue;
+    const {first,count,finish,emissive}=batch;
+    const step=count<768 || emissive ? count : 192;
+    for(let start=first;start<first+count;start+=step){
+      const end=Math.min(start+step,first+count);
+      let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
+      for(let p=start*8;p<end*8;p+=8){
+        x0=Math.min(x0,data[p]);x1=Math.max(x1,data[p]);
+        y0=Math.min(y0,data[p+1]);y1=Math.max(y1,data[p+1]);
+        z0=Math.min(z0,data[p+2]);z1=Math.max(z1,data[p+2]);
+      }
+      ranges.push({slot,first:start,count:end-start,finish,emissive,drawnTile:null,
+        x:(x0+x1)/2,y:(y0+y1)/2,z:(z0+z1)/2,
+        radiusX:(x1-x0)/2,radiusY:(y1-y0)/2,radiusZ:(z1-z0)/2});
+    }
+  }
+  return ranges;
+}
+
+// UV scale and tint are already in the vertex buffer. Only merge neighbouring
+// material slots when all remaining shader inputs match, including the live
+// tile. A loading atlas can replace its fallback between two frames.
+function sameSurface(a,b){
+  if(a.slot===b.slot)return true;
+  const f=a.finish,g=b.finish;
+  return f && g && a.drawnTile===b.drawnTile && f.strength===g.strength &&
+    f.roughness===g.roughness && f.specular===g.specular;
+}
+
 const vertexSource = `
   attribute vec3 position;
   attribute vec3 color;
@@ -163,7 +197,6 @@ const fragmentSource = `
   #endif
   uniform sampler2D colorMap;
   uniform sampler2D emitterGrainMap;
-  uniform bool textured;
   uniform bool translucentEffect;
   uniform vec3 surfaceMean;
   uniform float surfaceStrength;
@@ -194,10 +227,6 @@ const fragmentSource = `
       vec3 grain = texture2D(emitterGrainMap, texCoord).rgb;
       float tone = emitterChannel < 1.5 ? grain.r : emitterChannel < 2.5 ? grain.g : grain.b;
       gl_FragColor = vec4(tint * tone * (255.0/128.0), 1.0);
-    } else if (textured) {
-      vec4 pixel = texture2D(colorMap, texCoord);
-      if (pixel.a < 0.5) discard;
-      gl_FragColor = vec4(pixel.rgb, 1.0);
     } else {
       vec3 grain = texture2D(colorMap, texCoord).rgb / max(surfaceMean, vec3(0.08));
       vec3 base = tint * mix(vec3(1.0), clamp(grain,0.40,1.75), surfaceStrength);
@@ -291,7 +320,7 @@ export class DepotRenderer {
     gl.useProgram(program);
     this.attributes = ["position","color","uv"].map(name => gl.getAttribLocation(program,name));
     for (const location of this.attributes) gl.enableVertexAttribArray(location);
-    this.uniforms = Object.fromEntries(["camera","heading","projection","textured","surfaceMean","surfaceStrength","translucentEffect","finishResponse","surfaceSun","shadowLight","shadowExtent","shadowMap","environment","environmentDetail","atmosphere","reliefFootprint","machineFootprint","wetAccent"].map(name => [name,gl.getUniformLocation(program,name)]));
+    this.uniforms = Object.fromEntries(["camera","heading","projection","surfaceMean","surfaceStrength","translucentEffect","finishResponse","surfaceSun","shadowLight","shadowExtent","shadowMap","environment","environmentDetail","atmosphere","reliefFootprint","machineFootprint","wetAccent"].map(name => [name,gl.getUniformLocation(program,name)]));
     this.sunlight=new WorldSunlight(gl);
     this.surfaceNormal=gl.getAttribLocation(program,"normal");
     this.normalBuffer=gl.createBuffer();
@@ -321,7 +350,11 @@ export class DepotRenderer {
     const geometry=worldTriangles(scene,world);
     this.mechanics.exposure=geometry.exposure;
     this.count=geometry.data.length/8;
-    this.batches=geometry.batches;
+    this.batches=cameraBatches(geometry);
+    // Split a draw only if it skips roughly one material's worth of geometry.
+    // Keep the threshold between two and 32 chunks, including on sparse maps.
+    const materials=geometry.batches.filter(batch=>batch.count).length;
+    this.splitThreshold=Math.min(6144,Math.max(384,this.count/Math.max(1,materials)));
     gl.bindBuffer(gl.ARRAY_BUFFER,this.staticBuffer);
     gl.bufferData(gl.ARRAY_BUFFER,geometry.data,gl.STATIC_DRAW);
     if(geometry.normalData){
@@ -427,7 +460,6 @@ export class DepotRenderer {
     gl.uniform3f(this.uniforms.camera,player.x,eye,player.z);
     gl.uniform2f(this.uniforms.heading,sine,cosine);
     gl.uniform2f(this.uniforms.projection,2*focal/width,2*focal/height);
-    gl.uniform1i(this.uniforms.textured,0);
     gl.uniform1i(this.uniforms.environment,1);
     gl.uniform1f(this.uniforms.environmentDetail,this.environmentDetail);
     this.bind(this.staticBuffer);
@@ -436,32 +468,41 @@ export class DepotRenderer {
       gl.enableVertexAttribArray(this.surfaceNormal);
       gl.vertexAttribPointer(this.surfaceNormal,3,gl.FLOAT,false,0,0);
     }
-    const absSin=Math.abs(sine),absCos=Math.abs(cosine);
-    for (let i=0;i<this.batches.length;i++) {
-      const {first,count,finish,x,z,radiusX,radiusZ}=this.batches[i];
-      this.batches[i].drawnTile=null;
-      if(!count)continue;
+    const absSin=Math.abs(sine),absCos=Math.abs(cosine),tanY=height/(2*focal);
+    let run=null,end=0;
+    for(const batch of this.batches){
+      batch.drawnTile=null;
+      const {first,count,finish,x,y,z,radiusX,radiusY,radiusZ}=batch;
       const dx=x-player.x,dz=z-player.z;
       const depth=dx*sine+dz*cosine, projectedRadius=radiusX*absSin+radiusZ*absCos;
-      const far=depth+projectedRadius;
-      if(far<.06 || depth-projectedRadius>200 || Math.abs(dx*cosine-dz*sine)>far*tanX+radiusX*absCos+radiusZ*absSin)continue;
-      gl.uniform1i(this.uniforms.environment,this.batches[i].emissive?0:1);
+      const far=depth+projectedRadius+.001;
+      if(far<.06 || depth-projectedRadius>200.1 ||
+         Math.abs(dx*cosine-dz*sine)>far*tanX+radiusX*absCos+radiusZ*absSin ||
+         Math.abs(y-eye)>far*tanY+radiusY)continue;
+      if(finish)batch.drawnTile=finish.tile;
+      // Bridge short invisible gaps within one material when that saves a draw.
+      if(run && (end===first ? sameSurface(run,batch) : run.slot===batch.slot && first-end<=this.splitThreshold)){
+        end=first+count;
+        continue;
+      }
+      if(run)gl.drawArrays(gl.TRIANGLES,run.first,end-run.first);
+      run=batch;
+      end=first+count;
+      gl.uniform1i(this.uniforms.environment,batch.emissive?0:1);
       if(finish){
-        this.batches[i].drawnTile=finish.tile;
-        gl.bindTexture(gl.TEXTURE_2D,this.worldTexture(this.batches[i].drawnTile));
+        gl.bindTexture(gl.TEXTURE_2D,this.worldTexture(batch.drawnTile));
         gl.uniform3f(this.uniforms.surfaceMean,128/255,128/255,128/255);
         gl.uniform1f(this.uniforms.surfaceStrength,finish.strength);
         gl.uniform2f(this.uniforms.finishResponse,finish.roughness,finish.specular);
-        gl.drawArrays(gl.TRIANGLES,first,count);
         continue;
       }
       gl.uniform2f(this.uniforms.finishResponse,0,0);
-      const surface=(this.world==="depot" && this.surfaceTiles[i]) || this.plainSurface;
+      const surface=(this.world==="depot" && this.surfaceTiles[batch.slot]) || this.plainSurface;
       gl.bindTexture(gl.TEXTURE_2D,surface.texture);
       gl.uniform3fv(this.uniforms.surfaceMean,surface.mean);
       gl.uniform1f(this.uniforms.surfaceStrength,surface.strength);
-      gl.drawArrays(gl.TRIANGLES,first,count);
     }
+    if(run)gl.drawArrays(gl.TRIANGLES,run.first,end-run.first);
 
     if(this.hasWorldNormals)gl.disableVertexAttribArray(this.surfaceNormal);
     gl.uniform1i(this.uniforms.environment,0);

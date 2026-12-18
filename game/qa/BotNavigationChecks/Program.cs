@@ -11,8 +11,15 @@ if (args is ["--ferry-cover", var web, var capture])
 
 if (args.FirstOrDefault() == "--openings")
 {
-    if (args.Length is < 3 or > 5) throw new ArgumentException("Pass the baseline publication, output JSON, optional candidate publication and optional candidate navigation report.");
-    OpeningRaces.Write(args[1], args[2], args.Length >= 4 ? args[3] : null, args.Length == 5 ? args[4] : null);
+    var paths = args[1..];
+    var suite = "openings";
+    if (paths is ["--suite", var name, .. var remaining])
+    {
+        suite = name;
+        paths = remaining;
+    }
+    if (paths.Length is < 2 or > 4) throw new ArgumentException("Pass the baseline publication, output JSON, optional candidate publication and optional candidate navigation report.");
+    OpeningRaces.Write(suite, paths[0], paths[1], paths.ElementAtOrDefault(2), paths.ElementAtOrDefault(3));
     return 0;
 }
 

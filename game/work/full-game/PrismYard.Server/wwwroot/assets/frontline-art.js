@@ -560,6 +560,79 @@ function shutter(id) {
   return m;
 }
 
+// Salvaged equipment sits inside the same unit envelope as the server cover.
+// Circular details compensate for the varying length of each barricade.
+function recoveredScreen(key,block,index) {
+  const m=mesh("frontline-screen-"+index);
+  const aspect=block.h/Math.max(block.w,block.d);
+  const timber=key==="reedline-conservatory", quay=key==="harbor";
+  box(m,"flConcrete",0,.079,0,1,.158,1);
+  box(m,timber?wood:dark,0,.544,0,.976,.794,.79);
+  for(const sign of [-1,1]){
+    box(m,dark,.466*sign,.565,0,.056,.848,.988);
+    box(m,quay?"flChalk":trim,.466*sign,.874,0,.057,.047,.993);
+    // Recessed carrying handles, end straps and rivets on both faces.
+    const end=sign*.497;
+    box(m,ink,end,.674,0,.006,.118,.626);
+    box(m,rim,end,.745,0,.006,.022,.485);
+    for(const y of [.221,.796]){
+      box(m,rim,end,y,0,.006,.055,.972);
+      drum(m,trim,.465*sign,y,0,.012*aspect,.012,.998,6);
+    }
+  }
+  box(m,timber?"flCedar":paint,0,.966,0,.996,.068,.956);
+  if(timber){
+    // A greenhouse shutter, cross-braced and patched with planks from the seed beds.
+    for(let i=0;i<8;i++)box(m,[wood,"flCedar",tarpaulin,paint][(i+index)%4],
+      0,.211+i*.096,0,.874,.087,.821);
+    for(const sign of [-1,1]){
+      const z=sign*.444;
+      strut(m,dark,[-.419,.187,z],[.419,.896,z],.052,.045);
+      for(const x of [-.33,.33])box(m,trim,x,.547,.444*sign,.025,.753,.043);
+      box(m,paint,0,.546,.472*sign,.258*aspect,.286,.036);
+      // Paired leaves mark the seed reserve on both faces.
+      for(const side of [-1,1]){
+        const points=[[0,.48],[.015,.573],[.105,.645],[.093,.545]];
+        face(m,pale,points.map(([x,y])=>[x*aspect*side,y,.493*sign]));
+      }
+      box(m,pale,0,.49,.493*sign,.013*aspect,.109,.006);
+    }
+  }else if(quay){
+    // Worn fenders and a rescue ring bolted to a section of cargo hatch.
+    box(m,paint,0,.555,0,.868,.734,.811);
+    const fender=.23+.09*Math.max(0,aspect-1);
+    for(const x of [-.389,-fender,fender,.389])box(m,ink,x,.552,0,.061,.692,.966);
+    for(const y of [.255,.819])box(m,rim,0,y,0,.867,.041,.974);
+    for(const sign of [-1,1]){
+      const point=(i,r,z)=>[Math.cos(i*Math.PI/10)*r*aspect,.544+Math.sin(i*Math.PI/10)*r,sign*z];
+      for(let i=0;i<20;i++){
+        const stripe=i%5===0?pale:amber;
+        face(m,stripe,[point(i,.118,.491),point(i,.184,.491),point(i+1,.184,.491),point(i+1,.118,.491)]);
+        for(const r of [.118,.184])face(m,i%5===0?trim:paint,
+          [point(i,r,.491),point(i,r,.405),point(i+1,r,.405),point(i+1,r,.491)]);
+      }
+    }
+  }else{
+    // A sluice door with a calibrated sight strip and a copper handwheel.
+    for(const y of [.261,.55,.842])box(m,paint,0,y,0,.877,.077,.838);
+    box(m,ink,-.287,.554,0,.171,.715,.882);
+    box(m,glass,-.318,.553,0,.051,.658,.895);
+    for(let i=0;i<13;i++)box(m,pale,-.257,.256+.049*i,0,i%3===0?.089:.041,.012,.905);
+    box(m,"flChalk",-.318,index%2?.676:.468,0,.062,.037,.919);
+    drum(m,rim,.124,.549,0,.096*aspect,.096,.925);
+    drum(m,trim,.124,.549,0,.04*aspect,.04,.993);
+    for(const sign of [-1,1]){
+      const hub=[.124,.549,.466*sign];
+      const point=i=>[.124+.18*aspect*Math.cos(i*Math.PI/8),.549+.18*Math.sin(i*Math.PI/8),hub[2]];
+      for(let i=0;i<16;i++){
+        strut(m,"flCopper",point(i),point(i+1),.045,.031);
+        if(i%4===0)strut(m,"flCopper",hub,point(i),.03,.026);
+      }
+    }
+  }
+  return m;
+}
+
 // Hang an emergency strip or an optical pickup from an actual ceiling.
 // Do not bridge an open skylight or lower the clearance of an elevated floor.
 function overhead(scene,arena) {
@@ -609,7 +682,10 @@ export function dressSector(base,arena,floorAt=()=>0) {
   if(dressed.has(base))return dressed.get(base);
   const relief=resistance(profile.relief), machine=automaton(profile.machine);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
-  const extra=line.cover.slice(2),shutters=extra.length?[shutter("frontline-screen")]:[];
+  const extra=line.cover.slice(2);
+  const custom=["tideglass-works","reedline-conservatory","harbor"].includes(key);
+  const shutters=custom ? extra.map((block,i)=>recoveredScreen(key,block,i)) :
+    extra.length ? [shutter("frontline-screen")] : [];
   const place=(model,{x,z,w,d,h})=>instance(model.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]);
   const [a,b]=line.cover;
   const size=arena.halfSize, scale=Math.min(1.36,.56+size*.014);
@@ -621,7 +697,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
     materials:{...base.materials,...palette(profile)},
     meshes:[...base.meshes,relief,machine,crossing,horizon,ground,...shutters],
     instances:[...base.instances,place(relief,a),place(machine,b),instance(crossing.id,0,0,0),instance(ground.id,0,0,0),
-      ...extra.map(block=>place(shutters[0],block)),
+      ...extra.map((block,i)=>place(shutters[custom?i:0],block)),
       instance(horizon.id,pose.x+Math.sin(angle)*span,0,pose.z+Math.cos(angle)*span,edge+Math.PI,[scale,scale,scale])]};
   for(const [key,change] of Object.entries(base)){
     if(key.endsWith("Scene")&&typeof change==="function")

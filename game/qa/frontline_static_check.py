@@ -1,0 +1,124 @@
+"""Replay both static renderers against the same final geometry and camera inputs."""
+import argparse
+from functools import partial
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from frontline_render_check import OPEN, write
+
+
+CHECK = """async key => {
+    const {DepotRenderer}=await import('/depot-renderer.js?reference');
+    const {frontlineStops}=await import('/frontline-tour.js');
+    const map=await(await fetch('/api/arena?world='+key)).json();
+    await view.setArena(map);
+    if(!view.depot)throw Error('Expected WebGL');
+    if(!window.reference)window.reference=new DepotRenderer(view.scene,key);
+    else reference.setScene(view.scene,key);
+    if(view.depot.count!==reference.count)throw Error('Geometry changed');
+    const canvas=document.createElement('canvas');
+    canvas.width=480;
+    canvas.height=270;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    const stops=frontlineStops(key,view.scene);
+    // Validate the new floor index against the old full scan on both sides
+    // of exact grid seams, ramp seams and boot contact positions.
+    const {floorMaterialLookup}=await import('/world-renderer.js?reference');
+    const art=await view.art.load();
+    const floor=floorMaterialLookup(await (art.prepareBackground?.()??art),map.walkSurfaces);
+    let floorSamples=0;
+    const check=(x,z)=>{
+        if(floor(x,z)!==view.floorAt(x,z) || floor.heightAt(x,z)!==view.floorAt.heightAt(x,z))
+            throw Error(key+' changed material or height at '+x+','+z);
+        floorSamples++;
+    };
+    for(let x=-map.halfSize;x<=map.halfSize;x+=2)
+        for(let z=-map.halfSize;z<=map.halfSize;z+=2){
+            check(x,z);
+            check(x-.00001,z+.00001);
+            check(x+.42,z-.31);
+        }
+    for(const {x,z,width,depth} of map.walkSurfaces)
+        for(const i of [-.5,0,.5])for(const j of [-.5,0,.5])check(x+i*width,z+j*depth);
+    const deck=view.scene.frontline.walkSurfaces[1];
+    const top={x:deck.x,z:deck.z,y:deck.startY,yaw:stops[1].yaw};
+    const cameras=[...stops,top,{...top,yaw:top.yaw+Math.PI}];
+    const counts=[{draws:0,vertices:0},{draws:0,vertices:0}];
+    function frame(renderer,side,pose,lens,tier){
+        renderer.lastView=null;
+        renderer.environmentDetail=tier;
+        ctx.clearRect(0,0,480,270);
+        const gl=renderer.gl,draw=gl.drawArrays;
+        gl.drawArrays=function(mode,start,count){
+            counts[side].draws++;
+            counts[side].vertices+=count;
+            draw.call(gl,mode,start,count);
+        };
+        try{
+            if(!renderer.draw(ctx,{...pose,id:'observer'},[],pose.yaw,2500,337.5*lens,pose.y+1.33))
+                throw Error('WebGL context lost');
+        }finally{
+            gl.drawArrays=draw;
+        }
+        return new Uint32Array(ctx.getImageData(0,0,480,270).data.buffer);
+    }
+    // Wait for the depot's two independent atlases. Other maps share the same tile cache.
+    if(key==='depot')for(let i=0;i<100 && (!view.depot.atlas || !reference.atlas);i++)
+        await new Promise(resolve=>setTimeout(resolve,25));
+    await new Promise(resolve=>setTimeout(resolve,120));
+    let frames=0,differences=0;
+    for(const [i,pose] of cameras.entries()){
+        for(const [lens,tier] of [[1,1],[1,.5],[1,0],[3,1]]){
+            const before=frame(reference,0,pose,lens,tier);
+            const after=frame(view.depot,1,pose,lens,tier);
+            let diff=0;
+            for(let j=0;j<after.length;j++)if(before[j]!==after[j])diff++;
+            if(diff)throw Error(key+' '+i+' lens '+lens+' tier '+tier+' changed pixels '+diff);
+            differences+=diff;
+            frames++;
+        }
+    }
+    for(const r of [reference,view.depot])if(r.gl.getError()!==r.gl.NO_ERROR)throw Error('WebGL error');
+    return {name:view.scene.atmosphere.name,revision:map.mapRevision,frames,differences,floorSamples,
+        reference:counts[0],candidate:counts[1]};
+}"""
+
+
+def serve_reference(body, route):
+    route.fulfill(body=body, content_type='text/javascript')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('current')
+    parser.add_argument('prior')
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--only', nargs='+')
+    args = parser.parse_args()
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        page = browser.new_page()
+        page.goto(args.current + '/health')
+        for module in ['depot-renderer.js', 'world-renderer.js']:
+            original = page.request.get(f'{args.prior}/{module}')
+            assert original.ok
+            page.route(f'{args.current}/{module}?reference',
+                       partial(serve_reference, original.body()))
+        page.evaluate(OPEN)
+        keys = args.only or page.evaluate("async()=>Object.keys((await import('/assets/sector-profiles.js')).sectors)")
+        if not args.only:
+            assert len(keys) == 24
+        rows = []
+        for key in keys:
+            row = page.evaluate(CHECK, key)
+            rows.append(row)
+            print(row['name'], row['reference'], row['candidate'], flush=True)
+        report = dict(browser=browser.version, frame=[480, 270],
+                      method='Same current scene on both static renderers. Three tour poses and both headings on the deck. Each pose covers High, Balanced, Low and a 3x High view. Compare all RGBA pixels and count submitted triangles by vertex and draw call.',
+                      sectors=rows)
+        args.output.parent.mkdir(exist_ok=True, parents=True)
+        write(args.output, report)
+
+
+if __name__ == '__main__':
+    main()
