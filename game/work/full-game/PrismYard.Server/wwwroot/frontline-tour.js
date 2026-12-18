@@ -278,6 +278,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "saffron-tideworks":[
+    {from:"Clinic case",name:"Open latch",x:0,y:0,z:-10.15,yaw:Math.PI,lowPanel:true,
+      clue:"The red latch is open. Match the scoop’s two ivory stripes to the winch and hoist."},
+    {from:"Hoist hold",name:"Missing vane",x:15,y:0,z:-2,yaw:0,detailHeight:8.58,
+      clue:"The crew took the striped paddle near the top to lower the clinic case by hand."}
+  ],
   "reedline-conservatory":[
     {from:"Reed cuttings",name:"Nursery lamp",x:-20,y:0,z:-2.4,yaw:Math.PI,
       clue:"Three cuttings share the portable bed. Only the middle emergency lamp still glows amber."},

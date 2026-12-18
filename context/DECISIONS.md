@@ -62,6 +62,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Reed](../game/verification/arda-worlds/reed/README.md) links a working lamp above the middle cutting to the remaining amber signal on the machine. Mount the separated cable ends above the glasshouse fan. At the hub they appeared connected on a 320 px display. Retain the original three seed heads, freight sprout, five cells, both crossing lanes and sheltered starts. The inspection camera rises 2.98 m at the shed. The crank and wiring are visual details. Do not infer a combat regression from the single non-firing amber seat in each release. Compare its scheduled actions with the target trace. Tideglass retains all original polygons while grouping the upper-pool reflections by position.
 
+[Vane](../game/verification/arda-worlds/vane/README.md) gives Saffron Tideworks nineteen folded scoops and one bare mount at twelve o’clock. Preserve the original drive ring and salt pan walkway. Use the same two ivory bars on the clinic cradle, hand winch, stalled hoist and bare saddle. The first continuous panel covered actor pixels in the parcel seams. Fit each piece individually. Keep both protected seat pairs and retain the 8.58 m inspection lift for the wheel. The water and new wheel geometry sit beyond the north wall. The Reedline rendering pass keeps all 402 authored polygons.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

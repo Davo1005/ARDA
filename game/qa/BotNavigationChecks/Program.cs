@@ -3,6 +3,18 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--saffron-return", var saffronBuild, var saffronReport])
+{
+    await SaffronReturn.Write(saffronBuild, saffronReport);
+    return 0;
+}
+
+if (args is ["--saffron-encounters", var saffronRooms, var saffronTimes])
+{
+    await EncounterChecks.Write(saffronRooms, saffronTimes, "saffron-tideworks");
+    return 0;
+}
+
 if (args is ["--reedline-return", var reedBuild, var reedReport])
 {
     await ReedlineReturn.Write(reedBuild, reedReport);

@@ -13,9 +13,31 @@ const finishes={
   [shadow]:{color:"#223748"},[wire]:{color:"#e06f34"}
 };
 
-// The repeated shapes sit on the two faces of equipment that already stops players.
+// The crank, fan hubs and round lamps share their painted circle profiles.
+const circles=new Map();
+for(const n of [8,10,12,16]){
+  circles.set(n,Array.from({length:n},(_,i)=>{
+    const a=i*2*Math.PI/n;
+    return [Math.cos(a),Math.sin(a)];
+  }));
+}
+function disk(p,mat,x,y,d,r,n){
+  p.patch(mat,circles.get(n).map(([u,v])=>[x+r*u,y+r*v,d]));
+}
+
+// The front and back of the equipment have matching hoods, cells and straps.
+// Reflect the painted vertices and reverse their winding for the opposite face.
 function mount(m,paint){
-  for(const s of [-1,1])paint(panel(m,([u,v,d])=>[u,v,s*d],s));
+  paint(panel(m,([u,v,d])=>[u,v,-d],-1));
+  const count=m.vertices.length,painted=m.faces.length;
+  for(let i=0;i<count;i++){
+    const [x,y,z]=m.vertices[i];
+    m.vertices.push([x,y,-z]);
+  }
+  for(let i=0;i<painted;i++){
+    const {material,indices}=m.faces[i];
+    m.faces.push({material,indices:indices.map(v=>v+count).reverse()});
+  }
 }
 
 function nursery(p){
@@ -23,15 +45,13 @@ function nursery(p){
   const x=-.281,y=.757;
   p.rect(steel,x,y,.431,.226,.281);
   p.rect(ink,x,y,.432,.211,.26);
-  const ring=(mat,r,d)=>p.patch(mat,Array.from({length:16},(_,i)=>{
-    const a=i*Math.PI/8;
-    return [x+Math.cos(a)*r,y+Math.sin(a)*r*3/2.05,d];
-  }));
+  const ring=(mat,r,d)=>p.patch(mat,circles.get(16).map(([u,v])=>
+    [x+u*r,y+v*r*3/2.05,d]));
   ring(brass,.082,.434);
   ring(teal,.069,.436);
   ring(ink,.051,.438);
   p.brace(cream,x,y,x-.046,y+.036,.019,.44);
-  p.disk(clay,x-.046,y+.036,.443,.02,8);
+  disk(p,clay,x-.046,y+.036,.443,.02,8);
   for(const u of [-.368,-.195]){
     for(const v of [.65,.865])p.rect(ice,u,v,.438,.014,.019);
   }
@@ -109,17 +129,21 @@ function freight(p){
 
 function outage(m){
   const p=panel(m,pt=>pt,1);
+  const arc=Array.from({length:13},(_,i)=>{
+    const a=i*Math.PI/12;
+    return [Math.cos(a),Math.sin(a)];
+  });
   for(const [x,y,r,z] of [[-13,3.2,6.8,-4],[12,4,6.1,-5],[0,4.7,7.9,-1]]){
     // Follow the three existing fan roofs, leaving their panes and radial iron ribs intact.
+    const pos=([u,v],d)=>[x+d*u,y+d*v,z+.17];
     for(let n=0;n<12;n++){
-      const a=n*Math.PI/12,b=(n+1)*Math.PI/12;
-      const pos=(theta,d)=>[x+d*Math.cos(theta),y+d*Math.sin(theta),z+.17];
+      const a=arc[n],b=arc[n+1];
       p.patch(teal,[pos(a,r*.64),pos(a,r*.686),pos(b,r*.686),pos(b,r*.64)]);
       if(n%2)p.brace(steel,x,y,...pos(a,r-.42).slice(0,2),.125,z+.19);
     }
-    p.disk(ink,x,y,z+.24,r*.233,16);
-    p.disk(brass,x,y,z+.27,r*.184,16);
-    p.disk(teal,x,y,z+.31,r*.136,12);
+    disk(p,ink,x,y,z+.24,r*.233,16);
+    disk(p,brass,x,y,z+.27,r*.184,16);
+    disk(p,teal,x,y,z+.31,r*.136,12);
     for(const s of [-1,1]){
       const u=x+s*r*.55;
       p.rect(ink,u,.5+(y-1.2)/2,z+.22,r*.53,y-1.2);
@@ -151,23 +175,34 @@ function outage(m){
   p.rect(ink,0,2.04,-.52,3.32,2.76);
   p.rect(steel,0,2.04,-.45,2.98,2.37);
   p.rect(ink,0,2.04,-.41,2.46,1.83);
-  p.disk(pulse,0,2.04,-.32,.727,12);
-  p.disk(cream,0,2.04,-.29,.355,10);
+  disk(p,pulse,0,2.04,-.32,.727,12);
+  disk(p,cream,0,2.04,-.29,.355,10);
 }
 
 export function withNurseryPower(scene){
   const meshes=[...scene.meshes],instances=[...scene.instances];
   const mounts=lines["reedline-conservatory"].cover;
+  const fittings=[];
   for(const [i,paint] of [nursery,monitor,freight].entries()){
     const {x,z,w,d,h}=mounts[i];
     const m=mesh(["reed-bed","reed-bank","reed-freight"][i]);
     mount(m,paint);
     meshes.push(m);
-    instances.push(instance(m.id,x,0,z,0,[w,h,d]));
+    fittings.push(instance(m.id,x,0,z,0,[w,h,d]));
   }
   const shed=mesh("reed-shed");
   outage(shed);
   meshes.push(shed);
-  instances.push(instance(shed.id,-62,0,15,Math.PI/2,[.63,.63,.63]));
+  const glasshouse=instance(shed.id,-62,0,15,Math.PI/2,[.63,.63,.63]);
+  const [bed,bank,crate]=fittings;
+  const beside=(id,...parts)=>{
+    const i=instances.findIndex(site=>site.mesh===id);
+    instances.splice(i<0?instances.length:i,0,...parts);
+  };
+  // Submit the fittings alongside the grounds, boardwalk and mounting house.
+  beside("reedline-conservatory-grounds",bank);
+  beside("rl-garden-walk",crate);
+  beside("reedline-sedge-mounting-house",glasshouse);
+  instances.push(bed);
   return {...scene,meshes,instances,materials:{...scene.materials,...finishes}};
 }

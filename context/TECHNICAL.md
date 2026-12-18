@@ -27,6 +27,76 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Vane checks
+
+For the two test servers, give `tools/run_local.py` distinct `--data-dir` directories and use the corresponding `--port`. For a published server, set `ECONOMY_DB_PATH` to a fresh `economy.sqlite3` and `SOCIAL_DB_PATH` to a separate `social.json` in that server’s directory. The ranked store derives `economy.ranked.sqlite3` from the economy path. Use `Identity__Mail__Mode=Loopback` for the local test account. The waiting-room check now verifies that the signed-in profile can load its empty friends list before entering practice.
+
+[Release evidence](../game/verification/arda-worlds/vane/README.md) compares Saffron Tideworks and Reedline Conservatory with Reed (`c0dd448`). Publish the Reed server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Vane on 5081 with separate test profiles. From the Vane repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/vane-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+foreach ($run in @(@('old','saffron-earlier'),@('review','saffron-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    New-Item -ItemType Directory -Path $copy | Out-Null
+    Copy-Item "$(Split-Path $runner)/*" $copy -Recurse
+    Copy-Item "$pub/PrismYard.Server.dll" $copy -Force
+    $clip = if ($run[0] -eq 'old') { 'saffron-prior' } else { 'saffron-return' }
+    dotnet "$copy/BotNavigationChecks.dll" --saffron-return $pub "$report/$clip.json"
+    dotnet "$copy/BotNavigationChecks.dll" --saffron-encounters $pub "$report/$($run[1]).json"
+    $shed = $run[1] -replace "saffron", "reedline"
+    dotnet "$copy/BotNavigationChecks.dll" --reedline-encounters $pub "$report/$shed.json"
+}
+dotnet $runner --reedline-return .local-check/review "$report/reedline-return.json"
+dotnet $runner --moving-sight saffron-tideworks .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight reedline-conservatory .local-check/old .local-check/review "$report/reedline-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/saffron_vane_check.py $old $new $report
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/reedline_power_check.py $old $new "$report/reed-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed saffron-tideworks reedline-conservatory
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/vane/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/vane-bench --world saffron-tideworks --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Compare [Reed](../game/verification/arda-worlds/vane/saffron-prior.json) and [Vane](../game/verification/arda-worlds/vane/saffron-return.json). Only the map revision and server hash differ. Both original seat pairs must stay protected. Crouched amber 5 meets the ramp before the winch when aiming toward cyan 7. In [the visual checks](../game/verification/arda-worlds/vane/saffron.json), verify paddle slots 1 through 19, keep the top saddle empty and retain the gaps between all three parcels. Inspect the hoist and lift plate from both sides.
+
+Run `--openings --suite saffron` on the old checker first. Reuse the generated baseline for the new checker after obtaining its navigation report.
+
+```powershell
+dotnet "$report/saffron-earlier-checker/BotNavigationChecks.dll" --openings --suite saffron .local-check/old "$report/saffron-base.json"
+dotnet $runner .local-check/review/wwwroot "$report/nav.json"
+dotnet $runner --openings --suite saffron "$report/saffron-base.json" "$report/saffron-races.json" .local-check/review "$report/nav.json"
+```
+
+#### Rosevault Canvas follow-up
+
+The [first comparison](../game/verification/arda-worlds/vane/rosevault-fallback.json) used the standard Canvas view and a second view waiting for image decoding. The [repeat](../game/verification/arda-worlds/vane/rosevault-repeat.json) uses the checked-in helper. It opens four pairs of pages in alternating edition order and reports the time for two changing headings in each view. Keep the camera fixed and record browser and GPU settings. The second view can benefit from warm caches. Check pixels independently because the sampled colour count alone cannot establish equality.
+
+```powershell
+python game/qa/rosevault_fallback_check.py $old $new "$report/rosevault-repeat.json"
+```
+
 ### Reed checks
 
 For the two test servers, give `tools/run_local.py` distinct `--data-dir` directories and use the corresponding `--port`. For a published server, set `ECONOMY_DB_PATH` to a fresh `economy.sqlite3` and `SOCIAL_DB_PATH` to a separate `social.json` in that server’s directory. The ranked store derives `economy.ranked.sqlite3` from the economy path. Use `Identity__Mail__Mode=Loopback` for the local test account. The waiting-room check now verifies that the signed-in profile can load its empty friends list before entering practice.

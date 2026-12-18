@@ -1,3 +1,4 @@
+import {withHandHoist} from "./vane.js";
 import {instance} from "../../depot/geometry.js";
 import {buildSaltPanBridge,saltBridgeMaterials} from "./salt-pan-bridge.js";
 import {buildSaltPanVista,saltPanVistaMaterials} from "./salt-pan-vista.js";
@@ -29,4 +30,4 @@ const saltPans={...originalScene,
   explorePlace:{name:"Salt Pan Footbridge",x:-16.5,z:-12,yaw:-Math.PI/2,
     arrivalClue:"Cross the drying pans and look west from the deck for the sluice gates."}
 };
-export const worldScene=addPanDial(withLandmark(addSaltGradingShed(saltPans,plan)));
+export const worldScene=withHandHoist(addPanDial(withLandmark(addSaltGradingShed(saltPans,plan))));
