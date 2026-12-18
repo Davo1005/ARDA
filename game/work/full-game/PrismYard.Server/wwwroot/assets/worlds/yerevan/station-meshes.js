@@ -1,13 +1,21 @@
 // Most Rosevault trim is set into solid masonry. Remove an entire face only
 // when all its vertices are strictly inside another closed axis-aligned box.
 const cubeFaces=[[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[0,1,5,4],[3,7,6,2]];
+function hasBoxFaces(faces,start,first){
+  for(let j=0;j<6;j++){
+    const ring=faces[start+j].indices;
+    if(ring.length!==4)return false;
+    for(let k=0;k<4;k++)if(ring[k]!==first+cubeFaces[j][k])return false;
+  }
+  return true;
+}
+
 function solidBounds(model){
   const bounds=[];
   for(let i=0;i+5<model.faces.length;i++){
     const indices=model.faces[i].indices,first=indices[0];
     if(indices.length!==4 || indices[1]!==first+3 || indices[2]!==first+2 || indices[3]!==first+1)continue;
-    if(!cubeFaces.every((face,j)=>model.faces[i+j].indices.length===4 &&
-      face.every((offset,k)=>model.faces[i+j].indices[k]===first+offset)))continue;
+    if(!hasBoxFaces(model.faces,i,first))continue;
     const p=model.vertices.slice(first,first+8),lo=p[0],hi=p[6];
     if(hi.every((value,k)=>value>lo[k]) && p.every(([x,y,z],j)=>
       x===(cubeFaces[2].includes(j)?lo[0]:hi[0]) && y===(cubeFaces[4].includes(j)?lo[1]:hi[1]) &&
@@ -17,11 +25,33 @@ function solidBounds(model){
   return bounds;
 }
 
+function indexSolids(model){
+  // A buried face must have its first corner inside the enclosing box.
+  // Only visit boxes that touch that corner's one-metre floor cell. Use
+  // floor on both sides so negative coordinates and cell edges agree.
+  const cells=new Map();
+  for(const box of solidBounds(model)){
+    const {lo,hi}=box;
+    for(let x=Math.floor(lo[0]);x<=Math.floor(hi[0]);x++){
+      let column=cells.get(x);
+      if(!column){column=new Map();cells.set(x,column);}
+      for(let z=Math.floor(lo[2]);z<=Math.floor(hi[2]);z++){
+        let cell=column.get(z);
+        if(!cell){cell=[];column.set(z,cell);}
+        cell.push(box);
+      }
+    }
+  }
+  return cells;
+}
+
 function omitInteriors(model){
-  const solids=solidBounds(model);
+  const cells=indexSolids(model);
   const faces=model.faces.filter(face=>{
     const [x,y,z]=model.vertices[face.indices[0]];
-    for(const {lo,hi} of solids){
+    const nearby=cells.get(Math.floor(x))?.get(Math.floor(z));
+    if(!nearby)return true;
+    for(const {lo,hi} of nearby){
       if(x<=lo[0] || x>=hi[0] || y<=lo[1] || y>=hi[1] || z<=lo[2] || z>=hi[2])continue;
       if(face.indices.every(i=>model.vertices[i].every((v,k)=>v>lo[k]+.00003 && v<hi[k]-.00003)))return false;
     }

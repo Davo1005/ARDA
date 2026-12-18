@@ -1,0 +1,369 @@
+{
+  "ticket": "SIGNAL-READ",
+  "baselineCommit": "75efc82",
+  "build": "Transfer server and stock visuals with only the selected collision addition in the scratch candidate.",
+  "serverSha256": "9ba0e3a166c3dcb8c264b9597af511e861e6b6ca21c2337aa6752d8e2fc574da",
+  "baselineLayoutSha256": "0ff3a5747800b863b068f7cdbb23485d2926ea5d8c681e11849ec5cb1529ab7c",
+  "candidateLayoutSha256": "c00c139666049717ec7234d0aafa539debaedb556152704e5e6901160bb7e79d",
+  "switchyardMapRevisions": [
+    "4c25bee6a8ee7043f6a4884c859e4968f999018a931ea219ec2d54062d819820",
+    "f268c87373afa1a80645e14c1f89f4f77362a4bbc6ab235934401ae8b788148c"
+  ],
+  "decision": "Append the 2.4 m service cabinet at the southern end of the existing west-side screen. The 37 delayed moving contacts include no new earlier sightline. The four starting pairs still see along the signed rail.",
+  "geometry": {
+    "sector": "depot",
+    "field": "cover",
+    "append": {
+      "x": -1.2,
+      "z": -1.355,
+      "w": 0.75,
+      "d": 2.4,
+      "h": 1.85
+    },
+    "footprintXZ": [
+      [
+        -1.575,
+        -2.555
+      ],
+      [
+        -0.825,
+        -0.155
+      ]
+    ],
+    "adjoinsAtZ": -0.155,
+    "clearanceFromRailCentreM": 0.825,
+    "spawnsChanged": 0,
+    "existingSolidsChanged": 0,
+    "deckChanges": 0
+  },
+  "openingAudit": {
+    "method": "Each of the 64 Cyan/Amber seat pairs on all 24 maps was checked in both directions with the actual standing torso ray and an aimed server pulse at spawn, on both builds. Coordinates are [x,z]. Each entry below is [Cyan seat, Amber seat, Cyan coordinates, Amber coordinates]; both endpoints see the other in every listed pair.",
+    "pairsPerBuild": 1536,
+    "directionsPerBuild": 3072,
+    "visiblePairsPerBuild": 13,
+    "visibleDirectionsPerBuild": 26,
+    "sectorsFullyScreened": 17,
+    "differences": 0,
+    "inventory": [
+      {
+        "sector": "Switchyard",
+        "pairs": [
+          [
+            1,
+            1,
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          [
+            1,
+            8,
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          [
+            8,
+            1,
+            [
+              0,
+              -13
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          [
+            8,
+            8,
+            [
+              0,
+              -13
+            ],
+            [
+              0,
+              13
+            ]
+          ]
+        ]
+      },
+      {
+        "sector": "Breakwater",
+        "pairs": [
+          [
+            1,
+            1,
+            [
+              0,
+              -8
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        ]
+      },
+      {
+        "sector": "Kiln Arcade",
+        "pairs": [
+          [
+            1,
+            1,
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          [
+            1,
+            8,
+            [
+              0,
+              -16
+            ],
+            [
+              0,
+              29
+            ]
+          ]
+        ]
+      },
+      {
+        "sector": "Opal Viaduct",
+        "pairs": [
+          [
+            1,
+            1,
+            [
+              0,
+              -20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        ]
+      },
+      {
+        "sector": "Saffron Tideworks",
+        "pairs": [
+          [
+            7,
+            3,
+            [
+              5,
+              -29
+            ],
+            [
+              25,
+              7
+            ]
+          ],
+          [
+            7,
+            5,
+            [
+              5,
+              -29
+            ],
+            [
+              28,
+              10
+            ]
+          ]
+        ]
+      },
+      {
+        "sector": "Coil Market",
+        "pairs": [
+          [
+            1,
+            1,
+            [
+              0,
+              -19
+            ],
+            [
+              0,
+              19
+            ]
+          ],
+          [
+            1,
+            8,
+            [
+              0,
+              -19
+            ],
+            [
+              0,
+              24
+            ]
+          ]
+        ]
+      },
+      {
+        "sector": "Resonance",
+        "pairs": [
+          [
+            1,
+            1,
+            [
+              1,
+              -14
+            ],
+            [
+              1,
+              19
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "switchyardRaces": {
+    "protocol": "standing-deck-marks-v1",
+    "method": "All 8×8 opposing seat pairs run twice at 60 Hz, swapping the deck marks. First sight requires the actual torso ray and aimed server pulse. First deck entry requires grounded occupancy. Entries are Cyan, Amber, tied.",
+    "racesPerBuild": 128,
+    "baseline": {
+      "medianFirstSightSeconds": 1.767,
+      "medianFirstDeckSeconds": 3.683,
+      "firstEntries": [
+        64,
+        63,
+        1
+      ]
+    },
+    "selected": {
+      "medianFirstSightSeconds": 1.892,
+      "medianFirstDeckSeconds": 3.7,
+      "firstEntries": [
+        64,
+        64,
+        0
+      ]
+    },
+    "later": 37,
+    "unchanged": 91,
+    "earlier": 0,
+    "delayedRacesMedianDelaySeconds": 1.733,
+    "maximumDelaySeconds": 4.283,
+    "tickZeroContactsPerBuild": 8
+  },
+  "movement": {
+    "method": "Actual 60 Hz Player.Move rail traces on both publications’ equivalent geometry; exact per-frame comparisons. Separate native SoloCamera walk/run/crouch traces start from both authored approaches. The all-map signed walk replay excludes the code-defined depot, covered separately by its signed rails.",
+    "railRoundTrips": 34,
+    "railTripsWithEveryFrameIdentical": 34,
+    "railFramesIdentical": 65809,
+    "eachSeatToBothRampToesAndAcross": 32,
+    "groundBypassTeams": [
+      {
+        "team": "cyan",
+        "rampEntry": {
+          "x": -3,
+          "z": -4.25
+        },
+        "rampExit": {
+          "x": -3,
+          "z": 4.25
+        },
+        "returnHeightM": 0
+      },
+      {
+        "team": "amber",
+        "rampEntry": {
+          "x": -3,
+          "z": 4.25
+        },
+        "rampExit": {
+          "x": -3,
+          "z": -4.25
+        },
+        "returnHeightM": 0
+      }
+    ],
+    "allWorldsWithTwoPhysicalBypasses": 24,
+    "matchingDirectedSignedWalks": 286,
+    "matchingSignedWalkFrames": 196022,
+    "crossingApproachesAndStances": 6,
+    "matchingSwitchyardCrossingFrames": 654
+  },
+  "bots": {
+    "method": "Candidate server assembly and world assets, authoritative 60 Hz navigation plus separately timed rooms with console-added bots and a stationary host.",
+    "worlds": 24,
+    "navigationTrips": 2368,
+    "botRooms": 31,
+    "errors": 0,
+    "switchyardTrips": 32,
+    "switchyardAlternateLaneCells": 42,
+    "switchyardStalledRouteReplanned": true,
+    "switchyardReachableCover": true,
+    "switchyardClassic": {
+      "bots": 3,
+      "elapsedSeconds": 4.176,
+      "botsUsingDevice": 3,
+      "travelMetres": [
+        15.607,
+        14.204,
+        9.095
+      ],
+      "highestScore": 2
+    }
+  },
+  "diagnostics": {
+    "placementsTestedOffAxis": 66,
+    "centreControl": {
+      "screen": {
+        "x": 0,
+        "z": 0,
+        "w": 0.48,
+        "d": 0.65,
+        "h": 1.85
+      },
+      "openingPairs": 0,
+      "straightRailStoppedAtXZ": [
+        0,
+        -0.775
+      ],
+      "reason": "All four direct rays lie on x=0 from z=−13 to +13 inside the protected straight route. A ground-supported solid there also intersects the 0.45 m player radius."
+    },
+    "longerScreen": {
+      "screen": {
+        "x": -1.2,
+        "z": -1.53,
+        "w": 0.75,
+        "d": 2.75,
+        "h": 1.85
+      },
+      "outcome": {
+        "medianFirstSightSeconds": 1.942,
+        "medianFirstDeckSeconds": 3.95,
+        "firstEntries": [
+          64,
+          64,
+          0
+        ]
+      },
+      "extraMedianDeckSecondsVsBaseline": 0.267,
+      "decision": "The extra 0.35 m delayed median sight another 0.050 s versus the selected cabinet, but added 0.250 s to its median deck entry."
+    }
+  },
+  "limits": "A later first sight on moving approaches does not change the open rail at spawn. Automated races use fixed marks and a shared navigator. The bot room samples a single player arrangement. Human perception, match outcomes and final custom art were outside this scratch geometry test."
+}

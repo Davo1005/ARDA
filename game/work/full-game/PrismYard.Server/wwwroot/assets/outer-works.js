@@ -24,7 +24,7 @@ function workshop(m){
     rect(mat,x,y,z,w,h);
     face(m,mat,[[l,y,q],[l,y,z],[l,t,z],[l,t,q]]);
     face(m,mat,[[r,y,z],[r,y,q],[r,t,q],[r,t,z]]);
-    face(m,roof,[[l,t,z],[r,t,z],[r,t,q],[l,t,q]]);
+    if(roof)face(m,roof,[[l,t,z],[r,t,z],[r,t,q],[l,t,q]]);
     if(y>0)face(m,mat,[[l,y,q],[r,y,q],[r,y,z],[l,y,z]]);
   }
   // Use a closed profile so the shoulder still reads from either corner of the map.
@@ -47,7 +47,8 @@ function saltElevator({block,rect,vessel,brace}){
     rect(iron,x,2,-1.53,1.42,h-5);
     rect(lit,x,2.28,-1.43,.48,h===15?3.4:6.1);
   }
-  block(steel,16,-1,-2.7,6.1,22,6);
+  // The tower cap hides this roof from inside the play area.
+  block(steel,16,-1,-2.7,6.1,22,6,null);
   for(let j=0;j<3;j++)rect(iron,14.3+j*1.71,0,-2.59,.96,15.73);
   block(iron,16,20.78,-1.68,7.26,1.07,7.53);
   rect(iron,14.07,21,-2,.24,3.52);
@@ -331,6 +332,10 @@ export function addOuterWorks(scene,arena){
       W:[-distance,offset,Math.PI/2],E:[distance,offset,-Math.PI/2]
     }[edge];
     scene.meshes.push(m);
-    scene.instances.push(instance(m.id,x,0,z,yaw,[scale,scale,scale]));
+    const site=instance(m.id,x,0,z,yaw,[scale,scale,scale]);
+    // Keep the distant elevator and collectors at opposite ends of the static
+    // buffer. The north panels retain their draw order against the skyline.
+    if(build===saltElevator)scene.instances.unshift(site);
+    else scene.instances.push(site);
   }
 }

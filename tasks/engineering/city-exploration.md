@@ -656,10 +656,20 @@ CO accepted the [24-sector review](../../game/verification/arda-worlds/transfer/
 | COIL-SUBMISSIONS | Rendering · QA | [Grouped paving finishes](../../game/verification/arda-worlds/transfer/coil.json) took 907 calls down to 779 over 20 views. Rail pier occlusion, shadows and storefront pixels matched. |
 | OUTER-WORKS | Art · Level design | [Eleven landmarks](../../game/verification/arda-worlds/transfer/perimeter.json) remain at least 6.218 m beyond ten play areas. The 48 crossing clues describe the view in each direction. All 286 recorded walks and 144 crossing tests passed. |
 
+## Sill · December 18
+
+CO accepted the [release review](../../game/verification/arda-worlds/sill/README.md). See the [crossing](../../game/verification/arda-worlds/sill/index.html#1) and [reproduction steps](../../context/TECHNICAL.md#sill-checks).
+
+| Ticket | Owner and review | Result |
+|---|---|---|
+| ROSE-IMPORT | Rendering · QA | [Six fresh contexts per build](../../game/verification/arda-worlds/sill/startup.json) gave median mesh preparation of 93.90 → 25.15 ms. The [35 ordered meshes, shadows and 16-seat actor samples](../../game/verification/arda-worlds/sill/rose.json) match. First-frame timing is sensitive to other GPU work. |
+| SALT-DISTANCE | Art · Rendering | [Southern elevator](../../game/verification/arda-worlds/sill/salt.json) saved 3,102 vertices at the same 129 calls across 20 views. Preserve collector order. A rejected ordering changed eight pixels. Without multi-draw the selected version saves 16 calls and submits 16,098 more vertices. |
+| SIGNAL-READ | Level design · QA | A 2.4 m cabinet shields the ramp without blocking the centre rail. [Screen tests](../../game/verification/arda-worlds/sill/cabinet.json) cover three levels of detail. [Opening trials](../../game/verification/arda-worlds/sill/nav.json) showed 37 later contacts and none earlier, with 64 first entries per side. Four spawn pairs still see one another. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| ROSE-IMPORT | Rendering · QA | Recheck the [87.9 ms station preparation sample](../../game/verification/arda-worlds/transfer/rose.json) with six fresh browser contexts per build. Separate the carriage from masonry. Compare first playable frame and mesh preparation. Keep the same station pixels, shadows, actor masks, luggage clearance and signed walks. |
-| SALT-DISTANCE | Art · Rendering | The salt works added 28,515 submitted vertices across 20 views, the largest increase in this review. Inspect the rear faces of the bins and collectors. Preserve the level strips, missing panels and shadows at all three detail settings and 3×. |
-| SIGNAL-READ | Level design · QA | Review the [13 remaining exposed pairs](../../game/verification/arda-worlds/transfer/balance.json) from both ends, starting at Switchyard. Try a sight screen outside the signed walks. Ship only with improved first sight, working bypasses, unchanged path frames and paired bot races. |
+| SAFFRON-SIGHT | Level design · Navigation | Test both lines from cyan seat 7 to amber seats 3 and 5 at Saffron Tideworks. Try a human salvage hoist beside the brine channel. Reduce exposure in both directions, preserve all authored walks, both bypasses and device use, and run the saffron race suite. |
+| SALT-FALLBACK | Rendering · QA | Profile the additional 16,098 vertices on hardware without multi-draw. Test a tighter range around the southern elevator. Keep the level markings, the missing panels and identical full-size shadows. |
+| KILN-RETURN | Art · Gameplay | Review the two visible pairs along the centre of Kiln Arcade. Compare a damaged casting trolley at the edge of the route with a clear central path. Test the furnace skyline and player contrast from both sides before changing cover. |

@@ -8,7 +8,7 @@ CO coordinates the team in the founder's single visible chat and reports in Arme
 
 Verify both teams' routes, cover and collisions, bot movement, sightlines, rendering costs and before/after views. Record the results and remaining limits with the task. Push verified game and context changes together to GitHub under the founder's standing instruction. Public game hosting remains separate.
 
-The [Transfer release](../game/verification/arda-worlds/transfer/README.md) clears the Rosevault crossing, gives every approach a landmark clue and adds scenery beyond ten arena boundaries. Keep Loom’s collision layout, bot acquisition distance and movement rules. Six [Dyer’s Cut observations](../game/verification/arda-worlds/transfer/contact.json) traced quiet openings to range and occlusion along active patrols. The longer range trial stayed in an isolated test. Rendering will measure station loading separately from steady play.
+The [Sill release](../game/verification/arda-worlds/sill/README.md) adds a covered position beside the Switchyard tram and keeps the straight rail open. An on-axis panel stopped the signed walk. The chosen position delayed first sight in 37 of 128 moving races while retaining the four exposed spawn pairs. Station preparation now checks nearby structures. Salt Archive keeps the original collector order to preserve the skyline. Review the [remaining sightlines](../game/verification/arda-worlds/sill/nav.json) starting with Saffron Tideworks.
 
 ## December 15 city work
 

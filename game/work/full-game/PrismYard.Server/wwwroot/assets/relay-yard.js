@@ -6,10 +6,75 @@ const iron="flIron", steel="flSteel", black="flRubber", alloy="flAluminium",
   red="relayOxideSteel", cream="relayCanvas", gold="flChalk", glass="flGlass",
   paint="flPaintSteel", ice="flFrost", glow="flGlow", lamp="flLamp", timber="flTimber";
 
+// The tram crew rebuilt the end of the barrier around a traction cabinet.
+// Its outer shell, feet and lid use the full collision envelope. The exposed
+// end faces the approach from the workshop, the other end meets the tram.
+function tractionCabinet(m){
+  box(m,iron,0,.51,0,.984,.916,.81);
+  box(m,black,0,.057,0,1,.114,1);
+  box(m,red,0,.964,0,1,.072,1);
+  box(m,steel,0,.904,0,.998,.052,.94);
+  for(const s of [-1,1]){
+    const panel=(mat,x,y,z,w,h,d)=>box(m,mat,x,y,s*z,w,h,d);
+    function decal(mat,z,points){
+      const corners=points.map(([x,y])=>[x,y,s*z]);
+      face(m,mat,s>0?corners:corners.reverse());
+    }
+    function stripe(mat,x,y,z,w,h){
+      decal(mat,z,[[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]]);
+    }
+    for(const x of [-.47,-.143,.47])panel(steel,x,.495,.438,.048,.766,.11);
+    panel("relayBlueSteel",-.306,.498,.416,.27,.752,.046);
+    for(let i=0;i<7;i++)panel(iron,-.306,.215+i*.049,.45,.197,.024,.044);
+    // The manual bypass has been thrown. Its severed pair of lines used
+    // to run from the inspection head to the automated relay.
+    panel(black,-.306,.69,.453,.176,.225,.038);
+    stripe(cream,-.306,.722,.474,.029,.122);
+    panel(gold,-.306,.641,.485,.113,.066,.028);
+    panel(red,.151,.496,.418,.559,.745,.054);
+    stripe(cream,.151,.69,.447,.555,.28);
+    stripe(iron,.151,.69,.45,.292,.212);
+    for(const [radius,depth,mat] of [[.112,.454,alloy],[.093,.46,black],[.064,.464,glass],[.031,.467,glow]]){
+      const ring=[];
+      for(let i=0;i<12;i++){
+        const angle=i*Math.PI/6;
+        ring.push([.151+radius*.77*Math.cos(angle),.69+radius*Math.sin(angle)]);
+      }
+      decal(mat,depth,ring);
+    }
+    // A scrap of yellow insulation tape masks the lens on the deck side.
+    if(s<0)decal(gold,.471,[[.008,.616],[.047,.548],[.292,.775],[.246,.833]]);
+    for(const x of [.038,.246]){
+      stripe(black,x,.44,.449,.037,.21);
+      panel(alloy,x,.505,.465,.057,.065,.037);
+      panel(black,x,.37,.465,.057,.034,.037);
+      const end=x===.038?.106:.282;
+      strut(m,x===.038?gold:black,[x,.36,s*.467],[end,.271,s*.469],.016);
+      strut(m,x===.038?gold:black,[end,.271,s*.469],[end-.024,.207,s*.469],.016);
+    }
+    stripe(iron,.156,.148,.451,.521,.033);
+    for(const x of [-.47,-.143,.47])for(const y of [.18,.823])stripe(alloy,x,y,.496,.019,.025);
+  }
+  // Toward the free end, a grab bar above diagonal warning bands.
+  box(m,red,.488,.493,0,.016,.75,.79);
+  for(const z of [-.326,.326])box(m,iron,.492,.679,z,.014,.35,.073);
+  box(m,black,.494,.679,0,.008,.211,.58);
+  box(m,cream,.495,.679,0,.01,.049,.64);
+  for(const z of [-.326,.326])for(const y of [.557,.799])
+    face(m,alloy,[[.5,y-.012,z-.024],[.5,y+.012,z-.024],[.5,y+.012,z+.024],[.5,y-.012,z+.024]]);
+  box(m,iron,.494,.31,0,.008,.231,.78);
+  for(let j=0;j<3;j++){
+    const z=-.363+j*.238;
+    face(m,gold,[[.5,.218,z],[.5,.399,z+.1],[.5,.399,z+.212],[.5,.218,z+.112]]);
+  }
+  return m;
+}
+
 export function relayScreen(key,block,index) {
   const m=mesh("frontline-screen-"+index);
   const width=Math.max(block.w,block.d);
   const cab=key==="depot";
+  if(cab && index===5)return tractionCabinet(m);
   const count=Math.max(1,Math.round(width/(cab?1.31:1.12)));
   const bay=.9/count;
   // The sill, crown and end caps define the exact hit boundary. The recesses

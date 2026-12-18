@@ -89,7 +89,7 @@ const returnDistances={
 // are directions for Explore. They never appear over an active match.
 const crossingClues={
   depot:["Keep the red carriage on your left. The signal box is straight ahead.",
-    "Look for the truss behind the booth. The crane clock hangs above the gap."],
+    "The tram crew taped over the scanner on your right. Follow the ramp to the signal box."],
   observatory:["The patched aerial stands beyond the blue shelter. Keep the dish on your right.",
     "Follow the snow fence toward the split in the ridge."],
   harbor:["The tug feeds the tank past the mooring posts. Look for the hose over the water.",
