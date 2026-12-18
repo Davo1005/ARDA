@@ -112,7 +112,8 @@ function folio(p,x,y,r){
   p.fill(rust,51,[[x-.061*r,y+.37*r],[x+.061*r,y+.37*r],[x+.061*r,y-.546*r],[x-.061*r,y-.665*r]]);
 }
 
-function archive(m,detail,drum){
+function archive(m,detail,drum,scene){
+  scene.fitBookmark(m,scene.meshes);
   // The library's brick frontage follows the original barrel vault. The
   // opening at x=-6 retains all four metres of the old south door.
   const front=panel(detail,0,0,-10.20,-1);

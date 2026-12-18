@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 18 · Semaphore**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/semaphore/README.md)։
+**2026 թ. դեկտեմբերի 18 · Bookmark**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/bookmark/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Switchyard-ը](http://127.0.0.1:5081/?world=depot)։ **Skip → Explore world → Visit front line → Crew mark → Taped lens → Last tram → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Cinder Library-ն](http://127.0.0.1:5081/?world=cinder-library)։ **Skip → Explore world → Visit front line → Machine log → Patched window → Index fault → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր CINDER-BOOKMARK-ից, ապա անցիր SWITCHYARD-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր KESTREL-LAMP-ից, ապա անցիր CINDER-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Cinder Library](http://127.0.0.1:5081/?world=cinder-library) քարտեզն է։** Գտիր ոսկեգույն էջանիշով գիրքը, որտեղ կազմարարները թաքցրել են ռադիոհաղորդումների ժամերը։ Ցույց տուր՝ ինչպես է այդ գիրքը վրիպել ԱԲ-ի հաշվառումից։ Ստուգիր գրադարակը, վնասված ալեհավաքը և երկու թիմերի ճանապարհը դեպի գմբեթ։ Հետո չափիր Switchyard-ի նոր դետալների բեռնվածությունը։ [Ստուգման հրամաններ](TECHNICAL.md#semaphore-checks)։
+**Հաջորդը [Kestrel Cableway](http://127.0.0.1:5081/?world=kestrel-cableway) քարտեզն է։** Կանգ առած խցիկում ուղևորները լապտերով ազդանշան են տալիս փրկարարներին։ Ցույց տուր՝ ինչպես են փրկարարներն ու ԱԲ-ի դիտարկման սարքը նույն լույսը նկատում հակառակ կողմերից։ Ստուգիր ճոպանի միացումները, փրկարարական արկղերն ու ճանապարհը դեպի կայարան։ Հետո չափիր Cinder Library-ի սալահատակի ու գրքերի նոր դետալների բեռնվածությունը։ [Ստուգման հրամաններ](TECHNICAL.md#bookmark-checks)։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -102,7 +102,13 @@ Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փոր�
 - **Visit front line → Visit crossing → Visit machine → Machine log → Raised signal** ճանապարհով անցիր սաթագույն կողպեքից մինչև [ժամացույցն ու սեմաֆորը](../game/verification/arda-worlds/semaphore/raised-signal-320.jpg)։ **Rail lock** կոճակով վերադարձիր կայանի մոտ։
 - [128 փորձերում](../game/verification/arda-worlds/semaphore/switchyard-return.json) թիմերից յուրաքանչյուրը 64 անգամ առաջինը հասավ բարձր անցմանը։ Բոլոր փորձերում պահպանվեց հակառակորդին առաջին անգամ տեսնելու պահը։ [Breakwater-ի](../game/verification/arda-worlds/semaphore/breakwater-cost.json) 20 դիտանկյունում 5 400-ով պակաս գագաթ է մշակվում։
 
-[Նոր ալբոմը](../game/verification/arda-worlds/semaphore/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/semaphore/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/drawdown/index.html)
+**Անհետացած հատորը։** [Cinder Library-ում](http://127.0.0.1:5081/?world=cinder-library) ԱԲ-ն չորս գիրք է հաշվել։ Կազմարարները հինգերորդում թաքցրել են ռադիոհաղորդումների ժամերը։ Ընթերցասրահի դիմացի քարե սալահատակը զարդարված է ութաթև աստղերով։
+
+- **Visit front line → Machine log → Patched window** ճանապարհով գնա հաշվիչից մինչև [տախտակներով ամրացված պատուհանը](../game/verification/arda-worlds/bookmark/patched-window-320.jpg)։ Գտիր ոսկեգույն էջանիշը և **Index fault** կոճակով վերադարձիր հաշվիչի մոտ։
+- **Visit front line → Visit crossing → Visit outpost → Crew mark → Empty shelf** ճանապարհով գնա ռադիոյից մինչև [գրադարակը](../game/verification/arda-worlds/bookmark/empty-shelf-320.jpg)։ Վերևի միջին բաժնում երևում են չորս բաց պիտակներն ու հինգերորդ գրքի դատարկ տեղը։ **Binders’ stamp** կոճակով վերադարձիր ռադիոյի մոտ։
+- [Երկու թիմերի ստուգումը](../game/verification/arda-worlds/bookmark/cinder-return.json) ներառում է չորս դռներով 128 գնալ-վերադարձ ու բոտերի 34 հատված։ Մեկնարկին հակառակորդներն իրար չեն տեսնում։ [Switchyard-ի](../game/verification/arda-worlds/bookmark/switchyard-cost.json) 20 դիտանկյան համար մշակվող գագաթների թիվը նվազել է 1 200-ով։
+
+[Նոր ալբոմը](../game/verification/arda-worlds/bookmark/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/bookmark/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/semaphore/index.html)
 
 Երկու ուղղություններով ստուգել ենք 24 անցումները՝ քայլելով, վազելով ու կքանստած։ Պահպանվել են 286 գրանցված երթուղիների 196 022 կադրերի շարժումները։ Ստուգել ենք 384 մեկնարկային դիրք, 2 368 բոտային երթուղի ու 31 խաղասենյակ։ Ֆոնն ու քայլերը սկզբում լուռ են։ Խաղացողի ընտրությունը պահպանվում է նույն դիտարկիչում։ Մարդկանց խաղերի արդյունքները դեռ չենք չափել։
 

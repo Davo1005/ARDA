@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--cinder-return", var cinderBuild, var cinderReport])
+{
+    await CinderReturn.Write(cinderBuild, cinderReport);
+    return 0;
+}
+
 if (args is ["--switchyard-return", var switchyardBuild, var switchyardReport])
 {
     await SwitchyardReturn.Write(switchyardBuild, switchyardReport);

@@ -91,7 +91,9 @@ function departure(m){
   // Its lowest bracket is above both the deck and the moving player.
   const at=t=>[-.81-1.89*t,3.82+1.28*t,0];
   strut(m,iron,[-.81,3.82,0],[0,4.265,0],.21,.316);
+  m.faces.pop(); // The back of the bracket is inside the drum and pivot.
   strut(m,steel,[-.81,3.82,0],[-.81,4.789,0],.168,.311);
+  m.faces.splice(m.faces.length-4,1); // The inward face meets the pivot and clock drum.
   strut(m,red,at(.02),at(1),.326,.267);
   for(const [t,mat] of [[.63,cream],[.9,gold]])strut(m,mat,at(t),at(t+.098),.34,.281);
   strut(m,iron,at(.71),[-.801,4.059,0],.047);
@@ -114,11 +116,15 @@ function departure(m){
 }
 
 function fitSemaphore(m,models){
+  const foundry=models.find(model=>model.id==="frontline-foundry");
+  // Keep the two lock plates together ahead of the siding cabinet body.
+  const cabinet=foundry.faces.splice(0);
   for(const side of [-1,1]){
     cab(sidePanel(models,"frontline-salvage",side,2.1,1.45,.95));
     interlock(sidePanel(models,"frontline-screen-5",side,2.4,1.85,.95),side);
     lock(sidePanel(models,"frontline-foundry",side,2.45,1.9,.95));
   }
+  foundry.faces.push(...cabinet);
   departure(m);
 }
 

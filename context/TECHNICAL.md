@@ -27,6 +27,40 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Bookmark checks
+
+[Release evidence](../game/verification/arda-worlds/bookmark/README.md) compares Cinder Library and Switchyard with Semaphore (`06b0d80`). Publish the Semaphore server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Bookmark on 5081 with separate test profiles. From the Bookmark repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/bookmark-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet $runner --cinder-return .local-check/review "$report/cinder-return.json"
+dotnet $runner --switchyard-return .local-check/review "$report/switchyard-return.json"
+dotnet $runner --moving-sight cinder-library .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight depot .local-check/old .local-check/review "$report/tram-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/cinder_bookmark_check.py $old $new $report
+python game/qa/switchyard_tram_check.py $old $new "$report/tram-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed depot cinder-library harbor
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/bookmark/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/bookmark-bench --world cinder-library --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Run from the repository root for the archived Switchyard contacts. Compare the three shared sectors against [Semaphore](../game/verification/arda-worlds/semaphore/folio-races.json) using the [new folio races](../game/verification/arda-worlds/bookmark/folio-races.json). [Cinder Library](../game/verification/arda-worlds/bookmark/cinder.json) needs four distinct spine groups and four separate machine symbols at both zoom levels. The close-up lens at the mast is elevated. The two new detours stay on the ground. The replay toggles multi-draw on the same Bookmark package.
+
 ### Semaphore checks
 
 [Release evidence](../game/verification/arda-worlds/semaphore/README.md) compares Switchyard and Breakwater with Drawdown (`1fdbbdb`). Publish the Drawdown server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Semaphore on 5081 with separate test profiles. From the Semaphore repository root, use .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.

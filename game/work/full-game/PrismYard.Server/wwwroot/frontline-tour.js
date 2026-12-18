@@ -277,6 +277,12 @@ const crewViews={
 };
 
 const outpostViews={
+  "cinder-library":[
+    {from:"Binders’ stamp",name:"Empty shelf",x:4,y:0,z:-26.4,yaw:0,
+      clue:"Four teal spines with ivory labels fill the upper bay. The fifth slot is empty."},
+    {from:"Index fault",name:"Patched window",x:-1.3,y:0,z:-17,yaw:.43,
+      clue:"A gold ribbon marks the open book in the braced window. This is the copy missing from the index."}
+  ],
   depot:[
     {from:"Last tram",name:"Taped lens",x:-5.8,y:0,z:-2.5,yaw:1.39,
       clue:"The cab with two gold rails passed this scanner. Torn yellow tape covers the lens."},

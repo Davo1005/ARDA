@@ -72,6 +72,13 @@ STOPS = [
     dict(world='depot', city='Switchyard', route_action='Visit machine', route_stop='Assembly arm',
          button='inspect-machine', origin='Rail lock', name='Raised signal',
          position=(1.3, 0, -13.75, -.17), result='raised-signal.json'),
+    dict(world='cinder-library', city='Cinder Library', route_action='Visit outpost', route_stop='Field radio',
+         button='inspect-crew', origin='Binders’ stamp', name='Empty shelf',
+         position=(4, 0, -26.4, 0), result='empty-shelf.json'),
+    dict(world='cinder-library', city='Cinder Library', route_action=None, route_stop='Cinder Library',
+         button='inspect-machine', origin='Index fault', name='Patched window',
+         position=(-1.3, 0, -17, .43), result='patched-window.json',
+         next_action='Visit outpost', next_clues=('Field radio · ',)),
 ]
 
 
@@ -232,6 +239,12 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Raised signal':
         expect(clue).to_contain_text('amber padlock')
         expect(clue).to_contain_text('twin gold rails')
+    if stop['name'] == 'Empty shelf':
+        expect(clue).to_contain_text('Four teal spines')
+        expect(clue).to_contain_text('fifth slot')
+    if stop['name'] == 'Patched window':
+        expect(clue).to_contain_text('gold ribbon')
+        expect(clue).to_contain_text('braced window')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -241,7 +254,7 @@ def inspect(browser, url, output, width, stop):
     phone_frames = []
 
     def record_phone_frame(zoom_level):
-        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot'):
+        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot', 'cinder-library'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
