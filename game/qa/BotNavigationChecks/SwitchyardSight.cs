@@ -6,11 +6,12 @@ using PrismYard.Server;
 internal static class SwitchyardSight
 {
     private const int Rate=60;
-    private static readonly int[] Slots=[0,7];
+    private static readonly int[] LeadSeat = [0];
+    private static readonly int[] LeadAndRearSeats = [0,7];
     private static double R(double x)=>Math.Round(x,4);
     private static Player Spawn(WorldDefinition world,string team,int slot,bool crouch)
     {
-        var body=new Player("Rail observer",team,slot:slot);
+        var body=new Player("Opening observer",team,slot:slot);
         body.Respawn(world);
         body.SetMovementInput(0,0,body.Yaw,crouch,false);
         Check(world,body);return body;
@@ -97,7 +98,7 @@ internal static class SwitchyardSight
                 return new{cyanSeat=ci+1,amberSeat=ai+1,cyanCrouched=cc,amberCrouched=ac,cyanMark=cyanAtA?"A":"B",
                     cyanArrival=cr.DeckTick,amberArrival=ar.DeckTick,endTick=tick,cyanToAmber=cyan.Report(tick),amberToCyan=amber.Report(tick)};
         }
-        throw new InvalidDataException("A Switchyard walker failed to reach its deck mark in 90 s.");
+        throw new InvalidDataException($"A {world.Key} walker failed to reach its deck mark in 90 s.");
     }
 
     private readonly record struct Candidate(int Block,BotPoint Feet,double Distance);
@@ -155,15 +156,19 @@ internal static class SwitchyardSight
             start,nearestSolid=new{blockIndex=lower,solid=world.Blocks[lower],faceMetres=R(nearestFace)},shelter=cover};
     }
 
-    internal static async Task Write(string publication,string output)
+    internal static Task Write(string publication,string output) => Measure(publication,output,"depot",LeadAndRearSeats,LeadAndRearSeats);
+    internal static Task WriteCoil(string publication,string output) => Measure(publication,output,"tokyo",LeadSeat,LeadAndRearSeats);
+    internal static Task WriteBreakwater(string publication,string output) => Measure(publication,output,"harbor",LeadSeat,LeadSeat);
+
+    private static async Task Measure(string publication,string output,string key,int[] cyanSlots,int[] amberSlots)
     {
         static string Hash(string path)=>Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
         var sha=Hash(Path.Combine(publication,"PrismYard.Server.dll"));
         if(sha!=Hash(typeof(Player).Assembly.Location))throw new InvalidDataException("Load this publication's server DLL.");
-        var web=Path.Combine(publication,"wwwroot");var world=new WorldCatalog(web).Get("depot");
+        var web=Path.Combine(publication,"wwwroot");var world=new WorldCatalog(web).Get(key);
         var mesh=await BotNavigationMesh.Load(world);var deck=world.Frontline!.WalkSurfaces.Single(s=>s.StartY>0&&s.StartY==s.EndY);
         var motion=new List<object>();var shelters=new List<object>();
-        foreach(var ci in Slots)foreach(var ai in Slots)foreach(var cc in new[]{false,true})foreach(var ac in new[]{false,true})
+        foreach(var ci in cyanSlots)foreach(var ai in amberSlots)foreach(var cc in new[]{false,true})foreach(var ac in new[]{false,true})
         {
             foreach(var atA in new[]{true,false})motion.Add(Pair(world,mesh,deck,ci,ai,cc,ac,atA));
             var c=Spawn(world,"cyan",ci,cc);var a=Spawn(world,"amber",ai,ac);
@@ -173,6 +178,6 @@ internal static class SwitchyardSight
             method="Native grounded BotRoute steering to opposite quarter-deck marks, repeated after swapping marks. Each direction is aimed before sampling. Records extend through both first deck entries. Initial exposure ends on the first blocked aimed pulse tick. Shelter trials keep the opponent at spawn and sample all solid faces at <=10 cm spacing, 2.5 cm beyond player-radius clearance. The shortest successfully walked route to an adjacent point screened by that solid is reported.",motion,shelters};
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
         File.WriteAllText(output,JsonSerializer.Serialize(report,new JsonSerializerOptions(JsonSerializerDefaults.Web){WriteIndented=true,NewLine="\n"})+"\n");
-        Console.WriteLine($"Switchyard: {motion.Count} paired motion traces, {shelters.Count} shelter walks.");
+        Console.WriteLine($"{world.Key}: {motion.Count} paired motion traces, {shelters.Count} shelter walks.");
     }
 }

@@ -40,29 +40,30 @@ internal static partial class OpeningRaces
         }
     }
 
-    internal static async Task CompareMovingSight(string key, string baseline, string candidate, string output, bool boarding = false)
+    internal static async Task CompareMovingSight(string key, string baseline, string candidate, string output, bool boarding = false, bool courier = false)
     {
         const int ticks = 6 * Rate;
         var before = new WorldCatalog(Path.Combine(Path.GetFullPath(baseline), "wwwroot")).Get(key);
         var after = new WorldCatalog(Path.Combine(Path.GetFullPath(candidate), "wwwroot")).Get(key);
         var originalMesh = await BotNavigationMesh.Load(before);
         var revisedMesh = await BotNavigationMesh.Load(after);
-        // The boarding comparison deliberately changes four origins. Preserve
-        // the fixed-track comparison for all other releases and commands.
-        bool BoardingSeat(int index) => boarding && index % 8 is 0 or 7;
-        if (boarding)
+        // Only the two paired relocation checks can change first contact
+        // while reducing total exposure. Lock each to its exact starts.
+        bool SignedSeat(int index) => courier ? index == 0 : boarding && index % 8 is 0 or 7;
+        var compareStarts = boarding || courier;
+        if (compareStarts)
         {
-            if (key != "depot" || !before.Blocks.SequenceEqual(after.Blocks) ||
+            if (key != (courier ? "tokyo" : "depot") || !before.Blocks.SequenceEqual(after.Blocks) ||
                 !before.WalkSurfaces.SequenceEqual(after.WalkSurfaces))
-                throw new InvalidDataException("The rail test requires the same yard and crossing.");
+                throw new InvalidDataException("Relocated starts require the same cover and crossing.");
             for (var seat = 0; seat < 16; seat++)
             {
                 var team = seat < 8 ? "cyan" : "amber";
                 var a = before.Spawn(team, seat % 8);
                 var b = after.Spawn(team, seat % 8);
-                var valid = BoardingSeat(seat)
-                    ? a.X == 0 && b == (2.15, a.Z, a.Yaw)
-                    : a == b;
+                var valid = !SignedSeat(seat) ? a == b
+                    : courier ? a == (0, -19, 0) && b == (3.6, -18.4, 0)
+                    : a.X == 0 && b == (2.15, a.Z, a.Yaw);
                 if (!valid) throw new InvalidDataException($"Unexpected start for {team} seat {seat % 8 + 1}.");
             }
         }
@@ -89,18 +90,21 @@ internal static partial class OpeningRaces
                 {
                     if (!newLane.MovedFrom(oldLane, seat)) continue;
                     positionChanges++;
-                    if ((relocated && seat == 0) || BoardingSeat(seat)) relocatedSamples++;
+                    if ((relocated && seat == 0) || SignedSeat(seat)) relocatedSamples++;
                 }
                 for (var i = 0; i < 8; i++)
                 for (var j = 0; j < 8; j++)
                 {
                     var a = original[i, j, tick] = (byte)oldLane.Directions(i, j);
                     var b = revised[i, j, tick] = (byte)newLane.Directions(i, j);
-                    if (boarding)
+                    if (compareStarts)
                     {
-                        if (tick == 0 && (b != 0 || a != (BoardingSeat(i) && BoardingSeat(j) ? 3 : 0)))
-                            throw new InvalidDataException("Expected exactly four exposed pairs before boarding and none after.");
-                        if (!BoardingSeat(i) && !BoardingSeat(j) && a != b)
+                        var open = SignedSeat(i) && j is 0 or 7;
+                        if (tick == 0 && (b != 0 || a != (open ? 3 : 0)))
+                            throw new InvalidDataException("Unexpected original or remaining open pair.");
+                        if (courier && tick < Rate && i == 0 && b != 0)
+                            throw new InvalidDataException("Courier left cover during the first second.");
+                        if (!SignedSeat(i) && !SignedSeat(j + 8) && a != b)
                             throw new InvalidDataException("Unmoved pair changed its sightline.");
                     }
                     for (int bit = 1; bit <= 2; bit <<= 1)
@@ -113,7 +117,7 @@ internal static partial class OpeningRaces
                 }
             }
 
-            if (boarding)
+            if (compareStarts)
             {
                 foreach (var end in new[] { Rate, ticks })
                 {
@@ -155,13 +159,13 @@ internal static partial class OpeningRaces
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true }) + "\n");
         Console.WriteLine($"{key}: {samples} directional samples, {screened} screened, {exposed} exposed, {positionChanges} positions changed.");
-        if (boarding)
+        if (compareStarts)
         {
             // Different routes can have sight at different times. Require less
             // total exposure in both assignments and during the opening second.
             if (positionChanges != relocatedSamples || relocatedSamples == 0 ||
                 !openingChecks.All(t => t) || screened <= exposed)
-                throw new InvalidDataException("Boarding shifted an unsigned track or failed to reduce exposure.");
+                throw new InvalidDataException("Relocation shifted an unsigned track or failed to reduce exposure.");
             return;
         }
         if (exposed != 0 || positionChanges != relocatedSamples || (relocatedSamples > 0 && screened == 0))

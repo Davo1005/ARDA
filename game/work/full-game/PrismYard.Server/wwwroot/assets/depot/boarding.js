@@ -16,8 +16,7 @@ function frame(p){
   // leave the original red sill and the lower ventilation slots clear.
   function plate(mat,z,w,h){
     const y=1.204;
-    p.patch(mat,[[-w,y-h,z],[w,y-h,z],[w,y+h-.10,z],[w-.10,y+h,z]]);
-    p.patch(mat,[[-w,y-h,z],[w-.10,y+h,z],[-w,y+h,z]]);
+    p.patch(mat,[[-w,y-h,z],[w,y-h,z],[w,y+h-.10,z],[w-.10,y+h,z],[-w,y+h,z]]);
   }
   plate(dark,.487,.464,.453);
   plate(rim,.489,.438,.427);
@@ -66,7 +65,8 @@ export function fitShields(models){
   for(const [index,outward] of [[0,-1],[3,1]]){
     const model=models.find(m=>m.id==="frontline-screen-"+index);
     const block=lines.depot.cover[index+2];
-    for(const side of [-1,1]){
+    // Submit the platform-facing spanner before the yard-facing sensor on both trams.
+    for(const side of [outward,-outward]){
       // The old diagonal repair strip ends at depth .494. Use only
       // the last half percent of the cover for the enamel layers.
       const p=panel(model,([x,y,d])=>[-.30+side*x/block.w,y/block.h,side*(.495+(d-.487)*.49)],side);

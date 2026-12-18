@@ -1,3 +1,4 @@
+import {returnSlot, returnColours} from "./return-slot.js";
 import {box, strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -142,6 +143,7 @@ function fitPostmark(models,gate){
   const truck=models.find(m=>m.id==="frontline-salvage");
   const array=models.find(m=>m.id==="frontline-foundry");
   const row=models.find(m=>m.id==="frontline-screen-0");
+  returnSlot(models,row);
   const firstFitting=array.faces.length;
   for(const side of [-1,1]){
     van(truck,side);
@@ -161,7 +163,7 @@ function mailMaterials(materials={}){
     ordered[key]=material;
     if(key==="bearingPlate" && materials.latch)ordered.latch=materials.latch;
   }
-  return {...ordered,...pigments};
+  return {...ordered,...pigments,...returnColours};
 }
 
 export function withPostmark(city){

@@ -5,17 +5,19 @@ internal static class CompetitiveBalance
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
-    // Foundry moved just the first cyan seat clear of the centreline.
+    // Foundry and Parcel each moved just the first cyan seat clear of the centreline.
     // Compare both real publications and reject any other map edit.
     private static bool SameLayout(string key, byte[] before, byte[] after)
     {
         if (before.SequenceEqual(after)) return true;
-        if (key != "kiln-arcade") return false;
+        if (key is not ("kiln-arcade" or "tokyo")) return false;
+        var market = key == "tokyo";
         var original = JsonNode.Parse(before);
         var seat = original?["spawns"]?["cyan"]?[0];
-        if (seat?["x"]?.GetValue<double>() != 0 || seat["z"]?.GetValue<double>() != -16)
+        if (seat?["x"]?.GetValue<double>() != 0 || seat["z"]?.GetValue<double>() != (market ? -19 : -16))
             return false;
-        seat["x"] = 2.25;
+        seat["x"] = market ? 3.6 : 2.25;
+        if (market) seat["z"] = -18.4;
         return JsonNode.DeepEquals(original, JsonNode.Parse(after));
     }
 

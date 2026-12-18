@@ -3,6 +3,18 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--switchyard-timing", var thawPublication, var railPublication, var timingReport])
+{
+    OpeningRaces.WriteContactTiming("depot", thawPublication, railPublication, timingReport);
+    return 0;
+}
+
+if (args is ["--coil-timing", var earlierMarket, var revisedMarket, var marketTimingReport])
+{
+    OpeningRaces.WriteContactTiming("tokyo", earlierMarket, revisedMarket, marketTimingReport);
+    return 0;
+}
+
 if (args is ["--rosevault-return", var rosevaultBuild, var rosevaultReport])
 {
     await RosevaultReturn.Write(rosevaultBuild, rosevaultReport);
@@ -99,6 +111,12 @@ if (args is ["--cinder-return", var cinderBuild, var cinderReport])
     return 0;
 }
 
+if (args is ["--coil-encounters", var marketBuild, var marketRooms])
+{
+    await EncounterChecks.Write(marketBuild, marketRooms, "tokyo");
+    return 0;
+}
+
 if (args is ["--switchyard-encounters", var yardBuild, var yardRooms])
 {
     await EncounterChecks.Write(yardBuild, yardRooms, "depot");
@@ -123,9 +141,21 @@ if (args is ["--switchyard-return", var switchyardBuild, var switchyardReport])
     return 0;
 }
 
+if (args is ["--breakwater-sight", var breakSightBuild, var breakSightReport])
+{
+    await SwitchyardSight.WriteBreakwater(breakSightBuild, breakSightReport);
+    return 0;
+}
+
 if (args is ["--breakwater-return", var breakwaterBuild, var breakwaterReport])
 {
     await BreakwaterReturn.Write(breakwaterBuild, breakwaterReport);
+    return 0;
+}
+
+if (args is ["--coil-sight", var coilSightBuild, var coilSightReport])
+{
+    await SwitchyardSight.WriteCoil(coilSightBuild, coilSightReport);
     return 0;
 }
 
@@ -258,6 +288,12 @@ if (args is ["--cloudbell-encounters", var greenhouse, var activityReport])
 if (args is ["--encounters", var publication, var encounters])
 {
     await EncounterChecks.Write(publication, encounters);
+    return 0;
+}
+
+if (args is ["--courier-sight", var courierBefore, var courierAfter, var courierOutput])
+{
+    await OpeningRaces.CompareMovingSight("tokyo", courierBefore, courierAfter, courierOutput, courier: true);
     return 0;
 }
 
