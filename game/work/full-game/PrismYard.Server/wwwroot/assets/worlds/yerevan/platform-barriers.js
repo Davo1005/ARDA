@@ -205,7 +205,9 @@ const fittings=[platformNumber,departures,cases,punch,clockRelay,opticalGate,poi
 export function platformBarrier(key,block,index){
   const m=mesh("frontline-screen-"+index);
   box(m,"flIron",0,.47,0,.956,.91,.72);
+  m.faces.splice(-2,2); // The box ends with bottom and top, enclosed by the sill and top rail.
   box(m,"flConcrete",0,.123,0,1,.246,1);
+  m.faces.splice(m.faces.length-2,1); // The concrete sill rests at ground level.
   box(m,"flSteel",0,.962,0,1,.076,.84);
   for(const x of [-.475,0,.475])box(m,paint,x,.602,0,.037,.728,.894);
   for(const x of [-.474,.474])box(m,signal,x,.899,0,.022,.045,.913);

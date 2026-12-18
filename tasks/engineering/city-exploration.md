@@ -707,10 +707,19 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | COIL-REVERSE | Rendering · QA | [Truck and undercarriage](../../game/verification/arda-worlds/porter/coil-summary.json) saved 222 vertices on the reverse 3× view on each path. The 20 views saved 8,472 multi-draw vertices and 6,360 ordinary ones. Multi-draw uses one extra range. |
 | OPAL-APPROACH | Navigation · Gameplay | An offset [survey cabinet](../../game/verification/arda-worlds/porter/opal-cabinet.jpg) shortens the first mutual sight window from 137 to 28 ticks on both deck assignments. The starting pair remains visible. All 32 seat/mark trips and 128 first contacts match. The [moving check](../../game/verification/arda-worlds/porter/sight-opal-viaduct.json) follows both directions over six seconds. |
 
+## December 18 · Marquee
+
+| Ticket | Owner | Outcome |
+|---|---|---|
+| ROSEVAULT-SIGN | Environment art · QA | [Two-sided lettering](../../game/verification/arda-worlds/marquee/sign.json) passes the equal-distance, angle and depth checks in WebGL and Canvas. The station keeps its original mounts. |
+| PLATFORM-VISITS | Web client · QA | [Eight stops](../../game/verification/arda-worlds/marquee/panels.json) from each approach. The near ticket slot and reverse timetable cameras moved sideways to clear the first metre. Pointer, keyboard, return, zoom, scenic detour and postcard checks passed on the tested layouts. |
+| PLATFORM-COST | Rendering · QA | [Barrier isolation](../../game/verification/arda-worlds/marquee/platform-cost.json) saved 42 triangles, 6,354 multi-draw vertices and 7,698 ordinary vertices over 20 views. With the new two-sided lettering the full station saves 3,066 vertices and one range versus Porter. |
+| OPAL-RETURN | Gameplay · Navigation | [Eight signed returns and 16 lateral legs](../../game/verification/arda-worlds/marquee/opal-return.json) preserved sight on both clear lanes and screened each stopped player. The negative controls with a removed, lowered or centred cabinet all failed as expected. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| ROSEVAULT-SIGN | Environment art · QA | The [second barrier](../../game/verification/arda-worlds/porter/barrier-1-near.jpg) frames the old place name. Letter the enamel board with the fictional station name Rosevault. Preserve mounting, proportions, readability from both approaches, mesh ID, legacy map key, opening film and guided stops. |
-| PLATFORM-COST | Rendering · QA | The seven barriers use 180 fewer triangles but [20 views](../../game/verification/arda-worlds/porter/views.json) submit 12,105 more vertices and four more calls. Test grouping by panel. Check both rendering paths against the clock, the ticket slots, all silhouettes and the shadow. |
-| OPAL-RETURN | Gameplay · Navigation | Test the centreline and opposite approach when players stop, crouch or cross the cabinet's sightline. The current [six-second test](../../game/verification/arda-worlds/porter/opal.json) follows standing deck routes. Retain the cable and car view, van access, both ground routes and all arrival times. |
+| RIME-FERRY-SIGNAL | Environment art · Narrative | The [profile](../../game/work/full-game/PrismYard.Server/wwwroot/assets/sector-profiles.js) leaves the nursery waiting. The [crew clue](../../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) says it already crossed. Show what is still on the dock, keep the two gold funnels and connect the receiver to the automated sluice. Preserve all ferry walks and both approaches. |
+| FERRY-READABILITY | Web client · QA | Check whether the receiver bars and the two closed shutters read in snow from the brick lane, deck and 2× camera. Compare player outlines in front of the nursery and beside the receiver. Keep the player's saved mix. |
+| PLATFORM-RETURN | Rendering · QA | Rosevault still submits 9,039 more vertices across the fixed views than Brass. Review the 3× forward deck and the old enclosed post faces on both paths. Retain the original ticket digits. Verify the new return board, 42 panel outlines and all 78 actor comparisons. |

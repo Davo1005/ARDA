@@ -56,7 +56,7 @@ TRAVERSE = """async ([key,reverse])=>{
 }"""
 
 
-def capture(browser, current, prior, out, only, both_sides=False, original=False):
+def capture(browser, current, prior, out, only, both_sides=False, original=False, changed=None):
     def viewer(url):
         page = browser.new_page()
         page.goto(url+'/health')
@@ -65,6 +65,9 @@ def capture(browser, current, prior, out, only, both_sides=False, original=False
     page, old = viewer(current), viewer(prior)
     keys = page.evaluate("async()=>Object.keys((await import('/assets/sector-profiles.js')).approaches)")
     assert len(keys) == 24
+    revisions = set(changed or keys)
+    if not revisions.issubset(keys):
+        raise ValueError(f'Unknown changed sectors: {revisions.difference(keys)}')
     records = []
     for serial, key in enumerate(keys, 1):
         if only and key not in only:
@@ -75,7 +78,13 @@ def capture(browser, current, prior, out, only, both_sides=False, original=False
             args = dict(world=key, pose=pose, software=False, updated=True)
             latest = page.evaluate(FRAME, args)
             prior_frame = old.evaluate(FRAME, dict(args, updated=not original))
-            assert latest['revision'] != prior_frame['revision']
+            revised = latest['revision'] != prior_frame['revision']
+            assert revised == (key in revisions), f'Unexpected revision for {key}'
+            if not revised:
+                assert latest['jpeg'] == prior_frame['jpeg'], f'Unversioned change in {key}, reverse={reverse}'
+                row.update(comparison=None, priorRevision=prior_frame['revision'],
+                           revision=latest['revision'], identicalJpeg=True)
+                return row
             pair = page.evaluate(PAIR, [prior_frame['jpeg'], latest['jpeg'], row['name']])
             image = ('return' if reverse else 'crossing') + f'-{serial:02}.jpg'
             (out / image).write_bytes(base64.b64decode(pair))
@@ -219,7 +228,7 @@ def inspect(browser, current, out, width, districts=False, covers=False, crew=Fa
         expect(page.locator('#inspect-arrival-text')).to_have_text(origin['arrivalClue'])
         cover_visits.append(dict(key=key, reverse=from_reverse, name=target['name']))
 
-    for row in data['sectors']:
+    for ordinal, row in enumerate(data['sectors'], 1):
         key = row['key']
         page.locator('#world').select_option(key)
         click('#inspect-lobby')
@@ -326,7 +335,7 @@ def inspect(browser, current, out, width, districts=False, covers=False, crew=Fa
                     click('#inspect-district')
                     expect(district).to_have_text('Back to route')
             if index==1 and key in ('harbor','stockholm','yerevan'):
-                label=row['comparison'].split('-')[1].split('.')[0]
+                label = row['comparison'].split('-')[1].split('.')[0] if row['comparison'] else f'{ordinal:02}'
                 page.screenshot(path=out/f"visit-{label}-{width}.png")
                 click('#inspect-scenic')
                 click('#inspect-scenic-return')
@@ -364,6 +373,7 @@ def main():
     p.add_argument('prior')
     p.add_argument('output', type=Path)
     p.add_argument('--only', nargs='+')
+    p.add_argument('--changed', nargs='+', help='Require new revisions only for these sectors and identical JPEGs elsewhere')
     p.add_argument('--channel', default='chrome')
     p.add_argument('--phase', choices=['all','frames','desktop','phone'], default='all')
     p.add_argument('--districts', action='store_true', help='Check the detour against the wide photographs in districts.json')
@@ -385,7 +395,7 @@ def main():
     with sync_playwright() as driver, driver.chromium.launch(channel=args.channel,
             args=['--enable-unsafe-swiftshader']) as browser:
         if args.phase in ('all','frames'):
-            capture(browser, args.current, args.prior, args.output, args.only, args.both_sides, args.original)
+            capture(browser, args.current, args.prior, args.output, args.only, args.both_sides, args.original, args.changed)
         for phase,width in [('desktop',1120),('phone',320)]:
             if args.phase in ('all',phase):
                 inspect(browser, args.current, args.output, width, args.districts, args.covers, args.crew,

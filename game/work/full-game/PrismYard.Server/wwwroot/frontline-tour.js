@@ -201,6 +201,28 @@ const coverViews={
   "yerevan": [0.862, 0.312, 6, "Platform relay", "The clock stopped at four. The porters bridged the radio terminals with copper wire to keep one channel open."]
 };
 
+// The platform panels reuse the two approaches to the same cover detour.
+// Aim at the server solid, so each face stays framed from the selected side.
+export function platformViews(world,scene,relay,reverse){
+  if(world!=="yerevan" || !relay)return [];
+  const signs = [
+    [1,[.0125,6.2],[1.6,14.2],"Departure board","The machines froze the timetable. The porters use 04 and 17 as call signs."],
+    [6,[-1,11],[-1,18],"Points levers","The handles are set by hand. One track still leads out of the station."],
+    [2,[-5.1,5.5],[-5.1,13.5],"Left luggage","A paper tag marks the case with spare radio parts."],
+    [0,[-7.7,0],[-6.1,8],"Platform 02","The last ticket is still in the slot. Follow the amber lamps to the track."],
+    [3,[-1.4,-7.7],[-1.4,.3],"Ticket punch","The crew jammed a metal bar across the gate controls."],
+    [5,[1.6,-15.5],[1.6,-7.5],"Optical gate","A copper wire bypasses the live reader. The blue lens keeps searching."]
+  ];
+  const board={x:-.5,z:reverse?23.8:2.2,yaw:reverse?Math.PI:0,name:"Station name",detailHeight:2.12,
+    arrivalClue:"Rosevault · The porters hung the name on both sides so the last train could find its way back."};
+  const panels=signs.map(([index,near,far,name,detail])=>{
+    const [x,z]=reverse?far:near;
+    const target=scene.frontline.cover[index+2];
+    return {x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail,lowPanel:true};
+  });
+  return [relay,board,...panels];
+}
+
 export function coverView(world,scene){
   const entry=coverViews[world];
   if(!entry || !scene?.frontline)return null;

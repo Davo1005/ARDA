@@ -27,6 +27,27 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Marquee checks
+
+Open [Rosevault](http://127.0.0.1:5081/?world=yerevan) and follow **Explore world → Visit front line → Visit crossing → Cover view → Next sign**. The first click after the clock frames the overhead name. Use **2×** and **Save postcard**. Choose **Back to route**, **Other side** and **Cover view** to see the opposite faces. The [offline album](../game/verification/arda-worlds/marquee/index.html) includes both approaches and a control facing away.
+
+The optional checks below use .NET 10 SDK, Python 3, Playwright and Chrome. Use two separate local profiles, the current build on 5081 and Porter (`ebeeb61`) on 5082. The tour and Opal tests can run with the current build alone.
+
+```text
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet test game/qa/BotNavigationChecks -c Release --no-build
+dotnet run --project game/qa/BotNavigationChecks -c Release --no-build -- --opal-return .local-check/review .local-check/opal-return.json
+python game/qa/platform_tour_check.py http://127.0.0.1:5081 .local-check/panels
+python game/qa/station_sign_check.py http://127.0.0.1:5082 http://127.0.0.1:5081 .local-check/sign
+python game/qa/platform_cover_check.py http://127.0.0.1:5082 http://127.0.0.1:5081 .local-check/platform --sign-update
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5082 .local-check/station-tour --phase frames --both-sides --changed yerevan
+```
+
+The crossing checker visits every sector. With `--changed yerevan` it requires only the station revision to change. Both native images in every other sector must match, and the report omits duplicate image files. For the keyboard and touch passes follow the Porter commands below with the new output directory. The earlier cover, crew, district and machine poses remain valid. The platform check keeps its original default for the Brass to Porter comparison. The sign update mode requires both a changed departure board frame and an unchanged control.
+
+The [Opal return check](../game/qa/BotNavigationChecks/OpalReturn.cs) uses the DLL from the publication being tested. It turns and aims players from both teams, checks torso sight against the pulse, changes stance during the middle 20 ticks of a one-second hold and verifies exact transition ticks. [Results and limitations](../game/verification/arda-worlds/marquee/README.md).
+
 ### Porter checks
 
 In [Rosevault](http://127.0.0.1:5081/?world=yerevan) open **Explore world → Visit front line → Visit crossing → Cover view**. Both directions lead to the clock at four. Back to route restores the entrance you selected. The [two-sided album](../game/verification/arda-worlds/porter/index.html#5) works offline. [Porter results](../game/verification/arda-worlds/porter/README.md) cover the station, the truck and the survey cabinet under the bridge.

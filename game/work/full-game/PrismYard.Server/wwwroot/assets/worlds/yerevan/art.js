@@ -82,28 +82,79 @@ function canopy() {
   return model;
 }
 
-const strokes = {
-  Y: [[[0,1],[.5,.51],[1,1]], [[.5,.51],[.5,0]]],
-  E: [[[1,1],[0,1],[0,0],[1,0]], [[0,.52],[.82,.52]]],
-  R: [[[0,0],[0,1],[.72,1],[1,.83],[1,.65],[.73,.51],[0,.51]], [[.51,.51],[1,0]]],
-  V: [[[0,1],[.5,0],[1,1]]],
-  A: [[[0,0],[.5,1],[1,0]], [[.21,.38],[.8,.38]]],
-  N: [[[0,0],[0,1],[1,0],[1,1]]]
+// The sign painter works in centimetres on a 54 × 73 grid. Each pair is
+// the left and right edge of a stroke at a corner. Joined strips produce
+// clean mitres and a continuous counter without overlapping enamel layers.
+const stationLetters = {
+  R: [
+    [[3,0,12,0],[3,73,12,64],[40,73,36,64],[52,61,43,57],
+     [52,39,43,43],[40,27,36,36],[12,27,12,36]],
+    [[24,27,35,27],[43,0,54,0]]
+  ],
+  O: [
+    [[15,73,19,64],[39,73,35,64],[52,60,43,56],[52,13,43,17],
+     [39,0,35,9],[15,0,19,9],[2,13,11,17],[2,60,11,56],[15,73,19,64]]
+  ],
+  S: [
+    [[51,61,42,57],[39,73,35,64],[15,73,19,64],[2,60,11,56],
+     [2,45,11,49],[14,33,18,42],[36,30,40,39],[43,23,52,27],
+     [43,17,52,13],[35,9,39,0],[18,9,14,0],[10,17,1,13]]
+  ],
+  E: [
+    [[51,73,51,64],[3,73,12,64],[3,0,12,9],[51,0,51,9]],
+    [[12,42,12,33],[44,42,44,33]]
+  ],
+  V: [[[0,73,10,73],[22,0,27,17],[32,0,27,17],[54,73,44,73]]],
+  A: [
+    [[0,0,10,0],[22,73,27,56],[32,73,27,56],[54,0,44,0]],
+    [[17,24,14,15],[37,24,40,15]]
+  ],
+  U: [[[2,73,11,73],[2,13,11,17],[15,0,19,9],[39,0,35,9],[52,13,43,17],[52,73,43,73]]],
+  L: [[[5,73,14,73],[5,0,14,9],[51,0,51,9]]],
+  T: [[[0,73,0,64],[54,73,54,64]],[[22.5,64,31.5,64],[22.5,0,31.5,0]]]
 };
-function sign() {
-  const model = mesh("yerevan-enamel-sign");
-  box(model, "brass", -.5, 3.45, 13, 6.68, 1.21, .17);
-  box(model, "enamel", -.5, 3.45, 12.90, 6.56, 1.10, .07);
-  for (const x of [-3.36,2.36]) box(model, "brass", x, 4.19, 13, .047, .68, .047);
-  [..."YEREVAN"].forEach((letter,index) => {
-    const x = -3.34 + index * .845;
-    for (const path of strokes[letter]) {
-      for (let i = 1; i < path.length; i++) {
-        const point = ([u,v]) => [x+u*.62, 3.085+v*.73, 12.846];
-        strut(model, "ivory", point(path[i-1]), point(path[i]), .083, .055);
+
+function stationName(model, side) {
+  // Mirror the local frame, including depth, so the return train sees the
+  // same reading order. Reverse winding only where a stroke turns clockwise.
+  const at = (u,v) => [-.5 - side*u*.01, 3.085 + v*.01, 13 + side*.154];
+  function paint(material, points) {
+    const [a,b,c] = points;
+    const normal = (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+    face(model, material, normal*side < 0 ? points.reverse() : points);
+  }
+  [..."ROSEVAULT"].forEach((letter,index) => {
+    const left = (index-4)*66-27;
+    for (const path of stationLetters[letter]) {
+      let last;
+      for (const [x,y,u,v] of path) {
+        const edge = [at(left+x,y),at(left+u,v)];
+        if (last) {
+          // The point of A or V has one shared inner corner.
+          const poly = [last[0],edge[0],edge[1]];
+          if (last[1][0] !== edge[1][0] || last[1][1] !== edge[1][1]) poly.push(last[1]);
+          paint("ivory", poly);
+        }
+        last = edge;
       }
     }
   });
+  for (const x of [-309,309]) {
+    paint("brass", [at(x-8,36.5),at(x,48),at(x+8,36.5),at(x,25)]);
+    for (const y of [-8,81]) {
+      paint("brass", [at(x-2,y-2),at(x+2,y-2),at(x+2,y+2),at(x-2,y+2)]);
+    }
+  }
+}
+
+function sign() {
+  const model = mesh("yerevan-enamel-sign");
+  box(model, "brass", -.5, 3.45, 13, 6.68, 1.21, .17);
+  for (const side of [-1,1]) {
+    box(model, "enamel", -.5, 3.45, 13+side*.10, 6.56, 1.10, .07);
+    stationName(model, side);
+  }
+  for (const x of [-3.36,2.36]) box(model, "brass", x, 4.19, 13, .047, .68, .047);
   return model;
 }
 

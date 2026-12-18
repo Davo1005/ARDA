@@ -14,7 +14,9 @@ Each human outpost now carries a distinct enamel plate. Crew mark and the low 2�
 
 The twenty-four machine displays correspond to the human outposts. Keep the panels silent and outside the match HUD. Widening two existing rail screens shortened initial exposure while preserving the signed walk. Leave the four direct starting lines open where blocking them would stop travel.
 
-[Porter](../game/verification/arda-worlds/porter/README.md) keeps the station's seven cover volumes, concrete bases and amber edge lamps. The clock and radio share the existing Cover view. Use fictional lettering for the station board in the next pass. Keep the legacy map key and saved links. The survey cabinet at Opal Viaduct sits 0.9 m off the centreline at z = −6 m. The version at −8 m delayed one seat on both deck marks despite an unchanged median. Compare individual travel times, distances and moving visibility when reviewing new cover.
+[Porter](../game/verification/arda-worlds/porter/README.md) keeps the station's seven cover volumes, concrete bases and amber edge lamps. The clock and radio share the existing Cover view. The survey cabinet at Opal Viaduct sits 0.9 m off the centreline at z = −6 m. The version at −8 m delayed one seat on both deck marks despite an unchanged median. Compare individual travel times, distances and moving visibility when reviewing new cover.
+
+[Marquee](../game/verification/arda-worlds/marquee/README.md) replaces the old station lettering with Rosevault on both faces. Keep the legacy key, mounting and saved links. The eight optional Explore stops share one return camera. Preserve the two tested one-metre approaches that differ from the original photo poses. A magnified view frames the high board without moving the player. Opal Viaduct keeps the same geometry after both team returns and the crouched crossings passed. Next, reconcile the two accounts of the nursery at Rime Ferry. The scene profile describes a stranded nursery while the crew mark describes a completed evacuation.
 
 ## December 15 city work
 

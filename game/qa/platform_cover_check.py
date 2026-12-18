@@ -197,7 +197,7 @@ def photo_pair(pages, output, name, pose, caption):
     return before != after
 
 
-def check(before_url, after_url, output):
+def check(before_url, after_url, output, sign_update=False):
     output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         pages = [browser.new_page() for _ in range(2)]
@@ -220,9 +220,14 @@ def check(before_url, after_url, output):
             for pose in sides:
                 side = pose['side']
                 name = f'barrier-{i}-{side}.jpg'
-                if not photo_pair(pages, output, name, pose, f'Rosevault barrier {i + 1}'):
+                changed = photo_pair(pages, output, name, pose, f'Rosevault barrier {i + 1}')
+                # The overhead board is visible behind the forward departure
+                # panel. A sign-only update should leave most close views intact.
+                if not changed and (not sign_update or (i == 1 and side == 'near')):
                     issues.append(f'Unchanged photograph {i} {side}')
-                photos.append(dict(screen=i, pose=pose, image=name))
+                photos.append(dict(screen=i, pose=pose, image=name, changed=changed))
+        if sign_update and all(p['changed'] for p in photos):
+            issues.append('Missing unchanged control photograph')
 
         approach_photos = []
         for side, pose in zip(('first', 'return'), final['approaches'], strict=True):
@@ -245,7 +250,7 @@ def check(before_url, after_url, output):
                 actors.append(dict(approach=side, screen=index, stance=label, **sample))
                 for row in sample['tiers']:
                     if row['gained'] or row['lost']:
-                        issues.append(f'{side} {label} actor mask differs from Brass')
+                        issues.append(f'{side} {label} actor mask differs from reference')
                     if label in ('covered', 'crouched') and row['after']:
                         issues.append(f'{side} {label} leaks')
                     if label in ('edge', 'crouch edge') and not 0 < row['after'] < row['possible']:
@@ -308,5 +313,6 @@ if __name__ == '__main__':
     cli.add_argument('before_url')
     cli.add_argument('after_url')
     cli.add_argument('output', type=Path)
+    cli.add_argument('--sign-update', action='store_true', help='Expect the new overhead name and unchanged control frames')
     args = cli.parse_args()
-    check(args.before_url, args.after_url, args.output)
+    check(args.before_url, args.after_url, args.output, args.sign_update)

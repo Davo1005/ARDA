@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--opal-return", var opalBuild, var opalReport])
+{
+    await OpalReturn.Write(opalBuild, opalReport);
+    return 0;
+}
+
 if (args is ["--ferry-cover", var web, var capture])
 {
     FerryCover.Capture(web, capture);
