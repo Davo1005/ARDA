@@ -34,9 +34,18 @@ function flightCase(width,index,patch,rect,height){
       for(const y of [.207,.823])rect(bright,x+sign*bay*.321,y,.032/width,.018,.49);
     }
     for(const y of [.355,.46])rect(iron,x,y,bay*.831,.012,.481);
-    for(let j=0;j<11;j++){
-      const height=.023+.034*Math.sin(j*.89+index)**2;
-      rect(j===10?lamp:light,x+(j-5)*bay*.064,.628,bay*.038,height,.476);
+    // Only the central cabinet receives the pulse. The other two have
+    // copper blanking plates with a pair of dark screw heads.
+    const live=slot===Math.floor(bays/2);
+    rect(live?brass:copper,x,.628,bay*.771,.091,.475);
+    rect(rubber,x,.628,bay*.708,.071,.477);
+    if(live){
+      for(let j=0;j<4;j++)rect(light,x+(j-1.5)*bay*.165,.628,bay*.114,.047,.481);
+    }else{
+      rect(iron,x,.628,bay*.66,.052,.48);
+      for(const k of [-1,1])rect(ink,x+k*bay*.276,.628,bay*.039,.023,.483);
+      patch(coral,[[x-.061*bay,.604,.485],[x+.027*bay,.604,.485],
+        [x+.061*bay,.652,.485],[x-.027*bay,.652,.485]]);
     }
   }
 }
@@ -211,10 +220,6 @@ function hornStation(m,drum){
     face(m,brass,Array.from({length:20},(_,j)=>point(j,1.071,.123*r)));
   }
   box(m,ink,x,8.926,z,2.68,.474,.915);
-  for(let i=0;i<13;i++){
-    const y=8.918,dx=(i-6)*.186;
-    box(m,i===2?lamp:light,x+dx,y,z-.471,.109,.081+.24*Math.sin(i*.728)**2,.048);
-  }
   for(const k of [-1,1]){
     strut(m,iron,[x+k*.34,7.13,z],[x+k*.32,8.938,z],.097);
     const a=x+k*1.126;

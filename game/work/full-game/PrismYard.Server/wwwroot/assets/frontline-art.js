@@ -41,7 +41,7 @@ function drum(m,color,x,y,z,rx,ry,length,segments=10) {
   face(m,color,front);face(m,color,back);
 }
 
-function resistance(type,key,fitNursery) {
+function resistance(type,key,{fitNursery,fitFieldRadio}) {
   const m=mesh("frontline-salvage");
   const part=(...args)=>box(m,...args);
   const bar=(...args)=>strut(m,...args);
@@ -102,11 +102,14 @@ function resistance(type,key,fitNursery) {
       part(ink,.176,.906,0,.235,.034,.47);
       bar(rim,[.341,.864,0],[.435,.989,0],.018);
       bar(trim,[.435,.989,0],[.488,.934,0],.011);
-      for(const sign of [-1,1]){
-        part(ink,.151,.774,sign*.382,.312,.152,.029);
-        for(const [i,w] of [.18,.094,.138].entries())part(i===1?amber:signal,.075+w/2,.814-i*.035,sign*.4,w,.013,.009);
+      if(fitFieldRadio)fitFieldRadio(m);
+      else{
+        for(const sign of [-1,1]){
+          part(ink,.151,.774,sign*.382,.312,.152,.029);
+          for(const [i,w] of [.18,.094,.138].entries())part(i===1?amber:signal,.075+w/2,.814-i*.035,sign*.4,w,.013,.009);
+        }
+        for(const x of [.045,.12,.27])drum(m,dark,x,.632,0,.021,.033,.797,8);
       }
-      for(const x of [.045,.12,.27])drum(m,dark,x,.632,0,.021,.033,.797,8);
     }else if(pump){
       for(const x of [.056,.228,.394]){
         part(paint,x,.736,0,.142,.316,.715);
@@ -893,7 +896,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
   const key=arena.world??"depot", profile=sectors[key], line=lines[key];
   if(!profile||!line||!matches(arena.blocks,line.cover)||!matches(arena.walkSurfaces,line.walkSurfaces))return base;
   if(dressed.has(base))return dressed.get(base);
-  const relief=key==="tokyo"||key==="opal-viaduct" ? fieldVehicle(key,drum) : resistance(profile.relief,key,base.fitNursery);
+  const relief=key==="tokyo"||key==="opal-viaduct" ? fieldVehicle(key,drum) : resistance(profile.relief,key,base);
   enamelPlate(relief,key,line.cover[0]);
   if(key==="depot")evacCab(relief);
   const machine=automaton(profile.machine,key,base.fitReceiver);

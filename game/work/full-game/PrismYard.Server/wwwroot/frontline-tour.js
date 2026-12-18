@@ -167,6 +167,8 @@ export function frontlineStops(world,scene){
     ? ["Press van","The hand press still holds the last warning. Gold-edged sheets hang beside the rollers."]
     : world==="montreal"
     ? ["Stamping press","An angular die has jammed the press open. Four empty chassis moulds wait below it."]
+    : world==="rio-de-janeiro"
+    ? ["Field radio","Five amber keys sit below five notes of different heights. The musicians play their call by hand."]
     : fieldNotes[initial ? profile.relief : profile.machine];
   return [
     {...approaches[world],name:first,action:"Visit front line",arrivalClue:profile.name+" · "+profile.dispatch},
@@ -198,7 +200,7 @@ const coverViews={
   "marrakesh": [9.755, -22.97, 2, "Dyed screens", "The dyers hid the water route behind nine woven diamonds. The alley opens behind the screens."],
   "melbourne": [1.173, -3.477, 4, "Printer’s wall", "Three posted sheets carry the same warning. Look for the red diamond between the wings on each one."],
   "montreal": [-6.23, -11.145, 0, "Market first aid", "The medics strapped bandages to the red chest. Its gold-spoked wheel marks the way back from the press."],
-  "rio-de-janeiro": [2.13, 24.608, 6, "Speaker bank", "The three loudspeakers carry machine orders across the square. Only the middle strip still responds."],
+  "rio-de-janeiro": [2.13, 24.608, 6, "Speaker bank", "Three speaker cabinets face the square. Only the centre cabinet’s strip lights up when the relay answers."],
   "seoul": [-2.407, -21.057, 2, "Kiln vents", "The tile setters left two circular vents open. Orange light still leaks through the grilles."],
   "stockholm": [5.661, -4.914, 1, "Ferry receiver", "The crew can read three amber bars from the brick lane. The ferry is calling from the far bank."],
   "tokyo": [6.557, -20.093, 2, "Courier lockers", "Two envelopes mark unopened compartments. Look above the market lockers for the mail gantry."],
@@ -266,7 +268,7 @@ const crewViews={
   "marrakesh": [-10.323, -22.443, -1, "Heron seal", "The dyers traded the heron seal for water after the wash line started counting every jug."],
   "melbourne": [-5.872, -17.737, -1, "Last edition", "The hand press stamped a red diamond between two wings. The printers gave their last warning a gold edge."],
   "montreal": [-6.918, -13.779, 1, "Market wheel", "The medics fixed a gold-spoked wheel to their chest. Workers coming down from the press could find it through the snow."],
-  "rio-de-janeiro": [-4.737, -8.706, -1, "Five beats", "The musicians send five beats before they speak. The relay can copy a voice."],
+  "rio-de-janeiro": [-4.737, -8.706, -1, "Five beats", "Five amber lines rise to different heights above the radio buttons. The musicians tap that rhythm before they speak."],
   "seoul": [-11.323, -25.351, -1, "Sprouting bowl", "The kiln crew plant food in chipped bowls. The sorting arms reject anything cracked."],
   "stockholm": [-22.337, -10.661, -1, "Winter ferry", "Two gold funnels mark the ferry across the channel. The seedlings are still here in two insulated trays."],
   "tokyo": [-3.51, -17.829, -1, "Sealed letter", "A gold seal tells the couriers to deliver by hand. The sorting gantry opens every other letter."],
@@ -289,6 +291,12 @@ const outpostViews={
       clue:"Find the wheel above the market roof. The smaller gold-spoked wheel below it marks the medics’ chest."},
     {from:"Press cycle",name:"Rescue steps",x:13,y:0,z:9.25,yaw:-1.06795,
       clue:"Beyond the jammed press, the brick steps lead back to the market. The medics carried the injured down those steps."}
+  ],
+  "rio-de-janeiro":[
+    {from:"Five beats",name:"Radio lane",x:-7,y:0,z:-13.5,yaw:.22,
+      clue:"The musicians’ field radio sits below the horn tower."},
+    {from:"Carrier loop",name:"Centre strip",x:-.125,y:0,z:16.75,yaw:0,
+      clue:"One cyan strip glows between two silent speakers."}
   ]
 };
 function withOutpostView(world,stop){
@@ -328,7 +336,7 @@ const machineLogs={
   "marrakesh": [0.202, 20.793, "Water census", "The tanks dropped to different levels. The scanner missed the jugs beneath the dyers’ cloth."],
   "melbourne": [3.108, 9.808, "Print embargo", "The AI took over the airwaves when the press fell silent. Follow the signal to the horns below the clock."],
   "montreal": [7.226, 16.555, "Press cycle", "Look for the angular die wedged under the press head. The cycle stopped before it filled any of the four chassis moulds."],
-  "rio-de-janeiro": [6.0, 2.381, "Carrier loop", "The receiver copied the opening beats. Its reply repeats four identical pulses."],
+  "rio-de-janeiro": [6.0, 2.381, "Carrier loop", "Four identical cyan pulses repeat on the AI relay. The musicians are listening for a fifth beat."],
   "seoul": [-0.701, 9.798, "Reject lane", "The middle furnace sent back a cracked bowl. The growers collect rejects before the next firing."],
   "stockholm": [13.507, -9.55, "Sluice lock", "The ferry keeps calling. The AI has bolted both shutters across the channel."],
   "tokyo": [5.226, 10.33, "Parcel hold", "The sorter flagged the middle letter. A courier replaced its address with a gold seal."],

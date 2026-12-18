@@ -30,6 +30,13 @@ STOPS = [
     dict(world='montreal', city='Frostwheel', route_action='Visit machine', route_stop='Stamping press',
          button='inspect-machine', origin='Press cycle', name='Rescue steps',
          position=(13, 0, 9.25, -1.06795), result='rescue-steps.json'),
+    dict(world='rio-de-janeiro', city='Resonance', route_action='Visit outpost', route_stop='Field radio',
+         button='inspect-crew', origin='Five beats', name='Radio lane',
+         position=(-7, 0, -13.5, .22), result='radio-lane.json'),
+    dict(world='rio-de-janeiro', city='Resonance', route_action=None, route_stop='Resonance',
+         button='inspect-machine', origin='Carrier loop', name='Centre strip',
+         position=(-.125, 0, 16.75, 0), result='centre-strip.json',
+         next_action='Visit outpost', next_clues=('Field radio · Five amber keys', 'five notes of different heights')),
 ]
 
 
@@ -147,11 +154,30 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Rescue steps':
         assert 'angular die' in origin_clue and 'four chassis moulds' in origin_clue
         expect(clue).to_contain_text('brick steps')
+    if stop['name'] == 'Radio lane':
+        assert 'Five amber lines' in origin_clue and 'radio buttons' in origin_clue
+        expect(clue).to_contain_text('horn tower')
+    if stop['name'] == 'Centre strip':
+        assert 'Four identical cyan pulses' in origin_clue
+        expect(clue).to_contain_text('One cyan strip')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
     normal = f'{slug}-{width}.jpg'
     page.screenshot(path=output / normal, quality=91)
+    photos = [normal]
+    phone_frames = []
+
+    def record_phone_frame(zoom_level):
+        if touch and world == 'rio-de-janeiro':
+            canvas = page.locator('#inspect-view')
+            filename = f'{slug}-{width}-{zoom_level}x.png'
+            canvas.screenshot(path=output / filename)
+            size = canvas.evaluate('c=>[c.width,c.height]')
+            phone_frames.append(dict(zoom=zoom_level, size=size, image=filename))
+            photos.append(filename)
+
+    record_phone_frame(1)
     with page.expect_download() as download:
         press('inspect-postcard')
     assert download.value.failure() is None and download.value.suggested_filename == f'arda-{world}-postcard.png'
@@ -159,6 +185,7 @@ def inspect(browser, url, output, width, stop):
     press('inspect-magnify')
     detail = pose(True)
     assert (detail['x'], detail['z'], detail['yaw']) == (viewpoint['x'], viewpoint['z'], viewpoint['yaw'])
+    record_phone_frame(2)
     press('inspect-scenic')
     expect(panel).to_be_hidden()
     press('inspect-scenic-return')
@@ -203,8 +230,10 @@ def inspect(browser, url, output, width, stop):
     revision = page.evaluate('arena.mapRevision')
     page.close()
     result = dict(width=width, touch=touch, revision=revision, world=world, destination=stop['name'],
-                  travel=travel, photographs=[normal], scenicReturn=True, directOutpostReturn=True,
+                  travel=travel, photographs=photos, scenicReturn=True, directOutpostReturn=True,
                   directTourExit=True, postcard=postcard, pageErrors=errors)
+    if phone_frames:
+        result['phoneFrames'] = phone_frames
     if world == 'stockholm':
         result.update(bank=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
     elif world == 'gyumri':
@@ -215,8 +244,12 @@ def inspect(browser, url, output, width, stop):
         result.update(deliveryLane=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
     elif stop['name'] == 'Market stoops':
         result.update(stoops=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
-    else:
+    elif stop['name'] == 'Rescue steps':
         result.update(steps=viewpoint, restoredMagnifiedMachine=origin, restoredMovedMachine=moved)
+    elif stop['button'] == 'inspect-crew':
+        result.update(viewpoint=viewpoint, restoredMagnifiedCrew=origin, restoredMovedCrew=moved)
+    else:
+        result.update(viewpoint=viewpoint, restoredMagnifiedMachine=origin, restoredMovedMachine=moved)
     return result
 
 

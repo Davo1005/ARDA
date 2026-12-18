@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--resonance-return", var resonanceBuild, var resonanceReport])
+{
+    await ResonanceReturn.Write(resonanceBuild, resonanceReport);
+    return 0;
+}
+
 if (args is ["--frostwheel-return", var frostwheelBuild, var frostwheelReport])
 {
     await FrostwheelReturn.Write(frostwheelBuild, frostwheelReport);

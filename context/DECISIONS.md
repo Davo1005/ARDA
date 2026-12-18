@@ -26,6 +26,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Spindle](../game/verification/arda-worlds/spindle/README.md) gives the medics a gold-spoked clasp to match the rooftop marker. Keep the four chassis moulds empty under the jammed die. The two new views are optional. Market stoops frames both wheels at 1× and Rescue steps looks across the rear face of the press. Keep the strap inside the blanket silhouette and Bay 04 outside the arena. Use the existing 1× and 2× views plus actor masks to evaluate future cost reductions. The 59 m rescue path, both market doorways and the level bypass remain open.
 
+[Cadence](../game/verification/arda-worlds/cadence/README.md) carries the musicians’ five unequal marks from the field radio to the horn tower and the offshore trawler. The AI relay repeats four equal square pulses. Keep the two outer channels of the three-cabinet bank dark on both faces. The visual signals work with audio muted. Radio lane and Centre strip retain separate return cameras. The seawall stops a player at x = 9.6. The vessel remains beyond the arena. When removing hidden geometry, check each camera in both draw paths. Removing all 24 candidate faces from Frostwheel increased submissions.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

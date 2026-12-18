@@ -80,7 +80,9 @@ export function winterMarket(){
     const {rect,brace}=panel(m,([x,y,z])=>[x,y,s*z],s);
     rect("wine",7,1.37,7.26,14.4,1.133);
     rect("cream",7,1.941,7.27,14.4,.084);
+    const cornice=m.faces.length;
     box(m,"copper",7,4.5,s*7.269,14.4,.116,.162);
+    m.faces.splice(cornice+(s<0?1:0),1); // Inner side embedded in the market wall.
     for(let i=0;i<6;i++){
       const x=1.3+i*2.3;
       rect("cream",x,3.24,7.258,1.284,1.948);
@@ -90,7 +92,9 @@ export function winterMarket(){
       box(m,"canopyEdge",x,2.31,s*7.31,1.45,.138,.184);
       rect(ice,x,2.375,7.411,1.49,.075);
       rect(black,x,1.341,7.271,1.345,.638);
-      for(let j=0;j<4;j++)rect("copper",x,1.18+j*.116,7.283,1.23,.046);
+      // At the northeast corner the cycle-shop direction sign encloses the upper louvre.
+      const slats=s>0 && i===5?3:4;
+      for(let j=0;j<slats;j++)rect("copper",x,1.18+j*.116,7.283,1.23,.046);
       for(const k of [-1,1]){
         const u=x+k*.501;
         rect("darkIron",u,1.341,7.292,.067,.638);
@@ -138,6 +142,7 @@ export function bayFour(){
     rect("flSignal",s*2.685,4.313,.681,.593,.136);
   }
   block("darkIron",0,4.632,.49,13.94,.212,1.247);
+  m.faces.pop(); // The snow cap covers this top face.
   block(ice,0,4.786,.487,13.97,.125,1.263);
   rect("wine",0,5.665,.098,5.941,1.466);
   for(const v of [5.012,6.318])rect("cream",0,v,.119,5.825,.057);

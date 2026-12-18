@@ -27,6 +27,42 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Cadence checks
+
+[Explore Resonance](http://127.0.0.1:5081/?world=rio-de-janeiro). Choose **Explore world → Visit front line → Machine log → Centre strip**. Check the dark outer cabinets and four lights in the centre. Choose **Carrier loop → Back to route → Visit crossing → Visit outpost → Crew mark → Radio lane**. Compare the five keys with the tower header at 1× and use **Five beats** to return. [Offline album](../game/verification/arda-worlds/cadence/index.html).
+
+Optional checks require .NET 10 SDK, Python 3, Playwright, Pillow and Chrome. Serve Cadence on 5081 and Spindle (`7eba4b2`) from a separate checkout and profile on 5082. Publish Spindle to the absolute path of the Cadence checkout's `.local-check/old` directory for the sight tests. Run from the Cadence root.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$report = '.local-check/cadence-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet $runner --frostwheel-return .local-check/review "$report/frostwheel-return.json"
+dotnet $runner --resonance-return .local-check/review "$report/resonance-return.json"
+dotnet $runner --moving-sight rio-de-janeiro .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --moving-sight montreal .local-check/old .local-check/review "$report/snow-sight.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/resonance_check.py $old $new $report
+python game/qa/frostwheel_check.py $old $new "$report/snow-retest"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/cadence/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/cadence-bench --world rio-de-janeiro --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+The [movement test](../game/verification/arda-worlds/cadence/resonance-return.json) follows the signed locations, holds forward against the seawall for 60 ticks and measures both directions across the deck. The [render check](../game/verification/arda-worlds/cadence/resonance.json) counts disjoint column runs of the same feature. A run needs at least two adjacent columns and 1% of the matching pixels to exclude thin edge fragments. The separate geometry assertion requires four lamps per face, all in the middle bay. Compare these counts with the unmodified phone captures and 108 WebGL depth masks.
+
 ### Spindle checks
 
 [Explore Frostwheel](http://127.0.0.1:5081/?world=montreal). Choose **Explore world → Visit front line → Crew mark → Market stoops**. Look for both wheels before zooming in. Choose **Market wheel → Back to route → Visit crossing → Visit machine → Machine log → Rescue steps**. Move, zoom and use **Press cycle** to return. [Offline comparisons](../game/verification/arda-worlds/spindle/index.html).

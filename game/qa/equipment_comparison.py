@@ -65,15 +65,29 @@ CAPTURE = """async ({world,poses,canvas,updated})=>{
   if(updated){
     tint(false);const dark=trials.map(frame);tint(true);
     for(const [i,t] of trials.entries()){
-      const a=dark[i],b=frame(t),hits=tags.map(()=>0),fuses=new Set();
+      const a=dark[i],b=frame(t),hits=tags.map(()=>0),columns=tags.map(()=>new Uint16Array(800));
       for(let j=0;j<a.length;j+=4){
         let code=0;
         for(let k=0;k<3;k++)if(b[j+k]-a[j+k]>38)code|=1<<k;
-        if(code)hits[code-1]++;
-        if(code===7 && tags[6]==='cells')fuses.add((j/4)%800);
+        if(code && code<=tags.length){
+          hits[code-1]++;
+          columns[code-1][(j/4)%800]++;
+        }
       }
-      const bars=tags[6]==='cells'?[...fuses].filter(x=>!fuses.has(x-1)&&fuses.has(x+1)).length:undefined;
-      features.push({name:t.name,zoom:t.zoom,tier:t.tier,bars,...Object.fromEntries(tags.map((tag,j)=>[tag,hits[j]]))});
+      // A thin antialiased edge of another tint can share an ID. Count only
+      // runs at least two columns wide containing 1% of that feature's pixels.
+      function runs(xs,minimum){
+        let n=0,width=0,area=0;
+        for(let x=0;x<=xs.length;x++){
+          if(xs[x]){width++;area+=xs[x];continue;}
+          if(width>=2 && area>=minimum)n++;
+          width=area=0;
+        }
+        return n;
+      }
+      const groups=Object.fromEntries(tags.map((tag,j)=>[tag,runs(columns[j],hits[j]*.01)]));
+      const bars=tags[6]==='cells'?runs(columns[6],0):undefined;
+      features.push({name:t.name,zoom:t.zoom,tier:t.tier,groups,bars,...Object.fromEntries(tags.map((tag,j)=>[tag,hits[j]]))});
     }
     apply(s);
   }

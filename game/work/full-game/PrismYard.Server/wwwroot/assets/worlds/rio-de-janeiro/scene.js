@@ -1,4 +1,5 @@
 import map from "../../maps/rio-de-janeiro.json" with {type:"json"};
+import {withPulseLine} from "./pulse-line.js";
 import {furnishLuthierWorkshop} from "./luthier-workshop.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import {worldScene as legacyBay} from "./art.js";
@@ -7,7 +8,7 @@ import {loadBayBackground} from "./guanabara.js";
 
 // The old granite and inhabited shore stand in for the photograph. Water,
 // palms and the walkable promenade keep the same art in either lighting path.
-const city = furnishLuthierWorkshop(waterfront,map);
+const city = withPulseLine(furnishLuthierWorkshop(waterfront,map));
 const modeledDistance = new Set(["rio-bay-granite", "rio-inhabited-bay"]);
 const hasMooredLaunch = waterfront.instances.some(item => item.mesh === "rio-moored-launch");
 
