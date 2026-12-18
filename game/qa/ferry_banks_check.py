@@ -65,6 +65,13 @@ STOPS = [
     dict(world='harbor', city='Breakwater', route_action='Visit machine', route_stop='Charge bank',
          button='inspect-machine', origin='Tug reserve', name='Battery feed',
          position=(5, 0, -10.1, -.80), result='battery-feed.json'),
+    dict(world='depot', city='Switchyard', route_action=None, route_stop='Switchyard',
+         button='inspect-crew', origin='Last tram', name='Taped lens',
+         position=(-5.8, 0, -2.5, 1.39), result='taped-lens.json',
+         next_action='Visit machine', next_clues=('Assembly arm · ',)),
+    dict(world='depot', city='Switchyard', route_action='Visit machine', route_stop='Assembly arm',
+         button='inspect-machine', origin='Rail lock', name='Raised signal',
+         position=(1.3, 0, -13.75, -.17), result='raised-signal.json'),
 ]
 
 
@@ -220,6 +227,11 @@ def inspect(browser, url, output, width, stop):
     if stop['name'] == 'Battery feed':
         expect(clue).to_contain_text('orange bar')
         expect(clue).to_contain_text('roof tank')
+    if stop['name'] == 'Taped lens':
+        expect(clue).to_contain_text('Torn yellow tape')
+    if stop['name'] == 'Raised signal':
+        expect(clue).to_contain_text('amber padlock')
+        expect(clue).to_contain_text('twin gold rails')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6
@@ -229,7 +241,7 @@ def inspect(browser, url, output, width, stop):
     phone_frames = []
 
     def record_phone_frame(zoom_level):
-        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor'):
+        if touch and world in ('rio-de-janeiro', 'lisbon', 'seoul', 'tokyo', 'harbor', 'depot'):
             canvas = page.locator('#inspect-view')
             filename = f'{slug}-{width}-{zoom_level}x.png'
             canvas.screenshot(path=output / filename)
@@ -249,6 +261,8 @@ def inspect(browser, url, output, width, stop):
         assert detail['crouch'] and not viewpoint['crouch']
     if stop['name'] == 'Battery feed':
         assert detail['y'] == 2.1
+    if stop['name'] == 'Raised signal':
+        assert detail['y'] == 2.85
     if stop['name'] == 'Clinic pulleys':
         assert detail['y'] == 4.45
     record_phone_frame(2)

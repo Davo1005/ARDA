@@ -1,3 +1,4 @@
+import {withSemaphore} from "./semaphore.js";
 import {withLandmark} from "./scenic-detail.js";
 import {depotMaterials} from "./materials.js";
 import {box, face, instance, mesh, strut} from "./geometry.js";
@@ -79,4 +80,4 @@ const originalScene={
   lighting:{direction:[-.51,.78,-.36],color:"#ffe1ac",ambient:"#c7d5d8"}
 };
 
-export const depotScene=withLandmark(originalScene);
+export const depotScene=withSemaphore(withLandmark(originalScene));

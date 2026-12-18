@@ -277,6 +277,12 @@ const crewViews={
 };
 
 const outpostViews={
+  depot:[
+    {from:"Last tram",name:"Taped lens",x:-5.8,y:0,z:-2.5,yaw:1.39,
+      clue:"The cab with two gold rails passed this scanner. Torn yellow tape covers the lens."},
+    {from:"Rail lock",name:"Raised signal",x:1.3,y:0,z:-13.75,yaw:-.17,detailHeight:2.85,
+      clue:"The amber padlock holds the siding shut. Under the clock’s twin gold rails, the gold-tipped arm points toward the cab."}
+  ],
   harbor:[
     {from:"Water tug",name:"Transfer hose",x:-9.1,y:0,z:-5,yaw:-2.95,
       clue:"Past the gold stack, a red pump wheel feeds the striped hose at the stern."},

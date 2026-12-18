@@ -36,6 +36,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Drawdown](../game/verification/arda-worlds/drawdown/README.md) connects the water crew’s red stern wheel to the roof tank with a striped hose. The last orange segment repeats on the water cans and beside the machine cells. Keep the uprights and stone coping outside the playable quay. The district postcard and the crew stop both say Water tug. Only the crew stop offers Transfer hose, so check that the destination has a scenic alternate before looking it up by name. Battery feed lifts the inspection lens at 2× while leaving the player on the quay. The next Switchyard pass keeps the 20 cm rail offsets and 64/64 first entries.
 
+[Semaphore](../game/verification/arda-worlds/semaphore/README.md) repeats the drivers’ gold rail mark on the cab windows and the two clock faces. The gold-tipped signal points toward the cab from either platform. Keep the tape only on the ramp side of the interlock. The opposite cyan scanner and the amber padlock on the assembly arm identify the machine side. The hanging crane is separate from that arm. Both 20 cm safety offsets, all 128 first contacts and the 64/64 entry split remain fixed. On Breakwater, keep the mooring caps that avoid increasing the number of submissions at individual camera angles.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

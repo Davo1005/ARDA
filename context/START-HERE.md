@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 18 · Drawdown**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/drawdown/README.md)։
+**2026 թ. դեկտեմբերի 18 · Semaphore**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/semaphore/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Breakwater-ը](http://127.0.0.1:5081/?world=harbor)։ **Skip → Explore world → Visit front line → Crew mark → Transfer hose → Water tug → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Switchyard-ը](http://127.0.0.1:5081/?world=depot)։ **Skip → Explore world → Visit front line → Crew mark → Taped lens → Last tram → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր SWITCHYARD-TRAM-ից, ապա անցիր BREAKWATER-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Շարունակիր CINDER-BOOKMARK-ից, ապա անցիր SWITCHYARD-COST-ին։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Switchyard](http://127.0.0.1:5081/?world=depot) քարտեզն է։** Համեմատիր վերջին տրամվայի ոսկեգույն գծերը, կանգնած ժամացույցն ու ԱԲ-ի փակած գիծը։ Մարդկանց հեռանալու կողմը պետք է հասկանալի լինի երկու մոտեցումից։ Պահպանիր ռելսերի կողքի պատնեշները, երկու թիմերի հավասար մեկնարկն ու առկա երթուղիները։ Հետո չափիր Breakwater-ի նոր խողովակի ու քարե եզրի բեռնվածությունը։ [Ստուգման հրամաններ](TECHNICAL.md#drawdown-checks)։
+**Հաջորդը [Cinder Library](http://127.0.0.1:5081/?world=cinder-library) քարտեզն է։** Գտիր ոսկեգույն էջանիշով գիրքը, որտեղ կազմարարները թաքցրել են ռադիոհաղորդումների ժամերը։ Ցույց տուր՝ ինչպես է այդ գիրքը վրիպել ԱԲ-ի հաշվառումից։ Ստուգիր գրադարակը, վնասված ալեհավաքը և երկու թիմերի ճանապարհը դեպի գմբեթ։ Հետո չափիր Switchyard-ի նոր դետալների բեռնվածությունը։ [Ստուգման հրամաններ](TECHNICAL.md#semaphore-checks)։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -96,7 +96,13 @@ Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փոր�
 - **Visit front line → Visit crossing → Visit machine → Machine log → Battery feed** ճանապարհով համեմատիր տանիքի բաքի ու լիցքավորման կայանի նարնջագույն ցուցիչները։ **Tug reserve** կոճակով վերադարձիր կայանի մոտ։ [Նավակը](../game/verification/arda-worlds/drawdown/transfer-hose-320.jpg) · [Բաքը և կայանը](../game/verification/arda-worlds/drawdown/battery-feed-320.jpg)։
 - [Coil Market-ում](../game/verification/arda-worlds/drawdown/coil-cost.json) 20 դիտանկյան համար նկարման կանչերը 779-ից նվազեցին 761-ի։ [Breakwater-ում](../game/verification/arda-worlds/drawdown/views.json) նույն չափման ժամանակ 151 կանչը պահպանվեց, բայց մշակվող գագաթների թիվն ավելացավ 42 216-ով։
 
-[Նոր ալբոմը](../game/verification/arda-worlds/drawdown/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/drawdown/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/postmark/index.html)
+**Վերջին տրամվայը։** [Switchyard-ում](http://127.0.0.1:5081/?world=depot) վարորդները մեքենայի պատուհանին ու կանգնած ժամացույցին նույն ոսկեգույն ռելսերն են նկարել։ Ժամացույցի կողքի սեմաֆորը ցույց է տալիս մեքենայի կողմը։ ԱԲ-ն կողպել է պահեստային գիծը։
+
+- **Visit front line → Crew mark → Taped lens** ճանապարհով մոտեցիր թեքահարթակին։ [Դեղին ժապավենը](../game/verification/arda-worlds/semaphore/taped-lens-320.jpg) ծածկում է սենսորը միայն այս կողմից։ Մյուս կողմի կապույտ օղակը վառվում է։ **Last tram** կոճակով վերադարձիր մեքենայի մոտ։
+- **Visit front line → Visit crossing → Visit machine → Machine log → Raised signal** ճանապարհով անցիր սաթագույն կողպեքից մինչև [ժամացույցն ու սեմաֆորը](../game/verification/arda-worlds/semaphore/raised-signal-320.jpg)։ **Rail lock** կոճակով վերադարձիր կայանի մոտ։
+- [128 փորձերում](../game/verification/arda-worlds/semaphore/switchyard-return.json) թիմերից յուրաքանչյուրը 64 անգամ առաջինը հասավ բարձր անցմանը։ Բոլոր փորձերում պահպանվեց հակառակորդին առաջին անգամ տեսնելու պահը։ [Breakwater-ի](../game/verification/arda-worlds/semaphore/breakwater-cost.json) 20 դիտանկյունում 5 400-ով պակաս գագաթ է մշակվում։
+
+[Նոր ալբոմը](../game/verification/arda-worlds/semaphore/index.html) բացվում է նաև առանց ինտերնետի։ [Նկարները և ստուգումները](../game/verification/arda-worlds/semaphore/README.md) · [Նախորդ ալբոմը](../game/verification/arda-worlds/drawdown/index.html)
 
 Երկու ուղղություններով ստուգել ենք 24 անցումները՝ քայլելով, վազելով ու կքանստած։ Պահպանվել են 286 գրանցված երթուղիների 196 022 կադրերի շարժումները։ Ստուգել ենք 384 մեկնարկային դիրք, 2 368 բոտային երթուղի ու 31 խաղասենյակ։ Ֆոնն ու քայլերը սկզբում լուռ են։ Խաղացողի ընտրությունը պահպանվում է նույն դիտարկիչում։ Մարդկանց խաղերի արդյունքները դեռ չենք չափել։
 

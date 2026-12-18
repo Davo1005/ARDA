@@ -376,7 +376,8 @@ function desalination(m,detail,drum,scene){
   for(const u of [-.466,.466])for(const v of [-.658,.715])p.disc(zinc,u,v,.034,61,8);
 }
 
-function switchboard(m,detail,drum){
+function switchboard(m,detail,drum,scene){
+  scene.fitSemaphore(m,scene.meshes);
   // Paired track signals are above the outside rails. The eastern relay has
   // seized one spectacle plate. Its mate still shows the old manual setting.
   for(const s of [-1,1]){

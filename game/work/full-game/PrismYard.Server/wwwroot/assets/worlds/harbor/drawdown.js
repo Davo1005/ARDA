@@ -8,10 +8,16 @@ const pigments={
   [needle]:{color:"#ed331a"},[cord]:{color:"#ffe09a"}
 };
 
+// A box and a strut each append six faces. Remove only faces seated inside a solid joint.
+function omitJoint(m,first,count=1){
+  m.faces.splice(m.faces.length-6+first,count);
+}
+
 // The coping follows the entire western edge of the stone apron, outside the
 // walkable quay. Leave open water visible between the cast mooring bitts.
 export function westQuay(m){
   box(m,"iron",-18,.012,0,1.39,.29,35.96);
+  omitJoint(m,4); // Bottom of the beam sits inside the granite apron.
   for(let i=0;i<15;i++)
     box(m,i%3?"graniteCold":"graniteWarm",-18,.236,i*2.4-16.8,1.55,.204,2.37);
   for(let i=0;i<=6;i++){
@@ -54,16 +60,20 @@ function transfer(m,line){
   }
   const [x,y,z]=line(0);
   box(m,brass,x,y-.088,z,.456,.597,.445);
+  omitJoint(m,4); // The collar encloses the inlet foot.
   box(m,ink,x,y-.379,z,.51,.109,.49);
   const [a,b,c]=line(.963);
   box(m,brass,a,b,c,.61,.56,.51);
   strut(m,iron,[a,b,c],[a,b,-1.48],.426);
+  omitJoint(m,0,2); // The coupling and tank enclose both ends of the square arm.
 }
 
 function pump(m){
   const x=-14.64,y=1.387,z=-17.109;
   box(m,iron,x,.743,z,1.13,.886,.805);
+  omitJoint(m,5);
   box(m,"foPine",x,y,z,1.316,1.219,.91);
+  omitJoint(m,5); // Top of the housing sits inside the brass lid.
   box(m,brass,x,y+.608,z,1.435,.13,1.038);
   const p=panel(m,([u,v,d])=>[x+u,y+v,z+d],1);
   p.disk(ink,0,0,.462,.559,16);
@@ -78,7 +88,9 @@ function pump(m){
   p.disk(ink,0,0,.53,.077,6);
   for(const s of [-1,1]){
     strut(m,brass,[x+s*.456,y+.62,z],[x+s*.456,y+.957,z],.115);
+    omitJoint(m,0);
     strut(m,brass,[x+s*.456,y+.957,z],[x,y+1.207,z],.115);
+    omitJoint(m,1); // Both handle tips meet inside the mast.
     p.disk(ivory,s*.521,.477,.467,.048,6);
   }
 }
