@@ -1,17 +1,20 @@
 // Compare the same authored walks on two publications. Pass their wwwroot folders.
+// After the JSON report path, --folio also replays the library and harbor on an unchanged layout.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 
-const [prior, current, report] = process.argv.slice(2);
+const [prior, current, report, suite] = process.argv.slice(2);
+assert.ok(!suite || suite === "--folio", "Optional route suite: --folio");
 const read = name => JSON.parse(fs.readFileSync(name, "utf8"));
 const archive = new URL("../../../../verification/arda-worlds/", import.meta.url);
 const guides = {
   "rain-gardens": ["rain-gardens-seed-walk.js", "seedWalk"],
   "kiln-arcade": ["kiln-glaze-walk.js", "glazeWalk"],
   "cloudbell-conservatory": ["cloudbell-overflow-walk.js", "overflowWalk"],
-  "marrakesh": ["marrakesh-dyers-walk.js", "dyersWalk"]
+  "marrakesh": ["marrakesh-dyers-walk.js", "dyersWalk"],
+  "harbor": ["harbor-quay-walk.js", "quayWalk"]
 };
 async function build(folder) {
   const {SoloCamera} = await import(pathToFileURL(path.resolve(folder, "solo-camera.js")));
@@ -60,9 +63,17 @@ function addPlace(routes, map, name, fixture) {
   }
 }
 
+function addPlaces(routes, key, map) {
+  const places = read(new URL("./place-routes.json", import.meta.url));
+  for (const [place, fixture] of Object.entries(places)) {
+    if ((fixture.city ?? place) === key) addPlace(routes, map, place, fixture);
+  }
+}
+
 for (const [key, front] of Object.entries(builds[1].sectors)) {
   const old = builds[0].sectors[key];
-  if (JSON.stringify([old.cover, old.walkSurfaces]) === JSON.stringify([front.cover, front.walkSurfaces])) continue;
+  const folio = suite === "--folio" && (key === "cinder-library" || key === "harbor");
+  if (!folio && JSON.stringify([old.cover, old.walkSurfaces]) === JSON.stringify([front.cover, front.walkSurfaces])) continue;
   // The depot is assembled in code and has no JSON walk definitions.
   if (key === "depot" && !fs.existsSync(path.join(prior, "assets/maps/depot.json"))) continue;
   const maps = builds.map(b => layout(b, key));
@@ -97,10 +108,7 @@ for (const [key, front] of Object.entries(builds[1].sectors)) {
       ...(stop.via ?? []).map(p => ({...p, arrivalRadius:.55})), {...stop, arrivalRadius:stop.radius}
     ]);
     routes.push([guide.label, [guide.start, ...guideStops]]);
-    const places = read(new URL("./place-routes.json", import.meta.url));
-    for (const [place, fixture] of Object.entries(places)) {
-      if ((fixture.city ?? place) === key) addPlace(routes, map, place, fixture);
-    }
+    addPlaces(routes, key, map);
     if (key === "rain-gardens") {
       const {gateRoutes} = read(new URL("rain-gardens-seed-exchange/seed-walk-study.json", archive));
       const throughGarden = [guide.start, ...guideStops, ...gateRoutes.north.northboundAfterFinalStopXZ];
@@ -122,6 +130,11 @@ for (const [key, front] of Object.entries(builds[1].sectors)) {
       const house = read(new URL("./residential-routes.json", import.meta.url)).marrakesh;
       routes.push(["dyers family home", [map.spawns.cyan[0], ...house.approach, ...house.throughHouse]]);
     }
+  }
+  if (key === "cinder-library") addPlaces(routes, key, map);
+  if (key === "harbor") {
+    const landing = read(new URL("harbor-pilot-landing/route-study.json", archive));
+    routes.push(...Object.entries(landing.continuations));
   }
   const seen = new Set();
   for (const [name, route] of routes) {

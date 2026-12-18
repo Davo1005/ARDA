@@ -631,12 +631,18 @@ The four layouts reduced exposed starting pairs from 37 to five. There are 48 ac
 
 The Parallax effect now samples an offscreen wrist without building its mesh. The [original 8.42 s sample](../../game/verification/arda-worlds/canopy/frames.json) fell from 2.80 to 0.35 ms over six repetitions. [Release geometry](../../game/verification/arda-worlds/canopy/parity.json) matched in all 21,210 cases. [Fixed views](../../game/verification/arda-worlds/dispatch/views.json) put the previous additions at 183,528 vertices in Coil Market and 116,010 in Parallax. Both costs were unchanged in Canopy. [Measured costs and limits](../../game/verification/arda-worlds/canopy/README.md)
 
+## Folio · December 18
+
+[CINDER-BINDERY, BREAKWATER-PILOT and SWITCHYARD-RAILS](../../game/verification/arda-worlds/folio/README.md) passed. Cinder’s second stack screens the three shots from Cyan 7. Moving the deck 4.27 m shifted first arrivals from 111 / 17 to 65 / 62 with one tie, with a 0.041 s median centre gap. Breakwater's three posts keep both approaches open. The remaining shot lies on the north gangway. Switchyard’s four exposed seat pairs lie on the straight centre rail. [34 rail trips and 176 entrance round trips](../../game/verification/arda-worlds/folio/access.json) explain which routes to protect. [42 directed walks](../../game/verification/arda-worlds/folio/paths.json) retained all 19,547 movement frames.
+
+[District view](../../game/verification/arda-worlds/folio/district-hall-1120.png) is available from all three front-line stops. [Keyboard](../../game/verification/arda-worlds/folio/tour-1120.json) and [touch](../../game/verification/arda-worlds/folio/tour-320.json) each returned from all 72 stops across 24 sectors. DISTRICT-RETURN passed in Cinder Library, covering a nested scenic visit, postcard, movement before return and direct progression from stops two and three. GARDEN-DETAIL removed [424 hidden triangles](../../game/verification/arda-worlds/folio/garden.json), saving 16,620 vertices over 20 frames.
+
+The [long-room check](../../game/verification/arda-worlds/folio/encounters.json) now records first sight and impact coordinates in Cinder Library and Dyer’s Cut. Dyer’s opening sight was at a separation of 37.19 metres. First impacts came at 2.85 metres after 19.529 s in both samples. [Reproduce on another machine](../../context/TECHNICAL.md#folio-checks).
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| CINDER-BINDERY | Art · Level design · QA | Shield the single start exposed to three opponents. Distinguish the rescue crew's bindery from the signal relay. Preserve both reading hall approaches and the paper court walk. |
-| BREAKWATER-PILOT | Gameplay · Art · Navigation | Follow the water line between the stranded tug and the pilots. Check all four remaining shots without closing the shed or blocking the landing. |
-| SWITCHYARD-RAILS | Navigation · Gameplay | Trace the four exposed pairs against the 34 protected rail checks. Keep both outside routes and the evacuation cab visible. Document any lines that must stay open. |
-| DYE-APPROACH | PM 10 · Navigation | Measure encounters on the two long approaches. Preserve the two-way walks and the centre timing gain. Test a shorter Amber path without forcing earlier spawns or moving an existing entrance. |
-| GARDEN-DETAIL | Rendering · QA | Profile the extra 134,937 vertices in Rain Gardens over 20 matching views. Check the plant silhouettes, wall relief and visibility on lower tiers before changing detail. |
+| DYE-APPROACH | PM 10 · Navigation | Compare a shorter Amber route against 40.224 / 49.829 m median centre trips, 15.492 / 15.425 s travel, zero exposed starts and the two recorded encounter traces. Retain the guided walks and cloth sightlines. Keep the current geometry if the timing gap grows. |
+| TUG-DETAIL | Rendering · QA | Account for the 128,844 additional vertices in Breakwater at the same 20 views. Check the hose, tank, dial and player silhouettes on all tiers before trimming any concealed faces. |
+| RAIL-APPROACH | Gameplay · QA | Compare off-axis start positions on a scratch copy of Switchyard. Preserve the straight rail, 34 return trips, the evacuation route and both ramp choices. Review the 64 / 63 / 1 first-entry split before moving any start. |

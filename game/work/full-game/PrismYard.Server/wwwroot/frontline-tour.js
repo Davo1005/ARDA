@@ -41,6 +41,42 @@ const fieldNotes={
   cell:["Charge bank","Five insulated cells feed the light strip above the armoured base."]
 };
 
+// A wider, walkable view of each district. Store a target rather than an
+// angle so that the player and the comparison photographs face the same point.
+const districtViews={
+  "depot": [10, 14.45, -2, 0, "Transfer clock", "The clock stopped above the centre rails. One set of semaphore arms is still up."],
+  "observatory": [5.8, -13.7, -13, -1.5, "Optical array", "The crew repaired the aerial opposite the receiver. Follow the wind sock."],
+  "harbor": [-3, -11, -10, -17, "Water tug", "Look past the pilot landing. The hose on the tug’s stern climbs to the water tank."],
+  "kiln-arcade": [2, -38, 0, -10, "Casting hall", "The metal hand marks the aid post below the twin firing stacks."],
+  "rain-gardens": [5, -36, 1, -8, "Seed exchange", "A watching eye draws power from the seven leaves above the seed store."],
+  "salt-archive": [33.5, 16.2, 8.42, 2.58, "Broken receiver", "The transmitter above the records lost part of its rim."],
+  "tideglass-works": [20, -23, 18, -2, "Float cranes", "The hoist casts a round shadow beside the float hall."],
+  "reedline-conservatory": [-31, -16, -8, -3, "Nursery gate", "The crew left a portable seed bed outside the propagation hall."],
+  "opal-viaduct": [2, -37, 0, -14, "Survey arch", "An iris watches the scale above the bridge survey station."],
+  "cinder-library": [-11, -31, -2, -10, "Reading hall", "Find the patched window below the receiver. The open book also marks the bindery."],
+  "saffron-tideworks": [2, -31, 4.5, -6, "Scoop wheel", "A missing vane interrupts the wheel above the clinic."],
+  "cloudbell-conservatory": [40, -20, 2.4, 0, "Glass crown", "The machine blower holds two of the glass petals open."],
+  "kestrel-cableway": [1, -29, 21.38, -13.45, "Rescue line", "The cabin stalled above the marked rescue barriers."],
+  "cape-town": [17, -17, 14, -46, "Patrol cutter", "A red stripe identifies the patrol boat beyond the quay."],
+  "gyumri": [18, 9, 11, 12, "Kiln yard", "A charge bank blocks the lane beyond the potters’ tree."],
+  "lisbon": [24, -34, 6, -13.75, "Market clinic", "Follow the tiled ramp to the clock above the emergency lane."],
+  "marrakesh": [12, -27, 1, -13, "Drying line", "A sorter has taken the place of one strip of cloth above the gate."],
+  "melbourne": [4, 10.25, 3.8, -32, "Broken relay", "Compare the signal on the wall with the relay above the brick lane."],
+  "montreal": [-9, -24.4, 7, -4.7, "Wheel press", "The wheel above the covered market marks the old stamping hall."],
+  "rio-de-janeiro": [7, -18, -3.62, 7.39, "Horn array", "The horns face the lane where musicians restored their shortwave link."],
+  "seoul": [3.1, 12.7, 3.1, -17.3, "Firing plant", "The twin furnaces stand behind the reclaimed ceramic trays."],
+  "stockholm": [11.5, 3, 9, -7, "Frozen sluice", "The channel leads past the insulated nursery toward the ferry."],
+  "tokyo": [0, -16, 0, 0, "Dispatch gate", "Look for gate 07 beneath the rail line. The couriers used the lockers nearby."],
+  "yerevan": [4, -9, -5, -16, "Station relay", "The crew patched the clock circuit into the field radio under the arches."]
+};
+
+export function districtView(world){
+  const view=districtViews[world];
+  if(!view)return null;
+  const [x,z,tx,tz,name,note]=view;
+  return {x,z,yaw:Math.atan2(tx-x,tz-z),name,arrivalClue:name+" · "+note};
+}
+
 export function frontlineStops(world,scene){
   const layout=scene?.frontline,profile=scene?.atmosphere;
   if(!layout || !profile || !visits[world])return [];

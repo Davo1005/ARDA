@@ -14,12 +14,17 @@ function board(m,x,y,z,side=1){
   const rect=(mat,l,b,w,h,t)=>patch(mat,t,[[l,b],[l+w,b],[l+w,b+h],[l,b+h]]);
   const disc=(mat,u,v,r,t,n=12)=>patch(mat,t,Array.from({length:n},(_,i)=>
     [u+r*Math.cos(tau*i/n),v+r*Math.sin(tau*i/n)]));
-  return {patch,rect,disc};
+  return {patch,rect,disc,side};
 }
 
 function frond(p,u,v,w,h,t,colour){
   const leaf=(mat,d,points)=>p.patch(mat,d,points.map(([x,y])=>[u+w*x,v+h*y]));
-  leaf(colour,t,[[0,0],[.51,.16],[.77,.48],[.83,.85],[1,1],[.3,.76],[.075,.4]]);
+  // On the outward fan the blade tip folds back over the opposite half.
+  // Its third triangle lies entirely inside the adjoining blade face.
+  if(p.side>0){
+    leaf(colour,t,[[0,0],[.51,.16],[.77,.48],[.83,.85]]);
+    leaf(colour,t,[[0,0],[1,1],[.3,.76],[.075,.4]]);
+  }else leaf(colour,t,[[0,0],[.51,.16],[.77,.48],[.83,.85],[1,1],[.3,.76],[.075,.4]]);
   leaf(shade,t+1,[[0,0],[.51,.16],[.77,.48],[1,1]]);
   leaf(green,t+2,[[0,0],[.436,.366],[1,1]]);
 }
@@ -61,11 +66,30 @@ function weave(p,u,v,w,h,t,accent){
   motif(wine,.28,6);
 }
 
+// box() and strut() each append six quads in solid()'s face order. Keep its
+// winding, normals and seams on every exposed surface.
+const minusZ=0,plusZ=1,minusX=2,plusX=3,bottom=4,top=5;
+const startCap=0,endCap=1;
+
+function omitSides(m,sides){
+  const first=m.faces.length-6;
+  for(let i=5;i>=0;i--)if(sides.includes(i))m.faces.splice(first+i,1);
+}
+function gardenBox(m,material,x,y,z,w,h,d,hidden){
+  box(m,material,x,y,z,w,h,d);
+  omitSides(m,hidden);
+}
+function insetStrut(m,mat,a,b,w,buried){
+  strut(m,mat,a,b,w);
+  omitSides(m,buried);
+}
+
 export function canopyScreen(key,block,index){
   const m=mesh("frontline-screen-"+index),length=Math.max(block.w,block.d);
   const rain=key==="rain-gardens",kiln=key==="kiln-arcade",trim=rain?tile:kiln?clay:blue;
   const bays=Math.max(1,Math.round(length/(kiln ? 1.64 : 1.15))),pitch=.87/bays;
-  box(m,iron,0,.501,0,.976,.947,.899);
+  const clad=(material,x,y,z,w,h,d,hidden)=>rain?gardenBox(m,material,x,y,z,w,h,d,hidden):box(m,material,x,y,z,w,h,d);
+  clad(iron,0,.501,0,.976,.947,.899,[bottom,top]);
   box(m,black,0,.063,0,1,.126,1);
   box(m,trim,0,.946,0,1,.108,.98);
   for(const s of [-1,1]){
@@ -80,11 +104,11 @@ export function canopyScreen(key,block,index){
         for(let j=0;j<7;j++)p.rect(bone,u+w*(.073+j*.136),.155,w*.059,.04,14);
       }
     }
-    for(const h of [.134,.881])box(m,oak,0,h,s*.471,.917,.045,.056);
+    for(const h of [.134,.881])clad(oak,0,h,s*.471,.917,.045,.056,h===.134?[s>0?minusZ:plusZ,bottom]:[s>0?minusZ:plusZ]);
     box(m,steel,s*.469,.511,0,.052,.755,.956);
-    box(m,black,s*.493,.517,0,.014,.165,.387);
-    box(m,brass,s*.495,.553,0,.01,.031,.306);
-    for(const y of [.193,.811])for(const j of [-1,1])box(m,silver,s*.47,y,j*.481,.034,.053,.025);
+    clad(black,s*.493,.517,0,.014,.165,.387,[s>0?minusX:plusX]);
+    clad(brass,s*.495,.553,0,.01,.031,.306,[minusZ,plusZ,s>0?minusX:plusX,bottom,top]);
+    for(const y of [.193,.811])for(const j of [-1,1])clad(silver,s*.47,y,j*.481,.034,.053,.025,[j>0?minusZ:plusZ]);
   }
   return m;
 }
@@ -105,12 +129,12 @@ function rainHouse(m,detail,drum){
   const z=-7.46;
   for(const s of [-1,1]){
     box(m,steel,7*s,4.879,z,.421,1.93,.459);
-    strut(m,tile,[7*s,4.076,z],[10*s,5.547,z],.203);
+    insetStrut(m,tile,[7*s,4.076,z],[10*s,5.547,z],.203,[startCap]);
     box(m,brass,7*s,5.544,z,.682,.331,.69);
   }
-  box(m,soot,0,5.773,z,23.78,.252,.427);
+  gardenBox(m,soot,0,5.773,z,23.78,.252,.427,[top]);
   box(m,silver,0,5.931,z,23.82,.074,.462);
-  for(let i=-9;i<=9;i++)box(m,steel,i*1.202,5.754,z-.233,.296,.166,.098);
+  for(let i=-9;i<=9;i++)gardenBox(m,steel,i*1.202,5.754,z-.233,.296,.166,.098,[plusZ]);
   // Articulated green survey head. Each opened leaf is a folded pair of
   // photovoltaic faces with an exposed vein and two independently angled tips.
   const x=3.197,y=7.868;
@@ -118,8 +142,9 @@ function rainHouse(m,detail,drum){
   for(const s of [-1,1]){
     drum(m,black,x+s*.73,5.989,z,.277,.277,1.087,10);
     drum(m,brass,x+s*.73,5.989,z,.151,.151,1.122,10);
-    strut(m,steel,[x+s*.754,6.04,z],[x+s*.823,y,z],.33);
-    strut(m,green,[x+s*.746,6.302,z-.177],[x+s*.746,7.395,z-.177],.074);
+    insetStrut(m,steel,[x+s*.754,6.04,z],[x+s*.823,y,z],.33,[startCap,endCap]);
+    // The hub encloses its upper cap and the support encloses its inward face.
+    insetStrut(m,green,[x+s*.746,6.302,z-.177],[x+s*.746,7.395,z-.177],.074,[endCap,5]);
   }
   for(let k=0;k<7;k++){
     const a=tau*(k+.25)/7;
@@ -129,11 +154,11 @@ function rainHouse(m,detail,drum){
       const joint=point(1.96,0,-.261),end=point(2.975,0,-.412);
       face(m,s<0?shade:tile,[point(.874,0,-.116),joint,mid,base]);
       face(m,s<0?tile:green,[joint,end,tip,mid]);
-      strut(m,steel,base,mid,.054);
+      insetStrut(m,steel,base,mid,.054,[startCap]);
       strut(m,brass,mid,tip,.046);
       strut(m,steel,tip,end,.057);
     }
-    strut(m,ice,point(.81,0,-.22),point(2.93,0,-.44),.06);
+    insetStrut(m,ice,point(.81,0,-.22),point(2.93,0,-.44),.06,[startCap]);
   }
   drum(m,black,x,y,z,1.155,1.155,1.121,18);
   drum(m,steel,x,y,z,1.024,1.024,1.3,18);
@@ -150,7 +175,9 @@ function rainHouse(m,detail,drum){
     const point=(u,v)=>[x0+u,4.756-.973*v-.078*Math.sin(Math.PI*u/1.331),-7.12-2.959*v];
     if(j!==4){
       face(m,j%2?green:shade,[point(0,0),point(1.331,0),point(1.331,j===5 ? .721 : 1),point(0,j===3 ? .68 : 1)]);
-      strut(m,j%2?bone:brass,point(0,j===3 ? .68 : 1),point(1.331,j===5 ? .721 : 1),.069);
+      const start=point(0,j===3 ? .68 : 1),end=point(1.331,j===5 ? .721 : 1);
+      if(j===3 || j===5)strut(m,j%2?bone:brass,start,end,.069);
+      else insetStrut(m,j%2?bone:brass,start,end,.069,[4]); // The rail covers the straight hem underneath.
     }
     strut(m,oak,point(0,0),point(0,1),.059);
     if(j%3===0)strut(m,iron,point(0,1),[x0,3.606,-8.203],.085);

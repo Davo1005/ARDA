@@ -8,7 +8,7 @@ CO coordinates the team in the founder's single visible chat and reports in Arme
 
 Verify both teams' routes, cover and collisions, bot movement, sightlines, rendering costs and before/after views. Record the results and remaining limits with the task. Push verified game and context changes together to GitHub under the founder's standing instruction. Public game hosting remains separate.
 
-The [Canopy release](../game/verification/arda-worlds/canopy/README.md) is the December 18 checkpoint. Its 19 exposed pairs across 24 sectors include the three at Cinder Library. The [bindery prototype](TECHNICAL.md#cinder-library-prototype) is pending. Human win rates remain unmeasured.
+The [Folio release](../game/verification/arda-worlds/folio/README.md) is the current December 18 checkpoint. The bindery screen and crossing adjustment are in the game. Thirteen opposing pairs still have an opening line. Preserve the centre rails and pilot gangway when investigating them. All 24 sectors have a District view detour. [Resume DYE-APPROACH](../tasks/engineering/city-exploration.md#next-in-line) from the measured encounters. Human win rates remain unmeasured.
 
 ## December 15 city work
 

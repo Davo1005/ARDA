@@ -49,7 +49,17 @@ CANOPY = {
 }
 
 
+FOLIO = {
+    "cinder-library": ((8, -25, math.atan2(-1.1, 4.1)), (-11, -31, -2, -10)),
+    "harbor": ((-2.179, -6.511, 1.098407), (-3, -11, -10, -17)),
+    "depot": ((-2.003, -7.511, -1.061593), (10, 14.45, -2, 0)),
+}
+
+
 DETAILS = {
+    "cinder-library": (16, 20, math.pi/2),
+    "harbor": (-4, 0, -math.pi/2),
+    "depot": (4, -7, math.pi),
     "rain-gardens": (7.22, -3.06, math.pi),
     "kiln-arcade": (-4.976, -7.792, math.pi),
     "cloudbell-conservatory": (-16.35, 4.09, 1.544480),
@@ -68,10 +78,9 @@ DETAILS = {
 DISTRICTS = {key: target for views in (VIEWS, RELAY, SIGNAL, DISPATCH, CANOPY)
              for key, (_, target) in views.items()}
 DISTRICTS.update({
-    "harbor": (2, -11, -4, 1),
+    **{key: target for key, (_, target) in FOLIO.items()},
     "tideglass-works": (20, -23, 18, -2),
     "reedline-conservatory": (-31, -16, -8, -3),
-    "cinder-library": (-22, -26, 0, -3),
     "gyumri": (18, 9, 11, 12),
     "stockholm": (11.5, 3, 9, -7),
     "yerevan": (4, -9, -5, -16),
@@ -90,7 +99,7 @@ def capture(before, after, folder, key, shot, x, z, yaw):
             return Math.max(Math.abs(x),Math.abs(z))<=arena.halfSize-.45 &&
                 !arena.blocks.some(b=>Math.abs(b.x-x)<b.w/2+.45 && Math.abs(b.z-z)<b.d/2+.45);
         }""", pose), (key, shot, pose)
-    if shot in ("roof", "landmark", "detail", "vehicle", "district"):
+    if shot in ("roof", "landmark", "detail", "vehicle", "district", "building"):
         # Reject a legal camera hidden behind a wall or inside a lower tunnel.
         difference = after.evaluate("""async ([old,now,detail,wide])=>{
             const c=document.createElement('canvas');c.width=800;c.height=450;
@@ -119,7 +128,7 @@ def main():
     parser.add_argument("current")
     parser.add_argument("prior")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--suite", choices=("sightlines", "relay", "signal", "dispatch", "canopy", "districts"), default="sightlines")
+    parser.add_argument("--suite", choices=("sightlines", "relay", "signal", "dispatch", "canopy", "folio", "districts"), default="sightlines")
     opts = parser.parse_args()
     roof = opts.suite == "sightlines"
     opts.output.mkdir(parents=True, exist_ok=True)
@@ -136,7 +145,7 @@ def main():
                 print(rows[-1]["name"], flush=True)
             write(opts.output/'districts.json', rows)
             return
-        views = {"sightlines": VIEWS, "relay": RELAY, "signal": SIGNAL, "dispatch": DISPATCH, "canopy": CANOPY}
+        views = {"sightlines": VIEWS, "relay": RELAY, "signal": SIGNAL, "dispatch": DISPATCH, "canopy": CANOPY, "folio": FOLIO}
         for key, (street, rooftop) in views[opts.suite].items():
             near = capture(old, new, opts.output, key, "street", *street)
             if key not in ("montreal", "cape-town", "lisbon"):
@@ -168,7 +177,7 @@ def main():
                 assert height >= 4, (key, height)
             far["minimumHeightM"] = round(height, 3)
             rows.append(far)
-            if opts.suite in ("signal", "dispatch", "canopy"):
+            if opts.suite in ("signal", "dispatch", "canopy", "folio"):
                 detail = capture(old, new, opts.output, key, "detail", *DETAILS[key])
                 detail["fixtureVertices"] = new.evaluate("""()=>{
                     const m=view.scene.meshes.find(m=>m.id==='frontline-workbench');
@@ -183,6 +192,10 @@ def main():
                     return m.vertices.length;
                 }""")
                 rows.append(detail)
+                if opts.suite == "folio":
+                    x, z, tx, tz = {"cinder-library": (15, -5, 16, 15), "harbor": (0, 14, -10, 0),
+                                    "depot": (0, -14.3, 0, 0)}[key]
+                    rows.append(capture(old, new, opts.output, key, "building", x, z, math.atan2(tx-x, tz-z)))
                 if opts.suite == "dispatch" and key in ("tokyo", "opal-viaduct"):
                     x, z, yaw = (-3.062, -20.318, -.174533) if key=="tokyo" else (-8.861, -17.25, -.261799)
                     rows.append(capture(old, new, opts.output, key, "vehicle", x, z, yaw))

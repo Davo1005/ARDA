@@ -14,6 +14,12 @@ if (args is ["--canopy-access", var canopyPublication, var canopyReport])
     return 0;
 }
 
+if (args is ["--folio-access", var folioPublication, var folioReport])
+{
+    FolioAccess.Check(folioPublication, folioReport);
+    return 0;
+}
+
 if (args is ["--balance", var basePublication, var currentPublication, var metricsOutput])
 {
     CompetitiveBalance.Measure(basePublication, currentPublication, metricsOutput);
@@ -49,6 +55,7 @@ if (args.Length is not (5 or 6 or 7) || (args.Length == 7 && args[5] != "--probe
     Console.Error.WriteLine("Usage: CityDistrictRoutes --houses|--places|--frontlines <published directory> OR CityDistrictRoutes <origin|offline> <server.dll> <wwwroot> <city> <receipt.json> [raised-stop | --probe district-layout.json]");
     Console.Error.WriteLine("       CityDistrictRoutes --dispatch-access <prior publication> <current publication> <report.json>");
     Console.Error.WriteLine("       CityDistrictRoutes --canopy-access <publication> <report.json>");
+    Console.Error.WriteLine("       CityDistrictRoutes --folio-access <publication> <report.json>");
     return 2;
 }
 

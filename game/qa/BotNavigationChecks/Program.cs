@@ -9,6 +9,12 @@ if (args is ["--ferry-cover", var web, var capture])
     return 0;
 }
 
+if (args is ["--encounters", var publication, var encounters])
+{
+    await EncounterChecks.Write(publication, encounters);
+    return 0;
+}
+
 if (args.FirstOrDefault() == "--openings")
 {
     var paths = args[1..];

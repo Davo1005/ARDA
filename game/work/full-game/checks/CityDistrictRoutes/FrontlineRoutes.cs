@@ -63,7 +63,7 @@ internal static class FrontlineRoutes
 
     // A pass through the nearest ramp cannot detect a wall cutting off the
     // opposite end of a rail. Walk the length of both outside tracks and back.
-    private static List<object> CheckSwitchyardRails(ServerPhysics world)
+    internal static List<object> CheckSwitchyardRails(ServerPhysics world)
     {
         var trips = new List<object>();
         foreach (var team in new[] { "cyan", "amber" })

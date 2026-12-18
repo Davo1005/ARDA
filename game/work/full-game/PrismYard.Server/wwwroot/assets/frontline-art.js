@@ -1,3 +1,4 @@
+import {addFolioSite,bookCase,evacCab,waterPost} from "./folio-works.js";
 import {addCrownSite,crownScreen} from "./glass-crown.js";
 import {addCanopySite,canopyScreen,canopyTreads} from "./canopy-works.js";
 import {addArraySite,arrayScreen} from "./array-yard.js";
@@ -886,10 +887,12 @@ export function dressSector(base,arena,floorAt=()=>0) {
   if(!profile||!line||!matches(arena.blocks,line.cover)||!matches(arena.walkSurfaces,line.walkSurfaces))return base;
   if(dressed.has(base))return dressed.get(base);
   const relief=key==="tokyo"||key==="opal-viaduct" ? fieldVehicle(key,drum) : resistance(profile.relief);
+  if(key==="depot")evacCab(relief);
   const machine=automaton(profile.machine);
   const crossing=deck(line.walkSurfaces,profile,floorAt), horizon=landmark(profile.skyline), ground=apron(profile,line,floorAt);
   const extra=line.cover.slice(2);
-  const custom=["tideglass-works","reedline-conservatory","harbor"].includes(key) ? recoveredScreen :
+  const custom=key==="cinder-library" ? bookCase :
+    ["tideglass-works","reedline-conservatory","harbor"].includes(key) ? recoveredScreen :
     ["seoul","salt-archive"].includes(key) ? salvageWall :
     ["depot","kestrel-cableway"].includes(key) ? relayScreen :
     ["melbourne","rio-de-janeiro"].includes(key) ? signalScreen :
@@ -897,7 +900,8 @@ export function dressSector(base,arena,floorAt=()=>0) {
     ["tokyo","opal-viaduct","saffron-tideworks"].includes(key) ? dispatchScreen :
     key==="cloudbell-conservatory" ? crownScreen :
     ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
-  const shutters=custom ? extra.map((block,i)=>custom(key,block,i)) :
+  const shutters=custom ? extra.map((block,i)=>key==="harbor" && i>=5
+    ? waterPost(key,block,i) : custom(key,block,i)) :
     extra.length ? [shutter("frontline-screen")] : [];
   const place=(model,{x,z,w,d,h})=>instance(model.id,x,0,z,w<d?Math.PI/2:0,[Math.max(w,d),h,Math.min(w,d)]);
   const [a,b]=line.cover;
@@ -927,6 +931,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
   addDispatchSite(scene,key,drum);
   if(key==="cloudbell-conservatory")addCrownSite(scene,drum);
   addCanopySite(scene,key,drum);
+  addFolioSite(scene,key,drum);
   overhead(scene,arena);
   dressed.set(base,scene);
   return scene;

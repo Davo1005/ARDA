@@ -87,7 +87,7 @@ def capture(browser, current, prior, out, only):
           sectors=records))
 
 
-def inspect(browser, current, out, width):
+def inspect(browser, current, out, width, districts=False):
     touch = width < 600
     page = browser.new_page(viewport={'width':width,'height':568 if touch else 780},
                             is_mobile=touch, has_touch=touch, accept_downloads=True)
@@ -112,6 +112,9 @@ def inspect(browser, current, out, width):
         return result;
       };
     }""")
+    wide = {r['name']:r['pose'] for r in json.loads((out / 'districts.json').read_bytes())} if districts else {}
+    detours = []
+    district = page.locator('#inspect-district')
     route = '#inspect-frontline'
     verified = []
     for row in data['sectors']:
@@ -129,6 +132,51 @@ def inspect(browser, current, out, width):
             expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','false')
             pose = page.evaluate('visit')
             assert abs(pose['x']-step['x']) < 1e-5 and abs(pose['z']-step['z']) < 1e-5, (key,step,pose)
+            if districts:
+                click('#inspect-magnify')
+                expect(district).to_have_text('District view')
+                expect(district).to_be_in_viewport()
+                click('#inspect-district')
+                expect(district).to_have_text('Back to route')
+                expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','false')
+                expect(page.locator('#inspect-arrival-text')).to_be_visible()
+                clue = page.locator('#inspect-arrival-text').inner_text()
+                assert ' · ' in clue and clue != step['arrivalClue']
+                view = page.evaluate('visit')
+                target = wide[row['name']]
+                assert all(abs(view[c]-target[c]) < 1e-5 for c in ('x','y','z','yaw')), (key,view,target)
+                if key=='cinder-library' and index==0:
+                    page.screenshot(path=out/f"district-hall-{width}.png")
+                    click('#inspect-scenic')
+                    expect(district).to_be_hidden()
+                    click('#inspect-scenic-return')
+                    assert page.evaluate('visit') == view
+                    expect(page.locator('#inspect-arrival-text')).to_have_text(clue)
+                    with page.expect_download() as result:
+                        click('#inspect-postcard')
+                    assert result.value.failure() is None
+                    expect(page.locator('#journal-postcard-label')).to_have_text(row['name']+' · Reading hall')
+                if key=='cinder-library' and index==1:
+                    if touch:
+                        page.locator('#inspect-panel [data-key="ArrowUp"]').click(delay=500)
+                    else:
+                        page.keyboard.down('w')
+                        page.wait_for_function("v=>Math.hypot(visit.x-v.x,visit.z-v.z)>.05",arg=view,timeout=4000)
+                        page.keyboard.up('w')
+                    assert page.evaluate('visit') != view
+                click('#inspect-district')
+                assert page.evaluate('visit') == pose, key
+                expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','true')
+                expect(page.locator('#inspect-arrival-text')).to_have_text(step['arrivalClue'])
+                if index==0:
+                    detours.append(dict(name=row['name'],clue=clue))
+                else:
+                    assert detours[-1]['clue']==clue
+                if key=='cinder-library' and index>0:
+                    # Advancing directly from the detour must still reach the next
+                    # stop or the original magnified start, without a second back.
+                    click('#inspect-district')
+                    expect(district).to_have_text('Back to route')
             if index==1 and key in ('harbor','stockholm','yerevan'):
                 label=row['comparison'].split('-')[1].split('.')[0]
                 page.screenshot(path=out/f"visit-{label}-{width}.png")
@@ -144,13 +192,16 @@ def inspect(browser, current, out, width):
         assert page.evaluate('visit') == initial, key
         expect(page.locator('#inspect-magnify')).to_have_attribute('aria-pressed','true')
         expect(page.locator(route)).to_have_text('Visit front line')
+        if districts:
+            expect(district).to_be_hidden()
         click('#inspect-close')
         verified.append(key)
         print(width,key,flush=True)
     assert not errors, errors
     page.close()
     write(out / f'tour-{width}.json', dict(viewportWidth=width, touch=touch, sectors=verified,
-          stops=len(verified)*3,originalCameraAndZoom=True, pageErrors=errors))
+          stops=len(verified)*3,originalCameraAndZoom=True, pageErrors=errors,
+          **({'districtViews':detours,'detourReturns':len(verified)*3} if districts else {})))
 
 
 def main():
@@ -161,6 +212,7 @@ def main():
     p.add_argument('--only', nargs='+')
     p.add_argument('--channel', default='chrome')
     p.add_argument('--phase', choices=['all','frames','desktop','phone'], default='all')
+    p.add_argument('--districts', action='store_true', help='Check the detour against the wide photographs in districts.json')
     args = p.parse_args()
     args.output.mkdir(exist_ok=True,parents=True)
     with sync_playwright() as driver, driver.chromium.launch(channel=args.channel,
@@ -169,7 +221,7 @@ def main():
             capture(browser, args.current, args.prior, args.output, args.only)
         for phase,width in [('desktop',1120),('phone',320)]:
             if args.phase in ('all',phase):
-                inspect(browser, args.current, args.output, width)
+                inspect(browser, args.current, args.output, width, args.districts)
 
 
 if __name__=='__main__':

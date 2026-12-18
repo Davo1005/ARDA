@@ -65,7 +65,7 @@ internal static class DispatchAccess
         Console.WriteLine($"PASS {trips.Count} Canopy out-and-back trips.");
     }
 
-    private static IEnumerable<object> WalkEntrances(ServerPhysics world, string key,
+    internal static IEnumerable<object> WalkEntrances(ServerPhysics world, string key,
         (string Name, Point Target)[] entrances, JsonElement? dyers = null)
     {
         foreach (var team in Teams)
@@ -96,10 +96,10 @@ internal static class DispatchAccess
         return path;
     }
 
-    private static string GeometryHash(string root) => FileHash(Path.Combine(root, "assets", "frontlines.json"));
-    private static string FileHash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
+    internal static string GeometryHash(string root) => FileHash(Path.Combine(root, "assets", "frontlines.json"));
+    internal static string FileHash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
 
-    private static void WriteReport(string report, object result)
+    internal static void WriteReport(string report, object result)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(report))!);
         File.WriteAllText(report, JsonSerializer.Serialize(result, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }) + "\n");

@@ -1,0 +1,116 @@
+using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text.Json;
+using PrismYard.Server;
+
+internal static class EncounterChecks
+{
+    internal static async Task Write(string publication, string output)
+    {
+        static string Hash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
+        var server = Hash(Path.Combine(publication, "PrismYard.Server.dll"));
+        if (server != Hash(typeof(GameRoom).Assembly.Location))
+            throw new InvalidDataException("Run the checker with the server DLL from the named publication.");
+        var web = Path.Combine(publication, "wwwroot");
+        var catalog = new WorldCatalog(web);
+        var sectors = new[]{("cinder-library", "Cinder Library"), ("marrakesh", "Dyer’s Cut")};
+        var observations = await Task.WhenAll(from sector in sectors
+            from sample in new[]{1, 2} select Observe(catalog.Get(sector.Item1), sector.Item2, sample));
+        var receipt = new {
+            method = "Two independent 90-second classic rooms per sector. A stationary host adds three normal bots with team size two. Times start at the console command. Playing-state snapshots supply positions, stance and event sequence. Sight uses the navigation mesh torso ray without aim or range limits. Impacts require a server event between opponents. Locations are the first published bot positions for each event, in x and z metres.",
+            rendererSha256 = Hash(Path.Combine(web, "world-renderer.js")),
+            serverSha256 = server,
+            layoutSha256 = Hash(Path.Combine(web, "assets/frontlines.json")),
+            observations
+        };
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
+        File.WriteAllText(output, JsonSerializer.Serialize(receipt,
+            new JsonSerializerOptions{WriteIndented=true, NewLine="\n"})+"\n");
+    }
+
+    private static async Task<object> Observe(WorldDefinition world, string sector, int repeat)
+    {
+        var mesh = await BotNavigationMesh.Load(world);
+        var room = new GameRoom("encounter-" + world.Key + "-" + repeat, world, 2, mode:"classic");
+        var host = room.TryJoin("Stationary host") ?? throw new InvalidOperationException("Host failed to join");
+        room.Apply(host, new ClientCommand("console", null, null, null, Command:"bot add 3"));
+        var clock = Stopwatch.StartNew();
+        var fired = new HashSet<string>();
+        var pulses = new Dictionary<string,int>();
+        var impacts = new HashSet<string>();
+        var elapsed = new Dictionary<string,double>();
+        var locations = new Dictionary<string,object>();
+        var score = new Dictionary<string,int>{{"cyan",0},{"amber",0}};
+        int snapshots=0, botHits=0, hostHits=0;
+        while (clock.Elapsed.TotalSeconds < 90)
+        {
+            room.Tick();
+            while (host.Outbox.TryRead(out var raw))
+            {
+                using var json = JsonDocument.Parse(raw);
+                var state = json.RootElement;
+                if (state.GetProperty("type").GetString()!="state" || state.GetProperty("phase").GetString()!="playing") continue;
+                var now = Math.Round(clock.Elapsed.TotalSeconds,3);
+                snapshots++;
+                elapsed.TryAdd("firstPlayingSnapshot",now);
+                var players = state.GetProperty("players").EnumerateArray().Select(p => {
+                    var id = p.GetProperty("id").GetString()!;
+                    var bot = p.GetProperty("isBot").GetBoolean();
+                    var point = new BotPoint(p.GetProperty("x").GetDouble(),p.GetProperty("z").GetDouble());
+                    var torso = p.GetProperty("modelId").GetString() switch {"wayfinder"=>1.25, "signal"=>1.24, _=>1.21};
+                    if (p.GetProperty("crouching").GetBoolean()) torso -= .38;
+                    var team = p.GetProperty("team").GetString()!;
+                    if (bot)
+                    {
+                        var n = p.GetProperty("pulseSequence").GetInt32();
+                        if (n > pulses.GetValueOrDefault(id))
+                        {
+                            fired.Add(id);
+                            elapsed.TryAdd("firstBotDeviceUse",now);
+                        }
+                        pulses[id] = n;
+                    }
+                    return (id,bot,team,point,y:p.GetProperty("y").GetDouble()+torso);
+                }).ToArray();
+
+                void Record(string label, string team, BotPoint one, BotPoint other)
+                {
+                    if (elapsed.TryAdd(label, now))
+                        locations.Add(label, new { cyan = team=="cyan" ? one : other, amber = team=="cyan" ? other : one });
+                }
+                if (!elapsed.ContainsKey("firstBotToBotSight"))
+                {
+                    foreach (var a in players.Where(p=>p.bot && p.team=="cyan"))
+                    foreach (var b in players.Where(p=>p.bot && p.team=="amber"))
+                        if (mesh.Visible(a.point,b.point,a.y,b.y))
+                            Record("firstBotToBotSight",a.team,a.point,b.point);
+                }
+                foreach (var h in state.GetProperty("deviceImpacts").EnumerateArray())
+                {
+                    if (!impacts.Add(h.GetProperty("id").GetString()!)) continue;
+                    var source = players.Single(p=>p.id==h.GetProperty("sourceId").GetString());
+                    var target = players.Single(p=>p.id==h.GetProperty("targetId").GetString());
+                    if (!source.bot || source.team==target.team) continue;
+                    if (target.bot)
+                    {
+                        botHits++;
+                        Record("firstBotToBotImpact",source.team,source.point,target.point);
+                    }
+                    else hostHits++;
+                }
+                foreach (var team in score.Keys)
+                {
+                    int current = state.GetProperty("scores").GetProperty(team).GetInt32();
+                    if (current>0) elapsed.TryAdd("firstPositiveTeamScore",now);
+                    score[team] = Math.Max(score[team],current);
+                }
+            }
+            await Task.Delay(35);
+        }
+        if (pulses.Count!=3 || snapshots==0) throw new InvalidOperationException("Missing bots or states");
+        Console.WriteLine($"{sector} sample {repeat} {snapshots} states, {fired.Count} device users, {botHits} bot-on-bot impacts");
+        return new {sector,world.Key,world.MapRevision,sample=repeat,elapsedSeconds=Math.Round(clock.Elapsed.TotalSeconds,3),
+            snapshots,firstObservedSeconds=elapsed,locations,deviceUsers=fired.Count,botToBotImpacts=botHits,
+            botToStationaryHostImpacts=hostHits,peakTeamScores=score};
+    }
+}

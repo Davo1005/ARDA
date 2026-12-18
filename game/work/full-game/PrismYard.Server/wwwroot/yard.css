@@ -428,7 +428,7 @@ dialog dd{margin:0;font-size:14px}
   #inspect-panel > :not(.inspection-frame):not(#field-journal) { flex: none; }
   #inspect-panel .inspection-frame { flex: 1 1 0; height: 0; min-height: 64px; }
   #field-journal { min-height: 60px; flex-shrink: 1; }
-  #inspect-panel:has(#field-journal:not([hidden]),#station-walk:not([hidden])) #inspect-frontline { display: none; }
+  #inspect-panel:has(#field-journal:not([hidden]),#station-walk:not([hidden])) :is(#inspect-frontline,#inspect-district) { display: none; }
   #field-journal.journal-walks { max-height: min(42dvh, 340px); padding: 6px 8px; }
   #inspect-touch, #inspect-touch > div { display: flex; align-items: center; gap: 5px; }
   #inspect-touch { flex-wrap: wrap; justify-content: space-between; margin-top: 8px; }

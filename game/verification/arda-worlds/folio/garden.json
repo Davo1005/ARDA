@@ -1,0 +1,561 @@
+{
+  "sector": "Rain Gardens",
+  "baseline": "canopy-player",
+  "prior": "dispatch-player",
+  "runtimeFile": "assets/canopy-works.js",
+  "sourceSha256": {
+    "baseline": "b3b8d3e56b51c9eb27ac74a75ee0db08b80cb93b9fe08d235afc9fe1f7158936",
+    "candidate": "e9e86cb32d4646969f8516b7b0f104402db80c527e1c1c47031fcfd41208247c"
+  },
+  "format": "480x270 native WebGL RGBA at five fixed cameras, 1x High/Balanced/Low and 3x High. Actual GL_TRIANGLES spans including any submission bridges. Geometry attribution assigns each submitted vertex to its authored instance, in the same order as the production vertex buffer. Additional 800x450 cameras include street, landmark, detail, mural and oblique view. No timing inference.",
+  "submitted20": {
+    "dispatch": {
+      "vertices": 446316,
+      "calls": 185,
+      "ranges": 298,
+      "provablyOffscreenVertices": 244920
+    },
+    "canopy": {
+      "vertices": 581253,
+      "calls": 185,
+      "ranges": 304,
+      "provablyOffscreenVertices": 258660
+    },
+    "candidate": {
+      "vertices": 564633,
+      "calls": 185,
+      "ranges": 304,
+      "provablyOffscreenVertices": 251442
+    }
+  },
+  "geometryAttribution20": {
+    "dispatch": {
+      "landmark": 0,
+      "workbench": 0,
+      "covers": 32880,
+      "remainingScene": 413436
+    },
+    "canopy": {
+      "landmark": 66093,
+      "workbench": 32832,
+      "covers": 69432,
+      "remainingScene": 412896
+    },
+    "candidate": {
+      "landmark": 61821,
+      "workbench": 32772,
+      "covers": 60456,
+      "remainingScene": 409584
+    }
+  },
+  "change": {
+    "rawMeshVertices": [
+      76032,
+      74760
+    ],
+    "removedRawTriangles": 424,
+    "savedSubmittedVertices": 16620,
+    "savedPercentOfCanopyIncrease": 12.32,
+    "maxPerViewIncrease": 0,
+    "exactEdits": "Removed end caps and sides inside overlapping case frames, rail and hub. On forward-wound fronds a fan triangle is fully contained in the adjacent same-plane leaf triangle. Kept original outline, paint layers and plaster relief."
+  },
+  "rainStatic": {
+    "matches": 40,
+    "differentPixels": 0,
+    "testedPixels": 9792000,
+    "rows": [
+      {
+        "name": "Seed nursery",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "a0072617e0cc4b763be42d4a1a9030b2bc6ed90141148f98c971a43c881e63aa",
+        "canopyVertices": 22908,
+        "candidateVertices": 22674
+      },
+      {
+        "name": "Seed nursery",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "7bfe63b7444dbd74710dad54bb87f5916dfada6d37a0a57751a249154eabf7bb",
+        "canopyVertices": 22908,
+        "candidateVertices": 22674
+      },
+      {
+        "name": "Seed nursery",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "7fef0a2db620fe8ca5a919685f4e67f396ccfe3155bfec6e8e2cda0953380f57",
+        "canopyVertices": 22908,
+        "candidateVertices": 22674
+      },
+      {
+        "name": "Seed nursery",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "1549aef94be48c8f67f70e7c607f87202c4eb2ccdfbe1abe94833b2b02dcc1d9",
+        "canopyVertices": 19197,
+        "candidateVertices": 18435
+      },
+      {
+        "name": "Raised crossing",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "f8347168cdc322840a1ccdb8060158b39502b654295142fcae8de98948c4905c",
+        "canopyVertices": 44352,
+        "candidateVertices": 42888
+      },
+      {
+        "name": "Raised crossing",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "40a286fc14108ea4a4ff349eceebbaac9e3e50a42a8d3d107888653fe96d7901",
+        "canopyVertices": 44352,
+        "candidateVertices": 42888
+      },
+      {
+        "name": "Raised crossing",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "c4e8e19793180fee68dca99e57d2d9abfbff22544a9c5551810b83c8c7f8ac6f",
+        "canopyVertices": 44352,
+        "candidateVertices": 42888
+      },
+      {
+        "name": "Raised crossing",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "b5ae62d5cbce79526521e17164662a7ea6bbcabb0082618789891855a4c2daae",
+        "canopyVertices": 33660,
+        "candidateVertices": 32850
+      },
+      {
+        "name": "Survey array",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "eaaaf2a1be5230777c69b2a41f49f2629f89e468ebe20afcdb0860e93f54396b",
+        "canopyVertices": 33600,
+        "candidateVertices": 33096
+      },
+      {
+        "name": "Survey array",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "427258a1050edc74a48362cd0cee2fbf7b5ea9a43ab13f53a055746b28e5f27b",
+        "canopyVertices": 33600,
+        "candidateVertices": 33096
+      },
+      {
+        "name": "Survey array",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "f48ad66b6774d02a2785d57d050a332c1703cb013fe7265a185fd7150977503c",
+        "canopyVertices": 33600,
+        "candidateVertices": 33096
+      },
+      {
+        "name": "Survey array",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "61eac7b7cecb87158977e30950ca3491278d67c67918e8168ada8c4930a333a2",
+        "canopyVertices": 25332,
+        "candidateVertices": 24906
+      },
+      {
+        "name": "Deck forward",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "2ae9d1718ae7b79d37a85f82da46ac69d25f6e6c3e0cb2ddcb2b4479335a453c",
+        "canopyVertices": 42108,
+        "candidateVertices": 40530
+      },
+      {
+        "name": "Deck forward",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "4e3746cf633a26084027c128aff3597a31dfb004e1ac919da759c2939dc530ab",
+        "canopyVertices": 42108,
+        "candidateVertices": 40530
+      },
+      {
+        "name": "Deck forward",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "7010e98225c6be354a5a9e43e63521d82e1d2deaf2a874b019e1f3fbf08130a8",
+        "canopyVertices": 42108,
+        "candidateVertices": 40530
+      },
+      {
+        "name": "Deck forward",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "b029b67e82f158bb6f6611cdd0982a94937353854aaee1f4a35711e7736093c5",
+        "canopyVertices": 31164,
+        "candidateVertices": 30354
+      },
+      {
+        "name": "Deck reverse",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "7fbad49ce3e302579999d48f187030d5061fb9595acb7d8932baac275e41993b",
+        "canopyVertices": 11181,
+        "candidateVertices": 10563
+      },
+      {
+        "name": "Deck reverse",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "88cbefe0f7e1f90df69ff8c5ffe6d707c3998706d9aed306ecb4cb1d6bf4f2f6",
+        "canopyVertices": 11181,
+        "candidateVertices": 10563
+      },
+      {
+        "name": "Deck reverse",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "fbb4c776264b419f93aed5da2dbd0c31923a1185e731393f61a051beb65c521e",
+        "canopyVertices": 11181,
+        "candidateVertices": 10563
+      },
+      {
+        "name": "Deck reverse",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "7ae85e7c552696b8026e9d7f9e1a862c36bb188d3b71ba96058d922b755ee2e8",
+        "canopyVertices": 9453,
+        "candidateVertices": 8835
+      },
+      {
+        "name": "street",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "41be38657581d8fc8277e81e173c5210aa687a138286bb4f7b5aa1c718b09a1f",
+        "canopyVertices": 23469,
+        "candidateVertices": 23043
+      },
+      {
+        "name": "street",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "d5063eccb3f1fa4168ca070e8601c86960a279111247eb2d1dac1510e9b8cdb4",
+        "canopyVertices": 23469,
+        "candidateVertices": 23043
+      },
+      {
+        "name": "street",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "b9f1d31c921b653da464af6a6ab1434d0109be688948a65f925914453ac5abfd",
+        "canopyVertices": 23469,
+        "candidateVertices": 23043
+      },
+      {
+        "name": "street",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "b64db3ac88c608b627c11adbe7ea0765198ce5ec388d93a5355cfaffb9a38c31",
+        "canopyVertices": 21261,
+        "candidateVertices": 21027
+      },
+      {
+        "name": "landmark",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "ca420d4da7ebb4c1c6b0ef1db45c44167a906fbee5c03f59cea79d4556938001",
+        "canopyVertices": 64512,
+        "candidateVertices": 63240
+      },
+      {
+        "name": "landmark",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "f4124430a09505a840fd006cb93784aa0956cbbb557c54ff4ad422230f500ff9",
+        "canopyVertices": 64512,
+        "candidateVertices": 63240
+      },
+      {
+        "name": "landmark",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "e66660f7c1e01bb57810de244d36602a69f58d2ec55b2f08bd7699c4461d3da2",
+        "canopyVertices": 64512,
+        "candidateVertices": 63240
+      },
+      {
+        "name": "landmark",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "2bddd774c7162b231ad4772ec5fdc2a875dd62bd63fef442f3275cb9e53189cf",
+        "canopyVertices": 34104,
+        "candidateVertices": 33024
+      },
+      {
+        "name": "detail",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "e77e4f4bb274d9a83b1d5609db73418c215e7ddd6bab6362cf4a0d832643fe4e",
+        "canopyVertices": 18153,
+        "candidateVertices": 18111
+      },
+      {
+        "name": "detail",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "980dce050055eebf29d0101156fc72b78e6bc78f3c9eff7b21b3eb4d3949c628",
+        "canopyVertices": 18153,
+        "candidateVertices": 18111
+      },
+      {
+        "name": "detail",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "8df7da6d2309729a315c2f61dadf1c39d6c6ee3660f4309e607d2fbb61ca0a0b",
+        "canopyVertices": 18153,
+        "candidateVertices": 18111
+      },
+      {
+        "name": "detail",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "2faf453a7f5702d99b624ebbf30a7815388ddda7d081b2d0d136ecfeb5f0e6d3",
+        "canopyVertices": 12810,
+        "candidateVertices": 12624
+      },
+      {
+        "name": "mural",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "d8d61544e7299108b0f06060c232e3b4efc004b4235aba3a2862262ebe94b4e8",
+        "canopyVertices": 40440,
+        "candidateVertices": 39552
+      },
+      {
+        "name": "mural",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "cf96cbc4ebbe081e6749e3a254d77e0dc1d3a5bd024876b388ba6c51ade100ed",
+        "canopyVertices": 40440,
+        "candidateVertices": 39552
+      },
+      {
+        "name": "mural",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "7c09eb8bbc4ac08c82b19f7cc6df605979273133e68af96e5d573a408b27844b",
+        "canopyVertices": 40440,
+        "candidateVertices": 39552
+      },
+      {
+        "name": "mural",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "c2a4ca9c70ca93dda2d7634dbb08c67588db5576dde949810b9efe0ccc0f7c95",
+        "canopyVertices": 25365,
+        "candidateVertices": 24795
+      },
+      {
+        "name": "oblique",
+        "tier": 1,
+        "lens": 1,
+        "rgbaSha256": "d11762833c74cd791b7824990754dae88eba6de70bb2efcafc6b8768e495cf19",
+        "canopyVertices": 38697,
+        "candidateVertices": 38271
+      },
+      {
+        "name": "oblique",
+        "tier": 0.5,
+        "lens": 1,
+        "rgbaSha256": "eb75ebeb358e9ec69bf264780c2efa014fc9da8d5f45fa604032852e91423474",
+        "canopyVertices": 38697,
+        "candidateVertices": 38271
+      },
+      {
+        "name": "oblique",
+        "tier": 0,
+        "lens": 1,
+        "rgbaSha256": "421caf7b9295c4e2df351692f151b09766e7c11d81cfb4c73ddf5bbc143e2233",
+        "canopyVertices": 38697,
+        "candidateVertices": 38271
+      },
+      {
+        "name": "oblique",
+        "tier": 1,
+        "lens": 3,
+        "rgbaSha256": "f978874dddb98ffd8d30e968162df791d51a6a7b2843e7d0e5e1d1a6d9191f38",
+        "canopyVertices": 16266,
+        "candidateVertices": 16080
+      }
+    ]
+  },
+  "composedNativeViews": {
+    "street": {
+      "rgba": "d9b6f26f899e102395c58f1e1765f33b60355bf32e55183e61953259a7384f02"
+    },
+    "landmark": {
+      "rgba": "d4e395e8de960bbdf371148c114011f036f06a129ee23ae05f20bdcfa27dd01c"
+    },
+    "detail": {
+      "rgba": "e77e4f4bb274d9a83b1d5609db73418c215e7ddd6bab6362cf4a0d832643fe4e"
+    }
+  },
+  "actorSilhouettes": [
+    {
+      "label": "hidden",
+      "detail": 1,
+      "covered": {
+        "pixels": 0,
+        "maskSha256": "e1038a405281e3a4ba6a65048621871508e751e77f2289c359b50edd90be6914",
+        "rgbaSha256": "eda525bab6d74d439bd683b578242e87fd3146fc4d631b7c81d9f76dd4d47a2d"
+      },
+      "uncovered": {
+        "pixels": 4560,
+        "maskSha256": "825e7701794d004fe38a65198e016ab2c7b34adaaad611e4cb6590693ab5c0e2",
+        "rgbaSha256": "f6d46d0b7d58f73b78143bb8085a051c4b9833c74d935ed1f52c24de56b0b6a9"
+      }
+    },
+    {
+      "label": "hidden",
+      "detail": 0.5,
+      "covered": {
+        "pixels": 0,
+        "maskSha256": "e1038a405281e3a4ba6a65048621871508e751e77f2289c359b50edd90be6914",
+        "rgbaSha256": "eda525bab6d74d439bd683b578242e87fd3146fc4d631b7c81d9f76dd4d47a2d"
+      },
+      "uncovered": {
+        "pixels": 4560,
+        "maskSha256": "825e7701794d004fe38a65198e016ab2c7b34adaaad611e4cb6590693ab5c0e2",
+        "rgbaSha256": "f6d46d0b7d58f73b78143bb8085a051c4b9833c74d935ed1f52c24de56b0b6a9"
+      }
+    },
+    {
+      "label": "hidden",
+      "detail": 0,
+      "covered": {
+        "pixels": 0,
+        "maskSha256": "e1038a405281e3a4ba6a65048621871508e751e77f2289c359b50edd90be6914",
+        "rgbaSha256": "eda525bab6d74d439bd683b578242e87fd3146fc4d631b7c81d9f76dd4d47a2d"
+      },
+      "uncovered": {
+        "pixels": 4560,
+        "maskSha256": "825e7701794d004fe38a65198e016ab2c7b34adaaad611e4cb6590693ab5c0e2",
+        "rgbaSha256": "f6d46d0b7d58f73b78143bb8085a051c4b9833c74d935ed1f52c24de56b0b6a9"
+      }
+    },
+    {
+      "label": "edge",
+      "detail": 1,
+      "covered": {
+        "pixels": 39,
+        "maskSha256": "1f4c539eb3d8957cd77dbfab3c00decf12e03efdbf652326d8926ca5061e4c56",
+        "rgbaSha256": "ced203df2cc2a704496cb834111b24f59e2b7e36f8170ad6e640bb5786831e56"
+      },
+      "uncovered": {
+        "pixels": 5482,
+        "maskSha256": "04dff4c5e18ff4bd7dd50b85fda5b98cf962e4823b9d120664a7bda9ff7898fa",
+        "rgbaSha256": "52c764775810acf68169aff24dda31c08a848420f07f96bb1064d46d4d40f5f2"
+      }
+    },
+    {
+      "label": "edge",
+      "detail": 0.5,
+      "covered": {
+        "pixels": 39,
+        "maskSha256": "1f4c539eb3d8957cd77dbfab3c00decf12e03efdbf652326d8926ca5061e4c56",
+        "rgbaSha256": "ced203df2cc2a704496cb834111b24f59e2b7e36f8170ad6e640bb5786831e56"
+      },
+      "uncovered": {
+        "pixels": 5482,
+        "maskSha256": "04dff4c5e18ff4bd7dd50b85fda5b98cf962e4823b9d120664a7bda9ff7898fa",
+        "rgbaSha256": "52c764775810acf68169aff24dda31c08a848420f07f96bb1064d46d4d40f5f2"
+      }
+    },
+    {
+      "label": "edge",
+      "detail": 0,
+      "covered": {
+        "pixels": 39,
+        "maskSha256": "1f4c539eb3d8957cd77dbfab3c00decf12e03efdbf652326d8926ca5061e4c56",
+        "rgbaSha256": "ced203df2cc2a704496cb834111b24f59e2b7e36f8170ad6e640bb5786831e56"
+      },
+      "uncovered": {
+        "pixels": 5482,
+        "maskSha256": "04dff4c5e18ff4bd7dd50b85fda5b98cf962e4823b9d120664a7bda9ff7898fa",
+        "rgbaSha256": "52c764775810acf68169aff24dda31c08a848420f07f96bb1064d46d4d40f5f2"
+      }
+    },
+    {
+      "label": "exposed",
+      "detail": 1,
+      "covered": {
+        "pixels": 14884,
+        "maskSha256": "988bd061bbd053c7032460049c05b82cb6baa9a867e5db03ceb47c47d34951f0",
+        "rgbaSha256": "0a317982e9e87fd820dadb7b16e9be781580d362239e62e58c77e3cac14b8a3e"
+      },
+      "uncovered": {
+        "pixels": 14884,
+        "maskSha256": "988bd061bbd053c7032460049c05b82cb6baa9a867e5db03ceb47c47d34951f0",
+        "rgbaSha256": "0a317982e9e87fd820dadb7b16e9be781580d362239e62e58c77e3cac14b8a3e"
+      }
+    },
+    {
+      "label": "exposed",
+      "detail": 0.5,
+      "covered": {
+        "pixels": 14884,
+        "maskSha256": "988bd061bbd053c7032460049c05b82cb6baa9a867e5db03ceb47c47d34951f0",
+        "rgbaSha256": "0a317982e9e87fd820dadb7b16e9be781580d362239e62e58c77e3cac14b8a3e"
+      },
+      "uncovered": {
+        "pixels": 14884,
+        "maskSha256": "988bd061bbd053c7032460049c05b82cb6baa9a867e5db03ceb47c47d34951f0",
+        "rgbaSha256": "0a317982e9e87fd820dadb7b16e9be781580d362239e62e58c77e3cac14b8a3e"
+      }
+    },
+    {
+      "label": "exposed",
+      "detail": 0,
+      "covered": {
+        "pixels": 14884,
+        "maskSha256": "988bd061bbd053c7032460049c05b82cb6baa9a867e5db03ceb47c47d34951f0",
+        "rgbaSha256": "0a317982e9e87fd820dadb7b16e9be781580d362239e62e58c77e3cac14b8a3e"
+      },
+      "uncovered": {
+        "pixels": 14884,
+        "maskSha256": "988bd061bbd053c7032460049c05b82cb6baa9a867e5db03ceb47c47d34951f0",
+        "rgbaSha256": "0a317982e9e87fd820dadb7b16e9be781580d362239e62e58c77e3cac14b8a3e"
+      }
+    }
+  ],
+  "otherSectors": {
+    "cloudbell-conservatory": {
+      "geometrySha256": "d3a8673182c121d97a56874f489e1d4463de4622f3ed31ad14a31f898a5dd1dd",
+      "matchedRGBA": 20,
+      "unchangedSpans": {
+        "vertices": 942108,
+        "calls": 341,
+        "ranges": 669,
+        "provablyOffscreenVertices": 368424
+      }
+    },
+    "kiln-arcade": {
+      "geometrySha256": "e5e79ea9f2611dd167305b802e7f482e52f818a7edac797d60bbb1ca0df830ca",
+      "matchedRGBA": 20,
+      "unchangedSpans": {
+        "vertices": 656805,
+        "calls": 177,
+        "ranges": 322,
+        "provablyOffscreenVertices": 290133
+      }
+    },
+    "marrakesh": {
+      "geometrySha256": "05c4857215a2d0e1e6ba9c109bcc7eaa385503c9f8a7dccfdab05f8ca950136c",
+      "matchedRGBA": 20,
+      "unchangedSpans": {
+        "vertices": 675972,
+        "calls": 476,
+        "ranges": 798,
+        "provablyOffscreenVertices": 430695
+      }
+    }
+  },
+  "scope": "Single Chrome/Intel WebGL implementation, finite camera views; no frame-time measurements. Per-view image equality includes material and scene occlusion on the sampled frames. Native depth test retains baseline fully, partly and unoccluded actor silhouettes on all 3 tiers. No shared runtime file beyond canopy-works.js changed by this task."
+}

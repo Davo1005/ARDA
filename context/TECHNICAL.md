@@ -21,39 +21,36 @@ python tools/run_local.py --check-drafts
 python tools/run_local.py --port 5081
 ```
 
-Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Cinder Library](http://127.0.0.1:5081/?world=cinder-library), skip the film and select **Explore world → Visit front line**. The next action should be **Visit crossing**. The [comparison page](../game/verification/arda-worlds/canopy/index.html#sector-10) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
+Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Cinder Library](http://127.0.0.1:5081/?world=cinder-library), skip the film and select **Explore world → Visit front line**. Choose **District view** to find the Reading hall, then **Back to route** and **Visit crossing**. The [comparison page](../game/verification/arda-worlds/folio/index.html#sector-10) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
 
 Windows supplies SQLite. On Linux, install the system SQLite 3 library and run the launcher with `python3`. The launcher sets loopback mail and uses `ARDA/local-game` beneath the user's local application data directory. A separate trial can use `--data-dir .local-check/test-profile`. Direct Windows starts without path overrides use `PrismYard/full-game` instead. Browser preferences and journals depend on the browser profile and origin, including the port. Keep private data outside Git.
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
-### Cinder Library prototype
+### Folio checks
 
-The [Canopy build](../game/verification/arda-worlds/canopy/README.md) at `a8159ac` is the baseline. The next ticket is [CINDER-BINDERY](../tasks/engineering/city-exploration.md#next-in-line). No scratch folder or previous chat is required. [Map](../game/work/full-game/PrismYard.Server/wwwroot/assets/maps/cinder-library.json) · [Server and client cover](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json) · [Art](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontline-art.js) · [Map revisions](../game/work/full-game/PrismYard.Server/ArenaVersion.cs).
+The [current release](../game/verification/arda-worlds/folio/README.md) includes the additional Cinder bookcase, the moved crossing and three Breakwater moorings in the [shared layout](../game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json). The earlier Cinder prototype is already incorporated. The [scene module](../game/work/full-game/PrismYard.Server/wwwroot/assets/folio-works.js) dresses those structures. [Tour poses](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) use ground positions and look targets. Keep camera positions in the [district capture](../game/qa/frontline_landmarks_check.py) synchronized. [ArenaVersion](../game/work/full-game/PrismYard.Server/ArenaVersion.cs) binds the world art to each map revision.
 
-To reproduce the isolated layout trial from the repository root, publish the unchanged baseline first. The local output directories below can be recreated on a new machine.
-
-```text
-dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/baseline
-```
-
-Append this one entry to `cinder-library.cover` in the source file `game/work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json`. Keep the existing four solids and three walk surfaces. The coordinates and dimensions are in metres.
-
-```json
-{"x": 6.9, "z": -20.9, "w": 1.15, "d": 0.72, "h": 1.85}
-```
-
-Publish the edited game and run the route checks. The last comparison uses Node.js, tested with version 24. The game itself runs without Node.
+Use a fresh output directory from the repository root. The two .NET projects build against the local server. The final race command reads Canopy’s results from the committed Folio receipt and recomputes the candidate locally. This avoids needing a previous binary or local database. Never compare DLL hashes across unrelated builds as a proxy for map parity. Check the world revisions in the HTTP catalogue against [crossings.json](../game/verification/arda-worlds/folio/crossings.json).
 
 ```text
-dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/candidate
-dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --balance .local-check/baseline .local-check/candidate .local-check/balance.json
-dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --frontlines .local-check/candidate .local-check/routes.json
-dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --places .local-check/candidate
-node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/baseline/wwwroot .local-check/candidate/wwwroot .local-check/paths.json
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --frontlines .local-check/review .local-check/routes.json
+dotnet run --project game/work/full-game/checks/CityDistrictRoutes -c Release -- --folio-access .local-check/review .local-check/access.json
+dotnet run --project game/qa/BotNavigationChecks -c Release -- .local-check/review/wwwroot .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release -- --openings --suite folio game/verification/arda-worlds/folio/races.json .local-check/races.json .local-check/review .local-check/navigation.json
+dotnet run --project game/qa/BotNavigationChecks -c Release -- --encounters .local-check/review .local-check/encounters.json
 ```
 
-The isolated trial reduced exposed pairs from three to zero. Cyan 7 could previously see Amber 4, 6 and 8. All 16 grid distances to the deck remained unchanged and the four recorded walk directions matched for 1,680 frames. This is a layout proposal. Before release, finish the human bindery and machine relay artwork, verify both reading hall approaches and the [paper court](../game/verification/arda-worlds/cinder-endpaper-court/), and check bot rooms, side-swapped races, visibility and rendering costs. Capture paired views and update the ticket. The existing Canopy race suite covers its four named sectors only.
+The last command observes three bots and a stationary host in two 90-second classic rooms per sector for Cinder Library and Dyer’s Cut. Wall-clock event times vary. The first sight sample is an unrestricted torso ray. The first impact requires a server event.
+
+For a browser check, start the Python launcher on 5081 and install Playwright for Python with Chrome available. Run these from the root. Both tour phases use the committed poses as an independent reference. The second URL is only used for paired image capture in the frames phase. The commands write new receipts locally.
+
+```text
+python -c "from pathlib import Path; import shutil; p=Path('.local-check/tour'); p.mkdir(parents=True,exist_ok=True); [shutil.copyfile(Path('game/verification/arda-worlds/folio')/name,p/name) for name in ('crossings.json','districts.json')]"
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/tour --phase desktop --districts
+python game/qa/frontline_crossings_check.py http://127.0.0.1:5081 http://127.0.0.1:5081 .local-check/tour --phase phone --districts
+```
 
 ### Movement and city checks
 
