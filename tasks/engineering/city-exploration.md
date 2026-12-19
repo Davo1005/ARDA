@@ -856,12 +856,23 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | GLAZE-RECIPIENT | Gameplay QA | [Twelve hidden interceptions](../../game/verification/arda-worlds/bellcrank/glaze.json) between cyan five and amber six. The other eight have a visible recipient. |
 | ROSEVAULT-CORRIDOR | Gameplay QA | [Removing cyan one](../../game/verification/arda-worlds/bellcrank/rosevault.json) reveals amber three to cyan five. The shot still hits amber three. Keep testing the corridor. |
 
+## Shuttle · Paper Hall
+
+[Before and after](../../game/verification/arda-worlds/shuttle/README.md) against Bellcrank, 19 December.
+
+| Ticket | Owner | Result |
+|---|---|---|
+| GLAZE-SHELTER | Level design · Gameplay QA | The [striped upright](../../game/verification/arda-worlds/shuttle/webgl-upright-1.jpg) stopped all 20 interceptions in the 8,704-shot set. In the tighter [occupied-room sweep](../../game/verification/arda-worlds/shuttle/damage.json) all three focal directions also passed with the intervening player removed. |
+| GLAZE-ROUTES | Navigation | [32 deck approaches](../../game/verification/arda-worlds/shuttle/placement.json), four player trips, two 18-leg patrols and the studio door traces held. The full-depth version touched a returning player. |
+| GLAZE-FACES | Environment art | [A folded courier](../../game/verification/arda-worlds/shuttle/webgl-courier-1.jpg) and a [reject scanner](../../game/verification/arda-worlds/shuttle/webgl-sorter-1.jpg) distinguish the two approaches. The leaf and bird checks exclude the stems and white studs. |
+| BELLCRANK-COST | Technical art | [Eight trials](../../game/verification/arda-worlds/shuttle/bellcrank-cost.json) left the shipped mesh in place. Removing the underside exposed narrow lips. Preserving both lips in the alternative added vertices. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| GLAZE-SHELTER | Level design · Gameplay QA | Start at C5→A6 at −0.378 m and A6→C5 at +0.378 m. Check damage to A2 and C1, then remove each intervening actor. Screen the hidden line without transferring damage. Retain the seed tray, sorting belt and both ramps. |
+| GLAZE-WEST | Level design · Gameplay QA | Trace [A2→C2 and A6→C2](../../game/verification/arda-worlds/shuttle/edges.json) at +0.378 m and +0.432 m, then A5→C3 and A7→C1 at +0.432 m. Check the west return and sight from both teams with and without bystanders. No damage transfer. Preserve both homes and the studio door route. |
+| SHUTTLE-COST | Technical art | Compare [20 identical cameras](../../game/verification/arda-worlds/shuttle/views.json) before pruning enclosed faces. Preserve the bird, both pots, leaf tips, reject crosses, gold collars and the post silhouette in both renderers. |
+| BREAKWATER-EDGES | Gameplay QA | Check the [eight hidden hits](../../game/verification/arda-worlds/shuttle/next.json) at −0.432 m from C1→A8 and C2→A5. Compare both stances at 360 and 800 px, with and without intervening players. Preserve both dock approaches. |
 | SWITCHYARD-EAST | Bot navigation · Level design | Close C5→A5 without moving seat seven on either team. [The east sweep](../../game/verification/arda-worlds/bellcrank/trials.json) ruled out many straight posts. Check both marks at every tick and preserve the manual switch, reader, jumper and fuse. |
-| BELLCRANK-COST | Technical art | Inspect the [west housing](../../game/verification/arda-worlds/bellcrank/views.json) for enclosed faces. Keep all four corner angles flush with the cover and the instrument recessed. Compare exact masks at both tram edges and the two ends of the new housing. |
 | ROSEVAULT-CORRIDOR | Gameplay QA · Level design | Preserve 1.4 m spawn clearance and the [house walk](../../game/verification/arda-worlds/conductor/clearance.json). Recheck cyan one and five separately with and without the teammate. Keep centre damage explicit. |
-| BREAKWATER-EDGES | Gameplay QA | Compare the [12 affected opening directions](../../game/verification/arda-worlds/bellcrank/survey.json) with the dock approaches. Check mixed heights before changing the pier. |

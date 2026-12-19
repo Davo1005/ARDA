@@ -21,11 +21,82 @@ python tools/run_local.py --check-drafts
 python tools/run_local.py --port 5081
 ```
 
-Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Switchyard](http://127.0.0.1:5081/?world=depot), skip the film and select **Explore world → Visit front line**. Choose **Crew mark → Taped lens → 2×** to see the tram repairs. Use **Last tram → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/bellcrank/index.html) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
+Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Glaze Circuit](http://127.0.0.1:5081/?world=seoul), skip the film and select **Explore world → Visit front line**. Choose **Crew mark → Seed tray → 2×** to see the seedlings. Use **Sprouting bowl → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/shuttle/index.html) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
 
 Windows supplies SQLite. On Linux, install the system SQLite 3 library and run the launcher with `python3`. The launcher sets loopback mail and uses `ARDA/local-game` beneath the user's local application data directory. A separate trial can use `--data-dir .local-check/test-profile`. Direct Windows starts without path overrides use `PrismYard/full-game` instead. Browser preferences and journals depend on the browser profile and origin, including the port. Keep private data outside Git.
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
+
+### Shuttle checks
+
+For the two test servers, give `tools/run_local.py` distinct `--data-dir` directories and use the corresponding `--port`. For a published server, set `ECONOMY_DB_PATH` to a fresh `economy.sqlite3` and `SOCIAL_DB_PATH` to a separate `social.json` in that server’s directory. The ranked store derives `economy.ranked.sqlite3` from the economy path. Use `Identity__Mail__Mode=Loopback` for the local test account. The waiting-room check now verifies that the signed-in profile can load its empty friends list before entering practice.
+
+[Release evidence](../game/verification/arda-worlds/shuttle/README.md) compares Glaze Circuit and Switchyard with Bellcrank (`68ed105`). Publish the Bellcrank server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Shuttle on 5081 with separate test profiles. From the Shuttle repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow, NumPy and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet test game/qa/BotNavigationChecks -c Release --no-build
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+$report = '.local-check/shuttle-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+$city = 'game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll'
+dotnet $city --frontlines .local-check/review "$report/routes.json"
+dotnet $city --dispatch-access .local-check/old .local-check/review "$report/dispatch.json"
+dotnet $city --canopy-access .local-check/review "$report/access.json"
+dotnet $city --folio-access .local-check/review "$report/pier.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+foreach ($run in @(@('old','glaze-earlier'),@('review','glaze-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    New-Item -ItemType Directory -Path $copy | Out-Null
+    Copy-Item "$(Split-Path $runner)/*" $copy -Recurse
+    Copy-Item "$pub/PrismYard.Server.dll" $copy -Force
+    dotnet "$copy/BotNavigationChecks.dll" --glaze-encounters $pub "$report/$($run[1]).json"
+}
+$prior = "$report/glaze-earlier-checker/BotNavigationChecks.dll"
+dotnet $prior --glaze-return .local-check/old "$report/earlier-return.json"
+dotnet $runner --glaze-return .local-check/review "$report/glaze-return.json"
+dotnet $runner --moving-sight seoul .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --glaze-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $runner .local-check/review/wwwroot "$report/nav.json"
+foreach ($suite in 'sightlines','saffron','relay','dispatch','signal') {
+    dotnet $prior --openings --suite $suite .local-check/old "$report/$suite-base.json"
+    dotnet $runner --openings --suite $suite "$report/$suite-base.json" "$report/$suite-races.json" .local-check/review "$report/nav.json"
+}
+dotnet $prior --openings .local-check/old "$report/base.json"
+dotnet $runner --openings "$report/base.json" "$report/races.json" .local-check/review "$report/nav.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/glaze_check.py $old $new $report --shuttle
+python game/qa/switchyard_shield_check.py $old $new "$report/shields"
+python game/qa/switchyard_tram_check.py $old $new "$report/tram" --retained-bellcrank
+python game/qa/rosevault_fallback_check.py $old $new "$report/shuttle-repeat.json" --world seoul
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/shuttle/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/shuttle-bench --world seoul --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape game/verification/arda-worlds/shuttle/seoul.json.gz
+```
+
+
+Inspect [both kiln faces](../game/verification/arda-worlds/shuttle/index.html) in WebGL and Canvas. The 36 actor placements must match plain cover at all three detail levels. Check that the white courier, both plants and the two red crosses remain visible in their own masks. Use the archived residential preview on a separate port to check the same fittings in the house layout.
+
+[GlazeRoomDamage.cs](../game/qa/BotNavigationChecks/GlazeRoomDamage.cs) uses [the shared occupied-room replay](../game/qa/BotNavigationChecks/OccupiedOpeningDamage.cs). Compare the actual victim and points lost with Bellcrank. For the three focal lanes repeat the original coordinates with the intervening seat empty. Both mixed-roster fixtures should finish with zero damaging shots. The two uniform rosters still have 144 each. The separate [24-map survey](../game/verification/arda-worlds/shuttle/survey.json) samples fewer offsets. Its [remaining Glaze Circuit angles](../game/verification/arda-worlds/shuttle/edges.json) are the starting point for GLAZE-WEST.
 
 ### Bellcrank checks
 

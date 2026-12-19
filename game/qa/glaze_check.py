@@ -1,8 +1,11 @@
 """Check the Glaze Circuit bowls, split kiln grilles and growing shed from both lanes."""
 import argparse
+import json
 from pathlib import Path
 
-from equipment_comparison import compare_equipment
+from playwright.sync_api import sync_playwright
+
+from equipment_comparison import CAPTURE, LOAD, OPEN, compare_equipment, write
 
 
 CAMERAS = """const poses={
@@ -66,13 +69,95 @@ def validate(mode, row, issues):
             issues.append(f"{mode} {name} at {row['zoom']}× tier {row['tier']} missing {tag}")
 
 
-def check(before_url, after_url, output):
+POST = dict(x=-2.97, z=.05, w=.09, d=.12, h=1.85)
+
+HALL_CAMERAS = CAMERAS + """
+  poses.courier={x:-2.125,z:-3.75,yaw:0,lowPanel:true};
+  poses.sorter={x:-2.125,z:3.56,yaw:Math.PI,lowPanel:true};
+  poses.upright={x:-4.9,z:1.96,yaw:Math.atan2(1.93,-1.91),lowPanel:true};
+  poses.aisle={x:-3.5,z:-5.17,yaw:Math.atan2(.53,5.22)};
+  poses.bridge={x:-4.93,z:-2.19,yaw:Math.atan2(2.805,1.94),lowPanel:true};
+"""
+HALL_GEOMETRY = GEOMETRY + """
+  for(const index of [4,5]){
+    const id='frontline-screen-'+index,b=s.frontline.cover[index+2];
+    if(!b)continue;
+    const pose=s.instances.find(i=>i.mesh===id),m=s.meshes.find(m=>m.id===id);
+    const size=[Math.max(b.w,b.d),b.h,Math.min(b.w,b.d)];
+    if(!pose||!m||pose.rotationY!==(b.w<b.d?Math.PI/2:0)||
+       pose.position.some((v,i)=>v!==[b.x,0,b.z][i])||pose.scale.some((v,i)=>v!==size[i]))
+      throw Error('Paper hall transform differs from the server');
+    const bounds=[0,1,2].map(j=>[Math.min(...m.vertices.map(v=>v[j])),Math.max(...m.vertices.map(v=>v[j]))]);
+    if(!bounds.flat().every(Number.isFinite))throw Error('Non-finite kiln vertex');
+    if(index===5&&bounds.flat().some((v,i)=>Math.abs(v-[-.5,.5,0,1,-.5,.5][i])>1e-7))
+      throw Error('Striped post differs from the server bounds');
+    shapes[id]={bounds,triangles:m.faces.reduce((n,f)=>n+f.indices.length-2,0)};
+  }
+"""
+
+# Restrict colour IDs to this kiln. The bowls beyond the hall share its palette.
+HALL_SELECT = """
+      const keys={
+        'frontline-screen-4':{seedPorcelain:'maskpaper',seedVein:'maskstem',seedLacquer:'maskgold',
+                              seedFault:'maskcross',seedSlip:'maskoptic'},
+        'frontline-screen-5':{seedCobalt:'maskstripe',seedLacquer:'maskcollar'}
+      }[m.id];
+      if(!keys)return m;
+      // Count only the bird's white paper and the leaves. The white
+      // dials, stems and pot rims cannot satisfy these controls.
+      const faces=m.faces.map(f=>{
+        if(!keys[f.material])return f;
+        const vs=f.indices.map(i=>m.vertices[i]);
+        if(f.material==='seedPorcelain'&&!vs.every(v=>v[1]>.79&&Math.abs(v[0])<.16))return f;
+        if(f.material==='seedVein'&&f.indices.length!==3)return f;
+        return {...f,material:keys[f.material]};
+      });
+"""
+
+
+def inspect_hall(url, path):
+    report = json.loads(path.read_bytes())
+    load = LOAD.replace('/* CAMERAS */', HALL_CAMERAS).replace('/* GEOMETRY */', HALL_GEOMETRY)
+    tags = "const tags=['paper','stem','gold','cross','optic','stripe','collar'];"
+    capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', HALL_SELECT)
+    required = {'courier': ('paper', 'stem', 'gold'), 'sorter': ('cross', 'optic'),
+                'upright': ('stripe', 'collar'), 'bridge': ('stem', 'gold')}
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        for mode in ('WebGL', 'Canvas'):
+            page = browser.new_page()
+            page.goto(url.rstrip('/')+'/health')
+            page.evaluate(OPEN)
+            info = page.evaluate(load, dict(world='seoul', weather='ash'))
+            assert info['revision'] == report['after'] and info['cover'][7:] == [POST]
+            poses = {k: report['poses'][k] for k in required}
+            result = page.evaluate(capture, dict(world='seoul', poses=poses, canvas=mode=='Canvas', updated=True))
+            page.close()
+            rows = report['renders'][mode]['hall'] = result['features']
+            assert len(rows) == len(required)*6
+            for row in rows:
+                for tag in required[row['name']]:
+                    if row[tag] < 4:
+                        report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
+    write(path, report)
+    if report['issues']:
+        raise AssertionError(report['issues'])
+
+
+def check(before_url, after_url, output, *, shuttle=False):
+    pairs = [('sprout', 'tray'), ('reject', 'belt')]
+    if shuttle:
+        pairs.extend([(), (), (), (), ('courier', 'sorter')])
+    filename = 'shuttle.json' if shuttle else 'glaze.json'
     compare_equipment(before_url, after_url, output, world='seoul', title='Glaze Circuit', weather='ash',
-                      cameras=CAMERAS, geometry=GEOMETRY, tags=TAGS, select=SELECT,
-                      pairs=[('sprout', 'tray'), ('reject', 'belt')], edges={},
-                      validate=validate, filename='glaze.json',
+                      cameras=HALL_CAMERAS if shuttle else CAMERAS, geometry=HALL_GEOMETRY if shuttle else GEOMETRY,
+                      tags=TAGS, select=SELECT, added_cover=[POST] if shuttle else (),
+                      pairs=pairs, edges={'courier': -.5, 'sorter': -.5},
+                      validate=validate, filename=filename,
                       method='Trace the blue lip, forked repair and folded shoots, grip, reject signal, '
                              'split furnace vents and the propagation shed.')
+
+    if shuttle:
+        inspect_hall(after_url, output / filename)
 
 
 if __name__ == '__main__':
@@ -80,5 +165,6 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--shuttle', action='store_true')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output)
+    check(args.before_url, args.after_url, args.output, shuttle=args.shuttle)

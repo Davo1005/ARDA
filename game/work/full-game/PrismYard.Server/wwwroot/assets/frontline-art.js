@@ -920,6 +920,8 @@ export function dressSector(base,arena,floorAt=()=>0) {
     key==="cloudbell-conservatory" ? crownScreen :
     ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
   const shutters=custom ? extra.map((block,i)=>{
+    if(key==="seoul" && i===4)return base.paperShuttle(custom(key,block,i),block);
+    if(key==="seoul" && i===5)return base.kilnPost(i);
     if(key==="yerevan" && i===7)return base.conductor(block,i);
     if(key==="depot" && i===9)return base.bellcrank(block,i);
     if(key==="depot" && i>=6 && i<=8)return base.lockplate(block,i);

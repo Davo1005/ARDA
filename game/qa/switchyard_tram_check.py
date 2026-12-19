@@ -152,7 +152,7 @@ def check_fittings(url, path, *, bellcrank=False):
 def check(before_url, after_url, output, *, lockplate=False, retained=False, bellcrank=False):
     lockplate = lockplate or retained or bellcrank
     filename = 'bellcrank.json' if bellcrank else 'lockplate.json' if lockplate else 'switchyard.json'
-    added = [BELLCRANK] if bellcrank else FITTINGS if lockplate and not retained else ()
+    added = () if retained else [BELLCRANK] if bellcrank else FITTINGS if lockplate else ()
     # The two interlocking panels share the north seam. Use the free south
     # edge. From the oblique scanner view, project the far corner through
     # the near face, so the actor stands beyond it, partly in view.
@@ -178,9 +178,10 @@ if __name__ == '__main__':
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--retained-bellcrank', action='store_true', help='Both builds include the crank and jumper')
     mode.add_argument('--bellcrank', action='store_true')
     mode.add_argument('--lockplate', action='store_true')
     mode.add_argument('--retained', action='store_true', help='Both builds already have the three fittings')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, lockplate=args.lockplate, retained=args.retained,
-          bellcrank=args.bellcrank)
+    check(args.before_url, args.after_url, args.output, lockplate=args.lockplate, retained=args.retained or args.retained_bellcrank,
+          bellcrank=args.bellcrank or args.retained_bellcrank)

@@ -51,6 +51,7 @@ internal static class EncounterChecks
             "rio-de-janeiro" => "Resonance",
             "harbor" => "Breakwater",
             "tokyo" => "Coil Market",
+            "seoul" => "Glaze Circuit",
             "depot" => "Switchyard",
             "saffron-tideworks" => "Saffron Tideworks",
             "reedline-conservatory" => "Reedline Conservatory",
@@ -96,7 +97,7 @@ internal static class EncounterChecks
         var locations = new Dictionary<string,object>();
         var score = new Dictionary<string,int>{{"cyan",0},{"amber",0}};
         int snapshots=0, botHits=0, hostHits=0;
-        var seat = world.Key is "salt-archive" or "tideglass-works" or "reedline-conservatory" or "saffron-tideworks" or "yerevan" or "gyumri" or "stockholm" or "depot" or "tokyo" or "harbor" or "rio-de-janeiro" ? new AmberSeatTrace(world) : null;
+        var seat = world.Key is "salt-archive" or "tideglass-works" or "reedline-conservatory" or "saffron-tideworks" or "yerevan" or "gyumri" or "stockholm" or "depot" or "seoul" or "tokyo" or "harbor" or "rio-de-janeiro" ? new AmberSeatTrace(world) : null;
         while (clock.Elapsed.TotalSeconds < 90)
         {
             room.Tick();
