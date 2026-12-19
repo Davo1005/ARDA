@@ -1,0 +1,338 @@
+{
+  "world": "stockholm",
+  "rate": 60,
+  "plane": {
+    "x": 0,
+    "zMin": -19.8,
+    "zMax": -12.2,
+    "yExclusiveMax": 2.2
+  },
+  "method": "All 128 standing races for each released world/DLL, sampled every tick from spawn through both first deck entries. Two actual directed PulseReaches queries per direction: one directly aimed at the other standing torso, and one on the walker\u0027s steering yaw. Clip the exact ray up to the target body near-side intersection, inclusive endpoints, against the x=0, z and height bounds. Counts are directed samples. No damage is dealt.",
+  "coverMethod": "Cyan 7 at spawn with amber 5 still at spawn, and at their first standing contact on each assignment with amber frozen there. Search the whole connected native grid for near-cover cells that hide the torso. In increasing straight-distance order, branch the actual moving cyan at that tick and walk to each candidate until no shorter completed walk is possible within the sampled grid. Stop within 2 mm. Final cover requires torso and aimed pulse blocked. This estimates the shortest native steered walk among native cover cells, not the continuous optimum or an autonomous bot choice.",
+  "before": {
+    "mapRevision": "c9cc352abb64e9aafc9e9589830a0c3c3a753110a2947bf6ca2bb3b7b7390b69",
+    "serverSha256": "384ae93597d6fb114a82aeccf172f671ce2c59868cef1a4858e9eb903f476a0c",
+    "trips": 128,
+    "aimed": {
+      "directedSamples": 79074,
+      "reachable": 26036,
+      "crossing": 43640,
+      "clearCrossing": 0,
+      "pairsWithCrossings": 128,
+      "pairsWithClearCrossings": 0,
+      "clearExamples": []
+    },
+    "steering": {
+      "directedSamples": 79074,
+      "reachable": 17062,
+      "crossing": 2304,
+      "clearCrossing": 0,
+      "pairsWithCrossings": 100,
+      "pairsWithClearCrossings": 0,
+      "clearExamples": []
+    },
+    "cover": [
+      {
+        "sample": "spawn",
+        "mark": "A",
+        "tick": 0,
+        "cyanXZ": [
+          -12,
+          -19
+        ],
+        "amberXZ": [
+          10,
+          -14
+        ],
+        "alreadyScreened": true,
+        "nativeWithin6": [
+          -12,
+          -18.8
+        ],
+        "trials": 2,
+        "nearestValidGridCell": {
+          "goalXZ": [
+            -12,
+            -18.8
+          ],
+          "actualXZ": [
+            -12,
+            -18.8019
+          ],
+          "straightMetres": 0.2,
+          "walkedMetres": 0.1981,
+          "firstScreenedTicks": 0,
+          "travelTicks": 43
+        },
+        "shortestMeasuredWalk": {
+          "goalXZ": [
+            -12,
+            -18.8
+          ],
+          "actualXZ": [
+            -12,
+            -18.8019
+          ],
+          "straightMetres": 0.2,
+          "walkedMetres": 0.1981,
+          "firstScreenedTicks": 0,
+          "travelTicks": 43
+        }
+      },
+      {
+        "sample": "firstContact",
+        "mark": "A",
+        "tick": 210,
+        "cyanXZ": [
+          -6.3341,
+          -20.7895
+        ],
+        "amberXZ": [
+          6.7804,
+          -19.8902
+        ],
+        "alreadyScreened": false,
+        "nativeWithin6": [
+          -10.8,
+          -20.4
+        ],
+        "trials": 6,
+        "nearestValidGridCell": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.8962,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        },
+        "shortestMeasuredWalk": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.8962,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        }
+      },
+      {
+        "sample": "firstContact",
+        "mark": "B",
+        "tick": 210,
+        "cyanXZ": [
+          -6.3341,
+          -20.7894
+        ],
+        "amberXZ": [
+          6.7804,
+          -19.8902
+        ],
+        "alreadyScreened": false,
+        "nativeWithin6": [
+          -10.8,
+          -20.4
+        ],
+        "trials": 6,
+        "nearestValidGridCell": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.896,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        },
+        "shortestMeasuredWalk": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.896,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        }
+      }
+    ]
+  },
+  "after": {
+    "mapRevision": "d1018c086531b7d57a561b5a8495b87341b168eb9280e643875cd1999534be6a",
+    "serverSha256": "a5565c3a9a19261901a7d174a80d8215038e90fcc3b0f62cba091c46fd6b9785",
+    "trips": 128,
+    "aimed": {
+      "directedSamples": 80744,
+      "reachable": 25942,
+      "crossing": 44064,
+      "clearCrossing": 0,
+      "pairsWithCrossings": 128,
+      "pairsWithClearCrossings": 0,
+      "clearExamples": []
+    },
+    "steering": {
+      "directedSamples": 80744,
+      "reachable": 17148,
+      "crossing": 1940,
+      "clearCrossing": 0,
+      "pairsWithCrossings": 92,
+      "pairsWithClearCrossings": 0,
+      "clearExamples": []
+    },
+    "cover": [
+      {
+        "sample": "spawn",
+        "mark": "A",
+        "tick": 0,
+        "cyanXZ": [
+          -12,
+          -19.5
+        ],
+        "amberXZ": [
+          10.5,
+          -13
+        ],
+        "alreadyScreened": true,
+        "nativeWithin6": [
+          -12,
+          -19.6
+        ],
+        "trials": 1,
+        "nearestValidGridCell": {
+          "goalXZ": [
+            -12,
+            -19.6
+          ],
+          "actualXZ": [
+            -12,
+            -19.598
+          ],
+          "straightMetres": 0.1,
+          "walkedMetres": 0.098,
+          "firstScreenedTicks": 0,
+          "travelTicks": 36
+        },
+        "shortestMeasuredWalk": {
+          "goalXZ": [
+            -12,
+            -19.6
+          ],
+          "actualXZ": [
+            -12,
+            -19.598
+          ],
+          "straightMetres": 0.1,
+          "walkedMetres": 0.098,
+          "firstScreenedTicks": 0,
+          "travelTicks": 36
+        }
+      },
+      {
+        "sample": "firstContact",
+        "mark": "A",
+        "tick": 274,
+        "cyanXZ": [
+          -1.2562,
+          -20.8002
+        ],
+        "amberXZ": [
+          6.3946,
+          -19.7548
+        ],
+        "alreadyScreened": false,
+        "nativeWithin6": null,
+        "trials": 3,
+        "nearestValidGridCell": {
+          "goalXZ": [
+            -5.2,
+            -12.4
+          ],
+          "actualXZ": [
+            -5.2019,
+            -12.4001
+          ],
+          "straightMetres": 9.28,
+          "walkedMetres": 13.0564,
+          "firstScreenedTicks": 11,
+          "travelTicks": 212
+        },
+        "shortestMeasuredWalk": {
+          "goalXZ": [
+            -10.8,
+            -20.8
+          ],
+          "actualXZ": [
+            -10.7981,
+            -20.8
+          ],
+          "straightMetres": 9.5438,
+          "walkedMetres": 9.5419,
+          "firstScreenedTicks": 11,
+          "travelTicks": 146
+        }
+      },
+      {
+        "sample": "firstContact",
+        "mark": "B",
+        "tick": 272,
+        "cyanXZ": [
+          -0.0562,
+          -20.8002
+        ],
+        "amberXZ": [
+          6.3932,
+          -19.6917
+        ],
+        "alreadyScreened": false,
+        "nativeWithin6": null,
+        "trials": 10,
+        "nearestValidGridCell": {
+          "goalXZ": [
+            -5.2,
+            -12.4
+          ],
+          "actualXZ": [
+            -5.2019,
+            -12.4001
+          ],
+          "straightMetres": 9.85,
+          "walkedMetres": 14.2564,
+          "firstScreenedTicks": 10,
+          "travelTicks": 224
+        },
+        "shortestMeasuredWalk": {
+          "goalXZ": [
+            -10.8,
+            -20.8
+          ],
+          "actualXZ": [
+            -10.7981,
+            -20.8
+          ],
+          "straightMetres": 10.7438,
+          "walkedMetres": 10.7419,
+          "firstScreenedTicks": 10,
+          "travelTicks": 158
+        }
+      }
+    ]
+  }
+}

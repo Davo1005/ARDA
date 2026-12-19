@@ -21,11 +21,75 @@ python tools/run_local.py --check-drafts
 python tools/run_local.py --port 5081
 ```
 
-Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Opal Viaduct](http://127.0.0.1:5081/?world=opal-viaduct), skip the film and select **Explore world → Visit front line**. Choose **Crew mark → Footpath chart → 2×** to see the striped cradle. Use **Broken span → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/winch/index.html#2) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
+Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Rime Ferry](http://127.0.0.1:5081/?world=stockholm), skip the film and select **Explore world → Visit front line**. Choose **Crew mark → Both banks → 2×** to see the winter crossing. Use **Winter ferry → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/boom/index.html#2) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
 
 Windows supplies SQLite. On Linux, install the system SQLite 3 library and run the launcher with `python3`. The launcher sets loopback mail and uses `ARDA/local-game` beneath the user's local application data directory. A separate trial can use `--data-dir .local-check/test-profile`. Direct Windows starts without path overrides use `PrismYard/full-game` instead. Browser preferences and journals depend on the browser profile and origin, including the port. Keep private data outside Git.
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
+
+### Boom checks
+
+For the two test servers, give `tools/run_local.py` distinct `--data-dir` directories and use the corresponding `--port`. For a published server, set `ECONOMY_DB_PATH` to a fresh `economy.sqlite3` and `SOCIAL_DB_PATH` to a separate `social.json` in that server’s directory. The ranked store derives `economy.ranked.sqlite3` from the economy path. Use `Identity__Mail__Mode=Loopback` for the local test account. The waiting-room check now verifies that the signed-in profile can load its empty friends list before entering practice.
+
+[Release evidence](../game/verification/arda-worlds/boom/README.md) compares Rime Ferry and Opal Viaduct with Winch (`dc54f42`). Publish the Winch server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Boom on 5081 with separate test profiles. From the Boom repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow, NumPy and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet test game/qa/BotNavigationChecks -c Release --no-build
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+$report = '.local-check/boom-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+foreach ($run in @(@('old','rime-earlier'),@('review','rime-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    New-Item -ItemType Directory -Path $copy | Out-Null
+    Copy-Item "$(Split-Path $runner)/*" $copy -Recurse
+    Copy-Item "$pub/PrismYard.Server.dll" $copy -Force
+    dotnet "$copy/BotNavigationChecks.dll" --rime-encounters $pub "$report/$($run[1]).json"
+}
+$prior = "$report/rime-earlier-checker/BotNavigationChecks.dll"
+dotnet $prior --rime-return .local-check/old "$report/earlier-return.json"
+dotnet $runner --rime-return .local-check/review "$report/rime-return.json"
+dotnet $runner --boom-sight .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner .local-check/review/wwwroot "$report/nav.json"
+foreach ($suite in 'dispatch','signal') {
+    dotnet $prior --openings --suite $suite .local-check/old "$report/$suite-base.json"
+    dotnet $runner --openings --suite $suite "$report/$suite-base.json" "$report/$suite-races.json" .local-check/review "$report/nav.json"
+}
+dotnet $prior --openings .local-check/old "$report/base.json"
+dotnet $runner --openings "$report/base.json" "$report/races.json" .local-check/review "$report/nav.json"
+dotnet $runner --rime-timing .local-check/old .local-check/review "$report/boom-timing.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/rime_boom_check.py $old $new $report
+python game/qa/rime_release_check.py $old $new "$report/rime-retest"
+python game/qa/rosevault_fallback_check.py $old $new "$report/boom-repeat.json" --world stockholm
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed stockholm opal-viaduct
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/boom/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/boom-bench --world stockholm --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape game/verification/arda-worlds/boom/stockholm.json.gz --focus-frame 93 --focus-frame 96 --focus-frame 99
+```
+
+Use `--boom-sight` for the comparison with Winch. The [moving check](../game/qa/BotNavigationChecks/MovingSight.cs) allows only the two berth changes. The [pontoon check](../game/qa/rime_boom_check.py) measures the western fabric, eastern signal and original lock views. For a control, publish another copy of Winch using just the [new starts](../game/work/full-game/PrismYard.Server/wwwroot/assets/maps/stockholm.json) and compare that copy with Boom. [The results](../game/verification/arda-worlds/boom/moving.json) separate movement at the new starts from the effect of the screen.
+
+The [recording](../game/verification/arda-worlds/boom/stockholm.json.gz) contains a synthetic test host and 15 bots. Keep the 12 regular samples and add frames 93, 96 and 99 for the brief interval with visible opponents. Compare multi-draw off and on within Boom. [Fixed-camera submissions](../game/verification/arda-worlds/boom/views.json) measure the separate change from Winch. [The album](../game/verification/arda-worlds/boom/index.html) opens from disk with no server.
 
 ### Winch checks
 

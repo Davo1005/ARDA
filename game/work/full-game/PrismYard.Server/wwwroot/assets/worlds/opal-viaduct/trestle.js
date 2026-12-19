@@ -135,7 +135,11 @@ export function withTrestle(scene){
     const m=mesh("survey-"+id);
     draw(m);
     meshes.push(m);
-    instances.push(instance(m.id,x,0,z,yaw,scale));
+    const placed=instance(m.id,x,0,z,yaw,scale);
+    // Keep the scanner beside the pavilion optics in the static vertex buffer.
+    const optics=id==="scanner" ? instances.findIndex(i=>i.mesh==="opal-camera-obscura-optics") : -1;
+    if(optics>=0)instances.splice(optics+1,0,placed);
+    else instances.push(placed);
   };
   add("chart",chart);
   add("scanner",scanner,lens.x,lens.z,Math.PI/2,[lens.d,lens.h,lens.w]);

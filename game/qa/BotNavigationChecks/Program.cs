@@ -33,6 +33,12 @@ if (args is ["--opal-timing", var earlierOpal, var revisedOpal, var opalTimingRe
     return 0;
 }
 
+if (args is ["--rime-timing", var earlierRime, var revisedRime, var rimeTimingReport])
+{
+    OpeningRaces.WriteContactTiming("stockholm", earlierRime, revisedRime, rimeTimingReport);
+    return 0;
+}
+
 if (args is ["--rosevault-return", var rosevaultBuild, var rosevaultReport])
 {
     await RosevaultReturn.Write(rosevaultBuild, rosevaultReport);
@@ -330,6 +336,12 @@ if (args is ["--cloudbell-encounters", var greenhouse, var activityReport])
 if (args is ["--encounters", var publication, var encounters])
 {
     await EncounterChecks.Write(publication, encounters);
+    return 0;
+}
+
+if (args is ["--boom-sight", var boomBefore, var boomAfter, var boomOutput])
+{
+    await OpeningRaces.CompareMovingSight("stockholm", boomBefore, boomAfter, boomOutput, OpeningRaces.Starts.Boom);
     return 0;
 }
 

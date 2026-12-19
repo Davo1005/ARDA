@@ -42,6 +42,7 @@ internal static partial class OpeningRaces
             "harbor" => ("Breakwater", (int?)null),
             "rio-de-janeiro" => ("Resonance", (int?)null),
             "opal-viaduct" => ("Opal Viaduct", (int?)null),
+            "stockholm" => ("Rime Ferry", (int?)null),
             _ => throw new ArgumentOutOfRangeException(nameof(worldKey))
         };
         using var original = new TimingEdition(beforeFolder, worldKey, name);
@@ -61,7 +62,8 @@ internal static partial class OpeningRaces
             if (oldTick == newTick) equal++;
             else if (advanced) earlier++;
             else later++;
-            if (advanced || (TraceBothLeads(worldKey) && c == 0 && a == 0))
+            if (advanced || (TraceBothLeads(worldKey) && c == 0 && a == 0) ||
+                (worldKey == "stockholm" && (c == 6 || a == 4)))
                 selected.Add([c + 1, a + 1, mark, oldTick ?? -1, newTick ?? -1]);
         }
         if (expectedEarlier.HasValue && earlier != expectedEarlier) throw new InvalidDataException($"Expected {expectedEarlier} earlier {name} encounters, found {earlier}.");
@@ -88,19 +90,20 @@ internal static partial class OpeningRaces
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
         var format = new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented=true, NewLine="\n" };
         var receipt = JsonSerializer.SerializeToNode(report,format)!.AsObject();
-        if (TraceBothLeads(worldKey))
+        if (TraceBothLeads(worldKey) || worldKey == "stockholm")
         {
-            receipt["selection"] = "Include cyan 1 and amber 1 on both marks and every pairing whose first contact became earlier. A negative earlierByTicks denotes a delay. A null firstTick means neither side had aimed contact by both deck arrivals.";
+            var focal = worldKey == "stockholm" ? "Include every cyan 7 or amber 5 pairing" : "Include cyan 1 and amber 1";
+            receipt["selection"] = focal + " on both marks and every pairing whose first contact became earlier. A negative earlierByTicks denotes a delay. A null firstTick means neither side had aimed contact by both deck arrivals.";
             receipt["deckControl"] = new JsonObject {
                 ["before"] = DeckControl(oldRace), ["after"] = DeckControl(newRace)
             };
-            receipt["leadSixSeconds"] = new JsonObject {
+            receipt[worldKey == "stockholm" ? "cyan7Amber5SixSeconds" : "leadSixSeconds"] = new JsonObject {
                 ["method"]="Eight additional paired walks per release. Preserve the navigator's analog steering inputs in the assigned stance and sample actual body-height sight and aimed pulse independently in both directions on ticks 0 through 359.",
                 ["before"]=before.GetProperty("leadStances").Deserialize<JsonNode>(),
                 ["after"]=after.GetProperty("leadStances").Deserialize<JsonNode>()
             };
         }
-        if (worldKey is "rio-de-janeiro" or "opal-viaduct")
+        if (worldKey is "rio-de-janeiro" or "opal-viaduct" or "stockholm")
         {
             var changed = new JsonArray();
             for (int side=0; side<2; side++)
@@ -140,7 +143,12 @@ internal static partial class OpeningRaces
         var layout = Hash(Path.Combine(web, "assets/frontlines.json"));
         var firstSeat = world.Spawn("cyan", 0);
         var opposite = world.Spawn("amber",0);
-        object release = TraceBothLeads(worldKey)
+        var movedCyan = world.Spawn("cyan",6);
+        var movedAmber = world.Spawn("amber",4);
+        object release = worldKey=="stockholm"
+            ? new {world.MapRevision, serverSha256=server,layoutSha256=layout,mapSha256=Hash(Path.Combine(web,"assets","maps",worldKey+".json")),
+                cyanSeat7XZ=new[]{movedCyan.X,movedCyan.Z},amberSeat5XZ=new[]{movedAmber.X,movedAmber.Z}}
+            : TraceBothLeads(worldKey)
             ? new {world.MapRevision, serverSha256=server, layoutSha256=layout, mapSha256=Hash(Path.Combine(web,"assets","maps",worldKey+".json")),
                 cyanSeat1XZ=new[]{firstSeat.X,firstSeat.Z}, amberSeat1XZ=new[]{opposite.X,opposite.Z}}
             : worldKey == "depot"
@@ -149,10 +157,11 @@ internal static partial class OpeningRaces
                 mapSha256=Hash(Path.Combine(web,"assets","maps",worldKey+".json")), cyanSeat1XZ=new[]{firstSeat.X,firstSeat.Z} };
         var traces = picks.Select(s => TimingTrace(world, mesh, deck, s[0], s[1], s[2]==0)).ToArray();
         var duels = picks.Select(s => (c:s[0], a:s[1])).Distinct().Select(seats => TimingDuel(world, mesh, seats.c, seats.a)).ToArray();
-        if(TraceBothLeads(worldKey))
+        if(TraceBothLeads(worldKey) || worldKey == "stockholm")
         {
+            var (cyanSlot,amberSlot) = worldKey == "stockholm" ? (6,4) : (0,0);
             var leadStances=from markA in new[]{true,false} from cyanLow in new[]{false,true} from amberLow in new[]{false,true}
-                select LeadSixSeconds(world,mesh,deck,markA,cyanLow,amberLow);
+                select PairSixSeconds(world,mesh,deck,cyanSlot,amberSlot,markA,cyanLow,amberLow);
             return JsonSerializer.Serialize(new {release,traces,duels,leadStances},json);
         }
         return JsonSerializer.Serialize(new {release, traces, duels}, json);
@@ -163,10 +172,10 @@ internal static partial class OpeningRaces
     [UnsafeAccessor(UnsafeAccessorKind.Field, Name="forward")] private static extern ref double TimingForward(Player p);
     [UnsafeAccessor(UnsafeAccessorKind.Field, Name="strafe")] private static extern ref double TimingStrafe(Player p);
 
-    private static object LeadSixSeconds(WorldDefinition world, BotNavigationMesh mesh, WalkSurface deck,
-        bool cyanAtA, bool cyanLow, bool amberLow)
+    private static object PairSixSeconds(WorldDefinition world, BotNavigationMesh mesh, WalkSurface deck,
+        int cyanSlot, int amberSlot, bool cyanAtA, bool cyanLow, bool amberLow)
     {
-        Player[] bodies=[new("Cyan lead","cyan",slot:0), new("Amber lead","amber",slot:0)];
+        Player[] bodies=[new("Cyan observer","cyan",slot:cyanSlot), new("Amber observer","amber",slot:amberSlot)];
         BotRoute[] routes=[new(),new()];
         bool[] crouched=[cyanLow,amberLow];
         BotPoint[] marks=new BotPoint[2];

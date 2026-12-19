@@ -40,7 +40,7 @@ internal static partial class OpeningRaces
         }
     }
 
-    internal enum Starts { Fixed, Boarding, Courier, Dock, Tuner, Winch }
+    internal enum Starts { Fixed, Boarding, Courier, Dock, Tuner, Winch, Boom }
 
     internal static async Task CompareMovingSight(string key, string baseline, string candidate, string output, Starts starts = Starts.Fixed)
     {
@@ -53,13 +53,14 @@ internal static partial class OpeningRaces
             Starts.Courier or Starts.Tuner or Starts.Winch => index == 0,
             Starts.Boarding => index % 8 is 0 or 7,
             Starts.Dock => index is 0 or 8,
+            Starts.Boom => index is 6 or 12,
             _ => false
         };
         var compareStarts = starts != Starts.Fixed;
         if (compareStarts)
         {
             var expected = starts switch {
-                Starts.Winch => "opal-viaduct",
+                Starts.Boom => "stockholm", Starts.Winch => "opal-viaduct",
                 Starts.Tuner => "rio-de-janeiro", Starts.Dock => "harbor", Starts.Courier => "tokyo", Starts.Boarding => "depot",
                 _ => throw new ArgumentOutOfRangeException(nameof(starts))
             };
@@ -72,6 +73,8 @@ internal static partial class OpeningRaces
                 var a = before.Spawn(team, seat % 8);
                 var b = after.Spawn(team, seat % 8);
                 var valid = !SignedSeat(seat) ? a == b : starts switch {
+                    Starts.Boom when seat == 6 => a == (-12, -19, 0) && b == (-12, -19.5, 0),
+                    Starts.Boom => a == (10, -14, 0) && b == (10.5, -13, 0),
                     Starts.Winch => a == (0, -20, 0) && b == (-5, -19.25, 0),
                     Starts.Tuner => a == (1, -14, 0) && b == (5.25, -13.5, 0),
                     Starts.Courier => a == (0, -19, 0) && b == (3.6, -18.4, 0),
@@ -115,9 +118,11 @@ internal static partial class OpeningRaces
                     var b = revised[i, j, tick] = (byte)newLane.Directions(i, j);
                     if (compareStarts)
                     {
-                        var open = SignedSeat(i) && (j == 0 || ((starts is Starts.Courier or Starts.Boarding) && j == 7));
+                        var open = starts != Starts.Boom && SignedSeat(i) && (j == 0 || ((starts is Starts.Courier or Starts.Boarding) && j == 7));
                         if (tick == 0 && (b != 0 || a != (open ? 3 : 0)))
                             throw new InvalidDataException("Unexpected original or remaining open pair.");
+                        if (starts == Starts.Boom && tick < Rate && b != 0)
+                            throw new InvalidDataException("Ferry runners saw an opponent in the opening second.");
                         if (starts == Starts.Dock && tick < Rate && i == 0 && j == 0 && b != 0)
                             throw new InvalidDataException("Pier leads saw each other in the opening second.");
                         if ((starts is Starts.Courier or Starts.Tuner or Starts.Winch) && tick < Rate && i == 0 && b != 0)
@@ -135,7 +140,7 @@ internal static partial class OpeningRaces
                 }
             }
 
-            if (compareStarts)
+            if (compareStarts && starts != Starts.Boom)
             {
                 foreach (var end in new[] { Rate, ticks })
                 {
@@ -179,6 +184,14 @@ internal static partial class OpeningRaces
         Console.WriteLine($"{key}: {samples} directional samples, {screened} screened, {exposed} exposed, {positionChanges} positions changed.");
         if (compareStarts)
         {
+            // The ferry starts were already screened. Measure later tradeoffs separately
+            // from preserving the opening second and all fourteen unchanged tracks.
+            if (starts == Starts.Boom)
+            {
+                if (positionChanges != relocatedSamples || relocatedSamples == 0)
+                    throw new InvalidDataException("The wrong ferry tracks moved.");
+                return;
+            }
             // Different routes can have sight at different times. Require less
             // total exposure in both assignments and during the opening second.
             if (positionChanges != relocatedSamples || relocatedSamples == 0 ||

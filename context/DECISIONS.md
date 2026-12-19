@@ -80,6 +80,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Winch](../game/verification/arda-worlds/winch/README.md) keeps both original 40 m gates and walks cyan 1 to the southern gate from (−5, −19.25). Use the striped cradle below the stopped carriage and on the survey chart. No standing spawn pair has an immediate direct shot in the 24-map test. Some actors remain visible across low obstacles. The next investigation is the mismatch between the visible water and the pulse boundary on Rime Ferry. The ferry seat changes are isolated experiments.
 
+[Boom](../game/verification/arda-worlds/boom/README.md) marks the blocked canal sightline in Rime Ferry with a moored sail and a machine interlock. Keep the water boundaries, ramps, weapons and routes. Use cyan 7 at (−12, −19.5) and amber 5 at (10.5, −13) for the 64–64 deck split. Check autonomous retreat from cyan 7’s new first contact separately. The nearest measured screened walk is longer even though a retreat breaks sight sooner. On Opal, keep the new submission order that preserves both faces of the scanner. On Parallax, separate pixels above the receiver from pixels inside its collision volume before changing the casing.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

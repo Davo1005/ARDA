@@ -1,3 +1,4 @@
+import {ferryBoom,boomMaterials} from "./boom.js";
 import {lockMeshes} from "./waiting-ferry.js";
 import {fitNursery,fitReceiver,signalMaterials} from "./ferry-signal.js";
 import {addChartPrintRoom} from "./chart-print-room.js";
@@ -20,7 +21,7 @@ const colors = {
   berry: "#aa524b", spruce: "#425e54", brass: "#d7af61"
 };
 const materials = Object.fromEntries(Object.entries(colors).map(([name,color]) => [name,{color}]));
-Object.assign(materials,signalMaterials,exchangeMaterials,waterfrontMaterials,chartMaterials,quayMarkMaterials,ferryMaterials);
+Object.assign(materials,boomMaterials,signalMaterials,exchangeMaterials,waterfrontMaterials,chartMaterials,quayMarkMaterials,ferryMaterials);
 // Blue-grey cut stone is laid in long courses on the raised route. The quay
 // retains its small warm setts, so the two levels read even beyond the railing.
 for (const [name,color] of Object.entries({
@@ -296,7 +297,7 @@ strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x-.38,7.04,dialZ-.04],.072);
 strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x+.16,7.36,dialZ-.04],.055);
 
 const marketLayout={...layout,doors:layout.doors.filter(d=>d.id==="quay-door" || d.id==="stone-lane-door")};
-const meshes=[streets,water,bridges,houses,market,clock,...lockMeshes,marketArchitecture(marketLayout),makePilotHouse(layout),makeChartPavilion(layout),quayMarks,ferryOffice(layout)];
+const meshes=[streets,water,bridges,houses,market,clock,...lockMeshes,marketArchitecture(marketLayout),makePilotHouse(layout),makeChartPavilion(layout),quayMarks,ferryOffice(layout),ferryBoom()];
 const cityWithoutStreetDetail ={
   fitNursery,fitReceiver,
   explorePlace:{name:"Chartmaker’s Pavilion", x:-10, z:-17, yaw:Math.atan2(3.15,9.4)},
