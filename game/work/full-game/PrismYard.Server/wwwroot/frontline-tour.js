@@ -199,7 +199,7 @@ const coverViews={
   "cape-town": [8.917, 2.471, 1, "Harbour receiver", "The crew can hear the lift motors on this band. The machines still operate the dock."],
   "gyumri": [16.091, 8.353, 1, "Street charger", "Under the brick balcony, five copper leads feed the blue cells. The three kiln switches are dark."],
   "lisbon": [-5.481, -26.231, 0, "Aid chest", "Look at the bundled dressings. Each bears the porters’ mark of three gold steps beneath a red cross."],
-  "marrakesh": [9.755, -22.97, 2, "Dyed screens", "The dyers hid the water route behind nine woven diamonds. The alley opens behind the screens."],
+  "marrakesh": [9.755, -22.97, 2, "Dyed screens", "Nine diamonds hide the water route. The weavers repeated the cut beside the heron."],
   "melbourne": [1.173, -3.477, 4, "Printer’s wall", "Three warnings face the crossing. Look for the split quill above each winged diamond."],
   "montreal": [-6.23, -11.145, 0, "Market first aid", "The medics strapped bandages to the red chest. Its gold-spoked wheel marks the way back from the press."],
   "rio-de-janeiro": [2.13, 24.608, 6, "Speaker bank", "Three speaker cabinets face the square. Only the centre cabinet’s strip lights up when the relay answers."],
@@ -447,7 +447,7 @@ const crewViews={
   "cape-town": [-4.839, -19.952, -1, "Twin sails", "The sailmakers stitched two triangles onto the fresh water sacks to fool the dock scanners."],
   "gyumri": [-24.982, -22.459, -1, "Mended jar", "Gold seams hold two jars together. Find the hoopoe on the cream jar. Three copper stitches hold its tail."],
   "lisbon": [-7.237, -25.591, -1, "Lift steps", "Three gold steps lead up to the red cross. The porters carry the marked bundles upstairs while the lift is locked."],
-  "marrakesh": [-10.323, -22.443, -1, "Heron seal", "The dyers traded the heron seal for water after the wash line started counting every jug."],
+  "marrakesh": [-10.323, -22.443, -1, "Heron seal", "The dyers carved a feather for the water cart. Look for a notch along one edge."],
   "melbourne": [-5.872, -17.737, -1, "Last edition", "The printers stamped a split quill on the press. Look beside the handwheel for the same quill on the proof."],
   "montreal": [-6.918, -13.779, 1, "Market wheel", "The medics fixed a gold-spoked wheel to their chest. Workers coming down from the press could find it through the snow."],
   "rio-de-janeiro": [-4.737, -8.706, -1, "Five beats", "Five amber lines rise to different heights above the radio buttons. The musicians tap that rhythm before they speak."],
@@ -496,9 +496,9 @@ const outpostViews={
   ],
   marrakesh:[
     {from:"Heron seal",name:"Hidden jars",x:7.4,y:0,z:-14.25,yaw:Math.PI,lowPanel:true,
-      clue:"Three water jars stand behind the blue diamond cloth."},
+      clue:"Three water jars stand behind the cloth. Find the feather beside the covered seal."},
     {from:"Water census",name:"Census lens",x:-8.64,y:0,z:-27.54,yaw:.659,detailHeight:4.55,
-      clue:"The scanner counts two blue drops. A hollow amber drop marks the missing jar."}
+      clue:"The eye counts two blue drops. The hollow amber drop marks the jar it missed."}
   ],
   "cloudbell-conservatory":[
     {from:"Glass dome",name:"Twin gauges",x:20.05,y:0,z:4.875,yaw:-1.5,lowPanel:true,
@@ -637,7 +637,7 @@ const machineLogs={
   "cape-town": [16.784, -1.392, "Dock carrier", "The lift is locked above the quay. The sailmakers can still hear its motor through the relay."],
   "gyumri": [12.726, 7.922, "Power diversion", "The AI feeds five cells from three cold kilns. Below them, a reel pulls the copper thread from a broken clay hoopoe."],
   "lisbon": [23.797, 14.585, "Lift brake", "The red brake locks the cable drum against the relay. The lift is stuck halfway up the hill."],
-  "marrakesh": [0.202, 20.793, "Water census", "The tanks dropped to different levels. The scanner missed the jugs beneath the dyers’ cloth."],
+  "marrakesh": [0.202, 20.793, "Water census", "Two combs hold a copy of the seal. Trace the edge of the feather between them."],
   "melbourne": [3.108, 9.808, "Print embargo", "The AI receiver turned the quill into three bars. Follow the signal to the clock house."],
   "montreal": [7.226, 16.555, "Press cycle", "Look for the angular die wedged under the press head. The cycle stopped before it filled any of the four chassis moulds."],
   "rio-de-janeiro": [6.0, 2.381, "Carrier loop", "Four identical cyan pulses repeat on the AI relay. The musicians are listening for a fifth beat."],
@@ -653,4 +653,47 @@ export function machineLog(world,scene){
   const [x,z,name,detail]=entry;
   const yaw=Math.atan2(body.x-x,body.z-z);
   return withOutpostView(world,{x,z,yaw,name,arrivalClue:name+" · "+detail,index:visits[world][0]===1 ? 0 : 2});
+}
+
+// These short Explore stories link existing viewpoints. Keep the regular
+// detour cameras, on-foot checkpoints and match state independent.
+export function fieldStory(world,crew,cover,machine){
+  if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="harbor"){
+    // The roof fills the last close-up. The standard view shows both banks.
+    const tank={...machine.alternate,yaw:-1.01,detailHeight:3.13};
+    return {start:"Follow the sand",views:[crew,crew.alternate,cover,machine,tank]};
+  }
+  if(world==="marrakesh"){
+    const caption=(view,text)=>({...view,arrivalClue:view.name+" · "+text});
+    const lens=caption(machine.alternate,"The eye missed a jar. Which feather is the AI’s copy?");
+    // Centre the 2× lens 57 cm above the ground at the belly of the jar.
+    // The ground camera and saved stance stay at the doorway elevation.
+    const jar={name:"Jar carving",x:8.233,y:0,z:-16.7,yaw:Math.PI,detailHeight:-.76};
+    const die={name:"Machine copy",x:1,y:0,z:18.6,yaw:Math.PI,lowPanel:true};
+    const original=caption(jar,"That notch is the dyers’ signature. It matches the feather on the water cart.");
+    const copy=caption(die,"You found the copy. The AI missed the notch and let a third jar slip through.");
+    const match=caption(jar,"A gap runs all the way to the stem. Compare it with the smooth edge in the comb.");
+    const views=[crew,crew.alternate,cover,machine,lens,original,copy,match];
+    const option=(label,view)=>({label,step:views.indexOf(view)});
+    return {
+      start:"Find the forgery",views,
+      choices:{
+        [views.indexOf(lens)]:[option("Notched",original),option("Smooth",copy)],
+        [views.indexOf(original)]:[option("Try again",lens),option("Check seal",crew)],
+        [views.indexOf(copy)]:[option("See original",match)],
+        [views.indexOf(match)]:[option("Compare copy",copy)]
+      }
+    };
+  }
+  return null;
+}
+
+export function storyOptions(story,progress){
+  if(!story || (progress && progress.storyStep==null))return [];
+  if(!progress)return [{label:story.start,step:0}];
+  const choices=story.choices?.[progress.storyStep];
+  if(choices)return choices;
+  const step=progress.storyStep+1;
+  return story.views[step] ? [{label:story.views[step].name,step}] : [];
 }

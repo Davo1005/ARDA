@@ -35,6 +35,8 @@ Site[] sites = world.Key switch
     // Keep the opposing cameras inside the quay lane between the crew and locker.
     "harbor" => [Cover("tug", 0, runout: 1.25, viewDistance: 1.75),
         Cover("bank", 1, runout: 1.2), Cover("locker", 3, runout: 1.15, viewDistance: 1.65, aimOffset: 1.45)],
+    // The small southern screen stands just east of the heron outpost.
+    "marrakesh" => [Cover("heron", 0, runout: 1.0, aimOffset: -.45), Cover("census", 1), Cover("cloth", 2)],
     _ => throw new ArgumentException($"No equipment paths are defined for {world.Key}.")
 };
 bool[] returnPasses = world.Key != "kestrel-cableway" ? [false, true] : [false];

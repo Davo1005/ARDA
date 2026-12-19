@@ -29,6 +29,7 @@ class ArrivalScenario:
     photograph_reentries: bool = False
     additional_pairs: tuple[tuple[str, str], ...] = ()
     guide_stops: tuple[str, ...] = ()
+    compact_gallery: bool = False
     entry_point: str | None = None
     posture_control_ticks: frozenset[int] = frozenset()
     occlusion_mesh: str | None = None
@@ -219,7 +220,7 @@ def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team
 def make_cases(page, contact, equipment, scenario=KESTREL):
     inputs, labels, pictures = {}, {}, set()
     if (
-        scenario.world in ("yerevan", "opal-viaduct", "salt-archive", "harbor")
+        scenario.world in ("yerevan", "opal-viaduct", "salt-archive", "harbor", "marrakesh")
         and len(contact.get("rosterAtSpawn", {})) != 16
     ):
         raise ValueError("The occupied-room controls require all 16 native seats.")
@@ -383,6 +384,88 @@ def probe_occluder(page, scenario, inputs, photo_dir=None):
     return result
 
 
+def transition_gallery(inputs, labels, observations, contact, scenario):
+    """Keep both sides of each observed transition and one view per distinct control."""
+    pictures = set()
+
+    def bounds(values):
+        return {t for i in range(1, len(values)) if values[i] != values[i - 1] for t in (i - 1, i)}
+
+    for assignment in contact["assignments"]:
+        group, cyan, amber = assignment_ids(assignment, scenario)
+        for team, seat, rival in (("cyan", cyan, amber), ("amber", amber, cyan)):
+            recipients = [r["occupied"][team + "Recipient"] for r in assignment["samples"]]
+            transitions = bounds(recipients)
+            for framing in ("aim", "travel"):
+                prefix = f"{group}/{seat}/{framing}/20Hz/"
+                visibility = [bool(observations[prefix + str(t)]["onBody"]) for t in range(61)]
+                pictures.update(prefix + str(t) for t in {0, 60} | transitions | bounds(visibility))
+            active = [t for t, v in enumerate(recipients) if v]
+            if not active:
+                continue
+            # Full room at opening and the last damaging sample. Include the same
+            # viewpoint with a parked body removed if it changes the visible shape.
+            for tick in (active[0], active[-1]):
+                for target in {rival, recipients[tick]}:
+                    key = f"{group}/{seat}/occupied/{target}/{tick}"
+                    pictures.add(key)
+                    alone = f"{group}/{seat}/recipient-alone/{target}/{tick}"
+                    if alone in inputs:
+                        pictures.add(alone)
+                    removals = [
+                        k
+                        for k in inputs
+                        if k.startswith(f"{group}/{seat}/without-")
+                        and k.endswith(f"/{target}/{tick}")
+                        and (
+                            observations[k]["bodyHash"] != observations[key]["bodyHash"]
+                            or labels[k]["recipient"] != labels[key]["recipient"]
+                        )
+                    ]
+                    if removals:
+                        pictures.add(
+                            max(
+                                removals,
+                                key=lambda k: abs(observations[k]["onBody"] - observations[key]["onBody"]),
+                            )
+                        )
+            # An aligned parked seat may enter only after the damaging window has
+            # closed. Keep one paired omission witness even if it changes no pixels.
+            controls = {}
+            for key, info in labels.items():
+                if (
+                    info.get("removedSeat")
+                    and key.startswith(f"{group}/{seat}/")
+                    and info["renderedTarget"] == rival
+                ):
+                    controls.setdefault(info["removedSeat"], []).append(key)
+            for cases in controls.values():
+                best = max(cases, key=lambda k: observations[k]["onBody"])
+                pictures.add(best)
+                pictures.add(f"{group}/{seat}/occupied/{rival}/{labels[best]['tick']}")
+            crouched = f"{group}/{seat}/stance/CC/{rival}/{active[0]}"
+            if crouched in inputs:
+                pictures.add(crouched)
+    for site in {v["site"] for v in labels.values()} - {
+        "race",
+        "occupied",
+        "stance-control",
+        "recipient-control",
+    }:
+        # A representative on each broad face; both stances and traverse directions
+        # still have all their actual samples in the paired evidence.
+        by_face = {}
+        for key, info in labels.items():
+            if info["site"] == site:
+                _, face, posture, *_ = key.split("/")
+                ratio = observations[key]["body"] / max(1, observations[key]["unobstructed"])
+                if 0 < ratio < 1 and posture in ("SS", "CC"):
+                    by_face.setdefault((face, posture), []).append((abs(ratio - 0.5), key))
+        for cases in by_face.values():
+            pictures.add(min(cases)[1])
+    return pictures
+
+
 def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
     native_pose = load(work / (label + "-equipment.json"))
     contact = load(work / (label + "-contact.json"))
@@ -472,6 +555,12 @@ def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
                         key=lambda k: abs(observations[k]["body"] / observations[k]["unobstructed"] - 0.5),
                     )
                 )
+        if scenario.compact_gallery:
+            pictures = (
+                transition_gallery(inputs, labels, observations, contact, scenario)
+                if mode == "360-on"
+                else set()
+            )
         gallery = {}
         full_colour = {}
         for k in sorted(pictures):

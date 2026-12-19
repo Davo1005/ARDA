@@ -27,6 +27,32 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Quill checks
+
+To reproduce [Dyer’s Cut](../game/verification/arda-worlds/quill/README.md), follow the [two-build setup](#pinwheel-checks) with Watchglass (`2d8c176a`) in `.local-check/old` and Quill in `.local-check/review`. Use separate local profiles. Install the .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. From the Quill checkout run
+
+```powershell
+$report = '.local-check/quill-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+node game/qa/guided_walk_exit_check.mjs
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot --baseline .local-check/old/wwwroot
+python game/qa/station_walk_check.py $new --world marrakesh --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+python game/qa/DyerArrivals/run.py before .local-check/old "$report/native" Watchglass
+python game/qa/DyerArrivals/run.py after .local-check/review "$report/native" Quill
+python -B game/qa/quill_views.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/quill_gallery.py $old $new "$report/views"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world marrakesh
+python game/qa/quill_check.py $old $new "$report/art"
+python game/qa/quill_tour_check.py $new "$report/story"
+python game/qa/watchglass_tour_check.py $new "$report/breakwater"
+python game/qa/sidelight_timings.py $old $new "$report/inspection.json" --quill
+python game/qa/frontline_replay_check.py .local-check/review --world marrakesh --output "$report/performance.json" --scratch "$report/play" --toggle-multi-draw --fixed-range-audit --rounds 2 --block-frames 12 --check-load
+```
+
+In [Find the forgery](../game/verification/arda-worlds/quill/story/quill.json) inspect both decisions and retry without closing Explore. At 2× the virtual camera on the jar uses a lens centre 0.57 m above the floor. Return to 1× to check walking clearance. [The native test guide](../game/qa/DyerArrivals/README.md) explains the signed distances to the screens and the sloping terrace. The paired cameras in [the replay](../game/verification/arda-worlds/quill/step.html#sight) show the difference between seeing a player and being able to land a hit.
+
 ### Watchglass checks
 
 To reproduce [Breakwater](../game/verification/arda-worlds/watchglass/README.md), follow the [two-build setup](#pinwheel-checks) with Watermark (`b50ea949`) in `.local-check/old` and Watchglass in `.local-check/review`. Use separate local profiles. The checks need .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. From the Watchglass checkout run

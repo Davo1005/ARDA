@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Quill · Dyer’s Cut
+
+[Find the forgery](../game/verification/arda-worlds/quill/README.md) is optional in Explore. A notch links the cart, the third jar and the woven pattern. Two combs hold the machine’s unbroken copy. Let a visitor inspect either answer, review the source and try again. The jar close-up changes lens height only. The player’s feet remain on the ground. Preserve the same zoom and return behaviour on [Breakwater](../game/verification/arda-worlds/quill/breakwater/sand.json). Keep both stories separate from stamps, match state and on-foot checkpoints.
+
+[Tests](../game/verification/arda-worlds/quill/step.html#sight) found visible edges before a shot could land. Seat 6 can see the opponent at tick 0 when centred. The screen clears at tick 11. Seat 5 clears a terrace at tick 23 or 47 depending on the assigned mark. No occupied shot switched recipients. Six smoothed observations lost one natural-colour pixel each, with every body mask preserved. Keep the small-screen default. Next compare two different shooters facing the same opponent one tick apart at [Resonance](../tasks/engineering/city-exploration.md#next-in-line).
+
 ### Watchglass · Breakwater
 
 Offer [Follow the sand](../game/verification/arda-worlds/watchglass/README.md) in Breakwater’s Explore view. The crew clock, stern window, life ring, charging bank and rooftop glass share one story. The first camera opens at 2×. Respect the player’s zoom between stops and restore their original pose on return. For the final story close-up, aim at the tank to keep the timer in frame at 320 px. Keep the normal machine detour wide. Quay walk, match geometry, audio and firing rules stay unchanged.

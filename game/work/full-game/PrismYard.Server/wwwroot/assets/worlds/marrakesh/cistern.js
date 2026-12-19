@@ -1,3 +1,4 @@
+import {quillFinishes,fitQuills} from "./quill.js";
 import {bindJar} from "./indigo.js";
 import {inlayLedger,selvageMaterials,weaveHeron} from "./selvage.js";
 import {box,strut} from "../../depot/geometry.js";
@@ -144,6 +145,7 @@ function fitCistern(models,line,origin){
   weaveHeron(at("screen-0"));
   inlayLedger(line);
   scanner(line,origin);
+  fitQuills(at("salvage"),at("screen-0"),at("foundry"),line,origin);
   const gate=at("meter");
   const p=panel(gate,([u,v,d])=>[-20+u,v,-17.4+d],1);
   p.rect(ink,0,.792,.068,2.203,.913);
@@ -151,5 +153,5 @@ function fitCistern(models,line,origin){
 }
 
 export function withCistern(scene){
-  return {...scene,fitCistern,materials:{...scene.materials,...materials,...selvageMaterials}};
+  return {...scene,fitCistern,materials:{...scene.materials,...materials,...selvageMaterials,...quillFinishes}};
 }

@@ -87,7 +87,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -211,7 +211,7 @@ const frontlineVisit=element("inspect-frontline");
 const districtVisit=element("inspect-district");
 const coverVisit=element("inspect-cover");
 const platformVisit=element("inspect-platform");
-const sandVisit=element("inspect-sand");
+const storyButtons=[element("inspect-story"),element("inspect-story-other")];
 const crewVisit=element("inspect-crew");
 const machineVisit=element("inspect-machine");
 const reverseVisit=element("inspect-reverse");
@@ -308,7 +308,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
-  for(const button of [visitPlace,sideVisit,frontlineVisit,sandVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
+  for(const button of [visitPlace,sideVisit,frontlineVisit,...storyButtons,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
     button.hidden=true;
     button.onclick=null;
   }
@@ -429,13 +429,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const crew=crewView(world,inspectionArena.scene);
     const machine=machineLog(world,inspectionArena.scene);
     const outposts=[crew,machine].filter(stop=>stop?.alternate);
-    // Breakwater links both outposts through the locker. Keep the standard
-    // front line, its detours and the on-foot Quay walk independent.
-    // At 2× the story ends on the tank. The regular detour still frames both banks.
-    const sandStops=world==="harbor" && crew?.alternate && machine?.alternate && cover
-      ? [crew,crew.alternate,cover,machine,{...machine.alternate,yaw:-1.01,detailHeight:3.13}] : [];
+    const story=fieldStory(world,crew,cover,machine);
     function nextPanel(progress){
-      if(progress?.sandStep!=null)return null;
+      if(progress?.storyStep!=null)return null;
       const departure=progress?.departure;
       const name=departure?.destination?.name;
       if(departure?.outpostReturn)return outposts.find(stop=>stop.alternate.name===name);
@@ -460,16 +456,17 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.hidden=!machine || progress?.index!==machine.index || !!progress.departure;
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
-      const followingSand=progress?.sandStep!=null;
-      const nextSandStop=sandStops[followingSand ? progress.sandStep+1 : 0];
-      sandVisit.hidden=!nextSandStop || (!!progress && !followingSand);
-      sandVisit.textContent=followingSand && nextSandStop ? nextSandStop.name : "Follow the sand";
-      sandVisit.title=nextSandStop?.name??"";
-      districtVisit.hidden=!district || !progress || followingSand;
+      const followingStory=progress?.storyStep!=null;
+      const options=storyOptions(story,progress);
+      storyButtons.forEach((button,index)=>{
+        button.hidden=!options[index];
+        button.textContent=options[index]?.label??"";
+      });
+      districtVisit.hidden=!district || !progress || followingStory;
       districtVisit.textContent=progress?.departure ? "Back to route" : "District view";
       districtVisit.title=progress?.departure ? "Restore the previous camera and zoom" : district?.name??"";
       if(stops.length){
-        const step=followingSand ? stops.length : progress ? progress.index+1 : 0;
+        const step=followingStory ? stops.length : progress ? progress.index+1 : 0;
         frontlineVisit.textContent=stops[step]?.action??"Return to start";
         frontlineVisit.title=stops[step]?.name??"Return to the view before the front line";
       }
@@ -617,23 +614,24 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         arrivalText.textContent=destination.arrivalClue;
         arrival.hidden=false;
       }
-      if(sandStops.length)sandVisit.onclick=()=>{
-        const progress=current.frontline;
-        if(progress && progress.sandStep==null)return;
-        const sandStep=(progress?.sandStep??-1)+1;
-        const destination=sandStops[sandStep];
-        if(!destination)return;
-        journal.escape();
-        const closeUp=sandStep===0 || inspectionArena.exploreMagnified;
-        visitTourStop(destination,{origin:progress?.origin??tourOrigin(),sandStep,departure:{destination}});
-        setMagnification(closeUp);
-        focusInspectionAfterTravel();
-      };
+      if(story)storyButtons.forEach((button,index)=>{
+        button.onclick=()=>{
+          const progress=current.frontline;
+          const choice=storyOptions(story,progress)[index];
+          if(!choice)return;
+          journal.escape();
+          const destination=story.views[choice.step];
+          const closeUp=!progress || inspectionArena.exploreMagnified;
+          visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,departure:{destination}});
+          setMagnification(closeUp);
+          focusInspectionAfterTravel();
+        };
+      });
       frontlineVisit.hidden=false;
       frontlineVisit.onclick=()=>{
         journal.escape();
         const progress=current.frontline;
-        if(progress && (progress.sandStep!=null || progress.index===stops.length-1)){
+        if(progress && (progress.storyStep!=null || progress.index===stops.length-1)){
           const {origin}=progress;
           clearExploreInput();
           current.exhibitSwitch?.reset();

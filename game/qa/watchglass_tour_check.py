@@ -22,7 +22,8 @@ def check(browser, url, output, touch):
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(url.rstrip("/") + "/?world=harbor", wait_until="domcontentloaded")
-    sand = page.locator("#inspect-sand")
+    story_id = "inspect-story" if page.locator("#inspect-story").count() else "inspect-sand"
+    sand = page.locator("#"+story_id)
     front = page.locator("#inspect-frontline")
     clue = page.locator("#inspect-arrival-text")
 
@@ -43,11 +44,12 @@ def check(browser, url, output, touch):
 
     press("arda-intro-skip")
     page.evaluate(OBSERVE)
+    expect(page.locator("#inspect-lobby")).to_have_attribute("data-world-key", "harbor", timeout=18000)
     press("inspect-lobby")
     page.wait_for_function("window.arena?.world==='harbor' && window.visit?.zoom===false")
     origin = page.evaluate("visit")
     # A visitor can return from a partial circuit without advancing the standard front line.
-    press("inspect-sand")
+    press(story_id)
     expect(clue).to_contain_text("Water tug · ")
     page.wait_for_function("visit.zoom")
     restore()
@@ -58,7 +60,7 @@ def check(browser, url, output, touch):
     photos = []
     for i, (name, x, z, phrase) in enumerate(STOPS):
         expect(sand).to_have_text(name if i else "Follow the sand")
-        press("inspect-sand")
+        press(story_id)
         expect(clue).to_contain_text(name + " · ")
         expect(clue).to_contain_text(phrase)
         expect(front).to_have_text("Return to start")

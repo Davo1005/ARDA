@@ -234,6 +234,10 @@ dialog dd{margin:0;font-size:14px}
   margin: auto;
   padding: 16px;
 }
+.story-actions { display: flex; gap: 6px; }
+.story-actions:not(:has(button:not([hidden]))) { display: none; }
+.story-actions button { border-color: var(--cyan); color: var(--cyan); }
+.story-actions button:is(:focus-visible,:active) { color: var(--bg); background: var(--cyan); }
 .inspect-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .inspect-destination { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; min-width: 0; margin-right: auto; }
 #inspect-arrival { display: flex; align-items: center; gap: 8px; max-width: 36ch; padding-left: 10px; border-left: 2px solid var(--cyan); }
@@ -428,7 +432,7 @@ dialog dd{margin:0;font-size:14px}
   #inspect-panel > :not(.inspection-frame):not(#field-journal) { flex: none; }
   #inspect-panel .inspection-frame { flex: 1 1 0; height: 0; min-height: 64px; }
   #field-journal { min-height: 60px; flex-shrink: 1; }
-  #inspect-panel:has(#field-journal:not([hidden]),#station-walk:not([hidden])) :is(#inspect-frontline,#inspect-sand,#inspect-district,#inspect-reverse,#inspect-cover,#inspect-platform,#inspect-crew,#inspect-machine) { display: none; }
+  #inspect-panel:has(#field-journal:not([hidden]),#station-walk:not([hidden])) :is(#inspect-frontline,.story-actions,#inspect-district,#inspect-reverse,#inspect-cover,#inspect-platform,#inspect-crew,#inspect-machine) { display: none; }
   #field-journal.journal-walks { max-height: min(42dvh, 340px); padding: 6px 8px; }
   #inspect-touch, #inspect-touch > div { display: flex; align-items: center; gap: 5px; }
   #inspect-touch { flex-wrap: wrap; justify-content: space-between; margin-top: 8px; }
@@ -444,7 +448,7 @@ dialog dd{margin:0;font-size:14px}
   #field-journal.journal-walks button { margin-top: 0; }
   #inspect-panel[open] { width: calc(100vw - 12px); max-width: calc(100vw - 12px); padding: 8px; }
   .inspect-toolbar { gap: 4px 6px; justify-content: flex-start; margin-bottom: 6px; }
-  .inspect-toolbar > button { min-height: 44px; padding-inline: 9px; }
+  .inspect-toolbar > button, .story-actions button { min-height: 44px; padding-inline: 9px; }
   .inspect-destination { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; width: 100%; gap: 4px 8px; }
   #inspect-arrival { grid-column: 1 / -1; }
   #station-walk { position: relative; display: block; padding: 6px 8px; }
