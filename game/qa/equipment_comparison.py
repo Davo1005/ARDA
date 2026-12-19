@@ -151,19 +151,19 @@ def cover_checks(pages, info, pairs, edges, walls):
 
 # A low housing should only hide actor samples inside its actual collider.
 # Rasterise the server box at the same MSAA sample locations as the real art.
-ADD_SOLID = """async index => {
+ADD_SOLID = """async blocks => {
   const {box,mesh,instance}=await import('/assets/depot/geometry.js');
-  const s=view.scene,b=s.frontline.cover[index],solid=mesh('cover-reference');
-  box(solid,'flIron',0,b.h/2,0,b.w,b.h,b.d);
+  const s=view.scene,solid=mesh('cover-reference');
+  for(const b of blocks)box(solid,'flIron',b.x,b.h/2,b.z,b.w,b.h,b.d);
   view.depot.setScene({...s,meshes:[...s.meshes,solid],
-    instances:[...s.instances,instance(solid.id,b.x,0,b.z)]},view.layout.world);
+    instances:[...s.instances,instance(solid.id,0,0,0)]},view.layout.world);
   view.depot.lastView=null;
 }"""
 
 
 def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
                       tags, select, pairs, edges, validate, filename, method, walls=None,
-                      sealed_centres=(), solid_index=None):
+                      sealed_centres=(), solid_index=None, added_cover=()):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -179,7 +179,8 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                 info.append(page.evaluate(load, dict(world=world, weather=weather)))
             old, new = info
             for field in ('cover', 'blocks', 'surfaces'):
-                assert old[field] == new[field], field
+                extra = list(added_cover) if field in ('cover', 'blocks') else []
+                assert old[field] + extra == new[field], field
             for name, cam in new['poses'].items():
                 assert all(cam[k] == old['poses'][name][k] for k in ('x','y','z','yaw'))
             for name in ('frontline-salvage', 'frontline-foundry'):
@@ -188,7 +189,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                 report.update(before=old['revision'], after=new['revision'], poses=new['poses'],
                               models=[old['shapes'], new['shapes']], cover=new['cover'])
                 masks = cover_checks(pages, new, pairs, edges, walls or {})
-                if solid_index is not None:
+                if solid_index is not None or added_cover:
                     # Preserve the unmodified before/after data too. Use a separate
                     # page so the opaque reference cannot leak into the photographs.
                     report['originalActorMasks'] = masks
@@ -196,13 +197,17 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                     reference.goto(before_url.rstrip('/')+'/health')
                     reference.evaluate(OPEN)
                     reference.evaluate(load, dict(world=world, weather=weather))
-                    reference.evaluate(ADD_SOLID, solid_index)
+                    controls = list(added_cover) or [old['cover'][solid_index]]
+                    reference.evaluate(ADD_SOLID, controls)
                     masks = cover_checks([reference, pages[1]], new, pairs, edges, walls or {})
                     reference.close()
+                    # New panels may screen a neighbouring edge. Retain the original
+                    # front witnesses and require every change to match solid cover.
+                    fitted = pairs[solid_index] if solid_index is not None else ()
                     for sample in report['originalActorMasks']:
                         for tier in sample['tiers']:
                             if tier['gained'] or (tier['lost'] and
-                                    (sample['location'] not in pairs[solid_index] or sample['position'] == 'front')):
+                                    ((not added_cover and sample['location'] not in fitted) or sample['position'] == 'front')):
                                 issues.append(f"{sample['location']} unexpected change outside fitted cover")
                 report['actorMasks'] = masks
                 # New solid centre plates must hide both standing and crouching actors.

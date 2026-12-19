@@ -920,6 +920,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
     key==="cloudbell-conservatory" ? crownScreen :
     ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
   const shutters=custom ? extra.map((block,i)=>{
+    if(key==="kestrel-cableway" && i>=4)return base.windbreak(block,i);
     if(key==="harbor" && i>=5)return waterPost(key,block,i);
     if(key==="kiln-arcade" && i===3)return kilnTrolley(key,block,i);
     return custom(key,block,i);

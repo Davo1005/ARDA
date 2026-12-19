@@ -1,3 +1,4 @@
+import {windbreak} from "./windbreak.js";
 import {withLantern} from "./lantern.js";
 import {instance} from "../../depot/geometry.js";
 import plan from "../../maps/kestrel-cableway.json" with {type:"json"};
@@ -9,7 +10,7 @@ import {withDispatchOffice} from "./dispatch-office.js";
 import {withYardWaymarks} from "./yard-waymarks.js";
 
 const additions=[buildInspectionCarrier(plan),buildInspectionFittings()];
-const carrierYard={...hall,
+const carrierYard={...hall,windbreak,
   materials:{...hall.materials,...inspectionCarrierMaterials,...inspectionFittingsMaterials},
   meshes:[...hall.meshes,...additions],
   instances:[...hall.instances,...additions.map(model=>instance(model.id,0,0,0))],

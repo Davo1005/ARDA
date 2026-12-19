@@ -21,11 +21,80 @@ python tools/run_local.py --check-drafts
 python tools/run_local.py --port 5081
 ```
 
-Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Parallax](http://127.0.0.1:5081/?world=observatory), skip the film and select **Explore world → Visit front line**. Choose **Machine log → Star dial → 2×** to see the gap in the ring. Use **Blind interval → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/baffle/index.html#2) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
+Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Kestrel Cableway](http://127.0.0.1:5081/?world=kestrel-cableway), skip the film and select **Explore world → Visit front line**. Choose **Crew mark → Rescue watch → 2×** to see the passenger’s signal. Use **Rescue gondola → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/windbreak/index.html#2) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
 
 Windows supplies SQLite. On Linux, install the system SQLite 3 library and run the launcher with `python3`. The launcher sets loopback mail and uses `ARDA/local-game` beneath the user's local application data directory. A separate trial can use `--data-dir .local-check/test-profile`. Direct Windows starts without path overrides use `PrismYard/full-game` instead. Browser preferences and journals depend on the browser profile and origin, including the port. Keep private data outside Git.
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
+
+### Windbreak checks
+
+For the two test servers, give `tools/run_local.py` distinct `--data-dir` directories and use the corresponding `--port`. For a published server, set `ECONOMY_DB_PATH` to a fresh `economy.sqlite3` and `SOCIAL_DB_PATH` to a separate `social.json` in that server’s directory. The ranked store derives `economy.ranked.sqlite3` from the economy path. Use `Identity__Mail__Mode=Loopback` for the local test account. The waiting-room check now verifies that the signed-in profile can load its empty friends list before entering practice.
+
+[Release evidence](../game/verification/arda-worlds/windbreak/README.md) compares Kestrel Cableway and Parallax with Baffle (`927b74a`). Publish the Baffle server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Windbreak on 5081 with separate test profiles. From the Windbreak repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow, NumPy and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet test game/qa/BotNavigationChecks -c Release --no-build
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+$report = '.local-check/windbreak-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+$city = 'game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll'
+dotnet $city --frontlines .local-check/review "$report/routes.json"
+dotnet $city --dispatch-access .local-check/old .local-check/review "$report/dispatch.json"
+dotnet $city --canopy-access .local-check/review "$report/access.json"
+dotnet $city --folio-access .local-check/review "$report/pier.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+foreach ($run in @(@('old','kestrel-earlier'),@('review','kestrel-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    New-Item -ItemType Directory -Path $copy | Out-Null
+    Copy-Item "$(Split-Path $runner)/*" $copy -Recurse
+    Copy-Item "$pub/PrismYard.Server.dll" $copy -Force
+    dotnet "$copy/BotNavigationChecks.dll" --kestrel-encounters $pub "$report/$($run[1]).json"
+}
+$prior = "$report/kestrel-earlier-checker/BotNavigationChecks.dll"
+dotnet $prior --kestrel-return .local-check/old "$report/earlier-return.json"
+dotnet $runner --kestrel-return .local-check/review "$report/kestrel-return.json"
+dotnet $runner --moving-sight kestrel-cableway .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --kestrel-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $runner .local-check/review/wwwroot "$report/nav.json"
+foreach ($suite in 'relay','dispatch','signal') {
+    dotnet $prior --openings --suite $suite .local-check/old "$report/$suite-base.json"
+    dotnet $runner --openings --suite $suite "$report/$suite-base.json" "$report/$suite-races.json" .local-check/review "$report/nav.json"
+}
+dotnet $prior --openings .local-check/old "$report/base.json"
+dotnet $runner --openings "$report/base.json" "$report/races.json" .local-check/review "$report/nav.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/kestrel_lamp_check.py $old $new $report --windbreak
+python game/qa/parallax_sweep_check.py $old $new "$report/receiver" --baffle
+python game/qa/rosevault_fallback_check.py $old $new "$report/windbreak-repeat.json" --world kestrel-cableway
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/windbreak/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/windbreak-bench --world kestrel-cableway --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape game/verification/arda-worlds/windbreak/kestrel-cableway.json.gz
+```
+
+Use [the occupied-room test](../game/qa/BotNavigationChecks/KestrelRoomDamage.cs) to check all 16 starting positions, both firing directions and all four stance combinations. It restores the roster between shots. The 109 horizontal samples include two different ways to aim at an offset, so the hit counts describe this grid only. Compare victim IDs and the set of newly damaging samples. The separate [moving test](../game/verification/arda-worlds/windbreak/sight.json) covers six seconds at 60 Hz.
+
+[The end plate check](../game/qa/kestrel_lamp_check.py) checks three appended boxes and keeps the existing cameras. The depth comparison uses the previous scene with all three opaque boxes. An extra snow bank at the foot of each short plate used to hide four boot pixels outside the box. Keep the original banks. Capture all 24 maps when shared assets change. A new map revision alone does not prove a layout change.
 
 ### Baffle checks
 

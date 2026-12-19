@@ -1,8 +1,11 @@
 """Follow a stranded passenger's light from the rescue radio to the machine reader."""
 import argparse
+import json
 from pathlib import Path
 
-from equipment_comparison import compare_equipment
+from playwright.sync_api import sync_playwright
+
+from equipment_comparison import CAPTURE, LOAD, OPEN, compare_equipment, write
 
 
 CAMERAS = """const poses={
@@ -54,13 +57,78 @@ def validate(mode, row, issues):
             issues.append(f"{mode} {name} at {row['zoom']}× cannot separate the three marks on the {tag}")
 
 
-def check(before_url, after_url, output):
+WINGS = (
+    dict(x=.5, z=-19.46, w=.75, d=.28, h=1.85),
+    dict(x=9.49, z=-19, w=.22, d=.75, h=1.85),
+    dict(x=13.463, z=-19, w=.126, d=.75, h=1.85),
+)
+WING_CAMERAS = CAMERAS + """
+  poses.beacon={x:.5,z:-16.2,yaw:Math.PI,lowPanel:true};
+  poses.lift={x:6.35,z:-19,yaw:Math.PI/2,lowPanel:true};
+  poses.scanner={x:15.95,z:-19,yaw:-Math.PI/2,lowPanel:true};
+"""
+WING_GEOMETRY = GEOMETRY + """
+  for(const [i,b] of s.frontline.cover.slice(6).entries()){
+    const id='frontline-screen-'+(4+i),m=s.meshes.find(m=>m.id===id);
+    const pose=s.instances.find(t=>t.mesh===id);
+    if(!pose || pose.position[0]!==b.x || pose.position[1]!==0 || pose.position[2]!==b.z ||
+       pose.rotationY!==(b.w<b.d?Math.PI/2:0) ||
+       pose.scale.some((v,n)=>v!==[Math.max(b.w,b.d),b.h,Math.min(b.w,b.d)][n]))
+      throw Error('Misplaced windbreak '+id);
+    const bounds=[0,1,2].map(j=>[Math.min(...m.vertices.map(v=>v[j])),Math.max(...m.vertices.map(v=>v[j]))]);
+    const expected=[-.5,.5,0,1,-.5,.5];
+    if(bounds.flat().some((v,n)=>Math.abs(v-expected[n])>1e-7))throw Error('Panel bounds '+id);
+    shapes[id]={bounds,triangles:m.faces.reduce((n,f)=>n+f.indices.length-2,0)};
+  }
+"""
+WING_SELECT = """
+      if(!['frontline-screen-4','frontline-screen-5','frontline-screen-6'].includes(m.id))return m;
+      const labels={ltAmber:'maskbeacon',ltBrass:'maskcable',flGlow:'maskoptic',flFrost:'maskice'};
+      const faces=m.faces.map(f=>labels[f.material]?{...f,material:labels[f.material]}:f);
+"""
+
+
+def check_wings(url, path):
+    report = json.loads(path.read_bytes())
+    load = LOAD.replace('/* CAMERAS */', WING_CAMERAS).replace('/* GEOMETRY */', WING_GEOMETRY)
+    capture = CAPTURE.replace('/* TAGS */', "const tags=['beacon','cable','optic','ice'];")
+    capture = capture.replace('/* SELECT */', WING_SELECT)
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        for mode in ('WebGL', 'Canvas'):
+            page = browser.new_page()
+            page.goto(url.rstrip('/')+'/health')
+            page.evaluate(OPEN)
+            info = page.evaluate(load, dict(world='kestrel-cableway', weather='snow'))
+            assert info['revision'] == report['after'] and info['cover'][6:] == list(WINGS)
+            poses = {k: report['poses'][k] for k in ('beacon', 'lift', 'scanner')}
+            result = page.evaluate(capture, dict(world='kestrel-cableway', poses=poses,
+                                                 canvas=mode=='Canvas', updated=True))
+            page.close()
+            rows = report['renders'][mode]['panels'] = result['features']
+            assert len(rows) == 18
+            for row in rows:
+                required = ('optic', 'ice') if row['name'] == 'scanner' else ('beacon', 'cable', 'ice')
+                for tag in required:
+                    if row[tag] < 4:
+                        report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
+    write(path, report)
+    if report['issues']:
+        raise AssertionError(report['issues'])
+    print('All three end plates passed at both zooms, both renderers and all three tiers.')
+
+
+def check(before_url, after_url, output, *, windbreak=False):
     compare_equipment(before_url, after_url, output, world='kestrel-cableway', title='Kestrel Cableway', weather='snow',
-                      cameras=CAMERAS, geometry=GEOMETRY, tags=TAGS, select=SELECT,
+                      cameras=WING_CAMERAS if windbreak else CAMERAS,
+                      geometry=WING_GEOMETRY if windbreak else GEOMETRY, tags=TAGS, select=SELECT,
+                      added_cover=WINGS if windbreak else (),
                       pairs=[('crew', 'west'), ('lens', 'east'), (), ('cases', 'reverse')],
-                      edges={'reverse': -.5}, validate=validate, filename='kestrel.json',
+                      edges={'reverse': -.5}, validate=validate, filename='windbreak.json' if windbreak else 'kestrel.json',
                       method='Trace the amber marks on both sides of the rescue radio, cargo case and machine lens. '
-                             'Look back to the lamp in the gondola against the snow.')
+                             'Look back to the lamp in the gondola against the snow.' +
+                             (' Compare with all three additional solid end plates.' if windbreak else ''))
+    if windbreak:
+        check_wings(after_url, output / 'windbreak.json')
 
 
 if __name__ == '__main__':
@@ -68,5 +136,6 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--windbreak', action='store_true', help='Check the three fitted end plates')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output)
+    check(args.before_url, args.after_url, args.output, windbreak=args.windbreak)

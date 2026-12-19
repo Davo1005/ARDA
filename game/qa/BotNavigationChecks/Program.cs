@@ -3,6 +3,9 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--kestrel-room-damage", var oldKestrel, var newKestrel, var kestrelDamageReport])
+    return KestrelRoomDamage.Write(oldKestrel, newKestrel, kestrelDamageReport) ? 0 : 1;
+
 if (args is ["--switchyard-timing", var thawPublication, var railPublication, var timingReport])
 {
     OpeningRaces.WriteContactTiming("depot", thawPublication, railPublication, timingReport);
@@ -312,6 +315,12 @@ if (args is ["--tideglass-encounters", var tideglassRooms, var tideglassTimes])
 if (args is ["--parallax-encounters", var arrayRooms, var arrayTimes])
 {
     await EncounterChecks.Write(arrayRooms, arrayTimes, "observatory");
+    return 0;
+}
+
+if (args is ["--kestrel-encounters", var cableRooms, var cableTimes])
+{
+    await EncounterChecks.Write(cableRooms, cableTimes, "kestrel-cableway");
     return 0;
 }
 

@@ -340,6 +340,8 @@ function snowBanks(scene){
   m.decoration=true;
   for(const [index,b] of scene.frontline.cover.slice(2).entries()){
     const wide=b.w>b.d,half=Math.max(b.w,b.d)/2;
+    // The short end plates share the case bank. An extra drift hides boots beyond the metal.
+    if(half<.5)continue;
     for(const side of [-1,1]){
       const at=(i,edge)=>{
         const u=i/14,t=Math.sin(u*Math.PI),v=Math.sin(2.27*i+index*7+side)+.6*Math.cos(.78*i);

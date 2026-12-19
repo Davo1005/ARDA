@@ -84,6 +84,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Baffle](../game/verification/arda-worlds/baffle/README.md) closes the Parallax receiver with a folded housing at its original height. Compare the finished silhouette with an opaque box using the same GPU samples. Preserve partial coverage where a pixel crosses the top. The 1,536-pair centre test does not cover lateral aim. On Kestrel, keep both starting rows while investigating the shared line. All three isolated shifts swapped the player who took damage. In Rime Ferry keep the three enclosed face removals and the original drawing order.
 
+[Windbreak](../game/verification/arda-worlds/windbreak/README.md) keeps the sixteen Kestrel starts and adds three solid end plates to the rescue cases. Count damage against the actual victim in an occupied room. The 109-angle sweep reduced damaging samples from 768 to 168, including a drop from 124 interceptions to zero. Amber 6 and cyan 7 still have an offset shot. All 17 independent cabinet trials on the baseline changed paths to the deck and were rejected. Preserve the original snow banks to keep the crew’s boots visible outside the steel. Parallax now omits one enclosed underside. Test the standing centre hit in Saffron Tideworks next. Keep the original identifiers, routes and saved audio choices.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

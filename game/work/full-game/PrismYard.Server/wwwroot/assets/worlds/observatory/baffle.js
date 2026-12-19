@@ -9,6 +9,8 @@ export function receiverBaffle(){
   const half=1.225,depth=.475,top=1.30;
   const part=(material,...args)=>box(m,material,...args);
   part(iron,0,.918,0,2*half-.104,.72,.537);
+  // The roof underside closes the backing at y = 1.278.
+  m.faces.pop();
   // An open-bottomed hood with two folded ends surrounds the optical sweep.
   // The apron stops just above the brass dial. Its glass stays uncovered.
   const edge=1.278;
