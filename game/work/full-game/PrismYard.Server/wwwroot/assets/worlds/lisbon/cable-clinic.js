@@ -1,3 +1,4 @@
+import {bindChest,hangingParcel,linePaint,stopLine} from "./handline.js";
 import {paintSwitchback,tilePaint} from "./switchback.js";
 import {box,instance,mesh} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
@@ -27,6 +28,7 @@ function fitClinic(m){
   for(const s of [-1,1]){
     const p=panel(m,([x,y,z])=>[x/3,y/2.05,s*z/1.15],s);
     const {rect,disk}=p;
+    bindChest(p);
     stairSeal(p,.571,1.528,.487,.29);
     for(const x of [.213,.93]){
       rect(black,x,1.529,.489,.082,.628);
@@ -48,6 +50,7 @@ function fitReceiver(m){
   for(const s of [-1,1]){
     const p=panel(m,([x,y,z])=>[x/3.35,y/1.55,s*z/1.15],s);
     const {rect,disk,brace,band}=p;
+    stopLine(p);
     rect(black,0,1.134,.427,2.2,.578);
     rect(blue,0,1.134,.433,2.11,.516);
     for(const dx of [-1,1]){
@@ -228,9 +231,9 @@ function serviceBay(){
 }
 
 export function withCableClinic(city){
-  const mural=incline(),hall=clinic(),bay=serviceBay();
+  const mural=incline(),hall=clinic(),bay=serviceBay(),parcel=hangingParcel();
   // The bay and stair mural run along the same terrace. Keep them adjacent in the vertex ranges.
-  return {...city,fitReceiver,fitClinic,materials:{...city.materials,...pigments,...tilePaint},
-    meshes:[...city.meshes,mural,hall,bay],instances:[...city.instances,
-      instance(bay.id,16.5,0,0,-Math.PI/2),instance(mural.id,16.855,0,0,-Math.PI/2),instance(hall.id,0,0,0)]};
+  return {...city,fitReceiver,fitClinic,materials:{...city.materials,...pigments,...tilePaint,...linePaint},
+    meshes:[...city.meshes,mural,hall,bay,parcel],instances:[...city.instances,
+      instance(bay.id,16.5,0,0,-Math.PI/2),instance(mural.id,16.855,0,0,-Math.PI/2),instance(hall.id,0,0,0),instance(parcel.id,0,0,0)]};
 }

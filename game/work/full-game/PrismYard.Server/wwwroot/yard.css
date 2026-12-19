@@ -253,6 +253,22 @@ dialog dd{margin:0;font-size:14px}
 #inspect-repair:is([data-stage="joined"],[data-stage="grown"]) .repair-parts,
 #inspect-repair:not([data-stage="grown"]) .repair-sprout { display:none; }
 #inspect-repair:not([data-stage="joined"],[data-stage="grown"]) .repair-seam { stroke:#0b151c; }
+#inspect-haul { display:none; flex:none; width:48px; }
+#inspect-haul[data-stage] { display:block; }
+#inspect-haul:not([data-stage="locked"]) .haul-lock,
+#inspect-haul:not([data-stage="delivered"]) .haul-done,
+#inspect-haul[data-stage="packed"] .haul-line { display:none; }
+#inspect-haul { --pull:0px; }
+#inspect-haul[data-stage="half"] { --pull:10px; }
+#inspect-haul:is([data-stage="top"],[data-stage="delivered"]) { --pull:20px; }
+.haul-up { stroke-dasharray:calc(21px - var(--pull)) 60px; }
+.haul-down { stroke-dasharray:calc(14px + var(--pull)) 60px; }
+.haul-load { transform:translateY(calc(0px - var(--pull))); }
+.haul-grip { transform:translateY(var(--pull)); }
+@media (prefers-reduced-motion:no-preference) {
+  .haul-load,.haul-grip { transition:transform .24s ease-out; }
+  .haul-up,.haul-down { transition:stroke-dasharray .24s ease-out; }
+}
 #inspect-arrival-text { color: var(--paper); font-size: 14px; line-height: 1.35; }
 #inspect-arrival-dismiss { flex: none; width: 32px; height: 32px; padding: 0; font-size: 20px; }
 @media (any-pointer: coarse) { #inspect-arrival-dismiss { width: 44px; height: 44px; } }
@@ -463,14 +479,14 @@ dialog dd{margin:0;font-size:14px}
   .inspect-toolbar > button, .story-actions button { min-height: 44px; padding-inline: 9px; }
   .inspect-destination { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; width: 100%; gap: 4px 8px; }
   #inspect-arrival { grid-column: 1 / -1; }
-  /* Keep the ceramic and the two choices visible together on a small phone. */
-  .inspect-toolbar:has(#inspect-repair[data-stage]) { column-gap:4px; }
-  .inspect-toolbar:has(#inspect-repair[data-stage]) #inspect-title { font-size:16px; }
-  .inspect-toolbar:has(#inspect-repair[data-stage]) :is(button.dark-button, .story-actions button) {
+  /* Keep the story badge and the two choices visible together on a small phone. */
+  .inspect-toolbar:has(#inspect-arrival svg[data-stage]) { column-gap:4px; }
+  .inspect-toolbar:has(#inspect-arrival svg[data-stage]) #inspect-title { font-size:16px; }
+  .inspect-toolbar:has(#inspect-arrival svg[data-stage]) :is(button.dark-button, .story-actions button) {
     padding-inline:5px;
   }
-  .inspect-toolbar:has(#inspect-repair[data-stage]) #inspect-arrival { gap:4px; padding-left:4px; }
-  .inspect-toolbar:has(#inspect-repair[data-stage]) #inspect-arrival-text { font-size:13px; }
+  .inspect-toolbar:has(#inspect-arrival svg[data-stage]) #inspect-arrival { gap:4px; padding-left:4px; }
+  .inspect-toolbar:has(#inspect-arrival svg[data-stage]) #inspect-arrival-text { font-size:13px; }
   #station-walk { position: relative; display: block; padding: 6px 8px; }
   .station-walk-copy strong { padding-right: 62px; }
   #station-walk-bearing { position: absolute; right: 8px; top: 5px; }
@@ -496,4 +512,27 @@ dialog dd{margin:0;font-size:14px}
   .inspect-destination { gap: 2px 8px; }
   #inspect-hint { margin-top: 5px; }
   #inspect-touch span { display: none; }
+}
+
+@media (pointer: coarse) and (max-width: 420px) {
+  .inspect-toolbar:has(#inspect-haul[data-stage]) {
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:4px;
+  }
+  .inspect-toolbar:has(#inspect-haul[data-stage]) :is(.inspect-destination,.story-actions) {
+    grid-column:1 / -1;
+  }
+  .inspect-toolbar:has(#inspect-haul[data-stage]) .story-actions button { flex:1; }
+  .inspect-toolbar:has(#inspect-haul[data-stage]) > button {
+    grid-column:span 2;
+    min-width:0;
+    line-height:1.15;
+    white-space:normal;
+    padding-block:3px;
+  }
+  .inspect-toolbar:has(#inspect-haul[data-stage]) > :is(#inspect-scenic,#inspect-frontline,#inspect-place) {
+    grid-column:span 3;
+  }
+  .inspect-toolbar:has(#inspect-haul[data-stage]) > #inspect-magnify { grid-column:span 1; }
 }

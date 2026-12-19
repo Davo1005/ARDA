@@ -27,6 +27,42 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Handline checks
+
+Reproduce [Carry supplies](../game/verification/arda-worlds/handline/README.md) with the [two-build setup](#pinwheel-checks). Use Goldleaf (`592cee99`) in `.local-check/old` and Handline in `.local-check/review`. Keep local profiles separate. Use the .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. Run these checks from the Handline checkout.
+
+```powershell
+$report = '.local-check/handline-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+node game/qa/guided_walk_exit_check.mjs
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot --baseline .local-check/old/wwwroot
+python game/qa/station_walk_check.py $new --world lisbon --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+python game/qa/CeruleanArrivals/run.py before .local-check/old "$report/native" Goldleaf
+python game/qa/CeruleanArrivals/run.py after .local-check/review "$report/native" Handline
+python -B game/qa/handline_views.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/handline_gallery.py $old $new "$report/views"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world lisbon
+python game/qa/handline_check.py $old $new "$report/art"
+python game/qa/handline_tour_check.py $new "$report/story"
+python game/qa/goldleaf_tour_check.py $new "$report/goldleaf-story"
+python game/qa/downbeat_tour_check.py $new "$report/downbeat-story"
+python game/qa/quill_tour_check.py $new "$report/quill-story"
+python game/qa/watchglass_tour_check.py $new "$report/breakwater"
+python game/qa/sidelight_timings.py $old $new "$report/inspection.json" --handline
+python game/qa/frontline_replay_check.py .local-check/review --world lisbon --output "$report/performance.json" --scratch "$report/play" --toggle-multi-draw --fixed-range-audit --rounds 2 --block-frames 12 --check-load
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --cerulean-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --cerulean-return .local-check/review "$report/cerulean-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --cerulean-encounters .local-check/review "$report/cerulean-rooms.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --breakwater-return .local-check/review "$report/breakwater-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --breakwater-sight .local-check/review "$report/breakwater-sight.json"
+python game/qa/occupied_visibility_audit.py game/verification/arda-worlds/handline --check
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+Run [both native captures](../game/qa/CeruleanArrivals/README.md) before checking visibility. The [replay](../game/verification/arda-worlds/handline/step.html#sight) compares full rooms with individual omissions at 60 Hz and shows the 20 Hz rival view. In [the eight-map viewer](../game/verification/arda-worlds/handline/visibility.html) choose a display, then a shooter and actual recipient. Only full-room hits contribute to these totals. Both pages open offline from a checkout. Keep the other map folders alongside Handline for the source reports.
+
 ### Goldleaf checks
 
 Reproduce [Mend the bowl](../game/verification/arda-worlds/goldleaf/README.md) with the [two-build setup](#pinwheel-checks). Use Downbeat (`098506c5`) in `.local-check/old` and Goldleaf in `.local-check/review`. Keep local profiles separate. Use the .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. Run these checks from the Goldleaf checkout.

@@ -42,6 +42,9 @@ Site[] sites = world.Key switch
         Cover("speaker", 6, runout: 1.4)],
     "seoul" => [Cover("growers", 0, runout: 1.3, viewDistance: 2.0),
         Cover("sorting", 1, runout: 1.15), Cover("vents", 2, runout: .95, viewDistance: 1.65, aimOffset: -2.4)],
+    // The market wall and east stair rail limit camera clearance on the reverse faces.
+    "lisbon" => [Cover("aid-chest", 0, runout: 1.3, viewDistance: 2),
+        Cover("brake", 1, runout: 1.45, viewDistance: 1.95)],
     _ => throw new ArgumentException($"No equipment paths are defined for {world.Key}.")
 };
 bool[] returnPasses = world.Key != "kestrel-cableway" ? [false, true] : [false];

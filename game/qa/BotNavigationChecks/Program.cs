@@ -291,6 +291,15 @@ if (args is ["--glaze-return", var glazeBuild, var glazeReport])
     return 0;
 }
 
+if (args is ["--cerulean-room-damage", var priorLift, var revisedLift, var liftDamage])
+    return CeruleanRoomDamage.Write(priorLift, revisedLift, liftDamage) ? 0 : 1;
+
+if (args is ["--cerulean-encounters", var liftBuild, var liftRooms])
+{
+    await EncounterChecks.Write(liftBuild, liftRooms, "lisbon");
+    return 0;
+}
+
 if (args is ["--cerulean-return", var ceruleanBuild, var ceruleanReport])
 {
     await CeruleanReturn.Write(ceruleanBuild, ceruleanReport);

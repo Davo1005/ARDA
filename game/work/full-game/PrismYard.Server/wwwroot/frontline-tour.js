@@ -659,6 +659,42 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="lisbon"){
+    const stairs=panels.find(panel=>panel.name==="Gold steps");
+    if(!stairs)return null;
+    // The parcel travels on the porters' rope. Operating it does not move
+    // the stalled car or change the visitor's saved camera or walk.
+    const scenes={
+      pack:[cover,"packed","Find the dressings in the teal sling. How will you reach the clinic?"],
+      brake:[machine,"locked","The AI has locked the lift. Check the red jaws below the drum."],
+      drum:[machine.alternate,"locked","The jaws grip the cable. Carry the parcel up the gold steps."],
+      // The knot sits above the low badge shown on the standard detour.
+      steps:[{...crew,lowPanel:false},"packed","Three gold steps mark the porters’ route. Follow the same mark uphill."],
+      stairs:[stairs,"packed","The gold tiles lead to a rope the clinic staff can haul by hand."],
+      hook:[crew.alternate,"low","The sling is hooked on. Pull the rope to raise the parcel."],
+      half:[crew.alternate,"half","Halfway up. One more pull will bring it to the landing."],
+      top:[crew.alternate,"top","The parcel is level with the landing. Pass it to the porter."],
+      sent:[crew.alternate,"delivered","The clinic has the dressings. The lift is still locked."]
+    };
+    const names=Object.keys(scenes);
+    const views=Object.values(scenes).map(([view,haul,clue])=>({
+      ...view,haul,arrivalClue:view.name+" · "+clue
+    }));
+    const option=(label,to)=>({label,step:names.indexOf(to)});
+    const climb=option("Take stairs","steps"),again=option("New parcel","pack");
+    const choices={
+      pack:[option("Use lift","brake"),climb],
+      brake:[option("Check drum","drum"),climb],
+      drum:[climb,option("Back to kit","pack")],
+      steps:[option("Follow tiles","stairs")],
+      stairs:[option("Hook sling","hook")],
+      hook:[option("Pull rope","half")],
+      half:[option("Pull rope","top"),option("Lower","hook")],
+      top:[option("Hand over","sent"),option("Lower","half")],
+      sent:[again,option("See brake","brake")]
+    };
+    return {start:"Carry supplies",views,choices:names.map(name=>choices[name])};
+  }
   if(world==="seoul"){
     // Reuse the kiln circuit's brush. The two collection orders meet at
     // the same firing stamp and share a single finished bowl.

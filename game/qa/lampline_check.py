@@ -37,6 +37,7 @@ class ArrivalScenario:
     occlusion_mesh: str | None = None
     occlusion_cases: tuple[str, ...] = ()
     occlusion_experiment: Callable | None = None
+    occupied_photo_ticks: frozenset[int] = frozenset()
 
 
 KESTREL = ArrivalScenario(
@@ -422,7 +423,7 @@ def transition_gallery(inputs, labels, observations, contact, scenario):
                 continue
             # Full room at opening and the last damaging sample. Include the same
             # viewpoint with a parked body removed if it changes the visible shape.
-            checkpoints = {active[0], active[-1]}
+            checkpoints = {active[0], active[-1]} | set(active).intersection(scenario.occupied_photo_ticks)
             for t in range(1, 61):
                 if recipients[t] and recipients[t - 1] and recipients[t] != recipients[t - 1]:
                     checkpoints.update((t - 1, t))
@@ -1030,7 +1031,7 @@ def seal(work, scenario=KESTREL):
         receipt["occlusionControls"] = occlusion_controls
     if scenario.posture_control_ticks:
         receipt["methods"].append(
-            "Stance controls keep the occupied roomÃ¢â‚¬â„¢s measured feet, gait, yaw and other actors. "
+            "Stance controls keep the occupied room's measured feet, gait, yaw and other actors. "
             "SC, CS and CC change only the camera and measured rival postures, respectively. "
             "The SS measurement is the occupied row with the same airborne or grounded state. "
             "The native hit result belongs to the original standing race."

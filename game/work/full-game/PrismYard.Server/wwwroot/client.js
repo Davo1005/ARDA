@@ -457,10 +457,12 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       const followingStory=progress?.storyStep!=null;
-      const badge=element("inspect-repair");
-      const stage=followingStory && progress.departure?.destination?.repair;
-      if(stage)badge.dataset.stage=stage;
-      else delete badge.dataset.stage;
+      for(const key of ["repair","haul"]){
+        const badge=element("inspect-"+key);
+        const stage=followingStory && progress.departure?.destination?.[key];
+        if(stage)badge.dataset.stage=stage;
+        else delete badge.dataset.stage;
+      }
       const options=storyOptions(story,progress);
       storyButtons.forEach((button,index)=>{
         button.hidden=!options[index];
@@ -493,7 +495,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       let view=pose;
       if(detail && inspectionArena.exploreMagnified && pose.x===detail.x && pose.z===detail.z && pose.y===0){
         if(detail.detailHeight)view={...pose,y:detail.detailHeight};
-        else if(detail.lowPanel || detail.name===crew?.name || detail.name===machine?.name)
+        else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
       applyEdgeSetting(inspectionArena);

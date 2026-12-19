@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Handline · Cerulean Lift
+
+[Carry supplies](../game/verification/arda-worlds/handline/README.md) leaves the AI brake engaged. Porters can inspect the drum or take the stairs immediately. The raised load appears in the clue after each pull. The relief in the world stays fixed, so cover and deck access remain unchanged. The Bakery walk and the delivery keep independent state.
+
+[Replaying the first second](../game/verification/arda-worlds/handline/step.html#sight) showed why the next tests must separate a blocked view from a blocked shot. Parked A3 intercepts C8’s shot at A6 four times. Looking back, A6 can hit C8 through teammate A3 even when C8 has no visible pixels. Both builds agree. Keep the original shot rules and lamp collision bounds. Compare the two directions and remove bystanders individually in the test harness. [Breakwater](../game/verification/arda-worlds/handline/visibility.html) has the next set of reproducible cases.
+
 ### Goldleaf · Glaze Circuit
 
 [Mend the bowl](../game/verification/arda-worlds/goldleaf/README.md) lets a visitor collect a jade leaf and lacquer in either order. Both paths converge at the firing stamp. A small bowl beside the clue records progress through repair and planting. Return restores the original camera and zoom. Exploration, marks, sound preferences and match state stay independent.
