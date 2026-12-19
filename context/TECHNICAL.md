@@ -27,6 +27,26 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Eastwind checks
+
+[Coalclay](../game/verification/arda-worlds/eastwind/README.md) uses the saved key `gyumri`. The new `eastwind.js` meshes mount on the building facing the east approach and on the outer kiln gantry. The existing `frontline-tour.js` positions are unchanged. Open [the comparison](../game/verification/arda-worlds/eastwind/step.html) locally with its adjacent `walks.js` and photos. The route selector covers 32 starts and marks, each paired with eight opponents.
+
+Use the [two-build setup](#pinwheel-checks) with Kilnthread (`a841e16b`) in `.local-check/old` and Eastwind in `.local-check/review`. Launch separate temporary profiles on ports 6101 and 6103. Run the following from the Eastwind checkout with the .NET 10 SDK, Node 22.13 or later, Python 3.10+ with Playwright and Pillow, and Chrome.
+
+```powershell
+$report = '.local-check/eastwind-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/CoalclayEast/run.py before .local-check/old "$report/native" Kilnthread
+python game/qa/CoalclayEast/run.py after .local-check/review "$report/native" Eastwind
+python -B game/qa/eastwind_check.py $old $new .local-check/old .local-check/review "$report/motion"
+python game/qa/eastwind_views.py $old $new "$report/views"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --eastwind
+python game/qa/ferry_banks_check.py $new "$report/panels" --world gyumri
+```
+
+The [native replay](../game/qa/CoalclayEast/README.md) constrains deck entry only inside QA. The chosen waypoints run through the production steering controller. Check the two `sealed` folders for full precision paths and [motion samples](../game/verification/arda-worlds/eastwind/eastwind-motion.json). The desktop tour checks use 1× and 2× on three detail tiers in WebGL and Canvas. Reuse the [Kilnthread checks](#kilnthread-checks) for the van, charger and workshop controls, and [Signalcord](#signalcord-checks) for the opening matrix. Only the Coalclay revision should differ.
+
 ### Kilnthread checks
 
 [Coalclay](../game/verification/arda-worlds/kilnthread/README.md) retains the saved key `gyumri`. The changes are in `assets/worlds/gyumri/kiln-rescue.js` and the two arrival clues in `frontline-tour.js`. The five cell indicators sit above the new reel lamp. The fuse count checks the indicator row. [Replay the 32 approaches](../game/verification/arda-worlds/kilnthread/step.html) locally without starting a server.

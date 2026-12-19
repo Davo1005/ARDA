@@ -166,6 +166,10 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 Keep the west approach, ramp grade and speed settings. [Measured walks](../game/verification/arda-worlds/kilnthread/step.html) put the delay before the incline. The time-ranked middle walks recover 0.300 s on the ramp. Every walk used the west entry. Compare the eastern approach under explicit guidance before attributing that choice to access or navigation cost. Tell the story of the potters and the AI through the same repaired bird at both stops. Retain the five cells, doorway clearance and small-screen smoothing choice.
 
+### Eastwind · Coalclay
+
+Keep the search weights, neighbour order and both ramp entrances. [The measured alternatives](../game/verification/arda-worlds/eastwind/step.html) preserve every approach. West costs less on 25 paths and ties on seven. East reaches the deck sooner on five paths and the exact destination sooner on four. The median paired change in first sight is zero. Place the potters’ bowl and the broken feed on existing trim to help players recognise the two views. Investigate [Tideglass Works](../game/verification/arda-worlds/eastwind/index.html#19) next. Its team median arrival gap is the largest of the 24 worlds.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

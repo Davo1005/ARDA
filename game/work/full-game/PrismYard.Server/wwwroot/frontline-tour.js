@@ -125,8 +125,8 @@ const crossingClues={
     "The cable rises between the pines to the old rock face."],
   "cape-town":["The timber ramp faces the sail loft. The water crew left the passage open.",
     "The patrol hull is still in its repair cradle. Look for the red light on the mast."],
-  gyumri:["The loading door at the end of the brick lane faces the truck yard.",
-    "Follow the cut wires above the three shuttered kilns. Snow has settled on the sills."],
+  gyumri:["From the east ramp, follow the gold bowl above the twin windows. The potters left a flame in the glaze.",
+    "Face the three shuttered kilns. The blue lines break above the middle door where the AI took the power."],
   lisbon:["The tiled edge of the market leads out toward the water.",
     "Follow the diamond pattern into the lane beneath the clock tower."],
   marrakesh:["The heron marks the dyers’ hidden water supply.",
@@ -562,7 +562,7 @@ const outpostViews={
   ],
   gyumri:[
     {from:"Power diversion",name:"Cold kilns",x:16.78,y:1.4,z:-23,yaw:1.577,
-      clue:"Snow rests on the three shuttered kiln doors. The cut wires hang above them."},
+      clue:"The AI cut the kiln feed. Look between the two orange contacts above the centre door."},
     {from:"Mended jar",name:"Drying yard",x:-24.55,y:0,z:-18.39,yaw:4.023461,lowPanel:true,
       clue:"The AI cut kiln power. Pots drying beyond the fence bear gold seams like the two in the van."}
   ],

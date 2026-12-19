@@ -306,8 +306,8 @@ def inspect(browser, url, output, width, stop):
         expect(clue).to_contain_text('AI cut kiln power')
         expect(clue).to_contain_text('gold seams like the two in the van')
     if stop['name'] == 'Cold kilns':
-        expect(clue).to_contain_text('three shuttered kiln doors')
-        expect(clue).to_contain_text('cut wires')
+        expect(clue).to_contain_text('cut the kiln feed')
+        expect(clue).to_contain_text('two orange contacts above the centre door')
     if stop['name'] == 'On air':
         expect(clue).to_contain_text('two brass horns')
     if stop['name'] == 'Delivery lane':
