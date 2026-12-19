@@ -18,6 +18,10 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 Site[] sites = world.Key switch
 {
     "kestrel-cableway" => [Cover("gondola", 0), Cover("car", 1), Cover("cases", 3, rearOffset: 1.0)],
+    // The south wall constrains the nursery lane. Cross the open quay
+    // in front of the waiting boat, which lies beyond the playable area.
+    "stockholm" => [Cover("trays", 0, runout: 1.9, viewDistance: 2.69, aimOffset: .85),
+        Cover("sluice", 1), new Site("quay", -.75, -22.1, false, 3.5, 1.2, 1.75, 1.4, 0)],
     // The outer walk passes the bell crank and the inner one stops short
     // of the cabinet. The scanner's west lane follows the existing ramp.
     "depot" => [Cover("tram", 0, rearOffset: 1.7, runout: 1.57, viewDistance: 1.9),

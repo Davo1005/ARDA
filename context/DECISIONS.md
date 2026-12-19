@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Seedwake · Rime Ferry
+
+The eleventh [interactive story](../game/verification/arda-worlds/seedwake/README.md) gives the nursery crew two trays to rescue while the AI holds the canal. Follow the three amber bars, match the notches in either order and signal the crew. Keep the moving crane and the reply in Explore. Preserve both retry paths, reduced motion, camera return and silence.
+
+The [canal comparison](../game/verification/arda-worlds/seedwake/ramps.html#channel) explains an existing difference between what a player sees and where a pulse can travel. Using the water surface height for rays would open 110 of 128 starting lines and advance every first contact. That comparison runs in QA only. Keep the current collision and timing rules. Next make the boundary readable from both banks without covering players.
+
 ### Bellcord · Switchyard
 
 The tenth [interactive story](../game/verification/arda-worlds/bellcord/README.md) links a split ticket, the taped scanner and a raised signal. Two holes guide the player to pull the cord twice. The brass ring swings back, two lights climb the signal arm and a return ticket appears in Explore. The story stays silent and the cab stays in its original position. The player can read every reply with reduced motion.

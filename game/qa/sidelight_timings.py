@@ -35,8 +35,11 @@ RENDER = """({pose, zoom, first, count, readback}) => {
 }"""
 
 
-def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False, flaskline=False, lampline=False, broadsheet=False, fourfold=False, splice=False, watermark=False, watchglass=False, quill=False, downbeat=False, goldleaf=False, handline=False, parallax=False):
-    if parallax:
+def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False, flaskline=False, lampline=False, broadsheet=False, fourfold=False, splice=False, watermark=False, watchglass=False, quill=False, downbeat=False, goldleaf=False, handline=False, parallax=False, rime=False):
+    if rime:
+        from rime_catkin_check import CAMERAS as cameras, GEOMETRY as geometry
+        world, weather = 'stockholm', 'snow'
+    elif parallax:
         from parallax_sweep_check import CAMERAS as cameras, GEOMETRY as geometry
         world, weather = 'observatory', 'snow'
     elif handline:
@@ -97,7 +100,7 @@ def measure(before_url, after_url, target, switchyard=False, lastpost=False, fol
             from lastpost_check import CAMERAS as cameras
         if postbell:
             from postbell_check import CAMERAS as cameras
-    readback = parallax or handline or goldleaf or downbeat or quill or watchglass or watermark or splice or fourfold or broadsheet or lampline or flaskline or eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
+    readback = rime or parallax or handline or goldleaf or downbeat or quill or watchglass or watermark or splice or fourfold or broadsheet or lampline or flaskline or eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
     setup = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         pages = [browser.new_page() for _ in range(2)]
@@ -146,6 +149,7 @@ if __name__ == '__main__':
     views = parser.add_mutually_exclusive_group()
     views.add_argument('--switchyard', action='store_true')
     views.add_argument('--parallax', action='store_true')
+    views.add_argument('--rime', action='store_true')
     views.add_argument('--handline', action='store_true')
     views.add_argument('--goldleaf', action='store_true')
     views.add_argument('--downbeat', action='store_true')
@@ -165,4 +169,4 @@ if __name__ == '__main__':
     views.add_argument('--twinfare', action='store_true')
     views.add_argument('--hemside', action='store_true')
     args = parser.parse_args()
-    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind, args.flaskline, args.lampline, args.broadsheet, args.fourfold, args.splice, args.watermark, args.watchglass, args.quill, args.downbeat, args.goldleaf, args.handline, args.parallax)
+    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind, args.flaskline, args.lampline, args.broadsheet, args.fourfold, args.splice, args.watermark, args.watchglass, args.quill, args.downbeat, args.goldleaf, args.handline, args.parallax, args.rime)

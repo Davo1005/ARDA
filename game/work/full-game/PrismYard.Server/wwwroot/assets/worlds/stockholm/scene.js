@@ -1,6 +1,8 @@
 import {ferryBoom,boomMaterials} from "./boom.js";
 import {lockMeshes} from "./waiting-ferry.js";
 import {fitNursery,fitReceiver,signalMaterials} from "./ferry-signal.js";
+import {withSeedwake} from "./seedwake.js";
+import {nurseryLoad} from "./nursery-load.js";
 import {addChartPrintRoom} from "./chart-print-room.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/stockholm.json" with {type: "json"};
@@ -300,6 +302,7 @@ const marketLayout={...layout,doors:layout.doors.filter(d=>d.id==="quay-door" ||
 const meshes=[streets,water,bridges,houses,market,clock,...lockMeshes,marketArchitecture(marketLayout),makePilotHouse(layout),makeChartPavilion(layout),quayMarks,ferryOffice(layout),ferryBoom()];
 const cityWithoutStreetDetail ={
   fitNursery,fitReceiver,
+  viewFaces:nurseryLoad,
   explorePlace:{name:"Chartmaker’s Pavilion", x:-10, z:-17, yaw:Math.atan2(3.15,9.4)},
   drawBackground:drawWaterfrontTerrain,
   materials, meshes:[...meshes,waterfrontMesh], instances:[...meshes.map(m=>instance(m.id,0,0,0)),waterfrontInstance],
@@ -307,4 +310,4 @@ const cityWithoutStreetDetail ={
   lighting:{direction:[-.52,.77,-.36],color:"#ffedce",ambient:"#dce7ee"}
 };
 
-export const worldScene = withCityStreetDetail(addChartPrintRoom(cityWithoutStreetDetail,layout), "stockholm");
+export const worldScene = withCityStreetDetail(addChartPrintRoom(withSeedwake(cityWithoutStreetDetail),layout), "stockholm");

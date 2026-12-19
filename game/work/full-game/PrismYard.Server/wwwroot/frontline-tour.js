@@ -659,6 +659,62 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="stockholm"){
+    const ship=panels.find(p=>p.name==="Waiting ferry");
+    const gate=panels.find(p=>p.name==="Frozen gate");
+    if(!ship || !gate)return null;
+    const views=[],choices=[];
+    const go=(label,step)=>({label,step});
+    function stop(view,seed,text,load){
+      const step=views.length;
+      views.push({...view,seed,load,arrivalClue:view.name+" · "+text});
+      return step;
+    }
+    const start=stop(crew,"nursery","The AI sealed the canal. Get the nursery’s last sunflowers and spruces onto the ferry.");
+    const banks=stop(crew.alternate,"banks","One notch for sunflowers, two for spruces. Follow the green leaves to the brick bank.");
+    const call=stop(cover,"call","Three amber bars. The ferry is waiting beyond the locked shutters.");
+    const lock=stop(machine,"lock","The AI bolted both shutters. Find the brass lever to reach the loading crane.");
+    const lever=stop(machine.alternate,"lever","The green tag frees the crane. Match the trays to the white notches on the ferry.");
+    const deck=stop(ship,"deck","One notch on the left and two on the right. Choose the first tray to lift.");
+    const crane={...gate,name:"Bow crane",detailHeight:.4,yaw:Math.atan2(-.35-gate.x,-41.84-gate.z)};
+    const first=stop(crane,"first","Watch the white marks above the frames. Which tray goes aboard first?",{});
+    const done=stop(crane,"done","Three green lamps. Both trays are secure. Send word to the nursery.",{sun:true,fir:true,reply:true});
+    const home=stop(crew,"home","The ferry crew took both trays. The hill nursery will have seedlings for spring.");
+    const finish=go("Signal crew",done);
+    choices[start]=[go("Read seals",banks)];
+    choices[banks]=[go("Find call",call),go("See trays",start)];
+    choices[call]=[go("Trace call",lock),go("Read seals",banks)];
+    choices[lock]=[go("Find lever",lever),go("Find call",call)];
+    choices[lever]=[go("Check ferry",deck),go("See lock",lock)];
+    choices[deck]=[go("Use crane",first),go("Read seals",banks)];
+    choices[first]=[];
+    for(const sun of [true,false]){
+      const kind=sun?"sun":"fir",other=sun?"fir":"sun";
+      const label=sun?"Sunflowers":"Spruces",next=sun?"Spruces":"Sunflowers";
+      const select=(key,loaded)=>{
+        const flower=key==="sun",name=flower?"Sunflowers":"Spruces";
+        const clue=flower?"One notch on the sunflower tray.":"Two notches on the spruce tray.";
+        const pick=stop(crane,key+(loaded?"Last":"Pick"),clue+" Choose the matching frame.",{...loaded,held:key});
+        const miss=stop(crane,key+(loaded?"Full":"Miss"),
+          loaded?"That frame is full. The first tray is safe. Try the empty side.":
+          "The notches don’t match. The crane held the tray. Try the other side.",{...loaded,held:key,miss:true});
+        const placed=stop(crane,key+(loaded?"Both":"Set"),
+          loaded?"Both trays are aboard. Return the ferry’s three lights.":name+" secured. Bring the other tray across.",
+          {...loaded,[key]:true,lower:key});
+        const left=go("Left frame",flower?placed:miss),right=go("Right frame",flower?miss:placed);
+        choices[pick]=[left,right];
+        choices[miss]=[left,right];
+        return {pick,placed};
+      };
+      const a=select(kind,null),b=select(other,{[kind]:true});
+      choices[first].push(go(label,a.pick));
+      choices[a.placed]=[go(next,b.pick),go("Unload",first)];
+      choices[b.placed]=[finish,go("Unload",first)];
+    }
+    choices[done]=[go("See nursery",home),go("Replay lights",done)];
+    choices[home]=[go("New cargo",start),go("Check ferry",done)];
+    return {start:"Load ferry",views,choices};
+  }
   if(world==="depot"){
     const views=[],choices=[];
     const go=(label,step)=>({label,step});

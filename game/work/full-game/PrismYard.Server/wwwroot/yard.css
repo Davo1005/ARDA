@@ -253,6 +253,14 @@ dialog dd{margin:0;font-size:14px}
 #inspect-repair:is([data-stage="joined"],[data-stage="grown"]) .repair-parts,
 #inspect-repair:not([data-stage="grown"]) .repair-sprout { display:none; }
 #inspect-repair:not([data-stage="joined"],[data-stage="grown"]) .repair-seam { stroke:#0b151c; }
+#inspect-seed { display:none; flex:none; width:48px; }
+#inspect-seed[data-stage] { display:block; }
+#inspect-seed[data-stage^="fir"] .flower,
+#inspect-seed[data-stage^="sun"] .spruce { opacity:.2; }
+#inspect-seed:is([data-stage$="Both"],[data-stage$="Full"],[data-stage$="Last"]) :is(.flower,.spruce) { opacity:1; }
+#inspect-seed:not([data-stage$="Miss"],[data-stage$="Full"]) .seed-error { display:none; }
+#inspect-seed .seed-lights { stroke:#ffbf61; }
+#inspect-seed:is([data-stage="home"],[data-stage="done"]) .seed-lights { stroke:#61f4b3; }
 #inspect-tram { display:none; flex:none; width:48px; }
 #inspect-tram[data-stage] { display:block; }
 #inspect-tram:is([data-stage="one"],[data-stage="two"],[data-stage="wait"]) circle:first-child,
@@ -563,24 +571,24 @@ dialog dd{margin:0;font-size:14px}
 }
 
 @media (pointer: coarse) and (max-width: 420px) {
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage],#inspect-seed[data-stage]) {
     display:grid;
     grid-template-columns:repeat(6,minmax(0,1fr));
     gap:4px;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) :is(.inspect-destination,.story-actions) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage],#inspect-seed[data-stage]) :is(.inspect-destination,.story-actions) {
     grid-column:1 / -1;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) .story-actions button { flex:1; }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) > button {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage],#inspect-seed[data-stage]) .story-actions button { flex:1; }
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage],#inspect-seed[data-stage]) > button {
     grid-column:span 2;
     min-width:0;
     line-height:1.15;
     white-space:normal;
     padding-block:3px;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) > :is(#inspect-scenic,#inspect-frontline,#inspect-place) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage],#inspect-seed[data-stage]) > :is(#inspect-scenic,#inspect-frontline,#inspect-place) {
     grid-column:span 3;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) > #inspect-magnify { grid-column:span 1; }
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage],#inspect-seed[data-stage]) > #inspect-magnify { grid-column:span 1; }
 }

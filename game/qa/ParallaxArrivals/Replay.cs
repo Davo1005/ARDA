@@ -71,6 +71,24 @@ internal static partial class OpeningRaces
         }
     }
 
+    // A separate ray-only probe. Keep every block, route and player in place.
+    // Only the central water rectangle uses the height-aware cover test here.
+    private static WorldDefinition ChannelProbe(string web, WorldDefinition world)
+    {
+        const int channel = 19;
+        var block = world.Blocks[channel];
+        if ((block.X, block.Z, block.W, block.D, block.H) != (0, -7.45, 9, 25.1, .1))
+        {
+            throw new InvalidDataException("Rime channel geometry changed.");
+        }
+        var layout = world.Frontline!;
+        var legacy = world.Blocks.Take(world.Blocks.Count - layout.Cover.Length).Where((_, i) => i != channel);
+        var surfaces = world.WalkSurfaces.Take(world.WalkSurfaces.Count - layout.WalkSurfaces.Length);
+        return new WorldDefinition(web, world.Key, world.Name, world.MapId, world.HalfSize,
+            legacy.ToArray(), [], [], null, surfaces.ToArray(), world.Rooms,
+            layout with { Cover = [.. layout.Cover, block] });
+    }
+
     internal static async Task CompareArrivals(string publication, string prefix, string release, string location)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(prefix)!);
@@ -84,9 +102,13 @@ internal static partial class OpeningRaces
         {
             "parallax" => ("observatory", "Parallax", 4),
             "switchyard" => ("depot", "Switchyard", 2),
+            "rime" => ("stockholm", "Rime Ferry", 8),
             _ => throw new ArgumentException($"No signed routes for {location}.")
         };
         var world = new WorldCatalog(web).Get(key);
+        var probe = location == "rime" ? ChannelProbe(web, world) : null;
+        var probeMesh = probe is null ? null : await BotNavigationMesh.Load(probe);
+        var controls = new List<object>();
         var fileStem = prefix + "-" + location;
         var mesh = await BotNavigationMesh.Load(world);
         var deck = world.Frontline!.WalkSurfaces.Single(s => s.StartY > 0 && s.StartY == s.EndY);
@@ -112,6 +134,8 @@ internal static partial class OpeningRaces
             var right = new Course(world, deck, "amber", a, !cyanA);
             var live = new Exposure();
             var held = new Exposure();
+            var high = new Exposure();
+            var highHeld = new Exposure();
             var samples = new List<object>();
             var stoppedSamples = new List<object>();
             string cyanMark = cyanA ? "A" : "B", amberMark = cyanA ? "B" : "A";
@@ -135,7 +159,7 @@ internal static partial class OpeningRaces
                         cyanToAmber = Direction(world, mesh, left.Body, right.Body),
                         amberToCyan = Direction(world, mesh, right.Body, left.Body)
                     });
-                    if (location == "switchyard" || !cyanA)
+                    if (location != "parallax" || !cyanA)
                     {
                         stoppedSamples.Add(new
                         {
@@ -150,8 +174,22 @@ internal static partial class OpeningRaces
                 }
                 live.Sample(world, mesh, left.Body, right.Body, tick);
                 held.Sample(world, mesh, left.AtEntry, right.AtEntry, tick);
+                if (probe is not null)
+                {
+                    high.Sample(probe, probeMesh!, left.Body, right.Body, tick);
+                    highHeld.Sample(probe, probeMesh!, left.AtEntry, right.AtEntry, tick);
+                }
                 if (left.Live.Entered is int cyanDeckTick && right.Live.Entered is int amberDeckTick)
                 {
+                    if (probe is not null)
+                    {
+                        controls.Add(new
+                        {
+                            cyan = c, amber = a, cyanMark, amberMark,
+                            first = high.First, cyanToAmber = high.Cyan, amberToCyan = high.Amber,
+                            stopped = new { first = highHeld.First, cyanToAmber = highHeld.Cyan, amberToCyan = highHeld.Amber }
+                        });
+                    }
                     pairings.Add(new
                     {
                         cyan = c, amber = a, cyanMark, amberMark, cyanDeckTick, amberDeckTick,
@@ -166,7 +204,7 @@ internal static partial class OpeningRaces
                             cyanMark, amberMark, samples, first = live.First,
                             cyanWindows = live.Cyan, amberWindows = live.Amber
                         });
-                        if (location == "switchyard")
+                        if (location != "parallax")
                         {
                             stoppedPairs.Add(new
                             {
@@ -198,6 +236,15 @@ internal static partial class OpeningRaces
             }
             : new { release, world = world.Key, world.MapRevision, tickRate = Rate, assignments = stoppedPairs };
         File.WriteAllText(fileStem + "-parked.json", JsonSerializer.Serialize(control, Format));
+        if (probe is not null)
+        {
+            File.WriteAllText(fileStem + "-channel.json", JsonSerializer.Serialize(new
+            {
+                release, world.MapRevision, serverSha256, tickRate = Rate,
+                method = "Ray-only control. Block 19 uses its actual height in both directions. All movement and steering use the released world.",
+                block = world.Blocks[19], contacts = controls
+            }, Format));
+        }
         var race = MeasureSector(world, title);
         File.WriteAllText(fileStem + "-openings.json", JsonSerializer.Serialize(new
         {
@@ -211,13 +258,12 @@ internal static partial class OpeningRaces
                 fields = new[] { "x", "y", "z", "yawRad", "torsoY" }, tracks
             }, Format);
         }
-        if (location == "switchyard")
+        string returns = fileStem + "-returns.json";
+        await (location switch
         {
-            await SwitchyardReturn.Write(publication, fileStem + "-returns.json", sheltered: true);
-        }
-        else
-        {
-            await ParallaxReturn.Write(publication, fileStem + "-returns.json");
-        }
+            "switchyard" => SwitchyardReturn.Write(publication, returns, sheltered: true),
+            "rime" => FerryReturn.Rime(publication, returns),
+            _ => ParallaxReturn.Write(publication, returns)
+        });
     }
 }

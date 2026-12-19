@@ -1,4 +1,4 @@
-"""Compare standing deck entries with first sight at Parallax or Switchyard."""
+"""Compare standing deck entries with first sight at Parallax, Switchyard and Rime Ferry."""
 import argparse
 import collections
 import gzip
@@ -12,6 +12,7 @@ ARCHIVES = HERE.parents[1] / "verification/arda-worlds"
 WORLDS = {
     "parallax": ("Parallax", "highbeam/dispatch-races.json", 4, ((7, 4), (8, 4), (8, 5))),
     "switchyard": ("Switchyard", "sunletter/relay-races.json", 2, ((7, 2), (8, 2), (2, 5))),
+    "rime": ("Rime Ferry", "bellcord/races.json", 8, ((7, 8), (7, 5), (3, 1))),
 }
 
 
@@ -75,6 +76,63 @@ def switchyard_edges(frames, cover):
     return marks
 
 
+def rime_edges(focus, stopped):
+    """Measure the plan-view clearance at the legacy channel's south-east corner."""
+    marks = []
+    for mode, traces in (("moving", focus), ("held", stopped)):
+        for mark, frames in traces.items():
+            check(all(frame[team]["grounded"] and not frame[team]["crouching"]
+                      for frame in frames for team in ("cyan", "amber")), "standing channel poses")
+            face, = frames[320]["cyanToAmber"]["centreHit"]["faces"]
+            block = face["block"]
+            check(face["index"] == 19 and block["h"] == 0.1, "legacy channel")
+            south = block["z"] - block["d"] / 2
+            east = block["x"] + block["w"] / 2
+            for tick in (187, 320, 321, 322):
+                frame = frames[tick]
+                c, a = frame["cyan"], frame["amber"]
+                fraction = (south - c["z"]) / (a["z"] - c["z"])
+                gap = c["x"] + fraction * (a["x"] - c["x"]) - east
+                height = c["torsoY"] + fraction * (a["torsoY"] - c["torsoY"])
+                clear = gap > 0
+                check(0 <= fraction <= 1 and height > block["h"], "channel height")
+                for direction in ("cyanToAmber", "amberToCyan"):
+                    ray = frame[direction]
+                    check(ray["torsoSight"] == ray["pulseReaches"] == clear, "channel footprint")
+                    if not clear:
+                        for path in ("centreHit", "pulseHit"):
+                            check(ray[path]["faces"] == [face], "different channel blocker")
+                marks.append(dict(mode=mode, cyanMark=mark, tick=tick, clear=clear,
+                                  clearanceMm=round(gap * 1000, 4), lineHeightM=round(height, 4)))
+    return marks
+
+
+def channel_effects(openings, probe, stopped):
+    """Count only ticks lost to the channel, using the same native poses and clock."""
+    def available(row):
+        trial = row["stopped"] if stopped else row
+        windows = trial["cyanToAmber"]
+        check(windows == trial["amberToCyan"] and windows[0][0] == trial["first"], "channel windows")
+        return {tick for lo, hi in windows for tick in range(lo, hi + 1)}
+
+    delays, starts, extra, samples = [], set(), 0, 0
+    for released, control in zip(openings["contacts"], probe["contacts"], strict=True):
+        check(all(released[k] == control[k] for k in ("cyan", "amber", "cyanMark", "amberMark")),
+              "channel pairing")
+        official, diagnostic = available(released), available(control)
+        check(0 not in official and official < diagnostic and max(diagnostic) <= released["throughTick"],
+              "channel line availability")
+        delays.append(min(official) - min(diagnostic))
+        samples += released["throughTick"] + 1
+        extra += len(diagnostic - official)
+        if 0 in diagnostic:
+            starts.add((released["cyan"], released["amber"], released["cyanMark"]))
+    check((min(delays), max(delays), len(starts)) == (83, 322, 110), "channel effect on first contact")
+    return dict(assignments=len(delays), pairedTicks=samples, blockedOnlyByChannel=extra,
+                earlierByTicks=dict(min=min(delays), max=max(delays)),
+                probeSpawnLines=len(starts), probeSpawnPairs=len({s[:2] for s in starts}))
+
+
 def certify(pub, folder, phase, label, world):
     title, archive_name, amber_focus, cases = WORLDS[world]
     prefix = phase + "-" + world
@@ -94,22 +152,34 @@ def certify(pub, folder, phase, label, world):
           "standing historical openings")
     tracks = replay["tracks"]
     check(len(tracks) == 32, "32 full movement tracks")
-    check(len(visits["trips"]) == 4 and len(visits["bots"]) == 2, "circuits or patrols")
-    if world == "switchyard":
+    details = visits["district"] if world == "rime" else visits
+    check(len(visits["trips"]) == 4 and len(details["bots"]) == 2, "circuits or patrols")
+    if world == "rime":
+        check(len(details["circuits"]) == 4 and len(details["seats"]) == 32, "district circuits and seats")
+        check(len(visits["handRelease"]) == 4 and all(
+            not v["wallContacts"] for v in visits["handRelease"]
+        ), "hand release")
+        check(all(len(v["doors"]) == 7 and not v["sightings"] and not v["hits"]
+                  for v in details["seats"]), "screened starts and door returns")
+        check(all(len(v["legs"]) == 38 for v in details["bots"]), "bank patrols")
+        sections = ("trips", "handRelease", "district")
+    elif world == "switchyard":
         check(len(visits["rails"]) == 68 and len(visits["safetyPanels"]) == 2, "rail protection")
         check(not visits["races"]["visibleStarts"] and all(
             leg["spawnContacts"] == 0 for leg in visits["races"]["legs"]
         ), "screened rail starts")
         sections = ("rails", "safetyPanels", "trips", "bots")
-        stopped = {a["cyanMark"]: a["samples"] for a in parked["assignments"]}
-        check(set(stopped) == {"A", "B"}, "both held marks")
     else:
         check(len(visits["doorReturns"]) == 32, "door returns")
         check(len(visits["protections"]) == 2 and all(
             not any(m["lines"] + m["pulses"]) for v in visits["protections"] for m in v["matrices"]
         ), "screened starts")
         sections = ("doorReturns", "trips", "protections", "bots")
+    if world == "parallax":
         stopped = {"B": parked["samples"]}
+    else:
+        stopped = {a["cyanMark"]: a["samples"] for a in parked["assignments"]}
+        check(set(stopped) == {"A", "B"}, "both held marks")
     check(len(contact["assignments"]) == 2, "both focus assignments")
     focus = {a["cyanMark"]: a["samples"] for a in contact["assignments"]}
     check(set(focus) == {"A", "B"}, "focus marks")
@@ -154,19 +224,29 @@ def certify(pub, folder, phase, label, world):
             examples.append(dict(cyan=cyan, amber=amber, cyanMark=mark, firstEntry=leader,
                                  firstSight=first, stoppedSight=first + shift, delayTicks=delta))
     check(len(keys) == len(delays) == 128, "128 unique pairings")
-    expected = (36, 404) if world == "switchyard" else (60, 469)
+    expected = {"parallax": (60, 469), "switchyard": (36, 404), "rime": (26, 134)}[world]
     check((sum(t > 0 for t in delays), max(delays)) == expected, "late sight distribution")
     fingerprints = dict(positions=digest(tracks), openings=digest(openings["contacts"]),
-                        focus=digest(focus), stopped=digest(stopped if world == "switchyard" else stopped["B"]),
+                        focus=digest(focus), stopped=digest(stopped if world != "parallax" else stopped["B"]),
                         visits=digest({k: visits[k] for k in sections}))
+    legs = "legs" if world == "rime" else "turns"
     result = dict(release=label, mapRevision=revision, serverSha256=server, tickRate=60,
                   paths=len(tracks), samples=sum(map(len, tracks.values())),
                   arrivalFirsts=archive["summary"], beforeEntry=sum(t < 0 for t in delays),
                   atEntry=delays.count(0), afterEntry=sum(t > 0 for t in delays),
                   stoppedDelayTicks=dict(sorted(collections.Counter(effects).items())),
-                  examples=examples, patrolLegs={v["team"]: len(v["turns"]) for v in visits["bots"]},
+                  examples=examples, patrolLegs={v["team"]: len(v[legs]) for v in details["bots"]},
                   fingerprints=fingerprints)
-    if world == "switchyard":
+    if world == "rime":
+        probe = read(folder / (prefix + "-channel.json"))
+        check(all(openings[k] == probe[k] for k in ("release", "mapRevision", "tickRate", "serverSha256")),
+              "channel publication")
+        result["channelProbe"] = dict(moving=channel_effects(openings, probe, False),
+                                      held=channel_effects(openings, probe, True))
+        fingerprints["channel"] = digest(probe["contacts"])
+        result["windowEdges"] = rime_edges(focus, stopped)
+        check(collections.Counter(effects) == {0: 106, 1: 16, 2: 2, 3: 4}, "held arrival distribution")
+    elif world == "switchyard":
         cover = read(pub / "wwwroot/assets/frontlines.json")["depot"]["cover"]
         result["windowEdges"] = switchyard_edges(focus["B"], cover)
         check(max(effects) == 394 and effects.count(0) == 106, "held arrival distribution")
