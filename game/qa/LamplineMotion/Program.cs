@@ -37,6 +37,9 @@ Site[] sites = world.Key switch
         Cover("bank", 1, runout: 1.2), Cover("locker", 3, runout: 1.15, viewDistance: 1.65, aimOffset: 1.45)],
     // The small southern screen stands just east of the heron outpost.
     "marrakesh" => [Cover("heron", 0, runout: 1.0, aimOffset: -.45), Cover("census", 1), Cover("cloth", 2)],
+    // The short screen immediately west of the carrier limits its rear walk.
+    "rio-de-janeiro" => [Cover("radio", 0, runout: 1.15), Cover("carrier", 1, runout: 1.05, aimOffset: .5),
+        Cover("speaker", 6, runout: 1.4)],
     _ => throw new ArgumentException($"No equipment paths are defined for {world.Key}.")
 };
 bool[] returnPasses = world.Key != "kestrel-cableway" ? [false, true] : [false];

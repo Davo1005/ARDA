@@ -664,6 +664,39 @@ export function fieldStory(world,crew,cover,machine){
     const tank={...machine.alternate,yaw:-1.01,detailHeight:3.13};
     return {start:"Follow the sand",views:[crew,crew.alternate,cover,machine,tank]};
   }
+  if(world==="rio-de-janeiro"){
+    // Keep the tune in the inspection route. Every answer selects a camera
+    // and a new clue, so retries never start audio or alter a saved walk.
+    const caption=(view,text)=>({...view,arrivalClue:view.name+" · "+text});
+    // Centre the barrel on narrow displays. The normal crew stop still
+    // points at the embossed radio badge to its left.
+    const barrel={...crew,x:-3.896,yaw:0,detailHeight:-.50};
+    const views=[
+      caption(barrel,"Read the five pale pins from left to right. The red crank marks the end."),
+      caption(crew.alternate,"The musicians use the radio below the horns to call the square."),
+      caption(cover,"The AI has taken over the speakers. Count the blue teeth on the centre cabinet."),
+      caption(machine,"Four teeth in a flat row. The fifth socket is empty."),
+      caption(machine.alternate,"Break the loop. Send the musicians’ five notes back to the square.")
+    ];
+    const choices={};
+    const option=(label,step)=>({label,step});
+    const first=views.length;
+    choices[first-1]=[option("Send call",first)];
+    const notes=["low","high","middle","peak","low"];
+    const finish=first+2*(notes.length-1);
+    notes.slice(1).forEach((note,i)=>{
+      const step=first+2*i;
+      const phrase=notes.slice(0,i+1).join(" · ");
+      views.push(caption(barrel,phrase+" · Pin "+(i+2)+" of 5. Higher or lower?"),
+        caption(machine,"The relay caught the call. Check pin "+(i+2)+" against the one to its left."));
+      const up=note==="high" || note==="peak";
+      choices[step]=[option("Higher",step+(up?2:1)),option("Lower",step+(up?1:2))];
+      choices[step+1]=[option("Retry pin",step),option("Read pins",0)];
+    });
+    views.push(caption(cover,"Low · high · middle · peak · low. The fifth note got through to the square."));
+    choices[finish]=[option("Play again",first),option("See relay",3)];
+    return {start:"Beat the loop",views,choices};
+  }
   if(world==="marrakesh"){
     const caption=(view,text)=>({...view,arrivalClue:view.name+" · "+text});
     const lens=caption(machine.alternate,"The eye missed a jar. Which feather is the AI’s copy?");

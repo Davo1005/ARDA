@@ -1,3 +1,4 @@
+import {drumPaint,fitBarrel,fitComb,speakerComb} from "./downbeat.js";
 import {box,mesh,instance,strut,face} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -6,7 +7,7 @@ import {fitTapeDeck,tapeReader,tapeColors} from "./tuner.js";
 
 const gold="beatBrass", ember="beatAmber", milk="beatIvory", blue="beatOcean",
   ink="flRubber", steel="flSteel", copper="flCopper", light="flGlow", dark="flIron";
-const colors={...tapeColors,beatBrass:"#e89936",beatAmber:"#ffcd50",beatIvory:"#fff1c1",beatOcean:"#0c3343",
+const colors={...drumPaint,...tapeColors,beatBrass:"#e89936",beatAmber:"#ffcd50",beatIvory:"#fff1c1",beatOcean:"#0c3343",
   beatHull:"#c54830",beatTeal:"#2e8785",wakeShade:"#264e5a",wakeFoam:"#c3ebe1"};
 
 // The musicians tap five keys in a low, high, middle, high, low pattern.
@@ -22,6 +23,7 @@ function rhythm({rect},x,y,z,w,h){
 
 function fitFieldRadio(m){
   fitTapeDeck(m);
+  fitBarrel(m,notes);
   // Face distances and engraving dimensions are in metres. The existing case
   // and its aerial still define the outer limits of the cover.
   for(const s of [-1,1]){
@@ -72,6 +74,7 @@ function fitFieldRadio(m){
 // The machine reproduces the same square pulse four times. The high and low
 // segments meet across each boundary, unlike the musicians' five separate notes.
 function fitReceiver(m){
+  fitComb(m);
   for(const s of [-1,1]){
     const {rect,brace,disk}=panel(m,([x,y,z])=>[x/3.35,y/1.55,s*z/1.4],s);
     rect(ink,0,1.133,.515,2.156,.55);
@@ -205,7 +208,7 @@ function broadcastBoat(){
 export function withPulseLine(city){
   // Keep the shore fixtures together before the distant trawler.
   const reader=tapeReader();
-  const fixtures=[mast(),reader,...fitBackbeat(reader,notes),broadcastBoat()];
+  const fixtures=[mast(),reader,speakerComb(),...fitBackbeat(reader,notes),broadcastBoat()];
   const pigments=Object.fromEntries(Object.entries(colors).map(([name,color])=>[name,{color}]));
   return {...city,fitFieldRadio,fitReceiver,materials:{...city.materials,...pigments},
     meshes:[...city.meshes,...fixtures],instances:[...city.instances,...fixtures.map(f=>instance(f.id,0,0,0))]};

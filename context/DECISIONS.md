@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Downbeat · Resonance
+
+[Beat the loop](../game/verification/arda-worlds/downbeat/README.md) uses an engraved five-note pattern and an empty fifth socket. Keep the call visual. A failed note can be retried independently. Zoom changes the inspection lens while the feet remain on the ground. The route is optional and separate from the journal, on-foot checkpoints and match state.
+
+[Replay](../game/verification/arda-worlds/downbeat/step.html) distinguishes interpolated rivals, travel direction and centred shots. C6 and C2 clear the same screen against A1 one tick apart on both marks. A1 can see part of either player earlier. Preserve the obstruction and the timing. Arrival trials still split 63/65. The middle Cyan trips spend more time slowing at waypoints before the ramp. Next check [Glaze Circuit](../tasks/engineering/city-exploration.md#next-in-line), where one Cyan player faces two Amber opponents a tick apart.
+
 ### Quill · Dyer’s Cut
 
 [Find the forgery](../game/verification/arda-worlds/quill/README.md) is optional in Explore. A notch links the cart, the third jar and the woven pattern. Two combs hold the machine’s unbroken copy. Let a visitor inspect either answer, review the source and try again. The jar close-up changes lens height only. The player’s feet remain on the ground. Preserve the same zoom and return behaviour on [Breakwater](../game/verification/arda-worlds/quill/breakwater/sand.json). Keep both stories separate from stamps, match state and on-foot checkpoints.

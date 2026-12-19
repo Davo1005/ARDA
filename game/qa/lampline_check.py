@@ -30,6 +30,7 @@ class ArrivalScenario:
     additional_pairs: tuple[tuple[str, str], ...] = ()
     guide_stops: tuple[str, ...] = ()
     compact_gallery: bool = False
+    photograph_presentation_delay: bool = False
     entry_point: str | None = None
     posture_control_ticks: frozenset[int] = frozenset()
     occlusion_mesh: str | None = None
@@ -220,7 +221,7 @@ def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team
 def make_cases(page, contact, equipment, scenario=KESTREL):
     inputs, labels, pictures = {}, {}, set()
     if (
-        scenario.world in ("yerevan", "opal-viaduct", "salt-archive", "harbor", "marrakesh")
+        scenario.world in ("yerevan", "opal-viaduct", "salt-archive", "harbor", "marrakesh", "rio-de-janeiro")
         and len(contact.get("rosterAtSpawn", {})) != 16
     ):
         raise ValueError("The occupied-room controls require all 16 native seats.")
@@ -400,6 +401,16 @@ def transition_gallery(inputs, labels, observations, contact, scenario):
                 prefix = f"{group}/{seat}/{framing}/20Hz/"
                 visibility = [bool(observations[prefix + str(t)]["onBody"]) for t in range(61)]
                 pictures.update(prefix + str(t) for t in {0, 60} | transitions | bounds(visibility))
+                if scenario.photograph_presentation_delay and framing == "aim":
+                    native = f"{group}/{seat}/aim/native/"
+                    first_presented = next((t for t in range(61) if visibility[t]), None)
+                    first_native = next(
+                        (t for t in range(61) if observations[native + str(t)]["onBody"]), None
+                    )
+                    if first_native != first_presented:
+                        for t in (first_native, first_presented):
+                            if t is not None:
+                                pictures.update((native + str(t), prefix + str(t)))
             active = [t for t, v in enumerate(recipients) if v]
             if not active:
                 continue
@@ -1005,7 +1016,7 @@ def seal(work, scenario=KESTREL):
         receipt["occlusionControls"] = occlusion_controls
     if scenario.posture_control_ticks:
         receipt["methods"].append(
-            "Stance controls keep the occupied room’s measured feet, gait, yaw and other actors. "
+            "Stance controls keep the occupied roomÃ¢â‚¬â„¢s measured feet, gait, yaw and other actors. "
             "SC, CS and CC change only the camera and measured rival postures, respectively. "
             "The SS measurement is the occupied row with the same airborne or grounded state. "
             "The native hit result belongs to the original standing race."

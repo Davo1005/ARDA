@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA / Resonance · Downbeat</title>
+<style>
+:root{color-scheme:dark;--cream:#fff1cf;--mute:#adc2bc;--line:#334c4b;--amber:#ffc060;--salt:#0a191c;--mint:#75e0ef}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);background:var(--salt);font:16px/1.5 system-ui,sans-serif}
+main{width:min(100% - 32px,920px);margin:auto;padding:20px 0 54px}
+header,nav,.row,footer,figcaption{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--line);padding:6px 0 18px}
+header b{letter-spacing:.12em;margin-right:auto;font-size:.78rem}
+a{color:var(--mint);text-underline-offset:4px}
+h1{font-size:clamp(1.9rem,5vw,3.35rem);line-height:1.07;letter-spacing:-.035em;margin:14px 0 0}
+h2{font-size:1.18rem;margin:22px 0 10px}p{color:var(--mute);max-width:76ch;margin:.65em 0 1.2em}
+small,label,summary{font-size:.86rem;letter-spacing:.02em;color:var(--mute)}
+summary{cursor:pointer;color:var(--mint)}label{flex:1 1 230px}
+select,button{background:#12292c;border:1px solid #416371;color:var(--cream);border-radius:6px;min-height:44px;padding:8px 12px;font:600 .92rem system-ui;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}button:hover,select:hover{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--amber);color:var(--salt);border-color:var(--amber)}
+button:disabled{cursor:default;opacity:.34}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+
+nav{margin:14px 0}label,select{min-width:0;max-width:100%}a{color:var(--mint)}
+header{border-top:4px solid var(--amber);padding-top:13px}
+h1{margin-top:19px}.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.two>*{min-width:0}svg{width:100%;display:block;background:#071317;border-radius:8px}
+#map{border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:start}
+#map p{margin:6px 12px 12px;font-size:.85rem}
+.card{padding:10px 14px 12px;border-radius:7px;background:#132c30;margin-bottom:10px;border-left:3px solid var(--tint)}
+#cyan{--tint:var(--mint)}#amber{--tint:var(--amber)}
+.card b,.card label{color:var(--tint)}.card label{font-weight:700}
+.card strong{font-size:1.4rem;color:var(--tint)}
+.metric{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+.metric span{font-size:.89rem;color:var(--mute)}
+.card,#frame,table{font-variant-numeric:tabular-nums}
+.controls{display:flex;gap:8px;flex-wrap:wrap}input{width:100%;min-height:29px;accent-color:var(--mint);margin:0}
+#frame{display:block;margin:10px 0 0;color:var(--mint)}
+#note{font-size:.92rem;color:var(--mute);margin:8px 0}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:7px 4px}
+th:first-child,td:first-child{text-align:left}th{color:var(--mute)}
+tr:last-child{font-weight:700;color:var(--cream)}th:nth-child(2){color:var(--mint)}th:nth-child(3){color:var(--amber)}
+figure{margin:8px 0;min-width:0}figcaption{padding:8px 0;font-size:.89rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+img{width:100%;height:215px;object-fit:contain;background:#061216;image-rendering:pixelated;border-radius:7px}
+footer{margin-top:18px;border-top:1px solid var(--line);border-bottom:0;padding:12px 0}
+@media(max-width:700px){.two{grid-template-columns:1fr}.metric span{font-size:.82rem}table{font-size:.82rem}
+img{height:156px}th,td{padding:6px 2px}.controls button{flex:1;padding:7px}.card{padding:8px 10px}}
+#moments button{flex:1;min-width:40px;padding:6px}
+[hidden]{display:none!important}
+#moments{gap:5px}.photo{height:auto}
+#edge{font-weight:600;color:var(--cream);min-height:3em}
+#crops img{height:90px;object-fit:contain}
+@media(max-width:500px){.pair{grid-template-columns:1fr}#crops{grid-template-columns:1fr 1fr}}
+#corner{border:1px solid var(--line);padding:15px;border-radius:10px;max-width:640px}
+@media(max-width:520px){#moments{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}#moments button{min-width:0;padding:6px 0}#corner nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#corner nav button{font-size:.84rem;padding:6px 0}}
+#corner svg{display:block;width:100%;fill:#f8f1df;font:19px system-ui}
+#corner output{color:var(--cream);font-weight:700}#corner .row{flex-wrap:wrap}
+#corner p{margin-bottom:0}#corner button{padding:8px}
+#moments{flex-wrap:wrap}#swaps button{flex:1;white-space:nowrap}
+#hits tr:nth-child(2){background:#173039}
+#hits td,#hits th{padding:10px 5px}
+#corner{margin-bottom:24px}
+#moments button{min-width:32px}
+@media(max-width:520px){#moments button{min-width:0}#hits td,#hits th{font-size:.78rem;padding:8px 3px}}
+</style>
+<main>
+<header><b>ARDA / RESONANCE</b><a href="index.html">Photo album</a><a href="README.md">Results</a></header>
+<h1>Who clears the south screen first?</h1>
+<p>Cyan reaches the deck first in 63 races and Amber in 65. Follow the 32 recorded walks, or <a href="#sight">replay the first second</a> to see why Cyan 6 clears the same screen one tick before Cyan 2.</p>
+<nav>
+<button id="lower">8th arrivals</button><button id="upper">9th arrivals</button>
+<button id="turns">Most turns</button><button id="reset">Back to start</button>
+</nav>
+<div class="two">
+<section id="map">
+<svg viewBox="0 0 520 520" aria-label="Plan of Resonance. East is right, north is up. The two selected walks lead to the raised deck.">
+<defs>
+<pattern id="net" width="50" height="50" x="10" y="10" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#1f3339"/></pattern>
+</defs>
+<rect width="520" height="520" fill="url(#net)"/>
+<g id="walls" fill="#213b42" stroke="#46626a" stroke-width=".8"></g>
+<g id="terrace" fill="#4c5b58" stroke="#72918b"></g>
+<g id="deck" stroke="#b59e7b" fill="#705635"></g>
+<g id="routes" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+<g id="dots"></g>
+<g fill="#e0ddc4" font-family="system-ui" font-size="16">
+<text x="14" y="25">N ↑</text><text x="504" y="25" text-anchor="end">Resonance</text>
+<path d="M15 477v8h50v-8" stroke="#e0ddc4" stroke-width="2" fill="none"/>
+<text x="40" y="505" text-anchor="middle">10 m</text>
+<text x="339" y="235" text-anchor="end">↙ Deck</text>
+</g>
+</svg>
+<p>The grid is spaced at 10 m. Dotted lines show the remaining path. The solid lines track the two players. Their clocks stop when their feet reach the flat deck.</p>
+</section>
+<section>
+<div class="card" id="cyan"><label>Cyan<select id="c"></select></label><div class="metric"><strong></strong><span></span></div><div class="now"></div></div>
+<div class="card" id="amber"><label>Amber<select id="a"></select></label><div class="metric"><strong></strong><span></span></div><div class="now"></div></div>
+<div class="controls"><button id="play">Play</button><button id="ramp">Ramp</button><button id="end">Finish</button></div>
+<output id="frame" for="tick"></output><input type="range" min="0" max="980" id="tick" aria-label="Movement tick" step="1" value="0">
+<p id="note"></p>
+<small>Each walk replays standing movement at 60 Hz, with no opponent blocking the lane. Choose any two paths to inspect them side by side.</small>
+</section>
+</div>
+
+<h2>How the team medians differ</h2>
+<p>The table uses the middle two walks on each team, ranked by arrival time. The 8th arrivals are Cyan 7B and Amber 2A. The 9th are Cyan 5A and Amber 2B. Changing the map selection leaves this table fixed.</p>
+<table>
+<thead><tr><th>Time in seconds</th><th>Cyan</th><th>Amber</th><th>Gap</th></tr></thead>
+<tbody id="stats"></tbody>
+</table>
+
+<p>The middle Cyan walks average 0.20 m less travel, yet reach the ramp 26 ticks later. Slower requested movement accounts for 0.403 s and steering for another 0.047 s. Cyan gains one tick on the climb, leaving Amber 25 ticks (0.417 s) ahead. Swapping marks reverses three seat pairings.</p>
+<nav id="swaps" aria-label="Compare both marks for each race whose winner changes"></nav>
+<h2 id="sight">The first second</h2>
+<p>Both Cyan players start at x = −2 m. From the farther starting seat, Cyan 6’s shot passes the screen’s east edge on tick 13. Cyan 2 reaches a clear line on tick 14. Both lines stay open through the first second on either mark assignment.</p>
+<div id="corner">
+<div class="row">
+<label>Pair<select id="seat"><option value="c6">Cyan 6 / Amber 1</option><option value="c2">Cyan 2 / Amber 1</option></select></label>
+<label>Marks<select id="task"><option value="A">Cyan A · Amber B</option><option value="B">Cyan B · Amber A</option></select></label>
+<label>Room<select id="roster"><option value="occupied">Full room</option><option value="duel">Duel</option></select></label></div>
+<nav id="keyticks" aria-label="Key ticks"></nav>
+<input type="range" id="instant" min="0" max="60" value="4" step="1" aria-label="First second tick">
+<output id="measure" for="instant"></output>
+<svg viewBox="0 0 470 135" role="img" aria-label="Horizontal clearance at the selected solid edges in millimetres. Right of zero is clear.">
+<rect x="165" y="10" width="55" height="113" fill="#593629"/><rect x="220" y="10" width="55" height="113" fill="#194148"/>
+<path d="M220 6V128" stroke="#fce3b5"/>
+<text x="0" y="37" id="openLabel">Opening</text><text x="0" y="81" id="closeLabel">Closing</text>
+<text x="0" y="118">Amber alone</text>
+<g fill="#f9d38d"><circle r="6" id="gap0" cy="30"/><circle r="6" id="gap1" cy="74"/><circle r="6" id="gap2" cy="111"/></g>
+<text x="465" y="37" text-anchor="end" id="read0"></text><text x="465" y="81" text-anchor="end" id="read1"></text><text x="465" y="118" text-anchor="end" id="read2"></text>
+</svg>
+<small>Positive values clear the east edge. Dots stop at ±50 mm. The two lower rows hold the other player at spawn. With Amber stationary, Cyan 6 opens a line one tick sooner. Amber moving alone never clears either lane during the first second.</small>
+<table id="hits"><thead><tr><th>From</th><th>Intended</th><th>Hit</th></tr></thead><tbody></tbody></table>
+<p>The aimed opponent receives every hit in both duels and full rooms. Removing any one of the other fourteen players preserves the outcome at all 61 ticks. Each table row comes from a fresh shot.</p></div>
+<h2>Through the visor</h2>
+<p>The aimed camera follows the opponent. The travel camera follows the player’s walking direction. Aiming at Cyan 6, Amber 1 first sees four pixels of body colour on tick 5, eight ticks before a shot can reach Cyan. In the opposite aimed view, Cyan 6 first sees Amber on tick 11. The equivalent aimed ticks for Cyan 2 and Amber looking back are 13 and 9. In Amber’s camera, switching to native feet advances the first colour from 5 to 1 for Cyan 6, and from 9 to 5 for Cyan 2. Cyan’s travel view first shows Amber at tick 26 from Seat 6 and tick 35 from Seat 2.</p>
+<div class="row"><label>Camera<select id="eye"><option value="amber">Amber 1</option><option value="cyan">Cyan 6</option></select></label>
+<label>Photographs<select id="direction"></select></label></div>
+<div class="controls"><button id="firstColor">First photographed colour</button><button id="firstShot">First native hit</button></div>
+<nav id="moments" aria-label="Photographed tick"></nav>
+<small>A photographed tick sets the shot clock above. The native room selector changes the shot table independently of the photograph.</small>
+<p id="edge"></p>
+<div class="pair">
+<figure><a id="old"><img class="photo" alt="View of Resonance in Quill"></a><figcaption>Quill</figcaption></figure>
+<figure><a id="new"><img class="photo" alt="Same view in Downbeat"></a><figcaption>Downbeat</figcaption></figure>
+</div>
+<div class="pair" id="crops"><a id="oldZoom"><img alt="Earlier player crop"></a><a id="newZoom"><img alt="Current player crop"></a></div>
+<p id="counts"></p>
+
+<small>The full frames are unmarked. Each available crop shows the area around the opponent. The 20 Hz views interpolate the opponent’s feet from incoming snapshots. Native-foot and occupied views use the position recorded on that 60 Hz tick.</small>
+<footer><a href="after-resonance-contact.json">Shot controls</a><a href="after-resonance.json">Timing data</a><a href="downbeat-sight.json">Camera results</a><a href="index.html">All openings</a></footer>
+</main><script src="walks.js"></script><script>
+
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+function shape(parent,type,values){
+ const el=document.createElementNS(ns,type);
+ for(const [k,v] of Object.entries(values))el.setAttribute(k,v);
+ $(parent).append(el);return el;
+}
+const x=a=>260+5*a,y=b=>260-5*b;
+for(const b of data.blocks)shape('walls','rect',{x:x(b.x-b.w/2),y:y(b.z+b.d/2),width:5*b.w,height:5*b.d});
+for(const b of data.terrace)shape('terrace','rect',{x:x(b.x-b.width/2),y:y(b.z+b.depth/2),width:5*b.width,height:5*b.depth});
+for(const b of data.deck)shape('deck','rect',{x:x(b.x-b.width/2),y:y(b.z+b.depth/2),width:5*b.width,height:5*b.depth,fill:b.startY===b.endY?'#b78b51':'#725938'});
+const ids=['c','a'],colors=['#75e0ef','#ffc060'];
+const parts=ids.map((id,i)=>{
+ const color=colors[i],card=$(id).closest('.card');
+ for(const [name,r] of Object.entries(data.paths))if(name.startsWith(id))
+  $(id).add(new Option('Seat '+r.slot+' · mark '+r.mark+' · '+(r.ticks/60).toFixed(3)+' s',name));
+ const under=shape('routes','polyline',{stroke:color,'stroke-width':2.8,'stroke-dasharray':'3 6',opacity:.68});
+ const path=shape('routes','polyline',{stroke:color,'stroke-width':i?2.8:5});
+ const dot=shape('dots','circle',{r:i?5.2:8.5,stroke:'#031214','stroke-width':2,fill:color});
+ return {id,card,under,path,dot};
+});
+const path=p=>data.paths[$(p.id).value];
+const coord=r=>[x(r[0]).toFixed(2),y(r[1]).toFixed(2)].join(',');
+const phase=['At start','Accelerating','Walking','Turning','Slowing at waypoint','Wall contact','No movement input'];
+let raf=null;
+function pause(){if(raf!==null)cancelAnimationFrame(raf);raf=null;$('play').textContent='Play'}
+function paint(){
+ const t=+$('tick').value;
+ $('frame').textContent='Tick '+t+' · '+(t/60).toFixed(3)+' s';
+ for(const p of parts){
+  const r=path(p),j=Math.min(r.ticks,t),v=r.steps[j];
+  p.path.setAttribute('points',p.points.slice(0,j+1).join(' '));
+  p.dot.setAttribute('cx',x(v[0]));p.dot.setAttribute('cy',y(v[1]));
+  p.card.querySelector('strong').textContent=v[2].toFixed(2)+' m';
+  p.card.querySelector('span').textContent=j===r.ticks?'Arrived · '+(r.ticks/60).toFixed(3)+' s':v[3].toFixed(2)+' m/s';
+  p.card.querySelector('.now').textContent=j===r.ticks?'On the deck':phase[v[4]]+' · '+(j<r.ramp?'approach':r.side);
+ }
+}
+function jump(t){pause();$('tick').value=t;paint()}
+function choose(c,a){
+ pause();
+ if(c)$('c').value=c;if(a)$('a').value=a;
+ for(const p of parts){p.points=path(p).steps.map(coord);p.under.setAttribute('points',p.points.join(' '))}
+ const [left,right]=parts.map(path);
+ $('tick').max=Math.max(left.ticks,right.ticks);
+ const gap=left.ticks-right.ticks;
+ $('note').textContent=(gap===0?'Simultaneous arrival.':(gap<0?'Cyan':'Amber')+' arrives '+(Math.abs(gap)/60).toFixed(3)+' s earlier.')+
+   ' Ramp entry · Cyan '+(left.ramp/60).toFixed(3)+' s, Amber '+(right.ramp/60).toFixed(3)+' s.';
+ jump(Math.min(left.ramp,right.ramp));
+}
+$('play').onclick=()=>{
+ if(raf!==null){pause();return}
+ if(+$('tick').value>=+$('tick').max)jump(0);
+ $('play').textContent='Pause';
+ const start=performance.now(),base=+$('tick').value;
+ function update(now){
+  const t=base+Math.floor((now-start)*.06);
+  $('tick').value=Math.min(t,+$('tick').max);paint();
+  if(t>=+$('tick').max)pause();else raf=requestAnimationFrame(update);
+ }
+ raf=requestAnimationFrame(update);
+};
+$('tick').oninput=()=>jump(+$('tick').value);
+$('ramp').onclick=()=>jump(Math.min(...parts.map(p=>path(p).ramp)));
+$('end').onclick=()=>jump(+$('tick').max);
+$('reset').onclick=()=>jump(0);
+for(const id of ids)$(id).onchange=()=>choose();
+$('lower').onclick=()=>choose('c7-B','a2-A');
+$('upper').onclick=()=>choose('c5-A','a2-B');
+$('turns').onclick=()=>choose(...ids.map(id=>Object.keys(data.paths).filter(k=>k.startsWith(id)).sort((l,r)=>data.paths[r].turns-data.paths[l].turns)[0]));
+for(const [title,c,a] of data.metrics){
+ const row=$('stats').insertRow();
+ for(const val of [title,c.toFixed(3),a.toFixed(3),(c>a?'+':'')+(c-a).toFixed(3)])row.insertCell().textContent=val;
+}
+
+
+for(const [c,a] of data.swaps){
+ for(const [cyanMark,amberMark] of [['A','B'],['B','A']]){
+  const b=document.createElement('button');
+  b.textContent='C'+c+cyanMark+' · A'+a+amberMark;
+  b.onclick=()=>{choose('c'+c+'-'+cyanMark,'a'+a+'-'+amberMark);$('map').scrollIntoView({block:'center'})};
+  $('swaps').append(b);
+ }
+}
+const person=id=>id?((id[0]==='a'?'Amber ':'Cyan ')+id.slice(1)):'Miss';
+const amber=()=>'a1';
+const group=()=>$('seat').value+$('task').value+'-'+amber()+($('task').value==='A'?'B':'A');
+const eyeId=()=>$('eye').value==='cyan'?$('seat').value:amber();
+const modes={occupied:'Full room · aimed player',aim:'Duel · aimed · 20 Hz',travel:'Duel · travel · 20 Hz','aim-native':'Duel · aimed · native feet','travel-native':'Duel · travel · native feet'};
+let moment=13;
+function hitTable(tick){
+ $('instant').value=tick;
+ const row=data.records[group()][tick];
+ $('measure').textContent='Tick '+tick+' · '+(tick/60).toFixed(3)+' s';
+ row.gaps.forEach((n,i)=>{
+   $('gap'+i).setAttribute('cx',220+Math.max(-50,Math.min(50,n)));
+   $('read'+i).textContent=(n>0?'+':'')+n.toFixed(2)+' mm';
+ });
+ $('openLabel').textContent='Both walking';
+ $('closeLabel').textContent=person($('seat').value)+' alone';
+ const body=$('hits').tBodies[0];body.replaceChildren();
+ const shooter=[$('seat').value,amber()];
+ row.hits[$('roster').value].forEach((victim,i)=>{
+    const tr=body.insertRow();
+    [person(shooter[i]),person(shooter[1-i]),person(victim)].forEach(v=>tr.insertCell().textContent=v);
+ });
+ for(const b of $('keyticks').children)b.setAttribute('aria-pressed',+b.dataset.tick===tick);
+}
+function configure(){
+ const previous=$('direction').value, room=$('roster').value;
+ $('roster').replaceChildren();
+ for(const id of Object.keys(data.records[group()][0].hits))
+   $('roster').add(new Option(({duel:'Duel',occupied:'Full room'})[id]||'Remove '+person(id),id));
+ $('roster').value=data.records[group()][0].hits[room]?room:'occupied';
+ $('eye').options[0].textContent=person(amber()); $('eye').options[1].textContent=person($('seat').value);
+ const shots=data.contact[group()][eyeId()];
+ $('direction').replaceChildren();
+ for(const key of Object.keys(shots).sort()){
+   const label=modes[key]||(key.startsWith('without-')?'Without '+person(key.slice(8)):'Full room · '+person(key.slice(9)));
+   $('direction').add(new Option(label,key));
+ }
+ $('direction').value=shots[previous]?previous:shots.occupied?'occupied':'aim';
+ $('keyticks').replaceChildren();
+ const ticks=$('seat').value==='c6'?[0,11,12,13,14,60]:[0,12,13,14,15,60];
+ for(const t of ticks){
+   const b=document.createElement('button');b.dataset.tick=t;b.textContent=t;b.onclick=()=>seek(t);
+   $('keyticks').append(b);
+ }
+ choosePhoto(moment,false);
+}
+function choosePhoto(tick,setRoom){
+ const mode=$('direction').value,frames=data.contact[group()][eyeId()][mode]||{};
+ const ticks=Object.keys(frames).map(Number).sort((a,b)=>a-b);
+ if(setRoom)$('roster').value=mode.startsWith('without-')?mode.slice(8):mode==='aim'||mode==='travel'||mode==='aim-native'||mode==='travel-native'?'duel':'occupied';
+ hitTable(tick); moment=tick;
+ $('moments').replaceChildren();
+ for(const t of ticks){
+    const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',t===tick);
+    b.onclick=()=>{choosePhoto(t,true);$('moments').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+    $('moments').append(b);
+ }
+ const firstColor=ticks.find(t=>frames[t].pixels>0);
+ $('firstColor').disabled=firstColor===undefined;
+ $('firstColor').onclick=()=>choosePhoto(firstColor,true);
+ $('firstShot').onclick=()=>choosePhoto($('seat').value==='c6'?13:14,true);
+ const photo=frames[tick];
+ $('old').closest('.pair').hidden=!photo; $('crops').hidden=!photo?.newZoom;
+ $('counts').textContent='';
+ if(!photo){$('edge').textContent='Tick '+tick+' · Choose a photographed tick below the camera selectors to see this view.';return}
+ $('edge').textContent='Tick '+tick+' · '+person(eyeId())+' · '+(mode==='travel'?'Aimed control':'Shot result')+' · '+person(photo.recipient);
+ for(const [id,file] of [['old',photo.old],['new',photo.new],['oldZoom',photo.oldZoom],['newZoom',photo.newZoom]]){
+    if(file){$(id).href=file;$(id).querySelector('img').src=file}
+    else {$(id).removeAttribute('href');$(id).querySelector('img').removeAttribute('src')}
+ }
+ $('counts').textContent=person(photo.subject)+' · '+photo.pixels+' visible body colour pixels.'+
+   (mode==='travel'?' This camera follows movement. The shot result uses the separately aimed control.':'')+
+   (mode==='travel'&&$('eye').value==='cyan'&&tick>=($('seat').value==='c6'?51:52)?' The opponent has left the travel camera’s field of view.':'')+
+   (mode==='aim-native'?' Opponent feet use this native tick.':'');
+}
+function seek(tick){choosePhoto(tick,false)}
+$('roster').onchange=()=>hitTable(+$('instant').value);
+$('direction').onchange=()=>{
+ const frames=data.contact[group()][eyeId()][$('direction').value]||{};
+ const nearest=Object.keys(frames).map(Number).sort((a,b)=>Math.abs(a-moment)-Math.abs(b-moment))[0];
+ choosePhoto(nearest??moment,true);
+};
+$('instant').oninput=()=>seek(+$('instant').value);
+$('seat').onchange=$('task').onchange=()=>{
+ moment=$('seat').value==='c6'?13:14;
+ configure();
+};
+$('eye').onchange=configure;
+configure();$('lower').click();
+</script>

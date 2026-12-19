@@ -408,6 +408,9 @@ if (args is ["--salt-encounters", var saltRooms, var saltTimes])
     return 0;
 }
 
+if (args is ["--resonance-room-damage", var previousRadio, var newRadio, var radioDamage])
+    return ResonanceRoomDamage.Write(previousRadio, newRadio, radioDamage) ? 0 : 1;
+
 if (args is ["--dyer-room-damage", var priorTerrace, var newTerrace, var terraceDamage])
     return DyerRoomDamage.Write(priorTerrace, newTerrace, terraceDamage) ? 0 : 1;
 
