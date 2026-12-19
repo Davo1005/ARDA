@@ -263,7 +263,7 @@ function salvageWinch(m,b){
   return m;
 }
 
-export function dispatchScreen(key,b,index){
+export function dispatchScreen(key,b,index,paintFace){
   const m=mesh("frontline-screen-"+index),length=Math.max(b.w,b.d);
   if(key==="saffron-tideworks" && index===2)return salvageWinch(m,b);
   const depot=key==="tokyo",survey=key==="opal-viaduct";
@@ -277,7 +277,8 @@ export function dispatchScreen(key,b,index){
     box(m,alloy,side*.473,.51,0,.039,.789,.972);
     box(m,tyre,side*.492,.568,0,.015,.18,.52);
     box(m,steel,side*.495,.602,0,.01,.05,.418);
-    for(let j=0;j<bays;j++){
+    if(paintFace)paintFace(m,b,side);
+    else for(let j=0;j<bays;j++){
       const x=(j-(bays-1)*.5)*step;
       const card=(mat,u,y,w,h,z)=>rect(mat,x+u*step,y,w*step,h,z);
       const shape=(mat,z,p)=>patch(mat,z,p.map(([u,v])=>[x+u*step,v]));

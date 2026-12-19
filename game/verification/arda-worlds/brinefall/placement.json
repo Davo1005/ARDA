@@ -1,0 +1,345 @@
+{
+  "world": "Saffron Tideworks",
+  "key": "saffron-tideworks",
+  "referenceRelease": "Dewpoint 83d755b4",
+  "baselineRevision": "9becd0f04b7c319d5f9c672fd4e6d8b068722058c8c7e749f83f96dd7da77d84",
+  "candidateRevision": "3c5a69c1e54b17869d0e808ea8cde86359c8ccc153af18c24ddc02038ebb7a55",
+  "candidateMapSha256": "5575292b2ce7fa2553acee582a7bdf968c780e25599f28b8fd3b2d12bb5cdc72",
+  "serverSha256": "afdd342b6e9aa0685a70c247c576040dc901f19dbb299fe47f98f5202483d7fd",
+  "decision": "Use the sealed 265 mm fitting, x=7.541, east edge 7.641. It closes all A4→C3 samples while restoring the six 360 px masks lost with the 240 mm fitting. The signed z=−17.6 path still has 10 mm of centre clearance and all four full guided trips match the baseline.",
+  "geometry": {
+    "appendMapBlockIndex": 16,
+    "block": {
+      "id": "locker-drip-trap",
+      "kind": "furniture",
+      "x": 7.541,
+      "z": -17.0075,
+      "w": 0.2,
+      "d": 0.265,
+      "h": 1.85
+    },
+    "lockerFormerSouthFaceZ": -16.875,
+    "newSouthFaceZ": -17.14,
+    "eastInsetFromOriginalLockerEdgeM": 0.259,
+    "groundGapToOppositeLockerM": 5.485,
+    "clearWidthForPlayerCentreM": 4.585,
+    "playerRadiusM": 0.45,
+    "playerCentreAgainstNewSouthFaceZ": -17.59,
+    "signedLaneGroundClearanceM": 0.01
+  },
+  "room109": {
+    "method": "All 16 seats occupied in production GameRoom; 128 opposing directions times four independent shooter/target stances times three uniform rosters times 109 headings. All actor HP and armour checked on each pulse. Includes the 17 signed target-plane samples and 92 true cylinder samples, through both ±0.44999 and ±0.450 m.",
+    "shotsPerGeometry": 167424,
+    "actualHitsBeforeAfter": [
+      2208,
+      2076
+    ],
+    "removedByActualRecipient": {
+      "a4>c3 hit c3": 132
+    },
+    "retainedByActualRecipient": {
+      "a1>c5 hit c5": 108,
+      "a2>c6 hit c6": 24,
+      "a2>c8 hit c8": 456,
+      "a3>c5 hit c5": 336,
+      "a5>c5 hit c5": 216,
+      "a7>c5 hit c5": 156,
+      "a7>c8 hit c8": 408,
+      "a8>c4 hit c4": 24,
+      "c8>a2 hit a2": 144,
+      "c8>a7 hit a7": 204
+    },
+    "newOrTransferredVictims": 0,
+    "interceptionsAfter": 0,
+    "removedByRoster": {
+      "fitter": 44,
+      "wayfinder": 44,
+      "signal": 44
+    },
+    "allResultsSameAs240": true
+  },
+  "fineSweep": {
+    "method": "Occupied C3↔A4 only. 901 inclusive true cylinder offsets spaced at 1 mm plus the two ±449.99 mm witnesses, for all three uniform rosters and four posture pairs; fresh room per 96-heading batch.",
+    "shotsPerGeometry": 21672,
+    "before": {
+      "a4>c3": {
+        "hits": 972,
+        "offsetsPerStancePerUniformRoster": 81,
+        "lowestHighestOffsetM": [
+          -0.45,
+          -0.371
+        ]
+      },
+      "c3>a4": {
+        "hits": 0,
+        "offsetsPerStancePerUniformRoster": 0,
+        "lowestHighestOffsetM": []
+      }
+    },
+    "after": {
+      "a4>c3": {
+        "hits": 0,
+        "offsetsPerStancePerUniformRoster": 0,
+        "lowestHighestOffsetM": []
+      },
+      "c3>a4": {
+        "hits": 0,
+        "offsetsPerStancePerUniformRoster": 0,
+        "lowestHighestOffsetM": []
+      }
+    },
+    "newOrTransferred": 0
+  },
+  "standingAnalytic": {
+    "method": "901 almost-one-millimetre native standing samples per directed pair",
+    "focus": {
+      "a4>c3": [
+        80,
+        0
+      ],
+      "c3>a4": [
+        0,
+        0
+      ]
+    }
+  },
+  "walking": {
+    "input": "Standing and crouched native players from each team spawn. Cross x=5.2 to 9.1 from either end, braking to the target. Backpedal to the starting point even after purposeful wall contact; verify ground, collision occupancy and less than 2 mm return error.",
+    "passages": [
+      {
+        "z": -17.8,
+        "runs": 8,
+        "completeBeforeAfter": [
+          8,
+          8
+        ],
+        "fullRoundTripTicksMatchBefore": true,
+        "trialWallContacts": 0,
+        "reversalContacts": 0,
+        "maxBackErrorM": 0.001997,
+        "contactFromWestAndEastX": [],
+        "rejected275Complete": 8
+      },
+      {
+        "z": -17.6,
+        "runs": 8,
+        "completeBeforeAfter": [
+          8,
+          8
+        ],
+        "fullRoundTripTicksMatchBefore": true,
+        "trialWallContacts": 0,
+        "reversalContacts": 0,
+        "maxBackErrorM": 0.001997,
+        "contactFromWestAndEastX": [],
+        "rejected275Complete": 8
+      },
+      {
+        "z": -17.57,
+        "runs": 8,
+        "completeBeforeAfter": [
+          8,
+          0
+        ],
+        "fullRoundTripTicksMatchBefore": false,
+        "trialWallContacts": 8,
+        "reversalContacts": 0,
+        "maxBackErrorM": 0.001997,
+        "contactFromWestAndEastX": [
+          6.991,
+          8.091
+        ],
+        "rejected275Complete": 0
+      },
+      {
+        "z": -17.56,
+        "runs": 8,
+        "completeBeforeAfter": [
+          8,
+          0
+        ],
+        "fullRoundTripTicksMatchBefore": false,
+        "trialWallContacts": 8,
+        "reversalContacts": 0,
+        "maxBackErrorM": 0.001997,
+        "contactFromWestAndEastX": [
+          6.991,
+          8.091
+        ],
+        "rejected275Complete": 0
+      },
+      {
+        "z": -17.5,
+        "runs": 8,
+        "completeBeforeAfter": [
+          8,
+          0
+        ],
+        "fullRoundTripTicksMatchBefore": false,
+        "trialWallContacts": 8,
+        "reversalContacts": 0,
+        "maxBackErrorM": 0.001997,
+        "contactFromWestAndEastX": [
+          6.991,
+          8.091
+        ],
+        "rejected275Complete": 0
+      }
+    ],
+    "faceProbes": [
+      {
+        "x": 7.015,
+        "beforeStopZ": -17.325,
+        "afterStopZ": -17.59
+      },
+      {
+        "x": 7.585,
+        "beforeStopZ": -17.325,
+        "afterStopZ": -17.59
+      },
+      {
+        "x": 8.155,
+        "beforeStopZ": -17.325,
+        "afterStopZ": -17.325
+      }
+    ],
+    "directFaceApproachesAndReversals": 12,
+    "faceBackContacts": 0,
+    "maxFaceBackErrorM": 0.001982,
+    "maxSpawnReturnErrorM": 0.00195,
+    "rejected275": "275 mm depth makes the archived route tangent to the player-expanded face; the signed walk replanned. No replan occurred with 265 mm, whose margin on this line is 10 mm."
+  },
+  "navigation": {
+    "deckTracks": 32,
+    "trackPositions": 19850,
+    "allTracksExact": true,
+    "movingSight": {
+      "rate": 60,
+      "ticks": 360,
+      "samples": 92160,
+      "screened": 228,
+      "exposed": 0,
+      "positionChanges": 0
+    },
+    "patrols": [
+      {
+        "team": "cyan",
+        "legs": 41,
+        "allTurnsExact": true
+      },
+      {
+        "team": "amber",
+        "legs": 41,
+        "allTurnsExact": true
+      }
+    ],
+    "allGuidedTripsExact": true,
+    "guidedTrips": [
+      {
+        "team": "cyan",
+        "crouch": false,
+        "ticks": 203771,
+        "metres": 2512.61,
+        "replans": 0
+      },
+      {
+        "team": "cyan",
+        "crouch": true,
+        "ticks": 403021,
+        "metres": 2512.5276,
+        "replans": 0
+      },
+      {
+        "team": "amber",
+        "crouch": false,
+        "ticks": 217314,
+        "metres": 2834.0561,
+        "replans": 0
+      },
+      {
+        "team": "amber",
+        "crouch": true,
+        "ticks": 429865,
+        "metres": 2833.9659,
+        "replans": 0
+      }
+    ],
+    "bothTeamStanceSlotRuns": 32,
+    "doorReturns": 128,
+    "shelterReturns": 96,
+    "allDoorAndShelterRunsExact": true,
+    "firstContactsExact": true,
+    "signedScenicViewsAndSightExact": true,
+    "archivedDirectedWalks": 286,
+    "matchingArchiveFrames": 196788,
+    "frontlineSectorsPassed": 24
+  },
+  "limits": "Physical and occupied-room tests use the specified simulated controls. The 5.485 m obstacle gap is measured between the two lockers at x=7.541. The recorded 360 px renderer observation covers the 34 affected-group damaging shots; the full release visual audit is recorded separately.",
+  "replay": {
+    "publishedQA": [
+      "--saffron-return <publication> <out>",
+      "--moving-sight saffron-tideworks <baseline> <candidate> <out>",
+      "frontline-paths.mjs <baseline-wwwroot> <candidate-wwwroot> <out> --all"
+    ],
+    "nativeDamage": "BotNavigationChecks --locker-room-damage <baseline> <candidate> <output>"
+  },
+  "supersedes": "initial-240.json retains the original geometry study. Its physical measurements remain valid; the six subsequent masked shots rule out the 240 mm proposal.",
+  "pixelCentres": {
+    "method": "Project baseline mask pixel centres from the six C8→A7 360 px cases onto the south face at the recorded yaw. Local projection is a diagnostic; multisample coverage and artwork can affect the actual raster.",
+    "minimumWestBoundOfRayAtSouthFaceX": 7.646815136039436,
+    "eastFaceX": 7.641,
+    "nativePulseExtremeMinimumEastFaceX": 7.636138,
+    "actualMaskStatus": "On the sealed build the independent 360 px check restored all six affected C8→crouched A7 samples. All 34 damaging shots in this group retain visibility on High, Balanced and Low.",
+    "pilot240Losses": {
+      "standingC8": [
+        0.33,
+        0.39,
+        0.44999
+      ],
+      "crouchingC8": [
+        0.324,
+        0.33,
+        0.44999
+      ],
+      "targetPosture": "crouched",
+      "lostAt360Pixels": [
+        2,
+        3
+      ],
+      "remainingAt800Pixels": [
+        4,
+        6
+      ],
+      "convention": "The +.324 m setting is a target-plane offset; the others are cylinder chords."
+    }
+  },
+  "trialGeometryRevision": "e66c6f5715ec74e2f652f4ebe1aed631049c8c3f2e6f77b1ae7f70fd39d600ca",
+  "baselineServerSha256": "25dbd445fa4104c57c785573c0aece0c101e0c38b39ab15177bc12d12bb95d1a",
+  "rejected": {
+    "240mm": {
+      "eastFaceX": 7.685,
+      "marginAtZMinus17_6_mm": 35,
+      "occupiedDamageEqualToSelected": true,
+      "newlyHiddenAt360": 6,
+      "details": "initial-240.json"
+    },
+    "270mm": {
+      "eastFaceX": 7.63,
+      "marginAtZMinus17_6_mm": 5,
+      "occupiedDamageEqualToSelected": true,
+      "reason": "Less player clearance. Two guided trip distances increase by 0.0001 m, although timings remain exact."
+    },
+    "275mm": {
+      "eastFaceX": 7.64,
+      "marginAtZMinus17_6_mm": 0,
+      "reason": "Guided routes replan when near a tangency. The selected candidate gives exact guided trip timings and restores the affected target masks."
+    }
+  },
+  "sealedReplay": {
+    "roomShots": 167424,
+    "fineRoomShots": 21672,
+    "allSectorFrontlinePasses": 24,
+    "nearbyMovementMatches265Trial": true,
+    "allCommandsRanWithSealedAssembly": true
+  }
+}

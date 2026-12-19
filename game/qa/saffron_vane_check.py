@@ -156,21 +156,100 @@ def check_gauge(url, path):
     print('Both scales, the hand dial and the reader passed at both zooms and all three tiers.')
 
 
-def check(before_url, after_url, output, *, telltale=False, retained=False):
+TRAP = dict(x=7.541, z=-17.0075, w=.2, d=.265, h=1.85)
+BRINEFALL_CAMERAS = GAUGE_CAMERAS + """
+  poses.sail={x:6,z:-20.46,yaw:0,lowPanel:true};
+  poses.sonar={x:6,z:-12.28,yaw:Math.PI,lowPanel:true};
+  poses.lantern={x:6,z:-19.26,yaw:0,lowPanel:true};
+  poses.sweep={x:6,z:-13.74,yaw:Math.PI,lowPanel:true};
+  poses.floatpost={x:8.54,z:-19.68,yaw:Math.atan2(-.955,2.68),lowPanel:true};
+  poses.coaming={x:10.41,z:-17.86,yaw:Math.atan2(-2.825,.865),lowPanel:true};
+  poses.rudders={x:1.85,z:-20.09,yaw:Math.atan2(4.15,3.59),lowPanel:true};
+  poses.wake={x:9.92,z:-13.41,yaw:Math.atan2(-3.92,-3.09),lowPanel:true};
+  poses.quay={x:2.17,z:-12.03,yaw:Math.atan2(3.83,-4.47)};
+  poses.channel={x:3.5,z:-17.91,yaw:Math.atan2(4.085,.915),lowPanel:true};
+"""
+BRINEFALL_GEOMETRY = GAUGE_GEOMETRY + """
+  for(const id of ['frontline-screen-0','locker-drip-trap']){
+    const m=s.meshes.find(m=>m.id===id);
+    if(!m && id==='locker-drip-trap')continue;
+    const pose=s.instances.find(i=>i.mesh===id),locker=id==='frontline-screen-0';
+    const b=locker?s.frontline.cover[2]:a.blocks[a.blocks.length-7];
+    const extent=locker?[1,1,1]:[b.w,b.h,b.d];
+    shapes[id]={bounds:bounds(m),triangles:triangles(m)};
+    if(!pose || pose.rotationY!==0 || pose.position.some((v,j)=>v!==[b.x,0,b.z][j]) ||
+       pose.scale.some((v,j)=>v!==(locker?[b.w,b.h,b.d][j]:1)) ||
+       shapes[id].bounds.some(([lo,hi],j)=>Math.abs(lo-(j===1?0:-.5)*extent[j])>1e-6 ||
+                                             Math.abs(hi-(j===1?1:.5)*extent[j])>1e-6))
+      throw Error('Outside server cover '+id);
+  }
+"""
+BRINEFALL_SELECT = """
+      if(!['frontline-screen-0','locker-drip-trap'].includes(m.id))return m;
+      const labels={bfLights:'lamps',bfFlag:'flag',bfEcho:'echoes',bfAlert:'cross',bfGlass:'glass'};
+      const faces=m.faces.map(f=>labels[f.material]?{...f,material:'mask'+labels[f.material]}:f);
+"""
+
+
+def check_brinefall(url, path):
+    report = json.loads(path.read_bytes())
+    load = LOAD.replace('/* CAMERAS */', BRINEFALL_CAMERAS).replace('/* GEOMETRY */', BRINEFALL_GEOMETRY)
+    counts = dict(lamps=3, flag=1, cross=1, echoes=2, glass=1)
+    required = dict(sail=('lamps', 'flag'), rudders=('lamps', 'flag'),
+                    sonar=('echoes', 'cross'), wake=('echoes', 'cross'),
+                    floatpost=('glass',), coaming=('glass',))
+    capture = CAPTURE.replace('/* TAGS */', 'const tags='+json.dumps(list(counts))+';')
+    capture = capture.replace('/* SELECT */', BRINEFALL_SELECT)
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        for mode in ('WebGL', 'Canvas'):
+            page = browser.new_page()
+            page.goto(url.rstrip('/')+'/health')
+            page.evaluate(OPEN)
+            info = page.evaluate(load, dict(world='saffron-tideworks', weather='dust'))
+            assert info['revision'] == report['after']
+            assert info['blocks'][-7] == TRAP and 'locker-drip-trap' in info['shapes']
+            poses = {k: report['poses'][k] for k in required}
+            result = page.evaluate(capture, dict(world='saffron-tideworks', poses=poses,
+                                                 canvas=mode=='Canvas', updated=True))
+            page.close()
+            rows = report['renders'][mode]['brinefall'] = result['features']
+            assert len(rows) == len(required)*6
+            for row in rows:
+                for tag in required[row['name']]:
+                    if row[tag] < 4 or row['groups'][tag] != counts[tag]:
+                        label = f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']}"
+                        report['issues'].append(f"{label} cannot distinguish {counts[tag]} {tag} groups")
+    write(path, report)
+    if report['issues']:
+        raise AssertionError(report['issues'])
+
+
+def check(before_url, after_url, output, *, telltale=False, retained=False, brinefall=False):
+    retained = retained or brinefall
     telltale = telltale or retained
+    filename = 'telltale.json' if telltale else 'saffron.json'
+    cameras = GAUGE_CAMERAS if telltale else CAMERAS
+    geometry = GAUGE_GEOMETRY if telltale else GEOMETRY
+    pairs = [('crew', 'back'), ('machine', 'opposite')]
+    if brinefall:
+        filename = 'brinefall.json'
+        cameras, geometry = BRINEFALL_CAMERAS, BRINEFALL_GEOMETRY
+        pairs.append(('sail', 'sonar'))
     compare_equipment(before_url, after_url, output, world='saffron-tideworks',
                       title='Saffron Tideworks', weather='dust',
-                      cameras=GAUGE_CAMERAS if telltale else CAMERAS,
-                      geometry=GAUGE_GEOMETRY if telltale else GEOMETRY, tags=TAGS, select=SELECT,
+                      cameras=cameras, geometry=geometry, tags=TAGS, select=SELECT,
+                      added_blocks=[TRAP] if brinefall else (),
                       added_cover=[GAUGE] if telltale and not retained else [],
-                      pairs=[('crew', 'back'), ('machine', 'opposite')],
+                      pairs=pairs,
                       walls={(12.875, -15.25): ('cover', 'rear')}, edges={},
-                      validate=validate, filename='telltale.json' if telltale else 'saffron.json',
+                      validate=validate, filename=filename,
                       method='Check all nineteen scoop centres, the empty top saddle, the open latch '
                              'and paired markings on the case, hoist, winch and wheel. Water and '
                              'scoop geometry must stay north of the playable boundary.')
     if telltale:
-        check_gauge(after_url, output / 'telltale.json')
+        check_gauge(after_url, output / filename)
+    if brinefall:
+        check_brinefall(after_url, output / filename)
 
 
 if __name__ == '__main__':
@@ -181,5 +260,7 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--telltale', action='store_true')
     mode.add_argument('--retained', action='store_true', help='Both builds already have the gauge')
+    mode.add_argument('--brinefall', action='store_true', help='compare the clinic locker and its drip trap')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, telltale=args.telltale, retained=args.retained)
+    check(args.before_url, args.after_url, args.output, telltale=args.telltale, retained=args.retained,
+          brinefall=args.brinefall)

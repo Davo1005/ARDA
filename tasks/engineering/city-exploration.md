@@ -964,12 +964,22 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | REEDLINE-DEW | Environment art | A sunrise and a paper-cut lily connect the gallery to the drop painted on the crew’s shutter. The machine has four working cells and a fault at the fifth. Both renderers passed 96 paired views. |
 | CINDER-PHONE study | Rendering | [Tested the lost target](../../game/verification/arda-worlds/dewpoint/cinder-phone.json) with extra samples on a scratch renderer. Keep the player renderer unchanged while assessing legibility and cost. |
 
+## Brinefall · Saffron Tideworks
+
+[Compare the two faces of the locker](../../game/verification/arda-worlds/brinefall/index.html) or [read the release tests](../../game/verification/arda-worlds/brinefall/README.md).
+
+| Ticket | Owner | Result |
+|---|---|---|
+| SAFFRON-LOCKER | Level design · Gameplay QA | Rejected the 240 mm trial after six crouched targets disappeared at 360 px. The final 265 mm collector blocks all 44 hidden A4 to C3 shots while preserving those six targets. Both patrols, 32 deck tracks and the close passage still work. |
+| SAFFRON-SAIL | Environment art | Three rescue lights face the clinic approach. The scanning panel shows two contacts and a missing reading. Tested both faces and the glass collector with WebGL and Canvas at both zooms. |
+| REEDLINE-CONTACT | Combat design | [Replayed both turns](../../game/verification/arda-worlds/brinefall/reedline-contact.json). The old 20-tick contact needed a deliberate camera turn. Keep the connected drain. The 63 mm control recovered only two ticks, still outside the steering views. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SAFFRON-LOCKER | Level design · Gameplay QA | [Eight invisible A4 to C3 hits](../../game/verification/arda-worlds/dewpoint/next.json) survive a duel and a full roster. Test the east edge of the locker at (6, −16.5) against the −378, −432 and −450 mm witnesses. Preserve both passages, reverse shots, the latch and the missing vane. Begin with the [240 mm rear support trial](../../game/verification/arda-worlds/dewpoint/saffron-pilots.json). Author a visible fitting, check near contact and reversal at z = −17.6, then run dense room and recipient tests. |
-| REEDLINE-CONTACT | Combat design | Replay Cyan 8 vs Amber 6 with Cyan on mark B. The first sight tick moved from 143 to 442. Review the turn in play and protect the freight pocket, every C1 to A7 witness and both deck arrivals. |
+| COIL-LOCKERS | Level design · Gameplay QA | [Ten invisible occupied-room hits](../../game/verification/arda-worlds/brinefall/next.json) involve A8 to C8 at the small locker (0.125, −21.5) and A2 to crouched C2 at the rack (4, −16). Separate true wall occlusion from A1 standing in the sightline. Check adjacent and reverse damage, all 16 spawns, both tours and the umbrella yard. [The 99 and 57 mm paired extension](../../game/verification/arda-worlds/brinefall/coil-study.json) also blocked eight visible A1 to C8 witnesses and two A2 to standing C2 witnesses in the 17-angle grid. Test each corner separately. |
+| SAFFRON-PHONE | Rendering · Gameplay QA | Inspect [35 pre-existing narrow-screen misses](../../game/verification/arda-worlds/brinefall/edges.json) in A7 to C5, A5 to C5 and A8 to C4. Retain all six C8 to crouched A7 witnesses at 360 and confirm all 692 surviving targets at 800. |
 | CINDER-PHONE | Rendering · Gameplay QA | Assess the colour contrast and frame cost of vertical sampling on Cinder at 360 px. Recheck the +324 mm witness, all 380 retained hits and blocked directions. The 800 px image must remain unchanged. |
 | BREAKWATER-LOFT | Level design | Change the fore/aft placement, then reject a candidate immediately if either close approach stops early or any of the seven reciprocal 360 px shots loses its last pixel. |
 | INK-PHONE | Gameplay QA | The [23 narrow-frame misses](../../game/verification/arda-worlds/selvage/ink-cost.json) involve screen 2 for C5 to A5 and screen 0 for A4 to C6. Compare subpixel edges against the 800 px controls. Keep the delivery reader in place. |

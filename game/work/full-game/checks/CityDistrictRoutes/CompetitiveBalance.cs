@@ -5,7 +5,7 @@ internal static class CompetitiveBalance
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
-    // Accept only the recorded seat changes, solid terrace and gallery drain.
+    // Accept only the recorded seat changes, solid terrace, gallery drain and locker trap.
     // All other fields, including yaw and the authored paths, must match.
     private static bool SameLayout(string key, byte[] before, byte[] after)
     {
@@ -40,7 +40,16 @@ internal static class CompetitiveBalance
             }));
             return true;
         }
+        bool LockerTrap()
+        {
+            if (original?["blocks"] is not JsonArray blocks || blocks.Count != 16) return false;
+            blocks.Add(JsonSerializer.SerializeToNode(new {
+                id = "locker-drip-trap", kind = "furniture", x = 7.541, z = -17.0075, w = .2, d = .265, h = 1.85
+            }));
+            return true;
+        }
         var known = key switch {
+            "saffron-tideworks" => LockerTrap(),
             "reedline-conservatory" => GalleryDrain(),
             "marrakesh" => SolidTerrace(),
             "kiln-arcade" => Move("cyan", -16, 2.25, -16),

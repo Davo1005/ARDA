@@ -1,3 +1,4 @@
+import {withBrinefall} from "./brinefall.js";
 import {telltale} from "./telltale.js";
 import {withHandHoist} from "./vane.js";
 import {instance} from "../../depot/geometry.js";
@@ -31,4 +32,5 @@ const saltPans={...originalScene,telltale,
   explorePlace:{name:"Salt Pan Footbridge",x:-16.5,z:-12,yaw:-Math.PI/2,
     arrivalClue:"Cross the drying pans and look west from the deck for the sluice gates."}
 };
-export const worldScene=withHandHoist(addPanDial(withLandmark(addSaltGradingShed(saltPans,plan))));
+const equipped=withHandHoist(addPanDial(withLandmark(addSaltGradingShed(saltPans,plan))));
+export const worldScene=withBrinefall(equipped,plan);

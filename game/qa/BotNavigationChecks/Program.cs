@@ -117,6 +117,9 @@ if (args is ["--reedline-return", var reedBuild, var reedReport])
     return 0;
 }
 
+if (args is ["--locker-room-damage", var priorLocker, var newLocker, var lockerDamage])
+    return LockerRoomDamage.Write(priorLocker, newLocker, lockerDamage) ? 0 : 1;
+
 if (args is ["--reedline-room-damage", var priorNursery, var newNursery, var nurseryDamage])
     return ReedlineRoomDamage.Write(priorNursery, newNursery, nurseryDamage) ? 0 : 1;
 

@@ -114,6 +114,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Dewpoint](../game/verification/arda-worlds/dewpoint/README.md) gives Reedline two local, visible pieces of cover. A square drain meets the north end of Mist Gallery and a copper strip closes the west edge of the nursery shutter. Extending the gallery wall itself took 20 cm away from a narrow pocket and blocked legitimate fire from Cyan 1. The drain preserves that pocket and all sampled C1 to A7 hits. In the dense room test the new cover screens 100 invisible shots and 28 shots visible at one or both sizes. Preserve the new protection while reviewing the longer wait for Cyan 8 and Amber 6 to see each other on the way to opposite deck marks. The small-screen rendering experiment remains separate from the game.
 
+[Brinefall](../game/verification/arda-worlds/brinefall/README.md) places the brine collector 44 mm farther west than the first playable trial and increases its depth from 240 to 265 mm. The first shape hid six crouched A7 targets on a narrow screen while still allowing damage. The final position restores all six and keeps the 44 fully hidden A4 to C3 angles closed. Keep the 10 mm player-centre clearance at z = −17.6 and verify standing and crouched reversal after any movement change. The Reedline gallery drain stays in place. Changing its profile restored only two off-camera ticks between C8 and A6.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)
