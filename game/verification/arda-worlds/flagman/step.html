@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA / Switchyard · First sight</title>
+<style>
+:root{color-scheme:dark;--ink:#09181d;--panel:#10262e;--paper:#fff5dc;--edge:#39525a;--mint:#71e3d5;--amber:#ffbe65}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:12px clamp(12px,3vw,34px) 36px}
+nav,header,.links,.line,.readout,.group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--edge);padding:10px 0 16px}nav b{margin-right:auto}
+a{color:var(--mint);text-underline-offset:4px}
+header{justify-content:space-between;align-items:flex-start;padding:27px 0 16px}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,59px);letter-spacing:-.05em;line-height:1.08}
+h2{font-size:22px;letter-spacing:-.025em}
+p{color:#c8dadd;max-width:70ch;margin:8px 0 14px}
+small,nav b,.eyebrow{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--amber)}
+.tag{background:#382e20;color:#ffd598;padding:8px 12px;border-left:3px solid var(--amber)}
+.filters,.plot,.photos{display:grid;gap:14px}
+.filters{grid-template-columns:repeat(4,1fr)}
+select,button{font:inherit;border:1px solid var(--edge);border-radius:6px;background:var(--panel);color:var(--paper);cursor:pointer;padding:9px;min-height:44px}
+select{display:block;width:100%;margin-top:5px}
+label{font-size:14px;color:#d6e6e6;min-width:0}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.plot{margin:15px 0 26px;background:var(--panel);border:1px solid var(--edge);padding:15px;border-radius:10px}
+.readout{align-items:flex-start;justify-content:space-between;gap:12px}
+.readout b{display:block;font-size:clamp(18px,2.5vw,26px);font-variant-numeric:tabular-nums}
+.readout span{font-size:13px;color:#bed2d5}
+.key{display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:6px;background:var(--mint)}
+.body{background:var(--amber)}
+#chart{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(1px,.33vw,5px);height:140px;align-items:stretch;background:repeating-linear-gradient(0deg,#ffffff16 0 1px,transparent 1px 25%);border-bottom:1px solid #698086}
+.bar{display:flex;align-items:end;justify-content:center;cursor:pointer;gap:1px}
+.bar i{width:45%;display:block}
+.bar i+i{background:var(--mint)}
+.bar[data-on]{background:#ffffff17;outline:1px solid #f6f1c4;border-radius:3px 3px 0 0}
+#tick{accent-color:var(--amber);width:100%;margin:0;cursor:pointer;min-height:30px}
+.line{justify-content:space-between;gap:6px}
+#onset{font-variant-numeric:tabular-nums;margin:0}
+.photos{grid-template-columns:1fr 1fr;margin-top:16px}
+figure{margin:0;min-width:0}
+.frame{position:relative;display:block;background:#13292f}
+.frame img{display:block;width:100%}
+.frame i{position:absolute;outline:1px solid var(--amber);pointer-events:none}
+figcaption{margin:8px 0;color:var(--paper);font-size:14px}
+.links{margin:20px 0;padding:16px 0;border-top:1px solid var(--edge)}
+#photoChoice{width:auto;max-width:100%;font-size:15px}
+@media(max-width:720px){.group{gap:5px}.group button{flex:1;padding:4px;font-size:13px}.filters{grid-template-columns:1fr 1fr;gap:10px}.photos{grid-template-columns:1fr}.readout{display:grid;grid-template-columns:1fr 1fr}nav{gap:10px}header{padding:18px 0 12px}.plot{padding:10px}#chart{height:100px}button,select{font-size:14px;padding:7px}select{max-width:100%}}
+</style>
+<main>
+<nav><b>ARDA / Flagman</b><a href="index.html">Yard album</a><a href="README.md">Test results</a></nav>
+<header><div><div class="eyebrow">Switchyard · 60 ticks per second</div><h1>Across the tracks</h1></div><div class="tag">576 matched views per release</div></header>
+<p>Start on the Cyan side. At 432 mm, the small screen shows a trace of Amber 5, loses it for two ticks and recovers it on the third. Try the other direction. Each shot starts from a fresh copy of that moment.</p>
+<div class="filters">
+<label>Shooter → target<select id="dir"><option value="c5">C5 → A5</option><option value="a5">A5 → C5</option></select></label>
+<label>Offset<select id="offset"><option>432</option><option>378</option><option>360</option></select></label>
+<label>Shooter / target<select id="stance"><option value="SS">Stand / stand</option><option value="SC">Stand / crouch</option><option value="CS">Crouch / stand</option><option value="CC">Crouch / crouch</option></select></label>
+<label>Frame and smoothing<select id="display"><option value="360-on">360 × 204 · on</option><option value="800-off">800 × 450 · off</option></select></label>
+</div>
+<section class="plot" aria-label="Target visibility">
+<div class="readout" aria-live="polite"><div><span>Tick and time</span><b id="at"></b></div><div><span>Shot result</span><b id="shot"></b></div><div><span><i class="key body"></i>Body mask</span><b id="alpha"></b></div><div><span><i class="key"></i>Colour on body</span><b id="rgb"></b></div></div>
+<div id="chart" aria-hidden="true"></div>
+<input type="range" min="0" max="15" value="0" id="tick" aria-label="Measured tick">
+<div class="line"><span>0 ms</span><span>250 ms</span></div>
+<div class="group"><button id="first">First hit</button><button id="stable">Sustained colour</button></div>
+<p id="onset"></p>
+</section>
+<h2>Standing views</h2>
+<p id="note"></p>
+<div class="group" id="picks" aria-label="Available photographs"></div>
+<div class="photos">
+<figure><a id="old" class="frame"><img alt="Sidelight"></a><figcaption></figcaption></figure>
+<figure><a id="new" class="frame"><img alt="Flagman"></a><figcaption></figcaption></figure>
+</div>
+<p>Both releases gave the same counts. The body mask excludes shadows. Colour measures the pixels that change on the body when we hide the player. A few pixels can be too faint to recognise. Remote players use the game’s 20 Hz updates. The 360 mm control photographs cover standing players only.</p>
+<div class="links"><a href="switchyard-step.json">Visibility summary</a><a href="switchyard-frames.json">Frame data</a><a href="after-switchyard-step.json">Shot results</a></div>
+</main>
+<script>
+const data={"rows":{"360-on":{"a5/SS/-360":[[12,12],[12,12],[22,20],[26,23],[26,25],[30,30],[106,102],[122,115],[174,166],[174,174],[174,173],[226,224],[226,224],[242,240],[242,241],[240,239]],"a5/SS/-378":[[16,13],[16,13],[20,19],[24,20],[24,22],[36,32],[104,100],[116,115],[172,169],[172,169],[172,167],[224,219],[224,223],[244,238],[246,239],[244,238]],"a5/SS/-432":[[64,57],[12,11],[16,16],[20,19],[30,27],[34,34],[98,92],[158,147],[158,155],[158,154],[208,203],[210,209],[254,250],[258,253],[272,269],[272,269]],"c5/SS/360":[[0,0],[0,0],[0,0],[20,16],[28,26],[28,27],[106,103],[114,109],[170,160],[170,168],[170,169],[222,219],[222,222],[232,228],[236,229],[244,240]],"c5/SS/378":[[0,0],[0,0],[0,0],[20,15],[28,25],[40,37],[108,104],[118,111],[170,160],[170,166],[170,166],[222,218],[222,221],[234,230],[236,231],[244,238]],"c5/SS/432":[[52,42],[0,0],[0,0],[20,16],[42,36],[42,38],[110,101],[162,145],[166,159],[166,158],[214,204],[218,209],[262,253],[262,258],[272,267],[272,265]],"a5/CC/-378":[[16,13],[16,13],[20,20],[24,24],[24,24],[32,27],[78,76],[94,92],[140,134],[140,136],[140,139],[140,137],[180,176],[182,180],[182,179],[182,180]],"a5/CC/-432":[[64,56],[12,10],[12,12],[16,16],[30,27],[30,30],[74,70],[118,110],[126,122],[126,122],[126,124],[154,148],[168,166],[168,166],[168,166],[204,195]],"a5/CS/-378":[[12,10],[12,10],[16,15],[24,22],[28,26],[38,36],[104,97],[120,115],[170,164],[176,173],[176,175],[176,174],[228,220],[230,227],[230,229],[230,229]],"a5/CS/-432":[[64,52],[8,8],[16,13],[20,17],[32,29],[32,30],[98,95],[154,145],[158,157],[162,153],[162,157],[194,186],[216,214],[216,212],[216,212],[260,255]],"a5/SC/-378":[[16,15],[16,14],[20,19],[24,23],[28,25],[38,35],[84,82],[96,91],[140,134],[140,138],[140,139],[182,180],[182,181],[206,202],[208,204],[212,207]],"a5/SC/-432":[[68,60],[12,12],[16,16],[20,19],[32,30],[32,32],[78,78],[124,121],[124,124],[128,126],[164,160],[170,170],[206,203],[208,206],[224,219],[224,222]],"c5/CC/378":[[0,0],[0,0],[0,0],[16,15],[28,26],[44,35],[88,82],[96,91],[138,131],[138,136],[138,136],[138,136],[178,170],[180,176],[180,178],[180,180]],"c5/CC/432":[[52,44],[0,0],[0,0],[20,17],[48,38],[48,44],[92,83],[134,124],[138,132],[138,133],[138,135],[166,158],[178,177],[180,177],[180,177],[218,214]],"c5/CS/378":[[0,0],[0,0],[0,0],[24,19],[32,31],[44,42],[108,104],[120,112],[170,150],[176,169],[176,171],[176,169],[228,216],[230,225],[230,228],[230,225]],"c5/CS/432":[[52,47],[0,0],[0,0],[16,16],[46,42],[46,44],[110,99],[166,151],[166,157],[170,160],[170,158],[204,185],[224,211],[226,215],[226,216],[272,255]],"c5/SC/378":[[0,0],[0,0],[4,4],[20,19],[32,32],[44,42],[90,88],[96,93],[136,134],[140,137],[140,139],[182,180],[182,181],[196,194],[198,196],[210,207]],"c5/SC/432":[[56,50],[0,0],[0,0],[16,14],[44,34],[46,41],[90,87],[132,124],[136,131],[136,130],[176,173],[178,175],[214,207],[214,212],[228,227],[228,226]]},"800-off":{"a5/SS/-360":[[9,9],[9,9],[16,16],[26,26],[37,37],[56,56],[138,138],[195,195],[307,307],[361,361],[447,447],[564,564],[669,669],[708,708],[741,741],[747,747]],"a5/SS/-378":[[10,10],[10,10],[18,18],[29,29],[40,40],[49,49],[113,113],[223,223],[282,282],[373,373],[425,425],[540,540],[647,647],[720,720],[747,747],[750,750]],"a5/SS/-432":[[12,12],[12,12],[14,14],[23,23],[34,34],[53,53],[123,123],[179,179],[292,292],[349,349],[433,433],[551,551],[656,656],[699,699],[728,728],[737,737]],"c5/SS/360":[[0,0],[0,0],[3,3],[12,12],[32,32],[61,61],[150,150],[207,207],[319,319],[372,372],[461,461],[581,581],[683,683],[710,710],[730,730],[747,747]],"c5/SS/378":[[0,0],[0,0],[3,3],[18,18],[38,38],[53,53],[170,170],[233,233],[292,292],[384,384],[439,439],[554,554],[660,660],[715,715],[738,738],[751,751]],"c5/SS/432":[[0,0],[0,0],[3,3],[12,12],[29,29],[59,59],[133,133],[189,189],[305,305],[363,363],[447,447],[566,566],[671,671],[700,700],[730,730],[742,742]],"a5/CC/-378":[[10,10],[10,10],[19,19],[30,30],[42,42],[51,51],[102,102],[187,187],[232,232],[278,278],[312,312],[344,344],[394,394],[441,441],[485,485],[525,525]],"a5/CC/-432":[[13,13],[13,13],[15,15],[24,24],[35,35],[55,55],[111,111],[154,154],[198,198],[241,241],[314,314],[345,345],[403,403],[447,447],[492,492],[527,527]],"a5/CS/-378":[[9,9],[9,9],[17,17],[28,28],[39,39],[48,48],[110,110],[221,221],[277,277],[335,335],[371,371],[408,408],[479,479],[536,536],[591,591],[642,642]],"a5/CS/-432":[[11,11],[11,11],[13,13],[22,22],[33,33],[52,52],[120,120],[176,176],[233,233],[290,290],[378,378],[413,413],[493,493],[549,549],[605,605],[653,653]],"a5/SC/-378":[[10,10],[10,10],[19,19],[30,30],[42,42],[51,51],[102,102],[187,187],[234,234],[311,311],[346,346],[439,439],[524,524],[591,591],[623,623],[625,625]],"a5/SC/-432":[[13,13],[13,13],[15,15],[25,25],[35,35],[55,55],[112,112],[156,156],[243,243],[286,286],[353,353],[447,447],[527,527],[573,573],[604,604],[616,616]],"c5/CC/378":[[0,0],[0,0],[3,3],[17,17],[40,40],[55,55],[147,147],[196,196],[242,242],[289,289],[322,322],[354,354],[404,404],[449,449],[494,494],[534,534]],"c5/CC/432":[[0,0],[0,0],[3,3],[12,12],[31,31],[61,61],[121,121],[165,165],[209,209],[254,254],[329,329],[359,359],[416,416],[460,460],[504,504],[540,540]],"c5/CS/378":[[0,0],[0,0],[2,2],[19,19],[40,40],[56,56],[174,174],[237,237],[295,295],[353,353],[388,388],[426,426],[496,496],[553,553],[609,609],[660,660]],"c5/CS/432":[[0,0],[0,0],[2,2],[12,12],[31,31],[61,61],[136,136],[193,193],[250,250],[307,307],[395,395],[430,430],[510,510],[567,567],[623,623],[671,671]],"c5/SC/378":[[0,0],[0,0],[3,3],[18,18],[42,42],[57,57],[149,149],[198,198],[245,245],[323,323],[360,360],[453,453],[538,538],[589,589],[609,609],[624,624]],"c5/SC/432":[[0,0],[0,0],[3,3],[13,13],[31,31],[62,62],[122,122],[165,165],[253,253],[299,299],[367,367],[461,461],[541,541],[577,577],[607,607],[620,620]]}},"shots":{"a5/SS/-360":[null,"c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5"],"a5/SS/-378":["c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5"],"a5/SS/-432":["c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5"],"c5/SS/360":[null,"a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5"],"c5/SS/378":["a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5"],"c5/SS/432":["a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5"],"a5/CC/-378":["c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5"],"a5/CC/-432":["c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5"],"a5/CS/-378":["c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5"],"a5/CS/-432":["c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5"],"a5/SC/-378":["c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5"],"a5/SC/-432":["c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5","c5"],"c5/CC/378":["a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5"],"c5/CC/432":["a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5"],"c5/CS/378":["a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5"],"c5/CS/432":["a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5"],"c5/SC/378":["a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5"],"c5/SC/432":["a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5","a5"]},"photos":[{"mode":"360-on","sh":"a5","offsetMm":-360,"tick":0,"images":{"before":"photos/before-360-on-a5--360-t00.png","after":"photos/after-360-on-a5--360-t00.png"}},{"mode":"360-on","sh":"a5","offsetMm":-360,"tick":1,"images":{"before":"photos/before-360-on-a5--360-t01.png","after":"photos/after-360-on-a5--360-t01.png"}},{"mode":"360-on","sh":"a5","offsetMm":-360,"tick":15,"images":{"before":"photos/before-360-on-a5--360-t15.png","after":"photos/after-360-on-a5--360-t15.png"}},{"mode":"360-on","sh":"a5","offsetMm":-378,"tick":0,"images":{"before":"photos/before-360-on-a5--378-t00.png","after":"photos/after-360-on-a5--378-t00.png"}},{"mode":"360-on","sh":"a5","offsetMm":-378,"tick":15,"images":{"before":"photos/before-360-on-a5--378-t15.png","after":"photos/after-360-on-a5--378-t15.png"}},{"mode":"360-on","sh":"a5","offsetMm":-432,"tick":0,"images":{"before":"photos/before-360-on-a5--432-t00.png","after":"photos/after-360-on-a5--432-t00.png"}},{"mode":"360-on","sh":"a5","offsetMm":-432,"tick":15,"images":{"before":"photos/before-360-on-a5--432-t15.png","after":"photos/after-360-on-a5--432-t15.png"}},{"mode":"360-on","sh":"c5","offsetMm":360,"tick":0,"images":{"before":"photos/before-360-on-c5-360-t00.png","after":"photos/after-360-on-c5-360-t00.png"}},{"mode":"360-on","sh":"c5","offsetMm":360,"tick":1,"images":{"before":"photos/before-360-on-c5-360-t01.png","after":"photos/after-360-on-c5-360-t01.png"}},{"mode":"360-on","sh":"c5","offsetMm":360,"tick":2,"images":{"before":"photos/before-360-on-c5-360-t02.png","after":"photos/after-360-on-c5-360-t02.png"}},{"mode":"360-on","sh":"c5","offsetMm":360,"tick":3,"images":{"before":"photos/before-360-on-c5-360-t03.png","after":"photos/after-360-on-c5-360-t03.png"}},{"mode":"360-on","sh":"c5","offsetMm":378,"tick":2,"images":{"before":"photos/before-360-on-c5-378-t02.png","after":"photos/after-360-on-c5-378-t02.png"}},{"mode":"360-on","sh":"c5","offsetMm":378,"tick":3,"images":{"before":"photos/before-360-on-c5-378-t03.png","after":"photos/after-360-on-c5-378-t03.png"}},{"mode":"360-on","sh":"c5","offsetMm":432,"tick":0,"images":{"before":"photos/before-360-on-c5-432-t00.png","after":"photos/after-360-on-c5-432-t00.png"}},{"mode":"360-on","sh":"c5","offsetMm":432,"tick":2,"images":{"before":"photos/before-360-on-c5-432-t02.png","after":"photos/after-360-on-c5-432-t02.png"}},{"mode":"360-on","sh":"c5","offsetMm":432,"tick":3,"images":{"before":"photos/before-360-on-c5-432-t03.png","after":"photos/after-360-on-c5-432-t03.png"}},{"mode":"800-off","sh":"a5","offsetMm":-360,"tick":0,"images":{"before":"photos/before-800-off-a5--360-t00.png","after":"photos/after-800-off-a5--360-t00.png"}},{"mode":"800-off","sh":"a5","offsetMm":-360,"tick":1,"images":{"before":"photos/before-800-off-a5--360-t01.png","after":"photos/after-800-off-a5--360-t01.png"}},{"mode":"800-off","sh":"a5","offsetMm":-360,"tick":15,"images":{"before":"photos/before-800-off-a5--360-t15.png","after":"photos/after-800-off-a5--360-t15.png"}},{"mode":"800-off","sh":"a5","offsetMm":-378,"tick":0,"images":{"before":"photos/before-800-off-a5--378-t00.png","after":"photos/after-800-off-a5--378-t00.png"}},{"mode":"800-off","sh":"a5","offsetMm":-378,"tick":15,"images":{"before":"photos/before-800-off-a5--378-t15.png","after":"photos/after-800-off-a5--378-t15.png"}},{"mode":"800-off","sh":"a5","offsetMm":-432,"tick":0,"images":{"before":"photos/before-800-off-a5--432-t00.png","after":"photos/after-800-off-a5--432-t00.png"}},{"mode":"800-off","sh":"a5","offsetMm":-432,"tick":15,"images":{"before":"photos/before-800-off-a5--432-t15.png","after":"photos/after-800-off-a5--432-t15.png"}},{"mode":"800-off","sh":"c5","offsetMm":360,"tick":0,"images":{"before":"photos/before-800-off-c5-360-t00.png","after":"photos/after-800-off-c5-360-t00.png"}},{"mode":"800-off","sh":"c5","offsetMm":360,"tick":1,"images":{"before":"photos/before-800-off-c5-360-t01.png","after":"photos/after-800-off-c5-360-t01.png"}},{"mode":"800-off","sh":"c5","offsetMm":360,"tick":2,"images":{"before":"photos/before-800-off-c5-360-t02.png","after":"photos/after-800-off-c5-360-t02.png"}},{"mode":"800-off","sh":"c5","offsetMm":378,"tick":1,"images":{"before":"photos/before-800-off-c5-378-t01.png","after":"photos/after-800-off-c5-378-t01.png"}},{"mode":"800-off","sh":"c5","offsetMm":378,"tick":2,"images":{"before":"photos/before-800-off-c5-378-t02.png","after":"photos/after-800-off-c5-378-t02.png"}},{"mode":"800-off","sh":"c5","offsetMm":432,"tick":1,"images":{"before":"photos/before-800-off-c5-432-t01.png","after":"photos/after-800-off-c5-432-t01.png"}},{"mode":"800-off","sh":"c5","offsetMm":432,"tick":2,"images":{"before":"photos/before-800-off-c5-432-t02.png","after":"photos/after-800-off-c5-432-t02.png"}}]};
+const el=id=>document.getElementById(id),val=id=>el(id).value;
+const bars=Array.from({length:16},(_,i)=>{
+ const b=document.createElement("div");
+ b.className="bar";b.innerHTML='<i class="body"></i><i></i>';
+ b.onclick=()=>choose(i);el("chart").append(b);return b;
+});
+let counts,shots,pictures;
+function choose(i){
+ el("tick").value=i;
+ el("at").textContent=i+" · "+Math.round(i*1000/60)+" ms";
+ el("shot").textContent=shots[i]?"Hit "+shots[i].toUpperCase():"Blocked";
+ el("alpha").textContent=counts[i][0]+" px";el("rgb").textContent=counts[i][1]+" px";
+ bars.forEach((b,j)=>b.toggleAttribute("data-on",j===i));
+ const photo=pictures.reduce((a,b)=>Math.abs(b.tick-i)<Math.abs(a.tick-i)?b:a);
+ el("note").textContent=(val("stance")==="SS"&&photo.tick===i?"Selected view":"Nearest standing pair")+" · tick "+photo.tick+" · "+(photo.mode==="800-off"?"800 × 450":"360 × 204");
+ for(const button of el("picks").children)button.disabled=+button.value===photo.tick&&photo.tick===i&&val("stance")==="SS";
+ for(const [id,phase,name] of [["old","before","Sidelight"],["new","after","Flagman"]]){
+  const link=el(id),img=link.querySelector("img");
+  link.href=img.src=photo.images[phase];
+  img.alt=name+" · "+photo.sh.toUpperCase()+" · "+photo.offsetMm+" mm · tick "+photo.tick;
+  link.nextElementSibling.textContent=img.alt;
+ }
+}
+function refresh(){
+ const mode=val("display"),sh=val("dir"),offset=Number(val("offset"))*(sh==="a5"?-1:1);
+ el("stance").disabled=Math.abs(offset)===360;
+ if(el("stance").disabled)el("stance").value="SS";
+ const key=sh+"/"+val("stance")+"/"+offset;
+ counts=data.rows[mode][key];shots=data.shots[key];
+ pictures=data.photos.filter(p=>p.mode===mode&&p.sh===sh&&p.offsetMm===offset);
+ el("picks").replaceChildren(...pictures.map(p=>{
+  const b=document.createElement("button");b.textContent="Tick "+p.tick;b.value=p.tick;
+  b.onclick=()=>{el("stance").value="SS";refresh();choose(p.tick);};return b;
+ }));
+ const max=Math.max(1,...counts.flat());
+ bars.forEach((b,i)=>counts[i].forEach((n,j)=>b.children[j].style.height=(n?Math.max(2,100*n/max):0)+"%"));
+ const hit=shots.findIndex(Boolean),stable=counts.map(r=>r[1]).lastIndexOf(0)+1;
+ el("first").onclick=()=>choose(hit);el("stable").onclick=()=>choose(stable);
+ el("onset").textContent="Signed offset "+(offset>0?"+":"")+offset+" mm · First hit at tick "+hit+" · Continuous colour from tick "+stable;
+ choose(+val("tick"));
+}
+el("tick").oninput=()=>choose(+val("tick"));
+document.querySelectorAll("select").forEach(el=>el.onchange=refresh);
+refresh();
+</script>

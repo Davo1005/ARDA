@@ -27,6 +27,34 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Flagman checks
+
+[Switchyard](../game/verification/arda-worlds/flagman/README.md) keeps the key `depot`. The two drawer meshes inherit the east service benches in `assets/depot/semaphore.js`. The four low views in `frontline-tour.js` start and end at Tram interlock. Only the depot revision changed.
+
+Use the [Waybill setup](#waybill-checks) with Sidelight (`553f0420`) published to `.local-check/old` and Flagman to `.local-check/review`. Start isolated profiles on 6101 and 6103. The [native fixture](../game/qa/SwitchyardStep/README.md) needs the .NET 10 SDK, Python 3 and Node 22.13 or newer. Browser checks use Chrome, Playwright and Pillow. Run from the Flagman root.
+
+```powershell
+$report = '.local-check/flagman-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/SwitchyardStep/run.py before .local-check/old $report Sidelight
+python game/qa/SwitchyardStep/run.py after .local-check/review $report Flagman
+python game/verification/arda-worlds/flagman/source/run.py "$report/views" $old "$report/sealed/before-switchyard-frames.json.gz" $new "$report/sealed/after-switchyard-frames.json.gz"
+python game/qa/flagman_check.py $old $new "$report/stamps"
+python game/qa/flagman_tour_check.py $new "$report/panels"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --switchyard
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --switchyard-return --sheltered .local-check/review "$report/switchyard-return.json"
+dotnet $runner --switchyard-sight .local-check/review "$report/cover-approaches.json"
+dotnet $runner --switchyard-room-damage .local-check/old .local-check/review "$report/room-damage.json"
+dotnet $runner --switchyard-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight depot .local-check/old .local-check/review "$report/sight.json"
+```
+
+Open [the album](../game/verification/arda-worlds/flagman/index.html) and [the two sight lines](../game/verification/arda-worlds/flagman/step.html) directly from a local checkout. Frame 0 is stationary. Tick 1 is the first simulated step. A5 and C5 move in separate trials. Keep the 360 mm chord separate from the 378 and 432 mm tangent shots. Switchyard inspection timings include a one-pixel readback on both builds to resolve short submissions.
+
 ### Sidelight checks
 
 [Rosevault](../game/verification/arda-worlds/sidelight/README.md) uses the existing key `yerevan`. The ticket punch and gate are `frontline-screen-3` and `frontline-screen-5` in `assets/worlds/yerevan/platform-barriers.js`. The last two stops in `platformViews` in `frontline-tour.js` explain the opposite faces. The camera positions stay fixed.

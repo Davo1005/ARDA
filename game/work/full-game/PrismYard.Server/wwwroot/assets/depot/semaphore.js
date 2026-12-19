@@ -1,5 +1,5 @@
 import {fitShields,repairMaterials,withBoardingMarks} from "./boarding.js";
-import {box, strut} from "./geometry.js";
+import {box, mesh, strut} from "./geometry.js";
 import {panel} from "./panel.js";
 
 const brass="foBrass",ink="foInk",cream="foIvory",steel="flSteel",iron="flIron";
@@ -130,6 +130,95 @@ function fitSemaphore(m,models){
   departure(m);
 }
 
+// The tool drawers face one another across the east aisle. Keep the enamel
+// within the existing lip, below the louvres and behind the handles.
+function signalLockers(scene){
+  const meshes=[...scene.meshes],instances=[...scene.instances];
+  for(const base of scene.instances){
+    if(base.mesh!=="service-bench" || base.position[0]<0)continue;
+    const crew=base.position[2]<0, sign=crew?1:-1;
+    const m=mesh(crew?"crew-pennant":"sorting-camera");
+    const p=panel(m,([x,y,z])=>[-sign*x,y,sign*z],sign);
+    for(const x of [-.98,0,.98]){
+      p.rect(ink,x,.623,.774,.838,.602);
+      p.rect(crew?gold:steel,x,.623,.776,.807,.572);
+      p.rect(crew?rim:iron,x,.623,.778,.772,.537);
+      for(const s of [-1,1])p.disk(ink,x+s*.35,.855,.78,.017,6);
+    }
+    if(crew)signalLamp(p);
+    else inspectionEye(p);
+    pennant(p,crew);
+    branchPlate(p,crew);
+    meshes.push(m);
+    instances.push({...base,mesh:m.id});
+  }
+  return {...scene,meshes,instances};
+}
+
+// A brass carrying loop and wire guard surround the signalman's oil lamp.
+function signalLamp(p){
+  const x=-.98;
+  p.band(brass,x,.759,.105,.082,.78,.783,16);
+  p.rect(ink,x,.59,.782,.345,.316);
+  p.rect("tramRed",x,.58,.784,.292,.242);
+  p.rect(amber,x,.58,.786,.239,.208);
+  p.patch(cream,[[x-.059,.512,.788],[x+.064,.512,.788],[x+.041,.619,.788],[x-.012,.671,.788],[x-.046,.585,.788]]);
+  for(const s of [-1,1]){
+    p.brace(brass,x+s*.189,.45,x+s*.148,.714,.027,.789);
+    p.brace(ink,x+s*.138,.476,x-s*.134,.686,.016,.79);
+  }
+  for(const y of [.444,.704])p.rect(brass,x,y,.792,.41,.047);
+  p.rect(ink,x,.757,.79,.241,.06);
+  p.rect(gold,x,.764,.792,.169,.014);
+}
+
+function inspectionEye(p){
+  const x=-.98,y=.621;
+  p.disk(ink,x,y,.781,.238,20);
+  p.disk(steel,x,y,.783,.201,20);
+  p.disk("flGlow",x,y,.785,.16,16);
+  p.disk(ink,x,y,.787,.112,16);
+  p.disk(cream,x-.054,y+.064,.789,.027,8);
+  for(const s of [-1,1]){
+    p.rect("flGlow",x+s*.269,y,.789,.038,.115);
+    p.rect(ink,x+s*.267,y+.113,.787,.087,.032);
+  }
+}
+
+function pennant(p,crew){
+  // The original release signal is a swallowtail with a repaired upper tip.
+  // The camera reads the two halves of its silhouette as separate objects.
+  const cloth=crew?red:steel, trim=crew?cream:"flGlow";
+  p.brace(ink,-.289,.403,-.289,.828,.058,.781);
+  p.brace(brass,-.29,.402,-.29,.827,.031,.784);
+  p.disk(gold,-.29,.839,.786,.035,8);
+  p.patch(cloth,[[-.262,.667,.785],[.148,.65,.785],[.329,.799,.785],[-.262,.817,.785]]);
+  p.patch(cloth,[[-.262,.491,.785],[.317,.482,.785],[.148,.65,.785],[-.262,.667,.785]]);
+  for(const x of [-.169,-.08])p.brace(trim,x,.495,x,.809,.037,.787);
+  if(crew){
+    p.patch("tramRed",[[.09,.699,.788],[.202,.692,.788],[.331,.799,.788],[.102,.803,.788]]);
+    for(const x of [.116,.155,.194])p.brace(cream,x,.667,x-.008,.726,.012,.791);
+    for(const y of [.536,.761])p.rect(gold,-.269,y,.789,.082,.035);
+  }else{
+    p.rect(ink,.02,.66,.789,.69,.044);
+    p.rect("flGlow",.02,.66,.792,.704,.015);
+    for(const s of [-1,1])p.rect("flLamp",.301,.65+s*.106,.793,.038,.042);
+  }
+}
+
+function branchPlate(p,crew){
+  const x=.98;
+  p.rect(ink,x,.619,.781,.635,.432);
+  rails(p,x,.607,.783,.31);
+  if(crew){
+    p.disk(amber,x,.772,.789,.052,12);
+    p.brace(cream,x-.263,.745,x-.215,.745,.018,.788);
+    p.brace(cream,x+.263,.745,x+.215,.745,.018,.788);
+  }else{
+    for(const s of [-1,1])p.brace(red,x-.213,.616+s*.166,x+.213,.616-s*.166,.049,.791);
+  }
+}
+
 export function withSemaphore(scene){
-  return withBoardingMarks({...scene,fitSemaphore,materials:{...scene.materials,...colours,...repairMaterials}});
+  return withBoardingMarks({...signalLockers(scene),fitSemaphore,materials:{...scene.materials,...colours,...repairMaterials}});
 }

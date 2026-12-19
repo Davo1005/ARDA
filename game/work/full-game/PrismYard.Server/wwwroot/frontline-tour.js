@@ -213,6 +213,22 @@ const coverViews={
 // Aim at the server solid, so each face stays framed from the selected side.
 export function platformViews(world,scene,relay,reverse){
   if(!relay)return [];
+  if(world==="depot"){
+    const stop=(name,x,z,yaw,clue)=>({
+      name,action:name,x,z,yaw,lowPanel:true,arrivalClue:name+" · "+clue
+    });
+    const circuit=[
+      stop("Hand switch",-10.47,0,Math.PI/2,
+        "The drivers threw the points by hand. Follow the two gold rails to the flag locker."),
+      stop("Flag locker",10.5,-.31,Math.PI,
+        "Three stitches hold the upper tip of the red flag. The lamp and twin rails marked the last tram out."),
+      stop("Track reader",10.47,0,-Math.PI/2,
+        "The reader still shows two red stops. The crew joined the circuits with gold leads under its eye."),
+      stop("Flag scan",10.5,.31,0,
+        "The blue sweep splits the flag in two. The machine has crossed out the route beside it.")
+    ];
+    return [relay,...(reverse?circuit.reverse():circuit)];
+  }
   if(world==="seoul"){
     const stop=(name,x,z,yaw,clue,lowPanel=true)=>({
       name,action:name,x,z,yaw,lowPanel,arrivalClue:name+" · "+clue
@@ -381,7 +397,7 @@ export function coverView(world,scene){
   if(!entry || !scene?.frontline)return null;
   // A binding can widen cover without moving the labels at the centre of the picture.
   const [x,z,index,name,detail,focusX,focusZ]=entry;
-  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring",lisbon:"Aid chest",marrakesh:"Dyed screens",montreal:"First aid","rio-de-janeiro":"Speakers",seoul:"Kiln vents"}[world];
+  const action={depot:"Interlock",stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring",lisbon:"Aid chest",marrakesh:"Dyed screens",montreal:"First aid","rio-de-janeiro":"Speakers",seoul:"Kiln vents"}[world];
   const target=scene.frontline.cover[index];
   if(!target)return null;
   return {x,z,yaw:Math.atan2((focusX??target.x)-x,(focusZ??target.z)-z),name,action,arrivalClue:name+" · "+detail};

@@ -1040,11 +1040,17 @@ SWITCHYARD-EAST closed the 360 mm line in both directions between the two fifth 
 
 ROSEVAULT-STEP measured A3 as C1 stepped left and right. [Compare body masks and natural colour](../../game/verification/arda-worlds/sidelight/step.html) with the actual player who took the hit. Every moving sample hit A3. The client poses use a regular stream of 20 snapshots per second. Timing on a poor connection remains unmeasured. The [ticket and gate](../../game/verification/arda-worlds/sidelight/index.html) link the porters’ ridge stamp to the erased fourth pulse. Both bindings and all station walks remain intact.
 
+## Flagman · Switchyard
+
+[Follow the crew pennant](../../game/verification/arda-worlds/flagman/index.html) from the manual switch to the scanner. The optional four stops start at the tram interlock and reverse with the crossing. Both approaches passed keyboard, touch emulation, magnification, postcards and return checks. No collider or audio setting changed.
+
+SWITCHYARD-VISIBILITY measured [both shooters](../../game/verification/arda-worlds/flagman/step.html) over 16 ticks. All 576 paired measurements and 4,424 shots agreed. Amber sees Cyan immediately. In the reverse direction the 378 and 432 mm hits precede sustained colour by 2–3 ticks. The 360 mm shot closes at spawn and on return, then opens on the first eastward tick. The 32 tracks, 68 rail returns, four reverse walks and both 494-tick patrol legs matched. [Checks and remaining limits](../../game/verification/arda-worlds/flagman/README.md).
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SWITCHYARD-VISIBILITY | Navigation · Gameplay QA | Start with [the signed 378 and 432 mm shots](../../game/verification/arda-worlds/turnback/switchyard-sight.json). Find the first visible player pixels from both fifth seats in motion. Preserve the 360 mm closure, 32 tracks, 68 returns, both 494-tick legs and all four exact reverse walks. Reject any new hit or redirected shot. |
 | ROSEVAULT-DELAY | Gameplay QA · Rendering | Use [the recorded sidesteps](../../game/verification/arda-worlds/sidelight/step.html) with a delayed or dropped C1 update. Compare the first sustained colour on each side with the ideal 20 Hz client and the authoritative shot time. Preserve every recipient, both bindings and the full station walk. |
 | COIL-FOOT | Rendering · Gameplay QA | Recheck the [31 isolated poses](../../game/verification/arda-worlds/sightglass/corner.json) while moving past the locker. Separate player colour from shadows. Reject any sight through solid cover. Retain the narrow west aisle, both guards, all 28 A1 and four A2 controls, the +410 mm smoothed duel and both patrols. |
+| SWITCHYARD-FLICKER | Rendering · Gameplay QA | Replay [the 432 mm step](../../game/verification/arda-worlds/flagman/step.html) at 360 × 204 with smoothing both off and on. Separate edge sampling from camera motion on ticks 0–3. Keep the blocked 360 mm spawn shot, all recipients, patrols and return tracks. Check a physical handset before changing smoothing defaults. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |

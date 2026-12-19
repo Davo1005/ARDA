@@ -148,6 +148,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Sidelight](../game/verification/arda-worlds/sidelight/README.md) connects Rosevault’s luggage stamp to the ticket punch and scanner. Keep both west bindings. When C1 steps out of the way, C5 first sees a sliver of A3 while still aiming at A7. The [recording](../game/verification/arda-worlds/sidelight/step.html) distinguishes the server position, the position drawn between network updates and the player actually damaged. It measures an ideal delivery schedule. It gives no basis to change friendly collision or damage rules.
 
+[Flagman](../game/verification/arda-worlds/flagman/README.md) tells the last tram story on two existing Switchyard drawers. The optional interlock loop leaves the main crossing and the crew and machine walks intact. Keep the reader collision from Turnback. [The moving check](../game/verification/arda-worlds/flagman/step.html) shows that the 360 mm block holds at spawn and releases on the first eastward step. At 432 mm, a brief flash on the small display precedes two blank ticks. Preserve the smoothing preference while the team checks edge sampling.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)
