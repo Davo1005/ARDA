@@ -149,7 +149,8 @@ def cover_checks(pages, info, pairs, edges, walls):
 
 
 def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
-                      tags, select, pairs, edges, validate, filename, method, walls=None):
+                      tags, select, pairs, edges, validate, filename, method, walls=None,
+                      sealed_centres=()):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -175,9 +176,18 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                               models=[old['shapes'], new['shapes']], cover=new['cover'])
                 masks = cover_checks(pages, new, pairs, edges, walls or {})
                 report['actorMasks'] = masks
+                # New solid centre plates must hide both standing and crouching actors.
+                # At their edges and in front we still require bit-for-bit equivalence.
+                for name in sealed_centres:
+                    behind = [m for m in masks if m['location'] == name and m['position'] == 'behind']
+                    if {m['target']['crouching'] for m in behind} != {True, False}:
+                        issues.append(f"{name} missing centre controls")
                 for sample in masks:
                     for t in sample['tiers']:
-                        if t['gained'] or t['lost']:
+                        if sample['location'] in sealed_centres and sample['position'] == 'behind':
+                            if t['after'] or t['gained'] or t['lost'] != t['before'] or not t['possible']:
+                                issues.append(f"{sample['location']} visible through solid panel")
+                        elif t['gained'] or t['lost']:
                             issues.append(f"{sample['location']} {sample['position']} actor mask changed")
                         if sample['position']=='edge' and not 0 < t['after'] < t['possible']:
                             issues.append(f"{sample['location']} missing edge witness")

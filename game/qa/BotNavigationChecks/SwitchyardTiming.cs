@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.Loader;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using PrismYard.Server;
 
 internal static partial class OpeningRaces
@@ -36,14 +37,15 @@ internal static partial class OpeningRaces
         var (name, expectedEarlier) = worldKey switch {
             "depot" => ("Switchyard", 12),
             "tokyo" => ("Coil Market", 4),
+            "harbor" => ("Breakwater", (int?)null),
             _ => throw new ArgumentOutOfRangeException(nameof(worldKey))
         };
         using var original = new TimingEdition(beforeFolder, worldKey, name);
         using var revised = new TimingEdition(afterFolder, worldKey, name);
         var oldRace = original.Run([]);
         var newRace = revised.Run([]);
-        var earlier = new List<int[]>();
-        int equal = 0, later = 0;
+        var selected = new List<int[]>();
+        int earlier = 0, equal = 0, later = 0;
         for (int mark = 0; mark < 2; mark++)
         for (int c = 0; c < 8; c++)
         for (int a = 0; a < 8; a++)
@@ -51,25 +53,28 @@ internal static partial class OpeningRaces
             int? Read(JsonElement race) => race.GetProperty("legs")[mark].GetProperty("contactTicksByStartingSeat")[c][a].Deserialize<int?>();
             var oldTick = Read(oldRace);
             var newTick = Read(newRace);
+            var advanced = newTick.HasValue && (!oldTick.HasValue || newTick < oldTick);
             if (oldTick == newTick) equal++;
-            else if (newTick.HasValue && (!oldTick.HasValue || newTick < oldTick))
-                earlier.Add([c + 1, a + 1, mark, oldTick ?? -1, newTick.Value]);
+            else if (advanced) earlier++;
             else later++;
+            if (advanced || (worldKey == "harbor" && c == 0 && a == 0))
+                selected.Add([c + 1, a + 1, mark, oldTick ?? -1, newTick ?? -1]);
         }
-        if (earlier.Count != expectedEarlier) throw new InvalidDataException($"Expected {expectedEarlier} earlier {name} encounters, found {earlier.Count}.");
-        var before = original.Run(earlier.ToArray());
-        var after = revised.Run(earlier.ToArray());
-        var pairs = earlier.Select((s, i) =>
+        if (expectedEarlier.HasValue && earlier != expectedEarlier) throw new InvalidDataException($"Expected {expectedEarlier} earlier {name} encounters, found {earlier}.");
+        var before = original.Run(selected.ToArray());
+        var after = revised.Run(selected.ToArray());
+        var pairs = selected.Select((s, i) =>
         {
             var oldTrace = before.GetProperty("traces")[i];
             var newTrace = after.GetProperty("traces")[i];
-            if (oldTrace.GetProperty("firstTick").GetInt32() != s[3] || newTrace.GetProperty("firstTick").GetInt32() != s[4])
+            if ((oldTrace.GetProperty("firstTick").Deserialize<int?>() ?? -1) != s[3] ||
+                (newTrace.GetProperty("firstTick").Deserialize<int?>() ?? -1) != s[4])
                 throw new InvalidDataException("Independent first-window trace differs from the full deck race.");
-            return new { cyanSeat=s[0], amberSeat=s[1], cyanMark=s[2]==0?"A":"B", earlierByTicks=s[3]-s[4],
+            return new { cyanSeat=s[0], amberSeat=s[1], cyanMark=s[2]==0?"A":"B", earlierByTicks=s[3]<0 || s[4]<0 ? (int?)null : s[3]-s[4],
                 before=oldTrace, after=newTrace };
         }).ToArray();
         var report = new {
-            world=worldKey, name, tickRate=Rate, evaluated=128, earlier=pairs.Length, equal, later,
+            world=worldKey, name, tickRate=Rate, evaluated=128, earlier, equal, later,
             method="Each release uses its own DLL and world. Recompute all paired opening races and trace the earlier pairs with the same standing Racer and aimed reciprocal torso/pulse checks. First windows include their first and last visible ticks. A censored window is still open at the last sample. Six-second totals use ticks 0 through 359. Race tracks continue until both arrivals and at least tick 359.",
             shelterMethod="Branch from the moving defender at the first racing contact. Keep the opponent fixed. Select the native CoverNear grid point within 6 m and physically steer toward it. FirstScreenedTicks counts movement ticks until the aimed torso line and pulse are blocked. Coordinates and distances are metres. A block index is zero based in the release block list.",
             botMethod="One separate classic duel per distinct seat pair, using the corresponding default-model bot seats. The QA fixture fills a two-bot room and starts a normal series. Production GameRoom.Tick moves, selects targets and fires on a controlled 60 Hz clock until the first round ends or 90 seconds elapse. Shots are actual pulse-sequence increments and impacts are server device events. Bots choose their own goals. The two deck marks are race instructions and have no separate bot-room equivalent.",
@@ -77,9 +82,29 @@ internal static partial class OpeningRaces
             botDuels=new {before=before.GetProperty("duels"),after=after.GetProperty("duels")}
         };
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
-        File.WriteAllText(output, JsonSerializer.Serialize(report, new JsonSerializerOptions(JsonSerializerDefaults.Web) {
-            WriteIndented=true, NewLine="\n" }) + "\n");
-        Console.WriteLine($"{name}: {earlier.Count} earlier contacts, {equal} unchanged, {later} later in 128 races.");
+        var format = new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented=true, NewLine="\n" };
+        var receipt = JsonSerializer.SerializeToNode(report,format)!.AsObject();
+        if (worldKey == "harbor")
+        {
+            receipt["selection"] = "Include cyan 1 and amber 1 on both marks and every pairing whose first contact became earlier. A negative earlierByTicks denotes a delay. A null firstTick means neither side had aimed contact by both deck arrivals.";
+            receipt["deckControl"] = new JsonObject {
+                ["before"] = DeckControl(oldRace), ["after"] = DeckControl(newRace)
+            };
+            receipt["leadSixSeconds"] = new JsonObject {
+                ["method"]="Eight additional paired walks per release. Preserve the navigator's analog steering inputs in the assigned stance and sample actual body-height sight and aimed pulse independently in both directions on ticks 0 through 359.",
+                ["before"]=before.GetProperty("leadStances").Deserialize<JsonNode>(),
+                ["after"]=after.GetProperty("leadStances").Deserialize<JsonNode>()
+            };
+        }
+        File.WriteAllText(output, receipt.ToJsonString(format)+"\n");
+        Console.WriteLine($"{name}: {earlier} earlier contacts, {equal} unchanged, {later} later in 128 races.");
+    }
+
+    private static JsonNode DeckControl(JsonElement race)
+    {
+        var legs=race.GetProperty("legs").EnumerateArray().ToArray();
+        return new JsonObject { ["cyanFirst"]=legs.Sum(l=>l.GetProperty("cyanFirst").GetInt32()),
+            ["amberFirst"]=legs.Sum(l=>l.GetProperty("amberFirst").GetInt32()), ["tied"]=legs.Sum(l=>l.GetProperty("tied").GetInt32()) };
     }
 
     private static string CaptureContactTiming(string folder, string worldKey, string name, int[][] picks)
@@ -94,16 +119,80 @@ internal static partial class OpeningRaces
         var deck = world.Frontline!.WalkSurfaces.Single(s => s.StartY > 0 && s.StartY == s.EndY);
         var layout = Hash(Path.Combine(web, "assets/frontlines.json"));
         var firstSeat = world.Spawn("cyan", 0);
-        object release = worldKey == "depot"
+        var opposite = world.Spawn("amber",0);
+        object release = worldKey == "harbor"
+            ? new {world.MapRevision, serverSha256=server, layoutSha256=layout, mapSha256=Hash(Path.Combine(web,"assets","maps",worldKey+".json")),
+                cyanSeat1XZ=new[]{firstSeat.X,firstSeat.Z}, amberSeat1XZ=new[]{opposite.X,opposite.Z}}
+            : worldKey == "depot"
             ? new { world.MapRevision, serverSha256=server, layoutSha256=layout, boardingX=firstSeat.X }
             : new { world.MapRevision, serverSha256=server, layoutSha256=layout,
                 mapSha256=Hash(Path.Combine(web,"assets","maps",worldKey+".json")), cyanSeat1XZ=new[]{firstSeat.X,firstSeat.Z} };
         var traces = picks.Select(s => TimingTrace(world, mesh, deck, s[0], s[1], s[2]==0)).ToArray();
         var duels = picks.Select(s => (c:s[0], a:s[1])).Distinct().Select(seats => TimingDuel(world, mesh, seats.c, seats.a)).ToArray();
+        if(worldKey=="harbor")
+        {
+            var leadStances=from markA in new[]{true,false} from cyanLow in new[]{false,true} from amberLow in new[]{false,true}
+                select LeadSixSeconds(world,mesh,deck,markA,cyanLow,amberLow);
+            return JsonSerializer.Serialize(new {release,traces,duels,leadStances},json);
+        }
         return JsonSerializer.Serialize(new {release, traces, duels}, json);
     }
 
     private static double[] TimingPoint(Player p) => [Math.Round(p.X,4), Math.Round(p.Z,4)];
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name="forward")] private static extern ref double TimingForward(Player p);
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name="strafe")] private static extern ref double TimingStrafe(Player p);
+
+    private static object LeadSixSeconds(WorldDefinition world, BotNavigationMesh mesh, WalkSurface deck,
+        bool cyanAtA, bool cyanLow, bool amberLow)
+    {
+        Player[] bodies=[new("Cyan lead","cyan",slot:0), new("Amber lead","amber",slot:0)];
+        BotRoute[] routes=[new(),new()];
+        bool[] crouched=[cyanLow,amberLow];
+        BotPoint[] marks=new BotPoint[2];
+        for(int i=0;i<bodies.Length;i++)
+        {
+            var body=bodies[i];
+            body.Respawn(world);
+            body.SetMovementInput(0,0,body.Yaw,crouched[i],false);
+            var offset=((i==0)==cyanAtA) ? -.25 : .25;
+            marks[i]=new(deck.X+(deck.Axis=="x"?deck.Width*offset:0),deck.Z+(deck.Axis=="z"?deck.Depth*offset:0));
+        }
+        bool Sees(Player from, Player to)
+        {
+            from.SetMovementInput(0,0,Math.Atan2(to.X-from.X,to.Z-from.Z),from.Crouching,false);
+            return mesh.Visible(BotPoint.At(from),BotPoint.At(to),from.TorsoY,to.TorsoY) && world.PulseReaches(from,to);
+        }
+        var flags=new List<int>(6*Rate);
+        for(int tick=0;tick<6*Rate;tick++)
+        {
+            if(tick>0)
+                for(int i=0;i<bodies.Length;i++)
+                {
+                    var body=bodies[i]; var route=routes[i]; var now=TimeSpan.FromSeconds((tick-1d)/Rate);
+                    if(route.NeedsPlan(now,marks[i])) route.Plan(mesh,BotPoint.At(body),marks[i],EmptyLane,now);
+                    if(route.Cells.Count==0) throw new InvalidDataException("Lead seat has no route to its mark.");
+                    route.Steer(body,mesh,now,null);
+                    body.SetMovementInput(TimingForward(body),TimingStrafe(body),body.Yaw,crouched[i],false);
+                    body.Move(1d/Rate,world);
+                    if(!body.Grounded || !world.CanOccupy(body.X,body.Z) || body.Crouching!=crouched[i])
+                        throw new InvalidDataException("Invalid footing or stance in the six-second lead walk.");
+                }
+            flags.Add((Sees(bodies[0],bodies[1])?1:0) | (Sees(bodies[1],bodies[0])?2:0));
+        }
+        return new {cyanMark=cyanAtA?"A":"B",cyanCrouched=cyanLow,amberCrouched=amberLow,
+            cyanToAmber=TimingWindow(flags,1), amberToCyan=TimingWindow(flags,2), mutual=TimingWindow(flags,3)};
+    }
+
+    private static object? TimingWindow(List<int> flags,int mask)
+    {
+        var start=flags.FindIndex(x=>(x&mask)==mask);
+        if(start<0) return null;
+        var end=flags.FindIndex(start,x=>(x&mask)!=mask);
+        var last=end<0?flags.Count-1:end-1;
+        return new {firstTick=start,lastTick=last,ticks=last-start+1,censored=end<0,
+            firstSixSecondsTicks=flags.Take(6*Rate).Count(x=>(x&mask)==mask)};
+    }
 
     private static object TimingTrace(WorldDefinition world, BotNavigationMesh mesh, WalkSurface deck, int c, int a, bool cyanAtA)
     {
@@ -133,18 +222,10 @@ internal static partial class OpeningRaces
             }
             if(t>=6*Rate-1 && cyan.Entered.HasValue && amber.Entered.HasValue) break;
         }
-        if(first<0 || cyan.Entered is null || amber.Entered is null) throw new InvalidDataException("Unfinished timing trace.");
-        object? Window(int mask)
-        {
-            var start=flags.FindIndex(x=>(x&mask)==mask);
-            if(start<0) return null;
-            var end=flags.FindIndex(start,x=>(x&mask)!=mask);
-            var last=end<0?flags.Count-1:end-1;
-            return new {firstTick=start,lastTick=last,ticks=last-start+1,censored=end<0,
-                firstSixSecondsTicks=flags.Take(6*Rate).Count(x=>(x&mask)==mask)};
-        }
-        return new {firstTick=first,endTick=flags.Count-1,cyanEntry=cyan.Entered,amberEntry=amber.Entered,
-            cyanToAmber=Window(1),amberToCyan=Window(2),mutual=Window(3),contact};
+        if(cyan.Entered is null || amber.Entered is null) throw new InvalidDataException("Unfinished timing trace.");
+        int? raceFirst = first>=0 && first<=Math.Max(cyan.Entered.Value,amber.Entered.Value) ? first : null;
+        return new {firstTick=raceFirst,endTick=flags.Count-1,cyanEntry=cyan.Entered,amberEntry=amber.Entered,
+            cyanToAmber=TimingWindow(flags,1),amberToCyan=TimingWindow(flags,2),mutual=TimingWindow(flags,3),contact};
     }
 
     private static object? TimingShelter(WorldDefinition world,BotNavigationMesh mesh,Player walker,Player enemy)

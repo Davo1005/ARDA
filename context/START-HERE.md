@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 19 · Parcel**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/parcel/README.md)։
+**2026 թ. դեկտեմբերի 19 · Dock**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/dock/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Coil Market-ը](http://127.0.0.1:5081/?world=tokyo)։ **Skip → Explore world → Visit front line → Crew mark → Locker row → 2× → Sealed letter → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Breakwater-ը](http://127.0.0.1:5081/?world=harbor)։ **Skip → Explore world → Visit front line → Crew mark → Transfer hose → 2× → Water tug → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Սկսիր BREAKWATER-LINE-ից ու BREAKWATER-SHELTER-ից։ Զուգահեռ ստուգիր COIL-EDGES-ը և COIL-COST-ը։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Սկսիր RESONANCE-LINE-ից ու RESONANCE-SHELTER-ից։ Զուգահեռ ստուգիր DOCK-ROOMS-ը և DOCK-COST-ը։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Breakwater](http://127.0.0.1:5081/?world=harbor) քարտեզն է։** Երկու թիմերի առաջին դիրքերը [16 մետր հեռու են իրարից](../game/verification/arda-worlds/parcel/breakwater.jpg)։ [Ութ փորձերում](../game/verification/arda-worlds/parcel/breakwater-sight.json) խաղացողները միմյանց կարող էին խոցել մինչև երկուսն էլ հասան հարթակին։ Առանձին պատճենում փորձիր մոտակա պատսպարանների հետևի դիրքերը։ Բաց թող կենտրոնական ճանապարհն ու անցման երկու կողմերը։ Համեմատիր [128 մրցավազքի](../game/verification/arda-worlds/parcel/races.json) արդյունքները և իրական բոտերի կրակոցները։
+**Հաջորդը [Resonance](http://127.0.0.1:5081/?world=rio-de-janeiro) քարտեզն է։** Երկու թիմերի առաջին դիրքերը միմյանցից [33 մետր հեռու են](../game/verification/arda-worlds/dock/resonance.jpg)։ [Ութ փորձերում](../game/verification/arda-worlds/dock/resonance-sight.json) երկուսն էլ կարող էին կրակել առաջին իսկ պահից։ Առանձին պատճենում փորձիր նոր դիրքեր ռադիոկայանի ու ընդունիչի մոտ։ Պահպանիր [գործող երթուղիները](../game/verification/arda-worlds/dock/resonance-return.json), համեմատիր [128 մրցավազքը](../game/verification/arda-worlds/dock/signal-races.json) և իրական բոտերի կրակոցները։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -40,7 +40,7 @@ python tools/run_local.py --port 5081
 
 Բացիր [լոբբին](http://127.0.0.1:5081/), ընտրիր քարտեզ, ապա **Explore world → Visit front line → Visit crossing**։ Անցման մոտ քայլիր ուղիղ կամ **Other side**-ով անցիր մյուս ծայրը։ **First side**-ը վերադարձնում է սկզբնական կողմը։ **Visit machine** կամ **Visit outpost** կոճակը տանում է երրորդ կանգառ։ **Return to start** կոճակով վերադառնում ես նույն դիրքին, դիտանկյանն ու խոշորացմանը։ Կանգառների միջև ակնթարթային տեղափոխումը գործում է միայն շրջայցի ժամանակ։ Մարտական ընտրացանկի ու նոր շրջայցերի 24 անունները հորինված են։ Հին ցուցանակները, օրագիրն ու նախկին հղումները պահպանված են։ **Settings** բաժնում առանձին միացվում են միջավայրի ձայներն ու սեփական քայլերը։ Սկզբում երկուսն էլ անջատված են։ Անցման երկու կողմերից **Cover view** կոճակը տանում է տվյալ քարտեզի պատսպարանի մոտ։ Յուրաքանչյուր կանգառից **District view** կոճակով անցիր լայն դիտակետին։ **Back to route**-ը վերականգնում է դիրքը, խոշորացումն ու հուշումը։
 
-24 քարտեզների տվյալներում գրանցված է 132 պատսպարման հատված և երկու թեքահարթակով 24 բարձր անցում։ Բոլոր անցումները հնարավոր է նաև գետնով շրջանցել։ 1 536 մեկնարկային զույգից [ուղիղ կրակագիծ ունեն 3-ը](../game/verification/arda-worlds/parcel/balance.json)։ Breakwater-ում, Opal Viaduct-ում և Resonance-ում մեկական զույգ մեկնարկից կարող է իրար խոցել։
+24 քարտեզների տվյալներում գրանցված է 132 պատսպարման հատված և երկու թեքահարթակով 24 բարձր անցում։ Բոլոր անցումները հնարավոր է նաև գետնով շրջանցել։ 1 536 մեկնարկային զույգից [ուղիղ կրակագիծ ունեն 2-ը](../game/verification/arda-worlds/dock/balance.json)։ Opal Viaduct-ում և Resonance-ում մեկական զույգ մեկնարկից կարող է իրար խոցել։
 
 **Saffron Tideworks**-ում բուժկետի ճախարակը ծածկում է երկու նախկինում տեսանելի մեկնարկային զույգերը։ **Kiln Arcade**-ի ձուլարանի սայլակը կանգնած է կենտրոնական ուղուց դուրս։ Այն փոխում է շարժվելիս առաջին հանդիպման պահը։ Երկու մեկնարկային զույգերը շարունակում են տեսնել իրար։
 
@@ -119,6 +119,11 @@ Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փոր�
 - **Visit front line → Machine log → Crane sling** քայլերով հասիր [կռունկի մոտ](../game/verification/arda-worlds/selvedge/crane-sling-320.jpg)։ **2×** խոշորացմամբ գտիր [կախված բեռի նշանը](../game/verification/arda-worlds/selvedge/crane-sling-320-2x.png)։ **Dock carrier** կոճակով վերադարձիր ստուգիչի մոտ։
 - **Visit front line → Visit crossing → Visit outpost → Crew mark → Sail patches** քայլերով հասիր [ջրի կետին](../game/verification/arda-worlds/selvedge/sail-patches-320.jpg)։ [Կարկատանների եզրերին](../game/verification/arda-worlds/selvedge/sail-patches-320-2x.png) երևում են ոսկեգույն կարերը։ **Twin sails** կոճակով վերադարձիր արկղի մոտ։
 - [Երկու թիմերով](../game/verification/arda-worlds/selvedge/spindle-return.json) ստուգել ենք 136 երթուղի, վեց շենքերի ներսն ու դռներով 224 գնալ-վերադարձ։ Բոտերը հաղթահարել են 70 հատված՝ առանց երթուղին փոխելու։ [Kestrel Cableway-ի](../game/verification/arda-worlds/selvedge/kestrel-cost.json) լեռնաշղթաների 208 եռանկյունիներն այժմ օգտագործում են 162 կետ՝ նախկին 624-ի փոխարեն։
+
+**Dock · Breakwater**։ Երկու թիմերի առաջին խաղացողները մեկնարկում են պոմպի ու մարտկոցների մոտ։ [Կապույտ կաթիլը](../game/verification/arda-worlds/dock/index.html) նշում է մարդկանց կարկատած խողովակն ու ԱԲ-ի սարքավորման միացումը։ Նավամատույցի կենտրոնով նախկին 16 մետրանոց ուղին երկու ուղղությամբ էլ բաց է։
+
+- [Երկու մեկնարկային դիրքերից](../game/verification/arda-worlds/dock/starts.jpg) խաղացողներն առաջին անգամ իրար տեսնում են 1,68 վայրկյանից, երկուսն էլ կքանստած լինելու դեպքում՝ 3,65 վայրկյանից։ [128 մրցավազքում](../game/verification/arda-worlds/dock/races.json) թիմերը 63-ական անգամ են առաջինը հասել հարթակին, երկու անգամ՝ միաժամանակ։
+- [Մեկ նոր անկյունից](../game/verification/arda-worlds/dock/dock-edges.json) երևում է սաթագույն թիմի հինգերորդ խաղացողի մի մասը։ Բոլոր ութ փորձերում կրակոցները դիպել են պահարանին։ [Չորս խաղասենյակների](../game/verification/arda-worlds/dock/breakwater-rooms.json) կրկնափորձի ժամանակ ստուգիր, թե որտեղ են բոտերն ավելի շուտ հանդիպում։
 
 **Parcel · Coil Market**։ Կապույտ թիմի առաջին խաղացողը մեկնարկում է պահարանների հետևում։ [Թևավոր կնիքը](../game/verification/arda-worlds/parcel/index.html) նշում է ձեռքով առաքվող նամակը։ Փոստարկղի հակառակ կողմից երևում է, թե ԱԲ-ի ընթերցիչն ինչպես է պահում կտրված կտրոնը։
 

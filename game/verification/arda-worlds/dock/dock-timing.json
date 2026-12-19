@@ -1,0 +1,1674 @@
+{
+  "world": "harbor",
+  "name": "Breakwater",
+  "tickRate": 60,
+  "evaluated": 128,
+  "earlier": 3,
+  "equal": 99,
+  "later": 26,
+  "method": "Each release uses its own DLL and world. Recompute all paired opening races and trace the earlier pairs with the same standing Racer and aimed reciprocal torso/pulse checks. First windows include their first and last visible ticks. A censored window is still open at the last sample. Six-second totals use ticks 0 through 359. Race tracks continue until both arrivals and at least tick 359.",
+  "shelterMethod": "Branch from the moving defender at the first racing contact. Keep the opponent fixed. Select the native CoverNear grid point within 6 m and physically steer toward it. FirstScreenedTicks counts movement ticks until the aimed torso line and pulse are blocked. Coordinates and distances are metres. A block index is zero based in the release block list.",
+  "botMethod": "One separate classic duel per distinct seat pair, using the corresponding default-model bot seats. The QA fixture fills a two-bot room and starts a normal series. Production GameRoom.Tick moves, selects targets and fires on a controlled 60 Hz clock until the first round ends or 90 seconds elapse. Shots are actual pulse-sequence increments and impacts are server device events. Bots choose their own goals. The two deck marks are race instructions and have no separate bot-room equivalent.",
+  "before": {
+    "mapRevision": "d957dd04ca9ee9531fa2d2a36412a96373cd7abab47cca8adcc522ad0073ccaa",
+    "serverSha256": "ab76846101194d63b94e0377ceb8e52244731d3f62d9f2fd81a4e3abcaab4900",
+    "layoutSha256": "c750e0ca843889248bbbf157b0d05bf44d80cff77cefe28654c15a3d6c314f5d",
+    "mapSha256": "1bd04da3f30f08f9d4b3989260d05a1f7be7e04d07991f0d8dfc3330bc85e6b2",
+    "cyanSeat1XZ": [
+      0,
+      -8
+    ],
+    "amberSeat1XZ": [
+      0,
+      8
+    ]
+  },
+  "after": {
+    "mapRevision": "82c54d5ce2df3ee9a20bd6a34d3ee5333d00e05e7e29174ad3914025a2b057c7",
+    "serverSha256": "6c4dcacd861c1dca046d8c626f2caecfe28cf4cea225cd7cfe68b515b46c44cd",
+    "layoutSha256": "c750e0ca843889248bbbf157b0d05bf44d80cff77cefe28654c15a3d6c314f5d",
+    "mapSha256": "5b739090372a861c2bfc32532c7a9aa99cd5dbcaf571ddc1413e53d7a4290f5b",
+    "cyanSeat1XZ": [
+      -2.35,
+      -7.2
+    ],
+    "amberSeat1XZ": [
+      -4.5,
+      5.6
+    ]
+  },
+  "pairs": [
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanMark": "A",
+      "earlierByTicks": -101,
+      "before": {
+        "firstTick": 0,
+        "endTick": 359,
+        "cyanEntry": 170,
+        "amberEntry": 187,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "contact": {
+          "cyanXZ": [
+            0,
+            -8
+          ],
+          "amberXZ": [
+            0,
+            8
+          ],
+          "rangeMetres": 16,
+          "cyanShelter": {
+            "goalXZ": [
+              2.8,
+              -8
+            ],
+            "straightMetres": 2.8,
+            "walkedMetres": 3.443,
+            "firstScreenedTicks": 110,
+            "arrivalTicks": 142,
+            "endXZ": [
+              2.7981,
+              -7.9999
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 24,
+                "geometry": {
+                  "x": 2.407,
+                  "z": -4.168,
+                  "w": 0.54,
+                  "d": 0.72,
+                  "h": 1.85
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              2.4,
+              6.8
+            ],
+            "straightMetres": 2.6833,
+            "walkedMetres": 3.4337,
+            "firstScreenedTicks": 110,
+            "arrivalTicks": 145,
+            "endXZ": [
+              2.3981,
+              6.8
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 23,
+                "geometry": {
+                  "x": 2.36,
+                  "z": 4.6,
+                  "w": 0.65,
+                  "d": 1.15,
+                  "h": 1.85
+                }
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "firstTick": 101,
+        "endTick": 359,
+        "cyanEntry": 243,
+        "amberEntry": 271,
+        "cyanToAmber": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "amberToCyan": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "mutual": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "contact": {
+          "cyanXZ": [
+            -0.3351,
+            -5.62
+          ],
+          "amberXZ": [
+            -2.7996,
+            4.6961
+          ],
+          "rangeMetres": 10.6063,
+          "cyanShelter": {
+            "goalXZ": [
+              -0.8,
+              -5.6
+            ],
+            "straightMetres": 0.4653,
+            "walkedMetres": 0.5869,
+            "firstScreenedTicks": 9,
+            "arrivalTicks": 57,
+            "endXZ": [
+              -0.7981,
+              -5.6
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 18,
+                "geometry": {
+                  "x": -3.5,
+                  "z": 2,
+                  "w": 2.45,
+                  "d": 0.95,
+                  "h": 2
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              -2.8,
+              4.4
+            ],
+            "straightMetres": 0.2961,
+            "walkedMetres": 0.6138,
+            "firstScreenedTicks": 22,
+            "arrivalTicks": 64,
+            "endXZ": [
+              -2.8,
+              4.402
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 18,
+                "geometry": {
+                  "x": -3.5,
+                  "z": 2,
+                  "w": 2.45,
+                  "d": 0.95,
+                  "h": 2
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 5,
+      "cyanMark": "A",
+      "earlierByTicks": 2,
+      "before": {
+        "firstTick": 113,
+        "endTick": 359,
+        "cyanEntry": 170,
+        "amberEntry": 355,
+        "cyanToAmber": {
+          "firstTick": 113,
+          "lastTick": 136,
+          "ticks": 24,
+          "censored": false,
+          "firstSixSecondsTicks": 229
+        },
+        "amberToCyan": {
+          "firstTick": 113,
+          "lastTick": 136,
+          "ticks": 24,
+          "censored": false,
+          "firstSixSecondsTicks": 229
+        },
+        "mutual": {
+          "firstTick": 113,
+          "lastTick": 136,
+          "ticks": 24,
+          "censored": false,
+          "firstSixSecondsTicks": 229
+        },
+        "contact": {
+          "cyanXZ": [
+            1.2034,
+            -3.543
+          ],
+          "amberXZ": [
+            5.9113,
+            9.1749
+          ],
+          "rangeMetres": 13.5613,
+          "cyanShelter": {
+            "goalXZ": [
+              1.6,
+              -3.6
+            ],
+            "straightMetres": 0.4007,
+            "walkedMetres": 0.5308,
+            "firstScreenedTicks": 14,
+            "arrivalTicks": 52,
+            "endXZ": [
+              1.5984,
+              -3.599
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 2,
+                "geometry": {
+                  "x": 6,
+                  "z": 5,
+                  "w": 2.4,
+                  "d": 2,
+                  "h": 1.55
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              6,
+              8
+            ],
+            "straightMetres": 1.1782,
+            "walkedMetres": 2.4518,
+            "firstScreenedTicks": 39,
+            "arrivalTicks": 98,
+            "endXZ": [
+              6.0001,
+              8.0019
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 25,
+                "geometry": {
+                  "x": 4.11,
+                  "z": 2.55,
+                  "w": 0.7,
+                  "d": 0.7,
+                  "h": 1.85
+                }
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "firstTick": 111,
+        "endTick": 359,
+        "cyanEntry": 243,
+        "amberEntry": 355,
+        "cyanToAmber": {
+          "firstTick": 111,
+          "lastTick": 130,
+          "ticks": 20,
+          "censored": false,
+          "firstSixSecondsTicks": 231
+        },
+        "amberToCyan": {
+          "firstTick": 111,
+          "lastTick": 130,
+          "ticks": 20,
+          "censored": false,
+          "firstSixSecondsTicks": 231
+        },
+        "mutual": {
+          "firstTick": 111,
+          "lastTick": 130,
+          "ticks": 20,
+          "censored": false,
+          "firstSixSecondsTicks": 231
+        },
+        "contact": {
+          "cyanXZ": [
+            -0.106,
+            -5.6059
+          ],
+          "amberXZ": [
+            6.1113,
+            9.1736
+          ],
+          "rangeMetres": 16.0339,
+          "cyanShelter": {
+            "goalXZ": [
+              0.4,
+              -5.6
+            ],
+            "straightMetres": 0.506,
+            "walkedMetres": 0.5042,
+            "firstScreenedTicks": 6,
+            "arrivalTicks": 52,
+            "endXZ": [
+              0.3981,
+              -5.6
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 2,
+                "geometry": {
+                  "x": 6,
+                  "z": 5,
+                  "w": 2.4,
+                  "d": 2,
+                  "h": 1.55
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              6,
+              8
+            ],
+            "straightMetres": 1.1789,
+            "walkedMetres": 1.9818,
+            "firstScreenedTicks": 26,
+            "arrivalTicks": 71,
+            "endXZ": [
+              5.9985,
+              8.0011
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 2,
+                "geometry": {
+                  "x": 6,
+                  "z": 5,
+                  "w": 2.4,
+                  "d": 2,
+                  "h": 1.55
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanMark": "B",
+      "earlierByTicks": -101,
+      "before": {
+        "firstTick": 0,
+        "endTick": 359,
+        "cyanEntry": 169,
+        "amberEntry": 186,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "contact": {
+          "cyanXZ": [
+            0,
+            -8
+          ],
+          "amberXZ": [
+            0,
+            8
+          ],
+          "rangeMetres": 16,
+          "cyanShelter": {
+            "goalXZ": [
+              2.8,
+              -8
+            ],
+            "straightMetres": 2.8,
+            "walkedMetres": 3.443,
+            "firstScreenedTicks": 110,
+            "arrivalTicks": 142,
+            "endXZ": [
+              2.7981,
+              -7.9999
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 24,
+                "geometry": {
+                  "x": 2.407,
+                  "z": -4.168,
+                  "w": 0.54,
+                  "d": 0.72,
+                  "h": 1.85
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              2.4,
+              6.8
+            ],
+            "straightMetres": 2.6833,
+            "walkedMetres": 3.4337,
+            "firstScreenedTicks": 110,
+            "arrivalTicks": 145,
+            "endXZ": [
+              2.3981,
+              6.8
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 23,
+                "geometry": {
+                  "x": 2.36,
+                  "z": 4.6,
+                  "w": 0.65,
+                  "d": 1.15,
+                  "h": 1.85
+                }
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "firstTick": 101,
+        "endTick": 359,
+        "cyanEntry": 242,
+        "amberEntry": 244,
+        "cyanToAmber": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "amberToCyan": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "mutual": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "contact": {
+          "cyanXZ": [
+            -0.3351,
+            -5.62
+          ],
+          "amberXZ": [
+            -2.7996,
+            4.6961
+          ],
+          "rangeMetres": 10.6063,
+          "cyanShelter": {
+            "goalXZ": [
+              -0.8,
+              -5.6
+            ],
+            "straightMetres": 0.4653,
+            "walkedMetres": 0.5869,
+            "firstScreenedTicks": 9,
+            "arrivalTicks": 57,
+            "endXZ": [
+              -0.7981,
+              -5.6
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 18,
+                "geometry": {
+                  "x": -3.5,
+                  "z": 2,
+                  "w": 2.45,
+                  "d": 0.95,
+                  "h": 2
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              -2.8,
+              4.4
+            ],
+            "straightMetres": 0.2961,
+            "walkedMetres": 0.6138,
+            "firstScreenedTicks": 22,
+            "arrivalTicks": 64,
+            "endXZ": [
+              -2.8,
+              4.402
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 18,
+                "geometry": {
+                  "x": -3.5,
+                  "z": 2,
+                  "w": 2.45,
+                  "d": 0.95,
+                  "h": 2
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 5,
+      "cyanMark": "B",
+      "earlierByTicks": 2,
+      "before": {
+        "firstTick": 113,
+        "endTick": 359,
+        "cyanEntry": 169,
+        "amberEntry": 354,
+        "cyanToAmber": {
+          "firstTick": 113,
+          "lastTick": 136,
+          "ticks": 24,
+          "censored": false,
+          "firstSixSecondsTicks": 229
+        },
+        "amberToCyan": {
+          "firstTick": 113,
+          "lastTick": 136,
+          "ticks": 24,
+          "censored": false,
+          "firstSixSecondsTicks": 229
+        },
+        "mutual": {
+          "firstTick": 113,
+          "lastTick": 136,
+          "ticks": 24,
+          "censored": false,
+          "firstSixSecondsTicks": 229
+        },
+        "contact": {
+          "cyanXZ": [
+            1.2034,
+            -3.543
+          ],
+          "amberXZ": [
+            5.9113,
+            9.1749
+          ],
+          "rangeMetres": 13.5613,
+          "cyanShelter": {
+            "goalXZ": [
+              1.6,
+              -3.6
+            ],
+            "straightMetres": 0.4007,
+            "walkedMetres": 0.5308,
+            "firstScreenedTicks": 14,
+            "arrivalTicks": 52,
+            "endXZ": [
+              1.5984,
+              -3.599
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 2,
+                "geometry": {
+                  "x": 6,
+                  "z": 5,
+                  "w": 2.4,
+                  "d": 2,
+                  "h": 1.55
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              6,
+              8
+            ],
+            "straightMetres": 1.1782,
+            "walkedMetres": 2.4518,
+            "firstScreenedTicks": 39,
+            "arrivalTicks": 98,
+            "endXZ": [
+              6.0001,
+              8.0019
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 25,
+                "geometry": {
+                  "x": 4.11,
+                  "z": 2.55,
+                  "w": 0.7,
+                  "d": 0.7,
+                  "h": 1.85
+                }
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "firstTick": 111,
+        "endTick": 359,
+        "cyanEntry": 242,
+        "amberEntry": 354,
+        "cyanToAmber": {
+          "firstTick": 111,
+          "lastTick": 130,
+          "ticks": 20,
+          "censored": false,
+          "firstSixSecondsTicks": 231
+        },
+        "amberToCyan": {
+          "firstTick": 111,
+          "lastTick": 130,
+          "ticks": 20,
+          "censored": false,
+          "firstSixSecondsTicks": 231
+        },
+        "mutual": {
+          "firstTick": 111,
+          "lastTick": 130,
+          "ticks": 20,
+          "censored": false,
+          "firstSixSecondsTicks": 231
+        },
+        "contact": {
+          "cyanXZ": [
+            -0.106,
+            -5.6059
+          ],
+          "amberXZ": [
+            6.1113,
+            9.1736
+          ],
+          "rangeMetres": 16.0339,
+          "cyanShelter": {
+            "goalXZ": [
+              0.4,
+              -5.6
+            ],
+            "straightMetres": 0.506,
+            "walkedMetres": 0.5042,
+            "firstScreenedTicks": 6,
+            "arrivalTicks": 52,
+            "endXZ": [
+              0.3981,
+              -5.6
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 2,
+                "geometry": {
+                  "x": 6,
+                  "z": 5,
+                  "w": 2.4,
+                  "d": 2,
+                  "h": 1.55
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              6,
+              8
+            ],
+            "straightMetres": 1.1789,
+            "walkedMetres": 1.9818,
+            "firstScreenedTicks": 26,
+            "arrivalTicks": 71,
+            "endXZ": [
+              5.9985,
+              8.0011
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 2,
+                "geometry": {
+                  "x": 6,
+                  "z": 5,
+                  "w": 2.4,
+                  "d": 2,
+                  "h": 1.55
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 7,
+      "cyanMark": "B",
+      "earlierByTicks": 1,
+      "before": {
+        "firstTick": 147,
+        "endTick": 484,
+        "cyanEntry": 169,
+        "amberEntry": 484,
+        "cyanToAmber": {
+          "firstTick": 147,
+          "lastTick": 259,
+          "ticks": 113,
+          "censored": false,
+          "firstSixSecondsTicks": 142
+        },
+        "amberToCyan": {
+          "firstTick": 147,
+          "lastTick": 259,
+          "ticks": 113,
+          "censored": false,
+          "firstSixSecondsTicks": 142
+        },
+        "mutual": {
+          "firstTick": 147,
+          "lastTick": 259,
+          "ticks": 113,
+          "censored": false,
+          "firstSixSecondsTicks": 142
+        },
+        "contact": {
+          "cyanXZ": [
+            1.5897,
+            -3.134
+          ],
+          "amberXZ": [
+            6.5642,
+            11.1964
+          ],
+          "rangeMetres": 15.1692,
+          "cyanShelter": {
+            "goalXZ": [
+              2,
+              -3.2
+            ],
+            "straightMetres": 0.4156,
+            "walkedMetres": 1.0488,
+            "firstScreenedTicks": 23,
+            "arrivalTicks": 79,
+            "endXZ": [
+              1.9999,
+              -3.1981
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 2,
+                "geometry": {
+                  "x": 6,
+                  "z": 5,
+                  "w": 2.4,
+                  "d": 2,
+                  "h": 1.55
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              6.4,
+              8
+            ],
+            "straightMetres": 3.2006,
+            "walkedMetres": 3.5225,
+            "firstScreenedTicks": 23,
+            "arrivalTicks": 86,
+            "endXZ": [
+              6.3998,
+              8.0018
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 25,
+                "geometry": {
+                  "x": 4.11,
+                  "z": 2.55,
+                  "w": 0.7,
+                  "d": 0.7,
+                  "h": 1.85
+                }
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "firstTick": 146,
+        "endTick": 484,
+        "cyanEntry": 242,
+        "amberEntry": 484,
+        "cyanToAmber": {
+          "firstTick": 146,
+          "lastTick": 260,
+          "ticks": 115,
+          "censored": false,
+          "firstSixSecondsTicks": 144
+        },
+        "amberToCyan": {
+          "firstTick": 146,
+          "lastTick": 260,
+          "ticks": 115,
+          "censored": false,
+          "firstSixSecondsTicks": 144
+        },
+        "mutual": {
+          "firstTick": 146,
+          "lastTick": 260,
+          "ticks": 115,
+          "censored": false,
+          "firstSixSecondsTicks": 144
+        },
+        "contact": {
+          "cyanXZ": [
+            0.7632,
+            -5.1827
+          ],
+          "amberXZ": [
+            6.6393,
+            11.1959
+          ],
+          "rangeMetres": 17.4008,
+          "cyanShelter": {
+            "goalXZ": [
+              0.8,
+              -5.6
+            ],
+            "straightMetres": 0.4189,
+            "walkedMetres": 0.5851,
+            "firstScreenedTicks": 2,
+            "arrivalTicks": 52,
+            "endXZ": [
+              0.801,
+              -5.5983
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 2,
+                "geometry": {
+                  "x": 6,
+                  "z": 5,
+                  "w": 2.4,
+                  "d": 2,
+                  "h": 1.55
+                }
+              }
+            ]
+          },
+          "amberShelter": {
+            "goalXZ": [
+              6.8,
+              8
+            ],
+            "straightMetres": 3.1999,
+            "walkedMetres": 4.0646,
+            "firstScreenedTicks": 26,
+            "arrivalTicks": 112,
+            "endXZ": [
+              6.8,
+              8.0018
+            ],
+            "finalRayBlocked": true,
+            "blockingSolids": [
+              {
+                "index": 25,
+                "geometry": {
+                  "x": 4.11,
+                  "z": 2.55,
+                  "w": 0.7,
+                  "d": 0.7,
+                  "h": 1.85
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "botDuels": {
+    "before": [
+      {
+        "cyanSeat": 1,
+        "amberSeat": 1,
+        "observedTicks": 1498,
+        "phase": "finished",
+        "firstSampledTorsoSightTick": 0,
+        "shotsAtSixSeconds": 4,
+        "cyan": {
+          "firstShotTick": 37,
+          "firstImpactTick": 37,
+          "firstShotXZ": [
+            0.7938,
+            -7.7361
+          ],
+          "firstImpactXZ": [
+            0.4659,
+            7.6108
+          ],
+          "device": "m4a4",
+          "shots": 7,
+          "impacts": 7,
+          "maxDisplacementMetres": 14.0448
+        },
+        "amber": {
+          "firstShotTick": 37,
+          "firstImpactTick": 37,
+          "firstShotXZ": [
+            0.4659,
+            7.6108
+          ],
+          "firstImpactXZ": [
+            0.7938,
+            -7.7361
+          ],
+          "device": "m4a4",
+          "shots": 9,
+          "impacts": 9,
+          "maxDisplacementMetres": 23.0496
+        }
+      },
+      {
+        "cyanSeat": 1,
+        "amberSeat": 5,
+        "observedTicks": 1002,
+        "phase": "finished",
+        "firstSampledTorsoSightTick": 73,
+        "shotsAtSixSeconds": 4,
+        "cyan": {
+          "firstShotTick": 181,
+          "firstImpactTick": 181,
+          "firstShotXZ": [
+            9.6609,
+            -6.7909
+          ],
+          "firstImpactXZ": [
+            10.0179,
+            -0.2909
+          ],
+          "device": "m4a4",
+          "shots": 9,
+          "impacts": 9,
+          "maxDisplacementMetres": 14.5484
+        },
+        "amber": {
+          "firstShotTick": 243,
+          "firstImpactTick": 243,
+          "firstShotXZ": [
+            10.0057,
+            -5.9868
+          ],
+          "firstImpactXZ": [
+            10.0006,
+            -3.1618
+          ],
+          "device": "m4a4",
+          "shots": 6,
+          "impacts": 6,
+          "maxDisplacementMetres": 24.0731
+        }
+      },
+      {
+        "cyanSeat": 1,
+        "amberSeat": 7,
+        "observedTicks": 1029,
+        "phase": "finished",
+        "firstSampledTorsoSightTick": 134,
+        "shotsAtSixSeconds": 5,
+        "cyan": {
+          "firstShotTick": 181,
+          "firstImpactTick": 181,
+          "firstShotXZ": [
+            9.6609,
+            -6.7909
+          ],
+          "firstImpactXZ": [
+            10.3932,
+            2.8389
+          ],
+          "device": "m4a4",
+          "shots": 9,
+          "impacts": 9,
+          "maxDisplacementMetres": 11.7039
+        },
+        "amber": {
+          "firstShotTick": 208,
+          "firstImpactTick": 208,
+          "firstShotXZ": [
+            10.664,
+            2.4077
+          ],
+          "firstImpactXZ": [
+            10.0086,
+            -6.2441
+          ],
+          "device": "m4a4",
+          "shots": 5,
+          "impacts": 5,
+          "maxDisplacementMetres": 14.3017
+        }
+      }
+    ],
+    "after": [
+      {
+        "cyanSeat": 1,
+        "amberSeat": 1,
+        "observedTicks": 2267,
+        "phase": "finished",
+        "firstSampledTorsoSightTick": 24,
+        "shotsAtSixSeconds": 2,
+        "cyan": {
+          "firstShotTick": 349,
+          "firstImpactTick": 349,
+          "firstShotXZ": [
+            11.2988,
+            -0.0166
+          ],
+          "firstImpactXZ": [
+            10.426,
+            5.8091
+          ],
+          "device": "m4a4",
+          "shots": 9,
+          "impacts": 9,
+          "maxDisplacementMetres": 15.6489
+        },
+        "amber": {
+          "firstShotTick": 349,
+          "firstImpactTick": 349,
+          "firstShotXZ": [
+            10.426,
+            5.8091
+          ],
+          "firstImpactXZ": [
+            11.2988,
+            -0.0166
+          ],
+          "device": "m4a4",
+          "shots": 8,
+          "impacts": 8,
+          "maxDisplacementMetres": 18.4795
+        }
+      },
+      {
+        "cyanSeat": 1,
+        "amberSeat": 5,
+        "observedTicks": 1223,
+        "phase": "finished",
+        "firstSampledTorsoSightTick": 116,
+        "shotsAtSixSeconds": 4,
+        "cyan": {
+          "firstShotTick": 157,
+          "firstImpactTick": 157,
+          "firstShotXZ": [
+            9.2072,
+            -5.5873
+          ],
+          "firstImpactXZ": [
+            10.0216,
+            2.1091
+          ],
+          "device": "m4a4",
+          "shots": 9,
+          "impacts": 9,
+          "maxDisplacementMetres": 15.7478
+        },
+        "amber": {
+          "firstShotTick": 164,
+          "firstImpactTick": 164,
+          "firstShotXZ": [
+            10.0205,
+            1.4091
+          ],
+          "firstImpactXZ": [
+            9.1969,
+            -5.4449
+          ],
+          "device": "m4a4",
+          "shots": 6,
+          "impacts": 6,
+          "maxDisplacementMetres": 20.2357
+        }
+      },
+      {
+        "cyanSeat": 1,
+        "amberSeat": 7,
+        "observedTicks": 1067,
+        "phase": "finished",
+        "firstSampledTorsoSightTick": 42,
+        "shotsAtSixSeconds": 5,
+        "cyan": {
+          "firstShotTick": 181,
+          "firstImpactTick": 181,
+          "firstShotXZ": [
+            9.5729,
+            -5.19
+          ],
+          "firstImpactXZ": [
+            10.3932,
+            2.8389
+          ],
+          "device": "m4a4",
+          "shots": 9,
+          "impacts": 9,
+          "maxDisplacementMetres": 15.541
+        },
+        "amber": {
+          "firstShotTick": 208,
+          "firstImpactTick": 208,
+          "firstShotXZ": [
+            10.664,
+            2.4077
+          ],
+          "firstImpactXZ": [
+            10.0119,
+            -4.8233
+          ],
+          "device": "m4a4",
+          "shots": 4,
+          "impacts": 4,
+          "maxDisplacementMetres": 17.5136
+        }
+      }
+    ]
+  },
+  "selection": "Include cyan 1 and amber 1 on both marks and every pairing whose first contact became earlier. A negative earlierByTicks denotes a delay. A null firstTick means neither side had aimed contact by both deck arrivals.",
+  "deckControl": {
+    "before": {
+      "cyanFirst": 63,
+      "amberFirst": 63,
+      "tied": 2
+    },
+    "after": {
+      "cyanFirst": 63,
+      "amberFirst": 63,
+      "tied": 2
+    }
+  },
+  "leadSixSeconds": {
+    "method": "Eight additional paired walks per release. Preserve the navigator\u0027s analog steering inputs in the assigned stance and sample actual body-height sight and aimed pulse independently in both directions on ticks 0 through 359.",
+    "before": [
+      {
+        "cyanMark": "A",
+        "cyanCrouched": false,
+        "amberCrouched": false,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        }
+      },
+      {
+        "cyanMark": "A",
+        "cyanCrouched": false,
+        "amberCrouched": true,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        }
+      },
+      {
+        "cyanMark": "A",
+        "cyanCrouched": true,
+        "amberCrouched": false,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        }
+      },
+      {
+        "cyanMark": "A",
+        "cyanCrouched": true,
+        "amberCrouched": true,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        }
+      },
+      {
+        "cyanMark": "B",
+        "cyanCrouched": false,
+        "amberCrouched": false,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        }
+      },
+      {
+        "cyanMark": "B",
+        "cyanCrouched": false,
+        "amberCrouched": true,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        }
+      },
+      {
+        "cyanMark": "B",
+        "cyanCrouched": true,
+        "amberCrouched": false,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        }
+      },
+      {
+        "cyanMark": "B",
+        "cyanCrouched": true,
+        "amberCrouched": true,
+        "cyanToAmber": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "amberToCyan": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        },
+        "mutual": {
+          "firstTick": 0,
+          "lastTick": 359,
+          "ticks": 360,
+          "censored": true,
+          "firstSixSecondsTicks": 360
+        }
+      }
+    ],
+    "after": [
+      {
+        "cyanMark": "A",
+        "cyanCrouched": false,
+        "amberCrouched": false,
+        "cyanToAmber": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "amberToCyan": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "mutual": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        }
+      },
+      {
+        "cyanMark": "A",
+        "cyanCrouched": false,
+        "amberCrouched": true,
+        "cyanToAmber": {
+          "firstTick": 144,
+          "lastTick": 359,
+          "ticks": 216,
+          "censored": true,
+          "firstSixSecondsTicks": 216
+        },
+        "amberToCyan": {
+          "firstTick": 144,
+          "lastTick": 359,
+          "ticks": 216,
+          "censored": true,
+          "firstSixSecondsTicks": 216
+        },
+        "mutual": {
+          "firstTick": 144,
+          "lastTick": 359,
+          "ticks": 216,
+          "censored": true,
+          "firstSixSecondsTicks": 216
+        }
+      },
+      {
+        "cyanMark": "A",
+        "cyanCrouched": true,
+        "amberCrouched": false,
+        "cyanToAmber": {
+          "firstTick": 129,
+          "lastTick": 359,
+          "ticks": 231,
+          "censored": true,
+          "firstSixSecondsTicks": 231
+        },
+        "amberToCyan": {
+          "firstTick": 129,
+          "lastTick": 359,
+          "ticks": 231,
+          "censored": true,
+          "firstSixSecondsTicks": 231
+        },
+        "mutual": {
+          "firstTick": 129,
+          "lastTick": 359,
+          "ticks": 231,
+          "censored": true,
+          "firstSixSecondsTicks": 231
+        }
+      },
+      {
+        "cyanMark": "A",
+        "cyanCrouched": true,
+        "amberCrouched": true,
+        "cyanToAmber": {
+          "firstTick": 219,
+          "lastTick": 359,
+          "ticks": 141,
+          "censored": true,
+          "firstSixSecondsTicks": 141
+        },
+        "amberToCyan": {
+          "firstTick": 219,
+          "lastTick": 359,
+          "ticks": 141,
+          "censored": true,
+          "firstSixSecondsTicks": 141
+        },
+        "mutual": {
+          "firstTick": 219,
+          "lastTick": 359,
+          "ticks": 141,
+          "censored": true,
+          "firstSixSecondsTicks": 141
+        }
+      },
+      {
+        "cyanMark": "B",
+        "cyanCrouched": false,
+        "amberCrouched": false,
+        "cyanToAmber": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "amberToCyan": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        },
+        "mutual": {
+          "firstTick": 101,
+          "lastTick": 104,
+          "ticks": 4,
+          "censored": false,
+          "firstSixSecondsTicks": 238
+        }
+      },
+      {
+        "cyanMark": "B",
+        "cyanCrouched": false,
+        "amberCrouched": true,
+        "cyanToAmber": {
+          "firstTick": 144,
+          "lastTick": 359,
+          "ticks": 216,
+          "censored": true,
+          "firstSixSecondsTicks": 216
+        },
+        "amberToCyan": {
+          "firstTick": 144,
+          "lastTick": 359,
+          "ticks": 216,
+          "censored": true,
+          "firstSixSecondsTicks": 216
+        },
+        "mutual": {
+          "firstTick": 144,
+          "lastTick": 359,
+          "ticks": 216,
+          "censored": true,
+          "firstSixSecondsTicks": 216
+        }
+      },
+      {
+        "cyanMark": "B",
+        "cyanCrouched": true,
+        "amberCrouched": false,
+        "cyanToAmber": {
+          "firstTick": 129,
+          "lastTick": 359,
+          "ticks": 231,
+          "censored": true,
+          "firstSixSecondsTicks": 231
+        },
+        "amberToCyan": {
+          "firstTick": 129,
+          "lastTick": 359,
+          "ticks": 231,
+          "censored": true,
+          "firstSixSecondsTicks": 231
+        },
+        "mutual": {
+          "firstTick": 129,
+          "lastTick": 359,
+          "ticks": 231,
+          "censored": true,
+          "firstSixSecondsTicks": 231
+        }
+      },
+      {
+        "cyanMark": "B",
+        "cyanCrouched": true,
+        "amberCrouched": true,
+        "cyanToAmber": {
+          "firstTick": 219,
+          "lastTick": 359,
+          "ticks": 141,
+          "censored": true,
+          "firstSixSecondsTicks": 141
+        },
+        "amberToCyan": {
+          "firstTick": 219,
+          "lastTick": 359,
+          "ticks": 141,
+          "censored": true,
+          "firstSixSecondsTicks": 141
+        },
+        "mutual": {
+          "firstTick": 219,
+          "lastTick": 359,
+          "ticks": 141,
+          "censored": true,
+          "firstSixSecondsTicks": 141
+        }
+      }
+    ]
+  }
+}

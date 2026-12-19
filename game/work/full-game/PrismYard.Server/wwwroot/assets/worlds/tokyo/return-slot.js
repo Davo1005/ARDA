@@ -61,8 +61,25 @@ function ticket(p,side){
   p.rect(lens,0,1.121,.323,.494,.012);
 }
 
+// dispatchScreen builds the shell, foot and lid with the shared box primitive.
+// Check the shell top against the lid and its bottom against the foot. Work
+// backwards so removing the top cannot change the bottom face index.
+function omitBuriedShellFaces(m){
+  for(const [index,coverStart] of [[5,16],[4,8]]){
+    const face=m.faces[index],lo=m.vertices[coverStart],hi=m.vertices[coverStart+6];
+    if(face?.material!=="flIron" || !lo || !hi)continue;
+    const inside=face.indices.every(i=>{
+      const [x,y,z]=m.vertices[i];
+      return x>lo[0] && x<hi[0] && y>lo[1] && y<hi[1] && z>lo[2] && z<hi[2];
+    });
+    if(inside)m.faces.splice(index,1);
+  }
+}
+
 export function returnSlot(models,row){
   const box=models.find(m=>m.id==="frontline-screen-4");
+  omitBuriedShellFaces(row);
+  omitBuriedShellFaces(box);
   for(const side of [-1,1]){
     // Both fittings stay inside the existing rim. Mirror the artwork so
     // the ticket's postmark is on the reader's left from either curb.

@@ -15,6 +15,12 @@ if (args is ["--coil-timing", var earlierMarket, var revisedMarket, var marketTi
     return 0;
 }
 
+if (args is ["--breakwater-timing", var earlierDock, var revisedDock, var dockTimingReport])
+{
+    OpeningRaces.WriteContactTiming("harbor", earlierDock, revisedDock, dockTimingReport);
+    return 0;
+}
+
 if (args is ["--rosevault-return", var rosevaultBuild, var rosevaultReport])
 {
     await RosevaultReturn.Write(rosevaultBuild, rosevaultReport);
@@ -111,6 +117,12 @@ if (args is ["--cinder-return", var cinderBuild, var cinderReport])
     return 0;
 }
 
+if (args is ["--breakwater-encounters", var dockBuild, var dockRooms])
+{
+    await EncounterChecks.Write(dockBuild, dockRooms, "harbor");
+    return 0;
+}
+
 if (args is ["--coil-encounters", var marketBuild, var marketRooms])
 {
     await EncounterChecks.Write(marketBuild, marketRooms, "tokyo");
@@ -138,6 +150,12 @@ if (args is ["--switchyard-return", "--sheltered", var shelterBuild, var shelter
 if (args is ["--switchyard-return", var switchyardBuild, var switchyardReport])
 {
     await SwitchyardReturn.Write(switchyardBuild, switchyardReport);
+    return 0;
+}
+
+if (args is ["--resonance-sight", var radioSightBuild, var radioSightReport])
+{
+    await SwitchyardSight.WriteResonance(radioSightBuild, radioSightReport);
     return 0;
 }
 
@@ -291,15 +309,21 @@ if (args is ["--encounters", var publication, var encounters])
     return 0;
 }
 
+if (args is ["--dock-sight", var dockBefore, var dockAfter, var dockOutput])
+{
+    await OpeningRaces.CompareMovingSight("harbor", dockBefore, dockAfter, dockOutput, OpeningRaces.Starts.Dock);
+    return 0;
+}
+
 if (args is ["--courier-sight", var courierBefore, var courierAfter, var courierOutput])
 {
-    await OpeningRaces.CompareMovingSight("tokyo", courierBefore, courierAfter, courierOutput, courier: true);
+    await OpeningRaces.CompareMovingSight("tokyo", courierBefore, courierAfter, courierOutput, OpeningRaces.Starts.Courier);
     return 0;
 }
 
 if (args is ["--boarding-sight", var boardingBefore, var boardingAfter, var boardingOutput])
 {
-    await OpeningRaces.CompareMovingSight("depot", boardingBefore, boardingAfter, boardingOutput, boarding: true);
+    await OpeningRaces.CompareMovingSight("depot", boardingBefore, boardingAfter, boardingOutput, OpeningRaces.Starts.Boarding);
     return 0;
 }
 

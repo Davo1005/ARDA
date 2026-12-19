@@ -5,20 +5,28 @@ internal static class CompetitiveBalance
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
-    // Foundry and Parcel each moved just the first cyan seat clear of the centreline.
-    // Compare both real publications and reject any other map edit.
+    // Each comparison is bound to an exact old seat, new seat and team.
+    // All other fields, including yaw and the authored paths, must match.
     private static bool SameLayout(string key, byte[] before, byte[] after)
     {
         if (before.SequenceEqual(after)) return true;
-        if (key is not ("kiln-arcade" or "tokyo")) return false;
-        var market = key == "tokyo";
         var original = JsonNode.Parse(before);
-        var seat = original?["spawns"]?["cyan"]?[0];
-        if (seat?["x"]?.GetValue<double>() != 0 || seat["z"]?.GetValue<double>() != (market ? -19 : -16))
-            return false;
-        seat["x"] = market ? 3.6 : 2.25;
-        if (market) seat["z"] = -18.4;
-        return JsonNode.DeepEquals(original, JsonNode.Parse(after));
+        bool Move(string team, double fromZ, double x, double z)
+        {
+            var seat = original?["spawns"]?[team]?[0];
+            if (seat?["x"]?.GetValue<double>() != 0 || seat["z"]?.GetValue<double>() != fromZ)
+                return false;
+            seat["x"] = x;
+            seat["z"] = z;
+            return true;
+        }
+        var known = key switch {
+            "kiln-arcade" => Move("cyan", -16, 2.25, -16),
+            "tokyo" => Move("cyan", -19, 3.6, -18.4),
+            "harbor" => Move("cyan", -8, -2.35, -7.2) && Move("amber", 8, -4.5, 5.6),
+            _ => false
+        };
+        return known && JsonNode.DeepEquals(original, JsonNode.Parse(after));
     }
 
     internal static void Measure(string baseline, string publication, string output)

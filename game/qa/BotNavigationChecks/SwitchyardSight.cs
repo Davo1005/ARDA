@@ -159,6 +159,7 @@ internal static class SwitchyardSight
     internal static Task Write(string publication,string output) => Measure(publication,output,"depot",LeadAndRearSeats,LeadAndRearSeats);
     internal static Task WriteCoil(string publication,string output) => Measure(publication,output,"tokyo",LeadSeat,LeadAndRearSeats);
     internal static Task WriteBreakwater(string publication,string output) => Measure(publication,output,"harbor",LeadSeat,LeadSeat);
+    internal static Task WriteResonance(string publication,string output) => Measure(publication,output,"rio-de-janeiro",LeadSeat,LeadSeat);
 
     private static async Task Measure(string publication,string output,string key,int[] cyanSlots,int[] amberSlots)
     {

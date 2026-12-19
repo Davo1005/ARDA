@@ -40,20 +40,29 @@ internal static partial class OpeningRaces
         }
     }
 
-    internal static async Task CompareMovingSight(string key, string baseline, string candidate, string output, bool boarding = false, bool courier = false)
+    internal enum Starts { Fixed, Boarding, Courier, Dock }
+
+    internal static async Task CompareMovingSight(string key, string baseline, string candidate, string output, Starts starts = Starts.Fixed)
     {
         const int ticks = 6 * Rate;
         var before = new WorldCatalog(Path.Combine(Path.GetFullPath(baseline), "wwwroot")).Get(key);
         var after = new WorldCatalog(Path.Combine(Path.GetFullPath(candidate), "wwwroot")).Get(key);
         var originalMesh = await BotNavigationMesh.Load(before);
         var revisedMesh = await BotNavigationMesh.Load(after);
-        // Only the two paired relocation checks can change first contact
-        // while reducing total exposure. Lock each to its exact starts.
-        bool SignedSeat(int index) => courier ? index == 0 : boarding && index % 8 is 0 or 7;
-        var compareStarts = boarding || courier;
+        bool SignedSeat(int index) => starts switch {
+            Starts.Courier => index == 0,
+            Starts.Boarding => index % 8 is 0 or 7,
+            Starts.Dock => index is 0 or 8,
+            _ => false
+        };
+        var compareStarts = starts != Starts.Fixed;
         if (compareStarts)
         {
-            if (key != (courier ? "tokyo" : "depot") || !before.Blocks.SequenceEqual(after.Blocks) ||
+            var expected = starts switch {
+                Starts.Dock => "harbor", Starts.Courier => "tokyo", Starts.Boarding => "depot",
+                _ => throw new ArgumentOutOfRangeException(nameof(starts))
+            };
+            if (key != expected || !before.Blocks.SequenceEqual(after.Blocks) ||
                 !before.WalkSurfaces.SequenceEqual(after.WalkSurfaces))
                 throw new InvalidDataException("Relocated starts require the same cover and crossing.");
             for (var seat = 0; seat < 16; seat++)
@@ -61,9 +70,13 @@ internal static partial class OpeningRaces
                 var team = seat < 8 ? "cyan" : "amber";
                 var a = before.Spawn(team, seat % 8);
                 var b = after.Spawn(team, seat % 8);
-                var valid = !SignedSeat(seat) ? a == b
-                    : courier ? a == (0, -19, 0) && b == (3.6, -18.4, 0)
-                    : a.X == 0 && b == (2.15, a.Z, a.Yaw);
+                var valid = !SignedSeat(seat) ? a == b : starts switch {
+                    Starts.Courier => a == (0, -19, 0) && b == (3.6, -18.4, 0),
+                    Starts.Boarding => a.X == 0 && b == (2.15, a.Z, a.Yaw),
+                    Starts.Dock when seat == 0 => a == (0, -8, 0) && b == (-2.35, -7.2, 0),
+                    Starts.Dock => a == (0, 8, Math.PI) && b == (-4.5, 5.6, Math.PI),
+                    _ => false
+                };
                 if (!valid) throw new InvalidDataException($"Unexpected start for {team} seat {seat % 8 + 1}.");
             }
         }
@@ -99,10 +112,12 @@ internal static partial class OpeningRaces
                     var b = revised[i, j, tick] = (byte)newLane.Directions(i, j);
                     if (compareStarts)
                     {
-                        var open = SignedSeat(i) && j is 0 or 7;
+                        var open = SignedSeat(i) && (j == 0 || (starts != Starts.Dock && j == 7));
                         if (tick == 0 && (b != 0 || a != (open ? 3 : 0)))
                             throw new InvalidDataException("Unexpected original or remaining open pair.");
-                        if (courier && tick < Rate && i == 0 && b != 0)
+                        if (starts == Starts.Dock && tick < Rate && i == 0 && j == 0 && b != 0)
+                            throw new InvalidDataException("Pier leads saw each other in the opening second.");
+                        if (starts == Starts.Courier && tick < Rate && i == 0 && b != 0)
                             throw new InvalidDataException("Courier left cover during the first second.");
                         if (!SignedSeat(i) && !SignedSeat(j + 8) && a != b)
                             throw new InvalidDataException("Unmoved pair changed its sightline.");

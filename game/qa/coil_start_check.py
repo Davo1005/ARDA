@@ -1,4 +1,4 @@
-"""Compare the sight of opposing players from the published Coil Market starting seats."""
+"""Compare the sight of opposing players from published Coil Market or Breakwater starting seats."""
 import argparse
 import base64
 import math
@@ -13,13 +13,14 @@ from frontline_render_check import OPEN, write
 from switchyard_boarding_check import PHOTO, STANCE_MASK, TIERS, silhouette
 
 
-PRIMARY = [('cyan', 1, 1), ('amber', 1, 1), ('cyan', 1, 8), ('amber', 8, 1)]
-LOAD = """async () => {
-    const [arena, map] = await Promise.all(['/api/arena?world=tokyo','/assets/maps/tokyo.json']
+LEAD_PAIR = [('cyan', 1, 1), ('amber', 1, 1)]
+PRIMARY = {'tokyo': [*LEAD_PAIR, ('cyan', 1, 8), ('amber', 8, 1)], 'harbor': LEAD_PAIR}
+LOAD = """async world => {
+    const [arena, map] = await Promise.all(['/api/arena?world='+world,'/assets/maps/'+world+'.json']
         .map(async url => {const r=await fetch(url);if(!r.ok)throw Error(url);return r.json()}));
     await view.setArena(arena);
-    if(arena.world!=='tokyo'||map.key!=='tokyo'||arena.mapId!==map.mapId||!view.depot?.gl)
-        throw Error('Missing Coil Market map or WebGL renderer');
+    if(arena.world!==world||map.key!==world||arena.mapId!==map.mapId||!view.depot?.gl)
+        throw Error('Missing published '+world+' map or WebGL renderer');
     for(const team of ['cyan','amber'])if(map.spawns[team]?.length!==8)throw Error('Missing seats');
     window.boardingEyeHeight=(await import('/movement-stance.js')).eyeHeight;
     return {revision:arena.mapRevision,spawns:map.spawns};
@@ -39,26 +40,30 @@ def positions(info, team, seat, opposing, low_eye, low_target):
                 target=dict(team=other, x=end['x'], y=0, z=end['z'], crouching=low_target))
 
 
-def measure(page, pose, all_tiers):
+def read_masks(page, pose, all_tiers):
     masks = page.evaluate(STANCE_MASK if all_tiers else HIGH_MASK, pose)
     if len(masks) != (len(TIERS) if all_tiers else 1):
         raise AssertionError('Missing detail tier')
-    counts, controls = [], []
+    result = []
     for v, c in masks:
         visible, control = silhouette(v), silhouette(c)
         if not control or visible & ~control:
             raise AssertionError(f'Invalid unobstructed actor control at {pose}')
-        counts.append(visible.bit_count())
-        controls.append(control.bit_count())
-    return counts, controls
+        result.append((visible, control))
+    return result
 
 
-def contact_sheet(path, photos, rows):
+def measure(page, pose, all_tiers):
+    masks = read_masks(page, pose, all_tiers)
+    return [v.bit_count() for v, _ in masks], [c.bit_count() for _, c in masks]
+
+
+def contact_sheet(path, photos, rows, directions):
     width, height, label = 600, 338, 31
-    sheet = Image.new('RGB', (width * 2, (height + label) * len(PRIMARY)), '#172128')
+    sheet = Image.new('RGB', (width * 2, (height + label) * len(directions)), '#172128')
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.load_default(size=17)
-    for i, key in enumerate(PRIMARY):
+    for i, key in enumerate(directions):
         team, origin, destination = key
         row = next(r for r in rows if tuple(r['direction']) == key and
                    r['observerStance'] == r['opposingStance'] == 'standing')
@@ -74,7 +79,8 @@ def contact_sheet(path, photos, rows):
     sheet.save(path, quality=91, optimize=True)
 
 
-def check(before_url, after_url, output):
+def check(before_url, after_url, output, world='tokyo'):
+    primary = PRIMARY[world]
     output.mkdir(parents=True, exist_ok=True)
     issues, photos, rows, audit = [], {}, [], []
     releases, pages = {}, {}
@@ -83,9 +89,9 @@ def check(before_url, after_url, output):
             page = browser.new_page()
             page.goto(url.rstrip('/') + '/health')
             page.evaluate(OPEN)
-            releases[edition] = page.evaluate(LOAD)
+            releases[edition] = page.evaluate(LOAD, world)
             pages[edition] = page
-        for key, low_eye, low_actor in product(PRIMARY, (False, True), (False, True)):
+        for key, low_eye, low_actor in product(primary, (False, True), (False, True)):
             row = dict(direction=key, observerStance='crouching' if low_eye else 'standing',
                        opposingStance='crouching' if low_actor else 'standing')
             for edition, page in pages.items():
@@ -97,31 +103,61 @@ def check(before_url, after_url, output):
                 if not (low_eye or low_actor):
                     photos[key, edition] = base64.b64decode(page.evaluate(PHOTO, pose))
             if not all(row['before']['visible']) and not (low_actor or low_eye):
-                issues.append(f'Rail standing controls missing {key}')
+                issues.append(f'Baseline standing actor unseen {key}')
             if any(row['after']['visible']):
                 issues.append(f'Actor remains visible {key}, {row["observerStance"]}/{row["opposingStance"]}')
             rows.append(row)
-        contact_sheet(output/'starts.jpg', photos, rows)
+        contact_sheet(output/'starts.jpg', photos, rows, primary)
         print('Photographed both directions. Checking remaining standing seats at High.', flush=True)
         for team, seat, opposing in product(('cyan','amber'), range(1,9), range(1,9)):
             key = team, seat, opposing
-            if key in PRIMARY:
+            if key in primary:
                 continue
             audit_row = dict(direction=key)
+            baseline_mask = None
             for edition, page in pages.items():
                 pose = positions(releases[edition], *key, False, False)
-                counts, controls = measure(page, pose, False)
-                audit_row[edition] = dict(visible=counts[0], unobstructed=controls[0])
+                visible, control = read_masks(page, pose, False)[0]
+                audit_row[edition] = dict(visible=visible.bit_count(), unobstructed=control.bit_count())
+                if baseline_mask is None:
+                    baseline_mask = visible, control
+                else:
+                    audit_row['changedPixels'] = dict(visible=(visible ^ baseline_mask[0]).bit_count(),
+                                                      unobstructed=(control ^ baseline_mask[1]).bit_count())
             audit.append(audit_row)
     before = sum(v>0 for row in rows for v in row['before']['visible'])
     after = sum(v>0 for row in rows for v in row['after']['visible'])
     leaks = [r for r in audit if r['after']['visible']]
-    report = dict(world='tokyo', method='One opposing Wayfinder per draw. The camera uses its actual stance eye and aims at the opponent. Each edition loads its own published map seats. Retained scene depth is compared to that same pose with cleared depth. Photos use the normal arena renderer. The additional standing survey covers every remaining pair in both directions at High.',
+    survey = {}
+    for edition in ('before', 'after'):
+        masks = [row[edition] for row in audit]
+        survey[edition] = dict(
+            hidden=sum(m['visible'] == 0 for m in masks),
+            partial=sum(0 < m['visible'] < m['unobstructed'] for m in masks),
+            full=sum(m['visible'] == m['unobstructed'] for m in masks))
+    def seat_changed(team, seat):
+        def feet(release):
+            start = release['spawns'][team][seat - 1]
+            return start['x'], start['z']
+        return feet(releases['before']) != feet(releases['after'])
+
+    changed_seats = []
+    fixed_seats = []
+    for row in audit:
+        if not any(row['changedPixels'].values()):
+            continue
+        team, origin, target = row['direction']
+        rival = 'amber' if team == 'cyan' else 'cyan'
+        group = changed_seats if seat_changed(team, origin) or seat_changed(rival, target) else fixed_seats
+        group.append(row)
+    report = dict(world=world, method='One opposing Wayfinder per draw. The camera uses its actual stance eye and aims at the opponent. Each edition loads its own published map seats. Retained scene depth is compared to that same pose with cleared depth. Photos use the normal arena renderer. The additional standing survey covers every remaining pair in both directions at High.',
                   before=releases['before'], after=releases['after'], tiers=TIERS, raster=[360,204],
                   comparisonsPerEdition=len(rows)*len(TIERS), beforeVisible=before, afterVisible=after,
                   maxAfterPixels=max(max(row['after']['visible']) for row in rows), photo='starts.jpg', rows=rows,
-                  otherStandingHigh=dict(directions=len(audit), afterLeaks=leaks,
-                                         newLeaks=[r for r in leaks if r['before']['visible']==0], rows=audit), issues=issues)
+                  otherStandingHigh=dict(directions=len(audit), summary=survey, afterLeaks=leaks,
+                                         newLeaks=[r for r in leaks if r['before']['visible']==0],
+                                         changedMasksWithMovedSeat=changed_seats,
+                                         changedMasksAtFixedSeats=fixed_seats, rows=audit), issues=issues)
     write(output/'starts.json', report)
     print(f'{before} -> {after} / {report["comparisonsPerEdition"]} primary masks. '
           f'{len(leaks)} other standing directions show actor pixels.', flush=True)
@@ -134,5 +170,6 @@ if __name__ == '__main__':
     cli.add_argument('before_url')
     cli.add_argument('after_url')
     cli.add_argument('output', type=Path)
+    cli.add_argument('--breakwater', action='store_true', help='compare the two Breakwater lead seats')
     args = cli.parse_args()
-    check(args.before_url, args.after_url, args.output)
+    check(args.before_url, args.after_url, args.output, 'harbor' if args.breakwater else 'tokyo')

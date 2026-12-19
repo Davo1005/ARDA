@@ -1,3 +1,4 @@
+import {fitCouplings, repairPaint} from "./patch.js";
 import {box, strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -131,6 +132,7 @@ function covers(models,side){
 function fitDrawdown(m,line,models){
   pump(m);
   transfer(m,line);
+  fitCouplings(models);
   for(const side of [-1,1]){
     const p=panel(m,([x,y,z])=>[-10.05+x,6.063+y,side*z],side);
     p.rect(brass,.808,0,1.836,.37,1.215);
@@ -140,5 +142,5 @@ function fitDrawdown(m,line,models){
 }
 
 export function withDrawdown(city){
-  return {...city,fitDrawdown,materials:{...city.materials,...pigments}};
+  return {...city,fitDrawdown,materials:{...city.materials,...pigments,...repairPaint}};
 }
