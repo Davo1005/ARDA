@@ -96,9 +96,10 @@ def inspect(browser, url, output, width):
             assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise']) < 1e-6, (name, travel)
             record = dict(name=name, reverse=reverse, pose=frame, travel=travel)
             suffix = ('return' if reverse else 'first') + '-' + str(width)
-            if name == 'Departure board':
+            label = {'Departure board': 'board', 'Ticket punch': 'ticket', 'Optical gate': 'lens'}.get(name)
+            if label:
                 record['clue'] = clue.inner_text()
-                record['photo'] = f'board-{suffix}.jpg'
+                record['photo'] = f'{label}-{suffix}.jpg'
                 page.screenshot(path=output / record['photo'], quality=91)
             if i == 1:
                 record['photo'] = f'visit-{suffix}.jpg'
@@ -119,8 +120,8 @@ def inspect(browser, url, output, width):
                 assert pose(True) == detail
             elif i > 1:
                 assert detail['crouch']
-                if name == 'Departure board':
-                    record['zoomPhoto'] = f'board-zoom-{suffix}.jpg'
+                if label:
+                    record['zoomPhoto'] = f'{label}-zoom-{suffix}.jpg'
                     page.screenshot(path=output / record['zoomPhoto'], quality=91)
             visits.append(record)
             click('inspect-platform')

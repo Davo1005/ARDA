@@ -27,6 +27,34 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sidelight checks
+
+[Rosevault](../game/verification/arda-worlds/sidelight/README.md) uses the existing key `yerevan`. The ticket punch and gate are `frontline-screen-3` and `frontline-screen-5` in `assets/worlds/yerevan/platform-barriers.js`. The last two stops in `platformViews` in `frontline-tour.js` explain the opposite faces. The camera positions stay fixed.
+
+Follow the [Waybill setup](#waybill-checks) with Turnback (`542f1f1f`) in `.local-check/old` and Sidelight in `.local-check/review`. Use separate test profiles and serve those builds on ports 6101 and 6103. The [motion fixture](../game/qa/RosevaultStep/README.md) uses .NET 10, Python 3 and Node 22.13 or newer. The browser tests also use Playwright with Chrome and Pillow. Run these in the Sidelight checkout.
+
+```powershell
+$report = '.local-check/sidelight-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/RosevaultStep/run.py before .local-check/old $report Turnback
+python game/qa/RosevaultStep/run.py after .local-check/review $report Sidelight
+python game/verification/arda-worlds/sidelight/source/run.py "$report/views" $old "$report/before-frames.json" $new "$report/after-frames.json"
+python game/qa/sidelight_check.py $old $new "$report/stamps"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json"
+python game/qa/rosevault_signal_check.py $old $new "$report/boards" --bobbin
+python game/qa/platform_tour_check.py $new "$report/panels"
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --waybill-damage --retained .local-check/old .local-check/review "$report/waybill-damage.json"
+dotnet $runner --rosevault-room-damage --west-approach .local-check/old .local-check/review "$report/west.json"
+dotnet $runner --rosevault-return .local-check/review "$report/rosevault-return.json"
+dotnet $runner --moving-sight yerevan .local-check/old .local-check/review "$report/sight.json"
+```
+
+Use [the per-tick data](../game/verification/arda-worlds/sidelight/rosevault-frames.json) with `rowIds` to index `atlas`. Each key identifies the side, C5 and A7 posture, source of C1’s position and tick. A3 stands throughout. Compare the full frame with the same frame suppressing only A3’s body. The shadow stays present in both views. The separate body pass excludes shadows. The viewer also checks that the changed colour falls inside that mask. Each shot uses a fresh room, so the same target can take damage on consecutive sample ticks.
+
 ### Turnback checks
 
 [Switchyard](../game/verification/arda-worlds/turnback/README.md) uses the key `depot`. Entry `cover[9]` in `assets/frontlines.json` holds the east reader. Its mesh is `frontline-screen-7` in `assets/depot/lockplate.js`. The inner face stays at x = 7 m. The outer face reaches x = 7.15 m. The ends reach z = ±1.55 m. The red and gold bands tile the end faces. Recessing the sheets 6.2 mm left 46 extra standing pixels at the near edge.

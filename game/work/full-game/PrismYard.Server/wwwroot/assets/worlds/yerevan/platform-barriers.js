@@ -204,21 +204,57 @@ function cases(p,side){
   stampWaybill(p,side);
 }
 
+// The stub carries the ridge stamp from the luggage desk. The fourth
+// hole lines up with the short amber pulse on the departure board.
+function transitStub({strip,stamp,stroke,disk},manual){
+  stamp(paper,.424,11,41,15,37,37,37,41,41,41,65,11,65);
+  strip(manual?jade:scarlet,.425,11,61,30,4);
+  strip(brass,.426,13,46,26,1);
+  if(manual){
+    disk(scarlet,.427,31.2,55.5,4.1,14);
+    stamp(jade,.43,13,48,21.5,59.5,31,48);
+    stamp(jade,.431,24,48,31,54,38,48);
+    stamp(enamel,.432,18.3,55.2,21.5,59.5,25,55.2);
+  }else{
+    for(const [x,w] of [[14,2],[18,1],[21,3],[26,1],[29,2],[33,1],[36,2]])strip(black,.43,x,49,w,10);
+    strip(ice,.437,12,52,28,1.8);
+  }
+  for(let i=0;i<5;i++){
+    const x=15+i*5.5;
+    if(i!==3)disk(black,.433,x,42,1.53,8);
+    else if(manual){
+      disk(jade,.433,x,42,2.5,12);
+      disk(signal,.436,x,42,1.48,8);
+    }else{
+      for(const s of [-1,1])stroke(scarlet,.436,1.5,x-2,42+2*s,x+2,42-2*s);
+    }
+  }
+}
+
 function punch(p,side){
-  const {casework,strip,stroke}=p;
+  const {casework,strip,stroke,disk}=p,manual=side<0;
   casework(6,32,40,56,panel);
-  casework(54,30,40,59,jade);
-  strip(brass,.409,11,52,30,23);
-  strip(black,.412,12,56,28,14);
-  strip(metal,.418,13,64,26,4);
-  ticket(p,16,40,19,22);
+  casework(54,30,40,59,manual?jade:iron);
+  // Feed rollers, slotted brass throat and a hanging punched ticket.
+  strip(brass,.409,9,58,34,19);
+  strip(black,.412,10,60,32,13);
+  strip(metal,.418,11,67,30,4);
+  for(const x of [13,39])disk(iron,.42,x,69,1.34,8);
+  for(let i=0;i<5;i++)strip(i===3?signal:metal,.42,14+i*5.4,79,2.5,i===3?2:4);
+  transitStub(p,manual);
   for(const x of [60,72,84]){
     strip(black,.412,x,50,5,31);
     strip(x===72?signal:ice,.416,x+1,54,3,x===72?7:21);
   }
-  stroke(black,.421,5,59,72,88,53);
-  stroke(side<0?brass:metal,.423,2.2,59,72,88,53);
-  strip(wire,.419,59,40,30,2);
+  // A lever jams the bank of counters. The machine grips the other end.
+  stroke(black,.421,7,61,73,86,52);
+  stroke(manual?brass:metal,.423,4,61,73,86,52);
+  disk(black,.425,63,71,4.7,12);
+  disk(copper,.428,63,71,3.6,12);
+  disk(metal,.43,63,71,1.75,6);
+  stroke(manual?scarlet:black,.427,6.8,82,55,87,51);
+  strip(black,.412,59,36,30,8);
+  for(let i=0;i<5;i++)strip(i===3?signal:manual?enamel:ice,.419,61+i*5.5,38,4,i===3?2:4);
 }
 
 function clockRelay(p){
@@ -243,19 +279,36 @@ function clockRelay(p){
   splice(p,64,46,[69,37,82,36,86,50]);
 }
 
-function opticalGate(p){
-  const {casework,strip,disk,stroke}=p;
+function opticalGate(p,side){
+  const {casework,strip,disk,stroke,stamp}=p,manual=side<0;
   casework(5,31,41,58,iron);
   casework(54,31,41,58,panel);
-  disk(black,.41,25,63,12,12);
-  disk(ice,.413,25,63,9.5,12);
-  disk(panel,.415,25,63,7.5,10);
-  disk(ice,.418,25,63,3.6,8);
-  strip(black,.416,11,40,29,5);
-  strip(signal,.42,16,41,11,3);
+  disk(black,.409,25,63,15.6,24);
+  disk(metal,.411,25,63,14.2,24);
+  disk(panel,.413,25,63,12.6,20);
+  // Opposing blades repeat the shape of the hand-stamped peaks.
+  if(manual){
+    disk(ice,.415,25,63,9.8,18);
+    stamp(jade,.417,12,58,20,67,30,58);
+    stamp(jade,.418,22,58,29,64,38,58);
+    disk(signal,.42,30,68,2.4,10);
+  }else{
+    disk(ice,.415,25,63,9.1,16);
+    disk(black,.418,25,63,6.1,14);
+    strip(ice,.421,23.2,57,3.6,12);
+    disk(wire,.423,19,67,1.55,8);
+  }
+  strip(black,.416,11,39,29,6);
+  strip(signal,.42,16,40,11,3);
   for(let i=0;i<7;i++)strip(i===3?signal:metal,.411,60+i*4.3,56,2.2,22);
   stroke(black,.415,5,61,78,86,51);
+  for(const [x,y] of [[61,67],[89,55]]){
+    disk(black,.419,x,y,3.65,10);
+    disk(brass,.423,x,y,2.76,8);
+  }
   splice(p,61,67,[68,47,83,40,89,55]);
+  strip(black,.416,63,80,22,4.5);
+  for(let i=0;i<5;i++)strip(i===3?signal:manual?enamel:ice,.42,65+i*3.96,81,2.4,i===3?1.1:2.5);
 }
 
 function points(p,side){

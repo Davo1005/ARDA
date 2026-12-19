@@ -359,8 +359,12 @@ export function platformViews(world,scene,relay,reverse){
     [6,[-1,11],[-1,18],"Points levers","The handles are set by hand. One track still leads out of the station."],
     [2,[-5.1,5.5],[-5.1,13.5],"Left luggage","A paper tag marks the case with spare radio parts."],
     [0,[-7.7,0],[-6.1,8],"Platform 02","The last ticket is still in the slot. Follow the amber lamps to the track."],
-    [3,[-1.4,-7.7],[-1.4,.3],"Ticket punch","The crew jammed a metal bar across the gate controls."],
-    [5,[1.6,-15.5],[1.6,-7.5],"Optical gate","A copper wire bypasses the live reader. The blue lens keeps searching."]
+    [3,[-1.4,-7.7],[-1.4,.3],"Ticket punch",reverse
+      ?"The scanner crossed out the fourth hole. A blue line cuts through the ticket code."
+      :"Look for the ridge stamp from the luggage desk. Light shines through the fourth hole in the ticket."],
+    [5,[1.6,-15.5],[1.6,-7.5],"Optical gate",reverse
+      ?"The reader sees a blue slit. The copper wire still carries the porters’ short fourth pulse."
+      :"The porters slipped their ridge stamp over the lens. The fourth light above the wire is amber."]
   ];
   const board={x:-.5,z:reverse?23.8:2.2,yaw:reverse?Math.PI:0,name:"Station name",detailHeight:2.12,
     arrivalClue:"Rosevault · The porters hung the name on both sides so the last train could find its way back."};

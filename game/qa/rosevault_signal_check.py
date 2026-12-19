@@ -167,7 +167,7 @@ WAYBILL_CAMERAS = CABINET_CAMERAS + """
   poses.binding={x:-3.1,z:8.15,yaw:Math.atan2(1.56,2.05),lowPanel:true};
 """
 WAYBILL_GEOMETRY = CABINET_GEOMETRY + """
-  for(const index of [1,2,5]){
+  for(const index of [1,2,3,5]){
     const id='frontline-screen-'+index,m=s.meshes.find(m=>m.id===id);
     const pose=s.instances.find(i=>i.mesh===id),b=s.frontline.cover[index+2];
     const extent=bounds(m);

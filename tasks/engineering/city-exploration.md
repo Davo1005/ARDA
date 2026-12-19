@@ -1036,11 +1036,15 @@ ROSEVAULT-CENTRE reproduced all eight hits. [Remove one player at a time](../../
 
 SWITCHYARD-EAST closed the 360 mm line in both directions between the two fifth seats. The [reader](../../game/verification/arda-worlds/turnback/index.html) extends 5 cm past each end of the gantry. The [two-piece trial](../../game/verification/arda-worlds/turnback/switchyard-alternatives.json) changed both tenth legs to 467 ticks. The shipped plate retains [both 494-tick legs, both seventh seats and every return](../../game/verification/arda-worlds/turnback/switchyard-native.json). The wider shots remain open under SWITCHYARD-VISIBILITY.
 
+## Sidelight · Rosevault
+
+ROSEVAULT-STEP measured A3 as C1 stepped left and right. [Compare body masks and natural colour](../../game/verification/arda-worlds/sidelight/step.html) with the actual player who took the hit. Every moving sample hit A3. The client poses use a regular stream of 20 snapshots per second. Timing on a poor connection remains unmeasured. The [ticket and gate](../../game/verification/arda-worlds/sidelight/index.html) link the porters’ ridge stamp to the erased fourth pulse. Both bindings and all station walks remain intact.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| ROSEVAULT-STEP | Gameplay QA · Rendering | Measure the first moment [C5 can see A3](../../game/verification/arda-worlds/bobbin/centre.html) as C1 leaves the centre line. Compare natural colour, body masks and actual recipients across four postures on both approaches. Preserve all station walks, the two bindings and every spawn. |
 | SWITCHYARD-VISIBILITY | Navigation · Gameplay QA | Start with [the signed 378 and 432 mm shots](../../game/verification/arda-worlds/turnback/switchyard-sight.json). Find the first visible player pixels from both fifth seats in motion. Preserve the 360 mm closure, 32 tracks, 68 returns, both 494-tick legs and all four exact reverse walks. Reject any new hit or redirected shot. |
+| ROSEVAULT-DELAY | Gameplay QA · Rendering | Use [the recorded sidesteps](../../game/verification/arda-worlds/sidelight/step.html) with a delayed or dropped C1 update. Compare the first sustained colour on each side with the ideal 20 Hz client and the authoritative shot time. Preserve every recipient, both bindings and the full station walk. |
 | COIL-FOOT | Rendering · Gameplay QA | Recheck the [31 isolated poses](../../game/verification/arda-worlds/sightglass/corner.json) while moving past the locker. Separate player colour from shadows. Reject any sight through solid cover. Retain the narrow west aisle, both guards, all 28 A1 and four A2 controls, the +410 mm smoothed duel and both patrols. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
