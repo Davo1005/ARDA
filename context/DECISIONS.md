@@ -152,6 +152,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Lastpost](../game/verification/arda-worlds/lastpost/README.md) uses the same crest on Rosevault’s lever keys and the last letter at Platform 02. The sorter seals the handles and reads the same letter on the opposite face. Preserve the station sequence and both fitted edges. A delayed or omitted C1 update can shift [continuous sight](../game/verification/arda-worlds/lastpost/step.html) by two ticks while the native hits remain identical. Keep the existing presentation and shot rules pending a full room snapshot comparison.
 
+[Foldline](../game/verification/arda-worlds/foldline/README.md) uses two existing Coil Market locker banks for the kite, ribbon and machine response. Keep the earlier return locker, west lip, 44 mm rack guard and both patrols. [Movement checks](../game/verification/arda-worlds/foldline/step.html) found no pixels through the authored solids. The collision envelope extends beyond the recessed metal. Filling it visually would remove existing colour at the edges. Leave the current settings in place while the team isolates the one-tick glint.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

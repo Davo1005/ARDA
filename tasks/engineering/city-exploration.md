@@ -1052,11 +1052,17 @@ Follow [the last letter](../../game/verification/arda-worlds/lastpost/index.html
 
 ROSEVAULT-DELAY compared a two-tick delay and one missing C1 update with the ideal client. [All 1,488 paired samples](../../game/verification/arda-worlds/lastpost/step.html) agreed across releases. The longest sustained delay was two ticks when standing C5 watched C1 move right. The first glimpse varied by five ticks when C5 crouched and C1 moved right. A3 received all 248 occupied centre shots. Keep the damage and movement rules. [Scope and checks](../../game/verification/arda-worlds/lastpost/README.md).
 
+## Foldline · Coil Market
+
+[Follow the kite](../../game/verification/arda-worlds/foldline/index.html) from six locker doors to a hand-pulled ribbon and a clamped letter. The four additional camera stops sit between Pinwheel and Wing scan. The opposite approach visits the same places in reverse order. Both directions retain the earlier crane and pinwheel stops.
+
+COIL-FOOT compared [31 moving angles and the +410 mm control](../../game/verification/arda-worlds/foldline/step.html). All 10,572 native commands and 4,672 paired render observations matched. C8 appeared at least briefly on every westward path, and on none of the 31 eastern paths by tick 15. The additional two eastern +432 mm checks stayed dark to x = 3.9 m. The [solid profile](../../game/verification/arda-worlds/foldline/README.md) blocked the same pixels in both builds. Keep the shell, foot and narrow edge guards. A full cuboid obscures legitimate views at the recessed edge.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-FOOT | Rendering · Gameplay QA | Recheck the [31 isolated poses](../../game/verification/arda-worlds/sightglass/corner.json) while moving past the locker. Separate player colour from shadows. Reject any sight through solid cover. Retain the narrow west aisle, both guards, all 28 A1 and four A2 controls, the +410 mm smoothed duel and both patrols. |
 | SWITCHYARD-FLICKER | Rendering · Gameplay QA | Replay [the 432 mm step](../../game/verification/arda-worlds/flagman/step.html) at 360 × 204 with smoothing both off and on. Separate edge sampling from camera motion on ticks 0–3. Keep the blocked 360 mm spawn shot, all recipients, patrols and return tracks. Check a physical handset before changing smoothing defaults. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | ROSEVAULT-SNAPSHOT | Gameplay QA · Rendering | Compare [the isolated C1 delay](../../game/verification/arda-worlds/lastpost/step.html) with a delayed complete snapshot in a local room. Move a second actor during the gap. Retain all recipients and separate the first colour from continuous sight. Keep the signed station walk and both board bindings. |
+| COIL-EDGE | Rendering · Gameplay QA | Use [the measured edge recess](../../game/verification/arda-worlds/foldline/coil-solid.json) to distinguish collision-only edge samples from the real profile. Test whether the single tick 14 glint in the +380 mm crouched duel persists at fixed resolution with smoothing off. Preserve the +410 mm duel, rack guard, low lip, crossings and both patrols. |

@@ -357,7 +357,18 @@ export function platformViews(world,scene,relay,reverse){
       "A courier folded the rejected letter into four blades. The red seal above the grip marks the safe side.");
     const cut=panel("Missing blade",4.03,-21.5,
       "The sorter took one blade. Look for the gold triangle beside the barcode above the grip.");
-    const circuit=[crane,wind,sorter,cut];
+    const stop=(name,x,z,yaw,detail)=>({
+      name,action:name,x,z,yaw,lowPanel:true,arrivalClue:name+" · "+detail
+    });
+    const kite=stop("Kite doors",-5.5,8.5,0,
+      "Six drawers make one kite. Follow the red bows down to the two spools that fed the couriers’ ribbon.");
+    const ribbon=stop("Red ribbon",3.125,2.5,0,
+      "Two brass wheels draw a red ribbon around the sealed envelope. The couriers could pull it out by hand.");
+    const jaws=stop("Mail clamp",3.125,10.5,Math.PI,
+      "Blue eyes replace the wheels. Red jaws close around the letter as a beam reads the fold.");
+    const bars=stop("Kite scan",-5.5,16.5,Math.PI,
+      "The sorter split the kite into four triangles. Two crossed codes take the place of the spools.");
+    const circuit=[crane,wind,kite,ribbon,jaws,bars,sorter,cut];
     return [relay,...(reverse ? circuit.reverse() : circuit)];
   }
   if(world==="stockholm")return [

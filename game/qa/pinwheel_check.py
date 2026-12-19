@@ -46,9 +46,13 @@ CIRCUITS = {
     'tokyo': dict(
         name='Coil Market', start='Courier lockers', end='Locker bank', advance='Survey array',
         stops={'Paper crane': (.05, -17.55), 'Pinwheel': (-3.78, -21.5),
+               'Kite doors': (-5.5, 8.5), 'Red ribbon': (3.125, 2.5),
+               'Mail clamp': (3.125, 10.5), 'Kite scan': (-5.5, 16.5),
                'Wing scan': (.05, -25.45), 'Missing blade': (4.03, -21.5)},
-        tags=['crane', 'west', 'sorter', 'east'], postcards=['Pinwheel', 'Missing blade'],
-        low=['Paper crane', 'Pinwheel', 'Wing scan', 'Missing blade']),
+        tags=['crane', 'west', 'kites', 'ribbon', 'cut', 'teeth', 'sorter', 'east'],
+        postcards=['Pinwheel', 'Missing blade'], extra_postcards=['Red ribbon', 'Kite scan'],
+        low=['Paper crane', 'Pinwheel', 'Kite doors', 'Red ribbon', 'Mail clamp',
+             'Kite scan', 'Wing scan', 'Missing blade']),
     'harbor': dict(
         name='Breakwater', start='Life ring locker', end='Life ring', advance='Charge bank',
         stops={'Water run': (-10, -8.48), 'Brass key': (-3.42, 0),
@@ -61,6 +65,8 @@ CIRCUITS = {
 def inspect(browser, url, output, width, world):
     circuit = CIRCUITS[world]
     stops = circuit['stops']
+    extra = circuit.get('extra_postcards', [])
+    postcards = 0
     touch = width == 320
     page = browser.new_page(viewport={'width':width, 'height':568 if touch else 790},
                             is_mobile=touch, has_touch=touch, accept_downloads=True)
@@ -116,7 +122,10 @@ def inspect(browser, url, output, width, world):
             detail = pose(True)
             assert detail['crouch'] == (name in circuit['low'])
             assert abs(detail['y'] - circuit.get('detail_heights', {}).get(name, height)) < 1e-6
-            if name == circuit['postcards'][int(reverse)]:
+            if name in extra:
+                record['clue'] = clue.inner_text()
+            if name == circuit['postcards'][int(reverse)] or (extra and name == extra[int(reverse)]):
+                postcards += 1
                 record['photo'] = f'visit-{circuit["tags"][list(stops).index(name)]}-{width}.jpg'
                 page.screenshot(path=output / record['photo'], quality=93)
                 with page.expect_download() as download:
@@ -145,7 +154,7 @@ def inspect(browser, url, output, width, world):
     revision = page.evaluate('arena.mapRevision')
     page.close()
     return dict(width=width, touch=touch, revision=revision, visits=visits,
-                savedReturns=2, postcards=2, scenicReturns=2, nextStop=circuit['advance'], pageErrors=errors)
+                savedReturns=2, postcards=postcards, scenicReturns=postcards, nextStop=circuit['advance'], pageErrors=errors)
 
 
 CAMERAS = """async world => {
@@ -228,4 +237,5 @@ if __name__ == '__main__':
         write(args.output / 'panels.json', data)
         stops = sum(len(t['visits']) for t in data['tours'])
         pairs = len(data['after']['photos'])
-        print(f'PASS both approaches, {stops} stops, 4 postcards, 4 scenic and crossing returns, {pairs} photo pairs.')
+        postcards = sum(t['postcards'] for t in data['tours'])
+        print(f'PASS both approaches, {stops} stops, {postcards} postcards and scenic returns, {pairs} photo pairs.')

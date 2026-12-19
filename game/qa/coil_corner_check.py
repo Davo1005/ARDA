@@ -1,5 +1,6 @@
 """Distinguish Coil Market's rear locker, lettering and foot shadows in the Pinwheel duels."""
 import argparse
+import json
 import math
 from pathlib import Path
 
@@ -124,12 +125,21 @@ if __name__ == '__main__':
     parser.add_argument('before')
     parser.add_argument('after')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--baseline-revision',
+                        help='Use a later publication with the same 54 signed Sightglass control poses.')
     args = parser.parse_args()
     groups = classify(Path(__file__).resolve().parents[1] / 'verification/arda-worlds/pinwheel')
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         before = check(browser, args.before, groups, True)
         after = check(browser, args.after, groups, False)
-    assert before['revision'] == groups['revision']
+    assert before['revision'] == (args.baseline_revision or groups['revision'])
+    if args.baseline_revision:
+        archive = Path(__file__).resolve().parents[1] / 'verification/arda-worlds/sightglass/corner.json'
+        signed = json.loads(archive.read_bytes())
+        assert signed['order'] == [s['pose'] for s in groups['locker'] + groups['teammate']]
+        for key, row in signed['after']['frames'].items():
+            for name, values in row.items():
+                assert values == before['frames'][key][name], ('Sightglass', key, name)
     for key, row in after['frames'].items():
         for name, values in row.items():
             assert values == before['frames'][key][name], (key, name)

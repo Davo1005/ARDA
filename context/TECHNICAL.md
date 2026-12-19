@@ -27,6 +27,39 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Foldline checks
+
+[Coil Market](../game/verification/arda-worlds/foldline/README.md) uses the saved key `tokyo`. The kite occupies `frontline-screen-1`, the ribbon `frontline-screen-3`. Both are inside the steel trim. The four new low views in `frontline-tour.js` use the earlier crossing and preserve the opposite itinerary. The original return locker is `frontline-screen-4`. Only Coil Market changed revision.
+
+Follow [the two-build setup](#pinwheel-checks) with Lastpost (`074f324b`) in `.local-check/old` and Foldline in `.local-check/review`. Serve separate profiles at 6101 and 6103. The [motion fixture](../game/qa/CoilFoot/README.md) needs .NET 10 SDK, Node 22.13 or newer and Python 3. Browser checks use Playwright, Chrome and Pillow. Run from the Foldline root.
+
+```powershell
+$report = '.local-check/foldline-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$proof = 'game/verification/arda-worlds/foldline'
+$revision = (Get-Content "$proof/before-coil-foot.json" -Raw | ConvertFrom-Json).revision
+python game/qa/CoilFoot/run.py before .local-check/old $report Lastpost
+python game/qa/CoilFoot/run.py after .local-check/review $report Foldline
+python game/qa/CoilFoot/run.py before .local-check/old $report Lastpost --east-pair
+python game/qa/CoilFoot/run.py after .local-check/review $report Foldline --east-pair
+python "$proof/source/run.py" "$report/views" $old $new "$proof/inputs"
+python game/qa/coil_corner_check.py $old $new "$report/corner.json" --baseline-revision $revision
+python game/qa/pinwheel_check.py $old $new "$report/panels" --world tokyo
+python game/qa/foldline_check.py $old $new "$report/stamps"
+python game/qa/coil_check.py $old $new "$report/equipment"
+python game/qa/sidelight_timings.py $old $new "$report/times.json" --foldline
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --coil-return .local-check/review "$report/coil-return.json"
+dotnet $runner --coil-sight .local-check/review "$report/cover-approaches.json"
+dotnet $runner --coil-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight tokyo .local-check/old .local-check/review "$report/sight.json"
+```
+
+The browser replay reads the four published [compressed inputs](../game/verification/arda-worlds/foldline/inputs). Compare their decompressed SHA-256 values with the native receipts when regenerating inputs. The five-display static check verifies the earlier Sightglass masks and their exact pose order before accepting the new baseline. Open the [photo album](../game/verification/arda-worlds/foldline/index.html) and [moving comparison](../game/verification/arda-worlds/foldline/step.html) from a local checkout.
+
 ### Lastpost checks
 
 [Rosevault](../game/verification/arda-worlds/lastpost/README.md) uses the saved key `yerevan`. Its levers and mail slot occupy the existing `frontline-screen-6` and `frontline-screen-0` in `assets/worlds/yerevan/platform-barriers.js`. The clues in `frontline-tour.js` follow the same cameras in both directions. Only this map revision changed.

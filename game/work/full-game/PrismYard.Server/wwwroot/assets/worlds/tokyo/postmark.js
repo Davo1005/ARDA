@@ -140,16 +140,128 @@ function mailCarrier(m,side){
   p.rect("flLamp",0,4.227,.144,.399,.039);
 }
 
+// Foldline occupies the recessed doors of two existing banks. Coordinates
+// are in metres as seen from the aisle. The steel end trim stands at .3645.
+function drawerFace(m,side,width){
+  return panel(m,([x,y,z])=>[-side*x/width,y/1.85,side*z/.75],side);
+}
+
+function tile(p,x,y,width,manual){
+  p.rect(shade,x,y,.351,width,.348);
+  p.rect(manual?stamp:"flAluminium",x,y,.352,width-.017,.33);
+  p.rect(manual?enamel:"flIron",x,y,.353,width-.037,.31);
+  for(const s of [-1,1])p.disk(shade,x+s*(width/2-.039),y+.123,.354,.012,6);
+}
+
+// The messenger chose a kite that would still read as a diamond when
+// the six doors were closed. Two bows on the tail point to the red spools.
+function kiteBank(m,side){
+  const p=drawerFace(m,side,3.8),manual=side<0;
+  const half=3.8*.893/8,x=side*.079;
+  for(const col of [-1,1]){
+    const u=x+col*half;
+    for(const y of [.501,.936,1.371])tile(p,u,y,.556,manual);
+    const edge=u-col*.229,tip=u+col*.191;
+    p.patch(manual?(col<0?ivory:stamp):"flSteel",
+      [[edge,1.241,.355],[tip,1.241,.355],[edge,1.497,.355]]);
+    p.patch(manual?(col<0?red:ivory):"flAluminium",
+      [[edge,1.066,.355],[tip,1.066,.355],[edge,.804,.355]]);
+    for(const y of [1.261,1.045]){
+      p.brace(shade,edge,y,tip-col*.026,y,.017,.356);
+      p.disk(manual?wax:blue,edge+col*.052,y,.357,.019,8);
+    }
+    // A split red bow on each door becomes a pair of tracking brackets.
+    if(manual){
+      p.brace(ivory,edge,.83,u,.511,.011,.356);
+      const a=(u+edge)/2,b=.674;
+      for(const s of [-1,1])
+        p.patch(red,[[a,b,.358],[a+s*.098,b-.048,.358],[a+s*.085,b+.051,.358]]);
+      p.disk(stamp,a,b,.36,.023,8);
+    }else{
+      for(const y of [.889,1.399]){
+        p.rect(blue,u,y,.358,.448,.015);
+        p.rect(blue,u+col*.217,y,.358,.015,.073);
+      }
+      for(let i=0;i<6;i++)p.rect(i===3?red:blue,u+(i-2.5)*.062,.505,.356,i%2?.022:.041,.164);
+      for(const s of [-1,1])p.brace(red,u-.195,.505+s*.114,u+.195,.505-s*.114,.026,.359);
+    }
+  }
+  if(manual){
+    // A removable bamboo spar joins the paper quadrants across the seams.
+    for(const s of [-1,1]){
+      const tip=x+s*(half+.191);
+      p.brace(stamp,tip,1.15,x,1.537,.012,.357);
+      p.brace(stamp,tip,1.15,x,.747,.012,.357);
+      p.disk(ivory,tip,1.15,.36,.018,8);
+    }
+    p.rect(stamp,x,1.142,.358,.016,.786);
+    p.rect(stamp,x,1.15,.358,1.226,.013);
+    p.disk(red,x,1.15,.359,.07,16);
+    p.disk(stamp,x,1.15,.36,.041,12);
+    // The two halves of the reel sit on separate drawer fronts.
+    for(const s of [-1,1]){
+      const u=x+s*half;
+      p.rect(ivory,u,.473,.357,.301,.1);
+      for(let i=-2;i<=2;i++)p.brace(red,u+i*.048-.017,.421,u+i*.048+.017,.526,.034,.359);
+      for(const k of [-1,1])p.rect(stamp,u+k*.161,.473,.36,.029,.174);
+    }
+  }
+}
+
+function ribbonBank(m,side){
+  const p=drawerFace(m,side,2.4),manual=side<0;
+  const pitch=2.4*.893/3,centre=side*.066;
+  for(const col of [-1,1]){
+    const x=centre+col*pitch;
+    tile(p,x,.936,.468,manual);
+    // A pair of wheels keeps a courier ribbon taut on the two outer doors.
+    // The powered jaws replace the wheels on the back of the same bank.
+    p.disk(shade,x,.936,.354,.139,20);
+    p.band(manual?stamp:"flAluminium",x,.936,.128,.107,.355,.357,20);
+    if(manual){
+      for(let k=0;k<3;k++){
+        const theta=Math.PI*k/3,dx=.109*Math.cos(theta),dy=.109*Math.sin(theta);
+        p.brace(stamp,x-dx,.936-dy,x+dx,.936+dy,.015,.358);
+      }
+      p.disk(red,x,.936,.359,.047,12);
+      p.disk(ivory,x,.936,.36,.018,8);
+      p.brace(red,x,1.047,x-col*.294,1.047,.027,.359);
+      p.brace(red,x-col*.294,1.047,centre+col*.158,.829,.027,.359);
+      for(const [u,v] of [[x-col*.294,1.047],[centre+col*.158,.829]]){
+        p.disk(stamp,u,v,.361,.022,8);
+        p.disk(oak,u,v,.362,.011,6);
+      }
+    }else{
+      p.disk(blue,x,.936,.358,.088,16);
+      p.rect(shade,x,.936,.359,.041,.135);
+      const edge=centre+col*.231;
+      p.rect(red,edge,.93,.358,.034,.218);
+      for(const s of [-1,1])p.rect(red,edge-col*.043,.93+s*.102,.358,.111,.023);
+    }
+  }
+  if(manual){
+    courierSeal(p,centre,.908,.354,.052);
+    for(const s of [-1,1])p.brace(red,centre+s*.158,.829,centre,.908,.027,.357);
+  }else{
+    p.rect(blue,centre,.936,.361,.422,.017);
+    for(let k=-2;k<=2;k++)p.rect(red,centre+k*.071,.803,.358,.044,.017);
+  }
+}
+
 function fitPostmark(models,gate){
   const truck=models.find(m=>m.id==="frontline-salvage");
   const array=models.find(m=>m.id==="frontline-foundry");
   const row=models.find(m=>m.id==="frontline-screen-0");
   returnSlot(models,row);
   printWinderLocker(models.find(m=>m.id==="frontline-screen-4"));
+  const kite=models.find(m=>m.id==="frontline-screen-1");
+  const ribbon=models.find(m=>m.id==="frontline-screen-3");
   const firstFitting=array.faces.length;
   for(const side of [-1,1]){
     van(truck,side);
     lockers(row,side);
+    kiteBank(kite,side);
+    ribbonBank(ribbon,side);
     sorter(array,side);
     mailCarrier(gate,side);
   }

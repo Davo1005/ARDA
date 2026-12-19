@@ -1,0 +1,127 @@
+{
+  "release": "Foldline",
+  "mapKey": "tokyo",
+  "revision": "1d16bafe7819d76739bcbae210c0ab1fb334c41869d952f0693f93f5d7fe2ae0",
+  "serverSha256": "68ab29bf55fe7ea3c7d3de81e5cdf80a9033d69dbda33e6bf1e6b69022218968",
+  "publication": {
+    "files": 2654,
+    "sha256": "cfb2fb8e4d9bf1dabf03fd2f87494b222268ca95839b8292b09f4dce94c031d1"
+  },
+  "bundle": "after-east-coil-frames.json.gz",
+  "uncompressedSha256": "a1e087b7470b169e9fd7c69973d18abf754a19dae312e7f739d557e010a41f1f",
+  "renderFrames": 128,
+  "signedLockerPoses": 2,
+  "additionalSmoothedControl": null,
+  "stationaryControls": {},
+  "acceptedMovingShots": 1152,
+  "acceptedControlShots": 0,
+  "movingOutcomesBySideGroupModelRoster": {
+    "east/locker/fitter/duel": {
+      "intended": 51,
+      "missAtSolid": 77
+    },
+    "east/locker/fitter/occupied": {
+      "intended": 51,
+      "missAtSolid": 77
+    },
+    "east/locker/fitter/omitA1": {
+      "intended": 51,
+      "missAtSolid": 77
+    },
+    "east/locker/signal/duel": {
+      "intended": 51,
+      "missAtSolid": 77
+    },
+    "east/locker/signal/occupied": {
+      "intended": 51,
+      "missAtSolid": 77
+    },
+    "east/locker/signal/omitA1": {
+      "intended": 51,
+      "missAtSolid": 77
+    },
+    "east/locker/wayfinder/duel": {
+      "intended": 51,
+      "missAtSolid": 77
+    },
+    "east/locker/wayfinder/occupied": {
+      "intended": 51,
+      "missAtSolid": 77
+    },
+    "east/locker/wayfinder/omitA1": {
+      "intended": 51,
+      "missAtSolid": 77
+    }
+  },
+  "stationaryOutcomesByControlModelRoster": {},
+  "wayfinderLastTickBySideAndPosture": {
+    "east/SS": {
+      "tick": 45,
+      "x": 3.9
+    },
+    "east/CS": {
+      "tick": 81,
+      "x": 3.9
+    }
+  },
+  "tickRateHz": 60,
+  "firstTick": 0,
+  "lastTick": 81,
+  "renderClock": {
+    "time": "4500 ms plus native tick/60 s, before an independent shot",
+    "camera": "Use authoritative camera; renderActors uses the publication\u2019s RivalMotion at 20 Hz snapshots/60 Hz display. Exclude the shooter. For duel also remove all actors except aim; for omitA1 remove only A1. Native and interpolated stationary rivals have the same xyz/yaw/gait.",
+    "sourceSha256": "d19092d37d20201c9e8c978f9691a97258dc12c8877ae0364fce86dd66edc1b2",
+    "shots": "shots gives Wayfinder outcomes, nativeByModel gives all three uniform model fixtures. Each roster starts full before omissions; original seat positions remain. Within-cylinder and first-solid distances use the release\u2019s actual torso heights and finite target cylinder."
+  },
+  "method": "Each room registers all original seats before each independently accepted pulse. The shooter faces the signed aim at the stationary target and holds normal world-X input. Three uniform rosters repeat each native test. For A8 and A2 use the full room, duel and omit-only-A1. For A1 as shooter use the full room and duel. Render actors in these files are Wayfinders.",
+  "scope": "A solid check tests the specific heading up to its first target-cylinder intersection using the real actor heights. A different ray may show a limb even when the tested heading is blocked. First natural colour, body-only pixels, true mesh-depth leakage and foot shadows are measured by a separate rendering fixture. The +450 mm cases are true cylinder tangencies, and floating-point changes during movement may legitimately miss the cylinder.",
+  "eastTerminalSignedRay": {
+    "SS": {
+      "tick": 45,
+      "sourceX": 3.9,
+      "firstSolidM": 17.194656460579846,
+      "contactX": 2.353848067827685,
+      "contactZ": 6.875,
+      "targetCylinderEntryM": 48.03017980384283,
+      "actualRecipient": null,
+      "frontlinesCoverArrayIndex": 5,
+      "cover": {
+        "x": 3.125,
+        "z": 6.5,
+        "w": 2.4,
+        "d": 0.75,
+        "h": 1.85
+      }
+    },
+    "CS": {
+      "tick": 81,
+      "sourceX": 3.9,
+      "firstSolidM": 17.194656460579843,
+      "contactX": 2.353848067827685,
+      "contactZ": 6.875,
+      "targetCylinderEntryM": 48.030179803842785,
+      "actualRecipient": null,
+      "frontlinesCoverArrayIndex": 5,
+      "cover": {
+        "x": 3.125,
+        "z": 6.5,
+        "w": 2.4,
+        "d": 0.75,
+        "h": 1.85
+      }
+    }
+  },
+  "baseline": {
+    "release": "Lastpost",
+    "revision": "d1ab023f66e378431947d973db52d2bca4d50360f3f09ce831dd77109a4a98e8",
+    "serverSha256": "67ef42f7649d102a4fe7b61e7abf063938c7eafb37ad1498675968bd210fdb00"
+  },
+  "changes": {
+    "fullFrameRows": 0,
+    "fullStationaryRows": 0,
+    "actualShotOrNativeTrace": 0,
+    "newlyDamaging": 0,
+    "damageRemoved": 0,
+    "recipientTransferred": 0
+  }
+}
