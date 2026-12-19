@@ -21,11 +21,77 @@ python tools/run_local.py --check-drafts
 python tools/run_local.py --port 5081
 ```
 
-Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Resonance](http://127.0.0.1:5081/?world=rio-de-janeiro), skip the film and select **Explore world → Visit front line**. Choose **Crew mark → Radio lane → 2×** to see the radio case. Use **Five beats → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/tuner/index.html#2) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
+Wait for the server to listen. Open [health](http://127.0.0.1:5081/health) and check for `"status":"ok"`. [Worlds](http://127.0.0.1:5081/api/worlds) should list 24 maps. Open [Opal Viaduct](http://127.0.0.1:5081/?world=opal-viaduct), skip the film and select **Explore world → Visit front line**. Choose **Crew mark → Footpath chart → 2×** to see the striped cradle. Use **Broken span → Back to route** to restore the route. The [comparison page](../game/verification/arda-worlds/winch/index.html#2) also works offline when opened from disk. Walk, turn and return with Escape. For multiplayer, use two browser profiles, verify separate test accounts from the local mailbox and join the same room. Check movement from both screens.
 
 Windows supplies SQLite. On Linux, install the system SQLite 3 library and run the launcher with `python3`. The launcher sets loopback mail and uses `ARDA/local-game` beneath the user's local application data directory. A separate trial can use `--data-dir .local-check/test-profile`. Direct Windows starts without path overrides use `PrismYard/full-game` instead. Browser preferences and journals depend on the browser profile and origin, including the port. Keep private data outside Git.
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
+
+### Winch checks
+
+For the two test servers, give `tools/run_local.py` distinct `--data-dir` directories and use the corresponding `--port`. For a published server, set `ECONOMY_DB_PATH` to a fresh `economy.sqlite3` and `SOCIAL_DB_PATH` to a separate `social.json` in that server’s directory. The ranked store derives `economy.ranked.sqlite3` from the economy path. Use `Identity__Mail__Mode=Loopback` for the local test account. The waiting-room check now verifies that the signed-in profile can load its empty friends list before entering practice.
+
+[Release evidence](../game/verification/arda-worlds/winch/README.md) compares Opal Viaduct and Resonance with Tuner (`0a9ed22`). Publish the Tuner server from a separate checkout to the current checkout’s `.local-check/old`. Run it on 5082 and Winch on 5081 with separate test profiles. From the Winch repository root, use .NET 10 SDK, Node.js, Python 3, Playwright, Pillow and Chrome. Choose fresh output directories.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+$report = '.local-check/winch-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+dotnet game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+foreach ($run in @(@('old','opal-earlier'),@('review','opal-rooms'))) {
+    $pub = ".local-check/$($run[0])"
+    $copy = "$report/$($run[1])-checker"
+    New-Item -ItemType Directory -Path $copy | Out-Null
+    Copy-Item "$(Split-Path $runner)/*" $copy -Recurse
+    Copy-Item "$pub/PrismYard.Server.dll" $copy -Force
+    $leg = if ($run[0] -eq 'old') { 'earlier' } else { 'opal' }
+    dotnet "$copy/BotNavigationChecks.dll" --opal-sight $pub "$report/$leg-sight.json"
+    dotnet "$copy/BotNavigationChecks.dll" --opal-encounters $pub "$report/$($run[1]).json"
+}
+$prior = "$report/opal-earlier-checker/BotNavigationChecks.dll"
+dotnet $prior --opal-return .local-check/old "$report/earlier-return.json"
+dotnet $runner --opal-return .local-check/review "$report/opal-return.json"
+dotnet $runner --winch-sight .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner .local-check/review/wwwroot "$report/nav.json"
+foreach ($suite in 'dispatch','signal') {
+    dotnet $prior --openings --suite $suite .local-check/old "$report/$suite-base.json"
+    dotnet $runner --openings --suite $suite "$report/$suite-base.json" "$report/$suite-races.json" .local-check/review "$report/nav.json"
+}
+dotnet $prior --openings .local-check/old "$report/base.json"
+dotnet $runner --openings "$report/base.json" "$report/races.json" .local-check/review "$report/nav.json"
+dotnet $runner --opal-timing .local-check/old .local-check/review "$report/winch-timing.json"
+dotnet $runner --rime-encounters .local-check/review "$report/rime-rooms.json"
+dotnet $runner --rime-return .local-check/review "$report/rime-return.json"
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+python game/qa/ferry_banks_check.py $new $report
+python game/qa/coil_start_check.py --opal $old $new $report
+python game/qa/opal_winch_check.py $old $new $report
+python game/qa/opal_span_check.py $old $new "$report/opal-retest"
+python game/qa/rosevault_fallback_check.py $old $new "$report/winch-repeat.json" --world opal-viaduct
+python game/qa/parallax_exposure_check.py $new $report
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed opal-viaduct rio-de-janeiro
+Copy-Item game/verification/arda-worlds/capstan/districts.json $report
+foreach ($name in 'cover','crew','machine') {
+    Copy-Item "game/verification/arda-worlds/winch/$name.json" $report
+}
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference $report --machines --crew-reference $report
+}
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --scratch .local-check/winch-bench --world opal-viaduct --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Use `--winch-sight` to compare Tuner and Winch. Only cyan 1 may change. The [gate test](../game/qa/BotNavigationChecks/OpalReturn.cs) walks from the new start to the original south gate, checks both directions on each street, then walks home. The [equipment check](../game/qa/opal_winch_check.py) tests the striped cradle and the [original survey test](../game/qa/opal_span_check.py) covers the scanner, route marks, lights and windows. The ferry trial lives in the report only. To repeat it, edit the two seats in a separate copy and run the standard openings and ferry return checks there.
 
 ### Tuner checks
 

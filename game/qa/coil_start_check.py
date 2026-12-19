@@ -1,4 +1,4 @@
-"""Compare the sight of opposing players from published Coil Market, Breakwater or Resonance starting seats."""
+"""Compare the sight of opposing players from published Coil Market, Breakwater, Resonance or Opal Viaduct starting seats."""
 import argparse
 import base64
 import math
@@ -18,6 +18,7 @@ PRIMARY = {
     'tokyo': [*LEAD_PAIR, ('cyan', 1, 8), ('amber', 8, 1)],
     'harbor': LEAD_PAIR,
     'rio-de-janeiro': LEAD_PAIR,
+    'opal-viaduct': LEAD_PAIR,
 }
 LOAD = """async world => {
     const [arena, map] = await Promise.all(['/api/arena?world='+world,'/assets/maps/'+world+'.json']
@@ -179,6 +180,8 @@ if __name__ == '__main__':
                         help='compare the two Breakwater lead seats')
     worlds.add_argument('--resonance', dest='world', action='store_const', const='rio-de-janeiro',
                         help='compare the two Resonance lead seats')
+    worlds.add_argument('--opal', dest='world', action='store_const', const='opal-viaduct',
+                        help='compare the two Opal Viaduct lead seats')
     cli.set_defaults(world='tokyo')
     args = cli.parse_args()
     check(args.before_url, args.after_url, args.output, args.world)

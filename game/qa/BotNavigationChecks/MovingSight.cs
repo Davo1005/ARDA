@@ -40,7 +40,7 @@ internal static partial class OpeningRaces
         }
     }
 
-    internal enum Starts { Fixed, Boarding, Courier, Dock, Tuner }
+    internal enum Starts { Fixed, Boarding, Courier, Dock, Tuner, Winch }
 
     internal static async Task CompareMovingSight(string key, string baseline, string candidate, string output, Starts starts = Starts.Fixed)
     {
@@ -50,7 +50,7 @@ internal static partial class OpeningRaces
         var originalMesh = await BotNavigationMesh.Load(before);
         var revisedMesh = await BotNavigationMesh.Load(after);
         bool SignedSeat(int index) => starts switch {
-            Starts.Courier or Starts.Tuner => index == 0,
+            Starts.Courier or Starts.Tuner or Starts.Winch => index == 0,
             Starts.Boarding => index % 8 is 0 or 7,
             Starts.Dock => index is 0 or 8,
             _ => false
@@ -59,6 +59,7 @@ internal static partial class OpeningRaces
         if (compareStarts)
         {
             var expected = starts switch {
+                Starts.Winch => "opal-viaduct",
                 Starts.Tuner => "rio-de-janeiro", Starts.Dock => "harbor", Starts.Courier => "tokyo", Starts.Boarding => "depot",
                 _ => throw new ArgumentOutOfRangeException(nameof(starts))
             };
@@ -71,6 +72,7 @@ internal static partial class OpeningRaces
                 var a = before.Spawn(team, seat % 8);
                 var b = after.Spawn(team, seat % 8);
                 var valid = !SignedSeat(seat) ? a == b : starts switch {
+                    Starts.Winch => a == (0, -20, 0) && b == (-5, -19.25, 0),
                     Starts.Tuner => a == (1, -14, 0) && b == (5.25, -13.5, 0),
                     Starts.Courier => a == (0, -19, 0) && b == (3.6, -18.4, 0),
                     Starts.Boarding => a.X == 0 && b == (2.15, a.Z, a.Yaw),
@@ -118,7 +120,7 @@ internal static partial class OpeningRaces
                             throw new InvalidDataException("Unexpected original or remaining open pair.");
                         if (starts == Starts.Dock && tick < Rate && i == 0 && j == 0 && b != 0)
                             throw new InvalidDataException("Pier leads saw each other in the opening second.");
-                        if ((starts is Starts.Courier or Starts.Tuner) && tick < Rate && i == 0 && b != 0)
+                        if ((starts is Starts.Courier or Starts.Tuner or Starts.Winch) && tick < Rate && i == 0 && b != 0)
                             throw new InvalidDataException("Cyan lead left cover during the first second.");
                         if (!SignedSeat(i) && !SignedSeat(j + 8) && a != b)
                             throw new InvalidDataException("Unmoved pair changed its sightline.");

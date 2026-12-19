@@ -32,7 +32,7 @@ internal static partial class OpeningRaces
         public void Dispose() => context.Unload();
     }
 
-    private static bool TraceBothLeads(string worldKey) => worldKey is "harbor" or "rio-de-janeiro";
+    private static bool TraceBothLeads(string worldKey) => worldKey is "harbor" or "rio-de-janeiro" or "opal-viaduct";
 
     internal static void WriteContactTiming(string worldKey, string beforeFolder, string afterFolder, string output)
     {
@@ -41,6 +41,7 @@ internal static partial class OpeningRaces
             "tokyo" => ("Coil Market", 4),
             "harbor" => ("Breakwater", (int?)null),
             "rio-de-janeiro" => ("Resonance", (int?)null),
+            "opal-viaduct" => ("Opal Viaduct", (int?)null),
             _ => throw new ArgumentOutOfRangeException(nameof(worldKey))
         };
         using var original = new TimingEdition(beforeFolder, worldKey, name);
@@ -99,7 +100,7 @@ internal static partial class OpeningRaces
                 ["after"]=after.GetProperty("leadStances").Deserialize<JsonNode>()
             };
         }
-        if (worldKey == "rio-de-janeiro")
+        if (worldKey is "rio-de-janeiro" or "opal-viaduct")
         {
             var changed = new JsonArray();
             for (int side=0; side<2; side++)

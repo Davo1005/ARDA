@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 19 · Tuner**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/tuner/README.md)։
+**2026 թ. դեկտեմբերի 19 · Winch**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/winch/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Resonance-ը](http://127.0.0.1:5081/?world=rio-de-janeiro)։ **Skip → Explore world → Visit front line → Crew mark → Radio lane → 2× → Five beats → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Opal Viaduct-ը](http://127.0.0.1:5081/?world=opal-viaduct)։ **Skip → Explore world → Visit front line → Crew mark → Footpath chart → 2× → Broken span → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Սկսիր OPAL-LINE-ից ու OPAL-SHELTER-ից։ Զուգահեռ ստուգիր TUNER-ROOMS-ը և TUNER-COST-ը։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Սկսիր RIME-CANAL-ից ու RIME-BANKS-ից։ Զուգահեռ ստուգիր WINCH-ROOMS-ը և WINCH-COST-ը։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Opal Viaduct](http://127.0.0.1:5081/?world=opal-viaduct) քարտեզն է։** [Երկու առաջին դիրքերից](../game/verification/arda-worlds/tuner/opal.jpg) բաց է 40 մետրանոց կրակագիծ։ [Ութ կրակոցից](../game/verification/arda-worlds/tuner/opal-edges.json) յուրաքանչյուրն անմիջապես հանել է 50 միավոր զրահ։ Առանձին պատճենում փորձիր [նախնական տարբերակները](../game/verification/arda-worlds/tuner/opal-candidates.json)։ Ստուգիր բոլոր դիրքերի տեսանելիությունը, [կամրջի անցումները](../game/verification/arda-worlds/tuner/opal-return.json) և [64–64 արդյունքը](../game/verification/arda-worlds/tuner/dispatch-races.json)։ Խաղում կամրջի մեկնարկը դեռ նույնն է։
+**Հաջորդը [Rime Ferry](http://127.0.0.1:5081/?world=stockholm) քարտեզն է։** [Երկու ափերից](../game/verification/arda-worlds/winch/rime-starts.jpg) հնարավոր է տեսնել հակառակորդին, բայց [512 կրակոցից](../game/verification/arda-worlds/winch/rime-edges.json) 480-ը կանգ են առել ջրանցքի սահմանին, 32-ը՝ նավամատույցների մոտ։ Փորձիր ջրի վրա տեսանելի պաշտպանիչ պատնեշ՝ առանց փոխելու կրակոցի կանոնն ու կամրջի անցումները։ Առանձին պատճենում ստուգիր նաև [երկու փորձնական դիրքերը](../game/verification/arda-worlds/winch/rime-trial.json)։ Հարթակին առաջինը հասնելու արդյունքը փորձի ժամանակ 48–80-ից դարձել է 64–64։ Գործող խաղում այդ երկու դիրքերն անփոփոխ են։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -40,7 +40,7 @@ python tools/run_local.py --port 5081
 
 Բացիր [լոբբին](http://127.0.0.1:5081/), ընտրիր քարտեզ, ապա **Explore world → Visit front line → Visit crossing**։ Անցման մոտ քայլիր ուղիղ կամ **Other side**-ով անցիր մյուս ծայրը։ **First side**-ը վերադարձնում է սկզբնական կողմը։ **Visit machine** կամ **Visit outpost** կոճակը տանում է երրորդ կանգառ։ **Return to start** կոճակով վերադառնում ես նույն դիրքին, դիտանկյանն ու խոշորացմանը։ Կանգառների միջև ակնթարթային տեղափոխումը գործում է միայն շրջայցի ժամանակ։ Մարտական ընտրացանկի ու նոր շրջայցերի 24 անունները հորինված են։ Հին ցուցանակները, օրագիրն ու նախկին հղումները պահպանված են։ **Settings** բաժնում առանձին միացվում են միջավայրի ձայներն ու սեփական քայլերը։ Սկզբում երկուսն էլ անջատված են։ Անցման երկու կողմերից **Cover view** կոճակը տանում է տվյալ քարտեզի պատսպարանի մոտ։ Յուրաքանչյուր կանգառից **District view** կոճակով անցիր լայն դիտակետին։ **Back to route**-ը վերականգնում է դիրքը, խոշորացումն ու հուշումը։
 
-24 քարտեզների տվյալներում գրանցված է 132 պատսպարման հատված և երկու թեքահարթակով 24 բարձր անցում։ Բոլոր անցումները հնարավոր է նաև գետնով շրջանցել։ 1 536 մեկնարկային զույգից [միայն մեկի համար է բաց ուղիղ կրակագիծը](../game/verification/arda-worlds/tuner/balance.json)։ Այդ զույգը Opal Viaduct-ի առաջին երկու խաղացողներն են։
+24 քարտեզների տվյալներում գրանցված է 132 պատսպարման հատված և երկու թեքահարթակով 24 բարձր անցում։ Բոլոր անցումները հնարավոր է նաև գետնով շրջանցել։ [Ստուգված 1 536 մեկնարկային զույգերից](../game/verification/arda-worlds/winch/balance.json) ոչ մեկը մեկնարկին ուղիղ կրակագիծ չունի։ Որոշ դիրքերից հակառակորդը մասամբ կամ ամբողջությամբ տեսանելի է։
 
 **Saffron Tideworks**-ում բուժկետի ճախարակը ծածկում է երկու նախկինում տեսանելի մեկնարկային զույգերը։ **Kiln Arcade**-ի ձուլարանի սայլակը կանգնած է կենտրոնական ուղուց դուրս։ Այն փոխում է շարժվելիս առաջին հանդիպման պահը։ Երկու մեկնարկային զույգերը շարունակում են տեսնել իրար։
 
@@ -119,6 +119,12 @@ Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փոր�
 - **Visit front line → Machine log → Crane sling** քայլերով հասիր [կռունկի մոտ](../game/verification/arda-worlds/selvedge/crane-sling-320.jpg)։ **2×** խոշորացմամբ գտիր [կախված բեռի նշանը](../game/verification/arda-worlds/selvedge/crane-sling-320-2x.png)։ **Dock carrier** կոճակով վերադարձիր ստուգիչի մոտ։
 - **Visit front line → Visit crossing → Visit outpost → Crew mark → Sail patches** քայլերով հասիր [ջրի կետին](../game/verification/arda-worlds/selvedge/sail-patches-320.jpg)։ [Կարկատանների եզրերին](../game/verification/arda-worlds/selvedge/sail-patches-320-2x.png) երևում են ոսկեգույն կարերը։ **Twin sails** կոճակով վերադարձիր արկղի մոտ։
 - [Երկու թիմերով](../game/verification/arda-worlds/selvedge/spindle-return.json) ստուգել ենք 136 երթուղի, վեց շենքերի ներսն ու դռներով 224 գնալ-վերադարձ։ Բոտերը հաղթահարել են 70 հատված՝ առանց երթուղին փոխելու։ [Kestrel Cableway-ի](../game/verification/arda-worlds/selvedge/kestrel-cost.json) լեռնաշղթաների 208 եռանկյունիներն այժմ օգտագործում են 162 կետ՝ նախկին 624-ի փոխարեն։
+
+**Winch · Opal Viaduct**։ Մարդկանց գծագրին ու կանգնած վագոնի տակ երևում է նույն գծավոր փրկարար զամբյուղը։ [Համեմատիր երկու պատկերները](../game/verification/arda-worlds/winch/index.html#2) կամ ընտրիր **Visit front line → Visit crossing → Visit machine → Machine log → Stranded car → 2× → Span survey**։
+
+- [Երկնագույն թիմի առաջին խաղացողը](../game/verification/arda-worlds/winch/starts.jpg) տեղափոխվել է արևմտյան պատնեշի հետևը։ 40 մետր ուղին երկու ուղղությամբ էլ բաց է։ Առաջին զույգը կանգնած շարժվելիս իրար տեսնում է 2,52 վայրկյանից։ Հարթակին հասնելու 32 ժամանակներն ու 64–64 արդյունքը պահպանվել են։
+- [Շարժման փորձերում](../game/verification/arda-worlds/winch/winch-timing.json) առաջին հանդիպումներից 16-ն ավելի ուշ են եղել, 112-ը՝ նույն պահին։ Երբ միայն սաթագույնն է կքանստում, զույգն առաջին վեց վայրկյանում իրար տեսնում է 101 հաշվարկային քայլի ընթացքում՝ նախկին 76-ի փոխարեն։
+- [Resonance-ի 20 դիտակետերում](../game/verification/arda-worlds/winch/tuner-cost.json) ռադիոյի մասերի ցուցադրման հերթը փոխելով՝ մշակվել է 2 112 գագաթով պակաս։ Բոլոր 104 զույգ նկարները համընկել են։
 
 **Tuner · Resonance**։ [Համեմատիր նկարները](../game/verification/arda-worlds/tuner/index.html#2)։ Մարդկանց ռադիոյի երկու կոճերի տակ կարմիր ժապավենով ամրացված հատվածը երևում է նաև ԱԲ-ի միջին բարձրախոսի բռնակների մեջ։ Խաղում ընտրիր **Visit front line → Visit crossing → Visit machine → Machine log → Centre strip → Carrier loop**։
 

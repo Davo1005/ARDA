@@ -1,0 +1,3648 @@
+{
+  "world": "rio-de-janeiro",
+  "name": "Resonance",
+  "phase": "first round",
+  "clock": "controlled, unscaled production GameRoom.Tick",
+  "method": "One stationary non-bot lead on the specified team, inserted into an empty two-per-team classic or gun-game room. The regular console fills the remaining three seats and starts the round. Each matched pair uses identical elapsed-time steps, through the first round or 90 s. Seat numbers start at 1. Actual user shots are pulseSequence increases. Hits are native server impact records with a unique sequence, source, target and impact coordinates. Shooter XZ is sampled at the end of that same tick. Targets are split into bot opponents and stationary hosts.",
+  "limits": "Controlled schedules isolate seat and placement effects but cannot recover the clock or every event of the earlier wall-clock recordings. The four archived cyan-host rooms reported 8\u20139 bot-on-bot impacts on Dock and 5\u201318 on Tuner. The aggregate snapshots do not identify every historic shooter.",
+  "leadDuels": {
+    "method": "Prior independent classic 1v1 for the lead seats at 60 Hz. Both players are bots, with neither stationary nor following deck marks.",
+    "before": {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "observedTicks": 1138,
+      "phase": "finished",
+      "firstSampledTorsoSightTick": 0,
+      "shotsAtSixSeconds": 5,
+      "cyan": {
+        "firstShotTick": 157,
+        "firstImpactTick": 157,
+        "firstShotXZ": [
+          -0.4151,
+          -8.0329
+        ],
+        "firstImpactXZ": [
+          0.3991,
+          8.9937
+        ],
+        "device": "m4a4",
+        "shots": 8,
+        "impacts": 8,
+        "maxDisplacementMetres": 13.395
+      },
+      "amber": {
+        "firstShotTick": 157,
+        "firstImpactTick": 157,
+        "firstShotXZ": [
+          0.3991,
+          8.9937
+        ],
+        "firstImpactXZ": [
+          -0.4151,
+          -8.0329
+        ],
+        "device": "m4a4",
+        "shots": 9,
+        "impacts": 9,
+        "maxDisplacementMetres": 15.5138
+      }
+    },
+    "after": {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "observedTicks": 5400,
+      "phase": "finished",
+      "firstSampledTorsoSightTick": 106,
+      "shotsAtSixSeconds": 6,
+      "cyan": {
+        "firstShotTick": 181,
+        "firstImpactTick": 181,
+        "firstShotXZ": [
+          1.5758,
+          -9.2626
+        ],
+        "firstImpactXZ": [
+          0.076,
+          8.804
+        ],
+        "device": "m4a4",
+        "shots": 6,
+        "impacts": 6,
+        "maxDisplacementMetres": 49.7232
+      },
+      "amber": {
+        "firstShotTick": 181,
+        "firstImpactTick": 181,
+        "firstShotXZ": [
+          0.076,
+          8.804
+        ],
+        "firstImpactXZ": [
+          1.5758,
+          -9.2626
+        ],
+        "device": "m4a4",
+        "shots": 6,
+        "impacts": 6,
+        "maxDisplacementMetres": 48.3831
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "hostTeam": "cyan",
+      "mode": "classic",
+      "stepsMs": [
+        35
+      ],
+      "beforeBotHits": 6,
+      "afterBotHits": 11,
+      "botHitsDelta": 5,
+      "beforeHostHits": 6,
+      "afterHostHits": 3,
+      "firstBotHitMsDelta": 0
+    },
+    {
+      "hostTeam": "cyan",
+      "mode": "classic",
+      "stepsMs": [
+        42
+      ],
+      "beforeBotHits": 6,
+      "afterBotHits": 6,
+      "botHitsDelta": 0,
+      "beforeHostHits": 6,
+      "afterHostHits": 9,
+      "firstBotHitMsDelta": -84
+    },
+    {
+      "hostTeam": "cyan",
+      "mode": "classic",
+      "stepsMs": [
+        35,
+        44,
+        42,
+        37,
+        36,
+        43
+      ],
+      "beforeBotHits": 9,
+      "afterBotHits": 19,
+      "botHitsDelta": 10,
+      "beforeHostHits": 7,
+      "afterHostHits": 1,
+      "firstBotHitMsDelta": 0
+    },
+    {
+      "hostTeam": "cyan",
+      "mode": "gun-game",
+      "stepsMs": [
+        35
+      ],
+      "beforeBotHits": 6,
+      "afterBotHits": 13,
+      "botHitsDelta": 7,
+      "beforeHostHits": 6,
+      "afterHostHits": 9,
+      "firstBotHitMsDelta": 0
+    },
+    {
+      "hostTeam": "cyan",
+      "mode": "gun-game",
+      "stepsMs": [
+        42
+      ],
+      "beforeBotHits": 6,
+      "afterBotHits": 6,
+      "botHitsDelta": 0,
+      "beforeHostHits": 6,
+      "afterHostHits": 9,
+      "firstBotHitMsDelta": -84
+    },
+    {
+      "hostTeam": "cyan",
+      "mode": "gun-game",
+      "stepsMs": [
+        35,
+        44,
+        42,
+        37,
+        36,
+        43
+      ],
+      "beforeBotHits": 19,
+      "afterBotHits": 19,
+      "botHitsDelta": 0,
+      "beforeHostHits": 7,
+      "afterHostHits": 1,
+      "firstBotHitMsDelta": 0
+    },
+    {
+      "hostTeam": "amber",
+      "mode": "classic",
+      "stepsMs": [
+        35
+      ],
+      "beforeBotHits": 0,
+      "afterBotHits": 0,
+      "botHitsDelta": 0,
+      "beforeHostHits": 9,
+      "afterHostHits": 9,
+      "firstBotHitMsDelta": null
+    },
+    {
+      "hostTeam": "amber",
+      "mode": "classic",
+      "stepsMs": [
+        42
+      ],
+      "beforeBotHits": 0,
+      "afterBotHits": 0,
+      "botHitsDelta": 0,
+      "beforeHostHits": 9,
+      "afterHostHits": 9,
+      "firstBotHitMsDelta": null
+    },
+    {
+      "hostTeam": "amber",
+      "mode": "classic",
+      "stepsMs": [
+        35,
+        44,
+        42,
+        37,
+        36,
+        43
+      ],
+      "beforeBotHits": 0,
+      "afterBotHits": 0,
+      "botHitsDelta": 0,
+      "beforeHostHits": 9,
+      "afterHostHits": 9,
+      "firstBotHitMsDelta": null
+    },
+    {
+      "hostTeam": "amber",
+      "mode": "gun-game",
+      "stepsMs": [
+        35
+      ],
+      "beforeBotHits": 0,
+      "afterBotHits": 0,
+      "botHitsDelta": 0,
+      "beforeHostHits": 12,
+      "afterHostHits": 12,
+      "firstBotHitMsDelta": null
+    },
+    {
+      "hostTeam": "amber",
+      "mode": "gun-game",
+      "stepsMs": [
+        42
+      ],
+      "beforeBotHits": 4,
+      "afterBotHits": 0,
+      "botHitsDelta": -4,
+      "beforeHostHits": 11,
+      "afterHostHits": 15,
+      "firstBotHitMsDelta": null
+    },
+    {
+      "hostTeam": "amber",
+      "mode": "gun-game",
+      "stepsMs": [
+        35,
+        44,
+        42,
+        37,
+        36,
+        43
+      ],
+      "beforeBotHits": 0,
+      "afterBotHits": 0,
+      "botHitsDelta": 0,
+      "beforeHostHits": 12,
+      "afterHostHits": 15,
+      "firstBotHitMsDelta": null
+    }
+  ],
+  "moreBotHits": 3,
+  "fewerBotHits": 1,
+  "sameBotHits": 8,
+  "before": {
+    "mapRevision": "eea4bab5951acced0871ddefbad1ab7ed5f96f1ecd45e72b57452f81a55ed506",
+    "serverSha256": "6c4dcacd861c1dca046d8c626f2caecfe28cf4cea225cd7cfe68b515b46c44cd",
+    "mapSha256": "8464ffb4f0d5c6d5a0d5c300f439a50c2bb017751627a4fa11efcf416171c554",
+    "rows": [
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          35
+        ],
+        "elapsedMs": 14455,
+        "tickCount": 413,
+        "phase": "finished",
+        "botHits": 6,
+        "hostHits": 6,
+        "firstBotImpact": {
+          "ms": 5740,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.216,
+            -2.122
+          ],
+          "impactXYZ": [
+            -1.856,
+            1.21,
+            4.364
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4445,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -0.747,
+            6.001
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            -14
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 4445,
+            "shots": 9,
+            "botHits": 3,
+            "hostHits": 6,
+            "hitsByVictim": {
+              "cyan 1": 6,
+              "cyan 2": 3
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 4445,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -0.747,
+                  6.001
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  -14
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 2": {
+                "ms": 6405,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -3.72,
+                  4.399
+                ],
+                "impactXYZ": [
+                  -7.28,
+                  1.21,
+                  1.736
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 5740,
+            "shots": 3,
+            "botHits": 3,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 3
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 5740,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.216,
+                  -2.122
+                ],
+                "impactXYZ": [
+                  -1.856,
+                  1.21,
+                  4.364
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          42
+        ],
+        "elapsedMs": 16716,
+        "tickCount": 398,
+        "phase": "finished",
+        "botHits": 6,
+        "hostHits": 6,
+        "firstBotImpact": {
+          "ms": 6510,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.205,
+            4.135
+          ],
+          "impactXYZ": [
+            -4.202,
+            1.21,
+            4.399
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4452,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -0.821,
+            5.37
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            -14
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 4452,
+            "shots": 9,
+            "botHits": 3,
+            "hostHits": 6,
+            "hitsByVictim": {
+              "cyan 1": 6,
+              "cyan 2": 3
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 4452,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -0.821,
+                  5.37
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  -14
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 2": {
+                "ms": 10752,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -6.412,
+                  6.622
+                ],
+                "impactXYZ": [
+                  -9.6,
+                  1.21,
+                  15.156
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 6510,
+            "shots": 3,
+            "botHits": 3,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 3
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 6510,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.205,
+                  4.135
+                ],
+                "impactXYZ": [
+                  -4.202,
+                  1.21,
+                  4.399
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "elapsedMs": 35787,
+        "tickCount": 906,
+        "phase": "finished",
+        "botHits": 9,
+        "hostHits": 7,
+        "firstBotImpact": {
+          "ms": 6671,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.208,
+            3.848
+          ],
+          "impactXYZ": [
+            -4.59,
+            1.21,
+            4.399
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4503,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -0.827,
+            5.8
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            -14
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 4503,
+            "shots": 9,
+            "botHits": 2,
+            "hostHits": 7,
+            "hitsByVictim": {
+              "cyan 1": 7,
+              "cyan 2": 2
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 4503,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -0.827,
+                  5.8
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  -14
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 2": {
+                "ms": 9200,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -4.834,
+                  4.8
+                ],
+                "impactXYZ": [
+                  -8.403,
+                  1.21,
+                  10.726
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 6671,
+            "shots": 6,
+            "botHits": 6,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 4,
+              "amber 2": 2
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 6671,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.208,
+                  3.848
+                ],
+                "impactXYZ": [
+                  -4.59,
+                  1.21,
+                  4.399
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "amber 2": {
+                "ms": 35033,
+                "shooter": "cyan 2",
+                "victim": "amber 2",
+                "shooterXZ": [
+                  -25.752,
+                  -10.401
+                ],
+                "impactXYZ": [
+                  -26.415,
+                  1.21,
+                  1.765
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": 35787,
+            "shots": 1,
+            "botHits": 1,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "cyan 2": 1
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 35787,
+                "shooter": "amber 2",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -26.234,
+                  4.788
+                ],
+                "impactXYZ": [
+                  -25.32,
+                  1.21,
+                  -9.604
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          35
+        ],
+        "elapsedMs": 14455,
+        "tickCount": 413,
+        "phase": "finished",
+        "botHits": 6,
+        "hostHits": 6,
+        "firstBotImpact": {
+          "ms": 5740,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.216,
+            -2.122
+          ],
+          "impactXYZ": [
+            -1.856,
+            1.21,
+            4.364
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4445,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -0.747,
+            6.001
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            -14
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 4445,
+            "shots": 9,
+            "botHits": 3,
+            "hostHits": 6,
+            "hitsByVictim": {
+              "cyan 1": 6,
+              "cyan 2": 3
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 4445,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -0.747,
+                  6.001
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  -14
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 2": {
+                "ms": 6405,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -3.72,
+                  4.399
+                ],
+                "impactXYZ": [
+                  -7.28,
+                  1.21,
+                  1.736
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 5740,
+            "shots": 3,
+            "botHits": 3,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 3
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 5740,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.216,
+                  -2.122
+                ],
+                "impactXYZ": [
+                  -1.856,
+                  1.21,
+                  4.364
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          42
+        ],
+        "elapsedMs": 16716,
+        "tickCount": 398,
+        "phase": "finished",
+        "botHits": 6,
+        "hostHits": 6,
+        "firstBotImpact": {
+          "ms": 6510,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.205,
+            4.135
+          ],
+          "impactXYZ": [
+            -4.202,
+            1.21,
+            4.399
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4452,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -0.821,
+            5.37
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            -14
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 4452,
+            "shots": 9,
+            "botHits": 3,
+            "hostHits": 6,
+            "hitsByVictim": {
+              "cyan 1": 6,
+              "cyan 2": 3
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 4452,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -0.821,
+                  5.37
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  -14
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 2": {
+                "ms": 10752,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -6.412,
+                  6.622
+                ],
+                "impactXYZ": [
+                  -9.6,
+                  1.21,
+                  15.156
+                ],
+                "device": "five-seven",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 6510,
+            "shots": 3,
+            "botHits": 3,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 3
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 6510,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.205,
+                  4.135
+                ],
+                "impactXYZ": [
+                  -4.202,
+                  1.21,
+                  4.399
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "elapsedMs": 48857,
+        "tickCount": 1237,
+        "phase": "finished",
+        "botHits": 19,
+        "hostHits": 7,
+        "firstBotImpact": {
+          "ms": 6671,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.208,
+            3.848
+          ],
+          "impactXYZ": [
+            -4.59,
+            1.21,
+            4.399
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4503,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -0.827,
+            5.8
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            -14
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 4503,
+            "shots": 11,
+            "botHits": 4,
+            "hostHits": 7,
+            "hitsByVictim": {
+              "cyan 1": 7,
+              "cyan 2": 4
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 4503,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -0.827,
+                  5.8
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  -14
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 2": {
+                "ms": 9200,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -4.834,
+                  4.8
+                ],
+                "impactXYZ": [
+                  -8.403,
+                  1.21,
+                  10.726
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 6671,
+            "shots": 11,
+            "botHits": 11,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 6,
+              "amber 2": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 6671,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.208,
+                  3.848
+                ],
+                "impactXYZ": [
+                  -4.59,
+                  1.21,
+                  4.399
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "amber 2": {
+                "ms": 35033,
+                "shooter": "cyan 2",
+                "victim": "amber 2",
+                "shooterXZ": [
+                  -25.752,
+                  -10.401
+                ],
+                "impactXYZ": [
+                  -26.415,
+                  1.21,
+                  1.765
+                ],
+                "device": "five-seven",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": 35787,
+            "shots": 4,
+            "botHits": 4,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "cyan 2": 4
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 35787,
+                "shooter": "amber 2",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -26.234,
+                  4.788
+                ],
+                "impactXYZ": [
+                  -25.32,
+                  1.21,
+                  -9.604
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          35
+        ],
+        "elapsedMs": 14105,
+        "tickCount": 403,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 9,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 10360,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -9.515,
+            12
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              1,
+              -14
+            ],
+            "firstShotMs": 12005,
+            "shots": 4,
+            "botHits": 0,
+            "hostHits": 4,
+            "hitsByVictim": {
+              "amber 1": 4
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 12005,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -8.019,
+                  12.564
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 10360,
+            "shots": 5,
+            "botHits": 0,
+            "hostHits": 5,
+            "hitsByVictim": {
+              "amber 1": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 10360,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -9.515,
+                  12
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          42
+        ],
+        "elapsedMs": 14028,
+        "tickCount": 334,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 9,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 9954,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -9.562,
+            12.026
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              1,
+              -14
+            ],
+            "firstShotMs": 11172,
+            "shots": 5,
+            "botHits": 0,
+            "hostHits": 5,
+            "hitsByVictim": {
+              "amber 1": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 11172,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -9.036,
+                  12.41
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 9954,
+            "shots": 4,
+            "botHits": 0,
+            "hostHits": 4,
+            "hitsByVictim": {
+              "amber 1": 4
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 9954,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -9.562,
+                  12.026
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "elapsedMs": 13466,
+        "tickCount": 341,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 9,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 10270,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -9.51,
+            12
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              1,
+              -14
+            ],
+            "firstShotMs": 11333,
+            "shots": 4,
+            "botHits": 0,
+            "hostHits": 4,
+            "hitsByVictim": {
+              "amber 1": 4
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 11333,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -8.225,
+                  11.999
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 10270,
+            "shots": 5,
+            "botHits": 0,
+            "hostHits": 5,
+            "hitsByVictim": {
+              "amber 1": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 10270,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -9.51,
+                  12
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          35
+        ],
+        "elapsedMs": 16205,
+        "tickCount": 463,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 12,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 10360,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -9.515,
+            12
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              1,
+              -14
+            ],
+            "firstShotMs": 12005,
+            "shots": 7,
+            "botHits": 0,
+            "hostHits": 7,
+            "hitsByVictim": {
+              "amber 1": 7
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 12005,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -8.019,
+                  12.564
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 10360,
+            "shots": 5,
+            "botHits": 0,
+            "hostHits": 5,
+            "hitsByVictim": {
+              "amber 1": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 10360,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -9.515,
+                  12
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          42
+        ],
+        "elapsedMs": 34566,
+        "tickCount": 823,
+        "phase": "finished",
+        "botHits": 4,
+        "hostHits": 11,
+        "firstBotImpact": {
+          "ms": 33852,
+          "shooter": "cyan 1",
+          "victim": "amber 2",
+          "shooterXZ": [
+            -25.973,
+            -14.165
+          ],
+          "impactXYZ": [
+            -26.432,
+            1.21,
+            2.161
+          ],
+          "device": "ak-47",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 9954,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -9.562,
+            12.026
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              1,
+              -14
+            ],
+            "firstShotMs": 11172,
+            "shots": 9,
+            "botHits": 2,
+            "hostHits": 7,
+            "hitsByVictim": {
+              "amber 1": 7,
+              "amber 2": 2
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 11172,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -9.036,
+                  12.41
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "amber 2": {
+                "ms": 33852,
+                "shooter": "cyan 1",
+                "victim": "amber 2",
+                "shooterXZ": [
+                  -25.973,
+                  -14.165
+                ],
+                "impactXYZ": [
+                  -26.432,
+                  1.21,
+                  2.161
+                ],
+                "device": "ak-47",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 9954,
+            "shots": 5,
+            "botHits": 1,
+            "hostHits": 4,
+            "hitsByVictim": {
+              "amber 1": 4,
+              "amber 2": 1
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 9954,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -9.562,
+                  12.026
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "amber 2": {
+                "ms": 33894,
+                "shooter": "cyan 2",
+                "victim": "amber 2",
+                "shooterXZ": [
+                  -27.195,
+                  -11.801
+                ],
+                "impactXYZ": [
+                  -26.429,
+                  1.21,
+                  2.413
+                ],
+                "device": "five-seven",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": 33894,
+            "shots": 1,
+            "botHits": 1,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "cyan 2": 1
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 33894,
+                "shooter": "amber 2",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -26.429,
+                  2.413
+                ],
+                "impactXYZ": [
+                  -27.195,
+                  1.21,
+                  -11.801
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "elapsedMs": 15599,
+        "tickCount": 395,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 12,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 10270,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -9.51,
+            12
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              1,
+              -14
+            ],
+            "firstShotMs": 11333,
+            "shots": 7,
+            "botHits": 0,
+            "hostHits": 7,
+            "hitsByVictim": {
+              "amber 1": 7
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 11333,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -8.225,
+                  11.999
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 10270,
+            "shots": 5,
+            "botHits": 0,
+            "hostHits": 5,
+            "hitsByVictim": {
+              "amber 1": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 10270,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -9.51,
+                  12
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "mapRevision": "07401e511d00b51e53feee8006cdf8bc161461e4cc806c59173c08ed83c882a1",
+    "serverSha256": "b4a3808c9293d739eb652553a3dd0eac74f04e1997b98513e0112c270b964517",
+    "mapSha256": "4940ec478cb309e93540423140c5a90a1c311c5ae75ce1c79dd0abfe1f02e621",
+    "rows": [
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          35
+        ],
+        "elapsedMs": 48580,
+        "tickCount": 1388,
+        "phase": "finished",
+        "botHits": 11,
+        "hostHits": 3,
+        "firstBotImpact": {
+          "ms": 5740,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.216,
+            -2.122
+          ],
+          "impactXYZ": [
+            -2.066,
+            1.21,
+            4.368
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 14595,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -6.471,
+            4.792
+          ],
+          "impactXYZ": [
+            5.25,
+            1.21,
+            -13.5
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 6405,
+            "shots": 7,
+            "botHits": 6,
+            "hostHits": 1,
+            "hitsByVictim": {
+              "cyan 2": 6,
+              "cyan 1": 1
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 6405,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -3.72,
+                  4.399
+                ],
+                "impactXYZ": [
+                  -7.28,
+                  1.21,
+                  1.736
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 1": {
+                "ms": 14595,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -6.471,
+                  4.792
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 5740,
+            "shots": 5,
+            "botHits": 5,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 5740,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.216,
+                  -2.122
+                ],
+                "impactXYZ": [
+                  -2.066,
+                  1.21,
+                  4.368
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": 46480,
+            "shots": 2,
+            "botHits": 0,
+            "hostHits": 2,
+            "hitsByVictim": {
+              "cyan 1": 2
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 46480,
+                "shooter": "amber 2",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -7.127,
+                  -7.601
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          42
+        ],
+        "elapsedMs": 51870,
+        "tickCount": 1235,
+        "phase": "finished",
+        "botHits": 6,
+        "hostHits": 9,
+        "firstBotImpact": {
+          "ms": 6426,
+          "shooter": "amber 1",
+          "victim": "cyan 2",
+          "shooterXZ": [
+            -6.103,
+            4.4
+          ],
+          "impactXYZ": [
+            -7.206,
+            1.21,
+            3.631
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 14994,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -6.586,
+            4.786
+          ],
+          "impactXYZ": [
+            5.25,
+            1.21,
+            -13.5
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 6426,
+            "shots": 2,
+            "botHits": 1,
+            "hostHits": 1,
+            "hitsByVictim": {
+              "cyan 2": 1,
+              "cyan 1": 1
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 6426,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -6.103,
+                  4.4
+                ],
+                "impactXYZ": [
+                  -7.206,
+                  1.21,
+                  3.631
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 1": {
+                "ms": 14994,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -6.586,
+                  4.786
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 6510,
+            "shots": 5,
+            "botHits": 5,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 4,
+              "amber 2": 1
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 6510,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.205,
+                  4.135
+                ],
+                "impactXYZ": [
+                  -6.239,
+                  1.21,
+                  4.451
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "amber 2": {
+                "ms": 33894,
+                "shooter": "cyan 2",
+                "victim": "amber 2",
+                "shooterXZ": [
+                  -25.383,
+                  -10.393
+                ],
+                "impactXYZ": [
+                  -26.429,
+                  1.21,
+                  2.413
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": 43974,
+            "shots": 8,
+            "botHits": 0,
+            "hostHits": 8,
+            "hitsByVictim": {
+              "cyan 1": 8
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 43974,
+                "shooter": "amber 2",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -7.214,
+                  -7.386
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "elapsedMs": 48857,
+        "tickCount": 1237,
+        "phase": "finished",
+        "botHits": 19,
+        "hostHits": 1,
+        "firstBotImpact": {
+          "ms": 6671,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.208,
+            3.848
+          ],
+          "impactXYZ": [
+            -4.588,
+            1.21,
+            4.399
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 17336,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -6.418,
+            4.779
+          ],
+          "impactXYZ": [
+            5.25,
+            1.21,
+            -13.5
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 9200,
+            "shots": 5,
+            "botHits": 4,
+            "hostHits": 1,
+            "hitsByVictim": {
+              "cyan 2": 4,
+              "cyan 1": 1
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 9200,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -4.834,
+                  4.8
+                ],
+                "impactXYZ": [
+                  -8.403,
+                  1.21,
+                  10.726
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 1": {
+                "ms": 17336,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -6.418,
+                  4.779
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 6671,
+            "shots": 11,
+            "botHits": 11,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 6,
+              "amber 2": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 6671,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.208,
+                  3.848
+                ],
+                "impactXYZ": [
+                  -4.588,
+                  1.21,
+                  4.399
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "amber 2": {
+                "ms": 35033,
+                "shooter": "cyan 2",
+                "victim": "amber 2",
+                "shooterXZ": [
+                  -25.752,
+                  -10.401
+                ],
+                "impactXYZ": [
+                  -26.415,
+                  1.21,
+                  1.765
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": 35787,
+            "shots": 4,
+            "botHits": 4,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "cyan 2": 4
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 35787,
+                "shooter": "amber 2",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -26.234,
+                  4.788
+                ],
+                "impactXYZ": [
+                  -25.32,
+                  1.21,
+                  -9.604
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          35
+        ],
+        "elapsedMs": 55090,
+        "tickCount": 1574,
+        "phase": "finished",
+        "botHits": 13,
+        "hostHits": 9,
+        "firstBotImpact": {
+          "ms": 5740,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.216,
+            -2.122
+          ],
+          "impactXYZ": [
+            -2.066,
+            1.21,
+            4.368
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 14595,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -6.471,
+            4.792
+          ],
+          "impactXYZ": [
+            5.25,
+            1.21,
+            -13.5
+          ],
+          "device": "five-seven",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 6405,
+            "shots": 8,
+            "botHits": 7,
+            "hostHits": 1,
+            "hitsByVictim": {
+              "cyan 2": 7,
+              "cyan 1": 1
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 6405,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -3.72,
+                  4.399
+                ],
+                "impactXYZ": [
+                  -7.28,
+                  1.21,
+                  1.736
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 1": {
+                "ms": 14595,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -6.471,
+                  4.792
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "five-seven",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 5740,
+            "shots": 6,
+            "botHits": 6,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 6
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 5740,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.216,
+                  -2.122
+                ],
+                "impactXYZ": [
+                  -2.066,
+                  1.21,
+                  4.368
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": 46480,
+            "shots": 8,
+            "botHits": 0,
+            "hostHits": 8,
+            "hitsByVictim": {
+              "cyan 1": 8
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 46480,
+                "shooter": "amber 2",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -7.127,
+                  -7.601
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          42
+        ],
+        "elapsedMs": 51870,
+        "tickCount": 1235,
+        "phase": "finished",
+        "botHits": 6,
+        "hostHits": 9,
+        "firstBotImpact": {
+          "ms": 6426,
+          "shooter": "amber 1",
+          "victim": "cyan 2",
+          "shooterXZ": [
+            -6.103,
+            4.4
+          ],
+          "impactXYZ": [
+            -7.206,
+            1.21,
+            3.631
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 14994,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -6.586,
+            4.786
+          ],
+          "impactXYZ": [
+            5.25,
+            1.21,
+            -13.5
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 6426,
+            "shots": 2,
+            "botHits": 1,
+            "hostHits": 1,
+            "hitsByVictim": {
+              "cyan 2": 1,
+              "cyan 1": 1
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 6426,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -6.103,
+                  4.4
+                ],
+                "impactXYZ": [
+                  -7.206,
+                  1.21,
+                  3.631
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 1": {
+                "ms": 14994,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -6.586,
+                  4.786
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 6510,
+            "shots": 5,
+            "botHits": 5,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 4,
+              "amber 2": 1
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 6510,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.205,
+                  4.135
+                ],
+                "impactXYZ": [
+                  -6.239,
+                  1.21,
+                  4.451
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "amber 2": {
+                "ms": 33894,
+                "shooter": "cyan 2",
+                "victim": "amber 2",
+                "shooterXZ": [
+                  -25.383,
+                  -10.393
+                ],
+                "impactXYZ": [
+                  -26.429,
+                  1.21,
+                  2.413
+                ],
+                "device": "five-seven",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": 43974,
+            "shots": 8,
+            "botHits": 0,
+            "hostHits": 8,
+            "hitsByVictim": {
+              "cyan 1": 8
+            },
+            "firstImpactByVictim": {
+              "cyan 1": {
+                "ms": 43974,
+                "shooter": "amber 2",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -7.214,
+                  -7.386
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hostTeam": "cyan",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "elapsedMs": 48857,
+        "tickCount": 1237,
+        "phase": "finished",
+        "botHits": 19,
+        "hostHits": 1,
+        "firstBotImpact": {
+          "ms": 6671,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -7.208,
+            3.848
+          ],
+          "impactXYZ": [
+            -4.588,
+            1.21,
+            4.399
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 17336,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -6.418,
+            4.779
+          ],
+          "impactXYZ": [
+            5.25,
+            1.21,
+            -13.5
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "amber 1",
+            "spawnXZ": [
+              1,
+              19
+            ],
+            "firstShotMs": 9200,
+            "shots": 5,
+            "botHits": 4,
+            "hostHits": 1,
+            "hitsByVictim": {
+              "cyan 2": 4,
+              "cyan 1": 1
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 9200,
+                "shooter": "amber 1",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -4.834,
+                  4.8
+                ],
+                "impactXYZ": [
+                  -8.403,
+                  1.21,
+                  10.726
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "cyan 1": {
+                "ms": 17336,
+                "shooter": "amber 1",
+                "victim": "cyan 1",
+                "shooterXZ": [
+                  -6.418,
+                  4.779
+                ],
+                "impactXYZ": [
+                  5.25,
+                  1.21,
+                  -13.5
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 6671,
+            "shots": 11,
+            "botHits": 11,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "amber 1": 6,
+              "amber 2": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 6671,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -7.208,
+                  3.848
+                ],
+                "impactXYZ": [
+                  -4.588,
+                  1.21,
+                  4.399
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              },
+              "amber 2": {
+                "ms": 35033,
+                "shooter": "cyan 2",
+                "victim": "amber 2",
+                "shooterXZ": [
+                  -25.752,
+                  -10.401
+                ],
+                "impactXYZ": [
+                  -26.415,
+                  1.21,
+                  1.765
+                ],
+                "device": "five-seven",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": 35787,
+            "shots": 4,
+            "botHits": 4,
+            "hostHits": 0,
+            "hitsByVictim": {
+              "cyan 2": 4
+            },
+            "firstImpactByVictim": {
+              "cyan 2": {
+                "ms": 35787,
+                "shooter": "amber 2",
+                "victim": "cyan 2",
+                "shooterXZ": [
+                  -26.234,
+                  4.788
+                ],
+                "impactXYZ": [
+                  -25.32,
+                  1.21,
+                  -9.604
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          35
+        ],
+        "elapsedMs": 16975,
+        "tickCount": 485,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 9,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 4865,
+          "shooter": "cyan 1",
+          "victim": "amber 1",
+          "shooterXZ": [
+            0.898,
+            -0.794
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              5.25,
+              -13.5
+            ],
+            "firstShotMs": 4865,
+            "shots": 5,
+            "botHits": 0,
+            "hostHits": 5,
+            "hitsByVictim": {
+              "amber 1": 5
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 4865,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  0.898,
+                  -0.794
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 9100,
+            "shots": 4,
+            "botHits": 0,
+            "hostHits": 4,
+            "hitsByVictim": {
+              "amber 1": 4
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 9100,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -0.409,
+                  0.726
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          42
+        ],
+        "elapsedMs": 10752,
+        "tickCount": 256,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 9,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 4872,
+          "shooter": "cyan 1",
+          "victim": "amber 1",
+          "shooterXZ": [
+            0.815,
+            -0.698
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              5.25,
+              -13.5
+            ],
+            "firstShotMs": 4872,
+            "shots": 6,
+            "botHits": 0,
+            "hostHits": 6,
+            "hitsByVictim": {
+              "amber 1": 6
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 4872,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  0.815,
+                  -0.698
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 8694,
+            "shots": 3,
+            "botHits": 0,
+            "hostHits": 3,
+            "hitsByVictim": {
+              "amber 1": 3
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 8694,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -0.4,
+                  -1.047
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "classic",
+        "stepsMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "elapsedMs": 18407,
+        "tickCount": 466,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 9,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 4934,
+          "shooter": "cyan 1",
+          "victim": "amber 1",
+          "shooterXZ": [
+            0.803,
+            -0.724
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              5.25,
+              -13.5
+            ],
+            "firstShotMs": 4934,
+            "shots": 6,
+            "botHits": 0,
+            "hostHits": 6,
+            "hitsByVictim": {
+              "amber 1": 6
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 4934,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  0.803,
+                  -0.724
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 10270,
+            "shots": 3,
+            "botHits": 0,
+            "hostHits": 3,
+            "hitsByVictim": {
+              "amber 1": 3
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 10270,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -1.619,
+                  -0.155
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          35
+        ],
+        "elapsedMs": 18445,
+        "tickCount": 527,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 12,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 4865,
+          "shooter": "cyan 1",
+          "victim": "amber 1",
+          "shooterXZ": [
+            0.898,
+            -0.794
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              5.25,
+              -13.5
+            ],
+            "firstShotMs": 4865,
+            "shots": 6,
+            "botHits": 0,
+            "hostHits": 6,
+            "hitsByVictim": {
+              "amber 1": 6
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 4865,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  0.898,
+                  -0.794
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 9100,
+            "shots": 6,
+            "botHits": 0,
+            "hostHits": 6,
+            "hitsByVictim": {
+              "amber 1": 6
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 9100,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -0.409,
+                  0.726
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          42
+        ],
+        "elapsedMs": 21252,
+        "tickCount": 506,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 15,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 4872,
+          "shooter": "cyan 1",
+          "victim": "amber 1",
+          "shooterXZ": [
+            0.815,
+            -0.698
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              5.25,
+              -13.5
+            ],
+            "firstShotMs": 4872,
+            "shots": 7,
+            "botHits": 0,
+            "hostHits": 7,
+            "hitsByVictim": {
+              "amber 1": 7
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 4872,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  0.815,
+                  -0.698
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 8694,
+            "shots": 8,
+            "botHits": 0,
+            "hostHits": 8,
+            "hitsByVictim": {
+              "amber 1": 8
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 8694,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -0.4,
+                  -1.047
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      },
+      {
+        "hostTeam": "amber",
+        "hostSeat": 1,
+        "mode": "gun-game",
+        "stepsMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "elapsedMs": 20654,
+        "tickCount": 523,
+        "phase": "finished",
+        "botHits": 0,
+        "hostHits": 15,
+        "firstBotImpact": null,
+        "firstHostImpact": {
+          "ms": 4934,
+          "shooter": "cyan 1",
+          "victim": "amber 1",
+          "shooterXZ": [
+            0.803,
+            -0.724
+          ],
+          "impactXYZ": [
+            1,
+            1.21,
+            19
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "shooters": [
+          {
+            "seat": "cyan 1",
+            "spawnXZ": [
+              5.25,
+              -13.5
+            ],
+            "firstShotMs": 4934,
+            "shots": 9,
+            "botHits": 0,
+            "hostHits": 9,
+            "hitsByVictim": {
+              "amber 1": 9
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 4934,
+                "shooter": "cyan 1",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  0.803,
+                  -0.724
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "spawnXZ": [
+              -2,
+              -14
+            ],
+            "firstShotMs": 10270,
+            "shots": 6,
+            "botHits": 0,
+            "hostHits": 6,
+            "hitsByVictim": {
+              "amber 1": 6
+            },
+            "firstImpactByVictim": {
+              "amber 1": {
+                "ms": 10270,
+                "shooter": "cyan 2",
+                "victim": "amber 1",
+                "shooterXZ": [
+                  -1.619,
+                  -0.155
+                ],
+                "impactXYZ": [
+                  1,
+                  1.21,
+                  19
+                ],
+                "device": "m4a4",
+                "outcome": "hit"
+              }
+            }
+          },
+          {
+            "seat": "amber 2",
+            "spawnXZ": [
+              -2,
+              19
+            ],
+            "firstShotMs": null,
+            "shots": 0,
+            "botHits": 0,
+            "hostHits": 0,
+            "hitsByVictim": {},
+            "firstImpactByVictim": {}
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -57,7 +57,7 @@ internal static class OpalReturn
         {
             world = world.Key, revision = world.MapRevision, serverSha256 = server,
             layoutSha256 = Hash(Path.Combine(web, "assets", "frontlines.json")), tickRate = Rate,
-            method = "Real seat-one spawns and grounded inputs. At each sample, aim both ways and compare bot torso visibility with an authoritative pulse. Each one-second hold switches stance for its middle 20 ticks. Coordinates are in metres. Approach times include easing into each stop.",
+            method = "Real seat-one spawns and grounded inputs. The centre and east walks retain their original timing gates at z = ±20. At each sample, aim both ways and compare bot torso visibility with an authoritative pulse. Each one-second hold switches stance for its middle 20 ticks. Coordinates are in metres. Approach times include easing into each stop.",
             lanes, crossings, vanApproaches, views, protections, doorReturns, trips, bots, archiveSha256=Hash(placeFile)
         };
         var file = Path.GetFullPath(output);
@@ -148,14 +148,14 @@ internal static class OpalReturn
     }
 
     // Ease into each mark so natural braking finishes inside the one-millimetre tolerance.
-    private static int Walk(WorldDefinition world, Player body, double x, double z, bool crouch, Action? sample = null)
+    private static int Walk(WorldDefinition world, Player body, double x, double z, bool crouch, Action? sample = null, double tolerance = Arrival)
     {
         for (var tick = 0; tick < 2400; tick++)
         {
             var dx = x - body.X;
             var dz = z - body.Z;
             var distance = Math.Sqrt(dx * dx + dz * dz);
-            if (distance <= Arrival) return tick;
+            if (distance <= tolerance) return tick;
             var yaw = Math.Atan2(dx, dz);
             body.SetMovementInput(Math.Min(1, distance * 2), 0, yaw, crouch, false);
             body.Move(Step, world);
@@ -208,11 +208,28 @@ internal static class OpalReturn
         }
     }
 
+    private static bool ShelteredStart(WorldDefinition world) => world.Spawn("cyan", 0) switch
+    {
+        (0, -20, 0) => false,
+        (-5, -19.25, 0) => true,
+        _ => throw new InvalidDataException("Unexpected southern bridge start.")
+    };
+
+    private static int JoinLane(WorldDefinition world, Player body, bool crouch)
+    {
+        if (body.Team != "cyan" || !ShelteredStart(world)) return 0;
+        return Walk(world, body, 0, -20, crouch, tolerance: .00001);
+    }
+
     private static object GroundReturn(WorldDefinition world, BotNavigationMesh mesh, string team, bool crouch, double lane)
     {
         var (mover, lookout) = Spawn(world, team);
-        var start = mover.Z;
-        var finish = lookout.Z;
+        // Preserve the original 40 m timing gate and time the new approach separately.
+        var startPoint = BotPoint.At(mover);
+        var approachTicks = JoinLane(world, mover, crouch);
+        JoinLane(world, lookout, crouch);
+        var start = team == "cyan" ? -20d : 20d;
+        var finish = -start;
         Walk(world, lookout, lane, finish, crouch);
         var visible = 0;
         void SeeAcrossLane()
@@ -236,7 +253,9 @@ internal static class OpalReturn
         var expected = (lane, crouch) switch { (0, false) => 540, (0, true) => 964, (_, false) => 820, _ => 1468 };
         if (outwardTicks != expected || returnTicks != expected)
             throw new InvalidDataException($"Ground arrival changed on {team}, x={lane}: {outwardTicks}/{returnTicks}, expected {expected}.");
-        return new { team, laneX = lane, crouch, outwardTicks, returnTicks, reciprocalVisibleSamples = visible };
+        var homeTicks = Walk(world, mover, startPoint.X, startPoint.Z, crouch);
+        return new { team, laneX = lane, crouch, approachTicks, outwardTicks, returnTicks, homeTicks,
+            returnError = Round(BotPoint.At(mover).Distance(startPoint)), reciprocalVisibleSamples = visible };
     }
 
     private static object SurveyVan(WorldDefinition world, string team)
@@ -267,6 +286,8 @@ internal static class OpalReturn
     private static object CrossCabinet(WorldDefinition world, BotNavigationMesh mesh, string team, bool moverCrouches, bool observerCrouches)
     {
         var (mover, observer) = Spawn(world, team);
+        JoinLane(world, mover, moverCrouches);
+        JoinLane(world, observer, observerCrouches);
         const double centreX = .9, cabinetZ = -6, halfCross = 2.5;
         var side = team == "cyan" ? -1 : 1;
         var moverZ = cabinetZ + 3 * side;
@@ -344,7 +365,7 @@ internal static class OpalReturn
                 shooter.Move(1d/60,world); target.Move(1d/60,world);
                 var sight=mesh.Visible(BotPoint.At(shooter),BotPoint.At(target),shooter.TorsoY,target.TorsoY);
                 var pulse=world.PulseReaches(shooter,target);
-                if (sight!=(i==0 && j==0) || pulse!=sight)
+                if (sight!=(!ShelteredStart(world) && i==0 && j==0) || pulse!=sight)
                     throw new InvalidDataException($"The opening from {team} seat {i+1} to seat {j+1} changed.");
                 if (sight) lines[i]++;
                 if (pulse) pulses[i]++;

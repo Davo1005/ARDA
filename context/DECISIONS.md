@@ -78,6 +78,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Tuner](../game/verification/arda-worlds/tuner/README.md) puts the first cyan runner behind the east speaker bank at (5.25, −13.5) in Resonance. Leave the 33 m street open. Both teams still reach the deck on the same ticks. The crew repair and the machine reader share a red splice. Keep them silent and inside the existing cases. On Breakwater, remove only faces enclosed by the closed housings. Opal Viaduct remains the single opening pair with an unobstructed standing shot in the 24-map check.
 
+[Winch](../game/verification/arda-worlds/winch/README.md) keeps both original 40 m gates and walks cyan 1 to the southern gate from (−5, −19.25). Use the striped cradle below the stopped carriage and on the survey chart. No standing spawn pair has an immediate direct shot in the 24-map test. Some actors remain visible across low obstacles. The next investigation is the mismatch between the visible water and the pulse boundary on Rime Ferry. The ferry seat changes are isolated experiments.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

@@ -202,7 +202,8 @@ function broadcastBoat(){
 }
 
 export function withPulseLine(city){
-  const fixtures=[mast(),broadcastBoat(),tapeReader()];
+  // Keep the two shore fixtures together before the distant trawler.
+  const fixtures=[mast(),tapeReader(),broadcastBoat()];
   const pigments=Object.fromEntries(Object.entries(colors).map(([name,color])=>[name,{color}]));
   return {...city,fitFieldRadio,fitReceiver,materials:{...city.materials,...pigments},
     meshes:[...city.meshes,...fixtures],instances:[...city.instances,...fixtures.map(f=>instance(f.id,0,0,0))]};

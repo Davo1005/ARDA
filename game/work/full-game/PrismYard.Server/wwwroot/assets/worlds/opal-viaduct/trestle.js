@@ -1,10 +1,11 @@
 import {mesh,instance} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
+import {winchFinishes,markCradle,hangCradle} from "./winch.js";
 import lines from "../../frontlines.json" with {type:"json"};
 
 const vermilion="opTrail",chalk="opChalk",black="opSlate",ice="opScan",pin="opPin",
   jade="opCar",saffron="opFlame",glass="opGlass",flag="opPennant";
-const finishes={
+const finishes={...winchFinishes,
   [vermilion]:{color:"#f54524"},[chalk]:{color:"#fff1c3"},[black]:{color:"#142334"},
   [ice]:{color:"#4ee5fa"},[pin]:{color:"#ffbf52"},[jade]:{color:"#14746e"},
   [saffron]:{color:"#ffdc74"},[glass]:{color:"#234960"},[flag]:{color:"#d83722"}
@@ -26,6 +27,7 @@ function disk(p,material,x,y,d,r,n=10){
 // Surveyors traced a lower crossing over the scaled section. The cyan
 // centreline on the upper rail still leads straight across the break.
 function chart(m){
+  markCradle(m);
   const p=panel(m,([x,y,z])=>[4.602+x,1.481+y,-14.272-z],-1);
   const route=[[-1.115,-.071],[-.982,-.19],[-.78,-.187],[-.591,-.295],[-.169,-.282],
     [.037,-.193],[.227,-.193],[.407,-.315],[.762,-.317],[.936,-.169],[1.071,-.172]];
@@ -116,6 +118,7 @@ function railway(m){
   for(let i=0;i<3;i++)p.rect(black,15.61,4.54+i*.24,.15,.5,.085);
   disk(p,black,15.6,4.04,.129,.485);
   disk(p,pin,15.6,4.04,.145,.227);
+  hangCradle(m);
   // Bound each static batch to a shorter section of the long arcade.
   const spans=m.faces.map(face=>{
     const sum=face.indices.reduce((total,i)=>total+m.vertices[i][0],0);

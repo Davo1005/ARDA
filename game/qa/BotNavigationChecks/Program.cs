@@ -27,6 +27,12 @@ if (args is ["--resonance-timing", var earlierRadio, var revisedRadio, var radio
     return 0;
 }
 
+if (args is ["--opal-timing", var earlierOpal, var revisedOpal, var opalTimingReport])
+{
+    OpeningRaces.WriteContactTiming("opal-viaduct", earlierOpal, revisedOpal, opalTimingReport);
+    return 0;
+}
+
 if (args is ["--rosevault-return", var rosevaultBuild, var rosevaultReport])
 {
     await RosevaultReturn.Write(rosevaultBuild, rosevaultReport);
@@ -324,6 +330,12 @@ if (args is ["--cloudbell-encounters", var greenhouse, var activityReport])
 if (args is ["--encounters", var publication, var encounters])
 {
     await EncounterChecks.Write(publication, encounters);
+    return 0;
+}
+
+if (args is ["--winch-sight", var winchBefore, var winchAfter, var winchOutput])
+{
+    await OpeningRaces.CompareMovingSight("opal-viaduct", winchBefore, winchAfter, winchOutput, OpeningRaces.Starts.Winch);
     return 0;
 }
 
