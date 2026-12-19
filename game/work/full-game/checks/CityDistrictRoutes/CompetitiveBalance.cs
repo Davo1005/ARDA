@@ -5,7 +5,7 @@ internal static class CompetitiveBalance
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
-    // Accept only the recorded seat changes and the three solid terrace surfaces.
+    // Accept only the recorded seat changes, solid terrace and gallery drain.
     // All other fields, including yaw and the authored paths, must match.
     private static bool SameLayout(string key, byte[] before, byte[] after)
     {
@@ -32,7 +32,16 @@ internal static class CompetitiveBalance
             }
             return true;
         }
+        bool GalleryDrain()
+        {
+            if (original?["blocks"] is not JsonArray blocks || blocks.Count != 29) return false;
+            blocks.Add(JsonSerializer.SerializeToNode(new {
+                id = "gallery-end-cap", kind = "wall", x = -9.925, z = 15.3065, w = .15, d = .213, h = 4.8
+            }));
+            return true;
+        }
         var known = key switch {
+            "reedline-conservatory" => GalleryDrain(),
             "marrakesh" => SolidTerrace(),
             "kiln-arcade" => Move("cyan", -16, 2.25, -16),
             "tokyo" => Move("cyan", -19, 3.6, -18.4),

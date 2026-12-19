@@ -637,6 +637,7 @@ function recoveredScreen(key,block,index) {
       const z=sign*.444;
       strut(m,dark,[-.419,.187,z],[.419,.896,z],.052,.045);
       for(const x of [-.33,.33])box(m,trim,x,.547,.444*sign,.025,.753,.043);
+      if(index===1)continue; // The nursery screen carries a droplet and humidity dial.
       box(m,paint,0,.546,.472*sign,.258*aspect,.286,.036);
       // Paired leaves mark the seed reserve on both faces.
       for(const side of [-1,1]){
@@ -932,6 +933,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
     key==="cloudbell-conservatory" ? crownScreen :
     ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
   const shutters=custom ? extra.map((block,i)=>{
+    if(key==="reedline-conservatory" && i===1)return base.nurseryScreen(custom(key,{...block,w:1.75},i),block);
     if(key==="salt-archive" && (i===1 || i===4))return base.bindCase(custom,key,block,i);
     if(key==="seoul" && i===3)return base.seedVault(custom(key,block,i),block);
     if(key==="seoul" && i===4)return base.paperShuttle(custom(key,block,i),block);

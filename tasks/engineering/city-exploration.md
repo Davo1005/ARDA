@@ -954,12 +954,23 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | BREAKWATER-RETURN | Level design · Gameplay QA | [Rejected the seated fin](../../game/verification/arda-worlds/errata/breakwater.json). Seven A2 to C4 shots become invisible at 360 px. Both teams stop 0.66 m short on the loft approach. Production retains its old cover. |
 | SALT-RECORD | QA | Completed the [Counterfoil index](../../game/verification/arda-worlds/counterfoil/summary.json) with the earlier geometry trial and the rejected 81 mm artwork evidence. |
 
+## Dewpoint · Reedline Conservatory
+
+[Compare the two faces of the nursery screen and the gallery corner](../../game/verification/arda-worlds/dewpoint/index.html) or [read the results](../../game/verification/arda-worlds/dewpoint/README.md).
+
+| Ticket | Owner | Result |
+|---|---|---|
+| REEDLINE-SIGHT | Level design · Gameplay QA | Closed the C4 and A8 angle in both directions and the A7 to C6 angle. No redirected hits. Kept the narrow freight pocket, 32 deck approaches and both 53-leg patrols. |
+| REEDLINE-DEW | Environment art | A sunrise and a paper-cut lily connect the gallery to the drop painted on the crew’s shutter. The machine has four working cells and a fault at the fifth. Both renderers passed 96 paired views. |
+| CINDER-PHONE study | Rendering | [Tested the lost target](../../game/verification/arda-worlds/dewpoint/cinder-phone.json) with extra samples on a scratch renderer. Keep the player renderer unchanged while assessing legibility and cost. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| REEDLINE-SIGHT | Level design · Gameplay QA | [Reproduce 16 hidden hits](../../game/verification/arda-worlds/errata/next.json) and separate the original wall blocking C4 and A8 from the screen at (−21.5, 4.7) blocking A7 to C6. Preserve the nursery, lab and both teams’ approaches. Check all surviving recipients on both widths and three tiers. |
-| CINDER-PHONE | Rendering · Gameplay QA | [A7 to C5](../../game/verification/arda-worlds/errata/phone-followup.json) has 32 prior 360 px misses. Start at +324 mm standing, test both models and duels, and retain 800 px visibility and other directions. |
+| SAFFRON-LOCKER | Level design · Gameplay QA | [Eight invisible A4 to C3 hits](../../game/verification/arda-worlds/dewpoint/next.json) survive a duel and a full roster. Test the east edge of the locker at (6, −16.5) against the −378, −432 and −450 mm witnesses. Preserve both passages, reverse shots, the latch and the missing vane. |
+| REEDLINE-CONTACT | Combat design | Replay Cyan 8 vs Amber 6 with Cyan on mark B. The first sight tick moved from 143 to 442. Review the turn in play and protect the freight pocket, every C1 to A7 witness and both deck arrivals. |
+| CINDER-PHONE | Rendering · Gameplay QA | Assess the colour contrast and frame cost of vertical sampling on Cinder at 360 px. Recheck the +324 mm witness, all 380 retained hits and blocked directions. The 800 px image must remain unchanged. |
 | BREAKWATER-LOFT | Level design | Change the fore/aft placement, then reject a candidate immediately if either close approach stops early or any of the seven reciprocal 360 px shots loses its last pixel. |
 | INK-PHONE | Gameplay QA | The [23 narrow-frame misses](../../game/verification/arda-worlds/selvage/ink-cost.json) involve screen 2 for C5 to A5 and screen 0 for A4 to C6. Compare subpixel edges against the 800 px controls. Keep the delivery reader in place. |
 | ROSEVAULT-CENTRE | Level design | [Eight centre shots remain](../../game/verification/arda-worlds/waybill/recipient-controls.json). Keep the station and house paths, spawn clearance and the 32 approaches. Test C1 and C5 with and without each intervening player. Reject any newly hidden damaging angle or transfer. |

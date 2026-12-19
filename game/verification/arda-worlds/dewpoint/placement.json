@@ -1,0 +1,451 @@
+{
+  "release": "Dewpoint",
+  "baseline": "Errata f777ddea",
+  "world": "Reedline Conservatory",
+  "key": "reedline-conservatory",
+  "baselineRevision": "e708594b120c903f998d1f5be48f41a2317dc959ca308dfcb3d13e735149bd55",
+  "candidateGeometryRevision": "64d54a28781ef9dde2520ae1d94628929a2b0346fd5ad135fdda13edd8c043f9",
+  "serverSha256": "494e78d562febdb4f96e3eeddfcf552fb310ad607c0e8411a4573bbcf8d26b86",
+  "selection": {
+    "key": "reedline-conservatory",
+    "appendMapBlock": {
+      "indexZeroBased": 29,
+      "afterId": "rush-weaving-bench",
+      "block": {
+        "id": "gallery-end-cap",
+        "kind": "wall",
+        "x": -9.925,
+        "z": 15.3065,
+        "w": 0.15,
+        "d": 0.213,
+        "h": 4.8
+      }
+    },
+    "replaceFrontlineCover": {
+      "indexZeroBased": 3,
+      "block": {
+        "x": -21.51,
+        "z": 4.7,
+        "w": 1.77,
+        "d": 0.75,
+        "h": 1.85
+      }
+    }
+  },
+  "dimensions": {
+    "gallery": "North face of north-west is z=15.2. A 150 mm wide fitting spans x −10.0 to −9.85 and z 15.2 to 15.413. It retains the west edge and leaves the under-freight pocket open.",
+    "galleryMinimumDepthMm": 212.076,
+    "nursery": "The 20 mm west extension moves only the west face from −22.375 to −22.395; east face −20.625 stays fixed.",
+    "nurseryMinimumWestMm": 19.437,
+    "method": "Intersect the adverse ±450 mm cylinder ray with the fixed gallery x=−10 and nursery z=5.075 faces, respectively. The C4 shot needs 212.076 mm north of the existing wall; A7 needs 19.437 mm west.",
+    "clearancesM": {
+      "galleryFitting": {
+        "nearestSpawn": [
+          "a3",
+          12.331223
+        ],
+        "nearestDeckTrackCentre": [
+          "a3-False",
+          3.358313
+        ]
+      },
+      "nurseryShelter": {
+        "nearestSpawn": [
+          "c6",
+          5.048926
+        ],
+        "nearestDeckTrackCentre": [
+          "c6-False",
+          0.781935
+        ]
+      }
+    }
+  },
+  "occupiedRooms": {
+    "method": "16 occupied starts, 128 opposing directions, three uniform model rosters, four independent shooter/target stances and 109 headings including ±449.99 mm and exact ±450 mm. Compare actual damaged seat by shooter, aim, stance, roster and heading.",
+    "baseline": {
+      "shots": 167424,
+      "hits": 1440,
+      "directFocus": {
+        "c4>a8": 168,
+        "a8>c4": 168,
+        "a7>c6": 48,
+        "c6>a7": 0
+      },
+      "newShotsOrChangedRecipient": 0,
+      "intercepted": 0,
+      "otherDirections": {
+        "a7>c8": 288,
+        "a8>c8": 240,
+        "c1>a7": 156,
+        "c8>a8": 372
+      }
+    },
+    "candidate": {
+      "shots": 167424,
+      "hits": 1056,
+      "directFocus": {
+        "c4>a8": 0,
+        "a8>c4": 0,
+        "a7>c6": 0,
+        "c6>a7": 0
+      },
+      "newShotsOrChangedRecipient": 0,
+      "intercepted": 0,
+      "otherDirections": {
+        "a7>c8": 288,
+        "a8>c8": 240,
+        "c1>a7": 156,
+        "c8>a8": 372
+      }
+    },
+    "oneMillimetreShortOnBoth": {
+      "shots": 167424,
+      "hits": 1092,
+      "directFocus": {
+        "c4>a8": 12,
+        "a8>c4": 0,
+        "a7>c6": 24,
+        "c6>a7": 0
+      },
+      "newShotsOrChangedRecipient": 0,
+      "intercepted": 0,
+      "otherDirections": {
+        "a7>c8": 288,
+        "a8>c8": 240,
+        "c1>a7": 156,
+        "c8>a8": 372
+      },
+      "focusEdgeOffsets": {
+        "c4>a8": [
+          {
+            "offset": -0.44999,
+            "chord": true
+          }
+        ],
+        "a7>c6": [
+          {
+            "offset": 0.45,
+            "chord": true
+          },
+          {
+            "offset": 0.44999,
+            "chord": true
+          }
+        ]
+      }
+    }
+  },
+  "nativeStandingRayGrid": {
+    "offsetsPerDirection": 901,
+    "directions": {
+      "c4>a8": [
+        116,
+        0
+      ],
+      "a8>c4": [
+        119,
+        0
+      ],
+      "a7>c6": [
+        20,
+        0
+      ],
+      "c6>a7": [
+        0,
+        0
+      ],
+      "c1>a7": [
+        112,
+        112
+      ]
+    }
+  },
+  "navigation": {
+    "deckTracks": 32,
+    "deckPositions": 25074,
+    "deckAllExact": true,
+    "patrols": [
+      {
+        "team": "cyan",
+        "legs": 53,
+        "allExact": true
+      },
+      {
+        "team": "amber",
+        "legs": 53,
+        "allExact": true
+      }
+    ],
+    "movingSight": {
+      "samples": 92160,
+      "rate": 60,
+      "ticks": 360,
+      "screened": 254,
+      "exposed": 0,
+      "positionChanges": 0,
+      "relocatedSamples": 0
+    },
+    "scriptedFirstContacts": [
+      {
+        "route": "interior relay lane",
+        "crouch": false,
+        "tick": 269,
+        "bothPlayersAndTimesExact": true
+      },
+      {
+        "route": "exterior relay lane",
+        "crouch": false,
+        "tick": 104,
+        "bothPlayersAndTimesExact": true
+      },
+      {
+        "route": "interior relay lane",
+        "crouch": true,
+        "tick": 518,
+        "bothPlayersAndTimesExact": true
+      },
+      {
+        "route": "exterior relay lane",
+        "crouch": true,
+        "tick": 199,
+        "bothPlayersAndTimesExact": true
+      }
+    ],
+    "sectorAndStanceDoorReturns": 32,
+    "doorReturns": 288,
+    "shelterReturns": 96,
+    "doorAndShelterAllExact": true,
+    "protectedSpawnsExact": true,
+    "scenicDetourVisits": 8,
+    "scenicViewsAndSightExact": true,
+    "guidedTrips": [
+      {
+        "team": "cyan",
+        "crouch": false,
+        "ticks": [
+          240172,
+          240166
+        ],
+        "metres": [
+          3203.8085,
+          3203.7122
+        ],
+        "differingFields": [
+          "sight",
+          "totalTicks",
+          "totalMetres"
+        ],
+        "changedWitnessNames": [
+          "Shelter 4, edge -1",
+          "Shelter 4, edge 0"
+        ]
+      },
+      {
+        "team": "cyan",
+        "crouch": true,
+        "ticks": [
+          474806,
+          474795
+        ],
+        "metres": [
+          3203.7024,
+          3203.6063
+        ],
+        "differingFields": [
+          "sight",
+          "totalTicks",
+          "totalMetres"
+        ],
+        "changedWitnessNames": [
+          "Shelter 4, edge -1",
+          "Shelter 4, edge 0"
+        ]
+      },
+      {
+        "team": "amber",
+        "crouch": false,
+        "ticks": [
+          232614,
+          232608
+        ],
+        "metres": [
+          3020.6474,
+          3020.5512
+        ],
+        "differingFields": [
+          "sight",
+          "totalTicks",
+          "totalMetres"
+        ],
+        "changedWitnessNames": [
+          "Shelter 4, edge -1",
+          "Shelter 4, edge 0"
+        ]
+      },
+      {
+        "team": "amber",
+        "crouch": true,
+        "ticks": [
+          459798,
+          459787
+        ],
+        "metres": [
+          3020.545,
+          3020.4489
+        ],
+        "differingFields": [
+          "sight",
+          "totalTicks",
+          "totalMetres"
+        ],
+        "changedWitnessNames": [
+          "Shelter 4, edge -1",
+          "Shelter 4, edge 0"
+        ]
+      }
+    ],
+    "archivedDirectedWalks": 286,
+    "matchingFrames": 196788,
+    "allSectorFrontlinePasses": 24
+  },
+  "nearbyFeet": {
+    "protocol": "60 Hz native Player.Move and steering from both team spawns, standing and crouched. Three approach circuits are each walked directly both ways. Five deliberate face contacts per team/stance then reverse out. Non-overlapping bypasses are separate from collisions expected when physically approaching a new surface.",
+    "toursPerTeamAndStance": [
+      {
+        "name": "gallery south approach",
+        "legs": 6
+      },
+      {
+        "name": "outside the seed freight",
+        "legs": 6
+      },
+      {
+        "name": "western nursery circuit",
+        "legs": 8
+      }
+    ],
+    "totalCloseCircuits": 12,
+    "ticksContactsAndReturnErrorsExact": true,
+    "closeCircuitWallContacts": 0,
+    "maxCircuitReturnErrorM": 0.001989,
+    "pocketStops": [
+      {
+        "z": 15.43,
+        "baselineX": -10.65,
+        "candidateX": -10.65
+      },
+      {
+        "z": 15.4625,
+        "baselineX": -10.45,
+        "candidateX": -10.45
+      }
+    ],
+    "maxPocketXChangeM": 0.0,
+    "faceContactFeetBeforeAfter": [
+      {
+        "name": "gallery cap from north",
+        "old": [
+          -9.55029,
+          15.65
+        ],
+        "new": [
+          -9.55029,
+          15.863
+        ]
+      },
+      {
+        "name": "clear beside cap",
+        "old": [
+          -9.34947,
+          15.65
+        ],
+        "new": [
+          -9.34947,
+          15.65
+        ]
+      },
+      {
+        "name": "nursery west end",
+        "old": [
+          -22.825,
+          4.70027
+        ],
+        "new": [
+          -22.845,
+          4.70027
+        ]
+      }
+    ],
+    "all20ContactsBackedOut": true,
+    "maxSpawnReturnErrorM": 0.001966
+  },
+  "rejected": {
+    "107mmNorthOnWestWall": {
+      "issue": "Cuts off the last 200 mm of the under-freight dead end and screens 60 previously legal C1 shots.",
+      "changedDeckTracks": 0,
+      "C1ToA7StandingChordsOf112": 71,
+      "focusChords": 0,
+      "patrolsUnchanged": true,
+      "narrowPocketEastStopX": -10.65,
+      "C1ToA7Hits": 96
+    },
+    "73mmWestOnWestWall": {
+      "issue": "All 112 native standing C1→A7 chords disappear.",
+      "changedDeckTracks": 0,
+      "C1ToA7StandingChordsOf112": 0,
+      "focusChords": 0,
+      "patrolsUnchanged": true
+    },
+    "73mmWestShortCap": {
+      "sizeM": [
+        0.073,
+        0.104
+      ],
+      "centre": [
+        -10.2365,
+        14.948
+      ],
+      "issue": "All 156 occupied C1→A7 contacts disappear.",
+      "changedDeckTracks": 0,
+      "C1ToA7StandingChordsOf112": 0,
+      "focusChords": 0,
+      "patrolsUnchanged": true,
+      "C1ToA7Hits": 0
+    },
+    "139mmWestOnNorthWall": {
+      "issue": "139 mm less reach into the existing pocket.",
+      "changedDeckTracks": 0,
+      "C1ToA7StandingChordsOf112": 112,
+      "focusChords": 0,
+      "patrolsUnchanged": true,
+      "narrowPocketEastStopX": -10.589
+    },
+    "213mmAlongEntireNorthWall": {
+      "issue": "Uses the full 10 m face for the same directional protection as 150 mm of wall.",
+      "changedDeckTracks": 0,
+      "C1ToA7StandingChordsOf112": 112,
+      "focusChords": 0,
+      "narrowPocketEastStopX": -10.45,
+      "C1ToA7Hits": 156
+    }
+  },
+  "replay": {
+    "standardCLI": [
+      "--reedline-return <candidate> <out>",
+      "--moving-sight reedline-conservatory <baseline> <candidate> <out>",
+      "CityDistrictRoutes --frontlines <candidate> <out>",
+      "frontline-paths.mjs <old-wwwroot> <new-wwwroot> <out> --all"
+    ],
+    "nativeDamage": "BotNavigationChecks --reedline-room-damage <baseline> <candidate> <output>"
+  },
+  "limits": "Fixed simulated start and posture samples. Close-quarter witnesses use explicit feet and movements. Broadfoot clearance is not a complete sweep of all possible continuous paths. Release art and visibility masks are checked separately.",
+  "independentMasks": {
+    "protocol": "Separate Wayfinder 109-heading occupied test plus 360 and 800 px masks at all three rendering tiers on the candidate geometry preview.",
+    "survivingWayfinderHits": 352,
+    "everySurvivingCountMatchesBaseline": true,
+    "survivingC1ToA7": 52,
+    "mixedAndDuelControls": 2720,
+    "rollbackPassed": true
+  }
+}

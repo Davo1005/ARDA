@@ -1,0 +1,15 @@
+{
+  "world": "Cinder Library",
+  "build": "Errata",
+  "release": false,
+  "method": "Compare a 360 x 204 viewport to a 360 x 408 WebGL surface downsampled after depth testing. Same 800 x 450 controls. For each ID the first four mask values are visible pixels, summed coverage, maximum coverage and half-covered pixels. Subsequent four are the unobstructed reference. The three tiers agreed. Native fixtures use identical starts and angles.",
+  "result": "At 360 pixels wide 348 of 380 occupied Wayfinder hits had visible target pixels in the released renderer. All 380 register in the scratch trial. Across model and duel controls, 540 of 540 damaging samples register and 96 blocked samples stay hidden. The desktop controls match.",
+  "limit": "Nonzero pixel coverage does not establish legibility. The standing +324 mm Wayfinder target peaks at only 21/255 coverage. Timing on desktop graphics does not predict performance on mobile devices.",
+  "photographs": [
+    {
+      "file": "phone.jpg",
+      "sha256": "3f38a86096e4fa91169526b14bb65da02f15801a59d0ab06706dbbb6313adffd"
+    }
+  ],
+  "evidence": "cinder-coverage.json"
+}

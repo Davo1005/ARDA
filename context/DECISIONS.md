@@ -112,6 +112,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Errata](../game/verification/arda-worlds/errata/README.md) adds 145 mm and 164 mm south guards to the two existing Cinder Library shelves. East extensions displaced 1,334 moving samples and opened 738 new sightlines. The south guards preserve all sampled positions, both bot patrols and the old tour focus. Keep the 32 phone-only misses on A7 to C5 open. The trial [Breakwater fin](../game/verification/arda-worlds/errata/breakwater.json) created seven hidden damaging shots and shortened the loft approach by 0.66 m. Future proposals need a close pass along each new corner as well as the signed routes.
 
+[Dewpoint](../game/verification/arda-worlds/dewpoint/README.md) gives Reedline two local, visible pieces of cover. A square drain meets the north end of Mist Gallery and a copper strip closes the west edge of the nursery shutter. Extending the gallery wall itself took 20 cm away from a narrow pocket and blocked legitimate fire from Cyan 1. The drain preserves that pocket and all sampled C1 to A7 hits. In the dense room test the new cover screens 100 invisible shots and 28 shots visible at one or both sizes. Preserve the new protection while reviewing the longer wait for Cyan 8 and Amber 6 to see each other on the way to opposite deck marks. The small-screen rendering experiment remains separate from the game.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

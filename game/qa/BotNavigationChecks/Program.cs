@@ -117,6 +117,9 @@ if (args is ["--reedline-return", var reedBuild, var reedReport])
     return 0;
 }
 
+if (args is ["--reedline-room-damage", var priorNursery, var newNursery, var nurseryDamage])
+    return ReedlineRoomDamage.Write(priorNursery, newNursery, nurseryDamage) ? 0 : 1;
+
 if (args is ["--reedline-encounters", var reedRooms, var reedTimes])
 {
     await EncounterChecks.Write(reedRooms, reedTimes, "reedline-conservatory");

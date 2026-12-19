@@ -165,7 +165,8 @@ ADD_SOLID = """async blocks => {
 def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
                       tags, select, pairs, edges, validate, filename, method, walls=None,
                       sealed_centres=(), solid_index=None, added_cover=(), edge_clearances=None,
-                      west_extensions=(), east_extensions=(), south_extensions=(), pulse_surfaces=()):
+                      west_extensions=(), east_extensions=(), south_extensions=(), pulse_surfaces=(),
+                      added_blocks=()):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -180,7 +181,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                 page.evaluate(OPEN)
                 info.append(page.evaluate(load, dict(world=world, weather=weather)))
             old, new = info
-            controls = list(added_cover)
+            controls = list(added_cover) + list(added_blocks)
             # Render just the extensions. A full box would fill existing recesses.
             extensions = [(a, b, 'w', 'x', -1) for a, b in west_extensions]
             extensions.extend((a, b, 'w', 'x', 1) for a, b in east_extensions)
@@ -197,6 +198,11 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                     for prior, wider, _, _, _ in extensions:
                         assert expected.count(prior) == 1
                         expected[expected.index(prior)] = wider
+                    if field == 'blocks' and added_blocks:
+                        # Map solids precede the frontline cover in the arena packet.
+                        start = len(old['blocks']) - len(old['cover'])
+                        assert old['blocks'][start:] == old['cover']
+                        expected[start:start] = added_blocks
                     expected.extend(added_cover)
                 else:
                     # Existing masonry may acquire pulse collision. Compare all

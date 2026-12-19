@@ -1,3 +1,4 @@
+import {withDewpoint} from "./dewpoint.js";
 import {withNurseryPower} from "./power.js";
 import {withWeavingShelter} from "./rush-shelter.js";
 import {withLandmark} from "./scenic-detail.js";
@@ -20,7 +21,8 @@ const style = {
 };
 
 // The original hall, open hide and vaulted mounting house use different wall and roof elevations.
-const hallPiece = piece => !piece.id.startsWith("hide-") && !piece.id.startsWith("herbarium-") && !piece.id.startsWith("rush-");
+const hallPiece = piece => piece.id!=="gallery-end-cap" &&
+  !piece.id.startsWith("hide-") && !piece.id.startsWith("herbarium-") && !piece.id.startsWith("rush-");
 const conservatoryPlan = {...plan,
   blocks:plan.blocks.filter(hallPiece),
   doors:plan.doors.filter(hallPiece)
@@ -62,4 +64,4 @@ const sedgeGarden={...originalGarden,
   instances:[...originalGarden.instances,instance(mountingHouse.id,0,0,0),instance(specimens.id,0,0,0)]
 };
 
-export const worldScene=withNurseryPower(withWeavingShelter(sedgeGarden,plan));
+export const worldScene=withDewpoint(withNurseryPower(withWeavingShelter(sedgeGarden,plan)),plan);

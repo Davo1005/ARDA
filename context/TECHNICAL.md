@@ -27,6 +27,44 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Dewpoint checks
+
+[Dewpoint](../game/verification/arda-worlds/dewpoint/README.md) adds a drain at the north end of Mist Gallery and 20 mm to the west side of the nursery screen. The map comparison accepts exactly the new gallery block at index 29. The browser check inserts that box before the four frontline solids and compares the extra strip separately. The old reference for other maps is unchanged.
+
+Publish Errata (`f777ddea`) from a separate checkout into the current checkout’s `.local-check/old` directory. From the Dewpoint repository root use a fresh report directory and the .NET 10 SDK.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$city = 'game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll'
+$report = '.local-check/dewpoint-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+dotnet $runner --reedline-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $city --frontlines .local-check/review "$report/routes.json"
+dotnet $runner --moving-sight reedline-conservatory .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --reedline-return .local-check/review "$report/reedline-return.json"
+dotnet $runner --reedline-encounters .local-check/review "$report/reedline-rooms.json"
+dotnet $city --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+```
+
+The occupied-room check rejects a new damaging angle, an interception or damage on any of the four selected directions. To reproduce the paired pictures, run the published players in separate local profiles on 5082 and 5081. The scripts use Python 3 with Playwright, Chrome, NumPy and Pillow.
+
+```powershell
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python -X utf8 game/qa/reedline_power_check.py $old $new $report --dewpoint
+python -X utf8 game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python -X utf8 game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python -X utf8 game/qa/frontline_replay_check.py .local-check/review --scratch "$report/replay" --world reedline-conservatory --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Verify C4 ↔ A8 and A7 ↔ C6. The 55,808-angle Wayfinder sweep should leave 352 hits. Check actual recipients on both widths and keep the C1 to A7 witness visible. The [contact matrix](../game/verification/arda-worlds/dewpoint/exposed-approaches-races.json) uses Cyan rows and Amber columns. The two scripted relay runs and the races to deck marks use different paths. A repeat of the original scenic test can omit `--dewpoint` when checking two identical layouts.
+
 ### Errata checks
 
 [Errata](../game/verification/arda-worlds/errata/README.md) keeps both old Cinder Library bookcases in their original world coordinates. `assets/worlds/cinder-library/errata.js` builds a south-facing frame inside each revised collision box. The optional sixth and seventh values of a cover view in `frontline-tour.js` fix the X and Z coordinates the visitor looks at. The north view and both door approaches remain in place.

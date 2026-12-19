@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Reedline Conservatory</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#d3c1b1;--sea:#f6c96b;--line:#38545d;--ink:#121d20;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Reedline Conservatory</b><a href="README.md">Test results</a><a href="damage.json">Shot angles</a><a href="placement.json">Geometry</a></header>
+<main>
+<nav aria-label="Reedline Conservatory view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#3">Humidity dial</a>
+<a href="#1">Marsh at dawn</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Visit the crew</summary>
+<p>Choose Explore world → Visit front line → Visit crossing → Visit outpost → Crew mark → Nursery lamp. Select Reed cuttings to return.</p>
+<div class="row"><a href="nursery-lamp-320.jpg">Phone</a><a href="nursery-lamp-1120.jpg">Desktop</a></div></details>
+<details open><summary>Visit the machine</summary>
+<p>Choose Explore world → Visit front line → Machine log → Broken feed. Choose Nursery feed to go back.</p>
+<div class="row"><a href="broken-feed-320.jpg">Phone</a><a href="broken-feed-1120.jpg">Desktop</a></div></details>
+<footer><a href="dewpoint.json">Visibility</a><a href="reedline-return.json">Team routes</a><a href="../errata/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Crew", "name": "Marsh at dawn", "clue": "The nursery crew painted the western wall of Mist Gallery. A lily opens above the last reflection of the sun.", "files": ["webgl-mural-1.jpg", "canvas-mural-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Marsh at dawn at 2×", "clue": "The nursery crew painted the western wall of Mist Gallery. A lily opens above the last reflection of the sun.", "files": ["webgl-mural-2.jpg", "canvas-mural-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Humidity dial", "clue": "Nine cool segments sweep up from the red part of the dial. Below, the last cell has a red slash.", "files": ["webgl-valve-1.jpg", "canvas-valve-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Humidity dial at 2×", "clue": "Nine cool segments sweep up from the red part of the dial. Below, the last cell has a red slash.", "files": ["webgl-valve-2.jpg", "canvas-valve-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "First drop", "clue": "A drop hangs below a green leaf. The morning sun on the shutter echoes the larger mural.", "files": ["webgl-leaf-1.jpg", "canvas-leaf-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "First drop at 2×", "clue": "A drop hangs below a green leaf. The morning sun on the shutter echoes the larger mural.", "files": ["webgl-leaf-2.jpg", "canvas-leaf-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Gallery drain", "clue": "Two copper collars mark the narrow end of the downpipe. Look past the pipe towards the machine bank.", "files": ["webgl-sill-1.jpg", "canvas-sill-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Gallery drain at 2×", "clue": "Two copper collars mark the narrow end of the downpipe. Look past the pipe towards the machine bank.", "files": ["webgl-sill-2.jpg", "canvas-sill-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Leaf veins", "clue": "Follow the light stripe down the centre of the leaf to the drop at its tip.", "files": ["webgl-dew-1.jpg", "canvas-dew-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Leaf veins at 2×", "clue": "Follow the light stripe down the centre of the leaf to the drop at its tip.", "files": ["webgl-dew-2.jpg", "canvas-dew-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Reading the gauge", "clue": "Four cells still light up. The fifth matches the fault on the severed nursery feed.", "files": ["webgl-meter-1.jpg", "canvas-meter-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Reading the gauge at 2×", "clue": "Four cells still light up. The fifth matches the fault on the severed nursery feed.", "files": ["webgl-meter-2.jpg", "canvas-meter-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Copper binding", "clue": "A new copper strip protects the west edge. The opposite post remains in the same place.", "files": ["webgl-bookend-1.jpg", "canvas-bookend-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Copper binding at 2×", "clue": "A new copper strip protects the west edge. The opposite post remains in the same place.", "files": ["webgl-bookend-2.jpg", "canvas-bookend-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Waterline", "clue": "Approach from the freight screen to see the layers of reeds and hills.", "files": ["webgl-inlet-1.jpg", "canvas-inlet-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Waterline at 2×", "clue": "Approach from the freight screen to see the layers of reeds and hills.", "files": ["webgl-inlet-2.jpg", "canvas-inlet-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Garden turn", "clue": "The central petal stays in view on the approach from the garden.", "files": ["webgl-turn-1.jpg", "canvas-turn-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Garden turn at 2×", "clue": "The central petal stays in view on the approach from the garden.", "files": ["webgl-turn-2.jpg", "canvas-turn-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Inside the gallery", "clue": "Look back across the room at the inside of the wall carrying the mural.", "files": ["webgl-tank-1.jpg", "canvas-tank-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Inside the gallery at 2×", "clue": "Look back across the room at the inside of the wall carrying the mural.", "files": ["webgl-tank-2.jpg", "canvas-tank-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Reed cuttings", "clue": "Three clay pots sit under the hoods. Only the middle light is on.", "files": ["webgl-crew-1.jpg", "canvas-crew-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Reed cuttings at 2×", "clue": "Three clay pots sit under the hoods. Only the middle light is on.", "files": ["webgl-crew-2.jpg", "canvas-crew-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Rear of the bed", "clue": "Walk around the bed to check the shoots against the frame.", "files": ["webgl-back-1.jpg", "canvas-back-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Rear of the bed at 2×", "clue": "Walk around the bed to check the shoots against the frame.", "files": ["webgl-back-2.jpg", "canvas-back-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Nursery feed", "clue": "Find the pulse that crosses the bank of five cells.", "files": ["webgl-machine-1.jpg", "canvas-machine-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Nursery feed at 2×", "clue": "Find the pulse that crosses the bank of five cells.", "files": ["webgl-machine-2.jpg", "canvas-machine-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Reverse feed", "clue": "The gallery wall leaves little room behind this vantage point. Zoom to see the middle three cells.", "files": ["webgl-opposite-1.jpg", "canvas-opposite-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Reverse feed at 2×", "clue": "The gallery wall leaves little room behind this vantage point. Zoom to see the middle three cells.", "files": ["webgl-opposite-2.jpg", "canvas-opposite-2.jpg"], "same": [true, true]}, {"area": "Shelter", "name": "Freight straps", "clue": "Two clips hold the straps on the original screen near the gallery.", "files": ["webgl-cover-1.jpg", "canvas-cover-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Freight straps at 2×", "clue": "Two clips hold the straps on the original screen near the gallery.", "files": ["webgl-cover-2.jpg", "canvas-cover-2.jpg"], "same": [false, true]}, {"area": "Shelter", "name": "Behind the freight", "clue": "Look back from the other side of the screen towards the two fasteners.", "files": ["webgl-rear-1.jpg", "canvas-rear-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Behind the freight at 2×", "clue": "Look back from the other side of the screen towards the two fasteners.", "files": ["webgl-rear-2.jpg", "canvas-rear-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Nursery lamp", "clue": "Follow the single lit hood back towards the cuttings.", "files": ["webgl-lamp-1.jpg", "canvas-lamp-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Nursery lamp at 2×", "clue": "Follow the single lit hood back towards the cuttings.", "files": ["webgl-lamp-2.jpg", "canvas-lamp-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Broken feed", "clue": "Look up at the two ends of the cut cable above the fan.", "files": ["webgl-shed-1.jpg", "canvas-shed-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Broken feed at 2×", "clue": "Look up at the two ends of the cut cable above the fan.", "files": ["webgl-shed-2.jpg", "canvas-shed-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Seed nursery", "clue": "Start on the crew side and take the crossing towards the machine.", "files": ["webgl-outpost-1.jpg", "canvas-outpost-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Seed nursery at 2×", "clue": "Start on the crew side and take the crossing towards the machine.", "files": ["webgl-outpost-2.jpg", "canvas-outpost-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Raised crossing", "clue": "Follow the raised path above the planting beds.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Raised crossing at 2×", "clue": "Follow the raised path above the planting beds.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Signal", "clue": "Find the lit hood as the crossing reaches the cuttings.", "files": ["webgl-signal-1.jpg", "canvas-signal-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Signal at 2×", "clue": "Find the lit hood as the crossing reaches the cuttings.", "files": ["webgl-signal-2.jpg", "canvas-signal-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return crossing", "clue": "Check the approach in reverse from the far side.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return crossing at 2×", "clue": "Check the approach in reverse from the far side.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Garden", "clue": "Use the nursery roof to get your bearings in the garden.", "files": ["webgl-garden-1.jpg", "canvas-garden-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Garden at 2×", "clue": "Use the nursery roof to get your bearings in the garden.", "files": ["webgl-garden-2.jpg", "canvas-garden-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Fan housing", "clue": "Look across the arches for the broken connection and the amber signal.", "files": ["webgl-arches-1.jpg", "canvas-arches-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Fan housing at 2×", "clue": "Look across the arches for the broken connection and the amber signal.", "files": ["webgl-arches-2.jpg", "canvas-arches-2.jpg"], "same": [true, true]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Errata → Dewpoint · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>
