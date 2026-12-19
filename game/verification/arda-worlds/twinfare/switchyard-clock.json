@@ -1,0 +1,482 @@
+{
+  "fixture": "game/qa/SwitchyardStep",
+  "repeatability": [
+    {
+      "release": "Foldline",
+      "revision": "13d9a26f251417d79b68fe95d9f20b5685aa715cf99c45186b68ffaf9ceac271",
+      "serverSha256": "68ab29bf55fe7ea3c7d3de81e5cdf80a9033d69dbda33e6bf1e6b69022218968",
+      "independentRuns": 2,
+      "byteIdenticalInBothRuns": {
+        "before-switchyard-step.json": "d0d988a144a2c5e94b81c4c9b4366dae98eb3f37eb8210effc8e84aff37d8dc3",
+        "before-switchyard-frames.json.gz": "bd85a5f8f8f25733e7e6470b757cc879ed2ab539ad87342899d4d913b806a3d4"
+      },
+      "primaryRows": 384,
+      "fieldDifferencesFromFlagman": {
+        "camera": 0,
+        "actors": 0,
+        "renderActors": 0,
+        "shot": 0
+      },
+      "controlRowsMatchingFlagman": 4040,
+      "actualRecipientsPerRun": {
+        "miss": 2272,
+        "a5": 1076,
+        "c5": 1076
+      },
+      "allNavigationFieldsMatchFlagman": true
+    },
+    {
+      "release": "Twinfare",
+      "revision": "0a5f9b2c8dccc7555c65ae387811717ef9f2243782e8e993db7b5ed604871f19",
+      "serverSha256": "2edaff7d8002ee148ec9cda4b20feeb95b3b0ccaa91903a06ddbacb3da735723",
+      "independentRuns": 2,
+      "byteIdenticalInBothRuns": {
+        "after-switchyard-step.json": "491f119f19677ce21b79ef782a22fb6ae8f34afd9d0a5c2baa8ddf576ac640bd",
+        "after-switchyard-frames.json.gz": "46bf71b6ab941f70b8f4f85bcb97908a5400fbe981112870654af51bc02ef8c9"
+      },
+      "primaryRows": 384,
+      "fieldDifferencesFromFlagman": {
+        "camera": 0,
+        "actors": 0,
+        "renderActors": 0,
+        "shot": 0
+      },
+      "controlRowsMatchingFlagman": 4040,
+      "actualRecipientsPerRun": {
+        "miss": 2272,
+        "a5": 1076,
+        "c5": 1076
+      },
+      "allNavigationFieldsMatchFlagman": true
+    }
+  ],
+  "flagmanRevision": "13d9a26f251417d79b68fe95d9f20b5685aa715cf99c45186b68ffaf9ceac271",
+  "flagmanServerSha256": "13f43beeadb30ebfd54351daefe5829cb1a96aabdd7588cdb0e3b4388c3eb3f9",
+  "unfrozen": {
+    "fixture": "SwitchyardStep before the deterministic room clock fix",
+    "observation": "The fixture moved the shooter in exact 1/60 s increments, recorded its pose, then called GameRoom.Apply. Apply called AdvanceGame once more with the elapsed wall time since the final spawn. The signed yaw was unchanged but the shooter position could advance after recording the camera. Repeating the same Twinfare DLL changed the affected samples.",
+    "reproduction": "With the prior Step.cs, run before and after as documented. Repeat the generated candidate BotNavigationChecks.dll with just PUBLICATION OUTPUT.json LABEL to repeat the 4,424 native pulses. Which samples change depends on CPU scheduling. Both candidate captures below use the same assembly, same seed poses, and same map revision.",
+    "captures": [
+      {
+        "release": "Foldline",
+        "mapRevision": "13d9a26f251417d79b68fe95d9f20b5685aa715cf99c45186b68ffaf9ceac271",
+        "serverSha256": "68ab29bf55fe7ea3c7d3de81e5cdf80a9033d69dbda33e6bf1e6b69022218968",
+        "rawSha256": "4547bad38411c8cb0d61b8f092768446baa0e0d6d4c1d8faa6fcf10bc28e0515",
+        "recipients": {
+          "miss": 2272,
+          "a5": 1076,
+          "c5": 1076
+        }
+      },
+      {
+        "release": "Twinfare",
+        "mapRevision": "0a5f9b2c8dccc7555c65ae387811717ef9f2243782e8e993db7b5ed604871f19",
+        "serverSha256": "2edaff7d8002ee148ec9cda4b20feeb95b3b0ccaa91903a06ddbacb3da735723",
+        "rawSha256": "797444bea78af5d078c4d99c40fa0ceaec618fbc804ad4e16b5c928ef2c69c29",
+        "recipients": {
+          "miss": 2289,
+          "a5": 1069,
+          "c5": 1066
+        }
+      },
+      {
+        "release": "Twinfare",
+        "mapRevision": "0a5f9b2c8dccc7555c65ae387811717ef9f2243782e8e993db7b5ed604871f19",
+        "serverSha256": "2edaff7d8002ee148ec9cda4b20feeb95b3b0ccaa91903a06ddbacb3da735723",
+        "rawSha256": "7ef488963cc8a215a4fdfded6877f6481ebb8d308639f8fa81f60468aa6c10fe",
+        "recipients": {
+          "miss": 2273,
+          "a5": 1076,
+          "c5": 1075
+        }
+      }
+    ],
+    "foldlineToFirstTwinfare": [
+      {
+        "action": "east",
+        "shooter": "c5",
+        "posture": "SC",
+        "offsetMm": 432,
+        "tick": 12,
+        "firstRecipient": "a5",
+        "secondRecipient": null
+      },
+      {
+        "action": "return",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 378,
+        "tick": 13,
+        "firstRecipient": "a5",
+        "secondRecipient": null
+      },
+      {
+        "action": "return",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 378,
+        "tick": 16,
+        "firstRecipient": "a5",
+        "secondRecipient": null
+      },
+      {
+        "action": "return",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 432,
+        "tick": 12,
+        "firstRecipient": "a5",
+        "secondRecipient": null
+      },
+      {
+        "action": "return",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 432,
+        "tick": 13,
+        "firstRecipient": "a5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 432,
+        "tick": 23,
+        "firstRecipient": "a5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "c5",
+        "posture": "CS",
+        "offsetMm": 360,
+        "tick": 50,
+        "firstRecipient": "a5",
+        "secondRecipient": null
+      },
+      {
+        "action": "return",
+        "shooter": "a5",
+        "posture": "SS",
+        "offsetMm": -432,
+        "tick": 15,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "SS",
+        "offsetMm": -432,
+        "tick": 17,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "SS",
+        "offsetMm": -432,
+        "tick": 25,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "SC",
+        "offsetMm": -378,
+        "tick": 16,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "west",
+        "shooter": "a5",
+        "posture": "CS",
+        "offsetMm": -378,
+        "tick": 1,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "return",
+        "shooter": "a5",
+        "posture": "CS",
+        "offsetMm": -432,
+        "tick": 15,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "CS",
+        "offsetMm": -432,
+        "tick": 49,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "CC",
+        "offsetMm": -432,
+        "tick": 17,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "CC",
+        "offsetMm": -432,
+        "tick": 26,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "CC",
+        "offsetMm": -432,
+        "tick": 29,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      }
+    ],
+    "foldlineToRepeatedTwinfare": [
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "SS",
+        "offsetMm": -432,
+        "tick": 16,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      }
+    ],
+    "firstToRepeatedTwinfare": [
+      {
+        "action": "east",
+        "shooter": "c5",
+        "posture": "SC",
+        "offsetMm": 432,
+        "tick": 12,
+        "firstRecipient": null,
+        "secondRecipient": "a5"
+      },
+      {
+        "action": "return",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 378,
+        "tick": 13,
+        "firstRecipient": null,
+        "secondRecipient": "a5"
+      },
+      {
+        "action": "return",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 378,
+        "tick": 16,
+        "firstRecipient": null,
+        "secondRecipient": "a5"
+      },
+      {
+        "action": "return",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 432,
+        "tick": 12,
+        "firstRecipient": null,
+        "secondRecipient": "a5"
+      },
+      {
+        "action": "return",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 432,
+        "tick": 13,
+        "firstRecipient": null,
+        "secondRecipient": "a5"
+      },
+      {
+        "action": "east-continue",
+        "shooter": "c5",
+        "posture": "SS",
+        "offsetMm": 432,
+        "tick": 23,
+        "firstRecipient": null,
+        "secondRecipient": "a5"
+      },
+      {
+        "action": "east-continue",
+        "shooter": "c5",
+        "posture": "CS",
+        "offsetMm": 360,
+        "tick": 50,
+        "firstRecipient": null,
+        "secondRecipient": "a5"
+      },
+      {
+        "action": "return",
+        "shooter": "a5",
+        "posture": "SS",
+        "offsetMm": -432,
+        "tick": 15,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "SS",
+        "offsetMm": -432,
+        "tick": 16,
+        "firstRecipient": "c5",
+        "secondRecipient": null
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "SS",
+        "offsetMm": -432,
+        "tick": 17,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "SS",
+        "offsetMm": -432,
+        "tick": 25,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "SC",
+        "offsetMm": -378,
+        "tick": 16,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      },
+      {
+        "action": "west",
+        "shooter": "a5",
+        "posture": "CS",
+        "offsetMm": -378,
+        "tick": 1,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      },
+      {
+        "action": "return",
+        "shooter": "a5",
+        "posture": "CS",
+        "offsetMm": -432,
+        "tick": 15,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "CS",
+        "offsetMm": -432,
+        "tick": 49,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "CC",
+        "offsetMm": -432,
+        "tick": 17,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "CC",
+        "offsetMm": -432,
+        "tick": 26,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      },
+      {
+        "action": "east-continue",
+        "shooter": "a5",
+        "posture": "CC",
+        "offsetMm": -432,
+        "tick": 29,
+        "firstRecipient": null,
+        "secondRecipient": "c5"
+      }
+    ]
+  },
+  "pairedElapsedControl": {
+    "mapRevision": "0a5f9b2c8dccc7555c65ae387811717ef9f2243782e8e993db7b5ed604871f19",
+    "serverSha256": "2edaff7d8002ee148ec9cda4b20feeb95b3b0ccaa91903a06ddbacb3da735723",
+    "fixture": "C5 to crouching A5, eastward tick 12, +432 mm. Extra elapsed time is deliberately injected into the actual released Apply/AdvanceGame path after the camera snapshot. These intervals are controls; timings of the original unpinned observations were not recorded.",
+    "results": [
+      {
+        "injectedElapsedMs": 0,
+        "beforeX": 7.6,
+        "afterX": 7.6,
+        "shiftMm": 0,
+        "signedYaw": -0.009338916853942999,
+        "recipient": "a5"
+      },
+      {
+        "injectedElapsedMs": 1,
+        "beforeX": 7.6,
+        "afterX": 7.606,
+        "shiftMm": 6.000000000000227,
+        "signedYaw": -0.009338916853942999,
+        "recipient": "a5"
+      },
+      {
+        "injectedElapsedMs": 2,
+        "beforeX": 7.6,
+        "afterX": 7.611999999999999,
+        "shiftMm": 11.999999999999567,
+        "signedYaw": -0.009338916853942999,
+        "recipient": "a5"
+      },
+      {
+        "injectedElapsedMs": 4,
+        "beforeX": 7.6,
+        "afterX": 7.624,
+        "shiftMm": 24.00000000000002,
+        "signedYaw": -0.009338916853942999,
+        "recipient": null
+      },
+      {
+        "injectedElapsedMs": 8,
+        "beforeX": 7.6,
+        "afterX": 7.648,
+        "shiftMm": 48.00000000000004,
+        "signedYaw": -0.009338916853942999,
+        "recipient": null
+      },
+      {
+        "injectedElapsedMs": 16.6667,
+        "beforeX": 7.6,
+        "afterX": 7.7000002,
+        "shiftMm": 100.0002000000002,
+        "signedYaw": -0.009338916853942999,
+        "recipient": null
+      }
+    ]
+  },
+  "resolution": "The QA fixture now resets its room Stopwatch before creating the original roster. Released Player.Move still consumes exactly 1/60 s per input tick. GameRoom.Apply uses the player's signed camera position rather than implicitly advancing by elapsed wall time after the snapshot. The game does not change.",
+  "scope": "All captured poses, native recipients, and navigation agree. The earlier timing offsets illustrate an accepted pulse grazing a game target; the elapsed milliseconds of the original runtime outliers were not measured. No new rendered or physical-handset evidence is asserted here."
+}

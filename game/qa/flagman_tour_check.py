@@ -18,7 +18,12 @@ STOPS = {
 }
 
 
-def inspect(browser, url, output, width):
+def inspect(browser, url, output, width, twinfare=False):
+    stops = {}
+    for name, position in STOPS.items():
+        stops[name] = position
+        if twinfare and name == 'Hand switch':
+            stops.update({'Ticket punch': (-10.5, -.31), 'Fare scan': (-10.5, .31)})
     touch = width == 320
     page = browser.new_page(viewport={'width': width, 'height': 568 if touch else 790},
                             is_mobile=touch, has_touch=touch, accept_downloads=True)
@@ -76,7 +81,7 @@ def inspect(browser, url, output, width):
         activate('inspect-magnify')
         saved = pose(True)
         activate('inspect-cover')
-        panels = list(STOPS)[1:]
+        panels = list(stops)[1:]
         if reverse:
             panels.reverse()
         route = ['Tram interlock', *panels]
@@ -86,7 +91,7 @@ def inspect(browser, url, output, width):
             frame = pose()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert all(math.isfinite(frame[key]) for key in ('x', 'z', 'yaw', 'y'))
-            assert (frame['x'], frame['z']) == STOPS[stop] and frame['y'] == 0, (stop, frame)
+            assert (frame['x'], frame['z']) == stops[stop] and frame['y'] == 0, (stop, frame)
             if reverse:
                 assert frame == initial[stop], (stop, frame, initial[stop])
             else:
@@ -104,7 +109,7 @@ def inspect(browser, url, output, width):
                 assert detail['crouch'], (stop, detail)
             closeup = image[:-4] + '-2x.jpg'
             page.screenshot(path=output / closeup, quality=91)
-            if stop == 'Flag scan':
+            if stop == 'Flag scan' or stop == 'Fare scan':
                 activate('inspect-scenic')
                 expect(panel).to_be_hidden()
                 activate('inspect-scenic-return')
@@ -131,16 +136,18 @@ def inspect(browser, url, output, width):
     revision = page.evaluate('arena.mapRevision')
     page.close()
     return dict(width=width, touch=touch, revision=revision, visits=visits, savedReturns=2,
-                postcards=8, scenicReturns=2, nextStop=next_stop, pageErrors=errors)
+                postcards=len(visits)-2, scenicReturns=4 if twinfare else 2, nextStop=next_stop, pageErrors=errors)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('url')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--twinfare', action='store_true', help='Include the west ticket benches')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
-        results = [inspect(browser, args.url, args.output, width) for width in (320, 1120)]
-    write(args.output / 'flagman-tour.json', results)
-    print('PASS both directions on both layouts, 40 photos, 16 postcards, 4 scenic and 4 crossing returns.')
+        results = [inspect(browser, args.url, args.output, width, args.twinfare) for width in (320, 1120)]
+    report = 'twinfare-tour.json' if args.twinfare else 'flagman-tour.json'
+    write(args.output / report, results)
+    print('PASS both directions on both layouts,', sum(len(r['visits']) for r in results), 'visits')

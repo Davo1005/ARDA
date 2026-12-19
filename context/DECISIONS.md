@@ -154,6 +154,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Foldline](../game/verification/arda-worlds/foldline/README.md) uses two existing Coil Market locker banks for the kite, ribbon and machine response. Keep the earlier return locker, west lip, 44 mm rack guard and both patrols. [Movement checks](../game/verification/arda-worlds/foldline/step.html) found no pixels through the authored solids. The collision envelope extends beyond the recessed metal. Filling it visually would remove existing colour at the edges. Leave the current settings in place while the team isolates the one-tick glint.
 
+[Twinfare](../game/verification/arda-worlds/twinfare/README.md) closes a half-millimetre visual seam beside the Switchyard reader with a short steel plate inside the existing cover. Keep the two ticket stops between Hand switch and Flag locker. The isolated flash disappeared with both smoothing settings. Keep the player's current choice. The early hit before first visible colour remains open. Use the [fixed-step fixture](../game/qa/SwitchyardStep/README.md) to separate intentional movement from scheduling delays when comparing releases.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

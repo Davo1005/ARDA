@@ -130,13 +130,111 @@ function fitSemaphore(m,models){
   departure(m);
 }
 
+// The west drawers keep the punch, its paper stock, and a ticket for two.
+// Across the aisle the reader accepts the stock but files the child separately.
+function waybillBench(crew,sign){
+  const m=mesh(crew?"waybill-punch":"waybill-reader");
+  const p=panel(m,([x,y,z])=>[-sign*x,y,sign*z],sign);
+  for(const x of [-.98,0,.98]){
+    p.rect(ink,x,.622,.774,.852,.594);
+    p.rect(crew?brass:steel,x,.622,.776,.817,.563);
+    p.rect(crew?rim:iron,x,.622,.778,.784,.532);
+  }
+  if(crew){
+    const x=-.98;
+    // The return spring holds the open jaws above the anvil. The amber
+    // inspection bulb shines through a three-slot guard at the far end.
+    p.rect(ink,x,.437,.781,.627,.083);
+    p.rect(brass,x,.468,.784,.583,.054);
+    p.rect(steel,x-.08,.51,.786,.271,.04);
+    p.brace(brass,x+.174,.486,x+.173,.674,.072,.786);
+    p.brace(brass,x+.159,.652,x-.143,.618,.083,.788);
+    p.rect(steel,x-.142,.569,.791,.054,.064);
+    p.brace(gold,x+.157,.658,x-.157,.803,.039,.793);
+    p.brace(red,x-.151,.799,x-.270,.855,.069,.795);
+    p.disk(ink,x+.157,.656,.796,.064,12);
+    p.disk(gold,x+.157,.656,.798,.034,10);
+    for(let i=0;i<3;i++)p.brace(steel,x+.097,.523+i*.027,x+.147,.545+i*.027,.012,.790);
+    p.disk(ink,x+.283,.811,.782,.074,12);
+    p.disk(amber,x+.283,.811,.785,.054,12);
+    p.rect("flLamp",x+.283,.811,.789,.036,.065);
+
+    for(const [i,a] of [-.61,.59,0].entries()){
+      const dx=Math.cos(a),dy=Math.sin(a),d=.780+i*.005;
+      const slip=panel(m,([u,v,z])=>[-sign*(u*dx+v*dy),.407-u*dy+v*dx,sign*z],sign);
+      const colour=[red,gold,cream][i];
+      // The three missing bites in the right stub expose the sheet below.
+      slip.rect(colour,-.011,.221,d,.176,.435);
+      for(const [lo,hi] of [[.006,.082],[.108,.158],[.184,.235],[.261,.433]])
+        slip.rect(colour,.087,(lo+hi)/2,d,.022,hi-lo);
+      slip.rect(ink,-.014,.327,d+.001,.141,.018);
+      slip.rect(i===0?cream:rim,-.014,.391,d+.002,.124,.062);
+      slip.patch(i===2?gold:ink,[[-.049,.221,d+.002],[-.011,.273,d+.002],[.025,.221,d+.002],[-.011,.175,d+.002]]);
+    }
+    familyTicket(p,.98,.627);
+  }else{
+    const x=-.98,y=.629;
+    p.disk(steel,x,y,.781,.226,16);
+    p.disk(ink,x,y,.783,.193,16);
+    // Six blades fold around the aperture, each with a trailing steel tip.
+    for(let i=0;i<6;i++){
+      const at=(r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a),.787];
+      const a=i*Math.PI/3;
+      p.patch(i%2?rim:steel,[at(.181,a),at(.181,a+Math.PI/3),at(.083,a+.67),at(.083,a-.35)]);
+    }
+    p.disk("flGlow",x,y,.789,.079,12);
+    p.disk(ink,x,y,.791,.046,10);
+    p.disk(cream,x-.022,y+.025,.793,.016,8);
+    for(const s of [-1,1])p.rect("flGlow",x+s*.284,y,.789,.042,.126);
+    familyTicket(p,0,.627);
+    for(const s of [-1,1]){
+      p.rect(steel,s*.307,.630,.793,.096,.27);
+      p.rect(ink,s*.307,.630,.795,.059,.183);
+      for(const h of [-.095,.095])p.rect(red,s*.288,.63+h,.797,.115,.035);
+    }
+    // The second fare has been taken out of the pair and assigned a cell.
+    p.rect(rim,.98,.622,.781,.593,.403);
+    for(const dx of [-.27,-.09,.09,.27])p.rect("flGlow",.98+dx,.622,.783,.012,.392);
+    for(const dy of [-.183,0,.183])p.rect("flGlow",.98,.622+dy,.784,.552,.012);
+    p.rect(ink,1.07,.624,.786,.209,.243);
+    passenger(p,1.07,.598,.70,cream,.788);
+    for(const s of [-1,1])p.rect(red,1.07+s*.106,.626,.795,.022,.221);
+  }
+  return m;
+}
+
+function passenger(p,x,y,scale,material,z){
+  const line=(a,b,c,d,w)=>p.brace(material,x+a*scale,y+b*scale,x+c*scale,y+d*scale,w*scale,z);
+  p.disk(material,x,y+.113*scale,z,.040*scale,10);
+  p.rect(material,x,y+.018*scale,z,.071*scale,.103*scale);
+  line(-.017,-.026,-.042,-.092,.024);line(.017,-.026,.042,-.092,.024);
+}
+
+function familyTicket(p,x,y){
+  p.rect(cream,x,y,.782,.646,.359);
+  p.rect(gold,x-.277,y,.784,.068,.344);
+  for(const dy of [-.096,0,.096])p.disk(ink,x-.276,y+dy,.786,.018,8);
+  p.rect(rim,x+.035,y+.146,.785,.492,.028);
+  passenger(p,x-.064,y-.003,1,ink,.787);
+  passenger(p,x+.130,y-.043,.72,ink,.787);
+  p.brace(ink,x-.036,y+.037,x+.035,y-.006,.024,.789);
+  p.brace(ink,x+.035,y-.006,x+.102,y-.018,.022,.789);
+  p.rect(brass,x+.032,y-.139,.786,.374,.014);
+}
+
 // The tool drawers face one another across the east aisle. Keep the enamel
 // within the existing lip, below the louvres and behind the handles.
 function signalLockers(scene){
   const meshes=[...scene.meshes],instances=[...scene.instances];
   for(const base of scene.instances){
-    if(base.mesh!=="service-bench" || base.position[0]<0)continue;
+    if(base.mesh!=="service-bench")continue;
     const crew=base.position[2]<0, sign=crew?1:-1;
+    if(base.position[0]<0){
+      const west=waybillBench(crew,sign);
+      meshes.push(west);
+      instances.push({...base,mesh:west.id});
+      continue;
+    }
     const m=mesh(crew?"crew-pennant":"sorting-camera");
     const p=panel(m,([x,y,z])=>[-sign*x,y,sign*z],sign);
     for(const x of [-.98,0,.98]){

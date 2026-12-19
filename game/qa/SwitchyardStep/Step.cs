@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 using PrismYard.Server;
@@ -53,6 +55,8 @@ foreach (bool targetCrouched in new[] { false, true })
     Observation Probe(string action, int tick, int signedMm, bool chord, bool captureActors)
     {
         var room = new GameRoom("switchyard-step", world, 8);
+        // Player.Move advances the fixture by exact ticks. Apply must not advance it again on wall time.
+        FixtureClock.Get(room).Reset();
         var players = new List<Player>();
         for (int i = 0; i < 16; i++)
         {
@@ -124,3 +128,9 @@ internal sealed record Actor(string Id, string Team, int Seat, string ModelId, d
     int PulseSequence, int WallContactSequence, double WalkSpeedMps, double HorizontalTravelM);
 internal sealed record Shot(bool Accepted, int SequenceBefore, int SequenceAfter, string? Recipient, int Damage, double Yaw);
 internal sealed record Observation(Actor Camera, Actor[] Actors, Shot Shot, double NearestSeatM);
+
+internal static class FixtureClock
+{
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "clock")]
+    internal static extern ref Stopwatch Get(GameRoom room);
+}

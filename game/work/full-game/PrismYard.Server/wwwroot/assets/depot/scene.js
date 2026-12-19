@@ -37,6 +37,14 @@ for(let n=0;n<7;n++) {
 for(let n=0;n<7;n++)place(n===2?"fitters-door":"clerestory-bay",-14.4+n*4.8,0,-16.25,Math.PI);
 
 for(const x of [-6,6])place("bench-gantry",x,0,0);
+// Join the inset gantry web to the reader backing. The transfer crane
+// stops 0.5 mm short of the reader, enough to flash a column of the
+// opposite player at grazing angles. Both ends sit inside solid steel.
+const splice=mesh("reader-splice");
+box(splice,"steel",0,0,0,.08,1.68,.09);
+meshes.push(splice);
+place(splice.id,6.975,.985,0);
+
 for(const x of [-10.5,10.5])for(const z of [-5,5])place("service-bench",x,0,z);
 for(const x of [-4,4])for(const z of [-11,11])place("traction-cabinet",x,0,z);
 for(let i=-4;i<=4;i++)place("yard-guard",i*2.90,0,15.17);

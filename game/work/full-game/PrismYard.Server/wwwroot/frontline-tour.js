@@ -219,7 +219,11 @@ export function platformViews(world,scene,relay,reverse){
     });
     const circuit=[
       stop("Hand switch",-10.47,0,Math.PI/2,
-        "The drivers threw the points by hand. Follow the two gold rails to the flag locker."),
+        "The drivers threw the points by hand. Two gold rails marked the route to the last tram."),
+      stop("Ticket punch",-10.5,-.31,Math.PI,
+        "The conductor punched one ticket for two riders. Look for the child holding a hand beside the three spare tickets."),
+      stop("Fare scan",-10.5,.31,0,
+        "The scanner held their ticket between red clamps. In the blue grid it counted the child as a separate fare."),
       stop("Flag locker",10.5,-.31,Math.PI,
         "Three stitches hold the upper tip of the red flag. The lamp and twin rails marked the last tram out."),
       stop("Track reader",10.47,0,-Math.PI/2,

@@ -21,9 +21,10 @@ for(const reverse of [false,true]){
   const names=['Hand switch','Flag locker','Track reader','Flag scan'];
   const keys=Object.keys(poses);
   if(reverse){names.reverse();keys.reverse();}
-  if(loop.length!==5 || loop[0].name!=='Tram interlock')throw Error('Incomplete bench tour');
+  const oldStops=loop.filter(p=>!['Ticket punch','Fare scan'].includes(p.name));
+  if(oldStops.length!==5 || oldStops[0].name!=='Tram interlock')throw Error('Incomplete bench tour');
   for(const [i,key] of keys.entries()){
-    const p=loop[i+1];
+    const p=oldStops[i+1];
     if(p.name!==names[i] || Object.entries(poses[key]).some(([k,v])=>v!==p[k]))
       throw Error('Unexpected '+key+' view');
   }

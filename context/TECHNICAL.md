@@ -27,6 +27,36 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Twinfare checks
+
+[Switchyard](../game/verification/arda-worlds/twinfare/README.md) uses the key `depot`. The west ticket drawers are in `assets/depot/semaphore.js`. The steel strip in `assets/depot/scene.js` bridges the gantry and the eastern reader. The two optional low views are in `frontline-tour.js`. Collision, player movement and sound settings are unchanged.
+
+Follow [the two-build setup](#pinwheel-checks) using Foldline (`5c79b0fd`) as the old publication and Twinfare as the new one. Keep isolated profiles on ports 6101 and 6103. Run these commands from the Twinfare root with the .NET 10 SDK, Node 22.13 or later, Python 3, Pillow, Playwright and Chrome.
+
+```powershell
+$report = '.local-check/twinfare-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$proof = 'game/verification/arda-worlds/twinfare'
+python game/qa/SwitchyardStep/run.py before .local-check/old $report Foldline
+python game/qa/SwitchyardStep/run.py after .local-check/review $report Twinfare
+python -B "$proof/source/run.py" "$report/views" $old $new "$proof/signed-frames.json.gz"
+python game/qa/twinfare_check.py $old $new "$report/stamps"
+python game/qa/flagman_check.py $old $new "$report/equipment"
+python game/qa/flagman_tour_check.py $new "$report/panels" --twinfare
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --twinfare
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --switchyard-return --sheltered .local-check/review "$report/switchyard-return.json"
+dotnet $runner --switchyard-sight .local-check/review "$report/cover-approaches.json"
+dotnet $runner --switchyard-room-damage .local-check/old .local-check/review "$report/room-damage.json"
+dotnet $runner --switchyard-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight depot .local-check/old .local-check/review "$report/sight.json"
+```
+
+The [native fixture](../game/qa/SwitchyardStep/README.md) advances each fresh room in explicit 60 Hz steps. Check both runs against the saved [clock receipt](../game/verification/arda-worlds/twinfare/switchyard-clock.json). The camera replay uses the same 384 signed rows for each display. Open [the photo album](../game/verification/arda-worlds/twinfare/index.html) and [the sight comparison](../game/verification/arda-worlds/twinfare/step.html) from a local checkout.
+
 ### Foldline checks
 
 [Coil Market](../game/verification/arda-worlds/foldline/README.md) uses the saved key `tokyo`. The kite occupies `frontline-screen-1`, the ribbon `frontline-screen-3`. Both are inside the steel trim. The four new low views in `frontline-tour.js` use the earlier crossing and preserve the opposite itinerary. The original return locker is `frontline-screen-4`. Only Coil Market changed revision.

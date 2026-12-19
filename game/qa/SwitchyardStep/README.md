@@ -11,6 +11,10 @@ python game/qa/SwitchyardStep/run.py after .local-check/flagman-player .local-ch
 
 The output directory contains uncompressed frames, complete deck tracks, and native route records. The portable `sealed` subdirectory contains compact receipts plus compressed frame bundles. The candidate comparison checks the actual damage, yaw, position and client pose for every primary row, all secondary controls, exact XYZ for 32 deck tracks, 68 rail returns, both 13-leg patrols, all four signed itineraries and the complete paired race records. Differences are counted in the candidate receipt and fail the command. Each receipt fingerprints the entire input publication.
 
+## Repeating a shot at the captured pose
+
+The fixture stops the fresh room clock before players join. Movement advances by explicit ticks. With the clock running, a delay between recording the camera and applying the pulse could move the shooter a second time. The [paired timing check](../../verification/arda-worlds/twinfare/switchyard-clock.json) records the displacement and recipients. The change is confined to this fixture. Run the same publication twice in separate output directories and compare the decompressed frame hashes and all recipients.
+
 ## Reading the samples
 
 The primary series runs from tick 0 through 15 inclusive. Choose `sh`, `posture` and `offsetMm` as the series key. Posture SS/SC/CS/CC lists the shooter first. C5 aims at A5 with positive offsets, A5 aims at C5 with negative offsets. The 360 mm control uses a cylinder chord. The 378 and 432 mm checks use their historical target-plane offset. Tick 0 is the original stationary shot. From tick 1 on, the shooter holds full eastward input with the camera trained at the signed offset. All other players remain still at their original seats. The normal standing and crouched acceleration, speed and braking come from the released player controller.

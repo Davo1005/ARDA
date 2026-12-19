@@ -1,5 +1,6 @@
 """Time matching inspection views in Rosevault, Switchyard or Coil Market."""
 import argparse
+import math
 import statistics
 from pathlib import Path
 
@@ -34,8 +35,11 @@ RENDER = """({pose, zoom, first, count, readback}) => {
 }"""
 
 
-def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False):
-    if switchyard:
+def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False):
+    if twinfare:
+        from twinfare_check import CAMERAS as cameras, GEOMETRY as geometry
+        world, weather = 'depot', 'ash'
+    elif switchyard:
         from flagman_check import CAMERAS as cameras, GEOMETRY as geometry
         world, weather = 'depot', 'ash'
     elif foldline:
@@ -46,7 +50,7 @@ def measure(before_url, after_url, target, switchyard=False, lastpost=False, fol
         world, weather = 'yerevan', 'dust'
         if lastpost:
             from lastpost_check import CAMERAS as cameras
-    readback = switchyard or lastpost or foldline
+    readback = twinfare or switchyard or lastpost or foldline
     setup = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         pages = [browser.new_page() for _ in range(2)]
@@ -74,9 +78,9 @@ def measure(before_url, after_url, target, switchyard=False, lastpost=False, fol
         stats = {}
         for edition in ('beforeMs', 'afterMs'):
             values = sorted(t for row in results for t in row[edition])
-            assert len(values) == 192 and min(values) > 0
+            assert len(values) == 48 * len(info[0]["poses"]) and min(values) > 0
             stats[edition] = dict(samples=len(values), median=round(statistics.median(values), 3),
-                                  p95=round(values[182], 3))
+                                  p95=round(values[math.ceil(.95 * len(values)) - 1], 3))
         sync = 'WebGL finish and one-pixel readback' if readback else 'WebGL finish'
         write(target, dict(browser=browser.version, before=info[0]['revision'], after=info[1]['revision'],
                            method='800 × 450 High, empty inspection view. Four warmup frames per pose. '
@@ -96,5 +100,6 @@ if __name__ == '__main__':
     views.add_argument('--switchyard', action='store_true')
     views.add_argument('--lastpost', action='store_true')
     views.add_argument('--foldline', action='store_true')
+    views.add_argument('--twinfare', action='store_true')
     args = parser.parse_args()
-    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline)
+    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare)

@@ -1,0 +1,2099 @@
+{
+  "release": "Foldline",
+  "world": "Switchyard",
+  "mapKey": "depot",
+  "mapRevision": "13d9a26f251417d79b68fe95d9f20b5685aa715cf99c45186b68ffaf9ceac271",
+  "serverSha256": "68ab29bf55fe7ea3c7d3de81e5cdf80a9033d69dbda33e6bf1e6b69022218968",
+  "publication": {
+    "files": 2654,
+    "manifestSha256": "cfb2fb8e4d9bf1dabf03fd2f87494b222268ca95839b8292b09f4dce94c031d1"
+  },
+  "framesFile": "before-switchyard-frames.json.gz",
+  "uncompressedSha256": "90d35fca4c50ada5a44d93adb5da8514ec3ddd6033dd63aa51f5ee580db643bd",
+  "clock": {
+    "rendererModuleSha256": "d19092d37d20201c9e8c978f9691a97258dc12c8877ae0364fce86dd66edc1b2",
+    "native": "Use camera for the local shooter. Positions are actual 60 Hz server positions. walkSpeedMps is measured from the preceding tick. actors.walkPhase and walkAmount are direct displacement estimates.",
+    "remote": "Use renderActors for remote players. Published RivalMotion observes one ideal snapshot every three native ticks and samples every frame. Actors share a 4500 ms clock at tick zero, with no hits or jitter in their presentation history.",
+    "controls": "The compact controls array has separate west, centre, inner, return and post-preview east-continuation samples. These contain the authoritative shooter position and accepted shot, not full visual rosters."
+  },
+  "method": "Original occupied fifth seats. The shooter strafes east with normal released movement at 60 Hz. Each independent pulse recomputes aim to the stationary target. C5 uses positive offsets and A5 negative; 360 mm uses asin(offset/range), 378/432 use atan2(offset,range). Postures are shooter then aimed rival. Tick zero is the stationary start.",
+  "scope": "First 16 ticks include full actor rosters. Native-only controls compare centre and inner aims, west departures, a physically braked return and continued east travel through first contact. The 32 deck paths and signed routes are independent of these room shots. This receipt cannot establish first rendered pixels or human recognition.",
+  "damage": {
+    "previewShots": 384,
+    "controlShots": 4040,
+    "allRecipients": {
+      "miss": 2272,
+      "a5": 1076,
+      "c5": 1076
+    },
+    "windowsKey": "[inclusive first tick, inclusive last tick, actual damaged seat or null]",
+    "primary": [
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "offsetMm": -432,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "offsetMm": -378,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "offsetMm": -360,
+        "tickZeroToFifteen": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "offsetMm": -432,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "offsetMm": -378,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "offsetMm": -360,
+        "tickZeroToFifteen": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "offsetMm": -432,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "offsetMm": -378,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "offsetMm": -360,
+        "tickZeroToFifteen": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "offsetMm": -432,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "offsetMm": -378,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "offsetMm": -360,
+        "tickZeroToFifteen": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            15,
+            "c5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "offsetMm": 360,
+        "tickZeroToFifteen": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "offsetMm": 378,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "offsetMm": 432,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "offsetMm": 360,
+        "tickZeroToFifteen": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "offsetMm": 378,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "offsetMm": 432,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "offsetMm": 360,
+        "tickZeroToFifteen": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "offsetMm": 378,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "offsetMm": 432,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "offsetMm": 360,
+        "tickZeroToFifteen": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "offsetMm": 378,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "offsetMm": 432,
+        "tickZeroToFifteen": [
+          [
+            0,
+            15,
+            "a5"
+          ]
+        ],
+        "startX": 7,
+        "lastX": 7.9
+      }
+    ],
+    "controls": [
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "east-centre",
+        "offsetMm": 0,
+        "windows": [
+          [
+            0,
+            10,
+            null
+          ],
+          [
+            11,
+            15,
+            "c5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "east-continue",
+        "offsetMm": -432,
+        "windows": [
+          [
+            16,
+            49,
+            "c5"
+          ],
+          [
+            50,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "east-continue",
+        "offsetMm": -378,
+        "windows": [
+          [
+            16,
+            50,
+            "c5"
+          ],
+          [
+            51,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "east-continue",
+        "offsetMm": -360,
+        "windows": [
+          [
+            16,
+            50,
+            "c5"
+          ],
+          [
+            51,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "east-inner",
+        "offsetMm": -180,
+        "windows": [
+          [
+            0,
+            5,
+            null
+          ],
+          [
+            6,
+            15,
+            "c5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "return",
+        "offsetMm": -432,
+        "windows": [
+          [
+            0,
+            43,
+            "c5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "return",
+        "offsetMm": -378,
+        "windows": [
+          [
+            0,
+            43,
+            "c5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "return",
+        "offsetMm": -360,
+        "windows": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            38,
+            "c5"
+          ],
+          [
+            39,
+            43,
+            null
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "west",
+        "offsetMm": -432,
+        "windows": [
+          [
+            0,
+            3,
+            "c5"
+          ],
+          [
+            4,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.4
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CC",
+        "action": "west",
+        "offsetMm": -378,
+        "windows": [
+          [
+            0,
+            1,
+            "c5"
+          ],
+          [
+            2,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.4
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "east-centre",
+        "offsetMm": 0,
+        "windows": [
+          [
+            0,
+            10,
+            null
+          ],
+          [
+            11,
+            15,
+            "c5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "east-continue",
+        "offsetMm": -432,
+        "windows": [
+          [
+            16,
+            49,
+            "c5"
+          ],
+          [
+            50,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "east-continue",
+        "offsetMm": -378,
+        "windows": [
+          [
+            16,
+            50,
+            "c5"
+          ],
+          [
+            51,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "east-continue",
+        "offsetMm": -360,
+        "windows": [
+          [
+            16,
+            50,
+            "c5"
+          ],
+          [
+            51,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "east-inner",
+        "offsetMm": -180,
+        "windows": [
+          [
+            0,
+            5,
+            null
+          ],
+          [
+            6,
+            15,
+            "c5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.6
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "return",
+        "offsetMm": -432,
+        "windows": [
+          [
+            0,
+            43,
+            "c5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "return",
+        "offsetMm": -378,
+        "windows": [
+          [
+            0,
+            43,
+            "c5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "return",
+        "offsetMm": -360,
+        "windows": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            38,
+            "c5"
+          ],
+          [
+            39,
+            43,
+            null
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "west",
+        "offsetMm": -432,
+        "windows": [
+          [
+            0,
+            3,
+            "c5"
+          ],
+          [
+            4,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.4
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "CS",
+        "action": "west",
+        "offsetMm": -378,
+        "windows": [
+          [
+            0,
+            1,
+            "c5"
+          ],
+          [
+            2,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.4
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "east-centre",
+        "offsetMm": 0,
+        "windows": [
+          [
+            0,
+            9,
+            null
+          ],
+          [
+            10,
+            15,
+            "c5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.9
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "east-continue",
+        "offsetMm": -432,
+        "windows": [
+          [
+            16,
+            29,
+            "c5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "east-continue",
+        "offsetMm": -378,
+        "windows": [
+          [
+            16,
+            29,
+            "c5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "east-continue",
+        "offsetMm": -360,
+        "windows": [
+          [
+            16,
+            29,
+            "c5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "east-inner",
+        "offsetMm": -180,
+        "windows": [
+          [
+            0,
+            5,
+            null
+          ],
+          [
+            6,
+            15,
+            "c5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.9
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "return",
+        "offsetMm": -432,
+        "windows": [
+          [
+            0,
+            43,
+            "c5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "return",
+        "offsetMm": -378,
+        "windows": [
+          [
+            0,
+            43,
+            "c5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "return",
+        "offsetMm": -360,
+        "windows": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            41,
+            "c5"
+          ],
+          [
+            42,
+            43,
+            null
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "west",
+        "offsetMm": -432,
+        "windows": [
+          [
+            0,
+            3,
+            "c5"
+          ],
+          [
+            4,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.1
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SC",
+        "action": "west",
+        "offsetMm": -378,
+        "windows": [
+          [
+            0,
+            1,
+            "c5"
+          ],
+          [
+            2,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.1
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "east-centre",
+        "offsetMm": 0,
+        "windows": [
+          [
+            0,
+            9,
+            null
+          ],
+          [
+            10,
+            15,
+            "c5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.9
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "east-continue",
+        "offsetMm": -432,
+        "windows": [
+          [
+            16,
+            29,
+            "c5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "east-continue",
+        "offsetMm": -378,
+        "windows": [
+          [
+            16,
+            29,
+            "c5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "east-continue",
+        "offsetMm": -360,
+        "windows": [
+          [
+            16,
+            29,
+            "c5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "east-inner",
+        "offsetMm": -180,
+        "windows": [
+          [
+            0,
+            5,
+            null
+          ],
+          [
+            6,
+            15,
+            "c5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.9
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "return",
+        "offsetMm": -432,
+        "windows": [
+          [
+            0,
+            43,
+            "c5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "return",
+        "offsetMm": -378,
+        "windows": [
+          [
+            0,
+            43,
+            "c5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "return",
+        "offsetMm": -360,
+        "windows": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            41,
+            "c5"
+          ],
+          [
+            42,
+            43,
+            null
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "west",
+        "offsetMm": -432,
+        "windows": [
+          [
+            0,
+            3,
+            "c5"
+          ],
+          [
+            4,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.1
+      },
+      {
+        "direction": "a5>c5",
+        "posture": "SS",
+        "action": "west",
+        "offsetMm": -378,
+        "windows": [
+          [
+            0,
+            1,
+            "c5"
+          ],
+          [
+            2,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.1
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "east-centre",
+        "offsetMm": 0,
+        "windows": [
+          [
+            0,
+            10,
+            null
+          ],
+          [
+            11,
+            15,
+            "a5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "east-continue",
+        "offsetMm": 360,
+        "windows": [
+          [
+            16,
+            50,
+            "a5"
+          ],
+          [
+            51,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "east-continue",
+        "offsetMm": 378,
+        "windows": [
+          [
+            16,
+            50,
+            "a5"
+          ],
+          [
+            51,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "east-continue",
+        "offsetMm": 432,
+        "windows": [
+          [
+            16,
+            49,
+            "a5"
+          ],
+          [
+            50,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "east-inner",
+        "offsetMm": 180,
+        "windows": [
+          [
+            0,
+            5,
+            null
+          ],
+          [
+            6,
+            15,
+            "a5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "return",
+        "offsetMm": 360,
+        "windows": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            38,
+            "a5"
+          ],
+          [
+            39,
+            43,
+            null
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "return",
+        "offsetMm": 378,
+        "windows": [
+          [
+            0,
+            43,
+            "a5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "return",
+        "offsetMm": 432,
+        "windows": [
+          [
+            0,
+            43,
+            "a5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "west",
+        "offsetMm": 378,
+        "windows": [
+          [
+            0,
+            1,
+            "a5"
+          ],
+          [
+            2,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.4
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CC",
+        "action": "west",
+        "offsetMm": 432,
+        "windows": [
+          [
+            0,
+            3,
+            "a5"
+          ],
+          [
+            4,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.4
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "east-centre",
+        "offsetMm": 0,
+        "windows": [
+          [
+            0,
+            10,
+            null
+          ],
+          [
+            11,
+            15,
+            "a5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "east-continue",
+        "offsetMm": 360,
+        "windows": [
+          [
+            16,
+            50,
+            "a5"
+          ],
+          [
+            51,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "east-continue",
+        "offsetMm": 378,
+        "windows": [
+          [
+            16,
+            50,
+            "a5"
+          ],
+          [
+            51,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "east-continue",
+        "offsetMm": 432,
+        "windows": [
+          [
+            16,
+            49,
+            "a5"
+          ],
+          [
+            50,
+            154,
+            null
+          ]
+        ],
+        "lastTick": 154,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "east-inner",
+        "offsetMm": 180,
+        "windows": [
+          [
+            0,
+            5,
+            null
+          ],
+          [
+            6,
+            15,
+            "a5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.6
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "return",
+        "offsetMm": 360,
+        "windows": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            38,
+            "a5"
+          ],
+          [
+            39,
+            43,
+            null
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "return",
+        "offsetMm": 378,
+        "windows": [
+          [
+            0,
+            43,
+            "a5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "return",
+        "offsetMm": 432,
+        "windows": [
+          [
+            0,
+            43,
+            "a5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "west",
+        "offsetMm": 378,
+        "windows": [
+          [
+            0,
+            1,
+            "a5"
+          ],
+          [
+            2,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.4
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "CS",
+        "action": "west",
+        "offsetMm": 432,
+        "windows": [
+          [
+            0,
+            3,
+            "a5"
+          ],
+          [
+            4,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.4
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "east-centre",
+        "offsetMm": 0,
+        "windows": [
+          [
+            0,
+            9,
+            null
+          ],
+          [
+            10,
+            15,
+            "a5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "east-continue",
+        "offsetMm": 360,
+        "windows": [
+          [
+            16,
+            29,
+            "a5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "east-continue",
+        "offsetMm": 378,
+        "windows": [
+          [
+            16,
+            29,
+            "a5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "east-continue",
+        "offsetMm": 432,
+        "windows": [
+          [
+            16,
+            29,
+            "a5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "east-inner",
+        "offsetMm": 180,
+        "windows": [
+          [
+            0,
+            5,
+            null
+          ],
+          [
+            6,
+            15,
+            "a5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "return",
+        "offsetMm": 360,
+        "windows": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            41,
+            "a5"
+          ],
+          [
+            42,
+            43,
+            null
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "return",
+        "offsetMm": 378,
+        "windows": [
+          [
+            0,
+            43,
+            "a5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "return",
+        "offsetMm": 432,
+        "windows": [
+          [
+            0,
+            43,
+            "a5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "west",
+        "offsetMm": 378,
+        "windows": [
+          [
+            0,
+            1,
+            "a5"
+          ],
+          [
+            2,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.1
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SC",
+        "action": "west",
+        "offsetMm": 432,
+        "windows": [
+          [
+            0,
+            3,
+            "a5"
+          ],
+          [
+            4,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.1
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "east-centre",
+        "offsetMm": 0,
+        "windows": [
+          [
+            0,
+            9,
+            null
+          ],
+          [
+            10,
+            15,
+            "a5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "east-continue",
+        "offsetMm": 360,
+        "windows": [
+          [
+            16,
+            29,
+            "a5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "east-continue",
+        "offsetMm": 378,
+        "windows": [
+          [
+            16,
+            29,
+            "a5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "east-continue",
+        "offsetMm": 432,
+        "windows": [
+          [
+            16,
+            29,
+            "a5"
+          ],
+          [
+            30,
+            82,
+            null
+          ]
+        ],
+        "lastTick": 82,
+        "lastX": 14.55,
+        "firstContact": "wall",
+        "nearestSeatAtContactM": 4.074617
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "east-inner",
+        "offsetMm": 180,
+        "windows": [
+          [
+            0,
+            5,
+            null
+          ],
+          [
+            6,
+            15,
+            "a5"
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 7.9
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "return",
+        "offsetMm": 360,
+        "windows": [
+          [
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            41,
+            "a5"
+          ],
+          [
+            42,
+            43,
+            null
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "return",
+        "offsetMm": 378,
+        "windows": [
+          [
+            0,
+            43,
+            "a5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "return",
+        "offsetMm": 432,
+        "windows": [
+          [
+            0,
+            43,
+            "a5"
+          ]
+        ],
+        "lastTick": 43,
+        "lastX": 7.0
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "west",
+        "offsetMm": 378,
+        "windows": [
+          [
+            0,
+            1,
+            "a5"
+          ],
+          [
+            2,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.1
+      },
+      {
+        "direction": "c5>a5",
+        "posture": "SS",
+        "action": "west",
+        "offsetMm": 432,
+        "windows": [
+          [
+            0,
+            3,
+            "a5"
+          ],
+          [
+            4,
+            15,
+            null
+          ]
+        ],
+        "lastTick": 15,
+        "lastX": 6.1
+      }
+    ]
+  },
+  "navigation": {
+    "completeDeckTracks": 32,
+    "allTickSamples": 10609,
+    "trackSha256": "2696813cdc1153a9723cd10279bebcdc66635e85b9217f7d09ba70ee73816ad7",
+    "seventhSeatTrackSha256": {
+      "a7-A": "06adee457746407c106f78dedb7a9eacd520874f7ea29717d97a6aa68fd7007a",
+      "a7-B": "e8ed440cd4873d65206d21f0733ff4b87eb704cdd36adfb51890557a1d77785d",
+      "c7-A": "c709b301b4cacca01b7d6b45f97767cdb11543348c1298b1e72d4c74f370a204",
+      "c7-B": "a1424135945aa3975225be0eafe39b08c9ced8e13e368c9b4ee23b60b41af24d"
+    },
+    "railReturns": 68,
+    "railSha256": "5cd4f9e7c4487b0481c022fb47480c238eb3937ef283f15707cc52e413a51c1b",
+    "signedTrips": 4,
+    "signedTripsSha256": "4195e5e2f47c333bc1a7f78086eae49d8ee0a1079936410f170e88673f215043",
+    "reverseWalks": [
+      {
+        "team": "cyan",
+        "crouched": false,
+        "ticks": 12607,
+        "metres": 137.4005
+      },
+      {
+        "team": "cyan",
+        "crouched": true,
+        "ticks": 24987,
+        "metres": 137.3939
+      },
+      {
+        "team": "amber",
+        "crouched": false,
+        "ticks": 12607,
+        "metres": 137.4005
+      },
+      {
+        "team": "amber",
+        "crouched": true,
+        "ticks": 24987,
+        "metres": 137.3939
+      }
+    ],
+    "patrols": [
+      {
+        "team": "cyan",
+        "turns": 13,
+        "southeastToInterlock": {
+          "origin": {
+            "x": 12.79966823465032,
+            "z": -11.94380620511762
+          },
+          "goal": {
+            "x": 0.04,
+            "z": -4.94
+          },
+          "plans": 1,
+          "ticks": 494,
+          "error": 0.0921
+        }
+      },
+      {
+        "team": "amber",
+        "turns": 13,
+        "southeastToInterlock": {
+          "origin": {
+            "x": 12.79966823465032,
+            "z": -11.94380620511762
+          },
+          "goal": {
+            "x": 0.04,
+            "z": -4.94
+          },
+          "plans": 1,
+          "ticks": 494,
+          "error": 0.0921
+        }
+      }
+    ],
+    "patrolSha256": "ef69e8f83dbd3566411408351f6a02edc43cad6ebee832e07f2b9ca294215a5b",
+    "openingRaces": 128,
+    "racesSha256": "1f431b07906cc1b03d3e8201e6a9c22284e0e4f9c9a6399c62d7a891ba0e4617"
+  }
+}
