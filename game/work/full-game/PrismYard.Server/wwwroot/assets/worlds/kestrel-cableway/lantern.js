@@ -7,6 +7,8 @@ const gold="ltBrass",coat="ltCoat",glove="ltGlove",light="ltAmber";
 const colours={
   [gold]:{color:"#efa33e"},[coat]:{color:"#112936"},[glove]:{color:"#d46a36"},
   [light]:{color:"#ffaf28"},ltRidge:{color:"#718597"},ltCrag:{color:"#485e70"},
+  llShutter:{color:"#9b532b"},llIvory:{color:"#fff1b1"},
+  llTrace:{color:"#9de6e3"},llCopper:{color:"#c98147"},
   ltSun:{color:"#edd9bf"},ltShade:{color:"#b3cbd7"}
 };
 
@@ -32,6 +34,71 @@ function passenger(p,x,y){
   p.disk(glove,x+.458,y+.025,1.192,.085,8);
 }
 
+// The hand shutter, the transmitter and the rescue case carry the same die.
+// Tile their existing enamel faces edge to edge at their original depth.
+function shutter(p,x,y,z,w,h){
+  const outer=[[-.5,-.5],[0,-.5],[.5,-.5],[.5,0],[.5,.5],[0,.5],[-.5,.5],[-.5,0]];
+  const inner=outer.map((_,i)=>{
+    const a=(i-2.65)*Math.PI/4;
+    return [.24*Math.cos(a),.24*Math.sin(a)];
+  });
+  const point=([u,v])=>[x+w*u,y+h*v,z];
+  for(let i=0;i<8;i++){
+    const next=(i+1)%8;
+    p.patch(i%2?gold:"llShutter",[outer[i],outer[next],inner[i]].map(point));
+    p.patch(i%2?"llShutter":"flSignal",[outer[next],inner[next],inner[i]].map(point));
+  }
+  p.patch("llIvory",inner.map(point));
+}
+
+function shutterPlate(p,x,y,z,w,h,wing){
+  p.rect(gold,x,y,z,w-2*wing,h);
+  for(const s of [-1,1]){
+    const cx=x+s*(w-wing)/2;
+    const tileHeight=h*.73;
+    for(const v of [-1,1])p.rect(gold,cx,y+v*(h+tileHeight)/4,z,wing,(h-tileHeight)/2);
+    shutter(p,cx,y,z,wing,tileHeight);
+  }
+}
+
+// Sample-and-hold trace of the same short, long, short transmission.
+// Each column shares the original readout plane with its dark margin.
+function tracePlate(p,x,y,z){
+  const width=.494,height=.516,min=.038,max=.107,thickness=.014;
+  p.rect(iron,x,y+(min-height/2)/2,z,width,min+height/2);
+  p.rect(iron,x,y+(max+height/2)/2,z,width,height/2-max);
+  const edges=[-.247,-.194,-.137,-.083,.082,.138,.194,.247];
+  for(let i=1;i<edges.length;i++){
+    const a=edges[i-1],b=edges[i],mid=x+(a+b)/2;
+    const line=i%2?min+.014:max-.013;
+    p.rect(iron,mid,y+(min+line-thickness/2)/2,z,b-a,line-thickness/2-min);
+    p.rect(i%2?"llCopper":"llTrace",mid,y+line,z,b-a,thickness);
+    p.rect(iron,mid,y+(max+line+thickness/2)/2,z,b-a,max-line-thickness/2);
+  }
+}
+
+// Split the survey lens's original two glass caps into iris blades. Reuse
+// their perimeter indices, including the original winding on the back.
+function surveyIris(m){
+  const result=[];
+  for(const f of m.faces){
+    if(f.material!=="flGlass" || f.indices.length!==14){result.push(f);continue;}
+    const ring=f.indices;
+    const centre=ring.reduce((a,j)=>a.map((n,k)=>n+m.vertices[j][k]/ring.length),[0,0,0]);
+    const inside=ring.map((_,i)=>{
+      const v=m.vertices[ring[(i+1)%ring.length]];
+      return m.vertices.push(v.map((n,k)=>k===2?n:centre[k]+(n-centre[k])*.59))-1;
+    });
+    for(let i=0;i<ring.length;i++){
+      const j=(i+1)%ring.length;
+      result.push({material:i%2?"llCopper":"flGlass",indices:[ring[i],ring[j],inside[i]]},
+        {material:i%2?"flGlass":"llTrace",indices:[ring[j],inside[j],inside[i]]});
+    }
+    result.push({material:"flGlass",indices:inside});
+  }
+  m.faces=result;
+}
+
 function handLamp(p,x,y){
   for(const s of [-1,1]){
     p.brace(iron,x+s*.168,y+.105,x+s*.125,y+.294,.049,1.189);
@@ -39,7 +106,7 @@ function handLamp(p,x,y){
   }
   p.rect(coal,x,y-.005,1.192,.445,.461);
   p.rect(light,x,y,1.197,.37,.373);
-  p.rect("flSignal",x,y+.012,1.2,.25,.311);
+  shutter(p,x,y+.012,1.2,.25,.311);
   for(const k of [-1,1]){
     p.rect(gold,x,y+k*.234,1.202,.464,.061);
     p.brace(iron,x+k*.15,y-.17,x+k*.15,y+.17,.024,1.203);
@@ -80,7 +147,7 @@ function fittings(models,side){
     return panel(models.find(m=>m.id===id),([x,y,z])=>[x/w,y/h,side*z/d],side);
   }
   const p=plate("frontline-salvage",3.25,1.45,1.15);
-  p.rect(gold,.492,1.119,.467,1.066,.264);
+  shutterPlate(p,.492,1.119,.467,1.066,.264,.137);
   code(p,.492,1.119,.469,.682);
   for(const x of [.146,.39,.878]){
     p.band(rim,x,.916,.081,.063,.466,.471,12);
@@ -88,7 +155,7 @@ function fittings(models,side){
   }
   const lens=plate("frontline-foundry",3.6,1.9,1.15);
   for(const k of [-1,1]){
-    lens.rect(iron,k*.889,1.383,.459,.494,.516);
+    tracePlate(lens,k*.889,1.383,.459);
     lens.rect("flGlow",k*.889,1.51,.462,.364,.041);
     for(const u of [-1,1])lens.disk(rim,k*.889+u*.199,1.592,.462,.026,6);
     code(lens,k*.889,1.316,.465,.405);
@@ -100,7 +167,7 @@ function fittings(models,side){
   }
   // Bay zero is the only powered section of this three-part rescue case.
   const battery=plate("frontline-screen-1",3.8,1.85,.75);
-  battery.rect(gold,-1.14,1.422,.367,.668,.191);
+  shutterPlate(battery,-1.14,1.422,.367,.668,.191,.051);
   code(battery,-1.14,1.422,.368,.492);
   for(const k of [-1,1]){
     battery.brace(rim,-1.14+k*.267,1.264,-1.14+k*.267,.671,.035,.369);
@@ -134,6 +201,7 @@ function ridge(m,east){
 
 function fitLantern(m,models,x,foot,z){
   cabin(m,x,foot,z);
+  surveyIris(models.find(m=>m.id==="frontline-foundry"));
   for(const s of [-1,1])fittings(models,s);
 }
 

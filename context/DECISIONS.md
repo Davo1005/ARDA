@@ -174,6 +174,10 @@ Keep the search weights, neighbour order and both ramp entrances. [The measured 
 
 Keep the sluice wheel, north ramp, steering and shot rules. [Matched routes](../game/verification/arda-worlds/flaskline/step.html) attribute 1.496 s of the 1.625 s gap to speed requests near waypoints. The pump slings stay within the old labels because the initial design hid part of the moving character. The final test retained the outline at every sampled position. At [Kestrel Cableway](../game/verification/arda-worlds/flaskline/index.html#25), check the contact at tick 7 and the 56 to 72 entry split before moving any barriers.
 
+### Lampline · Kestrel Cableway
+
+Keep the rescue screen, both ramps, aim rules and steering. The [first clear line](../game/verification/arda-worlds/lampline/step.html#sight) passes 6.605 mm outside the corner at tick 7. With centred cameras a shoulder is visible earlier. The [paired captures](../game/verification/arda-worlds/lampline/lampline-sight.json) preserve all player silhouettes after adding the shutters and survey iris. The west route is shorter for the middle arrivals, but reduced waypoint input costs Cyan more time than the distance saves. Follow up the even earlier line at [Ink Junction](../game/verification/arda-worlds/lampline/index.html#30) before considering any changes to cover.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

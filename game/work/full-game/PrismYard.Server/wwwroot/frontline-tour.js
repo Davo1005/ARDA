@@ -195,7 +195,7 @@ const coverViews={
   "cinder-library": [1.443, -14.907, 3, "Book barricade", "The binders strapped the last volumes to a shelf below the damaged mast.", 4, -19],
   "saffron-tideworks": [10.72, -11.93, 4, "Clinic winch", "The clinic crew fitted a hand wheel over the hoist controls. The cable hangs loose."],
   "cloudbell-conservatory": [18.928, 6.783, 2, "Pressure cabinet", "The two gauges tell the growers which glasshouse line still holds pressure."],
-  "kestrel-cableway": [8.943, -14.907, 3, "Rescue cases", "The wing marks belong to the rescue crew. The blue bars show the one case still drawing power."],
+  "kestrel-cableway": [8.943, -14.907, 3, "Rescue cases", "Find the wing marks on the rescue cases. The case with blue bars bears the lamp’s brass stamp."],
   "cape-town": [8.917, 2.471, 1, "Harbour receiver", "The crew can hear the lift motors on this band. The machines still operate the dock."],
   "gyumri": [16.091, 8.353, 1, "Street charger", "Under the brick balcony, five copper leads feed the blue cells. The three kiln switches are dark."],
   "lisbon": [-5.481, -26.231, 0, "Aid chest", "Look at the bundled dressings. Each bears the porters’ mark of three gold steps beneath a red cross."],
@@ -443,7 +443,7 @@ const crewViews={
   "cinder-library": [-10.839, -16.337, -1, "Binders’ stamp", "The gold bookmark points to the page where the binders hid their radio schedule."],
   "saffron-tideworks": [0.279, -20.197, -1, "Clinic case", "The port medics left this mark on the cases they slipped off the automatic hoist."],
   "cloudbell-conservatory": [-22.114, -6.763, -1, "Glass dome", "The gold line marks the last safe fill level before the relay took over the pumps."],
-  "kestrel-cableway": [-10.328, -17.177, -1, "Rescue gondola", "One car is still on the wire. Its passengers answer the rescue team with a hand lamp."],
+  "kestrel-cableway": [-10.328, -17.177, -1, "Rescue gondola", "A passenger holds a hand lamp behind the glass. Look for its brass shutter on the rescue transmitter."],
   "cape-town": [-4.839, -19.952, -1, "Twin sails", "The sailmakers stitched two triangles onto the fresh water sacks to fool the dock scanners."],
   "gyumri": [-24.982, -22.459, -1, "Mended jar", "Gold seams hold two jars together. Find the hoopoe on the cream jar. Three copper stitches hold its tail."],
   "lisbon": [-7.237, -25.591, -1, "Lift steps", "Three gold steps lead up to the red cross. The porters carry the marked bundles upstairs while the lift is locked."],
@@ -532,9 +532,9 @@ const outpostViews={
   ],
   "kestrel-cableway":[
     {from:"Rescue gondola",name:"Rescue watch",x:7,y:0,z:-30.5,yaw:.708,detailHeight:6.1,
-      clue:"The passenger holds a lamp. The marks below read short, long, short."},
+      clue:"Find the brass lamp beside the passenger’s mitten. The marks below the window read short, long, short."},
     {from:"Stalled car",name:"Return flash",x:29.5,y:0,z:6.75,yaw:-2.791,detailHeight:6.1,
-      clue:"The survey lens counted three amber marks. Read them short, long, short."}
+      clue:"Look left of the white cross. The marks read short, long, short. The AI recorded them on both sides of its lens."}
   ],
   "cinder-library":[
     {from:"Binders’ stamp",name:"Empty shelf",x:4,y:0,z:-26.4,yaw:0,
@@ -633,7 +633,7 @@ const machineLogs={
   "cinder-library": [17.669, 7.108, "Index fault", "The relay counted four volumes. The binders kept the bookmarked copy off the shelf."],
   "saffron-tideworks": [17.226, 5.33, "Hoist hold", "The cable stopped above a clinic case. A medic has taken the controls at the hand wheel."],
   "cloudbell-conservatory": [22.446, -1.845, "Pressure spike", "A sharp peak follows each seal check. The growers prop one petal open to vent the glasshouse."],
-  "kestrel-cableway": [15.322, 9.202, "Stalled car", "The cabin is still on the line. The survey lens counts the flashes from a passenger’s lamp."],
+  "kestrel-cableway": [15.322, 9.202, "Stalled car", "The AI survey lens faces the stalled car. Its copper iris has picked up the passenger’s signal."],
   "cape-town": [16.784, -1.392, "Dock carrier", "The lift is locked above the quay. The sailmakers can still hear its motor through the relay."],
   "gyumri": [12.726, 7.922, "Power diversion", "The AI feeds five cells from three cold kilns. Below them, a reel pulls the copper thread from a broken clay hoopoe."],
   "lisbon": [23.797, 14.585, "Lift brake", "The red brake locks the cable drum against the relay. The lift is stuck halfway up the hill."],

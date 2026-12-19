@@ -27,6 +27,27 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Lampline checks
+
+[Kestrel Cableway](../game/verification/arda-worlds/lampline/README.md) uses `kestrel-cableway`. The four meshes in `assets/worlds/kestrel-cableway/lantern.js` keep their bounds. The radio, passenger’s lamp and powered case share a shutter pattern. The lens has a copper iris and a record of the three flashes above each display. The five hints in `frontline-tour.js` preserve all camera coordinates and zoom settings.
+
+Use the [two-build setup](#pinwheel-checks) with Flaskline (`c8664e51`) published to `.local-check/old` and Lampline in `.local-check/review`. Launch separate local profiles at 6101 and 6103. Use the .NET 10 SDK, Node 22.13 or later, Python 3.10+ with Playwright and Pillow, and Chrome. From the Lampline root run the following commands.
+
+```powershell
+$report = '.local-check/lampline-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/KestrelArrivals/run.py before .local-check/old "$report/native" Flaskline
+python game/qa/KestrelArrivals/run.py after .local-check/review "$report/native" Lampline
+python -B game/qa/lampline_check.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/lampline_views.py $old $new "$report/views"
+python game/qa/kestrel_lamp_check.py $old $new "$report/fixtures" --retained
+python game/qa/ferry_banks_check.py $new "$report/panels" --world kestrel-cableway
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --lampline
+```
+
+The [native runner](../game/qa/KestrelArrivals/README.md) separates the ramps at x = 17.25 and 23.75 from the low platform north of them. Keep `--kestrel-return`, `--kestrel-encounters` and `--kestrel-room-damage` in the server checks. The [offline viewer](../game/verification/arda-worlds/lampline/step.html) reads the adjacent `walks.js` and `photos/`. Change **Direction** to compare the aimed and walking views. The [contact report](../game/verification/arda-worlds/lampline/after-kestrel-contact.json) includes the two controls that hold one player still. A visible sleeve can precede centre-line clearance.
+
 ### Flaskline checks
 
 [Tideglass Works](../game/verification/arda-worlds/flaskline/README.md) uses `tideglass-works`. The new slings and brass tag are in `assets/worlds/tideglass-works/flask.js`. Keep the pump rope inside the enamel labels. Its first outline obscured a passing player. `frontline-tour.js` keeps the four original camera positions. The [local replay](../game/verification/arda-worlds/flaskline/step.html) reads the adjacent `walks.js` and photos. Choose **8th arrivals**, **9th arrivals** or **Most turns**, then **Back to start → Play**.
