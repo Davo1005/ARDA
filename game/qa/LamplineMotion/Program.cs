@@ -27,6 +27,24 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // Look along the post as well as across it. Three door walks straddle
+    // one jamb each, on the approach from the rain cases to Seed Exchange.
+    "rain-gardens" => [
+        new("post-south", -17.375, 9.003, true, 2.4, 1.2, 0, 2.25, 0, Step: .1),
+        new("post-north", -17.375, 13.497, true, 2.4, 1.2, 0, 2.25, 0, Step: .1),
+        new("end", -17.375, 11.25, false, 3.5, 3.35, 0, 4.25, 0),
+        new("bypass", -13.9, 10.9775, false, 3.25, 1.2, 0, 1.94, 0),
+        new("case-west", -7.4, 11, false, 3.25, 1.2, 0, 1.95, 0),
+        new("case-east", 2.9, 11.5, false, 3.25, 1.2, 0, 2.45, 0),
+        new("scanner", 10.2, 12, false, 3.25, 1.4, 0, 2.65, 0),
+        new("west-door", -14, -1, true, 3.5, 1.3, 0, 2.35, 0),
+        new("north-door", 6, 8, false, 3.5, 1.3, 0, 2.35, 0),
+        new("partition", 0, 1, true, 3.5, 1.3, 0, 2.35, 0),
+        new("cabinet", 25.75, 17.8, false, 3.25, 1.25, 0, 2.7, 0),
+        // Offset the northern observer to see the bend past the post.
+        // Both eastern cameras watch the rival walk on the x = -20 discs.
+        new("stones-south", -17.375, 7.75, true, 7.9, 2.625, 0, 1.375, 0),
+        new("stones-north", -17.375, 13.35, true, 7, 2.625, 0, 1.375, 0, 1.4)],
     // Face post 30 from all four directions. Both door crossings pass the
     // inner end of the screen and keep their rear lane clear of the lintel.
     "opal-viaduct" when scenario == "opal-waypost" => [

@@ -53,7 +53,10 @@ export function floorMaterialLookup(scene, walkSurfaces = []) {
   const floors = new Map();
   for (const mesh of scene.meshes) {
     if(mesh.decoration){floors.set(mesh.id,[]);continue;}
-    floors.set(mesh.id, mesh.faces.flatMap(({indices, material}) => {
+    // Coplanar artwork can subdivide a floor tile. Keep its original
+    // material and continuous contact polygon beneath the artwork.
+    const faces = mesh.floorFaces ?? mesh.faces;
+    floors.set(mesh.id, faces.flatMap(({indices, material}) => {
       const points = indices.map(index => mesh.vertices[index]);
       const y = points[0][1];
       if (!points.every(p => Math.abs(p[1] - y) < 0.001)) return [];

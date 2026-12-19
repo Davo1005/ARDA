@@ -75,7 +75,12 @@ def main():
     paint.add_argument('--repainted-cinder', dest='repainted', action='store_const', const='cinder-library')
     paint.add_argument('--repainted-salt', dest='repainted', action='store_const', const='salt-archive')
     paint.add_argument('--repainted-opal', dest='repainted', action='store_const', const='opal-viaduct')
+    paint.add_argument('--repainted-rain', dest='repainted', action='store_const', const='rain-gardens')
+    parser.add_argument('--renderer-only', nargs='+', help='Require new revisions with identical cover views')
     args = parser.parse_args()
+    shared = set(args.renderer_only or ())
+    if shared and (not args.repainted or args.repainted in shared):
+        parser.error('Supply a separate repaint for renderer-only checks')
     if args.repainted and not args.retained:
         parser.error('Screen repaint checks require --retained')
     args.output.mkdir(exist_ok=True, parents=True)
@@ -91,7 +96,7 @@ def main():
             original.goto(args.original.rstrip('/') + '/health')
             original.evaluate(OPEN)
         keys = current.evaluate("async()=>Object.keys((await import('/assets/sector-profiles.js')).approaches)")
-        assert len(keys) == 24
+        assert len(keys) == 24 and shared.issubset(keys)
         for n, key in enumerate(keys, 1):
             row = current.evaluate(VISIT, key)
             pose = {k: row['stop'][k] for k in ('x', 'z', 'yaw')}
@@ -103,7 +108,7 @@ def main():
             row['after'] = new['revision']
             row['comparison'] = f'cover-{n:02}.jpg'
             if args.repainted:
-                assert (old['revision'] != new['revision']) == (key == args.repainted), key
+                assert (old['revision'] != new['revision']) == (key == args.repainted or key in shared), key
                 assert row['stop'] == pages[0].evaluate(VISIT, key)['stop'], key
                 if key != args.repainted:
                     assert old['jpeg'] == new['jpeg'], key

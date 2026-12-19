@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Dewmark · Rain Gardens
+
+Use the difference between the AI lens and the growers’ bird to guide the player to tray nine. Keep the three bars legible from both approaches to post 17. The bird, cloth, flowers and lid are decoration. Keep Seed walk, its four stops and its storage key. There are 19 maps with an interactive story and 22 walks with 76 stops.
+
+Preserve the first vertex and the triangle order of each coloured stone. Recutting a flat surface changed player outlines at the last depth bit. Keep the original polygons in `floorFaces` for the existing height and footstep lookup. The shared renderer also changes the revision of eleven sectors that include it in their dependency list. Require matching pictures in both directions and at cover on all 23 other maps. Compare the stored floor polygons against the previous release. Leave the revision algorithm intact.
+
+[Verification](../game/verification/arda-worlds/dewmark/README.md) · [Cloudbell Conservatory opening data](../game/verification/arda-worlds/dewmark/cloudbell-seed.json)
+
 ### Waypost · Opal Viaduct
 
 The AI shows a continuous rail where bolts are missing. The crew fly a red kite to mark their footpath. In [Find the kite](../game/verification/arda-worlds/waypost/index.html#story), follow the signal on the south arch, match the ticket to the hall post and find the gold arrow under the broken span. [Detour walk](../game/work/full-game/PrismYard.Server/wwwroot/opal-detour-walk.js) visits four stops on foot. It has its own progress key. Two long destination buttons can share a row on a narrow touch screen.

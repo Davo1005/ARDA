@@ -186,6 +186,33 @@ python -B game/qa/ParallaxArrivals/rain_seed.py $nav $next
 
 `rain-seed.json` follows six pairs across both assignments. C8 to A against A7 to B first opens on ticks 424–427, then on 442–467 and from 562. All those transitions run along the west side of cover 17. At tick 427 the line clears that edge by 0.1124 mm. Swapping marks gives uninterrupted sight from 270. C2 against A3 has a single-tick opening between covers 16 and 17 at 214.
 
+### Rain Gardens
+
+```powershell
+$nav = ".local-check/dewmark-nav"
+$prior = ".local-check/waypost-signal"
+$next = ".local-check/dewmark-tray"
+python game/qa/ParallaxArrivals/run.py before $prior $nav Waypost --world rain
+python game/qa/ParallaxArrivals/run.py after $next $nav Dewmark --world rain
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath "$next/PrismYard.Server.dll" -Destination "$nav/runner/PrismYard.Server.dll" -Force
+$check = "$nav/runner/BotNavigationChecks.dll"
+dotnet $check --moving-sight rain-gardens $prior $next "$nav/sealed/sight.json"
+dotnet $check --rain-encounters $next "$nav/sealed/rain-rooms.json"
+```
+
+The runner checks all 128 assignments against [Waypost’s races](../../verification/arda-worlds/waypost/canopy-races.json) and six pairs against the [Rain Gardens reference](../../verification/arda-worlds/waypost/rain-seed.json). Use the same binaries to measure Cloudbell Conservatory.
+
+```powershell
+dotnet "$nav/bin-before/BotNavigationChecks.dll" $prior "$nav/cloudbell-data/before" Waypost cloudbell
+dotnet "$nav/bin-after/BotNavigationChecks.dll" $next "$nav/cloudbell-data/after" Dewmark cloudbell
+dotnet $check --cloudbell-return $next "$nav/sealed/cloudbell-return.json"
+dotnet $check --moving-sight cloudbell-conservatory $prior $next "$nav/sealed/cloudbell-sight.json"
+python -B game/qa/ParallaxArrivals/cloudbell_seed.py $nav $next
+```
+
+In `cloudbell-seed.json`, C6 against A6 reaches first contact after Amber has entered the deck at tick 885. The line first clears the west edge of the north wall at tick 950 when Cyan heads to A and 941 when Cyan heads to B. Holding Amber on the first step delays the opening to tick 954 in both assignments. C6 against A4 also opens after the first arrival. The moving line clears the wall on tick 953 and the held line on tick 954.
+
 ## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
@@ -299,3 +326,13 @@ Select a `windowEdges` entry in `comparison.json` by `cyan`, `amber` and `cyanMa
 - All first contacts precede the first deck entry. Sixty-four assignments have multiple openings. Two of six single-tick windows are first openings. Holding the earlier runner on the deck preserves every interval.
 
 The return report includes eight lane returns, sixteen cabinet legs, two van approaches and four circuits. Each of 32 starting poses checks six doors and three shelters. Both bot patrols have 45 legs. The room test observes two Classic and two Gun Game sessions.
+
+## Reading the Rain Gardens files
+
+In `comparison.json`, select a `windowEdges` entry by `cyan`, `amber` and `cyanMark`. Read `post` and `heldPost` for the two trials around post 17. Each lists the tick, side and horizontal clearance in millimetres. A positive `clearanceMm` means the ray clears that side of the post. The `clear` flag checks the whole line in both directions. The `blocker` field identifies any intervening object.
+
+- C8 to A against A7 to B first clears the west edge at tick 424. Only 0.1124 mm of clearance remains at 427. At tick 428 the post screens the line again. The next openings are 442–467 and 562 through second entry. With marks reversed, the first opening at 270 lasts through second entry.
+- C2 and A3 clear the east side on tick 213, while cover 16 still blocks the line. Both edges clear at tick 214 and the post interrupts the line on 215. This repeats on both assignments.
+- C5 to B against A3 to A briefly regain sight through the same gap. The ray clips the east side by 1.4168 mm at 489, clears by 1.1598 mm at 490 and clips it by 0.8177 mm at 491.
+
+Of 128 assignments, 86 have multiple openings. All first contacts precede deck entry. Holding the earlier arrival preserves every sight interval. Each of the 32 starting poses checks five door returns and three shelter returns. Four circuits reach the water measuring hall, seed hall and seed exchange. Each team has a 39-leg bot patrol. The separate room test runs two Classic and two Gun Game sessions.

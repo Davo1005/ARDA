@@ -165,6 +165,7 @@ def check(browser, origin, width, height, output):
 
     start("rain-gardens", "Rain Gardens")
     expect(stop).to_have_text("Stop 1 of 4 · Seed packet cabinet")
+    photo("seed-walk")
     activate(back)
     ready(page, "Seoul")
     assert pose() == original

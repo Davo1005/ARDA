@@ -659,6 +659,44 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="rain-gardens"){
+    const views=[],choices=[];
+    const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    const go=(label,step)=>({label,step});
+    const leaf=stop(crew,"The growers saved nine trays before the AI shut the pumps. Remember the blue drop.");
+    const lens=stop(machine,"Eight green cells. Check the wall for a larger copy of the scan.");
+    const scan=stop({name:"The count",x:-11,y:0,z:16.18,yaw:Math.PI,detailHeight:1.07},
+      "Which row has the hollow gold cell?");
+    const roof=stop(machine.alternate,"Up here the bowl catches rain. Every tray on the top row is green.");
+    const cloth=stop(crew.alternate,"The stitched cover fooled the lens. Look up from the drop.");
+    const flight=stop({name:"Nursery",x:-5.5,y:0,z:19.4,yaw:Math.PI,detailHeight:.20},
+      "Which sign hangs directly above the hidden tray?");
+    const eye=stop({name:"Meter",x:-12,y:0,z:14.856,yaw:Math.PI,detailHeight:-.44},
+      "The eye watches the water meter. Go back one case to the left.");
+    const bird=stop({name:"West wall",x:-21.72,y:0,z:4.95,yaw:Math.PI/2,detailHeight:.366},
+      "Follow the blue stones below the hummingbird to the drop on the last case.");
+    const marks=stop({name:"Rain seal",x:-17.375,y:0,z:5.41,yaw:0,detailHeight:-.445},
+      "Count the dark strokes in the gold seal. Which bed takes the seeds?");
+    const blue=stop({name:"Cornflowers",x:28.94,y:0,z:15.29,yaw:1.217,detailHeight:-.81},
+      "Two strokes belong to the blue bed. Count the strokes above the drop again.");
+    const chart=stop({name:"Seed cloth",x:-9.94,y:0,z:-3.7,yaw:Math.PI/2,detailHeight:.402},
+      "The growers sewed the answer into the cloth. Follow the bird to the pink petals.");
+    const bed=stop({name:"Cosmos",x:28.94,y:0,z:19.34,yaw:1.217,detailHeight:-.81},
+      "Three strokes on the stake. The ninth tray grew into a bed of pink cosmos.");
+    choices[leaf]=[go("Lens",lens),go("Wall",scan)];
+    choices[lens]=[go("Wall",scan),go("Drop",leaf)];
+    choices[scan]=[go("Top",roof),go("Low",cloth)];
+    choices[roof]=[go("Retry",scan),go("Lens",lens)];
+    choices[cloth]=[go("Look",flight),go("Wall",scan)];
+    choices[flight]=[go("Bird",bird),go("Eye",eye)];
+    choices[eye]=[go("Back",flight),go("Tray",cloth)];
+    choices[bird]=[go("Seal",marks),go("Tray",cloth)];
+    choices[marks]=[go("Two",blue),go("Three",chart)];
+    choices[blue]=[go("Retry",marks),go("Bird",bird)];
+    choices[chart]=[go("Pink",bed),go("Seal",marks)];
+    choices[bed]=[go("Again",leaf),go("Cloth",chart)];
+    return {start:"Find tray nine",views,choices};
+  }
   if(world==="opal-viaduct"){
     const views=[],choices=[];
     const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;

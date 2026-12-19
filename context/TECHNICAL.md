@@ -27,6 +27,43 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Dewmark checks
+
+Use the [two-build setup](#pinwheel-checks) with Waypost (`df0eb897`) in `.local-check/old` and Dewmark in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Dewmark with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.
+
+```powershell
+$report = '.local-check/dewmark-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/dewmark'
+$tape = "$archive/rain-gardens.json.gz"
+python tools/run_local.py --check-drafts
+python -B game/qa/ParallaxArrivals/run.py before .local-check/old "$report/native" Waypost --world rain
+python -B game/qa/ParallaxArrivals/run.py after .local-check/review "$report/native" Dewmark --world rain
+python -B game/qa/dewmark_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/dewmark_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python game/qa/dewmark_tour_check.py $new "$report/story"
+python game/qa/dewmark_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world rain-gardens
+python game/qa/station_walk_check.py $new --world rain-gardens --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+node game/qa/guided_walk_exit_check.mjs
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-rain --renderer-only yerevan gyumri tokyo rio-de-janeiro lisbon cape-town stockholm montreal seoul melbourne marrakesh
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed rain-gardens --include-unchanged --renderer-only yerevan gyumri tokyo rio-de-janeiro lisbon cape-town stockholm montreal seoul melbourne marrakesh
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --dewmark
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --dewmark
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --dewmark
+python game/qa/sidelight_timings.py $old $new "$report/inspection-late-quiet.json" --dewmark
+python game/qa/sidelight_timings.py $new $old "$report/inspection-late-reverse.json" --dewmark
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/art-compare" --world rain-gardens --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape $tape
+python game/qa/frontline_replay_check.py .local-check/review --scratch "$report/toggle" --world rain-gardens --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape $tape --capture-proof "$report/art-replay.json"
+```
+
+The eleven renderer-only maps must have new revisions and identical JPEGs at cover and on both approaches. Compare Rain Gardens floor polygons to the Waypost mesh before running the material and height probes.
+
+Use [the gallery](../game/verification/arda-worlds/dewmark/index.html) to check the tick labels against the signed post margins. The first replay compares two releases on High. The second checks two draw paths within the new build on three tiers. Keep the original [test limits](../game/verification/arda-worlds/dewmark/README.md#controls-and-performance) with the numbers.
+
 ### Waypost checks
 
 Use the [two-build setup](#pinwheel-checks) with Brinefold (`c58a2640`) in `.local-check/old` and Waypost in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Waypost with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.

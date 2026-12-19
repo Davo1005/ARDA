@@ -1,3 +1,4 @@
+import {withDewmark} from "./dewmark.js";
 import {withRill} from "./rill.js";
 import {buildExchangeYard,exchangeYardMaterials} from "./exchange-yard.js";
 import {buildSeedExhibits,seedExhibitMaterials} from "./seed-exhibits.js";
@@ -17,12 +18,14 @@ const ground=mesh("gardens-rain-court"),shell=mesh("gardens-pavilion"),details=m
 function paving(mat,x,z,w,d,y) {
   face(ground,mat,[[x-w/2,y,z-d/2],[x-w/2,y,z+d/2],[x+w/2,y,z+d/2],[x+w/2,y,z-d/2]]);
 }
-function disk(mat,x,z,r,y,segments=32) {
+const stones=[];
+function disk(mat,x,z,r,y,segments=32,inlaid=false) {
   const pts=Array.from({length:segments},(_,i)=>{
     const a=-2*Math.PI*i/segments;
     return [x+r*Math.cos(a),y,z+r*Math.sin(a)];
   });
   face(ground,mat,pts);
+  if(inlaid)stones.push(ground.faces.at(-1));
 }
 paving("loam",0,0,112,112,-.055);
 // Flush collecting grates and growing beds leave the exterior circulation traversable.
@@ -44,7 +47,7 @@ for(const [routeIndex,route] of layout.exteriorRoutes.entries()){
       const x=a.x+t*ux,z=a.z+t*uz;
       if(basinSide){
         disk("slate",x,z,.64,.008,12);
-        disk("glint",x,z,.48,.016,12);
+        disk("glint",x,z,.48,.016,12,i===1 && t>6);
       }else{
         for(const side of [-.33,.33]){
           paving("gauge",x+side*ux,z+side*uz,ux===0?2.4:.16,uz===0?2.4:.16,.012);
@@ -56,7 +59,7 @@ for(const [routeIndex,route] of layout.exteriorRoutes.entries()){
     paving(bed,bend.x,bend.z,width,width,.002);
     if(basinSide){
       disk("slate",bend.x,bend.z,1.22,.018);
-      disk("water",bend.x,bend.z,.93,.028);
+      disk("water",bend.x,bend.z,.93,.028,32,true);
     }else{
       for(const offset of [-.65,0,.65])paving("glint",bend.x+offset,bend.z,.20,1.95,.022);
     }
@@ -144,7 +147,7 @@ const originalScene={materials,meshes,instances,lighting:{direction:[-.33,.88,.3
 
 const garden=withLandmark(originalScene);
 const exchange=[buildExchangeYard(),buildSeedExhibits()];
-export const worldScene=withRill({
+export const worldScene=withDewmark(withRill({
   ...garden,
   materials:{...garden.materials,...exchangeYardMaterials,...seedExhibitMaterials},
   meshes:[...garden.meshes,...exchange],
@@ -153,4 +156,4 @@ export const worldScene=withRill({
     name:"Seed Exchange",x:23,z:15,yaw:Math.atan2(4.75,2.8),
     arrivalClue:"Match the flower on each seed packet to its trial bed. Follow the timber crossings between the rows."
   }
-});
+}),layout,ground,stones);

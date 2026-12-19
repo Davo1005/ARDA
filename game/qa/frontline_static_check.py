@@ -27,7 +27,18 @@ CHECK = """async input => {
     // of exact grid seams, ramp seams and boot contact positions.
     const {floorMaterialLookup}=await import('/world-renderer.js?reference');
     const art=await view.art.load();
-    const floor=floorMaterialLookup(await (art.prepareBackground?.()??art),map.walkSurfaces);
+    const scene=await (art.prepareBackground?.()??art);
+    // An older renderer sees only the painted triangles. Check its floor
+    // lookup against the original polygons, independently read from prior.
+    const meshes=scene.meshes.map(mesh=>{
+        if(!mesh.floorFaces) return mesh;
+        const original=window.priorGround?.[key]?.find(m=>m.id===mesh.id);
+        if(!original || JSON.stringify([mesh.vertices,mesh.floorFaces])!==
+           JSON.stringify([original.vertices,original.faces]))
+            throw Error(key+' changed the underlying floor of '+mesh.id);
+        return original;
+    });
+    const floor=floorMaterialLookup({...scene,meshes},map.walkSurfaces);
     let floorSamples=0;
     const check=(x,z)=>{
         if(floor(x,z)!==view.floorAt(x,z) || floor.heightAt(x,z)!==view.floorAt.heightAt(x,z))
@@ -154,6 +165,17 @@ def main():
         keys = args.only or page.evaluate("async()=>Object.keys((await import('/assets/sector-profiles.js')).sectors)")
         if not args.only:
             assert len(keys) == 24
+        previous = browser.new_page()
+        previous.goto(args.prior + '/health')
+        previous.evaluate(OPEN)
+        if 'rain-gardens' in keys:
+            ground = previous.evaluate('''async () => {
+                const {worldScene}=await import('/assets/worlds/rain-gardens/scene.js');
+                return worldScene.meshes.filter(m=>m.id==='gardens-rain-court')
+                    .map(({id,vertices,faces,floorFaces})=>({id,vertices,faces:floorFaces??faces}));
+            }''')
+            for target in (page, previous):
+                target.evaluate("meshes=>window.priorGround={'rain-gardens':meshes}", ground)
         rows = []
         for key in keys:
             row = page.evaluate(CHECK, key)
@@ -165,9 +187,6 @@ def main():
         args.output.parent.mkdir(exist_ok=True, parents=True)
         write(args.output, report)
         if args.compare_poses:
-            previous = browser.new_page()
-            previous.goto(args.prior + '/health')
-            previous.evaluate(OPEN)
             pairs = compare_poses(page, previous, keys)
             write(args.compare_poses, dict(browser=browser.version, sectors=pairs))
 

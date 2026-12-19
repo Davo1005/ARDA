@@ -56,7 +56,7 @@ TRAVERSE = """async ([key,reverse])=>{
 }"""
 
 
-def capture(browser, current, prior, out, only, both_sides=False, original=False, changed=None, include_unchanged=False):
+def capture(browser, current, prior, out, only, both_sides=False, original=False, changed=None, include_unchanged=False, renderer_only=None):
     def viewer(url):
         page = browser.new_page()
         page.goto(url+'/health')
@@ -65,7 +65,10 @@ def capture(browser, current, prior, out, only, both_sides=False, original=False
     page, old = viewer(current), viewer(prior)
     keys = page.evaluate("async()=>Object.keys((await import('/assets/sector-profiles.js')).approaches)")
     assert len(keys) == 24
-    revisions = set(changed or keys)
+    shared = set(renderer_only or ())
+    if shared and (not changed or shared.intersection(changed)):
+        raise ValueError('Renderer-only sectors require a separate list of changed sectors')
+    revisions = set(changed or keys) | shared
     if not revisions.issubset(keys):
         raise ValueError(f'Unknown changed sectors: {revisions.difference(keys)}')
     records = []
@@ -80,8 +83,10 @@ def capture(browser, current, prior, out, only, both_sides=False, original=False
             prior_frame = old.evaluate(FRAME, dict(args, updated=not original))
             revised = latest['revision'] != prior_frame['revision']
             assert revised == (key in revisions), f'Unexpected revision for {key}'
-            if not revised:
-                assert latest['jpeg'] == prior_frame['jpeg'], f'Unversioned change in {key}, reverse={reverse}'
+            if not revised or key in shared:
+                assert latest['jpeg'] == prior_frame['jpeg'], f'Unexpected image change in {key}, reverse={reverse}'
+                if key in shared:
+                    row['rendererOnly'] = True
                 row.update(comparison=None, priorRevision=prior_frame['revision'],
                            revision=latest['revision'], identicalJpeg=True)
                 if not include_unchanged:
@@ -374,6 +379,7 @@ def main():
     p.add_argument('prior')
     p.add_argument('output', type=Path)
     p.add_argument('--only', nargs='+')
+    p.add_argument('--renderer-only', nargs='+', help='Require a new revision and identical JPEGs for each listed sector')
     p.add_argument('--changed', nargs='+', help='Require new revisions only for these sectors and identical JPEGs elsewhere')
     p.add_argument('--include-unchanged', action='store_true', help='Also save pairs for byte-identical crossings')
     p.add_argument('--channel', default='chrome')
@@ -398,7 +404,7 @@ def main():
             args=['--enable-unsafe-swiftshader']) as browser:
         if args.phase in ('all','frames'):
             capture(browser, args.current, args.prior, args.output, args.only, args.both_sides, args.original,
-                    args.changed, args.include_unchanged)
+                    args.changed, args.include_unchanged, args.renderer_only)
         for phase,width in [('desktop',1120),('phone',320)]:
             if args.phase in ('all',phase):
                 inspect(browser, args.current, args.output, width, args.districts, args.covers, args.crew,
