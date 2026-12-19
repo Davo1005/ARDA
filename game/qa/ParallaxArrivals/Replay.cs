@@ -105,6 +105,7 @@ internal static partial class OpeningRaces
             "rime" => ("stockholm", "Rime Ferry", 8),
             "kiln" => ("kiln-arcade", "Kiln Arcade", 7),
             "ink" => ("melbourne", "Ink Junction", 4),
+            "saffron" => ("saffron-tideworks", "Saffron Tideworks", 6),
             _ => throw new ArgumentException($"No signed routes for {location}.")
         };
         var world = new WorldCatalog(web).Get(key);
@@ -116,6 +117,7 @@ internal static partial class OpeningRaces
         var deck = world.Frontline!.WalkSurfaces.Single(s => s.StartY > 0 && s.StartY == s.EndY);
         var pairings = new List<object>();
         var focus = new List<object>();
+        var singleTick = new List<object>();
         var stoppedPairs = new List<object>();
         var parallaxSamples = new List<object>();
         var tracks = new Dictionary<string, List<double[]>>();
@@ -134,7 +136,9 @@ internal static partial class OpeningRaces
         {
             bool record = (c == 7 && a == primaryAmber) ||
                           (location == "kiln" && (c, a) is (8, 5) or (4, 3)) ||
-                          (location == "ink" && (c, a) is (1, 6) or (5, 4) or (6, 4));
+                          (location == "ink" && (c, a) is (1, 6) or (5, 4) or (6, 4)) ||
+                          (location == "saffron" && (c, a) is (2, 4) or (3, 6) or (8, 7));
+            bool single = location == "saffron" && (c, a) == (7, 3);
             var left = new Course(world, deck, "cyan", c, cyanA);
             var right = new Course(world, deck, "amber", a, !cyanA);
             var live = new Exposure();
@@ -153,7 +157,7 @@ internal static partial class OpeningRaces
                 }
                 left.Record(tick, tracks);
                 right.Record(tick, tracks);
-                if (record)
+                if (record || single)
                 {
                     samples.Add(new
                     {
@@ -164,7 +168,7 @@ internal static partial class OpeningRaces
                         cyanToAmber = Direction(world, mesh, left.Body, right.Body),
                         amberToCyan = Direction(world, mesh, right.Body, left.Body)
                     });
-                    if (location != "parallax" || !cyanA)
+                    if (record && (location != "parallax" || !cyanA))
                     {
                         stoppedSamples.Add(new
                         {
@@ -204,11 +208,12 @@ internal static partial class OpeningRaces
                     });
                     if (samples.Count > 0)
                     {
-                        focus.Add(new
+                        (single ? singleTick : focus).Add(new
                         {
                             cyanMark, amberMark, samples, first = live.First,
                             cyanWindows = live.Cyan, amberWindows = live.Amber
                         });
+                        if (single) return;
                         if (location != "parallax")
                         {
                             stoppedPairs.Add(new
@@ -232,6 +237,14 @@ internal static partial class OpeningRaces
         {
             release, world = world.Key, world.MapRevision, tickRate = Rate, assignments = focus
         }, Format));
+        // Keep the two one-tick openings separate from the archived Saffron focus recordings.
+        if (singleTick.Count > 0)
+        {
+            File.WriteAllText(fileStem + "-single.json", JsonSerializer.Serialize(new
+            {
+                release, world = world.Key, world.MapRevision, tickRate = Rate, assignments = singleTick
+            }, Format));
+        }
         // The first Parallax release has one frozen case at the top level.
         object control = location == "parallax"
             ? new
@@ -270,6 +283,7 @@ internal static partial class OpeningRaces
             "rime" => FerryReturn.Rime(publication, returns),
             "kiln" => KilnReturn.Write(publication, returns),
             "ink" => InkReturn.Write(publication, returns),
+            "saffron" => SaffronReturn.Write(publication, returns),
             _ => ParallaxReturn.Write(publication, returns)
         });
     }

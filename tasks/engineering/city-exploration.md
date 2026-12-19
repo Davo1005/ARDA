@@ -970,7 +970,7 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 
 | Ticket | Owner | Result |
 |---|---|---|
-| SAFFRON-LOCKER | Level design · Gameplay QA | Rejected the 240 mm trial after six crouched targets disappeared at 360 px. The final 265 mm collector blocks all 44 hidden A4 to C3 shots while preserving those six targets. Both patrols, 32 deck tracks and the close passage still work. |
+| REEDLINE-GALLERY | Environment · Navigation · QA | In Reedline Conservatory, use the gardeners’ trail to show which plant they saved from the AI. Photograph [C8 → A / A6 → B](../../game/verification/arda-worlds/tideprint/reedline-seed.json) around the gallery end at 155–160 and near the herbarium at 499–500. Reverse destinations at 441–442. Preserve C7/A6 at 348 in both directions, all four single-tick openings and the 103 assignments with split sight. Retain [returns](../../game/verification/arda-worlds/tideprint/reedline-return.json), [sightlines](../../game/verification/arda-worlds/tideprint/reedline-sight.json), guided walk, fourteen story maps and sound preferences. Keep the physical handset check open. |
 | SAFFRON-SAIL | Environment art | Three rescue lights face the clinic approach. The scanning panel shows two contacts and a missing reading. Tested both faces and the glass collector with WebGL and Canvas at both zooms. |
 | REEDLINE-CONTACT | Combat design | [Replayed both turns](../../game/verification/arda-worlds/brinefall/reedline-contact.json). The old 20-tick contact needed a deliberate camera turn. Keep the connected drain. The 63 mm control recovered only two ticks, still outside the steering views. |
 
@@ -1199,6 +1199,12 @@ The night shift uses [three painted tiles](../../game/verification/arda-worlds/s
 The printers hide a warning on the sunbird sheet. [Approach the cabinet](../../game/verification/arda-worlds/register/index.html) from either side, find the mark and count the arrows at the latch. The separate decorative mesh keeps the original screen, doors, book walk and detours. All thirteen interactive maps share the existing Explore controls.
 
 The [corner measurements](../../game/verification/arda-worlds/register/comparison.json) retain both assignments and all ten late lines. A thinner end plate restored the last visible pixel at tick 504. [Motion checks](../../game/verification/arda-worlds/register/motion/register-sight.json) cover 20,088 comparisons. [Four rooms](../../game/verification/arda-worlds/register/ink-rooms.json) exercised all twelve bots. [Review and limits](../../game/verification/arda-worlds/register/README.md).
+
+### SAFFRON-LOCKER · Tideprint
+
+[Free the case](../../game/verification/arda-worlds/tideprint/index.html#story) follows the medics’ stripes from the drip trap to the AI conveyor. Two recovery paths return players to the clue. The story uses the existing wheel, missing vane and latch. Narrow screens keep both choices in reach. The crew and machine routes still work separately.
+
+[Both teams](../../game/verification/arda-worlds/tideprint/comparison.json) retain every opening, including the shot at tick 164 between two obstacles. [Four local rooms](../../game/verification/arda-worlds/tideprint/saffron-rooms.json) exercised all twelve bots. The [photo viewer](../../game/verification/arda-worlds/tideprint/index.html) covers both approaches and all 24 maps. [Verification and limits](../../game/verification/arda-worlds/tideprint/README.md).
 
 ## Next in line
 

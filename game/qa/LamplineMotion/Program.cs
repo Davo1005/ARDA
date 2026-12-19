@@ -10,7 +10,9 @@ if (server != Digest(Path.Combine(publication, "PrismYard.Server.dll")))
     throw new InvalidDataException("The selected publication must supply the server binary.");
 var scenario = args.Length == 3 ? args[2] : "kestrel-cableway";
 var register = scenario == "melbourne-register";
-var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(register ? "melbourne" : scenario);
+var conveyor = scenario == "saffron-conveyor";
+var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(
+    register ? "melbourne" : conveyor ? "saffron-tideworks" : scenario);
 var nav = await BotNavigationMesh.Load(world);
 Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, double viewDistance = 3, double aimOffset = 0)
 {
@@ -19,6 +21,16 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // The clear strips between the platform and the two nearby cabinets
+    // are just wide enough for a player at each end of the cross-section.
+    "saffron-tideworks" when conveyor => [
+        new("conveyor", 16.625, -14.75, true, 3.5, 2.535, 1.25, 2.535, 0),
+        new("incline", 16.625, -14.75, true, 3.5, 2.535, 1.25, 2.535, -2.5),
+        new("landing", 16.625, -14.75, true, 3.5, 2.535, 1.25, 2.535, 2.5)],
+    // Keep the southern crossing clear of the drain protruding from the locker.
+    "saffron-tideworks" => [Cover("locker", 2, runout: 1.1),
+        Cover("drain", 2, rearOffset: 1.19, runout: 1.1, viewDistance: 2.1, aimOffset: 1.541),
+        Cover("return", 2, rearOffset: 1.25, runout: 1.1, viewDistance: 2.5, aimOffset: 2.32)],
     // The centre and two oblique views look across screen 55, moving on the opposite side.
     "melbourne" when register => [Cover("register", 5, runout: 1.8),
         Cover("end", 5, rearOffset: 1.05, runout: 1.8, viewDistance: 2.6, aimOffset: 1.85),

@@ -60,6 +60,23 @@ dotnet $check --ink-encounters $next "$nav/sealed/ink-rooms.json"
 
 The reference data are Slipmark’s [opening races](../../verification/arda-worlds/slipmark/signal-races.json) and [four detailed pairs](../../verification/arda-worlds/slipmark/ink-seed.json). The standing trial runs through the second player's entry. Holding the first player changes some later sight intervals even when the initial opening stays the same.
 
+### Saffron Tideworks
+
+```powershell
+$nav = ".local-check/tideprint-nav"
+$prior = ".local-check/register-final"
+$next = ".local-check/tideprint-final"
+python game/qa/ParallaxArrivals/run.py before $prior $nav Register --world saffron
+python game/qa/ParallaxArrivals/run.py after $next $nav Tideprint --world saffron
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath "$next/PrismYard.Server.dll" -Destination "$nav/runner/PrismYard.Server.dll"
+$check = "$nav/runner/BotNavigationChecks.dll"
+dotnet $check --moving-sight saffron-tideworks $prior $next "$nav/sealed/sight.json"
+dotnet $check --saffron-encounters $next "$nav/sealed/saffron-rooms.json"
+```
+
+The reference data are Register’s [opening races](../../verification/arda-worlds/register/saffron-races.json) and [four detailed pairs](../../verification/arda-worlds/register/saffron-seed.json). The runner also checks the eight single-tick windows across the 128 moving assignments. Only two are first openings.
+
 ## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
@@ -123,3 +140,13 @@ Both `*-ink-contact.json` and `*-ink-parked.json` carry eight assignments. Ident
 - Cyan 6 and Amber 4 use a different lane. They first see a clear line at tick 9 either way. Swapping marks changes the earlier entrant from Cyan by 66 ticks to Amber by two ticks.
 
 The return report includes 256 directional spawn checks across both stances. Each of 32 starting poses crosses all ten doorways and returns to its starting point after each crossing. The four district walks include the tower, deck, ground bypass and delivery lane. Two native bot patrols visit the same route in opposite orders. The separate room test records actual play with a stationary host.
+
+## Reading the Saffron Tideworks files
+
+The `*-saffron-contact.json` and `*-saffron-parked.json` files each contain eight assignments. Select by the first sample’s Cyan and Amber seat numbers and by `cyanMark`. The `*-saffron-single.json` files give the moving poses for both C7 and A3 assignments. The `windowEdges` section of `comparison.json` records horizontal gaps east of cover and vertical gaps above ramp or deck surfaces, all in millimetres. Positive values clear the named edge.
+
+- C2 to B and A4 to A open at 83–111, again at 120–142, then at 448. The first two intervals begin as the torso line clears the locker. The second ends as the ramp screens the line. Reversing marks delays first contact to 445, when the line clears the north end of the deck by 1.1569 mm.
+- C7 and A3 first open at tick 164 in either assignment. At 163, the line clips cover 21. At 164, it clears both that corner and the north ramp. At 165, the line runs below the ramp surface. It opens again at 561.
+- Holding on deck entry preserves all first contacts, but changes five later intervals. The `changedWhenHeld` records include C6 to B against A6 to A. Holding Amber on the first deck step delays the final reopening from 446 to 490.
+
+The return files include both teams and stances, the gauge hall and quay bypass approaches, 32 starting poses with four doorway and three shelter returns each, and both 41-leg bot patrols.

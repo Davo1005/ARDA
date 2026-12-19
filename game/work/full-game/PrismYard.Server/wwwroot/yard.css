@@ -533,6 +533,8 @@ dialog dd{margin:0;font-size:14px}
   #inspect-panel[open] { width: calc(100vw - 12px); max-width: calc(100vw - 12px); padding: 8px; }
   .inspect-toolbar { gap: 4px 6px; justify-content: flex-start; margin-bottom: 6px; }
   .inspect-toolbar > button, .story-actions button { min-height: 44px; padding-inline: 9px; }
+  /* Keep paired clues together and preserve 44 px touch targets. */
+  .story-actions:has(#inspect-story-other:not([hidden])) button { min-width: 44px; padding-inline: 5px; }
   .inspect-destination { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; width: 100%; gap: 4px 8px; }
   #inspect-arrival { grid-column: 1 / -1; }
   /* Keep the story badge and the two choices visible together on a small phone. */

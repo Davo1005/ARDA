@@ -659,6 +659,34 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="saffron-tideworks"){
+    const views=[],choices=[];
+    const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    const go=(label,step)=>({label,step});
+    const start=stop(crew,"The AI stopped a clinic delivery. Follow the medics’ white stripes to the locker.");
+    const locker=stop({name:"Rescue sail",x:6,y:0,z:-20.5,yaw:0,overview:true},
+      "Look to the right of the lighthouse. The medics left a sign above the green glass.");
+    const trap=stop({name:"Drip trap",x:7.541,y:0,z:-19.5,yaw:0,detailHeight:.182},
+      "How many white stripes are on the red badge above the glass?");
+    const monitor=stop({name:"AI tracker",x:6,y:0,z:-13.5,yaw:Math.PI,overview:true},
+      "The AI scanner has no white stripes. Check the badge on the other side.");
+    const cargo=stop({name:"Cargo line",x:22.3,y:0,z:-14.75,yaw:-Math.PI/2,detailHeight:-.59},
+      "Which case has the same two white stripes?");
+    const held=stop(machine,"The AI still holds the clinic case. Check the marks under the red claw.");
+    const wheel=stop(cover,"The crew fitted a hand wheel to the winch. Find the paddle they used.");
+    const paddle=stop(machine.alternate,"One striped vane is missing. The medics used it to lower the case.");
+    const finish=stop(crew.alternate,"The latch is open. The clinic can take the delivery off the automatic line.");
+    choices[start]=[go("Locker",locker),go("Scan",monitor)];
+    choices[locker]=[go("Badge",trap),go("Scan",monitor)];
+    choices[trap]=[go("Two",cargo),go("Three",monitor)];
+    choices[monitor]=[go("Badge",trap),go("Locker",locker)];
+    choices[cargo]=[go("Left",held),go("Middle",wheel)];
+    choices[held]=[go("Retry",cargo),go("Badge",trap)];
+    choices[wheel]=[go("Vane",paddle),go("Cases",cargo)];
+    choices[paddle]=[go("Unlatch",finish),go("Winch",wheel)];
+    choices[finish]=[go("Replay",start),go("Vane",paddle)];
+    return {start:"Free the case",views,choices};
+  }
   if(world==="melbourne"){
     const views=[],choices=[];
     function stop(pose,text){

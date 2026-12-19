@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Tideprint · Saffron Tideworks
+
+Follow the medics’ two white strokes from the locker glass to the case under the AI claw. The vane explains the hand wheel. **Free the case** stays in Explore and reuses the existing viewpoints at both ends. A wrong badge count shows the scanner. A wrong case shows where to try again. The original Salt walk and both detours stay independent.
+
+Amber 4 could miss both clues at ticks 444 and 445. Paint the approach between the existing diamonds so the marks appear before the crest. An earlier stencil over the flat deck changed 59 actor masks. Keep the paint on the two centre tread plates within 0.25 mm of the steel. The centre disc still hides part of the paint at low angles. Preserve the [side markings](../game/verification/arda-worlds/tideprint/index.html#sight) and [actor checks](../game/verification/arda-worlds/tideprint/motion/tideprint-sight.json).
+
 ### Register · Ink Junction
 
 Use the same four-colour mark beneath the two sheets and above the latch. The sunbird travels with the printers’ warning. The eye belongs to the AI. The two approaches reverse the sheet choice. Keep **Find the bird** inside Explore so ordinary walks and the original press and relay detours remain independent.

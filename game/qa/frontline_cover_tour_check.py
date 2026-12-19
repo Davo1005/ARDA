@@ -68,11 +68,12 @@ def main():
     parser.add_argument('--original', help='Pre-Frontlines server for the historical slider')
     parser.add_argument('--retained', action='store_true',
                         help='Require unchanged Kiln and Saffron screens and already blocked hoist shots in both builds')
-    parser.add_argument('--repainted-kiln', action='store_true',
-                        help='With --retained, expect only Kiln Arcade to change and keep its screens aligned')
+    paint = parser.add_mutually_exclusive_group()
+    paint.add_argument('--repainted-kiln', dest='repainted', action='store_const', const='kiln-arcade')
+    paint.add_argument('--repainted-saffron', dest='repainted', action='store_const', const='saffron-tideworks')
     args = parser.parse_args()
-    if args.repainted_kiln and not args.retained:
-        parser.error('--repainted-kiln requires --retained')
+    if args.repainted and not args.retained:
+        parser.error('Screen repaint checks require --retained')
     args.output.mkdir(exist_ok=True, parents=True)
     rows = []
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
@@ -97,13 +98,13 @@ def main():
             row['before'] = old['revision']
             row['after'] = new['revision']
             row['comparison'] = f'cover-{n:02}.jpg'
-            if args.repainted_kiln:
-                assert (old['revision'] != new['revision']) == (key == 'kiln-arcade'), key
+            if args.repainted:
+                assert (old['revision'] != new['revision']) == (key == args.repainted), key
                 assert row['stop'] == pages[0].evaluate(VISIT, key)['stop'], key
-                if key != 'kiln-arcade':
+                if key != args.repainted:
                     assert old['jpeg'] == new['jpeg'], key
             if key in ('saffron-tideworks', 'kiln-arcade'):
-                if args.repainted_kiln and key == 'kiln-arcade':
+                if key == args.repainted:
                     assert pages[0].evaluate(COVER) == current.evaluate(COVER)
                     row['pictureChanged'] = old['jpeg'] != new['jpeg']
                 elif args.retained:

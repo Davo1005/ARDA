@@ -27,6 +27,39 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Tideprint checks
+
+Use the [two-build setup](#pinwheel-checks) with Register (`fa289fd4`) in `.local-check/old` and Tideprint in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Tideprint with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.
+
+```powershell
+$report = '.local-check/tideprint-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/tideprint'
+$tape = 'game/verification/arda-worlds/brinefall'
+python tools/run_local.py --check-drafts
+python -B game/qa/ParallaxArrivals/run.py before .local-check/old "$report/native" Register --world saffron
+python -B game/qa/ParallaxArrivals/run.py after .local-check/review "$report/native" Tideprint --world saffron
+python -B game/qa/tideprint_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/tideprint_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python game/qa/tideprint_tour_check.py $new "$report/story"
+python game/qa/tideprint_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world saffron-tideworks
+python game/qa/station_walk_check.py $new --world saffron-tideworks --channel chrome --evidence "$report/walk"
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-saffron
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed saffron-tideworks --include-unchanged
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --tideprint
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --tideprint
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --tideprint
+python game/qa/frontline_replay_check.py .local-check/review --world saffron-tideworks --output "$report/performance.json" --scratch "$report/play" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape "$tape/saffron-tideworks.json.gz" --capture-proof "$tape/performance.json" --focus-frame 62 --focus-frame 64 --focus-frame 66 --focus-frame 76 --focus-frame 77 --focus-frame 78
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --saffron-encounters .local-check/review "$report/saffron-rooms.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight saffron-tideworks .local-check/old .local-check/review "$report/sight.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --reedline-return .local-check/review "$report/reedline-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight reedline-conservatory .local-check/old .local-check/review "$report/reedline-sight.json"
+```
+
+The [native notes](../game/qa/ParallaxArrivals/README.md) include the two short openings, held poses and Reedline measurements. Use [Register](#register-checks) and the earlier checks for the other thirteen stories. Check both renderers in the [offline viewer](../game/verification/arda-worlds/tideprint/index.html). Only Saffron Tideworks changes revision. The 11 tracked draft sets are unchanged.
+
 ### Register checks
 
 Use the [two-build setup](#pinwheel-checks) with Slipmark (`7dd8d6ff`) in `.local-check/old` and Register in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Register with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.
