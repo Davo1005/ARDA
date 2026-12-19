@@ -968,7 +968,7 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SAFFRON-LOCKER | Level design · Gameplay QA | [Eight invisible A4 to C3 hits](../../game/verification/arda-worlds/dewpoint/next.json) survive a duel and a full roster. Test the east edge of the locker at (6, −16.5) against the −378, −432 and −450 mm witnesses. Preserve both passages, reverse shots, the latch and the missing vane. |
+| SAFFRON-LOCKER | Level design · Gameplay QA | [Eight invisible A4 to C3 hits](../../game/verification/arda-worlds/dewpoint/next.json) survive a duel and a full roster. Test the east edge of the locker at (6, −16.5) against the −378, −432 and −450 mm witnesses. Preserve both passages, reverse shots, the latch and the missing vane. Begin with the [240 mm rear support trial](../../game/verification/arda-worlds/dewpoint/saffron-pilots.json). Author a visible fitting, check near contact and reversal at z = −17.6, then run dense room and recipient tests. |
 | REEDLINE-CONTACT | Combat design | Replay Cyan 8 vs Amber 6 with Cyan on mark B. The first sight tick moved from 143 to 442. Review the turn in play and protect the freight pocket, every C1 to A7 witness and both deck arrivals. |
 | CINDER-PHONE | Rendering · Gameplay QA | Assess the colour contrast and frame cost of vertical sampling on Cinder at 360 px. Recheck the +324 mm witness, all 380 retained hits and blocked directions. The 800 px image must remain unchanged. |
 | BREAKWATER-LOFT | Level design | Change the fore/aft placement, then reject a candidate immediately if either close approach stops early or any of the seven reciprocal 360 px shots loses its last pixel. |

@@ -1,0 +1,1063 @@
+{
+  "ticket": "CINDER-PHONE",
+  "world": "Cinder Library",
+  "baseline": {
+    "name": "Errata",
+    "commit": "f777ddea",
+    "mapRevision": "c19a8e8db2fdba42f6d60a20bec25b4a180cdc91cab91e3bec0a6c1c9367bce7",
+    "serverSha256": "494e78d562febdb4f96e3eeddfcf552fb310ad607c0e8411a4573bbcf8d26b86",
+    "rendererSha256": "45ef299d8e564fba331d49946eadff290b87b2e03a8bd2e710c83b0ef75da5d9"
+  },
+  "decision": "The vertical 2× scratch experiment recovers every tested narrow-frame C5 recipient. Hold a default rendering change pending real-phone timing and absolute legibility testing. The recovered sample can be as faint as a 3/255 difference in one color channel.",
+  "method": {
+    "geometry": "The proposed scratch renderer uses the same shelf, collisions, camera, scene, actor rigs, shaders, projection, visibility culling and normal depth test. At logical widths up to 400 px it doubles WebGL backing-buffer height, retains the logical projection and downsamples the complete geometry layer using browser Canvas smoothing (medium). Wider frames use the original rendering path. There is no per-actor edge manipulation.",
+    "fixture": "Each shot was fired from its published seat in the original Errata server. Native damage and identity were read from the room after one pulse. Matched reference photos and masks use the same shooter yaw and stance. The 32 previously flagged offsets include 16 standing and 16 crouched shooter cases with the receiver standing. Full and duel rooms, with Wayfinder/Fitter/Signal on the two measured seats, are included; other occupied seats use Wayfinder.",
+    "tiers": "High, Balanced and Low independently measured at 360×204 and 800×450. Occupied/clear-depth masks within each case have equal pixel counts, summed and peak alpha, and half-coverage count at all three tiers. Wide before/after has identical values on every such measurement.",
+    "color": "Render normal visible actors and repeat without C5 at the same pose. On the native actor-mask samples, measure the largest RGB difference and Rec.709 weighted 8-bit luma difference. The mask is measurement only.",
+    "originalWitness": "A7 to C5 standing, signed +.324 m, yaw -2.5138104630922684. Published Errata traced the occlusion to the shelf frontline-screen-1.",
+    "additionalProtections": "All 380 previously damaging Wayfinder angles from four surviving directions, plus seven blocked directional controls, including C5 to A7. These samples total 636 after model and roster variants."
+  },
+  "outcomesByDirection": {
+    "a2>c7": {
+      "nativeTrials": 120,
+      "damagedActualRecipient": 120,
+      "hidden360Before": 0,
+      "hidden360After": 0,
+      "newlyHidden360": 0,
+      "visible800Both": 120
+    },
+    "a4>c7": {
+      "nativeTrials": 52,
+      "damagedActualRecipient": 52,
+      "hidden360Before": 0,
+      "hidden360After": 0,
+      "newlyHidden360": 0,
+      "visible800Both": 52
+    },
+    "c7>a2": {
+      "nativeTrials": 120,
+      "damagedActualRecipient": 120,
+      "hidden360Before": 0,
+      "hidden360After": 0,
+      "newlyHidden360": 0,
+      "visible800Both": 120
+    },
+    "a7>c5": {
+      "nativeTrials": 248,
+      "damagedActualRecipient": 248,
+      "hidden360Before": 172,
+      "hidden360After": 0,
+      "newlyHidden360": 0,
+      "visible800Both": 248
+    },
+    "c5>a7": {
+      "nativeTrials": 48,
+      "damagedActualRecipient": 0,
+      "hidden360Before": 48,
+      "hidden360After": 48,
+      "newlyHidden360": 0,
+      "visible800Both": 0
+    },
+    "a6>c8": {
+      "nativeTrials": 8,
+      "damagedActualRecipient": 0,
+      "hidden360Before": 8,
+      "hidden360After": 8,
+      "newlyHidden360": 0,
+      "visible800Both": 0
+    },
+    "c8>a6": {
+      "nativeTrials": 8,
+      "damagedActualRecipient": 0,
+      "hidden360Before": 8,
+      "hidden360After": 8,
+      "newlyHidden360": 0,
+      "visible800Both": 0
+    },
+    "a6>c7": {
+      "nativeTrials": 8,
+      "damagedActualRecipient": 0,
+      "hidden360Before": 8,
+      "hidden360After": 8,
+      "newlyHidden360": 0,
+      "visible800Both": 0
+    },
+    "c7>a6": {
+      "nativeTrials": 8,
+      "damagedActualRecipient": 0,
+      "hidden360Before": 8,
+      "hidden360After": 8,
+      "newlyHidden360": 0,
+      "visible800Both": 0
+    },
+    "c1>a1": {
+      "nativeTrials": 8,
+      "damagedActualRecipient": 0,
+      "hidden360Before": 8,
+      "hidden360After": 8,
+      "newlyHidden360": 0,
+      "visible800Both": 0
+    },
+    "a1>c1": {
+      "nativeTrials": 8,
+      "damagedActualRecipient": 0,
+      "hidden360Before": 8,
+      "hidden360After": 8,
+      "newlyHidden360": 0,
+      "visible800Both": 0
+    }
+  },
+  "nativeAndMaskTrials": 636,
+  "witnessGroups": {
+    "wayfinder/occupied": {
+      "total": 32,
+      "visibleBefore360": 0,
+      "visibleAfter360": 32,
+      "visibleAt800Both": 32
+    },
+    "wayfinder/duel": {
+      "total": 32,
+      "visibleBefore360": 0,
+      "visibleAfter360": 32,
+      "visibleAt800Both": 32
+    },
+    "fitter/occupied": {
+      "total": 32,
+      "visibleBefore360": 9,
+      "visibleAfter360": 32,
+      "visibleAt800Both": 32
+    },
+    "fitter/duel": {
+      "total": 32,
+      "visibleBefore360": 9,
+      "visibleAfter360": 32,
+      "visibleAt800Both": 32
+    },
+    "signal/occupied": {
+      "total": 32,
+      "visibleBefore360": 1,
+      "visibleAfter360": 32,
+      "visibleAt800Both": 32
+    },
+    "signal/duel": {
+      "total": 32,
+      "visibleBefore360": 1,
+      "visibleAfter360": 32,
+      "visibleAt800Both": 32
+    }
+  },
+  "coverageScalePilot": {
+    "outOf32PerOccupiedModel": {
+      "1x": {
+        "wayfinder": 0,
+        "fitter": 9,
+        "signal": 1
+      },
+      "2h": {
+        "wayfinder": 22,
+        "fitter": 15,
+        "signal": 14
+      },
+      "3h": {
+        "wayfinder": 21,
+        "fitter": 16,
+        "signal": 13
+      },
+      "2xy": {
+        "wayfinder": 32,
+        "fitter": 32,
+        "signal": 32
+      },
+      "2v": {
+        "wayfinder": 32,
+        "fitter": 32,
+        "signal": 32
+      },
+      "1.5v": {
+        "wayfinder": 32,
+        "fitter": 32,
+        "signal": 27
+      },
+      "1.5xy": {
+        "wayfinder": 32,
+        "fitter": 32,
+        "signal": 31
+      },
+      "1.5x2": {
+        "wayfinder": 32,
+        "fitter": 32,
+        "signal": 32
+      }
+    },
+    "legend": "1x=native; 2h/3h=horizontal only; 2v/1.5v=vertical only; 2xy/1.5xy=uniform; 1.5x2=1.5 horizontal and 2 vertical."
+  },
+  "color": {
+    "96FullRoomWitnessesVertical2x": [
+      "minimum",
+      "median",
+      "maximum"
+    ],
+    "peakRgbDelta8bit": [
+      3,
+      15.0,
+      31
+    ],
+    "peakLumaDelta8bit": [
+      2.78,
+      12.455,
+      24.91
+    ],
+    "strongestSinglePixelCoverage8bit": [
+      21,
+      21.0,
+      64
+    ],
+    "summedSubpixelCoverage8bit": [
+      31,
+      62.0,
+      159
+    ],
+    "standingWayfinder324mm": {
+      "baseline": {
+        "peakChannel": 0,
+        "peakLuma": 0,
+        "exposed": 0,
+        "sumAlpha": 0,
+        "maxAlpha": 0
+      },
+      "vertical2x": {
+        "peakChannel": 15,
+        "peakLuma": 10.77,
+        "exposed": 5,
+        "sumAlpha": 33,
+        "maxAlpha": 21
+      },
+      "desktop": {
+        "peakChannel": 58,
+        "peakLuma": 51.15,
+        "exposed": 5,
+        "sumAlpha": 258,
+        "maxAlpha": 64
+      }
+    }
+  },
+  "individualWitnesses": {
+    "values": [
+      "360 native exposed pixels",
+      "360 after exposed pixels",
+      "800 exposed pixels (same before and after)",
+      "max normal-color channel difference / 255 at 360 after"
+    ],
+    "cases": {
+      "a7>c5/SS/14": {
+        "offsetM": 0.324,
+        "trueChordOffset": false,
+        "wayfinder": [
+          0,
+          5,
+          5,
+          15
+        ],
+        "fitter": [
+          0,
+          5,
+          4,
+          20
+        ],
+        "signal": [
+          0,
+          5,
+          4,
+          5
+        ]
+      },
+      "a7>c5/SS/16": {
+        "offsetM": 0.432,
+        "trueChordOffset": false,
+        "wayfinder": [
+          0,
+          8,
+          6,
+          24
+        ],
+        "fitter": [
+          1,
+          4,
+          4,
+          15
+        ],
+        "signal": [
+          0,
+          4,
+          4,
+          15
+        ]
+      },
+      "a7>c5/SS/89": {
+        "offsetM": 0.28,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          4,
+          6,
+          31
+        ],
+        "fitter": [
+          1,
+          4,
+          4,
+          19
+        ],
+        "signal": [
+          0,
+          4,
+          4,
+          22
+        ]
+      },
+      "a7>c5/SS/91": {
+        "offsetM": 0.3,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          7,
+          5,
+          16
+        ],
+        "fitter": [
+          0,
+          5,
+          4,
+          21
+        ],
+        "signal": [
+          0,
+          5,
+          3,
+          5
+        ]
+      },
+      "a7>c5/SS/92": {
+        "offsetM": 0.31,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          5,
+          5,
+          15
+        ],
+        "fitter": [
+          0,
+          5,
+          4,
+          17
+        ],
+        "signal": [
+          0,
+          5,
+          3,
+          5
+        ]
+      },
+      "a7>c5/SS/93": {
+        "offsetM": 0.32,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          5,
+          6,
+          15
+        ],
+        "fitter": [
+          0,
+          5,
+          5,
+          20
+        ],
+        "signal": [
+          0,
+          5,
+          4,
+          5
+        ]
+      },
+      "a7>c5/SS/97": {
+        "offsetM": 0.36,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          6,
+          6,
+          13
+        ],
+        "fitter": [
+          0,
+          4,
+          4,
+          5
+        ],
+        "signal": [
+          0,
+          4,
+          4,
+          5
+        ]
+      },
+      "a7>c5/SS/98": {
+        "offsetM": 0.37,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          6,
+          5,
+          17
+        ],
+        "fitter": [
+          0,
+          4,
+          3,
+          6
+        ],
+        "signal": [
+          0,
+          6,
+          3,
+          13
+        ]
+      },
+      "a7>c5/SS/100": {
+        "offsetM": 0.39,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          6,
+          7,
+          15
+        ],
+        "fitter": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "signal": [
+          0,
+          6,
+          4,
+          14
+        ]
+      },
+      "a7>c5/SS/101": {
+        "offsetM": 0.4,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          6,
+          5,
+          11
+        ],
+        "fitter": [
+          0,
+          4,
+          5,
+          6
+        ],
+        "signal": [
+          0,
+          6,
+          4,
+          11
+        ]
+      },
+      "a7>c5/SS/102": {
+        "offsetM": 0.41,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          6,
+          5,
+          17
+        ],
+        "fitter": [
+          1,
+          4,
+          4,
+          8
+        ],
+        "signal": [
+          0,
+          4,
+          2,
+          8
+        ]
+      },
+      "a7>c5/SS/103": {
+        "offsetM": 0.42,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          8,
+          4,
+          22
+        ],
+        "fitter": [
+          1,
+          4,
+          3,
+          27
+        ],
+        "signal": [
+          0,
+          4,
+          2,
+          19
+        ]
+      },
+      "a7>c5/SS/104": {
+        "offsetM": 0.43,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          8,
+          7,
+          23
+        ],
+        "fitter": [
+          1,
+          4,
+          4,
+          16
+        ],
+        "signal": [
+          0,
+          4,
+          5,
+          16
+        ]
+      },
+      "a7>c5/SS/105": {
+        "offsetM": 0.44,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          4,
+          5,
+          24
+        ],
+        "fitter": [
+          1,
+          4,
+          3,
+          17
+        ],
+        "signal": [
+          0,
+          4,
+          4,
+          17
+        ]
+      },
+      "a7>c5/SS/106": {
+        "offsetM": 0.45,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          4,
+          5,
+          22
+        ],
+        "fitter": [
+          1,
+          4,
+          4,
+          14
+        ],
+        "signal": [
+          0,
+          4,
+          3,
+          17
+        ]
+      },
+      "a7>c5/SS/108": {
+        "offsetM": 0.44999,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          4,
+          5,
+          22
+        ],
+        "fitter": [
+          1,
+          4,
+          4,
+          14
+        ],
+        "signal": [
+          0,
+          4,
+          3,
+          17
+        ]
+      },
+      "a7>c5/CS/14": {
+        "offsetM": 0.324,
+        "trueChordOffset": false,
+        "wayfinder": [
+          0,
+          8,
+          6,
+          15
+        ],
+        "fitter": [
+          0,
+          6,
+          4,
+          14
+        ],
+        "signal": [
+          0,
+          8,
+          5,
+          17
+        ]
+      },
+      "a7>c5/CS/16": {
+        "offsetM": 0.432,
+        "trueChordOffset": false,
+        "wayfinder": [
+          0,
+          4,
+          7,
+          12
+        ],
+        "fitter": [
+          0,
+          4,
+          4,
+          23
+        ],
+        "signal": [
+          0,
+          4,
+          4,
+          10
+        ]
+      },
+      "a7>c5/CS/89": {
+        "offsetM": 0.28,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          8,
+          7,
+          17
+        ],
+        "fitter": [
+          0,
+          4,
+          4,
+          28
+        ],
+        "signal": [
+          0,
+          8,
+          4,
+          17
+        ]
+      },
+      "a7>c5/CS/92": {
+        "offsetM": 0.31,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          8,
+          5,
+          16
+        ],
+        "fitter": [
+          0,
+          6,
+          4,
+          15
+        ],
+        "signal": [
+          0,
+          8,
+          4,
+          18
+        ]
+      },
+      "a7>c5/CS/93": {
+        "offsetM": 0.32,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          8,
+          7,
+          15
+        ],
+        "fitter": [
+          0,
+          6,
+          4,
+          14
+        ],
+        "signal": [
+          0,
+          8,
+          5,
+          17
+        ]
+      },
+      "a7>c5/CS/94": {
+        "offsetM": 0.33,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          14,
+          4,
+          17
+        ],
+        "fitter": [
+          1,
+          6,
+          2,
+          15
+        ],
+        "signal": [
+          1,
+          8,
+          3,
+          16
+        ]
+      },
+      "a7>c5/CS/95": {
+        "offsetM": 0.34,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          8,
+          4,
+          16
+        ],
+        "fitter": [
+          0,
+          6,
+          3,
+          15
+        ],
+        "signal": [
+          0,
+          8,
+          3,
+          16
+        ]
+      },
+      "a7>c5/CS/96": {
+        "offsetM": 0.35,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          5,
+          4,
+          16
+        ],
+        "fitter": [
+          0,
+          7,
+          3,
+          15
+        ],
+        "signal": [
+          0,
+          5,
+          3,
+          16
+        ]
+      },
+      "a7>c5/CS/97": {
+        "offsetM": 0.36,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          5,
+          6,
+          12
+        ],
+        "fitter": [
+          0,
+          7,
+          4,
+          12
+        ],
+        "signal": [
+          0,
+          5,
+          4,
+          12
+        ]
+      },
+      "a7>c5/CS/98": {
+        "offsetM": 0.37,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          5,
+          5,
+          16
+        ],
+        "fitter": [
+          0,
+          7,
+          3,
+          19
+        ],
+        "signal": [
+          0,
+          5,
+          3,
+          16
+        ]
+      },
+      "a7>c5/CS/101": {
+        "offsetM": 0.4,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          4,
+          6,
+          5
+        ],
+        "fitter": [
+          0,
+          6,
+          4,
+          12
+        ],
+        "signal": [
+          0,
+          4,
+          5,
+          3
+        ]
+      },
+      "a7>c5/CS/102": {
+        "offsetM": 0.41,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          4,
+          5,
+          6
+        ],
+        "fitter": [
+          0,
+          6,
+          3,
+          15
+        ],
+        "signal": [
+          0,
+          4,
+          3,
+          5
+        ]
+      },
+      "a7>c5/CS/104": {
+        "offsetM": 0.43,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          8,
+          7,
+          11
+        ],
+        "fitter": [
+          0,
+          4,
+          4,
+          19
+        ],
+        "signal": [
+          0,
+          4,
+          4,
+          8
+        ]
+      },
+      "a7>c5/CS/105": {
+        "offsetM": 0.44,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          4,
+          5,
+          11
+        ],
+        "fitter": [
+          0,
+          4,
+          3,
+          18
+        ],
+        "signal": [
+          0,
+          4,
+          4,
+          11
+        ]
+      },
+      "a7>c5/CS/106": {
+        "offsetM": 0.45,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          8,
+          6,
+          12
+        ],
+        "fitter": [
+          0,
+          4,
+          4,
+          19
+        ],
+        "signal": [
+          0,
+          8,
+          3,
+          12
+        ]
+      },
+      "a7>c5/CS/108": {
+        "offsetM": 0.44999,
+        "trueChordOffset": true,
+        "wayfinder": [
+          0,
+          8,
+          6,
+          12
+        ],
+        "fitter": [
+          0,
+          4,
+          4,
+          19
+        ],
+        "signal": [
+          0,
+          8,
+          3,
+          14
+        ]
+      }
+    }
+  },
+  "desktopRenderingCost": {
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "nativeMultisampling": 4,
+    "method": "Chrome, occupied 16-seat native world with deterministic small camera turns. Each of eight paired batches alternates treatment order, warms four frames and records eight timed frames. Every timed sample synchronizes one WebGL pixel and one Canvas pixel after drawing. Timings include raster, resolve and readback and do not purport to be presentation cadence.",
+    "tiers": {
+      "high": {
+        "baseline": {
+          "frames": 64,
+          "medianMs": 4.95,
+          "p95Ms": 7.9,
+          "drawCallsMinMax": [
+            235,
+            235
+          ],
+          "verticesMinMax": [
+            297009,
+            297009
+          ]
+        },
+        "vertical2x": {
+          "frames": 64,
+          "medianMs": 6.55,
+          "p95Ms": 10.4,
+          "drawCallsMinMax": [
+            235,
+            235
+          ],
+          "verticesMinMax": [
+            297009,
+            297009
+          ]
+        },
+        "drawsAndVerticesExactAcrossAllPairedFrames": true
+      },
+      "balanced": {
+        "baseline": {
+          "frames": 64,
+          "medianMs": 4.85,
+          "p95Ms": 8.3,
+          "drawCallsMinMax": [
+            235,
+            235
+          ],
+          "verticesMinMax": [
+            297009,
+            297009
+          ]
+        },
+        "vertical2x": {
+          "frames": 64,
+          "medianMs": 6.9,
+          "p95Ms": 12.2,
+          "drawCallsMinMax": [
+            235,
+            235
+          ],
+          "verticesMinMax": [
+            297009,
+            297009
+          ]
+        },
+        "drawsAndVerticesExactAcrossAllPairedFrames": true
+      },
+      "low": {
+        "baseline": {
+          "frames": 64,
+          "medianMs": 4.95,
+          "p95Ms": 7.8,
+          "drawCallsMinMax": [
+            235,
+            235
+          ],
+          "verticesMinMax": [
+            297009,
+            297009
+          ]
+        },
+        "vertical2x": {
+          "frames": 64,
+          "medianMs": 5.9,
+          "p95Ms": 8.9,
+          "drawCallsMinMax": [
+            235,
+            235
+          ],
+          "verticesMinMax": [
+            297009,
+            297009
+          ]
+        },
+        "drawsAndVerticesExactAcrossAllPairedFrames": true
+      }
+    }
+  },
+  "limits": [
+    "All evidence is from this WebGL scene on a desktop Intel GPU. No physical handset, Canvas software-renderer study, thermal run or human recognition test.",
+    "Fractionally covered pixels show real geometry but can remain too weak to identify unaided. The 360×408 trial doubles world-buffer pixels and changes other fine edges across the narrow scene.",
+    "No physics, layout or navigation data changed. Signed traversal circuits were not rerun because this was a browser-local rendering experiment.",
+    "Checks cover all 32 prior misses and the 636 stated fixtures, not every free camera or animation."
+  ],
+  "photo": {
+    "file": "phone.jpg",
+    "sha256": "3f38a86096e4fa91169526b14bb65da02f15801a59d0ab06706dbbb6313adffd",
+    "caption": "A7 looking at C5, Wayfinder standing at +324 mm. Native 360, vertical supersampling resolved to 360, and native 800, each with an unretouched enlargement of the marked region. Five exposed output pixels at each of the latter sizes have different coverage and color."
+  }
+}

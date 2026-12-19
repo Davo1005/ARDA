@@ -41,4 +41,8 @@ Across the [24-world survey](survey.json), 208,896 shots per release produced 20
 
 ## Follow-up
 
-[Saffron Tideworks](next.json) has eight A4 to C3 shots that still hit a hidden player at both sizes in a duel and a full room. Inspect the east end of the locker and the reverse path. The [Cinder Library phone study](cinder-phone.json) is experimental. The [native shots and coverage samples](cinder-coverage.json) include the original masked views and a scratch trial. Extra vertical samples recovered very faint pixels at the edge of the shelf and remain outside the player build.
+[Saffron Tideworks](next.json) has eight A4 to C3 shots that still hit a hidden player at both sizes in a duel and a full room. Inspect the east end of the locker and the reverse path.
+
+[Three collision trials](saffron-pilots.json) used separate copies of Dewpoint. The 93 mm extension also blocked 32 previously visible Wayfinder shots. A 275 mm support behind the locker preserved those shots but forced all four guided circuits to replan. With the 240 mm rear fitting the same 32 door runs, four guided circuits and two bot patrols matched exactly. Each of three models lost only the eight A4 to C3 hits on the 17-offset sweep. Moving sight screened 242 of 92,160 samples with no new exposure or movement changes. These are candidates for the next map pass. The playable locker is unchanged. Check close approaches, the outer angle and final pixels before release.
+
+The [Cinder Library phone study](cinder-phone.json) is experimental. The [native shots and coverage samples](cinder-coverage.json) include pixel counts for the original views and a scratch trial. Extra vertical samples recovered very faint pixels at the edge of the shelf and remain outside the player build. In the [desktop study](cinder-study.json), median draw and readback time rose by 0.95 to 2.05 ms. The faintest target changed a colour channel by 3 out of 255.
