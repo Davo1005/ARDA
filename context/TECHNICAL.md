@@ -27,6 +27,44 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Ferryman checks
+
+Reproduce [Send water](../game/verification/arda-worlds/ferryman/README.md) with the [two-build setup](#pinwheel-checks). Use Rekindle (`375aee0c`) in `.local-check/old` and Ferryman in `.local-check/review`. Keep local profiles separate. Use the .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. Run these checks from the Ferryman checkout.
+
+```powershell
+$report = '.local-check/ferryman-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+node game/qa/guided_walk_exit_check.mjs
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot --baseline .local-check/old/wwwroot
+python game/qa/station_walk_check.py $new --world tideglass-works --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+python game/qa/TideglassArrivals/run.py before .local-check/old "$report/native" Rekindle
+python game/qa/TideglassArrivals/run.py after .local-check/review "$report/native" Ferryman
+python -B game/qa/ferryman_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world tideglass-works
+python game/qa/ferryman_check.py $old $new "$report/art"
+python game/qa/ferryman_tour_check.py $new "$report/story"
+python game/qa/ferryman_passage_check.py $new "$report/passage"
+python game/qa/tideglass_flasks_check.py $old $new "$report/fixtures"
+python game/qa/rekindle_tour_check.py $new "$report/rekindle-story"
+python game/qa/rekindle_fire_check.py $new "$report/fire"
+python game/qa/sounding_tour_check.py $new "$report/sounding-story"
+python game/qa/handline_tour_check.py $new "$report/handline-story"
+python game/qa/goldleaf_tour_check.py $new "$report/goldleaf-story"
+python game/qa/downbeat_tour_check.py $new "$report/downbeat-story"
+python game/qa/quill_tour_check.py $new "$report/quill-story"
+python game/qa/watchglass_tour_check.py $new "$report/breakwater"
+python game/qa/sidelight_timings.py $old $new "$report/inspection.json" --flaskline
+python game/qa/frontline_replay_check.py .local-check/review --world tideglass-works --output "$report/performance.json" --scratch "$report/play" --toggle-multi-draw --fixed-range-audit --rounds 2 --block-frames 12 --check-load
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --tideglass-encounters .local-check/review "$report/tideglass-rooms.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --tideglass-return .local-check/review "$report/tideglass-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight tideglass-works .local-check/old .local-check/review "$report/sight.json"
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+Use [the Tideglass runners](../game/qa/TideglassArrivals/README.md) before the moving silhouettes. The optional wheel walks use the same Wayfinder movement. The [quay controls](../game/verification/arda-worlds/ferryman/index.html#passage) compare the initial pool, loading, mid-channel and arrival at both magnifications. The [bridge viewer](../game/verification/arda-worlds/ferryman/ramps.html#53) works from a local file. For cross-map checks compare crew and machine cameras to the previous release and cover cameras to the retained set. The historical Capstan district pictures remain valid. Its early cover headings have changed.
+
 ### Rekindle checks
 
 Reproduce [Light a kiln](../game/verification/arda-worlds/rekindle/README.md) with the [two-build setup](#pinwheel-checks). Use Sounding (`a183d08c`) in `.local-check/old` and Rekindle in `.local-check/review`. Keep local profiles separate. Use the .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. Run these checks from the Rekindle checkout.
@@ -55,8 +93,8 @@ python game/qa/quill_tour_check.py $new "$report/quill-story"
 python game/qa/watchglass_tour_check.py $new "$report/breakwater"
 python game/qa/sidelight_timings.py $old $new "$report/inspection.json" --eastwind
 python game/qa/frontline_replay_check.py .local-check/review --world gyumri --output "$report/performance.json" --scratch "$report/play" --toggle-multi-draw --fixed-range-audit --rounds 2 --block-frames 12 --check-load
-dotnet run -c Release --project game/qa/BotNavigationChecks -- --coalclay-encounters .local-check/review "$report/breakwater-rooms.json"
-dotnet run -c Release --project game/qa/BotNavigationChecks -- --coalclay-return .local-check/review "$report/breakwater-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --coalclay-encounters .local-check/review "$report/coalclay-rooms.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --coalclay-return .local-check/review "$report/coalclay-return.json"
 dotnet run -c Release --project game/qa/BotNavigationChecks -- --coalclay-approaches .local-check/review game/verification/arda-worlds/rekindle/coalclay-races.json "$report/coalclay-approaches.json"
 dotnet run -c Release --project game/qa/BotNavigationChecks -- --coalclay-turn .local-check/review "$report/coalclay-turns.json"
 dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight gyumri .local-check/old .local-check/review "$report/sight.json"

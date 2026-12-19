@@ -457,7 +457,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       const followingStory=progress?.storyStep!=null;
-      for(const key of ["repair","haul","signal","kiln"]){
+      for(const key of ["repair","haul","signal","kiln","ferry"]){
         const badge=element("inspect-"+key);
         const stage=followingStory && progress.departure?.destination?.[key];
         if(stage)badge.dataset.stage=stage;
@@ -501,6 +501,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       }
       if(detail?.kiln==="fired"){
         view={...view,kilnFired:true,kilnStill:motionPreference.matches};
+      }
+      if(detail?.ferry==="load" || detail?.ferry==="safe" || detail?.ferry==="tow"){
+        const elapsed=now-current.frontline.departure.started;
+        const travel=detail.ferry==="safe" || motionPreference.matches ? 1 : Math.min(1,Math.max(0,elapsed/3600));
+        view={...view,flaskTravel:detail.ferry==="load" ? 0 : travel};
       }
       applyEdgeSetting(inspectionArena);
       inspectionArena.render(view,[own],pose.yaw,now,false);
@@ -635,7 +640,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           // detail level on leaving the comparison, even after a retry.
           const closeUp=progress?.resumeZoom ?? (!progress || inspectionArena.exploreMagnified);
           const resumeZoom=destination.overview ? closeUp : undefined;
-          visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,resumeZoom,departure:{destination}});
+          visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,resumeZoom,departure:{destination,started:performance.now()}});
           setMagnification(destination.overview ? false : closeUp);
           focusInspectionAfterTravel();
         };

@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 19 · Rekindle**։ Շարունակիր GitHub-ի `main` ճյուղից։ Խաղում կա 24 քարտեզ, 20 քայլարշավ, 6 քարտեզում ինտերակտիվ պատմություններ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներն ու սահմանափակումները](../game/verification/arda-worlds/rekindle/README.md)։ [Համեմատել վառարանների հին ու նոր տեսքը և բոլոր 24 քարտեզների մեկնարկները](../game/verification/arda-worlds/rekindle/index.html)։
+**2026 թ. դեկտեմբերի 19 · Ferryman**։ Շարունակիր GitHub-ի `main` ճյուղից։ Խաղում կա 24 քարտեզ, 20 քայլարշավ, 7 քարտեզում ինտերակտիվ պատմություններ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներն ու սահմանափակումները](../game/verification/arda-worlds/ferryman/README.md)։ [Համեմատել ջրանցքի հին ու նոր տեսքը և բոլոր 24 քարտեզների մեկնարկները](../game/verification/arda-worlds/ferryman/index.html)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր ու բացիր [Coalclay-ը](http://127.0.0.1:5081/?world=gyumri)։ Առանց հաշվի ընտրիր **Skip trailer → Explore world → Light a kiln**։ **Find key → Trace power → Follow reel** կոճակներով գտիր բրուտների փետուրի նշանը։ Համեմատիր արտաքին դռները, ընտրիր նշանով վառարանն ու սեղմիր **Turn key**։ **See all three** կոճակով կտեսնես երեք վառարանները միասին։ **Close vents** կոճակը մարում է կրակը։ Առանձին քայլարշավը բացվում է **Courtyard walk** կոճակով։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր ու բացիր [Tideglass Works-ը](http://127.0.0.1:5081/?world=tideglass-works)։ Առանց հաշվի ընտրիր **Skip trailer → Explore world → Send water**։ **Find loop → Read gauge → Track rope** քայլերով գտիր ջրատարների նշանը։ Ընտրիր **Tow line → Three drops → Send pair**։ Երկու ջրամանները կհասնեն դարպասի տակ սպասող երրորդին։ **Check seals** կոճակով անմիջապես կտեսնես արդյունքը։ **Gauge walk** կոճակը բացում է առանձին քայլարշավը։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,11 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Համադրիր Git-ն ու տեղական խաղը։ Սկսիր TIDEGLASS-FLASKS-ից։ Օգնիր մարդկանց խմելու ջուրը կիսաբաց դարպասի տակով հասցնել մյուս ափ։ Պահպանիր խաղի կանոնները, երկու թիմերի անցումները, 20 քայլարշավներն ու վեց քարտեզների պատմությունները։ Նոր նյութերում օգտագործիր հորինված տեղանուններ։ Ֆոնն ու քայլերը լուռ պահիր մինչև խաղացողը միացնի։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Համադրիր Git-ն ու տեղական խաղը։ Սկսիր KESTREL-RESCUE-ից։ Օգնիր փրկարարներին լույսի կարճ, երկար ու կարճ ազդանշանով կապ հաստատել կանգնած խցիկի հետ։ Պահպանիր խաղի կանոնները, երկու թիմերի անցումները, 20 քայլարշավներն ու յոթ քարտեզների պատմությունները։ Նոր նյութերում օգտագործիր հորինված տեղանուններ։ Ֆոնն ու քայլերը լուռ պահիր մինչև խաղացողը միացնի։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը՝ [Tideglass Works](http://127.0.0.1:5081/?world=tideglass-works)։** [128 մեկնարկում](../game/verification/arda-worlds/rekindle/index.html#17) Cyan-ն առաջինն է հասել 56 անգամ, Amber-ը՝ 72։ Երկու թիմերի [անցումներն ու բոտերի ուղիները](../game/verification/arda-worlds/rekindle/tideglass-return.json) և [տեսանելիությունը](../game/verification/arda-worlds/rekindle/tideglass-sight.json) ստուգված են։ Միայն ժամանակների տարբերության հիման վրա մեկնարկներն ու ծածկերը մի փոխիր։
+**Հաջորդը՝ [Kestrel Cableway](http://127.0.0.1:5081/?world=kestrel-cableway)։** [128 մեկնարկում](../game/verification/arda-worlds/ferryman/index.html#kestrel-cableway) Cyan-ն առաջինն է հասել 56 անգամ, Amber-ը՝ 72։ Նպատակակետերը փոխելիս երկու զույգի դեպքում հերթականությունը փոխվում է։ Համեմատիր Cyan 4 / Amber 5 ու Cyan 2 / Amber 3 զույգերը։ [Երկու թիմերի անցումներն ու բոտերի ուղիները](../game/verification/arda-worlds/ferryman/kestrel-return.json) և [տեսանելիությունը](../game/verification/arda-worlds/ferryman/kestrel-sight.json) ստուգված են։
+
+**[Tideglass-ի երկու երթուղիները](../game/verification/arda-worlds/ferryman/ramps.html#53)։** Cyan 5-ը դեպի B անցնում է 39 սմ ավելի երկար ճանապարհ, բայց տեղ է հասնում 2,12 վրկ շուտ։ [Անիվի մոտ](../game/verification/arda-worlds/ferryman/index.html#wheel) 11-րդ քայլին մարմնի կենտրոնն արդեն ծածկված է, ուրվագիծը մասամբ երևում է մինչև 14-րդ քայլը։ [Ստուգումների հրամանները](TECHNICAL.md#ferryman-checks)։ Հպումը փորձարկվել է Chrome-ի նմանակմամբ։ Իրական հեռախոսով ու արտաքին ցանցով դեռ պետք է ստուգել։
 
 **[Coalclay-ի երկու թեքահարթակները](../game/verification/arda-worlds/rekindle/step.html)։** Ընտրիր **Amber shortcut**։ Cyan 5-ի դեմ Amber 7-ն արևելքից տեղ է հասնում 0.72 վրկ շուտ, իսկ խաղացողներն իրար տեսնում են 2.10 վրկ ուշ։ [Վառարանի համեմատություն](../game/verification/arda-worlds/rekindle/index.html#burn) և [ստուգումների հրամաններ](TECHNICAL.md#rekindle-checks)։ Հպումը փորձարկվել է Chrome-ի նմանակմամբ։ Իրական հեռախոսով ու արտաքին ցանցով դեռ պետք է ստուգել։
 

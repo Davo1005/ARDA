@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Ferryman · Tideglass Works
+
+Let the crew win back a working tow line even while the AI gripper holds the brass tag. Place three drop marks over the wheel and the raised gate. Keep the old middle flask in place and bring two separate carriers alongside it in Explore. A visitor can retry either choice, rewind, or go straight to the three seals. Reduced motion skips the crossing. Keep the markers inside the old fixtures and the moving carriers beyond the playable quay.
+
+Preserve the [current wheel cover](../game/verification/arda-worlds/ferryman/index.html#wheel). At tick 11 the torso line is blocked while part of the body remains visible. Keep the [four mark-dependent arrival changes](../game/verification/arda-worlds/ferryman/ramps.html#53) as timing controls. The test measures deck arrival without damage. [Results and limits](../game/verification/arda-worlds/ferryman/README.md).
+
 ### Rekindle · Coalclay
 
 Let the visitor restore one potters’ kiln by reading the mended jar, the AI charger and the feather key. Only the Explore camera can show fire. Closing the vents, leaving the story or changing maps clears it. Keep the kilns cold during play. Use depth-tested faces so the door bars still screen the flame. Pause the flicker for reduced motion. Show both outer doors at 1× for the comparison and restore the visitor’s zoom on the next detail.

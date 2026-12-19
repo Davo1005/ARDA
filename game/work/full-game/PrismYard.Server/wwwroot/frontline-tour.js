@@ -659,6 +659,42 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="tideglass-works"){
+    const opening=machine.alternate;
+    const leaf=(name,x)=>({...opening,name,detailHeight:1.21,yaw:Math.atan2(x-opening.x,-72-opening.z)});
+    const float=leaf("Water carriers",1.32);
+    const scenes={
+      pump:[crew,"seal","Three flasks for the far bank. Find the loop that holds the crew’s drinking water."],
+      cord:[crew.alternate,"rope","The middle flask has a loop of pale cord. Check the water level before you tie on."],
+      wheel:[cover,"gauge","The brass pointer marks safe water. Remember the three drops above the wheel."],
+      clamp:[machine,"cut","The AI gripper caught the brass tag. What can still carry the water?"],
+      jam:[machine,"snag","The drive has seized. The loop on the middle flask is still intact."],
+      gate:[opening,"gate","One flask is already across. Which gate has the crew’s mark above it?"],
+      blocked:[leaf("Closed gate",-5.32),"snag","The mint stripes touch the water. Look for the three drops above the other gate."],
+      ready:[float,"load","The middle flask anchors the line. The two outer flasks are ready to go."],
+      sail:[float,"tow","The carriers haul on the pale cord. Follow the two wakes to the raised gate."],
+      safe:[float,"safe","Three gold seals under the gate. The far bank has drinking water for the night."]
+    };
+    const names=Object.keys(scenes);
+    const views=Object.values(scenes).map(([view,ferry,detail])=>({
+      ...view,ferry,arrivalClue:view.name+" · "+detail
+    }));
+    const go=(label,name)=>({label,step:names.indexOf(name)});
+    const again=go("New run","pump"),compare=go("Both gates","gate");
+    const choices={
+      pump:[go("Find loop","cord")],
+      cord:[go("Read gauge","wheel")],
+      wheel:[go("Track rope","clamp"),go("Check loop","cord")],
+      clamp:[go("Tow line","gate"),go("Drive arm","jam")],
+      jam:[go("Try again","clamp")],
+      gate:[go("Three drops","ready"),go("Mint bars","blocked")],
+      blocked:[compare],
+      ready:[go("Send pair","sail"),compare],
+      sail:[go("Check seals","safe"),go("Rewind","ready")],
+      safe:[go("Replay","ready"),again]
+    };
+    return {start:"Send water",views,choices:names.map(name=>choices[name])};
+  }
   if(world==="gyumri"){
     // The counterweight on the middle kiln still has a broken feed. Only
     // the potters' stamped door can be lit, and only during this inspection.

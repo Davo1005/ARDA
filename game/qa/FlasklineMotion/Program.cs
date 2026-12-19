@@ -2,7 +2,11 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using PrismYard.Server;
 
-if (args.Length != 2) throw new ArgumentException("Use PUBLICATION OUTPUT_JSON.");
+var wheelAndQuay = args is [_, _, "--wheel"];
+if (args.Length != 2 && !wheelAndQuay)
+{
+    throw new ArgumentException("Use PUBLICATION OUTPUT_JSON [--wheel] for the wheel and quay checks.");
+}
 var publication = Path.GetFullPath(args[0]);
 var web = Path.Combine(publication, "wwwroot");
 string Digest(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
@@ -16,12 +20,21 @@ var surfaces = world.WalkSurfaces;
 var mainBridge = surfaces.TakeLast(3).ToArray();
 if (surfaces.Count != 6 || mainBridge.Length != 3 || mainBridge[1].StartY != 1.4 || mainBridge[1].EndY != 1.4)
     throw new InvalidDataException("Expected the original gauge crossing and the raised main bridge.");
-var lanes = new Lane[] {
+// Keep the original four walks reproducible on their own. Test both gate leaves
+// behind players on the quay, since the sluice itself is outside the arena.
+Lane[] lanes = wheelAndQuay ?
+[
+    new("wheel-west", "Sluice wheel / west", new(19.45, -11.8), new(19.45, -5.95), new(25.1, -8.3)),
+    new("wheel-east", "Sluice wheel / east", new(26.2, -11.8), new(26.2, -5.95), new(20.7, -8.3)),
+    new("quay-closed", "Closed gate / quay", new(-8.32, -36), new(-2.32, -36), new(-5.32, -44.5)),
+    new("quay-raised", "Half-raised gate / quay", new(-1.68, -36), new(4.32, -36), new(1.32, -44.5))
+] :
+[
     new("pump-south","Half gate / south",new(-4.95,-16.1),new(2.25,-16.1),new(-.35,-11.65)),
     new("pump-north","Half gate / north",new(-4.95,-11.15),new(2.25,-11.15),new(-.35,-15.0)),
     new("arm-west","Gate fault / west",new(19.45,-6.55),new(19.45,.1),new(25.1,-2.42)),
     new("arm-east","Gate fault / east",new(26.2,-6.55),new(26.2,.1),new(20.7,-2.42))
-};
+];
 var routes = new List<object>();
 foreach (var lane in lanes)
 foreach (var reverse in new[] { false, true })
