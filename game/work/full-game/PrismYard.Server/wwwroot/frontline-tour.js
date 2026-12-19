@@ -659,6 +659,40 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="melbourne"){
+    const views=[],choices=[];
+    function stop(pose,text){
+      return views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    }
+    const go=(label,step)=>({label,step});
+    const start=stop(crew,"The AI silenced the press. Find the warning hidden on a sunbird print.");
+    const end={name:"Printer’s mark",x:4.35,y:0,z:12.25,yaw:-Math.PI/2,detailHeight:-.36};
+    const code=stop(end,"Four colours meet above the latch. How many arrows point down below it?");
+    const retry=stop(machine,"The relay sent the wrong count. Check the cabinet below the latch.");
+    const dispatch=stop(crew.alternate,"Three arrows. The courier takes the sunbird print to the van.");
+    const finish=stop(machine.alternate,"The AI still controls the relay. The warning is already on the street.");
+    choices[code]=[go("Two",retry),go("Three",dispatch)];
+    choices[retry]=[go("Count again",code),go("Start over",start)];
+    choices[dispatch]=[go("On air",finish),go("See mark",code)];
+    choices[finish]=[go("Replay",start),go("See the lane",dispatch)];
+    choices[start]=[];
+    for(const side of [-1,1]){
+      const name=side<0?"South face":"North face";
+      const pose={name,x:-.25,y:0,z:12.25+4*side,yaw:side<0?0:Math.PI,overview:true};
+      const pick=stop(pose,"Find the white bird against the gold sun. Which sheet carries the warning?");
+      // Both editions are pasted on the same bays. Stay clear of the west
+      // brickwork and turn the lens towards the chosen sheet.
+      const sheet=offset=>({name,x:-.25,y:0,z:12.25+2.9*side,
+        yaw:Math.atan2(offset,-2.5375*side),detailHeight:-.26});
+      const miss=stop(sheet(.523),"The red eye belongs to the AI. The printer left the warning on the other sheet.");
+      const found=stop(sheet(-.523),"A sunbird above a four-colour mark. Look for that mark on the end of the cabinet.");
+      choices[start].push(go(name,pick));
+      choices[pick]=[go("Left sheet",side<0?found:miss),go("Right sheet",side<0?miss:found)];
+      choices[miss]=[go("Retry",pick),go("Switch",start)];
+      choices[found]=[go("See mark",code),go("Switch",start)];
+    }
+    return {start:"Find the bird",views,choices};
+  }
   if(world==="kiln-arcade"){
     const views=[],choices=[];
     const stop=(pose,text,slipmark)=>{

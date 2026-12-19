@@ -1,4 +1,4 @@
-"""Compare standing deck entries with first sight at Parallax, Switchyard, Rime Ferry and Kiln Arcade."""
+"""Compare standing deck entries, native movement and first sight against signed route archives."""
 import argparse
 import collections
 import gzip
@@ -14,6 +14,7 @@ WORLDS = {
     "switchyard": ("Switchyard", "sunletter/relay-races.json", 2, ((7, 2), (8, 2), (2, 5))),
     "rime": ("Rime Ferry", "bellcord/races.json", 8, ((7, 8), (7, 5), (3, 1))),
     "kiln": ("Kiln Arcade", "icewire/canopy-races.json", 7, ((8, 5), (4, 3), (7, 7))),
+    "ink": ("Ink Junction", "slipmark/signal-races.json", 4, ((1, 6), (5, 4), (6, 4), (7, 4))),
 }
 
 
@@ -134,37 +135,42 @@ def channel_effects(openings, probe, stopped):
                 probeSpawnLines=len(starts), probeSpawnPairs=len({s[:2] for s in starts}))
 
 
-def kiln_openings(pub, openings, replay, contact, parked):
-    """Recheck Icewire's six samples against both builds and locate the last wall crossing."""
-    seed = read(ARCHIVES / "icewire/kiln-seed.json")
+def archived_trials(seed, openings, replay, contact, parked):
+    """Verify all tracks and both detailed views before checking individual corners."""
     traces, controls = contact["assignments"], parked["assignments"]
     fingerprints = dict(tracks=digest(replay["tracks"]), contacts=digest(openings["contacts"]),
                         movingDetail=digest(traces), heldDetail=digest(controls))
-    check(fingerprints == seed["fingerprints"], "Kiln seed traces")
-    walls = read(pub / "wwwroot/assets/maps/kiln-arcade.json")["blocks"]
-    east = next(wall for wall in walls if wall["id"] == "kiln-east")
+    check(fingerprints == seed["fingerprints"], "archived traces")
 
     def index(assignment):
         start = assignment["samples"][0]
         return start["cyan"]["seat"], start["amber"]["seat"], assignment["cyanMark"]
 
     moving, held = ({index(v): v["samples"] for v in group} for group in (traces, controls))
-    check(len(moving) == len(held) == len(seed["pairs"]) == 6, "Kiln assignments")
+    check(len(moving) == len(held) == len(seed["pairs"]), "archived assignments")
     rows = {(v["cyan"], v["amber"], v["cyanMark"]): v for v in openings["contacts"]}
-    cases = []
     for sample in seed["pairs"]:
         key = sample["cyan"], sample["amber"], sample["cyanMark"]
         row = rows[key]
         check(all(sample[k] == row[k] for k in ("amberMark", "cyanDeckTick", "amberDeckTick")),
-              "Kiln entry")
+              "archived entry")
         check(sample["windows"] == row["cyanToAmber"] and sample["heldWindows"] == row["stopped"]["cyanToAmber"],
-              "Kiln sight intervals")
+              "archived sight intervals")
         frames = moving[key]
         check_frames(frames, row, replay["tracks"], False)
         check_frames(held[key], row, replay["tracks"], True)
         for tick, *coordinates in sample["route"]:
             position = [round(frames[tick][side][k], 3) for side in ("cyan", "amber") for k in ("x", "y", "z")]
-            check(coordinates == position, "Kiln route at tick " + str(tick))
+            check(coordinates == position, "archived route at tick " + str(tick))
+        yield sample, frames, held[key]
+
+
+def kiln_openings(pub, openings, replay, contact, parked):
+    seed = read(ARCHIVES / "icewire/kiln-seed.json")
+    walls = read(pub / "wwwroot/assets/maps/kiln-arcade.json")["blocks"]
+    east = next(wall for wall in walls if wall["id"] == "kiln-east")
+    cases = []
+    for sample, frames, frozen in archived_trials(seed, openings, replay, contact, parked):
         edges = []
         for archived in sample.get("doorway", []):
             frame = frames[archived["tick"]]
@@ -172,32 +178,33 @@ def kiln_openings(pub, openings, replay, contact, parked):
             for name, left, right in (("southMm", 0, 1), ("middleMm", 6, 7), ("northMm", 4, 5)):
                 w, e = walls[left], walls[right]
                 west_limit, east_limit = w["x"] + w["w"] / 2, e["x"] - e["w"] / 2
-                xs = [kiln_line_x(frame, w["z"] + sign * w["d"] / 2) for sign in (-1, 1)]
+                xs = [line_x(frame, w["z"] + sign * w["d"] / 2) for sign in (-1, 1)]
                 gaps[name] = round(1000 * min(min(xs) - west_limit, east_limit - max(xs)), 4)
             clear = min(gaps.values()) > 0
             hit = frame["cyanToAmber"]["centreHit"]
             faces = [] if hit is None else [walls[face["index"]]["id"] for face in hit["faces"]]
             edge = dict(tick=frame["tick"], clear=clear, **gaps, blockedAt=faces)
             check(edge == archived, "Kiln doorway margins")
-            kiln_rays(frame, clear)
+            check_rays(frame, clear)
             edges.append(edge)
-        cases.append(dict(cyan=key[0], amber=key[1], cyanMark=key[2], amberMark=row["amberMark"],
-                          windows=row["cyanToAmber"], heldWindows=row["stopped"]["cyanToAmber"], doorway=edges,
+        cases.append(dict(cyan=sample["cyan"], amber=sample["amber"], cyanMark=sample["cyanMark"],
+                          amberMark=sample["amberMark"], windows=sample["windows"],
+                          heldWindows=sample["heldWindows"], doorway=edges,
                           eastWall=kiln_corner(frames, sample["windows"], east),
-                          heldEastWall=kiln_corner(held[key], sample["heldWindows"], east)))
+                          heldEastWall=kiln_corner(frozen, sample["heldWindows"], east)))
     return cases
 
 
-def kiln_rays(frame, clear):
+def check_rays(frame, clear):
     for key in ("cyanToAmber", "amberToCyan"):
         ray = frame[key]
-        check(ray["torsoSight"] == ray["pulseReaches"] == clear, "Kiln sight and pulse")
+        check(ray["torsoSight"] == ray["pulseReaches"] == clear, "torso and centred pulse")
 
 
-def kiln_line_x(frame, z):
+def line_x(frame, z):
     c, a = frame["cyan"], frame["amber"]
     fraction = (z - c["z"]) / (a["z"] - c["z"])
-    check(0 <= fraction <= 1, "Kiln wall outside sight line")
+    check(0 <= fraction <= 1, "wall outside sight line")
     return c["x"] + (a["x"] - c["x"]) * fraction
 
 
@@ -208,11 +215,48 @@ def kiln_corner(frames, windows, wall):
         frame = frames[tick]
         south = frame["cyan"]["x"] < frame["amber"]["x"]
         z = wall["z"] + (-1 if south else 1) * wall["d"] / 2
-        margin = kiln_line_x(frame, z) - (wall["x"] + wall["w"] / 2)
-        kiln_rays(frame, margin > 0)
+        margin = line_x(frame, z) - (wall["x"] + wall["w"] / 2)
+        check_rays(frame, margin > 0)
         check((margin > 0) == (tick == first), "Kiln east wall transition")
         result.append(dict(tick=tick, corner="SE" if south else "NE", clearanceMm=round(1000 * margin, 4)))
     return result
+
+
+def ink_openings(pub, openings, replay, contact, parked):
+    """Compare the line through the northeast corner on both sides of each exposure."""
+    seed = read(ARCHIVES / "slipmark/ink-seed.json")
+    assets = pub / "wwwroot/assets"
+    blocks = read(assets / "maps/melbourne.json")["blocks"] + read(assets / "frontlines.json")["melbourne"]["cover"]
+    index = seed["blockIndex"]
+    cover = blocks[index]
+    check(cover == seed["block"], "changed Ink cover")
+    east, north = cover["x"] + cover["w"] / 2, cover["z"] + cover["d"] / 2
+    cases = []
+    for sample, frames, frozen in archived_trials(seed, openings, replay, contact, parked):
+        case = {k: v for k, v in sample.items() if k not in ("corner", "route")}
+        edges = []
+        for mode, trial, windows in (("moving", frames, sample["windows"]), ("held", frozen, sample["heldWindows"])):
+            if sample["cyan"] == 6:
+                # The lead reversal is a timing control on a different lane.
+                continue
+            ticks = ([*range(408, 416), *range(450, 456)] if sample["cyan"] == 1
+                     else [windows[0][0] - 1, windows[0][0]])
+            for tick in ticks:
+                frame = trial[tick]
+                check(frame["cyan"]["x"] > frame["amber"]["x"], "wrong Ink corner")
+                margin = line_x(frame, north) - east
+                clear = margin > 0
+                check_rays(frame, clear)
+                if not clear:
+                    for direction in ("cyanToAmber", "amberToCyan"):
+                        for hit in ("centreHit", "pulseHit"):
+                            faces = frame[direction][hit]["faces"]
+                            check(any(f["index"] == index for f in faces), "changed Ink obstruction")
+                edges.append(dict(mode=mode, tick=tick, clear=clear, clearanceMm=round(margin * 1000, 4)))
+        check(all(edge in edges for edge in sample.get("corner", [])), "Ink archive corner margins")
+        case["corner"] = edges
+        cases.append(case)
+    return cases
 
 
 def certify(pub, folder, phase, label, world):
@@ -255,7 +299,14 @@ def certify(pub, folder, phase, label, world):
         check(len(visits["doorReturns"]) == 32, "door returns")
         protections = visits["protections"]
         check(len(protections) == 2, "standing and crouched starts")
-        if world == "kiln":
+        if world == "ink":
+            check(all(len(v["doors"]) == 10 for v in visits["doorReturns"]), "Ink door returns")
+            check(all(len(v["turns"]) == 31 for v in details["bots"]), "Ink patrols")
+            check(all(len(v["directed"]) == 128 and not any(d["visible"] or d["pulse"] for d in v["directed"])
+                      for v in protections), "screened Ink starts")
+            check(all(len(v["routes"]) == len(v["crossings"]) == 4 and len(v["visits"]) == 7
+                      for v in visits["trips"]), "Ink circuits")
+        elif world == "kiln":
             check(all(len(v["doors"]) == 5 for v in visits["doorReturns"]), "Kiln door returns")
             check(all(len(v["turns"]) == 41 for v in details["bots"]), "Kiln patrols")
             check(all(len(v["directed"]) == 128 and v["directPairs"] == v["pulsePairs"] == 0
@@ -264,8 +315,9 @@ def certify(pub, folder, phase, label, world):
             check(all(not any(m["lines"] + m["pulses"]) for v in protections for m in v["matrices"]),
                   "screened starts")
         sections = ("doorReturns", "trips", "protections", "bots")
-    if world == "kiln":
-        kiln_cases = kiln_openings(pub, openings, replay, contact, parked)
+    if world in ("kiln", "ink"):
+        inspect = ink_openings if world == "ink" else kiln_openings
+        cases_by_mark = inspect(pub, openings, replay, contact, parked)
         focus, stopped = contact["assignments"], parked["assignments"]
     else:
         if world == "parallax":
@@ -305,7 +357,7 @@ def certify(pub, folder, phase, label, world):
             for lo, hi in entries:
                 check(last + 1 < lo <= hi <= finish, "window endpoint")
                 last = hi
-        if world != "kiln" and (cyan, amber) == (7, amber_focus):
+        if world not in ("kiln", "ink") and (cyan, amber) == (7, amber_focus):
             check_frames(focus[mark], row, tracks, False)
             if mark in stopped:
                 check_frames(stopped[mark], row, tracks, True)
@@ -317,7 +369,8 @@ def certify(pub, folder, phase, label, world):
             examples.append(dict(cyan=cyan, amber=amber, cyanMark=mark, firstEntry=leader,
                                  firstSight=first, stoppedSight=first + shift, delayTicks=delta))
     check(len(keys) == len(delays) == 128, "128 unique pairings")
-    expected = {"parallax": (60, 469), "switchyard": (36, 404), "rime": (26, 134), "kiln": (13, 218)}[world]
+    expected = {"parallax": (60, 469), "switchyard": (36, 404), "rime": (26, 134), "kiln": (13, 218),
+                "ink": (10, 146)}[world]
     check((sum(t > 0 for t in delays), max(delays)) == expected, "late sight distribution")
     fingerprints = dict(positions=digest(tracks), openings=digest(openings["contacts"]),
                         focus=digest(focus), stopped=digest(stopped if world != "parallax" else stopped["B"]),
@@ -330,11 +383,12 @@ def certify(pub, folder, phase, label, world):
                   stoppedDelayTicks=dict(sorted(collections.Counter(effects).items())),
                   examples=examples, patrolLegs={v["team"]: len(v[legs]) for v in details["bots"]},
                   fingerprints=fingerprints)
-    if world == "kiln":
-        result["windowEdges"] = kiln_cases
+    if world in ("kiln", "ink"):
+        result["windowEdges"] = cases_by_mark
         result["splitWindows"] = sum(len(v["cyanToAmber"]) > 1 for v in openings["contacts"])
         result["oneTickOpenings"] = sum(v["cyanToAmber"][0][1] == v["first"] for v in openings["contacts"])
-        check((result["splitWindows"], result["oneTickOpenings"]) == (32, 3), "Kiln sight distribution")
+        windows = (32, 3) if world == "kiln" else (72, 0)
+        check((result["splitWindows"], result["oneTickOpenings"]) == windows, "split window distribution")
     elif world == "rime":
         probe = read(folder / (prefix + "-channel.json"))
         check(all(openings[k] == probe[k] for k in ("release", "mapRevision", "tickRate", "serverSha256")),

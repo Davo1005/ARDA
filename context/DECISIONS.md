@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Register · Ink Junction
+
+Use the same four-colour mark beneath the two sheets and above the latch. The sunbird travels with the printers’ warning. The eye belongs to the AI. The two approaches reverse the sheet choice. Keep **Find the bird** inside Explore so ordinary walks and the original press and relay detours remain independent.
+
+The first east plate changed 170 actor masks. A single visible pixel vanished at tick 504 from Amber 4 looking at Cyan 6 in eight small-frame checks. Removing just the 19 end faces isolated the cause. Reducing their layer spacing to a quarter restored the pixel and all masks. Keep this control alongside the [three-tick corner](../game/verification/arda-worlds/register/index.html#sight) in future art passes. [Results and limits](../game/verification/arda-worlds/register/README.md).
+
 ### Slipmark · Kiln Arcade
 
 The night shift leaves a cobalt tile on each western jamb. A clay bowl, flame and strapped splint tell the crew which answer clears each AI reader. Keep the three symbols, the lozenges that count the gates and the low arrows readable from both directions. Keep the geometry decorative so the material underfoot, elevation and three narrow openings remain stable. The red cross, check and seal count are private to the Explore visit. Reduced motion displays the settled result immediately.

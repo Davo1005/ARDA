@@ -1,3 +1,4 @@
+import {withRegister} from "./register.js";
 import {gateReader,streetPress} from "./newsprint.js";
 import {broadsheetPosters,clockBroadcast,fitPressEquipment,pressMaterials,radioStudio} from "./hand-press.js";
 import {withCityStreetDetail} from "../city-street-details.js";
@@ -147,5 +148,5 @@ const cityWithoutStreetDetail = {
 };
 
 const city = withCityStreetDetail(markInkDeliveryLane(cityWithoutStreetDetail), "melbourne");
-export const worldScene = withDestinationBlindWorkshop(city,layout);
+export const worldScene = withRegister(withDestinationBlindWorkshop(city,layout));
 export const destinationBlindScene = worldScene.destinationBlindScene;

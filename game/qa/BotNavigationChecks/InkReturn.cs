@@ -18,14 +18,119 @@ internal static class InkReturn
         var world = new WorldCatalog(web).Get("melbourne");
         var mesh = await BotNavigationMesh.Load(world);
         var trips = new List<object>();
+        var doorReturns = new List<object>();
+        var bots = new List<object>();
+        var protections = new[] { Protections(world, mesh, false), Protections(world, mesh, true) };
         foreach (var team in new[] { "cyan", "amber" })
+        {
             foreach (var crouch in new[] { false, true })
+            {
                 trips.Add(Trip(world, mesh, document.RootElement, team, crouch));
-        var report = new { world = world.Key, revision = world.MapRevision, serverSha256 = publishedHash, mapSha256 = Hash(mapFile), tickRate = 60, trips };
+                for (int seat = 0; seat < 8; seat++)
+                    doorReturns.Add(Doors(world, mesh, document.RootElement, team, seat, crouch));
+            }
+            bots.Add(Patrol(world, mesh, document.RootElement, team));
+        }
+        var report = new { world = world.Key, revision = world.MapRevision, serverSha256 = publishedHash,
+            mapSha256 = Hash(mapFile), tickRate = 60, trips, protections, doorReturns, bots };
         var file = Path.GetFullPath(output);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         File.WriteAllText(file, JsonSerializer.Serialize(report, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }) + "\n");
         Console.WriteLine("Ink Junction: four team/stance circuits through signed stops, both deck approaches, ground bypass, tower, street fixtures and archived walks passed.");
+    }
+
+    private static object Protections(WorldDefinition world, BotNavigationMesh mesh, bool crouch)
+    {
+        var directed = new List<object>();
+        foreach (string team in new[] { "cyan", "amber" })
+        {
+            string other = team == "cyan" ? "amber" : "cyan";
+            for (int slot = 0; slot < 8; slot++)
+            for (int opponent = 0; opponent < 8; opponent++)
+            {
+                var one = new Player("Ink observer", team, slot: slot);
+                var two = new Player("Ink target", other, slot: opponent);
+                one.Respawn(world);
+                two.Respawn(world);
+                double yaw = Math.Atan2(two.X - one.X, two.Z - one.Z);
+                one.SetMovementInput(0, 0, yaw, crouch, false);
+                two.SetMovementInput(0, 0, yaw + Math.PI, crouch, false);
+                one.Move(1d / 60, world);
+                two.Move(1d / 60, world);
+                bool visible = mesh.Visible(BotPoint.At(one), BotPoint.At(two), one.TorsoY, two.TorsoY);
+                bool pulse = world.PulseReaches(one, two);
+                if (visible || pulse)
+                    throw new InvalidDataException($"Exposed Ink start {team} {slot + 1} against {other} {opponent + 1}.");
+                directed.Add(new { team, seat = slot + 1, other, opposingSeat = opponent + 1, visible, pulse });
+            }
+        }
+        return new { crouch, directed };
+    }
+
+    private static object Doors(WorldDefinition world, BotNavigationMesh mesh, JsonElement map,
+        string team, int slot, bool crouch)
+    {
+        var visitor = new Player("Ink visitor", team, slot: slot);
+        visitor.Respawn(world);
+        var spawn = BotPoint.At(visitor);
+        var walker = new PublishedRouteWalker(world, mesh, visitor, crouch);
+        var doors = new List<object>();
+        foreach (var door in map.GetProperty("doors").EnumerateArray())
+        {
+            var centre = Point(door);
+            double step = team == "cyan" ? .75 : -.75;
+            bool alongX = door.GetProperty("axis").GetString() == "z";
+            double dx = alongX ? step : 0, dz = alongX ? 0 : step;
+            var entry = new BotPoint(centre.X - dx, centre.Z - dz);
+            var exit = new BotPoint(centre.X + dx, centre.Z + dz);
+            walker.Walk(entry, approach: true);
+            walker.Walk(centre);
+            walker.Walk(exit);
+            var reached = BotPoint.At(visitor);
+            walker.Walk(centre);
+            walker.Walk(entry);
+            walker.Walk(spawn, approach: true);
+            doors.Add(new { id = door.GetProperty("id").GetString(), entry, reached,
+                returnError = Round(BotPoint.At(visitor).Distance(spawn)) });
+        }
+        return new { team, seat = slot + 1, crouch, spawn, doors, walker.Ticks, walker.Replans };
+    }
+
+    private static object Patrol(WorldDefinition world, BotNavigationMesh mesh, JsonElement map, string team)
+    {
+        var bot = new Player("Ink patrol", team);
+        bot.Respawn(world);
+        var turns = new List<object>();
+        var route = map.GetProperty("route").EnumerateArray().Select(Point).ToList();
+        route.AddRange([new(3, 17.65), new(4, 10.25), new(4, 2), new(4, -6.25), new(6.5, -6.25),
+            new(6.5, 10.25), new(3.108, 9.808), new(-5.872, -17.737), new(-16.2, -18.5)]);
+        if (team == "amber") route.Reverse();
+        foreach (var goal in route.Concat(route.AsEnumerable().Reverse().Skip(1)))
+        {
+            var origin = BotPoint.At(bot);
+            var path = new BotRoute();
+            int plans = 0;
+            for (int tick = 0; ; tick++)
+            {
+                if (tick >= 7200) throw new InvalidDataException($"Ink patrol stalled before {goal}.");
+                var now = TimeSpan.FromSeconds(tick / 60d);
+                if (tick % 24 == 0 && path.NeedsPlan(now, goal))
+                {
+                    path.Plan(mesh, BotPoint.At(bot), goal, new HashSet<int>(), now);
+                    plans++;
+                }
+                path.Steer(bot, mesh, now, null);
+                bot.Move(1d / 60, world);
+                if (!world.CanOccupy(bot.X, bot.Z) || !bot.Grounded)
+                    throw new InvalidDataException($"Ink patrol left the walkable surface before {goal}.");
+                if (!path.Arrived) continue;
+                double error = BotPoint.At(bot).Distance(goal);
+                if (error > .81) throw new InvalidDataException($"Ink patrol missed {goal} by {error}.");
+                turns.Add(new { origin, goal, error = Round(error), plans, ticks = tick + 1 });
+                break;
+            }
+        }
+        return new { team, turns };
     }
 
     private static object Trip(WorldDefinition world, BotNavigationMesh mesh, JsonElement map, string team, bool crouch)

@@ -8,7 +8,9 @@ string Digest(string path) => Convert.ToHexStringLower(SHA256.HashData(File.Read
 string server = Digest(typeof(Player).Assembly.Location);
 if (server != Digest(Path.Combine(publication, "PrismYard.Server.dll")))
     throw new InvalidDataException("The selected publication must supply the server binary.");
-var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(args.Length == 3 ? args[2] : "kestrel-cableway");
+var scenario = args.Length == 3 ? args[2] : "kestrel-cableway";
+var register = scenario == "melbourne-register";
+var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(register ? "melbourne" : scenario);
 var nav = await BotNavigationMesh.Load(world);
 Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, double viewDistance = 3, double aimOffset = 0)
 {
@@ -17,6 +19,10 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // The centre and two oblique views look across screen 55, moving on the opposite side.
+    "melbourne" when register => [Cover("register", 5, runout: 1.8),
+        Cover("end", 5, rearOffset: 1.05, runout: 1.8, viewDistance: 2.6, aimOffset: 1.85),
+        Cover("corner", 5, rearOffset: 1, runout: 1.8, viewDistance: 2, aimOffset: 1.13)],
     "kestrel-cableway" => [Cover("gondola", 0), Cover("car", 1), Cover("cases", 3, rearOffset: 1.0)],
     "kiln-arcade" => [new("firing", 0, -12, false, 3, 1.2, 1.5, 3.1, 0),
         new("partition", 0, 0, false, 3, 1.2, 1.5, 3.1, 0), new("cooling", 0, 12, false, 3, 1.2, 1.5, 3.1, 0)],

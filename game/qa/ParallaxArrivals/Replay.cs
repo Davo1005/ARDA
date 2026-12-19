@@ -104,6 +104,7 @@ internal static partial class OpeningRaces
             "switchyard" => ("depot", "Switchyard", 2),
             "rime" => ("stockholm", "Rime Ferry", 8),
             "kiln" => ("kiln-arcade", "Kiln Arcade", 7),
+            "ink" => ("melbourne", "Ink Junction", 4),
             _ => throw new ArgumentException($"No signed routes for {location}.")
         };
         var world = new WorldCatalog(web).Get(key);
@@ -131,7 +132,9 @@ internal static partial class OpeningRaces
 
         void Compare(int c, int a, bool cyanA)
         {
-            bool record = c == 7 && a == primaryAmber || location == "kiln" && (c, a) is (8, 5) or (4, 3);
+            bool record = (c == 7 && a == primaryAmber) ||
+                          (location == "kiln" && (c, a) is (8, 5) or (4, 3)) ||
+                          (location == "ink" && (c, a) is (1, 6) or (5, 4) or (6, 4));
             var left = new Course(world, deck, "cyan", c, cyanA);
             var right = new Course(world, deck, "amber", a, !cyanA);
             var live = new Exposure();
@@ -266,6 +269,7 @@ internal static partial class OpeningRaces
             "switchyard" => SwitchyardReturn.Write(publication, returns, sheltered: true),
             "rime" => FerryReturn.Rime(publication, returns),
             "kiln" => KilnReturn.Write(publication, returns),
+            "ink" => InkReturn.Write(publication, returns),
             _ => ParallaxReturn.Write(publication, returns)
         });
     }

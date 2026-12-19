@@ -1,4 +1,4 @@
-# Deck entry and first contact at Parallax, Switchyard, Rime Ferry and Kiln Arcade
+# Deck entry and first contact
 
 Run from ARDA with Python 3.10+ and the .NET 10 SDK. Each publication needs its own server assembly and wwwroot. The commands compile independent checkers under the chosen output directory and write their records to `sealed`.
 
@@ -42,6 +42,23 @@ $check = "$nav/runner/BotNavigationChecks.dll"
 dotnet $check --moving-sight kiln-arcade .local-check/icewire-game .local-check/slipmark-game "$nav/sealed/sight.json"
 dotnet $check --kiln-encounters .local-check/slipmark-game "$nav/sealed/kiln-rooms.json"
 ```
+
+### Ink Junction
+
+```powershell
+$nav = ".local-check/register-nav"
+$prior = ".local-check/slipmark-game"
+$next = ".local-check/register-final"
+python game/qa/ParallaxArrivals/run.py before $prior $nav Slipmark --world ink
+python game/qa/ParallaxArrivals/run.py after $next $nav Register --world ink
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath "$next/PrismYard.Server.dll" -Destination "$nav/runner/PrismYard.Server.dll"
+$check = "$nav/runner/BotNavigationChecks.dll"
+dotnet $check --moving-sight melbourne $prior $next "$nav/sealed/sight.json"
+dotnet $check --ink-encounters $next "$nav/sealed/ink-rooms.json"
+```
+
+The reference data are Slipmark’s [opening races](../../verification/arda-worlds/slipmark/signal-races.json) and [four detailed pairs](../../verification/arda-worlds/slipmark/ink-seed.json). The standing trial runs through the second player's entry. Holding the first player changes some later sight intervals even when the initial opening stays the same.
 
 ## Archive selection
 
@@ -96,3 +113,13 @@ Each record in `comparison.json` under `windowEdges` has inclusive windows in bo
 - C7 enters the deck at 460 in both assignments. Continuing to B opens the line at 619. Stopping on entry delays it to 626.
 
 The `*-kiln-returns.json` files record both stances, 32 starts with five door returns each, four route circuits and two 41-leg patrols. Each `kiln-rooms.json` observation records three bots and a stationary host.
+
+## Reading the Ink Junction files
+
+Both `*-ink-contact.json` and `*-ink-parked.json` carry eight assignments. Identify the pair using the seats in the first sample and select the destination with `cyanMark`. Each `windowEdges` record in `comparison.json` lists inclusive moving and held intervals. The `corner` samples give horizontal clearance in millimetres east of cover 55 at its north face. Both directions must agree on every measured tick.
+
+- Cyan 1 to A and Amber 6 to B first clear the corner on ticks 410–412. The line reopens at 453. With the marks reversed, ticks 409–413 are clear and the line reopens at 451. Cyan enters the deck at 412 in both cases. Holding that position ends the first window at 412 and delays reopening to 454 in both trials.
+- Cyan 5 to B reaches the deck at 349. The first clear line to Amber 4 comes 146 ticks later. Cyan 7 to B opens at 494 on the move and 496 when held.
+- Cyan 6 and Amber 4 use a different lane. They first see a clear line at tick 9 either way. Swapping marks changes the earlier entrant from Cyan by 66 ticks to Amber by two ticks.
+
+The return report includes 256 directional spawn checks across both stances. Each of 32 starting poses crosses all ten doorways and returns to its starting point after each crossing. The four district walks include the tower, deck, ground bypass and delivery lane. Two native bot patrols visit the same route in opposite orders. The separate room test records actual play with a stationary host.

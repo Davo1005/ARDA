@@ -27,6 +27,39 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Register checks
+
+Use the [two-build setup](#pinwheel-checks) with Slipmark (`7dd8d6ff`) in `.local-check/old` and Register in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Register with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.
+
+```powershell
+$report = '.local-check/register-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/register'
+$tape = 'game/verification/arda-worlds/newsprint'
+python tools/run_local.py --check-drafts
+python -B game/qa/ParallaxArrivals/run.py before .local-check/old "$report/native" Slipmark --world ink
+python -B game/qa/ParallaxArrivals/run.py after .local-check/review "$report/native" Register --world ink
+python -B game/qa/register_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/register_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python game/qa/register_tour_check.py $new "$report/story"
+python game/qa/register_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world melbourne
+python game/qa/station_walk_check.py $new --world melbourne --channel chrome --evidence "$report/walk"
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed melbourne --include-unchanged
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --register
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --register
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --register
+python game/qa/frontline_replay_check.py .local-check/review --world melbourne --output "$report/performance.json" --scratch "$report/play" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape "$tape/melbourne.json.gz" --capture-proof "$tape/performance.json" --focus-frame 62 --focus-frame 64 --focus-frame 66 --focus-frame 115 --focus-frame 116 --focus-frame 117
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --ink-encounters .local-check/review "$report/ink-rooms.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight melbourne .local-check/old .local-check/review "$report/sight.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --saffron-return .local-check/review "$report/saffron-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight saffron-tideworks .local-check/old .local-check/review "$report/saffron-sight.json"
+```
+
+The [native notes](../game/qa/ParallaxArrivals/README.md) describe the corner margins and held views. The [offline review](../game/verification/arda-worlds/register/index.html) pairs 88 views. For the earlier tours, use [Slipmark](#slipmark-checks) and [Icewire](#icewire-checks) with separate output folders for each story. Only Ink Junction changes revision. The draft manifest pins the integrated scene while preserving the saved house preview.
+
 ### Slipmark checks
 
 Follow the [two-build setup](#pinwheel-checks) with Icewire (`be022ddf`) in `.local-check/old` and Slipmark in `.local-check/review`. Use separate scratch profiles. Run in the Slipmark checkout with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. The native comparison runs on Windows.
