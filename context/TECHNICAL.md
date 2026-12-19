@@ -27,6 +27,30 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Snowline checks
+
+[Frostwheel](../game/verification/arda-worlds/snowline/README.md) uses the legacy key `montreal`. The road markers, market plates and painted treads in `assets/worlds/montreal/snowline.js` join the winter market mesh. The street runs beside the curb at x = −7.407. The two signs sit on solid brick on opposite sides of the entrance. Keep the hall, carriage arch and yard door clear. The ten painted treads cover only the first 1.6 m of the climb.
+
+Use [the two-build setup](#pinwheel-checks) with Indigo (`336e52ef`) in `.local-check/old` on 6101 and Snowline in `.local-check/review` on 6103. Use separate profiles, a fresh report directory, Chrome, Python with Playwright and Pillow, and the .NET 10 SDK.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/snowline-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+$runner = "$report/runner/BotNavigationChecks.dll"
+dotnet $runner --frostwheel-return .local-check/review "$report/frost-return.json"
+dotnet $runner --moving-sight montreal .local-check/old .local-check/review "$report/sight.json"
+python game/qa/pinwheel_check.py $old $new "$report/panels" --world montreal
+python game/qa/frostwheel_trail_check.py $old $new "$report/trail.json"
+python game/qa/frostwheel_check.py $old $new "$report/equipment"
+python game/qa/frontline_crossings_check.py $new $old "$report/crossings" --phase frames --both-sides --changed montreal --include-unchanged
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+The [trail check](../game/verification/arda-worlds/snowline/trail.json) runs the original movement code at 60 Hz in both directions. Three lines on the steps and one route through the market and workshop each run at three speeds. The report stores a digest after comparing every position. The [occupied starts](../game/verification/arda-worlds/snowline/frostwheel-opening-damage.json), [12 paired rooms](../game/verification/arda-worlds/snowline/frostwheel-bot-rooms.json) and [actor masks](../game/verification/arda-worlds/snowline/frostwheel-sight.json) use additional local fixtures. Each report identifies both builds.
+
 ### Indigo checks
 
 [Dyer’s Cut](../game/verification/arda-worlds/indigo/README.md) uses the legacy key `marrakesh`. The street and alley share one screen. The cloth faces negative Z. The jar seals face positive Z. The camera for Wash line gains 4.55 m only at 2×, while the terrace at Cut wire has a 3 m walk surface. Keep that distinction in camera and postcard tests.

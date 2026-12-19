@@ -213,6 +213,24 @@ const coverViews={
 // Aim at the server solid, so each face stays framed from the selected side.
 export function platformViews(world,scene,relay,reverse){
   if(!relay)return [];
+  if(world==="montreal"){
+    const stop=(name,x,z,yaw,clue)=>({
+      name,action:name,x,z,yaw,arrivalClue:name+" · "+clue
+    });
+    const circuit=[
+      stop("Wheel trail",-7.407,-13.4,0,
+        "The gold wheel disappears behind the blankets as you leave the medics. Follow the three white crosses past the market."),
+      stop("Medic bike",-6.44,-5.72,Math.PI/2,
+        "The medics carried dressings on the back rack. Look across the doorway for what the machines made in the workshop."),
+      stop("Press plate",-6.44,3.64,Math.PI/2,
+        "The machine took over the wheel press. Four empty moulds wait below a crooked die."),
+      stop("Gold treads",-8.32,9.7,Math.PI/2,
+        "Ten steps lead to the yard. The tree marks the landing. Follow the gold edges back to the medics in the snow."),
+      stop("Jammed die",8,18.8,Math.PI,
+        "The press jammed above the four empty moulds. Compare the red stop light with the plate by the market door.")
+    ];
+    return [relay,...(reverse ? circuit.reverse() : circuit)];
+  }
   if(world==="marrakesh"){
     const stop=(name,x,z,yaw,clue,detail={})=>({
       name,action:name,x,z,yaw,arrivalClue:name+" · "+clue,...detail
@@ -317,7 +335,7 @@ export function coverView(world,scene){
   if(!entry || !scene?.frontline)return null;
   // A binding can widen cover without moving the labels at the centre of the picture.
   const [x,z,index,name,detail,focusX,focusZ]=entry;
-  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring",lisbon:"Aid chest",marrakesh:"Dyed screens"}[world];
+  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring",lisbon:"Aid chest",marrakesh:"Dyed screens",montreal:"First aid"}[world];
   const target=scene.frontline.cover[index];
   if(!target)return null;
   return {x,z,yaw:Math.atan2((focusX??target.x)-x,(focusZ??target.z)-z),name,action,arrivalClue:name+" · "+detail};

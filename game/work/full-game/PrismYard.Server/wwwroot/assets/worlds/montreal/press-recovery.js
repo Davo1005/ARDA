@@ -1,3 +1,4 @@
+import {markSnowRoute} from "./snowline.js";
 import {box,mesh,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -106,6 +107,7 @@ export function winterMarket(){
       for(const y of [.98,2.09,4.165])rect("brass",x,y,7.38,.201,.081);
     }
   }
+  markSnowRoute(m);
   return m;
 }
 

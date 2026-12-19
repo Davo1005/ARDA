@@ -132,6 +132,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Indigo](../game/verification/arda-worlds/indigo/README.md) finishes the nine diamonds at Dyer’s Cut. Six flank the heron and three sit at its feet. The band over one jar repeats the three small diamonds. Preserve the drop in the bird’s bill and the two blue seals when changing the cloth. Keep both faces inside the existing frame. The five optional stops join the street, alley, wash line, terrace and gauge. The fixed opening trials still include exposed angles. Any changes to cover need a separate comparison against the door approaches and the terrace.
 
+[Snowline](../game/verification/arda-worlds/snowline/README.md) keeps the medics’ route visible when the gold wheel disappears behind the side of the chest. Three white crosses and a line of gold arrows lead past the market. The enamel signs either side of the doorway show a bicycle carrying dressings and a jammed machine press. Keep the markings on the edges of the first ten steps. The street and all four market and workshop doorways retain the original movement. The five optional stops leave the existing approaches and visits intact.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

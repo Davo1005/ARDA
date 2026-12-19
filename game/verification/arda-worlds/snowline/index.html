@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Frostwheel · Snowline</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#d3c1b1;--sea:#8ee4e6;--line:#345468;--ink:#0e1e2a;--amber:#ffb85b}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:100%;height:100%;bottom:0;max-width:none;user-select:none;pointer-events:none}.stage.pair img{width:200.25%;height:111.111111%}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Snowline</b><a href="README.md">Test results</a><a href="visit-bike-320.jpg">Touch view</a><a href="visit-press-1120.jpg">Desktop view</a></header>
+<main>
+<nav aria-label="Photo comparison">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Choose release">
+<button id="first">Indigo</button><button id="other">Snowline</button>
+</div>
+<a href="#1">Trail</a><a href="#2">Bike</a><a href="#3">Press</a>
+<a href="#11">24 crossings</a>
+<a id="full" href="">Full image</a>
+</div>
+<div class="stage" style="--split:50%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="50" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<details open><summary>Follow the wheel</summary>
+<p>Choose Visit front line, Visit crossing, Cover view and Wheel trail. Look for the gold arrows. Compare Medic bike and Press plate at 2×. Continue to Gold treads and Jammed die. Back to route restores the crossing.</p>
+<div class="row"><a id="original" href="">Open original</a><a id="updated" href="">Open new image</a><a href="panels.json">Camera positions</a></div></details>
+<details><summary>What changed for players?</summary>
+<p>Three crosses and two market signs carry the medics’ wheel through the snow. The two painted strips stop at the first landing. Compare both directions of each crossing with Reverse approach.</p>
+<div class="row"><a href="frostwheel-opening-damage.json">Recorded shots</a><a href="sight.json">Moving views</a><a href="performance.json">Frame times</a></div></details>
+<footer><a href="frost-return.json">Both team routes</a><a href="frostwheel-bot-rooms.json">Bot rooms</a><a href="../indigo/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Frostwheel", "name": "Wheel trail", "clue": "Once the chest turns out of sight, look for gold arrows and white crosses between the stoops and the covered market.", "files": ["webgl-before-trail-1x.png", "webgl-after-trail-1x.png"], "engine": "WebGL"}, {"area": "Frostwheel", "name": "The medics’ bicycle", "clue": "The parcel on the rack bears the same cross as the wheel on the medics’ blankets. Count the twelve spokes in each wheel.", "files": ["webgl-before-bike-2x.png", "webgl-after-bike-2x.png"], "engine": "WebGL"}, {"area": "Frostwheel", "name": "The machine’s press", "clue": "Across the doorway, the round gold pivot sits above four empty moulds. The orange mark shows where the die caught.", "files": ["webgl-before-press-2x.png", "webgl-after-press-2x.png"], "engine": "WebGL"}, {"area": "Frostwheel", "name": "Gold treads", "clue": "The trail turns at the foot of the stairs. Gold edges run up both sides of the ten steps.", "files": ["webgl-before-treads-1x.png", "webgl-after-treads-1x.png"], "engine": "WebGL"}, {"area": "Frostwheel", "name": "Inside the press", "clue": "Look at the sparks below the die and the four slots in the rail. The market painter drew the machine from the far side.", "files": ["webgl-before-die-2x.png", "webgl-after-die-2x.png"], "engine": "WebGL"}, {"area": "Frostwheel", "name": "The market entrance", "clue": "Look to the right of the doorway. The red parcel stands out against a blue enamel sign.", "files": ["webgl-before-bike-1x.png", "webgl-after-bike-1x.png"], "engine": "WebGL"}, {"area": "Frostwheel", "name": "Toward the yard", "clue": "The machine plate is mounted below the workshop sign, clear of the doorway and the stone sill.", "files": ["webgl-before-press-1x.png", "webgl-after-press-1x.png"], "engine": "WebGL"}, {"area": "Frostwheel", "name": "Snow trail in Canvas", "clue": "The gold arrows and the crosses on the road guide the same walk in the fallback renderer.", "files": ["canvas-before-trail-1x.png", "canvas-after-trail-1x.png"], "engine": "Canvas"}, {"area": "Frostwheel", "name": "The bicycle in Canvas", "clue": "The two wheels frame a red crank. A strip of snow rests on the top edge of the plate.", "files": ["canvas-before-bike-2x.png", "canvas-after-bike-2x.png"], "engine": "Canvas"}, {"area": "Frostwheel", "name": "The press in Canvas", "clue": "The four empty moulds and the striped die appear in the same arrangement without WebGL.", "files": ["canvas-before-press-2x.png", "canvas-after-press-2x.png"], "engine": "Canvas"}, {"area": "Crossing", "name": "Switchyard", "clue": "The last evacuation cab stalled under the transfer crane. A fabrication press is stripping the line.", "files": ["crossing-01.jpg", "crossing-01.jpg"], "reverse": "return-01.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Parallax", "clue": "A splinted field antenna still reaches the big receiver between sweeps of the optical array.", "files": ["crossing-02.jpg", "crossing-02.jpg"], "reverse": "return-02.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Breakwater", "clue": "Water crews tapped an idle tug. The machines kept its charge bank.", "files": ["crossing-03.jpg", "crossing-03.jpg"], "reverse": "return-03.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Kiln Arcade", "clue": "Bandages and splints arrived with the last shift. The furnaces now cast spare limbs.", "files": ["crossing-04.jpg", "crossing-04.jpg"], "reverse": "return-04.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Rain Gardens", "clue": "The seed bank is hidden under tarps. A survey head tracks the growing beds.", "files": ["crossing-05.jpg", "crossing-05.jpg"], "reverse": "return-05.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Salt Archive", "clue": "A broken transmitter guards the record caches. The archive feeds a stolen battery stack.", "files": ["crossing-06.jpg", "crossing-06.jpg"], "reverse": "return-06.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Tideglass Works", "clue": "A hand pump keeps the float crew supplied while the machines dismantle the gates.", "files": ["crossing-07.jpg", "crossing-07.jpg"], "reverse": "return-07.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Reedline Conservatory", "clue": "A portable nursery shelters cuttings from a blackout in the propagation hall.", "files": ["crossing-08.jpg", "crossing-08.jpg"], "reverse": "return-08.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Opal Viaduct", "clue": "An abandoned survey van marks the safe pier below a span watched by a sentry.", "files": ["crossing-09.jpg", "crossing-09.jpg"], "reverse": "return-09.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Cinder Library", "clue": "A paperback rescue crew patched into a damaged mast. The relay scrambles their signal.", "files": ["crossing-10.jpg", "crossing-10.jpg"], "reverse": "return-10.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Saffron Tideworks", "clue": "A field clinic serves the loading crew. The stranded hoist still powers a charger.", "files": ["crossing-11.jpg", "crossing-11.jpg"], "reverse": "return-11.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Cloudbell Conservatory", "clue": "Water ration tanks stand below the glass crown. A relay has taken over climate control.", "files": ["crossing-12.jpg", "crossing-12.jpg"], "reverse": "return-12.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Kestrel Cableway", "clue": "A rescue beacon points to the stalled gondola. The cable terminus has an autonomous lookout.", "files": ["crossing-13.jpg", "crossing-13.jpg"], "reverse": "return-13.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Spindle Quay", "clue": "The sail loft runs a fresh water point below a hijacked dock radio.", "files": ["crossing-14.jpg", "crossing-14.jpg"], "reverse": "return-14.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Coalclay", "clue": "A pottery truck was left in the cold when a charge bank cut power to the kilns.", "files": ["crossing-15.jpg", "crossing-15.jpg"], "reverse": "return-15.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Cerulean Lift", "clue": "The lift queue became a triage lane after a repeater locked the cable controls.", "files": ["crossing-16.jpg", "crossing-16.jpg"], "reverse": "return-16.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Dyer’s Cut", "clue": "Dyers hid drinking water from the scanning towers beside a dormant wash line.", "files": ["crossing-17.jpg", "crossing-17.jpg"], "reverse": "return-17.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Ink Junction", "clue": "A press van carried the final printed warning before the broadcast takeover.", "files": ["crossing-18.jpg", "crossing-18.jpg"], "reverse": "return-18.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Frostwheel", "clue": "A first aid post faces a wheel press repurposed to stamp out chassis parts.", "files": ["crossing-19.jpg", "crossing-19.jpg"], "reverse": "return-19.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Resonance", "clue": "Musicians rebuilt a shortwave link. The machines answer every broadcast with a carrier tone.", "files": ["crossing-20.jpg", "crossing-20.jpg"], "reverse": "return-20.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Glaze Circuit", "clue": "Survivors reclaimed ceramic trays for seedlings while the assembly arms took over firing.", "files": ["crossing-21.jpg", "crossing-21.jpg"], "reverse": "return-21.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Rime Ferry", "clue": "An insulated nursery waits for a ferry. The automated sluice no longer opens.", "files": ["crossing-22.jpg", "crossing-22.jpg"], "reverse": "return-22.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Coil Market", "clue": "A courier truck sits beneath a rail crane. The sentry checks every delivery.", "files": ["crossing-23.jpg", "crossing-23.jpg"], "reverse": "return-23.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Rosevault", "clue": "Station staff rewired a clock relay to call for help. A foundry arm now sorts the salvage.", "files": ["crossing-24.jpg", "crossing-24.jpg"], "reverse": "return-24.jpg", "engine": "WebGL"}];
+const $=id=>document.getElementById(id);
+let index=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index];
+ $("scope").textContent=item.engine+" · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ document.querySelector(".stage").classList.toggle("pair",Boolean(item.reverse));
+ for(const [i,id] of ["prior","current"].entries()){
+   const image=$(id).querySelector("img");
+   image.src=item.files[i];
+   image.alt=item.name+(i?" after":" before");
+ }
+ $("original").href=item.files[0];
+ $("updated").href=item.files[1];
+ $("full").href=item.reverse||item.files[1];
+ $("full").textContent=item.reverse?"Reverse approach":"Full image";
+}
+function split(value){
+ $("slider").value=value;
+ document.querySelector(".stage").style.setProperty("--split",value+"%");
+ $("first").setAttribute("aria-pressed",value===100);
+ $("other").setAttribute("aria-pressed",value===0);
+}
+$("first").onclick=()=>split(100);
+$("other").onclick=()=>split(0);
+$("slider").oninput=()=>split(Number($("slider").value));
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+split(30);draw();
+</script>
+</html>
