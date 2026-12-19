@@ -211,6 +211,7 @@ const frontlineVisit=element("inspect-frontline");
 const districtVisit=element("inspect-district");
 const coverVisit=element("inspect-cover");
 const platformVisit=element("inspect-platform");
+const sandVisit=element("inspect-sand");
 const crewVisit=element("inspect-crew");
 const machineVisit=element("inspect-machine");
 const reverseVisit=element("inspect-reverse");
@@ -307,7 +308,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
-  for(const button of [visitPlace,sideVisit,frontlineVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
+  for(const button of [visitPlace,sideVisit,frontlineVisit,sandVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
     button.hidden=true;
     button.onclick=null;
   }
@@ -428,7 +429,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const crew=crewView(world,inspectionArena.scene);
     const machine=machineLog(world,inspectionArena.scene);
     const outposts=[crew,machine].filter(stop=>stop?.alternate);
+    // Breakwater links both outposts through the locker. Keep the standard
+    // front line, its detours and the on-foot Quay walk independent.
+    // At 2× the story ends on the tank. The regular detour still frames both banks.
+    const sandStops=world==="harbor" && crew?.alternate && machine?.alternate && cover
+      ? [crew,crew.alternate,cover,machine,{...machine.alternate,yaw:-1.01,detailHeight:3.13}] : [];
     function nextPanel(progress){
+      if(progress?.sandStep!=null)return null;
       const departure=progress?.departure;
       const name=departure?.destination?.name;
       if(departure?.outpostReturn)return outposts.find(stop=>stop.alternate.name===name);
@@ -453,11 +460,16 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.hidden=!machine || progress?.index!==machine.index || !!progress.departure;
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
-      districtVisit.hidden=!district || !progress;
+      const followingSand=progress?.sandStep!=null;
+      const nextSandStop=sandStops[followingSand ? progress.sandStep+1 : 0];
+      sandVisit.hidden=!nextSandStop || (!!progress && !followingSand);
+      sandVisit.textContent=followingSand && nextSandStop ? nextSandStop.name : "Follow the sand";
+      sandVisit.title=nextSandStop?.name??"";
+      districtVisit.hidden=!district || !progress || followingSand;
       districtVisit.textContent=progress?.departure ? "Back to route" : "District view";
       districtVisit.title=progress?.departure ? "Restore the previous camera and zoom" : district?.name??"";
       if(stops.length){
-        const step=progress ? progress.index+1 : 0;
+        const step=followingSand ? stops.length : progress ? progress.index+1 : 0;
         frontlineVisit.textContent=stops[step]?.action??"Return to start";
         frontlineVisit.title=stops[step]?.name??"Return to the view before the front line";
       }
@@ -595,11 +607,33 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       };
       if(crew)crewVisit.onclick=()=>visitDetour(crew);
       if(machine)machineVisit.onclick=()=>visitDetour(machine);
+      function tourOrigin(){
+        return {...saveDetourCamera(),scenicDeparture:current.scenicDeparture};
+      }
+      function visitTourStop(destination,progress){
+        clearScenicReturn();
+        walkGuide.leavePath();
+        moveCamera(destination,progress);
+        arrivalText.textContent=destination.arrivalClue;
+        arrival.hidden=false;
+      }
+      if(sandStops.length)sandVisit.onclick=()=>{
+        const progress=current.frontline;
+        if(progress && progress.sandStep==null)return;
+        const sandStep=(progress?.sandStep??-1)+1;
+        const destination=sandStops[sandStep];
+        if(!destination)return;
+        journal.escape();
+        const closeUp=sandStep===0 || inspectionArena.exploreMagnified;
+        visitTourStop(destination,{origin:progress?.origin??tourOrigin(),sandStep,departure:{destination}});
+        setMagnification(closeUp);
+        focusInspectionAfterTravel();
+      };
       frontlineVisit.hidden=false;
       frontlineVisit.onclick=()=>{
         journal.escape();
         const progress=current.frontline;
-        if(progress && progress.index===stops.length-1){
+        if(progress && (progress.sandStep!=null || progress.index===stops.length-1)){
           const {origin}=progress;
           clearExploreInput();
           current.exhibitSwitch?.reset();
@@ -612,17 +646,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           arrivalText.textContent=origin.clue;
           arrival.hidden=!origin.clue;
         }else{
-          const origin=progress?.origin??{
-            camera:current.camera,magnified:inspectionArena.exploreMagnified,
-            atScenicView:current.atScenicView,scenicDeparture:current.scenicDeparture,
-            clue:arrival.hidden?"":arrivalText.textContent
-          };
+          const origin=progress?.origin??tourOrigin();
           const index=progress ? progress.index+1 : 0;
-          clearScenicReturn();
-          walkGuide.leavePath();
-          moveCamera(stops[index],{origin,index});
-          arrivalText.textContent=stops[index].arrivalClue;
-          arrival.hidden=false;
+          visitTourStop(stops[index],{origin,index});
         }
         focusInspectionAfterTravel();
       };

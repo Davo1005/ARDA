@@ -29,6 +29,10 @@ class ArrivalScenario:
     photograph_reentries: bool = False
     additional_pairs: tuple[tuple[str, str], ...] = ()
     guide_stops: tuple[str, ...] = ()
+    entry_point: str | None = None
+    posture_control_ticks: frozenset[int] = frozenset()
+    occlusion_mesh: str | None = None
+    occlusion_cases: tuple[str, ...] = ()
 
 
 KESTREL = ArrivalScenario(
@@ -167,13 +171,38 @@ def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team
                 renderedTarget=target_id,
                 recipient=recipient,
             )
+            if roster == "occupied" and tick in scenario.posture_control_ticks:
+                # Same occupied frame and ground coordinates. These controls change
+                # only the two indicated visual stances, without resimulating a race.
+                for posture in ("SC", "CS", "CC"):
+                    control = f"{group}/{id_}/stance/{posture}/{target_id}/{tick}"
+                    inputs[control] = {
+                        **q,
+                        "camera": {**camera, "crouching": posture[0] == "C"},
+                        "actors": [
+                            {**a, "crouching": posture[1] == "C"} if a["id"] == target_id else a
+                            for a in q["actors"]
+                        ],
+                    }
+                    labels[control] = dict(
+                        tick=tick,
+                        site="stance-control",
+                        posture=posture,
+                        renderedTarget=target_id,
+                        aimed=remote["id"],
+                        standingNativeRecipient=recipient,
+                    )
+                    if posture == "CC" and tick in (5, 33):
+                        pictures.add(control)
             if omit and "omittedSeats" in row:
                 labels[key]["removedSeat"] = omit
             if "omittedSeats" in row:
                 reverse_team = "amber" if team == "cyan" else "cyan"
                 reverse_recipient = row["occupied"][reverse_team + "Recipient"]
                 if tick in scenario.photo_ticks and (
-                    roster == "occupied" or recipient != true_recipient or (omit and omit == reverse_recipient)
+                    roster == "occupied"
+                    or recipient != true_recipient
+                    or (omit and omit == reverse_recipient)
                 ):
                     pictures.add(key)
                 continue
@@ -190,7 +219,7 @@ def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team
 def make_cases(page, contact, equipment, scenario=KESTREL):
     inputs, labels, pictures = {}, {}, set()
     if (
-        scenario.world in ("yerevan", "opal-viaduct", "salt-archive")
+        scenario.world in ("yerevan", "opal-viaduct", "salt-archive", "harbor")
         and len(contact.get("rosterAtSpawn", {})) != 16
     ):
         raise ValueError("The occupied-room controls require all 16 native seats.")
@@ -308,6 +337,52 @@ def guide_views(page, scenario, folder):
     return gallery
 
 
+def probe_occluder(page, scenario, inputs, photo_dir=None):
+    """Remove one named mesh in the local render, then restore the original and repeat."""
+    keys = scenario.occlusion_cases
+    qs = [inputs[k] for k in keys]
+    original_body = read_query(page, qs)
+    if photo_dir:
+        original(page, qs[0]).save(photo_dir / "occluder-original.png", compress_level=2)
+    count = page.evaluate(
+        """([key,world])=>{
+        const s=view.scene, removed=s.meshes.filter(m=>m.id===key);
+        if(removed.length===1)view.depot.setScene({...s, meshes:s.meshes.filter(m=>m.id!==key),
+            instances:s.instances.filter(i=>i.mesh!==key)},world);
+        return removed.length;}""",
+        [scenario.occlusion_mesh, scenario.world],
+    )
+    if count != 1:
+        raise ValueError(f"Expected exactly one {scenario.occlusion_mesh} in {scenario.world}.")
+    try:
+        removed = read_query(page, qs)
+        if photo_dir:
+            original(page, qs[0]).save(photo_dir / "occluder-removed.png", compress_level=2)
+    finally:
+        page.evaluate("world=>view.depot.setScene(view.scene,world)", scenario.world)
+    if read_query(page, qs) != original_body:
+        raise ValueError("Original occluder did not reproduce after restoration.")
+    result = dict(
+        mesh=scenario.occlusion_mesh,
+        fields=["body", "onBody", "unobstructed"],
+        rows={
+            k: {
+                name: [result[v] for v in ("body", "onBody", "unobstructed")]
+                for name, result in (("original", a), ("removed", b))
+            }
+            for k, a, b in zip(keys, original_body, removed, strict=True)
+        },
+    )
+    if photo_dir:
+        result["photo"] = dict(
+            key=keys[0],
+            actualBodyBounds=original_body[0]["box"],
+            original="occluder-original.png",
+            removed="occluder-removed.png",
+        )
+    return result
+
+
 def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
     native_pose = load(work / (label + "-equipment.json"))
     contact = load(work / (label + "-contact.json"))
@@ -420,11 +495,18 @@ def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
                 file=name, camera=q["camera"], actor=next(a for a in q["actors"] if a["id"] == q["target"])
             )
         guides = guide_views(page, scenario, root) if mode == "360-on" and scenario.guide_stops else {}
+        occlusion_control = (
+            probe_occluder(page, scenario, inputs, root if mode == "360-on" else None)
+            if scenario.occlusion_mesh
+            else None
+        )
     results = dict(
         revision=native_pose["revision"], observations=observations, labels=labels, gallery=gallery
     )
     if guides:
         results["guides"] = guides
+    if occlusion_control:
+        results["occlusionControl"] = occlusion_control
     write(root / "samples.json", results)
     print(label, mode, len(observations), "complete", flush=True)
 
@@ -443,7 +525,7 @@ def seal(work, scenario=KESTREL):
     here = Path(__file__).resolve().parent
     for name in dict.fromkeys(
         (
-            scenario.release + "_check.py",
+            scenario.entry_point or scenario.release + "_check.py",
             "lampline_check.py",
             "flaskline_check.py",
             "coalclay_motion_check.py",
@@ -491,11 +573,24 @@ def seal(work, scenario=KESTREL):
     occupied_visibility = {}
     roster_comparisons = {}
     intercepted_views = {}
+    occlusion_controls = {}
     totals = {}
     risks = []
     for mode in MODES:
         dirs = {e: work / e / mode for e in contacts}
         data = {e: load(d / "samples.json") for e, d in dirs.items()}
+        if scenario.occlusion_mesh:
+            occlusion_controls[mode] = {e: value["occlusionControl"] for e, value in data.items()}
+            for e, control in occlusion_controls[mode].items():
+                if "photo" not in control:
+                    continue
+                for variant in ("original", "removed"):
+                    file = dirs[e] / control["photo"][variant]
+                    buf = file.read_bytes()
+                    name = "photos/full-" + hashlib.sha256(buf).hexdigest()[:20] + ".png"
+                    if not (root / name).exists():
+                        (root / name).write_bytes(buf)
+                    control["photo"][variant] = name
         baseline = data["before"]
         final = data["after"]
         a = final["observations"]
@@ -817,6 +912,15 @@ def seal(work, scenario=KESTREL):
         receipt["methods"][
             -1
         ] = "Duel photos show the two racers only. Occupied cameras use the identical centre aim and the full room. All 14 single-seat omissions are tested in the native input. Visual omissions select a parked body on the signed aim ray or a removal that changes the actual impact. An unmeasured tick is absent from measuredTicks."
+    if occlusion_controls:
+        receipt["occlusionControls"] = occlusion_controls
+    if scenario.posture_control_ticks:
+        receipt["methods"].append(
+            "Stance controls keep the occupied room’s measured feet, gait, yaw and other actors. "
+            "SC, CS and CC change only the camera and measured rival postures, respectively. "
+            "The SS measurement is the occupied row with the same airborne or grounded state. "
+            "The native hit result belongs to the original standing race."
+        )
     write(root / (scenario.release + "-sight.json"), receipt)
     print(
         "paired",

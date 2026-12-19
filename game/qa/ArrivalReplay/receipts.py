@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import dataclass
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 from statistics import median
 import subprocess
@@ -114,11 +115,17 @@ class Study:
     sections: tuple
 
 
-def certify(study, sight, pub, out, phase, release, return_control):
+def certify(study, sight, pub, out, phase, release, return_control, prepare_focus=None):
     stem = study.stem
     sealed=out/"sealed"
     get=lambda suffix:base.read(sealed/f"{phase}-{stem}-{suffix}")
     chart,opening,focus,physical=map(get,("tracks.json.gz","openings.json","contact.json","returns.json"))
+    if prepare_focus and prepare_focus(focus):
+        path = sealed/f"{phase}-{stem}-contact.json"
+        pending = path.with_suffix(".tmp")
+        pending.write_text(json.dumps(focus, separators=(",", ":"), allow_nan=False) + "\n",
+                           encoding="utf8", newline="\n")
+        pending.replace(path)
     base.check(chart["release"]==release and chart["mapRevision"]==opening["mapRevision"]==focus["mapRevision"]==physical["revision"],
                "edition")
     base.check(chart["serverSha256"]==hashlib.sha256((pub/"PrismYard.Server.dll").read_bytes()).hexdigest(),"own DLL")
@@ -154,7 +161,7 @@ def certify(study, sight, pub, out, phase, release, return_control):
     print(f"PASS {release}: {report['samples']} signed positions, 128 pairings, {accepted} accepted native shots")
 
 
-def run_suite(project, study, sight):
+def run_suite(project, study, sight, prepare_focus=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("edition",choices=("before","after"))
     parser.add_argument("publication",type=Path)
@@ -171,4 +178,4 @@ def run_suite(project, study, sight):
         subprocess.run(["dotnet","build",str(project),"-c","Release","--artifacts-path",
                         str(out/f"compiler-{phase}"),"-o",str(binary),f"-p:GameDir={pub}","-v:q"],check=True)
         subprocess.run(["dotnet",str(binary/"BotNavigationChecks.dll"),str(pub),str(out/"sealed"/phase),args.name],check=True)
-    certify(study,sight,pub,out,phase,args.name,args.return_control)
+    certify(study,sight,pub,out,phase,args.name,args.return_control,prepare_focus)

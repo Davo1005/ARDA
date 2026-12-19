@@ -32,6 +32,9 @@ Site[] sites = world.Key switch
         Cover("panels", 2, rearOffset: 2.5, runout: .95, aimOffset: 3)],
     // The neighbouring case occupies the south-west end of the drawers. Walk the open east end.
     "salt-archive" => [Cover("crew", 0), Cover("receiver", 1), Cover("drawers", 6, runout: .92, aimOffset: 1.2)],
+    // Keep the opposing cameras inside the quay lane between the crew and locker.
+    "harbor" => [Cover("tug", 0, runout: 1.25, viewDistance: 1.75),
+        Cover("bank", 1, runout: 1.2), Cover("locker", 3, runout: 1.15, viewDistance: 1.65, aimOffset: 1.45)],
     _ => throw new ArgumentException($"No equipment paths are defined for {world.Key}.")
 };
 bool[] returnPasses = world.Key != "kestrel-cableway" ? [false, true] : [false];

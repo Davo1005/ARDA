@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Watchglass · Breakwater
+
+Offer [Follow the sand](../game/verification/arda-worlds/watchglass/README.md) in Breakwater’s Explore view. The crew clock, stern window, life ring, charging bank and rooftop glass share one story. The first camera opens at 2×. Respect the player’s zoom between stops and restore their original pose on return. For the final story close-up, aim at the tank to keep the timer in frame at 320 px. Keep the normal machine detour wide. Quay walk, match geometry, audio and firing rules stay unchanged.
+
+[Native trials](../game/verification/arda-worlds/watchglass/comparison.json) and [camera checks](../game/verification/arda-worlds/watchglass/step.html#sight) reproduced the hidden intercept on both editions. At tick 5, Amber 3 aims at Cyan 2 and hits Cyan 1. Removing only the visible cabinet in the QA scene reveals Cyan 1. Teammates can also conceal an opposing player without blocking the shot. Keep actual recipients separate from intended targets and assess the cabinet before adjusting any geometry. The [next paired study](../tasks/engineering/city-exploration.md#next-in-line) covers Dyer’s Cut at tick 11.
+
 ### Watermark · Salt Archive
 
 The crew’s six-point imprint survives on paper. Keep the split impression on the readers, the one unlit slot and the three groups of four, three and four blue returns. [Register walk](../game/verification/arda-worlds/watermark/walks.json) uses the level strip west of the crossing. It belongs to the guided walks directory and leaves the eleven stamp destinations unchanged. The 20 deployed walks cover 68 stops. The [shot replay](../game/verification/arda-worlds/watermark/step.html#sight) distinguishes a nearer opponent intercepting a shot from a teammate hiding its destination. Neither rule changed.

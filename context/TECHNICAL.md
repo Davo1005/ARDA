@@ -27,6 +27,31 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Watchglass checks
+
+To reproduce [Breakwater](../game/verification/arda-worlds/watchglass/README.md), follow the [two-build setup](#pinwheel-checks) with Watermark (`b50ea949`) in `.local-check/old` and Watchglass in `.local-check/review`. Use separate local profiles. The checks need .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. From the Watchglass checkout run
+
+```powershell
+$report = '.local-check/watchglass-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+node game/qa/guided_walk_exit_check.mjs
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot --baseline .local-check/old/wwwroot
+python game/qa/station_walk_check.py $new --world harbor --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+python game/qa/BreakwaterArrivals/run.py before .local-check/old "$report/native" Watermark
+python game/qa/BreakwaterArrivals/run.py after .local-check/review "$report/native" Watchglass
+python -B game/qa/watchglass_views.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/watchglass_gallery.py $old $new "$report/views"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world harbor
+python game/qa/watchglass_check.py $old $new "$report/art"
+python game/qa/watchglass_tour_check.py $new "$report/story"
+python game/qa/sidelight_timings.py $old $new "$report/inspection.json" --watchglass
+python game/qa/frontline_replay_check.py .local-check/review --world harbor --output "$report/performance.json" --scratch "$report/play" --toggle-multi-draw --fixed-range-audit --rounds 2 --block-frames 12 --check-load
+```
+
+Compare the five [story cameras](../game/verification/arda-worlds/watchglass/story/sand.json) with the [fixed views](../game/verification/arda-worlds/watchglass/watchglass-views.json). The last story camera uses the roof view. The standard detour uses the feed view. Check both 1× and 2×. The replay can collect a fresh recording if a room ends early. Require visible and occluded actor samples at each tier. The [native replay notes](../game/qa/BreakwaterArrivals/README.md) document the mark assignments and player removals.
+
 ### Watermark checks
 
 For [Salt Archive](../game/verification/arda-worlds/watermark/README.md), follow the [two-build setup](#pinwheel-checks) with Splice (`b010f960`) at `.local-check/old` and Watermark at `.local-check/review` on separate profiles. Use .NET 10 SDK, Python 3.10+, compatible Node with JSON module support, Chrome, Playwright, Pillow and NumPy. From the Watermark checkout run

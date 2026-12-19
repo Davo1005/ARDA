@@ -55,9 +55,6 @@ internal static partial class OpeningRaces
         var roster = new[] { "cyan", "amber" }.SelectMany(team => Enumerable.Range(0, 8).Select(slot => Spawn(world, team, slot))).ToDictionary(p => $"{p.Team[0]}{p.Slot + 1}");
         var startingRoom = new StationaryDamageRoom(world, _ => "fitter");
         var actualRoomStarts = roster.Keys.ToDictionary(id => id, id => Pose(startingRoom[id], id));
-        var heldAmber = new Player("Held start", "amber", slot: FocusAmber-1);
-
-        heldAmber.Respawn(world);
         object Hold(Player c, Player a)
         {
             double cy = c.Yaw, ay = a.Yaw;
@@ -93,7 +90,7 @@ internal static partial class OpeningRaces
                         }
                         var cyan = left.Body;
                         var amber = right.Body;
-                        if (FocusCyan(c) && a == FocusAmber && tick <= 60)
+                        if (FocusPair(c, a) && tick <= 60)
                         {
                             if (tick > 0)
                                 tape.Add((Motion.Capture(cyan), Motion.Capture(amber)));
@@ -113,7 +110,7 @@ internal static partial class OpeningRaces
                                 cyanAimBodies = Bodies(world, cyan, amber, roster),
                                 amberAimBodies = Bodies(world, amber, cyan, roster),
                                 clearanceEastM = Clearance(cyan, amber),
-                                cyanMovesAlone = Hold(cyan, heldAmber),
+                                cyanMovesAlone = Hold(cyan, roster[$"a{a}"]),
                                 amberMovesAlone = Hold(roster[$"c{c}"], amber),
                                 cyanToAmber = Direction(world, mesh, cyan, amber),
                                 amberToCyan = Direction(world, mesh, amber, cyan)

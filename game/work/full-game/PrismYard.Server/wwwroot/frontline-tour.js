@@ -185,7 +185,7 @@ export function frontlineStops(world,scene){
 const coverViews={
   "depot": [0.04, -4.94, 7, "Tram interlock", "The scanner still watches the rail. The crew taped over the lens on the ramp side."],
   "observatory": [0.862, -5.311, 4, "Mirror crates", "The crew salvaged three hexagonal mirrors. Line them up with the dome to find the service lane."],
-  "harbor": [-6.988, -5.662, 3, "Life ring locker", "The pilots left one flotation ring here. The tug lies beyond the mooring posts."],
+  "harbor": [-6.988, -5.662, 3, "Life ring locker", "The pilots hid a spare hourglass inside the life ring. Look for sand in the lower bulb."],
   "kiln-arcade": [8.0, 26.9, 5, "Casting trolley", "The foundry crew patched the cracked casing. The firing stacks still feed the assembly line."],
   "rain-gardens": [-2.943, 15.093, 2, "Nursery trays", "Nine seed trays survived the purge. The growers moved them behind the wall."],
   "salt-archive": [32.655, -9.758, 6, "Archive drawers", "A blue strip marks each scanned drawer. Look for the crew’s crystal on the one they skipped.", 30.4],
@@ -433,7 +433,7 @@ export function coverView(world,scene){
 const crewViews={
   "depot": [-3.264, -4.577, 1, "Last tram", "The drivers painted two gold rails on the cab. It took the last children out after the switches locked."],
   "observatory": [8.018, -9.245, -1, "Listening dish", "When the array sweeps past, the hill crew have time to send one short message."],
-  "harbor": [-3.529, -7.99, -1, "Water tug", "A gold stack marks the boat with a working pump. The crew fill the tanks between patrols."],
+  "harbor": [-3.529, -7.99, -1, "Water tug", "The crew turn the hourglass at each patrol change. They have one glass of sand to pump water."],
   "kiln-arcade": [-7.737, -21.591, -1, "Night furnaces", "Two stacks and a spark. The medics still use the old shift signal to call the furnace crew home."],
   "rain-gardens": [-20.443, -7.677, -1, "Rain leaf", "The drop marks seeds that germinate in rainwater. The pumps now belong to the survey station."],
   "salt-archive": [14.661, -15.86, -1, "Salt peaks", "The crew pressed a salt crystal into the paper copy. Find its six points between the salt heaps."],
@@ -550,9 +550,9 @@ const outpostViews={
   ],
   harbor:[
     {from:"Water tug",name:"Transfer hose",x:-9.1,y:0,z:-5,yaw:-2.95,
-      clue:"Past the gold stack, a red pump wheel feeds the striped hose at the stern."},
+      clue:"Look past the gold stack and the red pump wheel. A second timer hangs in the stern window."},
     {from:"Tug reserve",name:"Battery feed",x:5,y:0,z:-10.1,yaw:-.80,detailHeight:2.1,
-      clue:"One orange bar remains on the charge bank. Find its match on the roof tank."}
+      clue:"One orange bar remains on the charge bank. Find the same tap on the roof tank."}
   ],
   stockholm:[
     {from:"Winter ferry",name:"Both banks",x:-22.5,z:-9,yaw:1.77092,
@@ -623,7 +623,7 @@ export function crewView(world,scene){
 const machineLogs={
   "depot": [1.414, 4.202, "Rail lock", "The main line is live. The amber stop blocks the siding where the drivers hid the evacuation cab."],
   "observatory": [-0.392, 12.077, "Blind interval", "Three beams meet at the sensor. The hill crew send their messages through the gap between sweeps."],
-  "harbor": [-4.274, 6.463, "Tug reserve", "The tug is almost dry. The charge bank still draws power while the last tank empties."],
+  "harbor": [-4.274, 6.463, "Tug reserve", "The AI taps the timer. Instead of falling straight down, the sand runs sideways into the charger."],
   "kiln-arcade": [0.077, 7.155, "Casting queue", "Three moulds are full. The arm has stopped over a fourth where the night shift left a splint."],
   "rain-gardens": [11.202, 16.793, "Missing tray", "The camera found eight growing beds. One amber square marks the tray hidden under canvas."],
   "salt-archive": [13.108, 18.192, "Missing record", "The scanner caught two halves of the crystal. The empty space between them hides a missing record."],

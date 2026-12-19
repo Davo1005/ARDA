@@ -1,0 +1,110 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using PrismYard.Server;
+
+if (args.Length is not (2 or 3)) throw new ArgumentException("Use PUBLICATION OUTPUT_JSON [WORLD].");
+string publication = Path.GetFullPath(args[0]);
+string Digest(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
+string server = Digest(typeof(Player).Assembly.Location);
+if (server != Digest(Path.Combine(publication, "PrismYard.Server.dll")))
+    throw new InvalidDataException("The selected publication must supply the server binary.");
+var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(args.Length == 3 ? args[2] : "kestrel-cableway");
+var nav = await BotNavigationMesh.Load(world);
+Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, double viewDistance = 3, double aimOffset = 0)
+{
+    var block = world.Frontline!.Cover[slot];
+    return new(id, block.X, block.Z, block.D > block.W, Math.Max(block.W, block.D), rearOffset, runout, viewDistance, aimOffset);
+}
+Site[] sites = world.Key switch
+{
+    "kestrel-cableway" => [Cover("gondola", 0), Cover("car", 1), Cover("cases", 3, rearOffset: 1.0)],
+    // The eastern rail limits the actor runout at the wall and embargo; the short
+    // street cabinet behind the van constrains the rear lane at Last edition.
+    "melbourne" => [Cover("edition", 0, rearOffset: 1.08), Cover("embargo", 1, runout: 1.5),
+        Cover("wall", 4, runout: 1.03)],
+    // Keep the station observer inside the west rail. At the relay, the narrow
+    // western strip runs between its casing and the neighbouring platform screen.
+    "yerevan" => [Cover("clock", 0, viewDistance: 2.1), Cover("echo", 1),
+        Cover("relay", 6, rearOffset: .83, runout: .94)],
+    // Keep the van and scanner walks inside the original viaduct walls.
+    // The survey panels share the south arch: both controls use its open entrance.
+    "opal-viaduct" => [Cover("van", 0, runout: 1.35), Cover("scanner", 1, runout: 1.7, viewDistance: 1.95),
+        Cover("panels", 2, rearOffset: 2.5, runout: .95, aimOffset: 3)],
+    // The neighbouring case occupies the south-west end of the drawers. Walk the open east end.
+    "salt-archive" => [Cover("crew", 0), Cover("receiver", 1), Cover("drawers", 6, runout: .92, aimOffset: 1.2)],
+    // Keep the opposing cameras inside the quay lane between the crew and locker.
+    "harbor" => [Cover("tug", 0, runout: 1.25, viewDistance: 1.75),
+        Cover("bank", 1, runout: 1.2), Cover("locker", 3, runout: 1.15, viewDistance: 1.65, aimOffset: 1.45)],
+    _ => throw new ArgumentException($"No equipment paths are defined for {world.Key}.")
+};
+bool[] returnPasses = world.Key != "kestrel-cableway" ? [false, true] : [false];
+var routes = new List<object>();
+foreach (var site in sites)
+foreach (int side in new[] { -1, 1 })
+foreach (bool crouched in new[] { false, true })
+foreach (bool rivalCrouched in new[] { false, true })
+foreach (bool returning in returnPasses)
+{
+    var face = site.AlongZ ? (side < 0 ? "west" : "east") : (side < 0 ? "south" : "north");
+    var posture = (crouched ? "C" : "S") + (rivalCrouched ? "C" : "S");
+    BotPoint Offset(double normal, double along) => site.AlongZ
+        ? new(site.X + normal, site.Z + along) : new(site.X + along, site.Z + normal);
+    var camera = Place(side < 0 ? "cyan" : "amber", Offset(side * site.ViewDistance, site.AimOffset));
+    double span = site.Length / 2 + site.Runout;
+    double direction = (side < 0 ? 1 : -1) * (returning ? -1 : 1);
+    double rearOffset = site.RearOffset;
+    var start = Offset(-side * rearOffset, site.AimOffset - direction * span);
+    var finish = Offset(-side * rearOffset, site.AimOffset + direction * span);
+    var rival = Place(side < 0 ? "amber" : "cyan", start);
+    double yaw = Math.Atan2(finish.X - start.X, finish.Z - start.Z);
+    rival.SetMovementInput(1, 0, yaw, rivalCrouched, false);
+    int last = -1, contacts = rival.WallContactSequence;
+    var samples = new List<object>();
+    for (int tick = 0; tick < 350; tick++)
+    {
+        double distance = BotPoint.At(rival).Distance(start);
+        int band = (int)Math.Floor(distance / .25);
+        bool done = distance >= 2 * span - .045;
+        bool measure = band > last || done;
+        if (measure || tick % 3 == 0)
+        {
+            camera.SetMovementInput(0, 0, Math.Atan2(rival.X - camera.X, rival.Z - camera.Z), crouched, false);
+            var here = BotPoint.At(rival);
+            if (!world.CanOccupy(here.X, here.Z) || !rival.Grounded || rival.WallContactSequence != contacts)
+                throw new InvalidDataException($"Lost lane clearance at {site.Id}/{face}, {here}.");
+            samples.Add(new { tick, distance, measure, camera = Pose(camera, "observer"), actor = Pose(rival, "rival"),
+                pulse = world.PulseReaches(camera, rival) });
+            last = band;
+        }
+        if (done) break;
+        if (tick == 349) throw new InvalidDataException($"Could not complete {site.Id}/{face}: {BotPoint.At(rival)}.");
+        rival.Move(1d / 60, world);
+    }
+    if (returning)
+        routes.Add(new { site = site.Id, face, posture, returning, samples });
+    else
+        routes.Add(new { site = site.Id, face, posture, samples });
+}
+var result = new { world = world.Key, revision = world.MapRevision, serverSha256 = server,
+    sites = sites.Select(s => new { s.Id, s.X, s.Z, s.AlongZ, s.Length }), routes };
+File.WriteAllText(args[1], JsonSerializer.Serialize(result, new JsonSerializerOptions(JsonSerializerDefaults.Web)) + "\n");
+Console.WriteLine($"{world.MapRevision[..8]}: {routes.Count} two-sided equipment walks.");
+
+Player Place(string team, BotPoint feet)
+{
+    var p = new Player("Equipment edge control", team, "wayfinder");
+    p.Respawn(world);
+    foreach (var point in nav.Plan(BotPoint.At(p), feet, new HashSet<int>()).Select(nav.Point).Append(feet))
+    {
+        var here = BotPoint.At(p);
+        if (here.Distance(point) > 1e-8)
+            p.MoveByDevice(Math.Atan2(point.X - here.X, point.Z - here.Z), here.Distance(point), world);
+        if (BotPoint.At(p).Distance(point) > .012)
+            throw new InvalidDataException($"Blocked staging for {feet} at {point}, actual {BotPoint.At(p)}.");
+    }
+    return p;
+}
+object Pose(Player p, string id) => new { id, p.Team, modelId = p.Model, p.X, p.Y, p.Z, p.Yaw,
+    p.Crouching, p.Grounded, activeSlot = p.Loadout.ActiveSlot, p.SpawnSequence,
+    p.WallContactSequence, pulseSequence = 0, isMoving = id == "rival" };
+internal record Site(string Id, double X, double Z, bool AlongZ, double Length, double RearOffset, double Runout, double ViewDistance, double AimOffset);
