@@ -102,7 +102,9 @@ let roomConfig=defaultConfig, layoutReady=false, pendingState=null;
 const arena=new ArenaView(canvas);
 const audio=new GameAudio();
 const detail=element("sector-detail");
+const smoothing=element("small-screen-smoothing");
 try {
+  smoothing.checked=localStorage.getItem("arda.smallScreenSmoothing")==="true";
   const saved=localStorage.getItem("arda.environment.detail");
   if(["1","0.5","0"].includes(saved))detail.value=saved;
 }catch{}
@@ -111,11 +113,20 @@ function configureScene(view) {
   view.environmentAudio=audio.environment;
 }
 configureScene(arena);
-detail.addEventListener("change",()=>{
-  try{localStorage.setItem("arda.environment.detail",detail.value);}catch{}
+function applyEdgeSetting(view) {
+  // Ink Junction's second screen hides the last C5 → A5 pixel in portrait.
+  // Re-evaluate on rotation without overwriting the player's preference.
+  const {canvas,world}=view;
+  view.smoothSmallScreens=smoothing.checked &&
+    (world!=="melbourne" || canvas.clientWidth>=canvas.clientHeight);
+}
+function updateGraphics(key,value) {
+  try{localStorage.setItem(key,value);}catch{}
   configureScene(arena);
   if(inspectionArena)configureScene(inspectionArena);
-});
+}
+detail.addEventListener("change",()=>updateGraphics("arda.environment.detail",detail.value));
+smoothing.addEventListener("change",()=>updateGraphics("arda.smallScreenSmoothing",String(smoothing.checked)));
 const mute=element("mute-audio"), volume=element("audio-volume");
 mute.checked=audio.muted;
 volume.value=String(Math.round(audio.volume*100));
@@ -473,6 +484,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else if(detail.lowPanel || detail.name===crew?.name || detail.name===machine?.name)
           view={...pose,crouching:true};
       }
+      applyEdgeSetting(inspectionArena);
       inspectionArena.render(view,[own],pose.yaw,now,false);
       renderedPose=pose;
       renderedAt=now;
@@ -2367,6 +2379,7 @@ function frame(now) {
   }
   if(!active && !inspection && arena.environmentAudio)audio.environment.stop();
   arena.environmentAudio=active && !inspection ? audio.environment : null;
+  applyEdgeSetting(arena);
   arena.render(player,remotePlayers.sample(snapshot.players,now),yaw,now,active,snapshot.echoMarks,snapshot.deviceEffects,snapshot.teamPings,snapshot.zone);
   lastFrame=now;
   frameId=requestAnimationFrame(frame);

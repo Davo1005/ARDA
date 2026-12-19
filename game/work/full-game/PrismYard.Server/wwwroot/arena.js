@@ -185,6 +185,7 @@ export class ArenaView {
     this.ctx=canvas.getContext("2d",{alpha:false});
     this.sky=paintSky();
     this.environmentDetail=1;
+    this.smoothSmallScreens=false;
     this.reducedMotion=globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
     this.world=null;
     this.exploreMagnified=false;
@@ -325,7 +326,10 @@ export class ArenaView {
       if(signal.length)faces=faces.concat(signal);
     }
     const heightAt = this.floorAt.heightAt;
-    if(this.depot)this.depot.environmentDetail=this.environmentDetail;
+    if(this.depot){
+      this.depot.environmentDetail=this.environmentDetail;
+      this.depot.smoothSmallScreens=this.smoothSmallScreens;
+    }
     if(!this.depot?.draw(ctx,camera,visiblePlayers,yaw,now,focal,eye,faces,heightAt)){
       this.software??=new SoftwareWorld(worldTriangles(this.scene,this.world));
       this.software.draw(ctx,camera,visiblePlayers,yaw,now,focal,eye,faces,heightAt);

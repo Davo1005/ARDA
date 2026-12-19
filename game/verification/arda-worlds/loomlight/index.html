@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Small-screen comparison</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#d3c1b1;--sea:#8ee4e6;--line:#345468;--ink:#0e1e2a;--amber:#ffb85b}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:360/204;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.555556%;height:100%;image-rendering:pixelated;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Loomlight</b><a href="README.md">Test results</a><a href="settings.png">Find the setting</a><a href="smoothing.json">Image checks</a></header>
+<main>
+<nav aria-label="Small-screen comparison view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare sampling">
+<button id="first">Original</button><button id="other">Smoothed</button>
+</div>
+<a href="#1">Tideworks</a>
+<a href="#2">Library</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:50%">
+<div id="current"><img alt=""><b>On</b></div>
+<div id="prior"><img alt=""><b>Off</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="50" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<details open><summary>Can you see the player behind cover?</summary>
+<p>These 24 pairs show the first view on each tour with the sky removed. Drag to compare edges at the same camera angle. The close-ups below show the separate player tests, including an angle where a hit can still register with no visible target.</p>
+<div class="row"><a href="saffron-views.jpg">Tideworks</a><a href="cinder-phone.jpg">Library</a><a href="colour-a7-c5.png">Unresolved angle</a></div></details>
+<details><summary>Try it in a match</summary>
+<p>Turn on “Smooth edges on small screens” in Settings. At up to 480 × 1,024 game pixels, WebGL samples twice as many rows before drawing the frame. Ink Junction keeps the original image in portrait. The extra work can slow a phone down. Leave the setting off for the original view.</p></details>
+<footer><a href="saffron-survey.json">24-sector survey</a><a href="practice.json">Match test</a><a href="../winder/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Aid station", "name": "Saffron Tideworks", "clue": "A field clinic serves the loading crew. The stranded hoist still powers a charger.", "file": "layers-saffron-tideworks.png"}, {"area": "Signal relay", "name": "Cinder Library", "clue": "A paperback rescue crew patched into a damaged mast. The relay scrambles their signal.", "file": "layers-cinder-library.png"}, {"area": "Evacuation van", "name": "Switchyard", "clue": "The last evacuation cab stalled under the transfer crane. A fabrication press is stripping the line.", "file": "layers-depot.png"}, {"area": "Survey array", "name": "Parallax", "clue": "A splinted field antenna still reaches the big receiver between sweeps of the optical array.", "file": "layers-observatory.png"}, {"area": "Water point", "name": "Breakwater", "clue": "Water crews tapped an idle tug. The machines kept its charge bank.", "file": "layers-harbor.png"}, {"area": "Assembly arm", "name": "Kiln Arcade", "clue": "Bandages and splints arrived with the last shift. The furnaces now cast spare limbs.", "file": "layers-kiln-arcade.png"}, {"area": "Seed nursery", "name": "Rain Gardens", "clue": "The seed bank is hidden under tarps. A survey head tracks the growing beds.", "file": "layers-rain-gardens.png"}, {"area": "Charge bank", "name": "Salt Archive", "clue": "A broken transmitter guards the record caches. The archive feeds a stolen battery stack.", "file": "layers-salt-archive.png"}, {"area": "Water point", "name": "Tideglass Works", "clue": "A hand pump keeps the float crew supplied while the machines dismantle the gates.", "file": "layers-tideglass-works.png"}, {"area": "Charge bank", "name": "Reedline Conservatory", "clue": "A portable nursery shelters cuttings from a blackout in the propagation hall.", "file": "layers-reedline-conservatory.png"}, {"area": "Survey van", "name": "Opal Viaduct", "clue": "An abandoned survey van marks the safe pier below a span watched by a sentry.", "file": "layers-opal-viaduct.png"}, {"area": "Signal relay", "name": "Cloudbell Conservatory", "clue": "Water ration tanks stand below the glass crown. A relay has taken over climate control.", "file": "layers-cloudbell-conservatory.png"}, {"area": "Field radio", "name": "Kestrel Cableway", "clue": "A rescue beacon points to the stalled gondola. The cable terminus has an autonomous lookout.", "file": "layers-kestrel-cableway.png"}, {"area": "Signal relay", "name": "Spindle Quay", "clue": "The sail loft runs a fresh water point below a hijacked dock radio.", "file": "layers-cape-town.png"}, {"area": "Evacuation van", "name": "Coalclay", "clue": "A pottery truck was left in the cold when a charge bank cut power to the kilns.", "file": "layers-gyumri.png"}, {"area": "Signal relay", "name": "Cerulean Lift", "clue": "The lift queue became a triage lane after a repeater locked the cable controls.", "file": "layers-lisbon.png"}, {"area": "Water point", "name": "Dyer’s Cut", "clue": "Dyers hid drinking water from the scanning towers beside a dormant wash line.", "file": "layers-marrakesh.png"}, {"area": "Signal relay", "name": "Ink Junction", "clue": "A press van carried the final printed warning before the broadcast takeover.", "file": "layers-melbourne.png"}, {"area": "Aid station", "name": "Frostwheel", "clue": "A first aid post faces a wheel press repurposed to stamp out chassis parts.", "file": "layers-montreal.png"}, {"area": "Signal relay", "name": "Resonance", "clue": "Musicians rebuilt a shortwave link. The machines answer every broadcast with a carrier tone.", "file": "layers-rio-de-janeiro.png"}, {"area": "Seed nursery", "name": "Glaze Circuit", "clue": "Survivors reclaimed ceramic trays for seedlings while the assembly arms took over firing.", "file": "layers-seoul.png"}, {"area": "Signal relay", "name": "Rime Ferry", "clue": "An insulated nursery waits for a ferry. The automated sluice no longer opens.", "file": "layers-stockholm.png"}, {"area": "Courier truck", "name": "Small-screen comparison", "clue": "A courier truck sits beneath a rail crane. The sentry checks every delivery.", "file": "layers-tokyo.png"}, {"area": "Assembly arm", "name": "Rosevault", "clue": "Station staff rewired a clock relay to call for help. A foundry arm now sorts the salvage.", "file": "layers-yerevan.png"}];
+const $=id=>document.getElementById(id);
+let index=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.file;
+ $("scope").textContent="WebGL · 360 × 204";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+function split(value){
+ $("slider").value=value;
+ document.querySelector(".stage").style.setProperty("--split",value+"%");
+ $("first").setAttribute("aria-pressed",value===100);
+ $("other").setAttribute("aria-pressed",value===0);
+}
+$("first").onclick=()=>split(100);
+$("other").onclick=()=>split(0);
+$("slider").oninput=()=>split(Number($("slider").value));
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+split(50);draw();
+</script>
+</html>

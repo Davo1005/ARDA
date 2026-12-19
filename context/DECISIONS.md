@@ -118,6 +118,10 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Winder](../game/verification/arda-worlds/winder/README.md) keeps the west rack guard at 44 mm wide and 940 mm high. At 62 mm it diverted players and blocked a visible standing-to-crouched shot. The 44 mm fitting removes only fully hidden shots in the tested grid and leaves 6 mm beside the x = 1.600 path after the player radius. Retain the original small locker dimensions. A collector behind the first amber seat blocks the signed market walk. Removing that teammate from the test restores a visible target at one or both widths for 19 of 56 samples. Test occupied rooms and duels separately.
 
+[Loomlight](../game/verification/arda-worlds/loomlight/README.md) makes narrow WebGL edge smoothing a player choice in this browser. It starts off. At 360 × 204 the same 25 of 35 Tideworks targets gained pixels on all three detail levels. Ten A7 → C5 shots still have no visible recipient. The Library sample improved from 368 to 540 of 540. Even when coverage survives, colour can fade. Keep the original default until a physical phone test establishes readability and frame cost. Preserve depth testing, physical cover, audio choices and original camera coordinates. The [rejected trials](../game/verification/arda-worlds/loomlight/colour-study.json) gave weaker peak colour in many control poses.
+
+Ink Junction keeps original sampling in portrait. The raw option erased the last pixel in the crouched C5 → A5 pose 96 at 334 × 585. [Landscape results](../game/verification/arda-worlds/loomlight/ink-pilot.json) improved in 13 of 23 cases. The [rotation check](../game/verification/arda-worlds/loomlight/ink-match.json) covers an active game with a bot.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

@@ -1,0 +1,332 @@
+{
+  "world": "Cinder Library",
+  "builds": {
+    "winder": {
+      "revision": "c10a935817102a6c5aa85e9821898a01eb4d76f6ce66cce7268b82b1fffd08e9",
+      "serverSha256": "0bd7e3e6f04226d31012b9b7112ac407980005d9dfbe060580602bcc33f97d51"
+    },
+    "loomlight": {
+      "revision": "847affee81cbe0f4e155f52c6aa87def426c086dfa068ba8c72923682f3da800",
+      "serverSha256": "587ccf0d0d9b84697bff7df8e5467388c4409f6e50dc05defb1ea3c9b778e030"
+    }
+  },
+  "rendererOption": "Smooth edges on small screens. Logical width <=480 and height <=1024 enables doubling backing height when opted in. The canvas and 2D HUD retain their logical resolution.",
+  "test": "636 native fixtures in each build. Identical outcomes for Cinder Library direction, posture, aim, occupancy, model and actual recipient. Includes all 32 archived A7-to-C5 witness poses in a duel and occupied lineup, using Wayfinder, Fitter and Signal. Compared the target depth mask on all three environmental detail tiers. A positive mask is at least one nonzero alpha pixel.",
+  "widths": {
+    "328x416": {
+      "countVisible": {
+        "damaging": {
+          "tested": 540,
+          "winder": 364,
+          "loomlightOn": 540
+        },
+        "blocked": {
+          "tested": 96,
+          "winder": 0,
+          "loomlightOn": 0
+        },
+        "focusOccupied": {
+          "tested": 96,
+          "winder": 8,
+          "loomlightOn": 96
+        },
+        "focusDuel": {
+          "tested": 96,
+          "winder": 8,
+          "loomlightOn": 96
+        }
+      },
+      "newlyHiddenDamaging": 0,
+      "allEightMaskMeasurementsIdentical": false
+    },
+    "360x204": {
+      "countVisible": {
+        "damaging": {
+          "tested": 540,
+          "winder": 368,
+          "loomlightOn": 540
+        },
+        "blocked": {
+          "tested": 96,
+          "winder": 0,
+          "loomlightOn": 0
+        },
+        "focusOccupied": {
+          "tested": 96,
+          "winder": 10,
+          "loomlightOn": 96
+        },
+        "focusDuel": {
+          "tested": 96,
+          "winder": 10,
+          "loomlightOn": 96
+        }
+      },
+      "newlyHiddenDamaging": 0,
+      "allEightMaskMeasurementsIdentical": false
+    },
+    "800x450": {
+      "countVisible": {
+        "damaging": {
+          "tested": 540,
+          "winder": 540,
+          "loomlightOn": 540
+        },
+        "blocked": {
+          "tested": 96,
+          "winder": 0,
+          "loomlightOn": 0
+        },
+        "focusOccupied": {
+          "tested": 96,
+          "winder": 96,
+          "loomlightOn": 96
+        },
+        "focusDuel": {
+          "tested": 96,
+          "winder": 96,
+          "loomlightOn": 96
+        }
+      },
+      "newlyHiddenDamaging": 0,
+      "allEightMaskMeasurementsIdentical": true
+    }
+  },
+  "optionOffAt360ExactlyMatchesWinder": true,
+  "publicOptionExactlyMatchesInterceptedTrialAt360": true,
+  "touchUi": {
+    "method": "Disposable 360x740 touch contexts, open settings and tick the public checkbox, enter Explore.",
+    "winder": [
+      {
+        "viewport": [
+          360,
+          740
+        ],
+        "dpr": 1,
+        "css": [
+          328,
+          416
+        ],
+        "canvas": [
+          328,
+          416
+        ],
+        "worldBuffer": [
+          328,
+          416
+        ],
+        "revision": "c10a935817102a6c5aa85e9821898a01eb4d76f6ce66cce7268b82b1fffd08e9"
+      },
+      {
+        "viewport": [
+          360,
+          740
+        ],
+        "dpr": 3,
+        "css": [
+          328,
+          416
+        ],
+        "canvas": [
+          328,
+          416
+        ],
+        "worldBuffer": [
+          328,
+          416
+        ],
+        "revision": "c10a935817102a6c5aa85e9821898a01eb4d76f6ce66cce7268b82b1fffd08e9"
+      }
+    ],
+    "loomlight": [
+      {
+        "optedIn": true,
+        "drawSetting": true,
+        "viewport": [
+          360,
+          740
+        ],
+        "dpr": 1,
+        "css": [
+          328,
+          416
+        ],
+        "canvas": [
+          328,
+          416
+        ],
+        "worldBuffer": [
+          328,
+          832
+        ],
+        "revision": "847affee81cbe0f4e155f52c6aa87def426c086dfa068ba8c72923682f3da800"
+      },
+      {
+        "optedIn": true,
+        "drawSetting": true,
+        "viewport": [
+          360,
+          740
+        ],
+        "dpr": 3,
+        "css": [
+          328,
+          416
+        ],
+        "canvas": [
+          328,
+          416
+        ],
+        "worldBuffer": [
+          328,
+          832
+        ],
+        "revision": "847affee81cbe0f4e155f52c6aa87def426c086dfa068ba8c72923682f3da800"
+      }
+    ]
+  },
+  "naturalColour": {
+    "method": "Regular full ArenaView frames at one fixed scene time, in original actor colours. Compare each occupied focus pose with and without C5, restricted to depth-tested target pixels. Maximum channel change and absolute Rec.709-weighted RGB change are in 8-bit sRGB code values; not linear-light luminance. Peak example is [x,y,backgroundRGB,actorRGB].",
+    "photographedCase": "A7 standing, C5 standing, Wayfinder in a full room, 0.324 m offset.",
+    "perLogicalWidth": {
+      "328": {
+        "winder": {
+          "coveredPixelsPerPose": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1
+          },
+          "peakAbsoluteRgbChannelDeltaPerPose": {
+            "min": 0,
+            "median": 0.0,
+            "max": 63
+          },
+          "peakAbsoluteLumaDeltaPerPose": {
+            "min": 0,
+            "median": 0.0,
+            "max": 51.18
+          },
+          "example": {
+            "pixels": 0,
+            "peakRgb": 0,
+            "peakLuma": 0,
+            "peak": null
+          }
+        },
+        "sealed-on": {
+          "coveredPixelsPerPose": {
+            "min": 4,
+            "median": 4.0,
+            "max": 12
+          },
+          "peakAbsoluteRgbChannelDeltaPerPose": {
+            "min": 9,
+            "median": 15.0,
+            "max": 31
+          },
+          "peakAbsoluteLumaDeltaPerPose": {
+            "min": 7.78,
+            "median": 13.14,
+            "max": 25.13
+          },
+          "example": {
+            "pixels": 4,
+            "peakRgb": 11,
+            "peakLuma": 7.78,
+            "peak": [
+              164,
+              208,
+              [
+                177,
+                154,
+                128
+              ],
+              [
+                166,
+                147,
+                122
+              ]
+            ]
+          }
+        }
+      },
+      "360": {
+        "winder": {
+          "coveredPixelsPerPose": {
+            "min": 0,
+            "median": 0.0,
+            "max": 1
+          },
+          "peakAbsoluteRgbChannelDeltaPerPose": {
+            "min": 0,
+            "median": 0.0,
+            "max": 76
+          },
+          "peakAbsoluteLumaDeltaPerPose": {
+            "min": 0,
+            "median": 0.0,
+            "max": 64.11
+          },
+          "example": {
+            "pixels": 0,
+            "peakRgb": 0,
+            "peakLuma": 0,
+            "peak": null
+          }
+        },
+        "sealed-on": {
+          "coveredPixelsPerPose": {
+            "min": 4,
+            "median": 5.0,
+            "max": 14
+          },
+          "peakAbsoluteRgbChannelDeltaPerPose": {
+            "min": 9,
+            "median": 14.0,
+            "max": 31
+          },
+          "peakAbsoluteLumaDeltaPerPose": {
+            "min": 7.78,
+            "median": 11.455,
+            "max": 25.77
+          },
+          "example": {
+            "pixels": 5,
+            "peakRgb": 11,
+            "peakLuma": 7.78,
+            "peak": [
+              180,
+              102,
+              [
+                177,
+                154,
+                128
+              ],
+              [
+                166,
+                147,
+                122
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "comparison": "cinder-phone.jpg",
+    "originalNaturalFrames": [
+      "cinder-winder-328.png",
+      "cinder-loomlight-328.png",
+      "cinder-winder-360.png",
+      "cinder-loomlight-360.png"
+    ],
+    "cache": "cinder-cache.json",
+    "cost": "cinder-timing.json"
+  },
+  "limits": [
+    "Restored pixels are small and often faint. Detectable colour change does not establish human recognition or fair play.",
+    "One desktop GPU in Chrome, including mobile viewport and device-pixel-ratio emulation. Handset performance, power, thermal throttling and user perception remain unmeasured.",
+    "Fixed archived poses and three named models. Results do not cover arbitrary motion, angles or other worlds."
+  ]
+}

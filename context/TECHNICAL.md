@@ -27,6 +27,18 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Loomlight checks
+
+[Small-screen comparison](../game/verification/arda-worlds/loomlight/README.md) uses Winder (`78b3beb9`) as the control. Use two independent checkouts and empty data directories. Run the first server in the Winder checkout, the second and the test in the Loomlight checkout. Use separate terminals and paths for the servers. The test needs Python Playwright and installed Chrome.
+
+```powershell
+python tools/run_local.py --port 6101 --data-dir .local-check/winder-data
+python tools/run_local.py --port 6103 --data-dir .local-check/loomlight-data
+python -X utf8 game/qa/small_screen_check.py http://127.0.0.1:6101 http://127.0.0.1:6103 .local-check/edge-review
+```
+
+The checkbox saves `arda.smallScreenSmoothing` independently of environment detail, footsteps and ambience. The logical canvas size controls eligibility. WebGL uses double height for geometry at widths up to 480 and heights up to 1,024. The client keeps native sampling in portrait on Ink Junction after [a lost target pixel](../game/verification/arda-worlds/loomlight/ink-pilot.json). Check both render calls and preserve the saved preference on rotation. Keep the height in the still-frame cache key. Check both live and cached output with smoothing on, off and after resizing. [Example report](../game/verification/arda-worlds/loomlight/smoothing.json) and [active match](../game/verification/arda-worlds/loomlight/practice.json). The browser test checks the setting, RGBA hashes and paired world pictures. The separate actor and timing studies use controlled poses and graphics readback.
+
 ### Winder checks
 
 [Winder](../game/verification/arda-worlds/winder/README.md) adds cover 8 to the `tokyo` entry in `assets/frontlines.json`. The server traces the height of frontline cover. Keep this guard in that list. A regular map block would also stop shots above the guard. The mesh uses the same bounds and rotates a quarter-turn to follow the narrow edge.

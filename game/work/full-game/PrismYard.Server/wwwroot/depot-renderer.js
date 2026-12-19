@@ -288,6 +288,21 @@ function uploadSurfaces(gl, atlas) {
   });
 }
 
+// Both the live frame and the cached transparent layer use the same filter.
+// Leave sky, scope and HUD drawing in the destination's original coordinates.
+function compositeGeometry(ctx,surface){
+  const {width,height}=ctx.canvas;
+  if(surface.height===height){
+    ctx.drawImage(surface,0,0);
+    return;
+  }
+  ctx.save();
+  ctx.imageSmoothingEnabled=true;
+  ctx.imageSmoothingQuality="medium";
+  ctx.drawImage(surface,0,0,width,height);
+  ctx.restore();
+}
+
 export class DepotRenderer {
   constructor(scene,world) {
     this.surface = document.createElement("canvas");
@@ -296,6 +311,7 @@ export class DepotRenderer {
     this.gl = gl;
     this.scene=scene;this.world=world;
     this.environmentDetail=1;
+    this.smoothSmallScreens=false;
     this.surface.addEventListener("webglcontextlost", event => event.preventDefault());
     this.surface.addEventListener("webglcontextrestored", () => this.initialize());
     this.initialize();
@@ -468,19 +484,22 @@ export class DepotRenderer {
     const {width,height}=ctx.canvas;
     const sine=Math.sin(yaw), cosine=Math.cos(yaw), tanX=width/(2*focal);
     const visible=players.filter(peer=>actorInView(peer,player,sine,cosine,tanX));
+    // Sample two rows per output row before the depth buffer is resolved.
+    // Projection and culling still use the logical viewport and its focal length.
+    const rasterHeight=this.smoothSmallScreens && width<=480 && height<=1024 ? height*2 : height;
     const solo=!effectFaces.length && !visible.length;
     const last=this.lastView;
     const steady=solo && last && last.x===player.x && last.z===player.z && last.eye===eye && last.yaw===yaw &&
-      last.focal===focal && last.width===width && last.height===height && last.detail===this.environmentDetail &&
+      last.focal===focal && last.width===width && last.height===height && last.rasterHeight===rasterHeight &&
+      last.detail===this.environmentDetail &&
       last.surfaces===this.surfaceTiles && this.batches.every(batch=>!batch.drawnTile || batch.drawnTile===batch.finish.tile);
     if(steady && this.stillReady){
       ctx.drawImage(this.stillCanvas,0,0);
       return true;
     }
-    if (this.surface.width!==width || this.surface.height!==height) {
-      this.surface.width=width; this.surface.height=height;
-    }
-    gl.viewport(0,0,width,height);
+    if(this.surface.width!==width)this.surface.width=width;
+    if(this.surface.height!==rasterHeight)this.surface.height=rasterHeight;
+    gl.viewport(0,0,width,rasterHeight);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(this.uniforms.camera,player.x,eye,player.z);
     gl.uniform2f(this.uniforms.heading,sine,cosine);
@@ -561,7 +580,7 @@ export class DepotRenderer {
     this.drawEffects(effectFaces);
     const shadows = this.mechanics.draw(player,visible,now,heightAt);
     this.drawEffects(shadows.concat(effectFaces),true);
-    ctx.drawImage(this.surface,0,0);
+    compositeGeometry(ctx,this.surface);
     // Store only the transparent geometry layer after a camera has settled.
     // Sky animation and canvas overlays continue to be composed by ArenaView.
     this.stillReady=false;
@@ -571,10 +590,10 @@ export class DepotRenderer {
       if(this.stillCanvas.height!==height)this.stillCanvas.height=height;
       const layer=this.stillCanvas.getContext("2d");
       layer.globalCompositeOperation="copy";
-      layer.drawImage(this.surface,0,0);
+      compositeGeometry(layer,this.surface);
       this.stillReady=true;
     }
-    this.lastView=solo ? {x:player.x,z:player.z,eye,yaw,focal,width,height,detail:this.environmentDetail,surfaces:this.surfaceTiles} : null;
+    this.lastView=solo ? {x:player.x,z:player.z,eye,yaw,focal,width,height,rasterHeight,detail:this.environmentDetail,surfaces:this.surfaceTiles} : null;
     return true;
   }
 }

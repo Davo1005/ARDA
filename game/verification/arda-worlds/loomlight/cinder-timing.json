@@ -1,0 +1,95 @@
+{
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "antialias": true,
+  "samples": 4,
+  "method": "360x204 on the sealed renderer. Eight alternating on/off pairs per tier, four warm-up frames and eight timed moving-heading frames per batch. Measures direct geometry draw, one-pixel graphics readback and resolved Canvas read. Desktop Chrome, machine load uncontrolled.",
+  "tiers": {
+    "high": {
+      "off": {
+        "frames": 64,
+        "medianMs": 4.2,
+        "p95Ms": 8.5,
+        "drawCallsRange": [
+          235,
+          235
+        ],
+        "verticesRange": [
+          297009,
+          297009
+        ]
+      },
+      "on": {
+        "frames": 64,
+        "medianMs": 6.3,
+        "p95Ms": 10.9,
+        "drawCallsRange": [
+          235,
+          235
+        ],
+        "verticesRange": [
+          297009,
+          297009
+        ]
+      },
+      "medianOfPairedBatchMedianDifferencesMs": 1.87
+    },
+    "medium": {
+      "off": {
+        "frames": 64,
+        "medianMs": 3.8,
+        "p95Ms": 7.5,
+        "drawCallsRange": [
+          235,
+          235
+        ],
+        "verticesRange": [
+          297009,
+          297009
+        ]
+      },
+      "on": {
+        "frames": 64,
+        "medianMs": 5.6,
+        "p95Ms": 7.8,
+        "drawCallsRange": [
+          235,
+          235
+        ],
+        "verticesRange": [
+          297009,
+          297009
+        ]
+      },
+      "medianOfPairedBatchMedianDifferencesMs": 1.7
+    },
+    "low": {
+      "off": {
+        "frames": 64,
+        "medianMs": 3.5,
+        "p95Ms": 7.4,
+        "drawCallsRange": [
+          235,
+          235
+        ],
+        "verticesRange": [
+          297009,
+          297009
+        ]
+      },
+      "on": {
+        "frames": 64,
+        "medianMs": 5.9,
+        "p95Ms": 9.3,
+        "drawCallsRange": [
+          235,
+          235
+        ],
+        "verticesRange": [
+          297009,
+          297009
+        ]
+      },
+      "medianOfPairedBatchMedianDifferencesMs": 2.5
+    }
+  }
+}
