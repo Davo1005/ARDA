@@ -122,6 +122,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 Ink Junction keeps original sampling in portrait. The raw option erased the last pixel in the crouched C5 → A5 pose 96 at 334 × 585. [Landscape results](../game/verification/arda-worlds/loomlight/ink-pilot.json) improved in 13 of 23 cases. The [rotation check](../game/verification/arda-worlds/loomlight/ink-match.json) covers an active game with a bot.
 
+[Carbonleaf](../game/verification/arda-worlds/carbonleaf/README.md) keeps the delivery reader and the ink screens at their original bounds. The west end of the street press carries the printers’ leaf. At the other end a scanner sorts the missing pieces. Only the opt-in narrow landscape view in Ink Junction uses 2.3 times as many columns and twice as many rows. A square 2×2 trial erased the final crouched C5 → A5 pixel at aim index 95. The [25-pose regression](../game/verification/arda-worlds/carbonleaf/ink-sightlines.json) now includes that angle and index 104. Do not infer easy recognition from a nonzero mask. Preserve the portrait exception and keep first-run ambience and steps muted.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

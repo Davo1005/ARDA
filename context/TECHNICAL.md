@@ -27,6 +27,26 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Carbonleaf checks
+
+[Ink Junction](../game/verification/arda-worlds/carbonleaf/README.md) keeps the physical map and hit tests fixed. The press illustrations in `assets/worlds/melbourne/newsprint.js` fit inside the existing end boards. The shared `depot-renderer.js` changes all 24 revision hashes. In narrow landscape WebGL views, Ink Junction now samples `round(width × 23 / 10)` columns when the option is on. Other sectors retain the Loomlight rule. The portrait exception is applied in both client render paths.
+
+Publish Loomlight (`02b47701`) from its own checkout to the current checkout’s `.local-check/old`. Publish Carbonleaf and make a fresh test directory in the current checkout. Start the two versions in separate terminals with distinct data paths as described under [Loomlight](#loomlight-checks). Use Loomlight on port 6101 and Carbonleaf on 6103. The Python browser tests use Playwright and Chrome.
+
+```powershell
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+$report = '.local-check/carbonleaf-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+dotnet $runner --ink-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $runner --moving-sight melbourne .local-check/old .local-check/review "$report/ink-sight.json"
+dotnet $runner --ink-return .local-check/review "$report/ink-return.json"
+python -X utf8 game/qa/ink_sight_check.py http://127.0.0.1:6101 http://127.0.0.1:6103 "$report/damage.json" "$report/ink-sightlines.json"
+python -X utf8 game/qa/small_screen_check.py http://127.0.0.1:6101 http://127.0.0.1:6103 "$report/panel" --carbonleaf
+```
+
+The first browser test joins recorded native damage to the actual spawn coordinates and replays 25 specific alignments. It checks the target after world and bystander depth testing, with a clear-depth control for each detail tier. The second compares the unaffected sectors, cached frames, resolution limits, settings persistence and rotation. The wide press views can differ in colour because the artwork changed. Keep the covered and uncovered actor masks separate from scene colour comparisons.
+
 ### Loomlight checks
 
 [Small-screen comparison](../game/verification/arda-worlds/loomlight/README.md) uses Winder (`78b3beb9`) as the control. Use two independent checkouts and empty data directories. Run the first server in the Winder checkout, the second and the test in the Loomlight checkout. Use separate terminals and paths for the servers. The test needs Python Playwright and installed Chrome.

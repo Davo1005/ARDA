@@ -1,5 +1,5 @@
 import {panel} from "../../depot/panel.js";
-import {mesh} from "../../depot/geometry.js";
+import {face,mesh} from "../../depot/geometry.js";
 
 // The printers keep the winged proof, right down to its registration strip.
 // Someone has taken a second copy and fitted a scanner across the reverse.
@@ -37,9 +37,63 @@ function inspection({rect,band,disk}){
   for(let i=-3;i<=3;i++)rect(i===2?"flLamp":light,i*.06,1.36,.308,.034,i%2?.049:.084);
 }
 
+// The two end boards are the same size. On the west, the printers cut a
+// walking route into a fan leaf. The scanner on the east lifts out its
+// fork and files that piece under the grip.
+function carbonLeaf(m,side,height,depth){
+  const paper="pressPaper", gold="pressGold", bronze="pressBronze", red="pressRed";
+  const scan=side>0,light=scan?"flGlow":paper,shade=scan?"flSteel":bronze;
+  // All the ink lies on one plane, 1.8 mm above the original timber and
+  // inside the lid. Work in metres along the board as seen from its curb.
+  function print(mat,points){
+    const area=points.reduce((sum,[u,v],i)=>{
+      const [x,y]=points[(i+1)%points.length];
+      return sum+u*y-x*v;
+    },0);
+    const vs=points.map(([u,v])=>[side*.499,v/height,-side*u/depth]);
+    face(m,mat,area>0?vs:vs.reverse());
+  }
+  function line(mat,x,y,u,v,width){
+    const half=width/(2*Math.hypot(u-x,v-y)),ds=(v-y)*half,dt=(x-u)*half;
+    print(mat,[[x+ds,y+dt],[u+ds,v+dt],[u-ds,v-dt],[x-ds,y-dt]]);
+  }
+
+  const root=[-.025,1.218];
+  const lobes=[[-.198,1.381],[-.202,1.421],[-.160,1.486],[-.098,1.508],
+    [-.061,1.496],[-.023,1.441],[.012,1.506],[.080,1.521],[.152,1.490],
+    [.195,1.44],[.204,1.388]];
+  const inks=[shade,gold,light,gold,shade,light,gold,light,gold,shade];
+  for(let i=0;i<inks.length;i++){
+    if(scan && (i===4||i===5))continue;
+    print(inks[i],[root,lobes[i],lobes[i+1]]);
+  }
+  print(scan?"flAluminium":red,[root,[-.058,1.151],[-.074,1.153],[-.049,1.203]]);
+  if(scan){
+    // The two missing wedges appear together in the sorting tray below.
+    line("flGlow",-.022,1.278,-.022,1.410,.009);
+    const remap=([x,y])=>[x+.12,y-.816];
+    for(const i of [4,5])print(i===4?red:gold,[root,lobes[i],lobes[i+1]].map(remap));
+    for(const x of [-.170,-.126,-.082])line("flAluminium",x,.379,x,.678,.014);
+    line("flGlow",-.172,.714,-.078,.714,.017);
+    line(shade,.038,.369,.160,.369,.016);
+  }else{
+    // Each reversed diamond is a printmaker's stop along the cut. The wood
+    // between the neighbouring marks is the unprinted line of the route.
+    line(gold,-.080,.355,-.020,.466,.025);
+    line(gold,-.013,.482,.037,.566,.023);
+    line(paper,.042,.584,.111,.677,.019);
+    line(shade,.028,.570,-.103,.637,.020);
+    for(const [x,y]of [[-.084,.348],[-.114,.643],[.120,.689]]){
+      print(red,[[x-.030,y],[x,y+.028],[x+.030,y],[x,y-.028]]);
+      print(paper,[[x-.017,y+.036],[x+.017,y+.036],[x,y+.051]]);
+    }
+  }
+}
+
 export function streetPress(m,{w,h,d}){
   for(const side of [-1,1]){
     const plate=panel(m,([x,y,z])=>[x/w,y/h,side*z/d],side);
+    carbonLeaf(m,side,h,d);
     if(side<0)lateEdition(plate);
     else inspection(plate);
   }

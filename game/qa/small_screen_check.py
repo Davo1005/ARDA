@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 from frontline_render_check import OPEN, write
 
 
-FRAME = """async ({key, grouped, previous}) => {
+FRAME = """async ({key, grouped, previous, carbonleaf}) => {
   const {frontlineStops}=await import('/frontline-tour.js');
   const a=await(await fetch('/api/arena?world='+key)).json();
   await view.setArena(a);
@@ -35,15 +35,17 @@ FRAME = """async ({key, grouped, previous}) => {
     ctx.imageSmoothingEnabled=false;
     ctx.imageSmoothingQuality='low';
     const row={width,height};
-    for(const setting of previous?['default']:['default','on','off']){
-      if(setting!=='default')r.smoothSmallScreens=setting==='on';
-      const scaled=setting==='on' && width<=480 && height<=1024;
+    const ink=key==='melbourne';
+    for(const setting of previous && !carbonleaf?['default']:['default','on','off']){
+      if(setting!=='default')r.smoothSmallScreens=setting==='on' && !(ink && width<height);
+      const scaled=r.smoothSmallScreens && width<=480 && height<=1024;
+      const columns=scaled && ink && !previous ? Math.round(width*23/10) : width;
       render();
       const frame=pixels(),hash=await digest(frame);
       if(!frame.some(byte=>byte>0))throw Error('Empty canvas');
-      if(gl.drawingBufferWidth!==width || gl.drawingBufferHeight!==height*(scaled?2:1))
+      if(gl.drawingBufferWidth!==columns || gl.drawingBufferHeight!==height*(scaled?2:1))
         throw Error('Wrong backing store '+key+' '+width+' '+setting);
-      row[setting]={hash,rows:gl.drawingBufferHeight};
+      row[setting]={hash,columns:gl.drawingBufferWidth,rows:gl.drawingBufferHeight};
       if(width===360 && height===204 && setting!=='off'){
         frames.push(canvas.toDataURL());
         render();
@@ -53,7 +55,7 @@ FRAME = """async ({key, grouped, previous}) => {
         row[setting].still=true;
       }
     }
-    if(!previous){
+    if(!previous || carbonleaf){
       if(row.off.hash!==row.default.hash)throw Error('Disabled view changed '+key);
       if(row.on.rows===height && row.on.hash!==row.default.hash)throw Error('Larger view changed');
       if(row.on.rows!==height && row.on.hash===row.default.hash)throw Error('Sampling did not change');
@@ -75,7 +77,7 @@ PAIR = """async ([before,after])=>{
 }"""
 
 
-def compare(browser, before, after, out):
+def compare(browser, before, after, out, carbonleaf):
     pages = [browser.new_page() for _ in range(2)]
     for page, url in zip(pages, (before, after)):
         page.goto(url + '/health')
@@ -87,10 +89,20 @@ def compare(browser, before, after, out):
         sizes = [[360, 204], [800, 450]]
         if key in ('saffron-tideworks', 'cinder-library'):
             sizes += [[320, 181], [334, 587], [390, 219], [480, 270], [481, 270], [480, 1025]]
-        original, current = [p.evaluate(FRAME, dict(key=key, grouped=sizes, previous=i == 0))
+        if key == 'melbourne':
+            sizes += [[334, 585], [464, 398], [480, 270], [481, 270], [360, 204]]
+        original, current = [p.evaluate(FRAME, dict(key=key, grouped=sizes, previous=i == 0,
+                                                    carbonleaf=carbonleaf))
                              for i, p in enumerate(pages)]
         for a, b in zip(original['samples'], current['samples'], strict=True):
-            assert a['default'] == b['default'], (key, b['width'])
+            if not carbonleaf or key != 'melbourne':
+                assert a['default'] == b['default'], (key, b['width'])
+                if carbonleaf:
+                    assert a['on'] == b['on'], (key, b['width'], 'on')
+            elif b['width'] == 360:
+                assert a['on']['columns'] == 360 and b['on']['columns'] == 828
+        if key == 'melbourne':
+            assert current['samples'][0] == current['samples'][-1]
         pair = pages[1].evaluate(PAIR, [original['frames'][0], current['frames'][1]])
         name = 'layers-' + key + '.png'
         content = base64.b64decode(pair)
@@ -112,7 +124,7 @@ OBSERVE = """async () => {
     if(this.depot?.gl && this.canvas.clientWidth){
       const {width,height,id}=this.canvas;
       observedViews[id]={width,height,rows:this.depot.gl.drawingBufferHeight,
-        world:this.world,enabled:this.smoothSmallScreens,detail:this.environmentDetail};
+        world:this.world,columns:this.depot.gl.drawingBufferWidth,enabled:this.smoothSmallScreens,detail:this.environmentDetail};
     }
     return result;
   };
@@ -179,6 +191,8 @@ def settings(browser, origin, out):
         assert sample['width'] <= 480 and sample['height'] <= 1024
         assert sample['enabled'] == (w >= h)
         assert sample['rows'] == sample['height'] * (1 if w < h else 2)
+        expected = sample['width'] if w < h else (23 * sample['width'] + 5) // 10
+        assert sample['columns'] == expected
         ink.append(sample)
     find('#inspect-close').click()
     panel.click()
@@ -201,12 +215,14 @@ if __name__ == '__main__':
     parser.add_argument('before')
     parser.add_argument('after')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--carbonleaf', action='store_true',
+                        help='Use Loomlight as baseline and check smoothed output in 23 unchanged worlds')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         control = settings(browser, args.after.rstrip('/'), args.output)
-        rows = compare(browser, args.before.rstrip('/'), args.after.rstrip('/'), args.output)
+        rows = compare(browser, args.before.rstrip('/'), args.after.rstrip('/'), args.output, args.carbonleaf)
         write(args.output / 'smoothing.json', dict(browser=browser.version, settings=control,
               method='Raw RGBA hashes in the first outpost view. Check live, cached, restored and large views. '
-                     'Each PNG pairs Winder on the left with opt-in sampling on the right at 360 × 204.',
+                     'Each PNG pairs baseline default on the left with opt-in sampling on the right at 360 × 204.',
               worlds=rows))
