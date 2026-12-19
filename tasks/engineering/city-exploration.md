@@ -1288,12 +1288,18 @@ Navigation verified all 14 selected misses and 806 crossings at the two repaired
 
 [Play the photographs](../../game/verification/arda-worlds/bellflower/index.html) · [Both cameras](../../game/verification/arda-worlds/bellflower/index.html#inspect) · [Routes and limits](../../game/verification/arda-worlds/bellflower/README.md)
 
+### ROSEVAULT-POST and ROSEVAULT-ARCHES · Waymark
+
+PM 06 and PM 10 closed the four outstanding station edges. With both team assignments, all 348 moving and 344 held crossings now meet the intended panel. The sight and damage replays still agree. At ticks 277–294 a full room can yield an A7 hit above the platform even when the duel misses. Keep that control in future audits.
+
+The porters hide directions in a scarf. Follow thread starts at the station or at the end of Call train. Ten views and twenty choices lead from the needle to the family shelter. Both stories passed touch emulation and keyboard checks. Recheck the two pale bands and the narrow toolbar on a physical handset when available.
+
+[Follow the thread](../../game/verification/arda-worlds/waymark/index.html) · [Compare the post](../../game/verification/arda-worlds/waymark/index.html#inspect) · [Tests and limits](../../game/verification/arda-worlds/waymark/README.md)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| ROSEVAULT-POST | Environment · Navigation · QA | At [post 93](../../game/verification/arda-worlds/bellflower/native/next-panel.json), 152 of 6,990 crossings miss its own surface, 38 miss all scenery. Start with C5/A3 at 109 and C1/A4 at 130. Preserve all clear lines across both assignments and movement policies, especially C3/A1 at 46 and C5/A3 at 149. Verify the four-petal ticket and the reply on both renderers. |
-| ROSEVAULT-ARCHES | Environment · QA | Trace the remaining gaps at 86, 88 and 92. At 86 include elevated contacts up to 1.5763 m. Compare the baggage marks, four-petal sign and occupied silhouettes. Keep 87 and 91 as controls. |
 | SPINDLE-SHOULDER | Environment · Navigation · QA | Inspect the 2,455 remaining [receiver mismatches](../../game/verification/arda-worlds/fender/fender-navigation.json) per movement policy. Begin with C2 → A and A8 → B at ticks 399–448 in the gap between the casing and the new post. Recheck both assignments, crouched and standing views, 59,676 clear shots and the five C1/A6 impacts before widening any visible surface. |
 | SPINDLE-CENTRE | Rendering · Environment · QA | Isolate the downpipe, south leaf and four painted stripes in [otherFacesAt97](../../game/verification/arda-worlds/rebate/rebate-navigation.json). The improved north shutter clears the actual torso ray, but the three other surfaces still cross it. Test against the complete visible model and the original shot mask. Keep the 12 body pixels at 97 and 16 at 98, both doors, mural and collision. |
 | OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |

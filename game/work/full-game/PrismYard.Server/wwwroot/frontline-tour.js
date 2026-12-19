@@ -1602,6 +1602,46 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
   return null;
 }
 
+// Optional station trail. The train call, original panels and their
+// saved camera indices remain independent of the porters' stitch marks.
+export function waymarkStory(){
+  const needle={name:"Blind eye",x:-.82,z:-.88,yaw:-Math.PI/2,detailHeight:-.436};
+  const porter={name:"Porter",x:-8.46,z:3.06,yaw:Math.atan2(1.585,.94),detailHeight:-.436};
+  const child={name:"Lost luggage",x:-1.78,z:9.26,yaw:Math.atan2(-1.72,.24),detailHeight:-.436};
+  const arch={name:"Shelter",x:-3.37,z:14,yaw:Math.PI/2,detailHeight:-.436};
+  const window={name:"Carriage",x:4.12,z:6.76,yaw:Math.atan2(2.48,-.12),detailHeight:.48};
+  const scenes={
+    thread:[needle,"The AI split a family at the gate. What colour is the thread across its eye?"],
+    point:[needle,"A strand of gold runs through the eye of a sewing needle."],
+    cap:[porter,"The porter stitched a message into her scarf. How many pale bands can you see?"],
+    hem:[porter,"Look near the end of the red scarf. Count the two light bars together."],
+    child:[child,"A child waits by the cases. Find the passenger wearing the same scarf."],
+    rider:[window,"Watch the glass clear. How many pale bands are on her scarf?","wipe"],
+    look:[window,"Two bands, just like the child’s. She points past the luggage.","still"],
+    roof:[arch,"The porters hid the family route under an arch. Which sign is above it?"],
+    scan:[needle,"The eye belongs to the AI. Go back to the shelter and look above the arch."],
+    safe:[arch,"Two people, one star. The porters got mother and child through together."]
+  };
+  const keys=Object.keys(scenes);
+  const go=(label,key)=>({label,step:keys.indexOf(key)});
+  const choices={
+    thread:[go("Blue","point"),go("Gold","cap")],
+    point:[go("Retry","thread"),go("Porter","cap")],
+    cap:[go("Two","child"),go("One","hem")],
+    hem:[go("Retry","cap"),go("Cases","child")],
+    child:[go("Train","rider"),go("Porter","cap")],
+    rider:[go("One","look"),go("Two","roof")],
+    look:[go("Replay","rider"),go("Arch","roof")],
+    roof:[go("Star","safe"),go("Eye","scan")],
+    scan:[go("Arch","roof"),go("Train","rider")],
+    safe:[go("Again","thread"),go("Window","rider")]
+  };
+  const views=Object.values(scenes).map(([pose,text,scarf])=>({
+    ...pose,scarf,arrivalClue:pose.name+" · "+text
+  }));
+  return {start:"Follow thread",views,choices:keys.map(k=>choices[k])};
+}
+
 export function storyOptions(story,progress){
   if(!story || (progress && progress.storyStep==null))return [];
   if(!progress)return [{label:story.start,step:0}];

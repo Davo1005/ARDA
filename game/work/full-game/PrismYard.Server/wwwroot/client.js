@@ -87,7 +87,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -211,6 +211,7 @@ const frontlineVisit=element("inspect-frontline");
 const districtVisit=element("inspect-district");
 const coverVisit=element("inspect-cover");
 const platformVisit=element("inspect-platform");
+const threadVisit=element("inspect-thread");
 const storyButtons=[element("inspect-story"),element("inspect-story-other")];
 const crewVisit=element("inspect-crew");
 const machineVisit=element("inspect-machine");
@@ -308,7 +309,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
-  for(const button of [visitPlace,sideVisit,frontlineVisit,...storyButtons,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
+  for(const button of [visitPlace,sideVisit,frontlineVisit,...storyButtons,threadVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
     button.hidden=true;
     button.onclick=null;
   }
@@ -430,6 +431,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const machine=machineLog(world,inspectionArena.scene);
     const outposts=[crew,machine].filter(stop=>stop?.alternate);
     const story=fieldStory(world,crew,cover,machine,platform[0]);
+    const trail=world==="yerevan" ? waymarkStory() : null;
     function nextPanel(progress){
       if(progress?.storyStep!=null)return null;
       const departure=progress?.departure;
@@ -473,7 +475,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(notes?.[i])mark.dataset.beat=notes[i];
         else delete mark.dataset.beat;
       });
-      const options=storyOptions(story,progress);
+      const options=storyOptions(progress?.onTrail ? trail : story,progress);
+      threadVisit.hidden=!trail || !!progress && (progress.onTrail || progress.storyStep!==story.views.length-1);
+      threadVisit.textContent=trail?.start??"";
       storyButtons.forEach((button,index)=>{
         button.hidden=!options[index];
         button.textContent=options[index]?.label??"";
@@ -508,6 +512,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(detail.detailHeight)view={...pose,y:detail.detailHeight};
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
+      }
+      if(detail?.scarf){
+        view={...view,scarf:{still:motionPreference.matches || detail.scarf==="still",
+          elapsed:Math.max(0,now-current.frontline.departure.started)}};
       }
       if(detail?.bellflower){
         view={...view,bellflower:{stage:detail.bellflower,still:motionPreference.matches,
@@ -668,22 +676,26 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         arrivalText.textContent=destination.arrivalClue;
         arrival.hidden=false;
       }
+      function followStory(sequence,choice){
+        if(!choice)return;
+        journal.escape();
+        const progress=current.frontline;
+        const destination=sequence.views[choice.step];
+        // Restore the visitor's detail level after an overview, even on a retry.
+        const closeUp=progress?.resumeZoom ?? (!progress || inspectionArena.exploreMagnified);
+        const resumeZoom=destination.overview ? closeUp : undefined;
+        const turning=destination.sun==="aim" && progress?.departure?.destination?.mirror!=null;
+        visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,
+          onTrail:sequence===trail,resumeZoom,departure:{destination,started:performance.now(),turning}});
+        setMagnification(destination.overview ? false : closeUp);
+        focusInspectionAfterTravel();
+      }
+      if(trail)threadVisit.onclick=()=>followStory(trail,storyOptions(trail,null)[0]);
       if(story)storyButtons.forEach((button,index)=>{
         button.onclick=()=>{
           const progress=current.frontline;
-          const choice=storyOptions(story,progress)[index];
-          if(!choice)return;
-          journal.escape();
-          const destination=story.views[choice.step];
-          // Both outer kilns fit at 1×. Return to the visitor’s chosen
-          // detail level on leaving the comparison, even after a retry.
-          const closeUp=progress?.resumeZoom ?? (!progress || inspectionArena.exploreMagnified);
-          const resumeZoom=destination.overview ? closeUp : undefined;
-          const turning=destination.sun==="aim" && progress?.departure?.destination?.mirror!=null;
-          visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,resumeZoom,
-            departure:{destination,started:performance.now(),turning}});
-          setMagnification(destination.overview ? false : closeUp);
-          focusInspectionAfterTravel();
+          const sequence=progress?.onTrail ? trail : story;
+          followStory(sequence,storyOptions(sequence,progress)[index]);
         };
       });
       frontlineVisit.hidden=false;

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Waymark · The red thread
+
+The station has two entrances to the porters’ story. Keep Call train available and let a visitor go directly to Follow thread. The matching scarf belongs to the visitor’s view of the carriage. Each of the 38 poses shares the original coat, limbs and face. The folded wool follows the torso and settles as she points. Keep the match passenger and ordinary station window on their original clock. Reduced motion jumps to the cleared glass.
+
+The [platform sweep](../game/verification/arda-worlds/waymark/native/waymark-navigation.json) closes the remaining measured surface gaps on 86, 88, 92 and 93. Preserve the clean panels 87 and 91, the first two repairs and the raised line to A7. Compare both first contact and recipient when adding cover. A visible sliver of a rival can coexist with a blocked torso shot. [Photographs and limits](../game/verification/arda-worlds/waymark/README.md).
+
 ### Bellflower · The last train
 
 The station call completes the 24 Explore stories. Mount the ticket and call box on the short ends of the existing punch and relay. Keep the gameplay state fixed at 04. The fourth lamp and the answering 17 belong to the visitor in Explore. Skip the roll for reduced motion. Both renderers must agree on the three-pulse loop and the four-pulse reply. Keep these controls silent.

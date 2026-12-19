@@ -5,7 +5,8 @@ import {readFileSync,writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 
-const [oldBuild,newBuild,report]=process.argv.slice(2);
+const [oldBuild,newBuild,report,mode]=process.argv.slice(2);
+assert(mode===undefined||mode==="--retained");
 const at=(dir,name)=>resolve(dir,"wwwroot",name);
 const load=(dir,file)=>import(pathToFileURL(at(dir,file)));
 const layouts=dir=>JSON.parse(readFileSync(at(dir,"assets/frontlines.json")));
@@ -31,7 +32,8 @@ for(const key of Object.keys(worlds)){
     assert.deepEqual(a.route,b.route,key);
     assert(b.story?.views.length>0,key);
     if(key==="yerevan"){
-      assert.equal(a.story,null);
+      if(mode==="--retained")assert.deepEqual(a.story,b.story);
+      else assert.equal(a.story,null);
       if(station)assert.deepEqual(station,b.story);
       station=b.story;
     }else assert.deepEqual(a.story,b.story,key);

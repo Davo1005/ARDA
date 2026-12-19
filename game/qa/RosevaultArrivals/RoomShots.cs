@@ -13,16 +13,17 @@ internal static partial class OpeningRaces
     }
 
     private static object SampleRoom(WorldDefinition world, Player signedCyan, Player signedAmber,
-        List<(Motion C, Motion A)> tape, string roster)
+        List<(Motion C, Motion A)> tape, string roster, int? holdCyan = null)
     {
         var room = new StationaryDamageRoom(world, _ => "fitter");
         string cyanId = $"c{signedCyan.Slot + 1}";
+        string amberId = $"a{signedAmber.Slot + 1}";
         if (roster == "duel")
             foreach (string team in new[] { "c", "a" })
                 for (int seat = 1; seat <= 8; seat++)
                 {
                     string id = team + seat;
-                    if (id != cyanId && id != "a7")
+                    if (id != cyanId && id != amberId)
                         room.OmitBeforeFirstShot(id);
                 }
         if (roster == "withoutA3")
@@ -30,12 +31,13 @@ internal static partial class OpeningRaces
         if (roster == "withoutOtherCyan")
             room.OmitBeforeFirstShot(cyanId == "c5" ? "c1" : "c5");
         var c = room[cyanId];
-        var a = room["a7"];
-        foreach (var tick in tape)
+        var a = room[amberId];
+        for (int i = 0; i < tape.Count; i++)
         {
-            tick.C.Advance(c, world);
-            tick.A.Advance(a, world);
+            if (holdCyan is null || i < holdCyan.Value) tape[i].C.Advance(c, world);
+            tape[i].A.Advance(a, world);
         }
+        if (holdCyan < tape.Count) c.SetInput(0, 0, signedCyan.Yaw);
         if (c.X != signedCyan.X || c.Y != signedCyan.Y || c.Z != signedCyan.Z || c.Yaw != signedCyan.Yaw ||
            a.X != signedAmber.X || a.Y != signedAmber.Y || a.Z != signedAmber.Z || a.Yaw != signedAmber.Yaw)
             throw new InvalidDataException("Physical GameRoom motion differs from signed race");
@@ -46,7 +48,7 @@ internal static partial class OpeningRaces
             acceptedShots = 2,
             cyanRecipient,
             amberRecipient,
-            otherRecipientPoses = new[] { cyanRecipient, amberRecipient }.OfType<string>().Where(id => id != cyanId && id != "a7").Distinct().ToDictionary(id => id, id => Pose(room[id], id))
+            otherRecipientPoses = new[] { cyanRecipient, amberRecipient }.OfType<string>().Where(id => id != cyanId && id != amberId).Distinct().ToDictionary(id => id, id => Pose(room[id], id))
         };
     }
 }

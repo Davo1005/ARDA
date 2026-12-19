@@ -6,7 +6,7 @@ import {readFileSync,writeFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 import {gunzipSync} from "node:zlib";
 
-const [pub,prefix,output]=process.argv.slice(2);
+const [pub,prefix,output]=process.argv.slice(2),waymark=process.argv.includes("--waymark");
 const read=file=>JSON.parse(readFileSync(file));
 const sha=file=>createHash("sha256").update(readFileSync(file)).digest("hex");
 const run=read(prefix+".json"), opening=read(prefix+"-openings.json"), returns=read(prefix+"-returns.json");
@@ -38,7 +38,7 @@ for(const {mesh,position:[tx,ty,tz],rotationY,scale:[sx,sy,sz]} of scene.instanc
   shape.faces.forEach(({indices},face)=>{
     for(let i=2;i<indices.length;i++){
       const [a,b,c]=[indices[0],indices[i-1],indices[i]].map(k=>points[k]);
-      const added=mesh==="rosevault-bellflower"||mesh==="rosevault-calls";
+      const added=mesh==="rosevault-bellflower"||mesh==="rosevault-calls"||mesh==="rosevault-waymark";
       const level=y>=Math.min(a[1],b[1],c[1])&&y<=Math.max(a[1],b[1],c[1]);
 
       const tri={a,e:sub(b,a),f:sub(c,a),id:mesh+"#"+face,mesh};
@@ -100,21 +100,24 @@ function sweep(){
   assert.equal(run.mapRevision,mapRevision);
   assert.equal(run.serverSha256,serverSha256);
   assert.equal(trials.length,128);
-  const next=process.argv.indexOf("--next"), indices=next<0?[89,90]:[89,90,86,87,88,91,92,93];
+  const next=process.argv.indexOf("--next"), indices=next<0&&!waymark?[89,90]:[89,90,86,87,88,91,92,93];
   const boxes=indices.map(i=>{
     const {x,z,w,d,h}=blocks[i];
     return [[x-w/2,x+w/2],[0,h],[z-d/2,z+d/2]];
   });
-  const repairs=["rosevault-bellflower","rosevault-calls"], strips=[[],[]];
+  const repairs=["rosevault-bellflower","rosevault-calls"], strips=indices.map(()=>[]);
   const bodies=indices.map(ix=>full.filter(t=>t.mesh==="frontline-screen-"+(ix-86)));
-  // Each new triangle must fit inside one of the two native solids, including
-  // non-level faces. A segment missing both solids cannot touch any new surface.
+  // Each new triangle must fit inside its native solid, including
+  // non-level faces. A segment missing those solids cannot touch any new surface.
   for(const tri of decoration){
-    const ix=boxes.slice(0,2).findIndex(box=>box.every(([lo,hi],k)=>tri.vertices.every(p=>p[k]>=lo-1e-9&&p[k]<=hi+1e-9)));
-    assert(ix>=0,"New geometry outside the original two panels");
+    const ix=boxes.findIndex(box=>box.every(([lo,hi],k)=>tri.vertices.every(p=>p[k]>=lo-1e-9&&p[k]<=hi+1e-9)));
+    const valid=repairs.includes(tri.mesh)?[89,90]:[86,88,92,93];
+    assert(valid.includes(indices[ix]),"New geometry outside original panels on "+tri.id);
     strips[ix].push(tri);
   }
-  const prev=triangles.filter(t=>!repairs.includes(t.mesh));
+  const prev=triangles.filter(t=>!repairs.includes(t.mesh)&&t.mesh!=="rosevault-waymark");
+  const prior=full.filter(t=>t.mesh!=="rosevault-waymark");
+  const level=triangles.filter(t=>t.mesh!=="rosevault-waymark");
   function clip(p,v,box){
     let from=0,to=1;
     for(let k=0;k<3;k++){
@@ -153,7 +156,7 @@ function sweep(){
           const chord=clip(p,v,box);
           if(!chord)continue;
           assert(!visible,"Clear centre line crosses cover");
-          if(i>=2){
+          if(i>=2&&!waymark){
             const residual=residuals[i];
             residual.crossings++;
             if(bodies[i].some(tri=>hit(p,v,tri)!==null))continue;
@@ -176,9 +179,10 @@ function sweep(){
             panel.bodyHits++;
             continue;
           }
-          assert(p[1]===y&&q[1]===y,"Unexpected non-level original gap");
+          const flat=p[1]===y&&q[1]===y;
+          assert(i>=2||flat,"Unexpected non-level original gap");
           panel.gaps++;
-          if(prev.some(tri=>hit(p,v,tri)!==null))panel.otherGeometry++;
+          if((i<2?prev:flat?level:prior).some(tri=>hit(p,v,tri)!==null))panel.otherGeometry++;
           const sides=strips[i].map(tri=>hit(p,v,tri)).filter(h=>h!==null);
           if(!sides.length)panel.remaining++;
           else{
@@ -188,7 +192,7 @@ function sweep(){
         }
       }
     }
-    return {rays,clear,splits,changed,panels:panels.slice(0,2),residual:residuals.slice(2),endpoints};
+    return {rays,clear,splits,changed,panels:waymark?panels:panels.slice(0,2),residual:residuals.slice(2),endpoints};
   }
   const moving=policy(false),held=policy(true);
   if(next>=0){
@@ -206,8 +210,45 @@ function sweep(){
     delete row.residual;
     delete row.endpoints;
   }
-  return {triangles:strips.map(r=>r.length),moving,held};
+  return {triangles:(waymark?strips:strips.slice(0,2)).map(r=>r.length),moving,held};
+}
+
+// Record real three-dimensional segment ends, including the first deck entrant's
+// raised torso. A panel can be behind a different blocker in either direction.
+function panelEdges(){
+  const cases={
+    "c5-a3":[93,[108,109,110]],"c1-a4":[93,[129,130,131]],
+    "c2-a8":[86,[276,277,278,279,292,293,294,295]],"c1-a2":[86,[106,107,108,109]],
+    "c3-a5":[88,[30,31,32]],"c3-a6":[88,[34,35,36]],"c1-a7":[92,[0,1]],"c5-a7":[92,[0,1]]
+  };
+  const rows=[];
+  for(const hold of [false,true]){
+    const poses=read(prefix+(hold?"-panels-held.json":"-panels.json"));
+    assert.equal(poses.mapRevision,run.mapRevision);
+    assert.equal(poses.assignments.length,hold?2:16);
+    for(const row of poses.assignments){
+      const [index,ticks]=cases[row.pair], {x,z,w,d}=blocks[index];
+      const samples=ticks.map(t=>{
+        const {cyan:c,amber:a,cyanToAmber:ca,amberToCyan:ac}=row.samples[t];
+        const p=[c.x,c.torsoY,c.z],q=[a.x,a.torsoY,a.z],v=sub(q,p);
+        assert(p[2]<z-d/2&&q[2]>z+d/2);
+        const along=edge=>p[0]+(edge-p[2])*v[0]/v[2];
+        const ends=[along(z-d/2),along(z+d/2)];
+        const margin=Math.max(x-w/2-Math.max(...ends),Math.min(...ends)-x-w/2);
+        const checks=p[1]===y&&q[1]===y?triangles:full;
+        const faces=checks.filter(tri=>hit(p,v,tri)!==null);
+        const panel=faces.some(r=>r.mesh==="frontline-screen-"+(index-86));
+        const trim=faces.some(r=>r.mesh==="rosevault-waymark");
+        const first=dir=>dir.pulseHit?.faces[0]?.index??null;
+        assert.equal(ca.torsoSight,ac.torsoSight);
+        return [t,Number((margin*1000).toFixed(6)),first(ca),first(ac),panel,trim,faces.length>0];
+      });
+      rows.push({pair:row.pair,marks:row.cyanMark+row.amberMark,hold,index,samples});
+    }
+  }
+  return rows;
 }
 if(process.argv.includes("--sweep"))report.sweep=sweep();
+if(waymark)report.panelEdges=panelEdges();
 writeFileSync(output,JSON.stringify(report)+"\n");
 console.log(report.release,samples.length,"samples,",report.blockedWithoutFace,"blocked without face,",report.clearWithFace,"clear with face");

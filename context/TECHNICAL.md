@@ -27,6 +27,34 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Waymark checks
+
+Use the [two-build setup](#pinwheel-checks) with Bellflower (`7859eb71`) in `.local-check/old` and Waymark in `.local-check/review`. Use distinct scratch profiles for the two servers and a fresh report directory. Run from the repository root with .NET 10 SDK, Node, Chrome, Python 3.10+, Playwright, Pillow and NumPy.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/waymark-review'
+$archive = 'game/verification/arda-worlds/waymark'
+New-Item -ItemType Directory $report | Out-Null
+python tools/run_local.py --check-drafts
+node game/qa/bellflower_story.mjs .local-check/old .local-check/review "$report/tours.json" --retained
+node game/qa/waymark_story.mjs .local-check/old .local-check/review "$report/gestures.json"
+python -B -X utf8 game/qa/ParallaxArrivals/rosevault_navigation.py .local-check/old .local-check/review "$report/native" --waymark
+python -B -X utf8 game/qa/waymark_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B -X utf8 game/qa/waymark_art_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python -B -X utf8 game/qa/waymark_window.py $new "$report/window"
+python -B -X utf8 game/qa/waymark_tour_check.py $new "$report/trail"
+python -B -X utf8 game/qa/bellflower_tour_check.py $new "$report/story"
+python -B -X utf8 game/qa/bellflower_reels.py $new "$report/reels"
+python -B -X utf8 game/qa/bellflower_departures.py $new $archive "$report/departures.json"
+python -B -X utf8 game/qa/waymark_gallery_check.py $archive --output "$report/gallery.json"
+python -B -X utf8 game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python -B -X utf8 game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/compare" --world yerevan --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape "$archive/rosevault.json.gz" --capture-proof game/verification/arda-worlds/waybill/performance.json
+```
+
+The [archive](../game/verification/arda-worlds/waymark/README.md) includes the trail, the window replay and both approaches to every world. Keep the original camera tests for Call train. On the last stop, check the third button with the journal, postcard and exit controls visible at 320 × 568. The native report keeps the original relay samples in `edges` and the new sweep in `panels.edges`. Use the corresponding field lists. In the elevated case check the full room as well as the duel.
+
 ### Bellflower checks
 
 Use the [two-build setup](#pinwheel-checks) with Rivet (`a647b8ed`) in `.local-check/old` and Bellflower in `.local-check/review`. Keep player profiles separate. Run these checks from the repository root with the .NET 10 SDK, Node, Chrome, Python 3.10+, Playwright, Pillow and NumPy. Use a fresh directory for the native feeds.

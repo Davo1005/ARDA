@@ -1,4 +1,5 @@
 import {conductor} from "./conductor.js";
+import {withWaymarks} from "./waymark.js";
 import {withPorterPlates} from "./bell-metal.js";
 import {withCallBox,trainReply} from "./bellflower.js";
 import {withClockSignal} from "./chime.js";
@@ -35,10 +36,12 @@ function stationView(camera, eye, context = {}) {
     views.set(owner, visit);
   }
   visit.last = now;
-  if (visit.windowAt === null && Math.hypot(camera.x - 6.25, camera.z - 7) <= 3.55) visit.windowAt = now;
-  const gesture = visit.windowAt === null ? 0 : Math.max(0, now - visit.windowAt - 1.4);
+  const scarf = !context.active && context.player?.scarf;
+  if (!scarf && visit.windowAt === null && Math.hypot(camera.x - 6.25, camera.z - 7) <= 3.55) visit.windowAt = now;
+  const gesture = scarf ? (scarf.still ? 3.1 : Math.max(0,scarf.elapsed/1000-.28))
+    : visit.windowAt === null ? 0 : Math.max(0, now - visit.windowAt - 1.4);
   const wipe = (gesture - .6) / 1.15;
-  const faces=stationTicketFaces(now - visit.since).concat(passengerFaces(gesture),
+  const faces=stationTicketFaces(now - visit.since).concat(passengerFaces(gesture,!!scarf),
     stationGlassFaces(camera, eye, wipe), platformGlassFaces(camera, eye), arcadeGlassFaces(camera, eye),
     Math.abs(camera.x + 30.8) < 18 && Math.abs(camera.z - 54) < 18 ? diningRoomShadows : []);
   const reply=trainReply(camera,context);
@@ -51,10 +54,10 @@ const finishedPlatform = applyArcadeFinish(applyPlatformLight(applyStationMateri
 const district = applyDistrict(finishedPlatform, districtLayout);
 const {skylineUrl, skylineFallbackMeshIds, ...station} = addPottersLane(furnishStudioRooms(addResidentialStructure(finishExchange(district, districtLayout))));
 const furnishedStation=addStationWaitingRoom(addStationWalkSigns(addClockmakersRoom(station)));
-const fallback = withCallBox(withPorterPlates(withClockSignal({
+const fallback = withWaymarks(withCallBox(withPorterPlates(withClockSignal({
   ...furnishedStation, meshes:furnishedStation.meshes.map(finishStationMesh),
   viewFaces:stationView, platformBarrier, conductor
-})));
+}))));
 
 let panorama;
 const cityWithoutStreetDetail = {

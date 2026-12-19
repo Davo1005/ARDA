@@ -18,6 +18,15 @@ internal static partial class OpeningRaces
         int[] targets = [6, 0, 0, 0, 1, 1, 5, 3, 6, 6, 6, 6, 6, 6, 3,
             6, 3, 3, 8, 4, 2, 5, 7, 6, 8, 3, 8, 4, 2, 5, 7];
         if (stops.Length != targets.Length) throw new InvalidDataException("Different station story");
+        var extended = guide.RootElement.TryGetProperty("epilogue", out var extra);
+        if (extended)
+        {
+            stops = [..stops, ..extra.EnumerateArray()];
+            // The carriage belongs to the base station. Record absolute block numbers
+            // in the extended report, retaining the earlier relative indices otherwise.
+            targets = [..targets.Select(index => 84 + index), 93,93,86,86,88,9,9,92,93,92];
+            if (stops.Length != targets.Length) throw new InvalidDataException("Different station epilogue");
+        }
         var paths = new List<object>();
         foreach (string team in new[] { "cyan", "amber" })
         foreach (bool crouch in new[] { false, true })
@@ -38,7 +47,8 @@ internal static partial class OpeningRaces
                 var label = pose.GetProperty("name").GetString();
                 walker.Walk(at, approach: true);
                 var reached = BotPoint.At(body);
-                var face = Arena.PulseBlockEntry(body.X, body.Z, dx, dz, 12, cover[targets[i]]);
+                var target = extended ? world.Blocks[targets[i]] : cover[targets[i]];
+                var face = Arena.PulseBlockEntry(body.X, body.Z, dx, dz, 12, target);
                 var hit = world.TracePulse(body.X, body.TorsoY, body.Z, dx, dz, 0, 12);
                 if (face is null || hit is null || Math.Abs(hit.Value.Distance - face.Value) > .001)
                     throw new InvalidDataException($"Lost sight to {label} at {reached}.");
@@ -54,6 +64,6 @@ internal static partial class OpeningRaces
         }
         File.WriteAllText(output, JsonSerializer.Serialize(new {
             world.MapRevision, serverSha256, viewsSha256 = Hash(views), paths }, Format));
-        Console.WriteLine("Rosevault: 480 story and 512 guide stops, leading steps and 32 returns passed.");
+        Console.WriteLine($"Rosevault: {stops.Length * 32} forward steps and 32 returns passed.");
     }
 }

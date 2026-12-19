@@ -1,0 +1,2018 @@
+{
+  "method": "One immutable 16-seat recording, chronological timestamps, same 800 × 450 framebuffer. Whole frames use CPU wall time through WebGL finish, without pass hooks. Fresh renderers for each tier, edition and round. The first recorded second warms the renderer. Editions alternate order. A separate diagnostic replay measures static, actor and effect CPU submission and nonoverlapping GPU elapsed-time queries. Counters cover TRIANGLES during the static, actor, and opaque and translucent effect passes. One drawArrays or multiDrawArraysWEBGL call counts as one submission. Vertices are summed over its constituent ranges. Untimed native world images, static images and paired actor-only renders with and without real world depth verify covered silhouettes. Color mismatch counts use at least four channel levels. Cross-tier color changes reflect environmental settings.",
+  "tape": {
+    "world": "yerevan",
+    "sha256": "b79b9b541f04ca8c6f9def9e067ca1f6e1bcd636fd6d40a7751144e9aa69d5c4",
+    "frames": 144,
+    "seconds": 12.69,
+    "distanceM": 59.38,
+    "hostSeats": 1,
+    "botSeats": 15,
+    "framebuffer": [
+      800,
+      450
+    ],
+    "sampledRoute": [
+      {
+        "seconds": 0.0,
+        "x": -2,
+        "z": -19,
+        "yawRadians": 0
+      },
+      {
+        "seconds": 2.49,
+        "x": -1.65,
+        "z": -4.78,
+        "yawRadians": 0.649
+      },
+      {
+        "seconds": 5.07,
+        "x": 5.65,
+        "z": -8.4,
+        "yawRadians": 1.875
+      },
+      {
+        "seconds": 7.54,
+        "x": -1.57,
+        "z": -17.45,
+        "yawRadians": 1.875
+      },
+      {
+        "seconds": 10.11,
+        "x": -6.67,
+        "z": -18.53,
+        "yawRadians": -0.233
+      },
+      {
+        "seconds": 12.69,
+        "x": -8.55,
+        "z": -12.24,
+        "yawRadians": -0.233
+      }
+    ],
+    "hostRespawns": 0,
+    "captureHighFrameIntervalMs": {
+      "p50": 17.7,
+      "p95": 18.4
+    },
+    "captureHighSubmissionMs": {
+      "p50": 2.1,
+      "p95": 3.0
+    },
+    "sourceMapRevision": "4958d43924d28e6902301a3793b6a1a9ed4fc7fef27f8ab5d736c121bc73bc90"
+  },
+  "browser": "159.0.8154.107",
+  "editions": {
+    "before": {
+      "dllSha256": "2abf934081dcd7ae6982d42775dff9612c07a3f563c3c223855004addefe9804",
+      "frontlinesSha256": "43e138a2f50ee11499f0bdbde8e83dc4df9839b358668aaa96d02c02bb56a640",
+      "rendererSha256": {
+        "arena.js": "4eb50b8d81e963236dd00e8a38b7012ce8259c63587d11df733b6f2c8ffdf886",
+        "depot-renderer.js": "d68f2ae3b5dc33d9d6e8b567f4ede3460e01540fa1284f35222c050b07b9fd81",
+        "world-renderer.js": "e1ab87e9a0d50603f11e44306618cd202852a52d68aa1d165619ed7077f94cb2"
+      },
+      "tiers": {
+        "high": {
+          "rounds": [
+            {
+              "p50": 2.2,
+              "p95": 3.2
+            },
+            {
+              "p50": 2.3,
+              "p95": 4.04
+            }
+          ],
+          "passes": {
+            "static": {
+              "cpuMs": {
+                "p50": 0.2,
+                "p95": 0.3
+              },
+              "gpuMs": {
+                "p50": 1.18,
+                "p95": 1.71
+              },
+              "draws": {
+                "p50": 55.5,
+                "p95": 90.45
+              },
+              "vertices": {
+                "p50": 49152.0,
+                "p95": 338647.2
+              },
+              "ranges": {
+                "p50": 55.5,
+                "p95": 90.45
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "actors": {
+              "cpuMs": {
+                "p50": 0.6,
+                "p95": 1.6
+              },
+              "gpuMs": {
+                "p50": 0.16,
+                "p95": 0.34
+              },
+              "draws": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "vertices": {
+                "p50": 87072.0,
+                "p95": 231426.0
+              },
+              "ranges": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "effects": {
+              "cpuMs": {
+                "p50": 0.8,
+                "p95": 1.2
+              },
+              "gpuMs": {
+                "p50": 0.11,
+                "p95": 0.21
+              },
+              "draws": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "vertices": {
+                "p50": 42918.0,
+                "p95": 47344.8
+              },
+              "ranges": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          },
+          "actorIdsEveryFrameSha256": "e03ebcbc2251b33e7250ce837dcb9b15a9c1d42d7b508465e697d3252101714e",
+          "admittedActorRange": [
+            0,
+            15
+          ],
+          "sampleIndices": [
+            0,
+            13,
+            26,
+            39,
+            52,
+            65,
+            78,
+            91,
+            104,
+            117,
+            130,
+            143
+          ],
+          "frameMs": {
+            "p50": 2.2,
+            "p95": 3.7
+          },
+          "framesPerRound": 132,
+          "tierMaskVerification": {
+            "staticAlphaMismatch": 0,
+            "actorDepthMaskMismatch": 0,
+            "actorUncoveredMaskMismatch": 0
+          },
+          "visibleActorPixels": [
+            157,
+            308,
+            867,
+            0,
+            0,
+            0,
+            0,
+            8363,
+            5828,
+            2373,
+            2185,
+            10360
+          ],
+          "occludedActorPixels": [
+            1307,
+            1701,
+            2665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1550,
+            3134,
+            1506,
+            8267
+          ],
+          "actorIdsMatchReferenceTier": true
+        },
+        "balanced": {
+          "rounds": [
+            {
+              "p50": 2.4,
+              "p95": 3.75
+            },
+            {
+              "p50": 2.4,
+              "p95": 3.35
+            }
+          ],
+          "passes": {
+            "static": {
+              "cpuMs": {
+                "p50": 0.1,
+                "p95": 0.3
+              },
+              "gpuMs": {
+                "p50": 1.07,
+                "p95": 1.59
+              },
+              "draws": {
+                "p50": 55.5,
+                "p95": 90.45
+              },
+              "vertices": {
+                "p50": 49152.0,
+                "p95": 338647.2
+              },
+              "ranges": {
+                "p50": 55.5,
+                "p95": 90.45
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "actors": {
+              "cpuMs": {
+                "p50": 0.5,
+                "p95": 1.25
+              },
+              "gpuMs": {
+                "p50": 0.13,
+                "p95": 0.34
+              },
+              "draws": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "vertices": {
+                "p50": 87072.0,
+                "p95": 231426.0
+              },
+              "ranges": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "effects": {
+              "cpuMs": {
+                "p50": 0.7,
+                "p95": 1.0
+              },
+              "gpuMs": {
+                "p50": 0.1,
+                "p95": 0.19
+              },
+              "draws": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "vertices": {
+                "p50": 42918.0,
+                "p95": 47344.8
+              },
+              "ranges": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          },
+          "actorIdsEveryFrameSha256": "e03ebcbc2251b33e7250ce837dcb9b15a9c1d42d7b508465e697d3252101714e",
+          "admittedActorRange": [
+            0,
+            15
+          ],
+          "sampleIndices": [
+            0,
+            13,
+            26,
+            39,
+            52,
+            65,
+            78,
+            91,
+            104,
+            117,
+            130,
+            143
+          ],
+          "frameMs": {
+            "p50": 2.4,
+            "p95": 3.7
+          },
+          "framesPerRound": 132,
+          "tierMaskVerification": {
+            "staticAlphaMismatch": 0,
+            "actorDepthMaskMismatch": 0,
+            "actorUncoveredMaskMismatch": 0
+          },
+          "visibleActorPixels": [
+            157,
+            308,
+            867,
+            0,
+            0,
+            0,
+            0,
+            8363,
+            5828,
+            2373,
+            2185,
+            10360
+          ],
+          "occludedActorPixels": [
+            1307,
+            1701,
+            2665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1550,
+            3134,
+            1506,
+            8267
+          ],
+          "actorIdsMatchReferenceTier": true
+        },
+        "low": {
+          "rounds": [
+            {
+              "p50": 2.1,
+              "p95": 3.0
+            },
+            {
+              "p50": 2.1,
+              "p95": 3.19
+            }
+          ],
+          "passes": {
+            "static": {
+              "cpuMs": {
+                "p50": 0.2,
+                "p95": 0.7
+              },
+              "gpuMs": {
+                "p50": 0.62,
+                "p95": 1.18
+              },
+              "draws": {
+                "p50": 55.5,
+                "p95": 90.45
+              },
+              "vertices": {
+                "p50": 49152.0,
+                "p95": 338647.2
+              },
+              "ranges": {
+                "p50": 55.5,
+                "p95": 90.45
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "actors": {
+              "cpuMs": {
+                "p50": 0.5,
+                "p95": 1.75
+              },
+              "gpuMs": {
+                "p50": 0.15,
+                "p95": 0.4
+              },
+              "draws": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "vertices": {
+                "p50": 87072.0,
+                "p95": 231426.0
+              },
+              "ranges": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "effects": {
+              "cpuMs": {
+                "p50": 1.0,
+                "p95": 1.6
+              },
+              "gpuMs": {
+                "p50": 0.1,
+                "p95": 0.22
+              },
+              "draws": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "vertices": {
+                "p50": 42918.0,
+                "p95": 47344.8
+              },
+              "ranges": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          },
+          "actorIdsEveryFrameSha256": "e03ebcbc2251b33e7250ce837dcb9b15a9c1d42d7b508465e697d3252101714e",
+          "admittedActorRange": [
+            0,
+            15
+          ],
+          "sampleIndices": [
+            0,
+            13,
+            26,
+            39,
+            52,
+            65,
+            78,
+            91,
+            104,
+            117,
+            130,
+            143
+          ],
+          "frameMs": {
+            "p50": 2.1,
+            "p95": 3.1
+          },
+          "framesPerRound": 132,
+          "tierMaskVerification": {
+            "staticAlphaMismatch": 0,
+            "actorDepthMaskMismatch": 0,
+            "actorUncoveredMaskMismatch": 0
+          },
+          "visibleActorPixels": [
+            157,
+            308,
+            867,
+            0,
+            0,
+            0,
+            0,
+            8363,
+            5828,
+            2373,
+            2185,
+            10360
+          ],
+          "occludedActorPixels": [
+            1307,
+            1701,
+            2665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1550,
+            3134,
+            1506,
+            8267
+          ],
+          "actorIdsMatchReferenceTier": true
+        }
+      },
+      "layoutSha256": "49b1eb0d7293cc36633c95e405932c80b4d5b7eada11582b5b60a82a2f87fdbe",
+      "mapRevision": "b8f2837aad31fc3ed4f128a6be74e55aa8bd73f363577bd1991da0ab0c3a2fc6",
+      "driver": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "materialTilesSha256": "e7c78feb83e00614884fac5d7663ee7aead019f2d80f67977f29aac0a831018e",
+      "multiDrawEnabled": false
+    },
+    "after": {
+      "dllSha256": "2abf934081dcd7ae6982d42775dff9612c07a3f563c3c223855004addefe9804",
+      "frontlinesSha256": "43e138a2f50ee11499f0bdbde8e83dc4df9839b358668aaa96d02c02bb56a640",
+      "rendererSha256": {
+        "arena.js": "4eb50b8d81e963236dd00e8a38b7012ce8259c63587d11df733b6f2c8ffdf886",
+        "depot-renderer.js": "d68f2ae3b5dc33d9d6e8b567f4ede3460e01540fa1284f35222c050b07b9fd81",
+        "world-renderer.js": "e1ab87e9a0d50603f11e44306618cd202852a52d68aa1d165619ed7077f94cb2"
+      },
+      "tiers": {
+        "high": {
+          "rounds": [
+            {
+              "p50": 2.1,
+              "p95": 3.9
+            },
+            {
+              "p50": 2.4,
+              "p95": 3.7
+            }
+          ],
+          "passes": {
+            "static": {
+              "cpuMs": {
+                "p50": 0.2,
+                "p95": 0.3
+              },
+              "gpuMs": {
+                "p50": 1.29,
+                "p95": 1.71
+              },
+              "draws": {
+                "p50": 19.5,
+                "p95": 51.0
+              },
+              "vertices": {
+                "p50": 44376.0,
+                "p95": 328941.6
+              },
+              "ranges": {
+                "p50": 65.0,
+                "p95": 102.0
+              },
+              "multiDraws": {
+                "p50": 8.5,
+                "p95": 13.0
+              }
+            },
+            "actors": {
+              "cpuMs": {
+                "p50": 0.5,
+                "p95": 1.5
+              },
+              "gpuMs": {
+                "p50": 0.16,
+                "p95": 0.38
+              },
+              "draws": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "vertices": {
+                "p50": 87072.0,
+                "p95": 231426.0
+              },
+              "ranges": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "effects": {
+              "cpuMs": {
+                "p50": 0.8,
+                "p95": 1.1
+              },
+              "gpuMs": {
+                "p50": 0.11,
+                "p95": 0.21
+              },
+              "draws": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "vertices": {
+                "p50": 42918.0,
+                "p95": 47344.8
+              },
+              "ranges": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          },
+          "actorIdsEveryFrameSha256": "e03ebcbc2251b33e7250ce837dcb9b15a9c1d42d7b508465e697d3252101714e",
+          "admittedActorRange": [
+            0,
+            15
+          ],
+          "sampleIndices": [
+            0,
+            13,
+            26,
+            39,
+            52,
+            65,
+            78,
+            91,
+            104,
+            117,
+            130,
+            143
+          ],
+          "frameMs": {
+            "p50": 2.2,
+            "p95": 3.78
+          },
+          "framesPerRound": 132,
+          "tierMaskVerification": {
+            "staticAlphaMismatch": 0,
+            "actorDepthMaskMismatch": 0,
+            "actorUncoveredMaskMismatch": 0
+          },
+          "visibleActorPixels": [
+            157,
+            308,
+            867,
+            0,
+            0,
+            0,
+            0,
+            8363,
+            5828,
+            2373,
+            2185,
+            10360
+          ],
+          "occludedActorPixels": [
+            1307,
+            1701,
+            2665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1550,
+            3134,
+            1506,
+            8267
+          ],
+          "actorIdsMatchReferenceTier": true
+        },
+        "balanced": {
+          "rounds": [
+            {
+              "p50": 2.4,
+              "p95": 3.64
+            },
+            {
+              "p50": 2.4,
+              "p95": 3.55
+            }
+          ],
+          "passes": {
+            "static": {
+              "cpuMs": {
+                "p50": 0.2,
+                "p95": 0.3
+              },
+              "gpuMs": {
+                "p50": 1.18,
+                "p95": 2.13
+              },
+              "draws": {
+                "p50": 19.5,
+                "p95": 51.0
+              },
+              "vertices": {
+                "p50": 44376.0,
+                "p95": 328941.6
+              },
+              "ranges": {
+                "p50": 65.0,
+                "p95": 102.0
+              },
+              "multiDraws": {
+                "p50": 8.5,
+                "p95": 13.0
+              }
+            },
+            "actors": {
+              "cpuMs": {
+                "p50": 0.5,
+                "p95": 1.3
+              },
+              "gpuMs": {
+                "p50": 0.16,
+                "p95": 0.35
+              },
+              "draws": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "vertices": {
+                "p50": 87072.0,
+                "p95": 231426.0
+              },
+              "ranges": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "effects": {
+              "cpuMs": {
+                "p50": 0.8,
+                "p95": 1.1
+              },
+              "gpuMs": {
+                "p50": 0.11,
+                "p95": 0.24
+              },
+              "draws": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "vertices": {
+                "p50": 42918.0,
+                "p95": 47344.8
+              },
+              "ranges": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          },
+          "actorIdsEveryFrameSha256": "e03ebcbc2251b33e7250ce837dcb9b15a9c1d42d7b508465e697d3252101714e",
+          "admittedActorRange": [
+            0,
+            15
+          ],
+          "sampleIndices": [
+            0,
+            13,
+            26,
+            39,
+            52,
+            65,
+            78,
+            91,
+            104,
+            117,
+            130,
+            143
+          ],
+          "frameMs": {
+            "p50": 2.4,
+            "p95": 3.6
+          },
+          "framesPerRound": 132,
+          "tierMaskVerification": {
+            "staticAlphaMismatch": 0,
+            "actorDepthMaskMismatch": 0,
+            "actorUncoveredMaskMismatch": 0
+          },
+          "visibleActorPixels": [
+            157,
+            308,
+            867,
+            0,
+            0,
+            0,
+            0,
+            8363,
+            5828,
+            2373,
+            2185,
+            10360
+          ],
+          "occludedActorPixels": [
+            1307,
+            1701,
+            2665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1550,
+            3134,
+            1506,
+            8267
+          ],
+          "actorIdsMatchReferenceTier": true
+        },
+        "low": {
+          "rounds": [
+            {
+              "p50": 2.2,
+              "p95": 3.2
+            },
+            {
+              "p50": 2.05,
+              "p95": 3.3
+            }
+          ],
+          "passes": {
+            "static": {
+              "cpuMs": {
+                "p50": 0.2,
+                "p95": 0.3
+              },
+              "gpuMs": {
+                "p50": 1.07,
+                "p95": 2.17
+              },
+              "draws": {
+                "p50": 19.5,
+                "p95": 51.0
+              },
+              "vertices": {
+                "p50": 44376.0,
+                "p95": 328941.6
+              },
+              "ranges": {
+                "p50": 65.0,
+                "p95": 102.0
+              },
+              "multiDraws": {
+                "p50": 8.5,
+                "p95": 13.0
+              }
+            },
+            "actors": {
+              "cpuMs": {
+                "p50": 0.5,
+                "p95": 1.1
+              },
+              "gpuMs": {
+                "p50": 0.27,
+                "p95": 0.59
+              },
+              "draws": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "vertices": {
+                "p50": 87072.0,
+                "p95": 231426.0
+              },
+              "ranges": {
+                "p50": 82.5,
+                "p95": 225.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "effects": {
+              "cpuMs": {
+                "p50": 0.7,
+                "p95": 0.9
+              },
+              "gpuMs": {
+                "p50": 0.17,
+                "p95": 0.34
+              },
+              "draws": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "vertices": {
+                "p50": 42918.0,
+                "p95": 47344.8
+              },
+              "ranges": {
+                "p50": 2.0,
+                "p95": 2.0
+              },
+              "multiDraws": {
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          },
+          "actorIdsEveryFrameSha256": "e03ebcbc2251b33e7250ce837dcb9b15a9c1d42d7b508465e697d3252101714e",
+          "admittedActorRange": [
+            0,
+            15
+          ],
+          "sampleIndices": [
+            0,
+            13,
+            26,
+            39,
+            52,
+            65,
+            78,
+            91,
+            104,
+            117,
+            130,
+            143
+          ],
+          "frameMs": {
+            "p50": 2.1,
+            "p95": 3.2
+          },
+          "framesPerRound": 132,
+          "tierMaskVerification": {
+            "staticAlphaMismatch": 0,
+            "actorDepthMaskMismatch": 0,
+            "actorUncoveredMaskMismatch": 0
+          },
+          "visibleActorPixels": [
+            157,
+            308,
+            867,
+            0,
+            0,
+            0,
+            0,
+            8363,
+            5828,
+            2373,
+            2185,
+            10360
+          ],
+          "occludedActorPixels": [
+            1307,
+            1701,
+            2665,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1550,
+            3134,
+            1506,
+            8267
+          ],
+          "actorIdsMatchReferenceTier": true
+        }
+      },
+      "layoutSha256": "49b1eb0d7293cc36633c95e405932c80b4d5b7eada11582b5b60a82a2f87fdbe",
+      "mapRevision": "b8f2837aad31fc3ed4f128a6be74e55aa8bd73f363577bd1991da0ab0c3a2fc6",
+      "driver": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "materialTilesSha256": "e7c78feb83e00614884fac5d7663ee7aead019f2d80f67977f29aac0a831018e",
+      "multiDrawEnabled": true
+    }
+  },
+  "pairedBlockFrames": 12,
+  "loadControl": {
+    "method": "A third renderer runs the same three fixed baseline camera draws around each adjacent pair of edition blocks. GPU elapsed queries report mean milliseconds per control camera. Edition order alternates in each block and each repetition.",
+    "rounds": {
+      "high": [
+        {
+          "samples": 13,
+          "gpuMs": {
+            "p50": 1.77,
+            "p95": 2.62
+          },
+          "wallMs": {
+            "p50": 1.63,
+            "p95": 1.87
+          },
+          "absoluteGpuChangeBetweenPairsMs": {
+            "p50": 0.06,
+            "p95": 1.02
+          }
+        },
+        {
+          "samples": 13,
+          "gpuMs": {
+            "p50": 1.71,
+            "p95": 2.83
+          },
+          "wallMs": {
+            "p50": 1.73,
+            "p95": 2.19
+          },
+          "absoluteGpuChangeBetweenPairsMs": {
+            "p50": 0.17,
+            "p95": 2.31
+          }
+        }
+      ],
+      "balanced": [
+        {
+          "samples": 13,
+          "gpuMs": {
+            "p50": 1.81,
+            "p95": 2.89
+          },
+          "wallMs": {
+            "p50": 1.9,
+            "p95": 2.09
+          },
+          "absoluteGpuChangeBetweenPairsMs": {
+            "p50": 0.1,
+            "p95": 1.13
+          }
+        },
+        {
+          "samples": 13,
+          "gpuMs": {
+            "p50": 1.76,
+            "p95": 2.42
+          },
+          "wallMs": {
+            "p50": 1.67,
+            "p95": 1.85
+          },
+          "absoluteGpuChangeBetweenPairsMs": {
+            "p50": 0.08,
+            "p95": 0.74
+          }
+        }
+      ],
+      "low": [
+        {
+          "samples": 13,
+          "gpuMs": {
+            "p50": 1.25,
+            "p95": 1.83
+          },
+          "wallMs": {
+            "p50": 1.57,
+            "p95": 1.91
+          },
+          "absoluteGpuChangeBetweenPairsMs": {
+            "p50": 0.07,
+            "p95": 0.62
+          }
+        },
+        {
+          "samples": 13,
+          "gpuMs": {
+            "p50": 1.26,
+            "p95": 2.46
+          },
+          "wallMs": {
+            "p50": 1.6,
+            "p95": 1.88
+          },
+          "absoluteGpuChangeBetweenPairsMs": {
+            "p50": 0.08,
+            "p95": 1.34
+          }
+        }
+      ]
+    }
+  },
+  "beforeAfterPixels": {
+    "high": {
+      "staticAlphaMismatch": 0,
+      "actorDepthMaskMismatch": 0,
+      "actorUncoveredMaskMismatch": 0,
+      "worldPixelsOver3": 0,
+      "staticPixelsOver3": 0,
+      "worldMaxChannelDelta": 0,
+      "staticMaxChannelDelta": 0,
+      "visibleActorPixels": [
+        157,
+        308,
+        867,
+        0,
+        0,
+        0,
+        0,
+        8363,
+        5828,
+        2373,
+        2185,
+        10360
+      ],
+      "occludedActorPixels": [
+        1307,
+        1701,
+        2665,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1550,
+        3134,
+        1506,
+        8267
+      ],
+      "pixelsCompared": 4320000,
+      "actorIdsMatchEveryFrame": true,
+      "pairedFrameMs": {
+        "method": "Median of repeated timings at each identical tape timestamp",
+        "before": {
+          "p50": 2.2,
+          "p95": 3.5
+        },
+        "after": {
+          "p50": 2.27,
+          "p95": 3.35
+        },
+        "afterMinusBefore": {
+          "p50": 0.0,
+          "p95": 0.55
+        },
+        "fasterFrames": 65,
+        "frames": 132
+      }
+    },
+    "balanced": {
+      "staticAlphaMismatch": 0,
+      "actorDepthMaskMismatch": 0,
+      "actorUncoveredMaskMismatch": 0,
+      "worldPixelsOver3": 0,
+      "staticPixelsOver3": 0,
+      "worldMaxChannelDelta": 0,
+      "staticMaxChannelDelta": 0,
+      "visibleActorPixels": [
+        157,
+        308,
+        867,
+        0,
+        0,
+        0,
+        0,
+        8363,
+        5828,
+        2373,
+        2185,
+        10360
+      ],
+      "occludedActorPixels": [
+        1307,
+        1701,
+        2665,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1550,
+        3134,
+        1506,
+        8267
+      ],
+      "pixelsCompared": 4320000,
+      "actorIdsMatchEveryFrame": true,
+      "pairedFrameMs": {
+        "method": "Median of repeated timings at each identical tape timestamp",
+        "before": {
+          "p50": 2.45,
+          "p95": 3.3
+        },
+        "after": {
+          "p50": 2.43,
+          "p95": 3.47
+        },
+        "afterMinusBefore": {
+          "p50": 0.0,
+          "p95": 0.42
+        },
+        "fasterFrames": 64,
+        "frames": 132
+      }
+    },
+    "low": {
+      "staticAlphaMismatch": 0,
+      "actorDepthMaskMismatch": 0,
+      "actorUncoveredMaskMismatch": 0,
+      "worldPixelsOver3": 0,
+      "staticPixelsOver3": 0,
+      "worldMaxChannelDelta": 0,
+      "staticMaxChannelDelta": 0,
+      "visibleActorPixels": [
+        157,
+        308,
+        867,
+        0,
+        0,
+        0,
+        0,
+        8363,
+        5828,
+        2373,
+        2185,
+        10360
+      ],
+      "occludedActorPixels": [
+        1307,
+        1701,
+        2665,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1550,
+        3134,
+        1506,
+        8267
+      ],
+      "pixelsCompared": 4320000,
+      "actorIdsMatchEveryFrame": true,
+      "pairedFrameMs": {
+        "method": "Median of repeated timings at each identical tape timestamp",
+        "before": {
+          "p50": 2.15,
+          "p95": 3.12
+        },
+        "after": {
+          "p50": 2.15,
+          "p95": 3.1
+        },
+        "afterMinusBefore": {
+          "p50": 0.05,
+          "p95": 0.42
+        },
+        "fasterFrames": 57,
+        "frames": 132
+      }
+    }
+  },
+  "layoutMatches": true,
+  "rosevaultLayoutMatches": true,
+  "toggleDiagnostic": {
+    "wallClock": "Focused runs split elapsed time into renderer.draw excluding its surface copy (scene), the WebGL canvas copy into the game canvas (blit), held equipment frame preparation and drawing (hand), the rest of view.render (other) and the trailing gl.finish call (finish). These intervals can include driver waits. Separate GPU pass queries measure device time.",
+    "before": "Forced off; shipping single-draw fallback",
+    "after": "Native WEBGL_multi_draw",
+    "method": "The same sealed package, tape, effect staging and frame order run in both arms. An untimed repeat of every frame checks the size and FNV-1a byte fingerprint of each ordered effect buffer upload. The profile is one separate instrumented observation; frame timing uses the uninstrumented repeats.",
+    "tiers": {
+      "high": {
+        "effectUploadProof": {
+          "frames": 144,
+          "uploads": 288,
+          "bytes": 202498176,
+          "uploadListSha256": "e5ba1c52989dbe2e8617631ab9ff7d66f229d572984fe2055db1515d813dd679"
+        },
+        "frames": []
+      },
+      "balanced": {
+        "effectUploadProof": {
+          "frames": 144,
+          "uploads": 288,
+          "bytes": 202498176,
+          "uploadListSha256": "e5ba1c52989dbe2e8617631ab9ff7d66f229d572984fe2055db1515d813dd679"
+        },
+        "frames": []
+      },
+      "low": {
+        "effectUploadProof": {
+          "frames": 144,
+          "uploads": 288,
+          "bytes": 202498176,
+          "uploadListSha256": "e5ba1c52989dbe2e8617631ab9ff7d66f229d572984fe2055db1515d813dd679"
+        },
+        "frames": []
+      }
+    }
+  },
+  "fixedRangeAudit": {
+    "method": "Capture every submitted triangle range at the five fixed tour and deck poses, using 480 × 270, the three detail settings and a 3× High lens. An offscreen triangle has all three vertices beyond the same frustum plane with a numeric margin. Other candidate triangles can still be occluded or miss a frustum corner. Pixel hashes cover the entire static RGBA framebuffer.",
+    "editions": {
+      "before": {
+        "totals": {
+          "calls": 645,
+          "ranges": 1780,
+          "vertices": 2875527,
+          "provablyOffscreenVertices": 852135,
+          "frustumCandidateVertices": 2023392
+        },
+        "poses": [
+          {
+            "name": "Assembly arm",
+            "stop": 0,
+            "x": -13.153,
+            "y": 0,
+            "z": 10.507,
+            "yaw": -1.134464,
+            "lens": 1,
+            "detail": 1,
+            "calls": 27,
+            "ranges": 66,
+            "vertices": 92985,
+            "provablyOffscreenVertices": 36249,
+            "frustumCandidateVertices": 56736,
+            "staticPixels": 129600,
+            "rgbaSha256": "cb948b34ec7f48db7d20b122d7e7e29383804c431f8ebf09c8683eea5e13d9a3"
+          },
+          {
+            "name": "Assembly arm",
+            "stop": 0,
+            "x": -13.153,
+            "y": 0,
+            "z": 10.507,
+            "yaw": -1.134464,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 27,
+            "ranges": 66,
+            "vertices": 92985,
+            "provablyOffscreenVertices": 36249,
+            "frustumCandidateVertices": 56736,
+            "staticPixels": 129600,
+            "rgbaSha256": "e2037c3f8edc272fdd13c506aca979174afb587114b3f4706f963efb0bd948a1"
+          },
+          {
+            "name": "Assembly arm",
+            "stop": 0,
+            "x": -13.153,
+            "y": 0,
+            "z": 10.507,
+            "yaw": -1.134464,
+            "lens": 1,
+            "detail": 0,
+            "calls": 27,
+            "ranges": 66,
+            "vertices": 92985,
+            "provablyOffscreenVertices": 36249,
+            "frustumCandidateVertices": 56736,
+            "staticPixels": 129600,
+            "rgbaSha256": "4fe833ffb1a4e7e099bf99c6f6d7770044b3eb63173489245de02338d738308e"
+          },
+          {
+            "name": "Assembly arm",
+            "stop": 0,
+            "x": -13.153,
+            "y": 0,
+            "z": 10.507,
+            "yaw": -1.134464,
+            "lens": 3,
+            "detail": 1,
+            "calls": 21,
+            "ranges": 61,
+            "vertices": 47157,
+            "provablyOffscreenVertices": 34677,
+            "frustumCandidateVertices": 12480,
+            "staticPixels": 129600,
+            "rgbaSha256": "dbbe34742a6a70f94df9499e5888133cbc0ba5a839e9626414dcf37bdf9f8d42"
+          },
+          {
+            "name": "Raised crossing",
+            "stop": 1,
+            "x": -5.5,
+            "y": 0,
+            "z": -11.625,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 1,
+            "calls": 44,
+            "ranges": 100,
+            "vertices": 302115,
+            "provablyOffscreenVertices": 44067,
+            "frustumCandidateVertices": 258048,
+            "staticPixels": 129600,
+            "rgbaSha256": "ea840cd0a87163b1954a00078295a5f982b3ac02cd99414681816929e6db03ba"
+          },
+          {
+            "name": "Raised crossing",
+            "stop": 1,
+            "x": -5.5,
+            "y": 0,
+            "z": -11.625,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 44,
+            "ranges": 100,
+            "vertices": 302115,
+            "provablyOffscreenVertices": 44067,
+            "frustumCandidateVertices": 258048,
+            "staticPixels": 129600,
+            "rgbaSha256": "17e2b5dae3e7a84922436c992897e0284584135c81c9a293602647fa2bdb346a"
+          },
+          {
+            "name": "Raised crossing",
+            "stop": 1,
+            "x": -5.5,
+            "y": 0,
+            "z": -11.625,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 0,
+            "calls": 44,
+            "ranges": 100,
+            "vertices": 302115,
+            "provablyOffscreenVertices": 44067,
+            "frustumCandidateVertices": 258048,
+            "staticPixels": 129600,
+            "rgbaSha256": "806bdb0de190e2b7b4a44768ac5981a67ce68d71164b9924bb1eb6160d713b8d"
+          },
+          {
+            "name": "Raised crossing",
+            "stop": 1,
+            "x": -5.5,
+            "y": 0,
+            "z": -11.625,
+            "yaw": 0,
+            "lens": 3,
+            "detail": 1,
+            "calls": 38,
+            "ranges": 116,
+            "vertices": 180255,
+            "provablyOffscreenVertices": 62355,
+            "frustumCandidateVertices": 117900,
+            "staticPixels": 129600,
+            "rgbaSha256": "78ecb8286fb3af688adad5f8d2a44105214aee178fc1433cabce514b03843610"
+          },
+          {
+            "name": "Field radio",
+            "stop": 2,
+            "x": -1.067,
+            "y": 0,
+            "z": -13.204,
+            "yaw": -1.9199579108592106,
+            "lens": 1,
+            "detail": 1,
+            "calls": 29,
+            "ranges": 91,
+            "vertices": 71094,
+            "provablyOffscreenVertices": 41547,
+            "frustumCandidateVertices": 29547,
+            "staticPixels": 129600,
+            "rgbaSha256": "f51f172403b9d83112f90c60c87490484cef3f2e73e1fed3ff242fcdf93a7e57"
+          },
+          {
+            "name": "Field radio",
+            "stop": 2,
+            "x": -1.067,
+            "y": 0,
+            "z": -13.204,
+            "yaw": -1.9199579108592106,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 29,
+            "ranges": 91,
+            "vertices": 71094,
+            "provablyOffscreenVertices": 41547,
+            "frustumCandidateVertices": 29547,
+            "staticPixels": 129600,
+            "rgbaSha256": "bb89f1debe92af2a2b1f111096711d30daf3df6e4fc7d35a2b8a7d90ffd2ef5a"
+          },
+          {
+            "name": "Field radio",
+            "stop": 2,
+            "x": -1.067,
+            "y": 0,
+            "z": -13.204,
+            "yaw": -1.9199579108592106,
+            "lens": 1,
+            "detail": 0,
+            "calls": 29,
+            "ranges": 91,
+            "vertices": 71094,
+            "provablyOffscreenVertices": 41547,
+            "frustumCandidateVertices": 29547,
+            "staticPixels": 129600,
+            "rgbaSha256": "cb32779798e74427469f166b7e2dd7b3be75371e658d4428ed66c87b7fd6609d"
+          },
+          {
+            "name": "Field radio",
+            "stop": 2,
+            "x": -1.067,
+            "y": 0,
+            "z": -13.204,
+            "yaw": -1.9199579108592106,
+            "lens": 3,
+            "detail": 1,
+            "calls": 19,
+            "ranges": 62,
+            "vertices": 38736,
+            "provablyOffscreenVertices": 27555,
+            "frustumCandidateVertices": 11181,
+            "staticPixels": 129600,
+            "rgbaSha256": "bdd56e12c804449486d655282a27302cd5669e3b7f73d90f187f5a7fe09898ad"
+          },
+          {
+            "name": "Deck forward",
+            "stop": 3,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 1,
+            "calls": 44,
+            "ranges": 110,
+            "vertices": 274911,
+            "provablyOffscreenVertices": 55338,
+            "frustumCandidateVertices": 219573,
+            "staticPixels": 129600,
+            "rgbaSha256": "2026bcc77fbdace1a5dcbf161ce9b07e26032e4f2f7de30b2c0cbd89729f34ce"
+          },
+          {
+            "name": "Deck forward",
+            "stop": 3,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 44,
+            "ranges": 110,
+            "vertices": 274911,
+            "provablyOffscreenVertices": 55338,
+            "frustumCandidateVertices": 219573,
+            "staticPixels": 129600,
+            "rgbaSha256": "7eadc92a6a3449afc64d8a97aae15debd1c115c2a96ff057ab9a40611a2c483f"
+          },
+          {
+            "name": "Deck forward",
+            "stop": 3,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 0,
+            "calls": 44,
+            "ranges": 110,
+            "vertices": 274911,
+            "provablyOffscreenVertices": 55338,
+            "frustumCandidateVertices": 219573,
+            "staticPixels": 129600,
+            "rgbaSha256": "4da20f93b8b79163abcb0248c546e8f80bf8580520be7bc6fa4fa16d73bf2215"
+          },
+          {
+            "name": "Deck forward",
+            "stop": 3,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 0,
+            "lens": 3,
+            "detail": 1,
+            "calls": 36,
+            "ranges": 126,
+            "vertices": 147849,
+            "provablyOffscreenVertices": 64803,
+            "frustumCandidateVertices": 83046,
+            "staticPixels": 129600,
+            "rgbaSha256": "11463556a826821dcc124a3bdad055950a9511b6cc2844f8d30e3a744bf77315"
+          },
+          {
+            "name": "Deck reverse",
+            "stop": 4,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 3.141592653589793,
+            "lens": 1,
+            "detail": 1,
+            "calls": 26,
+            "ranges": 84,
+            "vertices": 67830,
+            "provablyOffscreenVertices": 35961,
+            "frustumCandidateVertices": 31869,
+            "staticPixels": 129600,
+            "rgbaSha256": "027e202e7b130fb95af5b45ef9a7ad81f29a4a13ca08fc9509bf0adee9add6a4"
+          },
+          {
+            "name": "Deck reverse",
+            "stop": 4,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 3.141592653589793,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 26,
+            "ranges": 84,
+            "vertices": 67830,
+            "provablyOffscreenVertices": 35961,
+            "frustumCandidateVertices": 31869,
+            "staticPixels": 129600,
+            "rgbaSha256": "f855aca66f2df93f04aa118dd413b4e5cc213484f26bcbefd0dabbaf42eb77f9"
+          },
+          {
+            "name": "Deck reverse",
+            "stop": 4,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 3.141592653589793,
+            "lens": 1,
+            "detail": 0,
+            "calls": 26,
+            "ranges": 84,
+            "vertices": 67830,
+            "provablyOffscreenVertices": 35961,
+            "frustumCandidateVertices": 31869,
+            "staticPixels": 129600,
+            "rgbaSha256": "c67b8271438d0dc0eca3f6fde52abf1e19a5b4b0863069a76d1894d785b78e44"
+          },
+          {
+            "name": "Deck reverse",
+            "stop": 4,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 3.141592653589793,
+            "lens": 3,
+            "detail": 1,
+            "calls": 21,
+            "ranges": 62,
+            "vertices": 34725,
+            "provablyOffscreenVertices": 23259,
+            "frustumCandidateVertices": 11466,
+            "staticPixels": 129600,
+            "rgbaSha256": "c2f703864f75d15da2a0d3f30452ab35bc5b7b18a0267181a3e7e593749744b2"
+          }
+        ]
+      },
+      "after": {
+        "totals": {
+          "calls": 645,
+          "ranges": 1780,
+          "vertices": 2875527,
+          "provablyOffscreenVertices": 852135,
+          "frustumCandidateVertices": 2023392
+        },
+        "poses": [
+          {
+            "name": "Assembly arm",
+            "stop": 0,
+            "x": -13.153,
+            "y": 0,
+            "z": 10.507,
+            "yaw": -1.134464,
+            "lens": 1,
+            "detail": 1,
+            "calls": 27,
+            "ranges": 66,
+            "vertices": 92985,
+            "provablyOffscreenVertices": 36249,
+            "frustumCandidateVertices": 56736,
+            "staticPixels": 129600,
+            "rgbaSha256": "cb948b34ec7f48db7d20b122d7e7e29383804c431f8ebf09c8683eea5e13d9a3"
+          },
+          {
+            "name": "Assembly arm",
+            "stop": 0,
+            "x": -13.153,
+            "y": 0,
+            "z": 10.507,
+            "yaw": -1.134464,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 27,
+            "ranges": 66,
+            "vertices": 92985,
+            "provablyOffscreenVertices": 36249,
+            "frustumCandidateVertices": 56736,
+            "staticPixels": 129600,
+            "rgbaSha256": "e2037c3f8edc272fdd13c506aca979174afb587114b3f4706f963efb0bd948a1"
+          },
+          {
+            "name": "Assembly arm",
+            "stop": 0,
+            "x": -13.153,
+            "y": 0,
+            "z": 10.507,
+            "yaw": -1.134464,
+            "lens": 1,
+            "detail": 0,
+            "calls": 27,
+            "ranges": 66,
+            "vertices": 92985,
+            "provablyOffscreenVertices": 36249,
+            "frustumCandidateVertices": 56736,
+            "staticPixels": 129600,
+            "rgbaSha256": "4fe833ffb1a4e7e099bf99c6f6d7770044b3eb63173489245de02338d738308e"
+          },
+          {
+            "name": "Assembly arm",
+            "stop": 0,
+            "x": -13.153,
+            "y": 0,
+            "z": 10.507,
+            "yaw": -1.134464,
+            "lens": 3,
+            "detail": 1,
+            "calls": 21,
+            "ranges": 61,
+            "vertices": 47157,
+            "provablyOffscreenVertices": 34677,
+            "frustumCandidateVertices": 12480,
+            "staticPixels": 129600,
+            "rgbaSha256": "dbbe34742a6a70f94df9499e5888133cbc0ba5a839e9626414dcf37bdf9f8d42"
+          },
+          {
+            "name": "Raised crossing",
+            "stop": 1,
+            "x": -5.5,
+            "y": 0,
+            "z": -11.625,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 1,
+            "calls": 44,
+            "ranges": 100,
+            "vertices": 302115,
+            "provablyOffscreenVertices": 44067,
+            "frustumCandidateVertices": 258048,
+            "staticPixels": 129600,
+            "rgbaSha256": "ea840cd0a87163b1954a00078295a5f982b3ac02cd99414681816929e6db03ba"
+          },
+          {
+            "name": "Raised crossing",
+            "stop": 1,
+            "x": -5.5,
+            "y": 0,
+            "z": -11.625,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 44,
+            "ranges": 100,
+            "vertices": 302115,
+            "provablyOffscreenVertices": 44067,
+            "frustumCandidateVertices": 258048,
+            "staticPixels": 129600,
+            "rgbaSha256": "17e2b5dae3e7a84922436c992897e0284584135c81c9a293602647fa2bdb346a"
+          },
+          {
+            "name": "Raised crossing",
+            "stop": 1,
+            "x": -5.5,
+            "y": 0,
+            "z": -11.625,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 0,
+            "calls": 44,
+            "ranges": 100,
+            "vertices": 302115,
+            "provablyOffscreenVertices": 44067,
+            "frustumCandidateVertices": 258048,
+            "staticPixels": 129600,
+            "rgbaSha256": "806bdb0de190e2b7b4a44768ac5981a67ce68d71164b9924bb1eb6160d713b8d"
+          },
+          {
+            "name": "Raised crossing",
+            "stop": 1,
+            "x": -5.5,
+            "y": 0,
+            "z": -11.625,
+            "yaw": 0,
+            "lens": 3,
+            "detail": 1,
+            "calls": 38,
+            "ranges": 116,
+            "vertices": 180255,
+            "provablyOffscreenVertices": 62355,
+            "frustumCandidateVertices": 117900,
+            "staticPixels": 129600,
+            "rgbaSha256": "78ecb8286fb3af688adad5f8d2a44105214aee178fc1433cabce514b03843610"
+          },
+          {
+            "name": "Field radio",
+            "stop": 2,
+            "x": -1.067,
+            "y": 0,
+            "z": -13.204,
+            "yaw": -1.9199579108592106,
+            "lens": 1,
+            "detail": 1,
+            "calls": 29,
+            "ranges": 91,
+            "vertices": 71094,
+            "provablyOffscreenVertices": 41547,
+            "frustumCandidateVertices": 29547,
+            "staticPixels": 129600,
+            "rgbaSha256": "f51f172403b9d83112f90c60c87490484cef3f2e73e1fed3ff242fcdf93a7e57"
+          },
+          {
+            "name": "Field radio",
+            "stop": 2,
+            "x": -1.067,
+            "y": 0,
+            "z": -13.204,
+            "yaw": -1.9199579108592106,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 29,
+            "ranges": 91,
+            "vertices": 71094,
+            "provablyOffscreenVertices": 41547,
+            "frustumCandidateVertices": 29547,
+            "staticPixels": 129600,
+            "rgbaSha256": "bb89f1debe92af2a2b1f111096711d30daf3df6e4fc7d35a2b8a7d90ffd2ef5a"
+          },
+          {
+            "name": "Field radio",
+            "stop": 2,
+            "x": -1.067,
+            "y": 0,
+            "z": -13.204,
+            "yaw": -1.9199579108592106,
+            "lens": 1,
+            "detail": 0,
+            "calls": 29,
+            "ranges": 91,
+            "vertices": 71094,
+            "provablyOffscreenVertices": 41547,
+            "frustumCandidateVertices": 29547,
+            "staticPixels": 129600,
+            "rgbaSha256": "cb32779798e74427469f166b7e2dd7b3be75371e658d4428ed66c87b7fd6609d"
+          },
+          {
+            "name": "Field radio",
+            "stop": 2,
+            "x": -1.067,
+            "y": 0,
+            "z": -13.204,
+            "yaw": -1.9199579108592106,
+            "lens": 3,
+            "detail": 1,
+            "calls": 19,
+            "ranges": 62,
+            "vertices": 38736,
+            "provablyOffscreenVertices": 27555,
+            "frustumCandidateVertices": 11181,
+            "staticPixels": 129600,
+            "rgbaSha256": "bdd56e12c804449486d655282a27302cd5669e3b7f73d90f187f5a7fe09898ad"
+          },
+          {
+            "name": "Deck forward",
+            "stop": 3,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 1,
+            "calls": 44,
+            "ranges": 110,
+            "vertices": 274911,
+            "provablyOffscreenVertices": 55338,
+            "frustumCandidateVertices": 219573,
+            "staticPixels": 129600,
+            "rgbaSha256": "2026bcc77fbdace1a5dcbf161ce9b07e26032e4f2f7de30b2c0cbd89729f34ce"
+          },
+          {
+            "name": "Deck forward",
+            "stop": 3,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 44,
+            "ranges": 110,
+            "vertices": 274911,
+            "provablyOffscreenVertices": 55338,
+            "frustumCandidateVertices": 219573,
+            "staticPixels": 129600,
+            "rgbaSha256": "7eadc92a6a3449afc64d8a97aae15debd1c115c2a96ff057ab9a40611a2c483f"
+          },
+          {
+            "name": "Deck forward",
+            "stop": 3,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 0,
+            "lens": 1,
+            "detail": 0,
+            "calls": 44,
+            "ranges": 110,
+            "vertices": 274911,
+            "provablyOffscreenVertices": 55338,
+            "frustumCandidateVertices": 219573,
+            "staticPixels": 129600,
+            "rgbaSha256": "4da20f93b8b79163abcb0248c546e8f80bf8580520be7bc6fa4fa16d73bf2215"
+          },
+          {
+            "name": "Deck forward",
+            "stop": 3,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 0,
+            "lens": 3,
+            "detail": 1,
+            "calls": 36,
+            "ranges": 126,
+            "vertices": 147849,
+            "provablyOffscreenVertices": 64803,
+            "frustumCandidateVertices": 83046,
+            "staticPixels": 129600,
+            "rgbaSha256": "11463556a826821dcc124a3bdad055950a9511b6cc2844f8d30e3a744bf77315"
+          },
+          {
+            "name": "Deck reverse",
+            "stop": 4,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 3.141592653589793,
+            "lens": 1,
+            "detail": 1,
+            "calls": 26,
+            "ranges": 84,
+            "vertices": 67830,
+            "provablyOffscreenVertices": 35961,
+            "frustumCandidateVertices": 31869,
+            "staticPixels": 129600,
+            "rgbaSha256": "027e202e7b130fb95af5b45ef9a7ad81f29a4a13ca08fc9509bf0adee9add6a4"
+          },
+          {
+            "name": "Deck reverse",
+            "stop": 4,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 3.141592653589793,
+            "lens": 1,
+            "detail": 0.5,
+            "calls": 26,
+            "ranges": 84,
+            "vertices": 67830,
+            "provablyOffscreenVertices": 35961,
+            "frustumCandidateVertices": 31869,
+            "staticPixels": 129600,
+            "rgbaSha256": "f855aca66f2df93f04aa118dd413b4e5cc213484f26bcbefd0dabbaf42eb77f9"
+          },
+          {
+            "name": "Deck reverse",
+            "stop": 4,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 3.141592653589793,
+            "lens": 1,
+            "detail": 0,
+            "calls": 26,
+            "ranges": 84,
+            "vertices": 67830,
+            "provablyOffscreenVertices": 35961,
+            "frustumCandidateVertices": 31869,
+            "staticPixels": 129600,
+            "rgbaSha256": "c67b8271438d0dc0eca3f6fde52abf1e19a5b4b0863069a76d1894d785b78e44"
+          },
+          {
+            "name": "Deck reverse",
+            "stop": 4,
+            "x": -5.5,
+            "y": 1.15,
+            "z": -3.5,
+            "yaw": 3.141592653589793,
+            "lens": 3,
+            "detail": 1,
+            "calls": 21,
+            "ranges": 62,
+            "vertices": 34725,
+            "provablyOffscreenVertices": 23259,
+            "frustumCandidateVertices": 11466,
+            "staticPixels": 129600,
+            "rgbaSha256": "c2f703864f75d15da2a0d3f30452ab35bc5b7b18a0267181a3e7e593749744b2"
+          }
+        ]
+      }
+    },
+    "sameCamera": true,
+    "samePixels": true,
+    "sameFrustumCandidateCount": true
+  }
+}

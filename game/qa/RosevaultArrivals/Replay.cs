@@ -6,8 +6,8 @@ using PrismYard.Server;
 
 if (args.Length > 3 && args[3] == "--walk")
     await OpeningRaces.StationWalk(args[0], args[1], args[2]);
-else if (args.Length > 3 && args[3] == "--relay")
-    await OpeningRaces.RelayCapture(args[0], args[1], args[2]);
+else if (args.Length > 3 && args[3] is "--relay" or "--panels")
+    await OpeningRaces.RelayCapture(args[0], args[1], args[2], args[3] == "--panels");
 else
     await OpeningRaces.Rosevault(Path.GetFullPath(args[0]), Path.GetFullPath(args[1]), args[2]);
 
