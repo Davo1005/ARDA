@@ -22,7 +22,13 @@ VISIT = """async key=>{
     const clearance=Math.min(map.halfSize-Math.max(Math.abs(x),Math.abs(z)),...map.blocks.map(b=>
         Math.max(Math.abs(x-b.x)-b.w/2,Math.abs(z-b.z)-b.d/2)));
     if(clearance<=.45||camera.y!==0)throw Error(key+' blocked arrival');
-    const target=view.scene.frontline.cover.findIndex(b=>Math.abs(Math.atan2(b.x-x,b.z-z)-yaw)<1e-6);
+    // The labels stayed in place when two cases gained thicker bindings.
+    const label={'salt-archive':[6,30.4,-6.15],'cinder-library':[3,4,-19]}[key];
+    const target=view.scene.frontline.cover.findIndex((b,i)=>{
+        const [index,fx,fz]=label??[i,b.x,b.z];
+        return index===i && Math.abs(fx-b.x)<=b.w/2 && Math.abs(fz-b.z)<=b.d/2 &&
+            Math.abs(Math.atan2(fx-x,fz-z)-yaw)<1e-6;
+    });
     if(target<0)throw Error(key+' missing target');
     camera.setKey('KeyW',true);
     for(let i=0;i<10;i++)camera.step(1/60);
@@ -32,7 +38,7 @@ VISIT = """async key=>{
 }"""
 
 
-def check_hoist(pages):
+def check_hoist(pages, retained=False):
     # These were the two exposed Sill pairs. Keep the camera on the original
     # spawn and compare the depth-tested actor with its full silhouette.
     result = []
@@ -46,7 +52,10 @@ def check_hoist(pages):
             assert len(before) == len(after) == 3
             for old, new in zip(before, after):
                 assert old['silhouette'] == new['silhouette'] > 0
-                assert old['visible'] > 0 and new['visible'] == 0
+                if retained:
+                    assert old['visible'] == new['visible'] == 0
+                else:
+                    assert old['visible'] > 0 and new['visible'] == 0
             result.append(dict(camera=camera, before=before, after=after))
     return result
 
@@ -57,6 +66,8 @@ def main():
     parser.add_argument('prior')
     parser.add_argument('output', type=Path)
     parser.add_argument('--original', help='Pre-Frontlines server for the historical slider')
+    parser.add_argument('--retained', action='store_true',
+                        help='Require unchanged Kiln and Saffron screens and already blocked hoist shots in both builds')
     args = parser.parse_args()
     args.output.mkdir(exist_ok=True, parents=True)
     rows = []
@@ -83,10 +94,13 @@ def main():
             row['after'] = new['revision']
             row['comparison'] = f'cover-{n:02}.jpg'
             if key in ('saffron-tideworks', 'kiln-arcade'):
-                assert new['jpeg'] != old['jpeg']
+                if args.retained:
+                    assert new['revision'] == old['revision'] and new['jpeg'] == old['jpeg']
+                else:
+                    assert new['jpeg'] != old['jpeg']
                 row['alignedPanels'] = current.evaluate(COVER)
             if key == 'saffron-tideworks':
-                row['spawnVisibility'] = check_hoist(pages)
+                row['spawnVisibility'] = check_hoist(pages, args.retained)
             if args.original:
                 if key in ('saffron-tideworks', 'kiln-arcade', 'salt-archive'):
                     row['latest'] = f'latest-{n:02}.jpg'

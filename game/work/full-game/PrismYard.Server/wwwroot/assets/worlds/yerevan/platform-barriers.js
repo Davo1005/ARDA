@@ -48,7 +48,8 @@ function workshop(m,side,ratio){
     surface(brass,lip);
     strip(mat,.404,x+2.1,y+2.1,w-4.2,h-4.2);
   }
-  return {stamp,strip,stroke,disk,casework,ratio};
+  const relief=(mat,points)=>surface(mat,points.map(([x,y,d])=>at(x,y,d)));
+  return {stamp,strip,stroke,disk,casework,ratio,relief};
 }
 
 const segments=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
@@ -213,6 +214,86 @@ function departures(p,side){
   if(side<0)stroke(black,.427,2.5,58,57,75,69);
 }
 
+// The tall case has just enough room above its waybill for a sectioned
+// brass bell. Its hollow skirt, raised lip and crown follow separate arcs.
+function porterBell(p,manual){
+  const x=73.55;
+  p.strip(iron,.410,x-4.1,76.5,8.2,2.5);
+  p.disk(manual?copper:metal,.415,x,77.7,1.45,8);
+  const rings=[[66.65,7.6],[67.65,7.6],[69.55,5.57],[72.85,4.83],[74.85,4.03],[76.4,2.02]];
+  const point=([y,r],i)=>{
+    const a=(i/8-.5)*Math.PI;
+    return [x+r*Math.sin(a),y,.408+.032*(r/7.6)*Math.cos(a)];
+  };
+  for(let j=0;j<rings.length-1;j++){
+    for(let i=0;i<8;i++){
+      const mat=j===0?(manual?brass:metal):i<2?copper:i===3 && j===1?enamel:brass;
+      p.relief(mat,[point(rings[j],i),point(rings[j],i+1),
+        point(rings[j+1],i+1),point(rings[j+1],i)]);
+    }
+  }
+  // The lower ellipse is the dark opening. Its thin rim remains visible
+  // behind the striker when viewed from either platform approach.
+  const lip=[];
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6;
+    lip.push(x+7.6*Math.cos(a),66.65+.72*Math.sin(a));
+  }
+  p.stamp(black,.441,...lip);
+  p.stroke(iron,.442,.74,x,66.9,x+.7,65.35);
+  p.disk(manual?brass:copper,.444,x+.77,65.2,.95,8);
+  if(manual){
+    p.stroke(scarlet,.435,.75,x+1.0,77.4,77.2,79.75);
+    p.strip(scarlet,.435,77.1,79.47,12.1,.6);
+    p.stroke(scarlet,.435,.68,89.1,79.73,88.9,72.7);
+    p.stamp(scarlet,.439,88.9,73.0,90.6,69.7,90.0,67.8,87.4,67.8,86.9,69.7);
+    p.strip(brass,.441,87.3,68.3,2.9,.66);
+  }else{
+    // Two stepped jaws enclose the waist; their luminous tips stop short
+    // of the clapper. Both brackets sit clear of the original straps.
+    for(const sign of [-1,1]){
+      const outer=x+sign*7.75,inner=x+sign*4.15;
+      p.stroke(metal,.442,1.45,outer,73,inner,71.9);
+      p.stroke(jade,.443,1.85,inner,71.9,inner,70.1);
+      p.disk(ice,.444,outer,73,.72,7);
+    }
+    p.strip(ice,.445,x-5.15,70.7,10.3,.67);
+    p.stamp(scarlet,.437,87.1,68.2,91.1,68.2,89.1,73.2);
+    p.strip(wire,.440,88.85,69.9,.56,1.45);
+  }
+}
+
+function radioLead(p,manual){
+  // On the shelf above the smaller suitcase, the receiver's coil and
+  // tuning needle mirror the automatic pickup and its warning bars.
+  p.strip(iron,.402,9,78.35,34.1,10.9);
+  p.strip(manual?jade:black,.409,9.6,78.95,32.9,9.7);
+  if(manual){
+    p.strip(enamel,.416,12.4,81,13.2,4.5);
+    for(let i=0;i<5;i++)p.stroke(copper,.424,1.35,13.2+i*2.3,80.65,14.25+i*2.3,85.85);
+    for(const u of [12.0,25.9])p.strip(brass,.427,u,80.4,.9,6.25);
+    p.disk(brass,.419,34.1,83.7,3.74,12);
+    p.disk(paper,.424,34.1,83.7,2.94,12);
+    p.stroke(scarlet,.428,.75,32.3,82.2,35.6,85.4);
+  }else{
+    p.disk(metal,.416,17.65,83.75,4.16,12);
+    p.disk(jade,.423,17.65,83.75,3.24,12);
+    p.disk(ice,.430,17.65,83.75,1.93,10);
+    p.disk(black,.434,17.65,83.75,1.11,8);
+    for(let i=0;i<4;i++)p.strip(i===3?signal:scarlet,.429,25.9+i*3.15,81.2,1.7,3.20+i*.67);
+  }
+  const lead=(x,y,u,v)=>p.stroke(copper,.420,.82,x,y,u,v);
+  lead(42.5,84.0,46.5,87.5);lead(46.5,87.5,manual?62:56.5,87.5);
+  if(!manual){
+    lead(56.5,87.5,58.3,85.9);lead(61.4,86.5,63.0,88.0);
+    p.stroke(wire,.424,.49,58.1,86.1,59.2,85.4);
+    p.stroke(wire,.424,.49,60.55,86.0,61.6,86.6);
+  }
+  lead(manual?62:63,manual?87.5:88,87.8,87.5);
+  lead(87.8,87.5,89.1,85.25);lead(89.1,85.25,89.1,79.75);
+  p.disk(manual?brass:signal,.431,89.1,79.75,1.05,8);
+}
+
 function cases(p,side){
   const {casework,strip}=p;
   for(const x of [6,54]){
@@ -228,6 +309,8 @@ function cases(p,side){
     }
   }
   stampWaybill(p,side);
+  porterBell(p,side<0);
+  radioLead(p,side<0);
 }
 
 // The stub carries the ridge stamp from the luggage desk. The fourth

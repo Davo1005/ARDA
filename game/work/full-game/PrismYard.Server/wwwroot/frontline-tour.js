@@ -394,7 +394,9 @@ export function platformViews(world,scene,relay,reverse){
     [6,[-1,11],[-1,18],"Points levers",reverse
       ?"Striped clamps hold the levers. A blue reader fills each socket where the brass keys used to turn."
       :"The porters wired the points by hand. Find the twin peaks on the red keys. Their letters carry the same mark."],
-    [2,[-5.1,5.5],[-5.1,13.5],"Left luggage","A paper tag marks the case with spare radio parts."],
+    [2,[-5.1,5.5],[-5.1,13.5],"Left luggage",reverse
+      ?"Teal jaws hold the bell still. Follow the cut wire to the two bare ends above the luggage."
+      :"The porters hid a radio in the luggage. Trace the wire from the brass bell to the copper coil."],
     [0,[-7.7,0],[-6.1,8],"Platform 02",reverse
       ?"The sorter reads a barcode through the fold. Four holes in the ticket still show beneath the letter."
       :"The porters tucked a letter over the last ticket. The wax seal matches the peaks on the lever keys."],

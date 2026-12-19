@@ -158,6 +158,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Hemside](../game/verification/arda-worlds/hemside/README.md) keeps Coil Market’s existing return locker. The four faint pixels at tick 14 come from a view around its recessed edge. Increasing internal width to 450 columns made five previously hidden duel starts visible and lost 39 previously positive westward samples. Keep the rendering defaults and audio settings. The reliefs on the middle locker show the same umbrella before and after scanning. Preserve the order of the two stops in both directions.
 
+[Postbell](../game/verification/arda-worlds/postbell/README.md) keeps the bell silent and inside Rosevault’s existing luggage cover. A missed room update moved the second teammate on screen, while Amber 3’s first and sustained colour matched the isolated Cyan 1 control. Keep the current interpolation and shot rules. The controlled local clock leaves recognition on a handset open. Compare the visible model and hit cylinder at Switchyard next.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

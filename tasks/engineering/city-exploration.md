@@ -1072,11 +1072,17 @@ COIL-EDGE compared [46 ticks at the return locker](../../game/verification/arda-
 
 ROSEVAULT-SNAPSHOT is next. Use the distinction between first colour and sustained colour to check how a delayed room update affects a second moving player.
 
+## Postbell · Rosevault
+
+Completed ROSEVAULT-SNAPSHOT. At [Left luggage](../../game/verification/arda-worlds/postbell/index.html) trace the porters’ copper wire to their radio. On the return, the machine has seized the bell and severed the lead. The walk still reaches Platform 02 in one step. All eight stops, the two board bindings, the west cover checks and both patrols passed.
+
+[Two movers](../../game/verification/arda-worlds/postbell/step.html) shows the difference between disturbing a single teammate and a complete room update. A whole update arriving two display ticks late shifted Cyan 3 by up to 20 cm. Dropping it shifted Cyan 3 by up to 30 cm. Both shifts lasted five ticks. The timings for Amber 3 matched the corresponding single-player controls. The first hit still predates visible colour. [Results and limits](../../game/verification/arda-worlds/postbell/README.md).
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| ROSEVAULT-SNAPSHOT | Gameplay QA · Rendering | Compare [the isolated C1 delay](../../game/verification/arda-worlds/lastpost/step.html) with a delayed complete snapshot in a local room. Move a second actor during the gap. Retain all recipients and separate the first colour from continuous sight. Keep the signed station walk and both board bindings. |
-| SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | SWITCHYARD-FIRST-HIT | Gameplay QA · Rendering | Use the [sealed seam](../../game/verification/arda-worlds/twinfare/step.html) as the baseline. Compare the visible character silhouette and the server target cylinder on ticks 0–3 at +378 and +432 mm. Identify which parts extend beyond the model from each end of the track. Keep hit recipients, the blocked 360 mm start and the new steel strip. |
+| SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | COIL-READABILITY | Rendering · Gameplay QA | On a handset measure the actual edge of the crouched model at +380, +430 and +432 mm. Compare visibility at ticks 12–17 and frame times with the [desktop reference](../../game/verification/arda-worlds/hemside/step.html). Preserve the +410 mm control, all 31 signed starts and earlier positive samples. The 450-column trial lost 39 previously positive frames. |
+| ROSEVAULT-FIRST-GLIMPSE | Rendering · Gameplay QA | At [the rightward pass](../../game/verification/arda-worlds/postbell/step.html) compare the A3 body samples in frames 5, 7 and 10 with a physical small screen at the player’s selected smoothing setting. Can an observer identify the target at the first flash? Keep the C3 movement, the packet schedule and every recorded recipient. |

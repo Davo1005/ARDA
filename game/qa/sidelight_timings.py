@@ -35,7 +35,7 @@ RENDER = """({pose, zoom, first, count, readback}) => {
 }"""
 
 
-def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False):
+def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False):
     if hemside:
         from hemside_check import CAMERAS as cameras, GEOMETRY as geometry
         world, weather = 'tokyo', 'rain'
@@ -53,7 +53,9 @@ def measure(before_url, after_url, target, switchyard=False, lastpost=False, fol
         world, weather = 'yerevan', 'dust'
         if lastpost:
             from lastpost_check import CAMERAS as cameras
-    readback = hemside or twinfare or switchyard or lastpost or foldline
+        if postbell:
+            from postbell_check import CAMERAS as cameras
+    readback = postbell or hemside or twinfare or switchyard or lastpost or foldline
     setup = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         pages = [browser.new_page() for _ in range(2)]
@@ -101,9 +103,10 @@ if __name__ == '__main__':
     parser.add_argument('report', type=Path)
     views = parser.add_mutually_exclusive_group()
     views.add_argument('--switchyard', action='store_true')
+    views.add_argument('--postbell', action='store_true')
     views.add_argument('--lastpost', action='store_true')
     views.add_argument('--foldline', action='store_true')
     views.add_argument('--twinfare', action='store_true')
     views.add_argument('--hemside', action='store_true')
     args = parser.parse_args()
-    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside)
+    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell)

@@ -27,6 +27,38 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Postbell checks
+
+[Rosevault](../game/verification/arda-worlds/postbell/README.md) uses the saved key `yerevan`. Only this map’s revision changed. The two appearances of the luggage desk share `frontline-screen-2` in `assets/worlds/yerevan/platform-barriers.js`. Both clues use the original Left luggage poses in `frontline-tour.js`. The bell is a visual clue. No sound event is attached.
+
+Follow the [Waybill setup](#waybill-checks) with Hemside (`a932a31b`) in `.local-check/old` and Postbell in `.local-check/review`. Use .NET 10 SDK, Python 3 with Playwright and Pillow, Chrome and Node 22.13 or newer. Keep both publications on separate disposable profiles. Run the checks from the Postbell checkout.
+
+```powershell
+$report = '.local-check/postbell-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/RosevaultSnapshot/run.py before .local-check/old $report Hemside
+python game/qa/RosevaultSnapshot/run.py after .local-check/review $report Postbell
+python -B game/verification/arda-worlds/postbell/source/run.py "$report/views" $old $new "$report/sealed"
+python game/qa/postbell_check.py $old $new "$report/bells"
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained
+python game/qa/lastpost_check.py $old $new "$report/stamps"
+python game/qa/sidelight_check.py $old $new "$report/gates"
+python game/qa/rosevault_signal_check.py $old $new "$report/boards" --bobbin
+python game/qa/platform_tour_check.py $new "$report/panels"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --postbell
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --waybill-damage --retained .local-check/old .local-check/review "$report/waybill-damage.json"
+dotnet $runner --rosevault-room-damage --west-approach .local-check/old .local-check/review "$report/west.json"
+dotnet $runner --rosevault-return .local-check/review "$report/rosevault-return.json"
+dotnet $runner --rosevault-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight yerevan .local-check/old .local-check/review "$report/sight.json"
+```
+
+The [room fixture](../game/qa/RosevaultSnapshot/README.md) records a real C5 outbox and changes arrival times locally. Each before/after run starts from its own publication. To inspect the saved evidence without running the tests, open the [station album](../game/verification/arda-worlds/postbell/index.html) and [two-mover comparison](../game/verification/arda-worlds/postbell/step.html) from the cloned folder. Both use local files.
+
 ### Hemside checks
 
 [Coil Market](../game/verification/arda-worlds/hemside/README.md) keeps the key `tokyo`. The umbrella fits `frontline-screen-2` at (−1.375, −3.5) in `assets/worlds/tokyo/postmark.js`. The two low views in `frontline-tour.js` use the original walkable ground. The westward visibility test starts behind the separate return locker, `frontline-screen-4`. A longer walk brings the middle locker into the line of fire.

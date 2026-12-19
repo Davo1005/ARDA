@@ -56,8 +56,8 @@ def inspect(browser, url, output, width):
         if touch:
             button.tap()
         else:
-            button.focus()
-            page.keyboard.press('Enter')
+            expect(button).to_be_enabled()
+            button.press('Enter')
 
     def pose(zoom=False):
         page.wait_for_function('on=>window.visit?.zoom===on', arg=zoom)
@@ -97,7 +97,9 @@ def inspect(browser, url, output, width):
             record = dict(name=name, reverse=reverse, pose=frame, travel=travel)
             suffix = ('return' if reverse else 'first') + '-' + str(width)
             label = {'Departure board': 'board', 'Ticket punch': 'ticket', 'Optical gate': 'lens',
-                     'Points levers': 'points', 'Platform 02': 'letter'}.get(name)
+                     'Points levers': 'points', 'Left luggage': 'bell', 'Platform 02': 'letter'}.get(name)
+            if name == 'Left luggage':
+                expect(clue).to_contain_text('two bare ends' if reverse else 'copper coil')
             if name in ('Points levers', 'Platform 02'):
                 expect(clue).to_contain_text(('clamps' if reverse else 'keys') if name == 'Points levers'
                                              else ('barcode' if reverse else 'wax seal'))
@@ -108,10 +110,11 @@ def inspect(browser, url, output, width):
             if i == 1:
                 record['photo'] = f'visit-{suffix}.jpg'
                 page.screenshot(path=output / record['photo'], quality=91)
+            if i == 1 or name == 'Left luggage':
                 with page.expect_download() as download:
                     click('inspect-postcard')
                 assert download.value.failure() is None
-                expect(page.locator('#journal-postcard-label')).to_have_text('Rosevault · Station name')
+                expect(page.locator('#journal-postcard-label')).to_have_text(f'Rosevault · {name}')
             click('inspect-magnify')
             detail = pose(True)
             if i == 1:
@@ -145,7 +148,7 @@ def inspect(browser, url, output, width):
     revision = page.evaluate('arena.mapRevision')
     page.close()
     return dict(width=width, touch=touch, revision=revision, visits=visits,
-                savedReturns=2, postcards=2, scenicReturns=2, nextStop='Field radio', pageErrors=errors)
+                savedReturns=2, postcards=4, scenicReturns=2, nextStop='Field radio', pageErrors=errors)
 
 
 if __name__ == '__main__':
@@ -157,4 +160,4 @@ if __name__ == '__main__':
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         results = [inspect(browser, args.url, args.output, width) for width in (320, 1120)]
         write(args.output / 'panels.json', results)
-        print('PASS both approaches, 32 camera checks, 4 postcards, 4 saved returns and direct advance')
+        print('PASS both approaches, 32 camera checks, 8 postcards, 4 saved returns and direct advance')
