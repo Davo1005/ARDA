@@ -1,4 +1,6 @@
 import {conductor} from "./conductor.js";
+import {withPorterPlates} from "./bell-metal.js";
+import {withCallBox,trainReply} from "./bellflower.js";
 import {withClockSignal} from "./chime.js";
 import {platformBarrier} from "./platform-barriers.js";
 import {finishStationMesh} from "./station-meshes.js";
@@ -36,9 +38,11 @@ function stationView(camera, eye, context = {}) {
   if (visit.windowAt === null && Math.hypot(camera.x - 6.25, camera.z - 7) <= 3.55) visit.windowAt = now;
   const gesture = visit.windowAt === null ? 0 : Math.max(0, now - visit.windowAt - 1.4);
   const wipe = (gesture - .6) / 1.15;
-  return stationTicketFaces(now - visit.since).concat(passengerFaces(gesture),
+  const faces=stationTicketFaces(now - visit.since).concat(passengerFaces(gesture),
     stationGlassFaces(camera, eye, wipe), platformGlassFaces(camera, eye), arcadeGlassFaces(camera, eye),
     Math.abs(camera.x + 30.8) < 18 && Math.abs(camera.z - 54) < 18 ? diningRoomShadows : []);
+  const reply=trainReply(camera,context);
+  return reply ? faces.concat(reply) : faces;
 }
 
 // This scene owns the decode and fallback choice. Keep the URL out of the
@@ -47,10 +51,10 @@ const finishedPlatform = applyArcadeFinish(applyPlatformLight(applyStationMateri
 const district = applyDistrict(finishedPlatform, districtLayout);
 const {skylineUrl, skylineFallbackMeshIds, ...station} = addPottersLane(furnishStudioRooms(addResidentialStructure(finishExchange(district, districtLayout))));
 const furnishedStation=addStationWaitingRoom(addStationWalkSigns(addClockmakersRoom(station)));
-const fallback = withClockSignal({
+const fallback = withCallBox(withPorterPlates(withClockSignal({
   ...furnishedStation, meshes:furnishedStation.meshes.map(finishStationMesh),
   viewFaces:stationView, platformBarrier, conductor
-});
+})));
 
 let panorama;
 const cityWithoutStreetDetail = {

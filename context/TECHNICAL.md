@@ -27,6 +27,48 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Bellflower checks
+
+Use the [two-build setup](#pinwheel-checks) with Rivet (`a647b8ed`) in `.local-check/old` and Bellflower in `.local-check/review`. Keep player profiles separate. Run these checks from the repository root with the .NET 10 SDK, Node, Chrome, Python 3.10+, Playwright, Pillow and NumPy. Use a fresh directory for the native feeds.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/bellflower-review'
+$archive = 'game/verification/arda-worlds/bellflower'
+New-Item -ItemType Directory $report | Out-Null
+python tools/run_local.py --check-drafts
+node game/qa/bellflower_story.mjs .local-check/old .local-check/review "$report/tours.json"
+python -B game/qa/ParallaxArrivals/rosevault_navigation.py .local-check/old .local-check/review "$report/native"
+python -B game/qa/bellflower_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/bellflower_art_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python -B game/qa/bellflower_reels.py $new "$report/reels"
+python -B game/qa/bellflower_post.py $new "$report/native/sealed" "$report/post"
+python -B game/qa/bellflower_tour_check.py $new "$report/story"
+python -B game/qa/bellflower_gallery_check.py $archive --output "$report/gallery.json"
+python -B game/qa/bellflower_departures.py $new $archive "$report/departures.json"
+python game/qa/platform_tour_check.py $new "$report/panels"
+python game/qa/station_walk_check.py $new --world yerevan --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+node game/qa/guided_walk_exit_check.mjs
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot --baseline .local-check/old/wwwroot
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-rosevault
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed yerevan --include-unchanged
+Copy-Item game/verification/arda-worlds/capstan/districts.json "$report/retained"
+Copy-Item "$archive/retained/crew.json","$archive/retained/machine.json" $report
+foreach ($size in 'desktop','phone') {
+    python game/qa/frontline_crossings_check.py $new $old $report --phase $size --districts --covers --crew --reference "$report/retained" --machines --crew-reference $report
+}
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/compare" --world yerevan --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape "$archive/rosevault.json.gz" --capture-proof game/verification/arda-worlds/waybill/performance.json
+python game/qa/frontline_replay_check.py .local-check/review --scratch "$report/toggle" --world yerevan --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape "$archive/rosevault.json.gz" --capture-proof "$report/art-replay.json"
+```
+
+[Results and limitations](../game/verification/arda-worlds/bellflower/README.md) · [Offline route and frame viewer](../game/verification/arda-worlds/bellflower/index.html) · [Remaining contacts on other panels](../game/verification/arda-worlds/bellflower/native/next-panel.json)
+
 ### Rivet checks
 
 Use the [two-build setup](#pinwheel-checks) with Waxwing (`73092bb6`) in `.local-check/old` and Rivet in `.local-check/review`. Use separate loopback ports, local profiles and a new report directory. Run from the repository root with the .NET 10 SDK, Node, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Keep Waxwing’s archived poses and tape receipt available.

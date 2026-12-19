@@ -659,6 +659,59 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="yerevan"){
+    // Read the human face first. The opposite face keeps the sorter's
+    // version of the same signal. Each failed call can be sent again.
+    const clock={name:"Station clock",x:.862,z:.312,yaw:cover.yaw,lowPanel:true};
+    const rear={name:"Back of the relay",x:-7.25,z:2.6,yaw:Math.PI/2,lowPanel:true};
+    const key={name:"Radio key",x:-3.386,z:-15.263,yaw:Math.atan2(-2.614,.401),lowPanel:false};
+    const jaw={name:"Sorter jaw",x:-22.1,z:13,yaw:Math.PI/2,detailHeight:-.32};
+    const punch={name:"Ticket punch",x:-3.16,z:-3.76,yaw:Math.PI/2,detailHeight:-.43};
+    const dial={name:"Call box",x:-2.8,z:6.64,yaw:Math.PI,detailHeight:-.22};
+    const answer={...dial,detailHeight:.055};
+    const board={name:"Call signs",x:.0125,z:6.2,yaw:Math.atan2(-.64,4),lowPanel:true};
+    const station={name:"Rosevault",x:-.5,z:2.2,yaw:0,detailHeight:2.12};
+    const scenes={
+      hour:[clock,"The AI struck the last train off the board. What hour did the porters leave on the clock?"],
+      hands:[crew.alternate,"The long hand points up. Read the short hand on the red chest."],
+      flower:[key,"At four the porters call the train. Count the petals on the brass radio key."],
+      radio:[crew.alternate,"Three bars carry the voice. Look for the flower stamped beside the lower clock."],
+      captive:[jaw,"The sorter caught one petal in its jaws. Which colour marks the loose piece?"],
+      teeth:[machine.alternate,"Blue teeth grip the key. Look for the loose petal just below the arm."],
+      ticket:[punch,"The porters punched a copy into this ticket. Take it to the call box or check the board."],
+      list:[board,"04 calls from the platform. The lower number belongs to the last train."],
+      socket:[dial,"The ticket fits. The AI sends three pulses. Will you send the missing fourth?"],
+      cut:[answer,"Three lamps. No reply. The sorter keeps repeating our own number.","cut"],
+      reverse:[rear,"This side belongs to the sorter. Turn back to the clock and find the short orange pulse."],
+      beat:[clock,"The orange pulse is fourth from the left. Send it after the first three."],
+      sent:[answer,"Four lamps. Watch the two reels. Which number answers?","send"],
+      wait:[answer,"04 was our call. Read the number that took its place.","hold"],
+      home:[station,"“17 to Rosevault. Keep the platform lit.” The last train is coming home."]
+    };
+    const keys=Object.keys(scenes);
+    const go=(label,key)=>({label,step:keys.indexOf(key)});
+    const choices={
+      hour:[go("Twelve","hands"),go("Four","flower")],
+      hands:[go("Clock","hour"),go("Four","flower")],
+      flower:[go("Four","captive"),go("Three","radio")],
+      radio:[go("Key","flower"),go("Four","captive")],
+      captive:[go("Blue","teeth"),go("Orange","ticket")],
+      teeth:[go("Look","captive"),go("Orange","ticket")],
+      ticket:[go("Call box","socket"),go("Board","list")],
+      list:[go("Call box","socket"),go("Ticket","ticket")],
+      socket:[go("Send 3","cut"),go("Send 4","sent")],
+      cut:[go("Turn","reverse"),go("Retry","socket")],
+      reverse:[go("Turn","beat"),go("Retry","socket")],
+      beat:[go("Send 4","sent"),go("Turn","reverse")],
+      sent:[go("04","wait"),go("17","home")],
+      wait:[go("Replay","sent"),go("17","home")],
+      home:[go("Again","hour"),go("Reply","wait")]
+    };
+    const views=Object.values(scenes).map(([pose,text,bellflower])=>({
+      ...pose,bellflower,arrivalClue:pose.name+" · "+text
+    }));
+    return {start:"Call train",views,choices:keys.map(key=>choices[key])};
+  }
   if(world==="tokyo"){
     // The same slot has a human face and a machine face. Inspect either
     // side first. Only the hand slot accepts the sealed letter.

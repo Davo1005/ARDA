@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Bellflower · The last train
+
+The station call completes the 24 Explore stories. Mount the ticket and call box on the short ends of the existing punch and relay. Keep the gameplay state fixed at 04. The fourth lamp and the answering 17 belong to the visitor in Explore. Skip the roll for reduced motion. Both renderers must agree on the three-pulse loop and the four-pulse reply. Keep these controls silent.
+
+The [native comparison](../game/verification/arda-worlds/bellflower/native/bellflower-navigation.json) separates a missed panel from a ray that misses every visible object. The edges of 89 and 90 meet all measured crossings after the change. Preserve the 0.8611 mm opening at tick 46. The [next sweep](../game/verification/arda-worlds/bellflower/native/next-panel.json) isolates 93 and the elevated contacts at 86. [Story, photographs and limits](../game/verification/arda-worlds/bellflower/README.md).
+
 ### Rivet · Three corners at gate 07
 
 Fit the metal to the existing contact planes of locker 107. Keep foot 112 below the torso line. The southwest repair carries the courier chevron and the two straps on the far side join the end plates. Only the thin steel rim reaches the limiting corner above the foot. The rest of the striped plate sits back so the rival remains visible when the shot clears.

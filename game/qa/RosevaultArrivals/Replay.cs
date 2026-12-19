@@ -4,7 +4,12 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using PrismYard.Server;
 
-await OpeningRaces.Rosevault(Path.GetFullPath(args[0]), Path.GetFullPath(args[1]), args[2]);
+if (args.Length > 3 && args[3] == "--walk")
+    await OpeningRaces.StationWalk(args[0], args[1], args[2]);
+else if (args.Length > 3 && args[3] == "--relay")
+    await OpeningRaces.RelayCapture(args[0], args[1], args[2]);
+else
+    await OpeningRaces.Rosevault(Path.GetFullPath(args[0]), Path.GetFullPath(args[1]), args[2]);
 
 internal static partial class OpeningRaces
 {

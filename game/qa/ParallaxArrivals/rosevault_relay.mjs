@@ -31,25 +31,30 @@ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 
 // Double-sided static triangles crossing the selected level torso plane.
-const y=1.21, triangles=[];
+const y=1.21, triangles=[], decoration=[], full=[];
 for(const {mesh,position:[tx,ty,tz],rotationY,scale:[sx,sy,sz]} of scene.instances){
   const shape=scene.meshes.find(m=>m.id===mesh), c=Math.cos(rotationY),s=Math.sin(rotationY);
   const points=shape.vertices.map(([x,h,z])=>[tx+c*x*sx+s*z*sz,ty+sy*h,tz-s*x*sx+c*z*sz]);
   shape.faces.forEach(({indices},face)=>{
     for(let i=2;i<indices.length;i++){
       const [a,b,c]=[indices[0],indices[i-1],indices[i]].map(k=>points[k]);
-      if(y<Math.min(a[1],b[1],c[1])||y>Math.max(a[1],b[1],c[1]))continue;
-      triangles.push({a,e:sub(b,a),f:sub(c,a),id:mesh+"#"+face});
+      const added=mesh==="rosevault-bellflower"||mesh==="rosevault-calls";
+      const level=y>=Math.min(a[1],b[1],c[1])&&y<=Math.max(a[1],b[1],c[1]);
+
+      const tri={a,e:sub(b,a),f:sub(c,a),id:mesh+"#"+face,mesh};
+      if(added)decoration.push({...tri,vertices:[a,b,c]});
+      if(level)triangles.push(tri);
+      full.push(tri);
     }
   });
 }
-function hits(p,v,{a,e,f}){
+function hit(p,v,{a,e,f}){
   const h=cross(v,f),det=dot(e,h);
-  if(Math.abs(det)<1e-12)return false;
+  if(Math.abs(det)<1e-12)return null;
   const s=sub(p,a),u=dot(s,h)/det;
-  if(u<0||u>1)return false;
+  if(u<0||u>1)return null;
   const r=cross(s,e),w=dot(v,r)/det,t=dot(f,r)/det;
-  return w>=0&&u+w<=1&&t>0&&t<1;
+  return w>=0&&u+w<=1&&t>0&&t<1?t:null;
 }
 
 function measure(pair,block,ticks){
@@ -67,7 +72,7 @@ function measure(pair,block,ticks){
     const margin=Math.max(x-w/2-Math.max(...ends),Math.min(...ends)-x-w/2);
     const clear=pair.cyanToAmber.some(([a,b])=>t>=a&&t<=b);
     assert.equal(clear,margin>0);
-    const faces=[...new Set(triangles.filter(tri=>hits(p,v,tri)).map(tri=>tri.id))];
+    const faces=[...new Set(triangles.filter(tri=>hit(p,v,tri)!==null).map(tri=>tri.id))];
     return [t,clear,Number((1000*margin).toFixed(4)),faces];
   });
   return {pair:"C"+pair.cyan+"/A"+pair.amber,marks,block,samples};
@@ -89,5 +94,120 @@ const report={release:run.release,mapRevision:run.mapRevision,serverSha256:run.s
   fields:["tick","nativeClear","xGapMm","staticFaces"],edges,
   blockedWithoutFace:samples.filter(([,clear,,faces])=>!clear&&!faces.length).length,
   clearWithFace:samples.filter(([,clear,,faces])=>clear&&faces.length).length};
+
+function sweep(){
+  const {trials,tracks:long,mapRevision,serverSha256}=JSON.parse(gunzipSync(readFileSync(prefix+"-extended.json.gz")));
+  assert.equal(run.mapRevision,mapRevision);
+  assert.equal(run.serverSha256,serverSha256);
+  assert.equal(trials.length,128);
+  const next=process.argv.indexOf("--next"), indices=next<0?[89,90]:[89,90,86,87,88,91,92,93];
+  const boxes=indices.map(i=>{
+    const {x,z,w,d,h}=blocks[i];
+    return [[x-w/2,x+w/2],[0,h],[z-d/2,z+d/2]];
+  });
+  const repairs=["rosevault-bellflower","rosevault-calls"], strips=[[],[]];
+  const bodies=indices.map(ix=>full.filter(t=>t.mesh==="frontline-screen-"+(ix-86)));
+  // Each new triangle must fit inside one of the two native solids, including
+  // non-level faces. A segment missing both solids cannot touch any new surface.
+  for(const tri of decoration){
+    const ix=boxes.slice(0,2).findIndex(box=>box.every(([lo,hi],k)=>tri.vertices.every(p=>p[k]>=lo-1e-9&&p[k]<=hi+1e-9)));
+    assert(ix>=0,"New geometry outside the original two panels");
+    strips[ix].push(tri);
+  }
+  const prev=triangles.filter(t=>!repairs.includes(t.mesh));
+  function clip(p,v,box){
+    let from=0,to=1;
+    for(let k=0;k<3;k++){
+      const [lo,hi]=box[k];
+      if(!v[k]){
+        if(p[k]<lo||p[k]>hi)return;
+        continue;
+      }
+      const a=(lo-p[k])/v[k],b=(hi-p[k])/v[k];
+      from=Math.max(from,Math.min(a,b));
+      to=Math.min(to,Math.max(a,b));
+      if(from>to)return;
+    }
+    return [from,to];
+  }
+  function policy(held){
+    let rays=0,clear=0,splits=0,changed=0;
+    const panels=boxes.map((_,i)=>({index:indices[i],crossings:0,bodyHits:0,otherGeometry:0,gaps:0,aligned:0,remaining:0}));
+    const residuals=indices.map(index=>({index,crossings:0,gaps:0,noStaticFace:0,maxInsetMm:0,maxY:0})),endpoints=[];
+    for(const [idx,row] of opening.contacts.entries()){
+      const trial=trials[idx];
+      for(const key of ["cyan","amber","cyanMark","amberMark"])assert.equal(trial[key],row[key]);
+      assert.deepEqual(trial.moving,row.cyanToAmber);
+      assert.deepEqual(trial.moving,row.amberToCyan);
+      const windows=held?trial.held:trial.moving;
+      if(windows.length>1)splits++;
+      if(JSON.stringify(windows)!==JSON.stringify(row.cyanToAmber))changed++;
+      const c=long["c"+row.cyan+"-"+row.cyanMark],a=long["a"+row.amber+"-"+row.amberMark];
+      const ray=([x,,z,torso])=>[x,torso,z];
+      for(let t=0;t<=row.throughTick;t++){
+        const p=ray(c[held?Math.min(t,row.cyanDeckTick):t]),q=ray(a[held?Math.min(t,row.amberDeckTick):t]),v=sub(q,p);
+        const visible=windows.some(([s,e])=>s<=t&&t<=e);
+        rays++;
+        if(visible)clear++;
+        for(const [i,box] of boxes.entries()){
+          const chord=clip(p,v,box);
+          if(!chord)continue;
+          assert(!visible,"Clear centre line crosses cover");
+          if(i>=2){
+            const residual=residuals[i];
+            residual.crossings++;
+            if(bodies[i].some(tri=>hit(p,v,tri)!==null))continue;
+            const ends=chord.map(k=>p.map((n,axis)=>n+k*v[axis]));
+            const inset=Math.max(...ends.map(([x])=>Math.min(x-box[0][0],box[0][1]-x)));
+            const other=(p[1]===y&&q[1]===y?triangles:full).some(tri=>hit(p,v,tri)!==null);
+            residual.gaps++;
+            if(!other)residual.noStaticFace++;
+            residual.maxInsetMm=Math.max(residual.maxInsetMm,Number((inset*1000).toFixed(6)));
+            residual.maxY=Math.max(residual.maxY,...ends.map(e=>e[1]));
+            if(indices[i]===93&&((row.cyan===5&&row.amber===3&&t===109)||(row.cyan===1&&row.amber===4&&t===130))){
+              endpoints.push({cyan:row.cyan,amber:row.amber,marks:row.cyanMark+row.amberMark,tick:t,
+                ends,throughMm:Number(((chord[1]-chord[0])*Math.hypot(...v)*1000).toFixed(6)),other});
+            }
+            continue;
+          }
+          const panel=panels[i];
+          panel.crossings++;
+          if(bodies[i].some(tri=>hit(p,v,tri)!==null)){
+            panel.bodyHits++;
+            continue;
+          }
+          assert(p[1]===y&&q[1]===y,"Unexpected non-level original gap");
+          panel.gaps++;
+          if(prev.some(tri=>hit(p,v,tri)!==null))panel.otherGeometry++;
+          const sides=strips[i].map(tri=>hit(p,v,tri)).filter(h=>h!==null);
+          if(!sides.length)panel.remaining++;
+          else{
+            assert(chord.every(k=>sides.some(h=>Math.abs(k-h)*Math.hypot(...v)<1e-8)),"Edge contact differs");
+            panel.aligned++;
+          }
+        }
+      }
+    }
+    return {rays,clear,splits,changed,panels:panels.slice(0,2),residual:residuals.slice(2),endpoints};
+  }
+  const moving=policy(false),held=policy(true);
+  if(next>=0){
+    assert.equal(moving.endpoints.length,4);
+    assert.deepEqual(held.endpoints,moving.endpoints);
+    const focus=opening.contacts.filter(row=>row.cyanMark==="A"&&
+      ((row.cyan===5&&row.amber===3)||(row.cyan===1&&row.amber===4)));
+    const detail={release:run.release,mapRevision,serverSha256,focusIndex:93,block:blocks[93],samplesPerPolicy:moving.rays,
+      note:"Remaining platform screens, counted separately. Gaps are own-panel misses. NoStaticFace excludes segments touching any other static triangle. MaxInsetMm measures the deepest missed endpoint from its nearest X face.",
+      moving:moving.residual,held:held.residual,examples:moving.endpoints,
+      edges:focus.map(row=>measure(row,93,row.cyan===5?[108,109,110]:[129,130,131]))};
+    writeFileSync(process.argv[next+1],JSON.stringify(detail)+"\n");
+  }
+  for(const row of [moving,held]){
+    delete row.residual;
+    delete row.endpoints;
+  }
+  return {triangles:strips.map(r=>r.length),moving,held};
+}
+if(process.argv.includes("--sweep"))report.sweep=sweep();
 writeFileSync(output,JSON.stringify(report)+"\n");
 console.log(report.release,samples.length,"samples,",report.blockedWithoutFace,"blocked without face,",report.clearWithFace,"clear with face");
