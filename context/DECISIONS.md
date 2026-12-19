@@ -96,6 +96,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Shuttle](../game/verification/arda-worlds/shuttle/README.md) closes the Paper Hall kiln slit with a 9 × 12 cm glazed upright. The longer trial caught a returning walker and moved the hall sight witness. Preserve the shorter post, both painted faces and the residential preview. The occupied-room test now repeats three Glaze Circuit lines with only the previous recipient removed. A cover change fails if a shot gains a victim or changes recipient. Preserve the underside of the Switchyard cabinet. The foot extends beyond its support and can be seen from below.
 
+[Slipcase](../game/verification/arda-worlds/slipcase/README.md) adds two ceramic edges by the seed vault and a striped return at the far jamb of Paper Hall. A tab on the near door changed C4's approach. Use the far jamb at z = 7.22 m and preserve the original slots when removing bystanders in the western replay. The 24 remaining hits in the coarse Glaze Circuit survey disappeared. Keep the existing Shuttle post caps. A [separate Breakwater trial](../game/verification/arda-worlds/slipcase/breakwater.json) still needs visible geometry and route checks before release.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

@@ -867,12 +867,22 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | GLAZE-FACES | Environment art | [A folded courier](../../game/verification/arda-worlds/shuttle/webgl-courier-1.jpg) and a [reject scanner](../../game/verification/arda-worlds/shuttle/webgl-sorter-1.jpg) distinguish the two approaches. The leaf and bird checks exclude the stems and white studs. |
 | BELLCRANK-COST | Technical art | [Eight trials](../../game/verification/arda-worlds/shuttle/bellcrank-cost.json) left the shipped mesh in place. Removing the underside exposed narrow lips. Preserving both lips in the alternative added vertices. |
 
+## Slipcase · Seed vault
+
+[Before and after](../../game/verification/arda-worlds/slipcase/README.md) against Shuttle, 19 December.
+
+| Ticket | Owner | Result |
+|---|---|---|
+| GLAZE-WEST | Level design · Gameplay QA | [Three returns](../../game/verification/arda-worlds/slipcase/placement.json) closed all four remaining directions. [129,056 shots](../../game/verification/arda-worlds/slipcase/west.json) tested both stances, model pairs and isolated players. No damage remained. |
+| GLAZE-VAULT | Environment art | A [sealed drawer](../../game/verification/arda-worlds/slipcase/webgl-vault-2.jpg) faces the growers. A [red inventory reader](../../game/verification/arda-worlds/slipcase/webgl-reader-2.jpg) monitors the other side. [Feature masks](../../game/verification/arda-worlds/slipcase/slipcase.json) check both faces, both kiln edges and the gate from both approaches. |
+| SHUTTLE-COST | Technical art | [Kept the post caps](../../game/verification/arda-worlds/slipcase/shuttle-cost.json). All 18 internal faces were already removed. Dropping either exterior cap changed both renderers. |
+| BREAKWATER-EDGES | Gameplay QA | [Eight shots](../../game/verification/arda-worlds/slipcase/breakwater.json) still reached the intended victim in two-player trials. The proposed dimensions cleared those hits with both bot circuits intact. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| GLAZE-WEST | Level design · Gameplay QA | Trace [A2→C2 and A6→C2](../../game/verification/arda-worlds/shuttle/edges.json) at +0.378 m and +0.432 m, then A5→C3 and A7→C1 at +0.432 m. Check the west return and sight from both teams with and without bystanders. No damage transfer. Preserve both homes and the studio door route. |
-| SHUTTLE-COST | Technical art | Compare [20 identical cameras](../../game/verification/arda-worlds/shuttle/views.json) before pruning enclosed faces. Preserve the bird, both pots, leaf tips, reject crosses, gold collars and the post silhouette in both renderers. |
-| BREAKWATER-EDGES | Gameplay QA | Check the [eight hidden hits](../../game/verification/arda-worlds/shuttle/next.json) at −0.432 m from C1→A8 and C2→A5. Compare both stances at 360 and 800 px, with and without intervening players. Preserve both dock approaches. |
+| BREAKWATER-CAPS | Level design · Environment art | Take the [two 6 × 10 cm trials](../../game/verification/arda-worlds/slipcase/breakwater.json) into a playable build. Give the dock guards distinct fittings. Verify both slopes and signed routes, actor masks at 360 and 800 px, and C1→A8 and C2→A5 through −0.44999 m with and without bystanders. No transfers. |
+| SLIPCASE-COST | Technical art | Compare [identical views](../../game/verification/arda-worlds/slipcase/views.json) and the [15-bot tape](../../game/verification/arda-worlds/slipcase/performance.json). Check the barcode and sleeve joints for safe savings. Preserve the packet seals and gate colours at both zooms. |
 | SWITCHYARD-EAST | Bot navigation · Level design | Close C5→A5 without moving seat seven on either team. [The east sweep](../../game/verification/arda-worlds/bellcrank/trials.json) ruled out many straight posts. Check both marks at every tick and preserve the manual switch, reader, jumper and fuse. |
 | ROSEVAULT-CORRIDOR | Gameplay QA · Level design | Preserve 1.4 m spawn clearance and the [house walk](../../game/verification/arda-worlds/conductor/clearance.json). Recheck cyan one and five separately with and without the teammate. Keep centre damage explicit. |

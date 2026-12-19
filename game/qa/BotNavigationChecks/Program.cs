@@ -9,6 +9,9 @@ if (args is ["--rosevault-room-damage", var oldRosevault, var newRosevault, var 
 if (args is ["--rosevault-room-damage", "--west-approach", var oldRosevaultWest, var newRosevaultWest, var rosevaultWestReport])
     return RosevaultRoomDamage.Write(oldRosevaultWest, newRosevaultWest, rosevaultWestReport, westApproach: true) ? 0 : 1;
 
+if (args is ["--glaze-west-damage", var westBefore, var westAfter, var westReport])
+    return GlazeRoomDamage.WriteWest(westBefore, westAfter, westReport) ? 0 : 1;
+
 if (args is ["--glaze-room-damage", var oldGlaze, var newGlaze, var glazeDamageReport])
     return GlazeRoomDamage.Write(oldGlaze, newGlaze, glazeDamageReport) ? 0 : 1;
 

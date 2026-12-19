@@ -715,6 +715,18 @@ function salvageWall(key,block,index){
           patch("flCopper",.429,[[x+dx*.53,y+.055],[x+dx*.49,y+.12],[x+dx*.58,y+.07]]);
         }
       }
+      // A return at the neighbouring kiln hides the main flue on the way
+      // back. The long furnace vents heat through both outer bays too.
+      if(index===0){
+        for(const x of [-.3,.3]){
+          strip(trim,x-.066,.403,.132,.204,.432);
+          strip(ink,x-.06,.415,.12,.18,.437);
+          for(const j of [-1,0,1]){
+            strip("flCopper",x-.05,.486+j*.051,.1,.036,.441);
+            strip(j===0?signal:amber,x-.045,.492+j*.051,.09,.022,.445);
+          }
+        }
+      }
       // A circular kiln door with a split firebrick lining and a sliding latch.
       const r=Math.min(.24,.333/aspect);
       const arc=(i,scale)=>[Math.cos(i*Math.PI/12)*r*scale*aspect,.505+Math.sin(i*Math.PI/12)*r*scale];
@@ -920,8 +932,10 @@ export function dressSector(base,arena,floorAt=()=>0) {
     key==="cloudbell-conservatory" ? crownScreen :
     ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
   const shutters=custom ? extra.map((block,i)=>{
+    if(key==="seoul" && i===3)return base.seedVault(custom(key,block,i),block);
     if(key==="seoul" && i===4)return base.paperShuttle(custom(key,block,i),block);
     if(key==="seoul" && i===5)return base.kilnPost(i);
+    if(key==="seoul" && i>=6 && i<=8)return base.vaultEdge(i);
     if(key==="yerevan" && i===7)return base.conductor(block,i);
     if(key==="depot" && i===9)return base.bellcrank(block,i);
     if(key==="depot" && i>=6 && i<=8)return base.lockplate(block,i);

@@ -1,3 +1,4 @@
+import {seedVault,vaultEdge} from "./slipcase.js";
 import {kilnPost,paperShuttle} from "./shuttle.js";
 import {withSeedTrays} from "./seed-trays.js";
 import {buildPineHanok} from "./pine-hanok.js";
@@ -203,7 +204,7 @@ finishPassage(section("terrace-coping"),section("gate-joinery"),section("hall-th
 buildPineHanok(section("pine-hanok"), roof, layout);
 
 export const worldScene = withSeedTrays({
-  kilnPost, paperShuttle,
+  kilnPost, paperShuttle, seedVault, vaultEdge,
   surfaceAtlas:{url:new URL("./market-finishes.png",import.meta.url).href},
   materials:{...materials,...courtMaterials,...ridgeMaterials,...passageMaterials}, meshes:parts, instances:parts.map(part=>instance(part.id,0,0,0)),
   lighting:{direction:[-.48,.8,.35],color:"#ffe2b6",ambient:"#cbd7de"}

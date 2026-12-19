@@ -5,7 +5,7 @@ internal static class OccupiedOpeningDamage
 {
     internal sealed record Scenario(string World, string MixedFixture, int DirectedPairs,
         string Description, Func<string, string, bool> MixedPair,
-        Func<string, string, string?>? OmittedSeat = null);
+        Func<string, string, string?>? OmittedSeat = null, bool IsolatePair = false);
     private static readonly string[] Models = ["fitter", "signal", "wayfinder"];
     private static readonly string[] Teams = ["cyan", "amber"];
     private static readonly bool[] Stances = [false, true];
@@ -69,6 +69,7 @@ internal static class OccupiedOpeningDamage
         var hits = new List<Hit>();
         var shots = new Dictionary<string,int> { ["uniformWayfinder"] = 0, ["uniformFitter"] = 0, [scenario.MixedFixture] = 0 };
         if (scenario.OmittedSeat != null) shots["withoutIntervening"] = 0;
+        if (scenario.IsolatePair) shots["isolatedPair"] = 0;
         foreach (var team in Teams)
         for (int source = 0; source < 8; source++)
         for (int target = 0; target < 8; target++)
@@ -83,6 +84,8 @@ internal static class OccupiedOpeningDamage
             string? omitted = scenario.OmittedSeat?.Invoke(shooter, aimSeat);
             if (omitted != null)
                 Run("withoutIntervening", new Pose(shooter, aimSeat, "wayfinder", "wayfinder", sc, tc), "wayfinder", omitted);
+            if (scenario.IsolatePair)
+                Run("isolatedPair", new Pose(shooter, aimSeat, "wayfinder", "wayfinder", sc, tc), "wayfinder", isolate: true);
             foreach (string shooterModel in Models)
             foreach (string targetModel in Models)
                 Run(scenario.MixedFixture, new Pose(shooter, aimSeat, shooterModel, targetModel, sc, tc), "wayfinder");
@@ -90,15 +93,26 @@ internal static class OccupiedOpeningDamage
         int aimedShots = scenario.DirectedPairs * Stances.Length * Stances.Length * Aims.Length;
         if (shots["uniformWayfinder"] != 55808 || shots["uniformFitter"] != 55808 ||
             shots[scenario.MixedFixture] != aimedShots * Models.Length * Models.Length ||
-            (scenario.OmittedSeat != null && shots["withoutIntervening"] != aimedShots))
+            (scenario.OmittedSeat != null && shots["withoutIntervening"] != aimedShots) ||
+            (scenario.IsolatePair && shots["isolatedPair"] != aimedShots))
             throw new InvalidDataException($"Incomplete occupied-room fixture for {scenario.World}.");
         return JsonSerializer.Serialize(new Edition(world.MapRevision, sha, shots, hits.ToArray()));
 
-        void Run(string fixture, Pose pose, string bystanderModel, string? omitted = null)
+        void Run(string fixture, Pose pose, string bystanderModel, string? omitted = null, bool isolate = false)
         {
             var room = new StationaryDamageRoom(world, seat =>
                 seat == pose.Shooter ? pose.ShooterModel : seat == pose.Target ? pose.TargetModel : bystanderModel);
             if (omitted != null) room.OmitBeforeFirstShot(omitted);
+            if (isolate)
+            {
+                // Retain both original slots and spawn points, even when the first seats are empty.
+                foreach (string side in Teams)
+                for (int slot = 0; slot < 8; slot++)
+                {
+                    string seat = Label(side, slot);
+                    if (seat != pose.Shooter && seat != pose.Target) room.OmitBeforeFirstShot(seat);
+                }
+            }
             var source = room[pose.Shooter];
             var target = room[pose.Target];
             target.SetMovementInput(0, 0, target.Yaw, pose.TargetCrouched, false);

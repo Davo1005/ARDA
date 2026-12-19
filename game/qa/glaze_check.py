@@ -115,49 +115,102 @@ HALL_SELECT = """
 """
 
 
-def inspect_hall(url, path):
+WEST_EDGES = [
+    dict(x=-5.381, z=-16.695, w=.112, d=.11, h=1.85),
+    dict(x=-6.8975, z=-16.65, w=.045, d=.1, h=1.85),
+    dict(x=-.115, z=7.22, w=.23, d=.06, h=1.85),
+]
+WEST_CAMERAS = HALL_CAMERAS + """
+  poses.vault={x:-4.75,z:-20.96,yaw:0,lowPanel:true};
+  poses.reader={x:-4.75,z:-13.04,yaw:Math.PI,lowPanel:true};
+  poses.trim={x:-5.54,z:-20.22,yaw:Math.atan2(.159,3.525),lowPanel:true};
+  poses.corner={x:-8.07,z:-18.02,yaw:Math.atan2(1.1725,1.37)};
+  poses.gate={x:-1.32,z:4.74,yaw:Math.atan2(1.205,2.48),lowPanel:true};
+  poses.inside={x:1.48,z:9.42,yaw:Math.atan2(-1.595,-2.2),lowPanel:true};
+"""
+WEST_GEOMETRY = HALL_GEOMETRY.replace('[4,5]', '[3,4,5,6,7,8]').replace('index===5', 'index>=5')
+WEST_SELECT = """
+      const keys={
+        'frontline-screen-3':{seedVein:'maskleaves',seedPorcelain:'maskpacket',
+                              seedFault:'maskread',flRubber:'maskbar'},
+        'frontline-screen-6':{seedCobalt:'masktrim'},
+        'frontline-screen-7':{seedCobalt:'maskcorner'},
+        'frontline-screen-8':{seedFault:'maskgate'}
+      }[m.id];
+      if(!keys)return m;
+      const faces=m.faces.map(f=>{
+        if(!keys[f.material])return f;
+        const vs=f.indices.map(i=>m.vertices[i]);
+        // Leave the decorative pips and drawer slots out of the packet and scanner checks.
+        if(f.material==='seedPorcelain'&&!vs.every(v=>v[1]<.25))return f;
+        if(f.material==='flRubber'&&!vs.every(v=>v[2]>.447&&v[1]>.72))return f;
+        if(m.id==='frontline-screen-3'&&f.material==='seedFault'&&!vs.every(v=>v[1]>.72))return f;
+        return {...f,material:keys[f.material]};
+      });
+"""
+
+
+def inspect_hall(url, path, slipcase=False):
     report = json.loads(path.read_bytes())
-    load = LOAD.replace('/* CAMERAS */', HALL_CAMERAS).replace('/* GEOMETRY */', HALL_GEOMETRY)
-    tags = "const tags=['paper','stem','gold','cross','optic','stripe','collar'];"
-    capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', HALL_SELECT)
-    required = {'courier': ('paper', 'stem', 'gold'), 'sorter': ('cross', 'optic'),
-                'upright': ('stripe', 'collar'), 'bridge': ('stem', 'gold')}
+    cameras, geometry = (WEST_CAMERAS, WEST_GEOMETRY) if slipcase else (HALL_CAMERAS, HALL_GEOMETRY)
+    load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
+    # Each RGB mask pass encodes at most seven nonzero labels.
+    passes = [('hall', "const tags=['paper','stem','gold','cross','optic','stripe','collar'];",
+               HALL_SELECT, {'courier': ('paper', 'stem', 'gold'), 'sorter': ('cross', 'optic'),
+                             'upright': ('stripe', 'collar'), 'bridge': ('stem', 'gold')})]
+    if slipcase:
+        passes.append(('west', "const tags=['leaves','packet','read','bar','trim','corner','gate'];",
+                       WEST_SELECT, {'vault': ('leaves', 'packet'), 'reader': ('read', 'bar'),
+                                     'trim': ('trim',), 'corner': ('corner',),
+                                     'gate': ('gate',), 'inside': ('gate',)}))
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         for mode in ('WebGL', 'Canvas'):
             page = browser.new_page()
             page.goto(url.rstrip('/')+'/health')
             page.evaluate(OPEN)
             info = page.evaluate(load, dict(world='seoul', weather='ash'))
-            assert info['revision'] == report['after'] and info['cover'][7:] == [POST]
-            poses = {k: report['poses'][k] for k in required}
-            result = page.evaluate(capture, dict(world='seoul', poses=poses, canvas=mode=='Canvas', updated=True))
+            assert info['revision'] == report['after'] and info['cover'][7:] == [POST] + (WEST_EDGES if slipcase else [])
+            for section, tags, select, required in passes:
+                capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
+                poses = {k: report['poses'][k] for k in required}
+                result = page.evaluate(capture, dict(world='seoul', poses=poses, canvas=mode=='Canvas', updated=True))
+                rows = report['renders'][mode][section] = result['features']
+                assert len(rows) == len(required)*6
+                for row in rows:
+                    for tag in required[row['name']]:
+                        if row[tag] < 4:
+                            report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
             page.close()
-            rows = report['renders'][mode]['hall'] = result['features']
-            assert len(rows) == len(required)*6
-            for row in rows:
-                for tag in required[row['name']]:
-                    if row[tag] < 4:
-                        report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
     write(path, report)
     if report['issues']:
         raise AssertionError(report['issues'])
 
 
-def check(before_url, after_url, output, *, shuttle=False):
+def check(before_url, after_url, output, *, shuttle=False, slipcase=False):
+    shuttle = shuttle or slipcase
     pairs = [('sprout', 'tray'), ('reject', 'belt')]
     if shuttle:
         pairs.extend([(), (), (), (), ('courier', 'sorter')])
+    cameras, geometry = (HALL_CAMERAS, HALL_GEOMETRY) if shuttle else (CAMERAS, GEOMETRY)
+    added = [POST] if shuttle else []
+    edges = {'courier': -.5, 'sorter': -.5}
     filename = 'shuttle.json' if shuttle else 'glaze.json'
+    if slipcase:
+        cameras, geometry, added = WEST_CAMERAS, WEST_GEOMETRY, WEST_EDGES
+        pairs[5] = ('vault', 'reader')
+        pairs.extend([(), ('trim',), ('corner',), ('gate', 'inside')])
+        edges.update(trim=-.5, gate=-.5, inside=-.5)
+        filename = 'slipcase.json'
     compare_equipment(before_url, after_url, output, world='seoul', title='Glaze Circuit', weather='ash',
-                      cameras=HALL_CAMERAS if shuttle else CAMERAS, geometry=HALL_GEOMETRY if shuttle else GEOMETRY,
-                      tags=TAGS, select=SELECT, added_cover=[POST] if shuttle else (),
-                      pairs=pairs, edges={'courier': -.5, 'sorter': -.5},
+                      cameras=cameras, geometry=geometry,
+                      tags=TAGS, select=SELECT, added_cover=added,
+                      pairs=pairs, edges=edges,
                       validate=validate, filename=filename,
                       method='Trace the blue lip, forked repair and folded shoots, grip, reject signal, '
                              'split furnace vents and the propagation shed.')
 
     if shuttle:
-        inspect_hall(after_url, output / filename)
+        inspect_hall(after_url, output / filename, slipcase)
 
 
 if __name__ == '__main__':
@@ -165,6 +218,8 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
-    parser.add_argument('--shuttle', action='store_true')
+    edition = parser.add_mutually_exclusive_group()
+    edition.add_argument('--shuttle', action='store_true')
+    edition.add_argument('--slipcase', action='store_true')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, shuttle=args.shuttle)
+    check(args.before_url, args.after_url, args.output, shuttle=args.shuttle, slipcase=args.slipcase)
