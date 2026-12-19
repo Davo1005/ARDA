@@ -1,3 +1,4 @@
+import {withBrinefold} from "./brinefold.js";
 import {withLedger} from "./ledger.js";
 import {buildCoreGallery,coreGalleryMaterials} from "./core-gallery.js";
 import {buildCoreExhibits,coreExhibitMaterials} from "./core-exhibits.js";
@@ -147,7 +148,7 @@ const originalScene={materials,meshes,instances:meshes.map(m=>instance(m.id,0,0,
 
 const archive=withLandmark(originalScene);
 const gallery=[buildCoreGallery(),buildCoreExhibits()];
-export const worldScene=withLedger({
+const registered=withLedger({
   ...archive,
   materials:{...archive.materials,...coreGalleryMaterials,...coreExhibitMaterials},
   meshes:[...archive.meshes,...gallery],
@@ -157,3 +158,4 @@ export const worldScene=withLedger({
     arrivalClue:"Find the rust-red band on each salt core, then follow its numbered mark to the same layer on the section drawing."
   }
 });
+export const worldScene=withBrinefold(registered,layout);

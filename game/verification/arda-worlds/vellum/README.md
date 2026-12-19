@@ -34,7 +34,7 @@ The [return check](after-cinder-returns.json) covers both postures, 128 returns,
 
 ## Performance and limits
 
-The five [fixed views](views.json) still submit 155 draws. Ranges rose from 296 to 305 and vertices from 1,218,234 to 1,234,146. The [16-seat replay](performance.json) follows the same saved camera path on three detail settings. High p95 measured 1.75 and 1.35 ms before, 1.70 and 1.70 ms after. This route misses the new mural. The six dedicated views below measure the changed surfaces at 800 × 450 on High with a readback. Each row uses 288 samples per build.
+The five [fixed views](views.json) still submit 155 draws. Ranges rose from 296 to 305 and vertices from 1,218,234 to 1,234,146. The [16-seat replay](performance.json) follows the same saved camera path on three detail settings. Both arms ran Vellum revision `f38368dc5303`. High p95 measured 1.75 and 1.35 ms with multi-draw off and 1.70 and 1.70 ms with it on. The [paired map replay](art-replay.json) added during Brinefold compares Wildleaf and Vellum at the same settings. It checks matching actor identities on all frames and matching sampled masks. The table below compares the two maps in six inspection views. The six dedicated views below measure the changed surfaces at 800 × 450 on High with a readback. Each row uses 288 samples per build.
 
 | Run | Wildleaf median / p95 (ms) | Vellum median / p95 (ms) |
 | --- | --- | --- |

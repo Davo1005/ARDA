@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Brinefold · Salt Archive
+
+In [Find the well](../game/verification/arda-worlds/brinefold/index.html#story), the crew folds a paper survey into a fox. The fox appears beside the AI shutter on the east wall, on the case with the dark drawer and at the rust seam along the platform. The player traces the seam back to the middle salt core. All three wrong choices allow another look. This optional route shares the original crystal, reader and drawer with the Register walk and leaves its saved progress key intact.
+
+The initial stamps projected beyond the cabinet ends. The [revised printing](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/salt-archive/brinefold.js) sits below the steel ribs and inside two shallow red bindings. Keep the outer rim on the old case plane. At the gap between cases 14 and 18, compare both moving and stationary targets. The [hold test](../game/verification/arda-worlds/brinefold/index.html#sight) shows why the two timings differ.
+
 ### Vellum · Cinder Library
 
 The binders use a round key on the west end of each case and leave a diamond decoy facing east. In [Find book five](../game/verification/arda-worlds/vellum/index.html#story) the player counts the four teal volumes and matches the key in the starling’s beak. A wrong choice returns to the shelf or mural. The optional Key walk reaches the same wall on foot. The story’s radio message is part of the fiction. It has no effect on network traffic, the journal stamp count or ammunition.

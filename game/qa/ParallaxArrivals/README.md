@@ -132,6 +132,33 @@ python -B game/qa/ParallaxArrivals/salt_seed.py $nav $next
 
 `salt-seed.json` records five pairs on both assignments. C5 to A against A3 to B first clears cover 14 on tick 236. Cover 18 interrupts the line at 264. It reopens at 376. Swapping the two marks postpones first contact to tick 413. Another pair shows why the held trial gets its own measurements. C5 to B against A2 to A clears cover 18 on tick 268 when both move. Holding Amber on the first deck step at tick 239 delays that reopening to 314.
 
+### Salt Archive
+
+```powershell
+$nav = ".local-check/brinefold-nav"
+$prior = ".local-check/vellum-keys"
+$next = ".local-check/brinefold-fox"
+python game/qa/ParallaxArrivals/run.py before $prior $nav Vellum --world salt
+python game/qa/ParallaxArrivals/run.py after $next $nav Brinefold --world salt
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath "$next/PrismYard.Server.dll" -Destination "$nav/runner/PrismYard.Server.dll" -Force
+$check = "$nav/runner/BotNavigationChecks.dll"
+dotnet $check --moving-sight salt-archive $prior $next "$nav/sealed/sight.json"
+dotnet $check --salt-encounters $next "$nav/sealed/salt-rooms.json"
+```
+
+The runner checks all 128 assignments against [Vellum’s opening races](../../verification/arda-worlds/vellum/sightlines-races.json) and checks five detailed pairs against the [Salt reference](../../verification/arda-worlds/vellum/salt-seed.json). Use the same publications and binaries to build the Opal Viaduct reference.
+
+```powershell
+dotnet "$nav/bin-before/BotNavigationChecks.dll" $prior "$nav/opal-data/before" Vellum opal
+dotnet "$nav/bin-after/BotNavigationChecks.dll" $next "$nav/opal-data/after" Brinefold opal
+dotnet $check --opal-return $next "$nav/sealed/opal-return.json"
+dotnet $check --moving-sight opal-viaduct $prior $next "$nav/sealed/opal-sight.json"
+python -B game/qa/ParallaxArrivals/opal_seed.py $nav $next
+```
+
+`opal-seed.json` follows six pairs across both assignments. C8 against A3 first opens for a single tick at 105. A second single-tick opening at 112 clears the east side of cover 30 by 0.7527 mm. The southeast wall screens the line again on tick 113. The next opening comes at 434. C6 against A7 has a single-tick reopening at 389, between covers 26 and 30. Both tests measure each limiting corner separately, so a tick can have two entries.
+
 ## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
@@ -225,3 +252,13 @@ The `*-cinder-contact.json` and `*-cinder-parked.json` files each carry eight as
 - All 128 first openings precede deck entry. Holding the earlier runner at first entry preserves every sight interval. Of the 95 assignments with multiple openings, four have one-tick first openings. The complete ledger contains six one-tick windows.
 
 Every standing and crouching start tests four doors and returns. Four circuits cover the reading hall, bindery, open courtyard and marbling court. Both native bot patrols have 17 legs. The room reports record four sessions with three bots and one stationary host.
+
+## Reading the Salt Archive files
+
+In `comparison.json`, select a `windowEdges` entry by both seat numbers and `cyanMark`. Each `corner` or `heldCorner` entry reports a horizontal gap at the limiting face of a block. Each `crossing` or `heldCrossing` entry reports the minimum vertical gap along the torso line above the ramps and deck. Positions are in metres and signed gaps in millimetres. A positive gap clears that edge. All times use 60 ticks per second.
+
+- For C5 to A against A3 to B, the torso line opens between covers 14 and 18 on ticks 236–263. It clears the far side of cover 18 at 376. The deck interrupts the line on tick 489. The line reopens at 502.
+- Swapping marks delays first contact to 413. The north ramp screens both directions at 518. The gap above the deck changes from −2.4276 mm at 554 to +9.2536 mm at 555.
+- For C5 to B against A2 to A, compare `reopening` at 267–268 and 313–314. On tick 268, continuing past the first deck step clears cover 18 by 18.608 mm. If Amber stops at 239, the line still clips the cover by 619.6783 mm at 268. It clears by 40.7622 mm at 314.
+
+There are 109 assignments with multiple openings, six with a one-tick first opening and four with later changes when held. Each of the 32 starting poses checks five doors and three shelters. Four circuits cover the sample hall, imprint hall and core gallery. Both native patrols have 49 legs. The room test observes two Classic and two Gun Game sessions.

@@ -659,6 +659,38 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="salt-archive"){
+    const views=[],choices=[];
+    const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    const go=(label,step)=>({label,step});
+    const start=stop(machine.alternate,"The AI erased a well from the survey. One hollow signal marks the missing page.");
+    const salt=stop(crew,"The crew kept a paper copy. Look for this six-point crystal on the wall.");
+    const wall=stop({name:"Salt pans",x:18.91,y:0,z:0,yaw:-Math.PI/2,detailHeight:.14},
+      "Who carries the stamped page past the beam?");
+    const eye=stop({name:"Shutter",x:21.2,y:0,z:-7.5,yaw:Math.PI/2,detailHeight:-.98},
+      "The blue eye reports to the AI. Look for folded ears on the wall.");
+    const fox=stop({name:"Paper fox",x:35.73,y:0,z:-6.15,yaw:-Math.PI/2,detailHeight:-.668},
+      "This is the crew’s mark. Look around the corner for their paper copy.");
+    const drawer=stop(crew.alternate,"Count from the left. Which column has the dark drawer with a gold handle?");
+    const rejected=stop(machine,"Two halves of the seal flank the gap. Count the columns again.");
+    const band=stop({name:"Fox trail",x:30.447,y:0,z:1,yaw:Math.PI/2,detailHeight:-.807},
+      "Match the stripe between the white arrows to a layer in the salt cores.");
+    const falseBand=stop({name:"Cold trail",x:32.34,y:0,z:7.5,yaw:-Math.PI/2,detailHeight:-.67},
+      "The blue beds are dry. Trace the stripe between the two arrows.");
+    const core=stop({name:"Core Gallery",x:6.6,y:0,z:19.438,yaw:0,detailHeight:-.166},
+      "The rust seam in the middle core leads to the well. The crew can draw water again.");
+    choices[start]=[go("Salt",salt),go("Wall",wall)];
+    choices[salt]=[go("Wall",wall),go("Dish",start)];
+    choices[wall]=[go("Eye",eye),go("Fox",fox)];
+    choices[eye]=[go("Wall",wall),go("Salt",salt)];
+    choices[fox]=[go("Case",drawer),go("Wall",wall)];
+    choices[drawer]=[go("Two",rejected),go("Three",band)];
+    choices[rejected]=[go("Retry",drawer),go("Fox",fox)];
+    choices[band]=[go("Rust",core),go("Blue",falseBand)];
+    choices[falseBand]=[go("Band",band),go("Case",drawer)];
+    choices[core]=[go("Again",start),go("Band",band)];
+    return {start:"Find the well",views,choices};
+  }
   if(world==="cinder-library"){
     const views=[],choices=[];
     const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;

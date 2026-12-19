@@ -250,6 +250,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline",type=Path)
     parser.add_argument("--candidate",type=Path)
+    parser.add_argument("--compare-artwork", action="store_true",
+                        help="Pair different map revisions. Allow colour changes while requiring identical layout, actor IDs and masks.")
     parser.add_argument("--scratch",type=Path,default=Path(".local-check/approaches-bench"))
     parser.add_argument("--tape",type=Path,help="Reuse this gzip JSON capture, or create it from the baseline")
     parser.add_argument("--world",default="yerevan",help="Sector key, defaults to Rosevault (yerevan)")
@@ -267,6 +269,8 @@ def main():
     parser.add_argument("--focus-frame",type=int,action="append",default=[],help="Also verify pixels and report timings at this zero-based tape frame")
     parser.add_argument("--channel",default="chrome")
     opts=parser.parse_args()
+    if opts.compare_artwork and (not opts.candidate or opts.fixed_range_audit or opts.toggle_multi_draw):
+        parser.error("Artwork comparisons require --candidate without --toggle-multi-draw or --fixed-range-audit")
     if opts.block_frames<0 or (opts.check_load and not opts.block_frames):
         parser.error("Load checks require positive --block-frames; use zero for whole tapes")
     tiers=opts.tier or list(TIERS)
@@ -367,6 +371,8 @@ def main():
                     comparisons[tier]=pair
         if comparisons:
             report["beforeAfterPixels"]=comparisons
+            if opts.compare_artwork:
+                report["comparisonMode"]="Different artwork on the same layout. Compare actor masks and IDs, report colour changes."
             report["layoutMatches"]=editions["before"]["layoutSha256"]==editions["after"]["layoutSha256"]
             if opts.world=="yerevan":
                 report["rosevaultLayoutMatches"]=report["layoutMatches"]
@@ -386,7 +392,11 @@ def main():
         if comparisons:
             assert report["layoutMatches"],f"{opts.world} layout changed"
             assert all(masks_equal(c) for c in comparisons.values()),"Before/after visibility differs"
-            assert all(c["worldPixelsOver3"]==0 and c["staticPixelsOver3"]==0 for c in comparisons.values()),"Before/after scene color differs"
+            if opts.compare_artwork:
+                assert editions["before"]["mapRevision"] != editions["after"]["mapRevision"], "Expected two map revisions"
+                assert all(c["actorIdsMatchEveryFrame"] for c in comparisons.values()), "Actor identities differ"
+            else:
+                assert all(c["worldPixelsOver3"]==0 and c["staticPixelsOver3"]==0 for c in comparisons.values()),"Before/after scene color differs"
             if opts.fixed_range_audit:
                 assert editions["before"]["materialTilesSha256"]==editions["after"]["materialTilesSha256"],"Replay materials differ"
                 assert all(report["fixedRangeAudit"][k] for k in

@@ -75,6 +75,9 @@ class Survey:
     archive: Callable | None = None
     check_archive: Callable | None = None
     floor_grid: Callable | None = None
+    native_scenario: str | None = None
+    changed_holds: int = 0
+    original_meshes: tuple[str, ...] = ()
 
     @property
     def groups(self):
@@ -125,19 +128,20 @@ def local_photos(page, dest, inputs, baseline, sites):
 
 def race_views(page, source, holds, parked, survey=WILDLEAF):
     queries, labels = {}, {}
+    changed = 0
     for assignment, held in zip(source["assignments"], holds["assignments"], strict=True):
         seq, freeze = assignment["samples"], held["samples"]
         assert [r["tick"] for r in seq] == [r["tick"] for r in freeze] == list(range(len(seq)))
         assert seq[0] == freeze[0]
-        for key in ("cyanMark", "amberMark", "cyanWindows", "amberWindows"):
-            assert assignment[key] == held[key]
+        assert all(assignment[k] == held[k] for k in ("cyanMark", "amberMark"))
+        changed += any(assignment[k] != held[k] for k in ("cyanWindows", "amberWindows"))
         pair = seq[0]["cyan"]["id"] + "-" + seq[0]["amber"]["id"]
         name = pair + "-" + (assignment["cyanMark"] + assignment["amberMark"]).lower()
         stationary = [s for s in ("cyan", "amber") if freeze[-1][s] == freeze[-2][s]]
         assert len(stationary) == 1
         side = stationary[0]
         first = next(i for i, f in enumerate(freeze) if f[side] == freeze[-1][side])
-        moving, stopped = survey.ticks(assignment, name, first)
+        moving, stopped = survey.ticks(held if parked else assignment, name, first)
         ticks = stopped if parked else moving
         if parked:
             seq = freeze
@@ -162,6 +166,7 @@ def race_views(page, source, holds, parked, survey=WILDLEAF):
                     queries[key] = query({**cam, "yaw": angle}, model, t)
                     labels[key] = dict(site=label, tick=t, assignment=name, pulse=line["pulseReaches"],
                                        sight=line["torsoSight"])
+    assert changed == survey.changed_holds
     return queries, labels
 
 
@@ -175,6 +180,11 @@ def record(url, work, edition, mode, survey=WILDLEAF):
         page.goto(url.rstrip("/") + "/health")
         rev = page.evaluate(OPEN.replace("gyumri", survey.world))
         assert rev == equipment["revision"]
+        if edition == "before" and mode == "640-off" and survey.original_meshes:
+            meshes = page.evaluate("ids=>view.scene.meshes.filter(m=>ids.includes(m.id))",
+                                   list(survey.original_meshes))
+            assert len(meshes) == len(survey.original_meshes)
+            write(work / "before-faces.json", dict(revision=rev, meshes=meshes))
         page.evaluate(probe_path().read_text("utf-8-sig"), dict(width=width, height=height, smooth=smooth))
         page.evaluate("src=>{window.readBody=(0,eval)(src)}", SAMPLE)
         cache, controls, floors = {}, {}, {}
@@ -221,7 +231,7 @@ def record(url, work, edition, mode, survey=WILDLEAF):
 
 
 def run_build(url, contacts, publication, work, edition, survey=WILDLEAF):
-    native(publication, work, edition, replace(KESTREL, world=survey.world))
+    native(publication, work, edition, replace(KESTREL, world=survey.native_scenario or survey.world))
     for kind in ("contact", "parked"):
         shutil.copyfile(contacts / f"{edition}-{survey.ledger}-{kind}.json", work / f"{edition}-{kind}.json")
     with ThreadPoolExecutor(3) as pool:
@@ -241,11 +251,27 @@ def isolate(page, controls, dest, survey=WILDLEAF):
     }""", [survey.world, list(survey.meshes)])
     query_set = {k: v[0] for k, v in controls.items()}
     hidden = measure(page, query_set)
+    detail = {}
+    if survey.original_meshes:
+        work = dest.parents[1]
+        original = load(work / "before-faces.json")
+        assert original["revision"] == load(work / "before-equipment.json")["revision"]
+        assert sorted(m["id"] for m in original["meshes"]) == sorted(survey.original_meshes)
+        residual = {k: q for k, (q, old, _) in controls.items() if hidden[k] != old}
+        detail = dict(originalMeshes=survey.original_meshes, requiringOriginals=len(residual))
+        if residual:
+            page.evaluate("""([world, remove, original]) => {
+                const scene=view.scene;
+                const saved=new Map(original.map(m=>[m.id, m]));
+                const meshes=scene.meshes.map(m=>saved.get(m.id) ?? (remove.includes(m.id)?{...m,faces:[]}:m));
+                view.depot.setScene({...scene, meshes}, world);
+            }""", [survey.world, list(survey.meshes), original["meshes"]])
+            hidden.update(measure(page, residual))
     page.evaluate("world=>view.depot.setScene(view.scene,world)", survey.world)
     restored = measure(page, query_set)
     failures = [k for k, (_, a, b) in controls.items() if hidden[k] != a or restored[k] != b]
     print(dest.name, "changed", len(query_set), "unexplained", len(failures), flush=True)
-    write(dest / "controls.json", dict(faces=removed, changes=len(query_set), failures=failures))
+    write(dest / "controls.json", dict(faces=removed, changes=len(query_set), failures=failures, **detail))
 
 
 def verify_inputs(work, survey=WILDLEAF):
@@ -343,6 +369,8 @@ def seal(work, survey=WILDLEAF):
         for rows in records.values():
             for key, label in labels.items():
                 assert all(rows[key][field] == value for field, value in label.items())
+    if survey.original_meshes:
+        inputs["originalMeshes"] = load(work / "before-faces.json")
     report = dict(world=survey.world, builds=builds, nativeMatched=True, nativeWalks=len(inputs["routes"]),
                   floorLookup=floors, pairedComparisons=sum(map(len, records.values())), totals=totals,
                   laneExposure={m: lane_exposure(rows, 2 * len(inputs["sites"])) for m, rows in records.items()},

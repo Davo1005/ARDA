@@ -11,25 +11,38 @@ if (server != Digest(Path.Combine(publication, "PrismYard.Server.dll")))
 var scenario = args.Length == 3 ? args[2] : "kestrel-cableway";
 var register = scenario == "melbourne-register";
 var conveyor = scenario == "saffron-conveyor";
+var folded = scenario == "salt-brinefold";
 var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(
-    register ? "melbourne" : conveyor ? "saffron-tideworks" : scenario);
+    register ? "melbourne" : conveyor ? "saffron-tideworks" : folded ? "salt-archive" : scenario);
 var nav = await BotNavigationMesh.Load(world);
-Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, double viewDistance = 3, double aimOffset = 0)
+Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, double viewDistance = 3,
+    double aimOffset = 0, double step = .25)
 {
     var block = world.Frontline!.Cover[slot];
-    return new(id, block.X, block.Z, block.D > block.W, Math.Max(block.W, block.D), rearOffset, runout, viewDistance, aimOffset);
+    return new(id, block.X, block.Z, block.D > block.W, Math.Max(block.W, block.D), rearOffset,
+        runout, viewDistance, aimOffset, Step: step);
 }
 Site[] sites = world.Key switch
 {
+    // The two drawers overlap in depth. Cross behind both, then take a shorter
+    // two-sided walk at the north edge of the mural, clear of the indoor partition.
+    "salt-archive" when folded => [
+        Cover("drawer-west", 6, rearOffset: 2.5, runout: 0, aimOffset: -1.781, step: .1),
+        Cover("drawer-east", 6, rearOffset: 2.5, runout: 0, aimOffset: 1.781, step: .1),
+        Cover("rail-west", 2, rearOffset: 2.5, runout: 0, aimOffset: -1.9, step: .1),
+        Cover("rail-east", 2, rearOffset: 2.5, runout: 0, aimOffset: 1.9, step: .1),
+        Cover("north-east", 3, rearOffset: 1.5, runout: 0, aimOffset: 1.917),
+        new("deck", 37, 1, true, 4.5, 2.1, 4.75, 4, 0),
+        new("mural", 12, 3.4, true, 3.5, 1.2, 0, 2.5, 0)],
     // Walk both rows, their offset corners, and the narrow reader aisle onto the mosaic.
-    "cinder-library" => [Cover("books", 3, rearOffset: 1, runout: 1.1),
-        Cover("index", 4, rearOffset: 1, runout: 1.175),
-        new("slot", 6.1125, -20.03, false, 4, 2.7, 0, 3, 0),
+    "cinder-library" => [Cover("books", 3, rearOffset: 1, runout: 1.1, step: .1),
+        Cover("index", 4, rearOffset: 1, runout: 1.175, step: .1),
+        new("slot", 6.1125, -20.03, false, 4, 2.7, 0, 3, 0, Step: .1),
         Cover("reader", 2, rearOffset: 1.4, viewDistance: 1.4, runout: 4.1)],
     // Stagger the observers and the opposite walks around the two right-angle corners.
     "reedline-conservatory" => [
-        new("downpipe", -9.925, 15.3065, true, 2, 1.1, 0, 1.6, 0, 1.55),
-        new("herbarium", -31.9, 13, true, 1.5, 1.15, 0, 1.6, 0, 1.4),
+        new("downpipe", -9.925, 15.3065, true, 2, 1.1, 0, 1.6, 0, 1.55, .1),
+        new("herbarium", -31.9, 13, true, 1.5, 1.15, 0, 1.6, 0, 1.4, .1),
         new("gate", -26.72, 12.9, false, 4, 1.25, 0, 2.75, 0)],
     // The clear strips between the platform and the two nearby cabinets
     // are just wide enough for a player at each end of the cross-section.
@@ -116,8 +129,7 @@ foreach (bool returning in returnPasses)
     for (int tick = 0; tick < 350; tick++)
     {
         double distance = BotPoint.At(rival).Distance(start);
-        bool fine = site.Stagger != 0 || (world.Key == "cinder-library" && site.Id != "reader");
-        int band = (int)Math.Floor(distance / (fine ? .1 : .25));
+        int band = (int)Math.Floor(distance / site.Step);
         bool done = distance >= 2 * span - .045;
         bool measure = band > last || done;
         if (measure || tick % 3 == 0)
@@ -162,4 +174,4 @@ object Pose(Player p, string id) => new { id, p.Team, modelId = p.Model, p.X, p.
     p.Crouching, p.Grounded, activeSlot = p.Loadout.ActiveSlot, p.SpawnSequence,
     p.WallContactSequence, pulseSequence = 0, isMoving = id == "rival" };
 internal record Site(string Id, double X, double Z, bool AlongZ, double Length, double RearOffset, double Runout,
-    double ViewDistance, double AimOffset, double Stagger = 0);
+    double ViewDistance, double AimOffset, double Stagger = 0, double Step = .25);

@@ -63,7 +63,21 @@ export function bindCase(build,key,block,index){
   let y=0;
   for(const [top,mat] of [[.134,"lgInk"],[.19,"lgLatch"],[.61,"lgRed"],[.66,"lgSalt"],
                          [.71,"lgRed"],[.76,"lgSalt"],[.89,"lgRed"],[.92,"lgLatch"],[1,"lgInk"]]){
-    face(m,mat,[[.5,y,-.5],[.5,top,-.5],[.5,top,.5],[.5,y,.5]]);
+    // Recess the fox print behind the rolled lip. Keep the full outside
+    // rectangle on the original plane so a grazing shot sees the same edge.
+    if(mat==="lgRed" && top===.61){
+      const x=.5-.0055/block.w;
+      const at=(u,h,d=.5)=>[d,h,u];
+      const outer=[at(-.5,y),at(-.5,top),at(.5,top),at(.5,y)];
+      const inner=[at(-.373,.212,x),at(-.373,.594,x),at(.373,.594,x),at(.373,.212,x)];
+      for(let i=0;i<4;i++){
+        const j=(i+1)%4;
+        face(m,mat,[outer[i],outer[j],inner[j],inner[i]]);
+      }
+      face(m,mat,inner);
+    }else{
+      face(m,mat,[[.5,y,-.5],[.5,top,-.5],[.5,top,.5],[.5,y,.5]]);
+    }
     y=top;
   }
   return m;
