@@ -151,20 +151,106 @@ def check_cabinet(url, path):
     print('Ticket punch and scanner passed at both zooms and all three tiers.')
 
 
-def check(before_url, after_url, output, *, conductor=False, retained=False):
+
+BOARD = dict(x=.6125, z=10.2, w=4.275, d=.65, h=1.85)
+BOUND = dict(BOARD, x=.601, w=4.298)
+GATE = dict(x=2.2, z=-11.5, w=1.3, d=.65, h=1.85)
+GUARDED = dict(GATE, x=2.1825, w=1.335)
+WAYBILL_CAMERAS = CABINET_CAMERAS + """
+  poses.porter={x:-4.5,z:6.6,yaw:0,lowPanel:true};
+  poses.reader={x:-4.5,z:12.4,yaw:Math.PI,lowPanel:true};
+  poses.board={x:.601,z:6.4,yaw:0,lowPanel:true};
+  poses.clock={x:.601,z:13.15,yaw:Math.PI,lowPanel:true};
+  poses.optical={x:2.1825,z:-14.3,yaw:0,lowPanel:true};
+  poses.exit={x:2.1825,z:-8.7,yaw:Math.PI,lowPanel:true};
+  poses.stripes={x:-.64,z:-12.75,yaw:Math.atan2(2.155,1.25),lowPanel:true};
+  poses.binding={x:-3.1,z:8.15,yaw:Math.atan2(1.56,2.05),lowPanel:true};
+"""
+WAYBILL_GEOMETRY = CABINET_GEOMETRY + """
+  for(const index of [1,2,5]){
+    const id='frontline-screen-'+index,m=s.meshes.find(m=>m.id===id);
+    const pose=s.instances.find(i=>i.mesh===id),b=s.frontline.cover[index+2];
+    const extent=bounds(m);
+    if(!pose || pose.rotationY!==0 || pose.position.some((v,i)=>v!==[b.x,0,b.z][i]) ||
+       pose.scale.some((v,i)=>v!==[b.w,b.h,b.d][i]) ||
+       extent.flat().some((v,i)=>Math.abs(v-[-.5,.5,0,1,-.5,.5][i])>1e-7))
+      throw Error('Platform model disagrees with box '+id);
+    shapes[id]={bounds:extent,triangles:triangles(m)};
+  }
+"""
+WAYBILL_SELECT = """
+      const faces=m.faces.map(f=>{
+        const points=f.indices.map(i=>m.vertices[i]);
+        const z=points[0][2];
+        let tag;
+        if(m.id==='frontline-screen-2'){
+          if(z===-.436 && f.material==='clock-lacquer')tag='sun';
+          if(z===-.438 && f.material==='clock-deepgreen')tag='ridge';
+          if(z===-.43 && f.indices.length===6)tag='punches';
+          if(z===.433 && f.material==='flGlow')tag='lens';
+          if(z===.429 && f.material==='flRubber')tag='bars';
+          if(z===.432 && f.material==='flGlow')tag='beam';
+        }
+        if(['frontline-screen-1','frontline-screen-5'].includes(m.id) && f.material==='flLamp' &&
+            points.every(v=>v[0]===-.5))tag='inlay';
+        return tag?{...f,material:'mask'+tag}:f;
+      });
+"""
+
+
+def check_waybill(url, path):
+    report = json.loads(path.read_bytes())
+    load = LOAD.replace('/* CAMERAS */', WAYBILL_CAMERAS).replace('/* GEOMETRY */', WAYBILL_GEOMETRY)
+    tags = "const tags=['sun','ridge','punches','lens','bars','beam','inlay'];"
+    capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', WAYBILL_SELECT)
+    needed = {'porter': ('sun', 'ridge', 'punches'), 'reader': ('lens', 'bars', 'beam'),
+              'binding': ('inlay',), 'stripes': ('inlay',)}
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        for mode in ('WebGL', 'Canvas'):
+            page = browser.new_page()
+            page.goto(url.rstrip('/')+'/health')
+            page.evaluate(OPEN)
+            info = page.evaluate(load, dict(world='yerevan', weather='dust'))
+            assert info['revision'] == report['after'] and info['cover'][3] == BOUND
+            assert info['cover'][7] == GUARDED
+            poses = {k: report['poses'][k] for k in needed}
+            result = page.evaluate(capture, dict(world='yerevan', poses=poses,
+                                                 canvas=mode=='Canvas', updated=True))
+            page.close()
+            rows = report['renders'][mode]['waybill'] = result['features']
+            assert len(rows) == 24
+            for row in rows:
+                for tag in needed[row['name']]:
+                    if row[tag] < 4:
+                        report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
+    write(path, report)
+    if report['issues']:
+        raise AssertionError(report['issues'])
+
+
+def check(before_url, after_url, output, *, conductor=False, retained=False, waybill=False):
+    retained = retained or waybill
     conductor = conductor or retained
+    filename = 'waybill.json' if waybill else 'conductor.json' if conductor else 'rosevault.json'
+    walls = {(-2.8, 2.6): ('cover', 'rear')}
+    if waybill:
+        walls.update({(-4.5, 9.5): ('porter', 'reader'), (.601, 10.2): ('board', 'clock'),
+                      (2.1825, -11.5): ('optical', 'exit')})
     compare_equipment(before_url, after_url, output, world='yerevan',
                       title='Rosevault', weather='dust',
-                      cameras=CABINET_CAMERAS if conductor else CAMERAS,
-                      geometry=CABINET_GEOMETRY if conductor else GEOMETRY,
+                      cameras=WAYBILL_CAMERAS if waybill else CABINET_CAMERAS if conductor else CAMERAS,
+                      geometry=WAYBILL_GEOMETRY if waybill else CABINET_GEOMETRY if conductor else GEOMETRY,
                       added_cover=[CABINET] if conductor and not retained else (), tags=TAGS, select=SELECT,
                       pairs=[('crew', 'back'), ('machine', 'opposite')],
-                      walls={(-2.8, 2.6): ('cover', 'rear')}, edges={'cover': -.5, 'rear': -.5},
-                      validate=validate, filename='conductor.json' if conductor else 'rosevault.json',
+                      west_extensions=[(BOARD, BOUND), (GATE, GUARDED)] if waybill else (),
+                      walls=walls, edges={'cover': -.5, 'rear': -.5},
+                      validate=validate, filename=filename,
                       method='Check the radio lead, both clock tokens, the dropped pulse, original radio bands, '
                              'sorter trace and copper splice on the relay. Check hand direction on both faces.')
     if conductor:
-        check_cabinet(after_url, output / 'conductor.json')
+        check_cabinet(after_url, output / filename)
+    if waybill:
+        check_waybill(after_url, output / filename)
 
 
 if __name__ == '__main__':
@@ -174,6 +260,7 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--conductor', action='store_true')
+    mode.add_argument('--waybill', action='store_true', help='check the west binding and both luggage labels')
     mode.add_argument('--retained', action='store_true', help='compare two releases that include the cabinet')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, conductor=args.conductor, retained=args.retained)
+    check(args.before_url, args.after_url, args.output, conductor=args.conductor, retained=args.retained, waybill=args.waybill)

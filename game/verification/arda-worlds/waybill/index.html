@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Rosevault</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#afc4c2;--sea:#83e5da;--line:#34575b;--ink:#101c20;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Rosevault</b><a href="README.md">Test results</a><a href="waybill-damage.json">Shot angles</a><a href="survey.json">All maps</a></header>
+<main>
+<nav aria-label="Rosevault view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#3">Optical reader</a>
+<a href="#1">Porter’s tag</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Find the radio</summary>
+<p>Choose Explore world → Visit front line → Crew mark → Radio link. Select Station clock to return.</p>
+<div class="row"><a href="radio-link-320.jpg">Phone</a><a href="radio-link-320-1x.png">1×</a><a href="radio-link-320-2x.png">2×</a><a href="radio-link-1120.jpg">Desktop</a></div></details>
+<details open><summary>Visit the machine</summary>
+<p>Choose Visit front line → Visit crossing → Visit machine → Machine log → Sorter pause. Choose Clock echo to go back.</p>
+<div class="row"><a href="sorter-pause-320.jpg">Phone</a><a href="sorter-pause-1120.jpg">Desktop</a></div></details>
+<footer><a href="waybill.json">Visibility</a><a href="rosevault-return.json">Team routes</a><a href="../fenders/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Crew", "name": "Porter’s tag", "clue": "The porters use a sun above two peaks and four punched holes to identify the case.", "files": ["webgl-porter-1.jpg", "canvas-porter-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Porter’s tag at 2×", "clue": "The porters use a sun above two peaks and four punched holes to identify the case.", "files": ["webgl-porter-2.jpg", "canvas-porter-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical reader", "clue": "On the other side, the scanner traces a cyan line across the machine label.", "files": ["webgl-reader-1.jpg", "canvas-reader-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical reader at 2×", "clue": "On the other side, the scanner traces a cyan line across the machine label.", "files": ["webgl-reader-2.jpg", "canvas-reader-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "West binding", "clue": "A pair of amber stripes marks the new edge on the house side of the departure board.", "files": ["webgl-binding-1.jpg", "canvas-binding-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "West binding at 2×", "clue": "A pair of amber stripes marks the new edge on the house side of the departure board.", "files": ["webgl-binding-2.jpg", "canvas-binding-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Gate binding", "clue": "The companion stripes mark the other end of the lane. This second panel closes the diagonal from the eighth starting position.", "files": ["webgl-stripes-1.jpg", "canvas-stripes-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Gate binding at 2×", "clue": "The companion stripes mark the other end of the lane. This second panel closes the diagonal from the eighth starting position.", "files": ["webgl-stripes-2.jpg", "canvas-stripes-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical gate", "clue": "The optical gate covers the approach from the south.", "files": ["webgl-optical-1.jpg", "canvas-optical-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical gate at 2×", "clue": "The optical gate covers the approach from the south.", "files": ["webgl-optical-2.jpg", "canvas-optical-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Beyond the gate", "clue": "Turn toward the back of the optical gate from the ramp.", "files": ["webgl-exit-1.jpg", "canvas-exit-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Beyond the gate at 2×", "clue": "Turn toward the back of the optical gate from the ramp.", "files": ["webgl-exit-2.jpg", "canvas-exit-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Departure board", "clue": "The clock stays in place. Look for the thin binding along the left edge.", "files": ["webgl-board-1.jpg", "canvas-board-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Departure board at 2×", "clue": "The clock stays in place. Look for the thin binding along the left edge.", "files": ["webgl-board-2.jpg", "canvas-board-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Reverse clock", "clue": "Turn back to the board from the far end of the platform.", "files": ["webgl-clock-1.jpg", "canvas-clock-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Reverse clock at 2×", "clue": "Turn back to the board from the far end of the platform.", "files": ["webgl-clock-2.jpg", "canvas-clock-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Station clock", "clue": "The transmission begins at four, the hour marked on the receiver.", "files": ["webgl-crew-1.jpg", "canvas-crew-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Station clock at 2×", "clue": "The transmission begins at four, the hour marked on the receiver.", "files": ["webgl-crew-2.jpg", "canvas-crew-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Return lead", "clue": "Follow the repaired connection around the back of the radio.", "files": ["webgl-back-1.jpg", "canvas-back-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Return lead at 2×", "clue": "Follow the repaired connection around the back of the radio.", "files": ["webgl-back-2.jpg", "canvas-back-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Radio link", "clue": "A copper lead runs from the terminal to the clock token.", "files": ["webgl-radio-1.jpg", "canvas-radio-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Radio link at 2×", "clue": "A copper lead runs from the terminal to the clock token.", "files": ["webgl-radio-2.jpg", "canvas-radio-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Clock echo", "clue": "Find the missing pulse on the sorting arm.", "files": ["webgl-machine-1.jpg", "canvas-machine-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Clock echo at 2×", "clue": "Find the missing pulse on the sorting arm.", "files": ["webgl-machine-2.jpg", "canvas-machine-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Opposite side", "clue": "The arm mirrors the hour at the other end of the station.", "files": ["webgl-opposite-1.jpg", "canvas-opposite-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Opposite side at 2×", "clue": "The arm mirrors the hour at the other end of the station.", "files": ["webgl-opposite-2.jpg", "canvas-opposite-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Sorter pause", "clue": "The porters cross while the feed cuts out.", "files": ["webgl-sorter-1.jpg", "canvas-sorter-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Sorter pause at 2×", "clue": "The porters cross while the feed cuts out.", "files": ["webgl-sorter-2.jpg", "canvas-sorter-2.jpg"], "same": [true, true]}, {"area": "Shelter", "name": "Spliced relay", "clue": "The replacement cable links the two halves of the relay.", "files": ["webgl-cover-1.jpg", "canvas-cover-1.jpg"], "same": [true, true]}, {"area": "Shelter", "name": "Spliced relay at 2×", "clue": "The replacement cable links the two halves of the relay.", "files": ["webgl-cover-2.jpg", "canvas-cover-2.jpg"], "same": [true, true]}, {"area": "Shelter", "name": "Relay return", "clue": "Look back along the opposite side of the cover.", "files": ["webgl-rear-1.jpg", "canvas-rear-1.jpg"], "same": [true, true]}, {"area": "Shelter", "name": "Relay return at 2×", "clue": "Look back along the opposite side of the cover.", "files": ["webgl-rear-2.jpg", "canvas-rear-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Ticket punch", "clue": "The hand punch sits inside the cabinet near the platform.", "files": ["webgl-punch-1.jpg", "canvas-punch-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Ticket punch at 2×", "clue": "The hand punch sits inside the cabinet near the platform.", "files": ["webgl-punch-2.jpg", "canvas-punch-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Gate scanner", "clue": "A slit of light marks the scanner on the other face.", "files": ["webgl-gate-1.jpg", "canvas-gate-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Gate scanner at 2×", "clue": "A slit of light marks the scanner on the other face.", "files": ["webgl-gate-2.jpg", "canvas-gate-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Ramp approach", "clue": "The ticket cabinet comes into view beside the ramp.", "files": ["webgl-ramp-1.jpg", "canvas-ramp-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Ramp approach at 2×", "clue": "The ticket cabinet comes into view beside the ramp.", "files": ["webgl-ramp-2.jpg", "canvas-ramp-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Turn at the gate", "clue": "Look across the scanner toward the turn.", "files": ["webgl-corner-1.jpg", "canvas-corner-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Turn at the gate at 2×", "clue": "Look across the scanner toward the turn.", "files": ["webgl-corner-2.jpg", "canvas-corner-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Outpost", "clue": "The first stop leads toward the radio.", "files": ["webgl-outpost-1.jpg", "canvas-outpost-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Outpost at 2×", "clue": "The first stop leads toward the radio.", "files": ["webgl-outpost-2.jpg", "canvas-outpost-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Raised crossing", "clue": "Follow the raised path across the station.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Raised crossing at 2×", "clue": "Follow the raised path across the station.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Signal stop", "clue": "Look for the porters’ signal on the way back.", "files": ["webgl-signal-1.jpg", "canvas-signal-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Signal stop at 2×", "clue": "Look for the porters’ signal on the way back.", "files": ["webgl-signal-2.jpg", "canvas-signal-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return walk", "clue": "The reverse approach starts on the opposite side of the crossing.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Return walk at 2×", "clue": "The reverse approach starts on the opposite side of the crossing.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [false, true]}, {"area": "Route", "name": "Station", "clue": "Use the station roof as a landmark beyond the crossing.", "files": ["webgl-station-1.jpg", "canvas-station-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Station at 2×", "clue": "Use the station roof as a landmark beyond the crossing.", "files": ["webgl-station-2.jpg", "canvas-station-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Relay stop", "clue": "The nearest relay marks a place to take cover on the route.", "files": ["webgl-relay-1.jpg", "canvas-relay-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Relay stop at 2×", "clue": "The nearest relay marks a place to take cover on the route.", "files": ["webgl-relay-2.jpg", "canvas-relay-2.jpg"], "same": [true, true]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Fenders → Waybill · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

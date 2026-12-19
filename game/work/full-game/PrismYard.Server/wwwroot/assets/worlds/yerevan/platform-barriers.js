@@ -1,3 +1,4 @@
+import {bindWestEdge,stampWaybill} from "./waybill.js";
 import {box,face,mesh} from "../../depot/geometry.js";
 
 const black="flRubber",iron="districtIron",brass="districtBrass",copper="flCopper",
@@ -115,7 +116,7 @@ function departures(p,side){
   if(side<0)stroke(black,.427,2.5,58,57,75,69);
 }
 
-function cases(p){
+function cases(p,side){
   const {casework,strip}=p;
   for(const x of [6,54]){
     const y=x===6?36:30,h=x===6?36:51;
@@ -129,7 +130,7 @@ function cases(p){
       strip(black,.418,u,y+h*.54+1.5,4,3);
     }
   }
-  ticket(p,70,41,12,18);
+  stampWaybill(p,side);
 }
 
 function punch(p,side){
@@ -232,5 +233,7 @@ export function platformBarrier(key,block,index){
     m.faces.splice(m.faces.length-2,1); // The post foot sits entirely within the concrete sill.
   }
   for(const x of [-.474,.474])box(m,signal,x,.899,0,.022,.045,.913);
+  if(index===1)bindWestEdge(m,block.w,4.275);
+  if(index===5)bindWestEdge(m,block.w,1.3);
   return m;
 }

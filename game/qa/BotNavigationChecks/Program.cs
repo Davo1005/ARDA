@@ -3,6 +3,9 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--waybill-damage", var priorStation, var newStation, var stationDamage])
+    return WaybillDamage.Write(priorStation, newStation, stationDamage) ? 0 : 1;
+
 if (args is ["--rosevault-room-damage", var oldRosevault, var newRosevault, var rosevaultDamageReport])
     return RosevaultRoomDamage.Write(oldRosevault, newRosevault, rosevaultDamageReport) ? 0 : 1;
 

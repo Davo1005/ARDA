@@ -100,6 +100,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Fenders](../game/verification/arda-worlds/fenders/README.md) protects the life ring and the north net locker on Breakwater. Both guards are 6 × 10 cm and match the height of the attached cover. The shorter 4 cm trial left the outer chord open. Keep the original starts. Use the fixed-start moving-sight comparison for these guards. The historical Dock comparison expects relocated players and unchanged cover. [The next check](../game/verification/arda-worlds/fenders/next.json) is Rosevault's invisible third player on the centre line. Preserve the original slot positions when removing bystanders.
 
+[Waybill](../game/verification/arda-worlds/waybill/README.md) keeps both Rosevault bindings together. Widening only the departure board made the recipient disappear while C8 could still hit A3. The optical gate closes that angle. The 23 mm and 35 mm strips preserve the authored station crossings, both house entries and the original starts. The C1 and C5 centre shots at A7 still reach A3. Keep checking the actual victim and the visible pixels on each surviving shot. A half-metre shift of A3 transferred 64 hits to A7. Keep the current audio defaults and the player’s saved choices.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

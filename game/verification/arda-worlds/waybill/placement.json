@@ -1,0 +1,351 @@
+{
+  "world": "Rosevault",
+  "baseline": {
+    "release": "Fenders",
+    "commit": "58026f66",
+    "revision": "1202b5e70f58a3393830b93a146f2f011c62fdf0795510ab54baee0456fa028f",
+    "serverSha256": "d85e8c9604b1563f523ec1f1ff5f8dcf2701a3e5f566bd286618d0492493fd51",
+    "cover4": {
+      "x": 0.6125,
+      "z": 10.2,
+      "w": 4.275,
+      "d": 0.65,
+      "h": 1.85
+    },
+    "damaging": 54192,
+    "centreHits": 664
+  },
+  "proposal": {
+    "change": "Expand the existing fourth shelter 0.023 m to the west, holding the east face and depth fixed.",
+    "candidate": "extend23",
+    "westFaceM": -1.548,
+    "eastFaceM": 2.75,
+    "houseCentreToFaceM": 0.452,
+    "houseBodyRadiusM": 0.45,
+    "minimumSpawnClearanceM": 1.475
+  },
+  "scope": {
+    "uniform": "Both directions across all eight seats, Wayfinder and Fitter uniform, four shooter/aimed-target stance combinations. All accepted stationary pulses inspected for actual recipient by HP and armor.",
+    "focused": "C1 or C5 aims at A7 with all 27 shooter/target/intervening A3 model assignments across four stances. A3 standing, crouching or removed. For C5 also crouch or remove C1. Positions reset between independent samples.",
+    "offsets": 107,
+    "offsetDefinitionM": "Every 0.010 from -0.45 to +0.45, plus 17 offsets at 0.054 m spacing and both 0.44999 endpoints, deduplicated.",
+    "shotsPerPublication": 202016,
+    "fixtureSizes": {
+      "uniform": 109568,
+      "occupied": 23112,
+      "A3crouch": 23112,
+      "noA3": 23112,
+      "noC1": 11556,
+      "C1crouch": 11556
+    },
+    "fourStances": "2 shooter stances by 2 intended-target stances. Counterfactuals with an absent A3 intentionally repeat its model assignment."
+  },
+  "variants": {
+    "extend23": {
+      "cover4": {
+        "x": 0.601,
+        "z": 10.2,
+        "w": 4.298,
+        "d": 0.65,
+        "h": 1.85
+      },
+      "revision": "0662bc9c174b768b20019677f1ba824a9c219b06ca3b733e567a90f869b6b112",
+      "damaging": 50736,
+      "newVictimSamples": 0,
+      "removedVictimSamples": 3456,
+      "changedRecipient": 0,
+      "remainingCentreHits": 664,
+      "occupiedC1C5AimAtA7HitA3": {
+        "c1": {
+          "before": 6372,
+          "after": 5940,
+          "removedOffsetsM": [
+            0.04,
+            0.05,
+            0.054,
+            0.06
+          ]
+        },
+        "c5": {
+          "before": 6264,
+          "after": 5832,
+          "removedOffsetsM": [
+            0.03,
+            0.04,
+            0.05,
+            0.054
+          ]
+        }
+      },
+      "identicalDeckTracks": 32,
+      "identicalBotTurns": [
+        53,
+        53
+      ],
+      "identicalTripFields": {
+        "visits": 4,
+        "routes": 4,
+        "rooms": 4,
+        "crossings": 4
+      },
+      "identicalContacts": true,
+      "identicalDoorReturns": true,
+      "identicalViews": true,
+      "movingSight": {
+        "samples": 92160,
+        "screened": 40,
+        "exposed": 0,
+        "positionChanges": 0
+      }
+    },
+    "extend24": {
+      "cover4": {
+        "x": 0.6005,
+        "z": 10.2,
+        "w": 4.299,
+        "d": 0.65,
+        "h": 1.85
+      },
+      "revision": "39b48c7077d07303ab2897745fd74926cfffcf8949ab235db328c564fe09df21",
+      "damaging": 50736,
+      "newVictimSamples": 0,
+      "removedVictimSamples": 3456,
+      "changedRecipient": 0,
+      "remainingCentreHits": 664,
+      "occupiedC1C5AimAtA7HitA3": {
+        "c1": {
+          "before": 6372,
+          "after": 5940,
+          "removedOffsetsM": [
+            0.04,
+            0.05,
+            0.054,
+            0.06
+          ]
+        },
+        "c5": {
+          "before": 6264,
+          "after": 5832,
+          "removedOffsetsM": [
+            0.03,
+            0.04,
+            0.05,
+            0.054
+          ]
+        }
+      },
+      "identicalDeckTracks": 32,
+      "identicalBotTurns": [
+        53,
+        53
+      ],
+      "identicalTripFields": {
+        "visits": 4,
+        "routes": 4,
+        "rooms": 4,
+        "crossings": 4
+      },
+      "identicalContacts": true,
+      "identicalDoorReturns": true,
+      "identicalViews": true,
+      "movingSight": {
+        "samples": 92160,
+        "screened": 44,
+        "exposed": 0,
+        "positionChanges": 0
+      }
+    },
+    "north070": {
+      "cover4": {
+        "x": 0.6125,
+        "z": 10.235,
+        "w": 4.275,
+        "d": 0.72,
+        "h": 1.85
+      },
+      "revision": "00466cd97d4528d4e654cba8e3825d105b346f8f7e5a1584a08df8930d588f36",
+      "damaging": 53704,
+      "newVictimSamples": 0,
+      "removedVictimSamples": 488,
+      "changedRecipient": 0,
+      "remainingCentreHits": 664,
+      "occupiedC1C5AimAtA7HitA3": {
+        "c1": {
+          "before": 6372,
+          "after": 6372,
+          "removedOffsetsM": []
+        },
+        "c5": {
+          "before": 6264,
+          "after": 6156,
+          "removedOffsetsM": [
+            0.054
+          ]
+        }
+      },
+      "identicalDeckTracks": 32,
+      "identicalBotTurns": [
+        53,
+        53
+      ],
+      "identicalTripFields": {
+        "visits": 4,
+        "routes": 4,
+        "rooms": 4,
+        "crossings": 4
+      },
+      "identicalContacts": true,
+      "identicalDoorReturns": true,
+      "identicalViews": true
+    }
+  },
+  "millimetreFocalWayfinder": {
+    "base": {
+      "fired": 14416,
+      "damaged": 7660,
+      "newVictimSamples": 0,
+      "occupiedC1C5ActualA3": [
+        2028,
+        1996
+      ]
+    },
+    "extend23": {
+      "fired": 14416,
+      "damaged": 7444,
+      "newVictimSamples": 0,
+      "occupiedC1C5ActualA3": [
+        1916,
+        1892
+      ]
+    },
+    "extend24": {
+      "fired": 14416,
+      "damaged": 7432,
+      "newVictimSamples": 0,
+      "occupiedC1C5ActualA3": [
+        1912,
+        1884
+      ]
+    },
+    "north070": {
+      "fired": 14416,
+      "damaged": 7648,
+      "newVictimSamples": 0,
+      "occupiedC1C5ActualA3": [
+        2020,
+        1992
+      ]
+    },
+    "extraRemovedBy24Over23": {
+      "c1": [
+        0.035
+      ],
+      "c5": [
+        0.027,
+        0.028
+      ]
+    }
+  },
+  "selectedFixtureCounts": {
+    "uniform": {
+      "before": 3648,
+      "after": 2784,
+      "centreBefore": 16,
+      "centreAfter": 16
+    },
+    "occupied": {
+      "before": 13068,
+      "after": 12204,
+      "centreBefore": 216,
+      "centreAfter": 216
+    },
+    "A3crouch": {
+      "before": 13068,
+      "after": 12204,
+      "centreBefore": 216,
+      "centreAfter": 216
+    },
+    "noA3": {
+      "before": 11448,
+      "after": 11448,
+      "centreBefore": 0,
+      "centreAfter": 0
+    },
+    "noC1": {
+      "before": 6480,
+      "after": 6048,
+      "centreBefore": 108,
+      "centreAfter": 108
+    },
+    "C1crouch": {
+      "before": 6480,
+      "after": 6048,
+      "centreBefore": 108,
+      "centreAfter": 108
+    }
+  },
+  "authoredTravel": {
+    "allDeckTracksSampleCount": 12354,
+    "trackScope": "Both teams, eight seats, two deck marks each. Every (x,z) sample equal through entry at 60 Hz, for each path of each variant.",
+    "patrolScope": "Both sides, 53 signed legs each. Turns and recorded times exactly equal.",
+    "rosevaultReturn": "Identical four contact records, four scenic views, 32 shelter/door returns, and authored visits, routes, rooms and crossings on all four team/stance trips. Probes generated from the resized fourth shelter move with its face, changing aggregate traversal time by -101 standing and -198 crouching ticks for each team.",
+    "residential": "Both authored house entrances, rooms and 3 m upper landing passed.",
+    "mapWalkFrames": [
+      {
+        "key": "yerevan",
+        "name": "main",
+        "reverse": false,
+        "stops": 5,
+        "matchingFrames": 302
+      },
+      {
+        "key": "yerevan",
+        "name": "main",
+        "reverse": true,
+        "stops": 5,
+        "matchingFrames": 302
+      }
+    ]
+  },
+  "centreBounds": {
+    "c1": {
+      "offset": 0,
+      "firstA3XZ": [
+        -1.5635071,
+        11.5545038
+      ],
+      "clearAfterHouseAndSpawns": [],
+      "clearAfterC5Track": []
+    },
+    "c5": {
+      "offset": 0,
+      "firstA3XZ": [
+        -1.5585024,
+        11.553819
+      ],
+      "clearAfterHouseAndSpawns": [
+        [
+          -20.6001212,
+          -20.3998417
+        ]
+      ],
+      "clearAfterC5Track": []
+    }
+  },
+  "centreExplanation": "Point intersections with A3 are bounded by the first damage hit. C1 stays inside the signed house corridor. For C5 the only gap outside the house and all 16 spawn clearances is approximately 0.20 m behind C1, completely covered by the recorded C5 deck movement swept with its 0.45 m radius. This excludes a grounded solid on that centre ray at unchanged spawns, route and clearances.",
+  "limits": "Sampled virtual room damage and signed movement only. No new raster measurements, live multiplayer or continuous-angle equivalence claim. Centre samples include repeated controls. Authored movement equality excludes the movable inspection points generated from resized geometry.",
+  "reproduce": {
+    "workingDirectory": "repository root containing game/ and .local-check/",
+    "commands": [
+      "dotnet .local-check/waybill-placement/dense-bin/BotNavigationChecks.dll <publication> <room-rows.json>",
+      "dotnet .local-check/waybill-placement/mm-bin/BotNavigationChecks.dll <publication> <millimetre-rows.json>",
+      "dotnet .local-check/waybill-placement/scan/BotNavigationChecks.dll <publication> <tracks.json>",
+      "dotnet .local-check/waybill-placement/qa/BotNavigationChecks.dll --rosevault-return <publication> <returns.json>",
+      "dotnet .local-check/waybill-placement/qa/BotNavigationChecks.dll --moving-sight yerevan <baseline> <candidate> <moving.json>",
+      "node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs <baseline>/wwwroot <candidate>/wwwroot <walks.json>",
+      "dotnet .local-check/frontline-checks/CityDistrictRoutes.dll --houses <candidate>",
+      "python .local-check/waybill-placement/geometry.py",
+      "python .local-check/waybill-placement/receipt.py"
+    ]
+  }
+}

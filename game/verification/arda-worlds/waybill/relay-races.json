@@ -1,0 +1,2496 @@
+{
+  "protocol": "standing-deck-marks-v1",
+  "suite": "relay",
+  "method": "Every A/B seat pairing runs twice. A and B swap teams while keeping their seat numbers and their marks, one quarter of the deck length to each side of its centre. Both use standing walk input, the same navigator and authoritative grounded movement at 60 Hz. Slot numbers in this report start at one.",
+  "metrics": "Exposure counts the opposing standing seats with unobstructed torso sight and an aimed server pulse at spawn. The worst-two list orders equal counts by seat number, then team. Contact is the first tick either racer has that line to the other, including tick zero. Deck control is first grounded occupancy of the raised flat footprint. Distance to deck sums horizontal movement through that tick. Earliest entry wins the race; simultaneous entries tie. Tick matrices have cyan seats as rows and amber seats as columns. A null contact means the racers remained occluded through both arrivals.",
+  "scope": "These paired races do not deal damage. Elapsed-time bot-room gameplay is measured separately by BotNavigationChecks. The race clock and spawn exposure do not measure human reaction, aim, decision making or match win rates.",
+  "command": "BotNavigationChecks --openings --suite relay \u003Cbaseline-publication-or-baseline-report.json\u003E \u003Coutput.json\u003E [candidate-publication [candidate-navigation-report.json]]. Use each publication\u0027s server DLL when capturing it.",
+  "tickRate": 60,
+  "baseline": {
+    "serverSha256": "d85e8c9604b1563f523ec1f1ff5f8dcf2701a3e5f566bd286618d0492493fd51",
+    "geometrySha256": "90dc8d7519998f78b1a41a77b649de617201baa14b144c4d91a1d1bb298a6f28",
+    "sectors": [
+      {
+        "name": "Switchyard",
+        "mapRevision": "e6c4c285c1f1a2a2d22bf340efbfcc24daa8569ddb659aa60b28771440092aaa",
+        "summary": {
+          "pairedRounds": 64,
+          "races": 128,
+          "cyanFirstEntries": 64,
+          "amberFirstEntries": 64,
+          "tiedEntries": 0,
+          "medianFirstContactSeconds": 2.283,
+          "medianFirstDeckSeconds": 3.983,
+          "worstExposedSeats": [
+            {
+              "team": "amber",
+              "slot": 1,
+              "opponentsWithSight": 0
+            },
+            {
+              "team": "cyan",
+              "slot": 1,
+              "opponentsWithSight": 0
+            }
+          ],
+          "seatsTiedAtMaximumExposure": 16
+        },
+        "sides": [
+          {
+            "team": "cyan",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 5.133,
+            "medianDeckMetres": 14.538,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 196,
+                "markBDeckTicks": 195,
+                "markADeckMetres": 11.512,
+                "markBDeckMetres": 11.541
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 209,
+                "markBDeckTicks": 208,
+                "markADeckMetres": 9.55,
+                "markBDeckMetres": 9.578
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 237,
+                "markBDeckTicks": 236,
+                "markADeckMetres": 12.747,
+                "markBDeckMetres": 12.776
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 306,
+                "markBDeckTicks": 305,
+                "markADeckMetres": 11.41,
+                "markBDeckMetres": 11.443
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 433,
+                "markBDeckTicks": 432,
+                "markADeckMetres": 16.817,
+                "markBDeckMetres": 16.846
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 478,
+                "markBDeckTicks": 477,
+                "markADeckMetres": 17.09,
+                "markBDeckMetres": 17.118
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 572,
+                "markBDeckTicks": 572,
+                "markADeckMetres": 22.663,
+                "markBDeckMetres": 22.692
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 311,
+                "markBDeckTicks": 310,
+                "markADeckMetres": 16.3,
+                "markBDeckMetres": 16.329
+              }
+            ]
+          },
+          {
+            "team": "amber",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 5.092,
+            "medianDeckMetres": 14.452,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 238,
+                "markBDeckTicks": 239,
+                "markADeckMetres": 11.467,
+                "markBDeckMetres": 11.439
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 109,
+                "markBDeckTicks": 110,
+                "markADeckMetres": 8.113,
+                "markBDeckMetres": 8.079
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 283,
+                "markBDeckTicks": 284,
+                "markADeckMetres": 12.653,
+                "markBDeckMetres": 12.619
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 339,
+                "markBDeckTicks": 340,
+                "markADeckMetres": 11.375,
+                "markBDeckMetres": 11.34
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 266,
+                "markBDeckTicks": 267,
+                "markADeckMetres": 17.279,
+                "markBDeckMetres": 17.245
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 460,
+                "markBDeckTicks": 461,
+                "markADeckMetres": 17.22,
+                "markBDeckMetres": 17.187
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 544,
+                "markBDeckTicks": 505,
+                "markADeckMetres": 22.737,
+                "markBDeckMetres": 22.778
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 327,
+                "markBDeckTicks": 328,
+                "markADeckMetres": 16.281,
+                "markBDeckMetres": 16.252
+              }
+            ]
+          }
+        ],
+        "legs": [
+          {
+            "cyanMark": "A",
+            "rounds": 64,
+            "cyanFirst": 32,
+            "amberFirst": 32,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 2.308,
+            "medianFirstDeckSeconds": 3.983,
+            "contactTicksByStartingSeat": [
+              [
+                50,
+                138,
+                58,
+                43,
+                60,
+                39,
+                115,
+                50
+              ],
+              [
+                132,
+                86,
+                137,
+                14,
+                3,
+                163,
+                353,
+                139
+              ],
+              [
+                84,
+                179,
+                84,
+                178,
+                106,
+                178,
+                120,
+                86
+              ],
+              [
+                130,
+                19,
+                80,
+                161,
+                123,
+                180,
+                353,
+                135
+              ],
+              [
+                375,
+                375,
+                375,
+                375,
+                375,
+                375,
+                59,
+                375
+              ],
+              [
+                204,
+                106,
+                204,
+                68,
+                205,
+                115,
+                355,
+                200
+              ],
+              [
+                89,
+                514,
+                105,
+                514,
+                514,
+                514,
+                119,
+                514
+              ],
+              [
+                253,
+                157,
+                254,
+                21,
+                254,
+                102,
+                353,
+                152
+              ]
+            ]
+          },
+          {
+            "cyanMark": "B",
+            "rounds": 64,
+            "cyanFirst": 32,
+            "amberFirst": 32,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 2.25,
+            "medianFirstDeckSeconds": 3.967,
+            "contactTicksByStartingSeat": [
+              [
+                50,
+                135,
+                58,
+                43,
+                60,
+                39,
+                115,
+                50
+              ],
+              [
+                132,
+                86,
+                137,
+                14,
+                3,
+                163,
+                340,
+                139
+              ],
+              [
+                84,
+                175,
+                84,
+                178,
+                106,
+                178,
+                120,
+                86
+              ],
+              [
+                130,
+                19,
+                80,
+                161,
+                123,
+                180,
+                340,
+                135
+              ],
+              [
+                371,
+                371,
+                371,
+                371,
+                371,
+                375,
+                59,
+                371
+              ],
+              [
+                204,
+                106,
+                204,
+                68,
+                205,
+                115,
+                355,
+                200
+              ],
+              [
+                89,
+                121,
+                105,
+                511,
+                511,
+                511,
+                119,
+                511
+              ],
+              [
+                251,
+                120,
+                254,
+                21,
+                254,
+                102,
+                340,
+                152
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Kestrel Cableway",
+        "mapRevision": "fccce43a2748da3249d6d1192a8d5cc266c9214f751dee204241ce8f7e84c7e9",
+        "summary": {
+          "pairedRounds": 64,
+          "races": 128,
+          "cyanFirstEntries": 56,
+          "amberFirstEntries": 72,
+          "tiedEntries": 0,
+          "medianFirstContactSeconds": 2.2,
+          "medianFirstDeckSeconds": 7.483,
+          "worstExposedSeats": [
+            {
+              "team": "amber",
+              "slot": 1,
+              "opponentsWithSight": 0
+            },
+            {
+              "team": "cyan",
+              "slot": 1,
+              "opponentsWithSight": 0
+            }
+          ],
+          "seatsTiedAtMaximumExposure": 16
+        },
+        "sides": [
+          {
+            "team": "cyan",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 9.333,
+            "medianDeckMetres": 28.307,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 499,
+                "markBDeckTicks": 499,
+                "markADeckMetres": 26.325,
+                "markBDeckMetres": 26.325
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 435,
+                "markBDeckTicks": 435,
+                "markADeckMetres": 30.289,
+                "markBDeckMetres": 30.289
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 383,
+                "markBDeckTicks": 375,
+                "markADeckMetres": 24.691,
+                "markBDeckMetres": 24.289
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 629,
+                "markBDeckTicks": 629,
+                "markADeckMetres": 36.247,
+                "markBDeckMetres": 36.246
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 580,
+                "markBDeckTicks": 546,
+                "markADeckMetres": 24.424,
+                "markBDeckMetres": 24.093
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 958,
+                "markBDeckTicks": 988,
+                "markADeckMetres": 41.287,
+                "markBDeckMetres": 41.608
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 536,
+                "markBDeckTicks": 574,
+                "markADeckMetres": 23.901,
+                "markBDeckMetres": 24.225
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 700,
+                "markBDeckTicks": 690,
+                "markADeckMetres": 36.088,
+                "markBDeckMetres": 36.093
+              }
+            ]
+          },
+          {
+            "team": "amber",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 8.983,
+            "medianDeckMetres": 27.671,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 324,
+                "markBDeckTicks": 366,
+                "markADeckMetres": 25.682,
+                "markBDeckMetres": 26.344
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 370,
+                "markBDeckTicks": 378,
+                "markADeckMetres": 23.08,
+                "markBDeckMetres": 23.88
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 449,
+                "markBDeckTicks": 430,
+                "markADeckMetres": 28.998,
+                "markBDeckMetres": 29.872
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 482,
+                "markBDeckTicks": 482,
+                "markADeckMetres": 23.547,
+                "markBDeckMetres": 23.532
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 596,
+                "markBDeckTicks": 691,
+                "markADeckMetres": 34.807,
+                "markBDeckMetres": 34.925
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 596,
+                "markBDeckTicks": 596,
+                "markADeckMetres": 22.541,
+                "markBDeckMetres": 22.455
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 807,
+                "markBDeckTicks": 807,
+                "markADeckMetres": 40.862,
+                "markBDeckMetres": 40.775
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 807,
+                "markBDeckTicks": 803,
+                "markADeckMetres": 35.149,
+                "markBDeckMetres": 35.152
+              }
+            ]
+          }
+        ],
+        "legs": [
+          {
+            "cyanMark": "A",
+            "rounds": 64,
+            "cyanFirst": 28,
+            "amberFirst": 36,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 2.2,
+            "medianFirstDeckSeconds": 7.25,
+            "contactTicksByStartingSeat": [
+              [
+                163,
+                221,
+                97,
+                175,
+                97,
+                152,
+                98,
+                177
+              ],
+              [
+                49,
+                46,
+                50,
+                192,
+                52,
+                94,
+                52,
+                132
+              ],
+              [
+                132,
+                133,
+                133,
+                132,
+                133,
+                46,
+                133,
+                131
+              ],
+              [
+                188,
+                264,
+                143,
+                263,
+                145,
+                253,
+                154,
+                373
+              ],
+              [
+                281,
+                287,
+                287,
+                108,
+                292,
+                286,
+                292,
+                109
+              ],
+              [
+                176,
+                258,
+                130,
+                244,
+                133,
+                154,
+                174,
+                443
+              ],
+              [
+                116,
+                115,
+                121,
+                106,
+                119,
+                7,
+                120,
+                102
+              ],
+              [
+                118,
+                119,
+                130,
+                102,
+                126,
+                81,
+                129,
+                97
+              ]
+            ]
+          },
+          {
+            "cyanMark": "B",
+            "rounds": 64,
+            "cyanFirst": 28,
+            "amberFirst": 36,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 2.2,
+            "medianFirstDeckSeconds": 7.483,
+            "contactTicksByStartingSeat": [
+              [
+                163,
+                184,
+                97,
+                175,
+                97,
+                152,
+                98,
+                177
+              ],
+              [
+                49,
+                46,
+                50,
+                192,
+                52,
+                94,
+                52,
+                132
+              ],
+              [
+                132,
+                133,
+                133,
+                132,
+                134,
+                46,
+                133,
+                131
+              ],
+              [
+                188,
+                264,
+                143,
+                263,
+                153,
+                253,
+                154,
+                373
+              ],
+              [
+                281,
+                287,
+                292,
+                108,
+                292,
+                286,
+                292,
+                109
+              ],
+              [
+                176,
+                258,
+                130,
+                244,
+                172,
+                154,
+                174,
+                443
+              ],
+              [
+                116,
+                115,
+                121,
+                106,
+                122,
+                7,
+                120,
+                102
+              ],
+              [
+                118,
+                119,
+                130,
+                102,
+                132,
+                81,
+                129,
+                97
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Spindle Quay",
+        "mapRevision": "95e2a6651b6db15095fe4c00371e7ca949b66fc100e8252957c4e63391a70367",
+        "summary": {
+          "pairedRounds": 64,
+          "races": 128,
+          "cyanFirstEntries": 64,
+          "amberFirstEntries": 64,
+          "tiedEntries": 0,
+          "medianFirstContactSeconds": 5.192,
+          "medianFirstDeckSeconds": 12.067,
+          "worstExposedSeats": [
+            {
+              "team": "amber",
+              "slot": 1,
+              "opponentsWithSight": 0
+            },
+            {
+              "team": "cyan",
+              "slot": 1,
+              "opponentsWithSight": 0
+            }
+          ],
+          "seatsTiedAtMaximumExposure": 16
+        },
+        "sides": [
+          {
+            "team": "cyan",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 12.967,
+            "medianDeckMetres": 34.214,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 649,
+                "markBDeckTicks": 649,
+                "markADeckMetres": 32.18,
+                "markBDeckMetres": 32.18
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 694,
+                "markBDeckTicks": 724,
+                "markADeckMetres": 35.388,
+                "markBDeckMetres": 35.811
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 735,
+                "markBDeckTicks": 735,
+                "markADeckMetres": 29.186,
+                "markBDeckMetres": 29.186
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 971,
+                "markBDeckTicks": 971,
+                "markADeckMetres": 37.564,
+                "markBDeckMetres": 37.564
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 660,
+                "markBDeckTicks": 660,
+                "markADeckMetres": 26.024,
+                "markBDeckMetres": 26.024
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 1051,
+                "markBDeckTicks": 1086,
+                "markADeckMetres": 38.711,
+                "markBDeckMetres": 39.044
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 821,
+                "markBDeckTicks": 848,
+                "markADeckMetres": 36.27,
+                "markBDeckMetres": 36.198
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 830,
+                "markBDeckTicks": 830,
+                "markADeckMetres": 33.041,
+                "markBDeckMetres": 33.04
+              }
+            ]
+          },
+          {
+            "team": "amber",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 13.267,
+            "medianDeckMetres": 33.554,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 800,
+                "markBDeckTicks": 800,
+                "markADeckMetres": 32.826,
+                "markBDeckMetres": 32.826
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 777,
+                "markBDeckTicks": 777,
+                "markADeckMetres": 35.587,
+                "markBDeckMetres": 35.587
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 723,
+                "markBDeckTicks": 723,
+                "markADeckMetres": 30.282,
+                "markBDeckMetres": 30.282
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 840,
+                "markBDeckTicks": 839,
+                "markADeckMetres": 39.304,
+                "markBDeckMetres": 39.242
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 685,
+                "markBDeckTicks": 689,
+                "markADeckMetres": 27.386,
+                "markBDeckMetres": 27.388
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 792,
+                "markBDeckTicks": 792,
+                "markADeckMetres": 38.464,
+                "markBDeckMetres": 38.464
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 900,
+                "markBDeckTicks": 900,
+                "markADeckMetres": 34.282,
+                "markBDeckMetres": 34.282
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 818,
+                "markBDeckTicks": 818,
+                "markADeckMetres": 32.13,
+                "markBDeckMetres": 32.129
+              }
+            ]
+          }
+        ],
+        "legs": [
+          {
+            "cyanMark": "A",
+            "rounds": 64,
+            "cyanFirst": 33,
+            "amberFirst": 31,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 5.192,
+            "medianFirstDeckSeconds": 12.05,
+            "contactTicksByStartingSeat": [
+              [
+                219,
+                290,
+                200,
+                311,
+                184,
+                348,
+                302,
+                212
+              ],
+              [
+                225,
+                290,
+                221,
+                311,
+                212,
+                348,
+                301,
+                230
+              ],
+              [
+                324,
+                327,
+                296,
+                328,
+                281,
+                372,
+                345,
+                325
+              ],
+              [
+                477,
+                485,
+                541,
+                489,
+                437,
+                494,
+                491,
+                479
+              ],
+              [
+                218,
+                290,
+                199,
+                312,
+                97,
+                349,
+                303,
+                209
+              ],
+              [
+                505,
+                509,
+                549,
+                507,
+                437,
+                531,
+                516,
+                503
+              ],
+              [
+                219,
+                290,
+                200,
+                312,
+                159,
+                356,
+                310,
+                218
+              ],
+              [
+                290,
+                324,
+                280,
+                326,
+                236,
+                374,
+                345,
+                304
+              ]
+            ]
+          },
+          {
+            "cyanMark": "B",
+            "rounds": 64,
+            "cyanFirst": 31,
+            "amberFirst": 33,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 5.192,
+            "medianFirstDeckSeconds": 12.067,
+            "contactTicksByStartingSeat": [
+              [
+                219,
+                290,
+                200,
+                311,
+                184,
+                348,
+                302,
+                212
+              ],
+              [
+                225,
+                290,
+                221,
+                311,
+                212,
+                348,
+                301,
+                230
+              ],
+              [
+                324,
+                327,
+                296,
+                328,
+                281,
+                372,
+                345,
+                325
+              ],
+              [
+                477,
+                485,
+                541,
+                489,
+                437,
+                494,
+                491,
+                479
+              ],
+              [
+                218,
+                290,
+                199,
+                312,
+                97,
+                349,
+                303,
+                209
+              ],
+              [
+                505,
+                509,
+                549,
+                507,
+                437,
+                531,
+                516,
+                503
+              ],
+              [
+                219,
+                290,
+                200,
+                312,
+                159,
+                356,
+                310,
+                218
+              ],
+              [
+                290,
+                324,
+                280,
+                326,
+                236,
+                374,
+                345,
+                304
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "spindleQuayCentre": {
+      "method": "Each standing seat follows a route to the same deck centre at 60 Hz, then walks from the final navigation cell towards the centre until within tolerance and grounded at deck height. Single-seat centre trials measure time and horizontal distance. Paired quarter-deck races measure first contact and first flat-deck entry.",
+      "target": {
+        "x": 19.75,
+        "z": -4.75,
+        "y": 1.25
+      },
+      "toleranceMetres": 0.04,
+      "sides": [
+        {
+          "team": "cyan",
+          "medianMetres": 36.878,
+          "medianSeconds": 14.158,
+          "seats": [
+            {
+              "slot": 1,
+              "ticks": 716,
+              "metres": 35.034,
+              "offsetMetres": 0.0361
+            },
+            {
+              "slot": 2,
+              "ticks": 780,
+              "metres": 37.86,
+              "offsetMetres": 0.038
+            },
+            {
+              "slot": 3,
+              "ticks": 802,
+              "metres": 32.049,
+              "offsetMetres": 0.0362
+            },
+            {
+              "slot": 4,
+              "ticks": 1038,
+              "metres": 40.418,
+              "offsetMetres": 0.0361
+            },
+            {
+              "slot": 5,
+              "ticks": 727,
+              "metres": 28.879,
+              "offsetMetres": 0.0361
+            },
+            {
+              "slot": 6,
+              "ticks": 1129,
+              "metres": 41.162,
+              "offsetMetres": 0.0376
+            },
+            {
+              "slot": 7,
+              "ticks": 926,
+              "metres": 38.64,
+              "offsetMetres": 0.0375
+            },
+            {
+              "slot": 8,
+              "ticks": 897,
+              "metres": 35.895,
+              "offsetMetres": 0.0361
+            }
+          ]
+        },
+        {
+          "team": "amber",
+          "medianMetres": 36.181,
+          "medianSeconds": 14.175,
+          "seats": [
+            {
+              "slot": 1,
+              "ticks": 858,
+              "metres": 35.251,
+              "offsetMetres": 0.0355
+            },
+            {
+              "slot": 2,
+              "ticks": 843,
+              "metres": 38.422,
+              "offsetMetres": 0.0333
+            },
+            {
+              "slot": 3,
+              "ticks": 781,
+              "metres": 32.707,
+              "offsetMetres": 0.0355
+            },
+            {
+              "slot": 4,
+              "ticks": 883,
+              "metres": 41.423,
+              "offsetMetres": 0.0377
+            },
+            {
+              "slot": 5,
+              "ticks": 713,
+              "metres": 29.49,
+              "offsetMetres": 0.0355
+            },
+            {
+              "slot": 6,
+              "ticks": 835,
+              "metres": 40.591,
+              "offsetMetres": 0.0383
+            },
+            {
+              "slot": 7,
+              "ticks": 966,
+              "metres": 37.111,
+              "offsetMetres": 0.0332
+            },
+            {
+              "slot": 8,
+              "ticks": 876,
+              "metres": 34.555,
+              "offsetMetres": 0.0355
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "serverSha256": "0726511cf55f81c37c8649563a36f2d2e18dc8b5816c944ef2dc8a35c99c14bb",
+    "geometrySha256": "1791e3b90297b608331b1b143886705f6aa469c917fc355946b6877f271e2ae8",
+    "sectors": [
+      {
+        "name": "Switchyard",
+        "mapRevision": "44bd2db02da7130b1a48999a3f4b0a6daf5864bcf35ef22cbe8e52a17e052a82",
+        "summary": {
+          "pairedRounds": 64,
+          "races": 128,
+          "cyanFirstEntries": 64,
+          "amberFirstEntries": 64,
+          "tiedEntries": 0,
+          "medianFirstContactSeconds": 2.283,
+          "medianFirstDeckSeconds": 3.983,
+          "worstExposedSeats": [
+            {
+              "team": "amber",
+              "slot": 1,
+              "opponentsWithSight": 0
+            },
+            {
+              "team": "cyan",
+              "slot": 1,
+              "opponentsWithSight": 0
+            }
+          ],
+          "seatsTiedAtMaximumExposure": 16
+        },
+        "sides": [
+          {
+            "team": "cyan",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 5.133,
+            "medianDeckMetres": 14.538,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 196,
+                "markBDeckTicks": 195,
+                "markADeckMetres": 11.512,
+                "markBDeckMetres": 11.541
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 209,
+                "markBDeckTicks": 208,
+                "markADeckMetres": 9.55,
+                "markBDeckMetres": 9.578
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 237,
+                "markBDeckTicks": 236,
+                "markADeckMetres": 12.747,
+                "markBDeckMetres": 12.776
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 306,
+                "markBDeckTicks": 305,
+                "markADeckMetres": 11.41,
+                "markBDeckMetres": 11.443
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 433,
+                "markBDeckTicks": 432,
+                "markADeckMetres": 16.817,
+                "markBDeckMetres": 16.846
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 478,
+                "markBDeckTicks": 477,
+                "markADeckMetres": 17.09,
+                "markBDeckMetres": 17.118
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 572,
+                "markBDeckTicks": 572,
+                "markADeckMetres": 22.663,
+                "markBDeckMetres": 22.692
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 311,
+                "markBDeckTicks": 310,
+                "markADeckMetres": 16.3,
+                "markBDeckMetres": 16.329
+              }
+            ]
+          },
+          {
+            "team": "amber",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 5.092,
+            "medianDeckMetres": 14.452,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 238,
+                "markBDeckTicks": 239,
+                "markADeckMetres": 11.467,
+                "markBDeckMetres": 11.439
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 109,
+                "markBDeckTicks": 110,
+                "markADeckMetres": 8.113,
+                "markBDeckMetres": 8.079
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 283,
+                "markBDeckTicks": 284,
+                "markADeckMetres": 12.653,
+                "markBDeckMetres": 12.619
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 339,
+                "markBDeckTicks": 340,
+                "markADeckMetres": 11.375,
+                "markBDeckMetres": 11.34
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 266,
+                "markBDeckTicks": 267,
+                "markADeckMetres": 17.279,
+                "markBDeckMetres": 17.245
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 460,
+                "markBDeckTicks": 461,
+                "markADeckMetres": 17.22,
+                "markBDeckMetres": 17.187
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 544,
+                "markBDeckTicks": 505,
+                "markADeckMetres": 22.737,
+                "markBDeckMetres": 22.778
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 327,
+                "markBDeckTicks": 328,
+                "markADeckMetres": 16.281,
+                "markBDeckMetres": 16.252
+              }
+            ]
+          }
+        ],
+        "legs": [
+          {
+            "cyanMark": "A",
+            "rounds": 64,
+            "cyanFirst": 32,
+            "amberFirst": 32,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 2.308,
+            "medianFirstDeckSeconds": 3.983,
+            "contactTicksByStartingSeat": [
+              [
+                50,
+                138,
+                58,
+                43,
+                60,
+                39,
+                115,
+                50
+              ],
+              [
+                132,
+                86,
+                137,
+                14,
+                3,
+                163,
+                353,
+                139
+              ],
+              [
+                84,
+                179,
+                84,
+                178,
+                106,
+                178,
+                120,
+                86
+              ],
+              [
+                130,
+                19,
+                80,
+                161,
+                123,
+                180,
+                353,
+                135
+              ],
+              [
+                375,
+                375,
+                375,
+                375,
+                375,
+                375,
+                59,
+                375
+              ],
+              [
+                204,
+                106,
+                204,
+                68,
+                205,
+                115,
+                355,
+                200
+              ],
+              [
+                89,
+                514,
+                105,
+                514,
+                514,
+                514,
+                119,
+                514
+              ],
+              [
+                253,
+                157,
+                254,
+                21,
+                254,
+                102,
+                353,
+                152
+              ]
+            ]
+          },
+          {
+            "cyanMark": "B",
+            "rounds": 64,
+            "cyanFirst": 32,
+            "amberFirst": 32,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 2.25,
+            "medianFirstDeckSeconds": 3.967,
+            "contactTicksByStartingSeat": [
+              [
+                50,
+                135,
+                58,
+                43,
+                60,
+                39,
+                115,
+                50
+              ],
+              [
+                132,
+                86,
+                137,
+                14,
+                3,
+                163,
+                340,
+                139
+              ],
+              [
+                84,
+                175,
+                84,
+                178,
+                106,
+                178,
+                120,
+                86
+              ],
+              [
+                130,
+                19,
+                80,
+                161,
+                123,
+                180,
+                340,
+                135
+              ],
+              [
+                371,
+                371,
+                371,
+                371,
+                371,
+                375,
+                59,
+                371
+              ],
+              [
+                204,
+                106,
+                204,
+                68,
+                205,
+                115,
+                355,
+                200
+              ],
+              [
+                89,
+                121,
+                105,
+                511,
+                511,
+                511,
+                119,
+                511
+              ],
+              [
+                251,
+                120,
+                254,
+                21,
+                254,
+                102,
+                340,
+                152
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Kestrel Cableway",
+        "mapRevision": "9a9be9ec0f19bd37672bc21fb3a377fb7c8f0da1f1c0a61e022e69bdfa57e6b3",
+        "summary": {
+          "pairedRounds": 64,
+          "races": 128,
+          "cyanFirstEntries": 56,
+          "amberFirstEntries": 72,
+          "tiedEntries": 0,
+          "medianFirstContactSeconds": 2.2,
+          "medianFirstDeckSeconds": 7.483,
+          "worstExposedSeats": [
+            {
+              "team": "amber",
+              "slot": 1,
+              "opponentsWithSight": 0
+            },
+            {
+              "team": "cyan",
+              "slot": 1,
+              "opponentsWithSight": 0
+            }
+          ],
+          "seatsTiedAtMaximumExposure": 16
+        },
+        "sides": [
+          {
+            "team": "cyan",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 9.333,
+            "medianDeckMetres": 28.307,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 499,
+                "markBDeckTicks": 499,
+                "markADeckMetres": 26.325,
+                "markBDeckMetres": 26.325
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 435,
+                "markBDeckTicks": 435,
+                "markADeckMetres": 30.289,
+                "markBDeckMetres": 30.289
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 383,
+                "markBDeckTicks": 375,
+                "markADeckMetres": 24.691,
+                "markBDeckMetres": 24.289
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 629,
+                "markBDeckTicks": 629,
+                "markADeckMetres": 36.247,
+                "markBDeckMetres": 36.246
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 580,
+                "markBDeckTicks": 546,
+                "markADeckMetres": 24.424,
+                "markBDeckMetres": 24.093
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 958,
+                "markBDeckTicks": 988,
+                "markADeckMetres": 41.287,
+                "markBDeckMetres": 41.608
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 536,
+                "markBDeckTicks": 574,
+                "markADeckMetres": 23.901,
+                "markBDeckMetres": 24.225
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 700,
+                "markBDeckTicks": 690,
+                "markADeckMetres": 36.088,
+                "markBDeckMetres": 36.093
+              }
+            ]
+          },
+          {
+            "team": "amber",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 8.983,
+            "medianDeckMetres": 27.671,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 324,
+                "markBDeckTicks": 366,
+                "markADeckMetres": 25.682,
+                "markBDeckMetres": 26.344
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 370,
+                "markBDeckTicks": 378,
+                "markADeckMetres": 23.08,
+                "markBDeckMetres": 23.88
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 449,
+                "markBDeckTicks": 430,
+                "markADeckMetres": 28.998,
+                "markBDeckMetres": 29.872
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 482,
+                "markBDeckTicks": 482,
+                "markADeckMetres": 23.547,
+                "markBDeckMetres": 23.532
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 596,
+                "markBDeckTicks": 691,
+                "markADeckMetres": 34.807,
+                "markBDeckMetres": 34.925
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 596,
+                "markBDeckTicks": 596,
+                "markADeckMetres": 22.541,
+                "markBDeckMetres": 22.455
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 807,
+                "markBDeckTicks": 807,
+                "markADeckMetres": 40.862,
+                "markBDeckMetres": 40.775
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 807,
+                "markBDeckTicks": 803,
+                "markADeckMetres": 35.149,
+                "markBDeckMetres": 35.152
+              }
+            ]
+          }
+        ],
+        "legs": [
+          {
+            "cyanMark": "A",
+            "rounds": 64,
+            "cyanFirst": 28,
+            "amberFirst": 36,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 2.2,
+            "medianFirstDeckSeconds": 7.25,
+            "contactTicksByStartingSeat": [
+              [
+                163,
+                221,
+                97,
+                175,
+                97,
+                152,
+                98,
+                177
+              ],
+              [
+                49,
+                46,
+                50,
+                192,
+                52,
+                94,
+                52,
+                132
+              ],
+              [
+                132,
+                133,
+                133,
+                132,
+                133,
+                46,
+                133,
+                131
+              ],
+              [
+                188,
+                264,
+                143,
+                263,
+                145,
+                253,
+                154,
+                373
+              ],
+              [
+                281,
+                287,
+                287,
+                108,
+                292,
+                286,
+                292,
+                109
+              ],
+              [
+                176,
+                258,
+                130,
+                244,
+                133,
+                154,
+                174,
+                443
+              ],
+              [
+                116,
+                115,
+                121,
+                106,
+                119,
+                7,
+                120,
+                102
+              ],
+              [
+                118,
+                119,
+                130,
+                102,
+                126,
+                81,
+                129,
+                97
+              ]
+            ]
+          },
+          {
+            "cyanMark": "B",
+            "rounds": 64,
+            "cyanFirst": 28,
+            "amberFirst": 36,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 2.2,
+            "medianFirstDeckSeconds": 7.483,
+            "contactTicksByStartingSeat": [
+              [
+                163,
+                184,
+                97,
+                175,
+                97,
+                152,
+                98,
+                177
+              ],
+              [
+                49,
+                46,
+                50,
+                192,
+                52,
+                94,
+                52,
+                132
+              ],
+              [
+                132,
+                133,
+                133,
+                132,
+                134,
+                46,
+                133,
+                131
+              ],
+              [
+                188,
+                264,
+                143,
+                263,
+                153,
+                253,
+                154,
+                373
+              ],
+              [
+                281,
+                287,
+                292,
+                108,
+                292,
+                286,
+                292,
+                109
+              ],
+              [
+                176,
+                258,
+                130,
+                244,
+                172,
+                154,
+                174,
+                443
+              ],
+              [
+                116,
+                115,
+                121,
+                106,
+                122,
+                7,
+                120,
+                102
+              ],
+              [
+                118,
+                119,
+                130,
+                102,
+                132,
+                81,
+                129,
+                97
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Spindle Quay",
+        "mapRevision": "3c97aea31050c3664b6e71988903e29577df9434277b2e496ffc01934b2e8ee7",
+        "summary": {
+          "pairedRounds": 64,
+          "races": 128,
+          "cyanFirstEntries": 64,
+          "amberFirstEntries": 64,
+          "tiedEntries": 0,
+          "medianFirstContactSeconds": 5.192,
+          "medianFirstDeckSeconds": 12.067,
+          "worstExposedSeats": [
+            {
+              "team": "amber",
+              "slot": 1,
+              "opponentsWithSight": 0
+            },
+            {
+              "team": "cyan",
+              "slot": 1,
+              "opponentsWithSight": 0
+            }
+          ],
+          "seatsTiedAtMaximumExposure": 16
+        },
+        "sides": [
+          {
+            "team": "cyan",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 12.967,
+            "medianDeckMetres": 34.214,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 649,
+                "markBDeckTicks": 649,
+                "markADeckMetres": 32.18,
+                "markBDeckMetres": 32.18
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 694,
+                "markBDeckTicks": 724,
+                "markADeckMetres": 35.388,
+                "markBDeckMetres": 35.811
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 735,
+                "markBDeckTicks": 735,
+                "markADeckMetres": 29.186,
+                "markBDeckMetres": 29.186
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 971,
+                "markBDeckTicks": 971,
+                "markADeckMetres": 37.564,
+                "markBDeckMetres": 37.564
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 660,
+                "markBDeckTicks": 660,
+                "markADeckMetres": 26.024,
+                "markBDeckMetres": 26.024
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 1051,
+                "markBDeckTicks": 1086,
+                "markADeckMetres": 38.711,
+                "markBDeckMetres": 39.044
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 821,
+                "markBDeckTicks": 848,
+                "markADeckMetres": 36.27,
+                "markBDeckMetres": 36.198
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 830,
+                "markBDeckTicks": 830,
+                "markADeckMetres": 33.041,
+                "markBDeckMetres": 33.04
+              }
+            ]
+          },
+          {
+            "team": "amber",
+            "worstTwoSlots": [
+              1,
+              2
+            ],
+            "medianDeckSeconds": 13.267,
+            "medianDeckMetres": 33.554,
+            "seats": [
+              {
+                "slot": 1,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 800,
+                "markBDeckTicks": 800,
+                "markADeckMetres": 32.826,
+                "markBDeckMetres": 32.826
+              },
+              {
+                "slot": 2,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 777,
+                "markBDeckTicks": 777,
+                "markADeckMetres": 35.587,
+                "markBDeckMetres": 35.587
+              },
+              {
+                "slot": 3,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 723,
+                "markBDeckTicks": 723,
+                "markADeckMetres": 30.282,
+                "markBDeckMetres": 30.282
+              },
+              {
+                "slot": 4,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 840,
+                "markBDeckTicks": 839,
+                "markADeckMetres": 39.304,
+                "markBDeckMetres": 39.242
+              },
+              {
+                "slot": 5,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 685,
+                "markBDeckTicks": 689,
+                "markADeckMetres": 27.386,
+                "markBDeckMetres": 27.388
+              },
+              {
+                "slot": 6,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 792,
+                "markBDeckTicks": 792,
+                "markADeckMetres": 38.464,
+                "markBDeckMetres": 38.464
+              },
+              {
+                "slot": 7,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 900,
+                "markBDeckTicks": 900,
+                "markADeckMetres": 34.282,
+                "markBDeckMetres": 34.282
+              },
+              {
+                "slot": 8,
+                "opponentsWithSight": 0,
+                "markADeckTicks": 818,
+                "markBDeckTicks": 818,
+                "markADeckMetres": 32.13,
+                "markBDeckMetres": 32.129
+              }
+            ]
+          }
+        ],
+        "legs": [
+          {
+            "cyanMark": "A",
+            "rounds": 64,
+            "cyanFirst": 33,
+            "amberFirst": 31,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 5.192,
+            "medianFirstDeckSeconds": 12.05,
+            "contactTicksByStartingSeat": [
+              [
+                219,
+                290,
+                200,
+                311,
+                184,
+                348,
+                302,
+                212
+              ],
+              [
+                225,
+                290,
+                221,
+                311,
+                212,
+                348,
+                301,
+                230
+              ],
+              [
+                324,
+                327,
+                296,
+                328,
+                281,
+                372,
+                345,
+                325
+              ],
+              [
+                477,
+                485,
+                541,
+                489,
+                437,
+                494,
+                491,
+                479
+              ],
+              [
+                218,
+                290,
+                199,
+                312,
+                97,
+                349,
+                303,
+                209
+              ],
+              [
+                505,
+                509,
+                549,
+                507,
+                437,
+                531,
+                516,
+                503
+              ],
+              [
+                219,
+                290,
+                200,
+                312,
+                159,
+                356,
+                310,
+                218
+              ],
+              [
+                290,
+                324,
+                280,
+                326,
+                236,
+                374,
+                345,
+                304
+              ]
+            ]
+          },
+          {
+            "cyanMark": "B",
+            "rounds": 64,
+            "cyanFirst": 31,
+            "amberFirst": 33,
+            "tied": 0,
+            "spawnContacts": 0,
+            "duringRaceContacts": 64,
+            "medianFirstContactSeconds": 5.192,
+            "medianFirstDeckSeconds": 12.067,
+            "contactTicksByStartingSeat": [
+              [
+                219,
+                290,
+                200,
+                311,
+                184,
+                348,
+                302,
+                212
+              ],
+              [
+                225,
+                290,
+                221,
+                311,
+                212,
+                348,
+                301,
+                230
+              ],
+              [
+                324,
+                327,
+                296,
+                328,
+                281,
+                372,
+                345,
+                325
+              ],
+              [
+                477,
+                485,
+                541,
+                489,
+                437,
+                494,
+                491,
+                479
+              ],
+              [
+                218,
+                290,
+                199,
+                312,
+                97,
+                349,
+                303,
+                209
+              ],
+              [
+                505,
+                509,
+                549,
+                507,
+                437,
+                531,
+                516,
+                503
+              ],
+              [
+                219,
+                290,
+                200,
+                312,
+                159,
+                356,
+                310,
+                218
+              ],
+              [
+                290,
+                324,
+                280,
+                326,
+                236,
+                374,
+                345,
+                304
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "spindleQuayCentre": {
+      "method": "Each standing seat follows a route to the same deck centre at 60 Hz, then walks from the final navigation cell towards the centre until within tolerance and grounded at deck height. Single-seat centre trials measure time and horizontal distance. Paired quarter-deck races measure first contact and first flat-deck entry.",
+      "target": {
+        "x": 19.75,
+        "z": -4.75,
+        "y": 1.25
+      },
+      "toleranceMetres": 0.04,
+      "sides": [
+        {
+          "team": "cyan",
+          "medianMetres": 36.878,
+          "medianSeconds": 14.158,
+          "seats": [
+            {
+              "slot": 1,
+              "ticks": 716,
+              "metres": 35.034,
+              "offsetMetres": 0.0361
+            },
+            {
+              "slot": 2,
+              "ticks": 780,
+              "metres": 37.86,
+              "offsetMetres": 0.038
+            },
+            {
+              "slot": 3,
+              "ticks": 802,
+              "metres": 32.049,
+              "offsetMetres": 0.0362
+            },
+            {
+              "slot": 4,
+              "ticks": 1038,
+              "metres": 40.418,
+              "offsetMetres": 0.0361
+            },
+            {
+              "slot": 5,
+              "ticks": 727,
+              "metres": 28.879,
+              "offsetMetres": 0.0361
+            },
+            {
+              "slot": 6,
+              "ticks": 1129,
+              "metres": 41.162,
+              "offsetMetres": 0.0376
+            },
+            {
+              "slot": 7,
+              "ticks": 926,
+              "metres": 38.64,
+              "offsetMetres": 0.0375
+            },
+            {
+              "slot": 8,
+              "ticks": 897,
+              "metres": 35.895,
+              "offsetMetres": 0.0361
+            }
+          ]
+        },
+        {
+          "team": "amber",
+          "medianMetres": 36.181,
+          "medianSeconds": 14.175,
+          "seats": [
+            {
+              "slot": 1,
+              "ticks": 858,
+              "metres": 35.251,
+              "offsetMetres": 0.0355
+            },
+            {
+              "slot": 2,
+              "ticks": 843,
+              "metres": 38.422,
+              "offsetMetres": 0.0333
+            },
+            {
+              "slot": 3,
+              "ticks": 781,
+              "metres": 32.707,
+              "offsetMetres": 0.0355
+            },
+            {
+              "slot": 4,
+              "ticks": 883,
+              "metres": 41.423,
+              "offsetMetres": 0.0377
+            },
+            {
+              "slot": 5,
+              "ticks": 713,
+              "metres": 29.49,
+              "offsetMetres": 0.0355
+            },
+            {
+              "slot": 6,
+              "ticks": 835,
+              "metres": 40.591,
+              "offsetMetres": 0.0383
+            },
+            {
+              "slot": 7,
+              "ticks": 966,
+              "metres": 37.111,
+              "offsetMetres": 0.0332
+            },
+            {
+              "slot": 8,
+              "ticks": 876,
+              "metres": 34.555,
+              "offsetMetres": 0.0355
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "candidateBotGameplay": {
+    "method": "A stationary host adds bots using the room console. The server ticks real elapsed time and the test reads host snapshots.",
+    "worlds": 24,
+    "navigationTrips": 2368,
+    "maximumTargetOffsetMetres": 0.327,
+    "actualDeckRays": 96,
+    "pulseGeometryChecks": 22,
+    "failures": 0,
+    "rooms": 31,
+    "selectedSectorMatches": [
+      {
+        "sector": "Switchyard",
+        "mode": "classic",
+        "bots": 3,
+        "elapsedSeconds": 4.34,
+        "botsUsingADevice": 3,
+        "highestScore": 1
+      },
+      {
+        "sector": "Kestrel Cableway",
+        "mode": "classic",
+        "bots": 3,
+        "elapsedSeconds": 4.86,
+        "botsUsingADevice": 1,
+        "highestScore": 0
+      },
+      {
+        "sector": "Spindle Quay",
+        "mode": "classic",
+        "bots": 3,
+        "elapsedSeconds": 6.47,
+        "botsUsingADevice": 1,
+        "highestScore": 0
+      }
+    ],
+    "navReportSha256": "824165c1ed3136f0b2593c9800f676e825aa1521ee49abea292f9d3120702328"
+  }
+}

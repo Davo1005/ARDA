@@ -27,6 +27,49 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Waybill checks
+
+The [Waybill evidence](../game/verification/arda-worlds/waybill/README.md) compares Rosevault against Fenders (`58026f66`). The two west extensions work together. The first closes a near-centre intercept. The second blocks the diagonal that would otherwise hit an invisible player. Use [the documented local launch](START-HERE.md) to play. No review dependencies are required to play.
+
+For reproduction, publish Fenders from a separate checkout into `.local-check/old` under the new checkout. Use fresh data directories and the two isolated test profiles described under Fenders. In a terminal at the new checkout root, prepare the candidate and check server geometry with .NET 10 SDK and Node.js.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$city = 'game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll'
+$report = '.local-check/waybill-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+dotnet $runner --waybill-damage .local-check/old .local-check/review "$report/waybill-damage.json"
+dotnet $runner --rosevault-room-damage --west-approach .local-check/old .local-check/review "$report/west.json"
+dotnet $runner --moving-sight yerevan .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --rosevault-return .local-check/review "$report/rosevault-return.json"
+dotnet $runner --rosevault-encounters .local-check/review "$report/rosevault-rooms.json"
+dotnet $city --houses .local-check/review
+dotnet $city --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+```
+
+Run the all-centre test separately. It still exits 1. Inspect [the recorded failures](../game/verification/arda-worlds/waybill/damage.json) for the 456 remaining hits including the repeated model and roster controls. The eight uniform Wayfinder hits in [the 24-map survey](../game/verification/arda-worlds/waybill/survey.json) are a different sample.
+
+```powershell
+dotnet $runner --rosevault-room-damage .local-check/old .local-check/review "$report/damage.json"
+```
+
+For browser tests install Python 3, Playwright, Chrome, NumPy and Pillow. Run Fenders on 5082 and Waybill on 5081 in the two isolated profiles. Use a fresh scratch directory so a tape from another revision cannot be reused.
+
+```powershell
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python -X utf8 game/qa/rosevault_signal_check.py $old $new $report --waybill
+python -X utf8 game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python -X utf8 game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python -X utf8 game/qa/frontline_replay_check.py .local-check/review --scratch "$report/replay" --world yerevan --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
 ### Fenders checks
 
 For the two test servers, give `tools/run_local.py` distinct `--data-dir` directories and use the corresponding `--port`. For a published server, set `ECONOMY_DB_PATH` to a fresh `economy.sqlite3` and `SOCIAL_DB_PATH` to a separate `social.json` in that server’s directory. The ranked store derives `economy.ranked.sqlite3` from the economy path. Use `Identity__Mail__Mode=Loopback` for the local test account. The waiting-room check now verifies that the signed-in profile can load its empty friends list before entering practice.

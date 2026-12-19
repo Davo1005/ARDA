@@ -164,7 +164,8 @@ ADD_SOLID = """async blocks => {
 
 def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
                       tags, select, pairs, edges, validate, filename, method, walls=None,
-                      sealed_centres=(), solid_index=None, added_cover=(), edge_clearances=None):
+                      sealed_centres=(), solid_index=None, added_cover=(), edge_clearances=None,
+                      west_extensions=()):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -179,9 +180,23 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                 page.evaluate(OPEN)
                 info.append(page.evaluate(load, dict(world=world, weather=weather)))
             old, new = info
+            controls = list(added_cover)
+            for prior, wider in west_extensions:
+                # Render just the new strip over the archived model. A full box
+                # would also paper over existing gaps around the inset clock.
+                assert not added_cover and solid_index is None
+                gain = wider['w'] - prior['w']
+                assert gain > 0 and abs(wider['x'] + gain/2 - prior['x']) < 1e-9
+                assert all(prior[k] == wider[k] for k in ('h', 'z', 'd'))
+                controls.append(dict(prior, x=prior['x'] - wider['w']/2, w=gain))
             for field in ('cover', 'blocks', 'surfaces'):
-                extra = list(added_cover) if field in ('cover', 'blocks') else []
-                assert old[field] + extra == new[field], field
+                expected = old[field].copy()
+                if field != 'surfaces':
+                    for prior, wider in west_extensions:
+                        assert expected.count(prior) == 1
+                        expected[expected.index(prior)] = wider
+                    expected.extend(added_cover)
+                assert expected == new[field], field
             for name, cam in new['poses'].items():
                 assert all(cam[k] == old['poses'][name][k] for k in ('x','y','z','yaw'))
             for name in ('frontline-salvage', 'frontline-foundry'):
@@ -190,7 +205,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                 report.update(before=old['revision'], after=new['revision'], poses=new['poses'],
                               models=[old['shapes'], new['shapes']], cover=new['cover'])
                 masks = cover_checks(pages, new, pairs, edges, walls or {}, edge_clearances)
-                if solid_index is not None or added_cover:
+                if solid_index is not None or controls:
                     # Preserve the unmodified before/after data too. Use a separate
                     # page so the opaque reference cannot leak into the photographs.
                     report['originalActorMasks'] = masks
@@ -198,7 +213,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                     reference.goto(before_url.rstrip('/')+'/health')
                     reference.evaluate(OPEN)
                     reference.evaluate(load, dict(world=world, weather=weather))
-                    controls = list(added_cover) or [old['cover'][solid_index]]
+                    controls = controls or [old['cover'][solid_index]]
                     reference.evaluate(ADD_SOLID, controls)
                     masks = cover_checks([reference, pages[1]], new, pairs, edges, walls or {}, edge_clearances)
                     reference.close()
@@ -208,7 +223,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                     for sample in report['originalActorMasks']:
                         for tier in sample['tiers']:
                             if tier['gained'] or (tier['lost'] and
-                                    ((not added_cover and sample['location'] not in fitted) or sample['position'] == 'front')):
+                                    ((solid_index is not None and sample['location'] not in fitted) or sample['position'] == 'front')):
                                 issues.append(f"{sample['location']} unexpected change outside fitted cover")
                 report['actorMasks'] = masks
                 # New solid centre plates must hide both standing and crouching actors.
