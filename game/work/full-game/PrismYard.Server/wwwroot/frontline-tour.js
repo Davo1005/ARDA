@@ -206,7 +206,7 @@ const coverViews={
   "seoul": [-2.407, -21.057, 2, "Kiln vents", "The tile setters left two circular vents open. Orange light still leaks through the grilles."],
   "stockholm": [5.661, -4.914, 1, "Ferry receiver", "Three amber bars carry the ferry’s call. The crew pinned a green nursery tag beside the lever."],
   "tokyo": [6.557, -20.093, 2, "Courier lockers", "Two envelopes mark unopened compartments. Look above the market lockers for the mail gantry."],
-  "yerevan": [0.862, 0.312, 6, "Platform relay", "The clock stopped at four. The porters bridged the radio terminals with copper wire to keep one channel open."]
+  "yerevan": [0.862, 0.312, 6, "Platform relay", "The porters wired the relay by hand. The four petals on the radio key fit the opening in this dial."]
 };
 
 // The platform panels reuse the two approaches to the same cover detour.
@@ -454,15 +454,15 @@ const crewViews={
   "seoul": [-11.323, -25.351, -1, "Sprouting bowl", "The kiln crew plant food in chipped bowls. The sorting arms reject anything cracked."],
   "stockholm": [-22.337, -10.661, -1, "Winter ferry", "Look for the small green seals beside the handles. One notch marks the lower tray and two mark the upper one."],
   "tokyo": [-3.51, -17.829, -1, "Sealed letter", "A gold seal tells the couriers to deliver by hand. The sorting gantry opens every other letter."],
-  "yerevan": [-3.386, -15.263, 1, "Station clock", "The clock stopped at four. The porters still transmit at that hour through the old relay."]
+  "yerevan": [-3.386, -15.263, 1, "Station clock", "The station clock stopped at four. Find the same brass key on the radio and the red chest."]
 };
 
 const outpostViews={
   "yerevan":[
     {from:"Station clock",name:"Radio link",x:.86,y:0,z:-15,yaw:-Math.PI/2,lowPanel:true,
-      clue:"The porters bridged the radio terminals with copper wire to send their signal at four."},
+      clue:"The porters used copper wire to send their signal at four. Count the four petals on the key."},
     {from:"Clock echo",name:"Sorter pause",x:-25.45,y:0,z:13,yaw:Math.PI/2,lowPanel:true,
-      clue:"The sorter pauses with a four o’clock token in its jaws, matching the radio clock."}
+      clue:"The sorter holds a four o’clock token in its jaws, matching the radio clock. Find the loose petal."}
   ],
   "saffron-tideworks":[
     {from:"Clinic case",name:"Open latch",x:0,y:0,z:-10.15,yaw:Math.PI,lowPanel:true,
@@ -644,7 +644,7 @@ const machineLogs={
   "seoul": [-0.701, 9.798, "Reject lane", "The middle furnace sent back a cracked bowl. The growers collect rejects before the next firing."],
   "stockholm": [13.507, -9.55, "Sluice lock", "The ferry keeps calling. The AI has bolted both shutters across the channel."],
   "tokyo": [5.226, 10.33, "Parcel hold", "The sorter flagged the middle letter. A courier replaced its address with a gold seal."],
-  "yerevan": [-23.446, 12.155, "Clock echo", "The feed drops at four each day. The porters use the gap to reach the station radio."]
+  "yerevan": [-23.446, 12.155, "Clock echo", "The AI sorter has pulled the fourth petal away from the key. Look below the arm."]
 };
 
 export function machineLog(world,scene){

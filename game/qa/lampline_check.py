@@ -27,6 +27,7 @@ class ArrivalScenario:
     photo_ticks: frozenset[int]
     equipment_description: str
     photograph_reentries: bool = False
+    additional_pairs: tuple[tuple[str, str], ...] = ()
 
 
 KESTREL = ArrivalScenario(
@@ -87,14 +88,65 @@ def query(camera, target, tick):
     return dict(camera=camera, actors=[target], target=target["id"], timeMs=4500 + 1000 * tick / 60)
 
 
+def assignment_ids(assignment, scenario):
+    first = assignment["samples"][0]
+    cyan, amber = first["cyan"]["id"], first["amber"]["id"]
+    if (cyan, amber) not in ((scenario.cyan_id, scenario.amber_id), *scenario.additional_pairs):
+        raise ValueError(f"Unexpected native pair: {cyan}/{amber}")
+    return cyan + assignment["cyanMark"] + "-" + amber + assignment["amberMark"], cyan, amber
+
+
+def rosevault_occupied_cases(
+    inputs, labels, pictures, contact, scenario, group, id_, team, tick, row, camera, remote
+):
+    """Measure intended and actual bodies at the same centre aim, in the real occupied roster."""
+    pose = contact["rosterAtSpawn"]
+    actors = {key: {**actor(body), "walkPhase": 0, "walkAmount": 0} for key, body in pose.items() if key != id_}
+    actors[remote["id"]] = remote
+    for key, body in row["occupied"].get("otherRecipientPoses", {}).items():
+        if key != id_ and key != remote["id"]:
+            actors[key] = {**actor(body), "walkPhase": 0, "walkAmount": 0}
+    pair = {row["cyan"]["id"], row["amber"]["id"]}
+    other_cyan = next(s for s in ("c1", "c5") if s not in pair)
+    for roster, omit in (("occupied", None), ("withoutA3", "a3"), ("withoutOtherCyan", other_cyan)):
+        checkpoint = tick in scenario.photo_ticks or tick in (20, 21, 28)
+        recipient = row[roster][team + "Recipient"]
+        for target_id in dict.fromkeys((remote["id"], recipient)):
+            if target_id is None or target_id == omit:
+                continue
+            key = f"{group}/{id_}/{roster}/{target_id}/{tick}"
+            q = query(camera, actors[target_id], tick)
+            q["actors"] = [body for key, body in actors.items() if key != omit]
+            inputs[key] = q
+            labels[key] = dict(
+                tick=tick,
+                site="occupied",
+                roster=roster,
+                aimed=remote["id"],
+                renderedTarget=target_id,
+                recipient=recipient,
+            )
+            if checkpoint and (
+                roster == "occupied"
+                and (target_id == recipient or tick in (0, 1, 20, 21))
+                or omit
+                and target_id == recipient
+                and tick in (0, 1, 20, 21)
+            ):
+                pictures.add(key)
+
+
 def make_cases(page, contact, equipment, scenario=KESTREL):
-    seats = (
-        ("cyan", scenario.cyan_id, "amber", "cyanToAmber"),
-        ("amber", scenario.amber_id, "cyan", "amberToCyan"),
-    )
     inputs, labels, pictures = {}, {}, set()
+    if scenario.world == "yerevan" and len(contact.get("rosterAtSpawn", {})) != 16:
+        raise ValueError("The Rosevault room controls require all 16 native seats.")
+    assignments_seen = set()
     for assignment in contact["assignments"]:
-        name = scenario.cyan_id + assignment["cyanMark"] + "-" + scenario.amber_id + assignment["amberMark"]
+        name, cyan, amber = assignment_ids(assignment, scenario)
+        if name in assignments_seen:
+            raise ValueError("Duplicate native pair and mark assignment: " + name)
+        assignments_seen.add(name)
+        seats = (("cyan", cyan, "amber", "cyanToAmber"), ("amber", amber, "cyan", "amberToCyan"))
         samples = assignment["samples"]
         if [r["tick"] for r in samples] != list(range(61)):
             raise ValueError("Expected every native frame 0 through 60.")
@@ -125,6 +177,28 @@ def make_cases(page, contact, equipment, scenario=KESTREL):
                         )
                         if model == "20Hz" and tick in scenario.photo_ticks | extra:
                             pictures.add(key)
+                if scenario.world == "yerevan":
+                    rosevault_occupied_cases(
+                        inputs,
+                        labels,
+                        pictures,
+                        contact,
+                        scenario,
+                        name,
+                        id_,
+                        team,
+                        tick,
+                        row,
+                        {**observer, "yaw": ray["aimYaw"]},
+                        remote,
+                    )
+    expected = {
+        c + cm + "-" + a + am
+        for c, a in ((scenario.cyan_id, scenario.amber_id), *scenario.additional_pairs)
+        for cm, am in (("A", "B"), ("B", "A"))
+    }
+    if assignments_seen != expected:
+        raise ValueError(f"Expected both marks for each pair, found {sorted(assignments_seen)}.")
     for route in equipment["routes"]:
         seq = route["samples"]
         sampled = page.evaluate(GAIT, [dict(tick=r["tick"], actor=r["actor"]) for r in seq])
@@ -134,7 +208,7 @@ def make_cases(page, contact, equipment, scenario=KESTREL):
         for row, animated in zip(seq, sampled, strict=True):
             if not row["measure"]:
                 continue
-            # The clearance trial uses native feet at each mark and the release rendererâ€™s gait.
+            # Keep the native position and use the gait sampled by the published renderer.
             target = {**animated, **row["actor"]}
             key = prefix + "/" + str(row["tick"])
             inputs[key] = query(row["camera"], target, row["tick"])
@@ -166,11 +240,19 @@ def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
                 raise ValueError("Photos must use the matching measured revision and camera labels.")
             observations = cached["observations"]
         else:
+            # The two mark assignments can share opening ticks. Reuse only exact camera,
+            # actor roster, target and clock matches from this same browser and release.
+            identical = {}
+            for key, q in inputs.items():
+                token = json.dumps(q, sort_keys=True, separators=(",", ":"))
+                identical.setdefault(token, []).append(key)
+            groups = list(identical.values())
             observations = {}
-            keys = list(inputs)
-            for i in range(0, len(keys), 18):
-                ks = keys[i : i + 18]
-                observations.update(zip(ks, read_query(page, [inputs[k] for k in ks]), strict=True))
+            for i in range(0, len(groups), 18):
+                batch = groups[i : i + 18]
+                results = read_query(page, [inputs[group[0]] for group in batch])
+                for group, value in zip(batch, results, strict=True):
+                    observations.update(dict.fromkeys(group, value))
         for group in {key.rsplit("/", 1)[0] for key in inputs if "/20Hz/" in key}:
             first = next((tick for tick in range(61) if observations[f"{group}/{tick}"]["onBody"]), None)
             if scenario.photograph_reentries:
@@ -204,13 +286,27 @@ def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
                     )
                 )
         gallery = {}
+        full_colour = {}
         for k in sorted(pictures):
             if mode != "360-on":
                 continue
             name = k.replace("/", "_") + ".png"
             q = inputs[k]
-            original(page, q).save(root / name, compress_level=2)
-            gallery[k] = dict(file=name, camera=q["camera"], actor=q["actors"][0])
+            # Target suppression is disabled for a full photograph. It is identical
+            # when only the body selected for measurement changes.
+            scene_token = (
+                json.dumps((q["camera"], q["actors"], q["timeMs"]), sort_keys=True)
+                if scenario.world == "yerevan"
+                else k
+            )
+            if scene_token in full_colour:
+                name = full_colour[scene_token]
+            else:
+                original(page, q).save(root / name, compress_level=2)
+                full_colour[scene_token] = name
+            gallery[k] = dict(
+                file=name, camera=q["camera"], actor=next(a for a in q["actors"] if a["id"] == q["target"])
+            )
     write(
         root / "samples.json",
         dict(revision=native_pose["revision"], observations=observations, labels=labels, gallery=gallery),
@@ -253,17 +349,20 @@ def seal(work, scenario=KESTREL):
         archive(fixtures / (e + "-equipment.json.gz"), equipment[e])
     shots = {}
     for assignment in contacts["after"]["assignments"]:
-        key = scenario.cyan_id + assignment["cyanMark"] + "-" + scenario.amber_id + assignment["amberMark"]
+        key, cyan, amber = assignment_ids(assignment, scenario)
         for row in assignment["samples"]:
             if "duel" in row and "occupied" in row:
-                for side, seat in [("cyan", scenario.cyan_id), ("amber", scenario.amber_id)]:
+                for side, seat in [("cyan", cyan), ("amber", amber)]:
                     shots[key, seat, row["tick"]] = {
-                        roster: row[roster][side + "Recipient"] for roster in ("duel", "occupied")
+                        roster: row[roster][side + "Recipient"]
+                        for roster in ("duel", "occupied", "withoutA3", "withoutOtherCyan")
+                        if roster in row
                     }
     all_samples = {}
     events = {}
     changed = []
     records = []
+    occupied_visibility = {}
     totals = {}
     risks = []
     for mode in MODES:
@@ -325,6 +424,76 @@ def seal(work, scenario=KESTREL):
                 events[mode][group]["actualDamage"] = {
                     roster: onset([r["recipients"][roster] is not None for r in seq])
                     for roster in ("duel", "occupied")
+                }
+                if contacts["after"].get("rosterAtSpawn"):
+                    aim = group.split("/")[0].split("-")
+                    intended = next(mark[:-1] for mark in aim if mark[:-1] != group.split("/")[1])
+                    events[mode][group]["intendedDamage"] = {
+                        roster: onset([r["recipients"][roster] == intended for r in seq])
+                        for roster in ("duel", "occupied")
+                    }
+        if contacts["after"].get("rosterAtSpawn"):
+            occupied_visibility[mode] = {}
+            by_case = {}
+            for k, row in all_samples[mode].items():
+                if row["site"] == "occupied":
+                    by_case.setdefault(k.rsplit("/", 1)[0], []).append(row)
+            for group, seq in by_case.items():
+                sample = {r["tick"]: r for r in seq}
+                positive = onset([tick in sample and sample[tick]["after"]["onBody"] > 0 for tick in range(61)])
+                occupied_visibility[mode][group] = dict(
+                    measuredTicks=sorted(sample),
+                    firstColour=positive["first"],
+                    colourWindows=positive["windows"],
+                    confirmedHits=[r["tick"] for r in seq if r["recipient"] == r["renderedTarget"]],
+                    hiddenWhenHit=[
+                        r["tick"]
+                        for r in seq
+                        if r["recipient"] == r["renderedTarget"] and not r["after"]["onBody"]
+                    ],
+                    pixels={t: r["after"]["onBody"] for t, r in sample.items()},
+                    alphaPixels={t: r["after"]["body"] for t, r in sample.items()},
+                    clearedPixels={t: r["after"]["unobstructed"] for t, r in sample.items()},
+                )
+            # A positive depth-cleared silhouette locates the actor in the viewport.
+            # Match each invisible hit to one-seat removal at the very same camera and tick.
+            for group, summary in occupied_visibility[mode].items():
+                assignment, observer, roster, target = group.split("/")
+                if roster != "occupied":
+                    continue
+                cause = {}
+                other_cyan = "c5" if assignment.startswith("c1") else "c1"
+                for tick in summary["hiddenWhenHit"]:
+                    row = all_samples[mode][f"{group}/{tick}"]["after"]
+                    if not row["unobstructed"]:
+                        reason = "outside viewport"
+                    elif row["body"]:
+                        reason = "no natural contrast on visible silhouette"
+                    else:
+                        reason = "covered; no single tested bystander restored it"
+                    restorations = {}
+                    for trial, seat in [("withoutA3", "a3"), ("withoutOtherCyan", other_cyan)]:
+                        ctrl = all_samples[mode].get(f"{assignment}/{observer}/{trial}/{target}/{tick}")
+                        if ctrl and ctrl["after"]["body"]:
+                            val = ctrl["after"]
+                            restorations[seat] = [val["body"], val["onBody"]]
+                    if restorations and not row["body"]:
+                        reason = "covered by bystander"
+                    cause[tick] = dict(
+                        cause=reason,
+                        unobstructed=row["unobstructed"],
+                        body=row["body"],
+                        removedSeatAlphaAndColour=restorations,
+                    )
+                summary["hiddenHitCauses"] = cause
+            for group, event in events[mode].items():
+                seq = [all_samples[mode][group + "/" + str(t)] for t in range(61)]
+                event["victims"] = {
+                    roster: {
+                        victim: onset([r["recipients"][roster] == victim for r in seq])["windows"]
+                        for victim in sorted({r["recipients"][roster] for r in seq if r["recipients"][roster]})
+                    }
+                    for roster in seq[0]["recipients"]
                 }
         for k, item in final["gallery"].items():
             if k not in baseline["gallery"]:
@@ -398,6 +567,11 @@ def seal(work, scenario=KESTREL):
             "Depth-tested target alpha excludes shadows. Natural actor colour compares a native frame with a matched body-suppressed frame retaining the boot shadow, counting changed RGB only on the body mask. Original full photographs and coordinate-preserving crops are lossless PNG.",
         ],
     )
+    if occupied_visibility:
+        receipt["occupiedVisibility"] = occupied_visibility
+        receipt["methods"].append(
+            "The race site renders only the two competitors. The occupied controls use all 16 actual native seat poses, exclude the local camera, and measure the aimed body and the recipient at the unchanged centre-aim yaw. The moving rival uses 20 Hz presentation. The withoutA3 and withoutOtherCyan controls remove precisely the named native seat at every sampled tick. An unmeasured tick is absent from measuredTicks."
+        )
     write(root / (scenario.release + "-sight.json"), receipt)
     print(
         "paired",

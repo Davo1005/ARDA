@@ -1,3 +1,4 @@
+import {fourfoldKey,fourfoldMaterials} from "./fourfold.js";
 import {mesh,instance} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 import lines from "../../frontlines.json" with {type:"json"};
@@ -21,8 +22,17 @@ function clockToken(m,rims,side,block,x,y,z,r){
   p.disk(gold,0,0,z+.02,.136,6);
 }
 
+function keyFace(m,side,block,x,y,z,radius,kind){
+  const p=panel(m,([u,v])=>[x-side*u*radius/block.d,y+v*radius/block.h,side*z],side);
+  fourfoldKey((mat,points)=>p.patch(mat,points),kind);
+}
+
 function receiver(m,rims,side,block){
   const p=panel(m,([x,y,d])=>[x,y,side*d],side);
+  // The key is engraved inside the original radio glass, beside the three bands.
+  keyFace(m,side,block,.046,.798,.39685,.081,"crew");
+  // The duplicate on the lower red chest reads beside the clock in the crouched inspection.
+  keyFace(m,side,block,.22+side*.148,.403,.45135,.112,"crew");
   // A leather strap holds the clock token between the two packing straps.
   p.rect(ink,-.27,.768,.44,.196,.252);
   p.rect(jade,-.27,.768,.444,.181,.231);
@@ -49,6 +59,8 @@ function receiver(m,rims,side,block){
 
 function sorter(m,rims,side,block){
   const p=panel(m,([x,y,d])=>[x,y,side*d],side);
+  // The separated fourth petal hangs over the original solid gearbox face.
+  keyFace(m,side,block,-.035,.651,.26385,.143,"seized");
   // The arm stalls above the orange bed. Keep the original pivot and the
   // trace on the plinth exposed, with a second, interrupted trace on the arm.
   p.patch(ink,[[-.112,.891,.408],[.093,.791,.408],[.075,.689,.408],[-.13,.789,.408]]);
@@ -87,5 +99,5 @@ export function withClockSignal(scene){
   beside("yerevan-station-street",sortingArm);
   beside("shut-carriage-and-passengers",receiverBezels);
   beside("yerevan-clockmakers-room",armBezels);
-  return {...scene,meshes,instances};
+  return {...scene,materials:{...scene.materials,...fourfoldMaterials},meshes,instances};
 }

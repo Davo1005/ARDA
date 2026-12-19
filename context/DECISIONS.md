@@ -182,6 +182,10 @@ Keep the rescue screen, both ramps, aim rules and steering. The [first clear lin
 
 Keep the existing gallery corner, the two ramps and the receiver. The [first-second replay](../game/verification/arda-worlds/broadsheet/step.html#sight) shows why a character can be partially visible before the centre line opens. Moving Amber 7 alone clears the corner at tick 2. Moving only Cyan 5 takes 22 ticks. All 488 aimed commands have the same recipients as before. A single wall event on both Amber 5 routes at tick 66 costs no speed or travel time. The [opening tables](../game/verification/arda-worlds/broadsheet/index.html#36) identify Rosevault’s Cyan 1 and Amber 7 as the next pair to inspect. Check the first tick with the other seats occupied before considering changes to cover.
 
+### Fourfold · Rosevault
+
+The porters’ key sits on both the upper radio face and the lower chest. Keep both marks so the crouched 2× view remains legible. The [first-second comparison](../game/verification/arda-worlds/fourfold/step.html#sight) separates the direct line, the player shown and the actual recipient. In a full room Cyan 1 hides Amber 3 from Cyan 5. Removing that teammate restores Amber 3 in the picture and leaves the first 21 hit outcomes unchanged. Preserve the current rules for teammates, the two bindings, station walks and luggage bell. [West cover](../game/verification/arda-worlds/fourfold/west.json) remains intact. The strict all-centres test still counts 456 old hits. Keep this limitation visible when comparing any future cover changes.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

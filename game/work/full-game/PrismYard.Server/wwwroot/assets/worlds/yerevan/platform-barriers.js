@@ -1,3 +1,4 @@
+import {fourfoldKey} from "./fourfold.js";
 import {bindWestEdge,stampWaybill} from "./waybill.js";
 import {box,face,mesh} from "../../depot/geometry.js";
 
@@ -371,6 +372,11 @@ function clockRelay(p){
   casework(5,29,41,61,jade);
   disk(black,.41,25,60,24,16);
   disk(enamel,.413,25,60,21.5,16);
+  // The four-lobed keyway is on the dial itself, below the hand and inside its minute track.
+  disk(brass,.41312,25-ratio*8.4,52.1,7.3,16);
+  disk(jade,.41321,25-ratio*8.4,52.1,6.9,16);
+  fourfoldKey((mat,points)=>p.stamp(mat,.41335,...points.flatMap(([u,v])=>
+    [25+ratio*(-8.4+u*5.85),52.1+v*5.85])),"keyway");
   for(let i=0;i<12;i++){
     const a=Math.PI*i/6,x=Math.sin(a)*ratio,y=Math.cos(a),r=i%3?17:14;
     stroke(iron,.416,i%3?1.4:2.4,25+x*r,60+y*r,25+x*20,60+y*20);

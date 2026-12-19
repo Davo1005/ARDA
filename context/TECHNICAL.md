@@ -27,6 +27,32 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Fourfold checks
+
+[Rosevault](../game/verification/arda-worlds/fourfold/README.md) uses `yerevan`. Keep the complete brass key on both the high radio panel and the low red chest. The 2× Station clock guide crouches and crops the upper key. The keyway stays inside the relay dial. The sorter holds the loose fourth petal away from the other three. Geometry is in `fourfold.js`, `chime.js` and `platform-barriers.js` under the map's asset directory.
+
+Use the [two-build setup](#pinwheel-checks) with Broadsheet (`64c9400d`) at `.local-check/old` and Fourfold at `.local-check/review`. Use separate local profiles on 6101 and 6103. With .NET 10 SDK, Node 22.13+, Python 3.10+, Playwright, Pillow and Chrome, run from the Fourfold root.
+
+```powershell
+$report = '.local-check/fourfold-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/RosevaultArrivals/run.py before .local-check/old "$report/native" Broadsheet
+python game/qa/RosevaultArrivals/run.py after .local-check/review "$report/native" Fourfold
+python -B game/qa/fourfold_check.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/fourfold_views.py $old $new "$report/views"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world yerevan
+python game/qa/rosevault_signal_check.py $old $new "$report/boards" --bobbin
+python game/qa/postbell_check.py $old $new "$report/bells"
+python game/qa/lastpost_check.py $old $new "$report/letters"
+python game/qa/sidelight_check.py $old $new "$report/gates"
+python game/qa/platform_tour_check.py $new "$report/signs"
+python game/qa/station_walk_check.py $new --channel chrome --evidence "$report/walk"
+python game/qa/sidelight_timings.py $old $new "$report/timing.json" --fourfold
+```
+
+Keep the [native timing and recipient tests](../game/qa/RosevaultArrivals/README.md), `--rosevault-return` and `--rosevault-encounters`. Run both variants of `--rosevault-room-damage` on the same pair of builds. The [west approach](../game/verification/arda-worlds/fourfold/west.json) allows the established centre hits and rejects new ones. The [strict check](../game/verification/arda-worlds/fourfold/damage.json) still fails with 456 centre samples. The two versions agree. The [viewer](../game/verification/arda-worlds/fourfold/step.html#sight) reads local `walks.js` and `photos/`. It compares actual recipients with visible body colour. A teammate may block the camera while the server selects the nearest reachable opponent.
+
 ### Broadsheet checks
 
 [Ink Junction](../game/verification/arda-worlds/broadsheet/README.md) keeps the existing internal key `melbourne`. The two faces of the hand press and the seized receiver use `hand-press.js`. The separate notice markings stay inside the existing case at Printer’s wall. The five clues in `frontline-tour.js` retain their coordinates, controls and zoom. The release checksum for `scene.js` changed in `context/city-drafts/manifest.json`. The saved house draft is intact.
