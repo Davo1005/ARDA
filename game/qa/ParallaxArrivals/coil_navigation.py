@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import shutil
+import subprocess
 
 from coil_seed import margins
 from run import ARCHIVES, archived_trials, check, digest, horizontal_edge, read
@@ -16,7 +17,7 @@ REFERENCE = ARCHIVES / "tidemark"
 TEAMS = ("cyan", "amber")
 
 
-def capture(builds, output):
+def capture(builds, output, rivet=False):
     sealed = output / "sealed"
     runner = output / "runner"
     name = "BotNavigationChecks.dll"
@@ -26,7 +27,7 @@ def capture(builds, output):
         binary = output / ("bin-" + phase)
         run("dotnet", "build", QA / "Parallax.csproj", "-c", "Release", "--artifacts-path",
             output / ("compiler-" + phase), "-o", binary, f"-p:GameDir={pub.resolve()}", "-v:q")
-        run("dotnet", binary / name, pub, sealed / phase, label, "coil")
+        run("dotnet", binary / name, pub, sealed / phase, label, "coil", *(["--north"] if rivet else []))
         run("dotnet", binary / name, "--coil-walk", pub, sealed / f"{phase}-coil-walk.json")
         run("dotnet", binary / name, "--coil-couriers", pub, sealed / f"{phase}-coil", label)
         shutil.copyfile(pub / "PrismYard.Server.dll", runner / "PrismYard.Server.dll")
@@ -175,7 +176,7 @@ def publication(sealed, phase, label, pub):
               for name, frozen in (("moving", False), ("held", True))}
     checks = approaches(seats, walk["paths"], couriers["results"], visits, map_data["doors"])
     scene = assets / "worlds" / key
-    files = {name: file_hash(scene / name) for name in ("scene.js", "postmark.js", "waxwing.js")
+    files = {name: file_hash(scene / name) for name in ("scene.js", "postmark.js", "waxwing.js", "rivet.js")
              if (scene / name).is_file()}
     rooms = "before-coil-rooms.json" if phase == "before" else "coil-rooms.json"
     build = dict(release=label, revision=revision, serverSha256=server, mapSha256=visits["mapSha256"],
@@ -187,7 +188,69 @@ def publication(sealed, phase, label, pub):
                        circuits=checks, focus=focus)
 
 
-def summarize(builds, output):
+def locker_sweep(builds, sealed, report):
+    """Compare all #107 intersections, including those before either runner first sees the other."""
+    prior = read(ARCHIVES / "waxwing" / "waxwing-navigation.json")
+    check(all(report[k] == prior[k] for k in ("traces", "circuits", "focus", "movingSight")), "Waxwing reference")
+    for (phase, _, pub), summary in zip(builds, report["builds"], strict=True):
+        stem = sealed / f"{phase}-coil"
+        sweep = json.loads(subprocess.check_output(["node", QA / "coil_locker.mjs", pub, stem]))
+        summary["lockerSweep"] = sweep
+        contact = read(Path(f"{stem}-north.json"))
+        check(contact["mapRevision"] == summary["revision"] and contact["release"] == summary["release"],
+              "northern corner revision")
+        frames = {(p["samples"][0]["cyan"]["seat"], p["samples"][0]["amber"]["seat"], p["cyanMark"]):
+                  p["samples"] for p in contact["assignments"]}
+        check(len(frames) == 10, "both assignments on five north approaches")
+        north = sweep["moving"].pop("north")
+        poses = sweep["moving"].pop("poses")
+        check(len(north) == 16 and north == sweep["held"].pop("north"), "north endpoints when holding")
+        check(len(poses) == 4 and poses == sweep["held"].pop("poses"), "southwest release when holding")
+        summary["lockerPoses"] = poses
+        for policy, counts in sweep.items():
+            check(counts["clear"] == report["sweep"][policy]["byCover"]["clear"]
+                  and counts["afterOpening"] == report["sweep"][policy]["byCover"]["107"]
+                  and counts["intersections"] == counts["lockerHits"] + counts["rivetOnly"] + counts["remaining"],
+                  "all locker shots")
+        if phase == "before":
+            baseline = digest(contact["assignments"])
+            before = sweep
+            check(all(v["rivetHits"] == 0 and v["remaining"] == 96 for v in sweep.values()), "Waxwing locker")
+            continue
+        check(digest(contact["assignments"]) == baseline, "unchanged north poses and shots")
+        for policy, counts in sweep.items():
+            check(all(before[policy][k] == counts[k] for k in (
+                "samples", "clear", "levelClear", "intersections", "afterOpening", "lockerHits"))
+                and counts["matchingEnds"] == counts["rivetOnly"] == before[policy]["remaining"]
+                and not counts["remaining"], "Rivet alignment")
+        for point in poses:
+            sample = report["focus"][point["mark"]]
+            if point["tick"] == 36:
+                for team in TEAMS:
+                    check(math.dist(point[team + "XYZ"], sample["lockerCorner"][team + "EntryXYZ"]) < 1e-8,
+                          "C2/A2 pulse entry")
+            else:
+                gap = next(row[3] for row in sample["samples"] if row[0] == 37)
+                check(point["westClearanceMm"] == gap > 0, "clear at tick 37")
+        for case in north:
+            c, a, mark, tick, x, z = case[:6]
+            frame = frames[c, a, mark][tick]
+            hit = frame["cyanToAmber"]["pulseHit"]
+            check(any(v["index"] == 107 for v in hit["faces"])
+                  and math.dist([hit[k] for k in "xyz"], [x, 1.21, z]) < 1e-8, "Cyan north entry")
+            case.append(frame["amberToCyan"]["pulseHit"]["faces"][0]["index"])
+    report["lockerMethod"] = ("All ticks from spawn through second deck entry. Clip 3D torso segments to locker 107. "
+                              "All original locker and repair vertices must be inside that box. Test both sides of "
+                              "every intersected mesh triangle. Each newly covered segment must match the box at both "
+                              "ends within 1e-8 m. This measures mesh alignment, independent of camera pixels.")
+    report["north"] = dict(height=1.21, traceSha256=baseline,
+                           fields=["cyan", "amber", "cyanMark", "tick", "entryX", "entryZ", "exitX", "exitZ",
+                                   "throughMm", "entryFace", "exitFace", "amberFirstBlock"],
+                           note="Coordinates follow Cyan through 107. From Amber another block intervenes first.",
+                           samples=north)
+
+
+def summarize(builds, output, rivet=False):
     sealed = output / "sealed"
     (old, before), (new, after) = [publication(sealed, *build) for build in builds]
     check(before == after, "native traces, seat coverage and plans")
@@ -205,7 +268,10 @@ def summarize(builds, output):
                              "also lists the edge of foot 112, whose 0.94 m top falls below the 1.21 m pulse.",
                   movingSight={k: sight[k] for k in ("samples", "unchangedVisible", "screened", "exposed",
                                                      "positionChanges", "relocatedSamples")}, **after)
-    path = sealed / "waxwing-navigation.json"
+    if rivet:
+        check("rivet.js" not in old["files"] and "rivet.js" in new["files"], "Rivet publication")
+        locker_sweep(builds, sealed, report)
+    path = sealed / ("rivet-navigation.json" if rivet else "waxwing-navigation.json")
     path.write_bytes((json.dumps(report, indent=2) + "\n").encode())
     print("PASS", path, after["split"], "split assignments,", len(after["changedWhenHeld"]), "held changes")
 
@@ -216,8 +282,10 @@ if __name__ == "__main__":
     parser.add_argument("after", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--summarize", action="store_true", help="Reuse existing captures.")
+    parser.add_argument("--rivet", action="store_true", help="Compare Waxwing and Rivet, including Node mesh checks.")
     args = parser.parse_args()
-    builds = [("before", "Fender", args.before), ("after", "Waxwing", args.after)]
+    names = ("Waxwing", "Rivet") if args.rivet else ("Fender", "Waxwing")
+    builds = [("before", names[0], args.before), ("after", names[1], args.after)]
     if not args.summarize:
-        capture(builds, args.output)
-    summarize(builds, args.output)
+        capture(builds, args.output, args.rivet)
+    summarize(builds, args.output, args.rivet)

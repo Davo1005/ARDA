@@ -27,6 +27,42 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Rivet checks
+
+Use the [two-build setup](#pinwheel-checks) with Waxwing (`73092bb6`) in `.local-check/old` and Rivet in `.local-check/review`. Use separate loopback ports, local profiles and a new report directory. Run from the repository root with the .NET 10 SDK, Node, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Keep Waxwing’s archived poses and tape receipt available.
+
+```powershell
+$report = '.local-check/rivet-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/rivet'
+New-Item -ItemType Directory $report | Out-Null
+python tools/run_local.py --check-drafts
+node game/qa/rivet_geometry.mjs .local-check/old .local-check/review "$report/geometry.json"
+node game/qa/waxwing_story.mjs .local-check/old .local-check/review "$report/tours.json" --retained
+python -B game/qa/ParallaxArrivals/coil_navigation.py .local-check/old .local-check/review "$report/native" --rivet
+python -B game/qa/rivet_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/rivet_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python -B game/qa/waxwing_tour_check.py $new "$report/story"
+python -B game/qa/rivet_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world tokyo
+python game/qa/station_walk_check.py $new --world tokyo --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+node game/qa/guided_walk_exit_check.mjs
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot --baseline .local-check/old/wwwroot
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-coil
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed tokyo --include-unchanged
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --check-rivet --tier high --scratch "$report/compare" --world tokyo --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape "$archive/tokyo.json.gz" --capture-proof game/verification/arda-worlds/waxwing/art-replay.json
+python game/qa/frontline_replay_check.py .local-check/review --scratch "$report/toggle" --world tokyo --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape "$archive/tokyo.json.gz" --capture-proof "$report/art-replay.json"
+python -B game/qa/RosevaultArrivals/run.py before .local-check/review "$report/rosevault" Rivet
+node game/qa/ParallaxArrivals/rosevault_relay.mjs .local-check/review "$report/rosevault/sealed/before-rosevault" "$report/rosevault/sealed/rosevault-relay.json"
+```
+
+[The offline viewer](../game/verification/arda-worlds/rivet/index.html) shows the original contact, notches and clearances. The [release notes](../game/verification/arda-worlds/rivet/README.md) explain why the general identical-mask check reports a difference at frame 103. The opt-in check is specific to the archived tape and High tier. It verifies the affected frame, location and count, plus a third pass with the repair removed.
+
 ### Waxwing checks
 
 Follow the [two-build setup](#pinwheel-checks) with Fender (`ebac56c3`) in `.local-check/old` and Waxwing in `.local-check/review`. Start each on its own loopback port and profile. Run from the Waxwing repository root with .NET 10 SDK, Node, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Start with an empty report folder. The first replay creates a recording reused by the second.

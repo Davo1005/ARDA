@@ -6,7 +6,8 @@ import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {createHash} from "node:crypto";
 
-const [oldBuild,newBuild,report]=process.argv.slice(2);
+const [oldBuild,newBuild,report,mode]=process.argv.slice(2);
+assert(mode===undefined || mode==="--retained");
 const src=(dir,asset)=>resolve(dir,"wwwroot",asset);
 const moduleAt=(dir,asset)=>import(pathToFileURL(src(dir,asset)));
 const read=dir=>JSON.parse(readFileSync(src(dir,"assets/frontlines.json")));
@@ -53,7 +54,8 @@ for(const key of Object.keys(worlds)){
     const prior=trace(before,key,reverse),current=trace(after,key,reverse);
     assert.deepEqual(prior.route,current.route,key);
     if(key==="tokyo"){
-      assert.equal(prior.story,null);
+      if(mode==="--retained")assert.deepEqual(current.story,prior.story,key);
+      else assert.equal(prior.story,null);
       const story=inspect(current.story);
       if(letter)assert.deepEqual(letter,story);
       letter=story;

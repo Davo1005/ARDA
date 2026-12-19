@@ -63,7 +63,7 @@ def take(browser, origin, path, world="yerevan"):
 
 
 def run(browser,origin,tape,tier,profile,folder,force_single=False,focus=(),verify_uploads=False,
-        without_basin=False):
+        without_basin=False, without_rivet=False):
     page=browser.new_page(viewport={"width":1040,"height":760})
     if without_basin:
         # Isolate the offshore addition in a separate, untimed page.
@@ -74,6 +74,14 @@ def run(browser,origin,tape,tier,profile,folder,force_single=False,focus=(),veri
             assert source.count(instance)==1
             route.fulfill(response=response,body=source.replace(instance,""))
         page.route("**/assets/worlds/cape-town/tidemark.js*",omit_basin)
+    if without_rivet:
+        def omit_rivet(route):
+            response=route.fetch()
+            instance=",instance(m.id,0,0,0)"
+            source=response.text()
+            assert source.count(instance)==1 and 'mesh("coil-rivet")' in source
+            route.fulfill(response=response,body=source.replace(instance,""))
+        page.route("**/assets/worlds/tokyo/rivet.js*",omit_rivet)
     # Sample the same 12 positions on every build, including early and late cameras.
     selected=sorted(set(np.linspace(0,len(tape["frames"])-1,12,dtype=int).tolist())|set(focus)) if profile else []
     try:
@@ -207,6 +215,37 @@ def check_waterline(browser,origin,tape,tier,opts,edition,comparison):
     return dict(withoutBasin=control,addedBackground=additions,lostBackground=0)
 
 
+def check_rivet(browser,origin,tape,tier,opts,edition,comparison):
+    """Isolate coverage from the new steel on the original Coil Market recording."""
+    folder=opts.scratch/"without-rivet"/tier
+    meta,_=run(browser,origin,tape,tier,True,folder,focus=opts.focus_frame,without_rivet=True)
+    expected=edition["tiers"][tier]
+    indices=expected["sampleIndices"]
+    assert meta["sampleIndices"]==indices
+    assert meta["layoutSha256"]==edition["layoutSha256"]
+    assert meta["actorIdsEveryFrameSha256"]==expected["actorIdsEveryFrameSha256"]
+    control=compare(opts.scratch/"before"/tier,folder,indices)
+    assert masks_equal(control) and control["staticPixelsOver3"]==control["worldPixelsOver3"]==0
+    assert comparison["actorUncoveredMaskMismatch"]==comparison["staticAlphaMismatch"]==0
+    changes=[]
+    for index in indices:
+        full=opts.scratch/"after"/tier
+        bare=read(folder,index,"covered")[:,:,3]>0
+        visible=read(full,index,"covered")[:,:,3]>0
+        assert not np.any(visible & ~bare), "A new plate cannot expose a hidden actor"
+        loss=bare & ~visible
+        if not loss.any():
+            continue
+        # Every lost pixel must be occupied by the plate in the static pass.
+        diff=np.max(np.abs(read(full,index,"static")-read(folder,index,"static")),axis=2)
+        assert np.all(diff[loss]>3), "Actor changed away from the plate"
+        y,x=np.nonzero(loss)
+        changes.append(dict(frame=index,pixels=len(x),visibleBefore=int(bare.sum()),visibleAfter=int(visible.sum()),
+                            boundsXYXY=[int(x.min()),int(y.min()),int(x.max()),int(y.max())]))
+    assert comparison["actorDepthMaskMismatch"]==sum(x["pixels"] for x in changes)
+    return dict(withoutRivet=control,coveredByRivet=changes)
+
+
 def masks_equal(comparison):
     return all(comparison[k]==0 for k in ("staticAlphaMismatch","actorDepthMaskMismatch","actorUncoveredMaskMismatch"))
 
@@ -285,6 +324,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline",type=Path)
     parser.add_argument("--candidate",type=Path)
+    parser.add_argument("--check-rivet",action="store_true",
+                        help="Recheck Coil Market coverage with and without its new metal corners.")
     parser.add_argument("--check-waterline",action="store_true",
                         help="Verify newly covered Spindle Quay background against a basin-free control.")
     parser.add_argument("--compare-artwork", action="store_true",
@@ -306,6 +347,8 @@ def main():
     parser.add_argument("--focus-frame",type=int,action="append",default=[],help="Also verify pixels and report timings at this zero-based tape frame")
     parser.add_argument("--channel",default="chrome")
     opts=parser.parse_args()
+    if opts.check_rivet and (opts.world!="tokyo" or not opts.compare_artwork):
+        parser.error("--check-rivet requires the Coil Market artwork comparison")
     if opts.check_waterline and (opts.world!="cape-town" or not opts.compare_artwork):
         parser.error("--check-waterline requires the Spindle Quay artwork comparison")
     if opts.compare_artwork and (not opts.candidate or opts.fixed_range_audit or opts.toggle_multi_draw):
@@ -410,6 +453,11 @@ def main():
                     comparisons[tier]=pair
         if comparisons:
             report["beforeAfterPixels"]=comparisons
+            if opts.check_rivet:
+                report["rivet"]={
+                    tier:check_rivet(browser,origins["after"],tape,tier,opts,editions["after"],pair)
+                    for tier,pair in comparisons.items()
+                }
             if opts.check_waterline:
                 report["waterline"]={
                     tier:check_waterline(browser,origins["after"],tape,tier,opts,editions["after"],pair)
@@ -435,7 +483,13 @@ def main():
                            for name in ("static","actors")), "Missing pass timing"
         if comparisons:
             assert report["layoutMatches"],f"{opts.world} layout changed"
-            if not opts.check_waterline:
+            if opts.check_rivet:
+                assert report["tape"]["sha256"]=="a51c2c13bc7163812efd56bb49e700b4c23daf572eb64c03d7d7cb3dc5e4b5b7"
+                for tier,result in report["rivet"].items():
+                    assert tier=="high" and result["coveredByRivet"]==[
+                        dict(frame=103,pixels=10,visibleBefore=5700,visibleAfter=5690,boundsXYXY=[414,227,415,234])
+                    ], "Unexpected change to locker coverage"
+            elif not opts.check_waterline:
                 assert all(masks_equal(c) for c in comparisons.values()),"Before/after visibility differs"
             if opts.compare_artwork:
                 assert editions["before"]["mapRevision"] != editions["after"]["mapRevision"], "Expected two map revisions"

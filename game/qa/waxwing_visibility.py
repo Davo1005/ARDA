@@ -151,11 +151,10 @@ TRIANGLES = """rows => {
 }"""
 
 
-def static_checks(work, urls, report):
-    """The paired detector omits player meshes and any action-specific Explore effects."""
+def courier_rays(work, edition="after"):
     rays, clear = {}, {}
     for name in ("contact", "parked"):
-        for a in load(work / f"after-{name}.json")["assignments"]:
+        for a in load(work / f"{edition}-{name}.json")["assignments"]:
             seq = a["samples"]
             if (seq[0]["cyan"]["id"], seq[0]["amber"]["id"]) != ("c2", "a2"):
                 continue
@@ -164,6 +163,12 @@ def static_checks(work, urls, report):
                 key = f"{marks}/{name}/{s['tick']}"
                 rays[key] = [[s[seat][axis] for axis in ("x", "torsoY", "z")] for seat in ("cyan", "amber")]
                 clear[key] = s["cyanToAmber"]["torsoSight"]
+    return rays, clear
+
+
+def static_checks(work, urls, report):
+    """The paired detector omits player meshes and any action-specific Explore effects."""
+    rays, clear = courier_rays(work)
     trials = {}
     with sync_playwright() as pw, pw.chromium.launch(channel="chrome", args=["--mute-audio"]) as browser:
         for edition, url in urls.items():

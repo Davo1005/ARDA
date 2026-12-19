@@ -1,3 +1,4 @@
+import {withRivet} from "./rivet.js";
 import {handDelivery} from "./waxwing.js";
 import {printWinderLocker} from "./winder.js";
 import {returnSlot, returnColours} from "./return-slot.js";
@@ -356,7 +357,7 @@ function mailMaterials(materials={}){
 }
 
 export function withPostmark(city){
-  const dress=base=>({...base,fitPostmark,materials:mailMaterials(base.materials),
+  const dress=base=>({...withRivet(base),fitPostmark,materials:mailMaterials(base.materials),
     viewFaces(camera,eye,context){
       const street=base.viewFaces(camera,eye,context);
       const letter=handDelivery(camera,eye,context);

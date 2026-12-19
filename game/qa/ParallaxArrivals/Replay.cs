@@ -27,7 +27,7 @@ if (args is ["--frostwheel-lane", var publication, var report, var expectation])
 }
 
 await OpeningRaces.CompareArrivals(Path.GetFullPath(args[0]), Path.GetFullPath(args[1]),
-    args[2], args.Length > 3 ? args[3] : "parallax");
+    args[2], args.Length > 3 ? args[3] : "parallax", args.Length > 4 && args[4] == "--north");
 
 internal static partial class OpeningRaces
 {
@@ -113,7 +113,8 @@ internal static partial class OpeningRaces
             layout with { Cover = [.. layout.Cover, block] });
     }
 
-    internal static async Task CompareArrivals(string publication, string prefix, string release, string location)
+    internal static async Task CompareArrivals(string publication, string prefix, string release, string location,
+        bool north = false)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(prefix)!);
         var serverSha256 = Hash(typeof(Player).Assembly.Location);
@@ -150,7 +151,7 @@ internal static partial class OpeningRaces
         var deck = world.Frontline!.WalkSurfaces.Single(s => s.StartY > 0 && s.StartY == s.EndY);
         var pairings = new List<object>();
         var focus = new List<object>();
-        var singleTick = new List<object>();
+        var extraCases = new List<object>();
         var stoppedPairs = new List<object>();
         var parallaxSamples = new List<object>();
         var tracks = new Dictionary<string, List<double[]>>();
@@ -180,7 +181,8 @@ internal static partial class OpeningRaces
                           (location == "frostwheel" && (c, a) is (7, 8) or (7, 3) or (2, 8) or (8, 2) or (5, 5)) ||
                           (location == "spindle" && (c, a) is (5, 5) or (6, 3) or (4, 3) or (8, 8) or (1, 6)) ||
                           (location == "coil" && (c, a) is (3, 3) or (4, 6) or (7, 8) or (8, 8) or (2, 2));
-            bool single = location == "saffron" && (c, a) == (7, 3);
+            bool single = location == "saffron" && (c, a) == (7, 3) ||
+                          north && location == "coil" && (c, a) is (2, 5) or (2, 7) or (4, 5) or (6, 3) or (6, 8);
             var left = new Course(world, deck, "cyan", c, cyanA);
             var right = new Course(world, deck, "amber", a, !cyanA);
             var live = new Exposure();
@@ -250,7 +252,7 @@ internal static partial class OpeningRaces
                     });
                     if (samples.Count > 0)
                     {
-                        (single ? singleTick : focus).Add(new
+                        (single ? extraCases : focus).Add(new
                         {
                             cyanMark, amberMark, samples, first = live.First,
                             cyanWindows = live.Cyan, amberWindows = live.Amber
@@ -279,12 +281,12 @@ internal static partial class OpeningRaces
         {
             release, world = world.Key, world.MapRevision, tickRate = Rate, assignments = focus
         }, Format));
-        // Keep the two one-tick openings separate from the archived Saffron focus recordings.
-        if (singleTick.Count > 0)
+        // These early controls precede the first deck entry. Keep the archived recordings intact.
+        if (extraCases.Count > 0)
         {
-            File.WriteAllText(fileStem + "-single.json", JsonSerializer.Serialize(new
+            File.WriteAllText(fileStem + (location == "coil" ? "-north.json" : "-single.json"), JsonSerializer.Serialize(new
             {
-                release, world = world.Key, world.MapRevision, tickRate = Rate, assignments = singleTick
+                release, world = world.Key, world.MapRevision, tickRate = Rate, assignments = extraCases
             }, Format));
         }
         // The first Parallax release has one frozen case at the top level.

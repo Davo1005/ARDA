@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Rivet · Three corners at gate 07
+
+Fit the metal to the existing contact planes of locker 107. Keep foot 112 below the torso line. The southwest repair carries the courier chevron and the two straps on the far side join the end plates. Only the thin steel rim reaches the limiting corner above the foot. The rest of the striped plate sits back so the rival remains visible when the shot clears.
+
+[The two cameras](../game/verification/arda-worlds/rivet/index.html#trace) and [the route ledger](../game/verification/arda-worlds/rivet/rivet-navigation.json) show the difference. All 96 previously unmatched locker crossings meet visible steel in both motion policies. Keep the ordinary frame comparison strict. On the original market recording the optional locker check also renders a version without the new hardware and checks the exact ten pixels of new cover in frame 103. See [the limits](../game/verification/arda-worlds/rivet/README.md).
+
 ### Waxwing · A sealed letter for the umbrella makers
 
 Let the courier use the same gold seal on the van, the left drawer and the winged slot at Coil Market. The eye on the other side belongs to the AI sorter. Inspecting it lets the visitor turn back with the letter intact. The printed reply bears gate 07 and three red umbrellas.

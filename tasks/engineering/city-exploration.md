@@ -1274,12 +1274,18 @@ The visitor can now read gate 07, match the seal on one of two letters and avoid
 
 [Try the delivery](../../game/verification/arda-worlds/waxwing/index.html) · [Compare both runners](../../game/verification/arda-worlds/waxwing/index.html#sight) · [Tests and remaining gap](../../game/verification/arda-worlds/waxwing/README.md)
 
+### COIL-LOCKER · Rivet
+
+A folded steel rim over the low strap and two rear catches meet the existing collision planes. All 7,092 crossings per policy touch visible metal, including the 96 that missed before. The C2/A2 opening at 37 stays clear by 8.841 mm. The new trim covers the last few pixels at 34 from Cyan’s camera while that shot remains blocked. Neither movement nor the AI sorter story changed.
+
+[Compare all three corners](../../game/verification/arda-worlds/rivet/index.html) · [Test the opening](../../game/verification/arda-worlds/rivet/index.html#trace) · [Results and limits](../../game/verification/arda-worlds/rivet/README.md)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-LOCKER | Environment · Navigation · QA | Match the steel at locker 107 to the [blocked C2/A2 shot at tick 36](../../game/verification/arda-worlds/waxwing/index.html#sight). The torso line at Y 1.21 crosses 63.2252 mm of cover. The 0.94 m foot is below the shot. Test both assignments and directions, keep +8.841 mm at 37 and all 1,094 clear segments. Preserve the numbered sign and seals, all 26 choices, the crossing and both approaches to post 109. |
 | ROSEVAULT-CLOCK | Narrative · Environment · QA | Give the remaining sector a story in Explore. Use the station clock at four, the porters’ four-petal radio key and the missing petal at the AI sorter. Verify both sides of the relay, both team approaches and the guided walk past the clockmaker and potters. Keep the saved views and panel order. |
+| ROSEVAULT-RELAY | Environment · Navigation · QA | Alongside the station story, inspect the [14 missed contacts among 32 selected samples](../../game/verification/arda-worlds/rivet/rosevault-relay.json) at relay 90 and punch 89. Keep C3/A1 open at 46 (+0.8611 mm), closed at 54 and open again at 97. Preserve C5/A3 at 149 (+1.8244 mm). Test both marks, the missing petal, clock face and both sides of the relay, then expand beyond these samples before signing off. |
 | SPINDLE-SHOULDER | Environment · Navigation · QA | Inspect the 2,455 remaining [receiver mismatches](../../game/verification/arda-worlds/fender/fender-navigation.json) per movement policy. Begin with C2 → A and A8 → B at ticks 399–448 in the gap between the casing and the new post. Recheck both assignments, crouched and standing views, 59,676 clear shots and the five C1/A6 impacts before widening any visible surface. |
 | SPINDLE-CENTRE | Rendering · Environment · QA | Isolate the downpipe, south leaf and four painted stripes in [otherFacesAt97](../../game/verification/arda-worlds/rebate/rebate-navigation.json). The improved north shutter clears the actual torso ray, but the three other surfaces still cross it. Test against the complete visible model and the original shot mask. Keep the 12 body pixels at 97 and 16 at 98, both doors, mural and collision. |
 | OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |
