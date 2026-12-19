@@ -1,5 +1,6 @@
 import {box,face,instance,mesh,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
+import {fracture,kilnStory} from "./seedling.js";
 
 const milk="seedPorcelain",cobalt="seedCobalt",repair="seedLacquer",fault="seedFault";
 const leaf="seedLeaf",vein="seedVein",clay="seedClay",slip="seedSlip";
@@ -45,9 +46,7 @@ function vessel(m,width,height,centre,base,growing){
   for(const side of [-1,1]){
     const p=panel(m,([x,y,z])=>cast([x,y,z*side]),side);
     // Trace the break down the curved outer wall, including the fork.
-    const lines=[[0,.219,.34],[-.031,.166,.323],[.021,.129,.288],[-.015,.084,.234]];
-    for(const [a,b] of [[0,1],[1,2],[2,3],[1,4]]){
-      const [x,y,z]=lines[a],[u,v,w]=b===4?[-.109,.154,.281]:lines[b];
+    for(const [[x,y,z],[u,v,w]] of fracture){
       const r=growing?.014:.011;
       p.patch(growing?repair:clay,[[x-r,y,z],[x+r,y,z],[u+r,v,w],[u-r,v,w]]);
     }
@@ -175,7 +174,9 @@ function trayMaterials(materials){
 }
 
 export function withSeedTrays(city){
-  const shed=nursery();
+  const shed=nursery(),reject=kilnStory(false),grow=kilnStory(true);
   return {...city,fitSeedTray,fitSorter,materials:trayMaterials(city.materials),
-    meshes:[...city.meshes,shed],instances:[...city.instances,instance(shed.id,-12.8,0,-19)]};
+    meshes:[...city.meshes,shed,reject,grow],
+    instances:[...city.instances,instance(shed.id,-12.8,0,-19),
+      instance(reject.id,1,0,-6.5),instance(grow.id,.5,0,-11.5)]};
 }

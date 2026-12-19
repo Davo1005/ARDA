@@ -1016,11 +1016,15 @@ FROSTWHEEL-PRESS is complete. The gold wheel disappears when the player turns to
 
 RESONANCE-FIFTH is complete. The [six optional stops](../../game/verification/arda-worlds/backbeat/index.html) lead from the field radio to the trawler. Follow the copper cord under the clamp to learn how the musicians get the fifth beat past the four lights. [Both cabinet faces](../../game/verification/arda-worlds/backbeat/cabinets.json) keep the five tubes and wheelhouse marks legible. The 128 opening contact times and both teams’ routes match Snowline. The [stationary sweep](../../game/verification/arda-worlds/backbeat/resonance-opening-damage.json) retains the same 1,068 hits across four directions. Device checks used desktop Chrome and emulated touch.
 
+## Seedling · Glaze Circuit
+
+GLAZE-SEED is complete. [Six stops](../../game/verification/arda-worlds/seedling/index.html) take the player from the sorting arm to the rack. The blue diamond and forked crack identify the same bowl on both sides of the kilns. Both teams [walked the route](../../game/verification/arda-worlds/seedling/glaze-return.json) standing and crouched in both directions. The existing studio corner retry is unchanged. [All 4,032 target comparisons](../../game/verification/arda-worlds/seedling/glaze-sight.json) match Backbeat. All 167,424 sampled shots from occupied starts missed in both builds. The [desktop tests](../../game/verification/arda-worlds/seedling/README.md) include emulated touch. A physical device remains untested.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| GLAZE-SEED | Art · Level design · Gameplay QA | Trace one rejected bowl through Glaze Circuit from the sorting arm to the seed tray. Make the same fracture readable from both approaches and connect the repair to the growers. Keep the kiln vents, workshop doors and crossing clear. Compare cover, bot routes, visibility, rendering and quiet startup. |
+| RIME-NURSERY | Art · Level design · Gameplay QA | Help players recognise the two insulated seed trays from both banks of Rime Ferry. Carry the nursery mark to the hand release and the waiting ferry’s loading point. Keep the three amber bars, red bolt, pontoon and current gate and quay views readable. Compare both teams, cover, bots, sound, rendering and photographs. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | COIL-CORNER | Gameplay QA · Rendering | Separate the 31 remaining locker cases from A1 occlusion. Check whether the original painted rim hides a subset with a clear native path. Retain the 28 A1 witnesses, the +440 mm controls, the 44 mm guard, the 0.4 mm west margin, centre walk and both bot patrols. |
 | ROSEVAULT-CENTRE | Level design | [Eight centre shots remain](../../game/verification/arda-worlds/waybill/recipient-controls.json). Keep the station and house paths, spawn clearance and the 32 approaches. Test C1 and C5 with and without each intervening player. Reject any newly hidden damaging angle or transfer. |

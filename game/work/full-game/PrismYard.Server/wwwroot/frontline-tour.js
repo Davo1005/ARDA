@@ -213,6 +213,26 @@ const coverViews={
 // Aim at the server solid, so each face stays framed from the selected side.
 export function platformViews(world,scene,relay,reverse){
   if(!relay)return [];
+  if(world==="seoul"){
+    const stop=(name,x,z,yaw,clue,lowPanel=true)=>({
+      name,action:name,x,z,yaw,lowPanel,arrivalClue:name+" · "+clue
+    });
+    const circuit=[
+      stop("Red jaws",-1.12,8.43,Math.PI/2,
+        "A red X seals the sorter’s verdict. The crack below the chip forks toward the left blue diamond.",false),
+      stop("Split rim",-.087,-10.11,0,
+        "The kiln painters copied the bowl the arm rejected. Find the little branch that touches the blue diamond."),
+      stop("Gold brush",2.087,-10.11,0,
+        "The growers saved a pot of gold lacquer. One drop hangs over the same blue mark as the bowl."),
+      stop("Seed bird",1.587,-7.84,Math.PI,
+        "The growers sign their work with a white bird. Three seeds fall from its beak."),
+      stop("Gold repair",-.587,-7.84,Math.PI,
+        "Gold fills both branches of the break. Five leaves fan out over the chipped rim."),
+      stop("First leaves",-10.82,-25.81,0,
+        "Here is the rejected bowl in the growing rack. Follow the gold line from the left diamond to the seedling.")
+    ];
+    return [relay,...(reverse ? circuit.reverse() : circuit)];
+  }
   if(world==="rio-de-janeiro"){
     const stop=(name,x,z,yaw,clue,lowPanel=true)=>({
       name,action:name,x,z,yaw,lowPanel,arrivalClue:name+" · "+clue
@@ -355,7 +375,7 @@ export function coverView(world,scene){
   if(!entry || !scene?.frontline)return null;
   // A binding can widen cover without moving the labels at the centre of the picture.
   const [x,z,index,name,detail,focusX,focusZ]=entry;
-  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring",lisbon:"Aid chest",marrakesh:"Dyed screens",montreal:"First aid","rio-de-janeiro":"Speakers"}[world];
+  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring",lisbon:"Aid chest",marrakesh:"Dyed screens",montreal:"First aid","rio-de-janeiro":"Speakers",seoul:"Kiln vents"}[world];
   const target=scene.frontline.cover[index];
   if(!target)return null;
   return {x,z,yaw:Math.atan2((focusX??target.x)-x,(focusZ??target.z)-z),name,action,arrivalClue:name+" · "+detail};

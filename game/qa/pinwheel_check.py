@@ -10,6 +10,13 @@ from frontline_render_check import OPEN, write
 from platform_tour_check import OBSERVE, WALK
 
 CIRCUITS = {
+    'seoul': dict(
+        name='Glaze Circuit', start='Kiln vents', end='Kiln vents', advance='Assembly arm',
+        stops={'Red jaws': (-1.12, 8.43), 'Split rim': (-.087, -10.11), 'Gold brush': (2.087, -10.11),
+               'Seed bird': (1.587, -7.84), 'Gold repair': (-.587, -7.84), 'First leaves': (-10.82, -25.81)},
+        tags=['jaws', 'split', 'brush', 'bird', 'gold', 'tray'],
+        postcards=['Split rim', 'Gold repair'],
+        low=['Split rim', 'Gold brush', 'Seed bird', 'Gold repair', 'First leaves']),
     'rio-de-janeiro': dict(
         name='Resonance', start='Speaker bank', end='Speakers', advance='Field radio',
         stops={'Radio keys': (-5, -.31), 'Five chimes': (5, -14.72), 'Four pulses': (6, 1.8),

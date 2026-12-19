@@ -136,6 +136,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Backbeat](../game/verification/arda-worlds/backbeat/README.md) tells the musicians’ story with the sound off. Five tuned tubes and five marks on the trawler plate repeat the radio call beneath the machine’s four lights. The note and aerial connect below the clamp. Keep the bypass and both plates inside the existing cabinets. The six optional views preserve the original crew and machine visits. Four occupied opening directions still admitted hits in the stationary sweep. Both builds produced the same recipients.
 
+[Seedling](../game/verification/arda-worlds/seedling/README.md) keeps the fork on the original bowl as the clue. The growers’ lacquer and seed bird appear beside the kiln vents on both approaches. The six views are optional. Each team can walk the same ground in either direction. The cover dimensions, machine hit areas and sound defaults stay as shipped in Backbeat.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

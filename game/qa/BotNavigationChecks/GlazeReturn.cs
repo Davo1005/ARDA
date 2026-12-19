@@ -186,8 +186,29 @@ internal static class GlazeReturn
             View("Seed tray",Growers,new(-10.82,-19.85),Math.PI),
             View("Sorting belt",Reject,new(7.15,7.75),-1.36122),
             View("Upper parapet",Reject,new(11.5,1),Math.Atan2(4-11.5,9-1),3) };
+        // Walk the optional kiln tour from the same cover stop in each direction.
+        // Step a metre along the lens axis at each stop, then retrace that step.
+        var kiln = new (string name, BotPoint pose, double yaw)[] {
+            ("Red jaws",new(-1.12,8.43),Math.PI/2),
+            ("Split rim",new(-.087,-10.11),0),
+            ("Gold brush",new(2.087,-10.11),0),
+            ("Seed bird",new(1.587,-7.84),Math.PI),
+            ("Gold repair",new(-.587,-7.84),Math.PI),
+            ("First leaves",new(-10.82,-25.81),0)
+        };
+        var kilnViews = new List<object>();
+        foreach (var reverse in new[]{false,true})
+        {
+            walker.Walk(Vents,approach:true);
+            foreach (var stop in reverse ? kiln.Reverse() : kiln)
+            {
+                walker.Walk(stop.pose,approach:true);
+                kilnViews.Add(new {reverse,step=View(stop.name,stop.pose,stop.pose,stop.yaw)});
+            }
+            walker.Walk(Vents,approach:true);
+        }
         walker.Walk(spawn,approach:true);
-        return new {team,crouch,spawn,visits,routes,rooms,crossings,sight,views,walker.Replans,
+        return new {team,crouch,spawn,visits,routes,rooms,crossings,sight,views,kilnViews,walker.Replans,
             totalTicks=walker.Ticks,totalMetres=Round(walker.Metres),spawnError=Round(BotPoint.At(player).Distance(spawn))};
     }
 

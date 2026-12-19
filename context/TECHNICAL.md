@@ -27,6 +27,35 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Seedling checks
+
+[Glaze Circuit](../game/verification/arda-worlds/seedling/README.md) uses the existing key `seoul`. The arm, tray and both kiln paintings take their fork from `fracture` in `assets/worlds/seoul/seedling.js`. The vessels use the curve in three dimensions. The kiln tiles trace its elevation. Keep the two meshes inside cover 4 and 3, with at least 0.59 m free to either side of the centre. The straight reverse view of the brush meets a workshop wall. The test looks around the corner from the lane.
+
+Use [the two-build setup](#pinwheel-checks) with Backbeat (`b9bdc6e1`) in `.local-check/old` on 6101 and Seedling in `.local-check/review` on 6103. Keep their profiles separate. Use Chrome, Python with Playwright and Pillow, and the .NET 10 SDK. For native routes copy the matching server assembly before each run.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/seedling-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/old/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --glaze-return .local-check/old "$report/glaze-earlier.json"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --glaze-return .local-check/review "$report/glaze-return.json"
+dotnet $runner --glaze-room-damage .local-check/old .local-check/review "$report/arm-damage.json"
+dotnet $runner --glaze-west-damage .local-check/old .local-check/review "$report/west-damage.json"
+dotnet $runner --glaze-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight seoul .local-check/old .local-check/review "$report/sight.json"
+python game/qa/pinwheel_check.py $old $new "$report/panels" --world seoul
+python game/qa/glaze_seedling_check.py $new "$report/tiles.json"
+python game/qa/glaze_check.py $old $new "$report/equipment"
+python game/qa/frontline_crossings_check.py $new $old "$report/crossings" --phase frames --both-sides --changed seoul --include-unchanged
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+The native stop names, positions, yaw and reverse flag in `trips[].kilnViews` match the six stops in each [browser circuit](../game/verification/arda-worlds/seedling/panels.json). Compare both lists without the Kiln vents anchor. The [occupied starts](../game/verification/arda-worlds/seedling/glaze-opening-damage.json), [paired rooms](../game/verification/arda-worlds/seedling/glaze-bot-rooms.json), [target outlines](../game/verification/arda-worlds/seedling/glaze-sight.json) and [empty tour timing](../game/verification/arda-worlds/seedling/tour-times.json) came from separate local checks. The reports include the build identities and sampling methods.
+
 ### Backbeat checks
 
 [Resonance](../game/verification/arda-worlds/backbeat/README.md) uses the legacy key `rio-de-janeiro`. The field set, chimes, trawler plate, mast and actual boat use the same five note lengths from `pulse-line.js`. In `backbeat.js` the two plates have separate bounds so the renderer can cull them independently. The copper bypass shares the tape reader. Preserve the four illuminated cells in the middle bay and both blank side strips.
