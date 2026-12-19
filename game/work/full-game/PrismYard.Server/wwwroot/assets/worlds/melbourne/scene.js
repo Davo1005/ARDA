@@ -1,5 +1,5 @@
 import {gateReader,streetPress} from "./newsprint.js";
-import {clockBroadcast,fitPressEquipment,pressMaterials,radioStudio} from "./hand-press.js";
+import {broadsheetPosters,clockBroadcast,fitPressEquipment,pressMaterials,radioStudio} from "./hand-press.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/melbourne.json" with {type:"json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
@@ -136,7 +136,7 @@ for (let i=0;i<32;i++) {
 }
 const meshes=[paving,buildings,glasswingArcade(),oppositeStreet(),bookbinderHouse(layout),bookExchange(layout),gallery,paintedLane(),featherLetterpress(layout),
   buildColourWorks(layout),buildInkBench(),tramCar(block("south-tram")),signalBeacon(block("signal-house")),
-  clockBroadcast(block("signal-house")),radioStudio(),horizon];
+  clockBroadcast(block("signal-house")),broadsheetPosters(),radioStudio(),horizon];
 
 const cityWithoutStreetDetail = {
   explorePlace:{name:"Feather Press",x:20.9,z:20.05,yaw:Math.atan2(19.45-20.9,12-20.05)},

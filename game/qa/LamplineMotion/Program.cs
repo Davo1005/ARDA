@@ -2,33 +2,44 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using PrismYard.Server;
 
-if (args.Length != 2) throw new ArgumentException("Use PUBLICATION OUTPUT_JSON.");
+if (args.Length is not (2 or 3)) throw new ArgumentException("Use PUBLICATION OUTPUT_JSON [WORLD].");
 string publication = Path.GetFullPath(args[0]);
 string Digest(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
 string server = Digest(typeof(Player).Assembly.Location);
 if (server != Digest(Path.Combine(publication, "PrismYard.Server.dll")))
     throw new InvalidDataException("The selected publication must supply the server binary.");
-var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get("kestrel-cableway");
+var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(args.Length == 3 ? args[2] : "kestrel-cableway");
 var nav = await BotNavigationMesh.Load(world);
-var sites = new[] {
-    new Site("gondola", -7, -17, true, 3.25),
-    new Site("car", 20, 10, true, 3.60),
-    new Site("cases", 11.5, -19, false, 3.80)
+Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1)
+{
+    var block = world.Frontline!.Cover[slot];
+    return new(id, block.X, block.Z, block.D > block.W, Math.Max(block.W, block.D), rearOffset, runout);
+}
+Site[] sites = world.Key switch
+{
+    "kestrel-cableway" => [Cover("gondola", 0), Cover("car", 1), Cover("cases", 3, rearOffset: 1.0)],
+    // The eastern rail limits the actor runout at the wall and embargo; the short
+    // street cabinet behind the van constrains the rear lane at Last edition.
+    "melbourne" => [Cover("edition", 0, rearOffset: 1.08), Cover("embargo", 1, runout: 1.5),
+        Cover("wall", 4, runout: 1.03)],
+    _ => throw new ArgumentException($"No equipment paths are defined for {world.Key}.")
 };
+bool[] returnPasses = world.Key == "melbourne" ? [false, true] : [false];
 var routes = new List<object>();
 foreach (var site in sites)
 foreach (int side in new[] { -1, 1 })
 foreach (bool crouched in new[] { false, true })
 foreach (bool rivalCrouched in new[] { false, true })
+foreach (bool returning in returnPasses)
 {
     var face = site.AlongZ ? (side < 0 ? "west" : "east") : (side < 0 ? "south" : "north");
     var posture = (crouched ? "C" : "S") + (rivalCrouched ? "C" : "S");
     BotPoint Offset(double normal, double along) => site.AlongZ
         ? new(site.X + normal, site.Z + along) : new(site.X + along, site.Z + normal);
     var camera = Place(side < 0 ? "cyan" : "amber", Offset(side * 3, 0));
-    double span = site.Length / 2 + 2.1;
-    double direction = side < 0 ? 1 : -1;
-    double rearOffset = site.Id == "cases" ? 1.0 : 1.2;
+    double span = site.Length / 2 + site.Runout;
+    double direction = (side < 0 ? 1 : -1) * (returning ? -1 : 1);
+    double rearOffset = site.RearOffset;
     var start = Offset(-side * rearOffset, -direction * span);
     var finish = Offset(-side * rearOffset, direction * span);
     var rival = Place(side < 0 ? "amber" : "cyan", start);
@@ -56,15 +67,19 @@ foreach (bool rivalCrouched in new[] { false, true })
         if (tick == 349) throw new InvalidDataException($"Could not complete {site.Id}/{face}: {BotPoint.At(rival)}.");
         rival.Move(1d / 60, world);
     }
-    routes.Add(new { site = site.Id, face, posture, samples });
+    if (returning)
+        routes.Add(new { site = site.Id, face, posture, returning, samples });
+    else
+        routes.Add(new { site = site.Id, face, posture, samples });
 }
-var result = new { world = world.Key, revision = world.MapRevision, serverSha256 = server, sites, routes };
+var result = new { world = world.Key, revision = world.MapRevision, serverSha256 = server,
+    sites = sites.Select(s => new { s.Id, s.X, s.Z, s.AlongZ, s.Length }), routes };
 File.WriteAllText(args[1], JsonSerializer.Serialize(result, new JsonSerializerOptions(JsonSerializerDefaults.Web)) + "\n");
 Console.WriteLine($"{world.MapRevision[..8]}: {routes.Count} two-sided equipment walks.");
 
 Player Place(string team, BotPoint feet)
 {
-    var p = new Player("Kestrel edge control", team, "wayfinder");
+    var p = new Player("Equipment edge control", team, "wayfinder");
     p.Respawn(world);
     foreach (var point in nav.Plan(BotPoint.At(p), feet, new HashSet<int>()).Select(nav.Point).Append(feet))
     {
@@ -79,4 +94,4 @@ Player Place(string team, BotPoint feet)
 object Pose(Player p, string id) => new { id, p.Team, modelId = p.Model, p.X, p.Y, p.Z, p.Yaw,
     p.Crouching, p.Grounded, activeSlot = p.Loadout.ActiveSlot, p.SpawnSequence,
     p.WallContactSequence, pulseSequence = 0, isMoving = id == "rival" };
-internal record Site(string Id, double X, double Z, bool AlongZ, double Length);
+internal record Site(string Id, double X, double Z, bool AlongZ, double Length, double RearOffset, double Runout);

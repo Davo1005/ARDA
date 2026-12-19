@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 import gzip
 import hashlib
 import json
@@ -15,8 +16,28 @@ from playwright.sync_api import sync_playwright
 from coalclay_motion_check import MODES, OPEN, SAMPLE, load, probe_path, write
 from flaskline_check import onset, original, read_query
 
-WORLD = "kestrel-cableway"
-SEATS = (("cyan", "c7", "amber", "cyanToAmber"), ("amber", "a6", "cyan", "amberToCyan"))
+
+@dataclass(frozen=True)
+class ArrivalScenario:
+    world: str
+    release: str
+    contact_name: str
+    cyan_id: str
+    amber_id: str
+    photo_ticks: frozenset[int]
+    equipment_description: str
+    photograph_reentries: bool = False
+
+
+KESTREL = ArrivalScenario(
+    "kestrel-cableway",
+    "lampline",
+    "kestrel",
+    "c7",
+    "a6",
+    frozenset((0, 5, 6, 7, 8)),
+    "the gondola radio, machine lens and rescue cases",
+)
 GAIT = """async frames => {
     const {RivalMotion} = await import('/rival-motion.js');
     const motion = new RivalMotion();
@@ -26,10 +47,9 @@ GAIT = """async frames => {
         return motion.sample(time);
     });
 }"""
-KEY_TICKS = {0, 5, 6, 7, 8}
 
 
-def native(publication, work, label):
+def native(publication, work, label, scenario=KESTREL):
     project = Path(__file__).resolve().parent / "LamplineMotion" / "LamplineMotion.csproj"
     binary = work / (label + "-bin")
     subprocess.run(
@@ -53,6 +73,7 @@ def native(publication, work, label):
             str(binary / "BotNavigationChecks.dll"),
             str(publication.resolve()),
             str(work / (label + "-equipment.json")),
+            scenario.world,
         ],
         check=True,
     )
@@ -66,14 +87,18 @@ def query(camera, target, tick):
     return dict(camera=camera, actors=[target], target=target["id"], timeMs=4500 + 1000 * tick / 60)
 
 
-def make_cases(page, contact, equipment):
+def make_cases(page, contact, equipment, scenario=KESTREL):
+    seats = (
+        ("cyan", scenario.cyan_id, "amber", "cyanToAmber"),
+        ("amber", scenario.amber_id, "cyan", "amberToCyan"),
+    )
     inputs, labels, pictures = {}, {}, set()
     for assignment in contact["assignments"]:
-        name = "c7" + assignment["cyanMark"] + "-a6" + assignment["amberMark"]
+        name = scenario.cyan_id + assignment["cyanMark"] + "-" + scenario.amber_id + assignment["amberMark"]
         samples = assignment["samples"]
         if [r["tick"] for r in samples] != list(range(61)):
             raise ValueError("Expected every native frame 0 through 60.")
-        for team, id_, other, direction in SEATS:
+        for team, id_, other, direction in seats:
             poses = [actor(r[other]) for r in samples]
             presentation = page.evaluate(GAIT, [dict(tick=t, actor=p) for t, p in enumerate(poses)])
             pulse = onset([r[direction]["pulseReaches"] for r in samples])["windows"]
@@ -98,16 +123,18 @@ def make_cases(page, contact, equipment):
                         labels[key] = dict(
                             tick=tick, site="race", sight=ray["torsoSight"], pulse=ray["pulseReaches"]
                         )
-                        if model == "20Hz" and tick in KEY_TICKS | extra:
+                        if model == "20Hz" and tick in scenario.photo_ticks | extra:
                             pictures.add(key)
     for route in equipment["routes"]:
         seq = route["samples"]
         sampled = page.evaluate(GAIT, [dict(tick=r["tick"], actor=r["actor"]) for r in seq])
         prefix = "/".join([route["site"], route["face"], route["posture"]])
+        if route.get("returning"):
+            prefix += "/return"
         for row, animated in zip(seq, sampled, strict=True):
             if not row["measure"]:
                 continue
-            # The clearance trial uses native feet at each mark and the release renderer’s gait.
+            # The clearance trial uses native feet at each mark and the release rendererâ€™s gait.
             target = {**animated, **row["actor"]}
             key = prefix + "/" + str(row["tick"])
             inputs[key] = query(row["camera"], target, row["tick"])
@@ -115,7 +142,7 @@ def make_cases(page, contact, equipment):
     return inputs, labels, pictures
 
 
-def capture(url, work, label, mode, photos_only=False):
+def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
     native_pose = load(work / (label + "-equipment.json"))
     contact = load(work / (label + "-contact.json"))
     if contact["mapRevision"] != native_pose["revision"] or contact["tickRate"] != 60:
@@ -128,11 +155,11 @@ def capture(url, work, label, mode, photos_only=False):
     ) as browser:
         page = browser.new_page(viewport={"width": width, "height": height})
         page.goto(url.rstrip("/") + "/health")
-        if page.evaluate(OPEN.replace("gyumri", WORLD)) != native_pose["revision"]:
+        if page.evaluate(OPEN.replace("gyumri", scenario.world)) != native_pose["revision"]:
             raise ValueError("Browser and native map revisions differ.")
         page.evaluate(probe_path().read_text("utf-8-sig"), dict(width=width, height=height, smooth=smooth))
         page.evaluate("src=>{window.readBody=(0,eval)(src)}", SAMPLE)
-        inputs, labels, pictures = make_cases(page, contact, native_pose)
+        inputs, labels, pictures = make_cases(page, contact, native_pose, scenario)
         if photos_only:
             cached = load(root / "samples.json")
             if cached["revision"] != native_pose["revision"] or cached["labels"] != labels:
@@ -146,10 +173,16 @@ def capture(url, work, label, mode, photos_only=False):
                 observations.update(zip(ks, read_query(page, [inputs[k] for k in ks]), strict=True))
         for group in {key.rsplit("/", 1)[0] for key in inputs if "/20Hz/" in key}:
             first = next((tick for tick in range(61) if observations[f"{group}/{tick}"]["onBody"]), None)
+            if scenario.photograph_reentries:
+                for t in range(1, 61):
+                    if bool(observations[f"{group}/{t}"]["onBody"]) != bool(
+                        observations[f"{group}/{t-1}"]["onBody"]
+                    ):
+                        pictures.update((f"{group}/{t-1}", f"{group}/{t}"))
             if first is not None:
                 pictures.update(f"{group}/{tick}" for tick in (max(0, first - 1), first))
         # Select actual partial silhouettes on every equipment face, in both target stances.
-        for site in ("gondola", "car", "cases"):
+        for site in (s["id"] for s in native_pose["sites"]):
             prefixes = {
                 k.rsplit("/", 1)[0]
                 for k, v in labels.items()
@@ -159,7 +192,7 @@ def capture(url, work, label, mode, photos_only=False):
                 candidates = [
                     k
                     for k in inputs
-                    if k.startswith(prefix + "/")
+                    if k.rsplit("/", 1)[0] == prefix
                     and 0 < observations[k]["body"] < observations[k]["unobstructed"]
                 ]
                 if not candidates:
@@ -189,7 +222,7 @@ def archive(path, value):
     path.write_bytes(gzip.compress(json.dumps(value, separators=(",", ":")).encode(), mtime=0))
 
 
-def seal(work):
+def seal(work, scenario=KESTREL):
     root = work / "sealed"
     photos = root / "photos"
     source = root / "source"
@@ -197,7 +230,9 @@ def seal(work):
     for d in (photos, source, fixtures):
         d.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
-    for name in ("lampline_check.py", "flaskline_check.py", "coalclay_motion_check.py"):
+    for name in dict.fromkeys(
+        (scenario.release + "_check.py", "lampline_check.py", "flaskline_check.py", "coalclay_motion_check.py")
+    ):
         shutil.copyfile(here / name, source / name)
     shutil.copyfile(probe_path(), source / "probe.js")
     shutil.copytree(
@@ -214,8 +249,17 @@ def seal(work):
     ):
         raise ValueError("Physical poses, signed lines or routes changed between publications.")
     for e in contacts:
-        shutil.copyfile(work / (e + "-contact.json"), fixtures / (e + "-kestrel-contact.json"))
+        shutil.copyfile(work / (e + "-contact.json"), fixtures / (f"{e}-{scenario.contact_name}-contact.json"))
         archive(fixtures / (e + "-equipment.json.gz"), equipment[e])
+    shots = {}
+    for assignment in contacts["after"]["assignments"]:
+        key = scenario.cyan_id + assignment["cyanMark"] + "-" + scenario.amber_id + assignment["amberMark"]
+        for row in assignment["samples"]:
+            if "duel" in row and "occupied" in row:
+                for side, seat in [("cyan", scenario.cyan_id), ("amber", scenario.amber_id)]:
+                    shots[key, seat, row["tick"]] = {
+                        roster: row[roster][side + "Recipient"] for roster in ("duel", "occupied")
+                    }
     all_samples = {}
     events = {}
     changed = []
@@ -265,6 +309,9 @@ def seal(work):
             if old["bodyHash"] != new["bodyHash"] or (old["onBody"] and not new["onBody"]):
                 risks.append([mode, k])
             all_samples[mode][k] = dict(**info, before=old, after=new)
+            if shots and site == "race":
+                assignment, seat = k.split("/")[:2]
+                all_samples[mode][k]["recipients"] = shots[assignment, seat, info["tick"]]
         for group in sorted({k.rsplit("/", 1)[0] for k in a if final["labels"][k]["site"] == "race"}):
             seq = [all_samples[mode][group + "/" + str(t)] for t in range(61)]
             events[mode][group] = dict(
@@ -274,6 +321,11 @@ def seal(work):
                 after=onset([r["after"]["onBody"] for r in seq]),
                 visible=[r["after"]["onBody"] for r in seq],
             )
+            if shots:
+                events[mode][group]["actualDamage"] = {
+                    roster: onset([r["recipients"][roster] is not None for r in seq])
+                    for roster in ("duel", "occupied")
+                }
         for k, item in final["gallery"].items():
             if k not in baseline["gallery"]:
                 raise RuntimeError("The paired edge-photo selection changed at " + k)
@@ -330,7 +382,7 @@ def seal(work):
     archive(fixtures / "samples.json.gz", all_samples)
     write(root / "photos.json", dict(records=records))
     receipt = dict(
-        world=WORLD,
+        world=scenario.world,
         revisions={e: v["mapRevision"] for e, v in contacts.items()},
         serverHashes={e: v["serverSha256"] for e, v in equipment.items()},
         pairedComparisons=sum(sum(c["samples"] for c in m.values()) for m in totals.values()),
@@ -342,11 +394,11 @@ def seal(work):
         samples="inputs/samples.json.gz",
         methods=[
             "The two native Fitter competitors supply 61 consecutive frames at 60 Hz. Each observer uses its true feet and either signed centre aim or the movement yaw. Remote feet come from the published RivalMotion, observing at 20 Hz, or from the actual native tick with the identical gait.",
-            "The separate Wayfinder rival crosses each side of the gondola radio, machine lens and rescue cases at 60 Hz. Each 25 cm band records authoritative feet and a stationary observer aimed at the rival. Opposite faces swap teams. All four observer/rival stance pairs use the native grounded movement integrator.",
+            f"The separate Wayfinder rival crosses each side of {scenario.equipment_description} at 60 Hz. Each 25 cm band records authoritative feet and a stationary observer aimed at the rival. Opposite faces swap teams. All four observer/rival stance pairs use the native grounded movement integrator.",
             "Depth-tested target alpha excludes shadows. Natural actor colour compares a native frame with a matched body-suppressed frame retaining the boot shadow, counting changed RGB only on the body mask. Original full photographs and coordinate-preserving crops are lossless PNG.",
         ],
     )
-    write(root / "lampline-sight.json", receipt)
+    write(root / (scenario.release + "-sight.json"), receipt)
     print(
         "paired",
         receipt["pairedComparisons"],
@@ -362,8 +414,10 @@ def seal(work):
         raise RuntimeError("A player silhouette or previous on-body visibility changed.")
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+def main(scenario=KESTREL):
+    ap = argparse.ArgumentParser(
+        description="Compare the actual native routes and player silhouettes in " + scenario.world + "."
+    )
     for name in ("before_url", "after_url"):
         ap.add_argument(name)
     for name in ("before_publication", "after_publication", "contact_dir", "work"):
@@ -375,12 +429,19 @@ def main():
     for label in ("before", "after"):
         if args.stage not in ("all", label):
             continue
-        native(getattr(args, label + "_publication"), w, label)
-        shutil.copyfile(args.contact_dir / (label + "-kestrel-contact.json"), w / (label + "-contact.json"))
+        native(getattr(args, label + "_publication"), w, label, scenario)
+        shutil.copyfile(
+            args.contact_dir / (f"{label}-{scenario.contact_name}-contact.json"), w / (label + "-contact.json")
+        )
         with ThreadPoolExecutor(3) as pool:
-            list(pool.map(lambda mode: capture(getattr(args, label + "_url"), w, label, mode), MODES))
+            list(
+                pool.map(
+                    lambda mode: capture(getattr(args, label + "_url"), w, label, mode, scenario=scenario),
+                    MODES,
+                )
+            )
     if args.stage in ("seal", "all"):
-        seal(w)
+        seal(w, scenario)
 
 
 if __name__ == "__main__":

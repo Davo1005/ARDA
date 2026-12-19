@@ -178,6 +178,10 @@ Keep the sluice wheel, north ramp, steering and shot rules. [Matched routes](../
 
 Keep the rescue screen, both ramps, aim rules and steering. The [first clear line](../game/verification/arda-worlds/lampline/step.html#sight) passes 6.605 mm outside the corner at tick 7. With centred cameras a shoulder is visible earlier. The [paired captures](../game/verification/arda-worlds/lampline/lampline-sight.json) preserve all player silhouettes after adding the shutters and survey iris. The west route is shorter for the middle arrivals, but reduced waypoint input costs Cyan more time than the distance saves. Follow up the even earlier line at [Ink Junction](../game/verification/arda-worlds/lampline/index.html#30) before considering any changes to cover.
 
+### Broadsheet · Ink Junction
+
+Keep the existing gallery corner, the two ramps and the receiver. The [first-second replay](../game/verification/arda-worlds/broadsheet/step.html#sight) shows why a character can be partially visible before the centre line opens. Moving Amber 7 alone clears the corner at tick 2. Moving only Cyan 5 takes 22 ticks. All 488 aimed commands have the same recipients as before. A single wall event on both Amber 5 routes at tick 66 costs no speed or travel time. The [opening tables](../game/verification/arda-worlds/broadsheet/index.html#36) identify Rosevault’s Cyan 1 and Amber 7 as the next pair to inspect. Check the first tick with the other seats occupied before considering changes to cover.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

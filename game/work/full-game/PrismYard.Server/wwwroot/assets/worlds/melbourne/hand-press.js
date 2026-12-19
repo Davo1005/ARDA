@@ -1,3 +1,4 @@
+import lines from "../../frontlines.json" with {type:"json"};
 import {panel} from "../../depot/panel.js";
 import {box,mesh,strut} from "../../depot/geometry.js";
 
@@ -8,16 +9,56 @@ const iron="flIron", steel="flSteel", rim="flAluminium", wood="flTimber", soot="
 
 export const pressMaterials=Object.fromEntries(Object.entries({
   [paper]:"#ffedbd",[red]:"#d54323",[gold]:"#ffbd38",[spoke]:"#c78b42",
+  bsQuill:"#eab044",bsBarb:"#ffebbf",bsSample:"#b4f8ec",bsPulse:"#f39a57",
   [ink]:"#172e37",[bell]:"#ce954e",[throat]:"#503426"
 }).map(([key,color])=>[key,{color}]));
 
+// A printer's split quill. Each barb is cut from the same block; the little
+// unprinted gaps between its shoulders survive at the delivery-lane distance.
+function quill(p,x,y,z,w,h){
+  const patch=(mat,points)=>p.patch(mat,points.map(([u,v])=>[x+u*w,y+v*h,z]));
+  patch("bsQuill",[[-.48,-.26],[.34,.27],[.45,.34],[-.28,-.025]]);
+  for(let i=0;i<3;i++){
+    const a=-.27+i*.174,b=-.105+i*.105;
+    patch("bsBarb",[[a,b],[a+.135,b+.092],[a+.21,b+.345],[a+.109,b+.269]]);
+    patch("bsQuill",[[a+.061,b-.014],[a+.203,b+.074],[a+.17,b-.188],[a+.091,b-.244]]);
+  }
+}
+
+// The relay's read head has pulled those three barbs apart into isolated samples.
+function samples(p,x,y,z,w,h){
+  for(let i=0;i<3;i++){
+    const u=x+(i-1)*w*.25,top=y+h*(.11+i*.085),bottom=y-h*.29;
+    p.patch("bsSample",[[u-w*.068,bottom,z],[u+w*.068,bottom,z],
+      [u+w*.11,top,z],[u-w*.029,top-h*.14,z]]);
+    p.rect("bsPulse",u,y-h*.416,z,w*.137,h*.074);
+  }
+  for(const k of [-1,1])p.brace("bsPulse",x+k*w*.45,y-h*.20,x+k*w*.40,y+h*.25,h*.09,z);
+}
+
+export function broadsheetPosters(){
+  const m=mesh("broadsheet-posters"),wall=lines.melbourne.cover[4];
+  const bay=wall.w*.872/3;
+  for(const side of [-1,1]){
+    const p=panel(m,([u,v,d])=>[wall.x+u,v,wall.z+side*d],side);
+    for(const j of [-1,0,1]){
+      // Print within the old masthead, 0.3 mm above its opaque ink and
+      // beneath the poster clips; both faces stay inside the existing case.
+      quill(p,j*bay,.735*wall.h,.457*wall.d+.0003,bay*.57,.126);
+    }
+  }
+  return m;
+}
+
 // The hand-fed impression carries the diamond and wings from the three
 // shutters on the approach. The lower corner curls away from the platen.
-function impression({patch,rect},x){
+function impression(p,x){
+  const {patch,rect}=p;
   const card=(mat,z,...pairs)=>patch(mat,pairs.map(([u,v])=>[x+u,1.278+v,z]));
   card(paper,.556,[-.138,-.149],[.09,-.149],[.138,-.102],[.138,.171],[-.138,.171]);
   rect(gold,x-.125,1.286,.56,.025,.314);
   rect(ink,x+.009,1.392,.56,.209,.023);
+  quill(p,x+.009,1.391,.5603,.195,.020);
   for(const sign of [-1,1]){
     card(ink,.564,[0,.006],[.06*sign,.042],[.115*sign,.092],[.01*sign,.065]);
     card(teal,.566,[.008*sign,-.039],[.068*sign,-.009],[.1*sign,.038],[.008*sign,-.006]);
@@ -31,6 +72,7 @@ function impression({patch,rect},x){
 function handPress(p){
   const {rect,brace,band,disk}=p;
   rect(ink,-.534,1.362,.506,1.194,.588);
+  quill(p,-.819,1.603,.5063,.47,.108);
   for(const x of [-1.086,-.562,.024]){
     rect(wood,x,1.36,.516,.049,.583);
     rect(copper,x,1.539,.52,.05,.085);
@@ -63,11 +105,13 @@ function handPress(p){
   for(const u of [-.439,-.108])disk(wood,u,u<-.27?1.567:1.63,.557,.021,8);
   impression(p,-.267);
   rect(wood,-.529,1.078,.544,1.21,.074);
+  quill(p,-.55,1.071,.5443,.74,.074);
   rect(copper,-.529,1.104,.554,1.21,.017);
   for(const u of [-1.07,-.56,.03])rect(steel,u,1.074,.559,.026,.026);
 }
 
-function hijackedRelay({rect,brace,disk,band}){
+function hijackedRelay(p){
+  const {rect,brace,disk,band}=p;
   // Twin take-up reels flank the residual amber waveform. All three
   // silhouettes stay beneath the original frame of the receiver.
   for(const s of [-1,1]){
@@ -86,6 +130,8 @@ function hijackedRelay({rect,brace,disk,band}){
     for(let i=0;i<2;i++)rect(rim,s*1.207,.199+i*.26,.576,.035,.021);
     brace(copper,.604*s,.808,.748*s,.775,.02,.47);
   }
+  // Both dies are inset on the glass beneath the projecting reels and wave bars.
+  for(const s of [-1,1])samples(p,s*.41,1.119,.4366,.46,.148);
   rect(ink,0,1.227,.522,.96,.079);
   for(let i=-3;i<=3;i++)rect(i===0?alert:lamp,.113*i,1.227,.527,.071,.023);
 }
@@ -154,6 +200,7 @@ export function clockBroadcast(block){
   rect(teal,0,.617,.034,.91,.53);
   rect(iron,0,.617,.039,.822,.447);
   for(let j=-4;j<=4;j++)rect(j===0?alert:lamp,j*.077,.633,.046,.039,.074+(j%3)**2*.051);
+  samples(p,0,1.082,.0164,1.57,.240);
   broadcastLamp(p);
   return m;
 }

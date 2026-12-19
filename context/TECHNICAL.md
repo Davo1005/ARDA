@@ -27,6 +27,30 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Broadsheet checks
+
+[Ink Junction](../game/verification/arda-worlds/broadsheet/README.md) keeps the existing internal key `melbourne`. The two faces of the hand press and the seized receiver use `hand-press.js`. The separate notice markings stay inside the existing case at Printer’s wall. The five clues in `frontline-tour.js` retain their coordinates, controls and zoom. The release checksum for `scene.js` changed in `context/city-drafts/manifest.json`. The saved house draft is intact.
+
+The [album](../game/verification/arda-worlds/broadsheet/index.html) includes both 8 × 8 first-contact matrices for each world. Choose the map, open **First clear line**, then select the two seat numbers and switch assignments. The [local replay](../game/verification/arda-worlds/broadsheet/step.html) reads `walks.js` and the adjacent `photos/`. Use the movement selector to isolate each player’s contribution to the gallery clearance. Changing **Direction** compares the walking and aimed cameras in the recorded two-player run.
+
+Use the [two-build setup](#pinwheel-checks) with Lampline (`e15bf817`) at `.local-check/old` and Broadsheet at `.local-check/review`. Use separate local profiles on 6101 and 6103. With the .NET 10 SDK, Node 22.13+, Python 3.10+, Playwright, Pillow and Chrome, run these commands from the Broadsheet checkout.
+
+```powershell
+$report = '.local-check/broadsheet-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python tools/run_local.py --check-drafts
+python game/qa/InkArrivals/run.py before .local-check/old "$report/native" Lampline
+python game/qa/InkArrivals/run.py after .local-check/review "$report/native" Broadsheet
+python -B game/qa/broadsheet_check.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/broadsheet_views.py $old $new "$report/views"
+python game/qa/ink_press_check.py $old $new "$report/fixtures"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world melbourne
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --broadsheet
+```
+
+The [native runner](../game/qa/InkArrivals/README.md) measures the 1.25 m crossing. The separate gallery wall is 4 m high. Keep the `--ink-return` and `--ink-encounters` checks. Run `--ink-room-damage .local-check/old .local-check/review .local-check/broadsheet-review/damage.json` with the BotNavigationChecks runner for the review build, then run `python game/qa/ink_sight_check.py $old $new "$report/damage.json" "$report/ink-sightlines.json"`. When reviewing contacts, distinguish visible body colour from the [aimed shots](../game/verification/arda-worlds/broadsheet/after-ink-contact.json).
+
 ### Lampline checks
 
 [Kestrel Cableway](../game/verification/arda-worlds/lampline/README.md) uses `kestrel-cableway`. The four meshes in `assets/worlds/kestrel-cableway/lantern.js` keep their bounds. The radio, passenger’s lamp and powered case share a shutter pattern. The lens has a copper iris and a record of the three flashes above each display. The five hints in `frontline-tour.js` preserve all camera coordinates and zoom settings.

@@ -200,7 +200,7 @@ const coverViews={
   "gyumri": [16.091, 8.353, 1, "Street charger", "Under the brick balcony, five copper leads feed the blue cells. The three kiln switches are dark."],
   "lisbon": [-5.481, -26.231, 0, "Aid chest", "Look at the bundled dressings. Each bears the porters’ mark of three gold steps beneath a red cross."],
   "marrakesh": [9.755, -22.97, 2, "Dyed screens", "The dyers hid the water route behind nine woven diamonds. The alley opens behind the screens."],
-  "melbourne": [1.173, -3.477, 4, "Printer’s wall", "Three posted sheets carry the same warning. Look for the red diamond between the wings on each one."],
+  "melbourne": [1.173, -3.477, 4, "Printer’s wall", "Three warnings face the crossing. Look for the split quill above each winged diamond."],
   "montreal": [-6.23, -11.145, 0, "Market first aid", "The medics strapped bandages to the red chest. Its gold-spoked wheel marks the way back from the press."],
   "rio-de-janeiro": [2.13, 24.608, 6, "Speaker bank", "Three speaker cabinets face the square. Only the centre cabinet’s strip lights up when the relay answers."],
   "seoul": [-2.407, -21.057, 2, "Kiln vents", "The tile setters left two circular vents open. Orange light still leaks through the grilles."],
@@ -448,7 +448,7 @@ const crewViews={
   "gyumri": [-24.982, -22.459, -1, "Mended jar", "Gold seams hold two jars together. Find the hoopoe on the cream jar. Three copper stitches hold its tail."],
   "lisbon": [-7.237, -25.591, -1, "Lift steps", "Three gold steps lead up to the red cross. The porters carry the marked bundles upstairs while the lift is locked."],
   "marrakesh": [-10.323, -22.443, -1, "Heron seal", "The dyers traded the heron seal for water after the wash line started counting every jug."],
-  "melbourne": [-5.872, -17.737, -1, "Last edition", "The hand press stamped a red diamond between two wings. The printers gave their last warning a gold edge."],
+  "melbourne": [-5.872, -17.737, -1, "Last edition", "The printers stamped a split quill on the press. Look beside the handwheel for the same quill on the proof."],
   "montreal": [-6.918, -13.779, 1, "Market wheel", "The medics fixed a gold-spoked wheel to their chest. Workers coming down from the press could find it through the snow."],
   "rio-de-janeiro": [-4.737, -8.706, -1, "Five beats", "Five amber lines rise to different heights above the radio buttons. The musicians tap that rhythm before they speak."],
   "seoul": [-11.323, -25.351, -1, "Sprouting bowl", "The kiln crew plant food in chipped bowls. The sorting arms reject anything cracked."],
@@ -568,9 +568,9 @@ const outpostViews={
   ],
   melbourne:[
     {from:"Print embargo",name:"On air",x:3,y:0,z:17.65,yaw:0,
-      clue:"The red lamp glows between two brass horns. The AI broadcasts from the clock house."},
+      clue:"Find the two brass horns. Below ON AIR, three bars repeat the signal from the receiver."},
     {from:"Last edition",name:"Delivery lane",x:-2.75,y:0,z:-23.75,yaw:-.25,
-      clue:"Look for the handwheel and the gold-edged sheet on the van. Beyond the arcade, the relay is still lit."}
+      clue:"Find the gold-edged sheet beside the handwheel. The relay beyond the arcade is still lit."}
   ],
   montreal:[
     {from:"Market wheel",name:"Market stoops",x:-13,y:0,z:-16.7,yaw:.77091,
@@ -638,7 +638,7 @@ const machineLogs={
   "gyumri": [12.726, 7.922, "Power diversion", "The AI feeds five cells from three cold kilns. Below them, a reel pulls the copper thread from a broken clay hoopoe."],
   "lisbon": [23.797, 14.585, "Lift brake", "The red brake locks the cable drum against the relay. The lift is stuck halfway up the hill."],
   "marrakesh": [0.202, 20.793, "Water census", "The tanks dropped to different levels. The scanner missed the jugs beneath the dyers’ cloth."],
-  "melbourne": [3.108, 9.808, "Print embargo", "The AI took over the airwaves when the press fell silent. Follow the signal to the horns below the clock."],
+  "melbourne": [3.108, 9.808, "Print embargo", "The AI receiver turned the quill into three bars. Follow the signal to the clock house."],
   "montreal": [7.226, 16.555, "Press cycle", "Look for the angular die wedged under the press head. The cycle stopped before it filled any of the four chassis moulds."],
   "rio-de-janeiro": [6.0, 2.381, "Carrier loop", "Four identical cyan pulses repeat on the AI relay. The musicians are listening for a fifth beat."],
   "seoul": [-0.701, 9.798, "Reject lane", "The middle furnace sent back a cracked bowl. The growers collect rejects before the next firing."],
