@@ -936,6 +936,8 @@ export function dressSector(base,arena,floorAt=()=>0) {
     if(key==="seoul" && i===4)return base.paperShuttle(custom(key,block,i),block);
     if(key==="seoul" && i===5)return base.kilnPost(i);
     if(key==="seoul" && i>=6 && i<=8)return base.vaultEdge(i);
+    if(key==="melbourne" && i===0)return base.streetPress(custom(key,block,i),block);
+    if(key==="melbourne" && i===4)return base.gateReader(i);
     if(key==="yerevan" && i===7)return base.conductor(block,i);
     if(key==="depot" && i===9)return base.bellcrank(block,i);
     if(key==="depot" && i>=6 && i<=8)return base.lockplate(block,i);

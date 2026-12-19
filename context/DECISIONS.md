@@ -104,6 +104,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Dripline](../game/verification/arda-worlds/dripline/README.md) protects the fifth planter in Rain Gardens. Keep the north face fixed. The 45 mm south extension closes the C4 shot aimed at A6 that was striking A3. A 44 mm trial still hit A3 at the outermost tested offset. Removing A3 on the previous map exposed A6. Both players are protected on that line in the revised map. The two controls on the planter are visual details. The growers’ hand valve and the machine’s eight illuminated ports leave movement, weapons, saved settings and water effects unchanged.
 
+[Newsprint](../game/verification/arda-worlds/newsprint/README.md) adds a striped reader to the delivery yard in Ink Junction. The press retains its winged proof on one side and the machine has clamped a lens over the reverse. Keep the old cabinet footprint. Widening it by 56 mm delayed a patrol turn from 99 to 151 ticks. The separate post preserves both patrols and closes the unseen A6 to C6 shot. Keep the Rain Gardens backing in place after the [depth and replay comparison](../game/verification/arda-worlds/newsprint/dripline-cost.json). The [Breakwater candidate](../game/verification/arda-worlds/newsprint/breakwater.json) remains a study.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

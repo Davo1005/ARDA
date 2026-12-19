@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Ink Junction</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#afc4c2;--sea:#83e5da;--line:#34575b;--ink:#101c20;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Ink Junction</b><a href="README.md">Test results</a><a href="damage.json">Shot angles</a><a href="placement.json">Geometry</a></header>
+<main>
+<nav aria-label="Ink Junction view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#3">Optical reader</a>
+<a href="#1">Late edition</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Visit the press</summary>
+<p>Choose Explore world → Visit front line → Visit crossing → Visit outpost → Crew mark → Delivery lane. Select Last edition to return.</p>
+<div class="row"><a href="delivery-lane-320.jpg">Phone</a><a href="delivery-lane-1120.jpg">Desktop</a></div></details>
+<details open><summary>Visit the machine</summary>
+<p>Choose Visit front line → Machine log → On air. Choose Print embargo to go back.</p>
+<div class="row"><a href="on-air-320.jpg">Phone</a><a href="on-air-1120.jpg">Desktop</a></div></details>
+<footer><a href="newsprint.json">Visibility</a><a href="ink-return.json">Team routes</a><a href="../dripline/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Crew", "name": "Late edition", "clue": "The printers set the masthead in three letters. The red diamond and folded wings match the proof at the van.", "files": ["webgl-paper-1.jpg", "canvas-paper-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Late edition at 2×", "clue": "The printers set the masthead in three letters. The red diamond and folded wings match the proof at the van.", "files": ["webgl-paper-2.jpg", "canvas-paper-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical reader", "clue": "On the reverse, a lens clamps down on the diamond. One of the seven bars is orange.", "files": ["webgl-reader-1.jpg", "canvas-reader-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical reader at 2×", "clue": "On the reverse, a lens clamps down on the diamond. One of the seven bars is orange.", "files": ["webgl-reader-2.jpg", "canvas-reader-2.jpg"], "same": [false, false]}, {"area": "Street", "name": "Delivery gate", "clue": "A striped post marks the delivery entrance. Look just to its right for the street edition.", "files": ["webgl-gate-1.jpg", "canvas-gate-1.jpg"], "same": [false, false]}, {"area": "Street", "name": "Delivery gate at 2×", "clue": "A striped post marks the delivery entrance. Look just to its right for the street edition.", "files": ["webgl-gate-2.jpg", "canvas-gate-2.jpg"], "same": [false, false]}, {"area": "Street", "name": "West crossing", "clue": "Two wide lights frame an orange warning strip. The bands wrap around all four faces.", "files": ["webgl-barcode-1.jpg", "canvas-barcode-1.jpg"], "same": [false, false]}, {"area": "Street", "name": "West crossing at 2×", "clue": "Two wide lights frame an orange warning strip. The bands wrap around all four faces.", "files": ["webgl-barcode-2.jpg", "canvas-barcode-2.jpg"], "same": [false, false]}, {"area": "Street", "name": "East crossing", "clue": "Watch the west pavement from the other side of the reader.", "files": ["webgl-stamps-1.jpg", "canvas-stamps-1.jpg"], "same": [false, false]}, {"area": "Street", "name": "East crossing at 2×", "clue": "Watch the west pavement from the other side of the reader.", "files": ["webgl-stamps-2.jpg", "canvas-stamps-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Print columns", "clue": "Two columns of ink sit above the registration strip.", "files": ["webgl-edition-1.jpg", "canvas-edition-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Print columns at 2×", "clue": "Two columns of ink sit above the registration strip.", "files": ["webgl-edition-2.jpg", "canvas-edition-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Inspection arm", "clue": "The machine traps the old poster between two clamps.", "files": ["webgl-censor-1.jpg", "canvas-censor-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Inspection arm at 2×", "clue": "The machine traps the old poster between two clamps.", "files": ["webgl-censor-2.jpg", "canvas-censor-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Last edition", "clue": "Follow the brass flywheel to the winged seal.", "files": ["webgl-press-1.jpg", "canvas-press-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Last edition at 2×", "clue": "Follow the brass flywheel to the winged seal.", "files": ["webgl-press-2.jpg", "canvas-press-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Behind the van", "clue": "The gold edge of the new sheet is visible on both sides.", "files": ["webgl-back-1.jpg", "canvas-back-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Behind the van at 2×", "clue": "The gold edge of the new sheet is visible on both sides.", "files": ["webgl-back-2.jpg", "canvas-back-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Delivery lane", "clue": "Look down the lane to find the printer and the arcade.", "files": ["webgl-delivery-1.jpg", "canvas-delivery-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Delivery lane at 2×", "clue": "Look down the lane to find the printer and the arcade.", "files": ["webgl-delivery-2.jpg", "canvas-delivery-2.jpg"], "same": [false, true]}, {"area": "Machine", "name": "Print embargo", "clue": "The broadcast relay has taken over the press signal.", "files": ["webgl-embargo-1.jpg", "canvas-embargo-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Print embargo at 2×", "clue": "The broadcast relay has taken over the press signal.", "files": ["webgl-embargo-2.jpg", "canvas-embargo-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Tape reels", "clue": "The reverse side shows where the old sound recordings went.", "files": ["webgl-reels-1.jpg", "canvas-reels-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Tape reels at 2×", "clue": "The reverse side shows where the old sound recordings went.", "files": ["webgl-reels-2.jpg", "canvas-reels-2.jpg"], "same": [true, true]}, {"area": "Signal", "name": "On air", "clue": "The clock marks the broadcast station. Find two brass horns below its face.", "files": ["webgl-broadcast-1.jpg", "canvas-broadcast-1.jpg"], "same": [true, true]}, {"area": "Signal", "name": "On air at 2×", "clue": "The clock marks the broadcast station. Find two brass horns below its face.", "files": ["webgl-broadcast-2.jpg", "canvas-broadcast-2.jpg"], "same": [true, true]}, {"area": "Signal", "name": "Antenna", "clue": "A distant antenna marks the approach to the clock.", "files": ["webgl-antenna-1.jpg", "canvas-antenna-1.jpg"], "same": [true, true]}, {"area": "Signal", "name": "Antenna at 2×", "clue": "A distant antenna marks the approach to the clock.", "files": ["webgl-antenna-2.jpg", "canvas-antenna-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Relay", "clue": "Start at the machine end of the route.", "files": ["webgl-relay-1.jpg", "canvas-relay-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Relay at 2×", "clue": "Start at the machine end of the route.", "files": ["webgl-relay-2.jpg", "canvas-relay-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Approach", "clue": "Check the line of sight from the deck.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Approach at 2×", "clue": "Check the line of sight from the deck.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return crossing", "clue": "Look back along the elevated route.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return crossing at 2×", "clue": "Look back along the elevated route.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Press van", "clue": "The surviving press serves as the human outpost.", "files": ["webgl-van-1.jpg", "canvas-van-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Press van at 2×", "clue": "The surviving press serves as the human outpost.", "files": ["webgl-van-2.jpg", "canvas-van-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Printer’s wall", "clue": "Three posted sheets carry the winged seal.", "files": ["webgl-wall-1.jpg", "canvas-wall-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Printer’s wall at 2×", "clue": "Three posted sheets carry the winged seal.", "files": ["webgl-wall-2.jpg", "canvas-wall-2.jpg"], "same": [true, true]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Dripline → Newsprint · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

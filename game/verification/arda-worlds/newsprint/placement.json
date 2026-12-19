@@ -1,0 +1,260 @@
+{
+  "world": "Ink Junction",
+  "key": "melbourne",
+  "baseline": "Dripline",
+  "commit": "7c8ba987",
+  "baselineRevision": "68b735def921ed5203049b5486ea58e36edcd079d3fe12f78b1a9fd2acf28bee",
+  "geometryTrialRevision": "185456ce44d084a301083c159294be45b7ba8591667d8ce22cd05dfbc8b89f1b",
+  "serverSha256": "cc96c8ba0a15deac9e7772058cae779db8e2932a1b4d6b0e35ab359069e8b035",
+  "selected": {
+    "role": "Freestanding press-yard guard",
+    "placement": {
+      "x": -8.38,
+      "z": -20,
+      "w": 0.085,
+      "d": 0.12,
+      "h": 1.85
+    },
+    "nearestSpawn": {
+      "seat": "c4",
+      "centreToFootprintM": 3.037681
+    },
+    "cyan6CentreToFootprintM": 3.954429,
+    "nearestPriorSolid": {
+      "name": "frontline-screen-3",
+      "edgeGapM": 2.740029
+    },
+    "nearestRecordedDeckTrackCentreM": 3.037681,
+    "bodyRadiusM": 0.45,
+    "allOriginalSpawnsPreserved": true
+  },
+  "fullRooms": {
+    "acceptedPerEdition": 199020,
+    "grid": "107 target-plane offsets from -0.450 to +0.450 m in 10 mm steps, supplemented by the 17 original points at 54 mm spacing and both \u00b10.44999 endpoints. Three uniform rosters, 128 opposing seat directions, four shooter/target stances; focal A6/C6 mixes three actor models with A3 standing/crouched/absent. Recipient from HP or armour change after each accepted production M4A4 pulse.",
+    "countsPerFixture": {
+      "uniform": 164352,
+      "occupied": 11556,
+      "A3crouch": 11556,
+      "noA3": 11556
+    },
+    "damagingBefore": 6072,
+    "damagingAfter": 3048,
+    "newDamagingRecipientSamples": 0,
+    "removedSamples": 3024,
+    "uniformBefore": {
+      "a4>c6 hit c6": 192,
+      "a5>c5 hit c5": 444,
+      "a5>c7 hit c7": 456,
+      "a6>c6 hit c6": 108,
+      "a7>c5 hit c5": 552,
+      "c1>a3 hit a3": 324,
+      "c5>a5 hit a5": 204,
+      "c5>a7 hit a7": 624,
+      "c8>a3 hit a3": 252
+    },
+    "uniformAfter": {
+      "a4>c6 hit c6": 192,
+      "a5>c5 hit c5": 444,
+      "a5>c7 hit c7": 456,
+      "a7>c5 hit c5": 552,
+      "c1>a3 hit a3": 324,
+      "c5>a5 hit a5": 204,
+      "c5>a7 hit a7": 624,
+      "c8>a3 hit a3": 252
+    },
+    "original17Wayfinder": {
+      "shots": 8704,
+      "intendedBefore": 160,
+      "intendedAfter": 156,
+      "interceptionsBefore": 0,
+      "interceptionsAfter": 0
+    }
+  },
+  "fineNativeA6ToC6": {
+    "description": "903 unique offsets: every millimetre across \u00b10.450 m plus both \u00b10.44999. Occupied room, nine shooter/target model combinations, four stances, both target-plane atan2 and cylinder-chord asin yaw. All accepted pulses scored by actual recipient.",
+    "results": {
+      "base": {
+        "samples": 65016,
+        "hits": 4824,
+        "actualVictims": [
+          "c6"
+        ],
+        "minMaxHitOffsetM": [
+          0.385,
+          0.45
+        ],
+        "distinctHitOffsets": 67
+      },
+      "west055": {
+        "samples": 65016,
+        "hits": 144,
+        "actualVictims": [
+          "c6"
+        ],
+        "hitOffsetM": [
+          0.44999,
+          0.45
+        ]
+      },
+      "west056": {
+        "samples": 65016,
+        "hits": 0,
+        "actualVictims": [],
+        "hitOffsetM": []
+      },
+      "good0": {
+        "samples": 65016,
+        "hits": 0,
+        "actualVictims": [],
+        "hitOffsetM": []
+      }
+    }
+  },
+  "patrol": {
+    "source": "Supplemental actual BotRoute.Plan/Steer and Player.Move at 60 Hz through seven authored outpost and tram stops, On air and Delivery lane, the main route and external route, forward and reversed. A separate baseline/selected run for each team.",
+    "turns": [
+      {
+        "team": "cyan",
+        "count": 55,
+        "ticks": 15244,
+        "identicalIncludingEveryXYZSample": true
+      },
+      {
+        "team": "amber",
+        "count": 55,
+        "ticks": 15054,
+        "identicalIncludingEveryXYZSample": true
+      }
+    ]
+  },
+  "travel": {
+    "deckTracks": 32,
+    "allTrackSamplesEqual": true,
+    "samples": 17468,
+    "scatter": "Eight slots, both teams, each deck assignment; comparisons include every recorded 60 Hz XZ and entry tick.",
+    "moving": {
+      "rate": 60,
+      "ticks": 360,
+      "samples": 92160,
+      "exposed": 0,
+      "screened": 0,
+      "positionChanges": 0,
+      "relocatedSamples": 0
+    },
+    "visits": "All four official InkReturn team/stance records are fully identical including totals, stops, crossings, district, detours, authored routes, replans and return errors.",
+    "officialTripsExact": true,
+    "directedArchiveWalks": 286,
+    "exactWalkFrames": 196788,
+    "frontline": "All 16 starts, seven shelter positions, both ramps and ground bypass passed from both teams.",
+    "house": "Rooms, 2.75 m upper floor and return through main entrance passed."
+  },
+  "cylinderControl": {
+    "offsetGrid901": "901 signed opposing-target cylinder offsets spaced .00099999 m, all 128 directions, standing.",
+    "baselinePositiveA6ToC6": 66,
+    "selectedPositiveA6ToC6": 0,
+    "unchangedRemainingDirections": {
+      "c1>a3": true,
+      "c5>a5": true,
+      "c5>a7": true,
+      "c8>a3": true,
+      "a4>c6": true,
+      "a5>c5": true,
+      "a5>c7": true,
+      "a7>c5": true
+    }
+  },
+  "rejectedAttachedOption": {
+    "screenIndex": 2,
+    "initialBlock": {
+      "x": -7.875,
+      "z": -16.875,
+      "w": 0.9,
+      "d": 0.65,
+      "h": 1.85
+    },
+    "extendedBlock": {
+      "x": -7.903,
+      "z": -16.875,
+      "w": 0.956,
+      "d": 0.65,
+      "h": 1.85
+    },
+    "minimumWholeMillimetreWestExtension": 56,
+    "reason": "55 mm leaves \u00b1grid positive-side edge rays open. The 56 mm cover passes deck tracks, moving sight, door/signed visits and all archived walk frames. On both wider patrols it changes three leg times; every leg completed, stayed grounded and used one plan.",
+    "changedLegTimingsOnEachTeam": [
+      {
+        "leg": 12,
+        "goal": {
+          "x": -9,
+          "z": -10
+        },
+        "before": 157,
+        "after": 152,
+        "beforePlans": 1,
+        "afterPlans": 1
+      },
+      {
+        "leg": 45,
+        "goal": {
+          "x": -9,
+          "z": -18
+        },
+        "before": 99,
+        "after": 151,
+        "beforePlans": 1,
+        "afterPlans": 1
+      },
+      {
+        "leg": 51,
+        "goal": {
+          "x": 1.173,
+          "z": -3.477
+        },
+        "before": 750,
+        "after": 794,
+        "beforePlans": 1,
+        "afterPlans": 1
+      }
+    ],
+    "amberOfficialTripDistanceDifferenceM": [
+      0.0074,
+      0.0078
+    ],
+    "otherCandidates": {
+      "attachedTenMillimetreDeepCornersTested": 10,
+      "recenteredOrShallowerCabinetsTested": 96,
+      "arcadeWallRailsTested": 14,
+      "exactPatrolMatchesAmongThose": 0
+    }
+  },
+  "visualLimit": "This receipt measures native geometry, room outcomes and movement. The independent 360/800 px raster check tests the artwork.",
+  "breakwaterFollowup": {
+    "file": "breakwater.json",
+    "result": {
+      "name": "zone-3.8",
+      "block": {
+        "x": -6.7781,
+        "z": -3.8,
+        "w": 0.021,
+        "d": 0.04,
+        "h": 1.85
+      },
+      "hiddenC4Closed": 4,
+      "lostVisible360": 20,
+      "totalClosedOnTopOf35mm": 24,
+      "changedRecipients": 0
+    },
+    "additionalVisibleLossForFormer21mm": 40
+  },
+  "replay": {
+    "relativeTo": "Repository root containing game/",
+    "dense": "dotnet .local-check/newsprint-placement/native-bin/BotNavigationChecks.dll <publication> <native.json>",
+    "fine": "dotnet .local-check/newsprint-placement/fine-bin/BotNavigationChecks.dll <publication> <fine.json>",
+    "deck": "dotnet .local-check/newsprint-placement/scan-bin/BotNavigationChecks.dll <publication> <scan.json>",
+    "signed": "dotnet .local-check/dripline-release/release/BotNavigationChecks.dll --ink-return <publication> <return.json>",
+    "patrol": "dotnet .local-check/newsprint-placement/patrol-bin/BotNavigationChecks.dll <publication> <patrol.json> .local-check/newsprint-placement/base-return.json",
+    "moving": "dotnet .local-check/dripline-release/release/BotNavigationChecks.dll --moving-sight melbourne <baseline> <candidate> <moving.json>",
+    "walks": "node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs <baseline>/wwwroot <candidate>/wwwroot <walks.json> --all",
+    "breakwater": "python .local-check/newsprint-placement/harbor.py"
+  }
+}

@@ -1,3 +1,4 @@
+import {gateReader,streetPress} from "./newsprint.js";
 import {clockBroadcast,fitPressEquipment,pressMaterials,radioStudio} from "./hand-press.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/melbourne.json" with {type:"json"};
@@ -140,7 +141,7 @@ const meshes=[paving,buildings,glasswingArcade(),oppositeStreet(),bookbinderHous
 const cityWithoutStreetDetail = {
   explorePlace:{name:"Feather Press",x:20.9,z:20.05,yaw:Math.atan2(19.45-20.9,12-20.05)},
   surfaceAtlas:{url:new URL("./finishes.png",import.meta.url).href},
-  fitPressEquipment,
+  fitPressEquipment, gateReader, streetPress,
   materials:{...materials,...pressMaterials,...houseFinishes,...bookExchangeMaterials,...inkMaterials}, meshes, instances: meshes.map(part=>instance(part.id,0,0,0)),
   lighting:{direction:[-.48,.80,.36],color:"#ffe8c9",ambient:"#c8d8e3"}
 };

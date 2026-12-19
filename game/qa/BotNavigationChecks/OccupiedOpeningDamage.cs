@@ -6,7 +6,7 @@ internal static class OccupiedOpeningDamage
     internal sealed record Scenario(string World, string MixedFixture, int DirectedPairs,
         string Description, Func<string, string, bool> MixedPair,
         Func<string, string, string?>? OmittedSeat = null, bool IsolatePair = false,
-        bool RequireNoInterceptions = false);
+        bool RequireNoInterceptions = false, bool RequireMixedPairSafe = false);
     private static readonly string[] Models = ["fitter", "signal", "wayfinder"];
     private static readonly string[] Teams = ["cyan", "amber"];
     private static readonly bool[] Stances = [false, true];
@@ -30,6 +30,7 @@ internal static class OccupiedOpeningDamage
         var after = RoomDamageReplay.Read<Edition>(newPublication, owner, captureMethod);
         var differences = after.Hits.Except(before.Hits).ToArray();
         bool passed = differences.Length == 0 &&
+            (!scenario.RequireMixedPairSafe || !after.Hits.Any(h => scenario.MixedPair(h.Pose.Shooter, h.Pose.Target))) &&
             (!scenario.RequireNoInterceptions || after.Hits.All(h => h.Pose.Target == h.Victim));
         var report = new {
             world = scenario.World, aims = Aims,

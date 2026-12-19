@@ -84,6 +84,15 @@ if (args is ["--rain-encounters", var gardenRooms, var gardenTimes])
     return 0;
 }
 
+if (args is ["--ink-room-damage", var priorPress, var newPress, var pressDamage])
+    return InkRoomDamage.Write(priorPress, newPress, pressDamage) ? 0 : 1;
+
+if (args is ["--ink-encounters", var pressRooms, var pressTimes])
+{
+    await EncounterChecks.Write(pressRooms, pressTimes, "melbourne");
+    return 0;
+}
+
 if (args is ["--rosevault-encounters", var rosevaultRooms, var rosevaultTimes])
 {
     await EncounterChecks.Write(rosevaultRooms, rosevaultTimes, "yerevan");

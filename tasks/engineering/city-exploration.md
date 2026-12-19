@@ -912,12 +912,24 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | WAYBILL-COST | Technical art | [Retained the station bindings](../../game/verification/arda-worlds/dripline/waybill-cost.json). Removing the roof and sill ends changed 46 shallow views. The base trial changed seven. All 81 orderings tied. |
 | BREAKWATER-RETURN | Environment art · Gameplay QA | [A painted 35 mm trial](../../game/verification/arda-worlds/dripline/breakwater.json) matched the solid reference. Sixteen closed cases formerly showed one phone pixel. Four C4 phone cases remain. The trial stays outside this release. |
 
+## Newsprint · Ink Junction
+
+[View the two faces of the street press](../../game/verification/arda-worlds/newsprint/index.html) and [compare the placements](../../game/verification/arda-worlds/newsprint/placement.json).
+
+| Ticket | Owner | Result |
+|---|---|---|
+| INK-SIGHT | Level design · Gameplay QA | The striped reader closes A6 to C6 with no recipient changes elsewhere. Both 55-leg patrols and four visitor circuits match. The 56 mm cabinet extension delayed the return and stayed out. |
+| INK-PRESS | Environment art · QA | Three hand-set letters and two columns face the delivery entrance. A lens with two clamps and a seven-bar code faces the arcade. [Both renderers](../../game/verification/arda-worlds/newsprint/newsprint.json) show the marks at both zooms and three tiers. |
+| DRIPLINE-COST | Technical art | [Keep the backing and trim](../../game/verification/arda-worlds/newsprint/dripline-cost.json). Removing the backing changed rear depth. Regrouping intact parts increased submitted vertices in the 15-bot replay. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| INK-SIGHT | Level design · Gameplay QA | At [Ink Junction](../../game/verification/arda-worlds/dripline/next.json), A6 hits C6 at +432 mm in all four posture pairs with no target pixels at either width. C6 stays hidden in a duel, and removing the street screen at (−7.875, −16.875) reveals C6. Try a west binding near the 40 mm gap. Check the full roster and duel at 360 and 800. Preserve the delivery route, radio, bot turns and deck tracks. |
-| BREAKWATER-RETURN | Level design | Assess the [35 mm painted return](../../game/verification/arda-worlds/dripline/breakwater.jpg) alongside the remaining four C4 to A2 phone angles. The 21 mm secondary trial removes 40 visible samples to close those four. Preserve the authored pier walks, patrols and all unchanged contacts. Reject a new hidden recipient at either width. |
-| DRIPLINE-COST | Technical art | Inspect the planter faces behind the pressure dial and regulator. Compare shallow views from both sides, the 13 dial marks, all eight live contacts, two tap ends, the locked port and the existing gauge in both renderers. |
+| DYE-SIGHT | Level design · Gameplay QA | [Forty A7 shots and four A5 shots](../../game/verification/arda-worlds/newsprint/next.json) reach unseen opponents. Isolate the thread hall and street meshes. The [three collision additions](../../game/verification/arda-worlds/newsprint/dye-trials.json) close 44 standard and 256 extra samples without transfer. Confirm each in real art, compare two-way movement, 32 approaches, 109 angles, duels and all 16 players at 360 and 800 px. |
+| INK-CANVAS | Rendering | Investigate [intermittent 425 ms Canvas frames](../../game/verification/arda-worlds/newsprint/newsprint-idle.json) by separating scheduling, draw and readback. Check the 19 C5 to A5 and four A4 to C6 opening samples with no 360 px silhouette. |
+| BREAKWATER-RETURN | Level design · Environment art | Compare the [21 mm study](../../game/verification/arda-worlds/newsprint/breakwater.json) on top of the [35 mm trial](../../game/verification/arda-worlds/dripline/breakwater.json) to a visible pier fitting. Keep both pier approaches and every signed route open. Audit all 16 seats, both stances, 360 and 800 px, transfers, visible losses, 32 deck tracks and the complete bot return. |
+| NEWSPRINT-COST | Technical art | Measure the striped gate reader at oblique angles. Keep the post solid, preserve the seven code bars, both clamps and press lettering. Test fixed views and replay before replacing individual bands with a shared strip. |
+| DRIPLINE-DIAL | Camera QA | Recover the three cropped dial marks in the 2× crouched inspection. Keep the standing view, taps and contact rows readable at both zooms, then exit to the original route. |
 | ROSEVAULT-CENTRE | Level design | [Eight centre shots remain](../../game/verification/arda-worlds/waybill/recipient-controls.json). Keep the station and house paths, spawn clearance and the 32 approaches. Test C1 and C5 with and without each intervening player. Reject any newly hidden damaging angle or transfer. |
 | SWITCHYARD-EAST | Navigation | Preserve all 32 tracks and 68 rail returns. Recheck the [two-piece trial](../../game/verification/arda-worlds/fenders/east.json) at +0.378 and +0.432 m. Recover the 494-tick tenth patrol leg, both seventh seats and the exact reverse walk before release. |
