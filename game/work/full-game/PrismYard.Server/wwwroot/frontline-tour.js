@@ -659,6 +659,71 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="cape-town"){
+    // Both paths circle the same timber ramp. Facing the other way flips
+    // the seam arrows on screen, but both lead west to the water crew.
+    const views=[],choices=[];
+    const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    const go=(label,step)=>({label,step});
+    const boat={name:"Painted skiff",x:21,y:0,z:-11.91,yaw:0,detailHeight:0.91};
+    const jars={name:"Below the stripe",x:21,y:0,z:-8.42,yaw:0,detailHeight:0.05};
+    const quay={name:"Timber span",x:19.75,y:0,z:-16.21,yaw:0,detailHeight:-0.04};
+    const far={name:"North seam",x:19.75,y:0,z:1.59,yaw:Math.PI,detailHeight:-0.97};
+    const near={name:"South seam",x:19.75,y:0,z:-12.79,yaw:0,detailHeight:-0.97};
+    const northPin={name:"Gold seam",x:19.75,y:0,z:0.96,yaw:Math.PI,detailHeight:-0.97};
+    const southPin={name:"Stitched hem",x:19.75,y:0,z:-10.84,yaw:0,detailHeight:-0.97};
+    const wall={name:"Water crew",x:14.03,y:0,z:-4.15,yaw:-Math.PI/2,detailHeight:0.42};
+    const cup={name:"First bowl",x:11.75,y:0,z:-3.356,yaw:-Math.PI/2,detailHeight:0.28};
+    const load=stop(crew,
+      "The AI rations every drop. What did the crew stitch onto the water sacks?");
+    const wrongMark=stop(crew.alternate,
+      "Look at the cream shapes above the gold line on each sack.");
+    const label=stop(crew.alternate,
+      "Twin sails on all three sacks. What cargo should the crew declare?");
+    const denied=stop(machine,
+      "The AI flags water for seizure. Give the scanner the name of a fabric.");
+    const hoist=stop(machine.alternate,
+      "The AI clears the fabric. Follow the twin sails or check the radio log.");
+    const log=stop(machine,
+      "The receiver shows two sails. The crew painted them on a yellow wall.");
+    const hull=stop(boat,
+      "The red eye scans the sails. How many blue jars hide inside the hull?");
+    const wrongCount=stop(jars,
+      "Two sails above. Count the blue jars under the white stripe.");
+    const route=stop(quay,
+      "Three jars for the market. Pick a side of the ramp and follow the drop.");
+    const north=stop(far,
+      "Facing the crane, which way do the gold arrows point?");
+    const south=stop(near,
+      "Facing the boat mural, which way do the gold arrows point?");
+    const wrongNorth=stop(northPin,
+      "The two gold tips point away from the crane. Check the right edge.");
+    const wrongSouth=stop(southPin,
+      "Follow the gold tips to the left, past the two sails.");
+    const market=stop(wall,
+      "A neighbour holds out a red bowl. What pours from the jug?");
+    const stitch=stop(crew.alternate,
+      "The sails fooled the AI. Look again at what the neighbour catches.");
+    const bowl=stop(cup,
+      "Water reaches the market. Three drops on the wall stand for three sacks.");
+    choices[load]=[go("Sails",label),go("Drops",wrongMark)];
+    choices[wrongMark]=[go("Retry",load),go("Label",label)];
+    choices[label]=[go("Water",denied),go("Canvas",hoist)];
+    choices[denied]=[go("Retry",label),go("Sacks",load)];
+    choices[hoist]=[go("Boat",hull),go("Radio",log)];
+    choices[log]=[go("Boat",hull),go("Crane",hoist)];
+    choices[hull]=[go("Two",wrongCount),go("Three",route)];
+    choices[wrongCount]=[go("Retry",hull),go("Radio",log)];
+    choices[route]=[go("North",north),go("South",south)];
+    choices[north]=[go("Left",wrongNorth),go("Right",market)];
+    choices[south]=[go("Left",market),go("Right",wrongSouth)];
+    choices[wrongNorth]=[go("Retry",north),go("South",south)];
+    choices[wrongSouth]=[go("Retry",south),go("North",north)];
+    choices[market]=[go("Cloth",stitch),go("Water",bowl)];
+    choices[stitch]=[go("Bowl",market),go("Route",route)];
+    choices[bowl]=[go("Again",load),go("Route",route)];
+    return {start:"Pass the scan",views,choices};
+  }
   if(world==="montreal"){
     // The die and the rescue can be read in either order. Keep the
     // completed clue on retries without adding state to the saved walk.

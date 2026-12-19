@@ -27,6 +27,21 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // Cross the sail receiver in both axes, including each end of the screen.
+    // Stagger the walks around the corners to stay outside the market.
+    "cape-town" => [
+        Cover("shelter", 0, rearOffset: 1.2, runout: 1.35, viewDistance: 3.75),
+        Cover("receiver", 1, rearOffset: 1.25, runout: 2.15, viewDistance: 2.55, step: .15),
+        new("channel", 11.5, -.5, false, 6.6, 2.65, 0, 2.98, 0),
+        new("street-south", 7, 1, true, 3, 1.3, 0, 1.95, 0),
+        new("street-north", 7, 5, true, 3, 1.3, 0, 1.95, 0),
+        new("quay-west", -2, -8, false, 3, 1.3, 0, 1.8, 0),
+        new("quay-east", 2, -8, false, 3, 1.3, 0, 1.8, 0),
+        new("south-east", 7.25, -8.25, false, 2, 2, 0, 2, 0, 1.6, .1),
+        new("north-east", 7.25, 8.25, false, 2, 2, 0, 2, 0, -1.6, .1),
+        new("deck", 17.5, -4.75, false, 5, 2.3, 0, 2.8, 0),
+        new("sunflower", 18, 2.5, false, 1.4, .9, 0, .9, 0, -1.26, .1),
+        new("ramp", 11, 4, true, 3, 1.49, 0, 2.05, 0, Step: .1)],
     // Look across the ends of the market and the two ramp seams.
     // The deck observers face one another from the foot of each incline.
     "montreal" => [

@@ -1250,11 +1250,19 @@ At the first clear shot, Amber 2 now sees Cyan 7 along the outside of the market
 
 [Compare both cameras at tick 342](../../game/verification/arda-worlds/archlight/index.html) · [The 16 exits and 128 assignments](../../game/verification/arda-worlds/archlight/trim-navigation.json) · [Visibility, limits and timing](../../game/verification/arda-worlds/archlight/README.md)
 
+### SPINDLE-WATER · Tidemark
+
+The sailmakers pass the water off as canvas. At the quay, count the jars beneath the scanner. Read the arrows from either face of the ramp to find the neighbours sharing water at the market. The harbour now reaches the horizon behind the crane. The original harbour walk and both detours still return to the saved view.
+
+[Play the stills](../../game/verification/arda-worlds/tidemark/index.html#route) · [Check both approaches](../../game/verification/arda-worlds/tidemark/water-navigation.json) · [Evidence and limits](../../game/verification/arda-worlds/tidemark/README.md)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SPINDLE-WATER | Environment · Narrative · Navigation · QA | Follow a diversion of water past the AI tally at Spindle Quay. Make the dock crew’s triangular signal readable from both approaches. Keep all walks and stories. Compare the [106 split lines](../../game/verification/arda-worlds/spokeline/spindle-seed.json), especially C1/A6 at 561–565 around 84, C6/A3 at 549 and C5/A5 at 97. Preserve first contact under the mark swap for all 64 pairs, [routes](../../game/verification/arda-worlds/spokeline/spindle-return.json), [moving sight](../../game/verification/arda-worlds/spokeline/spindle-sight.json) and saved sound settings. |
+| SPINDLE-SHUTTER | Environment · Rendering · QA | At [tick 97](../../game/verification/arda-worlds/tidemark/index.html#sight) A5 can hit C5 but the north wooden door hides the target. Isolate the 42 faces in `cape-auction-hall-fittings` near z = 6.03. Test a shallower profile from x = 7.25. Keep the door, collision, both passages, shot timing and all existing positive masks. Compare both assignments at 95–99 to the [12 and 16 pixel control](../../game/verification/arda-worlds/tidemark/motion/door-proof.json). |
+| SPINDLE-RECEIVER | Environment · Navigation · QA | Check the sloped shoulder beside [block 84](../../game/verification/arda-worlds/tidemark/water-navigation.json) from C1 and A6. Make blocked shots at 561–565 legible while retaining 560 and 566 and the C6/A3 opening at 549. Preserve the 1.4 × 1.3 × 3.1 m collider and all player routes. |
+| COIL-MARKET | Narrative · Environment · QA | Help the couriers deliver the sealed letter past the sorter. Connect the two envelope marks, dispatch gate 07 and the gold seal. Preserve [79 split assignments and 14 changed by holding](../../game/verification/arda-worlds/tidemark/coil-seed.json), [returns](../../game/verification/arda-worlds/tidemark/coil-return.json) and [moving sight](../../game/verification/arda-worlds/tidemark/coil-sight.json). Compare C2/A2 at 37 and on both sides of post 109 with the marks swapped. |
 | OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |
 | SALT-FRAMES | Rendering · QA | In the six [Salt inspection views](../../game/verification/arda-worlds/brinefold/README.md#controls-and-performance), p95 rose 0.6–1.2 ms. Recheck on a physical handset and a quiet desktop, including the swivel past both drawer ends. Compare the renderer settings separately from the two map revisions. Keep the 746 corrected silhouettes and the deck clue visible. |
 | LIFT-LANTERN | Environment · QA | At [tick 28](../../game/verification/arda-worlds/handline/step.html#sight), compare the lamp’s 0.105 m shaft with its 0.44 m collision footprint on hardware. Test a visual cue at the base. Keep the post, the four interceptions, deck timings and stairs intact. |

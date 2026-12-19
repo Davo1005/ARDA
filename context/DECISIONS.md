@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Tidemark · Spindle Quay water delivery
+
+The AI reads two sails as a roll of canvas. The dock crew use that error to get drinking water onto the market side. The same two sails appear on the bags, the boat and both ramp faces. The westbound route points left from the south and right from the north. Both choices reach the bowl. The scanner story leaves the three-stop walk, zoom restoration and saved audio preferences intact.
+
+The new water and pier close the empty space under the crane outside the playable shore. The new scene meshes are decorative. The [replay audit](../game/verification/arda-worlds/tidemark/art-replay.json) repeats the capture without the basin to account for new background coverage. Actor depth and identities must match in every pass. The [two pre-existing cover discrepancies](../game/verification/arda-worlds/tidemark/README.md#cover-and-visibility) have separate tasks. Keep the server geometry unchanged.
+
 ### Archlight · Frostwheel market doorway
 
 A stone band projecting into the east lane hid Cyan 7 from Amber 2 for eight ticks after the market corner cleared. Keep the existing wall and the two 3.6 m openings. Recess the outer face of the court posts, following the granite plinth on the low courses. The inner return and the street entrance stay in place. The first centred shot still opens at 342. The [before and after views](../game/verification/arda-worlds/archlight/index.html) now show the rival at that instant in both directions.

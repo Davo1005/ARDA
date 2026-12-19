@@ -78,6 +78,7 @@ def main():
     paint.add_argument('--repainted-rain', dest='repainted', action='store_const', const='rain-gardens')
     paint.add_argument('--repainted-cloudbell', dest='repainted', action='store_const', const='cloudbell-conservatory')
     paint.add_argument('--repainted-frostwheel', dest='repainted', action='store_const', const='montreal')
+    paint.add_argument('--repainted-spindle', dest='repainted', action='store_const', const='cape-town')
     parser.add_argument('--renderer-only', nargs='+', help='Require new revisions with identical cover views')
     args = parser.parse_args()
     shared = set(args.renderer_only or ())

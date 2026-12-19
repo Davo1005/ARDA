@@ -270,6 +270,26 @@ python -B game/qa/ParallaxArrivals/spindle_seed.py $nav $next
 
 In `spindle-seed.json`, swapping marks preserves the first sight tick for all 64 pairs. The shelter interrupts C1 against A6 for just five ticks, from 561 through 565. Both the interruption and the reopening occur at its west end. C6 against A3 clears the east end by 0.8353 mm at tick 549. Check both approaches when adding details to this shelter.
 
+### Spindle Quay
+
+```powershell
+$nav = ".local-check/tidemark-nav"
+$prior = ".local-check/archlight-court"
+$next = ".local-check/tidemark-quay"
+python -B game/qa/ParallaxArrivals/water_navigation.py $prior $next $nav
+```
+
+This runs both builds, four 90-second rooms per build and the Coil Market controls. Keep the detailed captures in the working directory. The compact outputs under `sealed` are `water-navigation.json`, `coil-return.json`, `coil-sight.json` and `coil-seed.json`. Add `--summarize` to recheck existing captures without starting new rooms.
+
+The patrol check starts a bot at each of the 16 seats in turn. Each visits the water point, sails, receiver and carrier, then retraces those stops to the start. The next leg begins at the actual arrival position. The `waterPatrols` check requires one successful plan per leg and matching traces on both builds.
+
+For the two camera timelines alone, use these commands. The files named `contact` follow both runners. Those named `parked` hold the first entrant still.
+
+```powershell
+python -B game/qa/ParallaxArrivals/run.py before $prior $nav Archlight --world spindle
+python -B game/qa/ParallaxArrivals/run.py after $next $nav Tidemark --world spindle
+```
+
 ## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
@@ -428,3 +448,17 @@ The `known` mode requires the historical failure on Petal. All 16 bots reach the
 The `retry` trial repeats the approach. After an empty plan it lets the planner start from the previous cell if that cell is within the arrival distance, on the same floor and occupiable. The bot stays at its actual position. This diagnostic recovers all 15 blocked exits. The two following legs use ordinary planning.
 
 The `fixed` mode requires all 16 Spokeline exits to succeed without empty plans or diagnostic intervention. Compare `approach` in the two reports to confirm both versions start each exit at the same feet. Compare `exit` in the corrected report with `retry` from Petal to see whether the live planner follows the successful diagnostic path.
+
+## Reading the Spindle Quay files
+
+The replay checks [Archlight’s races](../../verification/arda-worlds/archlight/relay-races.json) and [Spokeline’s corner measurements](../../verification/arda-worlds/spokeline/spindle-seed.json). Each trial includes both opposing marks and uses 60 ticks per second. AB sends Cyan to A and Amber to B. BA swaps those destinations.
+
+- The receiver at block 84 interrupts sight for C1 against A6 from tick 561 through 565. The line meets its west end and clears the same end at tick 566.
+- C6 against A3 clears the receiver’s east end by 0.8353 mm at tick 549. C5 against A5 clears the market wall by 5.011 mm at tick 97.
+- Of the 128 assignments, 22 have one window, 104 have two and C5 against A7 has three on both assignments. Only C2 against A4 and C2 against A7 have different interruption times when marks swap.
+
+The `receiver` section checks every tick from first sight through the second deck entry. It compares the segment between both torsos with the receiver’s three-dimensional bounds. Both moving and held tests cover 68,013 samples each. The receiver intersects all 8,337 blocked samples and none of the 59,676 clear samples. The `focus` arrays report horizontal clearance in millimetres. Positive values clear the recorded side of the block. Camera images measure rendered silhouettes separately.
+
+### Coil Market reference
+
+C2 against A2 first sees an opening at tick 37 on both assignments. On BA, the line opens again at tick 236 and stays clear through 484 if both players keep moving. If Amber stops at the deck on tick 246, post 109 interrupts the line from 257 through 303 and from 339 through 371. In `coil-seed.json`, compare `corner` and `heldCorner` using each trial’s own transition times.

@@ -45,6 +45,7 @@ internal static class EncounterChecks
         var label = sectorKey switch {
             "cloudbell-conservatory" => "Cloudbell Conservatory",
             "montreal" => "Frostwheel",
+            "cape-town" => "Spindle Quay",
             "marrakesh" => "Dyer’s Cut",
             "rain-gardens" => "Rain Gardens",
             "kiln-arcade" => "Kiln Arcade",

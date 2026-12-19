@@ -24,9 +24,10 @@ WORLDS = {
     "rain": ("Rain Gardens", "waypost/canopy-races.json", 7, ((8, 7), (8, 2), (8, 8), (2, 3), (5, 3), (7, 7))),
     "cloudbell": ("Cloudbell Conservatory", "dewmark/canopy-races.json", 6, ((6, 6), (6, 4), (6, 7), (7, 6), (1, 1), (2, 4))),
     "frostwheel": ("Frostwheel", "petal/sightlines-races.json", 2, ((7, 2), (7, 8), (7, 3), (2, 8), (8, 2), (5, 5))),
+    "spindle": ("Spindle Quay", "archlight/relay-races.json", 5, ((1, 6), (4, 3), (5, 5), (6, 3), (7, 5), (8, 8))),
 }
 
-ARCHIVED_WORLDS = {"kiln", "ink", "saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell", "frostwheel"}
+ARCHIVED_WORLDS = {"kiln", "ink", "saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell", "frostwheel", "spindle"}
 
 
 def read(path):
@@ -684,6 +685,23 @@ def frostwheel_openings(pub, openings, replay, contact, parked):
     return cases
 
 
+def spindle_openings(pub, openings, replay, contact, parked):
+    """Check both assignments through the relay corners and the short interruption."""
+    seed = read(ARCHIVES / "spokeline/spindle-seed.json")
+    probes = {
+        (1, 6): [(range(345, 351), 6, "east"), (range(557, 570), 84, "west")],
+        (6, 3): [(range(546, 553), 84, "east")],
+        (5, 5): [(range(94, 101), 5, "east"), (range(368, 374), 84, "west"), (range(395, 401), 84, "east")],
+    }
+
+    def measure(case, blocks, trial):
+        checks = probes.get((case["cyan"], case["amber"]), ())
+        return [dict(axis="horizontal", **horizontal_edge(trial[tick], blocks[index], index, side))
+                for ticks, index, side in checks for tick in ticks]
+
+    return post_trials(pub, openings, replay, contact, parked, contact["world"], seed, measure)
+
+
 def certify(pub, folder, phase, label, world):
     title, archive_name, amber_focus, cases = WORLDS[world]
     prefix = phase + "-" + world
@@ -746,6 +764,12 @@ def certify(pub, folder, phase, label, world):
             check(all(not any(m["lines"] + m["pulses"]) for v in protections for m in v["matrices"]),
                   "screened starts")
         sections = ("doorReturns", "trips", "protections", "bots")
+    if world == "spindle":
+        check(all(len(d["doors"]) == 7 for d in visits["doorReturns"]), "Spindle door returns")
+        check(all(len(t["routes"]) == 34 and len(t["crossings"]) == 10 and len(t["rooms"]) == 6
+                  and len(t["visits"]) == 5 and len(t["sight"]) == 10 and len(t["horizon"]) == 3
+                  and len(t["views"]) == 4 for t in visits["trips"]), "Spindle return circuits")
+        check(all(len(v["turns"]) == 35 for v in visits["bots"]), "Spindle patrols")
     if world == "frostwheel":
         check(all(len(t["routes"]) == 28 and len(t["crossings"]) == 4 and len(t["rooms"]) == 5
                   and len(t["sight"]) == 2 and len(t["visits"]) == 5 and len(t["views"]) == 4
@@ -812,7 +836,8 @@ def certify(pub, folder, phase, label, world):
         else:
             inspect = {"ink": ink_openings, "kiln": kiln_openings, "reedline": reedline_openings,
                        "cinder": cinder_openings, "salt": salt_openings, "opal": opal_openings,
-                       "rain": rain_openings, "cloudbell": cloudbell_openings, "frostwheel": frostwheel_openings}[world]
+                       "rain": rain_openings, "cloudbell": cloudbell_openings, "frostwheel": frostwheel_openings,
+                       "spindle": spindle_openings}[world]
             cases_by_mark = inspect(pub, openings, replay, contact, parked)
         focus, stopped = contact["assignments"], parked["assignments"]
     else:
@@ -867,7 +892,7 @@ def certify(pub, folder, phase, label, world):
     check(len(keys) == len(delays) == 128, "128 unique pairings")
     expected = {"parallax": (60, 469), "switchyard": (36, 404), "rime": (26, 134), "kiln": (13, 218),
                 "ink": (10, 146), "saffron": (0, 0), "reedline": (0, 0), "cinder": (0, 0), "salt": (0, 0), "opal": (0, 0),
-                "rain": (0, 0), "cloudbell": (4, 65), "frostwheel": (0, 0)}[world]
+                "rain": (0, 0), "cloudbell": (4, 65), "frostwheel": (0, 0), "spindle": (0, 0)}[world]
     check((sum(t > 0 for t in delays), max(0, max(delays))) == expected, "late sight distribution")
     fingerprints = dict(positions=digest(tracks), openings=digest(openings["contacts"]),
                         focus=digest(focus), stopped=digest(stopped if world != "parallax" else stopped["B"]),
@@ -886,11 +911,20 @@ def certify(pub, folder, phase, label, world):
         result["oneTickOpenings"] = sum(v["cyanToAmber"][0][1] == v["first"] for v in openings["contacts"])
         windows = {"kiln": (32, 3), "ink": (72, 0), "saffron": (100, 2), "reedline": (103, 4),
                    "cinder": (95, 4), "salt": (109, 6), "opal": (64, 2), "rain": (86, 2), "cloudbell": (42, 0),
-                   "frostwheel": (109, 0)}[world]
+                   "frostwheel": (109, 0), "spindle": (106, 0)}[world]
         check((result["splitWindows"], result["oneTickOpenings"]) == windows, "split window distribution")
+        if world == "spindle":
+            rows = {(x["cyan"], x["amber"], x["cyanMark"]): x for x in openings["contacts"]}
+            check(all(rows[c, a, "A"]["first"] == rows[c, a, "B"]["first"]
+                      for c in range(1, 9) for a in range(1, 9)), "Spindle mark swap")
+            counts = collections.Counter(len(r["cyanToAmber"]) for r in rows.values())
+            check(counts == {1: 22, 2: 104, 3: 2}, "Spindle opening counts")
+            check(all(rows[5, 7, mark]["cyanToAmber"] == [[303, 460], [473, 498], [642, 900]]
+                      for mark in "AB"), "Spindle third window")
+            result["windowCounts"] = dict(sorted(counts.items()))
         if world == "saffron":
             fingerprints["single"] = digest(single["assignments"])
-        if world in ("saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell", "frostwheel"):
+        if world in ("saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell", "frostwheel", "spindle"):
             result["oneTickWindows"] = [
                 dict(cyan=v["cyan"], amber=v["amber"], cyanMark=v["cyanMark"], tick=lo)
                 for v in openings["contacts"] for lo, hi in v["cyanToAmber"] if lo == hi
@@ -901,7 +935,8 @@ def certify(pub, folder, phase, label, world):
                 for v in openings["contacts"] if v["cyanToAmber"] != v["stopped"]["cyanToAmber"]
             ]
             expected_counts = {"saffron": (8, 5), "reedline": (4, 7), "cinder": (6, 0), "salt": (6, 4),
-                               "opal": (6, 0), "rain": (3, 0), "cloudbell": (0, 4), "frostwheel": (0, 0)}[world]
+                               "opal": (6, 0), "rain": (3, 0), "cloudbell": (0, 4), "frostwheel": (0, 0),
+                               "spindle": (0, 0)}[world]
             check((len(result["oneTickWindows"]), len(result["changedWhenHeld"])) == expected_counts,
                   title + " held and single tick windows")
             if world == "cloudbell":

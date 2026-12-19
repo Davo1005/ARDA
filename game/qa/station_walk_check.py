@@ -90,7 +90,7 @@ WALKS = {
         "stops": [("Ticket window", [-14.85, -17.85]), ("Waiting porch", [-14.78, -13.65]), ("Chart table", [-6.8, -6.3])],
     },
     "cape-town": {
-        "label": "Harbour walk", "start": [0, -2.8],
+        "label": "Harbour walk", "start": [0, -2.8], "journal_city": "Cape Town",
         "stops": [("Market ramp", [-13.3, -8.9]), ("Stitched sail", [-18.05, -14.55]), ("Quay landing", [-20.88, -25.3])],
         "second_floor": 1.6,
     },
@@ -412,6 +412,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         check_scenic_return()
         saved = feet()
         page.locator("#journal-toggle").click()
+        page.locator("#journal-filter").select_option("all")
         page.locator('[data-destination="tokyo"]').click()
         back = page.locator("#journal-city-return")
         page.wait_for_function("document.querySelector('#inspect-title').textContent.includes('Tokyo') && !document.querySelector('#inspect-postcard').disabled")

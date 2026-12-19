@@ -189,6 +189,12 @@ if (args is ["--spindle-return", var spindleBuild, var spindleReport])
     return 0;
 }
 
+if (args is ["--spindle-encounters", var quayBuild, var quayRooms])
+{
+    await EncounterChecks.Write(quayBuild, quayRooms, "cape-town");
+    return 0;
+}
+
 if (args is ["--kestrel-return", var kestrelBuild, var kestrelReport])
 {
     await KestrelReturn.Write(kestrelBuild, kestrelReport);

@@ -2,6 +2,12 @@ using System.IO.Compression;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--spindle-water", var quayBuild, var quayReport])
+{
+    await OpeningRaces.SpindleWater(quayBuild, quayReport);
+    return;
+}
+
 if (args is ["--frostwheel-lane", var publication, var report, var expectation])
 {
     await OpeningRaces.FrostwheelLane(publication, report, expectation);
@@ -120,6 +126,7 @@ internal static partial class OpeningRaces
             "cloudbell" => ("cloudbell-conservatory", "Cloudbell Conservatory", 6),
             "frostwheel" => ("montreal", "Frostwheel", 2),
             "spindle" => ("cape-town", "Spindle Quay", 5),
+            "coil" => ("tokyo", "Coil Market", 2),
             _ => throw new ArgumentException($"No signed routes for {location}.")
         };
         var world = new WorldCatalog(web).Get(key);
@@ -159,7 +166,8 @@ internal static partial class OpeningRaces
                           (location == "rain" && (c, a) is (8, 7) or (8, 2) or (2, 3) or (5, 3) or (8, 8)) ||
                           (location == "cloudbell" && (c, a) is (6, 6) or (1, 1) or (2, 4) or (6, 4) or (6, 7)) ||
                           (location == "frostwheel" && (c, a) is (7, 8) or (7, 3) or (2, 8) or (8, 2) or (5, 5)) ||
-                          (location == "spindle" && (c, a) is (5, 5) or (6, 3) or (4, 3) or (8, 8) or (1, 6));
+                          (location == "spindle" && (c, a) is (5, 5) or (6, 3) or (4, 3) or (8, 8) or (1, 6)) ||
+                          (location == "coil" && (c, a) is (3, 3) or (4, 6) or (7, 8) or (8, 8) or (2, 2));
             bool single = location == "saffron" && (c, a) == (7, 3);
             var left = new Course(world, deck, "cyan", c, cyanA);
             var right = new Course(world, deck, "amber", a, !cyanA);
@@ -316,6 +324,7 @@ internal static partial class OpeningRaces
             "cloudbell" => CloudbellReturn.Write(publication, returns),
             "frostwheel" => FrostwheelReturn.Write(publication, returns),
             "spindle" => SpindleReturn.Write(publication, returns),
+            "coil" => CoilReturn.Write(publication, returns),
             _ => ParallaxReturn.Write(publication, returns)
         });
     }

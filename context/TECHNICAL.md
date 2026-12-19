@@ -27,6 +27,44 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Tidemark checks
+
+Follow the [two-build setup](#pinwheel-checks) on Windows with Archlight (`271acf68`) in `.local-check/old` and Tidemark in `.local-check/review`. Start each on a separate loopback port with its own local profile. Run from the Tidemark repository root with the .NET 10 SDK, Node, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Use a fresh report directory.
+
+```powershell
+$report = '.local-check/tidemark-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/tidemark'
+$tape = "$archive/cape-town.json.gz"
+python tools/run_local.py --check-drafts
+python -B game/qa/ParallaxArrivals/water_navigation.py .local-check/old .local-check/review "$report/native"
+python -B game/qa/tidemark_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/tidemark_visibility.py --door-proof $old $new "$report/motion"
+python -B game/qa/tidemark_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python game/qa/tidemark_tour_check.py $new "$report/story"
+python game/qa/tidemark_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world cape-town
+python game/qa/station_walk_check.py $new --world cape-town --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+node game/qa/guided_walk_exit_check.mjs
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-spindle
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed cape-town --include-unchanged
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --tidemark
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --tidemark
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --tidemark
+python game/qa/sidelight_timings.py $old $new "$report/inspection-late-quiet.json" --tidemark
+python game/qa/sidelight_timings.py $new $old "$report/inspection-late-reverse.json" --tidemark
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --check-waterline --tier high --scratch "$report/art-compare" --world cape-town --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape $tape
+python game/qa/frontline_replay_check.py .local-check/review --scratch "$report/toggle" --world cape-town --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape $tape --capture-proof "$report/art-replay.json"
+```
+
+
+Open [the harbour comparison](../game/verification/arda-worlds/tidemark/index.html) locally. The native check writes contact data to `native/sealed` for the camera and motion tests. The [inspection table](../game/verification/arda-worlds/tidemark/README.md#rendering-cost) keeps columns in release order even when the ports swap. The replay uses the archived Archlight recording. The optional `--check-waterline` test requires the old static mask when the offshore mesh is absent. With the mesh present it permits additions only. Every pass compares player masks and actor identities.
+
 ### Archlight checks
 
 Follow the [two-build setup](#pinwheel-checks) on Windows with Spokeline (`a47d1637`) in `.local-check/old` and Archlight in `.local-check/review`. Start each on a separate loopback port with its own local profile. Run from the Archlight repository root with the .NET 10 SDK, Node, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Use a fresh report directory.

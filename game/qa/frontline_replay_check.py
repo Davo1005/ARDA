@@ -62,8 +62,18 @@ def take(browser, origin, path, world="yerevan"):
                  "sourceMapRevision":tape["revision"]}
 
 
-def run(browser,origin,tape,tier,profile,folder,force_single=False,focus=(),verify_uploads=False):
+def run(browser,origin,tape,tier,profile,folder,force_single=False,focus=(),verify_uploads=False,
+        without_basin=False):
     page=browser.new_page(viewport={"width":1040,"height":760})
+    if without_basin:
+        # Isolate the offshore addition in a separate, untimed page.
+        def omit_basin(route):
+            response=route.fetch()
+            source=response.text()
+            instance=",instance(water.id,0,0,0)"
+            assert source.count(instance)==1
+            route.fulfill(response=response,body=source.replace(instance,""))
+        page.route("**/assets/worlds/cape-town/tidemark.js*",omit_basin)
     # Sample the same 12 positions on every build, including early and late cameras.
     selected=sorted(set(np.linspace(0,len(tape["frames"])-1,12,dtype=int).tolist())|set(focus)) if profile else []
     try:
@@ -172,6 +182,31 @@ def compare(left,right,indices):
             "pixelsCompared":len(indices)*before.shape[0]*before.shape[1]}
 
 
+def check_waterline(browser,origin,tape,tier,opts,edition,comparison):
+    """Only new background coverage attributable to the offshore mesh may differ."""
+    folder=opts.scratch/"without-basin"/tier
+    meta,_=run(browser,origin,tape,tier,True,folder,focus=opts.focus_frame,without_basin=True)
+    expected=edition["tiers"][tier]
+    assert meta["layoutSha256"]==edition["layoutSha256"]
+    assert meta["actorIdsEveryFrameSha256"]==expected["actorIdsEveryFrameSha256"]
+    indices=expected["sampleIndices"]
+    assert meta["sampleIndices"]==indices
+    control=compare(opts.scratch/"before"/tier,folder,indices)
+    assert masks_equal(control), "Non-basin geometry changed the coverage"
+    assert comparison["actorDepthMaskMismatch"]==comparison["actorUncoveredMaskMismatch"]==0
+    additions=[]
+    for index in indices:
+        bare=read(folder,index,"static")[:,:,3]>0
+        full=read(opts.scratch/"after"/tier,index,"static")[:,:,3]>0
+        assert not np.any(bare & ~full), "Lost background coverage"
+        y,x=np.nonzero(full & ~bare)
+        if len(x):
+            additions.append(dict(frame=index,pixels=int(len(x)),
+                boundsXYXY=[int(x.min()),int(y.min()),int(x.max()),int(y.max())]))
+    assert sum(a["pixels"] for a in additions)==comparison["staticAlphaMismatch"]
+    return dict(withoutBasin=control,addedBackground=additions,lostBackground=0)
+
+
 def masks_equal(comparison):
     return all(comparison[k]==0 for k in ("staticAlphaMismatch","actorDepthMaskMismatch","actorUncoveredMaskMismatch"))
 
@@ -250,6 +285,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline",type=Path)
     parser.add_argument("--candidate",type=Path)
+    parser.add_argument("--check-waterline",action="store_true",
+                        help="Verify newly covered Spindle Quay background against a basin-free control.")
     parser.add_argument("--compare-artwork", action="store_true",
                         help="Pair different map revisions. Allow colour changes while requiring identical layout, actor IDs and masks.")
     parser.add_argument("--scratch",type=Path,default=Path(".local-check/approaches-bench"))
@@ -269,6 +306,8 @@ def main():
     parser.add_argument("--focus-frame",type=int,action="append",default=[],help="Also verify pixels and report timings at this zero-based tape frame")
     parser.add_argument("--channel",default="chrome")
     opts=parser.parse_args()
+    if opts.check_waterline and (opts.world!="cape-town" or not opts.compare_artwork):
+        parser.error("--check-waterline requires the Spindle Quay artwork comparison")
     if opts.compare_artwork and (not opts.candidate or opts.fixed_range_audit or opts.toggle_multi_draw):
         parser.error("Artwork comparisons require --candidate without --toggle-multi-draw or --fixed-range-audit")
     if opts.block_frames<0 or (opts.check_load and not opts.block_frames):
@@ -371,6 +410,11 @@ def main():
                     comparisons[tier]=pair
         if comparisons:
             report["beforeAfterPixels"]=comparisons
+            if opts.check_waterline:
+                report["waterline"]={
+                    tier:check_waterline(browser,origins["after"],tape,tier,opts,editions["after"],pair)
+                    for tier,pair in comparisons.items()
+                }
             if opts.compare_artwork:
                 report["comparisonMode"]="Different artwork on the same layout. Compare actor masks and IDs, report colour changes."
             report["layoutMatches"]=editions["before"]["layoutSha256"]==editions["after"]["layoutSha256"]
@@ -391,7 +435,8 @@ def main():
                            for name in ("static","actors")), "Missing pass timing"
         if comparisons:
             assert report["layoutMatches"],f"{opts.world} layout changed"
-            assert all(masks_equal(c) for c in comparisons.values()),"Before/after visibility differs"
+            if not opts.check_waterline:
+                assert all(masks_equal(c) for c in comparisons.values()),"Before/after visibility differs"
             if opts.compare_artwork:
                 assert editions["before"]["mapRevision"] != editions["after"]["mapRevision"], "Expected two map revisions"
                 assert all(c["actorIdsMatchEveryFrame"] for c in comparisons.values()), "Actor identities differ"
