@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Waxwing · A sealed letter for the umbrella makers
+
+Let the courier use the same gold seal on the van, the left drawer and the winged slot at Coil Market. The eye on the other side belongs to the AI sorter. Inspecting it lets the visitor turn back with the letter intact. The printed reply bears gate 07 and three red umbrellas.
+
+Keep the moving paper in Explore. Append its faces to the street renderer so the existing glass, reflections and shadows survive both background preparation and normal play. Reduced motion goes straight from posting to the printed ticket. Leaving the story clears the paper. All 22 earlier stories retain their choices and camera data. [Follow the letter](../game/verification/arda-worlds/waxwing/index.html) or [review cover](../game/verification/arda-worlds/waxwing/index.html#sight). The old gap at the west edge of locker 107 is the next geometry ticket.
+
 ### Fender · The west corner of the receiver
 
 Leave the harbour receiver’s collision shape and the two opposing routes intact. At Spindle Quay both runners can see one another while their torso shots stop at the corner for five ticks. Fit a striped steel post along the two existing blocking planes. At tick 563 the shot travels 28.06 mm through the post. Both ends of the interval remain open. Keep the gold bands below the top of the cover.

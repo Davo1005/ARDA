@@ -1,3 +1,4 @@
+import {handDelivery} from "./waxwing.js";
 import {printWinderLocker} from "./winder.js";
 import {returnSlot, returnColours} from "./return-slot.js";
 import {box, strut} from "../../depot/geometry.js";
@@ -355,7 +356,13 @@ function mailMaterials(materials={}){
 }
 
 export function withPostmark(city){
-  const dress=base=>({...base,fitPostmark,materials:mailMaterials(base.materials)});
+  const dress=base=>({...base,fitPostmark,materials:mailMaterials(base.materials),
+    viewFaces(camera,eye,context){
+      const street=base.viewFaces(camera,eye,context);
+      const letter=handDelivery(camera,eye,context);
+      return letter ? street.concat(letter) : street;
+    }
+  });
   const scene=dress(city);
   if(city.prepareBackground)scene.prepareBackground=async()=>dress(await city.prepareBackground());
   return scene;

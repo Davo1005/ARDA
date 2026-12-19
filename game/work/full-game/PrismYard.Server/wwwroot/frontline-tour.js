@@ -659,6 +659,51 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="tokyo"){
+    // The same slot has a human face and a machine face. Inspect either
+    // side first. Only the hand slot accepts the sealed letter.
+    const van={name:"Courier van",x:-3.51,z:-17.829,yaw:Math.atan2(-.49,2.829),overview:true};
+    const letters={name:"Two letters",x:3.93,z:-19.25,yaw:0,lowPanel:true};
+    const wing={name:"Hand slot",x:.125,z:-18.5,yaw:Math.PI,detailHeight:-.21};
+    const eye={name:"Sorter",x:.125,z:-24.5,yaw:0,detailHeight:-.21};
+    const stall={name:"Umbrella stall",x:-1.375,z:-5.85,yaw:0,detailHeight:-.14};
+    const scenes={
+      gate:[van,"The AI opens market mail. A courier needs your help. Which gate is above the van?"],
+      sign:[{...cover,overview:true},"Read the two digits beside the envelope above the lockers."],
+      stamp:[{...van,overview:false,yaw:Math.atan2(-1.146,2.152)},"Gate 07. Which way does the V on the gold seal point?"],
+      mark:[crew,"Trace the dark V pressed into the gold wax."],
+      pair:[letters,"Both letters are still here. Which one carries the van’s seal?"],
+      square:[letters,"The blue square sends this letter to the AI. Look for the gold V."],
+      route:[letters,"The sealed letter goes by hand. Which mark is above its drawer?"],
+      scan:[eye,"Red jaws grip the paper under the blue eye. The other side faces the market."],
+      safe:[wing,"The wings match. Slide the letter under them or check the other side.","offer"],
+      sent:[wing,"Wait for the receipt. Which stall sent the reply?","send"],
+      check:[wing,"Three red canopies with curved handles. Follow the umbrellas.","receipt"],
+      kite:[{name:"Kite stall",x:-5.5,z:8.5,yaw:0,lowPanel:true},"One kite spans six drawers. Check the three stamps on your receipt."],
+      delivered:[stall,"A gold seal under the umbrella. The makers got the letter before the AI could open it."],
+    };
+    const steps=Object.keys(scenes);
+    const go=(label,key)=>({label,step:steps.indexOf(key)});
+    const choices={
+      gate:[go("07","stamp"),go("70","sign")],
+      sign:[go("Retry","gate"),go("07","stamp")],
+      stamp:[go("Up","mark"),go("Down","pair")],
+      mark:[go("Retry","stamp"),go("Down","pair")],
+      pair:[go("Left","route"),go("Right","square")],
+      square:[go("Retry","pair"),go("Van","stamp")],
+      route:[go("Eye","scan"),go("Wings","safe")],
+      scan:[go("Turn","safe"),go("Lockers","route")],
+      safe:[go("Post","sent"),go("Turn","scan")],
+      sent:[go("Kites","kite"),go("Umbrellas","delivered")],
+      kite:[go("Receipt","check"),go("Replay","sent")],
+      check:[go("Umbrellas","delivered"),go("Replay","sent")],
+      delivered:[go("Again","gate"),go("Receipt","check")],
+    };
+    const views=Object.values(scenes).map(([pose,text,waxwing])=>({
+      ...pose,waxwing,arrivalClue:pose.name+" · "+text
+    }));
+    return {start:"Carry mail",views,choices:steps.map(key=>choices[key])};
+  }
   if(world==="cape-town"){
     // Both paths circle the same timber ramp. Facing the other way flips
     // the seam arrows on screen, but both lead west to the water crew.

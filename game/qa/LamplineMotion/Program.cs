@@ -27,6 +27,17 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // Cross post 109 from both axes. The short walk stays east of the ramp,
+    // while the opposing long walk passes west of the raised platform.
+    "tokyo" => [
+        Cover("delivery", 0, rearOffset: 1.3, runout: 2.15),
+        Cover("lens", 1, rearOffset: 1.3, runout: 2.15),
+        Cover("locker", 2, runout: 1.25),
+        Cover("north", 3, runout: 1.25),
+        new("post", -.925, -3.5, false, 2.1, 1.2, 0, 3.1, 0, Step: .1),
+        new("end", -1.375, -3.5, true, 4.2, 3.9, 0, 4.25, 0, Step: .1),
+        Cover("counter", 5, runout: 1.35),
+        Cover("south", 6, runout: 1.15)],
     // Cross the sail receiver in both axes, including each end of the screen.
     // Stagger the walks around the corners to stay outside the market.
     "cape-town" => [

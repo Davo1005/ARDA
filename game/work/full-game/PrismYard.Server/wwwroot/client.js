@@ -509,6 +509,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
+      if(detail?.waxwing){
+        view={...view,waxwing:{stage:detail.waxwing,still:motionPreference.matches,
+          elapsed:Math.max(0,now-current.frontline.departure.started)}};
+      }
       if(detail?.kiln==="fired"){
         view={...view,kilnFired:true,kilnStill:motionPreference.matches};
       }

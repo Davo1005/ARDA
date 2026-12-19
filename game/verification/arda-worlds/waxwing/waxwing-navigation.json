@@ -1,0 +1,1081 @@
+{
+  "world": "Coil Market",
+  "tickRate": 60,
+  "builds": [
+    {
+      "release": "Fender",
+      "revision": "3c3a4cbaaaaf881f58534d3d80361a461015fbeeb85f03d3e2f8873a229f5adf",
+      "serverSha256": "b41a8c2041960af32219cc40a0ea9336e049e48c9d538b43adaca40e9eb42bae",
+      "mapSha256": "e3b44174460e677fad6941bd492aec0a50ec8672e7663df4a8da86ceaf43f40b",
+      "files": {
+        "scene.js": "6ffe53d86a8ff1314f2e4da7436cf903fa3789a540bd0f8442458752b51d2e6c",
+        "postmark.js": "61af9eab1d70e33bd9d89dc377adf9f674c4fb6611848849bd114aaec2472b7c"
+      },
+      "rooms": [
+        {
+          "mode": "gun-game",
+          "sample": 1,
+          "seconds": 90.031,
+          "states": 1879,
+          "active": 3,
+          "botImpacts": 23,
+          "hostImpacts": 0,
+          "shortestObservedMetres": 198.376
+        },
+        {
+          "mode": "gun-game",
+          "sample": 2,
+          "seconds": 90.031,
+          "states": 1552,
+          "active": 3,
+          "botImpacts": 18,
+          "hostImpacts": 0,
+          "shortestObservedMetres": 165.032
+        },
+        {
+          "mode": "classic",
+          "sample": 1,
+          "seconds": 90.031,
+          "states": 1862,
+          "active": 3,
+          "botImpacts": 14,
+          "hostImpacts": 0,
+          "shortestObservedMetres": 228.826
+        },
+        {
+          "mode": "classic",
+          "sample": 2,
+          "seconds": 90.031,
+          "states": 1255,
+          "active": 3,
+          "botImpacts": 12,
+          "hostImpacts": 0,
+          "shortestObservedMetres": 135.644
+        }
+      ]
+    },
+    {
+      "release": "Waxwing",
+      "revision": "119fe45e4726cd732f14ad49b9d3cd5aeee8f7d5bddffb5e6995a1d15b2237fe",
+      "serverSha256": "7a180bce6625a1ef6c20b8b20b9036544bf72003af96758b27d7821ca16d06db",
+      "mapSha256": "e3b44174460e677fad6941bd492aec0a50ec8672e7663df4a8da86ceaf43f40b",
+      "files": {
+        "scene.js": "6ffe53d86a8ff1314f2e4da7436cf903fa3789a540bd0f8442458752b51d2e6c",
+        "postmark.js": "5bc431dfd7564151d780a61cf781a86b419e280b908993a0f56d2af7bb56b4b2",
+        "waxwing.js": "c3143d80c3d761c651d78982bbfcd7366c3ba3b97ba174ba0920b2be10b6760f"
+      },
+      "rooms": [
+        {
+          "mode": "gun-game",
+          "sample": 1,
+          "seconds": 90.017,
+          "states": 1800,
+          "active": 3,
+          "botImpacts": 20,
+          "hostImpacts": 0,
+          "shortestObservedMetres": 198.429
+        },
+        {
+          "mode": "gun-game",
+          "sample": 2,
+          "seconds": 90.017,
+          "states": 1866,
+          "active": 3,
+          "botImpacts": 18,
+          "hostImpacts": 0,
+          "shortestObservedMetres": 205.114
+        },
+        {
+          "mode": "classic",
+          "sample": 1,
+          "seconds": 90.017,
+          "states": 1350,
+          "active": 3,
+          "botImpacts": 15,
+          "hostImpacts": 0,
+          "shortestObservedMetres": 152.818
+        },
+        {
+          "mode": "classic",
+          "sample": 2,
+          "seconds": 90.017,
+          "states": 1725,
+          "active": 3,
+          "botImpacts": 17,
+          "hostImpacts": 0,
+          "shortestObservedMetres": 217.561
+        }
+      ]
+    }
+  ],
+  "method": "Clip each 3D torso segment from first sight to second deck entry against all added cover. The byCover counts group simultaneous blockers. In held trials the first entrant stops on the first deck step. Each build also runs two Classic and two Gun Game rooms for 90 seconds. Room counts may vary.",
+  "focusPair": "C2/A2",
+  "sampleFields": [
+    "tick",
+    "block",
+    "side",
+    "movingClearanceMm",
+    "heldClearanceMm"
+  ],
+  "sampleNote": "Positive X clearance opens sight in both directions. At tick 36 the reverse ray also lists the edge of foot 112, whose 0.94 m top falls below the 1.21 m pulse.",
+  "movingSight": {
+    "samples": 92160,
+    "unchangedVisible": 40476,
+    "screened": 0,
+    "exposed": 0,
+    "positionChanges": 0,
+    "relocatedSamples": 0
+  },
+  "traces": {
+    "tracks": "76dda029f0c988ce200770fdf7bfdb1d11222507ee7ec7ba74775798b14f2c6b",
+    "contacts": "363dfeaf681d18e8f426ad065a726b6a2b64250526716e9a9dc01add29e1e6f6",
+    "movingDetail": "e57c3da391063531c760300cb46073e2f571e6ce69251c81440547c8c79be090",
+    "heldDetail": "8034495da18d29ce35b5fdf64aae793217e55705e3d67f4c0c38c9ff85ab7b1a",
+    "seats": "fb33dde18becb5893a478ec49e3a858b1e0f958805c4fd81d8ae961ed72dd48c",
+    "protections": "bf7e669d6f02642fafb57ea7b66241a75938fc397056182ccd042ffbc141272c",
+    "couriers": "e1b583430d8989dc80862a0d49b2dcf29637517a13404b74b13543cdc6a084bc",
+    "story": "96c30bc131fdba09415927bd5849bc01f4de0d536325a854aab03ef4d75d929a"
+  },
+  "tracks": 32,
+  "positions": 23746,
+  "assignments": 128,
+  "split": 79,
+  "changedWhenHeld": [
+    "C2/A2 AB",
+    "C6/A1 AB",
+    "C6/A2 AB",
+    "C6/A3 AB",
+    "C6/A4 AB",
+    "C6/A6 AB",
+    "C6/A8 AB",
+    "C2/A2 BA",
+    "C6/A1 BA",
+    "C6/A2 BA",
+    "C6/A3 BA",
+    "C6/A4 BA",
+    "C6/A6 BA",
+    "C6/A8 BA"
+  ],
+  "sweep": {
+    "moving": {
+      "samples": 53673,
+      "byCover": {
+        "105": 54,
+        "105+109": 48,
+        "107": 32,
+        "108": 66,
+        "108+109": 260,
+        "109": 7936,
+        "clear": 45277
+      },
+      "windows": {
+        "1": 49,
+        "2": 57,
+        "3": 18,
+        "4": 3,
+        "5": 1
+      }
+    },
+    "held": {
+      "samples": 53673,
+      "byCover": {
+        "105": 54,
+        "105+109": 48,
+        "107": 32,
+        "108": 66,
+        "108+109": 260,
+        "109": 8404,
+        "clear": 44809
+      },
+      "windows": {
+        "1": 48,
+        "2": 53,
+        "3": 19,
+        "4": 6,
+        "6": 2
+      }
+    }
+  },
+  "circuits": {
+    "stops": [
+      {
+        "name": "Courier van",
+        "at": {
+          "x": -3.51,
+          "z": -17.829
+        },
+        "yaw": -0.17150452403137473,
+        "firstHitMetres": [
+          2.1624,
+          2.1625
+        ]
+      },
+      {
+        "name": "Sealed letter",
+        "at": {
+          "x": -3.51,
+          "z": -17.829
+        },
+        "yaw": -0.48933003430744115,
+        "firstHitMetres": [
+          2.4098,
+          2.4099
+        ]
+      },
+      {
+        "name": "Van badge",
+        "at": {
+          "x": -3.51,
+          "z": -17.829
+        },
+        "yaw": 0.20011048530614875,
+        "firstHitMetres": [
+          2.1706,
+          2.1706
+        ]
+      },
+      {
+        "name": "Courier lockers",
+        "at": {
+          "x": 6.557,
+          "z": -20.093
+        },
+        "yaw": -0.5584016391397634,
+        "firstHitMetres": [
+          4.3827,
+          4.3827
+        ]
+      },
+      {
+        "name": "Sealed pair",
+        "at": {
+          "x": 3.93,
+          "z": -19.25
+        },
+        "yaw": 0,
+        "firstHitMetres": [
+          2.8739,
+          2.8739
+        ]
+      },
+      {
+        "name": "Wing",
+        "at": {
+          "x": 0.125,
+          "z": -18.5
+        },
+        "yaw": 3.141592653589793,
+        "firstHitMetres": [
+          2.6762,
+          2.6762
+        ]
+      },
+      {
+        "name": "Optic",
+        "at": {
+          "x": 0.125,
+          "z": -24.5
+        },
+        "yaw": 0,
+        "firstHitMetres": [
+          2.6738,
+          2.6738
+        ]
+      },
+      {
+        "name": "Kite stall",
+        "at": {
+          "x": -5.5,
+          "z": 8.5
+        },
+        "yaw": 0,
+        "firstHitMetres": [
+          3.6263,
+          3.6264
+        ]
+      },
+      {
+        "name": "Paper umbrella",
+        "at": {
+          "x": -1.375,
+          "z": -7.4
+        },
+        "yaw": 0,
+        "firstHitMetres": [
+          3.5765,
+          3.5765
+        ]
+      },
+      {
+        "name": "Paper umbrella near",
+        "at": {
+          "x": -1.375,
+          "z": -5.85
+        },
+        "yaw": 0,
+        "firstHitMetres": [
+          2.0262,
+          2.0263
+        ]
+      }
+    ],
+    "poseChecks": 320,
+    "protectedPairs": 256,
+    "doorways": [
+      "south-underpass",
+      "north-underpass",
+      "market-tea-house-south",
+      "market-tea-house-west",
+      "market-print-workshop-west",
+      "market-print-workshop-east",
+      "market-fish-hall-south",
+      "market-fish-hall-north",
+      "printmakers-house-entry",
+      "lantern-court-entrance",
+      "lantern-court-loading-lane",
+      "umbrella-yard-fish-gate",
+      "umbrella-yard-lantern-gate"
+    ],
+    "doorReturns": 416,
+    "shelterReturns": 96,
+    "maxReturnErrorMetres": 0.002,
+    "replans": 0,
+    "routes": 240,
+    "rooms": 32,
+    "coverVisits": 20,
+    "crossings": 16,
+    "sightChecks": 40,
+    "views": 16,
+    "patrols": {
+      "cyan": 13,
+      "amber": 13
+    },
+    "courierCircuits": 16,
+    "onePlanLegs": 160,
+    "order": [
+      "Sealed letter",
+      "Courier lockers",
+      "Dispatch gate",
+      "Parcel hold",
+      "Sorting gantry",
+      "Parcel hold",
+      "Dispatch gate",
+      "Courier lockers",
+      "Sealed letter",
+      "Start"
+    ],
+    "maximumBotReturnMetres": 0.326
+  },
+  "focus": {
+    "AB": {
+      "cyanDeckTick": 484,
+      "amberDeckTick": 247,
+      "moving": [
+        [
+          37,
+          119
+        ],
+        [
+          236,
+          260
+        ],
+        [
+          303,
+          340
+        ],
+        [
+          371,
+          484
+        ]
+      ],
+      "held": [
+        [
+          37,
+          119
+        ],
+        [
+          236,
+          255
+        ],
+        [
+          305,
+          338
+        ],
+        [
+          372,
+          484
+        ]
+      ],
+      "samples": [
+        [
+          35,
+          107,
+          "west",
+          -28.7235,
+          -28.7235
+        ],
+        [
+          36,
+          107,
+          "west",
+          -8.9318,
+          -8.9318
+        ],
+        [
+          37,
+          107,
+          "west",
+          8.841,
+          8.841
+        ],
+        [
+          38,
+          107,
+          "west",
+          24.822,
+          24.822
+        ],
+        [
+          39,
+          107,
+          "west",
+          39.7229,
+          39.7229
+        ],
+        [
+          118,
+          109,
+          "east",
+          45.6188,
+          45.6188
+        ],
+        [
+          119,
+          109,
+          "east",
+          9.1963,
+          9.1963
+        ],
+        [
+          120,
+          109,
+          "east",
+          -28.9734,
+          -28.9734
+        ],
+        [
+          121,
+          109,
+          "east",
+          -69.1113,
+          -69.1113
+        ],
+        [
+          234,
+          109,
+          "west",
+          -35.5744,
+          -35.5744
+        ],
+        [
+          235,
+          109,
+          "west",
+          -12.9709,
+          -12.9709
+        ],
+        [
+          236,
+          109,
+          "west",
+          8.9748,
+          8.9748
+        ],
+        [
+          237,
+          109,
+          "west",
+          29.5052,
+          29.5052
+        ],
+        [
+          245,
+          109,
+          "west",
+          133.5913,
+          133.5913
+        ],
+        [
+          246,
+          109,
+          "west",
+          135.0213,
+          135.0213
+        ],
+        [
+          247,
+          109,
+          "west",
+          133.1654,
+          133.1654
+        ],
+        [
+          248,
+          109,
+          "west",
+          128.6908,
+          119.2207
+        ],
+        [
+          254,
+          109,
+          "west",
+          78.0458,
+          30.458
+        ],
+        [
+          255,
+          109,
+          "west",
+          66.6631,
+          14.7589
+        ],
+        [
+          256,
+          109,
+          "west",
+          54.5749,
+          -1.2171
+        ],
+        [
+          257,
+          109,
+          "west",
+          41.8171,
+          -17.4774
+        ],
+        [
+          258,
+          109,
+          "west",
+          28.4809,
+          -34.0296
+        ],
+        [
+          259,
+          109,
+          "west",
+          14.8379,
+          -50.8818
+        ],
+        [
+          260,
+          109,
+          "west",
+          0.9024,
+          -68.042
+        ],
+        [
+          261,
+          109,
+          "west",
+          -13.3352,
+          -85.5189
+        ],
+        [
+          262,
+          109,
+          "west",
+          -27.885,
+          -103.3213
+        ],
+        [
+          301,
+          109,
+          "west",
+          -41.5147,
+          -107.5691
+        ],
+        [
+          302,
+          109,
+          "west",
+          -3.5893,
+          -68.277
+        ],
+        [
+          303,
+          109,
+          "west",
+          29.8485,
+          -33.6334
+        ],
+        [
+          304,
+          109,
+          "west",
+          59.1873,
+          -3.236
+        ],
+        [
+          305,
+          109,
+          "west",
+          85.1089,
+          23.6214
+        ],
+        [
+          306,
+          109,
+          "west",
+          108.0598,
+          47.4012
+        ],
+        [
+          337,
+          109,
+          "west",
+          76.7968,
+          25.97
+        ],
+        [
+          338,
+          109,
+          "west",
+          53.4093,
+          2.9755
+        ],
+        [
+          339,
+          109,
+          "west",
+          29.3956,
+          -20.6048
+        ],
+        [
+          340,
+          109,
+          "west",
+          4.7301,
+          -44.7936
+        ],
+        [
+          341,
+          109,
+          "west",
+          -19.8243,
+          -68.8419
+        ],
+        [
+          342,
+          109,
+          "west",
+          -43.6827,
+          -92.1783
+        ],
+        [
+          369,
+          109,
+          "west",
+          -69.4269,
+          -107.8809
+        ],
+        [
+          370,
+          109,
+          "west",
+          -26.1279,
+          -63.6916
+        ],
+        [
+          371,
+          109,
+          "west",
+          12.572,
+          -24.1967
+        ],
+        [
+          372,
+          109,
+          "west",
+          46.844,
+          10.78
+        ],
+        [
+          373,
+          109,
+          "west",
+          77.2064,
+          41.7673
+        ]
+      ],
+      "lockerCorner": {
+        "tick": 36,
+        "block": 107,
+        "cyanEntryXYZ": [
+          2.108931764077515,
+          1.21,
+          -16.375
+        ],
+        "amberEntryXYZ": [
+          2.099999999999999,
+          1.21,
+          -16.31240885958241
+        ],
+        "footTopMetres": 0.94,
+        "throughBlockMm": 63.2252
+      }
+    },
+    "BA": {
+      "cyanDeckTick": 484,
+      "amberDeckTick": 246,
+      "moving": [
+        [
+          37,
+          119
+        ],
+        [
+          236,
+          484
+        ]
+      ],
+      "held": [
+        [
+          37,
+          119
+        ],
+        [
+          236,
+          256
+        ],
+        [
+          304,
+          338
+        ],
+        [
+          372,
+          484
+        ]
+      ],
+      "samples": [
+        [
+          35,
+          107,
+          "west",
+          -28.7235,
+          -28.7235
+        ],
+        [
+          36,
+          107,
+          "west",
+          -8.9318,
+          -8.9318
+        ],
+        [
+          37,
+          107,
+          "west",
+          8.841,
+          8.841
+        ],
+        [
+          38,
+          107,
+          "west",
+          24.822,
+          24.822
+        ],
+        [
+          39,
+          107,
+          "west",
+          39.7229,
+          39.7229
+        ],
+        [
+          118,
+          109,
+          "east",
+          45.6188,
+          45.6188
+        ],
+        [
+          119,
+          109,
+          "east",
+          9.1963,
+          9.1963
+        ],
+        [
+          120,
+          109,
+          "east",
+          -28.9734,
+          -28.9734
+        ],
+        [
+          121,
+          109,
+          "east",
+          -69.1113,
+          -69.1113
+        ],
+        [
+          234,
+          109,
+          "west",
+          -33.5918,
+          -33.5918
+        ],
+        [
+          235,
+          109,
+          "west",
+          -10.9496,
+          -10.9496
+        ],
+        [
+          236,
+          109,
+          "west",
+          11.0349,
+          11.0349
+        ],
+        [
+          237,
+          109,
+          "west",
+          31.6037,
+          31.6037
+        ],
+        [
+          245,
+          109,
+          "west",
+          145.8553,
+          145.8553
+        ],
+        [
+          246,
+          109,
+          "west",
+          153.74,
+          153.74
+        ],
+        [
+          247,
+          109,
+          "west",
+          160.1233,
+          140.9876
+        ],
+        [
+          248,
+          109,
+          "west",
+          165.7446,
+          127.0437
+        ],
+        [
+          254,
+          109,
+          "west",
+          204.3524,
+          38.2736
+        ],
+        [
+          255,
+          109,
+          "west",
+          211.7277,
+          22.5709
+        ],
+        [
+          256,
+          109,
+          "west",
+          219.4133,
+          6.5906
+        ],
+        [
+          257,
+          109,
+          "west",
+          227.4278,
+          -9.6749
+        ],
+        [
+          258,
+          109,
+          "west",
+          235.0145,
+          -26.2331
+        ],
+        [
+          259,
+          109,
+          "west",
+          241.617,
+          -43.0921
+        ],
+        [
+          260,
+          109,
+          "west",
+          246.3763,
+          -60.2602
+        ],
+        [
+          261,
+          109,
+          "west",
+          249.168,
+          -77.7459
+        ],
+        [
+          262,
+          109,
+          "west",
+          249.869,
+          -95.5582
+        ],
+        [
+          301,
+          109,
+          "west",
+          314.7263,
+          -100.9382
+        ],
+        [
+          302,
+          109,
+          "west",
+          345.3122,
+          -61.7442
+        ],
+        [
+          303,
+          109,
+          "west",
+          372.2758,
+          -27.1873
+        ],
+        [
+          304,
+          109,
+          "west",
+          395.9313,
+          3.1341
+        ],
+        [
+          305,
+          109,
+          "west",
+          416.8295,
+          29.9243
+        ],
+        [
+          306,
+          109,
+          "west",
+          435.331,
+          53.6446
+        ],
+        [
+          337,
+          109,
+          "west",
+          362.3819,
+          31.1518
+        ],
+        [
+          338,
+          109,
+          "west",
+          337.921,
+          8.0945
+        ],
+        [
+          339,
+          109,
+          "west",
+          312.6267,
+          -15.5524
+        ],
+        [
+          340,
+          109,
+          "west",
+          286.4554,
+          -39.8118
+        ],
+        [
+          341,
+          109,
+          "west",
+          260.2082,
+          -63.9326
+        ],
+        [
+          342,
+          109,
+          "west",
+          234.5177,
+          -87.3415
+        ],
+        [
+          369,
+          109,
+          "west",
+          159.9086,
+          -104.0749
+        ],
+        [
+          370,
+          109,
+          "west",
+          197.9237,
+          -59.9486
+        ],
+        [
+          371,
+          109,
+          "west",
+          231.9047,
+          -20.5098
+        ],
+        [
+          372,
+          109,
+          "west",
+          261.9946,
+          14.4171
+        ],
+        [
+          373,
+          109,
+          "west",
+          288.6492,
+          45.3602
+        ]
+      ],
+      "lockerCorner": {
+        "tick": 36,
+        "block": 107,
+        "cyanEntryXYZ": [
+          2.108931764077515,
+          1.21,
+          -16.375
+        ],
+        "amberEntryXYZ": [
+          2.099999999999999,
+          1.21,
+          -16.31240885958241
+        ],
+        "footTopMetres": 0.94,
+        "throughBlockMm": 63.2252
+      }
+    }
+  }
+}

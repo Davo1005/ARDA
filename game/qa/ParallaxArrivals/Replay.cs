@@ -2,9 +2,21 @@ using System.IO.Compression;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--coil-walk", var walkBuild, var walkReport])
+{
+    await OpeningRaces.CoilWalk(walkBuild, walkReport);
+    return;
+}
+
+if (args is ["--coil-couriers", var coilBuild, var coilPrefix, var coilRelease])
+{
+    await OpeningRaces.DeliveryCircuits(coilBuild, coilPrefix, coilRelease);
+    return;
+}
+
 if (args is ["--spindle-water", var quayBuild, var quayReport])
 {
-    await OpeningRaces.SpindleWater(quayBuild, quayReport);
+    await OpeningRaces.DeliveryCircuits(quayBuild, quayReport);
     return;
 }
 
@@ -308,7 +320,7 @@ internal static partial class OpeningRaces
         }
         string returns = fileStem + "-returns.json";
         if (location == "frostwheel")
-            FrostwheelSeats(world, mesh, web, fileStem, release, serverSha256);
+            MarketSeats(world, mesh, web, fileStem, release, serverSha256);
         await (location switch
         {
             "switchyard" => SwitchyardReturn.Write(publication, returns, sheltered: true),

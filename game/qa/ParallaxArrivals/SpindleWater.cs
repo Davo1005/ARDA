@@ -3,26 +3,39 @@ using System.Text.Json;
 
 internal static partial class OpeningRaces
 {
-    internal static async Task SpindleWater(string publication, string output)
+    internal static async Task DeliveryCircuits(string publication, string output, string? courierRelease = null)
     {
         var root = Path.GetFullPath(publication);
         var serverSha256 = Hash(Path.Combine(root, "PrismYard.Server.dll"));
         if (serverSha256 != Hash(typeof(Player).Assembly.Location))
             throw new InvalidDataException("Rebuild against this publication.");
 
-        var world = new WorldCatalog(Path.Combine(root, "wwwroot")).Get("cape-town");
+        var web = Path.Combine(root, "wwwroot");
+        var coil = courierRelease != null;
+        var world = new WorldCatalog(web).Get(coil ? "tokyo" : "cape-town");
         var mesh = await BotNavigationMesh.Load(world);
-        var stops = new (string Name, BotPoint Goal)[] {
+        if (courierRelease != null)
+        {
+            MarketSeats(world, mesh, web, output, courierRelease, serverSha256);
+            output += "-couriers.json";
+        }
+        (string Name, BotPoint Goal)[] stops = coil ? [
+            ("Sealed letter", new(-3.51, -17.829)),
+            ("Courier lockers", new(6.557, -20.093)),
+            ("Dispatch gate", new(0, -16)),
+            ("Parcel hold", new(5.226, 10.33)),
+            ("Sorting gantry", new(7.796, 19.933))
+        ] : [
             ("Water point", new(-3.204, -12.067)),
             ("Twin sails", new(-4.839, -19.952)),
             ("Harbour receiver", new(8.917, 2.471)),
             ("Dock carrier", new(16.784, -1.392))
-        };
+        ];
         var results = new List<object>();
         foreach (var team in new[] { "cyan", "amber" })
         for (int slot = 0; slot < 8; slot++)
         {
-            var bot = new Player("Water carrier", team, slot: slot);
+            var bot = new Player(coil ? "Market courier" : "Water carrier", team, slot: slot);
             bot.Respawn(world);
             var spawn = BotPoint.At(bot);
             var legs = new List<object>();
@@ -60,6 +73,7 @@ internal static partial class OpeningRaces
         }
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
         File.WriteAllText(output, JsonSerializer.Serialize(new { world.MapRevision, serverSha256, tickRate = Rate, results }, Format));
-        Console.WriteLine("Spindle Quay: 16 water circuits, eight consecutive bot plans per start.");
+        Console.WriteLine(coil ? "Coil Market: 16 courier circuits, ten legs per start."
+                               : "Spindle Quay: 16 water circuits, eight consecutive bot plans per start.");
     }
 }

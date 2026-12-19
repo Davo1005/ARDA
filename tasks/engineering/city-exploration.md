@@ -1268,11 +1268,18 @@ The receiver’s striped steel post now covers the five blocked C1/A6 shots at t
 
 [Step through the impact](../../game/verification/arda-worlds/fender/index.html#trace) · [Route sweep](../../game/verification/arda-worlds/fender/fender-navigation.json) · [Visibility and timings](../../game/verification/arda-worlds/fender/README.md)
 
+### COIL-MARKET · Waxwing
+
+The visitor can now read gate 07, match the seal on one of two letters and avoid the AI sorter by posting through the winged slot. Three umbrellas on the printed receipt identify the makers’ stall. All 26 choices, wrong turns, replay and exit work by keyboard and touch emulation. Both destinations at the locker and post retain the same first sight, 79 split assignments and 14 changes when holding.
+
+[Try the delivery](../../game/verification/arda-worlds/waxwing/index.html) · [Compare both runners](../../game/verification/arda-worlds/waxwing/index.html#sight) · [Tests and remaining gap](../../game/verification/arda-worlds/waxwing/README.md)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-MARKET | Narrative · Environment · QA | Help the couriers deliver the sealed letter past the sorter. Connect the two envelope marks, dispatch gate 07 and the gold seal. Preserve [79 split assignments and 14 changed by holding](../../game/verification/arda-worlds/tidemark/coil-seed.json), [returns](../../game/verification/arda-worlds/tidemark/coil-return.json) and [moving sight](../../game/verification/arda-worlds/tidemark/coil-sight.json). Compare C2/A2 at 37 and on both sides of post 109 with the marks swapped. |
+| COIL-LOCKER | Environment · Navigation · QA | Match the steel at locker 107 to the [blocked C2/A2 shot at tick 36](../../game/verification/arda-worlds/waxwing/index.html#sight). The torso line at Y 1.21 crosses 63.2252 mm of cover. The 0.94 m foot is below the shot. Test both assignments and directions, keep +8.841 mm at 37 and all 1,094 clear segments. Preserve the numbered sign and seals, all 26 choices, the crossing and both approaches to post 109. |
+| ROSEVAULT-CLOCK | Narrative · Environment · QA | Give the remaining sector a story in Explore. Use the station clock at four, the porters’ four-petal radio key and the missing petal at the AI sorter. Verify both sides of the relay, both team approaches and the guided walk past the clockmaker and potters. Keep the saved views and panel order. |
 | SPINDLE-SHOULDER | Environment · Navigation · QA | Inspect the 2,455 remaining [receiver mismatches](../../game/verification/arda-worlds/fender/fender-navigation.json) per movement policy. Begin with C2 → A and A8 → B at ticks 399–448 in the gap between the casing and the new post. Recheck both assignments, crouched and standing views, 59,676 clear shots and the five C1/A6 impacts before widening any visible surface. |
 | SPINDLE-CENTRE | Rendering · Environment · QA | Isolate the downpipe, south leaf and four painted stripes in [otherFacesAt97](../../game/verification/arda-worlds/rebate/rebate-navigation.json). The improved north shutter clears the actual torso ray, but the three other surfaces still cross it. Test against the complete visible model and the original shot mask. Keep the 12 body pixels at 97 and 16 at 98, both doors, mural and collision. |
 | OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |

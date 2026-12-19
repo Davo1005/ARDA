@@ -3,12 +3,20 @@ using PrismYard.Server;
 
 internal static partial class OpeningRaces
 {
-    // The original Frostwheel circuit uses one seat per team. Run the same approaches from every start.
-    private static void FrostwheelSeats(WorldDefinition world, BotNavigationMesh mesh, string web,
+    // The original market circuit uses one seat per team. Run the same approaches from every start.
+    private static void MarketSeats(WorldDefinition world, BotNavigationMesh mesh, string web,
         string fileStem, string release, string serverSha256)
     {
         var path = Path.Combine(web, "assets", "maps", world.Key + ".json");
         using var map = JsonDocument.Parse(File.ReadAllBytes(path));
+        var coil = world.Key == "tokyo";
+        (string Name, BotPoint Stop, int Cover)[] stops = coil
+            ? [("Sealed letter", new(-3.51, -17.829), 0),
+               ("Courier lockers", new(6.557, -20.093), 2),
+               ("Parcel hold", new(5.226, 10.33), 1)]
+            : [("Aid outpost", new(-13.33, -9.532), 0),
+               ("Market wheel", new(-6.918, -13.779), 0),
+               ("Press cycle", new(7.226, 16.555), 1)];
         var protections = new List<object>();
         var doorReturns = new List<object>();
         var eastLane = new List<object>();
@@ -46,11 +54,11 @@ internal static partial class OpeningRaces
                     {
                         walker.Walk(spawn, approach: true);
                         var error = BotPoint.At(player).Distance(spawn);
-                        if (error > .003) throw new InvalidDataException("Frostwheel return missed its start.");
+                        if (error > .003) throw new InvalidDataException("Market return missed its start.");
                         return Math.Round(error, 4);
                     }
 
-                    if (slot == 0)
+                    if (!coil && slot == 0)
                     {
                         // Centre the player in the 1.05 m space between the deck and east wall.
                         // A raw 0.4 m mesh waypoint need not be centred in this lane.
@@ -67,10 +75,12 @@ internal static partial class OpeningRaces
                     var doors = new List<object>();
                     foreach (var door in map.RootElement.GetProperty("doors").EnumerateArray())
                     {
-                        var normal = door.GetProperty("normal");
                         var delta = team == "cyan" ? .65 : -.65;
-                        var dx = delta * normal[0].GetDouble();
-                        var dz = delta * normal[1].GetDouble();
+                        // Coil stores the axis along the opening, Frostwheel its normal.
+                        var dx = coil ? (door.GetProperty("axis").GetString() == "z" ? delta : 0)
+                                      : delta * door.GetProperty("normal")[0].GetDouble();
+                        var dz = coil ? (door.GetProperty("axis").GetString() == "x" ? delta : 0)
+                                      : delta * door.GetProperty("normal")[1].GetDouble();
                         var centre = new BotPoint(door.GetProperty("x").GetDouble(), door.GetProperty("z").GetDouble());
                         var entry = new BotPoint(centre.X - dx, centre.Z - dz);
                         walker.Walk(entry, approach: true);
@@ -83,10 +93,7 @@ internal static partial class OpeningRaces
                     }
 
                     var shelterReturns = new List<object>();
-                    foreach (var (name, stop, index) in new[] {
-                        ("Aid outpost", new BotPoint(-13.33, -9.532), 0),
-                        ("Market wheel", new BotPoint(-6.918, -13.779), 0),
-                        ("Press cycle", new BotPoint(7.226, 16.555), 1) })
+                    foreach (var (name, stop, index) in stops)
                     {
                         var observation = walker.Inspect(name, stop, world.Frontline!.Cover[index]);
                         walker.Walk(stop);
