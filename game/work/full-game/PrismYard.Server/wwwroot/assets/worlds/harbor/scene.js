@@ -1,3 +1,4 @@
+import {dockFender,fenderMaterials,netWatch,paintCrossing} from "./fenders.js";
 import plan from "../../maps/harbor.json" with {type:"json"};
 import {buildMendingShed, mendingShedMaterials} from "./mending-shed.js";
 import {buildMendingNets, mendingNetMaterials} from "./mending-nets.js";
@@ -295,13 +296,15 @@ export const harborLayout={
   blocks:plan.blocks.map(({x,z,w,d,h})=>({x,z,w,d,h})),
   clearLanes:[-4,0,10],waterEdge:{x:15,z:0}
 };
-const models=[workingPier(),harborWater(),breakwater(),lighthouse(),serviceHouse(),netCrate(),pilotBoat(),stage,pilotLadderHatch()];
+const models=[workingPier(),harborWater(),breakwater(),lighthouse(),serviceHouse(),netCrate(),netWatch(),pilotBoat(),stage,pilotLadderHatch()];
 const originalScene={
-  materials,meshes:models,
+  dockFender,paintCrossing,
+  materials:{...materials,...fenderMaterials},meshes:models,
   instances:[
     instance("granite-quay-and-timber-pier",0,0,0),instance("tidal-basin",0,0,0),
     instance("granite-breakwater",5.3,0,26.8),instance("north-breakwater-light",5.3,.24,26.8),
     instance("harbormasters-net-loft",-10,0,0),instance("net-locker",6,0,-5),instance("net-locker",6,0,5),
+    instance("harbor-net-watch",6,0,5),
     instance("shore-and-channel",0,0,0),instance("moored-pilot-boat",-2.3,waterLevel+.36,-22.8,1.08),
     instance("stowed-pilot-ladder-hatch",-8.75,0,-14.2)
   ],

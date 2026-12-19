@@ -1,0 +1,303 @@
+{
+  "world": "Switchyard",
+  "key": "depot",
+  "baseline": "Slipcase",
+  "baselineRevision": "625640604ffc9a7c294ee32bf7dad81a42ac1e2eacb47140c95704ed22f2a8be",
+  "serverSha256": "600f7e9a11641295fb61bf593f77387bb3a38b4bac095a9996ca37f88a57d73b",
+  "scope": "Scratch geometry; no production changes. Standing cylinder sweep used 901 offsets in each of 128 directions. Exact path comparison used every 60 Hz XZ point of every seat through entry on both deck marks. Whole signed itineraries and compressed sight records were separately compared. The actual room fired 109 offsets per pose on both uniform rosters and all nine ordered models at the corners.",
+  "baselineChords": {
+    "c5>a5": 93,
+    "a5>c5": 93
+  },
+  "conclusion": "No fully protective geometry was verified with all deck tracks, rail returns, both signed patrols and signed player itineraries intact. The smallest accepted partial masks the +0.36 m shot. The symmetric extension repeats this gain in the reverse direction without adding a separate collider.",
+  "search": {
+    "singleRectangleGridFootprints": 6598,
+    "connectedTwoPartLayouts": 22000,
+    "screenAndSecondObstacleLayouts": 14544,
+    "complementaryScreenPairs": 23000,
+    "additionalPartialMasks": 106,
+    "limits": "Finite candidates. Search used native navigation and distinct grid-occupancy masks; winning and near-winning cases were rebuilt on a separate copy of the published layout and tested through the normal world loader.",
+    "additionalPatrolRestorationTrials": 2424,
+    "additionalPatrolRestorationsWithAllDeckTracksAndCyanPatrolEqual": 0
+  },
+  "partial": {
+    "action": "Replace existing east gantry panel (cover index 9) with the following dimensions. Fixed west face x=7 and height. The panel grows by 5 cm on each end and 1 mm on its outer face.",
+    "block": {
+      "x": 7.075,
+      "z": 0,
+      "w": 0.15,
+      "d": 3.1,
+      "h": 1.85
+    },
+    "identicalCompleteDeckTracks": 32,
+    "clearChords": {
+      "c5>a5": 88,
+      "a5>c5": 88
+    },
+    "equalRailReturns": 68,
+    "completeSignedTripsAndWitnessesEqual": true,
+    "completePatrolTurnsEqual": true,
+    "patrolLegsPerTeam": [
+      13,
+      13
+    ],
+    "all128ContactAndEntryRecordsEqual": true,
+    "moving": {
+      "samples": 92160,
+      "screened": 0,
+      "exposed": 0,
+      "positionChanges": 0,
+      "relocatedSamples": 0
+    },
+    "occupiedRoom": {
+      "before": [
+        {
+          "fixture": "uniformWayfinder",
+          "accepted": 55808,
+          "allDamage": 1288,
+          "c5ToA5": 52,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "uniformFitter",
+          "accepted": 55808,
+          "allDamage": 1288,
+          "c5ToA5": 52,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "mixedCorners",
+          "accepted": 31392,
+          "allDamage": 936,
+          "c5ToA5": 468,
+          "a5ToC5": 468
+        }
+      ],
+      "after": [
+        {
+          "fixture": "uniformWayfinder",
+          "accepted": 55808,
+          "allDamage": 1280,
+          "c5ToA5": 48,
+          "a5ToC5": 48
+        },
+        {
+          "fixture": "uniformFitter",
+          "accepted": 55808,
+          "allDamage": 1280,
+          "c5ToA5": 48,
+          "a5ToC5": 48
+        },
+        {
+          "fixture": "mixedCorners",
+          "accepted": 31392,
+          "allDamage": 864,
+          "c5ToA5": 432,
+          "a5ToC5": 432
+        }
+      ],
+      "newOrRedirected": 0
+    },
+    "remaining": "The reciprocal +/−0.378 and 0.432 grazes remain. At 0.001-m standing chord resolution the first still-clear positive offset is about 0.363 m."
+  },
+  "oneEndOnly": {
+    "action": "Alternative with one added southern lip only.",
+    "block": {
+      "x": 7.075,
+      "z": -1.525,
+      "w": 0.15,
+      "d": 0.05,
+      "h": 1.85
+    },
+    "identicalCompleteDeckTracks": 32,
+    "clearChords": {
+      "c5>a5": 88,
+      "a5>c5": 93
+    },
+    "equalRailReturns": 68,
+    "completeSignedTripsAndWitnessesEqual": true,
+    "completePatrolTurnsEqual": true,
+    "patrolLegsPerTeam": [
+      13,
+      13
+    ],
+    "all128ContactAndEntryRecordsEqual": true,
+    "moving": {
+      "samples": 92160,
+      "screened": 0,
+      "exposed": 0,
+      "positionChanges": 0,
+      "relocatedSamples": 0
+    },
+    "occupiedRoom": {
+      "before": [
+        {
+          "fixture": "uniformWayfinder",
+          "accepted": 55808,
+          "allDamage": 1288,
+          "c5ToA5": 52,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "uniformFitter",
+          "accepted": 55808,
+          "allDamage": 1288,
+          "c5ToA5": 52,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "mixedCorners",
+          "accepted": 31392,
+          "allDamage": 936,
+          "c5ToA5": 468,
+          "a5ToC5": 468
+        }
+      ],
+      "after": [
+        {
+          "fixture": "uniformWayfinder",
+          "accepted": 55808,
+          "allDamage": 1284,
+          "c5ToA5": 48,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "uniformFitter",
+          "accepted": 55808,
+          "allDamage": 1284,
+          "c5ToA5": 48,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "mixedCorners",
+          "accepted": 31392,
+          "allDamage": 900,
+          "c5ToA5": 432,
+          "a5ToC5": 468
+        }
+      ],
+      "newOrRedirected": 0
+    }
+  },
+  "fullClosureRejected": {
+    "blocks": [
+      {
+        "x": 7.07902,
+        "z": -5.075,
+        "w": 0.014,
+        "d": 0.08,
+        "h": 1.85
+      },
+      {
+        "x": 7.12569,
+        "z": -3.575,
+        "w": 0.01835,
+        "d": 0.08,
+        "h": 1.85
+      }
+    ],
+    "identicalCompleteDeckTracks": 32,
+    "clearChords": {
+      "c5>a5": 0,
+      "a5>c5": 93
+    },
+    "equalRailReturns": 68,
+    "completeSignedTripsAndWitnessesEqual": false,
+    "completePatrolTurnsEqual": false,
+    "patrolLegsPerTeam": [
+      13,
+      13
+    ],
+    "all128ContactAndEntryRecordsEqual": true,
+    "moving": {
+      "samples": 92160,
+      "screened": 12,
+      "exposed": 0,
+      "positionChanges": 0,
+      "relocatedSamples": 0
+    },
+    "occupiedRoom": {
+      "before": [
+        {
+          "fixture": "uniformWayfinder",
+          "accepted": 55808,
+          "allDamage": 1288,
+          "c5ToA5": 52,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "uniformFitter",
+          "accepted": 55808,
+          "allDamage": 1288,
+          "c5ToA5": 52,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "mixedCorners",
+          "accepted": 31392,
+          "allDamage": 936,
+          "c5ToA5": 468,
+          "a5ToC5": 468
+        }
+      ],
+      "after": [
+        {
+          "fixture": "uniformWayfinder",
+          "accepted": 55808,
+          "allDamage": 1120,
+          "c5ToA5": 0,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "uniformFitter",
+          "accepted": 55808,
+          "allDamage": 1120,
+          "c5ToA5": 0,
+          "a5ToC5": 52
+        },
+        {
+          "fixture": "mixedCorners",
+          "accepted": 31392,
+          "allDamage": 468,
+          "c5ToA5": 0,
+          "a5ToC5": 468
+        }
+      ],
+      "newOrRedirected": 0
+    },
+    "changedPatrol": [
+      {
+        "team": "cyan",
+        "turn": 10,
+        "fromXZ": [
+          12.8,
+          -11.944
+        ],
+        "goalXZ": [
+          0.04,
+          -4.94
+        ],
+        "ticksBefore": 494,
+        "ticksAfter": 467
+      },
+      {
+        "team": "amber",
+        "turn": 10,
+        "fromXZ": [
+          12.8,
+          -11.944
+        ],
+        "goalXZ": [
+          0.04,
+          -4.94
+        ],
+        "ticksBefore": 494,
+        "ticksAfter": 467
+      }
+    ],
+    "signedItinerary": "The cyan standing reverse cab-to-rails itinerary finished on tick 12607 in both publications. Its distance changed from 137.4005 m to 137.4042 m.",
+    "decision": "Reject under the signed patrol and signed trip invariance requirement."
+  },
+  "geometricConstraint": "For a guard intersecting the +0.378, +0.432 or +0.44999 chord, at least one previously open 0.4 m navigation cell falls inside its 0.45 m player margin. This follows by intersecting the open-cell footprints with the ray from z=-9 to +9. On +0.36 there is a gap in grid coverage at z=-1.55 to -1.5015. A changed navigation cell does not by itself imply a changed route.",
+  "nextTarget": "If complete closure remains necessary, the closest fully shielding pair preserves all 32 seat tracks. Target the two teams’ tenth patrol leg (southeast rail to interlock) and the reverse signed trip, then repeat the full publication checks."
+}

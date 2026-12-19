@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Breakwater</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#afc4c2;--sea:#83e5da;--line:#34575b;--ink:#101c20;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Breakwater</b><a href="README.md">Test results</a><a href="edges.json">Shot angles</a><a href="survey.json">All maps</a></header>
+<main>
+<nav aria-label="Breakwater view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#3">Watch camera</a>
+<a href="#1">Tide chart</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Find the tide chart</summary>
+<p>The life ring is fixed to the hatch on the north quay. To visit the repair crew, choose Explore world → Visit front line → Crew mark → Transfer hose. Select Water tug to return.</p>
+<div class="row"><a href="transfer-hose-320.jpg">Phone</a><a href="transfer-hose-320-1x.png">1×</a><a href="transfer-hose-320-2x.png">2×</a><a href="transfer-hose-1120.jpg">Desktop</a></div></details>
+<details open><summary>Visit the machine</summary>
+<p>Choose Visit front line → Visit crossing → Visit machine → Machine log → Battery feed. Choose Tug reserve to go back.</p>
+<div class="row"><a href="battery-feed-320.jpg">Phone</a><a href="battery-feed-1120.jpg">Desktop</a></div></details>
+<footer><a href="fenders.json">Visibility</a><a href="breakwater-return.json">Team routes</a><a href="../slipcase/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Crew", "name": "Tide chart", "clue": "A two-colour sail fits inside the life ring. Pins mark a course on either side of the hatch.", "files": ["webgl-cutter-1.jpg", "canvas-cutter-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Tide chart at 2×", "clue": "A two-colour sail fits inside the life ring. Pins mark a course on either side of the hatch.", "files": ["webgl-cutter-2.jpg", "canvas-cutter-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Watch camera", "clue": "The scanner on the north net locker faces the water crossing. Two red cables feed the row of identification marks.", "files": ["webgl-lens-1.jpg", "canvas-lens-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Watch camera at 2×", "clue": "The scanner on the north net locker faces the water crossing. Two red cables feed the row of identification marks.", "files": ["webgl-lens-2.jpg", "canvas-lens-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Rescue hatch", "clue": "From the inland side, look for the pale bands beside the life ring.", "files": ["webgl-inlet-1.jpg", "canvas-inlet-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Rescue hatch at 2×", "clue": "From the inland side, look for the pale bands beside the life ring.", "files": ["webgl-inlet-2.jpg", "canvas-inlet-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Dock fender", "clue": "The crew wrapped the steel foot with blue rubber and yellow warning bands.", "files": ["webgl-shoe-1.jpg", "canvas-shoe-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Dock fender at 2×", "clue": "The crew wrapped the steel foot with blue rubber and yellow warning bands.", "files": ["webgl-shoe-2.jpg", "canvas-shoe-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical rim", "clue": "A red pupil sits inside a bright blue ring on the west side of the locker.", "files": ["webgl-iris-1.jpg", "canvas-iris-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical rim at 2×", "clue": "A red pupil sits inside a bright blue ring on the west side of the locker.", "files": ["webgl-iris-2.jpg", "canvas-iris-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Locker guard", "clue": "A red and cyan fender protects the outer corner by the scanner.", "files": ["webgl-guard-1.jpg", "canvas-guard-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Locker guard at 2×", "clue": "A red and cyan fender protects the outer corner by the scanner.", "files": ["webgl-guard-2.jpg", "canvas-guard-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "North locker", "clue": "The viewing angle changes around the timber box as you enter from the pier.", "files": ["webgl-locker-1.jpg", "canvas-locker-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "North locker at 2×", "clue": "The viewing angle changes around the timber box as you enter from the pier.", "files": ["webgl-locker-2.jpg", "canvas-locker-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Reverse course", "clue": "The same cutter and pin marks face the crossing from the other side.", "files": ["webgl-chart-1.jpg", "canvas-chart-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Reverse course at 2×", "clue": "The same cutter and pin marks face the crossing from the other side.", "files": ["webgl-chart-2.jpg", "canvas-chart-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Hose repair", "clue": "Follow the windings around the repaired water line.", "files": ["webgl-union-1.jpg", "canvas-union-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Hose repair at 2×", "clue": "Follow the windings around the repaired water line.", "files": ["webgl-union-2.jpg", "canvas-union-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Hose coupling", "clue": "At the coupling, the repair strap crosses the joint.", "files": ["webgl-patch-1.jpg", "canvas-patch-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Hose coupling at 2×", "clue": "At the coupling, the repair strap crosses the joint.", "files": ["webgl-patch-2.jpg", "canvas-patch-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Tug end", "clue": "The drop on the fitting carries the crew’s mark.", "files": ["webgl-tug-1.jpg", "canvas-tug-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Tug end at 2×", "clue": "The drop on the fitting carries the crew’s mark.", "files": ["webgl-tug-2.jpg", "canvas-tug-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Back of the pump", "clue": "The water line continues along the rear of the pump.", "files": ["webgl-back-1.jpg", "canvas-back-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Back of the pump at 2×", "clue": "The water line continues along the rear of the pump.", "files": ["webgl-back-2.jpg", "canvas-back-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Battery cell", "clue": "The other team keeps the tug connected to a row of battery cells.", "files": ["webgl-cell-1.jpg", "canvas-cell-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Battery cell at 2×", "clue": "The other team keeps the tug connected to a row of battery cells.", "files": ["webgl-cell-2.jpg", "canvas-cell-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Inside contact", "clue": "Look for the two contacts on the inside of the feed.", "files": ["webgl-inner-1.jpg", "canvas-inner-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Inside contact at 2×", "clue": "Look for the two contacts on the inside of the feed.", "files": ["webgl-inner-2.jpg", "canvas-inner-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Cable catch", "clue": "Trace the supply cable back from the catch.", "files": ["webgl-catch-1.jpg", "canvas-catch-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Cable catch at 2×", "clue": "Trace the supply cable back from the catch.", "files": ["webgl-catch-2.jpg", "canvas-catch-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Battery feed", "clue": "The battery bank marks the machine side of the crossing.", "files": ["webgl-bank-1.jpg", "canvas-bank-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Battery feed at 2×", "clue": "The battery bank marks the machine side of the crossing.", "files": ["webgl-bank-2.jpg", "canvas-bank-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Crew approach", "clue": "The repair is visible on the way to the first ramp.", "files": ["webgl-cyan-1.jpg", "canvas-cyan-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Crew approach at 2×", "clue": "The repair is visible on the way to the first ramp.", "files": ["webgl-cyan-2.jpg", "canvas-cyan-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Machine approach", "clue": "Near the machine end, the battery feed faces the incoming team.", "files": ["webgl-amber-1.jpg", "canvas-amber-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Machine approach at 2×", "clue": "Near the machine end, the battery feed faces the incoming team.", "files": ["webgl-amber-2.jpg", "canvas-amber-2.jpg"], "same": [true, true]}, {"area": "Shelter", "name": "Waterfront cover", "clue": "Look across the deck from the shelter stop.", "files": ["webgl-hold-1.jpg", "canvas-hold-1.jpg"], "same": [true, true]}, {"area": "Shelter", "name": "Waterfront cover at 2×", "clue": "Look across the deck from the shelter stop.", "files": ["webgl-hold-2.jpg", "canvas-hold-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Ramp view", "clue": "Approach the raised crossing from the first landing.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Ramp view at 2×", "clue": "Approach the raised crossing from the first landing.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return walk", "clue": "Turn toward the ramp from the opposite end.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Return walk at 2×", "clue": "Turn toward the ramp from the opposite end.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Pier lane", "clue": "The central lane connects the two approaches.", "files": ["webgl-lane-1.jpg", "canvas-lane-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Pier lane at 2×", "clue": "The central lane connects the two approaches.", "files": ["webgl-lane-2.jpg", "canvas-lane-2.jpg"], "same": [false, false]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Slipcase → Fenders · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

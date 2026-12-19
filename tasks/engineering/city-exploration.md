@@ -878,11 +878,22 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | SHUTTLE-COST | Technical art | [Kept the post caps](../../game/verification/arda-worlds/slipcase/shuttle-cost.json). All 18 internal faces were already removed. Dropping either exterior cap changed both renderers. |
 | BREAKWATER-EDGES | Gameplay QA | [Eight shots](../../game/verification/arda-worlds/slipcase/breakwater.json) still reached the intended victim in two-player trials. The proposed dimensions cleared those hits with both bot circuits intact. |
 
+## Fenders · Breakwater
+
+[Before and after](../../game/verification/arda-worlds/fenders/README.md) against Slipcase, 19 December.
+
+| Ticket | Owner | Result |
+|---|---|---|
+| BREAKWATER-CAPS | Level design · Gameplay QA | [Two guards](../../game/verification/arda-worlds/fenders/fenders.json) removed all eight previously hidden hits in the coarse survey. [The 109-angle replay](../../game/verification/arda-worlds/fenders/damage.json) also closed C1→A5. No transfers or route changes. |
+| BREAKWATER-ART | Environment art | Added the [tide chart](../../game/verification/arda-worlds/fenders/webgl-cutter-2.jpg) and [locker camera](../../game/verification/arda-worlds/fenders/webgl-lens-2.jpg). Both teams can identify the fittings at both zooms. |
+| SLIPCASE-COST | Technical art | [Kept the existing gate](../../game/verification/arda-worlds/fenders/slipcase-cost.json). Removing the inset sides changed close views. The barcode bars each contributed visible pixels. |
+| SWITCHYARD-EAST | Navigation | [Extending both ends of the east panel](../../game/verification/arda-worlds/fenders/east.json) removed 88 of 143,008 sampled shots with all 32 tracks and 68 rail returns intact. A two-piece trial closed the opening but shortened both patrols. Switchyard remains unchanged. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| BREAKWATER-CAPS | Level design · Environment art | Take the [two 6 × 10 cm trials](../../game/verification/arda-worlds/slipcase/breakwater.json) into a playable build. Give the dock guards distinct fittings. Verify both slopes and signed routes, actor masks at 360 and 800 px, and C1→A8 and C2→A5 through −0.44999 m with and without bystanders. No transfers. |
-| SLIPCASE-COST | Technical art | Compare [identical views](../../game/verification/arda-worlds/slipcase/views.json) and the [15-bot tape](../../game/verification/arda-worlds/slipcase/performance.json). Check the barcode and sleeve joints for safe savings. Preserve the packet seals and gate colours at both zooms. |
-| SWITCHYARD-EAST | Bot navigation · Level design | Close C5→A5 without moving seat seven on either team. [The east sweep](../../game/verification/arda-worlds/bellcrank/trials.json) ruled out many straight posts. Check both marks at every tick and preserve the manual switch, reader, jumper and fuse. |
-| ROSEVAULT-CORRIDOR | Gameplay QA · Level design | Preserve 1.4 m spawn clearance and the [house walk](../../game/verification/arda-worlds/conductor/clearance.json). Recheck cyan one and five separately with and without the teammate. Keep centre damage explicit. |
+| ROSEVAULT-CENTRE | Level design · Gameplay QA | [C5 aiming at A7 hits invisible A3](../../game/verification/arda-worlds/fenders/next.json). Repeat from C1 and C5 with both stances and with selected bystanders removed. Protect the recipient without redirecting damage. Retain the 1.4 m clearance, station walk and house entry. |
+| BREAKWATER-PHONE | Gameplay QA | Resolve [20 small-screen cases](../../game/verification/arda-worlds/fenders/summary.json) on C3→A3 and C4→A2. Compare shell and actor masks at 360 and 800, keeping gameplay identical across resolutions. |
+| FENDERS-COST | Technical art | Check the [fixed views](../../game/verification/arda-worlds/fenders/views.json) and [15-bot replay](../../game/verification/arda-worlds/fenders/performance.json). Test removing fully hidden scanner layers without changing the pupil, route pins, sail or bands. |
+| SWITCHYARD-EAST | Navigation | Preserve all 32 tracks and 68 rail returns. Recheck the [two-piece trial](../../game/verification/arda-worlds/fenders/east.json) at +0.378 and +0.432 m. Recover the 494-tick tenth patrol leg, both seventh seats and the exact reverse walk before release. |

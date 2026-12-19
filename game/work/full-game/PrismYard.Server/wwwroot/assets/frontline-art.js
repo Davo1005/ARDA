@@ -941,6 +941,8 @@ export function dressSector(base,arena,floorAt=()=>0) {
     if(key==="depot" && i>=6 && i<=8)return base.lockplate(block,i);
     if(key==="saffron-tideworks" && i===3)return base.telltale(block,i);
     if(key==="kestrel-cableway" && i>=4)return base.windbreak(block,i);
+    if(key==="harbor" && i===2)return base.paintCrossing(custom(key,block,i),block);
+    if(key==="harbor" && (i===8 || i===9))return base.dockFender(i);
     if(key==="harbor" && i>=5)return waterPost(key,block,i);
     if(key==="kiln-arcade" && i===3)return kilnTrolley(key,block,i);
     return custom(key,block,i);

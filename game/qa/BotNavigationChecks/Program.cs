@@ -168,6 +168,9 @@ if (args is ["--resonance-encounters", var tunerBuild, var tunerRooms])
     return 0;
 }
 
+if (args is ["--breakwater-room-damage", var harborBefore, var harborAfter, var harborDamage])
+    return BreakwaterRoomDamage.Write(harborBefore, harborAfter, harborDamage) ? 0 : 1;
+
 if (args is ["--breakwater-encounters", var dockBuild, var dockRooms])
 {
     await EncounterChecks.Write(dockBuild, dockRooms, "harbor");
