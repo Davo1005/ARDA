@@ -8,7 +8,7 @@ await OpeningRaces.East(Path.GetFullPath(args[0]), Path.GetFullPath(args[1]), ar
 internal static partial class OpeningRaces
 {
     private sealed record Frame(int Tick, double X, double Y, double Z, string Surface, string Phase,
-        double StepM, double TurnDeg, bool WallEvent);
+        double StepM, double TurnDeg, bool WallEvent, double Yaw);
     private sealed record Walk(string Id, string Team, int Seat, string Mark, string Mode, int RampTick,
         int DeckTick, int MarkTick, int? GroundReturnTick, List<Frame> Samples, object Plan);
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -50,7 +50,7 @@ internal static partial class OpeningRaces
             if (mode == "east") { native.Clear(); native.AddRange(eastPlan); }
             string Surface() => deck.Contains(body.X,body.Z) ? "deck" : east.Contains(body.X,body.Z) ? "east-ramp" :
                 west.Contains(body.X,body.Z) ? "west-ramp" : "ground";
-            var samples = new List<Frame> { new(0, body.X, body.Y, body.Z, Surface(), "spawn", 0, 0, false) };
+            var samples = new List<Frame> { new(0, body.X, body.Y, body.Z, Surface(), "spawn", 0, 0, false, body.Yaw) };
             int ramp = -1, entry = -1, atMark = -1;
             int? groundReturn = null;
             bool done = false;
@@ -81,7 +81,7 @@ internal static partial class OpeningRaces
                 double step = p.Distance(pos);
                 double turn = tick == 1 ? 0 : Math.Abs(Math.IEEERemainder(body.Yaw-yaw, Math.Tau)) * 180/Math.PI;
                 samples.Add(new(tick,body.X,body.Y,body.Z,surface,returning ? "descent" : entry >= 0 ? "to-mark" :
-                    ramp >= 0 ? "ascent" : "approach",step,turn,body.WallContactSequence != contacts));
+                    ramp >= 0 ? "ascent" : "approach",step,turn,body.WallContactSequence != contacts,body.Yaw));
                 if (entry >= 0 && atMark < 0 && pos.Distance(goal) < .002)
                 {
                     atMark = tick;
@@ -103,7 +103,16 @@ internal static partial class OpeningRaces
         using (var zip = new GZipStream(File.Create(prefix+"-east-tracks.json.gz"), CompressionLevel.Optimal))
             JsonSerializer.Serialize(zip, new { release, world = world.Key, world.MapRevision, tickRate = Rate,
                 fields = new[]{"tick","x","y","z","surface","phase","stepM","turnDeg","wallEvent"}, paths = traces }, Json);
-        var outcomes = Exposure(world, mesh, deck, walks);
+        var opponents = AutomaticOpponents(world, mesh, deck, walks, out var headings);
+        var continuation = walks.Where(w => w.Mode == "auto").Select(w => new {
+            w.Id, startTick = w.DeckTick, samples = opponents[w.Id].Skip(w.DeckTick).Select((p,i) =>
+                new[] { p.X, world.GroundHeight(p.X,p.Z), p.Z, headings[w.Id][w.DeckTick+i] }) });
+        using (var zip = new GZipStream(File.Create(prefix+"-east-yaw.json.gz"), CompressionLevel.Optimal))
+            JsonSerializer.Serialize(zip, new { world.MapRevision, tickRate=Rate,
+                paths=walks.Select(w => new { w.Id, w.Mode, yaw=w.Samples.Select(f => f.Yaw) }),
+                automaticPostEntryFields=new[] {"x","y","z","yaw"}, automaticPostEntry=continuation }, Json);
+        var outcomes = Exposure(world, mesh, walks, opponents);
+        WritePairedChoices(world, mesh, walks, opponents, prefix, release, dll);
         object Metrics(IEnumerable<Frame> frames)
         {
             var steps = frames.ToList();
@@ -127,31 +136,39 @@ internal static partial class OpeningRaces
         Console.WriteLine("PASS 32 automatic and 32 guided paths, 32 east-foot returns.");
     }
 
-    private static object Exposure(WorldDefinition world, BotNavigationMesh mesh, WalkSurface deck, List<Walk> walks)
+    private static Dictionary<string, List<BotPoint>> AutomaticOpponents(WorldDefinition world, BotNavigationMesh mesh, WalkSurface deck, List<Walk> walks,
+        out Dictionary<string, List<double>> headings)
     {
+        headings = new();
         int horizon = walks.Max(w => w.DeckTick);
         var opponents = new Dictionary<string, List<BotPoint>>();
         foreach (var w in walks.Where(w => w.Mode == "auto"))
         {
             var r = new Racer(world,deck,w.Team,w.Seat-1,w.Mark=="A");
             var positions = new List<BotPoint> { BotPoint.At(r.Body) };
+            var yaw = new List<double> { r.Body.Yaw };
             for (int t=1; t<=horizon; t++)
             {
                 r.Move(world,mesh,deck,t);
                 positions.Add(BotPoint.At(r.Body));
+                yaw.Add(r.Body.Yaw);
+                if (!r.Body.Grounded || Math.Abs(r.Body.Y-world.GroundHeight(r.Body.X,r.Body.Z))>1e-7)
+                    throw new InvalidDataException("Invalid automatic continuation footing.");
                 if (t<=w.DeckTick && (positions[t] != new BotPoint(w.Samples[t].X, w.Samples[t].Z) ||
-                    r.Body.Y != w.Samples[t].Y)) throw new InvalidDataException($"{w.Id} automatic replay at {t}");
+                    r.Body.Y != w.Samples[t].Y || r.Body.Yaw != w.Samples[t].Yaw)) throw new InvalidDataException($"{w.Id} automatic replay at {t}");
             }
             opponents.Add(w.Id,positions);
+            headings.Add(w.Id,yaw);
         }
+        return opponents;
+    }
+
+    private static object Exposure(WorldDefinition world, BotNavigationMesh mesh, List<Walk> walks,
+        Dictionary<string, List<BotPoint>> opponents)
+    {
         var results = new List<object>();
         var probe = new Player("Observer","cyan");
         var rival = new Player("Opponent","amber");
-        void Place(Player p,BotPoint point)
-        {
-            X(p)=point.X; Z(p)=point.Z;
-            Physics(p).ResetOnSpawn(world,point.X,point.Z);
-        }
         foreach (var walk in walks)
         for (int seat=1;seat<=8;seat++)
         {
@@ -163,7 +180,7 @@ internal static partial class OpeningRaces
             for (int tick=0; tick<=walk.DeckTick; tick++)
             {
                 var f=walk.Samples[tick];
-                Place(probe,new(f.X,f.Z)); Place(rival,target[tick]);
+                PlaceOnWorld(probe,new(f.X,f.Z),world); PlaceOnWorld(rival,target[tick],world);
                 bool sees=Sight(world,mesh,probe,rival), seen=Sight(world,mesh,rival,probe);
                 if (sees) { outgoing++; firstOutgoing??=tick; }
                 if (seen) { incoming++; firstIncoming??=tick; }

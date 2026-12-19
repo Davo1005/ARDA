@@ -457,7 +457,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       const followingStory=progress?.storyStep!=null;
-      for(const key of ["repair","haul","signal"]){
+      for(const key of ["repair","haul","signal","kiln"]){
         const badge=element("inspect-"+key);
         const stage=followingStory && progress.departure?.destination?.[key];
         if(stage)badge.dataset.stage=stage;
@@ -487,6 +487,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       current.camera=new SoloCamera(layout,pose);
       setMagnification(false);
     }
+    const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
     function renderPose(pose,now) {
       current.exhibitSwitch?.update(pose);
       // Frame the overhead lettering or the low plates at 2× without changing
@@ -497,6 +498,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(detail.detailHeight)view={...pose,y:detail.detailHeight};
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
+      }
+      if(detail?.kiln==="fired"){
+        view={...view,kilnFired:true,kilnStill:motionPreference.matches};
       }
       applyEdgeSetting(inspectionArena);
       inspectionArena.render(view,[own],pose.yaw,now,false);
@@ -627,9 +631,12 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           if(!choice)return;
           journal.escape();
           const destination=story.views[choice.step];
-          const closeUp=!progress || inspectionArena.exploreMagnified;
-          visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,departure:{destination}});
-          setMagnification(closeUp);
+          // Both outer kilns fit at 1×. Return to the visitor’s chosen
+          // detail level on leaving the comparison, even after a retry.
+          const closeUp=progress?.resumeZoom ?? (!progress || inspectionArena.exploreMagnified);
+          const resumeZoom=destination.overview ? closeUp : undefined;
+          visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,resumeZoom,departure:{destination}});
+          setMagnification(destination.overview ? false : closeUp);
           focusInspectionAfterTravel();
         };
       });
@@ -717,6 +724,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     magnifyButton.disabled=false;
     current.magnify=on=>{
       if(inspectionArena.exploreMagnified===on)return;
+      if(current.frontline?.resumeZoom!=null)current.frontline.resumeZoom=on;
       setMagnification(on);
       // Keep the camera and animation instant from the displayed frame, including for immediate postcards.
       renderPose(renderedPose,renderedAt);

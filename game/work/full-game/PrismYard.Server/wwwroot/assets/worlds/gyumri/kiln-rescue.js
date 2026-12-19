@@ -1,14 +1,15 @@
+import {fitRekindle,jarKey,rekindlePaint} from "./rekindle.js";
 import {face} from "../../depot/geometry.js";
 
 const glaze="clayCeladon", slip="claySlip", repair="clayGold", lead="clayLead",
   fuse="clayFuse", cold="clayShutter", wire="clayWire", iron="flIron", rubber="flRubber",
   steel="flSteel", snow="flFrost", wood="flCedar", copper="flCopper";
 
-export const kilnMaterials=Object.fromEntries(Object.entries({
+export const kilnMaterials={...rekindlePaint,...Object.fromEntries(Object.entries({
   [glaze]:"#4ca5a3",[slip]:"#fae0b2",[repair]:"#ffc54e",[lead]:"#154c58",
   [fuse]:"#8cfdff",[cold]:"#36414a",[wire]:"#cf6b32",
   kilnWing:"#135763",kilnCrest:"#ae4830"
-}).map(([key,color])=>[key,{color}]));
+}).map(([key,color])=>[key,{color}]))};
 
 // Reliefs sit just outside the original glass. The body behind them closes
 // the back of each half vessel and keeps the truck's cover footprint intact.
@@ -112,7 +113,7 @@ function reliefJar({patch,vertex,quad},cx,scale,mat){
     patch(repair,[point(i-1,u-.065,.002),point(i-1,u+.065,.002),
       point(i,v+.065,.002),point(i,v-.065,.002)]);
   }
-  if(mat===slip){
+  {
     function project(u,v,d){
       const h=.155+.071*v;
       const i=rings.findIndex(row=>row[0]>=h);
@@ -124,6 +125,10 @@ function reliefJar({patch,vertex,quad},cx,scale,mat){
     }
     const mark=stampBird(patch,project,[-2/3,-1/3,0,1/3,2/3],
       [.095,.156,.17,.212].map(h=>(h-.155)/.071));
+    if(mat===glaze){
+      jarKey(mark);
+      return;
+    }
     hoopoe(mark);
     // Three copper staples through paired piercings hold the chipped tail.
     for(const v of [-.55,-.29,-.03]){
@@ -219,6 +224,7 @@ function shardTray({patch,rect}){
 }
 
 export function fitKilnEquipment(truck,rack){
+  fitRekindle(truck,rack);
   for(const side of [-1,1]){
     pottersVan(surface(truck,side));
     const bank=surface(rack,side);

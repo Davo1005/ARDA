@@ -253,6 +253,17 @@ dialog dd{margin:0;font-size:14px}
 #inspect-repair:is([data-stage="joined"],[data-stage="grown"]) .repair-parts,
 #inspect-repair:not([data-stage="grown"]) .repair-sprout { display:none; }
 #inspect-repair:not([data-stage="joined"],[data-stage="grown"]) .repair-seam { stroke:#0b151c; }
+#inspect-kiln { display:none; flex:none; width:48px; }
+#inspect-kiln[data-stage] { display:block; }
+#inspect-kiln:not([data-stage="jar"]) .kiln-vessel,
+#inspect-kiln:not([data-stage="cut"]) .kiln-wire,
+#inspect-kiln:not([data-stage="cold"],[data-stage="snag"]) .kiln-snag,
+#inspect-kiln:not([data-stage="cold"],[data-stage="ready"],[data-stage="fired"]) .kiln-arch,
+#inspect-kiln:not([data-stage="fired"]) .kiln-flame,
+#inspect-kiln:is([data-stage="cold"],[data-stage="fired"]) .kiln-key { display:none; }
+#inspect-kiln:is([data-stage="jar"],[data-stage="ready"]) .kiln-key {
+  transform:translate(13px,17px) scale(.56);
+}
 #inspect-signal { display:none; flex:none; width:50px; color:#f9c85a; }
 #inspect-signal[data-stage] { display:block; }
 #inspect-signal[data-stage="choose"] .pilot-pennant { stroke-dasharray:4 3; color:#9dbbc7; }
@@ -528,24 +539,24 @@ dialog dd{margin:0;font-size:14px}
 }
 
 @media (pointer: coarse) and (max-width: 420px) {
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage]) {
     display:grid;
     grid-template-columns:repeat(6,minmax(0,1fr));
     gap:4px;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) :is(.inspect-destination,.story-actions) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage]) :is(.inspect-destination,.story-actions) {
     grid-column:1 / -1;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) .story-actions button { flex:1; }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) > button {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage]) .story-actions button { flex:1; }
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage]) > button {
     grid-column:span 2;
     min-width:0;
     line-height:1.15;
     white-space:normal;
     padding-block:3px;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) > :is(#inspect-scenic,#inspect-frontline,#inspect-place) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage]) > :is(#inspect-scenic,#inspect-frontline,#inspect-place) {
     grid-column:span 3;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) > #inspect-magnify { grid-column:span 1; }
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage]) > #inspect-magnify { grid-column:span 1; }
 }

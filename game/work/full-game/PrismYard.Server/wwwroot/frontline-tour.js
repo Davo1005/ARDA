@@ -659,6 +659,47 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="gyumri"){
+    // The counterweight on the middle kiln still has a broken feed. Only
+    // the potters' stamped door can be lit, and only during this inspection.
+    const doors={...machine.alternate,overview:true};
+    const sight=(name,z)=>({...machine.alternate,name,yaw:Math.atan2(42.7-doors.x,z-doors.z)});
+    const right=sight("Feather kiln",-31.56);
+    const scenes={
+      jar:[crew,"jar","Three copper stitches hold the hoopoe’s tail. Find that mark on the drying rack."],
+      rack:[crew.alternate,"key","The potters left a three-feather key here. Find where the AI took the power."],
+      bank:[cover,"cut","Five blue cells draw power from the kilns. Follow the loose feather to the reel."],
+      reel:[machine,"cut","The reel has caught the copper thread. Which piece matches the potters’ key?"],
+      clamp:[cover,"snag","The steel jaws only cut the thread. Take the copper feather back to the reel."],
+      doors:[doors,"key","The centre feed is broken. Which outer door bears the three feathers?"],
+      left:[sight("Short chimney",-14.84),"cold","No feathers on this door. Compare the two outer kilns."],
+      right:[right,"ready","The three feathers fit. Turn the key to light the kiln."],
+      lit:[right,"fired","The firebox glows. The potters can fire the jars again."],
+      yard:[doors,"fired","One warm kiln under the gantry. The other two stay dark."],
+      cold:[right,"ready","The potters closed the vents. Turn the key to relight the kiln."]
+    };
+    const names=Object.keys(scenes);
+    const views=Object.values(scenes).map(([view,kiln,detail])=>({
+      ...view,kiln,arrivalClue:view.name+" · "+detail
+    }));
+    const go=(label,name)=>({label,step:names.indexOf(name)});
+    const compare=go("Compare","doors"),again=go("New firing","jar");
+    const light=go("Turn key","lit"),close=go("Close vents","cold");
+    const choices={
+      jar:[go("Find key","rack")],
+      rack:[go("Trace power","bank"),go("Check jar","jar")],
+      bank:[go("Follow reel","reel")],
+      reel:[go("Feather","doors"),go("Steel jaws","clamp")],
+      clamp:[go("Try again","reel")],
+      doors:[go("Left kiln","left"),go("Right kiln","right")],
+      left:[compare],
+      right:[light,compare],
+      lit:[go("See all three","yard"),close],
+      yard:[close,again],
+      cold:[light,again]
+    };
+    return {start:"Light a kiln",views,choices:names.map(name=>choices[name])};
+  }
   if(world==="lisbon"){
     const stairs=panels.find(panel=>panel.name==="Gold steps");
     if(!stairs)return null;

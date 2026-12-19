@@ -1,3 +1,4 @@
+import {markedKiln,stampRack} from "./rekindle.js";
 import {box,face,mesh,strut} from "../../depot/geometry.js";
 
 // Everything in this file is on the far side of the town boundary. Keep
@@ -92,6 +93,7 @@ function dryingHouse(){
     vessel(m,x,h,.098,size,mat,Math.sign(x));
   }
   face(m,"basaltFoot",[[-2.68,-.019,-.8],[-1.73,-.019,1.1],[2.61,-.019,1.1],[2.3,-.019,-.8]]);
+  stampRack(m);
   return place(m,-30.21,-23.052,.882);
 }
 
@@ -218,6 +220,7 @@ export function dryingYard(limit){
     wall("north",-3.15,-limit-.27,0,45.86),
     rowHouse(-30,-32,0,8.17,4.08,stone),
     dryingHouse(),
+    markedKiln(),
     rowHouse(-37,-22,Math.PI/2,8.5,5.7,rose),
     rowHouse(-37,-14,Math.PI/2,7.38,3.47,coal),
     rowHouse(-40,-4.6,Math.PI/2,11,5.65,stone),

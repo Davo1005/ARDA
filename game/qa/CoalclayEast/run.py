@@ -43,6 +43,76 @@ def outcomes(values):
     return dict(Counter("earlier" if delta < 0 else "later" if delta > 0 else "same" for delta in values))
 
 
+def certify_choices(files, prefix, data, tracks, paths, exposure):
+    paired_file = files / f"{prefix}-coalclay-choices.json"
+    paired = read(paired_file)
+    yaw = read(files / f"{prefix}-east-yaw.json.gz")
+    check(paired["mapRevision"] == yaw["mapRevision"] == data["mapRevision"] and
+          paired["serverSha256"] == data["serverSha256"], "paired edition identity")
+    walks = {(w["id"],w["mode"]):w["samples"] for w in tracks["paths"]}
+    headings = {(w["id"],w["mode"]):w["yaw"] for w in yaw["paths"]}
+    extended = {row["id"]:row for row in yaw["automaticPostEntry"]}
+    check(walks.keys() == headings.keys() and len(extended)==32, "native yaw coverage")
+    for key, samples in walks.items():
+        check(len(samples) == len(headings[key]), "yaw clock mismatch")
+    archive = read(ARCHIVE.parent / "eastwind" / "after-east-summary.json")
+    for path in paired["routes"]:
+        walk = paths[path["id"],path["mode"]]
+        check(all(path[k]==walk[k] for k in path), "route clock differs")
+    check(len(paired["routes"]) == 64 and len(paired["pairs"])==128, "incomplete route choices")
+    expected = {(c,a) for c,mode in paths for a,m in paths
+                if mode==m=="auto" and c[0]=="c" and a[0]=="a" and c[-1]!=a[-1]}
+    check({(p["cyanId"],p["amberId"]) for p in paired["pairs"]}==expected,"missing seat assignment")
+    policies = {"westWest":("auto","auto"),"westEast":("auto","east"),
+                "eastWest":("east","auto"),"eastEast":("east","east")}
+    compared = {k:[] for k in policies}
+    for pair in paired["pairs"]:
+        c,a=pair["cyanId"],pair["amberId"]
+        choices = pair["choices"]
+        check(choices.keys()==policies.keys(),"missing paired entrance")
+        for key,(cm,am) in policies.items():
+            r=choices[key]
+            ct,at=paths[c,cm]["deckTick"],paths[a,am]["deckTick"]
+            end=min(ct,at)
+            check((r["cyanDeckTick"],r["amberDeckTick"],r["throughTick"])==(ct,at,end),"paired arrival")
+            check(r["winner"]==("cyan" if ct<at else "amber" if at<ct else "tie"),"paired winner")
+            t=r["firstMutualSightTick"]
+            check(t is not None and t<=max(ct,at) and t==r["firstCyanSightTick"]==r["firstAmberSightTick"],
+                  "mutual sight and both directions")
+            windows=r["mutualWindows"]
+            check(r["mutualTicks"]==sum(last-first+1 for first,last in windows)
+                  and all(0<=first<=last<=end for first,last in windows)
+                  and all(left[1]+1<right[0] for left,right in zip(windows,windows[1:]))
+                  and (windows[0][0]==t if windows else t>end), "mutual windows")
+            for id,mode,side in ((c,cm,"cyan"),(a,am,"amber")):
+                if mode=="auto" and t>paths[id,mode]["deckTick"]:
+                    ext=extended[id]
+                    xyz=ext["samples"][t-ext["startTick"]][:3]
+                else:
+                    xyz=walks[id,mode][t][1:4]
+                check(r["firstMutualFeet"][side]==xyz,"first sight feet vs authoritative replay")
+            # Opposite observers have the same grounded torso LOS in these specific walks.
+            # The signed one-at-a-time test follows the automatic opponent beyond its own entry.
+            for subject,opponent,sm,om in ((c,a,cm,am),(a,c,am,cm)):
+                if om!="auto": continue
+                old=exposure[subject,opponent,sm]
+                clipped=[[start,min(stop,end)] for start,stop in old["windows"] if start<=end]
+                check(old["incomingTicks"]==old["outgoingTicks"]==old["eitherTicks"] and
+                      clipped==windows and old["first"]==t,"existing one-at-a-time exposure")
+            compared[key].append((r,choices["westWest"]))
+    summary={}
+    for key,rows in compared.items():
+        summary[key]=dict(winners=dict(Counter(r["winner"] for r,_ in rows)),
+                          firstMutualTick=distribution([r["firstMutualSightTick"] for r,_ in rows]),
+                          firstMutualDeltaVsWestWestTicks=distribution(
+                              [r["firstMutualSightTick"]-old["firstMutualSightTick"] for r,old in rows]),
+                          contactDeltaOutcomes=outcomes(r["firstMutualSightTick"]-old["firstMutualSightTick"]
+                                                       for r,old in rows),
+                          firstSightAfterFirstDeck=sum(r["firstMutualSightTick"]>r["throughTick"] for r,_ in rows),
+                          winnerChangesVsWestWest=sum(r["winner"]!=old["winner"] for r,old in rows))
+    return summary,digest(paired["pairs"]),digest([yaw["paths"],yaw["automaticPostEntry"]]),archive["equalityHashes"]
+
+
 def certify(files, prefix, publication):
     data = read(files / f"{prefix}-east.json")
     tracks = read(files / f"{prefix}-east-tracks.json.gz")
@@ -149,6 +219,14 @@ def certify(files, prefix, publication):
                    signedPhysical={k:len(current[k]) for k in sections}, patrolLegs={b["team"]:len(b["legs"]) for b in current["bots"]},
                    equalityHashes={"nativeWalks":digest(tracks["paths"]), "timingsAndPlanner":digest(data["paths"]),
                                    "exposure":digest(data["exposure"]), "returns":digest({k:current[k] for k in sections})})
+    paired_file = files / f"{prefix}-coalclay-choices.json"
+    if paired_file.exists():
+        choices, paired_hash, yaw_hash, historical = certify_choices(files,prefix,data,tracks,paths,exposure)
+        check(summary["equalityHashes"]==historical, "historic Eastwind paths, timings, sights and physical returns")
+        summary["pairedChoices"]=choices
+        summary["equalityHashes"].update(routeChoices=paired_hash,steeringAndAutomaticContinuation=yaw_hash)
+    elif data["release"] not in ("Kilnthread","Eastwind"):
+        raise ValueError("Missing four-way route choice fixture")
     write(files / f"{prefix}-east-summary.json",summary)
     return summary
 
@@ -175,7 +253,7 @@ def main():
     if phase == "after":
         before = read(sealed/"before-east-summary.json")
         check(before["equalityHashes"] == result["equalityHashes"], "published behavior differs")
-        write(sealed/"comparison.json", {**{k:result[k] for k in ("archivedRaces","modes","eastEntryOutcomes","eastMarkOutcomes","eastMinusAutoMark",
+        write(sealed/"comparison.json", {**({"pairedChoices":result["pairedChoices"]} if "pairedChoices" in result else {}), **{k:result[k] for k in ("archivedRaces","modes","eastEntryOutcomes","eastMarkOutcomes","eastMinusAutoMark",
               "eastContactOutcomes","eastMinusAutoContact","eastMinusAutoDeck","tiedCostSeats","tieOrderCount","chartFrames",
               "archivedCoordinatesAndSurfaces","signedPhysical","patrolLegs","equalityHashes")},
               "publications":[{k:r[k] for k in ("release","mapRevision","serverSha256","geometrySha256")} for r in (before,result)]})

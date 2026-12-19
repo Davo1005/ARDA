@@ -31,3 +31,20 @@ Each release produces four portable files in the output’s `sealed` directory.
 - `*-east-returns.json` contains the actual accessibility and patrol replays.
 
 `comparison.json` records the full map and DLL identities and requires the two editions to have identical native paths, per-tick data, planner costs, exposure and physical checks.
+
+
+## Four route combinations in Rekindle
+
+```sh
+python game/qa/CoalclayEast/run.py before .local-check/sounding-player .local-check/rekindle-native Sounding
+python game/qa/CoalclayEast/run.py after .local-check/rekindle-player .local-check/rekindle-native Rekindle
+```
+
+Each edition’s `*-coalclay-choices.json` has 64 route clocks and 128 seat/mark pairings. Under `pairs[].choices`, the first entrance in a key belongs to Cyan and the second to Amber. `westWest`, `eastWest`, `westEast` and `eastEast` give 512 physical pairings. West uses the automatic planner. The winner is the first to reach the flat deck. Both participants are standing Fitter players.
+
+- `firstMutualSightTick` is the first 60 Hz tick at which both centre-aimed torso and pulse probes are simultaneously clear. Each direction is also recorded separately. `firstMutualFeet` gives both competitors’ world coordinates in X, Y, Z order. This is a sight opportunity and does not simulate firing or the player’s decision to look.
+- `throughTick`, `mutualTicks` and inclusive `mutualWindows` cover spawn through the **earlier** deck entry. If that interval ends without mutual sight, the search continues through the later deck entry for `firstMutualSightTick`. Eight west/east pairings first see one another after Cyan is already on the deck. In these cases the official automatic controller continues while Amber approaches from the east. Every pairing found mutual sight before an east walker had to leave its mark.
+- `*-east-yaw.json.gz` supplies actual steering yaw in radians, indexed by absolute tick under `paths[].yaw` for each id and mode. For the automatic race beyond deck entry, use `automaticPostEntry[].samples[tick-startTick]` and the named fields X, Y, Z and yaw. This continues the official racer past first access. The separate walk-to-mark and east-return visit remains in the original track file.
+- The checker verifies route clocks, first sight feet, both directional contacts, mutual windows, signed races, matched single-side probes, grounded motion and archived Eastwind path/return fingerprints. `comparison.json.pairedChoices` summarizes all four configurations. The release comparison includes hashes of all 512 paired results, yaw samples and automatic continuations.
+
+For example, against Cyan 5 walking west to B, Amber 7 reaches A’s deck entrance at tick 930 via east and 973 via west. Mutual sight moves from 601 to 727. Cyan reaches the deck first at tick 657 on both trials. Against Cyan 1 walking west to B, Amber 4 reaches the deck 24 ticks earlier via east (763 vs 787), moving ahead of Cyan’s tick 785. In this pairing the east route brings mutual sight forward from 625 to 605.

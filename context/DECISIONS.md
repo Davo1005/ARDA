@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Rekindle · Coalclay
+
+Let the visitor restore one potters’ kiln by reading the mended jar, the AI charger and the feather key. Only the Explore camera can show fire. Closing the vents, leaving the story or changing maps clears it. Keep the kilns cold during play. Use depth-tested faces so the door bars still screen the flame. Pause the flicker for reduced motion. Show both outer doors at 1× for the comparison and restore the visitor’s zoom on the next detail.
+
+Keep the [east entrance](../game/verification/arda-worlds/rekindle/step.html) selectable in QA. Directing both players east changed 35 of 128 arrival outcomes and sometimes delayed first sight. Keep the live planner, spawns, cover and match rules unchanged. [Results and limitations](../game/verification/arda-worlds/rekindle/README.md).
+
 ### Sounding · Breakwater
 
 [Signal tug](../game/verification/arda-worlds/sounding/README.md) opens at either end of Follow the sand. The pilots identify the free pump by a fork-tailed fish. The machine marks the diverted timer with a hook. Visitors can trace either error back to its source and try again. Raising or lowering the flag changes the clue and camera. It leaves match state, Quay walk checkpoints, sound settings and world collision unchanged.
