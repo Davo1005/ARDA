@@ -27,6 +27,29 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Kilnthread checks
+
+[Coalclay](../game/verification/arda-worlds/kilnthread/README.md) retains the saved key `gyumri`. The changes are in `assets/worlds/gyumri/kiln-rescue.js` and the two arrival clues in `frontline-tour.js`. The five cell indicators sit above the new reel lamp. The fuse count checks the indicator row. [Replay the 32 approaches](../game/verification/arda-worlds/kilnthread/step.html) locally without starting a server.
+
+Use the [two-publication setup](#pinwheel-checks) with Signalcord (`8529f6e3`) in `.local-check/old` and Kilnthread in `.local-check/review`. Serve the publications with separate temporary profiles on ports 6101 and 6103. Run the checks from the Kilnthread checkout with the .NET 10 SDK, Node 22.13 or later, Python 3.10+ with Playwright and Pillow, and Chrome.
+
+```powershell
+$report = '.local-check/kilnthread-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/CoalclayArrivals/run.py before .local-check/old "$report/native" Signalcord
+python game/qa/CoalclayArrivals/run.py after .local-check/review "$report/native" Kilnthread
+python -B game/qa/coalclay_motion_check.py $old $new .local-check/old .local-check/review "$report/motion"
+python game/qa/kilnthread_check.py $old $new "$report/birds"
+python game/qa/coalclay_check.py $old $new "$report/van"
+python game/qa/coalclay_yard_check.py $old $new "$report/yard"
+python game/qa/coalclay_edge_check.py $old $new "$report/coalclay-edge.json" --same-depth
+python game/qa/ferry_banks_check.py $new "$report/panels" --world gyumri
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --kilnthread
+```
+
+The native and moving checks write their own `sealed` directories. [Native records](../game/qa/CoalclayArrivals/README.md) retain every 60 Hz sample. [The earlier comparison](#signalcord-checks) describes the 24-map opening suites. Keep the same display settings on both sides. The [two colour differences](../game/verification/arda-worlds/kilnthread/contrast.json) occurred behind a moving target at the pottery street door. Recheck the 360 px smoothed view on a real handset before changing defaults.
+
 ### Signalcord checks
 
 [Switchyard](../game/verification/arda-worlds/signalcord/README.md) uses the saved key `depot`. The two spindle meshes in `assets/depot/semaphore.js` share the west ticket benches’ transforms. The clues in `frontline-tour.js` retain both cameras. Only the Switchyard revision changed. All 24 maps have [paired crossing views and first arrivals](../game/verification/arda-worlds/signalcord/index.html#13). Open the HTML from a local checkout.

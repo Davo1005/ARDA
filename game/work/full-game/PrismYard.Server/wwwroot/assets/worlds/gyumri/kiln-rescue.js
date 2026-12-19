@@ -6,7 +6,8 @@ const glaze="clayCeladon", slip="claySlip", repair="clayGold", lead="clayLead",
 
 export const kilnMaterials=Object.fromEntries(Object.entries({
   [glaze]:"#4ca5a3",[slip]:"#fae0b2",[repair]:"#ffc54e",[lead]:"#154c58",
-  [fuse]:"#8cfdff",[cold]:"#36414a",[wire]:"#cf6b32"
+  [fuse]:"#8cfdff",[cold]:"#36414a",[wire]:"#cf6b32",
+  kilnWing:"#135763",kilnCrest:"#ae4830"
 }).map(([key,color])=>[key,{color}]));
 
 // Reliefs sit just outside the original glass. The body behind them closes
@@ -30,6 +31,66 @@ function surface(mesh,side){
   return {patch,rect,vertex,quad};
 }
 
+// The market potters stamp a courting hoopoe: three upright crest feathers,
+// a long bill and a barred wing. The charger holds two halves of its stamp.
+function hoopoe(mark){
+  mark("kilnWing",0,[[-.95,.28],[-.43,.08],[-.36,-.22],[-.78,-.04]]);
+  mark("kilnWing",0,[[-.89,-.09],[-.39,-.09],[-.27,-.29],[-.66,-.32]]);
+  mark("kilnWing",0,[[-.52,.11],[.07,.20],[.38,.47],[.51,.39],[.38,-.03],[.07,-.39],[-.36,-.37]]);
+  mark("verdigris",.00025,[[-.48,.09],[-.05,.19],[.12,.08],[-.06,-.20],[-.35,-.18]]);
+  for(let i=0;i<3;i++){
+    const u=-.39+i*.127;
+    mark("brass",.0005,[[u,.09],[u+.062,.11],[u+.018,-.114],[u-.034,-.128]]);
+  }
+  mark("kilnWing",.00025,[[.21,.38],[.31,.56],[.53,.57],[.63,.45],[.53,.30],[.32,.29]]);
+  mark("kilnCrest",.00025,[[.47,.33],[.56,.435],[.97,.30],[.78,.285]]);
+  for(const [u,v] of [[-.07,.76],[.103,.91],[.265,.88]]){
+    mark("kilnCrest",.00025,[[.34,.49],[u,v],[u+.077,v+.027],[.388,.51]]);
+  }
+  mark("flChalk",.0006,[[.424,.46],[.452,.508],[.485,.465],[.455,.423]]);
+  for(const u of [-.18,.053])mark("kilnCrest",.00025,[[u,-.32],[u+.060,-.32],[u+.01,-.57],[u-.13,-.61],[u-.11,-.55],[u-.025,-.50]]);
+}
+
+// Cut the stamp at the actual jar facet and shoulder boundaries. This
+// lets the underglaze follow the fired surface underneath the old gold seam.
+function clipped(points,axis,bound,above){
+  const result=[];
+  for(let i=0;i<points.length;i++){
+    const a=points[i],b=points[(i+1)%points.length];
+    const da=a[axis]-bound,db=b[axis]-bound;
+    if(above?da>=0:da<=0)result.push(a);
+    if(da*db<0){
+      const t=da/(da-db);
+      result.push(a.map((n,j)=>n+(b[j]-n)*t));
+    }
+  }
+  return result;
+}
+
+function stampBird(patch,project,xCuts,yCuts){
+  return (mat,relief,outline)=>{
+    const draw=(shape)=>{
+      if(shape.length<3)return;
+      const area=shape.reduce((n,[x,y],i)=>{const q=shape[(i+1)%shape.length];return n+x*q[1]-y*q[0];},0);
+      if(Math.abs(area)<.000001)return;
+      const pts=shape.map(([x,y])=>project(x,y,relief));
+      patch(mat,area<0?pts.reverse():pts);
+    };
+    function split(shape,cuts,axis){
+      let rest=shape;
+      const pieces=[];
+      for(const bound of cuts){
+        const left=clipped(rest,axis,bound,false);
+        if(left.length>2)pieces.push(left);
+        rest=clipped(rest,axis,bound,true);
+      }
+      if(rest.length>2)pieces.push(rest);
+      return pieces;
+    }
+    for(const x of split(outline,xCuts,0))for(const cell of split(x,yCuts,1))draw(cell);
+  };
+}
+
 function reliefJar({patch,vertex,quad},cx,scale,mat){
   // Each row gives height above the shelf, horizontal radius and glaze.
   const rings=[[0,.045],[.025,.052,lead],[.095,.079,mat],[.156,.084,mat],
@@ -50,6 +111,24 @@ function reliefJar({patch,vertex,quad},cx,scale,mat){
     const u=seam[i-1],v=seam[i];
     patch(repair,[point(i-1,u-.065,.002),point(i-1,u+.065,.002),
       point(i,v+.065,.002),point(i,v-.065,.002)]);
+  }
+  if(mat===slip){
+    function project(u,v,d){
+      const h=.155+.071*v;
+      const i=rings.findIndex(row=>row[0]>=h);
+      const low=rings[i-1],high=rings[i],t=(h-low[0])/(high[0]-low[0]);
+      const radius=low[1]+(high[1]-low[1])*t;
+      const j=Math.floor(u*3),a=j*Math.PI/8,b=(j+1)*Math.PI/8,f=u*3-j;
+      return [cx+scale*radius*((1-f)*Math.sin(a)+f*Math.sin(b)),.606+scale*h,
+        .419+scale*radius*.8*((1-f)*Math.cos(a)+f*Math.cos(b))+.0004+d];
+    }
+    const mark=stampBird(patch,project,[-2/3,-1/3,0,1/3,2/3],
+      [.095,.156,.17,.212].map(h=>(h-.155)/.071));
+    hoopoe(mark);
+    // Three copper staples through paired piercings hold the chipped tail.
+    for(const v of [-.55,-.29,-.03]){
+      mark(wire,.0024,[[-.81,v+.082],[-.64,v-.037],[-.61,v+.029],[-.78,v+.149]]);
+    }
   }
 }
 
@@ -106,9 +185,44 @@ function diversionRack({rect,patch}){
   }
 }
 
+// Small shard tray on the aluminium rim below the cells. The torn
+// edge is real: air separates the neck from the bird's body. A wire end
+// passes through the stripping jaws and winds onto the take-up reel.
+function shardTray({patch,rect}){
+  rect(lead,-.071,.343,.4756,.418,.086);
+  const left=[[-.180,.348],[-.085,.349],[-.064,.369],[-.079,.390],[-.062,.421],[-.171,.422]];
+  const right=[[-.036,.350],[.017,.356],[.025,.419],[-.038,.419],[-.054,.390],[-.041,.368]];
+  for(const shard of [left,right]){
+    patch(wood,shard.map(([x,y])=>[x,y-.003,.479]));
+    patch(slip,shard.map(([x,y])=>[x,y,.481]));
+  }
+  // Draw each half of the original stamp on its own piece of fired clay.
+  for(const rightHalf of [false,true]){
+    const dx=rightHalf?.027:0;
+    const mark=stampBird(patch,(x,y,d)=>[-.090+.078*x+dx,.383+.036*y,.483+d],[],[]);
+    hoopoe((mat,d,shape)=>mark(mat,d,clipped(shape,0,.20,rightHalf)));
+  }
+  for(const s of [-1,1]){
+    const y=.384+s*.018;
+    rect(steel,.031,y-.005,.486,.041,.010);
+    rect(cold,.026,y-.002,.488,.016,.005);
+  }
+  patch(wire,[[.012,.385,.487],[.044,.382,.487],[.091,.399,.487],
+    [.091,.405,.487],[.044,.389,.487],[.012,.391,.487]]);
+  rect(rubber,.075,.354,.478,.056,.061);
+  for(const x of [.083,.123])rect(steel,x,.354,.487,.008,.061);
+  for(let i=0;i<4;i++){
+    const x=.087+.009*i;
+    patch(wire,[[x,.358,.489],[x+.005,.358,.489],[x+.011,.407,.489],[x+.006,.407,.489]]);
+  }
+  rect(fuse,.078,.418,.486,.053,.006);
+}
+
 export function fitKilnEquipment(truck,rack){
   for(const side of [-1,1]){
     pottersVan(surface(truck,side));
-    diversionRack(surface(rack,side));
+    const bank=surface(rack,side);
+    diversionRack(bank);
+    shardTray(bank);
   }
 }

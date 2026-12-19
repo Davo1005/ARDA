@@ -1,0 +1,152 @@
+{
+  "before": {
+    "release": "Signalcord",
+    "mapRevision": "0325beab287b9bce6a7f79fa54fb2e45ac76e847b6346030a72662e71d7f0188",
+    "serverSha256": "6a278e3812dc1425d3257eaffe9db6d8e05093ce53fecf0c1c8a15b0205d164d"
+  },
+  "after": {
+    "release": "Kilnthread",
+    "mapRevision": "f1831b43a9f4285690187476d78c314dd34eb33bd542a35c616e8f9af86da6ac",
+    "serverSha256": "2e2c66060124286159a325d5e15d9313792483ed2032fd91997b22b619cc3538"
+  },
+  "equal": [
+    "rawTracksSha256",
+    "exactXyzSha256",
+    "physicalSha256",
+    "raceByCyanMark",
+    "attribution",
+    "routes"
+  ],
+  "allIndependentXyzSamples": 25213,
+  "railHistoricWalks": 32,
+  "railHistoricBendSamples": 94,
+  "maxFlatXzErrorMetres": 0,
+  "maxTerrainXzErrorMetres": 0,
+  "maxTickBudgetErrorSeconds": 3.469446951953614e-18,
+  "physical": {
+    "archive": "thaw/coalclay-return.json",
+    "equalSections": {
+      "spawns": 16,
+      "edgeVisits": 4,
+      "trips": 4,
+      "workshopReturns": 4,
+      "seats": 32,
+      "bots": 2
+    },
+    "outposts": [
+      "Mended jar crew stop",
+      "Van outpost",
+      "Street charger cover",
+      "Charge bank",
+      "Power diversion machine log"
+    ],
+    "doors": [
+      "carriage-arch",
+      "pottery-street-door",
+      "pottery-court-door",
+      "copper-street-door",
+      "copper-lane-door",
+      "wheelwright-arch-gate",
+      "wheelwright-apricot-gate"
+    ],
+    "rooms": [
+      "gyumri-pottery",
+      "gyumri-coppersmith",
+      "wheelwrights-yard"
+    ],
+    "patrolLegs": {
+      "cyan": 30,
+      "amber": 30
+    }
+  },
+  "cyanMarks": {
+    "A": {
+      "first": {
+        "amber": 44,
+        "cyan": 20
+      },
+      "shortestMeasuredPath": {
+        "amber": 51,
+        "cyan": 13
+      },
+      "differentResult": 17
+    },
+    "B": {
+      "first": {
+        "amber": 34,
+        "cyan": 29,
+        "tie": 1
+      },
+      "shortestMeasuredPath": {
+        "amber": 51,
+        "cyan": 13
+      },
+      "differentResult": 20
+    }
+  },
+  "timing": {
+    "orderedBy": "actual arrival tick, ranks 8 and 9 of 16 per team",
+    "cleanSpeedMps": 6,
+    "medianRoutes": {
+      "cyan": {
+        "names": [
+          "c8-B",
+          "c2-B"
+        ],
+        "seconds": 13.441666666666666,
+        "ticks": 806.5,
+        "metres": 51.000683953125204,
+        "chordMetres": 39.36234935030966,
+        "excessOverChordMetres": 11.638334602815547,
+        "firstWestRampTick": 761.5,
+        "ticksFromRampToDeck": 45.0,
+        "budget": {
+          "distanceS": 8.50011399218747,
+          "startS": 0.09999999999997722,
+          "throttleS": 4.58057134449206,
+          "steeringS": 0.26098132998715934,
+          "terrainS": 0.0,
+          "collisionS": 0.0
+        }
+      },
+      "amber": {
+        "names": [
+          "a2-A",
+          "a8-B"
+        ],
+        "seconds": 12.741666666666667,
+        "ticks": 764.5,
+        "metres": 46.31848287647509,
+        "chordMetres": 35.48465689665863,
+        "excessOverChordMetres": 10.833825979816464,
+        "firstWestRampTick": 701.5,
+        "ticksFromRampToDeck": 63.0,
+        "budget": {
+          "distanceS": 7.719747146079159,
+          "startS": 0.10000000000011916,
+          "throttleS": 4.599665319069844,
+          "steeringS": 0.3222542015175433,
+          "terrainS": 0.0,
+          "collisionS": 0.0
+        }
+      }
+    },
+    "cyanMinusAmber": {
+      "seconds": 0.6999999999999993,
+      "ticks": 42.0,
+      "metres": 4.6822010766501165,
+      "chordMetres": 3.8776924536510293,
+      "excessOverChordMetres": 0.8045086229990837,
+      "firstWestRampTick": 60.0,
+      "ticksFromRampToDeck": -18.0,
+      "budget": {
+        "distanceS": 0.7803668461083113,
+        "startS": -1.4194201369832626e-13,
+        "throttleS": -0.0190939745777845,
+        "steeringS": -0.061272871530383965,
+        "terrainS": 0.0,
+        "collisionS": 0.0
+      }
+    }
+  }
+}

@@ -286,6 +286,10 @@ def inspect(browser, url, output, width, stop):
     expect(panel).to_have_text(stop['name'])
     press('inspect-magnify')
     origin = pose(True)
+    if world == 'gyumri':
+        cue = 'Three copper stitches' if stop['origin'] == 'Mended jar' else 'a reel pulls'
+        expect(clue).to_contain_text(cue)
+        page.screenshot(path=output / f'{slug}-bird-{width}.jpg', quality=91)
     press('inspect-platform')
     expect(clue).to_contain_text(stop['name'] + ' · ')
     expect(panel).to_have_text(stop['origin'])

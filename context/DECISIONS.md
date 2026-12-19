@@ -162,6 +162,10 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Signalcord](../game/verification/arda-worlds/signalcord/README.md) keeps the east steel strip and the current shot rule in Switchyard. A hit can precede visible body colour because the server checks a horizontal radius around the target while the client draws the equipped character from a higher eye. No surviving body pixels lay outside the projected column in the measured cases. Preserve the 360 mm blocked starts and both smoothing options. Follow the largest measured first-arrival gap to Coalclay and trace each approach before proposing any change to cover or timing.
 
+### Kilnthread · Coalclay
+
+Keep the west approach, ramp grade and speed settings. [Measured walks](../game/verification/arda-worlds/kilnthread/step.html) put the delay before the incline. The time-ranked middle walks recover 0.300 s on the ramp. Every walk used the west entry. Compare the eastern approach under explicit guidance before attributing that choice to access or navigation cost. Tell the story of the potters and the AI through the same repaired bird at both stops. Retain the five cells, doorway clearance and small-screen smoothing choice.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

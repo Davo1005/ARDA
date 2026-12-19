@@ -28,7 +28,10 @@ SELECT = """      if(!['frontline-salvage','frontline-foundry','outer-works-E'].
           else if(f.material==='claySlip'||f.material==='clayCeladon')label=x<-.2?'cream':'teal';
         }
         if(f.material==='clayShutter')label=x< -8?'left':x<1?'middle':'right';
-        if(f.material==='clayFuse')label='cells';
+        // The reel lamp below the rack shares the strip's material.
+        // Keep the five-fuse check confined to the row above the cells.
+        if(m.id==='frontline-foundry' && f.material==='clayFuse' &&
+           f.indices.every(i=>m.vertices[i][1]>.9))label='cells';
         return label?{...f,material:'mask'+label}:f;
       });
 """

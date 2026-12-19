@@ -1086,11 +1086,15 @@ Completed SWITCHYARD-FIRST-HIT. Compare the two loops above the [family ticket](
 
 The [24-map opening comparison](../../game/verification/arda-worlds/signalcord/first-arrivals.json) counts repeated sectors once. Coalclay’s median time to the deck was 13.442 s for Cyan and 12.742 s for Amber. With Cyan on mark A, Amber reached it first in 44 of 64 races. With Cyan on mark B, Amber reached it first in 34. Start there and account for the difference before inferring a balance problem.
 
+## Kilnthread · Coalclay
+
+COALCLAY-ARRIVALS completed. [Paired views](../../game/verification/arda-worlds/kilnthread/index.html) follow a copper repair from the evacuation van to the machine reel. The [native runs](../../game/verification/arda-worlds/kilnthread/README.md) reproduce the 49 Cyan, 78 Amber and one tied entry split. In the middle pair per team, the 1.000 s approach gap falls to 0.700 s on arrival. Each walk used one plan without a wall stop. All 16 starts, workshop routes and patrols stayed intact. A [moving comparison](../../game/verification/arda-worlds/kilnthread/contrast.json) isolates two single-pixel changes in smoothed desktop views. Physical phone testing remains open.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COALCLAY-ARRIVALS | Level Design · Navigation · QA | Trace the [49 Cyan / 78 Amber / one tied entry split](../../game/verification/arda-worlds/signalcord/index.html#27). Time all eight starts per team to both marks. Separate route length from collision, turning and waiting at the ramp. Recheck the truck, pottery workshop, charge bank, furnished entrances and patrols before changing access. Tell the potters’ story through existing props. |
+| COALCLAY-EAST-RAMP | Navigation · Level Design · QA | [All 32 walks used the west entry](../../game/verification/arda-worlds/kilnthread/step.html). From eight starts per team, guide separate runs through the east approach to both marks. Compare reaching the foot, climbing, turns, exposure and contact against automatic routing. Test the reverse descent. Distinguish reachability from planner choice and preserve existing cover, patrols and doors. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | COIL-READABILITY | Rendering · Gameplay QA | On a handset measure the actual edge of the crouched model at +380, +430 and +432 mm. Compare visibility at ticks 12–17 and frame times with the [desktop reference](../../game/verification/arda-worlds/hemside/step.html). Preserve the +410 mm control, all 31 signed starts and earlier positive samples. The 450-column trial lost 39 previously positive frames. |
 | ROSEVAULT-FIRST-GLIMPSE | Rendering · Gameplay QA | At [the rightward pass](../../game/verification/arda-worlds/postbell/step.html) compare the A3 body samples in frames 5, 7 and 10 with a physical small screen at the player’s selected smoothing setting. Can an observer identify the target at the first flash? Keep the C3 movement, the packet schedule and every recorded recipient. |
