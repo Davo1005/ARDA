@@ -1,3 +1,4 @@
+import {paintSwitchback,tilePaint} from "./switchback.js";
 import {box,instance,mesh} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -148,6 +149,7 @@ function clinic(){
     p.rect("cobalt",x,2.426,.006,4.635,.111);
     p.rect("cobalt",x,.202,.006,4.635,.114);
   }
+  paintSwitchback(m);
   return m;
 }
 
@@ -228,7 +230,7 @@ function serviceBay(){
 export function withCableClinic(city){
   const mural=incline(),hall=clinic(),bay=serviceBay();
   // The bay and stair mural run along the same terrace. Keep them adjacent in the vertex ranges.
-  return {...city,fitReceiver,fitClinic,materials:{...city.materials,...pigments},
+  return {...city,fitReceiver,fitClinic,materials:{...city.materials,...pigments,...tilePaint},
     meshes:[...city.meshes,mural,hall,bay],instances:[...city.instances,
       instance(bay.id,16.5,0,0,-Math.PI/2),instance(mural.id,16.855,0,0,-Math.PI/2),instance(hall.id,0,0,0)]};
 }

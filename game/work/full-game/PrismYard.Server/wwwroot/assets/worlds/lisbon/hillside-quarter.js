@@ -249,6 +249,55 @@ function buildMarket() {
 buildMarket();
 
 const stair={x:13,start:-1,end:17,rise:3.6,width:7.0};
+// The clinic porters mark three landings on a cobalt runner. The
+// inlays follow the original tread heights and leave the stone edges bare.
+function porterStep(i,y,z){
+  const x=stair.x,stage=Math.floor(i/8),parcel=i%8===2;
+  const paint=(mat,l,b,r,t,h)=>ground(hill,mat,x+l,z+b,x+r,z+t,y+h);
+  const riser=(mat,l,r,b,t,d)=>panel(hill,mat,x+l,y-b,x+r,y-t,z-d);
+  paint("relayLapis",-1.21,.098,1.21,.74,.006);
+  for(const side of [-1,1]){
+    const u=side*1.046;
+    paint("hoistBone",u-.114,.102,u+.114,.733,.009);
+    const d=(a,b)=>[x+u+a,y+.012,z+b];
+    face(hill,"relayPool",[d(-.103,.423),d(0,.65),d(.103,.423),d(0,.196)]);
+    paint("hoistBrass",u-.042,.368,u+.042,.475,.015);
+  }
+  if(parcel){
+    // Tied bandage roll with the same label as the porter's shoulder bag.
+    paint("hoistBrass",-.912,.106,.912,.732,.01);
+    paint("relayInk",-.544,.144,.544,.692,.014);
+    paint("hoistBone",-.496,.177,.496,.657,.017);
+    for(const u of [-.304,.304])paint("relayLapis",u-.044,.178,u+.044,.657,.02);
+    paint("hoistRed",-.051,.247,.051,.591,.02);
+    paint("hoistRed",-.171,.37,.171,.472,.022);
+  }else{
+    for(const side of [-1,1]){
+      const point=(u,v)=>[x+side*u,y+.011,z+v];
+      const stripe=[point(0,.492),point(0,.633),point(.481,.366),point(.481,.225)];
+      face(hill,i%2?"tileBlue":"hoistBone",side>0?stripe:stripe.reverse());
+    }
+  }
+  if(i===0)return;
+  riser(parcel?"hoistBrass":"relayLapis",-1.21,1.21,.148,.003,.006);
+  for(const side of [-1,1]){
+    const u=side*1.046;
+    riser("hoistBone",u-.112,u+.112,.146,.006,.009);
+    diamond(hill,"relayLapis",x+u,y-.076,z-.013,.063);
+  }
+  if(parcel){
+    for(let j=0;j<=stage;j++){
+      const u=(j-stage*.5)*.304;
+      riser("relayInk",u-.101,u+.101,.118,.031,.01);
+    }
+  }else{
+    for(let j=0;j<3;j++){
+      const u=(j-1)*.164;
+      riser("hoistBrass",u-.067,u+.067,.135,.096-j*.039,.01);
+    }
+  }
+}
+
 function buildStairs() {
   const count=24,run=(stair.end-stair.start)/count,riser=stair.rise/count;
   for(let i=0;i<count;i++) {
@@ -256,6 +305,7 @@ function buildStairs() {
     ground(hill,i%6===0?"paleStone":"limestone",stair.x-stair.width/2,z,stair.x+stair.width/2,z+run,y);
     panel(hill,"granite",stair.x-stair.width/2,Math.max(.006,y-riser),stair.x+stair.width/2,y,z);
     ground(hill,"wornStone",stair.x-stair.width/2,z+.015,stair.x+stair.width/2,z+.09,y+.006);
+    porterStep(i,y,z);
     for(const side of [-1,1]) {
       const edge=stair.x+side*(stair.width/2+.18);
       box(hill,"wornStone",edge,(y+.23)/2,z+run/2,.35,y+.23,run);

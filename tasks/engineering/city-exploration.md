@@ -1000,11 +1000,15 @@ Level design and Rendering moved the pilots’ tug and the paper decoy to opposi
 
 COIL-REMAINDER reached the [limit of the current lip](../../game/verification/arda-worlds/keel/coil-trials.json). Extending it within the safe walking envelope gained no protection. Reaching the next crouched heading changed four approaches. The [31 locker and 23 teammate cases](../../game/verification/arda-worlds/pinwheel/remaining.json) remain open.
 
+## Switchback · Cerulean Lift
+
+LIFT-STAIRS is complete. Art and Level design added [two market pictures and a marked stair route](../../game/verification/arda-worlds/switchback/index.html). The circuit includes the actual brake, the stair foot and a view back from the 3.6 m square. Gameplay QA retained the three open lanes and the [upper lamp bypass](../../game/verification/arda-worlds/switchback/stairs.json). Both teams’ 50-leg circuits, both patrols, all 12 paired rooms and the [nearby visibility cases](../../game/verification/arda-worlds/switchback/cerulean-sight.json) matched the previous build. The checks used desktop Chrome and emulated touch.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| LIFT-STAIRS | Level design · Art · Gameplay QA | In Cerulean Lift follow the three gold steps from the aid chest to the clinic and the locked lift. Show where the porters carry the dressings past the machine brake. Keep the market ramp, aid station and stair entrances. Test both directions, player clearance, bot routes, zoom and return, and compare the four views on keyboard and touch. |
+| DYERS-JARS | Art · Level design · Gameplay QA | Follow the heron from the nine woven diamonds to the hidden water jars at Dyer’s Cut. Show why the machine counts the wrong water level. Keep the wash line, alley and both house entrances open. Compare human and scanner views on both approaches, then verify walking, bots, visibility, frame cost, saved zoom and quiet startup. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | COIL-CORNER | Gameplay QA · Rendering | Separate the 31 remaining locker cases from A1 occlusion. Check whether the original painted rim hides a subset with a clear native path. Retain the 28 A1 witnesses, the +440 mm controls, the 44 mm guard, the 0.4 mm west margin, centre walk and both bot patrols. |
 | ROSEVAULT-CENTRE | Level design | [Eight centre shots remain](../../game/verification/arda-worlds/waybill/recipient-controls.json). Keep the station and house paths, spawn clearance and the 32 approaches. Test C1 and C5 with and without each intervening player. Reject any newly hidden damaging angle or transfer. |

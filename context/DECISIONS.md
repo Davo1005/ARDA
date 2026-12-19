@@ -128,6 +128,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Keel](../game/verification/arda-worlds/keel/README.md) puts the pilots’ tug and the patrol’s paper decoy below opposite windows on Breakwater’s net loft. The tern and sensor flank the working gauge. Only the two lower paintings use a crouched camera at 2×. The first side-wall trial hid the tug behind the life ring case. Moving those paintings to the two ends gave the crew and patrol their own clear approaches. Keep the existing server layout. A longer Coil Market guard changed four deck tracks and an isolated strip changed both patrols. The tested Breakwater fins also failed the combined movement and sight checks.
 
+[Switchback](../game/verification/arda-worlds/switchback/README.md) gives the Cerulean Lift porters a visible route past the locked car. The market’s two blue tiles show the porter and the cable brake. The three gold inlays sit on treads 3, 11 and 19. Keep the lamp at the right edge of the upper square. Its recorded contact and sidestep matched Keel. The extra upper-square stop looks back down the full climb and tests an elevated detour from both directions. The original crossing, cover and sounds remain in place.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

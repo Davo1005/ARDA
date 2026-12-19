@@ -1,4 +1,4 @@
-"""Inspect the locker and loft circuits in both directions and compare the artwork."""
+"""Inspect the locker, loft and clinic circuits in both directions and compare the artwork."""
 import argparse
 import base64
 from pathlib import Path
@@ -10,6 +10,12 @@ from frontline_render_check import OPEN, write
 from platform_tour_check import OBSERVE, WALK
 
 CIRCUITS = {
+    'lisbon': dict(
+        name='Cerulean Lift', start='Aid chest', end='Aid chest', advance='Aid station',
+        stops={'Porter tile': (1.1, -24.95), 'Cable tile': (3.9, -24.95),
+               'Brake shoe': (22.6, 20.3), 'Gold steps': (13, -4.6), 'Upper square': (13, 20.5)},
+        tags=['porter', 'cable', 'brake', 'steps', 'square'],
+        postcards=['Porter tile', 'Cable tile'], low=[], heights={'Upper square': 3.6}),
     'tokyo': dict(
         name='Coil Market', start='Courier lockers', end='Locker bank', advance='Survey array',
         stops={'Paper crane': (.05, -17.55), 'Pinwheel': (-3.78, -21.5),
@@ -72,11 +78,12 @@ def inspect(browser, url, output, width, world):
             expect(panel).to_have_attribute('title', circuit['start'] if action == circuit['end'] else action)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             frame = pose()
-            assert frame['y'] == 0 and not frame['crouch']
+            height = circuit.get('heights', {}).get(name, 0)
+            assert abs(frame['y'] - height) < 1e-6 and not frame['crouch']
             if name in stops:
                 assert (frame['x'], frame['z']) == stops[name]
             travel = page.evaluate(WALK)
-            assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise']) < 1e-6, (name, travel)
+            assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6, (name, travel)
             record = dict(name=name, reverse=reverse, pose=frame, travel=travel)
             click('inspect-magnify')
             detail = pose(True)
@@ -123,7 +130,7 @@ PHOTO = """async ({cam,zoom}) => {
     view.exploreMagnified = zoom;
     for (let i=0; i<3; i++) {
         view.render({...cam,id:'observer',team:'amber',modelId:'wayfinder',activeSlot:19,
-            grounded:true,walkPhase:0,walkAmount:0,y:0,crouching:zoom && cam.lowPanel},[],cam.yaw,4500,false);
+            grounded:true,walkPhase:0,walkAmount:0,y:cam.y??0,crouching:zoom && !!cam.lowPanel},[],cam.yaw,4500,false);
         await new Promise(requestAnimationFrame);
     }
     return view.canvas.toDataURL('image/png').split(',')[1];
@@ -141,15 +148,21 @@ def pictures(browser, before, after, output, world):
         if version == 'after':
             cameras = page.evaluate(CAMERAS, world)
             assert [cam['name'] for cam in cameras] == list(circuit['stops'])
+            for cam in cameras:
+                cam['y'] = circuit.get('heights', {}).get(cam['name'], 0)
         photos = []
         for engine in ['webgl', 'canvas']:
             if engine == 'canvas':
                 page.evaluate('()=>{view.depot=null}')
             for tag, cam in zip(circuit['tags'], cameras):
                 for zoom in [False, True]:
-                    if cam['name'] not in circuit['postcards'] and (not zoom or engine == 'canvas'):
-                        continue
-                    if engine == 'canvas' and not zoom:
+                    if cam['name'] not in circuit['postcards']:
+                        if world == 'lisbon':
+                            if (tag == 'brake') != zoom or (engine == 'canvas' and tag != 'steps'):
+                                continue
+                        elif not zoom or engine == 'canvas':
+                            continue
+                    elif engine == 'canvas' and not zoom:
                         continue
                     data = page.evaluate(PHOTO, dict(cam=cam, zoom=zoom))
                     file = f'{engine}-{version}-{tag}-{2 if zoom else 1}x.png'
@@ -173,4 +186,6 @@ if __name__ == '__main__':
         data['tours'] = [inspect(browser, args.after, args.output, w, args.world) for w in (320, 1120)]
         assert all(t['revision'] == data['after']['revision'] for t in data['tours'])
         write(args.output / 'panels.json', data)
-        print('PASS both approaches, 20 stops, 4 postcards, 4 scenic and crossing returns, 8 photo pairs.')
+        stops = sum(len(t['visits']) for t in data['tours'])
+        pairs = len(data['after']['photos'])
+        print(f'PASS both approaches, {stops} stops, 4 postcards, 4 scenic and crossing returns, {pairs} photo pairs.')

@@ -27,6 +27,30 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Switchback checks
+
+[Cerulean Lift](../game/verification/arda-worlds/switchback/README.md) uses the legacy key `lisbon`. The two market pictures in `assets/worlds/lisbon/switchback.js` share the clinic mesh. The ceramic path in `hillside-quarter.js` follows all 24 original treads. The continuous walk surface rises 3.6 m. The upper camera gets its height from the square. A camera placed at zero elevation there would look into the terrace.
+
+Use [the two-build setup](#pinwheel-checks) with Keel (`c2376ea6`) published in `.local-check/old` and Switchback in `.local-check/review`. Start Keel on 6101 and Switchback on 6103 with separate profiles. Use a fresh report directory. The browser checks use Chrome, Playwright and Pillow.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/switchback-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+$runner = "$report/runner/BotNavigationChecks.dll"
+dotnet $runner --cerulean-return .local-check/review "$report/lift-return.json"
+dotnet $runner --moving-sight lisbon .local-check/old .local-check/review "$report/sight.json"
+python game/qa/pinwheel_check.py $old $new "$report/panels" --world lisbon
+python game/qa/cerulean_stairs_check.py $old $new "$report/stairs.json"
+python game/qa/cerulean_check.py $old $new "$report/equipment"
+python game/qa/frontline_crossings_check.py $new $old "$report/crossings" --phase frames --both-sides --changed lisbon --include-unchanged
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+The three full lanes are x = 10.9, 13 and 15.1. The fourth probe at x = 15.65 deliberately meets the upper lamp at z = 17.43. It steps sideways 0.8 m to clear the post. Keep the entrance, railings and landing unchanged. The [paired room records](../game/verification/arda-worlds/switchback/cerulean-bot-rooms.json) and [depth comparisons](../game/verification/arda-worlds/switchback/cerulean-sight.json) came from additional local test fixtures and include both build identities.
+
 ### Keel checks
 
 [Breakwater](../game/verification/arda-worlds/keel/README.md) uses the legacy key `harbor`. The paintings are part of the net loft mesh in `assets/worlds/harbor/keel.js`. The existing pressure gauge stays in front of the door. The other 23 map revisions and both directions of their crossing photographs must match.

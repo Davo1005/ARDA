@@ -213,6 +213,24 @@ const coverViews={
 // Aim at the server solid, so each face stays framed from the selected side.
 export function platformViews(world,scene,relay,reverse){
   if(!relay)return [];
+  if(world==="lisbon"){
+    const stop=(name,x,z,yaw,clue)=>({
+      name,action:name,x,z,yaw,arrivalClue:name+" · "+clue
+    });
+    const circuit=[
+      stop("Porter tile",1.1,-24.95,0,
+        "The porter has the same bag as the one on the aid chest. Three gold steps mark the route upstairs."),
+      stop("Cable tile",3.9,-24.95,0,
+        "A red shoe holds the cable wheel still. The machine has stopped the clinic car."),
+      stop("Brake shoe",22.6,20.3,-2.38743,
+        "The red shoe is still down. The porters carry the dressings past the locked car on foot."),
+      stop("Gold steps",13,-4.6,0,
+        "Walk up the blue tiles. Count the three gold marks on the way to the upper square."),
+      stop("Upper square",13,20.5,Math.PI,
+        "The porters made it above the stalled lift. Follow the tiles back downhill toward the river.")
+    ];
+    return [relay,...(reverse ? circuit.reverse() : circuit)];
+  }
   if(world==="harbor"){
     // Read the two ends of the same loft from the water side and
     // from the charging station. Only the murals sit below the sill.
@@ -281,7 +299,7 @@ export function coverView(world,scene){
   if(!entry || !scene?.frontline)return null;
   // A binding can widen cover without moving the labels at the centre of the picture.
   const [x,z,index,name,detail,focusX,focusZ]=entry;
-  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring"}[world];
+  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring",lisbon:"Aid chest"}[world];
   const target=scene.frontline.cover[index];
   if(!target)return null;
   return {x,z,yaw:Math.atan2((focusX??target.x)-x,(focusZ??target.z)-z),name,action,arrivalClue:name+" · "+detail};
