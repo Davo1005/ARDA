@@ -156,12 +156,13 @@ def check_gauge(url, path):
     print('Both scales, the hand dial and the reader passed at both zooms and all three tiers.')
 
 
-def check(before_url, after_url, output, *, telltale=False):
+def check(before_url, after_url, output, *, telltale=False, retained=False):
+    telltale = telltale or retained
     compare_equipment(before_url, after_url, output, world='saffron-tideworks',
                       title='Saffron Tideworks', weather='dust',
                       cameras=GAUGE_CAMERAS if telltale else CAMERAS,
                       geometry=GAUGE_GEOMETRY if telltale else GEOMETRY, tags=TAGS, select=SELECT,
-                      added_cover=[GAUGE] if telltale else [],
+                      added_cover=[GAUGE] if telltale and not retained else [],
                       pairs=[('crew', 'back'), ('machine', 'opposite')],
                       walls={(12.875, -15.25): ('cover', 'rear')}, edges={},
                       validate=validate, filename='telltale.json' if telltale else 'saffron.json',
@@ -177,6 +178,8 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
-    parser.add_argument('--telltale', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--telltale', action='store_true')
+    mode.add_argument('--retained', action='store_true', help='Both builds already have the gauge')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, telltale=args.telltale)
+    check(args.before_url, args.after_url, args.output, telltale=args.telltale, retained=args.retained)

@@ -1,0 +1,1817 @@
+{
+  "world": "yerevan",
+  "name": "Rosevault",
+  "release": {
+    "before": "Telltale",
+    "after": "Lockplate"
+  },
+  "method": "Starting from a full native 8v8 game, cyan seats 1 and 5 aim exactly at amber 7. Amber 3 stands at its authored position. Three fixtures keep every participant, keep only shooter and aimed seat, or keep those two plus amber 3. Isolated fixtures prune the private room participant list after native assignment to retain exact slots, start positions, playing phase and world collision. Actual accepted M4A4 pulses and changes in health plus armour determine damage.",
+  "definitions": {
+    "intended": "Damage to amber 7, the opponent the shooter faces.",
+    "any": "Damage to any player present, including an intervening opponent."
+  },
+  "editions": {
+    "before": {
+      "revision": "f3136bae9dc2e4a184976b58d5e3ab941dd480c64b5555d4821ba23466ce9ec2",
+      "serverSha256": "83149937c57b95e28182e0748bf94043250a8490624ca5e41ab68b1b51dd7fc3",
+      "acceptedShots": 72,
+      "poses": {
+        "c1": {
+          "shooterFeet": {
+            "x": -2,
+            "y": 0,
+            "z": -19
+          },
+          "a7Feet": {
+            "x": -1.5,
+            "y": 0,
+            "z": 16
+          },
+          "a3Feet": {
+            "x": -1.5,
+            "y": 0,
+            "z": 12
+          },
+          "yaw": 0.014284742587396631,
+          "distanceToAimedSeat": 35.00357124637428,
+          "a7CylinderEntry": 34.55357124637427,
+          "a3CylinderEntry": 30.557621463712096
+        },
+        "c5": {
+          "shooterFeet": {
+            "x": -2,
+            "y": 0,
+            "z": -22
+          },
+          "a7Feet": {
+            "x": -1.5,
+            "y": 0,
+            "z": 16
+          },
+          "a3Feet": {
+            "x": -1.5,
+            "y": 0,
+            "z": 12
+          },
+          "yaw": 0.013157135472755741,
+          "distanceToAimedSeat": 38.00328933131973,
+          "a7CylinderEntry": 37.55328933131973,
+          "a3CylinderEntry": 33.556723478892245
+        }
+      },
+      "counts": {
+        "wayfinder-full16": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "wayfinder-aimedPairOnly": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 0,
+          "interceptedByAmber3": 0
+        },
+        "wayfinder-pairPlusAmber3": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "fitter-full16": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "fitter-aimedPairOnly": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 0,
+          "interceptedByAmber3": 0
+        },
+        "fitter-pairPlusAmber3": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "signal-full16": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "signal-aimedPairOnly": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 0,
+          "interceptedByAmber3": 0
+        },
+        "signal-pairPlusAmber3": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        }
+      },
+      "cases": [
+        {
+          "model": "wayfinder",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        }
+      ]
+    },
+    "after": {
+      "revision": "ef36ec79bb29df522a895d9b2ebf2663516b4435cdfbc23329d06fd0d27ec259",
+      "serverSha256": "5bfd403f0c001a66ccc72e4b88a4e92119e5293977a8fe07be3b1cf42c2028d0",
+      "acceptedShots": 72,
+      "poses": {
+        "c1": {
+          "shooterFeet": {
+            "x": -2,
+            "y": 0,
+            "z": -19
+          },
+          "a7Feet": {
+            "x": -1.5,
+            "y": 0,
+            "z": 16
+          },
+          "a3Feet": {
+            "x": -1.5,
+            "y": 0,
+            "z": 12
+          },
+          "yaw": 0.014284742587396631,
+          "distanceToAimedSeat": 35.00357124637428,
+          "a7CylinderEntry": 34.55357124637427,
+          "a3CylinderEntry": 30.557621463712096
+        },
+        "c5": {
+          "shooterFeet": {
+            "x": -2,
+            "y": 0,
+            "z": -22
+          },
+          "a7Feet": {
+            "x": -1.5,
+            "y": 0,
+            "z": 16
+          },
+          "a3Feet": {
+            "x": -1.5,
+            "y": 0,
+            "z": 12
+          },
+          "yaw": 0.013157135472755741,
+          "distanceToAimedSeat": 38.00328933131973,
+          "a7CylinderEntry": 37.55328933131973,
+          "a3CylinderEntry": 33.556723478892245
+        }
+      },
+      "counts": {
+        "wayfinder-full16": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "wayfinder-aimedPairOnly": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 0,
+          "interceptedByAmber3": 0
+        },
+        "wayfinder-pairPlusAmber3": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "fitter-full16": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "fitter-aimedPairOnly": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 0,
+          "interceptedByAmber3": 0
+        },
+        "fitter-pairPlusAmber3": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "signal-full16": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        },
+        "signal-aimedPairOnly": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 0,
+          "interceptedByAmber3": 0
+        },
+        "signal-pairPlusAmber3": {
+          "acceptedPulses": 8,
+          "withIntendedDamage": 0,
+          "withAnyDamage": 8,
+          "interceptedByAmber3": 8
+        }
+      },
+      "cases": [
+        {
+          "model": "wayfinder",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "wayfinder",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "fitter",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c1",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "standing",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "standing",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        },
+        {
+          "model": "signal",
+          "shooter": "c5",
+          "aimedSeat": "a7",
+          "observerStance": "crouched",
+          "aimedStance": "crouched",
+          "a3Stance": "standing",
+          "intendedWorldRayOpen": false,
+          "interveningWorldRayOpen": true,
+          "results": {
+            "full16": {
+              "pulseAccepted": true,
+              "occupants": 16,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            },
+            "aimedPairOnly": {
+              "pulseAccepted": true,
+              "occupants": 2,
+              "intendedDamage": 0,
+              "anyDamage": 0,
+              "actualVictim": null
+            },
+            "pairPlusAmber3": {
+              "pulseAccepted": true,
+              "occupants": 3,
+              "intendedDamage": 0,
+              "anyDamage": 50,
+              "actualVictim": "a3"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "posesMatch": true,
+    "actualResultsMatch": true
+  }
+}

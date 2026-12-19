@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 from equipment_comparison import compare_equipment
+from switchyard_tram_check import FITTINGS
 
 
 CAMERAS = """const poses={south:{x:2.15,z:-6,yaw:0},north:{x:2.15,z:8.5,yaw:Math.PI},
@@ -50,9 +51,10 @@ def validate(mode, row, issues):
             issues.append(f"{mode} {name} at {row['zoom']}× tier {row['tier']} missing {tag}")
 
 
-def check(before_url, after_url, output):
+def check(before_url, after_url, output, *, lockplate=False):
     compare_equipment(before_url, after_url, output, world='depot', title='Switchyard', weather='ash',
                       cameras=CAMERAS, geometry=GEOMETRY, tags=TAGS, select=SELECT,
+                      added_cover=FITTINGS if lockplate else (),
                       pairs=[(), (), ('south', 'innerSouth'), (), (), ('north', 'innerNorth')],
                       edges={'north': -.5, 'innerNorth': -.5}, validate=validate, filename='shields.json',
                       method='Compare the same viewpoints on both builds. Test the tool on each platform, '
@@ -64,5 +66,6 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--lockplate', action='store_true')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output)
+    check(args.before_url, args.after_url, args.output, lockplate=args.lockplate)

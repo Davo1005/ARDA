@@ -44,6 +44,7 @@ export function telltale(block,index){
   const m=mesh("frontline-screen-"+index);
   const {d:width,w:depth,h:height}=block;
   box(m,iron,0,.5,0,.93,.98,.856);
+  m.faces.splice(-2); // The sill and top cap enclose both ends of the iron backing.
   box(m,ink,0,.068,0,1,.136,1);
   box(m,safety,0,.956,0,1,.088,1);
   for(const side of [-1,1]){
