@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Petal · Cloudbell Conservatory
+
+The machine seals the roof. Growers record the pressure spikes and mark the live line with a handprint. Use the gold hand and crossed dial as shape cues for the blue and red needles. The wheel repeats the actual three spokes on the brass stay. Keep the butterfly on the last existing opaque pane and the open bays clear. Fit the cabinet stamp between its dark slot and upper cap. Keep the original pressure controls, doors and saved Overflow walk.
+
+Cyan 6 can see Amber 6 up to 13 ticks sooner when Amber keeps running after reaching the deck. Keep both movement conditions in the [comparison](../game/verification/arda-worlds/petal/index.html#sight). Separate the 60 Hz simulation from the 20 Hz rival poses. There are now interactive stories on 20 maps and 22 walks with 76 stops.
+
+[Verification](../game/verification/arda-worlds/petal/README.md) · [Frostwheel reference](../game/verification/arda-worlds/petal/frostwheel-seed.json)
+
 ### Dewmark · Rain Gardens
 
 Use the difference between the AI lens and the growers’ bird to guide the player to tray nine. Keep the three bars legible from both approaches to post 17. The bird, cloth, flowers and lid are decoration. Keep Seed walk, its four stops and its storage key. There are 19 maps with an interactive story and 22 walks with 76 stops.

@@ -304,6 +304,7 @@ def check(browser, origin, width, height, output):
     for world, city, room_id in (("melbourne", "Melbourne", "book-exchange"),
                                  ("kiln-arcade", "Kiln Arcade", "mosaic-setters-workshop"),
                                  ("rain-gardens", "Rain Gardens", "seed-exchange"),
+                                 ("cloudbell-conservatory", "Cloudbell Conservatory", "fern-nursery"),
                                  ("tideglass-works", "Tideglass Works", "float-gauging-channel")):
         page.route("**/api/arena?world=" + world, without_room(room_id))
         journal("walks")

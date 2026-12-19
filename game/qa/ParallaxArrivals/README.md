@@ -213,6 +213,34 @@ python -B game/qa/ParallaxArrivals/cloudbell_seed.py $nav $next
 
 In `cloudbell-seed.json`, C6 against A6 reaches first contact after Amber has entered the deck at tick 885. The line first clears the west edge of the north wall at tick 950 when Cyan heads to A and 941 when Cyan heads to B. Holding Amber on the first step delays the opening to tick 954 in both assignments. C6 against A4 also opens after the first arrival. The moving line clears the wall on tick 953 and the held line on tick 954.
 
+### Cloudbell Conservatory
+
+```powershell
+$nav = ".local-check/petal-nav"
+$prior = ".local-check/dewmark-tray"
+$next = ".local-check/petal-pressure"
+python game/qa/ParallaxArrivals/run.py before $prior $nav Dewmark --world cloudbell
+python game/qa/ParallaxArrivals/run.py after $next $nav Petal --world cloudbell
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath "$next/PrismYard.Server.dll" -Destination "$nav/runner/PrismYard.Server.dll" -Force
+$check = "$nav/runner/BotNavigationChecks.dll"
+dotnet $check --moving-sight cloudbell-conservatory $prior $next "$nav/sealed/sight.json"
+dotnet $check --cloudbell-encounters $next "$nav/sealed/cloudbell-rooms.json"
+```
+
+The runner checks all 128 assignments against [Dewmark’s races](../../verification/arda-worlds/dewmark/canopy-races.json) and six pairs against the [Cloudbell Conservatory reference](../../verification/arda-worlds/dewmark/cloudbell-seed.json). Use the same binaries to measure Frostwheel.
+
+```powershell
+dotnet "$nav/bin-before/BotNavigationChecks.dll" $prior "$nav/frostwheel-data/before" Dewmark frostwheel
+dotnet "$nav/bin-after/BotNavigationChecks.dll" $next "$nav/frostwheel-data/after" Petal frostwheel
+dotnet $check --frostwheel-return $next "$nav/sealed/frostwheel-return.json"
+$frostwheel = (Get-Content "$nav/sealed/frostwheel-return.json" -Raw | ConvertFrom-Json).world
+dotnet $check --moving-sight $frostwheel $prior $next "$nav/sealed/frostwheel-sight.json"
+python -B game/qa/ParallaxArrivals/frostwheel_seed.py $nav $next
+```
+
+In `frostwheel-seed.json`, `corner` and `heldCorner` give the signed horizontal gap to each of the market walls. C7 to B against A2 to A clears wall 29 by 0.404 mm at tick 341 while wall 27 still blocks the line. Both ends clear on tick 342. On the other assignment, wall 29 blocks the line until tick 511. The `crossing` and `heldCrossing` arrays measure the vertical clearance over the ramps and deck. The raised crossing interrupts sight on ticks 382–435 in the first case and 536–604 in the second. Intervals include both endpoints.
+
 ## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
@@ -336,3 +364,13 @@ In `comparison.json`, select a `windowEdges` entry by `cyan`, `amber` and `cyanM
 - C5 to B against A3 to A briefly regain sight through the same gap. The ray clips the east side by 1.4168 mm at 489, clears by 1.1598 mm at 490 and clips it by 0.8177 mm at 491.
 
 Of 128 assignments, 86 have multiple openings. All first contacts precede deck entry. Holding the earlier arrival preserves every sight interval. Each of the 32 starting poses checks five door returns and three shelter returns. Four circuits reach the water measuring hall, seed hall and seed exchange. Each team has a 39-leg bot patrol. The separate room test runs two Classic and two Gun Game sessions.
+
+## Reading the Cloudbell Conservatory files
+
+In `comparison.json`, select `windowEdges` by `cyan`, `amber` and `cyanMark`. The `post` and `heldPost` arrays measure each side of the gap on consecutive ticks. Positive `clearanceMm` clears the listed edge. The `clear` flag checks the entire line both ways. `blocker` gives the first face from Cyan. `cyanFaces` and `amberFaces` preserve simultaneous hits and show where the two directions meet different walls.
+
+- C6 against A6 is still approaching when Amber reaches the deck at tick 885. When Cyan heads to B the line clears wall 5 at tick 941. Heading to A delays it to 950. Holding Amber on the first step delays both openings to 954.
+- C6 against A4 first sees an opening at tick 953 on both assignments. Holding Amber at tick 950 delays that opening by one tick. At 949 Cyan hits walls 1 and 5 together. Amber hits wall 5 alone.
+- C6 against A7 clears screen 18 on tick 280. The gap at wall 3 narrows to 24.15 mm on tick 285 and closes at 286. Sight returns past wall 5 on tick 1006. The early records use `otherClearanceMm` for wall 3.
+
+Across all 128 assignments, 42 have multiple windows. Only four first contacts follow deck entry and these are the only four that change when held. Each of the 32 starting poses checks four doors and three shelters. The four circuits include 32 routes and six crossings apiece. Both teams complete 41 patrol legs. Room observations cover two Classic and two Gun Game sessions.

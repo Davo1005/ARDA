@@ -22,9 +22,10 @@ WORLDS = {
     "salt": ("Salt Archive", "vellum/sightlines-races.json", 3, ((5, 3), (5, 2), (4, 2), (6, 3), (7, 3))),
     "opal": ("Opal Viaduct", "brinefold/dispatch-races.json", 6, ((8, 1), (8, 3), (8, 8), (6, 7), (7, 6), (4, 6))),
     "rain": ("Rain Gardens", "waypost/canopy-races.json", 7, ((8, 7), (8, 2), (8, 8), (2, 3), (5, 3), (7, 7))),
+    "cloudbell": ("Cloudbell Conservatory", "dewmark/canopy-races.json", 6, ((6, 6), (6, 4), (6, 7), (7, 6), (1, 1), (2, 4))),
 }
 
-ARCHIVED_WORLDS = {"kiln", "ink", "saffron", "reedline", "cinder", "salt", "opal", "rain"}
+ARCHIVED_WORLDS = {"kiln", "ink", "saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell"}
 
 
 def read(path):
@@ -532,15 +533,31 @@ def salt_openings(pub, openings, replay, contact, parked):
     return cases
 
 
-def post_openings(pub, openings, replay, contact, parked, *, world, seed, post_index, probes):
-    """Measure each side of the post separately from the rest of the sight line."""
+def post_trials(pub, openings, replay, contact, parked, world, seed, measure):
+    """Verify signed transitions and measure nearby cover for both native timelines."""
     assets = pub / "wwwroot/assets"
     blocks = (read(assets / "maps" / f"{world}.json")["blocks"]
               + read(assets / "frontlines.json")[world]["cover"])
     for key, wall in seed["blocks"].items():
         check(wall == blocks[int(key)], world + " post or wall geometry")
 
-    def post(frame, side, neighbour):
+    cases = []
+    for sample, frames, frozen in archived_trials(seed, openings, replay, contact, parked):
+        case = {k: v for k, v in sample.items() if k not in ("route", "corner", "heldCorner")}
+        for field, probe, trial in (("corner", "post", frames), ("heldCorner", "heldPost", frozen)):
+            edges = [horizontal_edge(trial[v["tick"]], blocks[v["block"]], v["block"], v["side"])
+                     for v in sample[field]]
+            check(edges == sample[field], world + " signed corner margins")
+            case[field] = edges
+            if rows := measure(sample, blocks, trial):
+                case[probe] = rows
+        cases.append(case)
+    return cases
+
+
+def post_openings(pub, openings, replay, contact, parked, *, world, seed, post_index, probes):
+    """Measure each side of the post separately from the rest of the sight line."""
+    def post(blocks, frame, side, neighbour):
         gap = horizontal_gap(frame, blocks[post_index], side)
         blocker = post_index if gap <= 0 else None
         if neighbour:
@@ -556,21 +573,12 @@ def post_openings(pub, openings, replay, contact, parked, *, world, seed, post_i
         return dict(tick=frame["tick"], block=post_index, side=side, clearanceMm=round(gap * 1000, 4),
                     postClear=gap > 0, clear=blocker is None, blocker=blocker)
 
-    cases = []
-    for sample, frames, frozen in archived_trials(seed, openings, replay, contact, parked):
-        case = {k: v for k, v in sample.items() if k not in ("route", "corner", "heldCorner")}
-        pair = sample["cyan"], sample["amber"]
-        checks = probes.get((*pair, sample["cyanMark"]), probes.get(pair, ()))
-        for field, probe, trial in (("corner", "post", frames), ("heldCorner", "heldPost", frozen)):
-            edges = [horizontal_edge(trial[v["tick"]], blocks[v["block"]], v["block"], v["side"])
-                     for v in sample[field]]
-            check(edges == sample[field], world + " signed corner margins")
-            case[field] = edges
-            if checks:
-                case[probe] = [post(trial[tick], side, neighbour)
-                               for ticks, side, neighbour in checks for tick in ticks]
-        cases.append(case)
-    return cases
+    def measure(case, blocks, trial):
+        pair = case["cyan"], case["amber"]
+        checks = probes.get((*pair, case["cyanMark"]), probes.get(pair, ()))
+        return [post(blocks, trial[tick], side, neighbour) for ticks, side, neighbour in checks for tick in ticks]
+
+    return post_trials(pub, openings, replay, contact, parked, world, seed, measure)
 
 
 def opal_openings(pub, openings, replay, contact, parked):
@@ -593,6 +601,43 @@ def rain_openings(pub, openings, replay, contact, parked):
     }
     return post_openings(pub, openings, replay, contact, parked, world="rain-gardens",
                          seed=read(ARCHIVES / "waypost/rain-seed.json"), post_index=17, probes=probes)
+
+
+def cloudbell_openings(pub, openings, replay, contact, parked):
+    """Measure both ends of the early gap and the west end of the deck wall."""
+    seed = read(ARCHIVES / "dewmark/cloudbell-seed.json")
+
+    def pressure(blocks, frame):
+        early = frame["tick"] < 300
+        index = 18 if early else 5
+        gap = horizontal_gap(frame, blocks[index], "west")
+        other = horizontal_gap(frame, blocks[3], "east") if early else None
+        clear = gap > 0 and (not early or other > 0)
+        check_rays(frame, clear)
+        # At the joined walls Cyan can hit 1 first or tie 1 and 5. Amber hits 5.
+        faces = [[v["index"] for v in (frame[d]["centreHit"] or {}).get("faces", [])]
+                 for d in ("cyanToAmber", "amberToCyan")]
+        cyan, amber = faces
+        if clear:
+            check(not any(faces), "Cloudbell clear sight")
+        elif early:
+            check(cyan == amber == [18 if gap <= 0 else 3], "Cloudbell screen gap")
+        else:
+            check(amber == [5] and cyan in ([1], [1, 5], [5]), "Cloudbell joined walls")
+        row = dict(tick=frame["tick"], block=index, side="west", clearanceMm=round(1000 * gap, 4),
+                   postClear=gap > 0, clear=clear, blocker=cyan[0] if cyan else None,
+                   cyanFaces=cyan, amberFaces=amber)
+        if early:
+            row.update(otherBlock=3, otherSide="east", otherClearanceMm=round(1000 * other, 4))
+        return row
+
+    def measure(case, blocks, trial):
+        if case["cyan"] != 6:
+            return []
+        ticks = [*range(279, 287), *range(1005, 1008)] if case["amber"] == 7 else range(940, 956)
+        return [pressure(blocks, trial[t]) for t in ticks]
+
+    return post_trials(pub, openings, replay, contact, parked, "cloudbell-conservatory", seed, measure)
 
 
 def certify(pub, folder, phase, label, world):
@@ -657,17 +702,17 @@ def certify(pub, folder, phase, label, world):
         check(all(len(t["routes"]) == 32 and len(t["crossings"]) == 6 and len(t["rooms"]) == 4
                   and len(t["sight"]) == 10 and len(t["views"]) == 4 for t in visits["trips"]),
               "Cinder circuits, crossings and sight")
-    if world in ("saffron", "reedline", "salt", "opal", "rain"):
+    if world in ("saffron", "reedline", "salt", "opal", "rain", "cloudbell"):
         doors, routes, crossings, rooms, turns = {
             "saffron": (4, 22, 8, 4, 41), "reedline": (9, 42, 6, 5, 53), "salt": (5, 26, 6, 3, 49),
-            "opal": (6, 28, 6, 3, 45), "rain": (5, 28, 6, 3, 39)
+            "opal": (6, 28, 6, 3, 45), "rain": (5, 28, 6, 3, 39), "cloudbell": (4, 32, 6, 3, 41)
         }[world]
         check(all(len(d["doors"]) == doors and len(d["shelterReturns"]) == 3
                   for d in visits["doorReturns"]), title + " doors and shelters")
         check(all(len(t["routes"]) == routes and len(t["crossings"]) == crossings and len(t["rooms"]) == rooms
                   for t in visits["trips"]), title + " routes and crossings")
         check(all(len(v["turns"]) == turns for v in visits["bots"]), title + " patrols")
-        if world != "rain":
+        if world not in ("rain", "cloudbell"):
             check(len(visits["views"]) == 4, title + " view checks")
         if world == "opal":
             check(len(visits["lanes"]) == len(visits["crossings"]) == 8
@@ -678,6 +723,10 @@ def certify(pub, folder, phase, label, world):
             check(all(len(t["sight"]) == 58 and len(t["zoneMarks"]) == 10 for t in visits["trips"]),
                   "Opal route sight and marks")
             sections += ("lanes", "crossings", "vanApproaches")
+        elif world == "cloudbell":
+            check(all(len(t["sight"]) == 34 and len(t["views"]) == 5
+                      and len(t["detailSight"]) == 4 and len(t["fernBends"]) == 2 for t in visits["trips"]),
+                  "Cloudbell pressure and fern approaches")
         elif world == "rain":
             check(all(len(t["sight"]) == 44 and len(t["views"]) == 5
                       and len(t["gaugeSight"]) == len(t["traySight"]) == 2 for t in visits["trips"]),
@@ -690,7 +739,7 @@ def certify(pub, folder, phase, label, world):
         else:
             check(len(visits["contacts"]) == 4, title + " contact checks")
             sections += ("contacts",)
-        if world != "rain":
+        if world not in ("rain", "cloudbell"):
             sections += ("views",)
     if world in ARCHIVED_WORLDS:
         if world == "saffron":
@@ -701,7 +750,7 @@ def certify(pub, folder, phase, label, world):
         else:
             inspect = {"ink": ink_openings, "kiln": kiln_openings, "reedline": reedline_openings,
                        "cinder": cinder_openings, "salt": salt_openings, "opal": opal_openings,
-                       "rain": rain_openings}[world]
+                       "rain": rain_openings, "cloudbell": cloudbell_openings}[world]
             cases_by_mark = inspect(pub, openings, replay, contact, parked)
         focus, stopped = contact["assignments"], parked["assignments"]
     else:
@@ -756,7 +805,7 @@ def certify(pub, folder, phase, label, world):
     check(len(keys) == len(delays) == 128, "128 unique pairings")
     expected = {"parallax": (60, 469), "switchyard": (36, 404), "rime": (26, 134), "kiln": (13, 218),
                 "ink": (10, 146), "saffron": (0, 0), "reedline": (0, 0), "cinder": (0, 0), "salt": (0, 0), "opal": (0, 0),
-                "rain": (0, 0)}[world]
+                "rain": (0, 0), "cloudbell": (4, 65)}[world]
     check((sum(t > 0 for t in delays), max(0, max(delays))) == expected, "late sight distribution")
     fingerprints = dict(positions=digest(tracks), openings=digest(openings["contacts"]),
                         focus=digest(focus), stopped=digest(stopped if world != "parallax" else stopped["B"]),
@@ -774,11 +823,11 @@ def certify(pub, folder, phase, label, world):
         result["splitWindows"] = sum(len(v["cyanToAmber"]) > 1 for v in openings["contacts"])
         result["oneTickOpenings"] = sum(v["cyanToAmber"][0][1] == v["first"] for v in openings["contacts"])
         windows = {"kiln": (32, 3), "ink": (72, 0), "saffron": (100, 2), "reedline": (103, 4),
-                   "cinder": (95, 4), "salt": (109, 6), "opal": (64, 2), "rain": (86, 2)}[world]
+                   "cinder": (95, 4), "salt": (109, 6), "opal": (64, 2), "rain": (86, 2), "cloudbell": (42, 0)}[world]
         check((result["splitWindows"], result["oneTickOpenings"]) == windows, "split window distribution")
         if world == "saffron":
             fingerprints["single"] = digest(single["assignments"])
-        if world in ("saffron", "reedline", "cinder", "salt", "opal", "rain"):
+        if world in ("saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell"):
             result["oneTickWindows"] = [
                 dict(cyan=v["cyan"], amber=v["amber"], cyanMark=v["cyanMark"], tick=lo)
                 for v in openings["contacts"] for lo, hi in v["cyanToAmber"] if lo == hi
@@ -789,9 +838,14 @@ def certify(pub, folder, phase, label, world):
                 for v in openings["contacts"] if v["cyanToAmber"] != v["stopped"]["cyanToAmber"]
             ]
             expected_counts = {"saffron": (8, 5), "reedline": (4, 7), "cinder": (6, 0), "salt": (6, 4),
-                               "opal": (6, 0), "rain": (3, 0)}[world]
-            check((len(result["oneTickWindows"]), len(result["changedWhenHeld"])) == expected_counts
-                  and not any(effects) and max(delays) < 0, title + " timing controls")
+                               "opal": (6, 0), "rain": (3, 0), "cloudbell": (0, 4)}[world]
+            check((len(result["oneTickWindows"]), len(result["changedWhenHeld"])) == expected_counts,
+                  title + " held and single tick windows")
+            if world == "cloudbell":
+                check(collections.Counter(effects) == {0: 124, 1: 2, 4: 1, 13: 1}
+                      and sorted(x for x in delays if x >= 0) == [3, 3, 56, 65], "Cloudbell delayed openings")
+            else:
+                check(not any(effects) and max(delays) < 0, title + " timing controls")
     elif world == "rime":
         probe = read(folder / (prefix + "-channel.json"))
         check(all(openings[k] == probe[k] for k in ("release", "mapRevision", "tickRate", "serverSha256")),

@@ -112,6 +112,7 @@ internal static partial class OpeningRaces
             "opal" => ("opal-viaduct", "Opal Viaduct", 6),
             "rain" => ("rain-gardens", "Rain Gardens", 7),
             "cloudbell" => ("cloudbell-conservatory", "Cloudbell Conservatory", 6),
+            "frostwheel" => ("montreal", "Frostwheel", 2),
             _ => throw new ArgumentException($"No signed routes for {location}.")
         };
         var world = new WorldCatalog(web).Get(key);
@@ -149,7 +150,8 @@ internal static partial class OpeningRaces
                           (location == "salt" && (c, a) is (5, 3) or (6, 3) or (4, 2) or (5, 2)) ||
                           (location == "opal" && (c, a) is (8, 1) or (8, 8) or (4, 6) or (8, 3) or (6, 7)) ||
                           (location == "rain" && (c, a) is (8, 7) or (8, 2) or (2, 3) or (5, 3) or (8, 8)) ||
-                          (location == "cloudbell" && (c, a) is (6, 6) or (1, 1) or (2, 4) or (6, 4) or (6, 7));
+                          (location == "cloudbell" && (c, a) is (6, 6) or (1, 1) or (2, 4) or (6, 4) or (6, 7)) ||
+                          (location == "frostwheel" && (c, a) is (7, 8) or (7, 3) or (2, 8) or (8, 2) or (5, 5));
             bool single = location == "saffron" && (c, a) == (7, 3);
             var left = new Course(world, deck, "cyan", c, cyanA);
             var right = new Course(world, deck, "amber", a, !cyanA);
@@ -302,6 +304,7 @@ internal static partial class OpeningRaces
             "opal" => OpalReturn.Write(publication, returns),
             "rain" => RainReturn.Write(publication, returns),
             "cloudbell" => CloudbellReturn.Write(publication, returns),
+            "frostwheel" => FrostwheelReturn.Write(publication, returns),
             _ => ParallaxReturn.Write(publication, returns)
         });
     }

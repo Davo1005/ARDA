@@ -659,6 +659,48 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="cloudbell-conservatory"){
+    const views=[],choices=[];
+    const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    const go=(label,step)=>({label,step});
+    const spike=stop(machine,
+      "The AI sealed the roof. Pressure is rising. Check the growers’ record on the north wall.");
+    const trace=stop({name:"Seal test",x:10.98,y:0,z:13.25,yaw:Math.PI,detailHeight:0.07},
+      "Count the peaks above the gold line. Carry that number to the hand over the gate.");
+    const portal=stop({name:"East gate",x:19.8,y:0,z:3,yaw:-Math.PI/2,detailHeight:2.73},
+      "The growers left their mark over the gate. How many peaks did the seal test show?");
+    const one=stop({name:"Test record",x:19.98,y:0,z:-1,yaw:-Math.PI/2,detailHeight:-0.54},
+      "Each check made one spike. The wall records both checks.");
+    const gauges=stop(crew.alternate,
+      "One needle kicks right. The other leans left. Match them to the painted dials.");
+    const panel=stop({name:"Growers’ line",x:3.66,y:0,z:13.25,yaw:Math.PI,detailHeight:0.07},
+      "Which needle carries the gold hand below it? The other dial bears a cross.");
+    const red=stop({name:"Brass seal",x:15.875,y:0,z:8.47,yaw:Math.PI,detailHeight:-0.31},
+      "The red dial bears a cross. Check the hand stamped above the cabinet vent.");
+    const hand=stop({name:"Corner stone",x:-16.25,y:0,z:7.827,yaw:Math.PI/2,detailHeight:-1.113},
+      "The blue line still holds pressure. Follow the hand round the corner to the wheel.");
+    const wheel=stop({name:"Vent wheel",x:-3.66,y:0,z:13.25,yaw:Math.PI,detailHeight:0.07},
+      "The growers drew the wheel that locks the vent open. Count its spokes.");
+    const pair=stop(crew,
+      "The tanks store water. Count the bars from the hub to the rim of the wheel.");
+    const stay=stop(machine.alternate,
+      "Three spokes on a brass stay. The growers wedged the petal up. Where did the warm air go?");
+    const wing=stop({name:"First flight",x:-10.98,y:0,z:13.25,yaw:Math.PI,detailHeight:0.07},
+      "A butterfly rode the first warm gust out of the greenhouse. The young ferns can breathe again.");
+    choices[spike]=[go("Wall",trace),go("Gate",portal)];
+    choices[trace]=[go("Gate",portal),go("Log",spike)];
+    choices[portal]=[go("One",one),go("Two",gauges)];
+    choices[one]=[go("Retry",portal),go("Wall",trace)];
+    choices[gauges]=[go("Dials",panel),go("Gate",portal)];
+    choices[panel]=[go("Blue",hand),go("Red",red)];
+    choices[red]=[go("Back",panel),go("Check",gauges)];
+    choices[hand]=[go("Wheel",wheel),go("Check",gauges)];
+    choices[wheel]=[go("Two",pair),go("Three",stay)];
+    choices[pair]=[go("Retry",wheel),go("Hand",hand)];
+    choices[stay]=[go("Wind",wing),go("Wheel",wheel)];
+    choices[wing]=[go("Again",spike),go("Vent",stay)];
+    return {start:"Free the vent",views,choices};
+  }
   if(world==="rain-gardens"){
     const views=[],choices=[];
     const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;

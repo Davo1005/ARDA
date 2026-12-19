@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from run import ARCHIVES, archived_trials, check, digest, read
+from run import ARCHIVES, archived_trials, check, digest, read, surface_edge
 
 
 def load(output, phase, reference, slug):
@@ -29,7 +29,8 @@ def route(frames, row):
             for t in sorted(ticks)]
 
 
-def write_seed(output, publication, *, slug, key, title, archive_folder, examples, expected_split, margins):
+def write_seed(output, publication, *, slug, key, title, archive_folder, examples, expected_split, margins,
+               include_crossing=False):
     sealed = output / "sealed"
     before, after = read(sealed / "comparison.json")["publications"]
     old = load(output, "before", before, slug)
@@ -96,6 +97,11 @@ def write_seed(output, publication, *, slug, key, title, archive_folder, example
                 cornerUnits="Horizontal millimetres, measured at the limiting north or south face. A positive "
                             "gap clears the specified side. The two trials use their own transition times.",
                 fingerprints=fingerprints, pairs=pairs)
+    if include_crossing:
+        surfaces = read(layout)[key]["walkSurfaces"]
+        check(len(surfaces) == 3 and replay["deck"] in surfaces, f"{slug} deck and ramps")
+        data.update(surfaces=surfaces, crossingUnits="Vertical millimetres between the torso ray and the top "
+                    "of the crossing. A positive gap clears the deck and ramps.")
     for phase in (old, new):
         for pair, frames, frozen in archived_trials(data, *phase[:4]):
             row = rows[pair["cyan"], pair["amber"], pair["cyanMark"]]
@@ -104,5 +110,14 @@ def write_seed(output, publication, *, slug, key, title, archive_folder, example
                 pair["heldCorner"] = stopped
             check(margins(frames, row, blocks) == pair["corner"] and pair["heldCorner"] == stopped,
                   f"{slug} signed margins")
+            if include_crossing:
+                for field, trial, windows in (("crossing", frames, pair["windows"]),
+                                              ("heldCrossing", frozen, pair["heldWindows"])):
+                    ticks = [t for (_, end), (start, _) in zip(windows, windows[1:])
+                             for t in (end, end + 1, start - 1, start)]
+                    edges = [surface_edge(trial[t], surfaces) for t in ticks]
+                    if phase is old:
+                        pair[field] = edges
+                    check(pair[field] == edges, f"{slug} crossing edges")
     (sealed / f"{slug}-seed.json").write_bytes((json.dumps(data, indent=2) + "\n").encode())
     print("PASS", title, summary)

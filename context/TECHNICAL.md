@@ -27,6 +27,42 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Petal checks
+
+Use the [two-build setup](#pinwheel-checks) with Dewmark (`1dcc87b5`) in `.local-check/old` and Petal in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Petal with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.
+
+```powershell
+$report = '.local-check/petal-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/petal'
+$tape = "$archive/cloudbell-conservatory.json.gz"
+python tools/run_local.py --check-drafts
+python -B game/qa/ParallaxArrivals/run.py before .local-check/old "$report/native" Dewmark --world cloudbell
+python -B game/qa/ParallaxArrivals/run.py after .local-check/review "$report/native" Petal --world cloudbell
+python -B game/qa/petal_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/petal_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python game/qa/petal_tour_check.py $new "$report/story"
+python game/qa/petal_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world cloudbell-conservatory
+python game/qa/station_walk_check.py $new --world cloudbell-conservatory --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+node game/qa/guided_walk_exit_check.mjs
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-cloudbell
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed cloudbell-conservatory --include-unchanged
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --petal
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --petal
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --petal
+python game/qa/sidelight_timings.py $old $new "$report/inspection-late-quiet.json" --petal
+python game/qa/sidelight_timings.py $new $old "$report/inspection-late-reverse.json" --petal
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/art-compare" --world cloudbell-conservatory --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape $tape
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/later-compare" --world cloudbell-conservatory --output "$report/repeated-high.json" --rounds 3 --block-frames 12 --check-load --tape $tape
+python game/qa/frontline_replay_check.py .local-check/review --scratch "$report/toggle" --world cloudbell-conservatory --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape $tape --capture-proof "$report/art-replay.json"
+```
+
+The [offline comparison](../game/verification/arda-worlds/petal/index.html#sight) includes both cameras and the moving and held arrival for C6/A6 and C6/A4. The first replay uses the previous release and Petal on High. The second switches multi-draw within Petal on three quality settings. Keep the [timing limits](../game/verification/arda-worlds/petal/README.md#controls-and-performance) with the measurements.
+
 ### Dewmark checks
 
 Use the [two-build setup](#pinwheel-checks) with Waypost (`df0eb897`) in `.local-check/old` and Dewmark in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Dewmark with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.

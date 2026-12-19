@@ -27,6 +27,19 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // The passage beside the pressure cabinet is narrow. Keep the eastern
+    // observer and both rear walks between the cabinet and the door frame.
+    "cloudbell-conservatory" => [
+        new("west-south", -12, -5.5, true, 3, 1.25, 0, 2.5, 0),
+        new("west-north", -12, -.5, true, 3, 1.25, 0, 2.5, 0),
+        new("east-south", 12, .5, true, 3, 1.15, 0, 1.15, 0),
+        new("east-north", 12, 5.5, true, 3, 1.15, 0, 2.5, 0),
+        // Stagger the two oblique walks around each north corner.
+        new("north-west", -12.2, 9.2, false, 2, 2.2, 0, 2.2, 0, 1.6, .1),
+        new("north-east", 12.2, 9.2, false, 2, 2.2, 0, 2.2, 0, -1.6, .1),
+        Cover("meters", 2, rearOffset: 1.1, runout: 1.375, viewDistance: 2.65),
+        new("meter-end", 15.875, 4.875, false, 2.7, 2.05, 0, 2.45, 0),
+        new("cabinet", 9.875, 1.675, true, 2.4, 1.1, 0, 1.2, 0)],
     // Look along the post as well as across it. Three door walks straddle
     // one jamb each, on the approach from the rain cases to Seed Exchange.
     "rain-gardens" => [
