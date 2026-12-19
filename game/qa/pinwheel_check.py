@@ -1,4 +1,4 @@
-"""Inspect the locker, loft, clinic, water and market circuits in both directions and compare the artwork."""
+"""Inspect the optional crossing circuits in both directions and compare the artwork."""
 import argparse
 import base64
 from pathlib import Path
@@ -10,6 +10,13 @@ from frontline_render_check import OPEN, write
 from platform_tour_check import OBSERVE, WALK
 
 CIRCUITS = {
+    'rio-de-janeiro': dict(
+        name='Resonance', start='Speaker bank', end='Speakers', advance='Field radio',
+        stops={'Radio keys': (-5, -.31), 'Five chimes': (5, -14.72), 'Four pulses': (6, 1.8),
+               'Patch cord': (-.125, 15.72), 'Boat plate': (-3, 19.35), 'Offshore': (8.5, -20)},
+        tags=['keys', 'chimes', 'pulses', 'cord', 'plate', 'boat'],
+        postcards=['Five chimes', 'Boat plate'],
+        low=['Radio keys', 'Five chimes', 'Four pulses', 'Patch cord', 'Boat plate']),
     'montreal': dict(
         name='Frostwheel', start='Market first aid', end='First aid', advance='Stamping press',
         stops={'Wheel trail': (-7.407, -13.4), 'Medic bike': (-6.44, -5.72),
@@ -171,7 +178,12 @@ def pictures(browser, before, after, output, world):
             for tag, cam in zip(circuit['tags'], cameras):
                 for zoom in [False, True]:
                     if cam['name'] not in circuit['postcards']:
-                        if world == 'montreal':
+                        if world == 'rio-de-janeiro':
+                            if tag != 'cord' and (not zoom or engine == 'canvas'):
+                                continue
+                            if engine == 'canvas' and not zoom:
+                                continue
+                        elif world == 'montreal':
                             if (tag == 'die') != zoom or (engine == 'canvas' and tag != 'trail'):
                                 continue
                         elif world == 'marrakesh':

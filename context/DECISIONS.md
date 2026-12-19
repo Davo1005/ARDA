@@ -134,6 +134,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Snowline](../game/verification/arda-worlds/snowline/README.md) keeps the medics’ route visible when the gold wheel disappears behind the side of the chest. Three white crosses and a line of gold arrows lead past the market. The enamel signs either side of the doorway show a bicycle carrying dressings and a jammed machine press. Keep the markings on the edges of the first ten steps. The street and all four market and workshop doorways retain the original movement. The five optional stops leave the existing approaches and visits intact.
 
+[Backbeat](../game/verification/arda-worlds/backbeat/README.md) tells the musicians’ story with the sound off. Five tuned tubes and five marks on the trawler plate repeat the radio call beneath the machine’s four lights. The note and aerial connect below the clamp. Keep the bypass and both plates inside the existing cabinets. The six optional views preserve the original crew and machine visits. Four occupied opening directions still admitted hits in the stationary sweep. Both builds produced the same recipients.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

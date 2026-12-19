@@ -27,6 +27,34 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Backbeat checks
+
+[Resonance](../game/verification/arda-worlds/backbeat/README.md) uses the legacy key `rio-de-janeiro`. The field set, chimes, trawler plate, mast and actual boat use the same five note lengths from `pulse-line.js`. In `backbeat.js` the two plates have separate bounds so the renderer can cull them independently. The copper bypass shares the tape reader. Preserve the four illuminated cells in the middle bay and both blank side strips.
+
+Use [the two-build setup](#pinwheel-checks) with Snowline (`93826f0b`) in `.local-check/old` on 6101 and Backbeat in `.local-check/review` on 6103. Use separate profiles, a fresh report directory, Chrome, Python with Playwright and Pillow, and the .NET 10 SDK.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/backbeat-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+$runner = "$report/runner/BotNavigationChecks.dll"
+dotnet $runner --resonance-return .local-check/review "$report/radio-return.json"
+dotnet $runner --resonance-timing .local-check/old .local-check/review "$report/timing.json"
+dotnet $runner --resonance-sight .local-check/review "$report/cover-matrix.json"
+dotnet $runner --resonance-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight rio-de-janeiro .local-check/old .local-check/review "$report/sight.json"
+python game/qa/pinwheel_check.py $old $new "$report/panels" --world rio-de-janeiro
+python game/qa/resonance_backbeat_check.py $new "$report/cabinets.json"
+python game/qa/resonance_check.py $old $new "$report/equipment"
+python game/qa/resonance_tuner_check.py $old $new "$report/tuner"
+python game/qa/frontline_crossings_check.py $new $old "$report/crossings" --phase frames --both-sides --changed rio-de-janeiro --include-unchanged
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+The [cabinet test](../game/verification/arda-worlds/backbeat/cabinets.json) checks the original cover volume on the server and counts the visible tubes and wheelhouse marks on both sides. The thin highlight down each tube belongs to that tube. The [occupied starts](../game/verification/arda-worlds/backbeat/resonance-opening-damage.json), [paired rooms](../game/verification/arda-worlds/backbeat/resonance-bot-rooms.json) and [actor masks](../game/verification/arda-worlds/backbeat/resonance-sight.json) came from separate local fixtures with both build identities recorded.
+
 ### Snowline checks
 
 [Frostwheel](../game/verification/arda-worlds/snowline/README.md) uses the legacy key `montreal`. The road markers, market plates and painted treads in `assets/worlds/montreal/snowline.js` join the winter market mesh. The street runs beside the curb at x = −7.407. The two signs sit on solid brick on opposite sides of the entrance. Keep the hall, carriage arch and yard door clear. The ten painted treads cover only the first 1.6 m of the climb.

@@ -1,6 +1,7 @@
 import {box,mesh,instance,strut,face} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
+import {fitBackbeat} from "./backbeat.js";
 import {fitTapeDeck,tapeReader,tapeColors} from "./tuner.js";
 
 const gold="beatBrass", ember="beatAmber", milk="beatIvory", blue="beatOcean",
@@ -202,8 +203,9 @@ function broadcastBoat(){
 }
 
 export function withPulseLine(city){
-  // Keep the two shore fixtures together before the distant trawler.
-  const fixtures=[mast(),tapeReader(),broadcastBoat()];
+  // Keep the shore fixtures together before the distant trawler.
+  const reader=tapeReader();
+  const fixtures=[mast(),reader,...fitBackbeat(reader,notes),broadcastBoat()];
   const pigments=Object.fromEntries(Object.entries(colors).map(([name,color])=>[name,{color}]));
   return {...city,fitFieldRadio,fitReceiver,materials:{...city.materials,...pigments},
     meshes:[...city.meshes,...fixtures],instances:[...city.instances,...fixtures.map(f=>instance(f.id,0,0,0))]};
