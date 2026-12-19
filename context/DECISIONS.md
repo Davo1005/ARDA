@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Sunletter · Parallax
+
+The ninth [interactive story](../game/verification/arda-worlds/sunletter/README.md) starts at the Listening dish. An original sealed letter links the salvaged mirrors to the star chart. Explore draws a turning mirror, the blocked beam and a receipt. Reduced motion goes directly to the resting pose. The separate photographic plates, the routes, the audio preferences and match rules remain available as before.
+
+[Compare moving and stopped arrivals](../game/verification/arda-worlds/sunletter/ramps.html) before drawing conclusions about cover. Halting the first arrival delayed 60 of 128 first contacts by up to 54 ticks. Keep the existing geometry. Follow the drivers to [Switchyard](../game/verification/arda-worlds/sunletter/index.html#depot) next, where exchanging destinations shifts the first contact by 6.55 seconds for one pair.
+
 ### Highbeam · Kestrel Cableway
 
 Let the visitor identify the crew by two peaks and a star on the radio, rescue case and car. The survey lens sends three equal beats. The passenger sends short, long, short. Accept all eight messages, show the notes the visitor entered and let them retry after the last pulse. Play the hand lamp once and keep the pattern visible without movement or sound. Only Explore draws the visitor’s reply. Keep the separate Carrier walk and live match unchanged.

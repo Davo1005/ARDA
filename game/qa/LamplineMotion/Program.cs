@@ -18,6 +18,9 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 Site[] sites = world.Key switch
 {
     "kestrel-cableway" => [Cover("gondola", 0), Cover("car", 1), Cover("cases", 3, rearOffset: 1.0)],
+    // The dome and service house leave a narrow observer lane beside the mirrors.
+    "observatory" => [Cover("dish", 0, viewDistance: 2.2), Cover("array", 1, runout: 1.6, viewDistance: 2.65),
+        Cover("crates", 4, rearOffset: 1.08, runout: 3.15, viewDistance: 1.3)],
     // The eastern rail limits the actor runout at the wall and embargo; the short
     // street cabinet behind the van constrains the rear lane at Last edition.
     "melbourne" => [Cover("edition", 0, rearOffset: 1.08), Cover("embargo", 1, runout: 1.5),

@@ -457,11 +457,16 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       const followingStory=progress?.storyStep!=null;
-      for(const key of ["repair","haul","signal","kiln","ferry","beacon"]){
+      for(const key of ["repair","haul","signal","kiln","ferry","beacon","sun"]){
         const badge=element("inspect-"+key);
         const stage=followingStory && progress.departure?.destination?.[key];
         if(stage)badge.dataset.stage=stage;
         else delete badge.dataset.stage;
+      }
+      const dial=progress?.departure?.destination;
+      if(dial?.sun){
+        const degrees=30*(dial.mirror??1);
+        element("inspect-sun").querySelector(".sun-ray").setAttribute("transform","rotate("+degrees+" 32 31)");
       }
       const notes=progress?.departure?.destination?.reply;
       element("inspect-beacon").querySelectorAll("g path").forEach((mark,i)=>{
@@ -515,6 +520,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       if(detail?.reply!=null){
         const elapsed=Math.max(0,now-current.frontline.departure.started);
         view={...view,rescueLamp:{stage:detail.beacon,code:detail.reply,elapsed,still:motionPreference.matches}};
+      }
+      if(detail?.mirror!=null){
+        const {started,turning}=current.frontline.departure;
+        view={...view,mirrorSignal:{stage:detail.sun,hour:detail.mirror,turning,
+          elapsed:Math.max(0,now-started),still:motionPreference.matches}};
       }
       applyEdgeSetting(inspectionArena);
       inspectionArena.render(view,[own],pose.yaw,now,false);
@@ -649,7 +659,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           // detail level on leaving the comparison, even after a retry.
           const closeUp=progress?.resumeZoom ?? (!progress || inspectionArena.exploreMagnified);
           const resumeZoom=destination.overview ? closeUp : undefined;
-          visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,resumeZoom,departure:{destination,started:performance.now()}});
+          const turning=destination.sun==="aim" && progress?.departure?.destination?.mirror!=null;
+          visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,resumeZoom,
+            departure:{destination,started:performance.now(),turning}});
           setMagnification(destination.overview ? false : closeUp);
           focusInspectionAfterTravel();
         };

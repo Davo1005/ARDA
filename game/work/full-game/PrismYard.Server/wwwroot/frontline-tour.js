@@ -659,6 +659,43 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="observatory"){
+    const views=[],choices=[];
+    const go=(label,step)=>({label,step});
+    function stop(view,sun,text,mirror){
+      const step=views.length;
+      views.push({...view,sun,mirror,arrivalClue:view.name+" · "+text});
+      return step;
+    }
+    const dish=stop(crew,"letter","The hill crew must get a message past the AI sweep. Note the gap on the radio dial.");
+    const lane=stop(crew.alternate,"lane","Follow the gold triangles through the snow to three salvaged mirrors.");
+    const crates=stop(cover,"wax","The message has a wax seal. Which mirror carries it?");
+    const loose=stop(cover,"loose","The outside mirrors only have alignment marks. Find the sealed letter.");
+    const sensor=stop(machine,"sweep","The sensor joins three beams. Look for the missing sector on the star chart.");
+    const dial=machine.alternate;
+    const chart=stop(dial,"chart","Two ivory pins mark the opening at one o’clock. Set the mirror between them.");
+    const mount={...dial,name:"Sun mirror",yaw:Math.atan2(5.5-dial.x,-3.86-dial.z)};
+    const sent=stop(mount,"sent","The beam clears the rim. A green seal confirms the far station received your message.",1);
+    const safe=stop(crew,"clear","The pass is open. The hill crew can bring the medicine through before dark.");
+    const hours=Array.from({length:12},(_,i)=>i+1);
+    const aim=hours.map(h=>stop(mount,"aim","Mirror at "+h+" o’clock. Aim the gold beam through the gap, then send.",h));
+    const miss=hours.map(h=>h===1?sent:stop(mount,"blocked","The rim caught the beam at "+h+" o’clock. Turn towards the ivory pins.",h));
+    const review=go("Read dial",chart);
+    choices[dish]=[go("Follow trail",lane)];
+    choices[lane]=[go("Find mirrors",crates),go("Check radio",dish)];
+    choices[crates]=[go("Centre",sensor),go("Outside",loose)];
+    choices[loose]=[go("Try again",crates)];
+    choices[sensor]=[review,go("Check radio",dish)];
+    choices[chart]=[go("Fit mirror",aim[9]),go("Check radio",dish)];
+    for(const i of aim.keys()){
+      const turn=go("Turn +1",aim[(i+1)%12]);
+      choices[aim[i]]=[turn,go("Send",miss[i])];
+      if(i!==0)choices[miss[i]]=[turn,review];
+    }
+    choices[sent]=[go("Check radio",safe),review];
+    choices[safe]=[go("New letter",dish),go("View seal",sent)];
+    return {start:"Send a letter",views,choices};
+  }
   if(world==="kestrel-cableway"){
     // Build all eight replies. A mistake is revealed only when the third
     // shutter closes, so the visitor can read back exactly what they sent.
