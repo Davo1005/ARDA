@@ -170,6 +170,10 @@ Keep the west approach, ramp grade and speed settings. [Measured walks](../game/
 
 Keep the search weights, neighbour order and both ramp entrances. [The measured alternatives](../game/verification/arda-worlds/eastwind/step.html) preserve every approach. West costs less on 25 paths and ties on seven. East reaches the deck sooner on five paths and the exact destination sooner on four. The median paired change in first sight is zero. Place the potters’ bowl and the broken feed on existing trim to help players recognise the two views. Investigate [Tideglass Works](../game/verification/arda-worlds/eastwind/index.html#19) next. Its team median arrival gap is the largest of the 24 worlds.
 
+### Flaskline · Tideglass Works
+
+Keep the sluice wheel, north ramp, steering and shot rules. [Matched routes](../game/verification/arda-worlds/flaskline/step.html) attribute 1.496 s of the 1.625 s gap to speed requests near waypoints. The pump slings stay within the old labels because the initial design hid part of the moving character. The final test retained the outline at every sampled position. At [Kestrel Cableway](../game/verification/arda-worlds/flaskline/index.html#25), check the contact at tick 7 and the 56 to 72 entry split before moving any barriers.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

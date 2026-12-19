@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Tideglass Works · Flaskline</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#d3c1b1;--sea:#8ee4e6;--line:#345468;--ink:#0e1e2a;--amber:#ffb85b}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:100%;height:100%;bottom:0;max-width:none;user-select:none;pointer-events:none}.stage.pair img{width:200.25%;height:111.111111%}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+#race{padding:18px 0;margin:14px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+#race h2{font-size:1.15rem;margin:0}#arrival-bar{display:flex;height:12px;border-radius:2px;overflow:hidden;margin:12px 0 7px}
+#race small{display:block;margin:9px 0;font:14px/1.45 system-ui,sans-serif;text-transform:none;letter-spacing:0}
+#race>.row:first-child{flex-wrap:wrap}#times{white-space:nowrap}
+#race #leaders b{font:600 .94rem/1.45 system-ui,sans-serif;letter-spacing:0;text-transform:none}#race h2 span{font-weight:400;color:var(--fog)}
+#leaders{gap:4px 12px;justify-content:flex-start;font-size:.94rem}
+#leaders b:first-child{color:var(--sea)}#leaders b:last-child{color:var(--amber)}
+</style>
+<header><b>ARDA / Flaskline</b><a href="README.md">Test results</a><a href="step.html">Walk the bridge</a><a href="sealed-flasks-320.jpg">Touch view</a></header>
+<main>
+<nav aria-label="Photo comparison">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Choose release">
+<button id="first">Eastwind</button><button id="other">Flaskline</button>
+</div>
+<a href="#1">Flasks</a><a href="#2">The tag</a><a href="#3">Float</a>
+<a href="#13">24 crossings</a>
+<a id="full" href="">Full image</a>
+</div>
+<div class="stage" style="--split:50%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="50" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<section id="race">
+<div class="row"><h2>First onto the deck <span id="venue"></span></h2><a id="times">View routes</a></div>
+<div id="arrival-bar" aria-hidden="true"><div style="background:var(--sea)"></div><div style="background:var(--paper)"></div><div style="background:var(--amber)"></div></div>
+<div class="row" id="leaders"></div>
+<small id="medians"></small>
+<small>128 walks per map. Every starting pair swaps destinations. The times measure access to the raised deck. No shots are fired in these trials.</small>
+<div class="row"><a href="#27" id="contrast">Compare Coalclay</a><a href="first-arrivals.json">All 24 results</a></div>
+</section>
+<details open><summary>Follow the drinking water</summary>
+<p>Visit the Half gate, then choose Sealed flasks. Look for the pale binding on the centre bottle. At Gate fault the AI gripper holds a brass tag. Choose Half-raised gate and look below the shutter to see what got through.</p>
+<div class="row"><a id="original" href="">Open original</a><a id="updated" href="">Open new image</a><a href="flaskline-views.json">Cameras</a></div></details>
+<details><summary>When does the wheel stop blocking sight?</summary>
+<p>Cyan 2 and Amber 6 first have a clear line to the centre of the other player at tick 14. Look at their sleeves and the edge of cover one tick earlier.</p>
+<div class="row"><a href="step.html#sight">First sight</a><a href="after-tideglass.json">Movement</a><a href="exposed-approaches-races.json">Paired tests</a></div></details>
+<footer><a href="tideglass-return.json">Workshop returns</a><a href="performance.json">Frame times</a><a href="../eastwind/index.html">Previous release</a></footer>
+</main>
+<script>
+const data=[{"area": "Tideglass Works", "name": "Half gate · 2×", "clue": "The crew tied a carrying sling around each flask. Notice the crossed ends just below the middle seal.", "files": ["eastwind-crew-2.png", "flaskline-crew-2.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "Gate fault · 2×", "clue": "A pair of steel fingers caught a striped length of rope. The brass tag hanging below carries the same drop as the crew’s bottles.", "files": ["eastwind-machine-2.png", "flaskline-machine-2.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "The float · 2×", "clue": "Look beneath the left shutter. A sealed flask has cleared the bottom of the gate. The striped binding is visible just under the drop.", "files": ["eastwind-gate-2.png", "flaskline-gate-2.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "Sealed flasks · 2×", "clue": "The rope follows each side of the three flasks. The pump and its five-bolt flange still cover the same part of the lane.", "files": ["eastwind-flasks-2.png", "flaskline-flasks-2.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "Sluice wheel · 2×", "clue": "This edge of cover screens the line between Cyan 2 and Amber 6 for the first 14 ticks. At 2× the wheel itself is unchanged.", "files": ["eastwind-wheel-2.png", "flaskline-wheel-2.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "North ramp · 2×", "clue": "All 32 approaches use this end of the bridge. Most of the difference in arrival time is already present at its foot.", "files": ["eastwind-bridge-2.png", "flaskline-bridge-2.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "Half gate · 1×", "clue": "The crew tied a carrying sling around each flask. Notice the crossed ends just below the middle seal.", "files": ["eastwind-crew-1.png", "flaskline-crew-1.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "Gate fault · 1×", "clue": "A pair of steel fingers caught a striped length of rope. The brass tag hanging below carries the same drop as the crew’s bottles.", "files": ["eastwind-machine-1.png", "flaskline-machine-1.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "The float · 1×", "clue": "Look beneath the left shutter. A sealed flask has cleared the bottom of the gate. The striped binding is visible just under the drop.", "files": ["eastwind-gate-1.png", "flaskline-gate-1.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "Sealed flasks · 1×", "clue": "The rope follows each side of the three flasks. The pump and its five-bolt flange still cover the same part of the lane.", "files": ["eastwind-flasks-1.png", "flaskline-flasks-1.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "Sluice wheel · 1×", "clue": "This edge of cover screens the line between Cyan 2 and Amber 6 for the first 14 ticks. At 2× the wheel itself is unchanged.", "files": ["eastwind-wheel-1.png", "flaskline-wheel-1.png"], "engine": "WebGL"}, {"area": "Tideglass Works", "name": "North ramp · 1×", "clue": "All 32 approaches use this end of the bridge. Most of the difference in arrival time is already present at its foot.", "files": ["eastwind-bridge-1.png", "flaskline-bridge-1.png"], "engine": "WebGL"}, {"area": "Crossing", "name": "Switchyard", "clue": "The last evacuation cab stalled under the transfer crane. A fabrication press is stripping the line.", "files": ["crossing-01.jpg", "crossing-01.jpg"], "reverse": "return-01.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Parallax", "clue": "A splinted field antenna still reaches the big receiver between sweeps of the optical array.", "files": ["crossing-02.jpg", "crossing-02.jpg"], "reverse": "return-02.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Breakwater", "clue": "Water crews tapped an idle tug. The machines kept its charge bank.", "files": ["crossing-03.jpg", "crossing-03.jpg"], "reverse": "return-03.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Kiln Arcade", "clue": "Bandages and splints arrived with the last shift. The furnaces now cast spare limbs.", "files": ["crossing-04.jpg", "crossing-04.jpg"], "reverse": "return-04.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Rain Gardens", "clue": "The seed bank is hidden under tarps. A survey head tracks the growing beds.", "files": ["crossing-05.jpg", "crossing-05.jpg"], "reverse": "return-05.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Salt Archive", "clue": "A broken transmitter guards the record caches. The archive feeds a stolen battery stack.", "files": ["crossing-06.jpg", "crossing-06.jpg"], "reverse": "return-06.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Tideglass Works", "clue": "A hand pump keeps the float crew supplied while the machines dismantle the gates.", "files": ["crossing-07.jpg", "crossing-07.jpg"], "reverse": "return-07.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Reedline Conservatory", "clue": "A portable nursery shelters cuttings from a blackout in the propagation hall.", "files": ["crossing-08.jpg", "crossing-08.jpg"], "reverse": "return-08.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Opal Viaduct", "clue": "An abandoned survey van marks the safe pier below a span watched by a sentry.", "files": ["crossing-09.jpg", "crossing-09.jpg"], "reverse": "return-09.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Cinder Library", "clue": "A paperback rescue crew patched into a damaged mast. The relay scrambles their signal.", "files": ["crossing-10.jpg", "crossing-10.jpg"], "reverse": "return-10.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Saffron Tideworks", "clue": "A field clinic serves the loading crew. The stranded hoist still powers a charger.", "files": ["crossing-11.jpg", "crossing-11.jpg"], "reverse": "return-11.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Cloudbell Conservatory", "clue": "Water ration tanks stand below the glass crown. A relay has taken over climate control.", "files": ["crossing-12.jpg", "crossing-12.jpg"], "reverse": "return-12.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Kestrel Cableway", "clue": "A rescue beacon points to the stalled gondola. The cable terminus has an autonomous lookout.", "files": ["crossing-13.jpg", "crossing-13.jpg"], "reverse": "return-13.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Spindle Quay", "clue": "The sail loft runs a fresh water point below a hijacked dock radio.", "files": ["crossing-14.jpg", "crossing-14.jpg"], "reverse": "return-14.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Coalclay", "clue": "A pottery truck was left in the cold when a charge bank cut power to the kilns.", "files": ["crossing-15.jpg", "crossing-15.jpg"], "reverse": "return-15.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Cerulean Lift", "clue": "The lift queue became a triage lane after a repeater locked the cable controls.", "files": ["crossing-16.jpg", "crossing-16.jpg"], "reverse": "return-16.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Dyer’s Cut", "clue": "Dyers hid drinking water from the scanning towers beside a dormant wash line.", "files": ["crossing-17.jpg", "crossing-17.jpg"], "reverse": "return-17.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Ink Junction", "clue": "A press van carried the final printed warning before the broadcast takeover.", "files": ["crossing-18.jpg", "crossing-18.jpg"], "reverse": "return-18.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Frostwheel", "clue": "A first aid post faces a wheel press repurposed to stamp out chassis parts.", "files": ["crossing-19.jpg", "crossing-19.jpg"], "reverse": "return-19.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Resonance", "clue": "Musicians rebuilt a shortwave link. The machines answer every broadcast with a carrier tone.", "files": ["crossing-20.jpg", "crossing-20.jpg"], "reverse": "return-20.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Glaze Circuit", "clue": "Survivors reclaimed ceramic trays for seedlings while the assembly arms took over firing.", "files": ["crossing-21.jpg", "crossing-21.jpg"], "reverse": "return-21.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Rime Ferry", "clue": "An insulated nursery waits for a ferry. The automated sluice no longer opens.", "files": ["crossing-22.jpg", "crossing-22.jpg"], "reverse": "return-22.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Coil Market", "clue": "A courier truck sits beneath a rail crane. The sentry checks every delivery.", "files": ["crossing-23.jpg", "crossing-23.jpg"], "reverse": "return-23.jpg", "engine": "WebGL"}, {"area": "Crossing", "name": "Rosevault", "clue": "Station staff rewired a clock relay to call for help. A foundry arm now sorts the salvage.", "files": ["crossing-24.jpg", "crossing-24.jpg"], "reverse": "return-24.jpg", "engine": "WebGL"}];
+const $=id=>document.getElementById(id);
+let index=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+const arrivals={"Rain Gardens":{"cyan":64,"amber":64,"tie":0,"median":{"cyan":13.95,"amber":14.758},"sectorRevision":"a811f0afa871c092459164f78ccad1b0f4e9b28f169c44517ab5244bc1dfe014","sources":["canopy-races.json"]},"Kiln Arcade":{"cyan":62,"amber":66,"tie":0,"median":{"cyan":14.067,"amber":13.792},"sectorRevision":"142a2ad5fa511f3d8de05cd11679fb9b73ab161a4d8def0b030f4f0999c3ce24","sources":["canopy-races.json"]},"Cloudbell Conservatory":{"cyan":63,"amber":65,"tie":0,"median":{"cyan":17.933,"amber":17.867},"sectorRevision":"ed82852a1b1ae8acd6ef63700fe8335d61c7861e03f35d9e5e48abd0935b6a71","sources":["canopy-races.json"]},"Dyer’s Cut":{"cyan":63,"amber":65,"tie":0,"median":{"cyan":14.967,"amber":15.033},"sectorRevision":"83a3b3e6853dc2617cf0a6be4c23f5a1cfdb2d2f92834721a7eec71e41c0fef7","sources":["canopy-races.json"]},"Coalclay":{"cyan":49,"amber":78,"tie":1,"median":{"cyan":13.442,"amber":12.742},"sectorRevision":"d7d90441807fdc4efbb534088e3315336373159a22efcc497bfaaafd8bf7a050","sources":["coalclay-races.json"]},"Coil Market":{"cyan":64,"amber":64,"tie":0,"median":{"cyan":8.008,"amber":8.225},"sectorRevision":"1b7c6254c43b01159e1b7b7f94ef4af1d0a80a9657f8a359974eb9afcbc5f995","sources":["dispatch-races.json"]},"Parallax":{"cyan":63,"amber":65,"tie":0,"median":{"cyan":7.542,"amber":7.458},"sectorRevision":"a5a04f51c83911b6efde6abf65979af69fb737802545885974995e2341236570","sources":["dispatch-races.json"]},"Opal Viaduct":{"cyan":64,"amber":64,"tie":0,"median":{"cyan":15.892,"amber":15.675},"sectorRevision":"59243347b72fb346425bd61116d619e5ea2a356723c1a3ab00f5f1d77bc87875","sources":["dispatch-races.json"]},"Tideglass Works":{"cyan":56,"amber":72,"tie":0,"median":{"cyan":15.267,"amber":13.642},"sectorRevision":"dc8e06856c7d1518a3b8f98fceabb0d634db5ea785a7b3b484f41d59d6072c19","sources":["exposed-approaches-races.json"]},"Reedline Conservatory":{"cyan":62,"amber":66,"tie":0,"median":{"cyan":13.1,"amber":12.625},"sectorRevision":"e000c430756eb7cf93d4081d6660101cce70682ae4e2492589168afa7f4ee5f9","sources":["exposed-approaches-races.json"]},"Breakwater":{"cyan":63,"amber":63,"tie":2,"median":{"cyan":6.283,"amber":6.367},"sectorRevision":"9ff38bbe247ad57e307c741f2ae626920daa8da58729bd15b96d8ab15d77482b","sources":["exposed-approaches-races.json","folio-races.json","races.json"]},"Cinder Library":{"cyan":65,"amber":62,"tie":1,"median":{"cyan":7.683,"amber":7.7},"sectorRevision":"458feed85505c0c3c14c0962ed9942c5625dfd644c3abd9f1de9f097c9d55d8a","sources":["folio-races.json"]},"Switchyard":{"cyan":64,"amber":64,"tie":0,"median":{"cyan":5.133,"amber":5.092},"sectorRevision":"f502e86ebdc4eb85a8a34c31f5062daa452e1e8b183155d95691e6fb0b5eeacb","sources":["folio-races.json","relay-races.json"]},"Rosevault":{"cyan":64,"amber":64,"tie":0,"median":{"cyan":6.542,"amber":6.808},"sectorRevision":"655669094a0db30ed8cfc38597fe1496900e692b61ae93583ce3d535d61868c9","sources":["races.json"]},"Rime Ferry":{"cyan":64,"amber":64,"tie":0,"median":{"cyan":4.567,"amber":4.25},"sectorRevision":"1079d1a7b67063d8e11480cc6529392a43b58fa85b78d2cfcd248fd6f33a9428","sources":["races.json"]},"Kestrel Cableway":{"cyan":56,"amber":72,"tie":0,"median":{"cyan":9.333,"amber":8.983},"sectorRevision":"388b30ba26ce1faa8923f36e5f77d29baf2602d644411906b479c2221078166c","sources":["relay-races.json"]},"Spindle Quay":{"cyan":64,"amber":64,"tie":0,"median":{"cyan":12.967,"amber":13.267},"sectorRevision":"8e6b31c59ee0c5c733a8d6c56056f9707919810046752d3631f7fba1258c805d","sources":["relay-races.json"]},"Saffron Tideworks":{"cyan":60,"amber":68,"tie":0,"median":{"cyan":10.2,"amber":9.333},"sectorRevision":"20756859a77d8276862eceb0f6064c71ab7b3ea3b885bc5ecbff9b2fe1f19b43","sources":["saffron-races.json"]},"Glaze Circuit":{"cyan":66,"amber":59,"tie":3,"median":{"cyan":15.017,"amber":15.625},"sectorRevision":"2f29842bdac3070e475d9084526c97b05ce3a2dc1b529d4e53077e291192fdd3","sources":["sightlines-races.json"]},"Salt Archive":{"cyan":59,"amber":68,"tie":1,"median":{"cyan":8.6,"amber":8.608},"sectorRevision":"8b114d87448345fef68b19e50a09c50f46ddd3c90dfacf5d3946f8c07e655def","sources":["sightlines-races.json"]},"Frostwheel":{"cyan":62,"amber":66,"tie":0,"median":{"cyan":7.433,"amber":7.667},"sectorRevision":"ad60e882cc480920a729bb8edf9852d8c086ba14472a16a1b4cd729a7f19eab6","sources":["sightlines-races.json"]},"Ink Junction":{"cyan":63,"amber":65,"tie":0,"median":{"cyan":8.142,"amber":8.392},"sectorRevision":"a3a8cbc41db74521b9b234edee2efe21af1f69aa4fd8974b47f55ee3b9328b05","sources":["signal-races.json"]},"Resonance":{"cyan":63,"amber":65,"tie":0,"median":{"cyan":8.05,"amber":7.633},"sectorRevision":"dd06d1e892accd87d9645c6bddd0b2feb94f0a8038f85dbd4373bfcb6f353798","sources":["signal-races.json"]},"Cerulean Lift":{"cyan":63,"amber":65,"tie":0,"median":{"cyan":14.267,"amber":14.242},"sectorRevision":"1e54c9bac77a5e460ce8625e90dd57a43552d5f75c1f7773fec5e3d851d5a9d4","sources":["signal-races.json"]}};
+function showRace(name){
+ const r=arrivals[name];
+ $('venue').textContent='· '+name;
+ $('times').href=r.sources[0];
+ $('times').textContent='Timing data';
+ $('contrast').href=name==='Tideglass Works'?'#27':'#19';
+ $('contrast').textContent=name==='Tideglass Works'?'Compare Coalclay':'Compare Tideglass Works';
+ [r.cyan,r.tie,r.amber].forEach((n,i)=>$('arrival-bar').children[i].style.width=(100*n/128)+'%');
+ $('leaders').innerHTML='<b>Cyan '+r.cyan+'</b><span>Tied '+r.tie+'</span><b>Amber '+r.amber+'</b>';
+ $('medians').textContent='Median arrival · Cyan '+r.median.cyan.toFixed(3)+' s · Amber '+r.median.amber.toFixed(3)+' s';
+}
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index];
+ $("scope").textContent=item.engine+" · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ showRace(item.reverse?item.name:'Tideglass Works');
+ document.querySelector(".stage").classList.toggle("pair",Boolean(item.reverse));
+ for(const [i,id] of ["prior","current"].entries()){
+   const image=$(id).querySelector("img");
+   image.src=item.files[i];
+   image.alt=item.name+(i?" after":" before");
+ }
+ $("original").href=item.files[0];
+ $("updated").href=item.files[1];
+ $("full").href=item.reverse||item.files[1];
+ $("full").textContent=item.reverse?"Reverse approach":"Full image";$("original").hidden=$("updated").hidden=Boolean(item.reverse);
+}
+function split(value){
+ $("slider").value=value;
+ document.querySelector(".stage").style.setProperty("--split",value+"%");
+ $("first").setAttribute("aria-pressed",value===100);
+ $("other").setAttribute("aria-pressed",value===0);
+}
+$("first").onclick=()=>split(100);
+$("other").onclick=()=>split(0);
+$("slider").oninput=()=>split(Number($("slider").value));
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+split(30);draw();
+</script>
+</html>

@@ -14,7 +14,7 @@ RENDER = """({pose, zoom, first, count, readback}) => {
   const renderer=view.depot, gl=renderer.gl;
   view.environmentDetail=1;
   view.exploreMagnified=zoom===2;
-  const frame={...pose, id:'sidelight-camera', crouching:zoom===2};
+  const frame={...pose, id:'sidelight-camera', crouching:zoom===2,...(zoom===2?pose.closeup:null)};
   // Close-ups can submit faster than the clock resolution. Synchronise
   // both builds to a single pixel when readback is enabled.
   const pixel=readback?new Uint8Array(4):null;
@@ -35,8 +35,11 @@ RENDER = """({pose, zoom, first, count, readback}) => {
 }"""
 
 
-def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False):
-    if eastwind:
+def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False, flaskline=False):
+    if flaskline:
+        from flaskline_views import CAMERAS as cameras, GEOMETRY as geometry
+        world, weather = 'tideglass-works', 'rain'
+    elif eastwind:
         from eastwind_views import CAMERAS as cameras, GEOMETRY as geometry
         world, weather = 'gyumri', 'snow'
     elif kilnthread:
@@ -61,7 +64,7 @@ def measure(before_url, after_url, target, switchyard=False, lastpost=False, fol
             from lastpost_check import CAMERAS as cameras
         if postbell:
             from postbell_check import CAMERAS as cameras
-    readback = eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
+    readback = flaskline or eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
     setup = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         pages = [browser.new_page() for _ in range(2)]
@@ -109,6 +112,7 @@ if __name__ == '__main__':
     parser.add_argument('report', type=Path)
     views = parser.add_mutually_exclusive_group()
     views.add_argument('--switchyard', action='store_true')
+    views.add_argument('--flaskline', action='store_true')
     views.add_argument('--eastwind', action='store_true')
     views.add_argument('--kilnthread', action='store_true')
     views.add_argument('--postbell', action='store_true')
@@ -117,4 +121,4 @@ if __name__ == '__main__':
     views.add_argument('--twinfare', action='store_true')
     views.add_argument('--hemside', action='store_true')
     args = parser.parse_args()
-    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind)
+    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind, args.flaskline)

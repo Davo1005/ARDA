@@ -22,7 +22,7 @@ CAMERAS = """  const poses={
     throw Error('Missing eastern approach');
 """
 PHOTO = """({pose,zoom}) => {
-  const p={...pose,id:'east-camera',crouching:zoom===2};
+  const p={...pose,id:'east-camera',crouching:zoom===2,...(zoom===2?pose.closeup:null)};
   view.exploreMagnified=zoom===2;
   view.environmentDetail=1;
   view.depot.lastView=null;

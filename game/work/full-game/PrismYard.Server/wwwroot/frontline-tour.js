@@ -437,7 +437,7 @@ const crewViews={
   "kiln-arcade": [-7.737, -21.591, -1, "Night furnaces", "Two stacks and a spark. The medics still use the old shift signal to call the furnace crew home."],
   "rain-gardens": [-20.443, -7.677, -1, "Rain leaf", "The drop marks seeds that germinate in rainwater. The pumps now belong to the survey station."],
   "salt-archive": [14.661, -15.86, -1, "Salt peaks", "Two heaps of salt hide a copy of the register. The battery crew kept its location off the network."],
-  "tideglass-works": [-1.221, -16.082, -1, "Half gate", "One gate is stuck. The float crew send drinking water through the gap in sealed flasks."],
+  "tideglass-works": [-1.221, -16.082, -1, "Half gate", "The crew lower three flasks of drinking water under the stuck gate. Find the rope loop beneath the middle flask."],
   "reedline-conservatory": [-19.737, -11.706, -1, "Reed cuttings", "Three seed heads mark the cuttings the crew saved when the glasshouse went dark."],
   "opal-viaduct": [-9.916, -16.105, -1, "Broken span", "The gap in the gold rail marks the break. The survey crew still cross below it on foot."],
   "cinder-library": [-10.839, -16.337, -1, "Binders’ stamp", "The gold bookmark points to the page where the binders hid their radio schedule."],
@@ -478,9 +478,9 @@ const outpostViews={
   ],
   "tideglass-works":[
     {from:"Half gate",name:"Sealed flasks",x:-1.5,y:0,z:-19.25,yaw:0,lowPanel:true,
-      clue:"Three water flasks carry the crew’s gold drop seal."},
+      clue:"Three water flasks carry the crew’s gold drop seal. The pale cord binds them into one sling."},
     {from:"Gate fault",name:"Half-raised gate",x:3,y:0,z:-37,yaw:Math.PI+.146,detailHeight:4.55,
-      clue:"Look below the half-raised gate for the same gold drop seal."}
+      clue:"Look below the half-raised gate for the same gold drop seal. The sling is riding the float."}
   ],
   "opal-viaduct":[
     {from:"Broken span",name:"Footpath chart",x:4.602,y:0,z:-20.26,yaw:0,
@@ -627,7 +627,7 @@ const machineLogs={
   "kiln-arcade": [0.077, 7.155, "Casting queue", "Three moulds are full. The arm has stopped over a fourth where the night shift left a splint."],
   "rain-gardens": [11.202, 16.793, "Missing tray", "The camera found eight growing beds. One amber square marks the tray hidden under canvas."],
   "salt-archive": [13.108, 18.192, "Missing record", "One slot is unreadable. The last unscanned register is buried between the salt heaps."],
-  "tideglass-works": [18.445, -4.274, "Gate fault", "The middle gate stopped halfway. The float crew push their flasks through before each reset."],
+  "tideglass-works": [18.445, -4.274, "Gate fault", "The AI gripper caught the rope. A brass flask tag hangs from the broken end. The water got through."],
   "reedline-conservatory": [-4.845, 23.038, "Nursery feed", "The main line is dark beyond the break. One amber pulse comes from a portable seed bed."],
   "opal-viaduct": [-1.701, 8.702, "Span survey", "The white block is the stranded car. The scanner keeps plotting a path across the broken track."],
   "cinder-library": [17.669, 7.108, "Index fault", "The relay counted four volumes. The binders kept the bookmarked copy off the shelf."],

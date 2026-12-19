@@ -27,6 +27,27 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Flaskline checks
+
+[Tideglass Works](../game/verification/arda-worlds/flaskline/README.md) uses `tideglass-works`. The new slings and brass tag are in `assets/worlds/tideglass-works/flask.js`. Keep the pump rope inside the enamel labels. Its first outline obscured a passing player. `frontline-tour.js` keeps the four original camera positions. The [local replay](../game/verification/arda-worlds/flaskline/step.html) reads the adjacent `walks.js` and photos. Choose **8th arrivals**, **9th arrivals** or **Most turns**, then **Back to start → Play**.
+
+Use the [two-build setup](#pinwheel-checks) with Eastwind (`df56f51b`) published to `.local-check/old` and Flaskline in `.local-check/review`. Launch separate local profiles at 6101 and 6103. Use the .NET 10 SDK, Node 22.13 or later, Python 3.10+ with Playwright and Pillow, and Chrome. From the Flaskline root run the following commands.
+
+```powershell
+$report = '.local-check/flaskline-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/TideglassArrivals/run.py before .local-check/old "$report/native" Eastwind
+python game/qa/TideglassArrivals/run.py after .local-check/review "$report/native" Flaskline
+python -B game/qa/flaskline_check.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/flaskline_views.py $old $new "$report/views"
+python game/qa/tideglass_flasks_check.py $old $new "$report/fixtures"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world tideglass-works
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --flaskline
+```
+
+The [native checks](../game/qa/TideglassArrivals/README.md) use the raised bridge at 1.4 m. Its ramps are separate from the smaller channel platform. Keep the `--tideglass-return` and `--tideglass-encounters` controls. The [sight measurements](../game/verification/arda-worlds/flaskline/flaskline-sight.json) separate the Fitter opening paths from the Wayfinder cover tests. Compare the controller’s centre line and colour at the same tick before changing any cover.
+
 ### Eastwind checks
 
 [Coalclay](../game/verification/arda-worlds/eastwind/README.md) uses the saved key `gyumri`. The new `eastwind.js` meshes mount on the building facing the east approach and on the outer kiln gantry. The existing `frontline-tour.js` positions are unchanged. Open [the comparison](../game/verification/arda-worlds/eastwind/step.html) locally with its adjacent `walks.js` and photos. The route selector covers 32 starts and marks, each paired with eight opponents.

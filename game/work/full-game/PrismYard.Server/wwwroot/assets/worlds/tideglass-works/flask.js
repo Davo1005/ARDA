@@ -9,7 +9,8 @@ const finishes={
   [paper]:{color:"#fff2c8"},[brass]:{color:"#dfa157"},[amber]:{color:"#ff692d"},
   [seal]:{color:"#ffca39"},[copper]:{color:"#984828"},[blue]:{color:"#12394c"},
   [light]:{color:"#58eaff"},[water]:{color:"#487e85"},[shade]:{color:"#245359"},
-  [foam]:{color:"#a2d9cd"}
+  [foam]:{color:"#a2d9cd"},twSling:{color:"#c56339"},twSplice:{color:"#fff0c6"},
+  twJaw:{color:"#8edee2"},twTally:{color:"#ffbc45"}
 };
 
 // Flask seals, collars, hex bolts and hinge pins use the same paint profiles.
@@ -35,6 +36,26 @@ function mark(p,r,d){
   p.brace(paper,-.23*r,-.066*r,-.12*r,-.247*r,.115*r,d+.006);
 }
 
+// A tarred carrying net beds each flask in a continuous U. The lighter
+// marling shows where the crew whipped the cord to stop it unravelling.
+function flaskSling(p,splice){
+  const cord="twSling",twine="twSplice";
+  const loop=[[-.212,.176],[-.207,-.070],[-.162,-.197],[-.086,-.222],
+    [.086,-.222],[.162,-.197],[.207,-.070],[.212,.176]];
+  for(let i=1;i<loop.length;i++)p.brace(cord,...loop[i-1],...loop[i],.031,.412);
+  for(const hand of [-1,1]){
+    for(const y of [.091,.133])p.brace(twine,hand*.226,y,hand*.196,y+.019,.013,.414);
+    p.brace(twine,hand*.178,-.149,hand*.149,-.162,.014,.414);
+  }
+  if(splice){
+    // A reeved eye at the foot of the centre bottle and two short loose ends.
+    const eye=[[-.076,-.173],[-.053,-.132],[.009,-.159],[.067,-.129],[.080,-.166],
+      [.008,-.204],[-.076,-.173]];
+    for(let i=1;i<eye.length;i++)p.brace(twine,...eye[i-1],...eye[i],.023,.418);
+    p.brace(cord,-.012,-.188,.062,-.222,.022,.420);
+  }
+}
+
 function flasks(m){
   for(const x of [.056,.228,.394]){
     // Apply brass to the cap and flask face without enlarging either
@@ -52,6 +73,10 @@ function flasks(m){
       p.rect(paper,-.176,.134,.405,.014,.11);
       p.rect(copper,.134,.148,.405,.063,.078);
       p.rect(paper,.134,.15,.407,.027,.017);
+      // Inset the marling into the label. The old brass band and wax seal sit above it.
+      const net=panel(m,([u,v,d])=>[x+.81*u/3.5,.729+.82*v/1.65,
+        side*(.3941+(d-.412)*.012)],side);
+      flaskSling(net,x===.228);
     }
   }
   // A five-bolt flange on the pump.
@@ -75,6 +100,21 @@ function arm(m){
     disk(p,amber,0,0,.427,.141,12);
     disk(p,ink,0,0,.429,.118,12);
     for(const x of [-.047,.047])p.rect(amber,x,0,.431,.048,.142);
+    // The stalled pincer caught a length of the same marled cord. A brass
+    // flask-shaped tally hangs from it, stamped with the crew's water mark.
+    const catchPlate=panel(m,([x,y,d])=>[.161+x/3.85,.59+y/2,side*d],side);
+    catchPlate.brace("twSling",-.31,.083,-.103,.014,.032,.390);
+    catchPlate.brace("twSling",-.103,.014,.079,.063,.032,.390);
+    for(let i=0;i<3;i++)catchPlate.brace("twSplice",-.269+i*.049,.083-i*.016,
+      -.256+i*.049,.052-i*.016,.012,.392);
+    for(const hand of [-1,1]){
+      catchPlate.brace("twJaw",hand*.313,.155,hand*.251,.092,.045,.425);
+      catchPlate.brace("twJaw",hand*.251,.092,hand*.185,.065,.041,.425);
+    }
+    const tally=[[-.105,-.012],[-.053,.021],[-.053,.046],[.053,.046],
+      [.053,.021],[.105,-.012],[.105,-.069],[.072,-.09],[-.072,-.09],[-.105,-.069]];
+    catchPlate.patch("twTally",tally.map(([x,y])=>[x,y,.422]));
+    catchPlate.patch(ink,drop.map(([x,y])=>[x*.071,-.041+y*.05,.424]));
     const strip=panel(m,([x,y,d])=>[x,y,side*d],side);
     for(const s of [-1,1]){
       for(let j=0;j<3;j++){
@@ -134,6 +174,9 @@ function passage(m){
   p.rect(ink,4,1.969,-1.34,.771,.092);
   const tag=panel(m,([u,v,d])=>[4+u,1.088+v,d],1);
   mark(tag,.58,-1.296);
+  // The float carries the same reeved sling under the raised lip.
+  const floatNet=panel(m,([u,v,d])=>[4+2.83*u,1.12+2.75*v,-1.275+(d-.412)],1);
+  flaskSling(floatNet,true);
   for(const s of [-1,1])p.rect(brass,4+s*.998,.587,-1.299,.203,.448);
   for(const s of [-1,1]){
     const x=s*10;

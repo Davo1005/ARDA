@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA / Tideglass Works · Flaskline</title>
+<style>
+:root{color-scheme:dark;--cream:#fff1cf;--mute:#adc2bc;--line:#334c4b;--amber:#ffc060;--ink:#0a191c;--mint:#75e0ef}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);background:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(100% - 32px,920px);margin:auto;padding:20px 0 54px}
+header,nav,.row,footer,figcaption{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--line);padding:6px 0 18px}
+header b{letter-spacing:.12em;margin-right:auto;font-size:.78rem}
+a{color:var(--mint);text-underline-offset:4px}
+h1{font-size:clamp(1.9rem,5vw,3.35rem);line-height:1.07;letter-spacing:-.035em;margin:14px 0 0}
+h2{font-size:1.18rem;margin:22px 0 10px}p{color:var(--mute);max-width:76ch;margin:.65em 0 1.2em}
+small,label,summary{font-size:.86rem;letter-spacing:.02em;color:var(--mute)}
+summary{cursor:pointer;color:var(--mint)}label{flex:1 1 230px}
+select,button{background:#12292c;border:1px solid #416361;color:var(--cream);border-radius:6px;min-height:44px;padding:8px 12px;font:600 .92rem system-ui;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}button:hover,select:hover{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+button:disabled{cursor:default;opacity:.34}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+
+nav{margin:14px 0}label,select{min-width:0;max-width:100%}a{color:var(--mint)}
+header{border-top:4px solid var(--amber);padding-top:13px}
+h1{margin-top:19px}.two{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.two>*{min-width:0}svg{width:100%;display:block;background:#071317;border-radius:8px}
+#map{border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:start}
+#map p{margin:6px 12px 12px;font-size:.85rem}
+.card{padding:10px 14px 12px;border-radius:7px;background:#132c30;margin-bottom:10px;border-left:3px solid var(--tint)}
+#cyan{--tint:var(--mint)}#amber{--tint:var(--amber)}
+.card b,.card label{color:var(--tint)}.card label{font-weight:700}
+.card strong{font-size:1.4rem;color:var(--tint)}
+.metric{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+.metric span{font-size:.89rem;color:var(--mute)}
+.card,#frame,table{font-variant-numeric:tabular-nums}
+.controls{display:flex;gap:8px;flex-wrap:wrap}input{width:100%;min-height:29px;accent-color:var(--mint);margin:0}
+#frame{display:block;margin:10px 0 0;color:var(--mint)}
+#note{font-size:.92rem;color:var(--mute);margin:8px 0}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:7px 4px}
+th:first-child,td:first-child{text-align:left}th{color:var(--mute)}
+tr:last-child{font-weight:700;color:var(--cream)}th:nth-child(2){color:var(--mint)}th:nth-child(3){color:var(--amber)}
+figure{margin:8px 0;min-width:0}figcaption{padding:8px 0;font-size:.89rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+img{width:100%;height:215px;object-fit:contain;background:#061216;image-rendering:pixelated;border-radius:7px}
+footer{margin-top:18px;border-top:1px solid var(--line);border-bottom:0;padding:12px 0}
+@media(max-width:700px){.two{grid-template-columns:1fr}.metric span{font-size:.82rem}table{font-size:.82rem}
+img{height:156px}th,td{padding:6px 2px}.controls button{flex:1;padding:7px}.card{padding:8px 10px}}
+#moments button{flex:1;min-width:40px;padding:6px}
+#bands{margin-bottom:10px}#bands div{display:grid;grid-template-columns:85px 1fr 73px;gap:12px;align-items:center;font-size:.85rem;margin:6px 0;font-variant-numeric:tabular-nums}
+#bands i{display:block;height:14px;background:linear-gradient(90deg,#132c30 49.7%,#adc2bc 50%,#132c30 50.3%);position:relative}
+#bands b{display:block;height:100%;position:absolute}
+#bands span:last-child{text-align:right}#moments{gap:5px}.photo{height:auto}
+#edge{font-weight:600;color:var(--cream);min-height:3em}
+#crops img{height:90px;object-fit:contain}
+@media(max-width:500px){.pair{grid-template-columns:1fr}#crops{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<header><b>ARDA / TIDEGLASS WORKS</b><a href="index.html">Photo album</a><a href="README.md">Results</a></header>
+<h1>Why Cyan arrives 1.625 seconds later</h1>
+<p>All 32 walks enter by the north ramp. On the two routes that determine each team’s median, Cyan has nine more short links between waypoints. Each calls for a slowdown. Follow the routes below or <a href="#sight">watch first contact</a>.</p>
+<nav>
+<button id="lower">8th arrivals</button><button id="upper">9th arrivals</button>
+<button id="turns">Most turns</button><button id="reset">Back to start</button>
+</nav>
+<div class="two">
+<section id="map">
+<svg viewBox="0 0 520 520" aria-label="Plan of Tideglass Works. East is right, north is up. The two selected walks lead to the raised deck.">
+<defs>
+<pattern id="net" width="39" height="39" x="20" y="4" patternUnits="userSpaceOnUse"><path d="M39 0H0V39" fill="none" stroke="#1f3339"/></pattern>
+</defs>
+<rect width="520" height="520" fill="url(#net)"/>
+<g id="walls" fill="#213b42" stroke="#46626a" stroke-width=".8"></g>
+<g id="deck" stroke="#b59e7b" fill="#705635"></g>
+<g id="routes" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+<g id="dots"></g>
+<g fill="#e0ddc4" font-family="system-ui" font-size="16">
+<text x="14" y="25">N ↑</text><text x="504" y="25" text-anchor="end">Tideglass Works</text>
+<path d="M15 477v8h78v-8" stroke="#e0ddc4" stroke-width="2" fill="none"/>
+<text x="54" y="505" text-anchor="middle">10 m</text>
+<text x="334" y="450" text-anchor="end">Bridge →</text>
+</g>
+</svg>
+<p>The grid is spaced at 5 m. Dotted lines show the remaining path. The solid lines track the two players. Their clocks stop when their feet reach the flat deck.</p>
+</section>
+<section>
+<div class="card" id="cyan"><label>Cyan<select id="c"></select></label><div class="metric"><strong></strong><span></span></div><div class="now"></div></div>
+<div class="card" id="amber"><label>Amber<select id="a"></select></label><div class="metric"><strong></strong><span></span></div><div class="now"></div></div>
+<div class="controls"><button id="play">Play</button><button id="ramp">Ramp</button><button id="end">Finish</button></div>
+<output id="frame" for="tick"></output><input type="range" min="0" max="980" id="tick" aria-label="Movement tick" step="1" value="0">
+<p id="note"></p>
+<small>Each walk replays standing movement at 60 Hz, with no opponent blocking the lane. Choose any two paths to inspect them side by side.</small>
+</section>
+</div>
+<h2>How the team medians differ</h2>
+<p>The table uses the middle two walks on each team, ranked by arrival time. The 8th arrivals are Cyan 6B and Amber 4B. The 9th are Cyan 4A and Amber 6A. Changing the map selection leaves this table fixed.</p>
+<table>
+<thead><tr><th>Time in seconds</th><th>Cyan</th><th>Amber</th><th>Gap</th></tr></thead>
+<tbody id="stats"></tbody>
+</table>
+<p>Each of the two Cyan walks links 17 pairs of waypoints just 0.4 m apart. Each Amber walk links eight. The controller starts braking within 0.95 m of a target. Reduced speed requests account for 1.496 seconds of the gap, distance for 0.114 and heading changes for 0.015. Repeating the steering without walls or slopes preserves every horizontal position.</p>
+<h2>Where the slowdowns accumulate</h2>
+<p>Each bar compares time lost to reduced input over the same distance walked. A bar to the right means more time lost by Cyan. A bar to the left means more lost by Amber.</p>
+<div id="bands"></div>
+<h2 id="sight">The first clear line at the sluice wheel</h2>
+<p>Cyan 2 and Amber 6 each see part of the other player before the line between their torsos clears the corner. Choose a tick to compare what the client draws and what the server measures.</p>
+<div class="row">
+<label>Cyan destination<select id="task"><option value="A">Cyan A · Amber B</option><option value="B">Cyan B · Amber A</option></select></label>
+<label>Camera<select id="eye"><option value="a6">Amber 6 facing Cyan 2</option><option value="c2">Cyan 2 facing Amber 6</option></select></label>
+</div>
+<nav id="moments" aria-label="Tick"></nav>
+<p id="edge"></p>
+<div class="pair">
+<figure><a id="old"><img class="photo" alt="View before the sling was added"></a><figcaption>Eastwind</figcaption></figure>
+<figure><a id="new"><img class="photo" alt="Same view in Flaskline"></a><figcaption>Flaskline</figcaption></figure>
+</div>
+<div class="pair" id="crops"><a id="oldZoom"><img alt="Earlier player crop"></a><a id="newZoom"><img alt="Current player crop"></a></div>
+<p id="counts"></p>
+<small>Standing players with centre aim, a 360 px emulated display and edge smoothing. The client interpolates remote poses from 20 Hz updates. The server checks the direct line at 60 Hz. The distance is along the Z axis at the west face of the screen. Positive values clear the corner. The full images are unmarked and the two crops below isolate the player.</small>
+<footer><a href="after-tideglass-contact.json">Sight controls</a><a href="after-tideglass.json">Timing data</a><a href="flaskline-sight.json">Motion results</a><a href="index.html#19">All openings</a></footer>
+</main>
+<script src="walks.js"></script>
+<script>
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+function shape(parent,type,values){
+ const el=document.createElementNS(ns,type);
+ for(const [k,v] of Object.entries(values))el.setAttribute(k,v);
+ $(parent).append(el);return el;
+}
+const x=a=>215+7.8*a,y=b=>160-7.8*b;
+for(const b of data.blocks)shape('walls','rect',{x:x(b.x-b.w/2),y:y(b.z+b.d/2),width:7.8*b.w,height:7.8*b.d});
+for(const b of data.deck)shape('deck','rect',{x:x(b.x-b.width/2),y:y(b.z+b.depth/2),width:7.8*b.width,height:7.8*b.depth,fill:b.startY===b.endY?'#b78b51':'#725938'});
+const ids=['c','a'],colors=['#75e0ef','#ffc060'];
+const parts=ids.map((id,i)=>{
+ const color=colors[i],card=$(id).closest('.card');
+ for(const [name,r] of Object.entries(data.paths))if(name.startsWith(id))
+  $(id).add(new Option('Seat '+r.slot+' · mark '+r.mark+' · '+(r.ticks/60).toFixed(3)+' s',name));
+ const under=shape('routes','polyline',{stroke:color,'stroke-width':2.8,'stroke-dasharray':'3 6',opacity:.68});
+ const path=shape('routes','polyline',{stroke:color,'stroke-width':i?2.8:5});
+ const dot=shape('dots','circle',{r:i?5.2:8.5,stroke:'#031214','stroke-width':2,fill:color});
+ return {id,card,under,path,dot};
+});
+const path=p=>data.paths[$(p.id).value];
+const coord=r=>[x(r[0]).toFixed(2),y(r[1]).toFixed(2)].join(',');
+const phase=['At start','Accelerating','Walking','Turning','Slowing at waypoint'];
+let raf=null;
+function pause(){if(raf!==null)cancelAnimationFrame(raf);raf=null;$('play').textContent='Play'}
+function paint(){
+ const t=+$('tick').value;
+ $('frame').textContent='Tick '+t+' · '+(t/60).toFixed(3)+' s';
+ for(const p of parts){
+  const r=path(p),j=Math.min(r.ticks,t),v=r.steps[j];
+  p.path.setAttribute('points',p.points.slice(0,j+1).join(' '));
+  p.dot.setAttribute('cx',x(v[0]));p.dot.setAttribute('cy',y(v[1]));
+  p.card.querySelector('strong').textContent=v[2].toFixed(2)+' m';
+  p.card.querySelector('span').textContent=j===r.ticks?'Arrived · '+(r.ticks/60).toFixed(3)+' s':v[3].toFixed(2)+' m/s';
+  p.card.querySelector('.now').textContent=j===r.ticks?'On the deck':phase[v[4]]+' · '+(j<r.ramp?'approach':'north ramp');
+ }
+}
+function jump(t){pause();$('tick').value=t;paint()}
+function choose(c,a){
+ pause();
+ if(c)$('c').value=c;if(a)$('a').value=a;
+ for(const p of parts){p.points=path(p).steps.map(coord);p.under.setAttribute('points',p.points.join(' '))}
+ const [left,right]=parts.map(path);
+ $('tick').max=Math.max(left.ticks,right.ticks);
+ const gap=left.ticks-right.ticks;
+ $('note').textContent=(gap===0?'Simultaneous arrival.':(gap<0?'Cyan':'Amber')+' arrives '+(Math.abs(gap)/60).toFixed(3)+' s earlier.')+
+   ' Ramp entry · Cyan '+(left.ramp/60).toFixed(3)+' s, Amber '+(right.ramp/60).toFixed(3)+' s.';
+ jump(Math.min(left.ramp,right.ramp));
+}
+$('play').onclick=()=>{
+ if(raf!==null){pause();return}
+ if(+$('tick').value>=+$('tick').max)jump(0);
+ $('play').textContent='Pause';
+ const start=performance.now(),base=+$('tick').value;
+ function update(now){
+  const t=base+Math.floor((now-start)*.06);
+  $('tick').value=Math.min(t,+$('tick').max);paint();
+  if(t>=+$('tick').max)pause();else raf=requestAnimationFrame(update);
+ }
+ raf=requestAnimationFrame(update);
+};
+$('tick').oninput=()=>jump(+$('tick').value);
+$('ramp').onclick=()=>jump(Math.min(...parts.map(p=>path(p).ramp)));
+$('end').onclick=()=>jump(+$('tick').max);
+$('reset').onclick=()=>jump(0);
+for(const id of ids)$(id).onchange=()=>choose();
+$('lower').onclick=()=>choose('c6-B','a4-B');
+$('upper').onclick=()=>choose('c4-A','a6-A');
+$('turns').onclick=()=>choose(...ids.map(id=>Object.keys(data.paths).filter(k=>k.startsWith(id)).sort((l,r)=>data.paths[r].turns-data.paths[l].turns)[0]));
+for(const [title,c,a] of data.metrics){
+ const row=$('stats').insertRow();
+ for(const val of [title,c.toFixed(3),a.toFixed(3),(c>a?'+':'')+(c-a).toFixed(3)])row.insertCell().textContent=val;
+}
+
+const largest=Math.max(...data.bands.map(b=>Math.abs(b[1])));
+for(const [label,t]of data.bands){
+ const line=document.createElement('div'),width=Math.abs(t)/largest*49;
+ line.innerHTML='<span>'+label+' m</span><i><b></b></i><span>'+(t>0?'+':'')+t.toFixed(3)+' s</span>';
+ Object.assign(line.querySelector('b').style,{background:t>0?'var(--mint)':'var(--amber)',left:(t>0?50:50-width)+'%',width:width+'%'});
+ $('bands').append(line);
+}
+let moment=14;
+function viewPair(){
+ const mark=$('task').value,p=data.contact[mark][$('eye').value][moment];
+ $('edge').textContent='Tick '+moment+' · '+(moment/60).toFixed(3)+' s · '+(p.open?'Clear':'Blocked')+
+   ' · '+(p.mm>=0?'+':'')+p.mm.toFixed(3)+' mm at the screen';
+ for(const [id,file] of [['old',p.old],['new',p.new],['oldZoom',p.oldZoom],['newZoom',p.newZoom]]){
+   $(id).href=file;$(id).querySelector('img').src=file;
+ }
+ $('counts').textContent=p.pixels+' pixels show body colour in both releases. The first clear interval on this assignment spans ticks 14–'+(mark==='A'?34:36)+'.';
+ for(const b of $('moments').children)b.setAttribute('aria-pressed',+b.textContent===moment);
+}
+for(const t of [0,9,10,13,14,34,35]){
+ const b=document.createElement('button');b.textContent=t;b.onclick=()=>{moment=t;viewPair()};$('moments').append(b);
+}
+$('task').onchange=$('eye').onchange=viewPair;viewPair();$('lower').click();
+</script>
