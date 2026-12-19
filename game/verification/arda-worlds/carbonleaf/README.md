@@ -24,6 +24,10 @@ Among all 1,032 poses, 1,018 have fewer nonzero pixels after filtering and 465 h
 
 The 25 include the [historical 23](../loomlight/ink-pilot.json), crouched C5 aiming at standing A5 at index 104, and both crouched at index 95. A [2×2 trial](ink-sampling-trials.json) lost the last pixel at index 95. A 2.5×2 trial returned a depth mask at index 14 without changing the final RGB image. The selected ratio kept a colour difference at all 25 poses. Four peak at just 1/255. Detectable differences this small may be hard to see during play.
 
+### Full resolution comparison
+
+At 360 × 204 with smoothing off, [334 × 585 in portrait](ink-portrait.jpg) and 800 × 450, all 1,068 recipient and blocked masks matched their Loomlight counterparts byte for byte. The [smoothed close-ups](ink-mobile.jpg) and [summary](ink-verdict.json) show what changed when the option was enabled. The [paired street views](ink-street.jpg) show the nearby press and delivery reader. The [full index](ink-index.json) records the [native outcomes](ink-native.json), [depth masks](ink-depth.json), [opacity](ink-opacity.json), [colour measurements](ink-color.json) and [blocked controls](ink-controls.json).
+
 ### Cost and controls
 
 * On a desktop Intel UHD 770, [median High draw and resolve time](ink-timing.json) rose from 6.8 to 8.5 ms in Chrome. This comparison includes the new press decoration. Phone dimensions were emulated. Performance and recognition on a physical handset remain open.
