@@ -1,9 +1,11 @@
 import {box,mesh,instance,strut,face} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
+import {fitTapeDeck,tapeReader,tapeColors} from "./tuner.js";
+
 const gold="beatBrass", ember="beatAmber", milk="beatIvory", blue="beatOcean",
   ink="flRubber", steel="flSteel", copper="flCopper", light="flGlow", dark="flIron";
-const colors={beatBrass:"#e89936",beatAmber:"#ffcd50",beatIvory:"#fff1c1",beatOcean:"#0c3343",
+const colors={...tapeColors,beatBrass:"#e89936",beatAmber:"#ffcd50",beatIvory:"#fff1c1",beatOcean:"#0c3343",
   beatHull:"#c54830",beatTeal:"#2e8785",wakeShade:"#264e5a",wakeFoam:"#c3ebe1"};
 
 // The musicians tap five keys in a low, high, middle, high, low pattern.
@@ -18,6 +20,7 @@ function rhythm({rect},x,y,z,w,h){
 }
 
 function fitFieldRadio(m){
+  fitTapeDeck(m);
   // Face distances and engraving dimensions are in metres. The existing case
   // and its aerial still define the outer limits of the cover.
   for(const s of [-1,1]){
@@ -199,7 +202,7 @@ function broadcastBoat(){
 }
 
 export function withPulseLine(city){
-  const fixtures=[mast(),broadcastBoat()];
+  const fixtures=[mast(),broadcastBoat(),tapeReader()];
   const pigments=Object.fromEntries(Object.entries(colors).map(([name,color])=>[name,{color}]));
   return {...city,fitFieldRadio,fitReceiver,materials:{...city.materials,...pigments},
     meshes:[...city.meshes,...fixtures],instances:[...city.instances,...fixtures.map(f=>instance(f.id,0,0,0))]};

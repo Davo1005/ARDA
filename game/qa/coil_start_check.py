@@ -1,4 +1,4 @@
-"""Compare the sight of opposing players from published Coil Market or Breakwater starting seats."""
+"""Compare the sight of opposing players from published Coil Market, Breakwater or Resonance starting seats."""
 import argparse
 import base64
 import math
@@ -14,7 +14,11 @@ from switchyard_boarding_check import PHOTO, STANCE_MASK, TIERS, silhouette
 
 
 LEAD_PAIR = [('cyan', 1, 1), ('amber', 1, 1)]
-PRIMARY = {'tokyo': [*LEAD_PAIR, ('cyan', 1, 8), ('amber', 8, 1)], 'harbor': LEAD_PAIR}
+PRIMARY = {
+    'tokyo': [*LEAD_PAIR, ('cyan', 1, 8), ('amber', 8, 1)],
+    'harbor': LEAD_PAIR,
+    'rio-de-janeiro': LEAD_PAIR,
+}
 LOAD = """async world => {
     const [arena, map] = await Promise.all(['/api/arena?world='+world,'/assets/maps/'+world+'.json']
         .map(async url => {const r=await fetch(url);if(!r.ok)throw Error(url);return r.json()}));
@@ -170,6 +174,11 @@ if __name__ == '__main__':
     cli.add_argument('before_url')
     cli.add_argument('after_url')
     cli.add_argument('output', type=Path)
-    cli.add_argument('--breakwater', action='store_true', help='compare the two Breakwater lead seats')
+    worlds = cli.add_mutually_exclusive_group()
+    worlds.add_argument('--breakwater', dest='world', action='store_const', const='harbor',
+                        help='compare the two Breakwater lead seats')
+    worlds.add_argument('--resonance', dest='world', action='store_const', const='rio-de-janeiro',
+                        help='compare the two Resonance lead seats')
+    cli.set_defaults(world='tokyo')
     args = cli.parse_args()
-    check(args.before_url, args.after_url, args.output, 'harbor' if args.breakwater else 'tokyo')
+    check(args.before_url, args.after_url, args.output, args.world)

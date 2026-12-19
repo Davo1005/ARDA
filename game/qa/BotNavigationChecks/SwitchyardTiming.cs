@@ -32,12 +32,15 @@ internal static partial class OpeningRaces
         public void Dispose() => context.Unload();
     }
 
+    private static bool TraceBothLeads(string worldKey) => worldKey is "harbor" or "rio-de-janeiro";
+
     internal static void WriteContactTiming(string worldKey, string beforeFolder, string afterFolder, string output)
     {
         var (name, expectedEarlier) = worldKey switch {
             "depot" => ("Switchyard", 12),
             "tokyo" => ("Coil Market", 4),
             "harbor" => ("Breakwater", (int?)null),
+            "rio-de-janeiro" => ("Resonance", (int?)null),
             _ => throw new ArgumentOutOfRangeException(nameof(worldKey))
         };
         using var original = new TimingEdition(beforeFolder, worldKey, name);
@@ -57,7 +60,7 @@ internal static partial class OpeningRaces
             if (oldTick == newTick) equal++;
             else if (advanced) earlier++;
             else later++;
-            if (advanced || (worldKey == "harbor" && c == 0 && a == 0))
+            if (advanced || (TraceBothLeads(worldKey) && c == 0 && a == 0))
                 selected.Add([c + 1, a + 1, mark, oldTick ?? -1, newTick ?? -1]);
         }
         if (expectedEarlier.HasValue && earlier != expectedEarlier) throw new InvalidDataException($"Expected {expectedEarlier} earlier {name} encounters, found {earlier}.");
@@ -84,7 +87,7 @@ internal static partial class OpeningRaces
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
         var format = new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented=true, NewLine="\n" };
         var receipt = JsonSerializer.SerializeToNode(report,format)!.AsObject();
-        if (worldKey == "harbor")
+        if (TraceBothLeads(worldKey))
         {
             receipt["selection"] = "Include cyan 1 and amber 1 on both marks and every pairing whose first contact became earlier. A negative earlierByTicks denotes a delay. A null firstTick means neither side had aimed contact by both deck arrivals.";
             receipt["deckControl"] = new JsonObject {
@@ -95,6 +98,22 @@ internal static partial class OpeningRaces
                 ["before"]=before.GetProperty("leadStances").Deserialize<JsonNode>(),
                 ["after"]=after.GetProperty("leadStances").Deserialize<JsonNode>()
             };
+        }
+        if (worldKey == "rio-de-janeiro")
+        {
+            var changed = new JsonArray();
+            for (int side=0; side<2; side++)
+            for (int seat=0; seat<8; seat++)
+            foreach (var mark in new[]{"A","B"})
+            {
+                var team = oldRace.GetProperty("sides")[side];
+                var key = "mark"+mark+"DeckTicks";
+                var oldTick = team.GetProperty("seats")[seat].GetProperty(key).GetInt32();
+                var newTick = newRace.GetProperty("sides")[side].GetProperty("seats")[seat].GetProperty(key).GetInt32();
+                if(oldTick!=newTick) changed.Add(new JsonObject { ["team"]=team.GetProperty("team").GetString(),
+                    ["seat"]=seat+1, ["mark"]=mark, ["beforeTick"]=oldTick, ["afterTick"]=newTick });
+            }
+            receipt["deckArrivals"] = new JsonObject { ["tested"]=32, ["unchanged"]=32-changed.Count, ["changed"]=changed };
         }
         File.WriteAllText(output, receipt.ToJsonString(format)+"\n");
         Console.WriteLine($"{name}: {earlier} earlier contacts, {equal} unchanged, {later} later in 128 races.");
@@ -120,7 +139,7 @@ internal static partial class OpeningRaces
         var layout = Hash(Path.Combine(web, "assets/frontlines.json"));
         var firstSeat = world.Spawn("cyan", 0);
         var opposite = world.Spawn("amber",0);
-        object release = worldKey == "harbor"
+        object release = TraceBothLeads(worldKey)
             ? new {world.MapRevision, serverSha256=server, layoutSha256=layout, mapSha256=Hash(Path.Combine(web,"assets","maps",worldKey+".json")),
                 cyanSeat1XZ=new[]{firstSeat.X,firstSeat.Z}, amberSeat1XZ=new[]{opposite.X,opposite.Z}}
             : worldKey == "depot"
@@ -129,7 +148,7 @@ internal static partial class OpeningRaces
                 mapSha256=Hash(Path.Combine(web,"assets","maps",worldKey+".json")), cyanSeat1XZ=new[]{firstSeat.X,firstSeat.Z} };
         var traces = picks.Select(s => TimingTrace(world, mesh, deck, s[0], s[1], s[2]==0)).ToArray();
         var duels = picks.Select(s => (c:s[0], a:s[1])).Distinct().Select(seats => TimingDuel(world, mesh, seats.c, seats.a)).ToArray();
-        if(worldKey=="harbor")
+        if(TraceBothLeads(worldKey))
         {
             var leadStances=from markA in new[]{true,false} from cyanLow in new[]{false,true} from amberLow in new[]{false,true}
                 select LeadSixSeconds(world,mesh,deck,markA,cyanLow,amberLow);

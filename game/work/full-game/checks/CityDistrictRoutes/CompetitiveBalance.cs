@@ -11,10 +11,10 @@ internal static class CompetitiveBalance
     {
         if (before.SequenceEqual(after)) return true;
         var original = JsonNode.Parse(before);
-        bool Move(string team, double fromZ, double x, double z)
+        bool Move(string team, double fromZ, double x, double z, double fromX = 0)
         {
             var seat = original?["spawns"]?[team]?[0];
-            if (seat?["x"]?.GetValue<double>() != 0 || seat["z"]?.GetValue<double>() != fromZ)
+            if (seat?["x"]?.GetValue<double>() != fromX || seat["z"]?.GetValue<double>() != fromZ)
                 return false;
             seat["x"] = x;
             seat["z"] = z;
@@ -23,6 +23,7 @@ internal static class CompetitiveBalance
         var known = key switch {
             "kiln-arcade" => Move("cyan", -16, 2.25, -16),
             "tokyo" => Move("cyan", -19, 3.6, -18.4),
+            "rio-de-janeiro" => Move("cyan", -14, 5.25, -13.5, 1),
             "harbor" => Move("cyan", -8, -2.35, -7.2) && Move("amber", 8, -4.5, 5.6),
             _ => false
         };

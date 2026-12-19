@@ -40,7 +40,7 @@ internal static partial class OpeningRaces
         }
     }
 
-    internal enum Starts { Fixed, Boarding, Courier, Dock }
+    internal enum Starts { Fixed, Boarding, Courier, Dock, Tuner }
 
     internal static async Task CompareMovingSight(string key, string baseline, string candidate, string output, Starts starts = Starts.Fixed)
     {
@@ -50,7 +50,7 @@ internal static partial class OpeningRaces
         var originalMesh = await BotNavigationMesh.Load(before);
         var revisedMesh = await BotNavigationMesh.Load(after);
         bool SignedSeat(int index) => starts switch {
-            Starts.Courier => index == 0,
+            Starts.Courier or Starts.Tuner => index == 0,
             Starts.Boarding => index % 8 is 0 or 7,
             Starts.Dock => index is 0 or 8,
             _ => false
@@ -59,7 +59,7 @@ internal static partial class OpeningRaces
         if (compareStarts)
         {
             var expected = starts switch {
-                Starts.Dock => "harbor", Starts.Courier => "tokyo", Starts.Boarding => "depot",
+                Starts.Tuner => "rio-de-janeiro", Starts.Dock => "harbor", Starts.Courier => "tokyo", Starts.Boarding => "depot",
                 _ => throw new ArgumentOutOfRangeException(nameof(starts))
             };
             if (key != expected || !before.Blocks.SequenceEqual(after.Blocks) ||
@@ -71,6 +71,7 @@ internal static partial class OpeningRaces
                 var a = before.Spawn(team, seat % 8);
                 var b = after.Spawn(team, seat % 8);
                 var valid = !SignedSeat(seat) ? a == b : starts switch {
+                    Starts.Tuner => a == (1, -14, 0) && b == (5.25, -13.5, 0),
                     Starts.Courier => a == (0, -19, 0) && b == (3.6, -18.4, 0),
                     Starts.Boarding => a.X == 0 && b == (2.15, a.Z, a.Yaw),
                     Starts.Dock when seat == 0 => a == (0, -8, 0) && b == (-2.35, -7.2, 0),
@@ -112,13 +113,13 @@ internal static partial class OpeningRaces
                     var b = revised[i, j, tick] = (byte)newLane.Directions(i, j);
                     if (compareStarts)
                     {
-                        var open = SignedSeat(i) && (j == 0 || (starts != Starts.Dock && j == 7));
+                        var open = SignedSeat(i) && (j == 0 || ((starts is Starts.Courier or Starts.Boarding) && j == 7));
                         if (tick == 0 && (b != 0 || a != (open ? 3 : 0)))
                             throw new InvalidDataException("Unexpected original or remaining open pair.");
                         if (starts == Starts.Dock && tick < Rate && i == 0 && j == 0 && b != 0)
                             throw new InvalidDataException("Pier leads saw each other in the opening second.");
-                        if (starts == Starts.Courier && tick < Rate && i == 0 && b != 0)
-                            throw new InvalidDataException("Courier left cover during the first second.");
+                        if ((starts is Starts.Courier or Starts.Tuner) && tick < Rate && i == 0 && b != 0)
+                            throw new InvalidDataException("Cyan lead left cover during the first second.");
                         if (!SignedSeat(i) && !SignedSeat(j + 8) && a != b)
                             throw new InvalidDataException("Unmoved pair changed its sightline.");
                     }

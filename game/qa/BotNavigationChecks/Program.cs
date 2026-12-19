@@ -21,6 +21,12 @@ if (args is ["--breakwater-timing", var earlierDock, var revisedDock, var dockTi
     return 0;
 }
 
+if (args is ["--resonance-timing", var earlierRadio, var revisedRadio, var radioTimingReport])
+{
+    OpeningRaces.WriteContactTiming("rio-de-janeiro", earlierRadio, revisedRadio, radioTimingReport);
+    return 0;
+}
+
 if (args is ["--rosevault-return", var rosevaultBuild, var rosevaultReport])
 {
     await RosevaultReturn.Write(rosevaultBuild, rosevaultReport);
@@ -117,6 +123,12 @@ if (args is ["--cinder-return", var cinderBuild, var cinderReport])
     return 0;
 }
 
+if (args is ["--resonance-encounters", var tunerBuild, var tunerRooms])
+{
+    await EncounterChecks.Write(tunerBuild, tunerRooms, "rio-de-janeiro");
+    return 0;
+}
+
 if (args is ["--breakwater-encounters", var dockBuild, var dockRooms])
 {
     await EncounterChecks.Write(dockBuild, dockRooms, "harbor");
@@ -150,6 +162,12 @@ if (args is ["--switchyard-return", "--sheltered", var shelterBuild, var shelter
 if (args is ["--switchyard-return", var switchyardBuild, var switchyardReport])
 {
     await SwitchyardReturn.Write(switchyardBuild, switchyardReport);
+    return 0;
+}
+
+if (args is ["--opal-sight", var opalSightBuild, var opalSightReport])
+{
+    await SwitchyardSight.WriteOpal(opalSightBuild, opalSightReport);
     return 0;
 }
 
@@ -306,6 +324,12 @@ if (args is ["--cloudbell-encounters", var greenhouse, var activityReport])
 if (args is ["--encounters", var publication, var encounters])
 {
     await EncounterChecks.Write(publication, encounters);
+    return 0;
+}
+
+if (args is ["--tuner-sight", var tunerBefore, var tunerAfter, var tunerOutput])
+{
+    await OpeningRaces.CompareMovingSight("rio-de-janeiro", tunerBefore, tunerAfter, tunerOutput, OpeningRaces.Starts.Tuner);
     return 0;
 }
 

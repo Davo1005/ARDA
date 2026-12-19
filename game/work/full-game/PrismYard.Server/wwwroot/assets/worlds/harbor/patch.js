@@ -60,11 +60,37 @@ function cell(p){
   union(p,0,y,.395,.148);
 }
 
+// The pump's casing, rim and worktop, and the battery's pedestal, foot
+// and upper casing, are opaque box solids. Their opposing corners are
+// vertices 0 and 6 of each eight-vertex box in the original housing.
+function trimHousing(unit,boxStarts){
+  // Only trust closed, axis-aligned box faces at these mounting points.
+  const boxes=[];
+  for(const start of boxStarts){
+    const lo=unit.vertices[start],hi=unit.vertices[start+6],first=start/8*6;
+    if(!lo || !hi)continue;
+    const planes=[[2,lo],[2,hi],[0,lo],[0,hi],[1,lo],[1,hi]];
+    const closed=planes.every(([axis,end],j)=>{
+      const corners=unit.faces[first+j]?.indices;
+      return corners?.length===4 && corners.every(i=>i>=start && i<start+8 &&
+        unit.vertices[i][axis]===end[axis]);
+    });
+    if(closed)boxes.push([lo,hi]);
+  }
+  const inside=(face,[lo,hi])=>face.indices.every(i=>{
+    const [x,y,z]=unit.vertices[i];
+    return x>lo[0]+1e-8 && x<hi[0]-1e-8 && y>lo[1]+1e-8 && y<hi[1]-1e-8 &&
+      z>lo[2]+1e-8 && z<hi[2]-1e-8;
+  });
+  unit.faces=unit.faces.filter(face=>!boxes.some(box=>inside(face,box)));
+}
+
 export function fitCouplings(models){
-  for(const [id,width,height,fit] of [
-    ["frontline-salvage",2.1,1.65,pump],["frontline-foundry",2.45,2,cell]
+  for(const [id,width,height,fit,boxStarts] of [
+    ["frontline-salvage",2.1,1.65,pump,[16,24,32]],["frontline-foundry",2.45,2,cell,[0,8,24]]
   ]){
     const unit=models.find(m=>m.id===id);
+    trimHousing(unit,boxStarts);
     for(const side of [-1,1])
       fit(panel(unit,([x,y,z])=>[x/width,y/height,side*z/.95],side));
   }
