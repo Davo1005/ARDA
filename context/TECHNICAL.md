@@ -27,6 +27,43 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Archlight checks
+
+Follow the [two-build setup](#pinwheel-checks) on Windows with Spokeline (`a47d1637`) in `.local-check/old` and Archlight in `.local-check/review`. Start each on a separate loopback port with its own local profile. Run from the Archlight repository root with the .NET 10 SDK, Node, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Use a fresh report directory.
+
+```powershell
+$report = '.local-check/archlight-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/archlight'
+$tape = "$archive/montreal.json.gz"
+python tools/run_local.py --check-drafts
+python -B game/qa/ParallaxArrivals/trim_navigation.py .local-check/old .local-check/review "$report/native"
+node game/qa/archlight_geometry.mjs .local-check/old .local-check/review "$report/geometry.json"
+python -B game/qa/archlight_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/archlight_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python game/qa/spokeline_tour_check.py $new "$report/story"
+python game/qa/archlight_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world montreal
+python game/qa/station_walk_check.py $new --world montreal --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+node game/qa/guided_walk_exit_check.mjs
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-frostwheel
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed montreal --include-unchanged
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --archlight
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --archlight
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --archlight
+python game/qa/sidelight_timings.py $old $new "$report/inspection-late-quiet.json" --archlight
+python game/qa/sidelight_timings.py $new $old "$report/inspection-late-reverse.json" --archlight
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/art-compare" --world montreal --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape $tape
+python game/qa/frontline_replay_check.py .local-check/review --scratch "$report/toggle" --world montreal --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape $tape --capture-proof "$report/art-replay.json"
+```
+
+Review [the east lane](../game/verification/arda-worlds/archlight/index.html) and [the timing limits](../game/verification/arda-worlds/archlight/README.md#rendering-cost). The recording belongs to Spokeline. Use the Archlight archive's copy of it. The separate inspection measures the doorway at both magnifications. In the saved gallery, 4× detail enlarges an existing image.
+
 ### Spokeline checks
 
 Use the [two-build setup](#pinwheel-checks) with Petal (`85ab7845`) in `.local-check/old` and Spokeline in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Spokeline with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.

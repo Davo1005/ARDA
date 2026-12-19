@@ -33,17 +33,23 @@ function stonePortal(model, door, street) {
     const sign = door.normal[0], half = door.width / 2;
     const x = door.x, z = door.z;
     for (const side of [-1,1]) {
-        // The face stones step forward over the existing wall. Their inner
-        // edges stay outside the entire clear opening at both thresholds.
+        // The east lane runs parallel to the court wall. Keep the courtyard
+        // face close to its stone skin so the jamb cannot hide players along
+        // that sightline. Keep the full return inside the hall.
         const edge = z + side * half;
         for (let course = 0; course < 7; course++) {
             const foot = course === 0, capital = course === 6;
             const width = foot ? .78 : capital ? .84 : .60;
-            const depth = foot || capital ? .86 : .74;
-            box(model, course % 3 === 1 ? "sillStone" : "ashlar", x, .245 + course*.465,
-                edge + side*(width/2+.02), depth, .451, width);
-            box(model, "sillStone", x+sign*(depth/2+.045), .245+course*.465,
-                edge+side*.23, .085, .431, .20);
+            const inside = foot || capital ? .43 : .37;
+            // The bottom two courses overlap the wider granite plinth.
+            const outside = street ? inside : course < 2 ? .2533 : .241;
+            const relief = street ? .085 : .0007;
+            const detailX = x+sign*(outside+(street ? .045 : .0012));
+            box(model, course % 3 === 1 ? "sillStone" : "ashlar",
+                x+sign*(outside-inside)/2, .245+course*.465,
+                edge+side*(width/2+.02), inside+outside, .451, width);
+            box(model, "sillStone", detailX, .245+course*.465,
+                edge+side*.23, relief, .431, .20);
         }
         // Inner reveal and worn sill are visible on the return through the doorway.
         box(model, "darkIron", x-sign*.30, 1.63, edge+side*.10, .12, 3.22, .18);

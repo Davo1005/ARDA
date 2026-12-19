@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Archlight · Frostwheel market doorway
+
+A stone band projecting into the east lane hid Cyan 7 from Amber 2 for eight ticks after the market corner cleared. Keep the existing wall and the two 3.6 m openings. Recess the outer face of the court posts, following the granite plinth on the low courses. The inner return and the street entrance stay in place. The first centred shot still opens at 342. The [before and after views](../game/verification/arda-worlds/archlight/index.html) now show the rival at that instant in both directions.
+
+Compare the rendered opponent separately from the centre line. A shoulder may be visible earlier. Repeat the [native checks](../game/verification/arda-worlds/archlight/trim-navigation.json) and the [equipment checks](../game/verification/arda-worlds/archlight/motion/archlight-sight.json) when adjusting either doorway. The next map is [Spindle Quay](../game/verification/arda-worlds/spokeline/spindle-seed.json).
+
 ### Spokeline · Frostwheel
 
 The four moulds, blue coat and brass wheel tell one rescue story. Keep the signs on existing walls. Leave the market entrances, deck, Bicycle walk and player sounds as they were. The [photographs](../game/verification/arda-worlds/spokeline/index.html) compare both approaches at the same ticks.

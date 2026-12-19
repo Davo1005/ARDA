@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frostwheel · The market doorway</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#eef4fb;--muted:#adc1cd;--cyan:#7ce0de;--gold:#ffc375;--edge:#304658}
+body{margin:auto;max-width:1130px;padding:0 clamp(14px,4vw,50px);font:16px/1.55 system-ui,sans-serif;background:#0c1926;color:var(--ink)}
+a{color:var(--cyan);text-underline-offset:4px}
+header,footer,.row,figcaption{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header,footer{padding:16px 0}
+header{border-bottom:1px solid var(--edge);font-size:.95rem}
+header b,small,.tag{font:700 .8rem/1.6 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{display:flex;gap:12px;align-items:center;color:var(--gold)}
+header svg{width:32px}
+section#sight{padding-top:23px}section{border-bottom:1px solid var(--edge);padding:40px 0}
+h1,h2{margin:.3em 0;line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+h1{font-size:clamp(2.25rem,5.2vw,4.05rem)}
+h2{font-size:clamp(1.85rem,4vw,3rem)}
+p{max-width:69ch;margin:.8em 0 1.35em;color:#c3d1dd}
+strong{color:white}
+.tag{color:var(--cyan)}
+button,select{background:#162d41;color:var(--ink);padding:9px 14px;min-height:44px;border:1px solid #496173;font-weight:600;line-height:1.4;font-family:inherit;font-size:.94rem;cursor:pointer;border-radius:6px;max-width:100%}
+button:hover,select:hover{border-color:#a8d1da}
+:focus-visible{outline:3px solid #ffce85;outline-offset:3px}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#112335;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls>*{min-width:0}
+.controls select{flex:1 1 auto}
+#ticks{margin:16px 0 10px;display:grid;grid-template-columns:repeat(10,1fr);gap:5px;min-height:44px}
+#ticks button{font-variant-numeric:tabular-nums;padding:6px 0;display:grid;gap:4px;align-content:center}
+#ticks button span{font-size:.72rem}
+#ticks button:not([aria-pressed=true]) span{color:var(--cyan)}
+#ticks button[data-open=false]:not([aria-pressed=true]) span{color:#ffc792}
+#ticks.short{grid-template-columns:repeat(6,1fr)}
+#state,#count{font-variant-numeric:tabular-nums}
+#state{font-weight:700;color:var(--gold)}
+#count{color:var(--muted)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0;min-width:0}
+figcaption{padding:.55rem 0;color:var(--muted)}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption strong{font-size:.94rem;font-variant-numeric:tabular-nums}
+figure.after small,figure.after strong{color:var(--cyan)}
+.pane{position:relative;display:block;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:#162636}
+.pane img{width:200.3125%;height:111.11112%;position:absolute;top:-11.11111%;max-width:none}
+figure:first-child img{left:0}
+.after img{right:0}
+.pane:hover{box-shadow:0 0 0 2px var(--cyan)}
+.zoom img{image-rendering:pixelated;transform:scale(4)}
+.zoom figure:first-child img{transform-origin:24.961% 55%}
+.zoom figure.after img{transform-origin:75.039% 55%}
+.note{font-size:.9rem;max-width:88ch;color:var(--muted)}
+aside{border-left:3px solid var(--gold);padding-left:15px;margin-top:24px}
+aside p{margin:.2em 0}
+#zoom{display:flex;gap:10px;margin-left:auto}
+#zoom button{font-size:.85rem}
+#zoom button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan)}
+#site{flex:1}
+#caption{min-height:2em}
+footer{color:var(--muted);font-size:.9rem}
+@media(max-width:700px){
+ .photos{grid-template-columns:1fr;gap:5px}
+ #ticks{grid-template-columns:repeat(5,1fr)}
+ #ticks.short{grid-template-columns:repeat(3,1fr)}
+ section{padding:28px 0}
+ #zoom{margin:0}
+ header,footer{font-size:.88rem}
+ button,select{font-size:.86rem;padding:8px 10px}
+}
+.trace{display:flex;align-items:end;gap:3px;height:148px;border-bottom:1px solid var(--edge);margin:20px 0 0;background:linear-gradient(transparent 49%,#203447 50%,transparent 51%)}
+.bucket{height:100%;flex:1;display:flex;align-items:end;gap:8%}
+.bucket i{display:block;flex:1;background:#d6dae5}
+.bucket i+i{background:#7ce0de}
+.bucket.active{background:#76552c66;outline:1px solid #ffc375}
+.scale{display:flex;justify-content:space-between;font:13px/2 monospace;color:var(--muted)}
+#scrub{accent-color:var(--gold);width:100%;margin:6px 0;min-height:36px;cursor:pointer}
+#read{font-variant-numeric:tabular-nums;color:var(--ink)}
+#trace p{margin-bottom:.65rem}
+</style>
+<header><b><svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 35V19a17 17 0 0 1 34 0v16M10 35V19a10 10 0 0 1 20 0v16M20 2v7M8 7l5 5m14 0 5-5M2 19h9m18 0h9M2 27h9m18 0h9"/></svg> ARDA / ARCHLIGHT</b><nav><a href="#court">Doorway</a> · <a href="README.md">Field notes</a></nav></header>
+<main>
+<section id="sight">
+<span class="tag">Frostwheel &nbsp; / &nbsp; East lane</span>
+<h1>The first clear shot</h1>
+<p>Look just right of the striped ramp. At tick 342, Amber can hit Cyan. The old doorway hid Cyan for eight more ticks.</p>
+<div class="controls">
+<select id="run" aria-label="Runners and destinations"><option value="ba-c7a2">Cyan 7 → B / Amber 2 → A</option><option value="ab-c7a2">Cyan 7 → A / Amber 2 → B</option><option value="ba-c8a2">Cyan 8 → B / Amber 2 → A</option></select>
+<select id="seat" aria-label="Camera"><option value="amber">Amber view</option><option value="cyan">Cyan view</option></select>
+<select id="engine" aria-label="Renderer"><option>WebGL</option><option>Canvas</option></select>
+</div>
+<div class="row" style="margin-top:12px"><span id="state" aria-live="polite"></span><div id="zoom"><button id="full">Full view</button><button id="crop">4× detail</button></div></div>
+<div id="shot" class="photos"></div>
+<div id="ticks" aria-label="Recorded ticks"></div>
+<div id="later" class="controls"></div>
+<p class="note" id="count"></p>
+<aside><strong id="moment"></strong><p id="hint"></p></aside>
+<p class="note">One tick takes 1/60 second. The count compares a frame with the rival present to the same frame without them. It includes equipment and shadow. WebGL uses 1280 × 720 pixels and Canvas uses 640 × 360. Compare counts within one renderer. Select a picture for the full pair.</p>
+</section>
+<section id="trace">
+<span class="tag">Body visibility &nbsp; / &nbsp; 640 × 360</span>
+<h2>Eight ticks in the doorway</h2>
+<p>Move through the approach from either end of the lane. The first clear centre shot is at 342. On the old approach Amber sees no part of Cyan until 350. A sliver of the rival now shows before the centre clears.</p>
+<div class="row"><div class="controls"><button id="a2">Amber 2</button><button id="c7">Cyan 7</button></div>
+<output id="read" for="scrub"></output></div>
+<div id="bars" class="trace" aria-hidden="true"></div>
+<div class="scale"><span>339</span><span>344</span><span>349</span><span>354</span></div>
+<input id="scrub" type="range" min="339" max="354" value="342" aria-label="Tick along the market wall">
+<p class="note">Grey bars show the old view and turquoise bars show the new one. These <a href="motion/archlight-sight.json">independent body counts</a> use the aimed camera without smoothing. They exclude boot shadows. The photographs above use a separate colour comparison.</p>
+</section>
+<section id="court">
+<span class="tag">Market hall &nbsp; / &nbsp; 12 views</span>
+<h2>Inside the arch</h2>
+<p>Seven courses of stone flank each side of the entrance. The stones now follow the wall on the courtyard side. The ironwork, sliding doors, paving and 3.6 m opening stay in place.</p>
+<div class="controls"><button id="prev" aria-label="Previous view">←</button><select id="site" aria-label="Doorway view"></select><button id="next" aria-label="Next view">→</button><select id="render" aria-label="Architectural renderer"><option>WebGL</option><option>Canvas</option></select></div>
+<div class="photos" id="walls"></div><p id="caption"></p>
+</section></main>
+<footer><span>Spokeline → Archlight</span><a href="art/archlight.json">Pixel counts</a><a href="trim-navigation.json">Both routes</a><a href="../spokeline/index.html#story">Find the medics</a></footer>
+<script>
+const data={"body":{"a2":{"before":[0,0,0,0,0,0,0,0,0,0,0,14,58,88,135,137,159,183,164,161,156,157,149,144,137,131,125,122,123,126,127,129,128,130,130,132,134,135,135,137,137,140,145,129,100,92],"after":[28,37,52,78,86,87,113,113,134,138,149,151,144,143,142,137,159,183,164,161,156,157,149,144,137,131,125,122,123,126,127,129,128,130,130,132,134,135,135,137,137,140,145,129,100,92]},"c7":{"before":[9,10,14,18,32,32,35,38,36,48,54,63,52,79,87,106,111,135,136,138,145,146,147,146,148,147,147,148,161,193,191,195,196,193,193,194,197,200,200,203,198,188,161,110,37,0],"after":[38,65,91,109,119,146,151,160,173,166,174,184,173,181,184,180,177,172,163,159,155,151,150,147,148,147,147,148,161,197,199,198,199,196,196,197,200,203,203,206,201,191,164,110,37,0]}},"shots":{"court":{"site":"court"},"hall":{"site":"hall"},"south-post":{"site":"south-post"},"north-post":{"site":"north-post"},"return-south":{"site":"return-south"},"return-north":{"site":"return-north"},"court-south":{"site":"court-south"},"court-north":{"site":"court-north"},"lane-south":{"site":"lane-south"},"lane-north":{"site":"lane-north"},"street":{"site":"street"},"street-hall":{"site":"street-hall"},"ab-c7a2-c7-aim-510":{"tick":510,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":[29]},"ab-c7a2-c7-aim-511":{"tick":511,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c7a2-c7-aim-535":{"tick":535,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c7a2-c7-aim-536":{"tick":536,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"]},"ab-c7a2-c7-aim-604":{"tick":604,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"]},"ab-c7a2-c7-aim-605":{"tick":605,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c7a2-a2-aim-510":{"tick":510,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":[29]},"ab-c7a2-a2-aim-511":{"tick":511,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c7a2-a2-aim-535":{"tick":535,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c7a2-a2-aim-536":{"tick":536,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"]},"ab-c7a2-a2-aim-604":{"tick":604,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"]},"ab-c7a2-a2-aim-605":{"tick":605,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-341":{"tick":341,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":[27]},"ba-c7a2-c7-aim-342":{"tick":342,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-343":{"tick":343,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-344":{"tick":344,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-345":{"tick":345,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-346":{"tick":346,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-347":{"tick":347,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-348":{"tick":348,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-349":{"tick":349,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-350":{"tick":350,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-381":{"tick":381,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-c7-aim-382":{"tick":382,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"]},"ba-c7a2-c7-aim-435":{"tick":435,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"]},"ba-c7a2-c7-aim-436":{"tick":436,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-341":{"tick":341,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":[27]},"ba-c7a2-a2-aim-342":{"tick":342,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-343":{"tick":343,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-344":{"tick":344,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-345":{"tick":345,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-346":{"tick":346,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-347":{"tick":347,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-348":{"tick":348,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-349":{"tick":349,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-350":{"tick":350,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-381":{"tick":381,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c7a2-a2-aim-382":{"tick":382,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"]},"ba-c7a2-a2-aim-435":{"tick":435,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"]},"ba-c7a2-a2-aim-436":{"tick":436,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c8a2-c8-aim-493":{"tick":493,"assignment":"ba","seat":"c8","pair":"c8a2","held":false,"pulse":false,"sight":false,"hit":[29]},"ba-c8a2-c8-aim-494":{"tick":494,"assignment":"ba","seat":"c8","pair":"c8a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c8a2-c8-aim-495":{"tick":495,"assignment":"ba","seat":"c8","pair":"c8a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c8a2-a2-aim-493":{"tick":493,"assignment":"ba","seat":"a2","pair":"c8a2","held":false,"pulse":false,"sight":false,"hit":[27]},"ba-c8a2-a2-aim-494":{"tick":494,"assignment":"ba","seat":"a2","pair":"c8a2","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c8a2-a2-aim-495":{"tick":495,"assignment":"ba","seat":"a2","pair":"c8a2","held":false,"pulse":true,"sight":true,"hit":[]}},"pixels":{"WebGL":{"court":{"changed":1450},"hall":{"changed":302},"south-post":{"changed":4915},"north-post":{"changed":4626},"return-south":{"changed":0},"return-north":{"changed":0},"court-south":{"changed":16652},"court-north":{"changed":23532},"lane-south":{"changed":6122},"lane-north":{"changed":17301},"street":{"changed":0},"street-hall":{"changed":0},"ab-c7a2-c7-aim-510":{"changed":0,"before":750,"after":750,"gained":0,"lost":0},"ab-c7a2-c7-aim-511":{"changed":0,"before":976,"after":976,"gained":0,"lost":0},"ab-c7a2-c7-aim-535":{"changed":127,"before":2298,"after":2298,"gained":0,"lost":0},"ab-c7a2-c7-aim-536":{"changed":510,"before":1305,"after":1305,"gained":0,"lost":0},"ab-c7a2-c7-aim-604":{"changed":540,"before":3343,"after":3343,"gained":0,"lost":0},"ab-c7a2-c7-aim-605":{"changed":538,"before":3463,"after":3463,"gained":0,"lost":0},"ab-c7a2-a2-aim-510":{"changed":0,"before":1036,"after":1036,"gained":0,"lost":0},"ab-c7a2-a2-aim-511":{"changed":0,"before":1387,"after":1387,"gained":0,"lost":0},"ab-c7a2-a2-aim-535":{"changed":0,"before":3010,"after":3010,"gained":0,"lost":0},"ab-c7a2-a2-aim-536":{"changed":0,"before":3217,"after":3217,"gained":0,"lost":0},"ab-c7a2-a2-aim-604":{"changed":0,"before":3482,"after":3482,"gained":0,"lost":0},"ab-c7a2-a2-aim-605":{"changed":0,"before":3455,"after":3455,"gained":0,"lost":0},"ba-c7a2-c7-aim-341":{"changed":518,"before":50,"after":344,"gained":294,"lost":0,"withoutJambs":344,"missing":0,"extra":0},"ba-c7a2-c7-aim-342":{"changed":597,"before":59,"after":379,"gained":320,"lost":0,"withoutJambs":379,"missing":0,"extra":0},"ba-c7a2-c7-aim-343":{"changed":660,"before":90,"after":438,"gained":348,"lost":0,"withoutJambs":438,"missing":0,"extra":0},"ba-c7a2-c7-aim-344":{"changed":756,"before":94,"after":494,"gained":400,"lost":0,"withoutJambs":494,"missing":0,"extra":0},"ba-c7a2-c7-aim-345":{"changed":800,"before":95,"after":541,"gained":446,"lost":0,"withoutJambs":541,"missing":0,"extra":0},"ba-c7a2-c7-aim-346":{"changed":847,"before":129,"after":582,"gained":453,"lost":0,"withoutJambs":582,"missing":0,"extra":0},"ba-c7a2-c7-aim-347":{"changed":888,"before":129,"after":593,"gained":464,"lost":0,"withoutJambs":593,"missing":0,"extra":0},"ba-c7a2-c7-aim-348":{"changed":862,"before":149,"after":622,"gained":473,"lost":0,"withoutJambs":623,"missing":1,"extra":0},"ba-c7a2-c7-aim-349":{"changed":869,"before":181,"after":630,"gained":449,"lost":0,"withoutJambs":634,"missing":4,"extra":0},"ba-c7a2-c7-aim-350":{"changed":905,"before":197,"after":654,"gained":457,"lost":0,"withoutJambs":656,"missing":2,"extra":0},"ba-c7a2-c7-aim-381":{"changed":749,"before":564,"after":577,"gained":13,"lost":0},"ba-c7a2-c7-aim-382":{"changed":740,"before":399,"after":400,"gained":1,"lost":0},"ba-c7a2-c7-aim-435":{"changed":419,"before":604,"after":604,"gained":0,"lost":0},"ba-c7a2-c7-aim-436":{"changed":443,"before":783,"after":783,"gained":0,"lost":0},"ba-c7a2-a2-aim-341":{"changed":22668,"before":0,"after":178,"gained":178,"lost":0,"withoutJambs":178,"missing":0,"extra":0},"ba-c7a2-a2-aim-342":{"changed":22710,"before":0,"after":244,"gained":244,"lost":0,"withoutJambs":244,"missing":0,"extra":0},"ba-c7a2-a2-aim-343":{"changed":22499,"before":0,"after":294,"gained":294,"lost":0,"withoutJambs":294,"missing":0,"extra":0},"ba-c7a2-a2-aim-344":{"changed":22512,"before":0,"after":349,"gained":349,"lost":0,"withoutJambs":349,"missing":0,"extra":0},"ba-c7a2-a2-aim-345":{"changed":22897,"before":0,"after":365,"gained":365,"lost":0,"withoutJambs":365,"missing":0,"extra":0},"ba-c7a2-a2-aim-346":{"changed":22769,"before":0,"after":414,"gained":414,"lost":0,"withoutJambs":414,"missing":0,"extra":0},"ba-c7a2-a2-aim-347":{"changed":22405,"before":0,"after":471,"gained":471,"lost":0,"withoutJambs":471,"missing":0,"extra":0},"ba-c7a2-a2-aim-348":{"changed":21939,"before":0,"after":517,"gained":517,"lost":0,"withoutJambs":517,"missing":0,"extra":0},"ba-c7a2-a2-aim-349":{"changed":20945,"before":0,"after":536,"gained":536,"lost":0,"withoutJambs":536,"missing":0,"extra":0},"ba-c7a2-a2-aim-350":{"changed":20631,"before":45,"after":545,"gained":500,"lost":0,"withoutJambs":545,"missing":0,"extra":0},"ba-c7a2-a2-aim-381":{"changed":27350,"before":509,"after":509,"gained":0,"lost":0},"ba-c7a2-a2-aim-382":{"changed":27268,"before":473,"after":473,"gained":0,"lost":0},"ba-c7a2-a2-aim-435":{"changed":8426,"before":315,"after":315,"gained":0,"lost":0},"ba-c7a2-a2-aim-436":{"changed":8544,"before":317,"after":317,"gained":0,"lost":0},"ba-c8a2-c8-aim-493":{"changed":0,"before":472,"after":472,"gained":0,"lost":0},"ba-c8a2-c8-aim-494":{"changed":0,"before":747,"after":747,"gained":0,"lost":0},"ba-c8a2-c8-aim-495":{"changed":0,"before":1045,"after":1045,"gained":0,"lost":0},"ba-c8a2-a2-aim-493":{"changed":0,"before":112,"after":112,"gained":0,"lost":0},"ba-c8a2-a2-aim-494":{"changed":0,"before":232,"after":232,"gained":0,"lost":0},"ba-c8a2-a2-aim-495":{"changed":0,"before":469,"after":469,"gained":0,"lost":0}},"Canvas":{"court":{"changed":2904},"hall":{"changed":127},"south-post":{"changed":8066},"north-post":{"changed":7898},"return-south":{"changed":0},"return-north":{"changed":0},"court-south":{"changed":27448},"court-north":{"changed":29918},"lane-south":{"changed":10680},"lane-north":{"changed":24012},"street":{"changed":0},"street-hall":{"changed":0},"ab-c7a2-c7-aim-510":{"changed":0,"before":159,"after":159,"gained":0,"lost":0},"ab-c7a2-c7-aim-511":{"changed":0,"before":205,"after":205,"gained":0,"lost":0},"ab-c7a2-c7-aim-535":{"changed":375,"before":527,"after":527,"gained":0,"lost":0},"ab-c7a2-c7-aim-536":{"changed":1032,"before":284,"after":284,"gained":0,"lost":0},"ab-c7a2-c7-aim-604":{"changed":1209,"before":802,"after":802,"gained":0,"lost":0},"ab-c7a2-c7-aim-605":{"changed":1235,"before":870,"after":870,"gained":0,"lost":0},"ab-c7a2-a2-aim-510":{"changed":0,"before":220,"after":220,"gained":0,"lost":0},"ab-c7a2-a2-aim-511":{"changed":0,"before":309,"after":309,"gained":0,"lost":0},"ab-c7a2-a2-aim-535":{"changed":0,"before":706,"after":706,"gained":0,"lost":0},"ab-c7a2-a2-aim-536":{"changed":0,"before":763,"after":763,"gained":0,"lost":0},"ab-c7a2-a2-aim-604":{"changed":0,"before":842,"after":842,"gained":0,"lost":0},"ab-c7a2-a2-aim-605":{"changed":0,"before":835,"after":835,"gained":0,"lost":0},"ba-c7a2-c7-aim-341":{"changed":894,"before":8,"after":76,"gained":68,"lost":0,"withoutJambs":76,"missing":0,"extra":0},"ba-c7a2-c7-aim-342":{"changed":858,"before":8,"after":76,"gained":68,"lost":0,"withoutJambs":76,"missing":0,"extra":0},"ba-c7a2-c7-aim-343":{"changed":1069,"before":8,"after":96,"gained":88,"lost":0,"withoutJambs":96,"missing":0,"extra":0},"ba-c7a2-c7-aim-344":{"changed":1120,"before":8,"after":96,"gained":88,"lost":0,"withoutJambs":96,"missing":0,"extra":0},"ba-c7a2-c7-aim-345":{"changed":1200,"before":24,"after":119,"gained":95,"lost":0,"withoutJambs":119,"missing":0,"extra":0},"ba-c7a2-c7-aim-346":{"changed":1241,"before":25,"after":122,"gained":97,"lost":0,"withoutJambs":122,"missing":0,"extra":0},"ba-c7a2-c7-aim-347":{"changed":1273,"before":29,"after":130,"gained":101,"lost":0,"withoutJambs":132,"missing":2,"extra":0},"ba-c7a2-c7-aim-348":{"changed":1382,"before":25,"after":139,"gained":114,"lost":0,"withoutJambs":139,"missing":0,"extra":0},"ba-c7a2-c7-aim-349":{"changed":1221,"before":31,"after":129,"gained":98,"lost":0,"withoutJambs":129,"missing":0,"extra":0},"ba-c7a2-c7-aim-350":{"changed":1359,"before":33,"after":141,"gained":108,"lost":0,"withoutJambs":143,"missing":2,"extra":0},"ba-c7a2-c7-aim-381":{"changed":1284,"before":119,"after":121,"gained":2,"lost":0},"ba-c7a2-c7-aim-382":{"changed":1259,"before":88,"after":88,"gained":0,"lost":0},"ba-c7a2-c7-aim-435":{"changed":952,"before":137,"after":137,"gained":0,"lost":0},"ba-c7a2-c7-aim-436":{"changed":949,"before":176,"after":176,"gained":0,"lost":0},"ba-c7a2-a2-aim-341":{"changed":28378,"before":0,"after":35,"gained":35,"lost":0,"withoutJambs":35,"missing":0,"extra":0},"ba-c7a2-a2-aim-342":{"changed":29571,"before":0,"after":39,"gained":39,"lost":0,"withoutJambs":39,"missing":0,"extra":0},"ba-c7a2-a2-aim-343":{"changed":28460,"before":0,"after":56,"gained":56,"lost":0,"withoutJambs":56,"missing":0,"extra":0},"ba-c7a2-a2-aim-344":{"changed":29515,"before":0,"after":64,"gained":64,"lost":0,"withoutJambs":64,"missing":0,"extra":0},"ba-c7a2-a2-aim-345":{"changed":28069,"before":0,"after":71,"gained":71,"lost":0,"withoutJambs":71,"missing":0,"extra":0},"ba-c7a2-a2-aim-346":{"changed":29547,"before":0,"after":95,"gained":95,"lost":0,"withoutJambs":95,"missing":0,"extra":0},"ba-c7a2-a2-aim-347":{"changed":28562,"before":0,"after":96,"gained":96,"lost":0,"withoutJambs":96,"missing":0,"extra":0},"ba-c7a2-a2-aim-348":{"changed":28071,"before":0,"after":116,"gained":116,"lost":0,"withoutJambs":116,"missing":0,"extra":0},"ba-c7a2-a2-aim-349":{"changed":27802,"before":0,"after":122,"gained":122,"lost":0,"withoutJambs":122,"missing":0,"extra":0},"ba-c7a2-a2-aim-350":{"changed":26289,"before":8,"after":118,"gained":110,"lost":0,"withoutJambs":118,"missing":0,"extra":0},"ba-c7a2-a2-aim-381":{"changed":33932,"before":98,"after":98,"gained":0,"lost":0},"ba-c7a2-a2-aim-382":{"changed":34700,"before":107,"after":107,"gained":0,"lost":0},"ba-c7a2-a2-aim-435":{"changed":11794,"before":72,"after":72,"gained":0,"lost":0},"ba-c7a2-a2-aim-436":{"changed":11156,"before":72,"after":72,"gained":0,"lost":0},"ba-c8a2-c8-aim-493":{"changed":0,"before":96,"after":96,"gained":0,"lost":0},"ba-c8a2-c8-aim-494":{"changed":0,"before":173,"after":173,"gained":0,"lost":0},"ba-c8a2-c8-aim-495":{"changed":0,"before":244,"after":244,"gained":0,"lost":0},"ba-c8a2-a2-aim-493":{"changed":0,"before":20,"after":20,"gained":0,"lost":0},"ba-c8a2-a2-aim-494":{"changed":0,"before":50,"after":50,"gained":0,"lost":0},"ba-c8a2-a2-aim-495":{"changed":0,"before":107,"after":107,"gained":0,"lost":0}}},"crops":["crop-webgl-ba-c7a2-c7-aim-341.jpg","crop-webgl-ba-c7a2-c7-aim-342.jpg","crop-webgl-ba-c7a2-c7-aim-349.jpg","crop-webgl-ba-c7a2-c7-aim-350.jpg","crop-webgl-ba-c7a2-a2-aim-341.jpg","crop-webgl-ba-c7a2-a2-aim-342.jpg","crop-webgl-ba-c7a2-a2-aim-349.jpg","crop-webgl-ba-c7a2-a2-aim-350.jpg","crop-canvas-ba-c7a2-c7-aim-341.jpg","crop-canvas-ba-c7a2-c7-aim-342.jpg","crop-canvas-ba-c7a2-c7-aim-349.jpg","crop-canvas-ba-c7a2-c7-aim-350.jpg","crop-canvas-ba-c7a2-a2-aim-341.jpg","crop-canvas-ba-c7a2-a2-aim-342.jpg","crop-canvas-ba-c7a2-a2-aim-349.jpg","crop-canvas-ba-c7a2-a2-aim-350.jpg"],"gaps":{"339":-56.9475,"340":-33.1128,"341":-12.0425,"342":6.6644,"343":23.3192,"344":38.1643,"345":51.4093,"346":63.2376,"347":75.6413,"348":90.5775,"349":108.3279,"350":129.5066,"351":153.3164,"352":176.1829,"353":197.4692,"354":217.0746,"355":234.8677,"356":250.8895,"357":265.1465,"358":277.6003,"359":288.3949,"360":297.7012,"361":304.7212,"362":310.2807,"363":315.863,"364":321.1836,"365":325.8132,"366":329.5561,"367":332.1014,"368":332.901,"369":333.2607,"370":333.5721,"371":333.8483,"372":334.0938,"373":334.3121,"374":334.495,"375":334.624,"376":334.7193,"377":334.8126,"378":334.9056,"379":337.3238,"380":344.3905,"381":357.8908}}, $=id=>document.getElementById(id);
+const sites={
+ court:["The courtyard","Look along the bottom of each stone post where it meets the paving."],
+ hall:["Inside the hall","The hall keeps the recessed iron frame and the two sliding timber doors."],
+ "south-post":["South post","The stone band nearest the opening used to project beyond the face of the post."],
+ "north-post":["North post","The same shallow band runs up the other side of the doorway."],
+ "return-south":["South post from inside","The inward face of the post stays in place."],
+ "return-north":["North post from inside","The frame stays clear of the opening on the way back to the court."],
+ "court-south":["Court from the south","The stones follow the wider granite base for the first two courses."],
+ "court-north":["Court from the north","The stone meets brick higher up the post."],
+ "lane-south":["Along the south wall","Look down the edge of the building to see how far the old trim stood out."],
+ "lane-north":["Along the north wall","Follow the outer edge of the brickwork past the door."],
+ street:["Street entrance","The opposite entrance is unchanged. Both pictures match."],
+ "street-hall":["Street entrance from inside","The view from the stalls also matches the earlier edition."]
+};
+function photos(id){
+ for(const [i,name] of ["Before","After"].entries()){
+  const fig=document.createElement("figure");fig.className=i?"after":"before";
+  fig.innerHTML="<figcaption><small>"+name+"</small><strong></strong></figcaption><a class='pane'><img></a>";
+  $(id).append(fig)
+ }
+}
+function assign(id,src,label,readings=[],link=src){
+ [...$(id).children].forEach((f,i)=>{
+  const pic=f.querySelector("img");
+  pic.alt=(i?"After · ":"Before · ")+label;
+  pic.src="art/"+src;
+  f.querySelector("a").href="art/"+link;
+  f.querySelector("strong").textContent=readings[i]||""
+ })
+}
+photos("shot");photos("walls");
+function pressed(node,state){node.setAttribute("aria-pressed",state)}
+let tick=342,zoom=true;
+function show(){
+ const run=$("run").value,side=$("seat").value,mode=$("engine").value;
+ const camera=side==="amber"?"a2":run.slice(3,5);
+ const prefix=run+"-"+camera+"-aim-";
+ const series=Object.keys(data.shots).filter(k=>k.startsWith(prefix)).map(k=>data.shots[k].tick).sort((a,b)=>a-b);
+ if(!series.includes(tick))tick=series[0];
+ $("ticks").classList.toggle("short",series.length<=6);
+ if($("ticks").dataset.prefix!==prefix){
+  $("ticks").replaceChildren();$("later").replaceChildren();$("ticks").dataset.prefix=prefix;
+  series.forEach((n,i)=>{
+   const b=document.createElement("button"),open=data.shots[prefix+n].pulse;
+   b.innerHTML=n+" <span>"+(open?"Clear":"Blocked")+"</span>";b.dataset.open=open;b.value=n;
+   b.onclick=()=>{tick=n;show()};$(i<10?"ticks":"later").append(b)
+  })
+ }
+ for(const b of document.querySelectorAll("#ticks button,#later button"))pressed(b,Number(b.value)===tick);
+ const key=prefix+tick,r=data.shots[key],stat=data.pixels[mode][key];
+ const file=mode.toLowerCase()+"-"+key+".jpg",detail=zoom&&data.crops.includes("crop-"+file);
+ $("shot").classList.toggle("zoom",zoom&&!detail);
+ pressed($("full"),!zoom);pressed($("crop"),zoom);
+ const state="Tick "+tick+" · "+(r.pulse?"Clear centre shot":"Centre shot blocked");
+ $("state").textContent=state;
+ assign("shot",detail?"crop-"+file:file,state,[stat.before+" px",stat.after+" px"],file);
+ $("count").textContent=stat.gained+" pixels gained · "+stat.lost+" lost"+(stat.withoutJambs==null?"":" · "+stat.withoutJambs+" visible with the stones removed in the test");
+ const first=run==="ba-c7a2",other=run==="ab-c7a2";
+ let title,desc;
+ if(first&&tick<=350){
+  const mm=data.gaps[tick];
+  title=tick===341?"A shoulder can show before the centre clears":tick===350?"The old view finally opens":"Looking along the brick wall";
+  desc="The line to the torso "+(mm<0?"intersects":"clears")+" the market corner by "+Math.abs(mm).toFixed(2)+" mm. "+(side==="amber"?"The old stone band hides Cyan through tick 349.":"Switch to Amber view to see the eight-tick delay.");
+ }else if(other&&tick<535){
+  title="The other end of the market";desc="With the destinations reversed, the line clears the south wall at tick 511.";
+ }else if(first||other){
+  title="The raised deck crosses the line";desc=other?"The deck interrupts the shot at 536. It clears again at 605, nineteen ticks before entry.":"The deck interrupts the shot at 382. It clears again at 436, nineteen ticks before entry.";
+ }else{
+  title="Two walls, one opening";desc="At 493 each shot meets a different wall. One tick later both runners have a clear line.";
+ }
+ $("moment").textContent=title;$("hint").textContent=desc
+}
+for(const id of ["seat","engine","run"])$(id).onchange=show;
+$("crop").onclick=()=>{zoom=true;show()};$("full").onclick=()=>{zoom=false;show()};
+for(const [key,site] of Object.entries(sites))$("site").add(new Option(site[0],key));
+function door(){
+ const key=$("site").value,mode=$("render").value;
+ assign("walls",mode.toLowerCase()+"-"+key+".jpg",sites[key][0]);
+ $("caption").textContent=sites[key][1]
+}
+for(const [id,n] of [["prev",-1],["next",1]])$(id).onclick=()=>{
+ const s=$("site");s.selectedIndex=(s.selectedIndex+n+s.length)%s.length;door()
+};
+$("site").onchange=$("render").onchange=door;
+let viewSeat="a2";
+function trace(){
+ const n=Number($("scrub").value),table=data.body[viewSeat];
+ const read=key=>table[key][n-339];
+ $("read").textContent="Tick "+n+" · Before "+read("before")+" px · After "+read("after")+" px";
+ for(const s of ["a2","c7"])pressed($(s),viewSeat===s);
+ $("bars").replaceChildren();
+ for(let i=0;i<16;i++){
+  const group=document.createElement("div");
+  group.className="bucket"+(n===i+339?" active":"");
+  for(const k of ["before","after"]){
+   const bar=document.createElement("i");bar.style.height=(100*table[k][i]/210)+"%";group.append(bar)
+  }
+  group.onclick=()=>{$("scrub").value=i+339;trace()};$("bars").append(group)
+ }
+}
+for(const s of ["a2","c7"])$(s).onclick=()=>{viewSeat=s;trace()};
+$("scrub").oninput=trace;
+show();door();trace();
+</script>
+</html>

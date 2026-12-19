@@ -1244,11 +1244,16 @@ Find the medics connects the empty moulds on the market wall to the workers carr
 
 All 16 bots can now leave the east lane after stopping alongside the deck. The first 128 contact windows and 109 split lines match Petal. The older east door visibility issue remains open below.
 
+### FROSTWHEEL-TRIM · Archlight
+
+At the first clear shot, Amber 2 now sees Cyan 7 along the outside of the market. The east doorway has seven shallow courses on each side. The builders left the iron frame and timber doors inside the hall. The other entrance, both walkable openings and the snowy lane retain their original geometry for movement.
+
+[Compare both cameras at tick 342](../../game/verification/arda-worlds/archlight/index.html) · [The 16 exits and 128 assignments](../../game/verification/arda-worlds/archlight/trim-navigation.json) · [Visibility, limits and timing](../../game/verification/arda-worlds/archlight/README.md)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| FROSTWHEEL-TRIM | Environment · Rendering · QA | Align the east market doorway with the existing sightline. [Amber 2 loses sight of Cyan 7](../../game/verification/arda-worlds/spokeline/motion/door-proof.json) through tick 349 on both builds although the centre shot opens at 342. Keep the arch, both entrances, wall and deck collisions, timings, snow cover and [16 successful exits](../../game/verification/arda-worlds/spokeline/lane/after.json). Check both cameras at 341–350, 381–382, 435–436, 493–495 and on swapped approaches. Verify both renderers and repeat equipment, saved Bicycle stops and journal checks. |
 | SPINDLE-WATER | Environment · Narrative · Navigation · QA | Follow a diversion of water past the AI tally at Spindle Quay. Make the dock crew’s triangular signal readable from both approaches. Keep all walks and stories. Compare the [106 split lines](../../game/verification/arda-worlds/spokeline/spindle-seed.json), especially C1/A6 at 561–565 around 84, C6/A3 at 549 and C5/A5 at 97. Preserve first contact under the mark swap for all 64 pairs, [routes](../../game/verification/arda-worlds/spokeline/spindle-return.json), [moving sight](../../game/verification/arda-worlds/spokeline/spindle-sight.json) and saved sound settings. |
 | OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |
 | SALT-FRAMES | Rendering · QA | In the six [Salt inspection views](../../game/verification/arda-worlds/brinefold/README.md#controls-and-performance), p95 rose 0.6–1.2 ms. Recheck on a physical handset and a quiet desktop, including the swivel past both drawer ends. Compare the renderer settings separately from the two map revisions. Keep the 746 corrected silhouettes and the deck clue visible. |
