@@ -1,0 +1,5459 @@
+{
+  "world": "observatory",
+  "before": "dc33052edd9c31ba7f98d8f0ebbb6373c6ec547a630fd1d4b6197bab8b77a429",
+  "after": "803fbad2524775c64b01f25f47dfb25869c3eca4bbb710d50e3f3dacb253daff",
+  "receiver": {
+    "x": 0.5,
+    "z": 7,
+    "w": 2.45,
+    "d": 0.95,
+    "h": 1.3
+  },
+  "numberOfReceiverFirstPoses": 52,
+  "tiers": [
+    "High",
+    "Balanced",
+    "Low"
+  ],
+  "method": "Measure the actor with retained scene depth and cleared depth for each receiver-first stance and direction. Interrogate WebGL projection, heading, viewport and camera during every pose. An independent browser-only control replaces just the new baffle with a fully closed opaque cuboid aligned to the server receiver; the rest of the scene stays intact. Repeat actual and reference renders with the normal four-sample antialiasing and with a single centre sample. Matched counts compare identical pixel addresses. For each visible box-intersecting centre inspect all four pixel corners, four independently measured rasterizer sample locations, and resolved alpha. Subsample limits count how many of those rays miss the receiver. Lost clear centres are checked the same way. Bracketing samples were mapped using tiny rectangles on a 64 by 64 test grid; bin width is 1/64 pixel. The single-sample and solid-cuboid captures provide independent checks.",
+  "msaaPattern": {
+    "samples": 4,
+    "binWidth": 0.015625,
+    "locations": [
+      {
+        "x": 0.375,
+        "yFromTop": 0.875,
+        "alpha": 64
+      },
+      {
+        "x": 0.875,
+        "yFromTop": 0.625,
+        "alpha": 64
+      },
+      {
+        "x": 0.125,
+        "yFromTop": 0.375,
+        "alpha": 64
+      },
+      {
+        "x": 0.625,
+        "yFromTop": 0.125,
+        "alpha": 64
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "raster": [
+        360,
+        204
+      ],
+      "focal": 255,
+      "projection": [
+        1.4166666269302368,
+        2.5
+      ],
+      "viewport": [
+        0,
+        0,
+        360,
+        204
+      ],
+      "msaa": {
+        "antialias": true,
+        "samples": 4
+      },
+      "singleSample": {
+        "antialias": false,
+        "samples": 0
+      },
+      "allCameraUniformsVerified": true,
+      "matchedFourSample": {
+        "groups": {
+          "over": {
+            "kept": 430,
+            "lost": 3
+          },
+          "box": {
+            "lost": 77,
+            "kept": 103
+          }
+        },
+        "leads": {
+          "over": {
+            "kept": 139,
+            "lost": 2
+          },
+          "box": {
+            "lost": 27,
+            "kept": 26
+          }
+        },
+        "changedControlMasks": 0,
+        "changedActorMasks": 51,
+        "perPose": [
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 36
+              },
+              "box": {
+                "lost": 1,
+                "kept": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "kept": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 34
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "lost": 2
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 54
+              },
+              "box": {
+                "kept": 9,
+                "lost": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 13
+              },
+              "box": {
+                "kept": 5,
+                "lost": 16
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 29
+              },
+              "box": {
+                "kept": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "lost": 1,
+                "kept": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 21,
+                "lost": 1
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 38
+              },
+              "box": {
+                "kept": 7,
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 7
+              },
+              "box": {
+                "kept": 4,
+                "lost": 6
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 30
+              },
+              "box": {
+                "kept": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "lost": 1,
+                "kept": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 23
+              },
+              "box": {
+                "kept": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {
+              "box": {
+                "lost": 1,
+                "kept": 1
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 46
+              },
+              "box": {
+                "kept": 6,
+                "lost": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 13
+              },
+              "box": {
+                "kept": 5,
+                "lost": 14
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 25
+              },
+              "box": {
+                "lost": 1,
+                "kept": 6
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "lost": 1,
+                "kept": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 14
+              },
+              "box": {
+                "lost": 1,
+                "kept": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 32
+              },
+              "box": {
+                "kept": 7,
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 7
+              },
+              "box": {
+                "lost": 6,
+                "kept": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          }
+        ]
+      },
+      "matchedSingleSample": {
+        "groups": {
+          "over": {
+            "kept": 311
+          },
+          "box": {
+            "lost": 84
+          }
+        },
+        "leads": {
+          "over": {
+            "kept": 118
+          },
+          "box": {
+            "lost": 28
+          }
+        },
+        "changedControlMasks": 0,
+        "changedActorMasks": 57,
+        "perPose": [
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 30
+              },
+              "box": {
+                "lost": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "lost": 2
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 27
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 48
+              },
+              "box": {
+                "lost": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 11
+              },
+              "box": {
+                "lost": 11
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 22
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "box": {
+                "lost": 1
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 15
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 29
+              },
+              "box": {
+                "lost": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 22
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "box": {
+                "lost": 1
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 15
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {
+              "box": {
+                "lost": 1
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 37
+              },
+              "box": {
+                "lost": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 7
+              },
+              "box": {
+                "lost": 9
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 14
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "box": {
+                "lost": 1
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 7
+              },
+              "box": {
+                "lost": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 21
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "lost": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          }
+        ]
+      },
+      "candidateVsExactSolidFourSample": {
+        "groups": {
+          "over": {
+            "kept": 430
+          },
+          "box": {
+            "kept": 103
+          }
+        },
+        "leads": {
+          "over": {
+            "kept": 139
+          },
+          "box": {
+            "kept": 26
+          }
+        },
+        "changedControlMasks": 0,
+        "changedActorMasks": 0,
+        "perPose": [
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 36
+              },
+              "box": {
+                "kept": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "kept": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 34
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 54
+              },
+              "box": {
+                "kept": 9
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 13
+              },
+              "box": {
+                "kept": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 29
+              },
+              "box": {
+                "kept": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "kept": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 21
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 38
+              },
+              "box": {
+                "kept": 7
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 7
+              },
+              "box": {
+                "kept": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 30
+              },
+              "box": {
+                "kept": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "kept": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 23
+              },
+              "box": {
+                "kept": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {
+              "box": {
+                "kept": 1
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 46
+              },
+              "box": {
+                "kept": 6
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 13
+              },
+              "box": {
+                "kept": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 25
+              },
+              "box": {
+                "kept": 6
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              },
+              "box": {
+                "kept": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 14
+              },
+              "box": {
+                "kept": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 32
+              },
+              "box": {
+                "kept": 7
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 7
+              },
+              "box": {
+                "kept": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          }
+        ]
+      },
+      "candidateVsExactSolidSingleSample": {
+        "groups": {
+          "over": {
+            "kept": 311
+          }
+        },
+        "leads": {
+          "over": {
+            "kept": 118
+          }
+        },
+        "changedControlMasks": 0,
+        "changedActorMasks": 0,
+        "perPose": [
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 30
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 27
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 48
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 11
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 22
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 15
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 29
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 22
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 15
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 37
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 7
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 14
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 7
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 21
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 2
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          }
+        ]
+      },
+      "edgeTest": {
+        "remainingCentreTests": {
+          "residualCentreIntersections": 103,
+          "footprintStraddlesRoof": 103,
+          "hasPhysicallyClearMultisample": 103,
+          "alphaWithinPredictedOpenSampleCount": 86
+        },
+        "residualAlpha": {
+          "128": 46,
+          "64": 57
+        },
+        "nonBoxSubsamplesPerResidual": {
+          "2": 37,
+          "1": 66
+        },
+        "lostClearCentres": {
+          "clearCentresLost": 3,
+          "edgeStraddlesBox": 3,
+          "atLeastOneSampleInBox": 3,
+          "partialAlphaBefore": 3,
+          "removedAlphaAtMostBoxSampleCount": 3
+        }
+      },
+      "directGpuCoverage": {
+        "samples": 4,
+        "subpixelCoordinateBits": 4,
+        "counts": {
+          "pixelCentresInside": 103,
+          "partiallyOpenOnActualGPUSamples": 103,
+          "actorAlphaWithinUnoccludedCapacity": 103,
+          "actorOccupiesAllOpenSamples": 92,
+          "clearCentresLost": 3,
+          "lostCentresOnMixedCoverageEdge": 3,
+          "priorAlphaFitsRoofCoveredSamples": 3
+        },
+        "gpuOpenAlphaForResiduals": {
+          "128": 57,
+          "64": 46
+        },
+        "anyVisibleActorExceededNominalBoxOpenCoverage": [],
+        "method": "In a separate four-sample WebGL framebuffer, draw the exact opaque 2.45 \u00d7 1.30 \u00d7 0.95 m server box to depth, then a full-viewport opaque plane at the target centre depth. The resolved alpha gives the fraction of the pixel genuinely visible beyond the solid on this rasterizer. Compare it to the original actor alpha at every visible pixel."
+      },
+      "analyticSamplePositionPrecision": {
+        "countWithDifferentAlphaCapacityThanUnquantizedProjection": 17,
+        "maximumNearestSampleDistanceFromAnalyticRoofPixels": 0.0013736263736205956,
+        "guaranteedSubpixelCoordBits": 4,
+        "explanation": "The unsnapped analytical projection and measured sample bins approximate coverage at the rasterized triangle edge. The separate depth-only GPU solid provides the coverage bound on the actual rasterizer."
+      }
+    },
+    {
+      "raster": [
+        800,
+        450
+      ],
+      "focal": 562.5,
+      "projection": [
+        1.40625,
+        2.5
+      ],
+      "viewport": [
+        0,
+        0,
+        800,
+        450
+      ],
+      "msaa": {
+        "antialias": true,
+        "samples": 4
+      },
+      "singleSample": {
+        "antialias": false,
+        "samples": 0
+      },
+      "allCameraUniformsVerified": true,
+      "matchedFourSample": {
+        "groups": {
+          "over": {
+            "kept": 1963,
+            "lost": 2
+          },
+          "box": {
+            "lost": 442
+          }
+        },
+        "leads": {
+          "over": {
+            "kept": 639
+          },
+          "box": {
+            "lost": 166
+          }
+        },
+        "changedControlMasks": 0,
+        "changedActorMasks": 66,
+        "perPose": [
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 175
+              },
+              "box": {
+                "lost": 12
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 18
+              },
+              "box": {
+                "lost": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 127
+              },
+              "box": {
+                "lost": 18
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 258
+              },
+              "box": {
+                "lost": 61
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 61
+              },
+              "box": {
+                "lost": 66
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 139
+              },
+              "box": {
+                "lost": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 12
+              },
+              "box": {
+                "lost": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 79
+              },
+              "box": {
+                "lost": 15
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 174,
+                "lost": 1
+              },
+              "box": {
+                "lost": 22
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 33
+              },
+              "box": {
+                "lost": 22
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 140
+              },
+              "box": {
+                "lost": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 12
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 111
+              },
+              "box": {
+                "lost": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 4
+              },
+              "box": {
+                "lost": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 210
+              },
+              "box": {
+                "lost": 52
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 56
+              },
+              "box": {
+                "lost": 63
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 109
+              },
+              "box": {
+                "lost": 9
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 10
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 68
+              },
+              "box": {
+                "lost": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 139,
+                "lost": 1
+              },
+              "box": {
+                "lost": 18
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 28
+              },
+              "box": {
+                "lost": 19
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          }
+        ]
+      },
+      "matchedSingleSample": {
+        "groups": {
+          "over": {
+            "kept": 1684
+          },
+          "box": {
+            "lost": 344
+          }
+        },
+        "leads": {
+          "over": {
+            "kept": 572
+          },
+          "box": {
+            "lost": 121
+          }
+        },
+        "changedControlMasks": 0,
+        "changedActorMasks": 66,
+        "perPose": [
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 155
+              },
+              "box": {
+                "lost": 11
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 12
+              },
+              "box": {
+                "lost": 5
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 117
+              },
+              "box": {
+                "lost": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {
+              "box": {
+                "lost": 3
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 234
+              },
+              "box": {
+                "lost": 44
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 54
+              },
+              "box": {
+                "lost": 48
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 115
+              },
+              "box": {
+                "lost": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 10
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 60
+              },
+              "box": {
+                "lost": 7
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 151
+              },
+              "box": {
+                "lost": 20
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 25
+              },
+              "box": {
+                "lost": 18
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 117
+              },
+              "box": {
+                "lost": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 10
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 89
+              },
+              "box": {
+                "lost": 9
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 182
+              },
+              "box": {
+                "lost": 36
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 43
+              },
+              "box": {
+                "lost": 45
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 94
+              },
+              "box": {
+                "lost": 9
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 10
+              },
+              "box": {
+                "lost": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 57
+              },
+              "box": {
+                "lost": 8
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 124
+              },
+              "box": {
+                "lost": 18
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 25
+              },
+              "box": {
+                "lost": 17
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          }
+        ]
+      },
+      "candidateVsExactSolidFourSample": {
+        "groups": {
+          "over": {
+            "kept": 1963
+          }
+        },
+        "leads": {
+          "over": {
+            "kept": 639
+          }
+        },
+        "changedControlMasks": 0,
+        "changedActorMasks": 0,
+        "perPose": [
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 175
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 18
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 127
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 258
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 61
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 139
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 12
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 79
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 174
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 33
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 140
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 12
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 111
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 4
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 210
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 56
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 109
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 68
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 139
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 28
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          }
+        ]
+      },
+      "candidateVsExactSolidSingleSample": {
+        "groups": {
+          "over": {
+            "kept": 1684
+          }
+        },
+        "leads": {
+          "over": {
+            "kept": 572
+          }
+        },
+        "changedControlMasks": 0,
+        "changedActorMasks": 0,
+        "perPose": [
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 155
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 12
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 117
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 234
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 54
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 115
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 60
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 151
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 25
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              2,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              3,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              5,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              false,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              7,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 117
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 89
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              1,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 182
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 43
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              1,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 94
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 10
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 57
+              }
+            }
+          },
+          {
+            "pose": [
+              "cyan",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              false
+            ],
+            "tiers": {
+              "over": {
+                "kept": 124
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              false,
+              true
+            ],
+            "tiers": {
+              "over": {
+                "kept": 25
+              }
+            }
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              false
+            ],
+            "tiers": {}
+          },
+          {
+            "pose": [
+              "amber",
+              8,
+              8,
+              true,
+              true
+            ],
+            "tiers": {}
+          }
+        ]
+      },
+      "edgeTest": {
+        "remainingCentreTests": {},
+        "residualAlpha": {},
+        "nonBoxSubsamplesPerResidual": {},
+        "lostClearCentres": {
+          "clearCentresLost": 2,
+          "edgeStraddlesBox": 2,
+          "atLeastOneSampleInBox": 2,
+          "partialAlphaBefore": 2,
+          "removedAlphaAtMostBoxSampleCount": 2
+        }
+      },
+      "directGpuCoverage": {
+        "samples": 4,
+        "subpixelCoordinateBits": 4,
+        "counts": {
+          "clearCentresLost": 2,
+          "lostCentresOnMixedCoverageEdge": 2,
+          "priorAlphaFitsRoofCoveredSamples": 2
+        },
+        "gpuOpenAlphaForResiduals": {},
+        "anyVisibleActorExceededNominalBoxOpenCoverage": [],
+        "method": "In a separate four-sample WebGL framebuffer, draw the exact opaque 2.45 \u00d7 1.30 \u00d7 0.95 m server box to depth, then a full-viewport opaque plane at the target centre depth. The resolved alpha gives the fraction of the pixel genuinely visible beyond the solid on this rasterizer. Compare it to the original actor alpha at every visible pixel."
+      },
+      "analyticSamplePositionPrecision": {
+        "countWithDifferentAlphaCapacityThanUnquantizedProjection": 0,
+        "maximumNearestSampleDistanceFromAnalyticRoofPixels": 0,
+        "guaranteedSubpixelCoordBits": 4,
+        "explanation": "The unsnapped analytical projection and measured sample bins approximate coverage at the rasterized triangle edge. The separate depth-only GPU solid provides the coverage bound on the actual rasterizer."
+      }
+    }
+  ],
+  "conclusion": "At 360\u00d7204, every one of the 103 visible centre-intersecting pixel footprints crosses the roof boundary. Direct four-sample GPU depth coverage leaves one or two samples open in each of those pixels; all actor alphas are within those capacities. At 800\u00d7450, zero visible pixel centres intersect the solid. Disabling MSAA removes all centre-intersecting residuals at both sizes and preserves every previously visible above-roof centre. The actual baffle and a filled server-size cuboid have identical actor and control masks at both sample settings and resolutions."
+}

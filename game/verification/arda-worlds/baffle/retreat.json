@@ -1,0 +1,6284 @@
+{
+  "world": "stockholm",
+  "roles": "cyan 7 and amber 5",
+  "fixedHz": 60,
+  "method": "Use each publication\u0027s own DLL. Two normal grounded racers reproduce the standing first contact en route to both opposite deck marks. Their grounded bodies and loadouts enter a real classic room, retaining race velocity in the autonomous duels. At contact a fresh bot mind takes over, using the native decision, route, aim, attack and damage logic. Time zero is the handover. Healthy autonomous duels, controlled 55-HP cyan autonomous duels, and a 55-HP cyan control against an immobile amber are separate. The low-health condition uses native AbsorbPulse before the handover with no room shot or impact attributed to it. For the stationary control only, zero the amber body\u0027s inherited velocity at its grounded contact coordinates and hold zero input. Record maximum drift until the first respawn.",
+  "evidence": "Record state before each native decision and actual mind, route destination and held cover afterward. At an eligible decision, independently query CoverNear on the same pre-move bodies. Record first screened torso and aimed pulse on the current line, physical travel, actual sequence increments, server impact, respawn and return to movement. Horizontal movement of at least 0.5 m on the same spawn is recovery; respawn jumps are excluded. Stuck recovery is the native route\u0027s avoid-cell signal. The signed withdrawal keeps amber frozen and is an externally steered comparison, never an input to the autonomous decisions.",
+  "limits": "Marks describe the inbound race. Once handed over the bots choose their own goals. These controlled round clocks do not reconstruct the private decision history of previous elapsed-time matches or human choices. Recovering movement and healing are different measurements.",
+  "before": {
+    "mapRevision": "c9cc352abb64e9aafc9e9589830a0c3c3a753110a2947bf6ca2bb3b7b7390b69",
+    "serverSha256": "384ae93597d6fb114a82aeccf172f671ce2c59868cef1a4858e9eb903f476a0c",
+    "cases": [
+      {
+        "stationaryControlDriftMetres": null,
+        "cyanMark": "A",
+        "branch": "healthy-duel",
+        "initial": {
+          "tick": 210,
+          "cyanXZ": [
+            -6.3341,
+            -20.7895
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ],
+          "cyanHp": 100,
+          "cyanArmor": 50,
+          "availableWithin6": [
+            -10.8,
+            -20.4
+          ]
+        },
+        "observedTicks": 2470,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "healthy-patrol",
+          "range": 13.145,
+          "hp": 100,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7895
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "decisions": 82,
+        "counts": {
+          "healthy-patrol": 27,
+          "patrol-no-opponent": 41,
+          "selected-cover": 5,
+          "held-cover": 9
+        },
+        "coverSearch": 5,
+        "coverMiss": 0,
+        "firstSearch": {
+          "t": 745,
+          "reason": "selected-cover",
+          "range": 6.657,
+          "hp": 50,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -8,
+            -9.6
+          ],
+          "mindCoverXZ": [
+            -8,
+            -9.6
+          ],
+          "routeDestinationXZ": [
+            -8,
+            -9.6
+          ],
+          "patrolIndex": 1,
+          "newPlan": true,
+          "cyanXZ": [
+            -8.7065,
+            -8.8267
+          ],
+          "amberXZ": [
+            -12.7516,
+            -14.1143
+          ]
+        },
+        "firstCoverSelectedTick": 745,
+        "firstCoverArrivalTick": 1469,
+        "firstScreenedTick": 48,
+        "reopenedTick": 197,
+        "firstHalfMetreTick": 32,
+        "firstCyanShotTick": 704,
+        "firstAmberShotTick": 686,
+        "cyanShots": 6,
+        "amberShots": 9,
+        "firstImpact": {
+          "t": 686,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -9.6149,
+            1.21,
+            -8.099
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": {
+          "t": 686,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -9.6149,
+            1.21,
+            -8.099
+          ],
+          "outcome": "hit"
+        },
+        "recoveryAfterImpactTick": 718,
+        "firstRespawnTick": 786,
+        "recoveredAfterRespawnTick": 817,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 9,
+        "cyanTravelMetres": 116.147,
+        "wallContacts": 0,
+        "cyanImpacts": 6,
+        "amberImpacts": 9,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "healthy-patrol",
+            "range": 13.145,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.3341,
+              -20.7895
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "healthy-patrol",
+            "range": 12.357,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.6467,
+              -20.4105
+            ],
+            "amberXZ": [
+              5.707,
+              -20.145
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "patrol-no-opponent",
+            "range": 12.619,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.8249,
+              -18.4987
+            ],
+            "amberXZ": [
+              5.5984,
+              -20.7138
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "patrol-no-opponent",
+            "range": 13.298,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.8173,
+              -15.3987
+            ],
+            "amberXZ": [
+              5.206,
+              -21.0791
+            ]
+          },
+          {
+            "t": 249,
+            "reason": "healthy-patrol",
+            "range": 13.522,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -9.8296,
+              -8.0085
+            ],
+            "amberXZ": [
+              -5.4641,
+              -20.8067
+            ]
+          },
+          {
+            "t": 280,
+            "reason": "patrol-no-opponent",
+            "range": 14.533,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0242,
+              -6.2008
+            ],
+            "amberXZ": [
+              -5.6053,
+              -20.0459
+            ]
+          },
+          {
+            "t": 590,
+            "reason": "healthy-patrol",
+            "range": 10.08,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0282,
+              -1.6992
+            ],
+            "amberXZ": [
+              -8.1792,
+              -11.6086
+            ]
+          },
+          {
+            "t": 621,
+            "reason": "patrol-no-opponent",
+            "range": 7.967,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0143,
+              -4.7992
+            ],
+            "amberXZ": [
+              -8.4073,
+              -12.6026
+            ]
+          },
+          {
+            "t": 652,
+            "reason": "healthy-patrol",
+            "range": 5.16,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0015,
+              -7.6568
+            ],
+            "amberXZ": [
+              -10.0891,
+              -12.8158
+            ]
+          },
+          {
+            "t": 745,
+            "reason": "selected-cover",
+            "range": 6.657,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -8,
+              -9.6
+            ],
+            "mindCoverXZ": [
+              -8,
+              -9.6
+            ],
+            "routeDestinationXZ": [
+              -8,
+              -9.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -8.7065,
+              -8.8267
+            ],
+            "amberXZ": [
+              -12.7516,
+              -14.1143
+            ]
+          },
+          {
+            "t": 776,
+            "reason": "held-cover",
+            "range": 7.927,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -8,
+              -9.6
+            ],
+            "routeDestinationXZ": [
+              -8,
+              -9.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -8.744,
+              -8.7995
+            ],
+            "amberXZ": [
+              -14.7202,
+              -14.0078
+            ]
+          },
+          {
+            "t": 787,
+            "reason": "healthy-patrol",
+            "range": 5.395,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19
+            ],
+            "amberXZ": [
+              -14.8257,
+              -14.4042
+            ]
+          },
+          {
+            "t": 849,
+            "reason": "patrol-no-opponent",
+            "range": 3.735,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -11.5939,
+              -15.8293
+            ],
+            "amberXZ": [
+              -14.8031,
+              -17.7391
+            ]
+          },
+          {
+            "t": 880,
+            "reason": "healthy-patrol",
+            "range": 3.714,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -11.1018,
+              -15.1926
+            ],
+            "amberXZ": [
+              -14.8004,
+              -14.8517
+            ]
+          },
+          {
+            "t": 942,
+            "reason": "patrol-no-opponent",
+            "range": 4.17,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.7314,
+              -11.0441
+            ],
+            "amberXZ": [
+              -13.7009,
+              -13.9716
+            ]
+          },
+          {
+            "t": 973,
+            "reason": "healthy-patrol",
+            "range": 3.655,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.4119,
+              -10.734
+            ],
+            "amberXZ": [
+              -12.0474,
+              -14.0029
+            ]
+          },
+          {
+            "t": 1004,
+            "reason": "patrol-no-opponent",
+            "range": 6.583,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.3856,
+              -7.9044
+            ],
+            "amberXZ": [
+              -13.2089,
+              -13.8515
+            ]
+          },
+          {
+            "t": 1035,
+            "reason": "healthy-patrol",
+            "range": 8.035,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.3992,
+              -5.7234
+            ],
+            "amberXZ": [
+              -13.2015,
+              -13.2543
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.8962,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        }
+      },
+      {
+        "stationaryControlDriftMetres": null,
+        "cyanMark": "A",
+        "branch": "55hp-duel",
+        "initial": {
+          "tick": 210,
+          "cyanXZ": [
+            -6.3341,
+            -20.7895
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ],
+          "cyanHp": 55,
+          "cyanArmor": 0,
+          "availableWithin6": [
+            -10.8,
+            -20.4
+          ]
+        },
+        "observedTicks": 1854,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "selected-cover",
+          "range": 13.145,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -10.8,
+            -20.4
+          ],
+          "mindCoverXZ": [
+            -10.8,
+            -20.4
+          ],
+          "routeDestinationXZ": [
+            -10.8,
+            -20.4
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7895
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "decisions": 62,
+        "counts": {
+          "selected-cover": 4,
+          "held-cover": 8,
+          "patrol-no-opponent": 32,
+          "healthy-patrol": 18
+        },
+        "coverSearch": 4,
+        "coverMiss": 0,
+        "firstSearch": {
+          "t": 1,
+          "reason": "selected-cover",
+          "range": 13.145,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -10.8,
+            -20.4
+          ],
+          "mindCoverXZ": [
+            -10.8,
+            -20.4
+          ],
+          "routeDestinationXZ": [
+            -10.8,
+            -20.4
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7895
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "firstCoverSelectedTick": 1,
+        "firstCoverArrivalTick": 78,
+        "firstScreenedTick": 98,
+        "reopenedTick": 188,
+        "firstHalfMetreTick": 28,
+        "firstCyanShotTick": 53,
+        "firstAmberShotTick": 48,
+        "cyanShots": 6,
+        "amberShots": 8,
+        "firstImpact": {
+          "t": 48,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -8.6448,
+            1.21,
+            -20.3914
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": {
+          "t": 48,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -8.6448,
+            1.21,
+            -20.3914
+          ],
+          "outcome": "hit"
+        },
+        "recoveryAfterImpactTick": 54,
+        "firstRespawnTick": 98,
+        "recoveredAfterRespawnTick": 129,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 9,
+        "cyanTravelMetres": 91.896,
+        "wallContacts": 0,
+        "cyanImpacts": 6,
+        "amberImpacts": 8,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "selected-cover",
+            "range": 13.145,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.3341,
+              -20.7895
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "held-cover",
+            "range": 12.654,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.9451,
+              -20.3847
+            ],
+            "amberXZ": [
+              5.707,
+              -20.145
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "held-cover",
+            "range": 15.82,
+            "hp": 5,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.146,
+              -20.3984
+            ],
+            "amberXZ": [
+              5.671,
+              -20.7072
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "held-cover",
+            "range": 15.968,
+            "hp": 5,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.746,
+              -20.4001
+            ],
+            "amberXZ": [
+              5.2097,
+              -21.0296
+            ]
+          },
+          {
+            "t": 99,
+            "reason": "patrol-no-opponent",
+            "range": 17.334,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19
+            ],
+            "amberXZ": [
+              5.2052,
+              -21.109
+            ]
+          },
+          {
+            "t": 192,
+            "reason": "healthy-patrol",
+            "range": 9.958,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -11.1018,
+              -15.1926
+            ],
+            "amberXZ": [
+              -3.1645,
+              -21.2063
+            ]
+          },
+          {
+            "t": 409,
+            "reason": "patrol-no-opponent",
+            "range": 13.249,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -9.993,
+              -1.8004
+            ],
+            "amberXZ": [
+              -6.8003,
+              -14.6591
+            ]
+          },
+          {
+            "t": 626,
+            "reason": "healthy-patrol",
+            "range": 13.233,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -9.2552,
+              -0.4038
+            ],
+            "amberXZ": [
+              -8.8102,
+              -13.6294
+            ]
+          },
+          {
+            "t": 688,
+            "reason": "selected-cover",
+            "range": 11.937,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -8.8,
+              -0.8
+            ],
+            "mindCoverXZ": [
+              -8.8,
+              -0.8
+            ],
+            "routeDestinationXZ": [
+              -8.8,
+              -0.8
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.0282,
+              -1.6992
+            ],
+            "amberXZ": [
+              -9.342,
+              -13.6163
+            ]
+          },
+          {
+            "t": 719,
+            "reason": "held-cover",
+            "range": 11.201,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -8.8,
+              -0.8
+            ],
+            "routeDestinationXZ": [
+              -8.8,
+              -0.8
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0011,
+              -1.7255
+            ],
+            "amberXZ": [
+              -9.1989,
+              -12.8978
+            ]
+          },
+          {
+            "t": 812,
+            "reason": "patrol-no-opponent",
+            "range": 20.247,
+            "hp": 50,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              -8.8593,
+              -0.7932
+            ],
+            "amberXZ": [
+              5.5732,
+              -14.9933
+            ]
+          },
+          {
+            "t": 1029,
+            "reason": "selected-cover",
+            "range": 14.855,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -5.2,
+              -6.4
+            ],
+            "mindCoverXZ": [
+              -5.2,
+              -6.4
+            ],
+            "routeDestinationXZ": [
+              -5.2,
+              -6.4
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.7984,
+              -6.4568
+            ],
+            "amberXZ": [
+              -4.9828,
+              -21.2007
+            ]
+          },
+          {
+            "t": 1060,
+            "reason": "held-cover",
+            "range": 14.411,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -5.2,
+              -6.4
+            ],
+            "routeDestinationXZ": [
+              -5.2,
+              -6.4
+            ],
+            "patrolIndex": 2,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.3077,
+              -6.4038
+            ],
+            "amberXZ": [
+              -5.299,
+              -20.8149
+            ]
+          },
+          {
+            "t": 1072,
+            "reason": "healthy-patrol",
+            "range": 6.708,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19
+            ],
+            "amberXZ": [
+              -5.539,
+              -20.803
+            ]
+          },
+          {
+            "t": 1258,
+            "reason": "patrol-no-opponent",
+            "range": 19.025,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.4509,
+              -10.7808
+            ],
+            "amberXZ": [
+              8.3,
+              -14
+            ]
+          },
+          {
+            "t": 1661,
+            "reason": "healthy-patrol",
+            "range": 17.824,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0282,
+              -1.6992
+            ],
+            "amberXZ": [
+              -6.679,
+              -19.2059
+            ]
+          },
+          {
+            "t": 1692,
+            "reason": "patrol-no-opponent",
+            "range": 12.708,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0143,
+              -4.7992
+            ],
+            "amberXZ": [
+              -6.8257,
+              -17.101
+            ]
+          },
+          {
+            "t": 1754,
+            "reason": "healthy-patrol",
+            "range": 4.056,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -9.6469,
+              -8.0016
+            ],
+            "amberXZ": [
+              -6.8108,
+              -10.901
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.8962,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        }
+      },
+      {
+        "stationaryControlDriftMetres": 0,
+        "cyanMark": "A",
+        "branch": "55hp-stationary-amber",
+        "initial": {
+          "tick": 210,
+          "cyanXZ": [
+            -6.3341,
+            -20.7895
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ],
+          "cyanHp": 55,
+          "cyanArmor": 0,
+          "availableWithin6": [
+            -10.8,
+            -20.4
+          ]
+        },
+        "observedTicks": 5400,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "selected-cover",
+          "range": 13.145,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -10.8,
+            -20.4
+          ],
+          "mindCoverXZ": [
+            -10.8,
+            -20.4
+          ],
+          "routeDestinationXZ": [
+            -10.8,
+            -20.4
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7895
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "decisions": 175,
+        "counts": {
+          "selected-cover": 4,
+          "held-cover": 12,
+          "patrol-no-opponent": 159
+        },
+        "coverSearch": 4,
+        "coverMiss": 0,
+        "firstSearch": {
+          "t": 1,
+          "reason": "selected-cover",
+          "range": 13.145,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -10.8,
+            -20.4
+          ],
+          "mindCoverXZ": [
+            -10.8,
+            -20.4
+          ],
+          "routeDestinationXZ": [
+            -10.8,
+            -20.4
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7895
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "firstCoverSelectedTick": 1,
+        "firstCoverArrivalTick": 81,
+        "firstScreenedTick": 16,
+        "reopenedTick": 198,
+        "firstHalfMetreTick": 28,
+        "firstCyanShotTick": null,
+        "firstAmberShotTick": null,
+        "cyanShots": 0,
+        "amberShots": 0,
+        "firstImpact": null,
+        "firstCyanImpact": null,
+        "recoveryAfterImpactTick": null,
+        "firstRespawnTick": null,
+        "recoveredAfterRespawnTick": null,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 16,
+        "cyanTravelMetres": 255.582,
+        "wallContacts": 0,
+        "cyanImpacts": 0,
+        "amberImpacts": 0,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "selected-cover",
+            "range": 13.145,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.3341,
+              -20.7895
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "held-cover",
+            "range": 13.734,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.9451,
+              -20.3847
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "held-cover",
+            "range": 16.829,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0407,
+              -20.397
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "held-cover",
+            "range": 17.526,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.7378,
+              -20.3998
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 125,
+            "reason": "patrol-no-opponent",
+            "range": 17.526,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.7378,
+              -20.3998
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 218,
+            "reason": "selected-cover",
+            "range": 12.253,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -5.4395,
+              -20.7881
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 249,
+            "reason": "held-cover",
+            "range": 12.394,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.6011,
+              -20.4466
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 342,
+            "reason": "patrol-no-opponent",
+            "range": 17.532,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.744,
+              -20.3996
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 2202,
+            "reason": "selected-cover",
+            "range": 12.407,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 5,
+            "newPlan": true,
+            "cyanXZ": [
+              -5.5994,
+              -20.7059
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 2233,
+            "reason": "held-cover",
+            "range": 12.983,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 5,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.1935,
+              -20.373
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 2326,
+            "reason": "patrol-no-opponent",
+            "range": 17.531,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 6,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.7431,
+              -20.3997
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 4248,
+            "reason": "selected-cover",
+            "range": 12.399,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 9,
+            "newPlan": true,
+            "cyanXZ": [
+              -5.5993,
+              -20.5828
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 4279,
+            "reason": "held-cover",
+            "range": 13.583,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 9,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.7937,
+              -20.383
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 4372,
+            "reason": "patrol-no-opponent",
+            "range": 17.531,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 10,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.7432,
+              -20.3998
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.8962,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        }
+      },
+      {
+        "stationaryControlDriftMetres": null,
+        "cyanMark": "B",
+        "branch": "healthy-duel",
+        "initial": {
+          "tick": 210,
+          "cyanXZ": [
+            -6.3341,
+            -20.7894
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ],
+          "cyanHp": 100,
+          "cyanArmor": 50,
+          "availableWithin6": [
+            -10.8,
+            -20.4
+          ]
+        },
+        "observedTicks": 2470,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "healthy-patrol",
+          "range": 13.145,
+          "hp": 100,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7894
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "decisions": 82,
+        "counts": {
+          "healthy-patrol": 27,
+          "patrol-no-opponent": 41,
+          "selected-cover": 5,
+          "held-cover": 9
+        },
+        "coverSearch": 5,
+        "coverMiss": 0,
+        "firstSearch": {
+          "t": 745,
+          "reason": "selected-cover",
+          "range": 6.657,
+          "hp": 50,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -8,
+            -9.6
+          ],
+          "mindCoverXZ": [
+            -8,
+            -9.6
+          ],
+          "routeDestinationXZ": [
+            -8,
+            -9.6
+          ],
+          "patrolIndex": 1,
+          "newPlan": true,
+          "cyanXZ": [
+            -8.7065,
+            -8.8267
+          ],
+          "amberXZ": [
+            -12.7516,
+            -14.1143
+          ]
+        },
+        "firstCoverSelectedTick": 745,
+        "firstCoverArrivalTick": 1469,
+        "firstScreenedTick": 48,
+        "reopenedTick": 197,
+        "firstHalfMetreTick": 32,
+        "firstCyanShotTick": 704,
+        "firstAmberShotTick": 686,
+        "cyanShots": 6,
+        "amberShots": 9,
+        "firstImpact": {
+          "t": 686,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -9.6149,
+            1.21,
+            -8.099
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": {
+          "t": 686,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -9.6149,
+            1.21,
+            -8.099
+          ],
+          "outcome": "hit"
+        },
+        "recoveryAfterImpactTick": 718,
+        "firstRespawnTick": 786,
+        "recoveredAfterRespawnTick": 817,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 9,
+        "cyanTravelMetres": 116.147,
+        "wallContacts": 0,
+        "cyanImpacts": 6,
+        "amberImpacts": 9,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "healthy-patrol",
+            "range": 13.145,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.3341,
+              -20.7894
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "healthy-patrol",
+            "range": 12.357,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.6467,
+              -20.4104
+            ],
+            "amberXZ": [
+              5.707,
+              -20.145
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "patrol-no-opponent",
+            "range": 12.619,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.825,
+              -18.4987
+            ],
+            "amberXZ": [
+              5.5984,
+              -20.7138
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "patrol-no-opponent",
+            "range": 13.298,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.8173,
+              -15.3987
+            ],
+            "amberXZ": [
+              5.206,
+              -21.0791
+            ]
+          },
+          {
+            "t": 249,
+            "reason": "healthy-patrol",
+            "range": 13.522,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -9.8296,
+              -8.0085
+            ],
+            "amberXZ": [
+              -5.4641,
+              -20.8067
+            ]
+          },
+          {
+            "t": 280,
+            "reason": "patrol-no-opponent",
+            "range": 14.533,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0242,
+              -6.2008
+            ],
+            "amberXZ": [
+              -5.6053,
+              -20.0459
+            ]
+          },
+          {
+            "t": 590,
+            "reason": "healthy-patrol",
+            "range": 10.08,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0282,
+              -1.6992
+            ],
+            "amberXZ": [
+              -8.1792,
+              -11.6086
+            ]
+          },
+          {
+            "t": 621,
+            "reason": "patrol-no-opponent",
+            "range": 7.967,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0143,
+              -4.7992
+            ],
+            "amberXZ": [
+              -8.4073,
+              -12.6026
+            ]
+          },
+          {
+            "t": 652,
+            "reason": "healthy-patrol",
+            "range": 5.16,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0015,
+              -7.6568
+            ],
+            "amberXZ": [
+              -10.0891,
+              -12.8158
+            ]
+          },
+          {
+            "t": 745,
+            "reason": "selected-cover",
+            "range": 6.657,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -8,
+              -9.6
+            ],
+            "mindCoverXZ": [
+              -8,
+              -9.6
+            ],
+            "routeDestinationXZ": [
+              -8,
+              -9.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -8.7065,
+              -8.8267
+            ],
+            "amberXZ": [
+              -12.7516,
+              -14.1143
+            ]
+          },
+          {
+            "t": 776,
+            "reason": "held-cover",
+            "range": 7.927,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -8,
+              -9.6
+            ],
+            "routeDestinationXZ": [
+              -8,
+              -9.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -8.744,
+              -8.7995
+            ],
+            "amberXZ": [
+              -14.7202,
+              -14.0078
+            ]
+          },
+          {
+            "t": 787,
+            "reason": "healthy-patrol",
+            "range": 5.395,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19
+            ],
+            "amberXZ": [
+              -14.8257,
+              -14.4042
+            ]
+          },
+          {
+            "t": 849,
+            "reason": "patrol-no-opponent",
+            "range": 3.735,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -11.5939,
+              -15.8293
+            ],
+            "amberXZ": [
+              -14.8031,
+              -17.7391
+            ]
+          },
+          {
+            "t": 880,
+            "reason": "healthy-patrol",
+            "range": 3.714,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -11.1018,
+              -15.1926
+            ],
+            "amberXZ": [
+              -14.8004,
+              -14.8517
+            ]
+          },
+          {
+            "t": 942,
+            "reason": "patrol-no-opponent",
+            "range": 4.17,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.7314,
+              -11.0441
+            ],
+            "amberXZ": [
+              -13.7009,
+              -13.9716
+            ]
+          },
+          {
+            "t": 973,
+            "reason": "healthy-patrol",
+            "range": 3.655,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.4119,
+              -10.734
+            ],
+            "amberXZ": [
+              -12.0474,
+              -14.0029
+            ]
+          },
+          {
+            "t": 1004,
+            "reason": "patrol-no-opponent",
+            "range": 6.583,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.3856,
+              -7.9044
+            ],
+            "amberXZ": [
+              -13.2089,
+              -13.8515
+            ]
+          },
+          {
+            "t": 1035,
+            "reason": "healthy-patrol",
+            "range": 8.035,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.3992,
+              -5.7234
+            ],
+            "amberXZ": [
+              -13.2015,
+              -13.2543
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.896,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        }
+      },
+      {
+        "stationaryControlDriftMetres": null,
+        "cyanMark": "B",
+        "branch": "55hp-duel",
+        "initial": {
+          "tick": 210,
+          "cyanXZ": [
+            -6.3341,
+            -20.7894
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ],
+          "cyanHp": 55,
+          "cyanArmor": 0,
+          "availableWithin6": [
+            -10.8,
+            -20.4
+          ]
+        },
+        "observedTicks": 1854,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "selected-cover",
+          "range": 13.145,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -10.8,
+            -20.4
+          ],
+          "mindCoverXZ": [
+            -10.8,
+            -20.4
+          ],
+          "routeDestinationXZ": [
+            -10.8,
+            -20.4
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7894
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "decisions": 62,
+        "counts": {
+          "selected-cover": 4,
+          "held-cover": 8,
+          "patrol-no-opponent": 32,
+          "healthy-patrol": 18
+        },
+        "coverSearch": 4,
+        "coverMiss": 0,
+        "firstSearch": {
+          "t": 1,
+          "reason": "selected-cover",
+          "range": 13.145,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -10.8,
+            -20.4
+          ],
+          "mindCoverXZ": [
+            -10.8,
+            -20.4
+          ],
+          "routeDestinationXZ": [
+            -10.8,
+            -20.4
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7894
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "firstCoverSelectedTick": 1,
+        "firstCoverArrivalTick": 78,
+        "firstScreenedTick": 98,
+        "reopenedTick": 188,
+        "firstHalfMetreTick": 28,
+        "firstCyanShotTick": 53,
+        "firstAmberShotTick": 48,
+        "cyanShots": 6,
+        "amberShots": 8,
+        "firstImpact": {
+          "t": 48,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -8.6449,
+            1.21,
+            -20.3913
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": {
+          "t": 48,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -8.6449,
+            1.21,
+            -20.3913
+          ],
+          "outcome": "hit"
+        },
+        "recoveryAfterImpactTick": 54,
+        "firstRespawnTick": 98,
+        "recoveredAfterRespawnTick": 129,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 9,
+        "cyanTravelMetres": 91.896,
+        "wallContacts": 0,
+        "cyanImpacts": 6,
+        "amberImpacts": 8,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "selected-cover",
+            "range": 13.145,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.3341,
+              -20.7894
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "held-cover",
+            "range": 12.654,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.9452,
+              -20.3845
+            ],
+            "amberXZ": [
+              5.707,
+              -20.145
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "held-cover",
+            "range": 15.82,
+            "hp": 5,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.1461,
+              -20.3984
+            ],
+            "amberXZ": [
+              5.671,
+              -20.7072
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "held-cover",
+            "range": 15.968,
+            "hp": 5,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.746,
+              -20.4
+            ],
+            "amberXZ": [
+              5.2097,
+              -21.0296
+            ]
+          },
+          {
+            "t": 99,
+            "reason": "patrol-no-opponent",
+            "range": 17.334,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19
+            ],
+            "amberXZ": [
+              5.2052,
+              -21.109
+            ]
+          },
+          {
+            "t": 192,
+            "reason": "healthy-patrol",
+            "range": 9.958,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -11.1018,
+              -15.1926
+            ],
+            "amberXZ": [
+              -3.1645,
+              -21.2063
+            ]
+          },
+          {
+            "t": 409,
+            "reason": "patrol-no-opponent",
+            "range": 13.249,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -9.993,
+              -1.8004
+            ],
+            "amberXZ": [
+              -6.8003,
+              -14.6591
+            ]
+          },
+          {
+            "t": 626,
+            "reason": "healthy-patrol",
+            "range": 13.233,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -9.2552,
+              -0.4038
+            ],
+            "amberXZ": [
+              -8.8102,
+              -13.6294
+            ]
+          },
+          {
+            "t": 688,
+            "reason": "selected-cover",
+            "range": 11.937,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -8.8,
+              -0.8
+            ],
+            "mindCoverXZ": [
+              -8.8,
+              -0.8
+            ],
+            "routeDestinationXZ": [
+              -8.8,
+              -0.8
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.0282,
+              -1.6992
+            ],
+            "amberXZ": [
+              -9.342,
+              -13.6163
+            ]
+          },
+          {
+            "t": 719,
+            "reason": "held-cover",
+            "range": 11.201,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -8.8,
+              -0.8
+            ],
+            "routeDestinationXZ": [
+              -8.8,
+              -0.8
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0011,
+              -1.7255
+            ],
+            "amberXZ": [
+              -9.1989,
+              -12.8978
+            ]
+          },
+          {
+            "t": 812,
+            "reason": "patrol-no-opponent",
+            "range": 20.247,
+            "hp": 50,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              -8.8593,
+              -0.7932
+            ],
+            "amberXZ": [
+              5.5732,
+              -14.9933
+            ]
+          },
+          {
+            "t": 1029,
+            "reason": "selected-cover",
+            "range": 14.855,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -5.2,
+              -6.4
+            ],
+            "mindCoverXZ": [
+              -5.2,
+              -6.4
+            ],
+            "routeDestinationXZ": [
+              -5.2,
+              -6.4
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.7984,
+              -6.4568
+            ],
+            "amberXZ": [
+              -4.9828,
+              -21.2007
+            ]
+          },
+          {
+            "t": 1060,
+            "reason": "held-cover",
+            "range": 14.411,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -5.2,
+              -6.4
+            ],
+            "routeDestinationXZ": [
+              -5.2,
+              -6.4
+            ],
+            "patrolIndex": 2,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.3077,
+              -6.4038
+            ],
+            "amberXZ": [
+              -5.299,
+              -20.8149
+            ]
+          },
+          {
+            "t": 1072,
+            "reason": "healthy-patrol",
+            "range": 6.708,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19
+            ],
+            "amberXZ": [
+              -5.539,
+              -20.803
+            ]
+          },
+          {
+            "t": 1258,
+            "reason": "patrol-no-opponent",
+            "range": 19.025,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.4509,
+              -10.7808
+            ],
+            "amberXZ": [
+              8.3,
+              -14
+            ]
+          },
+          {
+            "t": 1661,
+            "reason": "healthy-patrol",
+            "range": 17.824,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0282,
+              -1.6992
+            ],
+            "amberXZ": [
+              -6.679,
+              -19.2059
+            ]
+          },
+          {
+            "t": 1692,
+            "reason": "patrol-no-opponent",
+            "range": 12.708,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0143,
+              -4.7992
+            ],
+            "amberXZ": [
+              -6.8257,
+              -17.101
+            ]
+          },
+          {
+            "t": 1754,
+            "reason": "healthy-patrol",
+            "range": 4.056,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -9.6469,
+              -8.0016
+            ],
+            "amberXZ": [
+              -6.8108,
+              -10.901
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.896,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        }
+      },
+      {
+        "stationaryControlDriftMetres": 0,
+        "cyanMark": "B",
+        "branch": "55hp-stationary-amber",
+        "initial": {
+          "tick": 210,
+          "cyanXZ": [
+            -6.3341,
+            -20.7894
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ],
+          "cyanHp": 55,
+          "cyanArmor": 0,
+          "availableWithin6": [
+            -10.8,
+            -20.4
+          ]
+        },
+        "observedTicks": 5400,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "selected-cover",
+          "range": 13.145,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -10.8,
+            -20.4
+          ],
+          "mindCoverXZ": [
+            -10.8,
+            -20.4
+          ],
+          "routeDestinationXZ": [
+            -10.8,
+            -20.4
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7894
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "decisions": 175,
+        "counts": {
+          "selected-cover": 4,
+          "held-cover": 12,
+          "patrol-no-opponent": 159
+        },
+        "coverSearch": 4,
+        "coverMiss": 0,
+        "firstSearch": {
+          "t": 1,
+          "reason": "selected-cover",
+          "range": 13.145,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -10.8,
+            -20.4
+          ],
+          "mindCoverXZ": [
+            -10.8,
+            -20.4
+          ],
+          "routeDestinationXZ": [
+            -10.8,
+            -20.4
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.3341,
+            -20.7894
+          ],
+          "amberXZ": [
+            6.7804,
+            -19.8902
+          ]
+        },
+        "firstCoverSelectedTick": 1,
+        "firstCoverArrivalTick": 81,
+        "firstScreenedTick": 16,
+        "reopenedTick": 198,
+        "firstHalfMetreTick": 28,
+        "firstCyanShotTick": null,
+        "firstAmberShotTick": null,
+        "cyanShots": 0,
+        "amberShots": 0,
+        "firstImpact": null,
+        "firstCyanImpact": null,
+        "recoveryAfterImpactTick": null,
+        "firstRespawnTick": null,
+        "recoveredAfterRespawnTick": null,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 16,
+        "cyanTravelMetres": 255.581,
+        "wallContacts": 0,
+        "cyanImpacts": 0,
+        "amberImpacts": 0,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "selected-cover",
+            "range": 13.145,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.3341,
+              -20.7894
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "held-cover",
+            "range": 13.734,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.9452,
+              -20.3845
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "held-cover",
+            "range": 16.829,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0407,
+              -20.3969
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "held-cover",
+            "range": 17.526,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.7378,
+              -20.3997
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 125,
+            "reason": "patrol-no-opponent",
+            "range": 17.526,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.7378,
+              -20.3997
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 218,
+            "reason": "selected-cover",
+            "range": 12.253,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -5.4395,
+              -20.7881
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 249,
+            "reason": "held-cover",
+            "range": 12.394,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.6011,
+              -20.4466
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 342,
+            "reason": "patrol-no-opponent",
+            "range": 17.532,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.744,
+              -20.3996
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 2202,
+            "reason": "selected-cover",
+            "range": 12.407,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 5,
+            "newPlan": true,
+            "cyanXZ": [
+              -5.5994,
+              -20.7059
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 2233,
+            "reason": "held-cover",
+            "range": 12.983,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 5,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.1935,
+              -20.373
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 2326,
+            "reason": "patrol-no-opponent",
+            "range": 17.531,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 6,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.7431,
+              -20.3997
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 4248,
+            "reason": "selected-cover",
+            "range": 12.399,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -20.4
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 9,
+            "newPlan": true,
+            "cyanXZ": [
+              -5.5993,
+              -20.5828
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 4279,
+            "reason": "held-cover",
+            "range": 13.583,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -20.4
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -20.4
+            ],
+            "patrolIndex": 9,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.7937,
+              -20.383
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          },
+          {
+            "t": 4372,
+            "reason": "patrol-no-opponent",
+            "range": 17.531,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 10,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.7432,
+              -20.3998
+            ],
+            "amberXZ": [
+              6.7804,
+              -19.8902
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.4
+          ],
+          "actualXZ": [
+            -10.798,
+            -20.4
+          ],
+          "straightMetres": 4.4829,
+          "walkedMetres": 4.896,
+          "firstScreenedTicks": 16,
+          "travelTicks": 114
+        }
+      }
+    ]
+  },
+  "after": {
+    "mapRevision": "d1018c086531b7d57a561b5a8495b87341b168eb9280e643875cd1999534be6a",
+    "serverSha256": "a5565c3a9a19261901a7d174a80d8215038e90fcc3b0f62cba091c46fd6b9785",
+    "cases": [
+      {
+        "stationaryControlDriftMetres": null,
+        "cyanMark": "A",
+        "branch": "healthy-duel",
+        "initial": {
+          "tick": 274,
+          "cyanXZ": [
+            -1.2562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3946,
+            -19.7548
+          ],
+          "cyanHp": 100,
+          "cyanArmor": 50,
+          "availableWithin6": null
+        },
+        "observedTicks": 1282,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "healthy-patrol",
+          "range": 7.722,
+          "hp": 100,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -1.2562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3946,
+            -19.7548
+          ]
+        },
+        "decisions": 43,
+        "counts": {
+          "healthy-patrol": 14,
+          "patrol-no-opponent": 24,
+          "selected-cover": 3,
+          "held-cover": 2
+        },
+        "coverSearch": 3,
+        "coverMiss": 0,
+        "firstSearch": {
+          "t": 311,
+          "reason": "selected-cover",
+          "range": 11.31,
+          "hp": 50,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -8.8,
+            -9.2
+          ],
+          "mindCoverXZ": [
+            -8.8,
+            -9.2
+          ],
+          "routeDestinationXZ": [
+            -8.8,
+            -9.2
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -7.2093,
+            -8.3804
+          ],
+          "amberXZ": [
+            -6.4829,
+            -19.6674
+          ]
+        },
+        "firstCoverSelectedTick": 311,
+        "firstCoverArrivalTick": null,
+        "firstScreenedTick": 8,
+        "reopenedTick": 47,
+        "firstHalfMetreTick": 11,
+        "firstCyanShotTick": 270,
+        "firstAmberShotTick": 251,
+        "cyanShots": 5,
+        "amberShots": 9,
+        "firstImpact": {
+          "t": 251,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -6.709,
+            1.21,
+            -11.6048
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": {
+          "t": 251,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -6.709,
+            1.21,
+            -11.6048
+          ],
+          "outcome": "hit"
+        },
+        "recoveryAfterImpactTick": 264,
+        "firstRespawnTick": 351,
+        "recoveredAfterRespawnTick": 367,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 7,
+        "cyanTravelMetres": 63.631,
+        "wallContacts": 0,
+        "cyanImpacts": 5,
+        "amberImpacts": 9,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "healthy-patrol",
+            "range": 7.722,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -1.2562,
+              -20.8002
+            ],
+            "amberXZ": [
+              6.3946,
+              -19.7548
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "patrol-no-opponent",
+            "range": 9.603,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -3.7562,
+              -20.8001
+            ],
+            "amberXZ": [
+              5.7707,
+              -19.5968
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "healthy-patrol",
+            "range": 11.143,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.5478,
+              -20.7959
+            ],
+            "amberXZ": [
+              5.5938,
+              -20.6435
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "patrol-no-opponent",
+            "range": 11.065,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.6035,
+              -18.6445
+            ],
+            "amberXZ": [
+              5.2106,
+              -20.9862
+            ]
+          },
+          {
+            "t": 218,
+            "reason": "healthy-patrol",
+            "range": 8.993,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.4036,
+              -12.3138
+            ],
+            "amberXZ": [
+              -5.0269,
+              -21.2005
+            ]
+          },
+          {
+            "t": 311,
+            "reason": "selected-cover",
+            "range": 11.31,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -8.8,
+              -9.2
+            ],
+            "mindCoverXZ": [
+              -8.8,
+              -9.2
+            ],
+            "routeDestinationXZ": [
+              -8.8,
+              -9.2
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -7.2093,
+              -8.3804
+            ],
+            "amberXZ": [
+              -6.4829,
+              -19.6674
+            ]
+          },
+          {
+            "t": 342,
+            "reason": "held-cover",
+            "range": 9.343,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -8.8,
+              -9.2
+            ],
+            "routeDestinationXZ": [
+              -8.8,
+              -9.2
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -7.6227,
+              -9.0503
+            ],
+            "amberXZ": [
+              -6.8112,
+              -18.3581
+            ]
+          },
+          {
+            "t": 352,
+            "reason": "healthy-patrol",
+            "range": 5.601,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19.5
+            ],
+            "amberXZ": [
+              -6.8097,
+              -17.3956
+            ]
+          },
+          {
+            "t": 414,
+            "reason": "patrol-no-opponent",
+            "range": 22.317,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -11.0655,
+              -18.8444
+            ],
+            "amberXZ": [
+              10.4394,
+              -12.8788
+            ]
+          },
+          {
+            "t": 1003,
+            "reason": "healthy-patrol",
+            "range": 3.201,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.0015,
+              -7.6568
+            ],
+            "amberXZ": [
+              -6.8001,
+              -7.6574
+            ]
+          },
+          {
+            "t": 1096,
+            "reason": "selected-cover",
+            "range": 3.385,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -9.6,
+              -9.2
+            ],
+            "mindCoverXZ": [
+              -9.6,
+              -9.2
+            ],
+            "routeDestinationXZ": [
+              -9.6,
+              -9.2
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -9.1339,
+              -8.7906
+            ],
+            "amberXZ": [
+              -7.3169,
+              -11.6464
+            ]
+          },
+          {
+            "t": 1127,
+            "reason": "held-cover",
+            "range": 3.072,
+            "hp": 50,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -9.6,
+              -9.2
+            ],
+            "routeDestinationXZ": [
+              -9.6,
+              -9.2
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -9.5851,
+              -8.9605
+            ],
+            "amberXZ": [
+              -8.412,
+              -11.7994
+            ]
+          },
+          {
+            "t": 1133,
+            "reason": "healthy-patrol",
+            "range": 8.096,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19.5
+            ],
+            "amberXZ": [
+              -8.4193,
+              -12.2386
+            ]
+          },
+          {
+            "t": 1257,
+            "reason": "selected-cover",
+            "range": 3.874,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -13.2,
+              -17.6
+            ],
+            "mindCoverXZ": [
+              -13.2,
+              -17.6
+            ],
+            "routeDestinationXZ": [
+              -13.2,
+              -17.6
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.3523,
+              -17.1613
+            ],
+            "amberXZ": [
+              -12.0017,
+              -13.6556
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.8
+          ],
+          "actualXZ": [
+            -10.7981,
+            -20.8
+          ],
+          "straightMetres": 9.5438,
+          "walkedMetres": 9.5419,
+          "firstScreenedTicks": 11,
+          "travelTicks": 146
+        }
+      },
+      {
+        "stationaryControlDriftMetres": null,
+        "cyanMark": "A",
+        "branch": "55hp-duel",
+        "initial": {
+          "tick": 274,
+          "cyanXZ": [
+            -1.2562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3946,
+            -19.7548
+          ],
+          "cyanHp": 55,
+          "cyanArmor": 0,
+          "availableWithin6": null
+        },
+        "observedTicks": 1100,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "no-cover-fallback",
+          "range": 7.722,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -1.2562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3946,
+            -19.7548
+          ]
+        },
+        "decisions": 37,
+        "counts": {
+          "no-cover-fallback": 1,
+          "patrol-no-opponent": 18,
+          "selected-cover": 4,
+          "held-cover": 6,
+          "healthy-patrol": 8
+        },
+        "coverSearch": 5,
+        "coverMiss": 1,
+        "firstSearch": {
+          "t": 1,
+          "reason": "no-cover-fallback",
+          "range": 7.722,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -1.2562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3946,
+            -19.7548
+          ]
+        },
+        "firstCoverSelectedTick": 63,
+        "firstCoverArrivalTick": 1072,
+        "firstScreenedTick": 8,
+        "reopenedTick": 47,
+        "firstHalfMetreTick": 11,
+        "firstCyanShotTick": 275,
+        "firstAmberShotTick": 106,
+        "cyanShots": 3,
+        "amberShots": 8,
+        "firstImpact": {
+          "t": 106,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -6.0096,
+            1.21,
+            -19.9779
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": {
+          "t": 106,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -6.0096,
+            1.21,
+            -19.9779
+          ],
+          "outcome": "hit"
+        },
+        "recoveryAfterImpactTick": 138,
+        "firstRespawnTick": 222,
+        "recoveredAfterRespawnTick": 238,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 8,
+        "cyanTravelMetres": 52.651,
+        "wallContacts": 0,
+        "cyanImpacts": 3,
+        "amberImpacts": 8,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "no-cover-fallback",
+            "range": 7.722,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -1.2562,
+              -20.8002
+            ],
+            "amberXZ": [
+              6.3946,
+              -19.7548
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "patrol-no-opponent",
+            "range": 9.603,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -3.7562,
+              -20.8001
+            ],
+            "amberXZ": [
+              5.7707,
+              -19.5968
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "selected-cover",
+            "range": 11.143,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -19.2
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -19.2
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -19.2
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -5.5478,
+              -20.7959
+            ],
+            "amberXZ": [
+              5.5938,
+              -20.6435
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "held-cover",
+            "range": 11.135,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -19.2
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -19.2
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.9091,
+              -20.4045
+            ],
+            "amberXZ": [
+              5.2106,
+              -20.9862
+            ]
+          },
+          {
+            "t": 187,
+            "reason": "selected-cover",
+            "range": 6.88,
+            "hp": 5,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -16
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -16
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -16
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -8.9991,
+              -19.1859
+            ],
+            "amberXZ": [
+              -2.4245,
+              -21.2116
+            ]
+          },
+          {
+            "t": 218,
+            "reason": "held-cover",
+            "range": 4.44,
+            "hp": 5,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -16
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -16
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -8.951,
+              -19.2002
+            ],
+            "amberXZ": [
+              -4.9878,
+              -21.2009
+            ]
+          },
+          {
+            "t": 223,
+            "reason": "healthy-patrol",
+            "range": 7.126,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19.5
+            ],
+            "amberXZ": [
+              -5.0801,
+              -21.2005
+            ]
+          },
+          {
+            "t": 347,
+            "reason": "selected-cover",
+            "range": 4.01,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -13.6,
+              -18.8
+            ],
+            "mindCoverXZ": [
+              -13.6,
+              -18.8
+            ],
+            "routeDestinationXZ": [
+              -13.6,
+              -18.8
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.4678,
+              -17.7849
+            ],
+            "amberXZ": [
+              -6.7947,
+              -19.3945
+            ]
+          },
+          {
+            "t": 373,
+            "reason": "healthy-patrol",
+            "range": 5.811,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19.5
+            ],
+            "amberXZ": [
+              -6.8079,
+              -16.8899
+            ]
+          },
+          {
+            "t": 497,
+            "reason": "patrol-no-opponent",
+            "range": 21.137,
+            "hp": 50,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.4446,
+              -17.1354
+            ],
+            "amberXZ": [
+              10.2438,
+              -12.8048
+            ]
+          },
+          {
+            "t": 1024,
+            "reason": "selected-cover",
+            "range": 3.23,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -9.6,
+              -6.8
+            ],
+            "mindCoverXZ": [
+              -9.6,
+              -6.8
+            ],
+            "routeDestinationXZ": [
+              -9.6,
+              -6.8
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.0015,
+              -7.6568
+            ],
+            "amberXZ": [
+              -6.8035,
+              -8.1114
+            ]
+          },
+          {
+            "t": 1055,
+            "reason": "held-cover",
+            "range": 3.227,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -9.6,
+              -6.8
+            ],
+            "routeDestinationXZ": [
+              -9.6,
+              -6.8
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10,
+              -6.8767
+            ],
+            "amberXZ": [
+              -6.8001,
+              -6.4574
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.8
+          ],
+          "actualXZ": [
+            -10.7981,
+            -20.8
+          ],
+          "straightMetres": 9.5438,
+          "walkedMetres": 9.5419,
+          "firstScreenedTicks": 11,
+          "travelTicks": 146
+        }
+      },
+      {
+        "stationaryControlDriftMetres": 0,
+        "cyanMark": "A",
+        "branch": "55hp-stationary-amber",
+        "initial": {
+          "tick": 274,
+          "cyanXZ": [
+            -1.2562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3946,
+            -19.7548
+          ],
+          "cyanHp": 55,
+          "cyanArmor": 0,
+          "availableWithin6": null
+        },
+        "observedTicks": 1851,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "no-cover-fallback",
+          "range": 7.722,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -1.2562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3946,
+            -19.7548
+          ]
+        },
+        "decisions": 60,
+        "counts": {
+          "no-cover-fallback": 10,
+          "patrol-no-opponent": 40,
+          "selected-cover": 3,
+          "held-cover": 7
+        },
+        "coverSearch": 13,
+        "coverMiss": 10,
+        "firstSearch": {
+          "t": 1,
+          "reason": "no-cover-fallback",
+          "range": 7.722,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -1.2562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3946,
+            -19.7548
+          ]
+        },
+        "firstCoverSelectedTick": 1520,
+        "firstCoverArrivalTick": 1709,
+        "firstScreenedTick": 11,
+        "reopenedTick": 1230,
+        "firstHalfMetreTick": 11,
+        "firstCyanShotTick": 1293,
+        "firstAmberShotTick": null,
+        "cyanShots": 9,
+        "amberShots": 0,
+        "firstImpact": {
+          "t": 1293,
+          "shooter": "cyan 7",
+          "victim": "amber 5",
+          "impactXYZ": [
+            6.3946,
+            1.21,
+            -19.7548
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": null,
+        "recoveryAfterImpactTick": null,
+        "firstRespawnTick": null,
+        "recoveredAfterRespawnTick": null,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 5,
+        "cyanTravelMetres": 88.497,
+        "wallContacts": 0,
+        "cyanImpacts": 9,
+        "amberImpacts": 0,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "no-cover-fallback",
+            "range": 7.722,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -1.2562,
+              -20.8002
+            ],
+            "amberXZ": [
+              6.3946,
+              -19.7548
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "patrol-no-opponent",
+            "range": 10.204,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -3.7562,
+              -20.8001
+            ],
+            "amberXZ": [
+              6.3946,
+              -19.7548
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "patrol-no-opponent",
+            "range": 11.988,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.5478,
+              -20.7959
+            ],
+            "amberXZ": [
+              6.3946,
+              -19.7548
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "patrol-no-opponent",
+            "range": 12.049,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.6035,
+              -18.6445
+            ],
+            "amberXZ": [
+              6.3946,
+              -19.7548
+            ]
+          },
+          {
+            "t": 1241,
+            "reason": "no-cover-fallback",
+            "range": 10.4,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -3.9008,
+              -21.2276
+            ],
+            "amberXZ": [
+              6.3946,
+              -19.7548
+            ]
+          },
+          {
+            "t": 1520,
+            "reason": "selected-cover",
+            "range": 5.353,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              13.6,
+              -19.6
+            ],
+            "mindCoverXZ": [
+              13.6,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              8.3537,
+              -17.9043
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1551,
+            "reason": "held-cover",
+            "range": 5.411,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              13.6,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              8.7831,
+              -18.1315
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1644,
+            "reason": "selected-cover",
+            "range": 6.256,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              13.6,
+              -19.6
+            ],
+            "mindCoverXZ": [
+              13.6,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              10.7077,
+              -19.2528
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1675,
+            "reason": "held-cover",
+            "range": 6.677,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              13.6,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              11.3019,
+              -19.6286
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1768,
+            "reason": "patrol-no-opponent",
+            "range": 7.28,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              13.5467,
+              -19.6114
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1799,
+            "reason": "selected-cover",
+            "range": 7.364,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              13.6,
+              -20
+            ],
+            "mindCoverXZ": [
+              13.6,
+              -20
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -20
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              12.7214,
+              -20.0212
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1830,
+            "reason": "held-cover",
+            "range": 7.332,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              13.6,
+              -20
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -20
+            ],
+            "patrolIndex": 2,
+            "newPlan": false,
+            "cyanXZ": [
+              12.68,
+              -20.0008
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.8
+          ],
+          "actualXZ": [
+            -10.7981,
+            -20.8
+          ],
+          "straightMetres": 9.5438,
+          "walkedMetres": 9.5419,
+          "firstScreenedTicks": 11,
+          "travelTicks": 146
+        }
+      },
+      {
+        "stationaryControlDriftMetres": null,
+        "cyanMark": "B",
+        "branch": "healthy-duel",
+        "initial": {
+          "tick": 272,
+          "cyanXZ": [
+            -0.0562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3932,
+            -19.6917
+          ],
+          "cyanHp": 100,
+          "cyanArmor": 50,
+          "availableWithin6": null
+        },
+        "observedTicks": 1414,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "healthy-patrol",
+          "range": 6.544,
+          "hp": 100,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -0.0562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3932,
+            -19.6917
+          ]
+        },
+        "decisions": 47,
+        "counts": {
+          "healthy-patrol": 13,
+          "patrol-no-opponent": 24,
+          "selected-cover": 4,
+          "held-cover": 6
+        },
+        "coverSearch": 4,
+        "coverMiss": 0,
+        "firstSearch": {
+          "t": 280,
+          "reason": "selected-cover",
+          "range": 9.698,
+          "hp": 50,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": [
+            -8.8,
+            -9.6
+          ],
+          "mindCoverXZ": [
+            -8.8,
+            -9.6
+          ],
+          "routeDestinationXZ": [
+            -8.8,
+            -9.6
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -6.7537,
+            -10.3392
+          ],
+          "amberXZ": [
+            -5.6037,
+            -19.9692
+          ]
+        },
+        "firstCoverSelectedTick": 280,
+        "firstCoverArrivalTick": 1001,
+        "firstScreenedTick": 11,
+        "reopenedTick": 46,
+        "firstHalfMetreTick": 11,
+        "firstCyanShotTick": 115,
+        "firstAmberShotTick": 106,
+        "cyanShots": 4,
+        "amberShots": 9,
+        "firstImpact": {
+          "t": 106,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -5.9241,
+            1.21,
+            -20.4038
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": {
+          "t": 106,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -5.9241,
+            1.21,
+            -20.4038
+          ],
+          "outcome": "hit"
+        },
+        "recoveryAfterImpactTick": 118,
+        "firstRespawnTick": 301,
+        "recoveredAfterRespawnTick": 317,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 9,
+        "cyanTravelMetres": 72.934,
+        "wallContacts": 0,
+        "cyanImpacts": 4,
+        "amberImpacts": 9,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "healthy-patrol",
+            "range": 6.544,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -0.0562,
+              -20.8002
+            ],
+            "amberXZ": [
+              6.3932,
+              -19.6917
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "patrol-no-opponent",
+            "range": 8.395,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -2.5562,
+              -20.8001
+            ],
+            "amberXZ": [
+              5.7525,
+              -19.5974
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "healthy-patrol",
+            "range": 10.915,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.3195,
+              -20.8
+            ],
+            "amberXZ": [
+              5.5944,
+              -20.6602
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "healthy-patrol",
+            "range": 10.861,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.6355,
+              -20.4247
+            ],
+            "amberXZ": [
+              5.2095,
+              -21.0092
+            ]
+          },
+          {
+            "t": 125,
+            "reason": "patrol-no-opponent",
+            "range": 9.91,
+            "hp": 100,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.0916,
+              -19.5404
+            ],
+            "amberXZ": [
+              3.6719,
+              -21.2361
+            ]
+          },
+          {
+            "t": 218,
+            "reason": "healthy-patrol",
+            "range": 7.726,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.411,
+              -13.6026
+            ],
+            "amberXZ": [
+              -5.0106,
+              -21.2008
+            ]
+          },
+          {
+            "t": 280,
+            "reason": "selected-cover",
+            "range": 9.698,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -8.8,
+              -9.6
+            ],
+            "mindCoverXZ": [
+              -8.8,
+              -9.6
+            ],
+            "routeDestinationXZ": [
+              -8.8,
+              -9.6
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.7537,
+              -10.3392
+            ],
+            "amberXZ": [
+              -5.6037,
+              -19.9692
+            ]
+          },
+          {
+            "t": 302,
+            "reason": "healthy-patrol",
+            "range": 6.066,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19.5
+            ],
+            "amberXZ": [
+              -5.9341,
+              -19.5793
+            ]
+          },
+          {
+            "t": 426,
+            "reason": "patrol-no-opponent",
+            "range": 21.144,
+            "hp": 50,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -10.4539,
+              -17.1244
+            ],
+            "amberXZ": [
+              10.2438,
+              -12.8048
+            ]
+          },
+          {
+            "t": 953,
+            "reason": "selected-cover",
+            "range": 3.23,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -9.6,
+              -6.8
+            ],
+            "mindCoverXZ": [
+              -9.6,
+              -6.8
+            ],
+            "routeDestinationXZ": [
+              -9.6,
+              -6.8
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.0015,
+              -7.6568
+            ],
+            "amberXZ": [
+              -6.8035,
+              -8.1114
+            ]
+          },
+          {
+            "t": 984,
+            "reason": "held-cover",
+            "range": 3.227,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -9.6,
+              -6.8
+            ],
+            "routeDestinationXZ": [
+              -9.6,
+              -6.8
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -10,
+              -6.8767
+            ],
+            "amberXZ": [
+              -6.8001,
+              -6.4574
+            ]
+          },
+          {
+            "t": 1030,
+            "reason": "healthy-patrol",
+            "range": 11.381,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19.5
+            ],
+            "amberXZ": [
+              -6.8,
+              -9.3769
+            ]
+          },
+          {
+            "t": 1154,
+            "reason": "selected-cover",
+            "range": 5.005,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -13.6,
+              -17.2
+            ],
+            "mindCoverXZ": [
+              -13.6,
+              -17.2
+            ],
+            "routeDestinationXZ": [
+              -13.6,
+              -17.2
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.4152,
+              -17.1574
+            ],
+            "amberXZ": [
+              -8.3943,
+              -12.5789
+            ]
+          },
+          {
+            "t": 1185,
+            "reason": "held-cover",
+            "range": 4.467,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -13.6,
+              -17.2
+            ],
+            "routeDestinationXZ": [
+              -13.6,
+              -17.2
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -11.4989,
+              -17.0231
+            ],
+            "amberXZ": [
+              -9.9963,
+              -12.8163
+            ]
+          },
+          {
+            "t": 1278,
+            "reason": "patrol-no-opponent",
+            "range": 3.554,
+            "hp": 50,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -13.5971,
+              -17.2543
+            ],
+            "amberXZ": [
+              -12.15,
+              -14.0084
+            ]
+          },
+          {
+            "t": 1371,
+            "reason": "selected-cover",
+            "range": 8.394,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -19.6
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              -6.4109,
+              -17.6028
+            ],
+            "amberXZ": [
+              -14.8012,
+              -17.8611
+            ]
+          },
+          {
+            "t": 1402,
+            "reason": "held-cover",
+            "range": 8.181,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -6.6213,
+              -17.5997
+            ],
+            "amberXZ": [
+              -14.8005,
+              -17.7929
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.8
+          ],
+          "actualXZ": [
+            -10.7981,
+            -20.8
+          ],
+          "straightMetres": 10.7438,
+          "walkedMetres": 10.7419,
+          "firstScreenedTicks": 10,
+          "travelTicks": 158
+        }
+      },
+      {
+        "stationaryControlDriftMetres": null,
+        "cyanMark": "B",
+        "branch": "55hp-duel",
+        "initial": {
+          "tick": 272,
+          "cyanXZ": [
+            -0.0562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3932,
+            -19.6917
+          ],
+          "cyanHp": 55,
+          "cyanArmor": 0,
+          "availableWithin6": null
+        },
+        "observedTicks": 456,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "no-cover-fallback",
+          "range": 6.544,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -0.0562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3932,
+            -19.6917
+          ]
+        },
+        "decisions": 16,
+        "counts": {
+          "no-cover-fallback": 1,
+          "patrol-no-opponent": 1,
+          "selected-cover": 3,
+          "held-cover": 3,
+          "healthy-patrol": 8
+        },
+        "coverSearch": 4,
+        "coverMiss": 1,
+        "firstSearch": {
+          "t": 1,
+          "reason": "no-cover-fallback",
+          "range": 6.544,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -0.0562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3932,
+            -19.6917
+          ]
+        },
+        "firstCoverSelectedTick": 63,
+        "firstCoverArrivalTick": null,
+        "firstScreenedTick": 11,
+        "reopenedTick": 46,
+        "firstHalfMetreTick": 11,
+        "firstCyanShotTick": 115,
+        "firstAmberShotTick": 106,
+        "cyanShots": 2,
+        "amberShots": 8,
+        "firstImpact": {
+          "t": 106,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -5.5937,
+            1.21,
+            -20.4759
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": {
+          "t": 106,
+          "shooter": "amber 5",
+          "victim": "cyan 7",
+          "impactXYZ": [
+            -5.5937,
+            1.21,
+            -20.4759
+          ],
+          "outcome": "hit"
+        },
+        "recoveryAfterImpactTick": 118,
+        "firstRespawnTick": 156,
+        "recoveredAfterRespawnTick": 172,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 6,
+        "cyanTravelMetres": 18.288,
+        "wallContacts": 0,
+        "cyanImpacts": 2,
+        "amberImpacts": 8,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "no-cover-fallback",
+            "range": 6.544,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -0.0562,
+              -20.8002
+            ],
+            "amberXZ": [
+              6.3932,
+              -19.6917
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "patrol-no-opponent",
+            "range": 8.395,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -2.5562,
+              -20.8001
+            ],
+            "amberXZ": [
+              5.7525,
+              -19.5974
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "selected-cover",
+            "range": 10.915,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -10.8,
+              -19.2
+            ],
+            "mindCoverXZ": [
+              -10.8,
+              -19.2
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -19.2
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -5.3195,
+              -20.8
+            ],
+            "amberXZ": [
+              5.5944,
+              -20.6602
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "held-cover",
+            "range": 10.775,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              -10.8,
+              -19.2
+            ],
+            "routeDestinationXZ": [
+              -10.8,
+              -19.2
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.5628,
+              -20.7632
+            ],
+            "amberXZ": [
+              5.2095,
+              -21.0092
+            ]
+          },
+          {
+            "t": 157,
+            "reason": "healthy-patrol",
+            "range": 12.594,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19.5
+            ],
+            "amberXZ": [
+              0.4757,
+              -21.2205
+            ]
+          },
+          {
+            "t": 281,
+            "reason": "selected-cover",
+            "range": 6.098,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -13.6,
+              -16.4
+            ],
+            "mindCoverXZ": [
+              -13.6,
+              -16.4
+            ],
+            "routeDestinationXZ": [
+              -13.6,
+              -16.4
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.4782,
+              -16.9298
+            ],
+            "amberXZ": [
+              -5.6018,
+              -20.5913
+            ]
+          },
+          {
+            "t": 307,
+            "reason": "healthy-patrol",
+            "range": 6.364,
+            "hp": 100,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -12,
+              -19.5
+            ],
+            "amberXZ": [
+              -5.6376,
+              -19.6205
+            ]
+          },
+          {
+            "t": 431,
+            "reason": "selected-cover",
+            "range": 5.539,
+            "hp": 50,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              -13.6,
+              -17.2
+            ],
+            "mindCoverXZ": [
+              -13.6,
+              -17.2
+            ],
+            "routeDestinationXZ": [
+              -13.6,
+              -17.2
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -10.3811,
+              -17.001
+            ],
+            "amberXZ": [
+              -6.7587,
+              -12.8113
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.8
+          ],
+          "actualXZ": [
+            -10.7981,
+            -20.8
+          ],
+          "straightMetres": 10.7438,
+          "walkedMetres": 10.7419,
+          "firstScreenedTicks": 10,
+          "travelTicks": 158
+        }
+      },
+      {
+        "stationaryControlDriftMetres": 0,
+        "cyanMark": "B",
+        "branch": "55hp-stationary-amber",
+        "initial": {
+          "tick": 272,
+          "cyanXZ": [
+            -0.0562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3932,
+            -19.6917
+          ],
+          "cyanHp": 55,
+          "cyanArmor": 0,
+          "availableWithin6": null
+        },
+        "observedTicks": 2037,
+        "phase": "finished",
+        "initialDecision": {
+          "t": 1,
+          "reason": "no-cover-fallback",
+          "range": 6.544,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -0.0562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3932,
+            -19.6917
+          ]
+        },
+        "decisions": 66,
+        "counts": {
+          "no-cover-fallback": 9,
+          "patrol-no-opponent": 43,
+          "selected-cover": 4,
+          "held-cover": 10
+        },
+        "coverSearch": 13,
+        "coverMiss": 9,
+        "firstSearch": {
+          "t": 1,
+          "reason": "no-cover-fallback",
+          "range": 6.544,
+          "hp": 55,
+          "reloading": false,
+          "acquired": true,
+          "queryXZ": null,
+          "mindCoverXZ": null,
+          "routeDestinationXZ": [
+            -6.91,
+            0.62
+          ],
+          "patrolIndex": 0,
+          "newPlan": true,
+          "cyanXZ": [
+            -0.0562,
+            -20.8002
+          ],
+          "amberXZ": [
+            6.3932,
+            -19.6917
+          ]
+        },
+        "firstCoverSelectedTick": 1551,
+        "firstCoverArrivalTick": 1733,
+        "firstScreenedTick": 10,
+        "reopenedTick": 1280,
+        "firstHalfMetreTick": 11,
+        "firstCyanShotTick": 1355,
+        "firstAmberShotTick": null,
+        "cyanShots": 9,
+        "amberShots": 0,
+        "firstImpact": {
+          "t": 1355,
+          "shooter": "cyan 7",
+          "victim": "amber 5",
+          "impactXYZ": [
+            6.3932,
+            1.21,
+            -19.6917
+          ],
+          "outcome": "hit"
+        },
+        "firstCyanImpact": null,
+        "recoveryAfterImpactTick": null,
+        "firstRespawnTick": null,
+        "recoveredAfterRespawnTick": null,
+        "firstStuckRecoveryTick": null,
+        "halfMetreAfterStuckTick": null,
+        "plans": 7,
+        "cyanTravelMetres": 94.876,
+        "wallContacts": 0,
+        "cyanImpacts": 9,
+        "amberImpacts": 0,
+        "decisionExamples": [
+          {
+            "t": 1,
+            "reason": "no-cover-fallback",
+            "range": 6.544,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": true,
+            "cyanXZ": [
+              -0.0562,
+              -20.8002
+            ],
+            "amberXZ": [
+              6.3932,
+              -19.6917
+            ]
+          },
+          {
+            "t": 32,
+            "reason": "patrol-no-opponent",
+            "range": 9.018,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -2.5562,
+              -20.8001
+            ],
+            "amberXZ": [
+              6.3932,
+              -19.6917
+            ]
+          },
+          {
+            "t": 63,
+            "reason": "patrol-no-opponent",
+            "range": 11.765,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.3195,
+              -20.8
+            ],
+            "amberXZ": [
+              6.3932,
+              -19.6917
+            ]
+          },
+          {
+            "t": 94,
+            "reason": "patrol-no-opponent",
+            "range": 12.051,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.91,
+              0.62
+            ],
+            "patrolIndex": 0,
+            "newPlan": false,
+            "cyanXZ": [
+              -5.6355,
+              -20.4247
+            ],
+            "amberXZ": [
+              6.3932,
+              -19.6917
+            ]
+          },
+          {
+            "t": 1303,
+            "reason": "no-cover-fallback",
+            "range": 7.354,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              10,
+              -11
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              -0.8008,
+              -21.2193
+            ],
+            "amberXZ": [
+              6.3932,
+              -19.6917
+            ]
+          },
+          {
+            "t": 1551,
+            "reason": "selected-cover",
+            "range": 5.312,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              13.6,
+              -19.6
+            ],
+            "mindCoverXZ": [
+              13.6,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": true,
+            "cyanXZ": [
+              8.38,
+              -17.8703
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1582,
+            "reason": "held-cover",
+            "range": 5.358,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              13.6,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              8.7203,
+              -18.0533
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1675,
+            "reason": "selected-cover",
+            "range": 6.212,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              13.6,
+              -19.6
+            ],
+            "mindCoverXZ": [
+              13.6,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              10.7497,
+              -19.2069
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1706,
+            "reason": "held-cover",
+            "range": 6.875,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              13.6,
+              -19.6
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -19.6
+            ],
+            "patrolIndex": 1,
+            "newPlan": false,
+            "cyanXZ": [
+              12.002,
+              -19.7094
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1799,
+            "reason": "patrol-no-opponent",
+            "range": 7.272,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -6.8,
+              -6.3
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              13.5438,
+              -19.6039
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1830,
+            "reason": "selected-cover",
+            "range": 7.362,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              13.6,
+              -20
+            ],
+            "mindCoverXZ": [
+              13.6,
+              -20
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -20
+            ],
+            "patrolIndex": 2,
+            "newPlan": true,
+            "cyanXZ": [
+              12.7215,
+              -20.0184
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1861,
+            "reason": "held-cover",
+            "range": 7.332,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              13.6,
+              -20
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -20
+            ],
+            "patrolIndex": 2,
+            "newPlan": false,
+            "cyanXZ": [
+              12.68,
+              -20.0007
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1954,
+            "reason": "patrol-no-opponent",
+            "range": 7.78,
+            "hp": 55,
+            "reloading": false,
+            "acquired": false,
+            "queryXZ": null,
+            "mindCoverXZ": null,
+            "routeDestinationXZ": [
+              -14.85,
+              -17.85
+            ],
+            "patrolIndex": 3,
+            "newPlan": true,
+            "cyanXZ": [
+              13.5898,
+              -20.1401
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 1985,
+            "reason": "selected-cover",
+            "range": 7.082,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": [
+              13.6,
+              -20
+            ],
+            "mindCoverXZ": [
+              13.6,
+              -20
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -20
+            ],
+            "patrolIndex": 3,
+            "newPlan": true,
+            "cyanXZ": [
+              11.7152,
+              -19.9765
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          },
+          {
+            "t": 2016,
+            "reason": "held-cover",
+            "range": 7.252,
+            "hp": 55,
+            "reloading": false,
+            "acquired": true,
+            "queryXZ": null,
+            "mindCoverXZ": [
+              13.6,
+              -20
+            ],
+            "routeDestinationXZ": [
+              13.6,
+              -20
+            ],
+            "patrolIndex": 3,
+            "newPlan": false,
+            "cyanXZ": [
+              12.4151,
+              -19.995
+            ],
+            "amberXZ": [
+              10.5,
+              -13
+            ]
+          }
+        ],
+        "controlledWithdrawal": {
+          "goalXZ": [
+            -10.8,
+            -20.8
+          ],
+          "actualXZ": [
+            -10.7981,
+            -20.8
+          ],
+          "straightMetres": 10.7438,
+          "walkedMetres": 10.7419,
+          "firstScreenedTicks": 10,
+          "travelTicks": 158
+        }
+      }
+    ]
+  }
+}

@@ -55,6 +55,7 @@ internal static class EncounterChecks
             "saffron-tideworks" => "Saffron Tideworks",
             "reedline-conservatory" => "Reedline Conservatory",
             "tideglass-works" => "Tideglass Works",
+            "observatory" => "Parallax",
             "opal-viaduct" => "Opal Viaduct",
             "salt-archive" => "Salt Archive",
             null => "",

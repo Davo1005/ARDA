@@ -38,6 +38,7 @@ CAPTURE = """async ({world,poses,canvas,updated})=>{
     if(!canvas){gpu.setScene(next,world);gpu.lastView=null;gpu.stillReady=false;}
   }
   /* TAGS */
+  if(tags.length>7)throw Error('RGB feature pass supports at most seven IDs');
   function tint(coded){
     const materials={...s.materials};
     for(const [i,name] of tags.entries()){
@@ -148,9 +149,21 @@ def cover_checks(pages, info, pairs, edges, walls):
     return masks
 
 
+# A low housing should only hide actor samples inside its actual collider.
+# Rasterise the server box at the same MSAA sample locations as the real art.
+ADD_SOLID = """async index => {
+  const {box,mesh,instance}=await import('/assets/depot/geometry.js');
+  const s=view.scene,b=s.frontline.cover[index],solid=mesh('cover-reference');
+  box(solid,'flIron',0,b.h/2,0,b.w,b.h,b.d);
+  view.depot.setScene({...s,meshes:[...s.meshes,solid],
+    instances:[...s.instances,instance(solid.id,b.x,0,b.z)]},view.layout.world);
+  view.depot.lastView=null;
+}"""
+
+
 def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
                       tags, select, pairs, edges, validate, filename, method, walls=None,
-                      sealed_centres=()):
+                      sealed_centres=(), solid_index=None):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -175,6 +188,22 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                 report.update(before=old['revision'], after=new['revision'], poses=new['poses'],
                               models=[old['shapes'], new['shapes']], cover=new['cover'])
                 masks = cover_checks(pages, new, pairs, edges, walls or {})
+                if solid_index is not None:
+                    # Preserve the unmodified before/after data too. Use a separate
+                    # page so the opaque reference cannot leak into the photographs.
+                    report['originalActorMasks'] = masks
+                    reference = browser.new_page()
+                    reference.goto(before_url.rstrip('/')+'/health')
+                    reference.evaluate(OPEN)
+                    reference.evaluate(load, dict(world=world, weather=weather))
+                    reference.evaluate(ADD_SOLID, solid_index)
+                    masks = cover_checks([reference, pages[1]], new, pairs, edges, walls or {})
+                    reference.close()
+                    for sample in report['originalActorMasks']:
+                        for tier in sample['tiers']:
+                            if tier['gained'] or (tier['lost'] and
+                                    (sample['location'] not in pairs[solid_index] or sample['position'] == 'front')):
+                                issues.append(f"{sample['location']} unexpected change outside fitted cover")
                 report['actorMasks'] = masks
                 # New solid centre plates must hide both standing and crouching actors.
                 # At their edges and in front we still require bit-for-bit equivalence.

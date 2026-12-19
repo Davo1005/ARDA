@@ -309,6 +309,12 @@ if (args is ["--tideglass-encounters", var tideglassRooms, var tideglassTimes])
     return 0;
 }
 
+if (args is ["--parallax-encounters", var arrayRooms, var arrayTimes])
+{
+    await EncounterChecks.Write(arrayRooms, arrayTimes, "observatory");
+    return 0;
+}
+
 if (args is ["--opal-encounters", var opalRooms, var opalTimes])
 {
     await EncounterChecks.Write(opalRooms, opalTimes, "opal-viaduct");

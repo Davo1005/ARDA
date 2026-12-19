@@ -82,6 +82,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Boom](../game/verification/arda-worlds/boom/README.md) marks the blocked canal sightline in Rime Ferry with a moored sail and a machine interlock. Keep the water boundaries, ramps, weapons and routes. Use cyan 7 at (−12, −19.5) and amber 5 at (10.5, −13) for the 64–64 deck split. Check autonomous retreat from cyan 7’s new first contact separately. The nearest measured screened walk is longer even though a retreat breaks sight sooner. On Opal, keep the new submission order that preserves both faces of the scanner. On Parallax, separate pixels above the receiver from pixels inside its collision volume before changing the casing.
 
+[Baffle](../game/verification/arda-worlds/baffle/README.md) closes the Parallax receiver with a folded housing at its original height. Compare the finished silhouette with an opaque box using the same GPU samples. Preserve partial coverage where a pixel crosses the top. The 1,536-pair centre test does not cover lateral aim. On Kestrel, keep both starting rows while investigating the shared line. All three isolated shifts swapped the player who took damage. In Rime Ferry keep the three enclosed face removals and the original drawing order.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

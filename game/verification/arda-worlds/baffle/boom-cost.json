@@ -1,0 +1,907 @@
+{
+  "world": "stockholm",
+  "baseline": "Boom",
+  "module": "assets/worlds/stockholm/boom.js",
+  "sha256": {
+    "before": "9c1b7eecdfae073ee71fe7ee6ee8dd7d416c3e4524e431d19fc3866cc0f7ab55",
+    "after": "448ee3c442e4295f2f9d0297de026f80def57914a1e01a90b03bebf010b3b3d9"
+  },
+  "authored": {
+    "change": "Omit the sail backing box two end faces (inside the end posts) and its top (inside the crossbar). Keep all other faces in original order.",
+    "proposal": "proposal.js",
+    "removed": [
+      {
+        "face": 12,
+        "material": "boomIron",
+        "enclosedBy": "end post at negative Z",
+        "minimumInteriorClearanceMm": 8.5
+      },
+      {
+        "face": 13,
+        "material": "boomIron",
+        "enclosedBy": "end post at positive Z",
+        "minimumInteriorClearanceMm": 8.5
+      },
+      {
+        "face": 17,
+        "material": "boomIron",
+        "enclosedBy": "crossbar",
+        "minimumInteriorClearanceMm": 36.5
+      }
+    ],
+    "faces": [
+      267,
+      264
+    ],
+    "triangles": [
+      764,
+      758
+    ],
+    "retainedOriginalFaceOrder": true,
+    "retainedAllVertices": true,
+    "retainedGeometrySha256": "b1f9cf22b0d0bd1f15af7345c9f1667ae959549b5cc8959ad3ed5b682ae28931"
+  },
+  "cost": {
+    "multi": {
+      "vertices": [
+        1250343,
+        1250055
+      ],
+      "calls": [
+        534,
+        534
+      ],
+      "ranges": [
+        966,
+        966
+      ]
+    },
+    "single": {
+      "vertices": [
+        1499367,
+        1499079
+      ],
+      "calls": [
+        692,
+        692
+      ],
+      "ranges": [
+        692,
+        692
+      ]
+    }
+  },
+  "fixedViews": [
+    {
+      "view": "Signal relay",
+      "lens": 1,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          85044,
+          85026
+        ],
+        "calls": [
+          31,
+          31
+        ],
+        "ranges": [
+          48,
+          48
+        ]
+      },
+      "single": {
+        "vertices": [
+          95412,
+          95394
+        ],
+        "calls": [
+          38,
+          38
+        ],
+        "ranges": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "view": "Signal relay",
+      "lens": 1,
+      "tier": 0.5,
+      "multi": {
+        "vertices": [
+          85044,
+          85026
+        ],
+        "calls": [
+          31,
+          31
+        ],
+        "ranges": [
+          48,
+          48
+        ]
+      },
+      "single": {
+        "vertices": [
+          95412,
+          95394
+        ],
+        "calls": [
+          38,
+          38
+        ],
+        "ranges": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "view": "Signal relay",
+      "lens": 1,
+      "tier": 0,
+      "multi": {
+        "vertices": [
+          85044,
+          85026
+        ],
+        "calls": [
+          31,
+          31
+        ],
+        "ranges": [
+          48,
+          48
+        ]
+      },
+      "single": {
+        "vertices": [
+          95412,
+          95394
+        ],
+        "calls": [
+          38,
+          38
+        ],
+        "ranges": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "view": "Signal relay",
+      "lens": 3,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          60579,
+          60561
+        ],
+        "calls": [
+          27,
+          27
+        ],
+        "ranges": [
+          52,
+          52
+        ]
+      },
+      "single": {
+        "vertices": [
+          77091,
+          77073
+        ],
+        "calls": [
+          34,
+          34
+        ],
+        "ranges": [
+          34,
+          34
+        ]
+      }
+    },
+    {
+      "view": "Raised crossing",
+      "lens": 1,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          75144,
+          75126
+        ],
+        "calls": [
+          32,
+          32
+        ],
+        "ranges": [
+          56,
+          56
+        ]
+      },
+      "single": {
+        "vertices": [
+          88776,
+          88758
+        ],
+        "calls": [
+          40,
+          40
+        ],
+        "ranges": [
+          40,
+          40
+        ]
+      }
+    },
+    {
+      "view": "Raised crossing",
+      "lens": 1,
+      "tier": 0.5,
+      "multi": {
+        "vertices": [
+          75144,
+          75126
+        ],
+        "calls": [
+          32,
+          32
+        ],
+        "ranges": [
+          56,
+          56
+        ]
+      },
+      "single": {
+        "vertices": [
+          88776,
+          88758
+        ],
+        "calls": [
+          40,
+          40
+        ],
+        "ranges": [
+          40,
+          40
+        ]
+      }
+    },
+    {
+      "view": "Raised crossing",
+      "lens": 1,
+      "tier": 0,
+      "multi": {
+        "vertices": [
+          75144,
+          75126
+        ],
+        "calls": [
+          32,
+          32
+        ],
+        "ranges": [
+          56,
+          56
+        ]
+      },
+      "single": {
+        "vertices": [
+          88776,
+          88758
+        ],
+        "calls": [
+          40,
+          40
+        ],
+        "ranges": [
+          40,
+          40
+        ]
+      }
+    },
+    {
+      "view": "Raised crossing",
+      "lens": 3,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          54909,
+          54891
+        ],
+        "calls": [
+          25,
+          25
+        ],
+        "ranges": [
+          49,
+          49
+        ]
+      },
+      "single": {
+        "vertices": [
+          68541,
+          68523
+        ],
+        "calls": [
+          35,
+          35
+        ],
+        "ranges": [
+          35,
+          35
+        ]
+      }
+    },
+    {
+      "view": "Seed nursery",
+      "lens": 1,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          91584,
+          91566
+        ],
+        "calls": [
+          31,
+          31
+        ],
+        "ranges": [
+          58,
+          58
+        ]
+      },
+      "single": {
+        "vertices": [
+          105216,
+          105198
+        ],
+        "calls": [
+          38,
+          38
+        ],
+        "ranges": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "view": "Seed nursery",
+      "lens": 1,
+      "tier": 0.5,
+      "multi": {
+        "vertices": [
+          91584,
+          91566
+        ],
+        "calls": [
+          31,
+          31
+        ],
+        "ranges": [
+          58,
+          58
+        ]
+      },
+      "single": {
+        "vertices": [
+          105216,
+          105198
+        ],
+        "calls": [
+          38,
+          38
+        ],
+        "ranges": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "view": "Seed nursery",
+      "lens": 1,
+      "tier": 0,
+      "multi": {
+        "vertices": [
+          91584,
+          91566
+        ],
+        "calls": [
+          31,
+          31
+        ],
+        "ranges": [
+          58,
+          58
+        ]
+      },
+      "single": {
+        "vertices": [
+          105216,
+          105198
+        ],
+        "calls": [
+          38,
+          38
+        ],
+        "ranges": [
+          38,
+          38
+        ]
+      }
+    },
+    {
+      "view": "Seed nursery",
+      "lens": 3,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          74928,
+          74910
+        ],
+        "calls": [
+          30,
+          30
+        ],
+        "ranges": [
+          61,
+          61
+        ]
+      },
+      "single": {
+        "vertices": [
+          94512,
+          94494
+        ],
+        "calls": [
+          37,
+          37
+        ],
+        "ranges": [
+          37,
+          37
+        ]
+      }
+    },
+    {
+      "view": "Deck forward",
+      "lens": 1,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          62352,
+          62334
+        ],
+        "calls": [
+          29,
+          29
+        ],
+        "ranges": [
+          53,
+          53
+        ]
+      },
+      "single": {
+        "vertices": [
+          77136,
+          77118
+        ],
+        "calls": [
+          39,
+          39
+        ],
+        "ranges": [
+          39,
+          39
+        ]
+      }
+    },
+    {
+      "view": "Deck forward",
+      "lens": 1,
+      "tier": 0.5,
+      "multi": {
+        "vertices": [
+          62352,
+          62334
+        ],
+        "calls": [
+          29,
+          29
+        ],
+        "ranges": [
+          53,
+          53
+        ]
+      },
+      "single": {
+        "vertices": [
+          77136,
+          77118
+        ],
+        "calls": [
+          39,
+          39
+        ],
+        "ranges": [
+          39,
+          39
+        ]
+      }
+    },
+    {
+      "view": "Deck forward",
+      "lens": 1,
+      "tier": 0,
+      "multi": {
+        "vertices": [
+          62352,
+          62334
+        ],
+        "calls": [
+          29,
+          29
+        ],
+        "ranges": [
+          53,
+          53
+        ]
+      },
+      "single": {
+        "vertices": [
+          77136,
+          77118
+        ],
+        "calls": [
+          39,
+          39
+        ],
+        "ranges": [
+          39,
+          39
+        ]
+      }
+    },
+    {
+      "view": "Deck forward",
+      "lens": 3,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          44535,
+          44517
+        ],
+        "calls": [
+          24,
+          24
+        ],
+        "ranges": [
+          48,
+          48
+        ]
+      },
+      "single": {
+        "vertices": [
+          58935,
+          58917
+        ],
+        "calls": [
+          34,
+          34
+        ],
+        "ranges": [
+          34,
+          34
+        ]
+      }
+    },
+    {
+      "view": "Deck reverse",
+      "lens": 1,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          19599,
+          19599
+        ],
+        "calls": [
+          15,
+          15
+        ],
+        "ranges": [
+          28,
+          28
+        ]
+      },
+      "single": {
+        "vertices": [
+          26319,
+          26319
+        ],
+        "calls": [
+          22,
+          22
+        ],
+        "ranges": [
+          22,
+          22
+        ]
+      }
+    },
+    {
+      "view": "Deck reverse",
+      "lens": 1,
+      "tier": 0.5,
+      "multi": {
+        "vertices": [
+          19599,
+          19599
+        ],
+        "calls": [
+          15,
+          15
+        ],
+        "ranges": [
+          28,
+          28
+        ]
+      },
+      "single": {
+        "vertices": [
+          26319,
+          26319
+        ],
+        "calls": [
+          22,
+          22
+        ],
+        "ranges": [
+          22,
+          22
+        ]
+      }
+    },
+    {
+      "view": "Deck reverse",
+      "lens": 1,
+      "tier": 0,
+      "multi": {
+        "vertices": [
+          19599,
+          19599
+        ],
+        "calls": [
+          15,
+          15
+        ],
+        "ranges": [
+          28,
+          28
+        ]
+      },
+      "single": {
+        "vertices": [
+          26319,
+          26319
+        ],
+        "calls": [
+          22,
+          22
+        ],
+        "ranges": [
+          22,
+          22
+        ]
+      }
+    },
+    {
+      "view": "Deck reverse",
+      "lens": 3,
+      "tier": 1,
+      "multi": {
+        "vertices": [
+          14223,
+          14223
+        ],
+        "calls": [
+          14,
+          14
+        ],
+        "ranges": [
+          27,
+          27
+        ]
+      },
+      "single": {
+        "vertices": [
+          21711,
+          21711
+        ],
+        "calls": [
+          21,
+          21
+        ],
+        "ranges": [
+          21,
+          21
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "staticRgbaPairsMatched": 40,
+    "boom": {
+      "photoPairs": 56,
+      "rawFramePairs": 168,
+      "featureRows": 168,
+      "featureAndPhotoDigest": "ff4c513d23f54eb90c800304aa5e9d2216dbf306058a29a470327ff18a9ec4ad",
+      "rawRgbaDigest": "1c56957901337fe7ccfca026e777a69a63cdcef63e418017d123be96fa4080a8",
+      "closeDepthPairs": 28,
+      "fixedDepthPairs": 40,
+      "depthDigest": "c4a842d517d4b2ea652c0c0ef711414fb6cd3bf61eac85a8bc2161388c334545",
+      "bakedShadowRgba512Sha256": "9f71ba40697c925040c92b5a9093b414a457190508cce284d43429bc06fbf8ea",
+      "actorTrials": 72,
+      "actorBitmaskPairs": 144,
+      "actorMaskDigest": "9d7c94bcfda18844a32dd1002b2b34a6d706de3098f7c6792b418b63f0f430d8",
+      "partialEdgeWitnesses": 24,
+      "visibleFeatureMinima": {
+        "seams": {
+          "WebGL": {
+            "sail": 14066,
+            "cord": 1382,
+            "stripe": 734
+          },
+          "Canvas": {
+            "sail": 13917,
+            "cord": 1346,
+            "stripe": 666
+          }
+        },
+        "buoy": {
+          "WebGL": {
+            "float": 7460
+          },
+          "Canvas": {
+            "float": 7407
+          }
+        },
+        "signals": {
+          "WebGL": {
+            "signal": 1492,
+            "stripe": 407
+          },
+          "Canvas": {
+            "signal": 1583,
+            "stripe": 419
+          }
+        }
+      }
+    },
+    "release": {
+      "photoPairs": 56,
+      "rawFramePairs": 168,
+      "featureRows": 168,
+      "featureAndPhotoDigest": "27f5c65de10aa4638622a9445916e8e3ab4843c9426c9f8dd4209d9a75acc216",
+      "rawRgbaDigest": "7682e6678485fcadc157e0ab550fc4dfaef9eeb76108a695b47dec6466663f34",
+      "closeDepthPairs": 28,
+      "fixedDepthPairs": 40,
+      "depthDigest": "1df29438af3ff30f29e3ecbb3a90e69a159b876e6fc503ff9fd1e4c6db8a49f7",
+      "bakedShadowRgba512Sha256": "9f71ba40697c925040c92b5a9093b414a457190508cce284d43429bc06fbf8ea",
+      "actorTrials": 72,
+      "actorBitmaskPairs": 144,
+      "actorMaskDigest": "9d7c94bcfda18844a32dd1002b2b34a6d706de3098f7c6792b418b63f0f430d8",
+      "partialEdgeWitnesses": 24,
+      "visibleFeatureMinima": {
+        "mechanism": {
+          "WebGL": {
+            "brass": 313,
+            "binding": 257,
+            "shutters": 1793,
+            "latch": 793,
+            "pulse": 588,
+            "funnels": 188
+          },
+          "Canvas": {
+            "brass": 318,
+            "binding": 250,
+            "shutters": 1793,
+            "latch": 774,
+            "pulse": 591,
+            "funnels": 183
+          }
+        },
+        "trays": {
+          "WebGL": {
+            "trays": 10127
+          },
+          "Canvas": {
+            "trays": 10473
+          }
+        },
+        "clips": {
+          "WebGL": {
+            "brass": 227,
+            "binding": 208
+          },
+          "Canvas": {
+            "brass": 246,
+            "binding": 216
+          }
+        }
+      }
+    },
+    "signedMovingViews": {
+      "directedPoses": 288,
+      "tierViews": 864,
+      "clearWithVisibleActor": 864,
+      "bitwiseIdenticalControlsAndMasks": true,
+      "minimumVisiblePixels": 100,
+      "originalSignedMovingReceiptMatched": true,
+      "digest": "68ed40537d47ba12d6cabb11e4a168f32c95e535e6b297588eff90dc72afc2de"
+    },
+    "signedOpeningMasks": {
+      "standingAndCrouchedTrials": 512,
+      "directedTierViews": 1536,
+      "allCompletelyHidden": true,
+      "digest": "83e7444cb1b1c2e8b267e20341894b1a3ae2a40d7b9586f3891585da6d1db25e"
+    }
+  },
+  "controls": {
+    "signedCosts": {
+      "previousAtFinal": {
+        "draws": 530,
+        "ranges": 953,
+        "vertices": 1224579
+      },
+      "finalAtFinal": {
+        "draws": 534,
+        "ranges": 966,
+        "vertices": 1250343
+      }
+    },
+    "groupingCandidatesTested": {
+      "continuousSpatialOrdersAndCoveredFaces": 2925,
+      "fixtureFamilyOrders": 3360,
+      "xBandVariants": 1176,
+      "enclosedFaceSubsets": 216
+    },
+    "rejectedSorted": {
+      "cost": {
+        "multi": {
+          "vertices": 1249191,
+          "calls": 534,
+          "ranges": 962
+        },
+        "single": {
+          "vertices": 1491303,
+          "calls": 692,
+          "ranges": 692
+        }
+      },
+      "rawFramesWithDifferences": 15,
+      "closeDepthViewsWithDifferences": 2
+    },
+    "rejectedFloat": {
+      "cost": {
+        "multi": {
+          "vertices": 1249191,
+          "calls": 534,
+          "ranges": 962
+        },
+        "single": {
+          "vertices": 1491303,
+          "calls": 692,
+          "ranges": 692
+        }
+      },
+      "rawFramesWithDifferences": 12,
+      "closeDepthViewsWithDifferences": 0
+    }
+  },
+  "method": "Sealed Boom map and assets through isolated native Chromium. The candidate changes only the pontoon module. Direct fixed native 20-view count per WebGL submission path, signed high/balanced/low station photos and raw frames in WebGL and Canvas, native snow, both lenses, complete 512 x 512 baked shadow and 24-bit depth. Both stationary suites repeat the same four approaches to the market and release fittings; moving poses replay the signed clear first contacts and continuations. No frame-time measurement."
+}

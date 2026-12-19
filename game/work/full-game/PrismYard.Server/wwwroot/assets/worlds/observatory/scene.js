@@ -1,3 +1,4 @@
+import {receiverBaffle} from "./baffle.js";
 import {withAperture} from "./aperture.js";
 import plan from "../../maps/observatory.json" with {type:"json"};
 import {buildPlateCabinet, cabinetMaterials} from "./plate-cabinet.js";
@@ -257,10 +258,11 @@ const originalScene = {
 
 const summit=withAperture(withLandmark(originalScene));
 const cabinet=buildPlateCabinet(plan.blocks.find(b=>b.id==="plate-cabinet"));
+const hood=receiverBaffle();
 const fixedScene={...summit,
   materials:{...summit.materials,...cabinetMaterials,...photographicPlateMaterials},
-  meshes:[...summit.meshes,cabinet],
-  instances:[...summit.instances,instance(cabinet.id,0,0,0)],
+  meshes:[...summit.meshes,cabinet,hood],
+  instances:[...summit.instances,instance(cabinet.id,0,0,0),instance(hood.id,.5,0,7)],
   explorePlace:{name:"Photographic Plate Cabinet",x:-7.27,z:3.9,yaw:0,
     arrivalClue:"Compare the two exposures. A single point of light shifts against the fixed stars."}
 };

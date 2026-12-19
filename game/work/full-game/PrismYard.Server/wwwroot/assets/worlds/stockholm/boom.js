@@ -83,7 +83,11 @@ export function ferryBoom(){
   const m=mesh("ferry-boom"),z=-16.02;
   box(m,ink,0,-.464,z,1.13,.661,7.54);
   box(m,rust,0,-.302,z,1.174,.139,7.51);
+  const backing=m.faces.length;
   box(m,ink,0,.962,z,.264,2.37,7.41);
+  // The end posts enclose both end faces; the crossbar encloses the top.
+  m.faces.splice(backing,2);
+  m.faces.pop();
   for(const side of [-1,1]){
     const p=panel(m,([u,y,d])=>[side*d,y,z+u],-side);
     if(side<0)patchedSail(p,m);
