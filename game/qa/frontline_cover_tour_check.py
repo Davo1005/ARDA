@@ -71,6 +71,7 @@ def main():
     paint = parser.add_mutually_exclusive_group()
     paint.add_argument('--repainted-kiln', dest='repainted', action='store_const', const='kiln-arcade')
     paint.add_argument('--repainted-saffron', dest='repainted', action='store_const', const='saffron-tideworks')
+    paint.add_argument('--repainted-reedline', dest='repainted', action='store_const', const='reedline-conservatory')
     args = parser.parse_args()
     if args.repainted and not args.retained:
         parser.error('Screen repaint checks require --retained')

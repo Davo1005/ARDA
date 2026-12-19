@@ -27,6 +27,40 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Wildleaf checks
+
+Use the [two-build setup](#pinwheel-checks) with Tideprint (`4eccbd1c`) in `.local-check/old` and Wildleaf in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Wildleaf with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.
+
+```powershell
+$report = '.local-check/wildleaf-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/wildleaf'
+$tape = 'game/verification/arda-worlds/dewpoint'
+python tools/run_local.py --check-drafts
+python -B game/qa/ParallaxArrivals/run.py before .local-check/old "$report/native" Tideprint --world reedline
+python -B game/qa/ParallaxArrivals/run.py after .local-check/review "$report/native" Wildleaf --world reedline
+python -B game/qa/wildleaf_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/wildleaf_check.py $old $new "$report/art" --nav "$report/native/sealed"
+node game/qa/wildleaf_weave_check.mjs .local-check/review/wwwroot
+python game/qa/wildleaf_tour_check.py $new "$report/story"
+python game/qa/wildleaf_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world reedline-conservatory
+python game/qa/station_walk_check.py $new --world reedline-conservatory --channel chrome --evidence "$report/walk"
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-reedline
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed reedline-conservatory --include-unchanged
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --wildleaf
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --wildleaf
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --wildleaf
+python game/qa/frontline_replay_check.py .local-check/review --world reedline-conservatory --output "$report/performance.json" --scratch "$report/play" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape "$tape/reedline-conservatory.json.gz" --capture-proof "$tape/performance.json" --focus-frame 62 --focus-frame 64 --focus-frame 66 --focus-frame 76 --focus-frame 77 --focus-frame 78
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --reedline-encounters .local-check/review "$report/reedline-rooms.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight reedline-conservatory .local-check/old .local-check/review "$report/sight.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --cinder-return .local-check/review "$report/cinder-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight cinder-library .local-check/old .local-check/review "$report/cinder-sight.json"
+```
+
+See [native replay](../game/qa/ParallaxArrivals/README.md#reedline-conservatory) for the single-tick opening and Cinder measurements. The station walk check reaches the mat by walking, switches the loose strip twice and verifies the return on desktop and touch. The [offline viewer](../game/verification/arda-worlds/wildleaf/index.html) also checks the routes against native clearance values. For the other stories use [Tideprint](#tideprint-checks) and the earlier checks. Only Reedline Conservatory changes revision.
+
 ### Tideprint checks
 
 Use the [two-build setup](#pinwheel-checks) with Register (`fa289fd4`) in `.local-check/old` and Tideprint in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Tideprint with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.

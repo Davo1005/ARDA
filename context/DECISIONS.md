@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Wildleaf · Reedline Conservatory
+
+The AI marks the golden moth as a pest. The gardeners use the spots on its wings and the trail of pollen to show why they saved the moonbells. Keep the new [story](../game/verification/arda-worlds/wildleaf/index.html#story) optional. Preserve both views around the downpipe, the existing lily painting and the WEAVE sign leading to the shelter. The sign partly overlaps a plant on the vault wall. The crescent remains visible.
+
+The weaving switch used a copy of the scene made before the nursery screen was fitted. Selecting the tucked strip failed when the renderer rebuilt the screen. Construct the two mat positions last, with the full gallery present. Test both controls after reaching the [unfinished mat](../game/verification/arda-worlds/wildleaf/walk/walk.json). On desktop let the view shrink when the two story choices wrap the toolbar. [Checks and limits](../game/verification/arda-worlds/wildleaf/README.md).
+
 ### Tideprint · Saffron Tideworks
 
 Follow the medics’ two white strokes from the locker glass to the case under the AI claw. The vane explains the hand wheel. **Free the case** stays in Explore and reuses the existing viewpoints at both ends. A wrong badge count shows the scanner. A wrong case shows where to try again. The original Salt walk and both detours stay independent.

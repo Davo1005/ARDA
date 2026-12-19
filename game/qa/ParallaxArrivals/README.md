@@ -77,6 +77,34 @@ dotnet $check --saffron-encounters $next "$nav/sealed/saffron-rooms.json"
 
 The reference data are Register’s [opening races](../../verification/arda-worlds/register/saffron-races.json) and [four detailed pairs](../../verification/arda-worlds/register/saffron-seed.json). The runner also checks the eight single-tick windows across the 128 moving assignments. Only two are first openings.
 
+### Reedline Conservatory
+
+```powershell
+$nav = ".local-check/wildleaf-nav"
+$prior = ".local-check/tideprint-final"
+$next = ".local-check/wildleaf-mat"
+python game/qa/ParallaxArrivals/run.py before $prior $nav Tideprint --world reedline
+python game/qa/ParallaxArrivals/run.py after $next $nav Wildleaf --world reedline
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath "$next/PrismYard.Server.dll" -Destination "$nav/runner/PrismYard.Server.dll" -Force
+$check = "$nav/runner/BotNavigationChecks.dll"
+dotnet $check --moving-sight reedline-conservatory $prior $next "$nav/sealed/sight.json"
+dotnet $check --reedline-encounters $next "$nav/sealed/reedline-rooms.json"
+```
+
+The runner checks 128 assignments against Tideprint’s [opening races](../../verification/arda-worlds/tideprint/exposed-approaches-races.json). It compares the full paths and both sets of sight intervals against the [four reference pairs](../../verification/arda-worlds/tideprint/reedline-seed.json) and verifies the signed gaps against the actual map geometry.
+
+To reproduce the Cinder Library reference measurements with the same binaries, run the following commands after the two Reedline passes.
+
+```powershell
+dotnet "$nav/bin-before/BotNavigationChecks.dll" $prior "$nav/cinder-data/before" Tideprint cinder
+dotnet "$nav/bin-after/BotNavigationChecks.dll" $next "$nav/cinder-data/after" Wildleaf cinder
+dotnet $check --cinder-return $next "$nav/sealed/cinder-return.json"
+dotnet $check --moving-sight cinder-library $prior $next "$nav/sealed/cinder-sight.json"
+```
+
+For C6 to A against A8 to B, the torso line passes the southeast corner of cover 19 at tick 202. Cover 20 interrupts it on tick 221 at the northwest corner. It opens again at the southeast corner on tick 245. Swapping marks moves those transitions to ticks 281, 299 and 320. The signed gaps use horizontal distance at each corner’s Z coordinate. Positive values clear the respective east or west edge.
+
 ## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
@@ -150,3 +178,13 @@ The `*-saffron-contact.json` and `*-saffron-parked.json` files each contain eigh
 - Holding on deck entry preserves all first contacts, but changes five later intervals. The `changedWhenHeld` records include C6 to B against A6 to A. Holding Amber on the first deck step delays the final reopening from 446 to 490.
 
 The return files include both teams and stances, the gauge hall and quay bypass approaches, 32 starting poses with four doorway and three shelter returns each, and both 41-leg bot patrols.
+
+## Reading the Reedline Conservatory files
+
+Select both seat numbers in the first sample and the `cyanMark` destination. C8 appears with two opposing seats. In `comparison.json`, `corner` and `heldCorner` report signed millimetres north of each northwest corner, except for cover 32 where the gap runs east of its southeast corner. A positive gap clears that edge. The checks compare both torso sight and the centred pulse in both directions.
+
+- C8 to A against A6 to B clears the gallery end cap from ticks 156 to 159. At tick 160 the line clips it by 9.3537 mm. The next opening comes at the herbarium on tick 500. Swapping marks skips the gallery opening and clears the herbarium on tick 442. Replacing A6 with A4 gives ticks 500 and 441.
+- C7 and A6 clear both screens for one tick on either assignment. At tick 348 the line clears cover 31 by 0.5234 mm. At 349 it clips cover 32 by 0.1009 mm. The next opening comes at 559 for C7 to A or 553 for C7 to B.
+- All 128 assignments first open before deck entry. Holding the first entrant changes seven later sets of intervals. All four one-tick windows are first openings, two for C7 and A6 and two for C6 and A3.
+
+The return reports include 32 starting poses, nine door returns and three shelter returns per pose, four team and stance circuits and 53 patrol legs per team. The room test separately records two Classic and two Gun Game sessions.

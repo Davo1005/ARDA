@@ -21,6 +21,11 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // Stagger the observers and the opposite walks around the two right-angle corners.
+    "reedline-conservatory" => [
+        new("downpipe", -9.925, 15.3065, true, 2, 1.1, 0, 1.6, 0, 1.55),
+        new("herbarium", -31.9, 13, true, 1.5, 1.15, 0, 1.6, 0, 1.4),
+        new("gate", -26.72, 12.9, false, 4, 1.25, 0, 2.75, 0)],
     // The clear strips between the platform and the two nearby cabinets
     // are just wide enough for a player at each end of the cross-section.
     "saffron-tideworks" when conveyor => [
@@ -91,12 +96,13 @@ foreach (bool returning in returnPasses)
     var posture = (crouched ? "C" : "S") + (rivalCrouched ? "C" : "S");
     BotPoint Offset(double normal, double along) => site.AlongZ
         ? new(site.X + normal, site.Z + along) : new(site.X + along, site.Z + normal);
-    var camera = Place(side < 0 ? "cyan" : "amber", Offset(side * site.ViewDistance, site.AimOffset));
+    var camera = Place(side < 0 ? "cyan" : "amber",
+        Offset(side * site.ViewDistance, site.AimOffset + side * site.Stagger));
     double span = site.Length / 2 + site.Runout;
     double direction = (side < 0 ? 1 : -1) * (returning ? -1 : 1);
     double rearOffset = site.RearOffset;
-    var start = Offset(-side * rearOffset, site.AimOffset - direction * span);
-    var finish = Offset(-side * rearOffset, site.AimOffset + direction * span);
+    var start = Offset(-side * rearOffset, site.AimOffset - side * site.Stagger - direction * span);
+    var finish = Offset(-side * rearOffset, site.AimOffset - side * site.Stagger + direction * span);
     var rival = Place(side < 0 ? "amber" : "cyan", start);
     double yaw = Math.Atan2(finish.X - start.X, finish.Z - start.Z);
     rival.SetMovementInput(1, 0, yaw, rivalCrouched, false);
@@ -105,7 +111,7 @@ foreach (bool returning in returnPasses)
     for (int tick = 0; tick < 350; tick++)
     {
         double distance = BotPoint.At(rival).Distance(start);
-        int band = (int)Math.Floor(distance / .25);
+        int band = (int)Math.Floor(distance / (site.Stagger == 0 ? .25 : .1));
         bool done = distance >= 2 * span - .045;
         bool measure = band > last || done;
         if (measure || tick % 3 == 0)
@@ -149,4 +155,5 @@ Player Place(string team, BotPoint feet)
 object Pose(Player p, string id) => new { id, p.Team, modelId = p.Model, p.X, p.Y, p.Z, p.Yaw,
     p.Crouching, p.Grounded, activeSlot = p.Loadout.ActiveSlot, p.SpawnSequence,
     p.WallContactSequence, pulseSequence = 0, isMoving = id == "rival" };
-internal record Site(string Id, double X, double Z, bool AlongZ, double Length, double RearOffset, double Runout, double ViewDistance, double AimOffset);
+internal record Site(string Id, double X, double Z, bool AlongZ, double Length, double RearOffset, double Runout,
+    double ViewDistance, double AimOffset, double Stagger = 0);

@@ -659,6 +659,38 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="reedline-conservatory"){
+    const views=[],choices=[];
+    const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    const go=(label,step)=>({label,step});
+    const start=stop(machine,"The AI banned a moth. Find the flower that needs it before the nursery shuts.");
+    const notice=stop({name:"Sorter",x:-6.5,y:0,z:23.45,yaw:Math.PI,detailHeight:1.46},
+      "The red slash means pest. The gardeners left blue marks on the downpipe.");
+    const pipe=stop({name:"Downpipe",x:-9.925,y:0,z:18.7,yaw:Math.PI,detailHeight:.815},
+      "Blue dots lead around the corner. Match them to the moth’s wings.");
+    const moth=stop({name:"Gold wings",x:-15.7,y:0,z:8.2,yaw:Math.PI/2,detailHeight:.31},
+      "How many blue spots are on the wings?");
+    const fault=stop(machine.alternate,"The AI counted both sides of each wing. Count the blue spots once.");
+    const trail=stop({name:"Pollen",x:-27.85,y:0,z:-.9,yaw:0,overview:true},
+      "Which plant is at the end of the gold trail?");
+    const reeds=stop(crew,"These reeds travel by wind. Follow the pollen dots from the moth.");
+    const bells=stop({name:"Moonbells",x:-36.5,y:0,z:11.48,yaw:Math.PI/2},
+      "The moth feeds on moonbells after dark. Find the seed vault under the moon.");
+    const vault=stop({name:"Seed vault",x:-29.72,y:0,z:20.55,yaw:Math.PI},
+      "The gardeners saved the seeds. Light the nursery so the moth can find them.");
+    const light=stop(crew.alternate,"The nursery is lit. The gardeners can grow moonbells again.");
+    choices[start]=[go("Notice",notice),go("Pipe",pipe)];
+    choices[notice]=[go("Pipe",pipe),go("Moth",moth)];
+    choices[pipe]=[go("Wings",moth),go("Notice",notice)];
+    choices[moth]=[go("Two",trail),go("Four",fault)];
+    choices[fault]=[go("Retry",moth),go("Pipe",pipe)];
+    choices[trail]=[go("Reeds",reeds),go("Bells",bells)];
+    choices[reeds]=[go("Pollen",trail),go("Wings",moth)];
+    choices[bells]=[go("Vault",vault),go("Trail",trail)];
+    choices[vault]=[go("Light",light),go("Bells",bells)];
+    choices[light]=[go("Replay",start),go("Vault",vault)];
+    return {start:"Save a bloom",views,choices};
+  }
   if(world==="saffron-tideworks"){
     const views=[],choices=[];
     const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;

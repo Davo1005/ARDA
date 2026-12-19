@@ -35,8 +35,16 @@ RENDER = """({pose, zoom, first, count, readback}) => {
 }"""
 
 
-def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False, flaskline=False, lampline=False, broadsheet=False, fourfold=False, splice=False, watermark=False, watchglass=False, quill=False, downbeat=False, goldleaf=False, handline=False, parallax=False, rime=False, slipmark=False, register=False, tideprint=False):
-    if tideprint:
+def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False, flaskline=False, lampline=False, broadsheet=False, fourfold=False, splice=False, watermark=False, watchglass=False, quill=False, downbeat=False, goldleaf=False, handline=False, parallax=False, rime=False, slipmark=False, register=False, tideprint=False, wildleaf=False):
+    if wildleaf:
+        world, weather = 'reedline-conservatory', 'pollen'
+        cameras = """const poses={};
+          for(const [key,x,z,u,v] of [['notice',-6.5,23.45,-6.5,15.2],['pipe',-9.925,18.7,-9.925,15.4],
+                                     ['moth',-15.7,8.2,-10.2,8.2],['pollen',-27.85,-.9,-27.85,5.3],
+                                     ['bells',-36.5,11.48,-31.9,11.48],['vault',-29.72,20.55,-29.72,13]])
+            poses[key]={x,y:0,z,yaw:Math.atan2(u-x,v-z)};"""
+        geometry = "const shapes={};"
+    elif tideprint:
         world, weather = 'saffron-tideworks', 'dust'
         cameras = """const poses={};
           for(const [key,x,z,u,v] of [['south',6,-20.62,6,-16.5],['north',6,-12.45,6,-16.5],
@@ -121,7 +129,7 @@ def measure(before_url, after_url, target, switchyard=False, lastpost=False, fol
             from lastpost_check import CAMERAS as cameras
         if postbell:
             from postbell_check import CAMERAS as cameras
-    readback = tideprint or register or slipmark or rime or parallax or handline or goldleaf or downbeat or quill or watchglass or watermark or splice or fourfold or broadsheet or lampline or flaskline or eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
+    readback = wildleaf or tideprint or register or slipmark or rime or parallax or handline or goldleaf or downbeat or quill or watchglass or watermark or splice or fourfold or broadsheet or lampline or flaskline or eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
     setup = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         pages = [browser.new_page() for _ in range(2)]
@@ -170,6 +178,7 @@ if __name__ == '__main__':
     views = parser.add_mutually_exclusive_group()
     views.add_argument('--switchyard', action='store_true')
     views.add_argument('--parallax', action='store_true')
+    views.add_argument('--wildleaf', action='store_true')
     views.add_argument('--tideprint', action='store_true')
     views.add_argument('--register', action='store_true')
     views.add_argument('--slipmark', action='store_true')
@@ -193,4 +202,4 @@ if __name__ == '__main__':
     views.add_argument('--twinfare', action='store_true')
     views.add_argument('--hemside', action='store_true')
     args = parser.parse_args()
-    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind, args.flaskline, args.lampline, args.broadsheet, args.fourfold, args.splice, args.watermark, args.watchglass, args.quill, args.downbeat, args.goldleaf, args.handline, args.parallax, args.rime, args.slipmark, args.register, args.tideprint)
+    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind, args.flaskline, args.lampline, args.broadsheet, args.fourfold, args.splice, args.watermark, args.watchglass, args.quill, args.downbeat, args.goldleaf, args.handline, args.parallax, args.rime, args.slipmark, args.register, args.tideprint, args.wildleaf)

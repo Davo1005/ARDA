@@ -1,3 +1,4 @@
+import {withWildleaf} from "./wildleaf.js";
 import {withDewpoint} from "./dewpoint.js";
 import {withNurseryPower} from "./power.js";
 import {withWeavingShelter} from "./rush-shelter.js";
@@ -64,4 +65,6 @@ const sedgeGarden={...originalGarden,
   instances:[...originalGarden.instances,instance(mountingHouse.id,0,0,0),instance(specimens.id,0,0,0)]
 };
 
-export const worldScene=withDewpoint(withNurseryPower(withWeavingShelter(sedgeGarden,plan)),plan);
+const gallery=withDewpoint(withNurseryPower(sedgeGarden),plan);
+// Both positions of the loose strip need the nursery screen and the full gallery.
+export const worldScene=withWeavingShelter(withWildleaf(gallery,plan),plan);

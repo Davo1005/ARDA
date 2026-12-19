@@ -106,6 +106,8 @@ internal static partial class OpeningRaces
             "kiln" => ("kiln-arcade", "Kiln Arcade", 7),
             "ink" => ("melbourne", "Ink Junction", 4),
             "saffron" => ("saffron-tideworks", "Saffron Tideworks", 6),
+            "reedline" => ("reedline-conservatory", "Reedline Conservatory", 6),
+            "cinder" => ("cinder-library", "Cinder Library", 8),
             _ => throw new ArgumentException($"No signed routes for {location}.")
         };
         var world = new WorldCatalog(web).Get(key);
@@ -137,7 +139,9 @@ internal static partial class OpeningRaces
             bool record = (c == 7 && a == primaryAmber) ||
                           (location == "kiln" && (c, a) is (8, 5) or (4, 3)) ||
                           (location == "ink" && (c, a) is (1, 6) or (5, 4) or (6, 4)) ||
-                          (location == "saffron" && (c, a) is (2, 4) or (3, 6) or (8, 7));
+                          (location == "saffron" && (c, a) is (2, 4) or (3, 6) or (8, 7)) ||
+                          (location == "reedline" && (c, a) is (8, 6) or (8, 4) or (4, 8)) ||
+                          (location == "cinder" && (c, a) is (6, 8) or (8, 6) or (7, 7));
             bool single = location == "saffron" && (c, a) == (7, 3);
             var left = new Course(world, deck, "cyan", c, cyanA);
             var right = new Course(world, deck, "amber", a, !cyanA);
@@ -284,6 +288,8 @@ internal static partial class OpeningRaces
             "kiln" => KilnReturn.Write(publication, returns),
             "ink" => InkReturn.Write(publication, returns),
             "saffron" => SaffronReturn.Write(publication, returns),
+            "reedline" => ReedlineReturn.Write(publication, returns),
+            "cinder" => CinderReturn.Write(publication, returns),
             _ => ParallaxReturn.Write(publication, returns)
         });
     }
