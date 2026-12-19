@@ -1,5 +1,7 @@
 import {windbreak} from "./windbreak.js";
 import {withLantern} from "./lantern.js";
+import {withHighbeam} from "./highbeam.js";
+import {rescueLight} from "./rescue-light.js";
 import {instance} from "../../depot/geometry.js";
 import plan from "../../maps/kestrel-cableway.json" with {type:"json"};
 import {worldScene as hall} from "./art.js";
@@ -11,6 +13,7 @@ import {withYardWaymarks} from "./yard-waymarks.js";
 
 const additions=[buildInspectionCarrier(plan),buildInspectionFittings()];
 const carrierYard={...hall,windbreak,
+  viewFaces:rescueLight,
   materials:{...hall.materials,...inspectionCarrierMaterials,...inspectionFittingsMaterials},
   meshes:[...hall.meshes,...additions],
   instances:[...hall.instances,...additions.map(model=>instance(model.id,0,0,0))],
@@ -18,4 +21,5 @@ const carrierYard={...hall,windbreak,
     arrivalClue:"Walk up the boarding plate and look through the west window for the red drive sheave."}
 };
 
-export const worldScene=withDispatchOffice(withYardWaymarks(withLandmark(withLantern(carrierYard))),plan);
+const rescueYard=withHighbeam(withLantern(carrierYard));
+export const worldScene=withDispatchOffice(withYardWaymarks(withLandmark(rescueYard)),plan);

@@ -457,12 +457,17 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       const followingStory=progress?.storyStep!=null;
-      for(const key of ["repair","haul","signal","kiln","ferry"]){
+      for(const key of ["repair","haul","signal","kiln","ferry","beacon"]){
         const badge=element("inspect-"+key);
         const stage=followingStory && progress.departure?.destination?.[key];
         if(stage)badge.dataset.stage=stage;
         else delete badge.dataset.stage;
       }
+      const notes=progress?.departure?.destination?.reply;
+      element("inspect-beacon").querySelectorAll("g path").forEach((mark,i)=>{
+        if(notes?.[i])mark.dataset.beat=notes[i];
+        else delete mark.dataset.beat;
+      });
       const options=storyOptions(story,progress);
       storyButtons.forEach((button,index)=>{
         button.hidden=!options[index];
@@ -506,6 +511,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         const elapsed=now-current.frontline.departure.started;
         const travel=detail.ferry==="safe" || motionPreference.matches ? 1 : Math.min(1,Math.max(0,elapsed/3600));
         view={...view,flaskTravel:detail.ferry==="load" ? 0 : travel};
+      }
+      if(detail?.reply!=null){
+        const elapsed=Math.max(0,now-current.frontline.departure.started);
+        view={...view,rescueLamp:{stage:detail.beacon,code:detail.reply,elapsed,still:motionPreference.matches}};
       }
       applyEdgeSetting(inspectionArena);
       inspectionArena.render(view,[own],pose.yaw,now,false);

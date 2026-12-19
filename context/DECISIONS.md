@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Highbeam · Kestrel Cableway
+
+Let the visitor identify the crew by two peaks and a star on the radio, rescue case and car. The survey lens sends three equal beats. The passenger sends short, long, short. Accept all eight messages, show the notes the visitor entered and let them retry after the last pulse. Play the hand lamp once and keep the pattern visible without movement or sound. Only Explore draws the visitor’s reply. Keep the separate Carrier walk and live match unchanged.
+
+Keep [two one-pixel cases](../game/verification/arda-worlds/highbeam/ramps.html#flash) as controls. The early edge depends on the displayed position. The later glint in the stationary-observer trial depends on facing. Both builds agree. Preserve first torso contact at tick 7. Use the [all-map comparison](../game/verification/arda-worlds/highbeam/late-sight.json) to inspect Parallax next. The interval between first entry and first contact does not measure match wins.
+
 ### Ferryman · Tideglass Works
 
 Let the crew win back a working tow line even while the AI gripper holds the brass tag. Place three drop marks over the wheel and the raised gate. Keep the old middle flask in place and bring two separate carriers alongside it in Explore. A visitor can retry either choice, rewind, or go straight to the three seals. Reduced motion skips the crossing. Keep the markers inside the old fixtures and the moving carriers beyond the playable quay.

@@ -659,6 +659,49 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="kestrel-cableway"){
+    // Build all eight replies. A mistake is revealed only when the third
+    // shutter closes, so the visitor can read back exactly what they sent.
+    const pattern="sls",words=code=>[...code].map(c=>c==="s"?"short":"long").join(", ");
+    const views=[],choices=[];
+    function stop(view,beacon,text,reply){
+      const step=views.length;
+      views.push({...view,beacon,reply,arrivalClue:view.name+" · "+text});
+      return step;
+    }
+    const go=(label,step)=>({label,step});
+    const radio=stop(crew,"radio","A car has stopped above the rescue yard. Find the passenger with a brass lamp.");
+    const watch=stop(crew.alternate,"watch","The mitten rises beside the lamp. Read the three marks under the window.",pattern);
+    const cases=stop(cover,"cases","Two peaks frame a star on the rescue case. The AI is listening. Check its lens.");
+    const lens=stop(machine,"lens","The scanner sends three equal beats. Which sign belongs to the rescue crew?");
+    const scanner=stop(machine,"miss","The eye feeds the AI scanner. Look for the brass mark on the cases.");
+    const answer=machine.alternate;
+    const sent=stop(crew.alternate,"safe","A steady light in the window. The passenger has heard the rescue team.",pattern);
+    const listen=go("Watch again",watch);
+    function reply(code){
+      const done=code.length===3,match=code===pattern;
+      const text=!code?"Answer the passenger. Choose the length of each of the three flashes.":
+        !done?"Sent "+words(code)+". Choose flash "+(code.length+1)+" of 3.":
+        match?"Short, long, short. A light comes back from the car. Check the passenger.":
+        "You sent "+words(code)+". No answer. Read the marks below the window.";
+      const step=stop(answer,done?(match?"reply":"miss"):"send",text,code);
+      if(!done)choices[step]=[go("Short",reply(code+"s")),go("Long",reply(code+"l"))];
+      return step;
+    }
+    const start=reply("");
+    const retry=go("Try again",start);
+    for(let i=start;i<views.length;i++){
+      const code=views[i].reply;
+      if(code.length===3)choices[i]=code===pattern?[go("Check car",sent),retry]:[retry,listen];
+    }
+    choices[radio]=[go("Read lamp",watch)];
+    choices[watch]=[go("Find cases",cases),listen];
+    choices[cases]=[go("Check lens",lens),listen];
+    choices[lens]=[go("Twin peaks",start),go("Blue eye",scanner)];
+    choices[scanner]=[go("Find cases",cases),listen];
+    choices[sent]=[go("Send again",start),go("New watch",radio)];
+    return {start:"Signal car",views,choices};
+  }
   if(world==="tideglass-works"){
     const opening=machine.alternate;
     const leaf=(name,x)=>({...opening,name,detailHeight:1.21,yaw:Math.atan2(x-opening.x,-72-opening.z)});
