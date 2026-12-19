@@ -27,6 +27,39 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Signalcord checks
+
+[Switchyard](../game/verification/arda-worlds/signalcord/README.md) uses the saved key `depot`. The two spindle meshes in `assets/depot/semaphore.js` share the west ticket benches’ transforms. The clues in `frontline-tour.js` retain both cameras. Only the Switchyard revision changed. All 24 maps have [paired crossing views and first arrivals](../game/verification/arda-worlds/signalcord/index.html#13). Open the HTML from a local checkout.
+
+Follow [the two-build setup](#pinwheel-checks) with Postbell (`516334e5`) in `.local-check/old` and Signalcord in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from the Signalcord checkout with the .NET 10 SDK, Node 22.13 or later, Python 3 with Playwright and Pillow, and Chrome.
+
+```powershell
+$report = '.local-check/signalcord-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$proof = 'game/verification/arda-worlds/signalcord'
+python game/qa/SwitchyardFirstHit/run.py before .local-check/old $report Postbell
+python game/qa/SwitchyardFirstHit/run.py after .local-check/review $report Signalcord
+Copy-Item "$proof/inputs/twinfare.json.gz" "$report/sealed" -Force
+python -B "$proof/source/run.py" "$report/views" $old $new "$report/sealed"
+python game/qa/spindle_check.py $old $new "$report/cords"
+python game/qa/twinfare_check.py $old $new "$report/stamps"
+python game/qa/flagman_check.py $old $new "$report/equipment"
+python game/qa/flagman_tour_check.py $new "$report/panels" --spindle
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --twinfare
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --switchyard-return --sheltered .local-check/review "$report/switchyard-return.json"
+dotnet $runner --switchyard-sight .local-check/review "$report/cover-approaches.json"
+dotnet $runner --switchyard-room-damage .local-check/old .local-check/review "$report/room-damage.json"
+dotnet $runner --switchyard-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight depot .local-check/old .local-check/review "$report/sight.json"
+```
+
+The [native fixture](../game/qa/SwitchyardFirstHit/README.md) includes the earlier movement and shot checks. The [viewer](../game/verification/arda-worlds/signalcord/step.html) pairs the real view and diagnostic overlay with the horizontal disk and the signed clearance at the guard. The column spans the equipped model’s vertical extent for illustration. Compare the native shot line and the rendered pixels separately.
+
 ### Postbell checks
 
 [Rosevault](../game/verification/arda-worlds/postbell/README.md) uses the saved key `yerevan`. Only this map’s revision changed. The two appearances of the luggage desk share `frontline-screen-2` in `assets/worlds/yerevan/platform-barriers.js`. Both clues use the original Left luggage poses in `frontline-tour.js`. The bell is a visual clue. No sound event is attached.

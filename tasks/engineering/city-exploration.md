@@ -1078,11 +1078,20 @@ Completed ROSEVAULT-SNAPSHOT. At [Left luggage](../../game/verification/arda-wor
 
 [Two movers](../../game/verification/arda-worlds/postbell/step.html) shows the difference between disturbing a single teammate and a complete room update. A whole update arriving two display ticks late shifted Cyan 3 by up to 20 cm. Dropping it shifted Cyan 3 by up to 30 cm. Both shifts lasted five ticks. The timings for Amber 3 matched the corresponding single-player controls. The first hit still predates visible colour. [Results and limits](../../game/verification/arda-worlds/postbell/README.md).
 
+## Signalcord · Switchyard
+
+Completed SWITCHYARD-FIRST-HIT. Compare the two loops above the [family ticket](../../game/verification/arda-worlds/signalcord/index.html) with the severed cord on the machine’s side. All seven tour stops work in both directions. Both team patrols and all 68 rail returns matched.
+
+[The first shot](../../game/verification/arda-worlds/signalcord/step.html) isolates the guard, the 450 mm horizontal hit radius and the visible character. All 64 wider test lines reached the disk outside the equipped model’s triangles. The 360 mm control remains blocked at spawn. No dimensions, damage rules or smoothing defaults changed. [Full results](../../game/verification/arda-worlds/signalcord/README.md).
+
+The [24-map opening comparison](../../game/verification/arda-worlds/signalcord/first-arrivals.json) counts repeated sectors once. Coalclay’s median time to the deck was 13.442 s for Cyan and 12.742 s for Amber. With Cyan on mark A, Amber reached it first in 44 of 64 races. With Cyan on mark B, Amber reached it first in 34. Start there and account for the difference before inferring a balance problem.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SWITCHYARD-FIRST-HIT | Gameplay QA · Rendering | Use the [sealed seam](../../game/verification/arda-worlds/twinfare/step.html) as the baseline. Compare the visible character silhouette and the server target cylinder on ticks 0–3 at +378 and +432 mm. Identify which parts extend beyond the model from each end of the track. Keep hit recipients, the blocked 360 mm start and the new steel strip. |
+| COALCLAY-ARRIVALS | Level Design · Navigation · QA | Trace the [49 Cyan / 78 Amber / one tied entry split](../../game/verification/arda-worlds/signalcord/index.html#27). Time all eight starts per team to both marks. Separate route length from collision, turning and waiting at the ramp. Recheck the truck, pottery workshop, charge bank, furnished entrances and patrols before changing access. Tell the potters’ story through existing props. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | COIL-READABILITY | Rendering · Gameplay QA | On a handset measure the actual edge of the crouched model at +380, +430 and +432 mm. Compare visibility at ticks 12–17 and frame times with the [desktop reference](../../game/verification/arda-worlds/hemside/step.html). Preserve the +410 mm control, all 31 signed starts and earlier positive samples. The 450-column trial lost 39 previously positive frames. |
 | ROSEVAULT-FIRST-GLIMPSE | Rendering · Gameplay QA | At [the rightward pass](../../game/verification/arda-worlds/postbell/step.html) compare the A3 body samples in frames 5, 7 and 10 with a physical small screen at the player’s selected smoothing setting. Can an observer identify the target at the first flash? Keep the C3 movement, the packet schedule and every recorded recipient. |
+| SWITCHYARD-HIT-READABILITY | Rendering · Gameplay QA | Replay the [first four frames](../../game/verification/arda-worlds/signalcord/step.html) on a physical handset. Compare the first recognisable torso or sleeve with the measured first colour. Preserve all 4,424 recipients, both blocked starts, the steel joint and smoothing choice. |

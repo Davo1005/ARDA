@@ -160,6 +160,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Postbell](../game/verification/arda-worlds/postbell/README.md) keeps the bell silent and inside Rosevault’s existing luggage cover. A missed room update moved the second teammate on screen, while Amber 3’s first and sustained colour matched the isolated Cyan 1 control. Keep the current interpolation and shot rules. The controlled local clock leaves recognition on a handset open. Compare the visible model and hit cylinder at Switchyard next.
 
+[Signalcord](../game/verification/arda-worlds/signalcord/README.md) keeps the east steel strip and the current shot rule in Switchyard. A hit can precede visible body colour because the server checks a horizontal radius around the target while the client draws the equipped character from a higher eye. No surviving body pixels lay outside the projected column in the measured cases. Preserve the 360 mm blocked starts and both smoothing options. Follow the largest measured first-arrival gap to Coalclay and trace each approach before proposing any change to cover or timing.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

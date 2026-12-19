@@ -18,7 +18,7 @@ STOPS = {
 }
 
 
-def inspect(browser, url, output, width, twinfare=False):
+def inspect(browser, url, output, width, twinfare=False, spindle=False):
     stops = {}
     for name, position in STOPS.items():
         stops[name] = position
@@ -87,6 +87,8 @@ def inspect(browser, url, output, width, twinfare=False):
         route = ['Tram interlock', *panels]
         for stop, action in zip(route, [*panels, 'Interlock'], strict=True):
             expect(clue).to_contain_text(stop + ' · ')
+            if spindle and stop in ('Ticket punch', 'Fare scan'):
+                expect(clue).to_contain_text('red crank' if stop == 'Ticket punch' else 'bare pin')
             expect(panel).to_have_text(action)
             frame = pose()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -115,7 +117,7 @@ def inspect(browser, url, output, width, twinfare=False):
                 activate('inspect-scenic-return')
                 assert pose(True) == detail
                 expect(clue).to_contain_text(stop + ' · ')
-            visits.append(dict(stop=stop, reverse=reverse, pose=frame, walk=movement, photo=image, detail=closeup))
+            visits.append(dict(stop=stop, clue=clue.inner_text(), reverse=reverse, pose=frame, walk=movement, photo=image, detail=closeup))
             activate('inspect-platform')
         expect(clue).to_contain_text('Tram interlock · ')
         assert pose() == initial['Tram interlock']
@@ -144,10 +146,13 @@ if __name__ == '__main__':
     parser.add_argument('url')
     parser.add_argument('output', type=Path)
     parser.add_argument('--twinfare', action='store_true', help='Include the west ticket benches')
+    parser.add_argument('--spindle', action='store_true', help='Check both cord clues on the complete ticket walk')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
-        results = [inspect(browser, args.url, args.output, width, args.twinfare) for width in (320, 1120)]
+        results = [inspect(browser, args.url, args.output, width, args.twinfare or args.spindle, args.spindle) for width in (320, 1120)]
     report = 'twinfare-tour.json' if args.twinfare else 'flagman-tour.json'
+    if args.spindle:
+        report = 'spindle-tour.json'
     write(args.output / report, results)
     print('PASS both directions on both layouts,', sum(len(r['visits']) for r in results), 'visits')

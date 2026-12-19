@@ -222,6 +222,88 @@ function familyTicket(p,x,y){
   p.rect(brass,x+.032,y-.139,.786,.374,.014);
 }
 
+// A spindle above the paired fare drawers winds one long loop and one
+// short one. The opposite bench still has the bearings, but its jaws have
+// stopped the axle and cut the little loop free. All dimensions are metres.
+function signalSpindle(crew,sign){
+  const m=mesh(crew?"crew-signal-spindle":"seized-signal-spindle");
+  // The existing drawer pulls are on the +X side. Put the large wheel on
+  // their other side and carry the long cord above their top edges.
+  const p=panel(m,([x,y,z])=>[-x,y,sign*z],sign);
+  const cord="yardLead",chalk="foIvory";
+  const x=.115,y=1.293;
+  for(const u of [-.338,.299]){
+    p.rect(ink,u,1.329,.775,.092,.144);
+    p.rect(crew?brass:steel,u,1.329,.778,.073,.122);
+    p.disk(ink,u,1.369,.780,.015,8);
+  }
+  p.rect(steel,-.018,1.333,.780,.664,.052);
+  if(crew){
+    // The helical turns run over a faceted barrel. The eight actual
+    // notches on the cheek expose the dark recess behind the wheel.
+    p.patch(cream,[[-.293,1.370,.781],[-.293,1.387,.784],[.053,1.387,.784],[.053,1.370,.781]]);
+    p.rect(brass,-.120,1.333,.786,.345,.077);
+    p.rect(ink,-.120,1.281,.783,.345,.029);
+    for(let i=0;i<7;i++){
+      const u=-.276+i*.046;
+      p.brace(cord,u,1.284,u+.039,1.378,.021,.790);
+    }
+    for(const u of [-.296,.052])p.rect(brass,u,1.332,.792,.023,.153);
+    const teeth=32;
+    const ring=(i,inner,d)=>{
+      const a=i*2*Math.PI/teeth;
+      const r=inner?.049:(i%4<2?.145:.121);
+      return [x+r*Math.cos(a),y+r*Math.sin(a),d];
+    };
+    for(let i=0;i<teeth;i++){
+      const a=ring(i,false,.798),b=ring(i+1,false,.798);
+      p.patch(i%4===2?ink:brass,[ring(i,false,.791),ring(i+1,false,.791),b,a]);
+      p.patch(i%4===2?brass:gold,[a,b,ring(i+1,true,.798),ring(i,true,.798)]);
+    }
+    p.disk(ink,x,y,.796,.056,12);
+    p.brace(brass,x,y,x+.171,y-.123,.033,.799);
+    p.disk(cream,x,y,.800,.030,10);
+    p.brace(red,x+.151,y-.122,x+.234,y-.108,.050,.802);
+  }else{
+    p.rect(iron,-.131,1.332,.785,.33,.050);
+    for(const u of [-.24,-.17,-.1])p.rect(steel,u,1.331,.789,.018,.069);
+    p.disk(steel,x,y,.786,.101,16);
+    p.disk(ink,x,y,.788,.072,14);
+    p.disk("flAluminium",x,y,.791,.037,10);
+    p.rect(ink,x,y,.793,.045,.012);
+    for(const k of [-1,1]){
+      const u=x+k*.162;
+      p.brace(steel,u,y+.093,u-k*.085,y+.041,.040,.795);
+      p.rect(iron,u,y+.078,.792,.071,.148);
+      p.brace("flAluminium",u-k*.086,y+.047,u-k*.086,y-.029,.036,.799);
+      p.rect(red,u,y+.095,.801,.045,.036);
+    }
+    p.rect("flGlow",x,y-.039,.801,.178,.012);
+  }
+
+  // Each loop is cord wrapped around a real brass peg. The span between
+  // the pegs is missing on the reader; its little loop hangs in a catch.
+  const large=-1.015,small=-.823;
+  p.rect(crew?rim:iron,-.930,1.336,.774,.372,.169);
+  for(const [u,r] of [[large,.076],[small,.046]]){
+    const cy=crew || u===large?1.319:1.245;
+    p.band(crew?chalk:steel,u,cy,r,r-.014,.785,.794,12);
+    p.disk(crew?gold:"flGlow",u,cy+r-.006,.798,.014,8);
+  }
+  if(crew){
+    p.brace(chalk,large+.028,1.387,small-.014,1.362,.015,.795);
+    p.brace(cord,small+.016,1.365,-.550,1.404,.017,.786);
+    p.brace(cord,-.550,1.404,-.262,1.379,.017,.786);
+  }else{
+    p.brace(cord,-.594,1.402,-.435,1.382,.017,.786);
+    p.brace(chalk,-.593,1.402,-.623,1.410,.010,.794);
+    p.brace(cord,-.805,1.359,-.711,1.359,.017,.786);
+    p.brace(chalk,-.711,1.359,-.674,1.371,.010,.794);
+    for(const k of [-1,1])p.rect(red,small+k*.061,1.244,.798,.018,.105);
+  }
+  return m;
+}
+
 // The tool drawers face one another across the east aisle. Keep the enamel
 // within the existing lip, below the louvres and behind the handles.
 function signalLockers(scene){
@@ -233,6 +315,9 @@ function signalLockers(scene){
       const west=waybillBench(crew,sign);
       meshes.push(west);
       instances.push({...base,mesh:west.id});
+      const spindle=signalSpindle(crew,sign);
+      meshes.push(spindle);
+      instances.push({...base,mesh:spindle.id});
       continue;
     }
     const m=mesh(crew?"crew-pennant":"sorting-camera");
