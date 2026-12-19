@@ -844,13 +844,24 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | SWITCHYARD-YAW | Gameplay QA | [Measured shots at actual yaw](../../game/verification/arda-worlds/conductor/switchyard.json) confirm the outer grazes in both builds. The two directions remain hidden at both image sizes. |
 | LOCKPLATE-COST | Technical art | [Three enclosed undersides](../../game/verification/arda-worlds/conductor/lockplate-cost.json) saved 4,542 vertices and two ranges across 20 poses with multi-draw and 5,886 vertices in individual draws. Side and lid edits failed the pixel comparison and were discarded. |
 
+## Bellcrank · west siding
+
+[Comparison and photographs](../../game/verification/arda-worlds/bellcrank/README.md) against Conductor on 19 December.
+
+| Ticket | Owner | Result |
+|---|---|---|
+| SWITCHYARD-OUTER | Level design · Gameplay QA | West complete. The crew’s manual crank and unplugged machine receiver close A4↔C4. Each direction fell from 144 hits in 252 mixed-model trials to zero. The east side remains open. |
+| SWITCHYARD-TURN | Bot navigation | [32 tracks, 68 rail returns, four walks, 26 bot turns and 128 encounters](../../game/verification/arda-worlds/bellcrank/placement.json) preserved. The original short return delayed both bots by 122 ticks. |
+| CONDUCTOR-COST | Technical art | Removed seven enclosed faces from the station cabinet. [Both paths](../../game/verification/arda-worlds/bellcrank/conductor-cost.json) submitted 1,056 fewer vertices in 20 views. No changes in the extra end views, depth or shadow controls. |
+| GLAZE-RECIPIENT | Gameplay QA | [Twelve hidden interceptions](../../game/verification/arda-worlds/bellcrank/glaze.json) between cyan five and amber six. The other eight have a visible recipient. |
+| ROSEVAULT-CORRIDOR | Gameplay QA | [Removing cyan one](../../game/verification/arda-worlds/bellcrank/rosevault.json) reveals amber three to cyan five. The shot still hits amber three. Keep testing the corridor. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SWITCHYARD-OUTER | Level design · Gameplay QA | Close the [hidden grazes](../../game/verification/arda-worlds/conductor/switchyard.json) from amber 4 to cyan 4 and cyan 5 to amber 5. Try short corner returns near the gantry ends and check actual recipients at all four measured offsets in each stance. |
-| SWITCHYARD-TURN | Bot navigation | Compare each corner trial against the [68 rail returns](../../game/verification/arda-worlds/lockplate/switchyard-return.json), 32 deck tracks and both 13-turn circuits. Protect the fuse post, signal and both platform approaches. |
-| ROSEVAULT-CORRIDOR | Gameplay QA · Level design | [Cyan 5 still hits an invisible amber 3](../../game/verification/arda-worlds/conductor/mixed-recipients.json). Separate teammate occlusion from station cover. Keep the 1.4 m spawn clearance, movement, house route and firing rules. The cyan 1 ray stays [inside the signed pedestrian corridor](../../game/verification/arda-worlds/conductor/clearance.json). |
-| CONDUCTOR-COST | Technical art | Audit [20,103 added vertices](../../game/verification/arda-worlds/conductor/views.json) across 20 views. Retain the ticket holes, dial hand, slot, blue eye, red cross, shadows, actor masks and end views in both renderers. |
-| GLAZE-RECIPIENT | Gameplay QA | Reproduce the [20 Glaze Circuit interceptions](../../game/verification/arda-worlds/conductor/survey.json). Check the seed tray and sorting belt before testing a new shelter. |
-| BREAKWATER-EDGES | Gameplay QA | Compare the 12 affected opening directions with the dock approaches. Check mixed heights before changing the pier. |
+| GLAZE-SHELTER | Level design · Gameplay QA | Start at C5→A6 at −0.378 m and A6→C5 at +0.378 m. Check damage to A2 and C1, then remove each intervening actor. Screen the hidden line without transferring damage. Retain the seed tray, sorting belt and both ramps. |
+| SWITCHYARD-EAST | Bot navigation · Level design | Close C5→A5 without moving seat seven on either team. [The east sweep](../../game/verification/arda-worlds/bellcrank/trials.json) ruled out many straight posts. Check both marks at every tick and preserve the manual switch, reader, jumper and fuse. |
+| BELLCRANK-COST | Technical art | Inspect the [west housing](../../game/verification/arda-worlds/bellcrank/views.json) for enclosed faces. Keep all four corner angles flush with the cover and the instrument recessed. Compare exact masks at both tram edges and the two ends of the new housing. |
+| ROSEVAULT-CORRIDOR | Gameplay QA · Level design | Preserve 1.4 m spawn clearance and the [house walk](../../game/verification/arda-worlds/conductor/clearance.json). Recheck cyan one and five separately with and without the teammate. Keep centre damage explicit. |
+| BREAKWATER-EDGES | Gameplay QA | Compare the [12 affected opening directions](../../game/verification/arda-worlds/bellcrank/survey.json) with the dock approaches. Check mixed heights before changing the pier. |

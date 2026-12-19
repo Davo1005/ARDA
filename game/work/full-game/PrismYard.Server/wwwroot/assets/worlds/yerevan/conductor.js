@@ -58,18 +58,20 @@ function gate(p){
 export function conductor(block,index){
   const m=mesh("frontline-screen-"+index);
   box(m,base,0,.5,0,.952,.974,.816);
-  m.faces.splice(-2); // Both ends are enclosed by the sill and roof.
+  m.faces.splice(-4); // The edge rails cover the sides, and the sill and roof enclose the ends.
   box(m,"flConcrete",0,.061,0,1,.122,1);
   m.faces.splice(-2,1);
   box(m,ink,0,.966,0,1,.068,1);
   box(m,brass,0,.936,0,1,.025,.96);
+  m.faces.pop(); // The roof encloses the upper surface of the brass strip.
   for(const s of [-1,1]){
     box(m,rim,s*.465,.525,0,.048,.813,.912);
+    m.faces.splice(-2); // The sill and brass cornice enclose both rail ends.
     const edge=panel(m,([x,y,d])=>[s*d,y/block.h,-s*x],1);
     edge.rect(ink,0,.985,.492,.683,1.192);
     for(let i=0;i<4;i++)edge.rect(brass,0,.65+.218*i,.494,.5,.066);
-    // Scale both axes of the circular instruments together while leaving
-    // the full-height enamel backing and the ticket opening in place.
+    // The .81–1.676 m band holds the instruments. Scale their heights around
+    // the dial centres. The backing endpoints and ticket stay at their authored heights.
     const p=panel(m,([x,y,d])=>{
       const centre=s<0?1.228:1.253;
       const height=y>.81 && y<1.676 ? centre+(y-centre)*.7 : y;

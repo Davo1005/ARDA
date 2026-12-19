@@ -151,12 +151,13 @@ def check_cabinet(url, path):
     print('Ticket punch and scanner passed at both zooms and all three tiers.')
 
 
-def check(before_url, after_url, output, *, conductor=False):
+def check(before_url, after_url, output, *, conductor=False, retained=False):
+    conductor = conductor or retained
     compare_equipment(before_url, after_url, output, world='yerevan',
                       title='Rosevault', weather='dust',
                       cameras=CABINET_CAMERAS if conductor else CAMERAS,
                       geometry=CABINET_GEOMETRY if conductor else GEOMETRY,
-                      added_cover=[CABINET] if conductor else (), tags=TAGS, select=SELECT,
+                      added_cover=[CABINET] if conductor and not retained else (), tags=TAGS, select=SELECT,
                       pairs=[('crew', 'back'), ('machine', 'opposite')],
                       walls={(-2.8, 2.6): ('cover', 'rear')}, edges={'cover': -.5, 'rear': -.5},
                       validate=validate, filename='conductor.json' if conductor else 'rosevault.json',
@@ -171,6 +172,8 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
-    parser.add_argument('--conductor', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--conductor', action='store_true')
+    mode.add_argument('--retained', action='store_true', help='compare two releases that include the cabinet')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, conductor=args.conductor)
+    check(args.before_url, args.after_url, args.output, conductor=args.conductor, retained=args.retained)

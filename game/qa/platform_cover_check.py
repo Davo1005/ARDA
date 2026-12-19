@@ -159,7 +159,7 @@ def camera(x, z, b, side):
     return dict(x=x, y=0, z=z, yaw=math.atan2(b['x']-x, b['z']-z), side=side)
 
 
-def actor_target(b, eye, fraction, crouching=False):
+def actor_target(b, eye, fraction, crouching=False, *, clearance=.59):
     # Project the chosen point on the camera-side face to a safe stance behind
     # its far face. Both editions receive the same world pose and facing.
     wide = b['w'] >= b['d']
@@ -167,7 +167,7 @@ def actor_target(b, eye, fraction, crouching=False):
     width, depth = (b['w'], b['d']) if wide else (b['d'], b['w'])
     side = math.copysign(1, b[v]-eye[v])
     near = b[v]-side*depth/2
-    far = b[v]+side*(depth/2+.59)
+    far = b[v]+side*(depth/2+clearance)
     scale = (far-eye[v])/(near-eye[v])
     return {u: round(eye[u]+(b[u]+fraction*width-eye[u])*scale, 7),
             v: round(far, 7), 'crouching': crouching}

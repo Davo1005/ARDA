@@ -126,7 +126,7 @@ CAPTURE = """async ({world,poses,canvas,updated})=>{
 }"""
 
 
-def cover_checks(pages, info, pairs, edges, walls):
+def cover_checks(pages, info, pairs, edges, walls, edge_clearances=None):
     masks = []
     bodies = list(info['cover'][:len(pairs)])
     # A sign can be fixed to an existing building wall outside the cover list.
@@ -144,7 +144,8 @@ def cover_checks(pages, info, pairs, edges, walls):
                         target.update(crouching=crouched)
                     else:
                         edge = edges.get(name, fraction) if pose == 'edge' else fraction
-                        target = actor_target(body, eye, edge, crouched)
+                        clearance = (edge_clearances or {}).get(name, .59) if pose == 'edge' else .59
+                        target = actor_target(body, eye, edge, crouched, clearance=clearance)
                     masks.append(dict(location=name, position=pose, **compare_actor(pages, eye, target)))
     return masks
 
@@ -163,7 +164,7 @@ ADD_SOLID = """async blocks => {
 
 def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
                       tags, select, pairs, edges, validate, filename, method, walls=None,
-                      sealed_centres=(), solid_index=None, added_cover=()):
+                      sealed_centres=(), solid_index=None, added_cover=(), edge_clearances=None):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -188,7 +189,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
             if mode == 'WebGL':
                 report.update(before=old['revision'], after=new['revision'], poses=new['poses'],
                               models=[old['shapes'], new['shapes']], cover=new['cover'])
-                masks = cover_checks(pages, new, pairs, edges, walls or {})
+                masks = cover_checks(pages, new, pairs, edges, walls or {}, edge_clearances)
                 if solid_index is not None or added_cover:
                     # Preserve the unmodified before/after data too. Use a separate
                     # page so the opaque reference cannot leak into the photographs.
@@ -199,7 +200,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                     reference.evaluate(load, dict(world=world, weather=weather))
                     controls = list(added_cover) or [old['cover'][solid_index]]
                     reference.evaluate(ADD_SOLID, controls)
-                    masks = cover_checks([reference, pages[1]], new, pairs, edges, walls or {})
+                    masks = cover_checks([reference, pages[1]], new, pairs, edges, walls or {}, edge_clearances)
                     reference.close()
                     # New panels may screen a neighbouring edge. Retain the original
                     # front witnesses and require every change to match solid cover.

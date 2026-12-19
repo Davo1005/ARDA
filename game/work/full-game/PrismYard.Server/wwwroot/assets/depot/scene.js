@@ -1,3 +1,4 @@
+import {bellcrank} from "./bellcrank.js";
 import {lockplate} from "./lockplate.js";
 import {withSemaphore} from "./semaphore.js";
 import {withLandmark} from "./scenic-detail.js";
@@ -77,6 +78,7 @@ for(const z of [-11.6,-2.6]){
 meshes.push(wire);place(wire.id,0,0,0);
 
 const originalScene={
+  bellcrank,
   lockplate,
   materials:depotMaterials,meshes,instances,
   lighting:{direction:[-.51,.78,-.36],color:"#ffe1ac",ambient:"#c7d5d8"}

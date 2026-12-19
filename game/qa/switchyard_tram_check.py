@@ -59,14 +59,23 @@ LOCK_CAMERAS = CAMERAS + """
   poses.eastTurn={x:8.74,z:3.58,yaw:Math.atan2(-1.665,-3.58)};
   poses.fuse={x:-1.53,z:-9.25,yaw:Math.atan2(2.087,2.7),lowPanel:true};
 """
+BELLCRANK = dict(x=-7.29, z=-3.75, w=.52, d=.2, h=1.85)
+BELL_CAMERAS = LOCK_CAMERAS + """
+  poses.crank={x:-7.96,z:-1.67,yaw:Math.atan2(.67,-2.08),lowPanel:true};
+  poses.jumper={x:-8.11,z:-6.17,yaw:Math.atan2(.82,2.42),lowPanel:true};
+  poses.siding={x:-9.58,z:-2.62,yaw:Math.atan2(2.29,-1.13),lowPanel:true};
+  poses.southRun={x:-7,z:-9,yaw:Math.atan2(-.29,5.25)};
+"""
 LOCK_GEOMETRY = GEOMETRY + """
   for(let i=8;i<s.frontline.cover.length;i++){
     const id='frontline-screen-'+(i-2),m=s.meshes.find(m=>m.id===id);
     const pose=s.instances.find(i=>i.mesh===id),box=s.frontline.cover[i];
-    if(!pose || pose.rotationY!==Math.PI/2 ||
+    const turned=box.w<box.d;
+    const size=turned?[box.d,box.h,box.w]:[box.w,box.h,box.d];
+    if(!pose || pose.rotationY!==(turned?Math.PI/2:0) ||
        pose.position.some((v,i)=>v!==[box.x,0,box.z][i]) ||
-       pose.scale.some((v,i)=>v!==[box.d,box.h,box.w][i]))
-      throw Error('Lockplate transform disagrees with cover');
+       pose.scale.some((v,i)=>v!==size[i]))
+      throw Error('Signal transform disagrees with cover');
     const bounds=[0,1,2].map(j=>[Math.min(...m.vertices.map(v=>v[j])),Math.max(...m.vertices.map(v=>v[j]))]);
     if(bounds.flat().some((v,i)=>Math.abs(v-[-.5,.5,0,1,-.5,.5][i])>1e-7))
       throw Error('Unexpected casing bounds');
@@ -87,9 +96,16 @@ LOCK_SELECT = """
 """
 
 
-def check_fittings(url, path):
+BELL_SELECT = """
+      if(m.id!=='frontline-screen-9')return m;
+      const labels={yardSensor:'maskred',flGlow:'maskblue',yardLead:'maskcopper',semRails:'maskgold'};
+      const faces=m.faces.map(f=>labels[f.material]?{...f,material:labels[f.material]}:f);
+"""
+
+
+def check_fittings(url, path, *, bellcrank=False):
     report = json.loads(path.read_bytes())
-    load = LOAD.replace('/* CAMERAS */', LOCK_CAMERAS).replace('/* GEOMETRY */', LOCK_GEOMETRY)
+    load = LOAD.replace('/* CAMERAS */', BELL_CAMERAS if bellcrank else LOCK_CAMERAS).replace('/* GEOMETRY */', LOCK_GEOMETRY)
     tags = "const tags=['rail','cable','lever','eye','cross','band','cap'];"
     capture = CAPTURE.replace('/* TAGS */', tags)
     capture = capture.replace('/* SELECT */', LOCK_SELECT)
@@ -99,11 +115,10 @@ def check_fittings(url, path):
             page.goto(url.rstrip('/')+'/health')
             page.evaluate(OPEN)
             info = page.evaluate(load, dict(world='depot', weather='ash'))
-            assert info['revision'] == report['after'] and info['cover'][8:] == FITTINGS
+            assert info['revision'] == report['after'] and info['cover'][8:11] == FITTINGS
             poses = {k: report['poses'][k] for k in ('lever', 'reader', 'west', 'eastTurn', 'fuse')}
             result = page.evaluate(capture, dict(world='depot', poses=poses,
                                                  canvas=mode=='Canvas', updated=True))
-            page.close()
             rows = report['renders'][mode]['fittings'] = result['features']
             assert len(rows) == 30
             for row in rows:
@@ -113,28 +128,48 @@ def check_fittings(url, path):
                 for tag in required:
                     if row[tag] < 4:
                         report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
+            if bellcrank:
+                assert info['cover'][11:] == [BELLCRANK]
+                tags = "const tags=['red','blue','copper','gold'];"
+                identify = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', BELL_SELECT)
+                names = {'crank': ('red', 'copper', 'gold'), 'jumper': ('red', 'blue', 'copper', 'gold'),
+                         'siding': ('gold',)}
+                result = page.evaluate(identify, dict(world='depot', poses={k: report['poses'][k] for k in names},
+                                                        canvas=mode=='Canvas', updated=True))
+                rows = report['renders'][mode]['bellcrank'] = result['features']
+                assert len(rows) == 18
+                for row in rows:
+                    for tag in names[row['name']]:
+                        if row[tag] < 4:
+                            report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
+            page.close()
     write(path, report)
     if report['issues']:
         raise AssertionError(report['issues'])
     print('Hand switch, machine reader and fuse post passed at both zooms and all three tiers.')
 
 
-def check(before_url, after_url, output, *, lockplate=False, retained=False):
-    lockplate = lockplate or retained
+def check(before_url, after_url, output, *, lockplate=False, retained=False, bellcrank=False):
+    lockplate = lockplate or retained or bellcrank
+    filename = 'bellcrank.json' if bellcrank else 'lockplate.json' if lockplate else 'switchyard.json'
+    added = [BELLCRANK] if bellcrank else FITTINGS if lockplate and not retained else ()
     # The two interlocking panels share the north seam. Use the free south
     # edge. From the oblique scanner view, project the far corner through
     # the near face, so the actor stands beyond it, partly in view.
     compare_equipment(before_url, after_url, output, world='depot', title='Switchyard', weather='ash',
-                      cameras=LOCK_CAMERAS if lockplate else CAMERAS,
+                      cameras=BELL_CAMERAS if bellcrank else LOCK_CAMERAS if lockplate else CAMERAS,
                       geometry=LOCK_GEOMETRY if lockplate else GEOMETRY,
-                      added_cover=FITTINGS if lockplate and not retained else (), tags=TAGS, select=SELECT,
+                      added_cover=added, tags=TAGS, select=SELECT,
                       pairs=[('crew', 'rear'), ('lock', 'east'), (), (), (), (), (), ('scanner', 'tape')],
+                      # Bellcrank occupies the old synthetic crew edge stance. Keep
+                      # the sight ray and stand 52 cm farther west in both builds.
+                      edge_clearances={'crew': 1.11} if bellcrank else None,
                       edges={'scanner': -1.09, 'tape': -.5, 'lock': -.5},
-                      validate=validate, filename='lockplate.json' if lockplate else 'switchyard.json',
+                      validate=validate, filename=filename,
                       method='Inspect the paired gold rails and lock from both sides. Check the ramp tape '
                              'opposite the live scanner. Read both sides of the clock under the crane.')
     if lockplate:
-        check_fittings(after_url, output / 'lockplate.json')
+        check_fittings(after_url, output / filename, bellcrank=bellcrank)
 
 
 if __name__ == '__main__':
@@ -143,7 +178,9 @@ if __name__ == '__main__':
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--bellcrank', action='store_true')
     mode.add_argument('--lockplate', action='store_true')
     mode.add_argument('--retained', action='store_true', help='Both builds already have the three fittings')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, lockplate=args.lockplate, retained=args.retained)
+    check(args.before_url, args.after_url, args.output, lockplate=args.lockplate, retained=args.retained,
+          bellcrank=args.bellcrank)

@@ -1,0 +1,137 @@
+{
+  "world": "depot",
+  "baseline": "Conductor",
+  "candidate": {
+    "x": -7.29,
+    "z": -3.75,
+    "w": 0.52,
+    "d": 0.2,
+    "h": 1.85
+  },
+  "scope": "Single western cabinet in an isolated publication. The eastern opposing seat pair remains exposed at the sampled outer angles.",
+  "serverSha256": "b0e08cb0285e83f5612e3dff2bacc87621357ab1acaf36e88b9e6740fc7391f5",
+  "revisions": [
+    "387329f2915a13143dda2af67ef62f2cb353e0549d76be3b4f1e87b99e9e12b6",
+    "7837875a081e6dd3aebfea220b784128366c77036b900fae941527e9f31d384b"
+  ],
+  "trackComparison": "Both marks for all 16 seats compared at every 60Hz XZ step through first deck entry.",
+  "unchangedDeckTracks": 32,
+  "signed": {
+    "identicalRailReturns": 68,
+    "identicalPlayerItineraries": 4,
+    "identicalBotTurnData": [
+      13,
+      13
+    ],
+    "all128RaceTimingsAndSeatDataIdentical": true
+  },
+  "chords": {
+    "sampledEachDirection": 901,
+    "before": {
+      "a4>c4": 93,
+      "c5>a5": 93
+    },
+    "after": {
+      "a4>c4": 0,
+      "c5>a5": 93
+    }
+  },
+  "roomDamage": {
+    "before": [
+      {
+        "fixture": "uniformWayfinder",
+        "shots": 55808,
+        "damage": 1392,
+        "a4HitsC4": 52,
+        "c5HitsA5": 52,
+        "c4HitsA4": 52,
+        "a5HitsC5": 52
+      },
+      {
+        "fixture": "uniformFitter",
+        "shots": 55808,
+        "damage": 1392,
+        "a4HitsC4": 52,
+        "c5HitsA5": 52,
+        "c4HitsA4": 52,
+        "a5HitsC5": 52
+      },
+      {
+        "fixture": "mixedCorners",
+        "shots": 31392,
+        "damage": 1872,
+        "a4HitsC4": 468,
+        "c5HitsA5": 468,
+        "c4HitsA4": 468,
+        "a5HitsC5": 468
+      }
+    ],
+    "after": [
+      {
+        "fixture": "uniformWayfinder",
+        "shots": 55808,
+        "damage": 1288,
+        "a4HitsC4": 0,
+        "c5HitsA5": 52,
+        "c4HitsA4": 0,
+        "a5HitsC5": 52
+      },
+      {
+        "fixture": "uniformFitter",
+        "shots": 55808,
+        "damage": 1288,
+        "a4HitsC4": 0,
+        "c5HitsA5": 52,
+        "c4HitsA4": 0,
+        "a5HitsC5": 52
+      },
+      {
+        "fixture": "mixedCorners",
+        "shots": 31392,
+        "damage": 936,
+        "a4HitsC4": 0,
+        "c5HitsA5": 468,
+        "c4HitsA4": 0,
+        "a5HitsC5": 468
+      }
+    ],
+    "newOrTransferred": 0
+  },
+  "alternatives": {
+    "eastVariantsInFineSearch": 136,
+    "eastVariantsWithIdenticalTracks": 0,
+    "sampledSouthwestCabinetSizes": 95,
+    "maximumPassingWidthAndDepthInSizeGrid": [
+      0.52,
+      0.2
+    ],
+    "flushWestEnd": {
+      "x": -7.16903,
+      "z": 1.45,
+      "w": 0.04006,
+      "d": 0.1,
+      "bothTeamsBotTurn11Ticks": [
+        567,
+        689
+      ]
+    },
+    "shortEastEndWithWest": {
+      "x": 7.16925,
+      "z": -1.45,
+      "w": 0.0405,
+      "d": 0.1,
+      "c7EntryDeltas": [
+        -4,
+        -1
+      ]
+    },
+    "eastWithSameEntryTicks": {
+      "x": 7.1435864,
+      "z": -2.6,
+      "w": 0.0335472,
+      "d": 0.095,
+      "changedPath": "C7 far mark; identical deck entry tick"
+    }
+  },
+  "limits": "Stopped-start volleys on a finite pose and angle grid. Walking, rail itineraries and paired contacts are deterministic scripted checks. Room and raster checks for a final combined build are separate."
+}
