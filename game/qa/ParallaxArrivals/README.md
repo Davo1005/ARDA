@@ -105,6 +105,33 @@ dotnet $check --moving-sight cinder-library $prior $next "$nav/sealed/cinder-sig
 
 For C6 to A against A8 to B, the torso line passes the southeast corner of cover 19 at tick 202. Cover 20 interrupts it on tick 221 at the northwest corner. It opens again at the southeast corner on tick 245. Swapping marks moves those transitions to ticks 281, 299 and 320. The signed gaps use horizontal distance at each corner’s Z coordinate. Positive values clear the respective east or west edge.
 
+### Cinder Library
+
+```powershell
+$nav = ".local-check/vellum-nav"
+$prior = ".local-check/wildleaf-mat"
+$next = ".local-check/vellum-keys"
+python game/qa/ParallaxArrivals/run.py before $prior $nav Wildleaf --world cinder
+python game/qa/ParallaxArrivals/run.py after $next $nav Vellum --world cinder
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath "$next/PrismYard.Server.dll" -Destination "$nav/runner/PrismYard.Server.dll" -Force
+$check = "$nav/runner/BotNavigationChecks.dll"
+dotnet $check --moving-sight cinder-library $prior $next "$nav/sealed/sight.json"
+dotnet $check --cinder-encounters $next "$nav/sealed/cinder-rooms.json"
+```
+
+Compare all 128 assignments against Wildleaf’s [opening races](../../verification/arda-worlds/wildleaf/folio-races.json) and [four Cinder reference pairs](../../verification/arda-worlds/wildleaf/cinder-seed.json). To build the Salt Archive reference from the same two publications, continue with the binaries above.
+
+```powershell
+dotnet "$nav/bin-before/BotNavigationChecks.dll" $prior "$nav/salt-data/before" Wildleaf salt
+dotnet "$nav/bin-after/BotNavigationChecks.dll" $next "$nav/salt-data/after" Vellum salt
+dotnet $check --salt-return $next "$nav/sealed/salt-return.json"
+dotnet $check --moving-sight salt-archive $prior $next "$nav/sealed/salt-sight.json"
+python -B game/qa/ParallaxArrivals/salt_seed.py $nav $next
+```
+
+`salt-seed.json` records five pairs on both assignments. C5 to A against A3 to B first clears cover 14 on tick 236. Cover 18 interrupts the line at 264. It reopens at 376. Swapping the two marks postpones first contact to tick 413. Another pair shows why the held trial gets its own measurements. C5 to B against A2 to A clears cover 18 on tick 268 when both move. Holding Amber on the first deck step at tick 239 delays that reopening to 314.
+
 ## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
@@ -188,3 +215,13 @@ Select both seat numbers in the first sample and the `cyanMark` destination. C8 
 - All 128 assignments first open before deck entry. Holding the first entrant changes seven later sets of intervals. All four one-tick windows are first openings, two for C7 and A6 and two for C6 and A3.
 
 The return reports include 32 starting poses, nine door returns and three shelter returns per pose, four team and stance circuits and 53 patrol legs per team. The room test separately records two Classic and two Gun Game sessions.
+
+## Reading the Cinder Library files
+
+The `*-cinder-contact.json` and `*-cinder-parked.json` files each carry eight assignments. Select both seats from the first sample and the destination using `cyanMark`. Each `windowEdges` record in `comparison.json` includes horizontal shelf clearances in `corner` and `heldCorner`. The `crossing` and `heldCrossing` records give vertical gaps above the north ramp and deck where relevant. Gaps are in millimetres. Positive values clear the surface.
+
+- C6 to A against A8 to B first clears cover 19 by 16.3492 mm on tick 202. At tick 221 the line clips the west edge of cover 20 by 34.3937 mm. It clears the east edge at 245. The ramp interrupts the line at tick 391 and the line clears the north edge of the deck by 4.3595 mm on tick 500.
+- C6 to B against A8 to A first clears cover 19 at 281. Cover 20 interrupts it at 299. The line reopens on tick 320 and stays clear through second entry. C8 against A6 opens at tick 17 on both assignments.
+- All 128 first openings precede deck entry. Holding the earlier runner at first entry preserves every sight interval. Of the 95 assignments with multiple openings, four have one-tick first openings. The complete ledger contains six one-tick windows.
+
+Every standing and crouching start tests four doors and returns. Four circuits cover the reading hall, bindery, open courtyard and marbling court. Both native bot patrols have 17 legs. The room reports record four sessions with three bots and one stationary host.

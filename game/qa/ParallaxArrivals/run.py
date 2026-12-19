@@ -18,6 +18,7 @@ WORLDS = {
     "saffron": ("Saffron Tideworks", "register/saffron-races.json", 6, ((2, 4), (7, 3), (3, 6), (8, 7), (7, 6))),
     "reedline": ("Reedline Conservatory", "tideprint/exposed-approaches-races.json", 6,
                  ((8, 6), (7, 6), (8, 4), (4, 8))),
+    "cinder": ("Cinder Library", "wildleaf/folio-races.json", 8, ((6, 8), (7, 8), (8, 6), (7, 7))),
 }
 
 
@@ -382,6 +383,67 @@ def reedline_openings(pub, openings, replay, contact, parked):
     return cases
 
 
+def horizontal_edge(frame, block, index, side, direction="cyanToAmber"):
+    """Signed horizontal gap at the limiting end of a rectangular block."""
+    check(side in ("east", "west"), "unknown edge")
+    sign = 1 if side == "east" else -1
+    gap = min(sign * (line_x(frame, block["z"] + end * block["d"] / 2) - block["x"])
+              for end in (-1, 1)) - block["w"] / 2
+    check_rays(frame, gap > 0)
+    if gap <= 0:
+        hits = frame[direction]["centreHit"]["faces"]
+        check(any(hit["index"] == index for hit in hits), "cover identity")
+    return dict(tick=frame["tick"], block=index, side=side, clear=gap > 0, clearanceMm=round(1000 * gap, 4))
+
+
+def cinder_openings(pub, openings, replay, contact, parked):
+    """Check the two book barricades, the north ramp and the deck independently."""
+    seed = read(ARCHIVES / "wildleaf/cinder-seed.json")
+    assets = pub / "wwwroot/assets"
+    layout = read(assets / "frontlines.json")["cinder-library"]
+    blocks = read(assets / "maps/cinder-library.json")["blocks"] + layout["cover"]
+    for key, wall in seed["blocks"].items():
+        check(wall == blocks[int(key)], "Cinder barricade geometry")
+    deck = replay["deck"]
+    north = next(s for s in layout["walkSurfaces"] if s["axis"] == "z" and s["startY"] > s["endY"])
+
+    def vertical_edge(frame, ramp):
+        c, a = frame["cyan"], frame["amber"]
+        if ramp:
+            west = north["x"] - north["width"] / 2
+            along = (west - c["x"]) / (a["x"] - c["x"])
+            z = c["z"] + along * (a["z"] - c["z"])
+            progress = (z - north["z"]) / north["depth"] + .5
+            check(0 <= along <= 1 and 0 <= progress <= 1, "outside Cinder north ramp")
+            height = north["startY"] + progress * (north["endY"] - north["startY"])
+        else:
+            z = deck["z"] + deck["depth"] / 2
+            check(abs(line_x(frame, z) - deck["x"]) <= deck["width"] / 2, "outside Cinder deck")
+            along = (z - c["z"]) / (a["z"] - c["z"])
+            height = deck["endY"]
+        gap = c["torsoY"] + along * (a["torsoY"] - c["torsoY"]) - height
+        check_rays(frame, gap > 0)
+        return dict(tick=frame["tick"], edge="north ramp" if ramp else "north deck",
+                    clear=gap > 0, clearanceMm=round(1000 * gap, 4))
+
+    cases = []
+    for sample, frames, frozen in archived_trials(seed, openings, replay, contact, parked):
+        case = {k: v for k, v in sample.items() if k not in ("route", "corner")}
+        for field, trial in (("corner", frames), ("heldCorner", frozen)):
+            edges = [horizontal_edge(trial[v["tick"]], blocks[v["block"]], v["block"], v["side"])
+                     for v in sample["corner"]]
+            check(edges == sample["corner"], "Cinder signed shelf margins")
+            case[field] = edges
+        # Only probe a ramp if the last interruption follows the sampled shelving.
+        if sample["windows"][-1][0] > sample["corner"][-1]["tick"]:
+            end, start = sample["windows"][-2][1], sample["windows"][-1][0]
+            for field, trial in (("crossing", frames), ("heldCrossing", frozen)):
+                case[field] = [vertical_edge(trial[tick], tick <= end + 1)
+                               for tick in (end, end + 1, start - 1, start)]
+        cases.append(case)
+    return cases
+
+
 def certify(pub, folder, phase, label, world):
     title, archive_name, amber_focus, cases = WORLDS[world]
     prefix = phase + "-" + world
@@ -438,6 +500,12 @@ def certify(pub, folder, phase, label, world):
             check(all(not any(m["lines"] + m["pulses"]) for v in protections for m in v["matrices"]),
                   "screened starts")
         sections = ("doorReturns", "trips", "protections", "bots")
+    if world == "cinder":
+        check(all(len(d["doors"]) == 4 for d in visits["doorReturns"]), "Cinder door returns")
+        check(all(len(v["turns"]) == 17 for v in visits["bots"]), "Cinder patrols")
+        check(all(len(t["routes"]) == 32 and len(t["crossings"]) == 6 and len(t["rooms"]) == 4
+                  and len(t["sight"]) == 10 and len(t["views"]) == 4 for t in visits["trips"]),
+              "Cinder circuits, crossings and sight")
     if world in ("saffron", "reedline"):
         doors, routes, crossings, rooms, turns = {
             "saffron": (4, 22, 8, 4, 41), "reedline": (9, 42, 6, 5, 53)
@@ -449,14 +517,15 @@ def certify(pub, folder, phase, label, world):
         check(all(len(v["turns"]) == turns for v in visits["bots"]), title + " patrols")
         check(len(visits["contacts"]) == 4 and len(visits["views"]) == 4, title + " contact checks")
         sections += ("contacts", "views")
-    if world in ("kiln", "ink", "saffron", "reedline"):
+    if world in ("kiln", "ink", "saffron", "reedline", "cinder"):
         if world == "saffron":
             single = read(folder / (prefix + "-single.json"))
             check(all(single[k] == contact[k] for k in ("release", "world", "mapRevision", "tickRate")),
                   "mixed Saffron single-tick recording")
             cases_by_mark = saffron_openings(pub, openings, replay, contact, parked, single)
         else:
-            inspect = {"ink": ink_openings, "kiln": kiln_openings, "reedline": reedline_openings}[world]
+            inspect = {"ink": ink_openings, "kiln": kiln_openings, "reedline": reedline_openings,
+                       "cinder": cinder_openings}[world]
             cases_by_mark = inspect(pub, openings, replay, contact, parked)
         focus, stopped = contact["assignments"], parked["assignments"]
     else:
@@ -497,7 +566,7 @@ def certify(pub, folder, phase, label, world):
             for lo, hi in entries:
                 check(last + 1 < lo <= hi <= finish, "window endpoint")
                 last = hi
-        if world not in ("kiln", "ink", "saffron", "reedline") and (cyan, amber) == (7, amber_focus):
+        if world not in ("kiln", "ink", "saffron", "reedline", "cinder") and (cyan, amber) == (7, amber_focus):
             check_frames(focus[mark], row, tracks, False)
             if mark in stopped:
                 check_frames(stopped[mark], row, tracks, True)
@@ -510,7 +579,7 @@ def certify(pub, folder, phase, label, world):
                                  firstSight=first, stoppedSight=first + shift, delayTicks=delta))
     check(len(keys) == len(delays) == 128, "128 unique pairings")
     expected = {"parallax": (60, 469), "switchyard": (36, 404), "rime": (26, 134), "kiln": (13, 218),
-                "ink": (10, 146), "saffron": (0, 0), "reedline": (0, 0)}[world]
+                "ink": (10, 146), "saffron": (0, 0), "reedline": (0, 0), "cinder": (0, 0)}[world]
     check((sum(t > 0 for t in delays), max(0, max(delays))) == expected, "late sight distribution")
     fingerprints = dict(positions=digest(tracks), openings=digest(openings["contacts"]),
                         focus=digest(focus), stopped=digest(stopped if world != "parallax" else stopped["B"]),
@@ -523,15 +592,16 @@ def certify(pub, folder, phase, label, world):
                   stoppedDelayTicks=dict(sorted(collections.Counter(effects).items())),
                   examples=examples, patrolLegs={v["team"]: len(v[legs]) for v in details["bots"]},
                   fingerprints=fingerprints)
-    if world in ("kiln", "ink", "saffron", "reedline"):
+    if world in ("kiln", "ink", "saffron", "reedline", "cinder"):
         result["windowEdges"] = cases_by_mark
         result["splitWindows"] = sum(len(v["cyanToAmber"]) > 1 for v in openings["contacts"])
         result["oneTickOpenings"] = sum(v["cyanToAmber"][0][1] == v["first"] for v in openings["contacts"])
-        windows = {"kiln": (32, 3), "ink": (72, 0), "saffron": (100, 2), "reedline": (103, 4)}[world]
+        windows = {"kiln": (32, 3), "ink": (72, 0), "saffron": (100, 2), "reedline": (103, 4),
+                   "cinder": (95, 4)}[world]
         check((result["splitWindows"], result["oneTickOpenings"]) == windows, "split window distribution")
         if world == "saffron":
             fingerprints["single"] = digest(single["assignments"])
-        if world in ("saffron", "reedline"):
+        if world in ("saffron", "reedline", "cinder"):
             result["oneTickWindows"] = [
                 dict(cyan=v["cyan"], amber=v["amber"], cyanMark=v["cyanMark"], tick=lo)
                 for v in openings["contacts"] for lo, hi in v["cyanToAmber"] if lo == hi
@@ -541,7 +611,7 @@ def certify(pub, folder, phase, label, world):
                      windows=v["cyanToAmber"], heldWindows=v["stopped"]["cyanToAmber"])
                 for v in openings["contacts"] if v["cyanToAmber"] != v["stopped"]["cyanToAmber"]
             ]
-            expected_counts = {"saffron": (8, 5), "reedline": (4, 7)}[world]
+            expected_counts = {"saffron": (8, 5), "reedline": (4, 7), "cinder": (6, 0)}[world]
             check((len(result["oneTickWindows"]), len(result["changedWhenHeld"])) == expected_counts
                   and not any(effects) and max(delays) < 0, title + " timing controls")
     elif world == "rime":

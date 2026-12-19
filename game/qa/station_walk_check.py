@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "cinder-library": {
+        "label": "Key walk", "start": [4, -31], "first_floor": 0, "journal_city": "Cinder Library",
+        "stops": [("Empty slot", [4, -24.58]), ("Paper moth", [6.9, -24.58]),
+                  ("Diamond key", [11.6, -20.9]), ("Starling", [12.54, -5.86])],
+    },
     "salt-archive": {
         "label": "Register walk", "start": [14.661, -21.4], "first_floor": 0, "journal_city": "Salt Archive",
         "stops": [("Salt peaks", [14.661, -15.86]), ("Paper drawer", [30.4, -11.41]),
@@ -250,11 +255,14 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             assert page.locator("#station-walk-arrow").evaluate("e => parseFloat(e.style.transform.slice(7))") == round(angle)
         scenic_detours.append(dict(feet=before, stop=stop, clue=cue, bearing=direction, turnedOnReturn=True))
 
-    def face_archive_stop(index):
+    def face_stop(index):
         # The arrow also allows backpedalling. Turn towards each subject
         # using normal controls before taking the arrival photograph.
         x, _, z = feet()
-        tx, tz = [(14.5, -13), (30.4, -6.15), (10.36, 2.58), (14, 13), (6.6, 22.9)][index]
+        if world == "cinder-library":
+            tx, tz = [(4, -19), (6.9, -21.4), (7.475, -20.9), (8.2, -5.86)][index]
+        else:
+            tx, tz = [(14.5, -13), (30.4, -6.15), (10.36, 2.58), (14, 13), (6.6, 22.9)][index]
         target = math.atan2(tx - x, tz - z)
         for _ in range(18):
             angle = math.remainder(target - page.evaluate("walkYaw"), 2 * math.pi)
@@ -314,10 +322,10 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         x, y, z = feet()
         assert abs(y - floor) <= .18 and math.dist((x, z), destination) < 1.7, (expected, x, y, z)
         positions.append([round(v, 3) for v in (x, y, z)])
-        if world == "salt-archive":
-            face_archive_stop(len(positions) - 1)
+        if world in ("cinder-library", "salt-archive"):
+            face_stop(len(positions) - 1)
             assert feet() == [x, y, z]
-        if world == "salt-archive" and evidence:
+        if world in ("cinder-library", "salt-archive") and evidence:
             evidence.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=evidence / f"checkpoint-{len(positions)}.jpg", quality=91)
 
@@ -391,7 +399,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         assert title.inner_text() == labels[2] and abs(feet()[1] - 1.6) < .01
     for index in range(2, len(stops)):
         follow_to(labels[index + 1], stops[index][1], route.get("third_floor", 0) if index == 2 else 0)
-        if world in ("salt-archive", "tideglass-works", "rain-gardens", "marrakesh", "montreal", "seoul") and index == 2:
+        if world in ("cinder-library", "salt-archive", "tideglass-works", "rain-gardens", "marrakesh", "montreal", "seoul") and index == 2:
             # Resume at the third stop and reach the fourth on foot.
             page.locator("#inspect-close").click()
             lobby.click()
@@ -453,11 +461,15 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
                 assert any(phrase in cue for cue in checked_clues), (phrase, checked_clues)
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
+        if world == "cinder-library":
+            assert "round key" in finish_clue
+            for phrase in ("teal volumes", "paper moth", "diamond key", "gold tiles"):
+                assert any(phrase in cue for cue in checked_clues), (phrase, checked_clues)
         if world == "salt-archive":
             assert "middle core" in finish_clue
             for phrase in ("salt", "folded corner", "broken dish", "empty slot", "middle salt core"):
                 assert any(phrase in cue for cue in checked_clues), (phrase, checked_clues)
-        if world in ("salt-archive", "tideglass-works", "rain-gardens", "kiln-arcade", "cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+        if world in ("cinder-library", "salt-archive", "tideglass-works", "rain-gardens", "kiln-arcade", "cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Vellum · Cinder Library
+
+The binders use a round key on the west end of each case and leave a diamond decoy facing east. In [Find book five](../game/verification/arda-worlds/vellum/index.html#story) the player counts the four teal volumes and matches the key in the starling’s beak. A wrong choice returns to the shelf or mural. The optional Key walk reaches the same wall on foot. The story’s radio message is part of the fiction. It has no effect on network traffic, the journal stamp count or ammunition.
+
+The first mosaic reached the index and clipped a few boot pixels at shallow viewing angles. Shortening the runner to start at x = 12.709 m leaves both reader lanes on the original ash. Keep the [reader movement tests](../game/qa/vellum_visibility.py) when revisiting that floor. Keep the four teal books, vacant slot, paper moth and lens legible when adding new art.
+
 ### Wildleaf · Reedline Conservatory
 
 The AI marks the golden moth as a pest. The gardeners use the spots on its wings and the trail of pollen to show why they saved the moonbells. Keep the new [story](../game/verification/arda-worlds/wildleaf/index.html#story) optional. Preserve both views around the downpipe, the existing lily painting and the WEAVE sign leading to the shelter. The sign partly overlaps a plant on the vault wall. The crescent remains visible.

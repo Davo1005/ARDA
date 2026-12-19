@@ -21,6 +21,11 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // Walk both rows, their offset corners, and the narrow reader aisle onto the mosaic.
+    "cinder-library" => [Cover("books", 3, rearOffset: 1, runout: 1.1),
+        Cover("index", 4, rearOffset: 1, runout: 1.175),
+        new("slot", 6.1125, -20.03, false, 4, 2.7, 0, 3, 0),
+        Cover("reader", 2, rearOffset: 1.4, viewDistance: 1.4, runout: 4.1)],
     // Stagger the observers and the opposite walks around the two right-angle corners.
     "reedline-conservatory" => [
         new("downpipe", -9.925, 15.3065, true, 2, 1.1, 0, 1.6, 0, 1.55),
@@ -111,7 +116,8 @@ foreach (bool returning in returnPasses)
     for (int tick = 0; tick < 350; tick++)
     {
         double distance = BotPoint.At(rival).Distance(start);
-        int band = (int)Math.Floor(distance / (site.Stagger == 0 ? .25 : .1));
+        bool fine = site.Stagger != 0 || (world.Key == "cinder-library" && site.Id != "reader");
+        int band = (int)Math.Floor(distance / (fine ? .1 : .25));
         bool done = distance >= 2 * span - .045;
         bool measure = band > last || done;
         if (measure || tick % 3 == 0)

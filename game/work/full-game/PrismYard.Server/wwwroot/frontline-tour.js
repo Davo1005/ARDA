@@ -659,6 +659,34 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="cinder-library"){
+    const views=[],choices=[];
+    const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    const go=(label,step)=>({label,step});
+    const start=stop(machine,"The AI is hunting for the binders’ radio schedule. Check the shelf before it scans again.");
+    const shelf=stop(crew.alternate,"How many teal books are still on the shelf?");
+    const gap=stop(cover,"The middle slot is empty. Count only the teal spines.");
+    const bird=stop({name:"Starling",x:17.12,y:0,z:-5.86,yaw:-Math.PI/2,detailHeight:1.07},
+      "What shape is the key loop in the bird’s beak?");
+    const trap=stop({name:"Decoy",x:11.15,y:0,z:-20.9,yaw:-Math.PI/2,detailHeight:-.418},
+      "The diamond sends the AI to a decoy. Check the bird’s key again.");
+    const key=stop({name:"Round key",x:2.63,y:0,z:-20.9,yaw:Math.PI/2,detailHeight:-.418},
+      "The round key fits. Look around the corner for the binders’ paper signal.");
+    const moth=stop({name:"Paper moth",x:6.9,y:0,z:-25.36,yaw:0,detailHeight:-.416},
+      "The moth flies to the light. Look under the patched window.");
+    const page=stop(machine.alternate,"Book five is open here. Send the schedule to the binders.");
+    const safe=stop(crew,"The binders have the next frequency. The AI still sees just four books.");
+    choices[start]=[go("Shelf",shelf),go("Gap",gap)];
+    choices[shelf]=[go("Four",bird),go("Five",gap)];
+    choices[gap]=[go("Count",shelf),go("Index",start)];
+    choices[bird]=[go("Ring",key),go("Kite",trap)];
+    choices[trap]=[go("Bird",bird),go("Shelf",shelf)];
+    choices[key]=[go("Signal",moth),go("Bird",bird)];
+    choices[moth]=[go("Window",page),go("Key",key)];
+    choices[page]=[go("Send",safe),go("Moth",moth)];
+    choices[safe]=[go("Again",start),go("Book",page)];
+    return {start:"Find book five",views,choices};
+  }
   if(world==="reedline-conservatory"){
     const views=[],choices=[];
     const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;

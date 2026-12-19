@@ -8,7 +8,8 @@ import json
 import math
 import shutil
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import replace
+from collections.abc import Callable
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -18,7 +19,7 @@ from highbeam_visibility import archived
 from lampline_check import (GAIT, KESTREL, OPEN, SAMPLE, actor, load, native, original,
                             probe_path, query, write)
 from slipmark_visibility import sample_floor
-from sunletter_visibility import equipment_photos, measure
+from sunletter_visibility import measure
 
 WORLD = "reedline-conservatory"
 GROUPS = ("equipment", "contact", "parked")
@@ -61,6 +62,34 @@ def photo(label):
     return kind == "travel" and (name, t) in {("c8-a6-ab", 156), ("c7-a6-ab", 348)}
 
 
+@dataclass(frozen=True)
+class Survey:
+    world: str
+    ledger: str
+    release: str
+    meshes: tuple[str, ...]
+    ticks: Callable
+    take_photo: Callable
+    expected: tuple[int, ...]
+    method: str
+    archive: Callable | None = None
+    check_archive: Callable | None = None
+    floor_grid: Callable | None = None
+
+    @property
+    def groups(self):
+        return GROUPS if self.archive is None else (*GROUPS, "archive")
+
+
+WILDLEAF = Survey(
+    WORLD, "reedline", "Wildleaf", ("wildleaf-cues",), sample_ticks, photo, (848, 3204, 288),
+    "Corner walks use staggered cameras and opposing lanes. Test the downpipe, northwest "
+    "herbarium corner and north door from both sides in each travel direction with all four "
+    "standing and crouched stance pairs. Sample native feet in 10 cm bands around corners and "
+    "25 cm at the door.",
+)
+
+
 def local_views(page, equipment):
     inputs, labels = {}, {}
     for route in equipment["routes"]:
@@ -74,11 +103,27 @@ def local_views(page, equipment):
                 key = f"{path}/{t}"
                 inputs[key] = query(frame["camera"], {**pose, **frame["actor"]}, t)
                 labels[key] = dict(site=route["site"], tick=t, pulse=frame["pulse"])
-    assert len(equipment["routes"]) == 48 and len(inputs) == len(labels) == 848
+    assert len(equipment["routes"]) == 16 * len(equipment["sites"]) and len(inputs) == len(labels)
     return inputs, labels
 
 
-def race_views(page, source, holds, parked):
+def local_photos(page, dest, inputs, baseline, sites):
+    """Choose a half-visible rival in each direction at both full and crouched height."""
+    routes, gallery = {}, {}
+    for key in inputs:
+        _, _, posture, direction, _ = key.split("/")
+        if direction == "out" and posture in ("SS", "CC") and baseline[key]["unobstructed"]:
+            routes.setdefault(key.rsplit("/", 1)[0], []).append(key)
+    assert len(routes) == 4 * len(sites)
+    for path, keys in sorted(routes.items()):
+        key = min(keys, key=lambda k: abs(baseline[k]["body"] / baseline[k]["unobstructed"] - .5))
+        name = key.replace("/", "-") + ".png"
+        original(page, inputs[key]).save(dest / name)
+        gallery[key] = name
+    return gallery
+
+
+def race_views(page, source, holds, parked, survey=WILDLEAF):
     queries, labels = {}, {}
     for assignment, held in zip(source["assignments"], holds["assignments"], strict=True):
         seq, freeze = assignment["samples"], held["samples"]
@@ -92,7 +137,7 @@ def race_views(page, source, holds, parked):
         assert len(stationary) == 1
         side = stationary[0]
         first = next(i for i, f in enumerate(freeze) if f[side] == freeze[-1][side])
-        moving, stopped = sample_ticks(assignment, name, first)
+        moving, stopped = survey.ticks(assignment, name, first)
         ticks = stopped if parked else moving
         if parked:
             seq = freeze
@@ -117,11 +162,10 @@ def race_views(page, source, holds, parked):
                     queries[key] = query({**cam, "yaw": angle}, model, t)
                     labels[key] = dict(site=label, tick=t, assignment=name, pulse=line["pulseReaches"],
                                        sight=line["torsoSight"])
-    assert len(queries) == (288 if parked else 3204)
     return queries, labels
 
 
-def record(url, work, edition, mode):
+def record(url, work, edition, mode, survey=WILDLEAF):
     dest = work / edition / mode
     dest.mkdir(exist_ok=True, parents=True)
     equipment = load(work / f"{edition}-equipment.json")
@@ -129,19 +173,22 @@ def record(url, work, edition, mode):
     with sync_playwright() as pw, pw.chromium.launch(channel="chrome", args=["--mute-audio"]) as browser:
         page = browser.new_page(viewport={"width": width, "height": height})
         page.goto(url.rstrip("/") + "/health")
-        rev = page.evaluate(OPEN.replace("gyumri", WORLD))
+        rev = page.evaluate(OPEN.replace("gyumri", survey.world))
         assert rev == equipment["revision"]
         page.evaluate(probe_path().read_text("utf-8-sig"), dict(width=width, height=height, smooth=smooth))
         page.evaluate("src=>{window.readBody=(0,eval)(src)}", SAMPLE)
         cache, controls, floors = {}, {}, {}
         moving, held = (load(work / f"{edition}-{name}.json") for name in ("contact", "parked"))
         for data in (moving, held):
-            assert data["mapRevision"] == rev and data["tickRate"] == 60 and data["world"] == WORLD
-        for family in GROUPS:
-            if family == "equipment":
+            assert data["mapRevision"] == rev and data["tickRate"] == 60 and data["world"] == survey.world
+        for family, expected in zip(survey.groups, survey.expected, strict=True):
+            if family == "archive":
+                inputs, labels = survey.archive()
+            elif family == "equipment":
                 inputs, labels = local_views(page, equipment)
             else:
-                inputs, labels = race_views(page, moving, held, family == "parked")
+                inputs, labels = race_views(page, moving, held, family == "parked", survey)
+            assert len(inputs) == len(labels) == expected
             if mode == "640-off":
                 floors.update(sample_floor(page, inputs))
             tokens = {k: json.dumps(v, sort_keys=True, separators=(",", ":")) for k, v in inputs.items()}
@@ -155,10 +202,10 @@ def record(url, work, edition, mode):
                 controls.update({k: (inputs[k], baseline[k], r) for k, r in rows.items() if r != baseline[k]})
             if mode == "640-off":
                 if family == "equipment":
-                    gallery = equipment_photos(page, dest, inputs, baseline)
+                    gallery = local_photos(page, dest, inputs, baseline, equipment["sites"])
                 else:
                     for key, pose in inputs.items():
-                        if photo(labels[key]):
+                        if survey.take_photo(labels[key]):
                             name = key.replace("/", "-") + ".png"
                             original(page, pose).save(dest / name)
                             gallery[key] = name
@@ -167,44 +214,47 @@ def record(url, work, edition, mode):
                   sum(v["bodyHash"] != baseline[k]["bodyHash"] for k, v in rows.items()), flush=True)
         if floors:
             write(work / f"{edition}-floors.json", floors)
+            if survey.floor_grid:
+                write(work / f"{edition}-grid.json", survey.floor_grid(page, rev))
         if edition == "after":
-            isolate(page, controls, dest)
+            isolate(page, controls, dest, survey)
 
 
-def run_build(url, contacts, publication, work, edition):
-    native(publication, work, edition, replace(KESTREL, world=WORLD))
+def run_build(url, contacts, publication, work, edition, survey=WILDLEAF):
+    native(publication, work, edition, replace(KESTREL, world=survey.world))
     for kind in ("contact", "parked"):
-        shutil.copyfile(contacts / f"{edition}-reedline-{kind}.json", work / f"{edition}-{kind}.json")
+        shutil.copyfile(contacts / f"{edition}-{survey.ledger}-{kind}.json", work / f"{edition}-{kind}.json")
     with ThreadPoolExecutor(3) as pool:
-        jobs = [pool.submit(record, url, work, edition, mode) for mode in VIEWS]
+        jobs = [pool.submit(record, url, work, edition, mode, survey) for mode in VIEWS]
         for job in jobs:
             job.result()
 
 
-def isolate(page, controls, dest):
-    removed = page.evaluate("""() => {
-        const scene = view.scene, id = 'wildleaf-cues', part = scene.meshes.find(m=>m.id===id);
-        if(!part?.decoration || !part.faces.length)
-            throw Error("Wildleaf markings must occupy their own decorative mesh");
-        view.depot.setScene({...scene,meshes:scene.meshes.map(m=>m.id===id?{...m,faces:[]}:m)},'reedline-conservatory');
-        return part.faces.length;
-    }""")
+def isolate(page, controls, dest, survey=WILDLEAF):
+    removed = page.evaluate("""([world, ids]) => {
+        const scene = view.scene, parts = scene.meshes.filter(m => ids.includes(m.id));
+        if (parts.length !== ids.length || parts.some(m => !m.decoration || !m.faces.length))
+            throw Error("Each marking must occupy a separate decorative mesh");
+        const meshes = scene.meshes.map(m => ids.includes(m.id) ? {...m, faces: []} : m);
+        view.depot.setScene({...scene, meshes}, world);
+        return parts.reduce((n, m) => n + m.faces.length, 0);
+    }""", [survey.world, list(survey.meshes)])
     query_set = {k: v[0] for k, v in controls.items()}
     hidden = measure(page, query_set)
-    page.evaluate("()=>view.depot.setScene(view.scene,'reedline-conservatory')")
+    page.evaluate("world=>view.depot.setScene(view.scene,world)", survey.world)
     restored = measure(page, query_set)
     failures = [k for k, (_, a, b) in controls.items() if hidden[k] != a or restored[k] != b]
     print(dest.name, "changed", len(query_set), "unexplained", len(failures), flush=True)
     write(dest / "controls.json", dict(faces=removed, changes=len(query_set), failures=failures))
 
 
-def verify_inputs(work):
+def verify_inputs(work, survey=WILDLEAF):
     builds, traces = {}, {}
     for edition in ("before", "after"):
         equipment, contact, parked = (load(work / f"{edition}-{s}.json")
                                       for s in GROUPS)
         assert equipment["revision"] == contact["mapRevision"] == parked["mapRevision"]
-        assert equipment["world"] == contact["world"] == parked["world"] == WORLD
+        assert equipment["world"] == contact["world"] == parked["world"] == survey.world
         for path in equipment["routes"]:
             expected = tuple(c == "C" for c in path["posture"])
             assert all((s["camera"]["crouching"], s["actor"]["crouching"]) == expected for s in path["samples"])
@@ -217,7 +267,8 @@ def verify_inputs(work):
     if floors != load(work / "after-floors.json"):
         raise ValueError("Client floor material, height or camera and rival positions changed")
     raw = json.dumps(floors, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
-    assert len(floors) == 3272 and all(len(pair) == 2 for pair in floors.values())
+    assert len(floors) == sum(survey.expected) - survey.expected[1] // 3
+    assert all(len(pair) == 2 for pair in floors.values())
     lookup = dict(samples=2 * len(floors), sha256=hashlib.sha256(raw).hexdigest(),
                   materialChanges=0, heightChanges=0,
                   method="Each key stores the camera and rival x, z, floorAt material, and heightAt. Travel "
@@ -225,11 +276,11 @@ def verify_inputs(work):
     return builds, traces["after"], lookup
 
 
-def lane_exposure(rows):
+def lane_exposure(rows, expected=6):
     """Keep a blocked pulse distinct from a body completely hidden by the same corner."""
     lanes = {}
     for key, sample in rows.items():
-        if "assignment" in sample:
+        if "assignment" in sample or sample["site"] == "archive":
             continue
         lane = key.rsplit("/", 3)[0]
         group = lanes.setdefault(lane, dict(reaches=0, blocked=0, hidden=0, visibleWhileBlocked=0,
@@ -239,19 +290,19 @@ def lane_exposure(rows):
         group["hidden"] += not visible
         group["visibleWhileBlocked"] += visible and not reaches
         group["hiddenWhenReachable"] += not visible and reaches
-    assert len(lanes) == 6 and all(r["reaches"] and r["blocked"] for r in lanes.values())
+    assert len(lanes) == expected and all(r["reaches"] and r["blocked"] for r in lanes.values())
     return lanes
 
 
-def seal(work):
-    builds, inputs, floors = verify_inputs(work)
+def seal(work, survey=WILDLEAF):
+    builds, inputs, floors = verify_inputs(work, survey)
     out = work / "sealed"
     (out / "photos").mkdir(exist_ok=True, parents=True)
     totals, records, ranges, controls = {}, {}, {}, {}
     changes, risks, photos = [], [], []
     for mode in VIEWS:
         totals[mode], records[mode] = {}, {}
-        for family in GROUPS:
+        for family in survey.groups:
             a, b = [load(work / e / mode / f"{family}.json") for e in builds]
             assert a["revision"] == builds["before"]["revision"] and b["revision"] == builds["after"]["revision"]
             assert a["labels"] == b["labels"] and a["gallery"] == b["gallery"]
@@ -282,20 +333,23 @@ def seal(work):
                 item = view_pair(out, work, mode, key, name, records[mode][key], different)
                 item["files"].setdefault("before", item["files"]["after"])
                 photos.append(item)
-        assert len(records[mode]) == 4340
+        assert len(records[mode]) == sum(survey.expected)
         ranges[mode] = windows(records[mode])
         controls[mode] = load(work / "after" / mode / "controls.json")
         assert controls[mode]["changes"] == sum(row["mode"] == mode for row in changes)
-    report = dict(world=WORLD, builds=builds, nativeMatched=True, nativeWalks=len(inputs["routes"]),
+    if survey.archive:
+        poses, labels = survey.archive()
+        inputs["archive"] = poses
+        for rows in records.values():
+            for key, label in labels.items():
+                assert all(rows[key][field] == value for field, value in label.items())
+    report = dict(world=survey.world, builds=builds, nativeMatched=True, nativeWalks=len(inputs["routes"]),
                   floorLookup=floors, pairedComparisons=sum(map(len, records.values())), totals=totals,
-                  laneExposure={m: lane_exposure(rows) for m, rows in records.items()},
+                  laneExposure={m: lane_exposure(rows, 2 * len(inputs["sites"])) for m, rows in records.items()},
                   windows=ranges, photos=photos, changes=changes, alphaOrLostPlayer=risks, background=controls,
                   inputs=archived(out, "poses.json.gz", inputs), samples=archived(out, "samples.json.gz", records),
                   methods=[
-                      "Corner walks use staggered cameras and opposing lanes. Test the downpipe, northwest "
-                      "herbarium corner and north door from both sides in each travel direction with all four "
-                      "standing and crouched stance pairs. Sample native feet in 10 cm bands around corners and "
-                      "25 cm at the door.",
+                      survey.method,
                       "Contact controls use native 60 Hz poses and complete 20 Hz observation history from spawn. "
                       "Aim tracks the native torso bearing with interpolated rivals. Native puts the rival on its "
                       "exact pose with the same gait. Travel preserves the observer's own heading. Parked uses "
@@ -307,17 +361,38 @@ def seal(work):
                       "Body alpha excludes boot shadows. The same body without depth testing distinguishes a hidden "
                       "rival from one outside the frame. On-body colour counts compare RGB with and without the "
                       "actor, retaining the shadow. They cannot establish human recognition or network behaviour.",
-                      "For changed readings, suppress only the Wildleaf cue faces. Check the former reading "
+                      f"For changed readings, suppress only the {survey.release} cue faces. Check the former reading "
                       "exactly and restore the new reading with all artwork visible again."
                   ])
-    write(out / "wildleaf-sight.json", report)
+    if survey.archive:
+        report["archiveVisible"] = {}
+        for mode, rows in records.items():
+            by_count = {}
+            for key, label in labels.items():
+                group = by_count.setdefault(label["prior360"], dict(tested=0, before=0, after=0))
+                group["tested"] += 1
+                for edition in builds:
+                    group[edition] += bool(rows[key][edition]["onBody"])
+            report["archiveVisible"][mode] = by_count
+        if survey.check_archive:
+            report["archiveMasks"] = survey.check_archive(records["360-off"])
+    if survey.floor_grid:
+        grids = []
+        for edition, info in builds.items():
+            grid = load(work / f"{edition}-grid.json")
+            assert grid.pop("revision") == info["revision"]
+            grids.append(grid)
+        if grids[0] != grids[1]:
+            raise ValueError("Client floor changed under the decoration")
+        report["floorGrid"] = grids[0]
+    write(out / f"{survey.release.lower()}-sight.json", report)
     print(report["pairedComparisons"], "pairs", len(photos), "photo pairs", len(changes), "changes", len(risks), "risks")
     if risks or any(c["failures"] for c in controls.values()):
         raise RuntimeError(f"Changed body mask, lost colour or failed attribution: {risks[:6]}")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(survey=WILDLEAF, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     for name in ("before_url", "after_url"):
         parser.add_argument(name)
     for name in ("before_publication", "after_publication", "contacts", "work"):
@@ -329,9 +404,9 @@ def main():
     for edition in ("before", "after"):
         if args.stage in ("all", edition):
             run_build(getattr(args, edition + "_url"), args.contacts, getattr(args, edition + "_publication"),
-                      work, edition)
+                      work, edition, survey)
     if args.stage in ("all", "seal"):
-        seal(work)
+        seal(work, survey)
 
 
 if __name__ == "__main__":
