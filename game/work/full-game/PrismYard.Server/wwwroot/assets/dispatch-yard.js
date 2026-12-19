@@ -280,7 +280,9 @@ function strapGuard(m){
 export function dispatchScreen(key,b,index,paintFace){
   const m=mesh("frontline-screen-"+index),length=Math.max(b.w,b.d);
   if(key==="saffron-tideworks" && index===2)return salvageWinch(m,b);
-  if(key==="tokyo" && index===5)return strapGuard(m);
+  // The rack guard and the return locker's folded edge use the same
+  // lacquer bands. Both meshes fit the exact server cover volume.
+  if(key==="tokyo" && (index===5 || index===6))return strapGuard(m);
   const depot=key==="tokyo",survey=key==="opal-viaduct";
   const colour=depot?vermilion:survey?patina:teal;
   box(m,iron,0,.5,0,.984,.955,.897);

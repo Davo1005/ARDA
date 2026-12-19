@@ -213,6 +213,25 @@ const coverViews={
 // Aim at the server solid, so each face stays framed from the selected side.
 export function platformViews(world,scene,relay,reverse){
   if(!relay)return [];
+  if(world==="tokyo"){
+    // Both ends belong to the same return locker. Keep the player's
+    // approach to the raised crossing when circling back to the rack.
+    const locker=scene.frontline.cover[6];
+    const panel=(name,x,z,detail)=>({
+      name,action:name,x,z,yaw:Math.atan2(locker.x-x,locker.z-z),lowPanel:true,
+      arrivalClue:name+" · "+detail
+    });
+    const crane=panel("Paper crane",.05,-17.55,
+      "The bird carries a letter over three umbrellas. A courier drew the drop point on the lowest drawer.");
+    const sorter=panel("Wing scan",.05,-25.45,
+      "The scanner read the folds as a barcode. The machine sent the letter to an empty tray.");
+    const wind=panel("Pinwheel",-3.78,-21.5,
+      "A courier folded the rejected letter into four blades. The red seal above the grip marks the safe side.");
+    const cut=panel("Missing blade",4.03,-21.5,
+      "The sorter took one blade. Look for the gold triangle beside the barcode above the grip.");
+    const circuit=[crane,wind,sorter,cut];
+    return [relay,...(reverse ? circuit.reverse() : circuit)];
+  }
   if(world==="stockholm")return [
     relay,
     {name:"Frozen gate",x:0,z:-22.25,yaw:Math.PI,action:"Trace signal",
@@ -244,9 +263,10 @@ export function coverView(world,scene){
   if(!entry || !scene?.frontline)return null;
   // A binding can widen cover without moving the labels at the centre of the picture.
   const [x,z,index,name,detail,focusX,focusZ]=entry;
+  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank"}[world];
   const target=scene.frontline.cover[index];
   if(!target)return null;
-  return {x,z,yaw:Math.atan2((focusX??target.x)-x,(focusZ??target.z)-z),name,arrivalClue:name+" · "+detail};
+  return {x,z,yaw:Math.atan2((focusX??target.x)-x,(focusZ??target.z)-z),name,action,arrivalClue:name+" · "+detail};
 }
 
 // The crew plate belongs to the relief outpost, which can be the first

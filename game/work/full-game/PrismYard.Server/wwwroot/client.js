@@ -447,8 +447,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const panel=nextPanel(progress);
       platformVisit.hidden=!panel;
       platformVisit.title=panel?.name??"";
-      platformVisit.textContent=panel===cover && panel
-        ? (world==="stockholm" ? "Receiver" : "Clock relay") : panel?.action??"Next sign";
+      platformVisit.textContent=panel?.action??"Next sign";
       crewVisit.hidden=!crew || progress?.index!==crew.index || !!progress.departure;
       crewVisit.title=crew?.name??"";
       machineVisit.hidden=!machine || progress?.index!==machine.index || !!progress.departure;

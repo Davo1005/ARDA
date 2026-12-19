@@ -27,6 +27,42 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Pinwheel checks
+
+[Coil Market](../game/verification/arda-worlds/pinwheel/README.md) uses the legacy key `tokyo`. The ninth cover in `assets/frontlines.json` is the low return-locker edge. The server checks height here. Render it with `frontline-screen-6` and keep the older `frontline-screen-5` in place. The illustrations in `assets/worlds/tokyo/winder.js` sit on `frontline-screen-4`. The west envelope uses one fifth of the usual relief to preserve two grazing views. The tour reads the return locker at cover index 6.
+
+Use the .NET 10 SDK, Python 3, Chrome, Playwright and Pillow for this comparison. From a separate checkout of Carbonleaf (`845ac011`), publish the server to the current checkout’s `.local-check/old`. Keep the two profiles separate as in [Loomlight](#loomlight-checks). In the current checkout run the following commands.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+$report = '.local-check/pinwheel-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --winder-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $runner --coil-return .local-check/review "$report/coil-return.json"
+dotnet $runner --coil-encounters .local-check/review "$report/coil-rooms.json"
+dotnet $runner --coil-sight .local-check/review "$report/coil-sight.json"
+dotnet $runner --moving-sight tokyo .local-check/old .local-check/review "$report/sight.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+```
+
+Run Carbonleaf on 6101 and Pinwheel on 6103 in separate terminals. Compare both end prints at identical cameras, then check both directions, postcard labels, scenic mode and the restored approach. The final two tests exercise the shared button in the other two tours.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/pinwheel_check.py $old $new "$report/panels"
+python game/qa/platform_tour_check.py $new "$report/platform"
+python game/qa/ferry_tour_check.py $new "$report/ferry"
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+Run `python game/qa/pinwheel_angles.py game/verification/arda-worlds/pinwheel` to rebuild the [two groups of remaining shots](../game/verification/arda-worlds/pinwheel/remaining.json) from the saved damage records and target masks. This runs offline.
+
+Before changing the panel depth, check the [five screen settings](../game/verification/arda-worlds/pinwheel/coil-index.json). At 800 × 450 the crouched A1 to standing C8 shot at index 96 and the crouched A8 duel at index 98 have only two and one target pixels respectively. The four blocked angles are the crouched **target** cases at index 96. Keep their stance distinction in the test.
+
 ### Carbonleaf checks
 
 [Ink Junction](../game/verification/arda-worlds/carbonleaf/README.md) keeps the physical map and hit tests fixed. The press illustrations in `assets/worlds/melbourne/newsprint.js` fit inside the existing end boards. The shared `depot-renderer.js` changes all 24 revision hashes. In narrow landscape WebGL views, Ink Junction now samples `round(width × 23 / 10)` columns when the option is on. Other sectors retain the Loomlight rule. The portrait exception is applied in both client render paths.

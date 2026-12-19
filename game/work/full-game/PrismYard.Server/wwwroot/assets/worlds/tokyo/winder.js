@@ -57,8 +57,60 @@ function sortingDiagram(print){
   print(gold,[[.194,.366],[.236,.383],[.265,.352],[.222,.342]]);
 }
 
+// A courier folded four corners of a rejected waybill into a pinwheel.
+// On the opposite end the sorter has pulled one blade into its reader.
+function pinwheel(model,side){
+  // The west envelope sits flush against the aluminium so its raised
+  // seal stays clear of the sightline past the locker at eye height.
+  const p=panel(model,([x,y,z])=>{
+    const depth=side<0 && y>1 ? .4925+(z-.4925)*.2 : z;
+    return [side*depth,y/1.85,-side*x/.65];
+  },1);
+  const scan=side>0, red="postReject", amber="postWax";
+  const border=scan?signal:gold, centre=.595;
+  const stamp=(mat,points)=>p.patch(mat,points.map(([x,y])=>[x,y,.4965]));
+  const plate=(mat,y,w,h)=>p.rect(mat,0,y,.494,w,h);
+  plate(ink,.589,.54,.55);
+  for(const x of [-1,1])for(const y of [-1,1]){
+    p.rect(border,x*.218,.589+y*.248,.4965,.056,.009);
+    p.rect(border,x*.242,.589+y*.224,.4965,.009,.056);
+  }
+  for(let i=0;i<4;i++){
+    if(scan && i===1)continue;
+    const fold=(x,y)=>[[x,y],[-y,x],[-x,-y],[y,-x]][i];
+    function blade(mat,points){
+      stamp(mat,points.map(([x,y])=>{
+        const [u,v]=fold(x,y);
+        return [u,centre+v];
+      }));
+    }
+    const base=scan?(i%2?paper:signal):(i%2?red:gold);
+    blade(base,[[.012,.005],[.173,.030],[.195,.171]]);
+    blade(scan?blue:amber,[[.012,.005],[.195,.171],[.105,.128]]);
+    blade(paper,[[.105,.128],[.195,.171],[.047,.185]]);
+  }
+  p.disk(ink,0,centre,.498,.045,12);
+  p.disk(scan?red:paper,0,centre,.499,.027,10);
+  if(scan){
+    // Three registration marks where the fourth fold was cut away.
+    for(const x of [-.159,-.117,-.074])p.rect(red,x,.719,.4965,.017,.092);
+  }
+  plate(ink,1.446,.488,.218);
+  if(scan){
+    stamp(gold,[[-.17,1.383],[-.03,1.383],[-.17,1.511]]);
+    for(let i=0;i<5;i++)p.rect(i===3?red:signal,.01+.039*i,1.446,.4965,i%2?.024:.012,.129);
+  }else{
+    stamp(paper,[[-.166,1.509],[.166,1.509],[0,1.425]]);
+    stamp(light,[[-.166,1.49],[-.166,1.38],[-.052,1.431]]);
+    stamp(light,[[.166,1.49],[.052,1.431],[.166,1.38]]);
+    stamp(paper,[[-.14,1.38],[0,1.435],[.14,1.38]]);
+    p.disk(red,0,1.437,.499,.032,10);
+  }
+}
+
 export function printWinderLocker(model){
   for(const side of [1,-1]){
+    pinwheel(model,side);
     const p=panel(model,([x,y,z])=>[x/.9,y/1.85,side*z/.65],side);
     // One ink plane, between the lacquer drawer at .2977 m and the first
     // physical label at .3003 m. Nothing extends past the existing hardware.
