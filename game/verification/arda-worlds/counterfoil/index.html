@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Salt Archive</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#d3c1b1;--sea:#91eaf5;--line:#67453b;--ink:#211d1c;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Salt Archive</b><a href="README.md">Test results</a><a href="damage.json">Shot angles</a><a href="placement.json">Geometry</a></header>
+<main>
+<nav aria-label="Salt Archive view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#3">Rejected punch</a>
+<a href="#1">Wax seal</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Visit the crew</summary>
+<p>Choose Explore world → Visit front line → Visit crossing → Visit outpost → Crew mark → Paper drawer. Select Salt peaks to return.</p>
+<div class="row"><a href="paper-drawer-320.jpg">Phone</a><a href="paper-drawer-1120.jpg">Desktop</a></div></details>
+<details open><summary>Visit the machine</summary>
+<p>Choose Explore world → Visit front line → Machine log → Dish reader. Choose Missing record to go back.</p>
+<div class="row"><a href="dish-reader-320.jpg">Phone</a><a href="dish-reader-1120.jpg">Desktop</a></div></details>
+<footer><a href="counterfoil.json">Visibility</a><a href="salt-return.json">Team routes</a><a href="../selvage/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Crew", "name": "Wax seal", "clue": "Look for two salt peaks above a torn edge. A clerk has sealed a copy inside the second bay.", "files": ["webgl-seal-1.jpg", "canvas-seal-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Wax seal at 2×", "clue": "Look for two salt peaks above a torn edge. A clerk has sealed a copy inside the second bay.", "files": ["webgl-seal-2.jpg", "canvas-seal-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Rejected punch", "clue": "Three blue slots register a match. The reader marks the third slot with an amber cross.", "files": ["webgl-punch-1.jpg", "canvas-punch-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Rejected punch at 2×", "clue": "Three blue slots register a match. The reader marks the third slot with an amber cross.", "files": ["webgl-punch-2.jpg", "canvas-punch-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Torn slip", "clue": "A small cut in the wax crosses the two loose ribbon tails. Count seven teeth along the bottom of the slip.", "files": ["webgl-stamp-1.jpg", "canvas-stamp-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Torn slip at 2×", "clue": "A small cut in the wax crosses the two loose ribbon tails. Count seven teeth along the bottom of the slip.", "files": ["webgl-stamp-2.jpg", "canvas-stamp-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical reader", "clue": "The narrow lens looks down the row of slots. Its amber cross is in the same column as the missing drawer label.", "files": ["webgl-lens-1.jpg", "canvas-lens-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Optical reader at 2×", "clue": "The narrow lens looks down the row of slots. Its amber cross is in the same column as the missing drawer label.", "files": ["webgl-lens-2.jpg", "canvas-lens-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Two red bindings", "clue": "The two red spines face east. Each has two white bands between brass rules.", "files": ["webgl-corner-1.jpg", "canvas-corner-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Two red bindings at 2×", "clue": "The two red spines face east. Each has two white bands between brass rules.", "files": ["webgl-corner-2.jpg", "canvas-corner-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Six bays", "clue": "Follow the drawer handles to the red binding. It protects the narrow angle from the far approach.", "files": ["webgl-turn-1.jpg", "canvas-turn-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Six bays at 2×", "clue": "Follow the drawer handles to the red binding. It protects the narrow angle from the far approach.", "files": ["webgl-turn-2.jpg", "canvas-turn-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Wide binding", "clue": "The register case extends 212 mm to the east. Its west end stays fixed.", "files": ["webgl-spine-1.jpg", "canvas-spine-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Wide binding at 2×", "clue": "The register case extends 212 mm to the east. Its west end stays fixed.", "files": ["webgl-spine-2.jpg", "canvas-spine-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Narrow binding", "clue": "This cabinet needs another 34 mm. Compare the same double stripe on the larger case.", "files": ["webgl-edge-1.jpg", "canvas-edge-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Narrow binding at 2×", "clue": "This cabinet needs another 34 mm. Compare the same double stripe on the larger case.", "files": ["webgl-edge-2.jpg", "canvas-edge-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Paper drawer", "clue": "Find the folded corner between the rows of handwritten slips.", "files": ["webgl-drawer-1.jpg", "canvas-drawer-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Paper drawer at 2×", "clue": "Find the folded corner between the rows of handwritten slips.", "files": ["webgl-drawer-2.jpg", "canvas-drawer-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Archive drawers", "clue": "The familiar approach still points at the old centre of the drawers.", "files": ["webgl-cover-1.jpg", "canvas-cover-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Archive drawers at 2×", "clue": "The familiar approach still points at the old centre of the drawers.", "files": ["webgl-cover-2.jpg", "canvas-cover-2.jpg"], "same": [true, true]}, {"area": "Shelter", "name": "Rear labels", "clue": "The reverse face repeats the missing slot, counted from this side.", "files": ["webgl-rear-1.jpg", "canvas-rear-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Rear labels at 2×", "clue": "The reverse face repeats the missing slot, counted from this side.", "files": ["webgl-rear-2.jpg", "canvas-rear-2.jpg"], "same": [false, true]}, {"area": "Crew", "name": "Salt peaks", "clue": "The crew hid a ledger between two heaps of salt. The seal on the duplicate repeats their outline.", "files": ["webgl-crew-1.jpg", "canvas-crew-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Salt peaks at 2×", "clue": "The crew hid a ledger between two heaps of salt. The seal on the duplicate repeats their outline.", "files": ["webgl-crew-2.jpg", "canvas-crew-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Book spine", "clue": "From the far side, look for the red ribbon hanging below the pages.", "files": ["webgl-back-1.jpg", "canvas-back-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Book spine at 2×", "clue": "From the far side, look for the red ribbon hanging below the pages.", "files": ["webgl-back-2.jpg", "canvas-back-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Missing record", "clue": "Four blue returns above, three in the middle, four below. The amber outline marks the gap.", "files": ["webgl-machine-1.jpg", "canvas-machine-1.jpg"], "same": [false, true]}, {"area": "Machine", "name": "Missing record at 2×", "clue": "Four blue returns above, three in the middle, four below. The amber outline marks the gap.", "files": ["webgl-machine-2.jpg", "canvas-machine-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Battery stack", "clue": "Check the same row from the other side of the battery stack.", "files": ["webgl-opposite-1.jpg", "canvas-opposite-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Battery stack at 2×", "clue": "Check the same row from the other side of the battery stack.", "files": ["webgl-opposite-2.jpg", "canvas-opposite-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Dish reader", "clue": "Count eleven returns on the roof and compare their order with the battery stack.", "files": ["webgl-dish-1.jpg", "canvas-dish-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Dish reader at 2×", "clue": "Count eleven returns on the roof and compare their order with the battery stack.", "files": ["webgl-dish-2.jpg", "canvas-dish-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Mast clamp", "clue": "The roof reader repeats the amber gap in the same position.", "files": ["webgl-clamp-1.jpg", "canvas-clamp-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Mast clamp at 2×", "clue": "The roof reader repeats the amber gap in the same position.", "files": ["webgl-clamp-2.jpg", "canvas-clamp-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Field radio", "clue": "Look for three lit bands beneath the bent antenna.", "files": ["webgl-radio-1.jpg", "canvas-radio-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Field radio at 2×", "clue": "Look for three lit bands beneath the bent antenna.", "files": ["webgl-radio-2.jpg", "canvas-radio-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Charge bank", "clue": "The machine has tapped the battery stack at the first stop.", "files": ["webgl-bank-1.jpg", "canvas-bank-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Charge bank at 2×", "clue": "The machine has tapped the battery stack at the first stop.", "files": ["webgl-bank-2.jpg", "canvas-bank-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Broken receiver", "clue": "A piece of the rim is missing from the transmitter above the archive.", "files": ["webgl-receiver-1.jpg", "canvas-receiver-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Broken receiver at 2×", "clue": "A piece of the rim is missing from the transmitter above the archive.", "files": ["webgl-receiver-2.jpg", "canvas-receiver-2.jpg"], "same": [false, true]}, {"area": "Route", "name": "Raised crossing", "clue": "Follow the sloping conveyor to the salt bins.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Raised crossing at 2×", "clue": "Follow the sloping conveyor to the salt bins.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Return crossing", "clue": "Walk the opposite approach past the damaged collector.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Return crossing at 2×", "clue": "Walk the opposite approach past the damaged collector.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [true, true]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Selvage → Counterfoil · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

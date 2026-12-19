@@ -27,6 +27,44 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Counterfoil checks
+
+[Salt Archive](../game/verification/arda-worlds/counterfoil/README.md) uses two wider collision boxes in `assets/frontlines.json`. The bindings in `assets/worlds/salt-archive/counterfoil.js` leave the existing drawer openings fixed in world space. In `frontline-tour.js`, the optional sixth field of a cover view pins its focus X independently of the centre of the wider solid.
+
+Publish Selvage (`a34de242`) from a separate checkout into the current checkout’s `.local-check/old` directory. From the Counterfoil repository root, use a fresh report directory and the .NET 10 SDK.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$city = 'game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll'
+$report = '.local-check/counterfoil-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+dotnet $runner --salt-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $city --frontlines .local-check/review "$report/routes.json"
+dotnet $runner --moving-sight salt-archive .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --salt-return .local-check/review "$report/salt-return.json"
+dotnet $runner --salt-encounters .local-check/review "$report/salt-rooms.json"
+dotnet $city --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+```
+
+The occupied-room check rejects a new damaging angle, an interception or damage on any of the three selected directions. To reproduce the paired pictures, run the published players in separate local profiles on 5082 and 5081. The scripts use Python 3 with Playwright, Chrome, NumPy and Pillow.
+
+```powershell
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python -X utf8 game/qa/salt_register_check.py $old $new $report --counterfoil
+python -X utf8 game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python -X utf8 game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python -X utf8 game/qa/frontline_replay_check.py .local-check/review --scratch "$report/replay" --world salt-archive --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+Keep the old observer pose in the tour. Inspect the wax seal, third punch and both red bindings. Compare actor masks to the baseline with only the solid east extensions added. See [the measured visibility cost](../game/verification/arda-worlds/counterfoil/visibility-cost.json).
+
 ### Selvage checks
 
 [Selvage](../game/verification/arda-worlds/selvage/README.md) compares Dyer’s Cut with Newsprint (`a95e2c81`). Only the three masonry surfaces of the eastern terrace opt into `blocksPulse`. New walk surfaces still default to pass-through underneath, which keeps open walkways and upper rooms playable. The existing frontline slopes keep their previous behaviour. Both bot line of sight and the room’s damage check use the same height-aware trace.

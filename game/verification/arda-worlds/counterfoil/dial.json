@@ -1,0 +1,6185 @@
+{
+  "ticket": "DRIPLINE-DIAL",
+  "baseline": {
+    "edition": "Selvage",
+    "world": "rain-gardens",
+    "revision": "df3ca0bd7bdbe18cecc48b827f7fb9d93be9f4d04287d7ec180f0e751ec6c6eb",
+    "browser": "159.0.8154.107",
+    "intakeModuleSha256": "3f0f3cf5652d833527d0e13f825437c2261b9b253dd4d22594acc8bd618f0080",
+    "publicRouteModuleSha256": "2c79a0032c1a6d44ee31a261c63db220ae37d4cc55c6d1088d6d805a3ba309d4"
+  },
+  "decision": "Use a stationary, standing oblique wheel inspection at both zooms. Preserve the original close 1x view under wheelNear and its actor-control footing. No player camera or game artwork change is needed.",
+  "classification": {
+    "QA": "Wheel and wheelNear are named fixed cameras in rain_tray_check.py. The defect concerns its original auto-crouched 2x photograph.",
+    "game": "Explore has no named intake-wheel shortcut. Visitors can walk to the tested footing, magnify, stand or crouch, and use Back to route. Existing Hidden tray and Rain gauge destinations retain their own cameras.",
+    "publicRoute": {
+      "routeBefore": {
+        "x": -12.02,
+        "y": 0,
+        "z": -10.375,
+        "yaw": -1.047198,
+        "crouching": false,
+        "zoom": 2,
+        "world": "rain-gardens"
+      },
+      "hiddenTray": {
+        "x": -1.32,
+        "y": 0,
+        "z": 8.86,
+        "yaw": -1.17,
+        "crouching": false,
+        "zoom": 1,
+        "world": "rain-gardens"
+      },
+      "turn": {
+        "x": -15.627000000000008,
+        "y": 0,
+        "z": 8.86,
+        "yaw": 0,
+        "crouching": false,
+        "zoom": 1,
+        "world": "rain-gardens"
+      },
+      "foot": {
+        "x": -15.627000000000008,
+        "y": 0,
+        "z": 7.1667999999999985,
+        "yaw": 0,
+        "crouching": false,
+        "zoom": 1,
+        "world": "rain-gardens"
+      },
+      "atDial": {
+        "x": -15.627000000000008,
+        "y": 0,
+        "z": 7.1667999999999985,
+        "yaw": 0.8178800000000009,
+        "crouching": false,
+        "zoom": 1,
+        "world": "rain-gardens"
+      },
+      "magnified": {
+        "x": -15.627000000000008,
+        "y": 0,
+        "z": 7.1667999999999985,
+        "yaw": 0.8178800000000009,
+        "crouching": false,
+        "zoom": 2,
+        "world": "rain-gardens"
+      },
+      "routeAfter": {
+        "x": -12.02,
+        "y": 0,
+        "z": -10.375,
+        "yaw": -1.047198,
+        "crouching": false,
+        "zoom": 2,
+        "world": "rain-gardens"
+      },
+      "routeClue": "Rain Gardens · The seed bank is hidden under tarps. A survey head tracks the growing beds."
+    }
+  },
+  "setup": {
+    "tiers": [
+      "High",
+      "Balanced",
+      "Low"
+    ],
+    "zooms": [
+      1,
+      2
+    ],
+    "size": [
+      800,
+      450
+    ],
+    "method": "Native ArenaView, decoded images, fixed 4500 ms clock. Compare black and ID-color passes against full scene depth in WebGL and Canvas. The thirteen quads at the tick depth are individually identified in two ID-color passes. Each tap aperture, needle, wheel, lens and lock is identified independently. Renderer and contact cells are checked per tier. Bounding boxes are inclusive [left,top,right,bottom], measured on the 800x450 framebuffer."
+  },
+  "poses": {
+    "wheel": {
+      "x": -15.55,
+      "z": 7.2,
+      "y": 0,
+      "yaw": 0.8063901900963671
+    },
+    "wheelNear": {
+      "x": -12,
+      "z": 8.87,
+      "yaw": 0,
+      "lowPanel": false,
+      "y": 0
+    },
+    "wheelCrouch": {
+      "x": -15.55,
+      "z": 7.2,
+      "y": 0,
+      "yaw": 0.8063901900963671,
+      "lowPanel": true
+    },
+    "wheelOldCrouch": {
+      "x": -12,
+      "z": 8.87,
+      "yaw": 0,
+      "lowPanel": true,
+      "y": 0
+    },
+    "panel": {
+      "x": -12,
+      "z": 14.7,
+      "yaw": 3.141592653589793,
+      "lowPanel": true,
+      "y": 0
+    },
+    "contact": {
+      "x": -10.39,
+      "z": 13.85,
+      "yaw": -2.5657845674904776,
+      "lowPanel": true,
+      "y": 0
+    },
+    "pipe": {
+      "x": -15.1,
+      "z": 9.22,
+      "yaw": 1.1573710005662479,
+      "lowPanel": true,
+      "y": 0
+    },
+    "bypass": {
+      "x": -9.03,
+      "z": 8.97,
+      "yaw": -1.0740482290787523,
+      "lowPanel": true,
+      "y": 0
+    }
+  },
+  "legality": {
+    "wheel": {
+      "clear": true,
+      "floor": 0,
+      "bounds": 1.3000000000000007
+    },
+    "wheelNear": {
+      "clear": true,
+      "floor": 0,
+      "bounds": 0.6199999999999992
+    },
+    "wheelCrouch": {
+      "clear": true,
+      "floor": 0,
+      "bounds": 1.3000000000000007
+    },
+    "wheelOldCrouch": {
+      "clear": true,
+      "floor": 0,
+      "bounds": 0.6199999999999992
+    },
+    "panel": {
+      "clear": true,
+      "floor": 0,
+      "bounds": 3.325
+    },
+    "contact": {
+      "clear": true,
+      "floor": 0,
+      "bounds": 2.4750000000000005
+    },
+    "pipe": {
+      "clear": true,
+      "floor": 0,
+      "bounds": 1.4665946952038251
+    },
+    "bypass": {
+      "clear": true,
+      "floor": 0,
+      "bounds": 0.7200000000000006
+    }
+  },
+  "controls": {
+    "WebGL": {
+      "wheel": {
+        "1": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            17,
+            11,
+            13,
+            21,
+            13,
+            14,
+            18,
+            13,
+            12,
+            17,
+            11,
+            10,
+            14
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            38,
+            680,
+            69,
+            20
+          ],
+          "minimumClearBorderPixels": 115
+        },
+        "2": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            63,
+            42,
+            47,
+            69,
+            43,
+            43,
+            64,
+            43,
+            41,
+            59,
+            38,
+            30,
+            53
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            133,
+            2620,
+            274,
+            79
+          ],
+          "minimumClearBorderPixels": 6
+        }
+      },
+      "wheelCrouch": {
+        "1": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            17,
+            11,
+            13,
+            21,
+            13,
+            14,
+            18,
+            13,
+            12,
+            17,
+            11,
+            10,
+            14
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            38,
+            680,
+            69,
+            20
+          ],
+          "minimumClearBorderPixels": 115
+        },
+        "2": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            63,
+            42,
+            45,
+            69,
+            44,
+            44,
+            65,
+            43,
+            42,
+            58,
+            35,
+            32,
+            52
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            133,
+            2618,
+            275,
+            78
+          ],
+          "minimumClearBorderPixels": 93
+        }
+      },
+      "wheelNear": {
+        "1": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            167,
+            104,
+            114,
+            176,
+            112,
+            112,
+            190,
+            115,
+            113,
+            171,
+            106,
+            99,
+            157
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            376,
+            3175,
+            0,
+            0
+          ]
+        },
+        "2": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            640,
+            407,
+            421,
+            656,
+            418,
+            415,
+            644,
+            422,
+            418,
+            645,
+            403,
+            393,
+            621
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            1412,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "wheelOldCrouch": {
+        "1": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            167,
+            104,
+            114,
+            176,
+            112,
+            112,
+            190,
+            115,
+            113,
+            171,
+            106,
+            99,
+            157
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            376,
+            3175,
+            0,
+            0
+          ]
+        },
+        "2": {
+          "visibleTicksOnAllTiers": 10,
+          "missingIndices": [
+            6,
+            7,
+            8
+          ],
+          "minimumPixelsPerMark": [
+            638,
+            406,
+            422,
+            655,
+            28,
+            0,
+            0,
+            0,
+            28,
+            644,
+            403,
+            393,
+            622
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            1416,
+            13645,
+            0,
+            0
+          ]
+        }
+      },
+      "pipe": {
+        "1": {
+          "minPixels": {
+            "leftTap": 181,
+            "rightTap": 20,
+            "needle": 47,
+            "wheel": 839
+          }
+        },
+        "2": {
+          "minPixels": {
+            "leftTap": 709,
+            "rightTap": 65,
+            "needle": 162,
+            "wheel": 3261
+          }
+        }
+      },
+      "bypass": {
+        "1": {
+          "minPixels": {
+            "leftTap": 21,
+            "rightTap": 200,
+            "needle": 56,
+            "wheel": 1000
+          }
+        },
+        "2": {
+          "minPixels": {
+            "leftTap": 81,
+            "rightTap": 782,
+            "needle": 200,
+            "wheel": 3813
+          }
+        }
+      },
+      "panel": {
+        "1": {
+          "minPixels": {
+            "lens": 294,
+            "lock": 217,
+            "top": 660,
+            "middle": 717,
+            "bottom": 482
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        },
+        "2": {
+          "minPixels": {
+            "lens": 1107,
+            "lock": 803,
+            "top": 2679,
+            "middle": 2679,
+            "bottom": 1780
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        }
+      },
+      "contact": {
+        "1": {
+          "minPixels": {
+            "lens": 311,
+            "lock": 256,
+            "top": 758,
+            "middle": 760,
+            "bottom": 477
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        },
+        "2": {
+          "minPixels": {
+            "lens": 1191,
+            "lock": 978,
+            "top": 2839,
+            "middle": 2867,
+            "bottom": 1800
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        }
+      },
+      "north": {
+        "1": {
+          "minPixels": {
+            "lens": 103,
+            "lock": 73,
+            "top": 252,
+            "middle": 264,
+            "bottom": 175
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        },
+        "2": {
+          "minPixels": {
+            "lens": 381,
+            "lock": 269,
+            "top": 950,
+            "middle": 909,
+            "bottom": 640
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "Canvas": {
+      "wheel": {
+        "1": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            20,
+            12,
+            12,
+            21,
+            14,
+            13,
+            32,
+            13,
+            12,
+            18,
+            9,
+            7,
+            16
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            42,
+            772,
+            82,
+            21
+          ],
+          "minimumClearBorderPixels": 115
+        },
+        "2": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            64,
+            44,
+            47,
+            70,
+            43,
+            41,
+            60,
+            37,
+            40,
+            59,
+            30,
+            39,
+            63
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            137,
+            2743,
+            285,
+            85
+          ],
+          "minimumClearBorderPixels": 6
+        }
+      },
+      "wheelCrouch": {
+        "1": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            20,
+            12,
+            12,
+            21,
+            14,
+            13,
+            32,
+            13,
+            12,
+            18,
+            9,
+            7,
+            16
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            42,
+            772,
+            82,
+            21
+          ],
+          "minimumClearBorderPixels": 115
+        },
+        "2": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            70,
+            43,
+            46,
+            73,
+            41,
+            47,
+            66,
+            40,
+            39,
+            63,
+            38,
+            40,
+            65
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            144,
+            2755,
+            282,
+            88
+          ],
+          "minimumClearBorderPixels": 92
+        }
+      },
+      "wheelNear": {
+        "1": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            175,
+            108,
+            110,
+            172,
+            109,
+            110,
+            184,
+            110,
+            109,
+            172,
+            109,
+            108,
+            175
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            387,
+            3273,
+            0,
+            0
+          ]
+        },
+        "2": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            657,
+            414,
+            420,
+            655,
+            413,
+            423,
+            640,
+            423,
+            413,
+            655,
+            406,
+            414,
+            657
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            1445,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "wheelOldCrouch": {
+        "1": {
+          "visibleTicksOnAllTiers": 13,
+          "missingIndices": [],
+          "minimumPixelsPerMark": [
+            175,
+            108,
+            110,
+            172,
+            109,
+            110,
+            184,
+            110,
+            109,
+            172,
+            109,
+            108,
+            175
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            387,
+            3273,
+            0,
+            0
+          ]
+        },
+        "2": {
+          "visibleTicksOnAllTiers": 10,
+          "missingIndices": [
+            6,
+            7,
+            8
+          ],
+          "minimumPixelsPerMark": [
+            659,
+            419,
+            417,
+            653,
+            26,
+            0,
+            0,
+            0,
+            26,
+            653,
+            404,
+            419,
+            659
+          ],
+          "minimumNeedleWheelLeftTapRightTap": [
+            1434,
+            13800,
+            0,
+            0
+          ]
+        }
+      },
+      "pipe": {
+        "1": {
+          "minPixels": {
+            "leftTap": 205,
+            "rightTap": 19,
+            "needle": 52,
+            "wheel": 913
+          }
+        },
+        "2": {
+          "minPixels": {
+            "leftTap": 734,
+            "rightTap": 82,
+            "needle": 155,
+            "wheel": 3466
+          }
+        }
+      },
+      "bypass": {
+        "1": {
+          "minPixels": {
+            "leftTap": 27,
+            "rightTap": 213,
+            "needle": 53,
+            "wheel": 1092
+          }
+        },
+        "2": {
+          "minPixels": {
+            "leftTap": 96,
+            "rightTap": 808,
+            "needle": 210,
+            "wheel": 4009
+          }
+        }
+      },
+      "panel": {
+        "1": {
+          "minPixels": {
+            "lens": 296,
+            "lock": 220,
+            "top": 718,
+            "middle": 680,
+            "bottom": 495
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        },
+        "2": {
+          "minPixels": {
+            "lens": 1126,
+            "lock": 808,
+            "top": 2603,
+            "middle": 2603,
+            "bottom": 1848
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        }
+      },
+      "contact": {
+        "1": {
+          "minPixels": {
+            "lens": 316,
+            "lock": 261,
+            "top": 768,
+            "middle": 789,
+            "bottom": 494
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        },
+        "2": {
+          "minPixels": {
+            "lens": 1203,
+            "lock": 978,
+            "top": 2864,
+            "middle": 2902,
+            "bottom": 1798
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        }
+      },
+      "north": {
+        "1": {
+          "minPixels": {
+            "lens": 102,
+            "lock": 79,
+            "top": 241,
+            "middle": 248,
+            "bottom": 155
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        },
+        "2": {
+          "minPixels": {
+            "lens": 377,
+            "lock": 267,
+            "top": 932,
+            "middle": 958,
+            "bottom": 684
+          },
+          "separableContactGroups": [
+            3,
+            3,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "perMark": {
+    "WebGL": {
+      "wheel/1": {
+        "1": {
+          "tick1": {
+            "pixels": 17,
+            "box": [
+              384,
+              255,
+              388,
+              260
+            ]
+          },
+          "tick2": {
+            "pixels": 11,
+            "box": [
+              381,
+              249,
+              384,
+              252
+            ]
+          },
+          "tick3": {
+            "pixels": 13,
+            "box": [
+              381,
+              240,
+              384,
+              243
+            ]
+          },
+          "tick4": {
+            "pixels": 21,
+            "box": [
+              383,
+              231,
+              388,
+              237
+            ]
+          },
+          "tick5": {
+            "pixels": 13,
+            "box": [
+              387,
+              224,
+              390,
+              229
+            ]
+          },
+          "tick6": {
+            "pixels": 14,
+            "box": [
+              392,
+              219,
+              395,
+              224
+            ]
+          },
+          "tick7": {
+            "pixels": 18,
+            "box": [
+              399,
+              218,
+              400,
+              226
+            ]
+          },
+          "tick8": {
+            "pixels": 13,
+            "box": [
+              404,
+              220,
+              406,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 12,
+            "box": [
+              409,
+              224,
+              412,
+              228
+            ]
+          },
+          "tick10": {
+            "pixels": 17,
+            "box": [
+              411,
+              231,
+              415,
+              236
+            ]
+          },
+          "tick11": {
+            "pixels": 11,
+            "box": [
+              414,
+              239,
+              417,
+              242
+            ]
+          },
+          "tick12": {
+            "pixels": 10,
+            "box": [
+              414,
+              248,
+              417,
+              250
+            ]
+          },
+          "tick13": {
+            "pixels": 14,
+            "box": [
+              411,
+              254,
+              415,
+              258
+            ]
+          },
+          "needle": {
+            "pixels": 38,
+            "box": [
+              395,
+              240,
+              414,
+              248
+            ]
+          },
+          "wheel": {
+            "pixels": 680,
+            "box": [
+              382,
+              284,
+              416,
+              334
+            ]
+          },
+          "leftTap": {
+            "pixels": 69,
+            "box": [
+              254,
+              307,
+              262,
+              316
+            ]
+          },
+          "rightTap": {
+            "pixels": 20,
+            "box": [
+              491,
+              279,
+              494,
+              284
+            ]
+          }
+        },
+        "0.5": {
+          "tick1": {
+            "pixels": 17,
+            "box": [
+              384,
+              255,
+              388,
+              260
+            ]
+          },
+          "tick2": {
+            "pixels": 11,
+            "box": [
+              381,
+              249,
+              384,
+              252
+            ]
+          },
+          "tick3": {
+            "pixels": 13,
+            "box": [
+              381,
+              240,
+              384,
+              243
+            ]
+          },
+          "tick4": {
+            "pixels": 21,
+            "box": [
+              383,
+              231,
+              388,
+              237
+            ]
+          },
+          "tick5": {
+            "pixels": 13,
+            "box": [
+              387,
+              224,
+              390,
+              229
+            ]
+          },
+          "tick6": {
+            "pixels": 14,
+            "box": [
+              392,
+              219,
+              395,
+              224
+            ]
+          },
+          "tick7": {
+            "pixels": 18,
+            "box": [
+              399,
+              218,
+              400,
+              226
+            ]
+          },
+          "tick8": {
+            "pixels": 13,
+            "box": [
+              404,
+              220,
+              406,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 12,
+            "box": [
+              409,
+              224,
+              412,
+              228
+            ]
+          },
+          "tick10": {
+            "pixels": 17,
+            "box": [
+              411,
+              231,
+              415,
+              236
+            ]
+          },
+          "tick11": {
+            "pixels": 11,
+            "box": [
+              414,
+              239,
+              417,
+              242
+            ]
+          },
+          "tick12": {
+            "pixels": 10,
+            "box": [
+              414,
+              248,
+              417,
+              250
+            ]
+          },
+          "tick13": {
+            "pixels": 14,
+            "box": [
+              411,
+              254,
+              415,
+              258
+            ]
+          },
+          "needle": {
+            "pixels": 38,
+            "box": [
+              395,
+              240,
+              414,
+              248
+            ]
+          },
+          "wheel": {
+            "pixels": 680,
+            "box": [
+              382,
+              284,
+              416,
+              334
+            ]
+          },
+          "leftTap": {
+            "pixels": 69,
+            "box": [
+              254,
+              307,
+              262,
+              316
+            ]
+          },
+          "rightTap": {
+            "pixels": 20,
+            "box": [
+              491,
+              279,
+              494,
+              284
+            ]
+          }
+        },
+        "0": {
+          "tick1": {
+            "pixels": 20,
+            "box": [
+              383,
+              255,
+              388,
+              261
+            ]
+          },
+          "tick2": {
+            "pixels": 13,
+            "box": [
+              381,
+              249,
+              384,
+              252
+            ]
+          },
+          "tick3": {
+            "pixels": 13,
+            "box": [
+              381,
+              240,
+              384,
+              243
+            ]
+          },
+          "tick4": {
+            "pixels": 21,
+            "box": [
+              383,
+              231,
+              388,
+              237
+            ]
+          },
+          "tick5": {
+            "pixels": 13,
+            "box": [
+              387,
+              224,
+              390,
+              229
+            ]
+          },
+          "tick6": {
+            "pixels": 14,
+            "box": [
+              392,
+              219,
+              395,
+              224
+            ]
+          },
+          "tick7": {
+            "pixels": 18,
+            "box": [
+              399,
+              218,
+              400,
+              226
+            ]
+          },
+          "tick8": {
+            "pixels": 13,
+            "box": [
+              404,
+              220,
+              406,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 12,
+            "box": [
+              409,
+              224,
+              412,
+              228
+            ]
+          },
+          "tick10": {
+            "pixels": 17,
+            "box": [
+              411,
+              231,
+              415,
+              236
+            ]
+          },
+          "tick11": {
+            "pixels": 11,
+            "box": [
+              414,
+              239,
+              417,
+              242
+            ]
+          },
+          "tick12": {
+            "pixels": 12,
+            "box": [
+              414,
+              248,
+              417,
+              250
+            ]
+          },
+          "tick13": {
+            "pixels": 19,
+            "box": [
+              410,
+              253,
+              415,
+              259
+            ]
+          },
+          "needle": {
+            "pixels": 42,
+            "box": [
+              395,
+              240,
+              414,
+              249
+            ]
+          },
+          "wheel": {
+            "pixels": 747,
+            "box": [
+              382,
+              284,
+              416,
+              334
+            ]
+          },
+          "leftTap": {
+            "pixels": 79,
+            "box": [
+              253,
+              307,
+              262,
+              317
+            ]
+          },
+          "rightTap": {
+            "pixels": 25,
+            "box": [
+              490,
+              279,
+              494,
+              285
+            ]
+          }
+        }
+      },
+      "wheel/2": {
+        "1": {
+          "tick1": {
+            "pixels": 63,
+            "box": [
+              367,
+              285,
+              378,
+              297
+            ]
+          },
+          "tick2": {
+            "pixels": 42,
+            "box": [
+              362,
+              274,
+              369,
+              280
+            ]
+          },
+          "tick3": {
+            "pixels": 47,
+            "box": [
+              362,
+              256,
+              369,
+              262
+            ]
+          },
+          "tick4": {
+            "pixels": 69,
+            "box": [
+              366,
+              238,
+              377,
+              249
+            ]
+          },
+          "tick5": {
+            "pixels": 43,
+            "box": [
+              374,
+              224,
+              381,
+              233
+            ]
+          },
+          "tick6": {
+            "pixels": 43,
+            "box": [
+              385,
+              214,
+              390,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 64,
+            "box": [
+              398,
+              212,
+              401,
+              227
+            ]
+          },
+          "tick8": {
+            "pixels": 43,
+            "box": [
+              409,
+              214,
+              414,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 41,
+            "box": [
+              418,
+              224,
+              424,
+              234
+            ]
+          },
+          "tick10": {
+            "pixels": 59,
+            "box": [
+              422,
+              237,
+              432,
+              248
+            ]
+          },
+          "tick11": {
+            "pixels": 38,
+            "box": [
+              429,
+              254,
+              435,
+              260
+            ]
+          },
+          "tick12": {
+            "pixels": 30,
+            "box": [
+              429,
+              271,
+              435,
+              276
+            ]
+          },
+          "tick13": {
+            "pixels": 53,
+            "box": [
+              421,
+              283,
+              430,
+              293
+            ]
+          },
+          "needle": {
+            "pixels": 133,
+            "box": [
+              391,
+              256,
+              429,
+              273
+            ]
+          },
+          "wheel": {
+            "pixels": 2620,
+            "box": [
+              364,
+              343,
+              433,
+              443
+            ]
+          },
+          "leftTap": {
+            "pixels": 274,
+            "box": [
+              108,
+              389,
+              125,
+              409
+            ]
+          },
+          "rightTap": {
+            "pixels": 79,
+            "box": [
+              582,
+              333,
+              589,
+              345
+            ]
+          }
+        },
+        "0.5": {
+          "tick1": {
+            "pixels": 63,
+            "box": [
+              367,
+              285,
+              378,
+              297
+            ]
+          },
+          "tick2": {
+            "pixels": 42,
+            "box": [
+              362,
+              274,
+              369,
+              280
+            ]
+          },
+          "tick3": {
+            "pixels": 47,
+            "box": [
+              362,
+              256,
+              369,
+              262
+            ]
+          },
+          "tick4": {
+            "pixels": 69,
+            "box": [
+              366,
+              238,
+              377,
+              249
+            ]
+          },
+          "tick5": {
+            "pixels": 43,
+            "box": [
+              374,
+              224,
+              381,
+              233
+            ]
+          },
+          "tick6": {
+            "pixels": 43,
+            "box": [
+              385,
+              214,
+              390,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 64,
+            "box": [
+              398,
+              212,
+              401,
+              227
+            ]
+          },
+          "tick8": {
+            "pixels": 43,
+            "box": [
+              409,
+              214,
+              414,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 41,
+            "box": [
+              418,
+              224,
+              424,
+              234
+            ]
+          },
+          "tick10": {
+            "pixels": 59,
+            "box": [
+              422,
+              237,
+              432,
+              248
+            ]
+          },
+          "tick11": {
+            "pixels": 38,
+            "box": [
+              429,
+              254,
+              435,
+              260
+            ]
+          },
+          "tick12": {
+            "pixels": 30,
+            "box": [
+              429,
+              271,
+              435,
+              276
+            ]
+          },
+          "tick13": {
+            "pixels": 53,
+            "box": [
+              421,
+              283,
+              430,
+              293
+            ]
+          },
+          "needle": {
+            "pixels": 133,
+            "box": [
+              391,
+              256,
+              429,
+              273
+            ]
+          },
+          "wheel": {
+            "pixels": 2620,
+            "box": [
+              364,
+              343,
+              433,
+              443
+            ]
+          },
+          "leftTap": {
+            "pixels": 274,
+            "box": [
+              108,
+              389,
+              125,
+              409
+            ]
+          },
+          "rightTap": {
+            "pixels": 79,
+            "box": [
+              582,
+              333,
+              589,
+              345
+            ]
+          }
+        },
+        "0": {
+          "tick1": {
+            "pixels": 68,
+            "box": [
+              367,
+              285,
+              378,
+              297
+            ]
+          },
+          "tick2": {
+            "pixels": 44,
+            "box": [
+              362,
+              273,
+              369,
+              280
+            ]
+          },
+          "tick3": {
+            "pixels": 47,
+            "box": [
+              362,
+              256,
+              369,
+              262
+            ]
+          },
+          "tick4": {
+            "pixels": 69,
+            "box": [
+              366,
+              238,
+              377,
+              249
+            ]
+          },
+          "tick5": {
+            "pixels": 43,
+            "box": [
+              374,
+              224,
+              381,
+              233
+            ]
+          },
+          "tick6": {
+            "pixels": 43,
+            "box": [
+              385,
+              214,
+              390,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 64,
+            "box": [
+              398,
+              212,
+              401,
+              227
+            ]
+          },
+          "tick8": {
+            "pixels": 43,
+            "box": [
+              409,
+              214,
+              414,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 41,
+            "box": [
+              418,
+              224,
+              424,
+              234
+            ]
+          },
+          "tick10": {
+            "pixels": 59,
+            "box": [
+              422,
+              237,
+              432,
+              248
+            ]
+          },
+          "tick11": {
+            "pixels": 38,
+            "box": [
+              429,
+              254,
+              435,
+              260
+            ]
+          },
+          "tick12": {
+            "pixels": 39,
+            "box": [
+              428,
+              271,
+              435,
+              276
+            ]
+          },
+          "tick13": {
+            "pixels": 60,
+            "box": [
+              421,
+              283,
+              431,
+              293
+            ]
+          },
+          "needle": {
+            "pixels": 138,
+            "box": [
+              390,
+              256,
+              429,
+              274
+            ]
+          },
+          "wheel": {
+            "pixels": 2733,
+            "box": [
+              364,
+              343,
+              433,
+              443
+            ]
+          },
+          "leftTap": {
+            "pixels": 288,
+            "box": [
+              107,
+              389,
+              125,
+              409
+            ]
+          },
+          "rightTap": {
+            "pixels": 86,
+            "box": [
+              581,
+              332,
+              589,
+              345
+            ]
+          }
+        }
+      },
+      "wheelCrouch/1": {
+        "1": {
+          "tick1": {
+            "pixels": 17,
+            "box": [
+              384,
+              255,
+              388,
+              260
+            ]
+          },
+          "tick2": {
+            "pixels": 11,
+            "box": [
+              381,
+              249,
+              384,
+              252
+            ]
+          },
+          "tick3": {
+            "pixels": 13,
+            "box": [
+              381,
+              240,
+              384,
+              243
+            ]
+          },
+          "tick4": {
+            "pixels": 21,
+            "box": [
+              383,
+              231,
+              388,
+              237
+            ]
+          },
+          "tick5": {
+            "pixels": 13,
+            "box": [
+              387,
+              224,
+              390,
+              229
+            ]
+          },
+          "tick6": {
+            "pixels": 14,
+            "box": [
+              392,
+              219,
+              395,
+              224
+            ]
+          },
+          "tick7": {
+            "pixels": 18,
+            "box": [
+              399,
+              218,
+              400,
+              226
+            ]
+          },
+          "tick8": {
+            "pixels": 13,
+            "box": [
+              404,
+              220,
+              406,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 12,
+            "box": [
+              409,
+              224,
+              412,
+              228
+            ]
+          },
+          "tick10": {
+            "pixels": 17,
+            "box": [
+              411,
+              231,
+              415,
+              236
+            ]
+          },
+          "tick11": {
+            "pixels": 11,
+            "box": [
+              414,
+              239,
+              417,
+              242
+            ]
+          },
+          "tick12": {
+            "pixels": 10,
+            "box": [
+              414,
+              248,
+              417,
+              250
+            ]
+          },
+          "tick13": {
+            "pixels": 14,
+            "box": [
+              411,
+              254,
+              415,
+              258
+            ]
+          },
+          "needle": {
+            "pixels": 38,
+            "box": [
+              395,
+              240,
+              414,
+              248
+            ]
+          },
+          "wheel": {
+            "pixels": 680,
+            "box": [
+              382,
+              284,
+              416,
+              334
+            ]
+          },
+          "leftTap": {
+            "pixels": 69,
+            "box": [
+              254,
+              307,
+              262,
+              316
+            ]
+          },
+          "rightTap": {
+            "pixels": 20,
+            "box": [
+              491,
+              279,
+              494,
+              284
+            ]
+          }
+        },
+        "0.5": {
+          "tick1": {
+            "pixels": 17,
+            "box": [
+              384,
+              255,
+              388,
+              260
+            ]
+          },
+          "tick2": {
+            "pixels": 11,
+            "box": [
+              381,
+              249,
+              384,
+              252
+            ]
+          },
+          "tick3": {
+            "pixels": 13,
+            "box": [
+              381,
+              240,
+              384,
+              243
+            ]
+          },
+          "tick4": {
+            "pixels": 21,
+            "box": [
+              383,
+              231,
+              388,
+              237
+            ]
+          },
+          "tick5": {
+            "pixels": 13,
+            "box": [
+              387,
+              224,
+              390,
+              229
+            ]
+          },
+          "tick6": {
+            "pixels": 14,
+            "box": [
+              392,
+              219,
+              395,
+              224
+            ]
+          },
+          "tick7": {
+            "pixels": 18,
+            "box": [
+              399,
+              218,
+              400,
+              226
+            ]
+          },
+          "tick8": {
+            "pixels": 13,
+            "box": [
+              404,
+              220,
+              406,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 12,
+            "box": [
+              409,
+              224,
+              412,
+              228
+            ]
+          },
+          "tick10": {
+            "pixels": 17,
+            "box": [
+              411,
+              231,
+              415,
+              236
+            ]
+          },
+          "tick11": {
+            "pixels": 11,
+            "box": [
+              414,
+              239,
+              417,
+              242
+            ]
+          },
+          "tick12": {
+            "pixels": 10,
+            "box": [
+              414,
+              248,
+              417,
+              250
+            ]
+          },
+          "tick13": {
+            "pixels": 14,
+            "box": [
+              411,
+              254,
+              415,
+              258
+            ]
+          },
+          "needle": {
+            "pixels": 38,
+            "box": [
+              395,
+              240,
+              414,
+              248
+            ]
+          },
+          "wheel": {
+            "pixels": 680,
+            "box": [
+              382,
+              284,
+              416,
+              334
+            ]
+          },
+          "leftTap": {
+            "pixels": 69,
+            "box": [
+              254,
+              307,
+              262,
+              316
+            ]
+          },
+          "rightTap": {
+            "pixels": 20,
+            "box": [
+              491,
+              279,
+              494,
+              284
+            ]
+          }
+        },
+        "0": {
+          "tick1": {
+            "pixels": 20,
+            "box": [
+              383,
+              255,
+              388,
+              261
+            ]
+          },
+          "tick2": {
+            "pixels": 13,
+            "box": [
+              381,
+              249,
+              384,
+              252
+            ]
+          },
+          "tick3": {
+            "pixels": 13,
+            "box": [
+              381,
+              240,
+              384,
+              243
+            ]
+          },
+          "tick4": {
+            "pixels": 21,
+            "box": [
+              383,
+              231,
+              388,
+              237
+            ]
+          },
+          "tick5": {
+            "pixels": 13,
+            "box": [
+              387,
+              224,
+              390,
+              229
+            ]
+          },
+          "tick6": {
+            "pixels": 14,
+            "box": [
+              392,
+              219,
+              395,
+              224
+            ]
+          },
+          "tick7": {
+            "pixels": 18,
+            "box": [
+              399,
+              218,
+              400,
+              226
+            ]
+          },
+          "tick8": {
+            "pixels": 13,
+            "box": [
+              404,
+              220,
+              406,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 12,
+            "box": [
+              409,
+              224,
+              412,
+              228
+            ]
+          },
+          "tick10": {
+            "pixels": 17,
+            "box": [
+              411,
+              231,
+              415,
+              236
+            ]
+          },
+          "tick11": {
+            "pixels": 11,
+            "box": [
+              414,
+              239,
+              417,
+              242
+            ]
+          },
+          "tick12": {
+            "pixels": 12,
+            "box": [
+              414,
+              248,
+              417,
+              250
+            ]
+          },
+          "tick13": {
+            "pixels": 19,
+            "box": [
+              410,
+              253,
+              415,
+              259
+            ]
+          },
+          "needle": {
+            "pixels": 42,
+            "box": [
+              395,
+              240,
+              414,
+              249
+            ]
+          },
+          "wheel": {
+            "pixels": 747,
+            "box": [
+              382,
+              284,
+              416,
+              334
+            ]
+          },
+          "leftTap": {
+            "pixels": 79,
+            "box": [
+              253,
+              307,
+              262,
+              317
+            ]
+          },
+          "rightTap": {
+            "pixels": 25,
+            "box": [
+              490,
+              279,
+              494,
+              285
+            ]
+          }
+        }
+      },
+      "wheelCrouch/2": {
+        "1": {
+          "tick1": {
+            "pixels": 63,
+            "box": [
+              367,
+              197,
+              377,
+              208
+            ]
+          },
+          "tick2": {
+            "pixels": 42,
+            "box": [
+              362,
+              184,
+              369,
+              190
+            ]
+          },
+          "tick3": {
+            "pixels": 45,
+            "box": [
+              362,
+              166,
+              369,
+              172
+            ]
+          },
+          "tick4": {
+            "pixels": 69,
+            "box": [
+              366,
+              149,
+              377,
+              160
+            ]
+          },
+          "tick5": {
+            "pixels": 44,
+            "box": [
+              374,
+              135,
+              381,
+              145
+            ]
+          },
+          "tick6": {
+            "pixels": 44,
+            "box": [
+              385,
+              127,
+              391,
+              137
+            ]
+          },
+          "tick7": {
+            "pixels": 65,
+            "box": [
+              398,
+              125,
+              401,
+              141
+            ]
+          },
+          "tick8": {
+            "pixels": 43,
+            "box": [
+              409,
+              128,
+              414,
+              139
+            ]
+          },
+          "tick9": {
+            "pixels": 42,
+            "box": [
+              418,
+              138,
+              424,
+              148
+            ]
+          },
+          "tick10": {
+            "pixels": 58,
+            "box": [
+              422,
+              153,
+              432,
+              163
+            ]
+          },
+          "tick11": {
+            "pixels": 35,
+            "box": [
+              429,
+              170,
+              435,
+              175
+            ]
+          },
+          "tick12": {
+            "pixels": 32,
+            "box": [
+              428,
+              186,
+              435,
+              192
+            ]
+          },
+          "tick13": {
+            "pixels": 52,
+            "box": [
+              421,
+              198,
+              431,
+              208
+            ]
+          },
+          "needle": {
+            "pixels": 133,
+            "box": [
+              391,
+              171,
+              430,
+              186
+            ]
+          },
+          "wheel": {
+            "pixels": 2618,
+            "box": [
+              364,
+              256,
+              433,
+              356
+            ]
+          },
+          "leftTap": {
+            "pixels": 275,
+            "box": [
+              107,
+              279,
+              125,
+              299
+            ]
+          },
+          "rightTap": {
+            "pixels": 78,
+            "box": [
+              582,
+              261,
+              588,
+              273
+            ]
+          }
+        },
+        "0.5": {
+          "tick1": {
+            "pixels": 63,
+            "box": [
+              367,
+              197,
+              377,
+              208
+            ]
+          },
+          "tick2": {
+            "pixels": 42,
+            "box": [
+              362,
+              184,
+              369,
+              190
+            ]
+          },
+          "tick3": {
+            "pixels": 45,
+            "box": [
+              362,
+              166,
+              369,
+              172
+            ]
+          },
+          "tick4": {
+            "pixels": 69,
+            "box": [
+              366,
+              149,
+              377,
+              160
+            ]
+          },
+          "tick5": {
+            "pixels": 44,
+            "box": [
+              374,
+              135,
+              381,
+              145
+            ]
+          },
+          "tick6": {
+            "pixels": 44,
+            "box": [
+              385,
+              127,
+              391,
+              137
+            ]
+          },
+          "tick7": {
+            "pixels": 65,
+            "box": [
+              398,
+              125,
+              401,
+              141
+            ]
+          },
+          "tick8": {
+            "pixels": 43,
+            "box": [
+              409,
+              128,
+              414,
+              139
+            ]
+          },
+          "tick9": {
+            "pixels": 42,
+            "box": [
+              418,
+              138,
+              424,
+              148
+            ]
+          },
+          "tick10": {
+            "pixels": 58,
+            "box": [
+              422,
+              153,
+              432,
+              163
+            ]
+          },
+          "tick11": {
+            "pixels": 35,
+            "box": [
+              429,
+              170,
+              435,
+              175
+            ]
+          },
+          "tick12": {
+            "pixels": 32,
+            "box": [
+              428,
+              186,
+              435,
+              192
+            ]
+          },
+          "tick13": {
+            "pixels": 52,
+            "box": [
+              421,
+              198,
+              431,
+              208
+            ]
+          },
+          "needle": {
+            "pixels": 133,
+            "box": [
+              391,
+              171,
+              430,
+              186
+            ]
+          },
+          "wheel": {
+            "pixels": 2618,
+            "box": [
+              364,
+              256,
+              433,
+              356
+            ]
+          },
+          "leftTap": {
+            "pixels": 275,
+            "box": [
+              107,
+              279,
+              125,
+              299
+            ]
+          },
+          "rightTap": {
+            "pixels": 78,
+            "box": [
+              582,
+              261,
+              588,
+              273
+            ]
+          }
+        },
+        "0": {
+          "tick1": {
+            "pixels": 69,
+            "box": [
+              367,
+              196,
+              378,
+              208
+            ]
+          },
+          "tick2": {
+            "pixels": 46,
+            "box": [
+              362,
+              184,
+              370,
+              190
+            ]
+          },
+          "tick3": {
+            "pixels": 45,
+            "box": [
+              362,
+              166,
+              369,
+              172
+            ]
+          },
+          "tick4": {
+            "pixels": 69,
+            "box": [
+              366,
+              149,
+              377,
+              160
+            ]
+          },
+          "tick5": {
+            "pixels": 44,
+            "box": [
+              374,
+              135,
+              381,
+              145
+            ]
+          },
+          "tick6": {
+            "pixels": 44,
+            "box": [
+              385,
+              127,
+              391,
+              137
+            ]
+          },
+          "tick7": {
+            "pixels": 65,
+            "box": [
+              398,
+              125,
+              401,
+              141
+            ]
+          },
+          "tick8": {
+            "pixels": 43,
+            "box": [
+              409,
+              128,
+              414,
+              139
+            ]
+          },
+          "tick9": {
+            "pixels": 42,
+            "box": [
+              418,
+              138,
+              424,
+              148
+            ]
+          },
+          "tick10": {
+            "pixels": 58,
+            "box": [
+              422,
+              153,
+              432,
+              163
+            ]
+          },
+          "tick11": {
+            "pixels": 35,
+            "box": [
+              429,
+              170,
+              435,
+              175
+            ]
+          },
+          "tick12": {
+            "pixels": 41,
+            "box": [
+              428,
+              186,
+              435,
+              192
+            ]
+          },
+          "tick13": {
+            "pixels": 62,
+            "box": [
+              421,
+              197,
+              431,
+              209
+            ]
+          },
+          "needle": {
+            "pixels": 139,
+            "box": [
+              390,
+              171,
+              430,
+              186
+            ]
+          },
+          "wheel": {
+            "pixels": 2742,
+            "box": [
+              364,
+              256,
+              433,
+              356
+            ]
+          },
+          "leftTap": {
+            "pixels": 287,
+            "box": [
+              107,
+              279,
+              125,
+              299
+            ]
+          },
+          "rightTap": {
+            "pixels": 89,
+            "box": [
+              581,
+              260,
+              589,
+              274
+            ]
+          }
+        }
+      },
+      "wheelNear/1": {
+        "1": {
+          "tick1": {
+            "pixels": 167,
+            "box": [
+              334,
+              308,
+              355,
+              325
+            ]
+          },
+          "tick2": {
+            "pixels": 104,
+            "box": [
+              325,
+              292,
+              339,
+              300
+            ]
+          },
+          "tick3": {
+            "pixels": 114,
+            "box": [
+              324,
+              268,
+              339,
+              276
+            ]
+          },
+          "tick4": {
+            "pixels": 176,
+            "box": [
+              332,
+              243,
+              354,
+              259
+            ]
+          },
+          "tick5": {
+            "pixels": 112,
+            "box": [
+              348,
+              223,
+              361,
+              237
+            ]
+          },
+          "tick6": {
+            "pixels": 112,
+            "box": [
+              370,
+              210,
+              381,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 190,
+            "box": [
+              396,
+              206,
+              403,
+              229
+            ]
+          },
+          "tick8": {
+            "pixels": 115,
+            "box": [
+              418,
+              210,
+              429,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 113,
+            "box": [
+              437,
+              223,
+              451,
+              237
+            ]
+          },
+          "tick10": {
+            "pixels": 171,
+            "box": [
+              445,
+              243,
+              467,
+              259
+            ]
+          },
+          "tick11": {
+            "pixels": 106,
+            "box": [
+              460,
+              268,
+              475,
+              276
+            ]
+          },
+          "tick12": {
+            "pixels": 99,
+            "box": [
+              460,
+              292,
+              474,
+              301
+            ]
+          },
+          "tick13": {
+            "pixels": 157,
+            "box": [
+              444,
+              309,
+              465,
+              325
+            ]
+          },
+          "needle": {
+            "pixels": 376,
+            "box": [
+              380,
+              270,
+              464,
+              293
+            ]
+          },
+          "wheel": {
+            "pixels": 3175,
+            "box": [
+              331,
+              393,
+              468,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        },
+        "0.5": {
+          "tick1": {
+            "pixels": 167,
+            "box": [
+              334,
+              308,
+              355,
+              325
+            ]
+          },
+          "tick2": {
+            "pixels": 104,
+            "box": [
+              325,
+              292,
+              339,
+              300
+            ]
+          },
+          "tick3": {
+            "pixels": 114,
+            "box": [
+              324,
+              268,
+              339,
+              276
+            ]
+          },
+          "tick4": {
+            "pixels": 176,
+            "box": [
+              332,
+              243,
+              354,
+              259
+            ]
+          },
+          "tick5": {
+            "pixels": 112,
+            "box": [
+              348,
+              223,
+              361,
+              237
+            ]
+          },
+          "tick6": {
+            "pixels": 112,
+            "box": [
+              370,
+              210,
+              381,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 190,
+            "box": [
+              396,
+              206,
+              403,
+              229
+            ]
+          },
+          "tick8": {
+            "pixels": 115,
+            "box": [
+              418,
+              210,
+              429,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 113,
+            "box": [
+              437,
+              223,
+              451,
+              237
+            ]
+          },
+          "tick10": {
+            "pixels": 171,
+            "box": [
+              445,
+              243,
+              467,
+              259
+            ]
+          },
+          "tick11": {
+            "pixels": 106,
+            "box": [
+              460,
+              268,
+              475,
+              276
+            ]
+          },
+          "tick12": {
+            "pixels": 99,
+            "box": [
+              460,
+              292,
+              474,
+              301
+            ]
+          },
+          "tick13": {
+            "pixels": 157,
+            "box": [
+              444,
+              309,
+              465,
+              325
+            ]
+          },
+          "needle": {
+            "pixels": 376,
+            "box": [
+              380,
+              270,
+              464,
+              293
+            ]
+          },
+          "wheel": {
+            "pixels": 3175,
+            "box": [
+              331,
+              393,
+              468,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        },
+        "0": {
+          "tick1": {
+            "pixels": 170,
+            "box": [
+              334,
+              308,
+              355,
+              325
+            ]
+          },
+          "tick2": {
+            "pixels": 111,
+            "box": [
+              325,
+              292,
+              340,
+              301
+            ]
+          },
+          "tick3": {
+            "pixels": 114,
+            "box": [
+              324,
+              268,
+              339,
+              276
+            ]
+          },
+          "tick4": {
+            "pixels": 176,
+            "box": [
+              332,
+              243,
+              354,
+              259
+            ]
+          },
+          "tick5": {
+            "pixels": 112,
+            "box": [
+              348,
+              223,
+              361,
+              237
+            ]
+          },
+          "tick6": {
+            "pixels": 112,
+            "box": [
+              370,
+              210,
+              381,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 190,
+            "box": [
+              396,
+              206,
+              403,
+              229
+            ]
+          },
+          "tick8": {
+            "pixels": 115,
+            "box": [
+              418,
+              210,
+              429,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 113,
+            "box": [
+              437,
+              223,
+              451,
+              237
+            ]
+          },
+          "tick10": {
+            "pixels": 171,
+            "box": [
+              445,
+              243,
+              467,
+              259
+            ]
+          },
+          "tick11": {
+            "pixels": 106,
+            "box": [
+              460,
+              268,
+              475,
+              276
+            ]
+          },
+          "tick12": {
+            "pixels": 114,
+            "box": [
+              459,
+              292,
+              474,
+              301
+            ]
+          },
+          "tick13": {
+            "pixels": 174,
+            "box": [
+              443,
+              308,
+              465,
+              325
+            ]
+          },
+          "needle": {
+            "pixels": 382,
+            "box": [
+              379,
+              270,
+              464,
+              294
+            ]
+          },
+          "wheel": {
+            "pixels": 3235,
+            "box": [
+              331,
+              392,
+              468,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        }
+      },
+      "wheelNear/2": {
+        "1": {
+          "tick1": {
+            "pixels": 640,
+            "box": [
+              268,
+              392,
+              312,
+              426
+            ]
+          },
+          "tick2": {
+            "pixels": 407,
+            "box": [
+              250,
+              359,
+              280,
+              377
+            ]
+          },
+          "tick3": {
+            "pixels": 421,
+            "box": [
+              249,
+              311,
+              278,
+              328
+            ]
+          },
+          "tick4": {
+            "pixels": 656,
+            "box": [
+              264,
+              261,
+              309,
+              294
+            ]
+          },
+          "tick5": {
+            "pixels": 418,
+            "box": [
+              296,
+              221,
+              324,
+              251
+            ]
+          },
+          "tick6": {
+            "pixels": 415,
+            "box": [
+              340,
+              195,
+              363,
+              226
+            ]
+          },
+          "tick7": {
+            "pixels": 644,
+            "box": [
+              393,
+              188,
+              406,
+              233
+            ]
+          },
+          "tick8": {
+            "pixels": 422,
+            "box": [
+              436,
+              195,
+              458,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 418,
+            "box": [
+              475,
+              221,
+              503,
+              251
+            ]
+          },
+          "tick10": {
+            "pixels": 645,
+            "box": [
+              490,
+              261,
+              535,
+              294
+            ]
+          },
+          "tick11": {
+            "pixels": 403,
+            "box": [
+              521,
+              311,
+              551,
+              328
+            ]
+          },
+          "tick12": {
+            "pixels": 393,
+            "box": [
+              520,
+              359,
+              549,
+              377
+            ]
+          },
+          "tick13": {
+            "pixels": 621,
+            "box": [
+              487,
+              392,
+              531,
+              426
+            ]
+          },
+          "needle": {
+            "pixels": 1412,
+            "box": [
+              359,
+              316,
+              530,
+              363
+            ]
+          },
+          "wheel": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        },
+        "0.5": {
+          "tick1": {
+            "pixels": 640,
+            "box": [
+              268,
+              392,
+              312,
+              426
+            ]
+          },
+          "tick2": {
+            "pixels": 407,
+            "box": [
+              250,
+              359,
+              280,
+              377
+            ]
+          },
+          "tick3": {
+            "pixels": 421,
+            "box": [
+              249,
+              311,
+              278,
+              328
+            ]
+          },
+          "tick4": {
+            "pixels": 656,
+            "box": [
+              264,
+              261,
+              309,
+              294
+            ]
+          },
+          "tick5": {
+            "pixels": 418,
+            "box": [
+              296,
+              221,
+              324,
+              251
+            ]
+          },
+          "tick6": {
+            "pixels": 415,
+            "box": [
+              340,
+              195,
+              363,
+              226
+            ]
+          },
+          "tick7": {
+            "pixels": 644,
+            "box": [
+              393,
+              188,
+              406,
+              233
+            ]
+          },
+          "tick8": {
+            "pixels": 422,
+            "box": [
+              436,
+              195,
+              458,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 418,
+            "box": [
+              475,
+              221,
+              503,
+              251
+            ]
+          },
+          "tick10": {
+            "pixels": 645,
+            "box": [
+              490,
+              261,
+              535,
+              294
+            ]
+          },
+          "tick11": {
+            "pixels": 403,
+            "box": [
+              521,
+              311,
+              551,
+              328
+            ]
+          },
+          "tick12": {
+            "pixels": 393,
+            "box": [
+              520,
+              359,
+              549,
+              377
+            ]
+          },
+          "tick13": {
+            "pixels": 621,
+            "box": [
+              487,
+              392,
+              531,
+              426
+            ]
+          },
+          "needle": {
+            "pixels": 1412,
+            "box": [
+              359,
+              316,
+              530,
+              363
+            ]
+          },
+          "wheel": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        },
+        "0": {
+          "tick1": {
+            "pixels": 647,
+            "box": [
+              267,
+              391,
+              312,
+              426
+            ]
+          },
+          "tick2": {
+            "pixels": 417,
+            "box": [
+              250,
+              359,
+              280,
+              377
+            ]
+          },
+          "tick3": {
+            "pixels": 421,
+            "box": [
+              249,
+              311,
+              278,
+              328
+            ]
+          },
+          "tick4": {
+            "pixels": 656,
+            "box": [
+              264,
+              261,
+              309,
+              294
+            ]
+          },
+          "tick5": {
+            "pixels": 418,
+            "box": [
+              296,
+              221,
+              324,
+              251
+            ]
+          },
+          "tick6": {
+            "pixels": 415,
+            "box": [
+              340,
+              195,
+              363,
+              226
+            ]
+          },
+          "tick7": {
+            "pixels": 644,
+            "box": [
+              393,
+              188,
+              406,
+              233
+            ]
+          },
+          "tick8": {
+            "pixels": 422,
+            "box": [
+              436,
+              195,
+              458,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 418,
+            "box": [
+              475,
+              221,
+              503,
+              251
+            ]
+          },
+          "tick10": {
+            "pixels": 645,
+            "box": [
+              490,
+              261,
+              535,
+              294
+            ]
+          },
+          "tick11": {
+            "pixels": 403,
+            "box": [
+              521,
+              311,
+              551,
+              328
+            ]
+          },
+          "tick12": {
+            "pixels": 422,
+            "box": [
+              519,
+              359,
+              549,
+              377
+            ]
+          },
+          "tick13": {
+            "pixels": 656,
+            "box": [
+              487,
+              391,
+              532,
+              426
+            ]
+          },
+          "needle": {
+            "pixels": 1427,
+            "box": [
+              359,
+              316,
+              530,
+              363
+            ]
+          },
+          "wheel": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        }
+      },
+      "wheelOldCrouch/1": {
+        "1": {
+          "tick1": {
+            "pixels": 167,
+            "box": [
+              334,
+              308,
+              355,
+              325
+            ]
+          },
+          "tick2": {
+            "pixels": 104,
+            "box": [
+              325,
+              292,
+              339,
+              300
+            ]
+          },
+          "tick3": {
+            "pixels": 114,
+            "box": [
+              324,
+              268,
+              339,
+              276
+            ]
+          },
+          "tick4": {
+            "pixels": 176,
+            "box": [
+              332,
+              243,
+              354,
+              259
+            ]
+          },
+          "tick5": {
+            "pixels": 112,
+            "box": [
+              348,
+              223,
+              361,
+              237
+            ]
+          },
+          "tick6": {
+            "pixels": 112,
+            "box": [
+              370,
+              210,
+              381,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 190,
+            "box": [
+              396,
+              206,
+              403,
+              229
+            ]
+          },
+          "tick8": {
+            "pixels": 115,
+            "box": [
+              418,
+              210,
+              429,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 113,
+            "box": [
+              437,
+              223,
+              451,
+              237
+            ]
+          },
+          "tick10": {
+            "pixels": 171,
+            "box": [
+              445,
+              243,
+              467,
+              259
+            ]
+          },
+          "tick11": {
+            "pixels": 106,
+            "box": [
+              460,
+              268,
+              475,
+              276
+            ]
+          },
+          "tick12": {
+            "pixels": 99,
+            "box": [
+              460,
+              292,
+              474,
+              301
+            ]
+          },
+          "tick13": {
+            "pixels": 157,
+            "box": [
+              444,
+              309,
+              465,
+              325
+            ]
+          },
+          "needle": {
+            "pixels": 376,
+            "box": [
+              380,
+              270,
+              464,
+              293
+            ]
+          },
+          "wheel": {
+            "pixels": 3175,
+            "box": [
+              331,
+              393,
+              468,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        },
+        "0.5": {
+          "tick1": {
+            "pixels": 167,
+            "box": [
+              334,
+              308,
+              355,
+              325
+            ]
+          },
+          "tick2": {
+            "pixels": 104,
+            "box": [
+              325,
+              292,
+              339,
+              300
+            ]
+          },
+          "tick3": {
+            "pixels": 114,
+            "box": [
+              324,
+              268,
+              339,
+              276
+            ]
+          },
+          "tick4": {
+            "pixels": 176,
+            "box": [
+              332,
+              243,
+              354,
+              259
+            ]
+          },
+          "tick5": {
+            "pixels": 112,
+            "box": [
+              348,
+              223,
+              361,
+              237
+            ]
+          },
+          "tick6": {
+            "pixels": 112,
+            "box": [
+              370,
+              210,
+              381,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 190,
+            "box": [
+              396,
+              206,
+              403,
+              229
+            ]
+          },
+          "tick8": {
+            "pixels": 115,
+            "box": [
+              418,
+              210,
+              429,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 113,
+            "box": [
+              437,
+              223,
+              451,
+              237
+            ]
+          },
+          "tick10": {
+            "pixels": 171,
+            "box": [
+              445,
+              243,
+              467,
+              259
+            ]
+          },
+          "tick11": {
+            "pixels": 106,
+            "box": [
+              460,
+              268,
+              475,
+              276
+            ]
+          },
+          "tick12": {
+            "pixels": 99,
+            "box": [
+              460,
+              292,
+              474,
+              301
+            ]
+          },
+          "tick13": {
+            "pixels": 157,
+            "box": [
+              444,
+              309,
+              465,
+              325
+            ]
+          },
+          "needle": {
+            "pixels": 376,
+            "box": [
+              380,
+              270,
+              464,
+              293
+            ]
+          },
+          "wheel": {
+            "pixels": 3175,
+            "box": [
+              331,
+              393,
+              468,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        },
+        "0": {
+          "tick1": {
+            "pixels": 170,
+            "box": [
+              334,
+              308,
+              355,
+              325
+            ]
+          },
+          "tick2": {
+            "pixels": 111,
+            "box": [
+              325,
+              292,
+              340,
+              301
+            ]
+          },
+          "tick3": {
+            "pixels": 114,
+            "box": [
+              324,
+              268,
+              339,
+              276
+            ]
+          },
+          "tick4": {
+            "pixels": 176,
+            "box": [
+              332,
+              243,
+              354,
+              259
+            ]
+          },
+          "tick5": {
+            "pixels": 112,
+            "box": [
+              348,
+              223,
+              361,
+              237
+            ]
+          },
+          "tick6": {
+            "pixels": 112,
+            "box": [
+              370,
+              210,
+              381,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 190,
+            "box": [
+              396,
+              206,
+              403,
+              229
+            ]
+          },
+          "tick8": {
+            "pixels": 115,
+            "box": [
+              418,
+              210,
+              429,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 113,
+            "box": [
+              437,
+              223,
+              451,
+              237
+            ]
+          },
+          "tick10": {
+            "pixels": 171,
+            "box": [
+              445,
+              243,
+              467,
+              259
+            ]
+          },
+          "tick11": {
+            "pixels": 106,
+            "box": [
+              460,
+              268,
+              475,
+              276
+            ]
+          },
+          "tick12": {
+            "pixels": 114,
+            "box": [
+              459,
+              292,
+              474,
+              301
+            ]
+          },
+          "tick13": {
+            "pixels": 174,
+            "box": [
+              443,
+              308,
+              465,
+              325
+            ]
+          },
+          "needle": {
+            "pixels": 382,
+            "box": [
+              379,
+              270,
+              464,
+              294
+            ]
+          },
+          "wheel": {
+            "pixels": 3235,
+            "box": [
+              331,
+              392,
+              468,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        }
+      },
+      "wheelOldCrouch/2": {
+        "1": {
+          "tick1": {
+            "pixels": 638,
+            "box": [
+              268,
+              145,
+              312,
+              179
+            ]
+          },
+          "tick2": {
+            "pixels": 406,
+            "box": [
+              250,
+              112,
+              280,
+              130
+            ]
+          },
+          "tick3": {
+            "pixels": 422,
+            "box": [
+              248,
+              64,
+              278,
+              81
+            ]
+          },
+          "tick4": {
+            "pixels": 655,
+            "box": [
+              264,
+              14,
+              309,
+              47
+            ]
+          },
+          "tick5": {
+            "pixels": 28,
+            "box": [
+              310,
+              0,
+              319,
+              4
+            ]
+          },
+          "tick6": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick7": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick8": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick9": {
+            "pixels": 28,
+            "box": [
+              480,
+              0,
+              489,
+              4
+            ]
+          },
+          "tick10": {
+            "pixels": 644,
+            "box": [
+              490,
+              14,
+              535,
+              47
+            ]
+          },
+          "tick11": {
+            "pixels": 403,
+            "box": [
+              521,
+              64,
+              551,
+              81
+            ]
+          },
+          "tick12": {
+            "pixels": 393,
+            "box": [
+              519,
+              112,
+              549,
+              130
+            ]
+          },
+          "tick13": {
+            "pixels": 622,
+            "box": [
+              487,
+              145,
+              531,
+              179
+            ]
+          },
+          "needle": {
+            "pixels": 1416,
+            "box": [
+              359,
+              69,
+              530,
+              116
+            ]
+          },
+          "wheel": {
+            "pixels": 13645,
+            "box": [
+              259,
+              314,
+              541,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        },
+        "0.5": {
+          "tick1": {
+            "pixels": 638,
+            "box": [
+              268,
+              145,
+              312,
+              179
+            ]
+          },
+          "tick2": {
+            "pixels": 406,
+            "box": [
+              250,
+              112,
+              280,
+              130
+            ]
+          },
+          "tick3": {
+            "pixels": 422,
+            "box": [
+              248,
+              64,
+              278,
+              81
+            ]
+          },
+          "tick4": {
+            "pixels": 655,
+            "box": [
+              264,
+              14,
+              309,
+              47
+            ]
+          },
+          "tick5": {
+            "pixels": 28,
+            "box": [
+              310,
+              0,
+              319,
+              4
+            ]
+          },
+          "tick6": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick7": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick8": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick9": {
+            "pixels": 28,
+            "box": [
+              480,
+              0,
+              489,
+              4
+            ]
+          },
+          "tick10": {
+            "pixels": 644,
+            "box": [
+              490,
+              14,
+              535,
+              47
+            ]
+          },
+          "tick11": {
+            "pixels": 403,
+            "box": [
+              521,
+              64,
+              551,
+              81
+            ]
+          },
+          "tick12": {
+            "pixels": 393,
+            "box": [
+              519,
+              112,
+              549,
+              130
+            ]
+          },
+          "tick13": {
+            "pixels": 622,
+            "box": [
+              487,
+              145,
+              531,
+              179
+            ]
+          },
+          "needle": {
+            "pixels": 1416,
+            "box": [
+              359,
+              69,
+              530,
+              116
+            ]
+          },
+          "wheel": {
+            "pixels": 13645,
+            "box": [
+              259,
+              314,
+              541,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        },
+        "0": {
+          "tick1": {
+            "pixels": 647,
+            "box": [
+              267,
+              145,
+              312,
+              179
+            ]
+          },
+          "tick2": {
+            "pixels": 419,
+            "box": [
+              250,
+              112,
+              280,
+              131
+            ]
+          },
+          "tick3": {
+            "pixels": 422,
+            "box": [
+              248,
+              64,
+              278,
+              81
+            ]
+          },
+          "tick4": {
+            "pixels": 655,
+            "box": [
+              264,
+              14,
+              309,
+              47
+            ]
+          },
+          "tick5": {
+            "pixels": 28,
+            "box": [
+              310,
+              0,
+              319,
+              4
+            ]
+          },
+          "tick6": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick7": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick8": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick9": {
+            "pixels": 28,
+            "box": [
+              480,
+              0,
+              489,
+              4
+            ]
+          },
+          "tick10": {
+            "pixels": 644,
+            "box": [
+              490,
+              14,
+              535,
+              47
+            ]
+          },
+          "tick11": {
+            "pixels": 403,
+            "box": [
+              521,
+              64,
+              551,
+              81
+            ]
+          },
+          "tick12": {
+            "pixels": 423,
+            "box": [
+              519,
+              112,
+              549,
+              131
+            ]
+          },
+          "tick13": {
+            "pixels": 655,
+            "box": [
+              487,
+              145,
+              531,
+              179
+            ]
+          },
+          "needle": {
+            "pixels": 1433,
+            "box": [
+              359,
+              69,
+              530,
+              116
+            ]
+          },
+          "wheel": {
+            "pixels": 13812,
+            "box": [
+              258,
+              314,
+              541,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        }
+      }
+    },
+    "Canvas": {
+      "wheel/1": {
+        "High=Balanced=Low": {
+          "tick1": {
+            "pixels": 20,
+            "box": [
+              383,
+              255,
+              388,
+              261
+            ]
+          },
+          "tick2": {
+            "pixels": 12,
+            "box": [
+              381,
+              250,
+              384,
+              252
+            ]
+          },
+          "tick3": {
+            "pixels": 12,
+            "box": [
+              381,
+              241,
+              384,
+              243
+            ]
+          },
+          "tick4": {
+            "pixels": 21,
+            "box": [
+              383,
+              232,
+              388,
+              237
+            ]
+          },
+          "tick5": {
+            "pixels": 14,
+            "box": [
+              387,
+              225,
+              390,
+              229
+            ]
+          },
+          "tick6": {
+            "pixels": 13,
+            "box": [
+              392,
+              220,
+              394,
+              224
+            ]
+          },
+          "tick7": {
+            "pixels": 32,
+            "box": [
+              398,
+              218,
+              401,
+              226
+            ]
+          },
+          "tick8": {
+            "pixels": 13,
+            "box": [
+              405,
+              220,
+              407,
+              224
+            ]
+          },
+          "tick9": {
+            "pixels": 12,
+            "box": [
+              409,
+              225,
+              412,
+              228
+            ]
+          },
+          "tick10": {
+            "pixels": 18,
+            "box": [
+              411,
+              231,
+              416,
+              236
+            ]
+          },
+          "tick11": {
+            "pixels": 9,
+            "box": [
+              415,
+              240,
+              417,
+              242
+            ]
+          },
+          "tick12": {
+            "pixels": 7,
+            "box": [
+              415,
+              248,
+              417,
+              250
+            ]
+          },
+          "tick13": {
+            "pixels": 16,
+            "box": [
+              410,
+              254,
+              414,
+              258
+            ]
+          },
+          "needle": {
+            "pixels": 42,
+            "box": [
+              395,
+              241,
+              412,
+              249
+            ]
+          },
+          "wheel": {
+            "pixels": 772,
+            "box": [
+              382,
+              284,
+              416,
+              334
+            ]
+          },
+          "leftTap": {
+            "pixels": 82,
+            "box": [
+              253,
+              307,
+              262,
+              317
+            ]
+          },
+          "rightTap": {
+            "pixels": 21,
+            "box": [
+              491,
+              279,
+              494,
+              284
+            ]
+          }
+        }
+      },
+      "wheel/2": {
+        "High=Balanced=Low": {
+          "tick1": {
+            "pixels": 64,
+            "box": [
+              367,
+              285,
+              378,
+              297
+            ]
+          },
+          "tick2": {
+            "pixels": 44,
+            "box": [
+              362,
+              273,
+              369,
+              280
+            ]
+          },
+          "tick3": {
+            "pixels": 47,
+            "box": [
+              362,
+              256,
+              369,
+              262
+            ]
+          },
+          "tick4": {
+            "pixels": 70,
+            "box": [
+              366,
+              239,
+              377,
+              249
+            ]
+          },
+          "tick5": {
+            "pixels": 43,
+            "box": [
+              374,
+              224,
+              381,
+              233
+            ]
+          },
+          "tick6": {
+            "pixels": 41,
+            "box": [
+              386,
+              215,
+              391,
+              225
+            ]
+          },
+          "tick7": {
+            "pixels": 60,
+            "box": [
+              398,
+              212,
+              401,
+              227
+            ]
+          },
+          "tick8": {
+            "pixels": 37,
+            "box": [
+              409,
+              215,
+              413,
+              225
+            ]
+          },
+          "tick9": {
+            "pixels": 40,
+            "box": [
+              418,
+              224,
+              424,
+              233
+            ]
+          },
+          "tick10": {
+            "pixels": 59,
+            "box": [
+              422,
+              237,
+              432,
+              248
+            ]
+          },
+          "tick11": {
+            "pixels": 30,
+            "box": [
+              428,
+              255,
+              435,
+              259
+            ]
+          },
+          "tick12": {
+            "pixels": 39,
+            "box": [
+              428,
+              271,
+              434,
+              277
+            ]
+          },
+          "tick13": {
+            "pixels": 63,
+            "box": [
+              421,
+              282,
+              431,
+              293
+            ]
+          },
+          "needle": {
+            "pixels": 137,
+            "box": [
+              391,
+              256,
+              429,
+              273
+            ]
+          },
+          "wheel": {
+            "pixels": 2743,
+            "box": [
+              363,
+              343,
+              433,
+              443
+            ]
+          },
+          "leftTap": {
+            "pixels": 285,
+            "box": [
+              107,
+              389,
+              124,
+              409
+            ]
+          },
+          "rightTap": {
+            "pixels": 85,
+            "box": [
+              581,
+              332,
+              588,
+              346
+            ]
+          }
+        }
+      },
+      "wheelCrouch/1": {
+        "High=Balanced=Low": {
+          "tick1": {
+            "pixels": 20,
+            "box": [
+              383,
+              255,
+              388,
+              261
+            ]
+          },
+          "tick2": {
+            "pixels": 12,
+            "box": [
+              381,
+              250,
+              384,
+              252
+            ]
+          },
+          "tick3": {
+            "pixels": 12,
+            "box": [
+              381,
+              241,
+              384,
+              243
+            ]
+          },
+          "tick4": {
+            "pixels": 21,
+            "box": [
+              383,
+              232,
+              388,
+              237
+            ]
+          },
+          "tick5": {
+            "pixels": 14,
+            "box": [
+              387,
+              225,
+              390,
+              229
+            ]
+          },
+          "tick6": {
+            "pixels": 13,
+            "box": [
+              392,
+              220,
+              394,
+              224
+            ]
+          },
+          "tick7": {
+            "pixels": 32,
+            "box": [
+              398,
+              218,
+              401,
+              226
+            ]
+          },
+          "tick8": {
+            "pixels": 13,
+            "box": [
+              405,
+              220,
+              407,
+              224
+            ]
+          },
+          "tick9": {
+            "pixels": 12,
+            "box": [
+              409,
+              225,
+              412,
+              228
+            ]
+          },
+          "tick10": {
+            "pixels": 18,
+            "box": [
+              411,
+              231,
+              416,
+              236
+            ]
+          },
+          "tick11": {
+            "pixels": 9,
+            "box": [
+              415,
+              240,
+              417,
+              242
+            ]
+          },
+          "tick12": {
+            "pixels": 7,
+            "box": [
+              415,
+              248,
+              417,
+              250
+            ]
+          },
+          "tick13": {
+            "pixels": 16,
+            "box": [
+              410,
+              254,
+              414,
+              258
+            ]
+          },
+          "needle": {
+            "pixels": 42,
+            "box": [
+              395,
+              241,
+              412,
+              249
+            ]
+          },
+          "wheel": {
+            "pixels": 772,
+            "box": [
+              382,
+              284,
+              416,
+              334
+            ]
+          },
+          "leftTap": {
+            "pixels": 82,
+            "box": [
+              253,
+              307,
+              262,
+              317
+            ]
+          },
+          "rightTap": {
+            "pixels": 21,
+            "box": [
+              491,
+              279,
+              494,
+              284
+            ]
+          }
+        }
+      },
+      "wheelCrouch/2": {
+        "High=Balanced=Low": {
+          "tick1": {
+            "pixels": 70,
+            "box": [
+              367,
+              196,
+              378,
+              208
+            ]
+          },
+          "tick2": {
+            "pixels": 43,
+            "box": [
+              362,
+              183,
+              369,
+              190
+            ]
+          },
+          "tick3": {
+            "pixels": 46,
+            "box": [
+              362,
+              166,
+              369,
+              172
+            ]
+          },
+          "tick4": {
+            "pixels": 73,
+            "box": [
+              366,
+              149,
+              377,
+              161
+            ]
+          },
+          "tick5": {
+            "pixels": 41,
+            "box": [
+              375,
+              135,
+              381,
+              144
+            ]
+          },
+          "tick6": {
+            "pixels": 47,
+            "box": [
+              385,
+              127,
+              391,
+              137
+            ]
+          },
+          "tick7": {
+            "pixels": 66,
+            "box": [
+              398,
+              125,
+              401,
+              141
+            ]
+          },
+          "tick8": {
+            "pixels": 40,
+            "box": [
+              408,
+              129,
+              413,
+              139
+            ]
+          },
+          "tick9": {
+            "pixels": 39,
+            "box": [
+              418,
+              139,
+              424,
+              148
+            ]
+          },
+          "tick10": {
+            "pixels": 63,
+            "box": [
+              422,
+              152,
+              432,
+              163
+            ]
+          },
+          "tick11": {
+            "pixels": 38,
+            "box": [
+              428,
+              170,
+              436,
+              176
+            ]
+          },
+          "tick12": {
+            "pixels": 40,
+            "box": [
+              428,
+              186,
+              434,
+              192
+            ]
+          },
+          "tick13": {
+            "pixels": 65,
+            "box": [
+              421,
+              171,
+              431,
+              208
+            ]
+          },
+          "needle": {
+            "pixels": 144,
+            "box": [
+              390,
+              171,
+              430,
+              186
+            ]
+          },
+          "wheel": {
+            "pixels": 2755,
+            "box": [
+              363,
+              256,
+              433,
+              357
+            ]
+          },
+          "leftTap": {
+            "pixels": 282,
+            "box": [
+              107,
+              280,
+              124,
+              299
+            ]
+          },
+          "rightTap": {
+            "pixels": 88,
+            "box": [
+              581,
+              261,
+              588,
+              273
+            ]
+          }
+        }
+      },
+      "wheelNear/1": {
+        "High=Balanced=Low": {
+          "tick1": {
+            "pixels": 175,
+            "box": [
+              333,
+              308,
+              356,
+              324
+            ]
+          },
+          "tick2": {
+            "pixels": 108,
+            "box": [
+              325,
+              292,
+              339,
+              301
+            ]
+          },
+          "tick3": {
+            "pixels": 110,
+            "box": [
+              325,
+              267,
+              339,
+              276
+            ]
+          },
+          "tick4": {
+            "pixels": 172,
+            "box": [
+              332,
+              243,
+              354,
+              258
+            ]
+          },
+          "tick5": {
+            "pixels": 109,
+            "box": [
+              348,
+              222,
+              361,
+              237
+            ]
+          },
+          "tick6": {
+            "pixels": 110,
+            "box": [
+              370,
+              210,
+              381,
+              226
+            ]
+          },
+          "tick7": {
+            "pixels": 184,
+            "box": [
+              396,
+              206,
+              403,
+              228
+            ]
+          },
+          "tick8": {
+            "pixels": 110,
+            "box": [
+              418,
+              210,
+              429,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 109,
+            "box": [
+              438,
+              222,
+              451,
+              237
+            ]
+          },
+          "tick10": {
+            "pixels": 172,
+            "box": [
+              445,
+              243,
+              467,
+              258
+            ]
+          },
+          "tick11": {
+            "pixels": 109,
+            "box": [
+              460,
+              267,
+              474,
+              276
+            ]
+          },
+          "tick12": {
+            "pixels": 108,
+            "box": [
+              460,
+              292,
+              474,
+              301
+            ]
+          },
+          "tick13": {
+            "pixels": 175,
+            "box": [
+              443,
+              308,
+              466,
+              324
+            ]
+          },
+          "needle": {
+            "pixels": 387,
+            "box": [
+              380,
+              271,
+              460,
+              293
+            ]
+          },
+          "wheel": {
+            "pixels": 3273,
+            "box": [
+              331,
+              392,
+              468,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        }
+      },
+      "wheelNear/2": {
+        "High=Balanced=Low": {
+          "tick1": {
+            "pixels": 657,
+            "box": [
+              267,
+              391,
+              312,
+              426
+            ]
+          },
+          "tick2": {
+            "pixels": 414,
+            "box": [
+              250,
+              358,
+              279,
+              377
+            ]
+          },
+          "tick3": {
+            "pixels": 420,
+            "box": [
+              248,
+              311,
+              278,
+              328
+            ]
+          },
+          "tick4": {
+            "pixels": 655,
+            "box": [
+              264,
+              261,
+              308,
+              294
+            ]
+          },
+          "tick5": {
+            "pixels": 413,
+            "box": [
+              296,
+              221,
+              323,
+              251
+            ]
+          },
+          "tick6": {
+            "pixels": 423,
+            "box": [
+              341,
+              196,
+              363,
+              227
+            ]
+          },
+          "tick7": {
+            "pixels": 640,
+            "box": [
+              393,
+              188,
+              406,
+              233
+            ]
+          },
+          "tick8": {
+            "pixels": 423,
+            "box": [
+              436,
+              196,
+              458,
+              227
+            ]
+          },
+          "tick9": {
+            "pixels": 413,
+            "box": [
+              476,
+              221,
+              503,
+              251
+            ]
+          },
+          "tick10": {
+            "pixels": 655,
+            "box": [
+              491,
+              261,
+              535,
+              294
+            ]
+          },
+          "tick11": {
+            "pixels": 406,
+            "box": [
+              521,
+              311,
+              551,
+              328
+            ]
+          },
+          "tick12": {
+            "pixels": 414,
+            "box": [
+              520,
+              358,
+              549,
+              377
+            ]
+          },
+          "tick13": {
+            "pixels": 657,
+            "box": [
+              487,
+              391,
+              532,
+              426
+            ]
+          },
+          "needle": {
+            "pixels": 1445,
+            "box": [
+              359,
+              316,
+              527,
+              363
+            ]
+          },
+          "wheel": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        }
+      },
+      "wheelOldCrouch/1": {
+        "High=Balanced=Low": {
+          "tick1": {
+            "pixels": 175,
+            "box": [
+              333,
+              308,
+              356,
+              324
+            ]
+          },
+          "tick2": {
+            "pixels": 108,
+            "box": [
+              325,
+              292,
+              339,
+              301
+            ]
+          },
+          "tick3": {
+            "pixels": 110,
+            "box": [
+              325,
+              267,
+              339,
+              276
+            ]
+          },
+          "tick4": {
+            "pixels": 172,
+            "box": [
+              332,
+              243,
+              354,
+              258
+            ]
+          },
+          "tick5": {
+            "pixels": 109,
+            "box": [
+              348,
+              222,
+              361,
+              237
+            ]
+          },
+          "tick6": {
+            "pixels": 110,
+            "box": [
+              370,
+              210,
+              381,
+              226
+            ]
+          },
+          "tick7": {
+            "pixels": 184,
+            "box": [
+              396,
+              206,
+              403,
+              228
+            ]
+          },
+          "tick8": {
+            "pixels": 110,
+            "box": [
+              418,
+              210,
+              429,
+              226
+            ]
+          },
+          "tick9": {
+            "pixels": 109,
+            "box": [
+              438,
+              222,
+              451,
+              237
+            ]
+          },
+          "tick10": {
+            "pixels": 172,
+            "box": [
+              445,
+              243,
+              467,
+              258
+            ]
+          },
+          "tick11": {
+            "pixels": 109,
+            "box": [
+              460,
+              267,
+              474,
+              276
+            ]
+          },
+          "tick12": {
+            "pixels": 108,
+            "box": [
+              460,
+              292,
+              474,
+              301
+            ]
+          },
+          "tick13": {
+            "pixels": 175,
+            "box": [
+              443,
+              308,
+              466,
+              324
+            ]
+          },
+          "needle": {
+            "pixels": 387,
+            "box": [
+              380,
+              271,
+              460,
+              293
+            ]
+          },
+          "wheel": {
+            "pixels": 3273,
+            "box": [
+              331,
+              392,
+              468,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        }
+      },
+      "wheelOldCrouch/2": {
+        "High=Balanced=Low": {
+          "tick1": {
+            "pixels": 659,
+            "box": [
+              267,
+              145,
+              312,
+              179
+            ]
+          },
+          "tick2": {
+            "pixels": 419,
+            "box": [
+              250,
+              112,
+              279,
+              131
+            ]
+          },
+          "tick3": {
+            "pixels": 417,
+            "box": [
+              248,
+              65,
+              278,
+              82
+            ]
+          },
+          "tick4": {
+            "pixels": 653,
+            "box": [
+              263,
+              15,
+              308,
+              47
+            ]
+          },
+          "tick5": {
+            "pixels": 26,
+            "box": [
+              311,
+              0,
+              318,
+              4
+            ]
+          },
+          "tick6": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick7": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick8": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "tick9": {
+            "pixels": 26,
+            "box": [
+              481,
+              0,
+              488,
+              4
+            ]
+          },
+          "tick10": {
+            "pixels": 653,
+            "box": [
+              491,
+              15,
+              536,
+              47
+            ]
+          },
+          "tick11": {
+            "pixels": 404,
+            "box": [
+              521,
+              65,
+              551,
+              82
+            ]
+          },
+          "tick12": {
+            "pixels": 419,
+            "box": [
+              520,
+              112,
+              549,
+              131
+            ]
+          },
+          "tick13": {
+            "pixels": 659,
+            "box": [
+              487,
+              145,
+              532,
+              179
+            ]
+          },
+          "needle": {
+            "pixels": 1434,
+            "box": [
+              359,
+              68,
+              529,
+              117
+            ]
+          },
+          "wheel": {
+            "pixels": 13800,
+            "box": [
+              258,
+              313,
+              541,
+              449
+            ]
+          },
+          "leftTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          },
+          "rightTap": {
+            "pixels": 0,
+            "box": [
+              800,
+              450,
+              -1,
+              -1
+            ]
+          }
+        }
+      }
+    }
+  },
+  "images": {
+    "webgl-read-all-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "4f74dcf088eed8624b45b3ec19c8868ffcceb6155ec19dade1ba97c8a4a7f7df",
+      "pngSha256": "112c8e7cce60e3b7db4cf3f1d776005368beb5f5a3e4a25a04dce4d9643d89dc"
+    },
+    "webgl-read-all-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "f6ca56a672256e7f79e174816949fad5cb0ed85da14c012ef417d1d3eb7418ed",
+      "pngSha256": "c15e50b9f1613317f76a8c3f3c5859adc1b23a60b38b4267f8d2800c20de1452"
+    },
+    "webgl-old-standing-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "60530c421afeb0615f12f83e3211edebe6e7c9f6cfdb6942b54bcc4177b50226",
+      "pngSha256": "a914eb32618a0d4de9e5de939a8795beb477c6112ebb00759b3f31ee3dd1e4e8"
+    },
+    "webgl-old-standing-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "27300975de84154c23028e4184d283916f46db6f12bd89d4865aff82bf39ba70",
+      "pngSha256": "2f910b21ce3f19e2564aed6d22d929e859be29467b4287744145443fa96df899"
+    },
+    "webgl-read-all-crouched-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "4f74dcf088eed8624b45b3ec19c8868ffcceb6155ec19dade1ba97c8a4a7f7df",
+      "pngSha256": "112c8e7cce60e3b7db4cf3f1d776005368beb5f5a3e4a25a04dce4d9643d89dc"
+    },
+    "webgl-read-all-crouched-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "4df7da2ecd9fe3cdbf80d5888cff9c4fda6cbc5bc71a8553f12a809b98d58b62",
+      "pngSha256": "53432de4ac39f06b585853376b2c40616633bcf38d9b6d9e882e547031e55516"
+    },
+    "webgl-old-crouched-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "60530c421afeb0615f12f83e3211edebe6e7c9f6cfdb6942b54bcc4177b50226",
+      "pngSha256": "a914eb32618a0d4de9e5de939a8795beb477c6112ebb00759b3f31ee3dd1e4e8"
+    },
+    "webgl-old-crouched-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "560fb9b9d2b41cfcf89d190b9eedbd587de7f28bcdc779336ae874d7f1c27ad4",
+      "pngSha256": "92b5d4590516c71c2277302c2b49f915b9e9102a1c6062b0bb933cfbffa6be2b"
+    },
+    "webgl-regulator-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "fbc904dfae9d2ec382abcd2dcffca9c476e6a0c804da06d267d805b1b9bec794",
+      "pngSha256": "a79c255aef515dd0398ad883cd970f0bec4b6ecac1efef943248f709c5b6825d"
+    },
+    "webgl-regulator-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "e410459fdc61e894a4357981570f43670a64d81e8101381539dba1bcbbe3adc0",
+      "pngSha256": "a60ae76f6a3c33cb95946c063873863cf084b111b01a112fed2efb4df2142350"
+    },
+    "webgl-contacts-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "6d83d00de9f429a6ce0d394c345cd4eea128fbd17248fc7e1ded474508589f18",
+      "pngSha256": "a8b145c47e858fce1f1cf10c9378bd742dd4148edbb1d48190c01d6f593ace55"
+    },
+    "webgl-contacts-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "d40660f53e59df784285914248972755f3bd0b84e6930568bb98373c2485cc42",
+      "pngSha256": "fd132191e7056224412380d5ba8c0feaa4f4924ae894ed2d9bf40f5ae46e0fa7"
+    },
+    "webgl-pipe-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "9be1d5c6c5e450b32f29d9469c21ab1681b36dda5c1279121807f6cf822256e7",
+      "pngSha256": "31c98770c02a09485167a26e62d9173e76a80f4283723d6644aecbaf0d0abc43"
+    },
+    "webgl-pipe-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "e9afbf99d373e72251ee305331d43fb76dc496574706e4bf06b191610c84026d",
+      "pngSha256": "f2bb34e5a943c9d430b846df9f02d6ebdd8c05d45ff0dbef4e446fff44644250"
+    },
+    "webgl-bypass-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "b6f7335c88923cd753343cf88692607231f5b4b85be25f43512a6684d0aee3e1",
+      "pngSha256": "c8ff30b9d3e32ddb6faf18a29da473612313152efecdfa7d519a95b5c09dc313"
+    },
+    "webgl-bypass-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "139c1878195dd1bfbfb932287d21d937b123cd603faa5007ea17d8399c8b4c45",
+      "pngSha256": "fd03ea727127838cf0f4d219309c0825732f97bd29a5d11478fc61e2ccbe82e1"
+    },
+    "canvas-read-all-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "2c3d13d46e0e13fee91b44eeff147a043996752391ad82306c26155f5adb3b69",
+      "pngSha256": "1aaf7666594c23705eb7937c88c05023619a57823e0c9df22d4d166db3398b4c"
+    },
+    "canvas-read-all-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "4adf36fe3831fad54f0f66fa5e12bed5b969e96e01a6bc9d45fb2e29cf0bec99",
+      "pngSha256": "ac5db100b35d4dadb38f469b6589dae283e81b9c6db5902ff27f41e5b3c52f44"
+    },
+    "canvas-old-standing-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "0ea4547964cec1c09be8cc3e8cd901ec82a6232cd0fbffc9612edaf1fae16679",
+      "pngSha256": "f4cccf6dde5146a871fae3f29809530345848a93ebe8466ececfad5c6b230e25"
+    },
+    "canvas-old-standing-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "e1657f0e785513f68720cfeefb318fe45089bd02959831fe38408096408e9d0d",
+      "pngSha256": "bfcf39fd0bd5d56a3ab056ae2974d52fc8303c2ca7a148dcbd6dfcc2b4bce2f3"
+    },
+    "canvas-read-all-crouched-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "2c3d13d46e0e13fee91b44eeff147a043996752391ad82306c26155f5adb3b69",
+      "pngSha256": "1aaf7666594c23705eb7937c88c05023619a57823e0c9df22d4d166db3398b4c"
+    },
+    "canvas-read-all-crouched-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "91e320f58958173e5cc30a97116ded744ef9b805fa9d7ee9ea2170655f3c61ca",
+      "pngSha256": "b66b2e394069e0a6b16344585bba3a129cd5f613f4eb1983ebf56ac493a34be4"
+    },
+    "canvas-old-crouched-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "0ea4547964cec1c09be8cc3e8cd901ec82a6232cd0fbffc9612edaf1fae16679",
+      "pngSha256": "f4cccf6dde5146a871fae3f29809530345848a93ebe8466ececfad5c6b230e25"
+    },
+    "canvas-old-crouched-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "a6539e472aef17c9306c6aa8ac8e3756eeda63503509071a70a6f238d61dae03",
+      "pngSha256": "d4a300b84ae4ecb20c7c2f9ffc141f2e9057f004fd889d961a5d25b0531e946c"
+    },
+    "canvas-regulator-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "8dc5cf52e8d8ad8fb811c926b115fc667723fa56829332ac5e9910f45e4c0128",
+      "pngSha256": "37ee7d193746db02b2fcd3320fab9b4e2e3fe7b1e2d072655c3f06c8058af87f"
+    },
+    "canvas-regulator-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "eccb51c3545e15b80895e8b453bdc3eb7f7ab8fd267a2628446b6f00983e05bd",
+      "pngSha256": "06ce5e496180e2e3179ca24e03f6f6832eea459d5d20239fc76121e83989e7f1"
+    },
+    "canvas-contacts-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "6b64d7facb38d98c089ed21f2d07f2032e92977ba2c31ddf7ddb89959274ced0",
+      "pngSha256": "aab2e77a1dbe7952dcd3e16247765640858dd4a9a410ca39f9a73bad2fc87a76"
+    },
+    "canvas-contacts-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "eecad2ccc1694a0de6cc3844ef47b8e44a461462c7b70cc5fa985adf7cd84653",
+      "pngSha256": "90c4b870c6af0403a2a323f75f7ab608fe56ced2d90721e29528675f81d8bbad"
+    },
+    "canvas-pipe-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "301358ebccdb4922132b5df1eceaf8741e0a83472a75f3f0fec72be5b064998c",
+      "pngSha256": "9e6b46d7ccd15fdb68f95b50d8a8c8e0d0e0a50e88981b5f9c55940eca9381a1"
+    },
+    "canvas-pipe-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "799fa4727bbc7be5a7ad2c104d64b394051203d12945cd5afc37deb999104421",
+      "pngSha256": "bab179c45562b4981084c7188074fa60866f5e4483bf1426cbcb12b16fe0ecef"
+    },
+    "canvas-bypass-1x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "ca4c78d2ef5c662b8f5daa4cce061183938cb226dc92deb009acd06a7e1c8d14",
+      "pngSha256": "6e6e69a7b19bd2f7ba568cd0bf3b87bbb2f6c940d4f8db7fd69d1fffc491f561"
+    },
+    "canvas-bypass-2x.png": {
+      "size": [
+        800,
+        450
+      ],
+      "rgbaSha256": "e9f5be5c202b77fed91fdb298d99ff13204366d70a0a6d054629c42371a61ab8",
+      "pngSha256": "3389b5331b3a22393687c2fae0be6b0b51c1e902aafcab757b0c9684eb8252ee"
+    }
+  },
+  "patch": {
+    "integrated": "game/qa/rain_tray_check.py",
+    "scope": "Three small edits in game/qa/rain_tray_check.py: retain the previous near camera and its actor control, give the main wheel inspection a fixed standing view, and require the taps in its official meter witness."
+  },
+  "officialTrial": {
+    "tables": {
+      "WebGL": 36,
+      "Canvas": 36
+    },
+    "issues": [],
+    "legacyActorTierTrials": 36,
+    "legacyActorMaskDigest": "cde94aa4fbf2b91ebefaeb58e19d4fefe02479808347bfe83f5f1d96ef3b6676"
+  },
+  "visualLimit": "The front-on near 2x standing crop shows the dial marks and needle but excludes the low wheel and both tap ends. The new oblique pose keeps all 17 tagged details in frame. The old 1x front-on picture remains available, and its regenerated RGBA bytes match exactly.",
+  "publicRouteProof": {
+    "start": "Seed nursery at 2x",
+    "actions": [
+      "Rain leaf",
+      "Hidden tray",
+      "Face north",
+      "West with A on the clear strip",
+      "South with S past the end of the wall",
+      "Turn to the dial",
+      "Magnify",
+      "Back to route"
+    ],
+    "nearbyFrame": "explore-dial-2x.png",
+    "nearbyFrameSha256": "4bd0961422eebb2978f6d9055dedfa274ee0e59b0c932bb65f5274258e8b91ee",
+    "returnedExact": true,
+    "distanceFromSignedCameraAtArrivalMetres": 0.0839
+  },
+  "reproduction": "Run game/qa/rain_tray_check.py with --dripline against the pre-Dripline player and the current player for the signed meter and actor checks. For the separate fixed-view comparison use the poses, camera controls and per-mark measurements in this record. The route proof used the public Seed nursery control on Selvage.",
+  "preservedNearPhoto": {
+    "webgl": {
+      "rawPixelsIdenticalAt1x": true,
+      "file": "webgl-old-standing-1x.png"
+    },
+    "canvas": {
+      "rawPixelsIdenticalAt1x": true,
+      "file": "canvas-old-standing-1x.png"
+    }
+  }
+}

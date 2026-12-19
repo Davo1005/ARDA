@@ -188,7 +188,7 @@ const coverViews={
   "harbor": [-6.988, -5.662, 3, "Life ring locker", "The pilots left one flotation ring here. The tug lies beyond the mooring posts."],
   "kiln-arcade": [8.0, 26.9, 5, "Casting trolley", "The foundry crew patched the cracked casing. The firing stacks still feed the assembly line."],
   "rain-gardens": [-2.943, 15.093, 2, "Nursery trays", "Nine seed trays survived the purge. The growers moved them behind the wall."],
-  "salt-archive": [32.655, -9.758, 6, "Archive drawers", "The labels are handwritten. The blue strip shows which drawers the machines have scanned."],
+  "salt-archive": [32.655, -9.758, 6, "Archive drawers", "The labels are handwritten. The blue strip shows which drawers the machines have scanned.", 30.4],
   "tideglass-works": [20.047, -10.208, 2, "Sluice wheel", "The crew kept the manual wheel. The small gauge beside it records the last safe water level."],
   "reedline-conservatory": [-9.479, 19.854, 2, "Seed freight", "A white sprout marks the crates the greenhouse crew saved from the sorting line."],
   "opal-viaduct": [-0.81, -20.955, 2, "Survey panels", "Inspectors sealed the lane with four survey panels. The rail arches stand beyond them."],
@@ -242,10 +242,11 @@ export function platformViews(world,scene,relay,reverse){
 export function coverView(world,scene){
   const entry=coverViews[world];
   if(!entry || !scene?.frontline)return null;
-  const [x,z,index,name,detail]=entry;
+  // A binding can widen cover without moving the labels at the centre of the picture.
+  const [x,z,index,name,detail,focusX]=entry;
   const target=scene.frontline.cover[index];
   if(!target)return null;
-  return {x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail};
+  return {x,z,yaw:Math.atan2((focusX??target.x)-x,target.z-z),name,arrivalClue:name+" · "+detail};
 }
 
 // The crew plate belongs to the relief outpost, which can be the first

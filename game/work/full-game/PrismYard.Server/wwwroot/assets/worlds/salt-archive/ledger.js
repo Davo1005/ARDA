@@ -1,10 +1,13 @@
 import {box,instance,mesh,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
+import {bindCase,fitDrawer} from "./counterfoil.js";
 import lines from "../../frontlines.json" with {type:"json"};
 
 const ink="lgInk",sand="lgSalt",paper="lgPaper",ochre="lgOchre",binding="lgRed";
 const glass="lgGlass",blue="lgRead",amber="lgGap",fold="lgFold",brass="lgLatch";
 const finishes={
+  cfSeal:{color:"#bd3020"},cfLens:{color:"#fbf3c8"},
+  cfReject:{color:"#ff971b"},cfPunch:{color:"#53f1ff"},
   [ink]:{color:"#101e29"},[glass]:{color:"#284052"},[sand]:{color:"#fff5ce"},
   [paper]:{color:"#fff2bc"},[ochre]:{color:"#dc9342"},[binding]:{color:"#bd3923"},
   [blue]:{color:"#54efff"},[amber]:{color:"#ffac23"},[fold]:{color:"#ffe3a1"},
@@ -130,8 +133,9 @@ export function withLedger(scene){
   ]){
     const m=mesh("archive-register-"+id);
     build(m);
+    if(id==="case")fitDrawer(m,cover[6].w);
     meshes.push(m);
     instances.push(instance(m.id,...placement));
   }
-  return {...scene,meshes,instances,materials:{...scene.materials,...finishes}};
+  return {...scene,bindCase,meshes,instances,materials:{...scene.materials,...finishes}};
 }

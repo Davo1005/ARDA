@@ -932,6 +932,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
     key==="cloudbell-conservatory" ? crownScreen :
     ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
   const shutters=custom ? extra.map((block,i)=>{
+    if(key==="salt-archive" && (i===1 || i===4))return base.bindCase(custom,key,block,i);
     if(key==="seoul" && i===3)return base.seedVault(custom(key,block,i),block);
     if(key==="seoul" && i===4)return base.paperShuttle(custom(key,block,i),block);
     if(key==="seoul" && i===5)return base.kilnPost(i);

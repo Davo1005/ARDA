@@ -1,0 +1,365 @@
+{
+  "world": "Salt Archive",
+  "key": "salt-archive",
+  "baseline": "Selvage",
+  "baselineCommit": "a34de242",
+  "baselineRevision": "e8765aa89de7d044349868310d5c4fc75c1fdd7aef1c928003ec4bcf5941532c",
+  "trialGeometryRevision": "f723f56a1873ccfca318ce5f8f29b8484ac36cc18f15e56ca0ff1c7757816588",
+  "serverSha256": "d92e527a7b448fe5a03a53379d4d64c241c0a0c0344db6172abbf8b719bf9863",
+  "supersedes": "initial-receipt.json and initial-candidate.json preserve the original 81/34 mm trial.",
+  "selected": [
+    {
+      "index": 6,
+      "baseline": {
+        "x": 30.4,
+        "z": -6.15,
+        "w": 3.35,
+        "d": 0.75,
+        "h": 1.85
+      },
+      "replaceWith": {
+        "x": 30.506,
+        "z": -6.15,
+        "w": 3.562,
+        "d": 0.75,
+        "h": 1.85
+      },
+      "eastExtensionM": 0.212,
+      "preservedWestFaceX": 28.725,
+      "nearestSpawn": [
+        "c4",
+        5.822478
+      ],
+      "nearestStaticGapM": [
+        "screen3",
+        0.682367
+      ],
+      "nearestDeckTrackPoint": [
+        "c3-False",
+        0.975886
+      ],
+      "nearestDeckOrRampGapM": 3.780591
+    },
+    {
+      "index": 3,
+      "baseline": {
+        "x": 26.5,
+        "z": 7.5,
+        "w": 3.8,
+        "d": 0.75,
+        "h": 1.85
+      },
+      "replaceWith": {
+        "x": 26.517,
+        "z": 7.5,
+        "w": 3.834,
+        "d": 0.75,
+        "h": 1.85
+      },
+      "eastExtensionM": 0.034,
+      "preservedWestFaceX": 24.6,
+      "nearestSpawn": [
+        "a2",
+        2.832953
+      ],
+      "nearestStaticGapM": [
+        "screen6",
+        0.6
+      ],
+      "nearestDeckTrackPoint": [
+        "a3-True",
+        0.894425
+      ],
+      "nearestDeckOrRampGapM": 7.278469
+    }
+  ],
+  "basis": "The A8 observer is at z=21, x=32. The south screen extends from z=-6.525 to -5.775. At the near face, the most adverse reverse 450 mm cylinder chord intersects x=32.2868914675, 211.8914675 mm beyond the original east face. 212 mm is the smallest whole-millimetre cover change clearing the recorded reverse extreme.",
+  "occupiedNative": {
+    "scope": "Full 8v8 HP/armour verification, 109 headings per directed seat pair (17 target-plane headings plus the archived cylinder chords and edge cases), 128 opposing directions, four shooter/target stances and three uniform rosters.",
+    "perGeometry": {
+      "base": {
+        "fired": 167424,
+        "actualHits": 2256,
+        "hitsWayfinder": 752,
+        "perFocusDirectionWayfinder": {
+          "a8>c8": 160,
+          "c8>a8": 116,
+          "c5>a8": 28
+        },
+        "allModelsNewlyDamagedOrTransferred": 0,
+        "changesAgainst81mmByActualVictim": {},
+        "reverseRemainingCasesByModel": {
+          "wayfinder": 160,
+          "fitter": 160,
+          "signal": 160
+        }
+      },
+      "full": {
+        "fired": 167424,
+        "actualHits": 1644,
+        "hitsWayfinder": 548,
+        "perFocusDirectionWayfinder": {
+          "a8>c8": 100,
+          "c8>a8": 0,
+          "c5>a8": 0
+        },
+        "allModelsNewlyDamagedOrTransferred": 0,
+        "changesAgainst81mmByActualVictim": {},
+        "reverseRemainingCasesByModel": {
+          "wayfinder": 100,
+          "fitter": 100,
+          "signal": 100
+        }
+      },
+      "east211": {
+        "fired": 167424,
+        "actualHits": 1356,
+        "hitsWayfinder": 452,
+        "perFocusDirectionWayfinder": {
+          "a8>c8": 4,
+          "c8>a8": 0,
+          "c5>a8": 0
+        },
+        "allModelsNewlyDamagedOrTransferred": 0,
+        "changesAgainst81mmByActualVictim": {
+          "a8>c8 hit c8": 288
+        },
+        "reverseRemainingCasesByModel": {
+          "wayfinder": 4,
+          "fitter": 4,
+          "signal": 4
+        },
+        "remainingReverseAngles": [
+          {
+            "offset": -0.44999,
+            "chord": true
+          }
+        ]
+      },
+      "east212": {
+        "fired": 167424,
+        "actualHits": 1344,
+        "hitsWayfinder": 448,
+        "perFocusDirectionWayfinder": {
+          "a8>c8": 0,
+          "c8>a8": 0,
+          "c5>a8": 0
+        },
+        "allModelsNewlyDamagedOrTransferred": 0,
+        "changesAgainst81mmByActualVictim": {
+          "a8>c8 hit c8": 300
+        },
+        "reverseRemainingCasesByModel": {
+          "wayfinder": 0,
+          "fitter": 0,
+          "signal": 0
+        }
+      }
+    }
+  },
+  "analyticOneMillimetreCylinder": {
+    "method": "901 standing cylinder offsets across all directed pairs.",
+    "reverseA8C8ClearByTrial": {
+      "base": 333,
+      "full": 206,
+      "east211": 2,
+      "east212": 0
+    },
+    "remainingPositiveDirections": {
+      "c4>a2": 359,
+      "c4>a3": 109,
+      "c7>a2": 323,
+      "a3>c4": 60,
+      "a6>c6": 53
+    }
+  },
+  "movement": {
+    "allDeckTracksExact": true,
+    "deckTracks": 32,
+    "positions": 16181,
+    "allProtectionMatricesEqual": true,
+    "patrols": [
+      {
+        "team": "cyan",
+        "legs": 49,
+        "allEqual": true
+      },
+      {
+        "team": "amber",
+        "legs": 49,
+        "allEqual": true
+      }
+    ],
+    "moving": {
+      "rate": 60,
+      "ticks": 360,
+      "samples": 92160,
+      "screened": 756,
+      "exposed": 0,
+      "positionChanges": 0,
+      "relocatedSamples": 0
+    },
+    "directedArchiveWalks": 286,
+    "archiveFramesEqual": 196788,
+    "scenicViews": 16,
+    "scenicViewsAndSightExact": true,
+    "doorReturns": 32,
+    "doorLegsEqual": true,
+    "trips": [
+      {
+        "team": "cyan",
+        "crouch": false,
+        "changedFields": [
+          "visits",
+          "sight",
+          "totalTicks",
+          "totalMetres"
+        ],
+        "tripTicksBeforeAfter": [
+          185227,
+          185311
+        ],
+        "distanceBeforeAfterM": [
+          2724.9887,
+          2725.4345
+        ],
+        "changedVisits": [
+          {
+            "name": "Archive drawers",
+            "fields": {
+              "firstHitMetres": [
+                3.8119,
+                3.7624
+              ]
+            }
+          },
+          {
+            "name": "First core",
+            "fields": {
+              "ticks": [
+                7831,
+                7832
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "team": "cyan",
+        "crouch": true,
+        "changedFields": [
+          "visits",
+          "sight",
+          "totalTicks",
+          "totalMetres"
+        ],
+        "tripTicksBeforeAfter": [
+          366504,
+          366673
+        ],
+        "distanceBeforeAfterM": [
+          2724.9189,
+          2725.3645
+        ],
+        "changedVisits": [
+          {
+            "name": "Archive drawers",
+            "fields": {
+              "firstHitMetres": [
+                3.8118,
+                3.7623
+              ]
+            }
+          },
+          {
+            "name": "First core",
+            "fields": {
+              "ticks": [
+                15516,
+                15517
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "team": "amber",
+        "crouch": false,
+        "changedFields": [
+          "visits",
+          "sight",
+          "totalTicks",
+          "totalMetres"
+        ],
+        "tripTicksBeforeAfter": [
+          181862,
+          181946
+        ],
+        "distanceBeforeAfterM": [
+          2382.7043,
+          2383.1501
+        ],
+        "changedVisits": [
+          {
+            "name": "Archive drawers",
+            "fields": {
+              "firstHitMetres": [
+                3.8119,
+                3.7624
+              ]
+            }
+          },
+          {
+            "name": "First core",
+            "fields": {
+              "ticks": [
+                7831,
+                7832
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "team": "amber",
+        "crouch": true,
+        "changedFields": [
+          "visits",
+          "sight",
+          "totalTicks",
+          "totalMetres"
+        ],
+        "tripTicksBeforeAfter": [
+          359846,
+          360015
+        ],
+        "distanceBeforeAfterM": [
+          2382.6333,
+          2383.0789
+        ],
+        "changedVisits": [
+          {
+            "name": "Archive drawers",
+            "fields": {
+              "firstHitMetres": [
+                3.8118,
+                3.7623
+              ]
+            }
+          },
+          {
+            "name": "First core",
+            "fields": {
+              "ticks": [
+                15516,
+                15517
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "limits": "Geometry and native damage study. Final painted actor masks are assessed separately. Survivor counts concern the sampled yaw, postures and seats.",
+  "replay": "Rebuild the signed player with the dimensions in placement-pilot.json and use the Counterfoil commands in context/TECHNICAL.md for return circuits, damage, route parity and moving sight. Geometry-only trial hashes differ from the final player with artwork."
+}

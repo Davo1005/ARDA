@@ -108,6 +108,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Selvage](../game/verification/arda-worlds/selvage/README.md) makes the masonry terrace at Dyer’s Cut stop pulses below its existing surface. The three added street guards changed four approaches, so the production map keeps every footprint. Do not infer solidity for other walk surfaces. The woven heron and three stitches mark a cache that the machine counted as two jars. Preserve the original outpost and scanner stops. [Ink Junction profiling](../game/verification/arda-worlds/selvage/ink-cost.json) separates the slow pixel read from the renderer. Use direct numeric buffer writes and shared gate-reader corners after byte-identical geometry checks.
 
+[Counterfoil](../game/verification/arda-worlds/counterfoil/README.md) extends the two existing Salt Archive cabinets east by 212 mm and 34 mm. Preserve the old label centres, west faces, actor rules and visitor bearings. The initial 81 mm trial hid the target at both widths on 71 surviving reverse hits. At 211 mm an outer shot still landed. For future cover work, inspect every remaining recipient in both directions after rendering the new edge. Record the cost in previously visible angles and visit time. Keep the Breakwater foot as a study until every approach is measured.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

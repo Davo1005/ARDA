@@ -378,6 +378,9 @@ if (args is ["--opal-encounters", var opalRooms, var opalTimes])
     return 0;
 }
 
+if (args is ["--salt-room-damage", var oldSalt, var newSalt, var saltDamage])
+    return SaltRoomDamage.Write(oldSalt, newSalt, saltDamage) ? 0 : 1;
+
 if (args is ["--salt-encounters", var saltRooms, var saltTimes])
 {
     await EncounterChecks.Write(saltRooms, saltTimes, "salt-archive");

@@ -66,7 +66,8 @@ def validate(mode, row, issues):
 TRAY = dict(x=-12, z=11, w=3.8, d=.75, h=1.85)
 INTAKE = dict(TRAY, z=10.9775, d=.795)
 DRIPLINE_CAMERAS = CAMERAS + """
-  poses.wheel={x:-12,z:8.87,yaw:0,lowPanel:true};
+  poses.wheelNear={x:-12,z:8.87,yaw:0};
+  poses.wheel={x:-15.55,z:7.2,yaw:Math.atan2(3.55,3.404)};
   poses.panel={x:-12,z:14.7,yaw:Math.PI,lowPanel:true};
   poses.pipe={x:-15.1,z:9.22,yaw:Math.atan2(3.1,1.36),lowPanel:true};
   poses.contact={x:-10.39,z:13.85,yaw:Math.atan2(-1.61,-2.48),lowPanel:true};
@@ -111,7 +112,7 @@ def check_meter(url, path):
     # its own colour so vertically aligned lights are measured independently.
     pump = ('needle', 'wheel', 'tap')
     reader = ('lens', 'top', 'middle', 'bottom', 'lock')
-    required = {'wheel': pump[:2], 'pipe': pump, 'bypass': pump,
+    required = {'wheel': pump, 'pipe': pump, 'bypass': pump,
                 'panel': reader, 'contact': reader, 'north': reader}
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         for mode in ('WebGL', 'Canvas'):
@@ -149,7 +150,7 @@ def check(before_url, after_url, output, *, dripline=False):
                       cameras=DRIPLINE_CAMERAS if dripline else CAMERAS,
                       geometry=DRIPLINE_GEOMETRY if dripline else GEOMETRY, tags=TAGS, select=SELECT,
                       pairs=[('crew', 'back'), ('machine', 'opposite'), ('cover', 'rear')],
-                      walls={(-12, 10.9775): ('wheel', 'panel')} if dripline else None,
+                      walls={(-12, 10.9775): ('wheelNear', 'panel')} if dripline else None,
                       south_extensions=[(TRAY, INTAKE)] if dripline else (),
                       edges={'rear': -.5}, validate=validate, filename=filename,
                       method='Compare the seal, blue gauge and tarp on both sides. Resolve three green '
