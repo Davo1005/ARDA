@@ -192,7 +192,7 @@ const coverViews={
   "tideglass-works": [20.047, -10.208, 2, "Sluice wheel", "The crew kept the manual wheel. The small gauge beside it records the last safe water level."],
   "reedline-conservatory": [-9.479, 19.854, 2, "Seed freight", "A white sprout marks the crates the greenhouse crew saved from the sorting line."],
   "opal-viaduct": [-0.81, -20.955, 2, "Survey panels", "Inspectors sealed the lane with four survey panels. The rail arches stand beyond them."],
-  "cinder-library": [1.443, -14.907, 3, "Book barricade", "The binders strapped the last volumes to a shelf below the damaged mast."],
+  "cinder-library": [1.443, -14.907, 3, "Book barricade", "The binders strapped the last volumes to a shelf below the damaged mast.", 4, -19],
   "saffron-tideworks": [10.72, -11.93, 4, "Clinic winch", "The clinic crew fitted a hand wheel over the hoist controls. The cable hangs loose."],
   "cloudbell-conservatory": [18.928, 6.783, 2, "Pressure cabinet", "The two gauges tell the growers which glasshouse line still holds pressure."],
   "kestrel-cableway": [8.943, -14.907, 3, "Rescue cases", "The wing marks belong to the rescue crew. The blue bars show the one case still drawing power."],
@@ -243,10 +243,10 @@ export function coverView(world,scene){
   const entry=coverViews[world];
   if(!entry || !scene?.frontline)return null;
   // A binding can widen cover without moving the labels at the centre of the picture.
-  const [x,z,index,name,detail,focusX]=entry;
+  const [x,z,index,name,detail,focusX,focusZ]=entry;
   const target=scene.frontline.cover[index];
   if(!target)return null;
-  return {x,z,yaw:Math.atan2((focusX??target.x)-x,target.z-z),name,arrivalClue:name+" · "+detail};
+  return {x,z,yaw:Math.atan2((focusX??target.x)-x,(focusZ??target.z)-z),name,arrivalClue:name+" · "+detail};
 }
 
 // The crew plate belongs to the relief outpost, which can be the first

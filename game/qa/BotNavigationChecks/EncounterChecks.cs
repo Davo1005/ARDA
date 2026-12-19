@@ -61,6 +61,7 @@ internal static class EncounterChecks
             "observatory" => "Parallax",
             "kestrel-cableway" => "Kestrel Cableway",
             "opal-viaduct" => "Opal Viaduct",
+            "cinder-library" => "Cinder Library",
             "salt-archive" => "Salt Archive",
             null => "",
             _ => throw new ArgumentOutOfRangeException(nameof(sectorKey))

@@ -1,0 +1,436 @@
+{
+  "world": "Cinder Library",
+  "key": "cinder-library",
+  "baselineRelease": "Counterfoil",
+  "baselineCommit": "d5bae15c",
+  "baselineRevision": "c58416122eb713100abe449fc10b257084bdc9d997f026620ce18f5ff3a6eeb8",
+  "candidatePhysicsRevision": "f9511bc0a08b44bf8e527e38582c367c44b23e8634a7cca1404619b769cb57f8",
+  "baselineServerSha256": "9c2b0a4814d2be8a679444cacf3f2052b21757a2d44f6aa3294b266f91ca00a8",
+  "selected": [
+    {
+      "index": 3,
+      "original": {
+        "x": 4.0,
+        "z": -19.0,
+        "w": 3.8,
+        "d": 0.75,
+        "h": 1.85
+      },
+      "replaceWith": {
+        "x": 4.0,
+        "z": -19.0725,
+        "w": 3.8,
+        "d": 0.895,
+        "h": 1.85
+      },
+      "addedSouthMm": 145,
+      "newSouthFaceZ": -19.52,
+      "preservedNorthFaceZ": -18.625,
+      "nearestSpawn": [
+        "c5",
+        3.249677
+      ],
+      "nearestDeckApproachPoint": [
+        "c3-False",
+        0.831963
+      ]
+    },
+    {
+      "index": 4,
+      "original": {
+        "x": 6.9,
+        "z": -20.9,
+        "w": 1.15,
+        "d": 0.72,
+        "h": 1.85
+      },
+      "replaceWith": {
+        "x": 6.9,
+        "z": -20.982,
+        "w": 1.15,
+        "d": 0.884,
+        "h": 1.85
+      },
+      "addedSouthMm": 164,
+      "newSouthFaceZ": -21.424,
+      "preservedNorthFaceZ": -20.54,
+      "nearestSpawn": [
+        "c7",
+        4.882971
+      ],
+      "nearestDeckApproachPoint": [
+        "c4-False",
+        0.576
+      ]
+    }
+  ],
+  "wholeMillimetreThresholds": {
+    "method": "At the more adverse -450 mm cylinder angle from A6, intersect the ray with the original east face of the cabinet. Measure south displacement from the original south face. Both north faces stay fixed.",
+    "A6_C8_mm": 144.23939,
+    "A6_C7_mm": 163.086543
+  },
+  "occupiedRoom": {
+    "protocol": "16 starting occupants, all 128 opposing directions, all four shooter/target postures and three uniform in-game rosters. 109 saved headings (17 target-plane and 92 cylinder, including both ±449.99 and ±450.00 mm). Key by shooter, aim, roster, both stances, heading and actual damaged seat.",
+    "baseline": {
+      "nativeShots": 167424,
+      "actualHits": 1680,
+      "perFocusAim": {
+        "a6>c8": 276,
+        "c8>a6": 36,
+        "a6>c7": 228,
+        "c7>a6": 0
+      },
+      "otherVictims": 0,
+      "newSampleOrRecipient": 0
+    },
+    "combinedSouth144_163mm": {
+      "nativeShots": 167424,
+      "actualHits": 1176,
+      "perFocusAim": {
+        "a6>c8": 12,
+        "c8>a6": 0,
+        "a6>c7": 24,
+        "c7>a6": 0
+      },
+      "otherVictims": 0,
+      "newSampleOrRecipient": 0,
+      "focusHeadingsStillDamaging": {
+        "a6>c8": [
+          {
+            "offset": -0.44999,
+            "chord": true
+          }
+        ],
+        "a6>c7": [
+          {
+            "offset": -0.45,
+            "chord": true
+          },
+          {
+            "offset": -0.44999,
+            "chord": true
+          }
+        ]
+      }
+    },
+    "combinedSouth145_164mm": {
+      "nativeShots": 167424,
+      "actualHits": 1140,
+      "perFocusAim": {
+        "a6>c8": 0,
+        "c8>a6": 0,
+        "a6>c7": 0,
+        "c7>a6": 0
+      },
+      "otherVictims": 0,
+      "newSampleOrRecipient": 0,
+      "allRemainingDirectionsAndActualVictims": {
+        "a2>c7 hit c7": 360,
+        "a4>c7 hit c7": 156,
+        "a7>c5 hit c5": 264,
+        "c7>a2 hit a2": 360
+      }
+    }
+  },
+  "standingRayGrid": {
+    "method": "901 native cylindrical samples per direction; closely spaced near 1 mm, outermost ±449.9955 mm.",
+    "directions": {
+      "a6>c8": [
+        186,
+        0
+      ],
+      "c8>a6": [
+        20,
+        0
+      ],
+      "a6>c7": [
+        148,
+        0
+      ],
+      "c7>a6": [
+        0,
+        0
+      ]
+    }
+  },
+  "routes": {
+    "deckTracks": 32,
+    "deckTracksExact": true,
+    "trackedPositions": 15093,
+    "nativeBotPatrols": [
+      {
+        "team": "cyan",
+        "turns": 17,
+        "exact": true
+      },
+      {
+        "team": "amber",
+        "turns": 17,
+        "exact": true
+      }
+    ],
+    "movingSight": {
+      "rate": 60,
+      "ticks": 360,
+      "samples": 92160,
+      "screened": 380,
+      "exposed": 0,
+      "positionChanges": 0,
+      "relocatedSamples": 0
+    },
+    "archivedDirectedWalks": 286,
+    "matchingFrames": 196788,
+    "allStartingProtectionMatricesExact": true,
+    "bothTeamStanceDoorCircuits": 32,
+    "doorPassages": 128,
+    "allDoorCircuitsExact": true,
+    "fourSignedTrips": [
+      {
+        "team": "cyan",
+        "crouch": false,
+        "unchangedTicks": true,
+        "ticks": 184980,
+        "metresBeforeAfter": [
+          2452.0383,
+          2452.0435
+        ],
+        "changedFields": [
+          "visits",
+          "sight",
+          "totalMetres"
+        ],
+        "changedVisits": [
+          {
+            "name": "Book barricade",
+            "fields": {
+              "firstHitMetres": [
+                4.3841,
+                4.3628
+              ]
+            }
+          }
+        ],
+        "changedSight": [
+          {
+            "name": "Across the four-volume shelf",
+            "fields": {
+              "hitMetres": [
+                5.4231,
+                5.2781
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "team": "cyan",
+        "crouch": true,
+        "unchangedTicks": true,
+        "ticks": 365892,
+        "metresBeforeAfter": [
+          2451.5559,
+          2451.5611
+        ],
+        "changedFields": [
+          "visits",
+          "sight",
+          "totalMetres"
+        ],
+        "changedVisits": [
+          {
+            "name": "Book barricade",
+            "fields": {
+              "firstHitMetres": [
+                4.3841,
+                4.3628
+              ]
+            }
+          }
+        ],
+        "changedSight": [
+          {
+            "name": "Across the four-volume shelf",
+            "fields": {
+              "hitMetres": [
+                5.4231,
+                5.2781
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "team": "amber",
+        "crouch": false,
+        "unchangedTicks": true,
+        "ticks": 184189,
+        "metresBeforeAfter": [
+          2248.8205,
+          2248.8257
+        ],
+        "changedFields": [
+          "visits",
+          "sight",
+          "totalMetres"
+        ],
+        "changedVisits": [
+          {
+            "name": "Book barricade",
+            "fields": {
+              "firstHitMetres": [
+                4.3841,
+                4.3628
+              ]
+            }
+          }
+        ],
+        "changedSight": [
+          {
+            "name": "Across the four-volume shelf",
+            "fields": {
+              "hitMetres": [
+                5.4231,
+                5.2781
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "team": "amber",
+        "crouch": true,
+        "unchangedTicks": true,
+        "ticks": 364349,
+        "metresBeforeAfter": [
+          2248.3368,
+          2248.342
+        ],
+        "changedFields": [
+          "visits",
+          "sight",
+          "totalMetres"
+        ],
+        "changedVisits": [
+          {
+            "name": "Book barricade",
+            "fields": {
+              "firstHitMetres": [
+                4.3841,
+                4.3628
+              ]
+            }
+          }
+        ],
+        "changedSight": [
+          {
+            "name": "Across the four-volume shelf",
+            "fields": {
+              "hitMetres": [
+                5.4231,
+                5.2781
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "nativeFrontlines": {
+      "worldsPassed": 24,
+      "cinder": {
+        "world": "cinder-library",
+        "teams": [
+          {
+            "team": "cyan",
+            "spawnSlots": 8,
+            "minimumNewCoverClearanceM": 3.25,
+            "coverApproach": {
+              "x": -8.725,
+              "z": -13.5
+            },
+            "rampEntry": {
+              "x": 19.5,
+              "z": -30.25
+            },
+            "rampExit": {
+              "x": 19.5,
+              "z": -18.75
+            },
+            "deckY": 1.25,
+            "returnY": 0
+          },
+          {
+            "team": "amber",
+            "spawnSlots": 8,
+            "minimumNewCoverClearanceM": 3.816,
+            "coverApproach": {
+              "x": 12.5,
+              "z": 5.55
+            },
+            "rampEntry": {
+              "x": 19.5,
+              "z": -18.75
+            },
+            "rampExit": {
+              "x": 19.5,
+              "z": -30.25
+            },
+            "deckY": 1.25,
+            "returnY": 0
+          }
+        ],
+        "deckHeightM": 1.25,
+        "coverCount": 5
+      }
+    }
+  },
+  "alternatives": {
+    "rejectedFullEast": {
+      "widthAddedMm": [
+        190,
+        175
+      ],
+      "actualRoomHits": 1140,
+      "deckTracksChanged": 6,
+      "movingSight": {
+        "screened": 530,
+        "exposed": 738,
+        "positionChanges": 1334
+      }
+    },
+    "singleEastCaps": {
+      "depthMm": 60,
+      "changedTracks": {
+        "3cap": 6,
+        "4cap": 9
+      }
+    },
+    "testedSingleSouthFaces": {
+      "index3_mm": 149,
+      "index4_mm": 175,
+      "changedTracks": [
+        0,
+        0
+      ]
+    }
+  },
+  "replay": {
+    "movingSight": "BotNavigationChecks --moving-sight cinder-library <baseline> <candidate> <output>",
+    "readingRoomAndPatrol": "BotNavigationChecks --cinder-return <candidate> <output>",
+    "archivedWalks": "node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs <baseline-wwwroot> <candidate-wwwroot> <output> --all",
+    "nativeDamage": "BotNavigationChecks --cinder-room-damage <baseline> <candidate> <output>"
+  },
+  "limits": "Scratch geometry reuses the baseline colliders, physics and art assets, editing two footprint depths. Rendered target masks and final painted surfaces are validated separately. All comparisons are bounded by the recorded starts, movement inputs and heading samples.",
+  "independentRenderedCheck": {
+    "protocol": "Independent teammate tested the Wayfinder mask set at widths 360 and 800. Native geometry-only counts above include all three uniform rosters.",
+    "baselineTargetedContactsPerWayfinder": 180,
+    "hiddenAtBothWidths": 174,
+    "visibleOnlyAt800": 5,
+    "visibleAtBoth": 1,
+    "survivingWayfinderContacts": 380,
+    "allVisibleAt800": true,
+    "hiddenAt360BeforeAndAfter": 32,
+    "affectedExistingNarrowDirection": "a7>c5",
+    "newHiddenAtEitherWidth": 0,
+    "scope": "Preview of the tested southward footprints. Release art and map revision are checked separately."
+  }
+}

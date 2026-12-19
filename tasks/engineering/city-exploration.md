@@ -943,12 +943,24 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | SALT-SEAL | Environment art | A clerk leaves a sealed duplicate. On the reverse, the reader rejects the third punch. Both end bindings align with solid cover. |
 | DRIPLINE-DIAL | Camera QA | A wider inspection footing keeps the wheel, taps and all 13 marks in view at both zooms. The old standing view remains as a control. Public routes keep their camera positions. |
 
+## Errata · Cinder Library
+
+[Inspect the shelves and the two faces of the index](../../game/verification/arda-worlds/errata/index.html). [Results and remaining cases](../../game/verification/arda-worlds/errata/README.md).
+
+| Ticket | Owner | Result |
+|---|---|---|
+| CINDER-SIGHT | Level design · Gameplay QA | Two south guards close all 30 hidden hits in the 17-heading test and 180 damaging angles in the dense test. All 380 surviving masks match on both widths and all tiers. The phone exception remains below. |
+| CINDER-MOTH | Environment art | A folded paper moth, linen ties, wax seals and an optical reader trace the missing fifth book. The four earlier book spines and machine entries are readable from both sides. |
+| BREAKWATER-RETURN | Level design · Gameplay QA | [Rejected the seated fin](../../game/verification/arda-worlds/errata/breakwater.json). Seven A2 to C4 shots become invisible at 360 px. Both teams stop 0.66 m short on the loft approach. Production retains its old cover. |
+| SALT-RECORD | QA | Completed the [Counterfoil index](../../game/verification/arda-worlds/counterfoil/summary.json) with the earlier geometry trial and the rejected 81 mm artwork evidence. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| CINDER-SIGHT | Gameplay QA · Level design | [Reproduce all 30 hidden hits](../../game/verification/arda-worlds/counterfoil/next.json). Isolate A6 and C8 in both directions at (4, −19) and A6 to C7 at (6.9, −20.9). Check the recipient on every surviving shot at both sizes and all tiers. Test both teams, bot patrols and reading-room entrances. |
-| BREAKWATER-RETURN | Environment art · QA | [The 23 mm fin](../../game/verification/arda-worlds/counterfoil/breakwater.json) seats 2 mm into the quay. Test all surviving recipients beyond the C4 to A2 control, both teams’ routes and all corner approaches before adding it to play. |
+| REEDLINE-SIGHT | Level design · Gameplay QA | [Reproduce 16 hidden hits](../../game/verification/arda-worlds/errata/next.json) and separate the original wall blocking C4 and A8 from the screen at (−21.5, 4.7) blocking A7 to C6. Preserve the nursery, lab and both teams’ approaches. Check all surviving recipients on both widths and three tiers. |
+| CINDER-PHONE | Rendering · Gameplay QA | [A7 to C5](../../game/verification/arda-worlds/errata/phone-followup.json) has 32 prior 360 px misses. Start at +324 mm standing, test both models and duels, and retain 800 px visibility and other directions. |
+| BREAKWATER-LOFT | Level design | Change the fore/aft placement, then reject a candidate immediately if either close approach stops early or any of the seven reciprocal 360 px shots loses its last pixel. |
 | INK-PHONE | Gameplay QA | The [23 narrow-frame misses](../../game/verification/arda-worlds/selvage/ink-cost.json) involve screen 2 for C5 to A5 and screen 0 for A4 to C6. Compare subpixel edges against the 800 px controls. Keep the delivery reader in place. |
 | ROSEVAULT-CENTRE | Level design | [Eight centre shots remain](../../game/verification/arda-worlds/waybill/recipient-controls.json). Keep the station and house paths, spawn clearance and the 32 approaches. Test C1 and C5 with and without each intervening player. Reject any newly hidden damaging angle or transfer. |
 | SWITCHYARD-EAST | Navigation | Preserve all 32 tracks and 68 rail returns. Recheck the [two-piece trial](../../game/verification/arda-worlds/fenders/east.json) at +0.378 and +0.432 m. Recover the 494-tick tenth patrol leg, both seventh seats and the exact reverse walk before release. |

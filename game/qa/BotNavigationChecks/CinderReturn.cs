@@ -119,7 +119,7 @@ internal static class CinderReturn
             walker.Inspect("Relay",new(8.486,5.189),cover[1]),
             walker.Inspect("Index fault",Fault,cover[1]),
             walker.Inspect("Field radio",new(-12.796,-18.433),cover[0]),
-            walker.Inspect("BindersÃ¢â‚¬â„¢ stamp",Stamp,cover[0]),
+            walker.Inspect("Binders’ stamp",Stamp,cover[0]),
             walker.Inspect("Book barricade",Books,cover[3]) };
 
         var routes = new List<object>();
@@ -136,7 +136,7 @@ internal static class CinderReturn
                     metres = Round(walker.Metres-distance), ticks = walker.Ticks-start });
             }
         }
-        BothWays("BindersÃ¢â‚¬â„¢ stamp to manuscript vault overlook",Stamp,Books,new(-6,-14),new(-6,-10),
+        BothWays("Binders’ stamp to manuscript vault overlook",Stamp,Books,new(-6,-14),new(-6,-10),
             new(-6,4),new(8,4),new(16,4),Fault,new(20,4),new(20,-16.5),new(19.5,-16.5),new(19.5,-24.5),new(19.5,-32.5));
         BothWays("Reading hall to courtyard",map.GetProperty("route").EnumerateArray().Select(Point).ToArray());
         BothWays("Bindery press and endpaper court",map.GetProperty("binderyRoute").EnumerateArray().Select(Point).ToArray());

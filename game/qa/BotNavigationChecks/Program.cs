@@ -177,6 +177,15 @@ if (args is ["--kestrel-return", var kestrelBuild, var kestrelReport])
     return 0;
 }
 
+if (args is ["--cinder-room-damage", var priorLibrary, var newLibrary, var libraryDamage])
+    return CinderRoomDamage.Write(priorLibrary, newLibrary, libraryDamage) ? 0 : 1;
+
+if (args is ["--cinder-encounters", var cinderRooms, var cinderTimes])
+{
+    await EncounterChecks.Write(cinderRooms, cinderTimes, "cinder-library");
+    return 0;
+}
+
 if (args is ["--cinder-return", var cinderBuild, var cinderReport])
 {
     await CinderReturn.Write(cinderBuild, cinderReport);

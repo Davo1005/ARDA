@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Cinder Library</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#d3c1b1;--sea:#f6c96b;--line:#38545d;--ink:#121d20;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Cinder Library</b><a href="README.md">Test results</a><a href="damage.json">Shot angles</a><a href="placement.json">Geometry</a></header>
+<main>
+<nav aria-label="Cinder Library view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#3">Index fault</a>
+<a href="#1">Paper moth</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Visit the crew</summary>
+<p>Choose Explore world → Visit front line → Visit crossing → Visit outpost → Crew mark → Empty shelf. Select Binders’ stamp to return.</p>
+<div class="row"><a href="empty-shelf-320.jpg">Phone</a><a href="empty-shelf-1120.jpg">Desktop</a></div></details>
+<details open><summary>Visit the machine</summary>
+<p>Choose Explore world → Visit front line → Machine log → Patched window. Choose Index fault to go back.</p>
+<div class="row"><a href="patched-window-320.jpg">Phone</a><a href="patched-window-1120.jpg">Desktop</a></div></details>
+<footer><a href="errata.json">Visibility</a><a href="cinder-return.json">Team routes</a><a href="../counterfoil/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Crew", "name": "Paper moth", "clue": "The binders folded the missing book’s endpaper into a moth. Two rust spots mark the wings. A gold slash replaces the fifth volume.", "files": ["webgl-moth-1.jpg", "canvas-moth-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Paper moth at 2×", "clue": "The binders folded the missing book’s endpaper into a moth. Two rust spots mark the wings. A gold slash replaces the fifth volume.", "files": ["webgl-moth-2.jpg", "canvas-moth-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Index fault", "clue": "Four cyan bars line up under the iris. A red cross marks the fifth slot.", "files": ["webgl-reader-1.jpg", "canvas-reader-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Index fault at 2×", "clue": "Four cyan bars line up under the iris. A red cross marks the fifth slot.", "files": ["webgl-reader-2.jpg", "canvas-reader-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Endpaper folds", "clue": "The two dark spots sit above a second pair of wings. Look for the narrow gold folds under the paper.", "files": ["webgl-fold-1.jpg", "canvas-fold-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Endpaper folds at 2×", "clue": "The two dark spots sit above a second pair of wings. Look for the narrow gold folds under the paper.", "files": ["webgl-fold-2.jpg", "canvas-fold-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Aperture", "clue": "Six blades close around the eye of the machine. Four corner marks frame the scan.", "files": ["webgl-aperture-1.jpg", "canvas-aperture-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Aperture at 2×", "clue": "Six blades close around the eye of the machine. Four corner marks frame the scan.", "files": ["webgl-aperture-2.jpg", "canvas-aperture-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Linen ties", "clue": "Two crossed cords secure the outer bays. A small moth is stamped in each red seal.", "files": ["webgl-cord-1.jpg", "canvas-cord-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Linen ties at 2×", "clue": "Two crossed cords secure the outer bays. A small moth is stamped in each red seal.", "files": ["webgl-cord-2.jpg", "canvas-cord-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Rear of the stacks", "clue": "The straps stay on the original north edge. The binders left a gap to the right of four cloth spines.", "files": ["webgl-box-1.jpg", "canvas-box-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Rear of the stacks at 2×", "clue": "The straps stay on the original north edge. The binders left a gap to the right of four cloth spines.", "files": ["webgl-box-2.jpg", "canvas-box-2.jpg"], "same": [false, true]}, {"area": "Shelter", "name": "Brass corner", "clue": "From the yard you can see the green guard project beyond the narrow shelf. Two brass bands hold it to the case.", "files": ["webgl-mitre-1.jpg", "canvas-mitre-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Brass corner at 2×", "clue": "From the yard you can see the green guard project beyond the narrow shelf. Two brass bands hold it to the case.", "files": ["webgl-mitre-2.jpg", "canvas-mitre-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Side of the index", "clue": "Looking back from the hall, line up the scanner with the new end posts.", "files": ["webgl-corner-1.jpg", "canvas-corner-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Side of the index at 2×", "clue": "Looking back from the hall, line up the scanner with the new end posts.", "files": ["webgl-corner-2.jpg", "canvas-corner-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Book barricade", "clue": "From the signed approach the same four volumes remain visible. Check the angle of the shelf beside them.", "files": ["webgl-case-1.jpg", "canvas-case-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Book barricade at 2×", "clue": "From the signed approach the same four volumes remain visible. Check the angle of the shelf beside them.", "files": ["webgl-case-2.jpg", "canvas-case-2.jpg"], "same": [false, true]}, {"area": "Crew", "name": "Empty shelf", "clue": "Look between the two wax seals. One rust-coloured slip survives beneath the empty space.", "files": ["webgl-shelf-1.jpg", "canvas-shelf-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Empty shelf at 2×", "clue": "Look between the two wax seals. One rust-coloured slip survives beneath the empty space.", "files": ["webgl-shelf-2.jpg", "canvas-shelf-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Binders’ stamp", "clue": "A forked gold ribbon marks the binders’ radio schedule.", "files": ["webgl-stamp-1.jpg", "canvas-stamp-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Binders’ stamp at 2×", "clue": "A forked gold ribbon marks the binders’ radio schedule.", "files": ["webgl-stamp-2.jpg", "canvas-stamp-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Radio presets", "clue": "The spacing of the three brass controls matches the schedule on the pages.", "files": ["webgl-back-1.jpg", "canvas-back-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Radio presets at 2×", "clue": "The spacing of the three brass controls matches the schedule on the pages.", "files": ["webgl-back-2.jpg", "canvas-back-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Main index", "clue": "The four entries in the machine index match the four spines on the barricade.", "files": ["webgl-index-1.jpg", "canvas-index-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Main index at 2×", "clue": "The four entries in the machine index match the four spines on the barricade.", "files": ["webgl-index-2.jpg", "canvas-index-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Reverse index", "clue": "Check the position of the vacant slot from the opposite side.", "files": ["webgl-west-1.jpg", "canvas-west-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Reverse index at 2×", "clue": "Check the position of the vacant slot from the opposite side.", "files": ["webgl-west-2.jpg", "canvas-west-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Patched window", "clue": "The gold bookmark appears again on the ledge beneath the patched glass.", "files": ["webgl-window-1.jpg", "canvas-window-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Patched window at 2×", "clue": "The gold bookmark appears again on the ledge beneath the patched glass.", "files": ["webgl-window-2.jpg", "canvas-window-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Mast splices", "clue": "Trace the repairs in the damaged receiver above the roof.", "files": ["webgl-mast-1.jpg", "canvas-mast-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Mast splices at 2×", "clue": "Trace the repairs in the damaged receiver above the roof.", "files": ["webgl-mast-2.jpg", "canvas-mast-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Machine relay", "clue": "Start at the relay and check the index before heading to the library.", "files": ["webgl-relay-1.jpg", "canvas-relay-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Machine relay at 2×", "clue": "Start at the relay and check the index before heading to the library.", "files": ["webgl-relay-2.jpg", "canvas-relay-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Raised crossing", "clue": "Walk the ramp over the lower route. Check the sightline on the descent.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Raised crossing at 2×", "clue": "Walk the ramp over the lower route. Check the sightline on the descent.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Field radio", "clue": "The crew hid the broadcast schedule in an open volume.", "files": ["webgl-radio-1.jpg", "canvas-radio-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Field radio at 2×", "clue": "The crew hid the broadcast schedule in an open volume.", "files": ["webgl-radio-2.jpg", "canvas-radio-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return crossing", "clue": "Follow the deck from the radio side back to the relay.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return crossing at 2×", "clue": "Follow the deck from the radio side back to the relay.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Forecourt", "clue": "Use the entrance to the reading hall as a landmark on the way back.", "files": ["webgl-court-1.jpg", "canvas-court-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Forecourt at 2×", "clue": "Use the entrance to the reading hall as a landmark on the way back.", "files": ["webgl-court-2.jpg", "canvas-court-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Reading hall", "clue": "The repaired window marks the turn towards the bindery.", "files": ["webgl-hall-1.jpg", "canvas-hall-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Reading hall at 2×", "clue": "The repaired window marks the turn towards the bindery.", "files": ["webgl-hall-2.jpg", "canvas-hall-2.jpg"], "same": [true, true]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Counterfoil → Errata · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

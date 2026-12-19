@@ -1,4 +1,6 @@
 import {box,face,instance,mesh,strut} from "../../depot/geometry.js";
+import layout from "../../frontlines.json" with {type:"json"};
+import {fitErrata,errataMaterials} from "./errata.js";
 import {panel} from "../../depot/panel.js";
 
 const ink="foInk",paper="bmPaper",gold="bmRibbon",cloth="bmCloth",live="bmLive";
@@ -171,11 +173,12 @@ function fitBookmark(m,models){
     reader(surface("frontline-foundry",3.1,1.3,1.15,s),s);
   }
   index.faces.push(...cabinet);
+  fitErrata(models,layout["cinder-library"].cover);
   hall(m);
 }
 
 export function withBookmark(scene){
   const tiles=forecourt();
-  return {...scene,fitBookmark,materials:{...scene.materials,...colours},
+  return {...scene,fitBookmark,materials:{...scene.materials,...colours,...errataMaterials},
     meshes:[...scene.meshes,tiles],instances:[...scene.instances,instance(tiles.id,0,0,0)]};
 }

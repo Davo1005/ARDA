@@ -1,0 +1,849 @@
+{
+  "ticket": "BREAKWATER-RETURN",
+  "decision": "Reject the 35 mm chart corner plus seated 23 mm loft fin for release. Keep the Counterfoil layout.",
+  "baseline": {
+    "build": "Counterfoil",
+    "commit": "d5bae15c",
+    "world": "harbor",
+    "mapRevision": "fbdfbe92b1b3a8dbf16e4465b692d282245a065e8c7fd63abf1f198576d19645",
+    "serverSha256": "9c2b0a4814d2be8a679444cacf3f2052b21757a2d44f6aa3294b266f91ca00a8",
+    "mapSha256": "5b739090372a861c2bfc32532c7a9aa99cd5dbcaf571ddc1413e53d7a4290f5b",
+    "signedFixtureSha256": {
+      "places": "6a50e80f4a4055989115a2a95d1512778dda79ef3dae47bd8968a063236d3e3a",
+      "yard": "070a1593cbb882f99289daf1c65b8a109e739e4a01acc77bd6785f786c75bac7"
+    }
+  },
+  "controls": {
+    "S": "Counterfoil unchanged",
+    "C": "S plus chart fender, centre x=3.7425 z=2.25, width .035 depth .10 height 1.85 m",
+    "F": "C plus loft fin, centre x=-6.6423 z=-3.00, width .023 depth .040, collision y=0..1.85 m. Paint uses nine bands from y=-.014 to +1.85 m.",
+    "revisions": {
+      "shipped": "fbdfbe92b1b3a8dbf16e4465b692d282245a065e8c7fd63abf1f198576d19645",
+      "corner": "cc38e446194ded8cc917585d4ea653ae034f92452a30185d9ab776f63d2dc2b9",
+      "fin": "5a1741cc91a150420e53e9e2aa3b9ccd1c9229ed1188e0ae2450dac3d4991df1"
+    },
+    "seat": {
+      "floorSamples": 9,
+      "everyMaterial": "graniteWarm",
+      "everyFloorMesh": "granite-quay-and-timber-pier",
+      "visibleFloorY": -0.012,
+      "lowestVisibleMeshY": -0.014,
+      "embeddedM": 0.002,
+      "gapBetweenSolidLoftAndFinFeetM": 0.3462
+    }
+  },
+  "stationaryRoom": {
+    "design": "16 occupied published seats, both directions for all 64 pairings, three uniform crew fixtures, all four stance pairings, 109 native yaw samples per pairing. Absolute outcome keys include actual recipient, both stances, crew and angle.",
+    "counts": {
+      "shipped": {
+        "samples": 167424,
+        "damaged": 3060,
+        "perDirectedRecipient": {
+          "a2>c3": 480,
+          "a2>c4": 204,
+          "a3>c2": 252,
+          "a3>c8": 144,
+          "a7>c5": 396,
+          "c1>a3": 312,
+          "c2>a3": 600,
+          "c3>a3": 96,
+          "c4>a2": 72,
+          "c7>a8": 504
+        }
+      },
+      "corner": {
+        "samples": 167424,
+        "damaged": 2964,
+        "perDirectedRecipient": {
+          "a2>c3": 480,
+          "a2>c4": 204,
+          "a3>c2": 252,
+          "a3>c8": 144,
+          "a7>c5": 396,
+          "c1>a3": 312,
+          "c2>a3": 600,
+          "c4>a2": 72,
+          "c7>a8": 504
+        }
+      },
+      "fin": {
+        "samples": 167424,
+        "damaged": 2892,
+        "perDirectedRecipient": {
+          "a2>c3": 480,
+          "a2>c4": 204,
+          "a3>c2": 252,
+          "a3>c8": 144,
+          "a7>c5": 396,
+          "c1>a3": 312,
+          "c2>a3": 600,
+          "c7>a8": 504
+        }
+      }
+    },
+    "addedHitsOrTransfers": 0,
+    "isolatedEffects": {
+      "S_to_C": "96 C3 to A3 outcomes removed",
+      "C_to_F": "72 C4 to A2 outcomes removed; all 2892 other outcomes retain their actual recipient."
+    }
+  },
+  "recipientVisibility": {
+    "design": "Full 16-seat room, slot 19, idle frame at 4500 ms, original seat and yaw, exact actor alpha after world/peer depth versus clear-depth control. Compare entire packed masks, at 360x204 with 255 px focal length and 800x450 with 562.5 px focal length. All ambiguous samples rendered at High, Balanced and Low.",
+    "bounds": {
+      "method": "Transform every joint vertex of the original actor renderer for all 16 seats, all three crew and both stances. Bound actor and each painted cuboid by their horizontal tangent cones. Add 2/255 rad as a conservative pixel margin. If the gap stays positive, the fin cannot cover a recipient pixel at either size for any sampled yaw.",
+      "rigsExamined": 96,
+      "maximumRadialExtentM": 0.6999684068860763,
+      "perDirectionFin": {
+        "c1>a3": {
+          "centreDifferenceDeg": 65.8861,
+          "separationAfterPaddingDeg": 63.0287,
+          "maxRigRadiusM": 0.6999684068860763,
+          "anglesAreDisjoint": true,
+          "nativeHits": 312
+        },
+        "c2>a3": {
+          "centreDifferenceDeg": 42.4815,
+          "separationAfterPaddingDeg": 39.9933,
+          "maxRigRadiusM": 0.6999684068860763,
+          "anglesAreDisjoint": true,
+          "nativeHits": 600
+        },
+        "c4>a2": {
+          "centreDifferenceDeg": 1.1523,
+          "separationAfterPaddingDeg": -1.3364,
+          "maxRigRadiusM": 0.6999684068860763,
+          "anglesAreDisjoint": false,
+          "nativeHits": 72
+        },
+        "c7>a8": {
+          "centreDifferenceDeg": 37.0151,
+          "separationAfterPaddingDeg": 35.1026,
+          "maxRigRadiusM": 0.6999684068860763,
+          "anglesAreDisjoint": true,
+          "nativeHits": 504
+        },
+        "a2>c3": {
+          "centreDifferenceDeg": 33.2905,
+          "separationAfterPaddingDeg": 30.8793,
+          "maxRigRadiusM": 0.6999684068860763,
+          "anglesAreDisjoint": true,
+          "nativeHits": 480
+        },
+        "a2>c4": {
+          "centreDifferenceDeg": 0.7048,
+          "separationAfterPaddingDeg": -1.7206,
+          "maxRigRadiusM": 0.6999684068860763,
+          "anglesAreDisjoint": false,
+          "nativeHits": 204
+        },
+        "a3>c2": {
+          "centreDifferenceDeg": 17.5037,
+          "separationAfterPaddingDeg": 15.1134,
+          "maxRigRadiusM": 0.6999684068860763,
+          "anglesAreDisjoint": true,
+          "nativeHits": 252
+        },
+        "a3>c8": {
+          "centreDifferenceDeg": 29.4393,
+          "separationAfterPaddingDeg": 27.193,
+          "maxRigRadiusM": 0.6999684068860763,
+          "anglesAreDisjoint": true,
+          "nativeHits": 144
+        },
+        "a7>c5": {
+          "centreDifferenceDeg": 39.8994,
+          "separationAfterPaddingDeg": 37.7477,
+          "maxRigRadiusM": 0.6999684068860763,
+          "anglesAreDisjoint": true,
+          "nativeHits": 396
+        }
+      },
+      "perDirectionChartCornerRemainingAngularMarginDegrees": {
+        "a2>c3": 20.5822,
+        "a2>c4": 53.1537,
+        "a3>c2": 17.1954,
+        "a3>c8": 5.4038,
+        "a7>c5": 25.7451,
+        "c1>a3": 9.6395,
+        "c2>a3": 7.9722,
+        "c3>a3": -1.4986,
+        "c4>a2": 28.2667,
+        "c7>a8": 1.6342
+      },
+      "survivingFinSamplesWithDisjointCones": 2688,
+      "independentRepresentativeRasterFixturesAtEachResolution": 31,
+      "representativeRasterChanged": 0
+    },
+    "overlappingPairsByFrameWidth": {
+      "a2>c4/360": {
+        "samples": 204,
+        "damagingAfter": true,
+        "visibleBefore": 183,
+        "visibleAfter": 176,
+        "changedMasks": 23,
+        "newlyHidden": 7,
+        "newlyVisible": 0,
+        "changedControlMasks": 0
+      },
+      "a2>c4/800": {
+        "samples": 204,
+        "damagingAfter": true,
+        "visibleBefore": 204,
+        "visibleAfter": 204,
+        "changedMasks": 12,
+        "newlyHidden": 0,
+        "newlyVisible": 0,
+        "changedControlMasks": 0
+      },
+      "c4>a2/360": {
+        "samples": 72,
+        "damagingAfter": false,
+        "visibleBefore": 68,
+        "visibleAfter": 68,
+        "changedMasks": 0,
+        "newlyHidden": 0,
+        "newlyVisible": 0,
+        "changedControlMasks": 0
+      },
+      "c4>a2/800": {
+        "samples": 72,
+        "damagingAfter": false,
+        "visibleBefore": 72,
+        "visibleAfter": 72,
+        "changedMasks": 0,
+        "newlyHidden": 0,
+        "newlyVisible": 0,
+        "changedControlMasks": 0
+      }
+    },
+    "tierAgreement": "Every occupied and depth-cleared mask in the complete 276-case ambiguity sweep matches at all three tiers in both layouts at both sizes. All 35 altered samples were also independently repeated.",
+    "newlyHiddenDamagingSamples360": [
+      {
+        "pair": "a2>c4",
+        "crew": "fitter",
+        "shooterStance": "S",
+        "targetStance": "S",
+        "angleIndex": 99,
+        "offsetM": 0.38,
+        "yawRadians": -2.935594561795891,
+        "visibleBeforeAfter": [
+          1,
+          0
+        ],
+        "unobstructedActorPixels": 119,
+        "pixelXY": [
+          178,
+          101
+        ]
+      },
+      {
+        "pair": "a2>c4",
+        "crew": "fitter",
+        "shooterStance": "S",
+        "targetStance": "C",
+        "angleIndex": 97,
+        "offsetM": 0.36,
+        "yawRadians": -2.936530262530361,
+        "visibleBeforeAfter": [
+          1,
+          0
+        ],
+        "unobstructedActorPixels": 99,
+        "pixelXY": [
+          179,
+          106
+        ]
+      },
+      {
+        "pair": "a2>c4",
+        "crew": "fitter",
+        "shooterStance": "C",
+        "targetStance": "S",
+        "angleIndex": 97,
+        "offsetM": 0.36,
+        "yawRadians": -2.936530262530361,
+        "visibleBeforeAfter": [
+          1,
+          0
+        ],
+        "unobstructedActorPixels": 117,
+        "pixelXY": [
+          179,
+          97
+        ]
+      },
+      {
+        "pair": "a2>c4",
+        "crew": "fitter",
+        "shooterStance": "C",
+        "targetStance": "S",
+        "angleIndex": 99,
+        "offsetM": 0.38,
+        "yawRadians": -2.935594561795891,
+        "visibleBeforeAfter": [
+          1,
+          0
+        ],
+        "unobstructedActorPixels": 112,
+        "pixelXY": [
+          178,
+          97
+        ]
+      },
+      {
+        "pair": "a2>c4",
+        "crew": "fitter",
+        "shooterStance": "C",
+        "targetStance": "C",
+        "angleIndex": 99,
+        "offsetM": 0.38,
+        "yawRadians": -2.935594561795891,
+        "visibleBeforeAfter": [
+          1,
+          0
+        ],
+        "unobstructedActorPixels": 96,
+        "pixelXY": [
+          178,
+          101
+        ]
+      },
+      {
+        "pair": "a2>c4",
+        "crew": "signal",
+        "shooterStance": "S",
+        "targetStance": "S",
+        "angleIndex": 97,
+        "offsetM": 0.36,
+        "yawRadians": -2.936530262530361,
+        "visibleBeforeAfter": [
+          1,
+          0
+        ],
+        "unobstructedActorPixels": 124,
+        "pixelXY": [
+          179,
+          101
+        ]
+      },
+      {
+        "pair": "a2>c4",
+        "crew": "signal",
+        "shooterStance": "C",
+        "targetStance": "S",
+        "angleIndex": 99,
+        "offsetM": 0.38,
+        "yawRadians": -2.935594561795891,
+        "visibleBeforeAfter": [
+          1,
+          0
+        ],
+        "unobstructedActorPixels": 118,
+        "pixelXY": [
+          178,
+          96
+        ]
+      }
+    ],
+    "allSevenRemainVisibleAt800": true,
+    "limits": "For the seven further directions whole-cone separation proves unchanged occlusion from this fin. Their complete absolute mask population was not rasterized. No mixed roster, stride animation, different loadout or arbitrary free-play yaw is claimed."
+  },
+  "movement": {
+    "nativeTeamCircuits": [
+      {
+        "team": "cyan",
+        "crouched": false,
+        "routeTraversals": 30,
+        "crossings": 4,
+        "stops": 5,
+        "boundaryChecks": 5,
+        "ticksShippedCornerFin": [
+          128321,
+          128321,
+          128321
+        ],
+        "metresShippedCornerFin": [
+          1563.2299,
+          1563.23,
+          1563.23
+        ]
+      },
+      {
+        "team": "cyan",
+        "crouched": true,
+        "routeTraversals": 30,
+        "crossings": 4,
+        "stops": 5,
+        "boundaryChecks": 5,
+        "ticksShippedCornerFin": [
+          253380,
+          253380,
+          253380
+        ],
+        "metresShippedCornerFin": [
+          1563.0176,
+          1563.0176,
+          1563.0176
+        ]
+      },
+      {
+        "team": "amber",
+        "crouched": false,
+        "routeTraversals": 30,
+        "crossings": 4,
+        "stops": 5,
+        "boundaryChecks": 5,
+        "ticksShippedCornerFin": [
+          132170,
+          132170,
+          132170
+        ],
+        "metresShippedCornerFin": [
+          1642.6026,
+          1642.6026,
+          1642.6026
+        ]
+      },
+      {
+        "team": "amber",
+        "crouched": true,
+        "routeTraversals": 30,
+        "crossings": 4,
+        "stops": 5,
+        "boundaryChecks": 5,
+        "ticksShippedCornerFin": [
+          260947,
+          260947,
+          260947
+        ],
+        "metresShippedCornerFin": [
+          1642.3896,
+          1642.3896,
+          1642.3896
+        ]
+      }
+    ],
+    "cornerToFinAllRecordedTripFieldsIdentical": true,
+    "identicalBotTurns": true,
+    "botLegsEachTeam": [
+      21,
+      21
+    ],
+    "guidedHarborWalks": 22,
+    "matchingGuidedFrames": 7602,
+    "movingSightBothAdditionsCombined": {
+      "samples": 92160,
+      "ticks": 360,
+      "rate": 60,
+      "screened": 10,
+      "exposed": 0,
+      "unchangedVisible": 40030,
+      "positionChanges": 0,
+      "relocatedSamples": 0,
+      "pairs": [
+        {
+          "cyanAtA": true,
+          "cyan": 3,
+          "amber": 3,
+          "prior": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 287,
+            "cyanSeesAmber": 287,
+            "amberSeesCyan": 287
+          },
+          "current": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 286,
+            "cyanSeesAmber": 286,
+            "amberSeesCyan": 286
+          }
+        },
+        {
+          "cyanAtA": true,
+          "cyan": 5,
+          "amber": 3,
+          "prior": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 222,
+            "cyanSeesAmber": 222,
+            "amberSeesCyan": 222
+          },
+          "current": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 221,
+            "cyanSeesAmber": 221,
+            "amberSeesCyan": 221
+          }
+        },
+        {
+          "cyanAtA": true,
+          "cyan": 7,
+          "amber": 7,
+          "prior": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 82,
+            "cyanSeesAmber": 82,
+            "amberSeesCyan": 82
+          },
+          "current": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 81,
+            "cyanSeesAmber": 81,
+            "amberSeesCyan": 81
+          }
+        },
+        {
+          "cyanAtA": false,
+          "cyan": 3,
+          "amber": 3,
+          "prior": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 287,
+            "cyanSeesAmber": 287,
+            "amberSeesCyan": 287
+          },
+          "current": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 286,
+            "cyanSeesAmber": 286,
+            "amberSeesCyan": 286
+          }
+        },
+        {
+          "cyanAtA": false,
+          "cyan": 5,
+          "amber": 3,
+          "prior": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 222,
+            "cyanSeesAmber": 222,
+            "amberSeesCyan": 222
+          },
+          "current": {
+            "initialMutualTicks": 0,
+            "mutualTicks": 221,
+            "cyanSeesAmber": 221,
+            "amberSeesCyan": 221
+          }
+        }
+      ]
+    },
+    "localApproachMethod": "For each of eight radial directions, start 1.80 m away on seven parallel lanes (-.75, -.50, -.45, 0, .45, .50, .75 m). Reject starts already inside a shipped body-expanded solid. Hold forward 36 standing or 72 crouched ticks at 60 Hz. Compare native Explore and native server Player.Move, both team identities. Direction table lists 0\u00b0 at +Z and 90\u00b0 at +X. This is a finite angular grid.",
+    "localCornerApproaches": {
+      "corner": {
+        "clientAttempts": 112,
+        "validClientStarts": 96,
+        "pairedStartRejectedInsideExistingSolid": 16,
+        "changedClientTrajectories": 30,
+        "nativeTrialsBothTeamsCombined": 192,
+        "changedNativeByTeam": {
+          "cyan": 30,
+          "amber": 30
+        },
+        "maxFinalSeparationByClientOrServerM": [
+          2.3,
+          2.15
+        ],
+        "directionTable": [
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 0,
+            "validClientTrajectories": 10,
+            "changedClient": 2,
+            "changedServerPerTeam": 2
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 45,
+            "validClientTrajectories": 8,
+            "changedClient": 0,
+            "changedServerPerTeam": 0
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 90,
+            "validClientTrajectories": 14,
+            "changedClient": 0,
+            "changedServerPerTeam": 0
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 135,
+            "validClientTrajectories": 14,
+            "changedClient": 6,
+            "changedServerPerTeam": 6
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 180,
+            "validClientTrajectories": 14,
+            "changedClient": 2,
+            "changedServerPerTeam": 2
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 225,
+            "validClientTrajectories": 14,
+            "changedClient": 6,
+            "changedServerPerTeam": 6
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 270,
+            "validClientTrajectories": 14,
+            "changedClient": 8,
+            "changedServerPerTeam": 8
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 315,
+            "validClientTrajectories": 8,
+            "changedClient": 6,
+            "changedServerPerTeam": 6
+          }
+        ],
+        "witness": [
+          {
+            "crouching": false,
+            "laneOffsetMetres": -0.45,
+            "startXZ": [
+              3.2925,
+              4.05
+            ],
+            "serverEndControlXZ": [
+              3.2925,
+              1.05
+            ],
+            "serverEndTrialXZ": [
+              3.2925,
+              2.75
+            ],
+            "nativeDeltaM": 1.7,
+            "clientDeltaM": 2.3
+          },
+          {
+            "crouching": true,
+            "laneOffsetMetres": -0.45,
+            "startXZ": [
+              3.2925,
+              4.05
+            ],
+            "serverEndControlXZ": [
+              3.2925,
+              0.6
+            ],
+            "serverEndTrialXZ": [
+              3.2925,
+              2.75
+            ],
+            "nativeDeltaM": 2.15,
+            "clientDeltaM": 2.3
+          },
+          {
+            "crouching": false,
+            "laneOffsetMetres": -0.5,
+            "startXZ": [
+              3.2425,
+              4.05
+            ],
+            "serverEndControlXZ": [
+              3.2425,
+              1.05
+            ],
+            "serverEndTrialXZ": [
+              3.2425,
+              1.05
+            ],
+            "nativeDeltaM": 0,
+            "clientDeltaM": 0
+          },
+          {
+            "crouching": true,
+            "laneOffsetMetres": -0.5,
+            "startXZ": [
+              3.2425,
+              4.05
+            ],
+            "serverEndControlXZ": [
+              3.2425,
+              0.6
+            ],
+            "serverEndTrialXZ": [
+              3.2425,
+              0.6
+            ],
+            "nativeDeltaM": 0,
+            "clientDeltaM": 0
+          }
+        ]
+      },
+      "fin": {
+        "clientAttempts": 112,
+        "validClientStarts": 46,
+        "pairedStartRejectedInsideExistingSolid": 66,
+        "changedClientTrajectories": 18,
+        "nativeTrialsBothTeamsCombined": 92,
+        "changedNativeByTeam": {
+          "cyan": 18,
+          "amber": 18
+        },
+        "maxFinalSeparationByClientOrServerM": [
+          0.66,
+          0.66
+        ],
+        "directionTable": [
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 0,
+            "validClientTrajectories": 0,
+            "changedClient": 0,
+            "changedServerPerTeam": 0
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 45,
+            "validClientTrajectories": 0,
+            "changedClient": 0,
+            "changedServerPerTeam": 0
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 90,
+            "validClientTrajectories": 8,
+            "changedClient": 4,
+            "changedServerPerTeam": 4
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 135,
+            "validClientTrajectories": 14,
+            "changedClient": 12,
+            "changedServerPerTeam": 12
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 180,
+            "validClientTrajectories": 14,
+            "changedClient": 2,
+            "changedServerPerTeam": 2
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 225,
+            "validClientTrajectories": 10,
+            "changedClient": 0,
+            "changedServerPerTeam": 0
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 270,
+            "validClientTrajectories": 0,
+            "changedClient": 0,
+            "changedServerPerTeam": 0
+          },
+          {
+            "fromCompassDegreesClockwiseFromPositiveZ": 315,
+            "validClientTrajectories": 0,
+            "changedClient": 0,
+            "changedServerPerTeam": 0
+          }
+        ],
+        "witness": [
+          {
+            "crouching": false,
+            "laneOffsetMetres": -0.45,
+            "startXZ": [
+              -6.1923,
+              -4.8
+            ],
+            "serverEndControlXZ": [
+              -6.1923,
+              -2.81
+            ],
+            "serverEndTrialXZ": [
+              -6.1923,
+              -3.47
+            ],
+            "nativeDeltaM": 0.66,
+            "clientDeltaM": 0.66
+          },
+          {
+            "crouching": true,
+            "laneOffsetMetres": -0.45,
+            "startXZ": [
+              -6.1923,
+              -4.8
+            ],
+            "serverEndControlXZ": [
+              -6.1923,
+              -2.81
+            ],
+            "serverEndTrialXZ": [
+              -6.1923,
+              -3.47
+            ],
+            "nativeDeltaM": 0.66,
+            "clientDeltaM": 0.66
+          },
+          {
+            "crouching": false,
+            "laneOffsetMetres": -0.5,
+            "startXZ": [
+              -6.1423,
+              -4.8
+            ],
+            "serverEndControlXZ": [
+              -6.1423,
+              -2.81
+            ],
+            "serverEndTrialXZ": [
+              -6.1423,
+              -2.81
+            ],
+            "nativeDeltaM": 0,
+            "clientDeltaM": 0
+          },
+          {
+            "crouching": true,
+            "laneOffsetMetres": -0.5,
+            "startXZ": [
+              -6.1423,
+              -4.8
+            ],
+            "serverEndControlXZ": [
+              -6.1423,
+              -2.81
+            ],
+            "serverEndTrialXZ": [
+              -6.1423,
+              -2.81
+            ],
+            "nativeDeltaM": 0,
+            "clientDeltaM": 0
+          }
+        ]
+      }
+    }
+  },
+  "fixedZFeasibility": {
+    "sameFinWidthDepthCentreZ": [
+      0.023,
+      0.04,
+      -3
+    ],
+    "rayModel": "For each removed offset intersect the horizontal shot line from C4 with both z limits, then expand the x segment by half the fin width. Intersect those six allowable intervals.",
+    "requiredTestAngles": [
+      0,
+      18,
+      19,
+      20,
+      21,
+      107
+    ],
+    "allowableCentreXForAllSix": [
+      -6.6495528052,
+      -6.6351638575
+    ],
+    "toPassPreviouslyOpenX": -6.1923,
+    "centreXMustBeAtOrWestOf": -6.6538,
+    "intervalsDisjointByAtLeastM": 0.0042471948,
+    "nextStep": "Use a different longitudinal station against an existing solid. Reject a new candidate immediately if it removes the last pixel on A2 to C4 at +.36 or +.38 m, or stops the matched offset approaches. Then repeat dense shots and both teams\u2019 signed routes."
+  },
+  "photographs": [
+    {
+      "file": "reciprocal.jpg",
+      "sha256": "206c27de039ccf14d6687f4417c9cd655fe699bcab220c7a2694ee9422e8db0d",
+      "caption": "Standing Fitter A2 to C4 at +.38 m. The inset shows the native masks, with exposed pixels in gold and the unoccluded target extent in grey. The single visible pixel at (178,101) disappears while the native shot still damages C4."
+    },
+    {
+      "file": "quay.jpg",
+      "sha256": "04ee6e6ef04e7da30679fb1bba1fb269fc4be22ba97ea08a5e4ef7114c504f00",
+      "caption": "Two valid crouching viewpoints looking at the seated fin from the open quay and along the loft."
+    }
+  ]
+}

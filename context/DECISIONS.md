@@ -110,6 +110,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Counterfoil](../game/verification/arda-worlds/counterfoil/README.md) extends the two existing Salt Archive cabinets east by 212 mm and 34 mm. Preserve the old label centres, west faces, actor rules and visitor bearings. The initial 81 mm trial hid the target at both widths on 71 surviving reverse hits. At 211 mm an outer shot still landed. For future cover work, inspect every remaining recipient in both directions after rendering the new edge. Record the cost in previously visible angles and visit time. Keep the Breakwater foot as a study until every approach is measured.
 
+[Errata](../game/verification/arda-worlds/errata/README.md) adds 145 mm and 164 mm south guards to the two existing Cinder Library shelves. East extensions displaced 1,334 moving samples and opened 738 new sightlines. The south guards preserve all sampled positions, both bot patrols and the old tour focus. Keep the 32 phone-only misses on A7 to C5 open. The trial [Breakwater fin](../game/verification/arda-worlds/errata/breakwater.json) created seven hidden damaging shots and shortened the loft approach by 0.66 m. Future proposals need a close pass along each new corner as well as the signed routes.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)
