@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Bellcord · Switchyard
+
+The tenth [interactive story](../game/verification/arda-worlds/bellcord/README.md) links a split ticket, the taped scanner and a raised signal. Two holes guide the player to pull the cord twice. The brass ring swings back, two lights climb the signal arm and a return ticket appears in Explore. The story stays silent and the cab stays in its original position. The player can read every reply with reduced motion.
+
+The [short sight window](../game/verification/arda-worlds/bellcord/ramps.html#72) lasts from tick 121 through 173 on one assignment. Holding Amber at entry removes it. Preserve the cabinet and its existing collision dimensions. The retained fixture test now has an explicit option for the extended east reader introduced in Turnback. Next compare the [two banks at Rime Ferry](../game/verification/arda-worlds/bellcord/index.html#stockholm).
+
 ### Sunletter · Parallax
 
 The ninth [interactive story](../game/verification/arda-worlds/sunletter/README.md) starts at the Listening dish. An original sealed letter links the salvaged mirrors to the star chart. Explore draws a turning mirror, the blocked beam and a receipt. Reduced motion goes directly to the resting pose. The separate photographic plates, the routes, the audio preferences and match rules remain available as before.

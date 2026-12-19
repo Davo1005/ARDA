@@ -52,6 +52,9 @@ def validate(mode, row, issues):
 PLATES = [dict(x=x, z=0, w=.149, d=3, h=1.85) for x in (-7.0745, 7.0745)]
 POST = dict(x=.557, z=-6.55, w=.2, d=.28, h=1.85)
 FITTINGS = [*PLATES, POST]
+# Turnback extended the east reader on both ends. Keep the earlier footprint
+# for replaying the original Lockplate and Bellcrank comparisons.
+TURNBACK_FITTINGS = [PLATES[0], dict(x=7.075, z=0, w=.15, d=3.1, h=1.85), POST]
 LOCK_CAMERAS = CAMERAS + """
   poses.lever={x:-10.47,z:0,yaw:Math.PI/2,lowPanel:true};
   poses.reader={x:10.47,z:0,yaw:-Math.PI/2,lowPanel:true};
@@ -103,7 +106,7 @@ BELL_SELECT = """
 """
 
 
-def check_fittings(url, path, *, bellcrank=False):
+def check_fittings(url, path, *, bellcrank=False, turnback=False):
     report = json.loads(path.read_bytes())
     load = LOAD.replace('/* CAMERAS */', BELL_CAMERAS if bellcrank else LOCK_CAMERAS).replace('/* GEOMETRY */', LOCK_GEOMETRY)
     tags = "const tags=['rail','cable','lever','eye','cross','band','cap'];"
@@ -115,7 +118,9 @@ def check_fittings(url, path, *, bellcrank=False):
             page.goto(url.rstrip('/')+'/health')
             page.evaluate(OPEN)
             info = page.evaluate(load, dict(world='depot', weather='ash'))
-            assert info['revision'] == report['after'] and info['cover'][8:11] == FITTINGS
+            expected = TURNBACK_FITTINGS if turnback else FITTINGS
+            assert info['revision'] == report['after'] and info['cover'][8:11] == expected
+            report['checkedFittings'] = expected
             poses = {k: report['poses'][k] for k in ('lever', 'reader', 'west', 'eastTurn', 'fuse')}
             result = page.evaluate(capture, dict(world='depot', poses=poses,
                                                  canvas=mode=='Canvas', updated=True))
@@ -149,7 +154,9 @@ def check_fittings(url, path, *, bellcrank=False):
     print('Hand switch, machine reader and fuse post passed at both zooms and all three tiers.')
 
 
-def check(before_url, after_url, output, *, lockplate=False, retained=False, bellcrank=False):
+def check(before_url, after_url, output, *, lockplate=False, retained=False, bellcrank=False, turnback=False):
+    if turnback:
+        retained = bellcrank = True
     lockplate = lockplate or retained or bellcrank
     filename = 'bellcrank.json' if bellcrank else 'lockplate.json' if lockplate else 'switchyard.json'
     added = () if retained else [BELLCRANK] if bellcrank else FITTINGS if lockplate else ()
@@ -169,7 +176,7 @@ def check(before_url, after_url, output, *, lockplate=False, retained=False, bel
                       method='Inspect the paired gold rails and lock from both sides. Check the ramp tape '
                              'opposite the live scanner. Read both sides of the clock under the crane.')
     if lockplate:
-        check_fittings(after_url, output / filename, bellcrank=bellcrank)
+        check_fittings(after_url, output / filename, bellcrank=bellcrank, turnback=turnback)
 
 
 if __name__ == '__main__':
@@ -178,10 +185,11 @@ if __name__ == '__main__':
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--retained-turnback', action='store_true', help='Both builds include the extended east reader')
     mode.add_argument('--retained-bellcrank', action='store_true', help='Both builds include the crank and jumper')
     mode.add_argument('--bellcrank', action='store_true')
     mode.add_argument('--lockplate', action='store_true')
     mode.add_argument('--retained', action='store_true', help='Both builds already have the three fittings')
     args = parser.parse_args()
     check(args.before_url, args.after_url, args.output, lockplate=args.lockplate, retained=args.retained or args.retained_bellcrank,
-          bellcrank=args.bellcrank or args.retained_bellcrank)
+          bellcrank=args.bellcrank or args.retained_bellcrank, turnback=args.retained_turnback)

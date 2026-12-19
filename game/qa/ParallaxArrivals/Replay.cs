@@ -2,7 +2,8 @@ using System.IO.Compression;
 using System.Text.Json;
 using PrismYard.Server;
 
-await OpeningRaces.Parallax(Path.GetFullPath(args[0]), Path.GetFullPath(args[1]), args[2]);
+await OpeningRaces.CompareArrivals(Path.GetFullPath(args[0]), Path.GetFullPath(args[1]),
+    args[2], args.Length > 3 ? args[3] : "parallax");
 
 internal static partial class OpeningRaces
 {
@@ -70,21 +71,29 @@ internal static partial class OpeningRaces
         }
     }
 
-    internal static async Task Parallax(string publication, string prefix, string release)
+    internal static async Task CompareArrivals(string publication, string prefix, string release, string location)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(prefix)!);
         var serverSha256 = Hash(typeof(Player).Assembly.Location);
         if (serverSha256 != Hash(Path.Combine(publication, "PrismYard.Server.dll")))
         {
-            throw new InvalidDataException("Rebuild the Parallax checker against the selected publication.");
+            throw new InvalidDataException("Rebuild the arrival checker against the selected publication.");
         }
         var web = Path.Combine(publication, "wwwroot");
-        var world = new WorldCatalog(web).Get("observatory");
+        var (key, title, amberSeat) = location switch
+        {
+            "parallax" => ("observatory", "Parallax", 4),
+            "switchyard" => ("depot", "Switchyard", 2),
+            _ => throw new ArgumentException($"No signed routes for {location}.")
+        };
+        var world = new WorldCatalog(web).Get(key);
+        var fileStem = prefix + "-" + location;
         var mesh = await BotNavigationMesh.Load(world);
         var deck = world.Frontline!.WalkSurfaces.Single(s => s.StartY > 0 && s.StartY == s.EndY);
         var pairings = new List<object>();
         var focus = new List<object>();
-        var stoppedSamples = new List<object>();
+        var stoppedPairs = new List<object>();
+        var parallaxSamples = new List<object>();
         var tracks = new Dictionary<string, List<double[]>>();
         foreach (bool cyanA in new[] { true, false })
         {
@@ -104,6 +113,7 @@ internal static partial class OpeningRaces
             var live = new Exposure();
             var held = new Exposure();
             var samples = new List<object>();
+            var stoppedSamples = new List<object>();
             string cyanMark = cyanA ? "A" : "B", amberMark = cyanA ? "B" : "A";
             for (int tick = 0; tick <= Rate * 90; tick++)
             {
@@ -114,25 +124,25 @@ internal static partial class OpeningRaces
                 }
                 left.Record(tick, tracks);
                 right.Record(tick, tracks);
-                if (c == 7 && a == 4)
+                if (c == 7 && a == amberSeat)
                 {
                     samples.Add(new
                     {
                         tick,
                         seconds = tick / (double)Rate,
                         cyan = Pose(left.Body, "c7"),
-                        amber = Pose(right.Body, "a4"),
+                        amber = Pose(right.Body, $"a{amberSeat}"),
                         cyanToAmber = Direction(world, mesh, left.Body, right.Body),
                         amberToCyan = Direction(world, mesh, right.Body, left.Body)
                     });
-                    if (!cyanA)
+                    if (location == "switchyard" || !cyanA)
                     {
                         stoppedSamples.Add(new
                         {
                             tick,
                             seconds = tick / (double)Rate,
                             cyan = Pose(left.AtEntry, "c7"),
-                            amber = Pose(right.AtEntry, "a4"),
+                            amber = Pose(right.AtEntry, $"a{amberSeat}"),
                             cyanToAmber = Direction(world, mesh, left.AtEntry, right.AtEntry),
                             amberToCyan = Direction(world, mesh, right.AtEntry, left.AtEntry)
                         });
@@ -156,6 +166,18 @@ internal static partial class OpeningRaces
                             cyanMark, amberMark, samples, first = live.First,
                             cyanWindows = live.Cyan, amberWindows = live.Amber
                         });
+                        if (location == "switchyard")
+                        {
+                            stoppedPairs.Add(new
+                            {
+                                cyanMark, amberMark, samples = stoppedSamples, first = held.First,
+                                cyanWindows = held.Cyan, amberWindows = held.Amber
+                            });
+                        }
+                        else if (!cyanA)
+                        {
+                            parallaxSamples = stoppedSamples;
+                        }
                     }
                     return;
                 }
@@ -163,21 +185,25 @@ internal static partial class OpeningRaces
             throw new InvalidDataException($"Pair {left.Key} and {right.Key} failed to enter the deck.");
         }
 
-        File.WriteAllText(prefix + "-parallax-contact.json", JsonSerializer.Serialize(new
+        File.WriteAllText(fileStem + "-contact.json", JsonSerializer.Serialize(new
         {
             release, world = world.Key, world.MapRevision, tickRate = Rate, assignments = focus
         }, Format));
-        File.WriteAllText(prefix + "-parallax-parked.json", JsonSerializer.Serialize(new
-        {
-            release, world = world.Key, world.MapRevision, tickRate = Rate, cyanMark = "B", amberMark = "A",
-            samples = stoppedSamples
-        }, Format));
-        var race = MeasureSector(world, "Parallax");
-        File.WriteAllText(prefix + "-parallax-openings.json", JsonSerializer.Serialize(new
+        // The first Parallax release has one frozen case at the top level.
+        object control = location == "parallax"
+            ? new
+            {
+                release, world = world.Key, world.MapRevision, tickRate = Rate, cyanMark = "B", amberMark = "A",
+                samples = parallaxSamples
+            }
+            : new { release, world = world.Key, world.MapRevision, tickRate = Rate, assignments = stoppedPairs };
+        File.WriteAllText(fileStem + "-parked.json", JsonSerializer.Serialize(control, Format));
+        var race = MeasureSector(world, title);
+        File.WriteAllText(fileStem + "-openings.json", JsonSerializer.Serialize(new
         {
             release, world.MapRevision, serverSha256, tickRate = Rate, race, contacts = pairings
         }, Format));
-        using (var zip = new GZipStream(File.Create(prefix + "-parallax-tracks.json.gz"), CompressionLevel.Optimal))
+        using (var zip = new GZipStream(File.Create(fileStem + "-tracks.json.gz"), CompressionLevel.Optimal))
         {
             JsonSerializer.Serialize(zip, new
             {
@@ -185,6 +211,13 @@ internal static partial class OpeningRaces
                 fields = new[] { "x", "y", "z", "yawRad", "torsoY" }, tracks
             }, Format);
         }
-        await ParallaxReturn.Write(publication, prefix + "-parallax-returns.json");
+        if (location == "switchyard")
+        {
+            await SwitchyardReturn.Write(publication, fileStem + "-returns.json", sheltered: true);
+        }
+        else
+        {
+            await ParallaxReturn.Write(publication, fileStem + "-returns.json");
+        }
     }
 }

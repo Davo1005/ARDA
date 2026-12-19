@@ -659,6 +659,48 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="depot"){
+    const views=[],choices=[];
+    const go=(label,step)=>({label,step});
+    function stop(view,tram,text,pulls){
+      const step=views.length;
+      views.push({...view,tram,pulls,arrivalClue:view.name+" · "+text});
+      return step;
+    }
+    const cab=stop(crew,"cab","The drivers hid a tram from the AI patrol. Find the torn half of their ticket.");
+    const lens=stop(crew.alternate,"lens","Yellow tape blinds the scanner. Follow the two gold rails on the ticket.");
+    const points=stop(cover,"points","The ticket halves match. Which line reaches the hidden cab?");
+    const press=stop(machine,"press","The press strips empty cars. Get back to the switch before it takes the tram.");
+    const lock=stop(machine,"lock","The AI locked the siding. Look above the yard for the arm the drivers left raised.");
+    const tower=machine.alternate;
+    const arm=stop(tower,"arm","The arm with the gold tip points to the cab. Pull the cord once per ticket hole.");
+    const ring={...crew,name:"Bell cord",lowPanel:true,yaw:Math.atan2(-6.05-crew.x,-5.24-crew.z)};
+    const ready=stop(ring,"ready","Two holes in the ticket. Pull the brass ring, then check the signal.",0);
+    const one=stop(ring,"one","One pull. A gold light marks the first hole.",1);
+    const two=stop(ring,"two","Two pulls. Both holes are lit. Look for the driver’s reply.",2);
+    const three=stop(ring,"three","Three pulls. The red light means stop. Check the arm or reset the cord.",3);
+    const wait=stop(tower,"wait","One pull calls the yard crew. The driver is still waiting for the second.",1);
+    const halt=stop(tower,"halt","The arm shows stop. Count the holes on the ticket and try again.",3);
+    const answer=stop(tower,"answer","Two green lights travel up the arm. The driver has the all clear.",2);
+    const safe=stop(crew,"safe","The tram has cleared the yard. The driver left a punched return ticket.",2);
+    const check=step=>go("Check signal",step);
+    const reset=go("Reset cord",ready);
+    choices[cab]=[go("Find ticket",lens)];
+    choices[lens]=[go("Join halves",points),go("See cab",cab)];
+    choices[points]=[go("Twin rails",lock),go("Press line",press)];
+    choices[press]=[go("Try again",points)];
+    choices[lock]=[go("Look up",arm),go("See ticket",points)];
+    choices[arm]=[go("Find cord",ready),go("See ticket",points)];
+    choices[ready]=[go("Pull cord",one),go("Look up",arm)];
+    choices[one]=[go("Pull again",two),check(wait)];
+    choices[wait]=[go("Pull again",two),reset];
+    choices[two]=[check(answer),go("Pull again",three)];
+    choices[three]=[reset,check(halt)];
+    choices[halt]=[reset,go("See ticket",points)];
+    choices[answer]=[go("See cab",safe),go("Watch again",answer)];
+    choices[safe]=[go("New trip",cab),check(answer)];
+    return {start:"Call the tram",views,choices};
+  }
   if(world==="observatory"){
     const views=[],choices=[];
     const go=(label,step)=>({label,step});

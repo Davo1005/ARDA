@@ -253,6 +253,12 @@ dialog dd{margin:0;font-size:14px}
 #inspect-repair:is([data-stage="joined"],[data-stage="grown"]) .repair-parts,
 #inspect-repair:not([data-stage="grown"]) .repair-sprout { display:none; }
 #inspect-repair:not([data-stage="joined"],[data-stage="grown"]) .repair-seam { stroke:#0b151c; }
+#inspect-tram { display:none; flex:none; width:48px; }
+#inspect-tram[data-stage] { display:block; }
+#inspect-tram:is([data-stage="one"],[data-stage="two"],[data-stage="wait"]) circle:first-child,
+#inspect-tram[data-stage="two"] circle { fill:#ffb927; }
+#inspect-tram:is([data-stage="safe"],[data-stage="answer"]) circle { fill:#58ebae; stroke:#17655d; }
+#inspect-tram:not([data-stage="three"],[data-stage="halt"],[data-stage="press"]) .stop-mark { display:none; }
 #inspect-sun { display:none; flex:none; width:48px; }
 #inspect-sun[data-stage] { display:block; }
 #inspect-sun:is([data-stage="aim"],[data-stage="blocked"],[data-stage="sweep"],[data-stage="chart"]) .sun-letter,
@@ -557,24 +563,24 @@ dialog dd{margin:0;font-size:14px}
 }
 
 @media (pointer: coarse) and (max-width: 420px) {
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage]) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) {
     display:grid;
     grid-template-columns:repeat(6,minmax(0,1fr));
     gap:4px;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage]) :is(.inspect-destination,.story-actions) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) :is(.inspect-destination,.story-actions) {
     grid-column:1 / -1;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage]) .story-actions button { flex:1; }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage]) > button {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) .story-actions button { flex:1; }
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) > button {
     grid-column:span 2;
     min-width:0;
     line-height:1.15;
     white-space:normal;
     padding-block:3px;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage]) > :is(#inspect-scenic,#inspect-frontline,#inspect-place) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) > :is(#inspect-scenic,#inspect-frontline,#inspect-place) {
     grid-column:span 3;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage]) > #inspect-magnify { grid-column:span 1; }
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage]) > #inspect-magnify { grid-column:span 1; }
 }

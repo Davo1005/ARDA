@@ -457,7 +457,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       const followingStory=progress?.storyStep!=null;
-      for(const key of ["repair","haul","signal","kiln","ferry","beacon","sun"]){
+      for(const key of ["repair","haul","signal","kiln","ferry","beacon","sun","tram"]){
         const badge=element("inspect-"+key);
         const stage=followingStory && progress.departure?.destination?.[key];
         if(stage)badge.dataset.stage=stage;
@@ -520,6 +520,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       if(detail?.reply!=null){
         const elapsed=Math.max(0,now-current.frontline.departure.started);
         view={...view,rescueLamp:{stage:detail.beacon,code:detail.reply,elapsed,still:motionPreference.matches}};
+      }
+      if(detail?.pulls!=null){
+        view={...view,bellCord:{stage:detail.tram,pulls:detail.pulls,
+          elapsed:Math.max(0,now-current.frontline.departure.started),still:motionPreference.matches}};
       }
       if(detail?.mirror!=null){
         const {started,turning}=current.frontline.departure;
