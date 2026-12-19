@@ -8,6 +8,11 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "opal-viaduct": {
+        "label": "Detour walk", "start": [0, -23], "first_floor": 0, "journal_city": "Opal Viaduct",
+        "stops": [("Kite chart", [4.37, -19.84]), ("Hall post", [.9, -8.38]),
+                  ("Kite ticket", [.65, 0]), ("Broken rail", [-.65, 5.5])],
+    },
     "cinder-library": {
         "label": "Key walk", "start": [4, -31], "first_floor": 0, "journal_city": "Cinder Library",
         "stops": [("Empty slot", [4, -24.58]), ("Paper moth", [6.9, -24.58]),
@@ -259,7 +264,9 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         # The arrow also allows backpedalling. Turn towards each subject
         # using normal controls before taking the arrival photograph.
         x, _, z = feet()
-        if world == "cinder-library":
+        if world == "opal-viaduct":
+            tx, tz = [(4.37, -14.2), (.9, -6), (5.8, 0), (-5.8, 5.5)][index]
+        elif world == "cinder-library":
             tx, tz = [(4, -19), (6.9, -21.4), (7.475, -20.9), (8.2, -5.86)][index]
         else:
             tx, tz = [(14.5, -13), (30.4, -6.15), (10.36, 2.58), (14, 13), (6.6, 22.9)][index]
@@ -268,6 +275,19 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             angle = math.remainder(target - page.evaluate("walkYaw"), 2 * math.pi)
             if abs(angle) < .105:
                 return
+            # A held arrow can overshoot a small correction on a slow frame.
+            # Fine-tune the photograph with an ordinary one-finger drag.
+            if phone and abs(angle) < .45:
+                view = page.locator("#inspect-view").bounding_box()
+                point = {"x": view["x"] + view["width"] / 2, "y": view["y"] + view["height"] / 2, "id": 1}
+                touch.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [point]})
+                try:
+                    point["x"] += view["width"] * angle / math.pi
+                    touch.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [point]})
+                finally:
+                    touch.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+                page.wait_for_timeout(50)
+                continue
             key = "ArrowRight" if angle > 0 else "ArrowLeft"
             duration = min(550, max(26, abs(angle) * 400))
             if phone:
@@ -322,10 +342,10 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         x, y, z = feet()
         assert abs(y - floor) <= .18 and math.dist((x, z), destination) < 1.7, (expected, x, y, z)
         positions.append([round(v, 3) for v in (x, y, z)])
-        if world in ("cinder-library", "salt-archive"):
+        if world in ("opal-viaduct", "cinder-library", "salt-archive"):
             face_stop(len(positions) - 1)
             assert feet() == [x, y, z]
-        if world in ("cinder-library", "salt-archive") and evidence:
+        if world in ("opal-viaduct", "cinder-library", "salt-archive") and evidence:
             evidence.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=evidence / f"checkpoint-{len(positions)}.jpg", quality=91)
 
@@ -399,7 +419,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         assert title.inner_text() == labels[2] and abs(feet()[1] - 1.6) < .01
     for index in range(2, len(stops)):
         follow_to(labels[index + 1], stops[index][1], route.get("third_floor", 0) if index == 2 else 0)
-        if world in ("cinder-library", "salt-archive", "tideglass-works", "rain-gardens", "marrakesh", "montreal", "seoul") and index == 2:
+        if world in ("opal-viaduct", "cinder-library", "salt-archive", "tideglass-works", "rain-gardens", "marrakesh", "montreal", "seoul") and index == 2:
             # Resume at the third stop and reach the fourth on foot.
             page.locator("#inspect-close").click()
             lobby.click()
@@ -461,6 +481,10 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
                 assert any(phrase in cue for cue in checked_clues), (phrase, checked_clues)
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
+        if world == "opal-viaduct":
+            assert "north gate" in finish_clue
+            for phrase in ("red kite", "gold plate", "ticket", "gold arrow"):
+                assert any(phrase in cue for cue in checked_clues), (phrase, checked_clues)
         if world == "cinder-library":
             assert "round key" in finish_clue
             for phrase in ("teal volumes", "paper moth", "diamond key", "gold tiles"):
@@ -469,7 +493,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             assert "middle core" in finish_clue
             for phrase in ("salt", "folded corner", "broken dish", "empty slot", "middle salt core"):
                 assert any(phrase in cue for cue in checked_clues), (phrase, checked_clues)
-        if world in ("cinder-library", "salt-archive", "tideglass-works", "rain-gardens", "kiln-arcade", "cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+        if world in ("opal-viaduct", "cinder-library", "salt-archive", "tideglass-works", "rain-gardens", "kiln-arcade", "cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",

@@ -110,6 +110,7 @@ internal static partial class OpeningRaces
             "cinder" => ("cinder-library", "Cinder Library", 8),
             "salt" => ("salt-archive", "Salt Archive", 3),
             "opal" => ("opal-viaduct", "Opal Viaduct", 6),
+            "rain" => ("rain-gardens", "Rain Gardens", 7),
             _ => throw new ArgumentException($"No signed routes for {location}.")
         };
         var world = new WorldCatalog(web).Get(key);
@@ -145,7 +146,8 @@ internal static partial class OpeningRaces
                           (location == "reedline" && (c, a) is (8, 6) or (8, 4) or (4, 8)) ||
                           (location == "cinder" && (c, a) is (6, 8) or (8, 6) or (7, 7)) ||
                           (location == "salt" && (c, a) is (5, 3) or (6, 3) or (4, 2) or (5, 2)) ||
-                          (location == "opal" && (c, a) is (8, 1) or (8, 8) or (4, 6) or (8, 3) or (6, 7));
+                          (location == "opal" && (c, a) is (8, 1) or (8, 8) or (4, 6) or (8, 3) or (6, 7)) ||
+                          (location == "rain" && (c, a) is (8, 7) or (8, 2) or (2, 3) or (5, 3) or (8, 8));
             bool single = location == "saffron" && (c, a) == (7, 3);
             var left = new Course(world, deck, "cyan", c, cyanA);
             var right = new Course(world, deck, "amber", a, !cyanA);
@@ -296,6 +298,7 @@ internal static partial class OpeningRaces
             "cinder" => CinderReturn.Write(publication, returns),
             "salt" => SaltReturn.Write(publication, returns),
             "opal" => OpalReturn.Write(publication, returns),
+            "rain" => RainReturn.Write(publication, returns),
             _ => ParallaxReturn.Write(publication, returns)
         });
     }

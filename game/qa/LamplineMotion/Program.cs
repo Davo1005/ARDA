@@ -9,11 +9,14 @@ string server = Digest(typeof(Player).Assembly.Location);
 if (server != Digest(Path.Combine(publication, "PrismYard.Server.dll")))
     throw new InvalidDataException("The selected publication must supply the server binary.");
 var scenario = args.Length == 3 ? args[2] : "kestrel-cableway";
-var register = scenario == "melbourne-register";
-var conveyor = scenario == "saffron-conveyor";
-var folded = scenario == "salt-brinefold";
-var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(
-    register ? "melbourne" : conveyor ? "saffron-tideworks" : folded ? "salt-archive" : scenario);
+var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(scenario switch
+{
+    "melbourne-register" => "melbourne",
+    "saffron-conveyor" => "saffron-tideworks",
+    "salt-brinefold" => "salt-archive",
+    "opal-waypost" => "opal-viaduct",
+    _ => scenario
+});
 var nav = await BotNavigationMesh.Load(world);
 Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, double viewDistance = 3,
     double aimOffset = 0, double step = .25)
@@ -24,9 +27,21 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // Face post 30 from all four directions. Both door crossings pass the
+    // inner end of the screen and keep their rear lane clear of the lintel.
+    "opal-viaduct" when scenario == "opal-waypost" => [
+        Cover("post", 7, runout: 1, step: .1),
+        new("cross", .9, -6, false, 2.5, 1.3, 0, 2.5, 0, Step: .1),
+        new("north", -.125, 27.75, false, 3, 1.4, 0, 2.5, 0),
+        Cover("south", 6, runout: 1.1),
+        new("north-door", -1.3515, 15.875, false, 3, 2.7, 0, 3, 0),
+        new("south-door", -1.7265, -15.25, false, 3, 2.7, 0, 3, 0),
+        Cover("east", 4, runout: .8, aimOffset: 1.2),
+        new("south-pier", 2, -14, false, 3, 2.1, 0, 2.1, 0),
+        new("north-pier", 2, 14, false, 3, 2.1, 0, 2.1, 0)],
     // The two drawers overlap in depth. Cross behind both, then take a shorter
     // two-sided walk at the north edge of the mural, clear of the indoor partition.
-    "salt-archive" when folded => [
+    "salt-archive" when scenario == "salt-brinefold" => [
         Cover("drawer-west", 6, rearOffset: 2.5, runout: 0, aimOffset: -1.781, step: .1),
         Cover("drawer-east", 6, rearOffset: 2.5, runout: 0, aimOffset: 1.781, step: .1),
         Cover("rail-west", 2, rearOffset: 2.5, runout: 0, aimOffset: -1.9, step: .1),
@@ -46,7 +61,7 @@ Site[] sites = world.Key switch
         new("gate", -26.72, 12.9, false, 4, 1.25, 0, 2.75, 0)],
     // The clear strips between the platform and the two nearby cabinets
     // are just wide enough for a player at each end of the cross-section.
-    "saffron-tideworks" when conveyor => [
+    "saffron-tideworks" when scenario == "saffron-conveyor" => [
         new("conveyor", 16.625, -14.75, true, 3.5, 2.535, 1.25, 2.535, 0),
         new("incline", 16.625, -14.75, true, 3.5, 2.535, 1.25, 2.535, -2.5),
         new("landing", 16.625, -14.75, true, 3.5, 2.535, 1.25, 2.535, 2.5)],
@@ -55,7 +70,7 @@ Site[] sites = world.Key switch
         Cover("drain", 2, rearOffset: 1.19, runout: 1.1, viewDistance: 2.1, aimOffset: 1.541),
         Cover("return", 2, rearOffset: 1.25, runout: 1.1, viewDistance: 2.5, aimOffset: 2.32)],
     // The centre and two oblique views look across screen 55, moving on the opposite side.
-    "melbourne" when register => [Cover("register", 5, runout: 1.8),
+    "melbourne" when scenario == "melbourne-register" => [Cover("register", 5, runout: 1.8),
         Cover("end", 5, rearOffset: 1.05, runout: 1.8, viewDistance: 2.6, aimOffset: 1.85),
         Cover("corner", 5, rearOffset: 1, runout: 1.8, viewDistance: 2, aimOffset: 1.13)],
     "kestrel-cableway" => [Cover("gondola", 0), Cover("car", 1), Cover("cases", 3, rearOffset: 1.0)],

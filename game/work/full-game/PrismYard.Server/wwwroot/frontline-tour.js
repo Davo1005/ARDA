@@ -659,6 +659,38 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="opal-viaduct"){
+    const views=[],choices=[];
+    const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    const go=(label,step)=>({label,step});
+    const van=stop(crew,"The AI cleared a broken rail. The crew left a route for the stranded passengers.");
+    const chart=stop(crew.alternate,"The red line dips under the rails. Look above the chart for the crew’s signal.");
+    const gate=stop({name:"South gate",x:4.37,y:0,z:-19.84,yaw:0,detailHeight:2.12},
+      "Which signal flies over the arches?");
+    const eye=stop({name:"North gate",x:0,y:0,z:20.5,yaw:Math.PI,detailHeight:2.63},
+      "The eye belongs to the AI. Look for two bows on a string at the south gate.");
+    const ticket=stop({name:"Kite ticket",x:.65,y:0,z:0,yaw:Math.PI/2,detailHeight:.11},
+      "Count the holes in the ticket. Which post takes it?");
+    const outer=stop({name:"Outer post",x:-.125,y:0,z:31.86,yaw:Math.PI,detailHeight:-.39},
+      "One punch is for the train. The crew need a pair for the footpath.");
+    const pair=stop({name:"Hall post",x:.9,y:0,z:-10.08,yaw:0,detailHeight:-.39},
+      "Two punches open the footpath. Where does the kite pass the broken rail?");
+    const scan=stop(machine,"The blue joint only exists in the scan. Read the crew’s drawing on the west wall.");
+    const path=stop({name:"West wall",x:-.65,y:0,z:5.5,yaw:-Math.PI/2,detailHeight:.11},
+      "Follow the gold arrow under the span. The crew can lead everyone across on foot.");
+    const car=stop(machine.alternate,"The carriage stays on the rails. The passengers take the path below.");
+    choices[van]=[go("Map",chart),go("Gate",gate)];
+    choices[chart]=[go("Gate",gate),go("Van",van)];
+    choices[gate]=[go("Eye",eye),go("Kite",ticket)];
+    choices[eye]=[go("South",gate),go("Map",chart)];
+    choices[ticket]=[go("One",outer),go("Two",pair)];
+    choices[outer]=[go("Retry",ticket),go("Gate",gate)];
+    choices[pair]=[go("Under",path),go("Over",scan)];
+    choices[scan]=[go("Wall",path),go("Post",pair)];
+    choices[path]=[go("Car",car),go("Post",pair)];
+    choices[car]=[go("Again",van),go("Wall",path)];
+    return {start:"Find the kite",views,choices};
+  }
   if(world==="salt-archive"){
     const views=[],choices=[];
     const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;

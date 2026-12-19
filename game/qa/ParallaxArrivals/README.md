@@ -159,6 +159,33 @@ python -B game/qa/ParallaxArrivals/opal_seed.py $nav $next
 
 `opal-seed.json` follows six pairs across both assignments. C8 against A3 first opens for a single tick at 105. A second single-tick opening at 112 clears the east side of cover 30 by 0.7527 mm. The southeast wall screens the line again on tick 113. The next opening comes at 434. C6 against A7 has a single-tick reopening at 389, between covers 26 and 30. Both tests measure each limiting corner separately, so a tick can have two entries.
 
+### Opal Viaduct
+
+```powershell
+$nav = ".local-check/waypost-nav"
+$prior = ".local-check/brinefold-fox"
+$next = ".local-check/waypost-signal"
+python game/qa/ParallaxArrivals/run.py before $prior $nav Brinefold --world opal
+python game/qa/ParallaxArrivals/run.py after $next $nav Waypost --world opal
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath "$next/PrismYard.Server.dll" -Destination "$nav/runner/PrismYard.Server.dll" -Force
+$check = "$nav/runner/BotNavigationChecks.dll"
+dotnet $check --moving-sight opal-viaduct $prior $next "$nav/sealed/sight.json"
+dotnet $check --opal-encounters $next "$nav/sealed/opal-rooms.json"
+```
+
+The runner compares 128 assignments with [Brinefold’s opening races](../../verification/arda-worlds/brinefold/dispatch-races.json) and checks six pairs against the [Opal reference](../../verification/arda-worlds/brinefold/opal-seed.json). To reproduce the Rain Gardens measurements, continue with the same publications and binaries.
+
+```powershell
+dotnet "$nav/bin-before/BotNavigationChecks.dll" $prior "$nav/rain-data/before" Brinefold rain
+dotnet "$nav/bin-after/BotNavigationChecks.dll" $next "$nav/rain-data/after" Waypost rain
+dotnet $check --rain-return $next "$nav/sealed/rain-return.json"
+dotnet $check --moving-sight rain-gardens $prior $next "$nav/sealed/rain-sight.json"
+python -B game/qa/ParallaxArrivals/rain_seed.py $nav $next
+```
+
+`rain-seed.json` follows six pairs across both assignments. C8 to A against A7 to B first opens on ticks 424–427, then on 442–467 and from 562. All those transitions run along the west side of cover 17. At tick 427 the line clears that edge by 0.1124 mm. Swapping marks gives uninterrupted sight from 270. C2 against A3 has a single-tick opening between covers 16 and 17 at 214.
+
 ## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
@@ -262,3 +289,13 @@ In `comparison.json`, select a `windowEdges` entry by both seat numbers and `cya
 - For C5 to B against A2 to A, compare `reopening` at 267–268 and 313–314. On tick 268, continuing past the first deck step clears cover 18 by 18.608 mm. If Amber stops at 239, the line still clips the cover by 619.6783 mm at 268. It clears by 40.7622 mm at 314.
 
 There are 109 assignments with multiple openings, six with a one-tick first opening and four with later changes when held. Each of the 32 starting poses checks five doors and three shelters. Four circuits cover the sample hall, imprint hall and core gallery. Both native patrols have 49 legs. The room test observes two Classic and two Gun Game sessions.
+
+## Reading the Opal Viaduct files
+
+Select a `windowEdges` entry in `comparison.json` by `cyan`, `amber` and `cyanMark`. Each `corner` and `heldCorner` record measures a block at the opening or closing tick and its predecessor. The `post` and `heldPost` arrays track the west and east sides of post 30. All signed gaps are horizontal millimetres. A positive `clearanceMm` gives `postClear` for that side. The `clear` flag requires clear torso sight and a centred pulse both ways, including neighbouring walls. A blocked line names the obstacle in `blocker`.
+
+- C8 against A3 clears post 30 on tick 104, while cover 26 still blocks both rays. Tick 105 clears both corners. The post interrupts the line again at 106. The next opening clears its east side by 0.7527 mm on tick 112. The southeast wall blocks the line on tick 113, even though the gap to the post widens to 75.7823 mm.
+- C8 against A8 clears the west edge by 0.0916 mm at 43 and clips it by 7.6568 mm at 44. C6 against A7 clears cover 26 by 3.0957 mm and the post by 3.4564 mm at 389. These transitions repeat on both assignments.
+- All first contacts precede the first deck entry. Sixty-four assignments have multiple openings. Two of six single-tick windows are first openings. Holding the earlier runner on the deck preserves every interval.
+
+The return report includes eight lane returns, sixteen cabinet legs, two van approaches and four circuits. Each of 32 starting poses checks six doors and three shelters. Both bot patrols have 45 legs. The room test observes two Classic and two Gun Game sessions.

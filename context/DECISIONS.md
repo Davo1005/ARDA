@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Waypost · Opal Viaduct
+
+The AI shows a continuous rail where bolts are missing. The crew fly a red kite to mark their footpath. In [Find the kite](../game/verification/arda-worlds/waypost/index.html#story), follow the signal on the south arch, match the ticket to the hall post and find the gold arrow under the broken span. [Detour walk](../game/work/full-game/PrismYard.Server/wwwroot/opal-detour-walk.js) visits four stops on foot. It has its own progress key. Two long destination buttons can share a row on a narrow touch screen.
+
+Keep the southern post’s [punch marks](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/opal-viaduct/waypost.js) on the west end only. The first east print altered 18 partial C8/A1 character silhouettes. Reducing the spacing to 0.6 mm moved the problem to other ticks. Leaving the east end bare preserves the grazing view. Test [both sides of the hall post](../game/verification/arda-worlds/waypost/index.html#sight). C8/A3 clears its east side by 0.7527 mm at tick 112 and C8/A8 clears the west by 0.0916 mm at tick 43. A visible shoulder does not guarantee a clear centre shot.
+
 ### Brinefold · Salt Archive
 
 In [Find the well](../game/verification/arda-worlds/brinefold/index.html#story), the crew folds a paper survey into a fox. The fox appears beside the AI shutter on the east wall, on the case with the dark drawer and at the rust seam along the platform. The player traces the seam back to the middle salt core. All three wrong choices allow another look. This optional route shares the original crystal, reader and drawer with the Register walk and leaves its saved progress key intact.

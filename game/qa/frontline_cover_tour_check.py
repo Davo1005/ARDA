@@ -74,6 +74,7 @@ def main():
     paint.add_argument('--repainted-reedline', dest='repainted', action='store_const', const='reedline-conservatory')
     paint.add_argument('--repainted-cinder', dest='repainted', action='store_const', const='cinder-library')
     paint.add_argument('--repainted-salt', dest='repainted', action='store_const', const='salt-archive')
+    paint.add_argument('--repainted-opal', dest='repainted', action='store_const', const='opal-viaduct')
     args = parser.parse_args()
     if args.repainted and not args.retained:
         parser.error('Screen repaint checks require --retained')
