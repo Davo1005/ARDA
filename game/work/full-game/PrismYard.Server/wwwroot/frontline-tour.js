@@ -659,6 +659,43 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="kiln-arcade"){
+    const views=[],choices=[];
+    const stop=(pose,text,slipmark)=>{
+      const step=views.length;
+      views.push({...pose,slipmark,arrivalClue:pose.name+" · "+text});
+      return step;
+    };
+    const go=(label,step)=>({label,step});
+    const start=stop(crew,"The AI held a splint meant for the clinic. Match the potters’ blue tiles to pass three red readers.");
+    const doors=[
+      ["Clay gate","A single gold diamond marks the first door. Which symbol is on the blue tile?","Clay bowl","Flame","The first seal is green. The crew carries the clay into the firing hall."],
+      ["Firing gate","Two gold diamonds. Read the tile beside the sliding door.","Splint","Flame","Two green seals. The potters fire the brace and send it to cool."],
+      ["Cooling gate","Three gold diamonds. Look for the shape with two straps.","Splint","Clay bowl","All three seals are green. The splint can leave on the casting trolley."]
+    ];
+    let next=start;
+    for(const [step,[name,clue,left,right,reply]] of doors.entries()){
+      // Use the full doorway for the choice and centre the reader for its reply.
+      const z=12*step-18;
+      const door={name,x:0,y:0,z,yaw:0,overview:true};
+      const panel={name,x:2.38,y:0,z:z+2.6,yaw:0,detailHeight:.596};
+      const ask=stop(door,clue);
+      const miss=stop(panel,"Red cross. The reader kept the splint here. Check the blue tile once more.",{step,accepted:false});
+      const pass=stop(panel,reply,{step,accepted:true});
+      const read=go("Read tile",ask);
+      choices[next]=[go(["First door","Next door","Last door"][step],ask)];
+      if(step>0)choices[next].push(go("Start over",start));
+      choices[ask]=[go(left,step===1?miss:pass),go(right,step===1?pass:miss)];
+      choices[miss]=[read,go("Start over",start)];
+      next=pass;
+    }
+    const cart=stop(machine.alternate,"Two gold straps. The clinic’s splint is safe on the trolley.");
+    const signal=stop(crew.alternate,"The gold spark calls the crew home. The clinic has its brace.");
+    choices[next]=[go("See trolley",cart),go("Start over",start)];
+    choices[cart]=[go("See signal",signal),go("Last door",next)];
+    choices[signal]=[go("Replay",start),go("See trolley",cart)];
+    return {start:"Pass the splint",views,choices};
+  }
   if(world==="stockholm"){
     const ship=panels.find(p=>p.name==="Waiting ferry");
     const gate=panels.find(p=>p.name==="Frozen gate");

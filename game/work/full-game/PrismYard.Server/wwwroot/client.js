@@ -521,6 +521,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         const elapsed=Math.max(0,now-current.frontline.departure.started);
         view={...view,rescueLamp:{stage:detail.beacon,code:detail.reply,elapsed,still:motionPreference.matches}};
       }
+      if(detail?.slipmark){
+        view={...view,slipmark:{...detail.slipmark,still:motionPreference.matches,
+          elapsed:Math.max(0,now-current.frontline.departure.started)}};
+      }
       if(detail?.seed && detail.load){
         view={...view,nurseryLoad:{...detail.load,stage:detail.seed,
           elapsed:Math.max(0,now-current.frontline.departure.started),still:motionPreference.matches}};

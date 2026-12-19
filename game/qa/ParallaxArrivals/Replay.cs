@@ -98,11 +98,12 @@ internal static partial class OpeningRaces
             throw new InvalidDataException("Rebuild the arrival checker against the selected publication.");
         }
         var web = Path.Combine(publication, "wwwroot");
-        var (key, title, amberSeat) = location switch
+        var (key, title, primaryAmber) = location switch
         {
             "parallax" => ("observatory", "Parallax", 4),
             "switchyard" => ("depot", "Switchyard", 2),
             "rime" => ("stockholm", "Rime Ferry", 8),
+            "kiln" => ("kiln-arcade", "Kiln Arcade", 7),
             _ => throw new ArgumentException($"No signed routes for {location}.")
         };
         var world = new WorldCatalog(web).Get(key);
@@ -130,6 +131,7 @@ internal static partial class OpeningRaces
 
         void Compare(int c, int a, bool cyanA)
         {
+            bool record = c == 7 && a == primaryAmber || location == "kiln" && (c, a) is (8, 5) or (4, 3);
             var left = new Course(world, deck, "cyan", c, cyanA);
             var right = new Course(world, deck, "amber", a, !cyanA);
             var live = new Exposure();
@@ -148,14 +150,14 @@ internal static partial class OpeningRaces
                 }
                 left.Record(tick, tracks);
                 right.Record(tick, tracks);
-                if (c == 7 && a == amberSeat)
+                if (record)
                 {
                     samples.Add(new
                     {
                         tick,
                         seconds = tick / (double)Rate,
-                        cyan = Pose(left.Body, "c7"),
-                        amber = Pose(right.Body, $"a{amberSeat}"),
+                        cyan = Pose(left.Body, $"c{c}"),
+                        amber = Pose(right.Body, $"a{a}"),
                         cyanToAmber = Direction(world, mesh, left.Body, right.Body),
                         amberToCyan = Direction(world, mesh, right.Body, left.Body)
                     });
@@ -165,8 +167,8 @@ internal static partial class OpeningRaces
                         {
                             tick,
                             seconds = tick / (double)Rate,
-                            cyan = Pose(left.AtEntry, "c7"),
-                            amber = Pose(right.AtEntry, $"a{amberSeat}"),
+                            cyan = Pose(left.AtEntry, $"c{c}"),
+                            amber = Pose(right.AtEntry, $"a{a}"),
                             cyanToAmber = Direction(world, mesh, left.AtEntry, right.AtEntry),
                             amberToCyan = Direction(world, mesh, right.AtEntry, left.AtEntry)
                         });
@@ -263,6 +265,7 @@ internal static partial class OpeningRaces
         {
             "switchyard" => SwitchyardReturn.Write(publication, returns, sheltered: true),
             "rime" => FerryReturn.Rime(publication, returns),
+            "kiln" => KilnReturn.Write(publication, returns),
             _ => ParallaxReturn.Write(publication, returns)
         });
     }

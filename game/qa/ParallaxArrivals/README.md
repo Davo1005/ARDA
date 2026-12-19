@@ -1,4 +1,4 @@
-# Deck entry and first contact at Parallax, Switchyard and Rime Ferry
+# Deck entry and first contact at Parallax, Switchyard, Rime Ferry and Kiln Arcade
 
 Run from ARDA with Python 3.10+ and the .NET 10 SDK. Each publication needs its own server assembly and wwwroot. The commands compile independent checkers under the chosen output directory and write their records to `sealed`.
 
@@ -22,6 +22,28 @@ python game/qa/ParallaxArrivals/run.py after .local-check/bellcord-player .local
 python game/qa/ParallaxArrivals/run.py before .local-check/bellcord-player .local-check/seedwake-nav Bellcord --world rime
 python game/qa/ParallaxArrivals/run.py after .local-check/seedwake-player-final .local-check/seedwake-nav Seedwake --world rime
 ```
+
+### Kiln Arcade
+
+```powershell
+$nav = ".local-check/slipmark-nav"
+python game/qa/ParallaxArrivals/run.py before .local-check/icewire-game $nav Icewire --world kiln
+python game/qa/ParallaxArrivals/run.py after .local-check/slipmark-game $nav Slipmark --world kiln
+```
+
+The runner checks all 128 first contacts against the [Icewire archive](../../verification/arda-worlds/icewire/canopy-races.json). It then compares every movement track, sight interval and sampled ray against the fingerprints in [Kiln’s three reference pairs](../../verification/arda-worlds/icewire/kiln-seed.json).
+
+Run the moving sight comparison and four live rooms separately. The following commands build a private copy of the standard checker under the same output folder. A room observation takes 90 seconds. The four rooms run together.
+
+```powershell
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath .local-check/slipmark-game/PrismYard.Server.dll -Destination "$nav/runner/PrismYard.Server.dll"
+$check = "$nav/runner/BotNavigationChecks.dll"
+dotnet $check --moving-sight kiln-arcade .local-check/icewire-game .local-check/slipmark-game "$nav/sealed/sight.json"
+dotnet $check --kiln-encounters .local-check/slipmark-game "$nav/sealed/kiln-rooms.json"
+```
+
+## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
 
@@ -62,3 +84,15 @@ For Cyan 7 and Amber 8, both assignments reach the deck at ticks 187 and 405. Th
 The server tests the whole footprint of legacy block 19. A player can be visible above its surface while the line between torsos remains blocked. The `*-rime-channel.json` diagnostic repeats the sight and pulse probes at exactly the same positions using the height-aware cover rule for that block alone. Movement, steering and the released world stay unchanged. The `channelProbe` counts in `comparison.json` measure the paired ticks that would become available, counted once for both directions. They do not measure visible pixels.
 
 The height test makes a centre line available at spawn in 55 of the 64 pairs. All pairs start screened in the release. The check keeps this distinction explicit to protect spawn cover.
+
+## Reading the Kiln Arcade files
+
+Both `*-kiln-contact.json` and `*-kiln-parked.json` contain six assignments. Select by the IDs in `samples[0].cyan.id` and `samples[0].amber.id`, then by `cyanMark`. In a parked replay, hold the earlier player still after the deck entry tick in `*-kiln-openings.json`.
+
+Each record in `comparison.json` under `windowEdges` has inclusive windows in both trials. The `doorway` measurements give the least horizontal clearance at the two faces of each doorway. The `eastWall` and `heldEastWall` values measure how far east the line passes at the north or south end of the wall. All margins are millimetres. Positive values clear the edge.
+
+- C8 to A and A5 to B first see a clear torso line for one tick. At 171 the line catches the north wall. At 172 it clears all three openings. At 173 the south wall screens it. The line reopens past the southeast corner at 559. Swapping marks gives an early window from 152 through 170.
+- C4 to B and A3 to A open from 207 through 229 and again at 580. The other assignment first opens at 579.
+- C7 enters the deck at 460 in both assignments. Continuing to B opens the line at 619. Stopping on entry delays it to 626.
+
+The `*-kiln-returns.json` files record both stances, 32 starts with five door returns each, four route circuits and two 41-leg patrols. Each `kiln-rooms.json` observation records three bots and a stationary host.

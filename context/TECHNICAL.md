@@ -27,6 +27,40 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Slipmark checks
+
+Follow the [two-build setup](#pinwheel-checks) with Icewire (`be022ddf`) in `.local-check/old` and Slipmark in `.local-check/review`. Use separate scratch profiles. Run in the Slipmark checkout with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. The native comparison runs on Windows.
+
+```powershell
+$report = '.local-check/slipmark-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/slipmark'
+python game/qa/ParallaxArrivals/run.py before .local-check/old "$report/native" Icewire --world kiln
+python game/qa/ParallaxArrivals/run.py after .local-check/review "$report/native" Slipmark --world kiln
+python -B game/qa/slipmark_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/slipmark_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python game/qa/slipmark_tour_check.py $new "$report/story"
+python game/qa/slipmark_light_check.py $new "$report/lights"
+python game/qa/slipmark_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/kiln_splint_check.py $old $new "$report/fixtures"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world kiln-arcade
+python game/qa/station_walk_check.py $new --world kiln-arcade --channel chrome --evidence "$report/walk"
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-kiln
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed kiln-arcade --include-unchanged
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --slipmark
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --slipmark
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --slipmark
+$frames = @(2..86 | Where-Object { $_ % 4 -eq 2 } | ForEach-Object { '--focus-frame'; "$_" })
+python game/qa/frontline_replay_check.py .local-check/review --world kiln-arcade --output "$report/performance.json" --scratch "$report/play" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape "$archive/kiln-arcade.json.gz" --capture-proof "$archive/performance.json" @frames
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --kiln-encounters .local-check/review "$report/kiln-rooms.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight kiln-arcade .local-check/old .local-check/review "$report/sight.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --ink-return .local-check/review "$report/ink-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight melbourne .local-check/old .local-check/review "$report/ink-sight.json"
+```
+
+The [gallery](../game/verification/arda-worlds/slipmark/index.html) opens straight from disk. [Icewire checks](#icewire-checks) below list the eleven earlier story tests and the shared lighting, static, fallback, walk and audio checks. For the prior ferry story use separate output folders `seedwake-story` and `seed-trays`. Kiln is the only revised sector. Its four cover panels must still fit the server blocks. The other 23 cover photographs must match byte for byte.
+
 ### Icewire checks
 
 Use the [two-build setup](#pinwheel-checks) with Seedwake (`898f1801`) in `.local-check/old` and Icewire in `.local-check/review`. Start the two servers on 6101 and 6103 with separate scratch profiles. Run from the Icewire checkout with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node with JSON module support.

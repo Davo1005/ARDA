@@ -1,3 +1,4 @@
+import {withSlipmark} from "./slipmark.js";
 import {withFoundry} from "./foundry.js";
 import plan from "../../maps/kiln-arcade.json" with {type:"json"};
 import {withMosaicWorkshop} from "./mosaic-workshop.js";
@@ -48,4 +49,4 @@ function withGlazeYard(scene){
     }
   };
 }
-export const worldScene=withFoundry(withMosaicWorkshop(withGlazeYard(hall),plan));
+export const worldScene=withSlipmark(withFoundry(withMosaicWorkshop(withGlazeYard(hall),plan)),plan.doors);

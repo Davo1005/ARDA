@@ -171,6 +171,12 @@ if (args is ["--kiln-return", var kilnBuild, var kilnReport])
     return 0;
 }
 
+if (args is ["--kiln-encounters", var kilnRooms, var kilnTimes])
+{
+    await EncounterChecks.Write(kilnRooms, kilnTimes, "kiln-arcade");
+    return 0;
+}
+
 if (args is ["--parallax-return", var parallaxBuild, var parallaxReport])
 {
     await ParallaxReturn.Write(parallaxBuild, parallaxReport);

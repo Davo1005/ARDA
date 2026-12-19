@@ -18,6 +18,8 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 Site[] sites = world.Key switch
 {
     "kestrel-cableway" => [Cover("gondola", 0), Cover("car", 1), Cover("cases", 3, rearOffset: 1.0)],
+    "kiln-arcade" => [new("firing", 0, -12, false, 3, 1.2, 1.5, 3.1, 0),
+        new("partition", 0, 0, false, 3, 1.2, 1.5, 3.1, 0), new("cooling", 0, 12, false, 3, 1.2, 1.5, 3.1, 0)],
     // The south wall constrains the nursery lane. Cross the open quay
     // in front of the waiting boat, which lies beyond the playable area.
     "stockholm" => [Cover("trays", 0, runout: 1.9, viewDistance: 2.69, aimOffset: .85),

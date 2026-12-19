@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Slipmark · Kiln Arcade
+
+The night shift leaves a cobalt tile on each western jamb. A clay bowl, flame and strapped splint tell the crew which answer clears each AI reader. Keep the three symbols, the lozenges that count the gates and the low arrows readable from both directions. Keep the geometry decorative so the material underfoot, elevation and three narrow openings remain stable. The red cross, check and seal count are private to the Explore visit. Reduced motion displays the settled result immediately.
+
+A glimpse of a sleeve can survive a blocked centre shot. Check these independently. [At tick 172](../game/verification/arda-worlds/slipmark/index.html#sight) the south edge clears by just 15.1 mm. [Measurements and limits](../game/verification/arda-worlds/slipmark/README.md). The next narrow sightline to check is the printworks corner in Ink Junction.
+
 ### Icewire · Rime Ferry
 
 A centre shot can hit the canal boundary while the far runner remains visible. [Icewire](../game/verification/arda-worlds/icewire/index.html#sight) marks both banks and the south corners with the AI gate’s padlock, a red seam and paired gold bands. The paint stays fixed. It gives a bearing without reporting the other player's position. Keep the current rule for shots and cover.

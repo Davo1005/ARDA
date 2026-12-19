@@ -46,6 +46,7 @@ internal static class EncounterChecks
             "cloudbell-conservatory" => "Cloudbell Conservatory",
             "marrakesh" => "Dyer’s Cut",
             "rain-gardens" => "Rain Gardens",
+            "kiln-arcade" => "Kiln Arcade",
             "melbourne" => "Ink Junction",
             "yerevan" => "Rosevault",
             "gyumri" => "Coalclay",
@@ -101,7 +102,7 @@ internal static class EncounterChecks
         var locations = new Dictionary<string,object>();
         var score = new Dictionary<string,int>{{"cyan",0},{"amber",0}};
         int snapshots=0, botHits=0, hostHits=0;
-        var seat = world.Key is "melbourne" or "rain-gardens" or "salt-archive" or "tideglass-works" or "reedline-conservatory" or "saffron-tideworks" or "yerevan" or "gyumri" or "stockholm" or "depot" or "seoul" or "tokyo" or "harbor" or "rio-de-janeiro" or "lisbon" ? new AmberSeatTrace(world) : null;
+        var seat = world.Key is "kiln-arcade" or "melbourne" or "rain-gardens" or "salt-archive" or "tideglass-works" or "reedline-conservatory" or "saffron-tideworks" or "yerevan" or "gyumri" or "stockholm" or "depot" or "seoul" or "tokyo" or "harbor" or "rio-de-janeiro" or "lisbon" ? new AmberSeatTrace(world) : null;
         while (clock.Elapsed.TotalSeconds < 90)
         {
             room.Tick();
