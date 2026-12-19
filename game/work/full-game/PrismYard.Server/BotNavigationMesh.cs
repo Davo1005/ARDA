@@ -170,6 +170,20 @@ internal sealed class BotNavigationMesh
     internal List<int> Plan(BotPoint position, BotPoint target, IReadOnlySet<int> busy, int avoid = -1)
     {
         var start = Anchor(position, 0);
+        // A bot can finish just short of a cell beside a raised deck. The
+        // sweep back toward the deck then rejects the last few centimetres.
+        // Reuse only a cell Steer already considers reached, on the same
+        // floor, with an unobstructed exit. Never move the player here.
+        if (start < 0 && world.CanOccupy(position.X, position.Z))
+        {
+            var nearest = Bounds(position, 0, 0);
+            var id = nearest.Top * width + nearest.Left;
+            var cell = Point(id);
+            if (component[id] != 0 && cell.Distance(position) < BotRoute.ArrivalRadius &&
+                Math.Abs(world.GroundHeight(position.X, position.Z) - world.GroundHeight(cell.X, cell.Z)) < LimitTolerance &&
+                CanWalk(cell, position))
+                start = id;
+        }
         if (start < 0) return [];
         var finish = Anchor(target, component[start]);
         if (finish < 0) return [];

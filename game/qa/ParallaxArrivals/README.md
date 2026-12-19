@@ -241,6 +241,35 @@ python -B game/qa/ParallaxArrivals/frostwheel_seed.py $nav $next
 
 In `frostwheel-seed.json`, `corner` and `heldCorner` give the signed horizontal gap to each of the market walls. C7 to B against A2 to A clears wall 29 by 0.404 mm at tick 341 while wall 27 still blocks the line. Both ends clear on tick 342. On the other assignment, wall 29 blocks the line until tick 511. The `crossing` and `heldCrossing` arrays measure the vertical clearance over the ramps and deck. The raised crossing interrupts sight on ticks 382–435 in the first case and 536–604 in the second. Intervals include both endpoints.
 
+### Frostwheel
+
+```powershell
+$nav = ".local-check/spokeline2-nav"
+$prior = ".local-check/petal-pressure"
+$next = ".local-check/spokeline-lane"
+python game/qa/ParallaxArrivals/run.py before $prior $nav Petal --world frostwheel
+python game/qa/ParallaxArrivals/run.py after $next $nav Spokeline --world frostwheel
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$nav/check-artifacts" -o "$nav/runner"
+Copy-Item -LiteralPath "$next/PrismYard.Server.dll" -Destination "$nav/runner/PrismYard.Server.dll" -Force
+$check = "$nav/runner/BotNavigationChecks.dll"
+$frostwheel = (Get-Content "$nav/sealed/after-frostwheel-returns.json" -Raw | ConvertFrom-Json).world
+dotnet $check --moving-sight $frostwheel $prior $next "$nav/sealed/sight.json"
+dotnet $check --frostwheel-encounters $next "$nav/sealed/frostwheel-rooms.json"
+```
+
+The runner checks all 128 assignments against [Petal’s races](../../verification/arda-worlds/petal/sightlines-races.json) and six pairs against the [Frostwheel reference](../../verification/arda-worlds/petal/frostwheel-seed.json). Use the same binaries to measure Spindle Quay.
+
+```powershell
+dotnet "$nav/bin-before/BotNavigationChecks.dll" $prior "$nav/spindle-data/before" Petal spindle
+dotnet "$nav/bin-after/BotNavigationChecks.dll" $next "$nav/spindle-data/after" Spokeline spindle
+dotnet $check --spindle-return $next "$nav/sealed/spindle-return.json"
+$spindle = (Get-Content "$nav/sealed/spindle-return.json" -Raw | ConvertFrom-Json).world
+dotnet $check --moving-sight $spindle $prior $next "$nav/sealed/spindle-sight.json"
+python -B game/qa/ParallaxArrivals/spindle_seed.py $nav $next
+```
+
+In `spindle-seed.json`, swapping marks preserves the first sight tick for all 64 pairs. The shelter interrupts C1 against A6 for just five ticks, from 561 through 565. Both the interruption and the reopening occur at its west end. C6 against A3 clears the east end by 0.8353 mm at tick 549. Check both approaches when adding details to this shelter.
+
 ## Archive selection
 
 Use a separate output directory for each map. The Rime Ferry run checks the [Bellcord archive](../../verification/arda-worlds/bellcord/races.json). The Switchyard run checks the [Sunletter archive](../../verification/arda-worlds/sunletter/relay-races.json). The default Parallax run checks the [Highbeam archive](../../verification/arda-worlds/highbeam/dispatch-races.json).
@@ -374,3 +403,28 @@ In `comparison.json`, select `windowEdges` by `cyan`, `amber` and `cyanMark`. Th
 - C6 against A7 clears screen 18 on tick 280. The gap at wall 3 narrows to 24.15 mm on tick 285 and closes at 286. Sight returns past wall 5 on tick 1006. The early records use `otherClearanceMm` for wall 3.
 
 Across all 128 assignments, 42 have multiple windows. Only four first contacts follow deck entry and these are the only four that change when held. Each of the 32 starting poses checks four doors and three shelters. The four circuits include 32 routes and six crossings apiece. Both teams complete 41 patrol legs. Room observations cover two Classic and two Gun Game sessions.
+
+## Reading the Frostwheel files
+
+Choose a `windowEdges` row in `comparison.json` by `cyan`, `amber` and `cyanMark`. The `post` and `heldPost` entries share the gallery ticks across both assignments. Read `axis` before comparing `clearanceMm`. Horizontal rows measure the east end of each market wall. Vertical rows measure the tightest gap above the ramp or deck. The `clear` flag requires a clear torso line and a centred pulse both ways.
+
+- C7 to B against A2 to A first clears the market corner on tick 342. The deck interrupts sight at 382. Sight returns at 436, nineteen ticks before Cyan arrives. Reversing the marks moves those same three events to 511, 536 and 605. Here too sight returns nineteen ticks before entry. Holding Cyan at the first step changes the later clearance but preserves the windows.
+- C5 to B against A5 to A clears the deck by 0.4032 mm at 513. With marks reversed the deck still blocks the line at 513 and clears at 514.
+- C8 to B against A2 to A clears wall 29 by 0.467 mm on tick 494. Wall 27 clears by 24.086 mm on the same tick.
+
+All 128 assignments open before entry. Of these, 109 have two windows. The `-seats.json` files check both teams and both stances from each start. They record the directed sight and pulse matrices, eight door returns and three shelter returns per seat and a walk along the east side of the deck at x = 17.475 m in both directions. The separate `-returns.json` files cover four circuits of 28 routes and two patrols of eleven legs. The room test runs two Classic and two Gun Game sessions.
+
+### Testing the east lane exit
+
+The ordinary walking test covers the centre of the lane at x = 17.475 m. A separate regression stops each bot beside the deck and then asks it to leave. Run these commands after the two Frostwheel builds above.
+
+```powershell
+dotnet "$nav/bin-before/BotNavigationChecks.dll" --frostwheel-lane $prior "$nav/sealed/lane/before.json" known
+dotnet "$nav/bin-after/BotNavigationChecks.dll" --frostwheel-lane $next "$nav/sealed/lane/after.json" fixed
+```
+
+The `known` mode requires the historical failure on Petal. All 16 bots reach the last cell at (17.2, −14) within the steering tolerance of 75 mm. All except Amber seat 8 stop slightly east of its centre. Moving back toward the centre would bring their feet closer to the raised side of the deck. The planner cannot reach a starting cell and returns an empty plan on all 301 attempts over 120 seconds. The `exit` field records these attempts.
+
+The `retry` trial repeats the approach. After an empty plan it lets the planner start from the previous cell if that cell is within the arrival distance, on the same floor and occupiable. The bot stays at its actual position. This diagnostic recovers all 15 blocked exits. The two following legs use ordinary planning.
+
+The `fixed` mode requires all 16 Spokeline exits to succeed without empty plans or diagnostic intervention. Compare `approach` in the two reports to confirm both versions start each exit at the same feet. Compare `exit` in the corrected report with `retry` from Petal to see whether the live planner follows the successful diagnostic path.

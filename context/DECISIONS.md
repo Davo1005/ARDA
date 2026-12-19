@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Spokeline · Frostwheel
+
+The four moulds, blue coat and brass wheel tell one rescue story. Keep the signs on existing walls. Leave the market entrances, deck, Bicycle walk and player sounds as they were. The [photographs](../game/verification/arda-worlds/spokeline/index.html) compare both approaches at the same ticks.
+
+A bot arriving within 75 mm of a cell can sometimes walk out but cannot step back toward the deck. If ordinary anchoring fails, planning may reuse the nearest reached cell only on the same floor, with valid occupancy, a connected cell and a clear outward sweep. The bot stays at its actual position. [Previously](../game/verification/arda-worlds/spokeline/lane/before.json) 15 bots ran out of plans. [Now](../game/verification/arda-worlds/spokeline/lane/after.json) all 16 exit on the first plan.
+
+Keep the [eight-tick door discrepancy](../game/verification/arda-worlds/spokeline/motion/door-proof.json) separate from path planning. The stonework hides Cyan on both builds. Review it before [Spindle Quay](../game/verification/arda-worlds/spokeline/spindle-seed.json).
+
 ### Petal · Cloudbell Conservatory
 
 The machine seals the roof. Growers record the pressure spikes and mark the live line with a handprint. Use the gold hand and crossed dial as shape cues for the blue and red needles. The wheel repeats the actual three spokes on the brass stay. Keep the butterfly on the last existing opaque pane and the open bays clear. Fit the cabinet stamp between its dark slot and upper cap. Keep the original pressure controls, doors and saved Overflow walk.

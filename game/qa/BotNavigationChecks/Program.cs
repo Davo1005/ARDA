@@ -330,6 +330,12 @@ if (args is ["--frostwheel-return", var frostwheelBuild, var frostwheelReport])
     return 0;
 }
 
+if (args is ["--frostwheel-encounters", var frostwheelRooms, var frostwheelTimes])
+{
+    await EncounterChecks.Write(frostwheelRooms, frostwheelTimes, "montreal");
+    return 0;
+}
+
 if (args is ["--ink-return", var inkBuild, var inkReport])
 {
     await InkReturn.Write(inkBuild, inkReport);

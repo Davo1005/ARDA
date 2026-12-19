@@ -72,7 +72,7 @@ WALKS = {
                   ("Drying rack", [-15.9, 8.8]), ("Kiln courtyard", [-15.7, 13])],
     },
     "montreal": {
-        "label": "Bicycle walk", "start": [-3, -2],
+        "label": "Bicycle walk", "start": [-3, -2], "journal_city": "Montréal",
         "stops": [("Market aisle", [7, 0]), ("Workshop lane", [22.15, 3]),
                   ("Repair stand", [22.55, 10.5]), ("Delivery yard", [19.8, 18.6])],
     },
@@ -264,7 +264,9 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         # The arrow also allows backpedalling. Turn towards each subject
         # using normal controls before taking the arrival photograph.
         x, _, z = feet()
-        if world == "cloudbell-conservatory":
+        if world == "montreal":
+            tx, tz = [(6, -5.2), (22.1, 7.58), (22.15, 11.25), (16.7, 18.8)][index]
+        elif world == "cloudbell-conservatory":
             tx, tz = [(16.6, 19.1), (17.8, 27), (10, 27.97)][index]
         elif world == "rain-gardens":
             tx, tz = [(27.75, 17.8), (31.12, 12.06), (31.12, 16.11), (31.12, 20.16)][index]
@@ -346,10 +348,10 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         x, y, z = feet()
         assert abs(y - floor) <= .18 and math.dist((x, z), destination) < 1.7, (expected, x, y, z)
         positions.append([round(v, 3) for v in (x, y, z)])
-        if world in ("cloudbell-conservatory", "rain-gardens", "opal-viaduct", "cinder-library", "salt-archive"):
+        if world in ("montreal", "cloudbell-conservatory", "rain-gardens", "opal-viaduct", "cinder-library", "salt-archive"):
             face_stop(len(positions) - 1)
             assert feet() == [x, y, z]
-        if world in ("cloudbell-conservatory", "rain-gardens", "opal-viaduct", "cinder-library", "salt-archive") and evidence:
+        if world in ("montreal", "cloudbell-conservatory", "rain-gardens", "opal-viaduct", "cinder-library", "salt-archive") and evidence:
             evidence.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=evidence / f"checkpoint-{len(positions)}.jpg", quality=91)
 

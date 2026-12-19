@@ -44,6 +44,7 @@ internal static class EncounterChecks
         // Use the same three bots and clock across modes and publications.
         var label = sectorKey switch {
             "cloudbell-conservatory" => "Cloudbell Conservatory",
+            "montreal" => "Frostwheel",
             "marrakesh" => "Dyer’s Cut",
             "rain-gardens" => "Rain Gardens",
             "kiln-arcade" => "Kiln Arcade",

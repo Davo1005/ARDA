@@ -1,0 +1,2158 @@
+{
+  "sector": "Frostwheel",
+  "mapRevision": "e4b1ef8e9066266cad4aa468d4013e90042c125bf106ac6d4f4ae44d6f389c84",
+  "serverSha256": "fcde7ee4b390b45eac07d44bca4f94a101aa52acd90dc66a67278ec93bf50eab",
+  "tickRate": 60,
+  "stop": {
+    "x": 17.47,
+    "z": -14.05
+  },
+  "north": {
+    "x": 17.475,
+    "z": -8
+  },
+  "south": {
+    "x": 17.475,
+    "z": -18
+  },
+  "expectation": "known",
+  "limit": 7200,
+  "arrivedRadius": 0.075,
+  "blocked": 15,
+  "rescued": 15,
+  "controls": 16,
+  "method": "From each spawn, stop beside the eastern deck edge and request a new route north. The first exit uses the published bot planner. The second is a diagnostic. After an empty plan it may retry from the previous cell without moving the player. The last two legs request goals south and north using the published planner. Tick 0 is the first step.",
+  "trials": [
+    {
+      "team": "cyan",
+      "slot": 1,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": -6,
+          "z": -19
+        },
+        "end": {
+          "x": 17.228840396051304,
+          "z": -14.056597100379786
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 420,
+        "arrived": true,
+        "minX": -6,
+        "maxX": 17.228840396051304,
+        "maxY": 0
+      },
+      "offset": 0.06352165155122855,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.228840396051304,
+          "z": -14.056597100379786
+        },
+        "end": {
+          "x": 17.228840396051304,
+          "z": -14.056597100379786
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.228840396051304,
+        "maxX": 17.228840396051304,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.228840396051304,
+          "z": -14.056597100379786
+        },
+        "end": {
+          "x": 17.545769688598675,
+          "z": -8.003771794707554
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 95,
+        "arrived": true,
+        "minX": 17.20103008892513,
+        "maxX": 17.545769688598675,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545769688598675,
+          "z": -8.003771794707554
+        },
+        "end": {
+          "x": 17.145605930114186,
+          "z": -17.99751418233632
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206665268,
+        "maxX": 17.545769688598675,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.145605930114186,
+          "z": -17.99751418233632
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4
+      }
+    },
+    {
+      "team": "cyan",
+      "slot": 2,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": -8,
+          "z": -19
+        },
+        "end": {
+          "x": 17.229732499928996,
+          "z": -14.05596006116302
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 407,
+        "arrived": true,
+        "minX": -8,
+        "maxX": 17.229732499928996,
+        "maxY": 0
+      },
+      "offset": 0.06336836748249688,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229732499928996,
+          "z": -14.05596006116302
+        },
+        "end": {
+          "x": 17.229732499928996,
+          "z": -14.05596006116302
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.229732499928996,
+        "maxX": 17.229732499928996,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229732499928996,
+          "z": -14.05596006116302
+        },
+        "end": {
+          "x": 17.545767785184818,
+          "z": -8.003741654070463
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 95,
+        "arrived": true,
+        "minX": 17.201059199779305,
+        "maxX": 17.545767785184818,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545767785184818,
+          "z": -8.003741654070463
+        },
+        "end": {
+          "x": 17.145605930114176,
+          "z": -17.99751418233637
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206655505,
+        "maxX": 17.545767785184818,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.145605930114176,
+          "z": -17.99751418233637
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "cyan",
+      "slot": 3,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": -4,
+          "z": -19
+        },
+        "end": {
+          "x": 17.228840408102585,
+          "z": -14.0565971002931
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 400,
+        "arrived": true,
+        "minX": -4,
+        "maxX": 17.228840408102585,
+        "maxY": 0
+      },
+      "offset": 0.06352165694557166,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.228840408102585,
+          "z": -14.0565971002931
+        },
+        "end": {
+          "x": 17.228840408102585,
+          "z": -14.0565971002931
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.228840408102585,
+        "maxX": 17.228840408102585,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.228840408102585,
+          "z": -14.0565971002931
+        },
+        "end": {
+          "x": 17.5457696886086,
+          "z": -8.003771794710248
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 95,
+        "arrived": true,
+        "minX": 17.20103008935867,
+        "maxX": 17.5457696886086,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.5457696886086,
+          "z": -8.003771794710248
+        },
+        "end": {
+          "x": 17.145605930114186,
+          "z": -17.99751418233632
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206665268,
+        "maxX": 17.5457696886086,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.145605930114186,
+          "z": -17.99751418233632
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4
+      }
+    },
+    {
+      "team": "cyan",
+      "slot": 4,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": -10,
+          "z": -19
+        },
+        "end": {
+          "x": 17.228914840315404,
+          "z": -14.056589219520188
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 456,
+        "arrived": true,
+        "minX": -10,
+        "maxX": 17.228914840315404,
+        "maxY": 0
+      },
+      "offset": 0.06354846777357702,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.228914840315404,
+          "z": -14.056589219520188
+        },
+        "end": {
+          "x": 17.228914840315404,
+          "z": -14.056589219520188
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.228914840315404,
+        "maxX": 17.228914840315404,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.228914840315404,
+          "z": -14.056589219520188
+        },
+        "end": {
+          "x": 17.545769719810732,
+          "z": -8.003771458117948
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 95,
+        "arrived": true,
+        "minX": 17.201032733260313,
+        "maxX": 17.545769719810732,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545769719810732,
+          "z": -8.003771458117948
+        },
+        "end": {
+          "x": 17.145605930114186,
+          "z": -17.99751418233632
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206664788,
+        "maxX": 17.545769719810732,
+        "maxY": 1.4000000000000001
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.145605930114186,
+          "z": -17.99751418233632
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4
+      }
+    },
+    {
+      "team": "cyan",
+      "slot": 5,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": -6,
+          "z": -22
+        },
+        "end": {
+          "x": 17.22982973826589,
+          "z": -14.056083485750879
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 630,
+        "arrived": true,
+        "minX": -6,
+        "maxX": 17.22982973826589,
+        "maxY": 0
+      },
+      "offset": 0.06352299315193403,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22982973826589,
+          "z": -14.056083485750879
+        },
+        "end": {
+          "x": 17.22982973826589,
+          "z": -14.056083485750879
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.22982973826589,
+        "maxX": 17.22982973826589,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22982973826589,
+          "z": -14.056083485750879
+        },
+        "end": {
+          "x": 17.545768384744168,
+          "z": -8.003747658516097
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 95,
+        "arrived": true,
+        "minX": 17.201063281377557,
+        "maxX": 17.545768384744168,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545768384744168,
+          "z": -8.003747658516097
+        },
+        "end": {
+          "x": 17.145605930114176,
+          "z": -17.99751418233637
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206655892,
+        "maxX": 17.545768384744168,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.145605930114176,
+          "z": -17.99751418233637
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "cyan",
+      "slot": 6,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": -8,
+          "z": -22
+        },
+        "end": {
+          "x": 17.22991510384796,
+          "z": -14.05604172771976
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 664,
+        "arrived": true,
+        "minX": -8,
+        "maxX": 17.22991510384796,
+        "maxY": 0
+      },
+      "offset": 0.06352628341127889,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22991510384796,
+          "z": -14.05604172771976
+        },
+        "end": {
+          "x": 17.22991510384796,
+          "z": -14.05604172771976
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.22991510384796,
+        "maxX": 17.22991510384796,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22991510384796,
+          "z": -14.05604172771976
+        },
+        "end": {
+          "x": 17.545768278688296,
+          "z": -8.003745700007094
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 95,
+        "arrived": true,
+        "minX": 17.20106615095207,
+        "maxX": 17.545768278688296,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545768278688296,
+          "z": -8.003745700007094
+        },
+        "end": {
+          "x": 17.145605930114172,
+          "z": -17.99751418233637
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206655146,
+        "maxX": 17.545768278688296,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.145605930114172,
+          "z": -17.99751418233637
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "cyan",
+      "slot": 7,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": -4,
+          "z": -22
+        },
+        "end": {
+          "x": 17.229902836094865,
+          "z": -14.056042472794076
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 619,
+        "arrived": true,
+        "minX": -4,
+        "maxX": 17.229902836094865,
+        "maxY": 0
+      },
+      "offset": 0.06352116468855974,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229902836094865,
+          "z": -14.056042472794076
+        },
+        "end": {
+          "x": 17.229902836094865,
+          "z": -14.056042472794076
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.229902836094865,
+        "maxX": 17.229902836094865,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229902836094865,
+          "z": -14.056042472794076
+        },
+        "end": {
+          "x": 17.54576827178496,
+          "z": -8.003745728310834
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 95,
+        "arrived": true,
+        "minX": 17.201065713537005,
+        "maxX": 17.54576827178496,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.54576827178496,
+          "z": -8.003745728310834
+        },
+        "end": {
+          "x": 17.145605930114172,
+          "z": -17.99751418233637
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206655217,
+        "maxX": 17.54576827178496,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.145605930114172,
+          "z": -17.99751418233637
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "cyan",
+      "slot": 8,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": -10,
+          "z": -22
+        },
+        "end": {
+          "x": 17.22991249135012,
+          "z": -14.056042171447324
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 664,
+        "arrived": true,
+        "minX": -10,
+        "maxX": 17.22991249135012,
+        "maxY": 0
+      },
+      "offset": 0.06352544466040576,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22991249135012,
+          "z": -14.056042171447324
+        },
+        "end": {
+          "x": 17.22991249135012,
+          "z": -14.056042171447324
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.22991249135012,
+        "maxX": 17.22991249135012,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22991249135012,
+          "z": -14.056042171447324
+        },
+        "end": {
+          "x": 17.545768278421658,
+          "z": -8.003745719763447
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 95,
+        "arrived": true,
+        "minX": 17.201066059163047,
+        "maxX": 17.545768278421658,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545768278421658,
+          "z": -8.003745719763447
+        },
+        "end": {
+          "x": 17.145605930114172,
+          "z": -17.99751418233637
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37057420665516,
+        "maxX": 17.545768278421658,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.145605930114172,
+          "z": -17.99751418233637
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "amber",
+      "slot": 1,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": 13,
+          "z": 17
+        },
+        "end": {
+          "x": 17.229559182193935,
+          "z": -13.943988375505372
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 678,
+        "arrived": true,
+        "minX": 12.839122895378983,
+        "maxX": 17.229559182193935,
+        "maxY": 0
+      },
+      "offset": 0.0633328298002032,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229559182193935,
+          "z": -13.943988375505372
+        },
+        "end": {
+          "x": 17.229559182193935,
+          "z": -13.943988375505372
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.229559182193935,
+        "maxX": 17.229559182193935,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229559182193935,
+          "z": -13.943988375505372
+        },
+        "end": {
+          "x": 17.545733865664094,
+          "z": -8.0033821661494
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 94,
+        "arrived": true,
+        "minX": 17.201020024205945,
+        "maxX": 17.545733865664094,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545733865664094,
+          "z": -8.0033821661494
+        },
+        "end": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206620557,
+        "maxX": 17.545733865664094,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "amber",
+      "slot": 2,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": 11,
+          "z": 17
+        },
+        "end": {
+          "x": 17.230438481826248,
+          "z": -13.943186017987863
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 783,
+        "arrived": true,
+        "minX": 10.839122895378983,
+        "maxX": 17.230438481826248,
+        "maxY": 0
+      },
+      "offset": 0.0644540900793916,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.230438481826248,
+          "z": -13.943186017987863
+        },
+        "end": {
+          "x": 17.230438481826248,
+          "z": -13.943186017987863
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.230438481826248,
+        "maxX": 17.230438481826248,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.230438481826248,
+          "z": -13.943186017987863
+        },
+        "end": {
+          "x": 17.545733266921825,
+          "z": -8.003374540162275
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 94,
+        "arrived": true,
+        "minX": 17.201050153874462,
+        "maxX": 17.545733266921825,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545733266921825,
+          "z": -8.003374540162275
+        },
+        "end": {
+          "x": 17.145605930114165,
+          "z": -17.99751418233644
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37057420661899,
+        "maxX": 17.545733266921825,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.145605930114165,
+          "z": -17.99751418233644
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "amber",
+      "slot": 3,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": 15,
+          "z": 17
+        },
+        "end": {
+          "x": 17.22955697031025,
+          "z": -13.943987603684489
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 543,
+        "arrived": true,
+        "minX": 14.787727100457742,
+        "maxX": 17.22955697031025,
+        "maxY": 0
+      },
+      "offset": 0.0633324800945521,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22955697031025,
+          "z": -13.943987603684489
+        },
+        "end": {
+          "x": 17.22955697031025,
+          "z": -13.943987603684489
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.22955697031025,
+        "maxX": 17.22955697031025,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22955697031025,
+          "z": -13.943987603684489
+        },
+        "end": {
+          "x": 17.545733864619777,
+          "z": -8.003382160269144
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 94,
+        "arrived": true,
+        "minX": 17.20101994712595,
+        "maxX": 17.545733864619777,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545733864619777,
+          "z": -8.003382160269144
+        },
+        "end": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206620564,
+        "maxX": 17.545733864619777,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "amber",
+      "slot": 4,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": 17,
+          "z": 17
+        },
+        "end": {
+          "x": 17.229568839760503,
+          "z": -13.943989955211713
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 486,
+        "arrived": true,
+        "minX": 15.969443778599917,
+        "maxX": 17.229568839760503,
+        "maxY": 0
+      },
+      "offset": 0.06333594083905543,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229568839760503,
+          "z": -13.943989955211713
+        },
+        "end": {
+          "x": 17.229568839760503,
+          "z": -13.943989955211713
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.229568839760503,
+        "maxX": 17.229568839760503,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229568839760503,
+          "z": -13.943989955211713
+        },
+        "end": {
+          "x": 17.545733868611183,
+          "z": -8.003382175793933
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 94,
+        "arrived": true,
+        "minX": 17.20102035994407,
+        "maxX": 17.545733868611183,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545733868611183,
+          "z": -8.003382175793933
+        },
+        "end": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206620546,
+        "maxX": 17.545733868611183,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "amber",
+      "slot": 5,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": 13,
+          "z": 20
+        },
+        "end": {
+          "x": 17.229562067466173,
+          "z": -13.943989069114084
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 701,
+        "arrived": true,
+        "minX": 12.857888561535889,
+        "maxX": 17.229562067466173,
+        "maxY": 0
+      },
+      "offset": 0.06333356307347233,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229562067466173,
+          "z": -13.943989069114084
+        },
+        "end": {
+          "x": 17.229562067466173,
+          "z": -13.943989069114084
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.229562067466173,
+        "maxX": 17.229562067466173,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229562067466173,
+          "z": -13.943989069114084
+        },
+        "end": {
+          "x": 17.545733866744225,
+          "z": -8.003382171015502
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 94,
+        "arrived": true,
+        "minX": 17.201020124610544,
+        "maxX": 17.545733866744225,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545733866744225,
+          "z": -8.003382171015502
+        },
+        "end": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37057420662055,
+        "maxX": 17.545733866744225,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "amber",
+      "slot": 6,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": 15,
+          "z": 20
+        },
+        "end": {
+          "x": 17.22956469832265,
+          "z": -13.943989812494042
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 550,
+        "arrived": true,
+        "minX": 14.777898565779083,
+        "maxX": 17.22956469832265,
+        "maxY": 0
+      },
+      "offset": 0.06333413369867773,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22956469832265,
+          "z": -13.943989812494042
+        },
+        "end": {
+          "x": 17.22956469832265,
+          "z": -13.943989812494042
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.22956469832265,
+        "maxX": 17.22956469832265,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.22956469832265,
+          "z": -13.943989812494042
+        },
+        "end": {
+          "x": 17.545733867829096,
+          "z": -8.003382176445802
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 94,
+        "arrived": true,
+        "minX": 17.20102021621213,
+        "maxX": 17.545733867829096,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545733867829096,
+          "z": -8.003382176445802
+        },
+        "end": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37057420662055,
+        "maxX": 17.545733867829096,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "amber",
+      "slot": 7,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": 17,
+          "z": 20
+        },
+        "end": {
+          "x": 17.229532541848833,
+          "z": -13.944018200581771
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 488,
+        "arrived": true,
+        "minX": 15.969303528027078,
+        "maxX": 17.229532541848833,
+        "maxY": 0
+      },
+      "offset": 0.06329401941855092,
+      "canWalkToLastCell": false,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229532541848833,
+          "z": -13.944018200581771
+        },
+        "end": {
+          "x": 17.229532541848833,
+          "z": -13.944018200581771
+        },
+        "lastCell": null,
+        "plans": 301,
+        "emptyPlans": 301,
+        "anchorRetries": 0,
+        "lastTick": 7200,
+        "arrived": false,
+        "minX": 17.229532541848833,
+        "maxX": 17.229532541848833,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.229532541848833,
+          "z": -13.944018200581771
+        },
+        "end": {
+          "x": 17.54573388831318,
+          "z": -8.00338244557689
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 1,
+        "anchorRetries": 1,
+        "lastTick": 94,
+        "arrived": true,
+        "minX": 17.20101911354832,
+        "maxX": 17.54573388831318,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.54573388831318,
+          "z": -8.00338244557689
+        },
+        "end": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37057420662061,
+        "maxX": 17.54573388831318,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.14560593011417,
+          "z": -17.997514182336435
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4000000000000001
+      }
+    },
+    {
+      "team": "amber",
+      "slot": 8,
+      "approach": {
+        "goal": {
+          "x": 17.47,
+          "z": -14.05
+        },
+        "start": {
+          "x": 19,
+          "z": 20
+        },
+        "end": {
+          "x": 17.199920471629092,
+          "z": -13.942807377611862
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -14
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 461,
+        "arrived": true,
+        "minX": 17.169694037139582,
+        "maxX": 19,
+        "maxY": 0
+      },
+      "offset": 0.05719267768162222,
+      "canWalkToLastCell": true,
+      "exit": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.199920471629092,
+          "z": -13.942807377611862
+        },
+        "end": {
+          "x": 17.545728298768374,
+          "z": -8.003388401292206
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 94,
+        "arrived": true,
+        "minX": 17.199920471629092,
+        "maxX": 17.545728298768374,
+        "maxY": 0
+      },
+      "retry": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.199920471629092,
+          "z": -13.942807377611862
+        },
+        "end": {
+          "x": 17.545728298768374,
+          "z": -8.003388401292206
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 94,
+        "arrived": true,
+        "minX": 17.199920471629092,
+        "maxX": 17.545728298768374,
+        "maxY": 0
+      },
+      "southbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -18
+        },
+        "start": {
+          "x": 17.545728298768374,
+          "z": -8.003388401292206
+        },
+        "end": {
+          "x": 17.1456059301142,
+          "z": -17.99751418233612
+        },
+        "lastCell": {
+          "x": 17.2,
+          "z": -18
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.370574206665587,
+        "maxX": 17.545728298768374,
+        "maxY": 1.4
+      },
+      "northbound": {
+        "goal": {
+          "x": 17.475,
+          "z": -8
+        },
+        "start": {
+          "x": 17.1456059301142,
+          "z": -17.99751418233612
+        },
+        "end": {
+          "x": 17.54576565496823,
+          "z": -8.00267163106078
+        },
+        "lastCell": {
+          "x": 17.6,
+          "z": -8
+        },
+        "plans": 1,
+        "emptyPlans": 0,
+        "anchorRetries": 0,
+        "lastTick": 249,
+        "arrived": true,
+        "minX": 16.37051465254447,
+        "maxX": 17.54576565496823,
+        "maxY": 1.4
+      }
+    }
+  ]
+}

@@ -304,6 +304,7 @@ def check(browser, origin, width, height, output):
     for world, city, room_id in (("melbourne", "Melbourne", "book-exchange"),
                                  ("kiln-arcade", "Kiln Arcade", "mosaic-setters-workshop"),
                                  ("rain-gardens", "Rain Gardens", "seed-exchange"),
+                                 ("montreal", "Montreal", "atelier-du-velo"),
                                  ("cloudbell-conservatory", "Cloudbell Conservatory", "fern-nursery"),
                                  ("tideglass-works", "Tideglass Works", "float-gauging-channel")):
         page.route("**/api/arena?world=" + world, without_room(room_id))
@@ -314,7 +315,8 @@ def check(browser, origin, width, height, output):
         assert not guide.is_visible() and not page.locator("#station-walk-toggle").is_visible()
         journal("walks")
         assert action(world).count() == 0
-        expect(rows.filter(has_text=city)).to_contain_text("Unavailable in this edition")
+        journal_city = "Montréal" if world == "montreal" else city
+        expect(rows.filter(has_text=journal_city)).to_contain_text("Unavailable in this edition")
         journal("all")
         if world == "melbourne":
             assert page.locator('button[data-destination="melbourne"]').count() == 1
@@ -340,6 +342,7 @@ def check(browser, origin, width, height, output):
     assert page.locator("#journal-progress").inner_text() == "0/11"
 
     page.unroute("**/api/arena?world=melbourne")
+    page.unroute("**/api/arena?world=montreal")
     page.unroute("**/api/arena?world=rio-de-janeiro")
     start("melbourne", "Melbourne")
     expect(stop).to_contain_text("Bookbinder")
@@ -353,6 +356,7 @@ def check(browser, origin, width, height, output):
     start("seoul", "Seoul")
     expect(stop).to_have_text("Stop 1 of 4 · Paper hall")
     start("montreal", "Montreal")
+    photo("bicycle-walk")
     expect(stop).to_have_text("Stop 1 of 4 · Market aisle")
     start("gyumri", "Gyumri")
     expect(stop).to_have_text("Stop 1 of 3 · Carriage arch")

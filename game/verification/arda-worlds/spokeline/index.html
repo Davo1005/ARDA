@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spokeline · Frostwheel</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 4vw 4em;max-width:1170px;background:#0c2035;color:#fff5df;font:16px/1.52 system-ui,sans-serif}a{color:#b5ddf2;text-underline-offset:4px}header,nav,.row{display:flex;align-items:center;gap:.58rem;flex-wrap:wrap}header{padding:1.4rem 0;border-bottom:1px solid #42616c;justify-content:space-between}header b,.tag,#state{font:700 .85rem/1.55 monospace;color:#f6c56c;letter-spacing:.06em}nav{gap:1.2em}article{margin:3rem 0}h1,h2{line-height:1.06;letter-spacing:-.04em;margin:.7rem 0}h1{font-size:clamp(2.1rem,6vw,4.8rem)}h2{font-size:clamp(1.75rem,4vw,2.8rem)}p{max-width:66ch;color:#c8d7d8;margin:.7em 0 1.2em}select,button{font:inherit;font-size:.91rem;min-height:44px;padding:.6rem .85rem;border:1px solid #5f7e83;border-radius:.45rem;color:#faf2df;background:#143e42;max-width:100%;cursor:pointer}button[aria-pressed=true]{background:#91f2e2;color:#12242b;border-color:transparent}button:hover,select:hover{border-color:#fff}input{accent-color:#ffc75e;margin:0;min-width:3em;flex:1}label{font-size:.87rem;color:#dfeeed}.compare{aspect-ratio:16/9;position:relative;overflow:hidden;isolation:isolate;background:#122932;border-radius:.4rem;margin:.9em 0 .35em}.compare img{position:absolute;width:200.3125%;height:111.11112%;top:-11.11111%;left:0}.compare img:last-of-type{right:0;left:auto;clip-path:inset(0 0 0 calc(50.078% + var(--split,33) * .49922%))}#seam{position:absolute;inset:0 auto 0 calc(var(--split,33)*1%);border-left:2px solid #fff5d1;box-shadow:0 0 4px #13202c}.compare span{position:absolute;background:#071920e6;color:#fff1ce;border-radius:.28rem;padding:.35rem .65rem;top:10px;font:700 .75rem monospace}.tag{display:block}#left{left:10px}#right{right:10px}section{padding:2.4rem 0;border-top:1px solid #39565e}#trial{max-width:100%;display:block;margin:auto;border-radius:.45em;max-height:66vh}#tick button{display:grid;min-width:4rem;padding:.6em}#tick small{font-size:.75rem}#tick button[aria-pressed=false][data-open=true]{background:#215347}#tick{margin-top:1em}#caption{margin:.5em 0}#pair{max-width:100%;width:100%;height:auto;border-radius:.3rem;margin-top:1em}.dual{display:grid;grid-template-columns:1.08fr 1fr;gap:1.2em;align-items:center;margin-top:.9em}.dual>*{min-width:0}#state{display:block;margin:.7em 0 0}#state[data-open=true]{color:#94edcc}#grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}#grid>*{padding:.34em 0;text-align:center;font:600 clamp(.64rem,1.4vw,.9rem) monospace;border-radius:.23em}#grid button{color:#c6f1eb;background:#163940;min-height:2.6em;border:1px solid transparent}#grid button.late{color:#fed5a1;background:#502f24}#grid button[aria-pressed=true],#grid button:hover{border:1px solid #fff3ac}details{padding:1rem 0}summary{cursor:pointer}#race{min-height:3em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #abfadc;outline-offset:2px}header b::before{content:"";display:inline-block;vertical-align:middle;margin-right:.65em;width:1.7em;height:1.7em;border:3px solid #fff5df;border-radius:50%;border-color:#edbb5b;background:linear-gradient(#ffeac4,#ffeac4) center/22% 72% no-repeat,linear-gradient(#ffeac4,#ffeac4) center/72% 22% no-repeat,#153453}#preview{display:block;width:100%;height:auto;border-radius:.3em;margin:.9em 0}#caption{min-height:3em}#offset img{display:block;width:100%;margin-top:.5em;border-radius:.35rem}#offset b{font-size:.92rem}#pose{min-width:13rem}#detail{font-size:.94rem;margin-bottom:0}#tick button{flex:1}#tick{gap:6px}@media(max-width:460px){#pose{width:100%}#engine{flex:1}#next,#prev{width:44px}}@media(max-width:700px){.dual{grid-template-columns:1fr}nav{gap:1em;font-size:.9rem}article{margin:2rem 0}select,button{font-size:.82rem;padding:.52rem .63rem}.row{gap:.38rem}.compare span{top:5px;font-size:.65rem}#left{left:5px}#right{right:5px}}
+</style>
+<header><b>ARDA &nbsp; / &nbsp; SPOKELINE</b><nav><a href="#mural">Photos</a><a href="#sight">Sight</a><a href="#story">Story</a><a href="#worlds">24 maps</a></nav></header>
+<article id="mural">
+<span class="tag">FROSTWHEEL &nbsp; / &nbsp; NIGHT SHIFT</span>
+<h1>Find the medics</h1>
+<p>The crew jammed the AI press to save a friend. Slide across the bakery wall to see who carried the stretcher. Follow the brass wheel back to the market.</p>
+<div class="row"><select aria-label="View or runner" id="pose"></select><select aria-label="Renderer" id="engine"><option>WebGL</option><option>Canvas</option></select><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></div>
+<div class="compare" id="compare"><img id="prior" alt="Before the market rescue signs"><img id="new" alt="After the market rescue signs"><i id="seam"></i><span id="left">BEFORE</span><span id="right">AFTER</span></div>
+<div class="row"><button id="was">Before</button><input type="range" min="0" max="100" value="19" id="split" aria-label="Position of before and after divider"><button id="now">After</button></div>
+<p id="detail" aria-live="polite"></p>
+</article>
+<section id="sight">
+<span class="tag">GALLERY &nbsp; / &nbsp; 60 TICKS PER SECOND</span>
+<h2>Between the walls</h2>
+<p>Cyan 7 and Amber 2 can reach each other with a centre shot 113 ticks before the first runner reaches the deck. The deck then cuts off that shot. Swap destinations to see the same opening from the other side.</p>
+<div class="row">
+<select id="run" aria-label="Starting seats"><option value="c7a2">Cyan 7 / Amber 2</option><option value="c5a5">Cyan 5 / Amber 5</option><option value="c8a2">Cyan 8 / Amber 2</option></select>
+<select id="seat" aria-label="Camera"><option value="cyan">Cyan view</option><option value="amber">Amber view</option></select>
+<select id="route" aria-label="Route"><option value="ab">Cyan → A</option><option value="ba">Cyan → B</option></select></div>
+<div id="tick" class="row"></div>
+<div><output id="state" aria-live="polite"></output><p id="caption"></p><img id="preview" alt="The selected tick in both releases"><a href="#mural">Compare with the slider ↑</a></div>
+</section>
+<section id="offset">
+<span class="tag">CYAN 7 &nbsp; / &nbsp; AMBER 2</span>
+<h2>What Amber can see</h2>
+<p>The shot opens 169 ticks earlier when Cyan runs to B. At tick 342, the market doorway still hides Cyan in Amber’s view in both editions. The first visible pixels arrive at tick 350. Each picture opens the full comparison.</p>
+<div class="row"><select id="moment" aria-label="Moment"><option value="511-342">First clear shot</option><option value="536-382">Deck interrupts</option><option value="605-436">Clear again</option></select></div>
+<div class="dual"><div><b id="abLabel"></b><a id="abFull"><img id="ab" alt="Amber facing Cyan on route A"></a></div>
+<div><b id="baLabel"></b><a id="baFull"><img id="ba" alt="Amber facing Cyan on route B"></a></div></div>
+</section>
+<section id="story"><span class="tag">EXPLORE &nbsp; / &nbsp; FIND THE MEDICS</span><h2>Who led the stretcher?</h2>
+<div class="dual"><a id="full"><img id="trial" alt="Explore the market"></a><div class="dual"><a id="full"><img id="trial" alt="Explore the glasshouse"></a>
+<div><div class="row"><select id="size" aria-label="Screen"><option value="1120">Desktop</option><option value="320">Touch</option></select><button id="restart">Start over</button></div><p id="hint" aria-live="polite"></p><div id="answers" class="row"></div></div></div>
+</section>
+<section id="worlds"><span class="tag">3,072 STARTS &nbsp; / &nbsp; 24 WORLDS</span><h2>Which team sees the crossing?</h2>
+<p>Cyan starts run down the rows. Amber starts run across the columns. Each cell gives the first tick when a centre shot reaches the opponent. Amber cells open after the earlier runner reaches the deck. Pick a cell to see the timing.</p>
+<div class="row"><select id="world" aria-label="Map"></select><select id="marks" aria-label="Cyan destination"><option value="A">Cyan → A</option><option value="B">Cyan → B</option></select><button id="reverse" aria-pressed="false">Other side</button></div>
+<div class="dual"><div><div id="grid"></div></div><div><b id="wname"></b><p id="race" aria-live="polite"></p><a id="pairLink"><img id="pair" alt="Both releases at the crossing"></a></div></div>
+</section>
+<footer><a href="README.md">Review notes</a> · <a href="art/spokeline.json">96 pairs</a> · <a href="motion/spokeline-sight.json">Actor checks</a> · <a href="spindle-seed.json">Spindle Quay</a></footer>
+<script>
+const data={"art":{"bakery":{"site":"medics"},"bakery-side":{"site":"wheels"},"bakery-west":{"site":"wheels"},"bakery-near":{"site":"wheels"},"street":{"site":"medics"},"market-east":{"site":"press"},"market-south":{"site":"signets"},"market-grille":{"site":"signets"},"market-north":{"site":"north"},"north-west":{"site":"north"},"deck-north":{"site":"signets"},"alley":{"site":"signets"},"ab-c7a2-c7-aim-510":{"tick":510,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":[29],"axis":"horizontal","block":29,"side":"east","clear":false,"clearanceMm":-16.0522,"otherBlock":27,"otherSide":"east","otherClearanceMm":21.8892,"cyanFaces":[29],"amberFaces":[29],"cyan":7,"amber":2},"ab-c7a2-c7-aim-511":{"tick":511,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"horizontal","block":29,"side":"east","clear":true,"clearanceMm":2.2523,"otherBlock":27,"otherSide":"east","otherClearanceMm":40.3866,"cyanFaces":[],"amberFaces":[],"cyan":7,"amber":2},"ab-c7a2-c7-aim-535":{"tick":535,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"north ramp","x":14.55,"z":-11.717744,"clear":true,"clearanceMm":141.1817,"cyan":7,"amber":2},"ab-c7a2-c7-aim-536":{"tick":536,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":14.55,"z":-12.347516,"clear":false,"clearanceMm":-190.0,"cyan":7,"amber":2},"ab-c7a2-c7-aim-604":{"tick":604,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":15.601205,"z":-12.25,"clear":false,"clearanceMm":-5.6526,"cyan":7,"amber":2},"ab-c7a2-c7-aim-605":{"tick":605,"assignment":"ab","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"deck","x":15.608842,"z":-12.25,"clear":true,"clearanceMm":1.6155,"cyan":7,"amber":2},"ab-c7a2-a2-aim-510":{"tick":510,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":[29],"axis":"horizontal","block":29,"side":"east","clear":false,"clearanceMm":-16.0522,"otherBlock":27,"otherSide":"east","otherClearanceMm":21.8892,"cyanFaces":[29],"amberFaces":[29],"cyan":7,"amber":2},"ab-c7a2-a2-aim-511":{"tick":511,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"horizontal","block":29,"side":"east","clear":true,"clearanceMm":2.2523,"otherBlock":27,"otherSide":"east","otherClearanceMm":40.3866,"cyanFaces":[],"amberFaces":[],"cyan":7,"amber":2},"ab-c7a2-a2-aim-535":{"tick":535,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"north ramp","x":14.55,"z":-11.717744,"clear":true,"clearanceMm":141.1817,"cyan":7,"amber":2},"ab-c7a2-a2-aim-536":{"tick":536,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":14.55,"z":-12.347516,"clear":false,"clearanceMm":-190.0,"cyan":7,"amber":2},"ab-c7a2-a2-aim-604":{"tick":604,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":15.601205,"z":-12.25,"clear":false,"clearanceMm":-5.6526,"cyan":7,"amber":2},"ab-c7a2-a2-aim-605":{"tick":605,"assignment":"ab","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"deck","x":15.608842,"z":-12.25,"clear":true,"clearanceMm":1.6155,"cyan":7,"amber":2},"ba-c5a5-c5-aim-512":{"tick":512,"assignment":"ba","seat":"c5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":15.33614,"z":-14.75,"clear":false,"clearanceMm":-36.7335,"cyan":5,"amber":5},"ba-c5a5-c5-aim-513":{"tick":513,"assignment":"ba","seat":"c5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"deck","x":15.335497,"z":-14.75,"clear":true,"clearanceMm":0.4032,"cyan":5,"amber":5},"ba-c5a5-c5-aim-514":{"tick":514,"assignment":"ba","seat":"c5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"deck","x":15.335153,"z":-14.75,"clear":true,"clearanceMm":35.657,"cyan":5,"amber":5},"ba-c5a5-a5-aim-512":{"tick":512,"assignment":"ba","seat":"a5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":15.33614,"z":-14.75,"clear":false,"clearanceMm":-36.7335,"cyan":5,"amber":5},"ba-c5a5-a5-aim-513":{"tick":513,"assignment":"ba","seat":"a5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"deck","x":15.335497,"z":-14.75,"clear":true,"clearanceMm":0.4032,"cyan":5,"amber":5},"ba-c5a5-a5-aim-514":{"tick":514,"assignment":"ba","seat":"a5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"deck","x":15.335153,"z":-14.75,"clear":true,"clearanceMm":35.657,"cyan":5,"amber":5},"ba-c7a2-c7-aim-341":{"tick":341,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":[27],"axis":"horizontal","block":27,"side":"east","clear":false,"clearanceMm":-12.0425,"otherBlock":29,"otherSide":"east","otherClearanceMm":0.404,"cyanFaces":[27],"amberFaces":[27],"cyan":7,"amber":2},"ba-c7a2-c7-aim-342":{"tick":342,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"horizontal","block":27,"side":"east","clear":true,"clearanceMm":6.6644,"otherBlock":29,"otherSide":"east","otherClearanceMm":19.3861,"cyanFaces":[],"amberFaces":[],"cyan":7,"amber":2},"ba-c7a2-c7-aim-381":{"tick":381,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"north ramp","x":14.55,"z":-10.53368,"clear":true,"clearanceMm":877.9327,"cyan":7,"amber":2},"ba-c7a2-c7-aim-382":{"tick":382,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":14.55,"z":-12.360752,"clear":false,"clearanceMm":-190.0,"cyan":7,"amber":2},"ba-c7a2-c7-aim-435":{"tick":435,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":15.537559,"z":-12.25,"clear":false,"clearanceMm":-47.6031,"cyan":7,"amber":2},"ba-c7a2-c7-aim-436":{"tick":436,"assignment":"ba","seat":"c7","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"deck","x":15.53821,"z":-12.25,"clear":true,"clearanceMm":2.3788,"cyan":7,"amber":2},"ba-c7a2-a2-aim-341":{"tick":341,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":[27],"axis":"horizontal","block":27,"side":"east","clear":false,"clearanceMm":-12.0425,"otherBlock":29,"otherSide":"east","otherClearanceMm":0.404,"cyanFaces":[27],"amberFaces":[27],"cyan":7,"amber":2},"ba-c7a2-a2-aim-342":{"tick":342,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"horizontal","block":27,"side":"east","clear":true,"clearanceMm":6.6644,"otherBlock":29,"otherSide":"east","otherClearanceMm":19.3861,"cyanFaces":[],"amberFaces":[],"cyan":7,"amber":2},"ba-c7a2-a2-aim-381":{"tick":381,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"north ramp","x":14.55,"z":-10.53368,"clear":true,"clearanceMm":877.9327,"cyan":7,"amber":2},"ba-c7a2-a2-aim-382":{"tick":382,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":14.55,"z":-12.360752,"clear":false,"clearanceMm":-190.0,"cyan":7,"amber":2},"ba-c7a2-a2-aim-435":{"tick":435,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":false,"sight":false,"hit":["deck"],"axis":"vertical","edge":"deck","x":15.537559,"z":-12.25,"clear":false,"clearanceMm":-47.6031,"cyan":7,"amber":2},"ba-c7a2-a2-aim-436":{"tick":436,"assignment":"ba","seat":"a2","pair":"c7a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"vertical","edge":"deck","x":15.53821,"z":-12.25,"clear":true,"clearanceMm":2.3788,"cyan":7,"amber":2},"ba-c8a2-c8-aim-493":{"tick":493,"assignment":"ba","seat":"c8","pair":"c8a2","held":false,"pulse":false,"sight":false,"hit":[29],"axis":"horizontal","block":29,"side":"east","clear":false,"clearanceMm":-40.9692,"otherBlock":27,"otherSide":"east","otherClearanceMm":-16.369,"cyanFaces":[29],"amberFaces":[27],"cyan":8,"amber":2},"ba-c8a2-c8-aim-494":{"tick":494,"assignment":"ba","seat":"c8","pair":"c8a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"horizontal","block":29,"side":"east","clear":true,"clearanceMm":0.4672,"otherBlock":27,"otherSide":"east","otherClearanceMm":24.0856,"cyanFaces":[],"amberFaces":[],"cyan":8,"amber":2},"ba-c8a2-c8-aim-495":{"tick":495,"assignment":"ba","seat":"c8","pair":"c8a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"horizontal","block":29,"side":"east","clear":true,"clearanceMm":38.2936,"otherBlock":27,"otherSide":"east","otherClearanceMm":61.041,"cyanFaces":[],"amberFaces":[],"cyan":8,"amber":2},"ba-c8a2-a2-aim-493":{"tick":493,"assignment":"ba","seat":"a2","pair":"c8a2","held":false,"pulse":false,"sight":false,"hit":[27],"axis":"horizontal","block":29,"side":"east","clear":false,"clearanceMm":-40.9692,"otherBlock":27,"otherSide":"east","otherClearanceMm":-16.369,"cyanFaces":[29],"amberFaces":[27],"cyan":8,"amber":2},"ba-c8a2-a2-aim-494":{"tick":494,"assignment":"ba","seat":"a2","pair":"c8a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"horizontal","block":29,"side":"east","clear":true,"clearanceMm":0.4672,"otherBlock":27,"otherSide":"east","otherClearanceMm":24.0856,"cyanFaces":[],"amberFaces":[],"cyan":8,"amber":2},"ba-c8a2-a2-aim-495":{"tick":495,"assignment":"ba","seat":"a2","pair":"c8a2","held":false,"pulse":true,"sight":true,"hit":[],"axis":"horizontal","block":29,"side":"east","clear":true,"clearanceMm":38.2936,"otherBlock":27,"otherSide":"east","otherClearanceMm":61.041,"cyanFaces":[],"amberFaces":[],"cyan":8,"amber":2}},"worlds":[{"name":"Switchyard","key":"depot","photos":["crossing-01.jpg","return-01.jpg"],"entry":{"A":[[196,110,196,196,196,196,196,196],[209,110,209,209,209,209,209,209],[237,110,237,237,237,237,237,237],[239,110,284,306,267,306,306,306],[239,110,284,340,267,433,433,328],[239,110,284,340,267,461,478,328],[239,110,284,340,267,461,505,328],[239,110,284,311,267,311,311,311]],"B":[[195,109,195,195,195,195,195,195],[208,109,208,208,208,208,208,208],[236,109,236,236,236,236,236,236],[238,109,283,305,266,305,305,305],[238,109,283,339,266,432,432,327],[238,109,283,339,266,460,477,327],[238,109,283,339,266,460,544,327],[238,109,283,310,266,310,310,310]]},"contact":{"A":[[50,138,58,43,60,39,115,50],[132,86,137,14,3,163,353,139],[84,179,84,178,106,178,120,86],[130,19,80,161,123,180,353,135],[375,375,375,375,375,375,59,375],[204,106,204,68,205,115,355,200],[89,514,105,514,514,514,119,514],[253,157,254,21,254,102,353,152]],"B":[[50,135,58,43,60,39,115,50],[132,86,137,14,3,163,340,139],[84,175,84,178,106,178,120,86],[130,19,80,161,123,180,340,135],[371,371,371,371,371,375,59,371],[204,106,204,68,205,115,355,200],[89,121,105,511,511,511,119,511],[251,120,254,21,254,102,340,152]]}},{"name":"Parallax","key":"observatory","photos":["crossing-02.jpg","return-02.jpg"],"entry":{"A":[[397,316,397,126,397,250,397,397],[295,295,295,126,295,250,295,295],[422,316,473,126,513,250,513,487],[169,169,169,126,169,169,169,169],[422,316,473,126,580,250,580,487],[262,262,262,126,262,250,262,262],[422,316,473,126,673,250,685,487],[422,316,473,126,491,250,491,487]],"B":[[414,315,414,125,414,249,414,414],[293,293,293,125,293,249,293,293],[421,315,511,125,511,249,511,486],[169,169,169,125,169,169,169,169],[421,315,529,125,553,249,553,486],[262,262,262,125,262,249,262,262],[421,315,529,125,580,249,597,486],[421,315,491,125,491,249,491,486]]},"contact":{"A":[[44,297,123,295,465,295,540,55],[336,226,381,123,465,223,540,273],[112,414,179,414,280,414,314,115],[335,162,381,31,465,33,540,180],[195,483,216,483,22,483,70,484],[335,160,381,63,465,58,540,163],[195,592,223,592,292,592,114,592],[44,362,172,210,491,246,540,55]],"B":[[44,297,123,292,486,292,497,55],[334,226,415,123,486,223,497,273],[112,411,179,411,280,411,314,115],[333,162,415,31,486,33,497,177],[195,453,216,453,22,453,70,458],[333,160,415,63,486,58,497,163],[195,594,223,594,292,594,114,594],[44,359,172,185,491,246,501,55]]}},{"name":"Breakwater","key":"harbor","photos":["crossing-03.jpg","return-03.jpg"],"entry":{"A":[[243,243,243,243,243,243,243,243],[271,355,267,355,355,355,355,266],[271,301,267,301,301,301,301,266],[271,428,267,462,355,462,462,266],[271,377,267,377,355,377,377,266],[271,428,267,533,355,631,540,266],[271,428,267,488,355,488,488,266],[271,378,267,378,355,378,378,266]],"B":[[242,242,242,242,242,242,242,242],[244,354,266,354,354,354,354,265],[244,300,266,300,300,300,300,265],[244,409,266,461,354,461,461,265],[244,376,266,376,354,376,376,265],[244,409,266,533,354,630,484,265],[244,409,266,487,354,487,484,265],[244,377,266,377,354,377,377,265]]},"contact":{"A":[[101,53,47,172,112,105,147,66],[130,104,5,260,62,208,146,71],[40,5,42,129,131,312,107,127],[132,109,87,58,77,276,143,94],[58,47,59,137,124,358,206,141],[254,294,249,129,289,450,271,249],[277,130,103,275,165,405,101,17],[131,105,56,280,112,234,144,67]],"B":[[101,53,47,172,112,105,147,66],[130,104,5,260,62,208,146,71],[40,5,42,129,131,304,107,127],[132,109,87,58,77,276,143,94],[58,47,59,137,124,358,254,141],[245,294,249,129,289,450,223,249],[275,130,103,275,165,405,101,17],[131,105,56,280,112,234,144,67]]}},{"name":"Kiln Arcade","key":"kiln-arcade","photos":["crossing-04.jpg","return-04.jpg"],"entry":{"A":[[504,642,642,635,642,603,642,642],[504,748,907,635,929,603,929,929],[504,748,759,635,759,603,759,759],[504,748,907,635,1077,603,1121,1075],[504,577,577,577,577,577,577,577],[504,748,907,635,1077,603,1197,1075],[460,460,460,460,460,460,460,460],[504,748,907,635,1077,603,1085,1075]],"B":[[651,651,651,635,651,568,651,651],[658,714,929,635,929,568,929,929],[658,714,724,635,724,568,724,724],[658,714,930,635,1034,568,1100,1075],[577,577,577,577,577,568,577,577],[658,714,930,635,1034,568,1197,1075],[460,460,460,460,460,460,460,460],[658,714,930,635,1034,568,1085,1075]]},"contact":{"A":[[214,214,335,213,515,212,678,404],[388,422,150,400,179,394,724,147],[234,240,361,233,519,194,685,445],[490,574,579,543,213,503,334,207],[196,206,326,157,513,155,678,404],[529,663,667,659,18,659,32,671],[195,205,323,37,468,15,678,388],[20,518,112,488,172,366,731,20]],"B":[[233,214,389,213,590,212,631,409],[420,422,150,400,206,394,645,147],[238,240,392,233,591,194,636,445],[543,574,207,543,258,503,334,207],[231,206,387,157,586,155,619,404],[660,663,668,657,18,545,32,671],[231,205,384,37,584,15,619,388],[20,518,112,488,152,366,684,20]]}},{"name":"Rain Gardens","key":"rain-gardens","photos":["crossing-05.jpg","return-05.jpg"],"entry":{"A":[[563,563,563,563,532,563,563,563],[707,707,707,652,532,707,707,661],[762,762,762,652,532,762,724,661],[838,838,838,652,532,838,724,661],[983,983,917,652,532,882,724,661],[836,836,836,652,532,836,724,661],[1140,1069,917,652,532,882,724,661],[943,943,917,652,532,882,724,661]],"B":[[563,563,563,563,563,563,563,563],[707,707,707,707,707,707,607,625],[762,762,762,762,762,762,607,625],[838,838,838,838,783,838,607,625],[983,983,983,889,783,927,607,625],[836,836,836,836,783,836,607,625],[1115,1150,999,889,783,927,607,625],[943,943,943,889,783,927,607,625]]},"contact":{"A":[[172,167,277,276,160,276,123,159],[169,162,214,381,150,382,80,149],[371,370,299,308,261,305,164,189],[106,79,307,43,212,303,200,201],[461,472,378,411,251,400,122,194],[248,205,197,145,89,192,44,87],[394,397,363,379,215,373,114,188],[443,454,353,394,73,365,424,50]],"B":[[172,167,277,277,168,277,153,176],[169,162,214,380,156,385,102,167],[374,371,299,303,237,368,184,255],[106,79,307,40,249,307,200,244],[491,546,370,364,240,458,191,251],[248,205,197,198,99,194,51,91],[432,416,359,353,233,388,184,245],[459,550,349,337,72,440,270,82]]}},{"name":"Salt Archive","key":"salt-archive","photos":["crossing-06.jpg","return-06.jpg"],"entry":{"A":[[288,239,288,288,288,288,288,288],[317,239,317,317,317,317,317,317],[361,239,563,377,600,567,600,501],[361,239,531,377,531,531,531,501],[361,239,563,377,685,567,635,501],[361,239,412,377,412,412,412,412],[361,239,563,377,685,567,635,501],[361,239,501,377,501,501,501,501]],"B":[[288,239,288,288,288,288,288,288],[361,239,373,373,373,373,373,373],[361,239,582,417,609,532,609,479],[361,239,531,417,531,531,531,479],[361,239,582,417,624,532,690,479],[361,239,412,412,412,412,412,412],[361,239,582,417,624,532,691,479],[361,239,501,417,501,501,501,479]]},"contact":{"A":[[94,63,221,128,230,116,161,109],[91,10,18,125,237,91,165,33],[128,52,242,136,305,152,288,149],[34,5,272,262,271,266,268,264],[94,12,236,323,255,365,236,19],[110,49,223,137,240,133,142,124],[40,6,404,130,407,114,181,26],[102,30,226,138,243,121,179,19]],"B":[[94,63,250,128,230,116,161,109],[91,10,18,123,237,91,157,33],[128,52,293,136,305,152,288,149],[34,5,278,263,271,266,268,264],[94,12,413,326,255,365,236,19],[110,49,277,137,240,133,142,124],[40,6,414,130,407,114,181,26],[102,30,278,138,243,121,179,19]]}},{"name":"Tideglass Works","key":"tideglass-works","photos":["crossing-07.jpg","return-07.jpg"],"entry":{"A":[[527,668,790,804,879,840,1136,1013],[527,668,790,804,879,840,993,993],[527,668,790,804,879,840,938,938],[527,668,790,804,879,840,923,923],[527,668,790,803,803,803,803,803],[527,668,790,804,879,840,892,892],[527,564,564,564,564,564,564,564],[527,614,614,614,614,614,614,614]],"B":[[527,668,790,756,879,833,1002,1002],[527,668,790,756,879,833,1064,1013],[527,668,790,756,879,833,977,977],[527,668,790,756,879,833,993,993],[527,668,676,676,676,676,676,676],[527,668,790,756,879,833,909,909],[527,619,619,619,619,619,619,619],[527,626,626,626,626,626,626,626]]},"contact":{"A":[[207,199,266,66,480,68,598,261],[202,193,254,39,468,14,468,255],[191,177,233,28,360,155,336,249],[202,191,258,31,476,156,616,255],[224,109,254,23,269,142,267,201],[200,190,255,28,442,155,551,253],[136,107,113,98,116,87,111,81],[186,173,201,21,212,89,208,99]],"B":[[206,197,260,58,447,63,557,258],[205,195,263,41,480,14,600,258],[194,181,244,28,433,114,444,251],[196,183,243,29,427,115,427,250],[147,109,115,22,138,91,113,94],[200,189,256,28,463,155,543,254],[142,92,110,98,111,87,97,79],[204,113,216,22,233,99,220,154]]}},{"name":"Reedline Conservatory","key":"reedline-conservatory","photos":["crossing-08.jpg","return-08.jpg"],"entry":{"A":[[536,768,639,767,710,953,748,953],[536,755,639,755,710,755,748,755],[536,768,639,767,710,861,748,861],[536,684,639,684,684,684,684,684],[536,768,639,767,710,833,748,833],[536,594,594,594,594,594,594,594],[536,768,639,767,710,817,748,817],[536,674,639,674,674,674,674,674]],"B":[[536,787,639,767,710,985,729,985],[536,749,639,749,710,749,729,749],[536,787,639,767,710,841,729,841],[536,596,596,596,596,596,596,596],[536,787,639,767,710,840,729,840],[536,659,639,659,659,659,659,659],[536,787,639,767,710,839,729,839],[536,646,639,646,646,646,646,646]]},"contact":{"A":[[148,196,281,388,207,431,284,185],[130,134,210,400,59,249,131,114],[186,190,249,376,188,392,241,365],[167,192,160,395,223,395,46,26],[136,144,226,541,117,543,137,148],[104,90,45,367,53,140,27,60],[132,137,387,556,50,348,120,115],[486,494,133,500,496,156,86,135]],"B":[[148,196,281,388,207,431,284,185],[130,134,206,349,59,239,131,114],[186,190,249,376,188,392,241,365],[167,192,160,369,223,368,46,26],[136,144,226,559,117,572,137,148],[104,90,45,372,53,140,27,60],[132,137,387,551,50,348,120,115],[429,437,133,441,439,442,86,135]]}},{"name":"Opal Viaduct","key":"opal-viaduct","photos":["crossing-09.jpg","return-09.jpg"],"entry":{"A":[[791,891,918,852,918,748,918,918],[791,891,972,852,1018,748,1018,982],[791,827,827,827,827,748,827,827],[791,891,972,852,1019,748,1019,982],[778,778,778,778,778,748,778,778],[791,891,972,852,1305,748,1305,982],[791,795,795,795,795,748,795,795],[791,891,972,852,989,748,989,982]],"B":[[797,909,918,825,918,748,918,918],[797,909,1018,825,1018,748,1018,986],[797,827,827,825,827,748,827,827],[797,909,1036,825,1054,748,1054,986],[778,778,778,778,778,748,778,778],[797,909,1036,825,1305,748,1305,986],[795,795,795,795,795,748,795,795],[797,909,989,825,989,748,989,986]]},"contact":{"A":[[151,366,153,435,564,433,720,152],[31,20,110,282,567,343,725,39],[280,281,427,244,563,186,671,425],[113,268,119,261,565,290,731,115],[306,310,426,8,560,170,667,377],[152,587,192,583,316,554,26,181],[251,168,426,125,560,26,667,374],[4,357,105,137,566,125,731,9]],"B":[[151,366,153,433,564,433,720,152],[31,20,110,282,567,343,725,39],[280,281,427,244,563,186,671,425],[113,268,119,261,567,302,734,115],[306,310,426,8,560,170,667,377],[152,589,192,579,316,554,26,181],[251,168,426,125,560,26,667,374],[4,357,105,137,566,125,731,9]]}},{"name":"Cinder Library","key":"cinder-library","photos":["crossing-10.jpg","return-10.jpg"],"entry":{"A":[[462,301,361,372,484,488,610,610],[462,301,361,372,484,488,557,557],[443,301,361,372,443,443,443,443],[461,301,361,372,461,461,461,461],[341,301,341,341,341,341,341,341],[462,301,361,372,484,488,524,524],[350,301,350,350,350,350,350,350],[361,301,361,361,361,361,361,361]],"B":[[462,301,361,372,484,418,589,589],[462,301,361,372,484,418,507,507],[462,301,361,372,464,418,464,464],[461,301,361,372,461,418,461,461],[341,301,341,341,341,341,341,341],[462,301,361,372,484,418,617,617],[443,301,361,372,443,418,443,443],[392,301,361,372,392,392,392,392]]},"contact":{"A":[[151,156,137,148,151,128,161,213],[122,84,110,108,122,87,205,227],[136,38,104,107,139,39,148,163],[113,73,105,92,109,62,116,160],[79,51,79,42,79,34,78,43],[148,87,127,100,149,46,167,202],[55,24,53,42,52,33,50,40],[113,67,109,46,108,17,18,48]],"B":[[176,164,204,155,174,151,198,219],[122,84,110,108,122,87,205,226],[136,38,104,107,139,39,148,163],[113,73,105,92,109,62,116,160],[79,51,79,42,79,34,78,43],[174,149,145,138,170,87,234,281],[121,24,119,109,119,35,119,111],[113,67,109,46,108,17,18,48]]}},{"name":"Saffron Tideworks","key":"saffron-tideworks","photos":["crossing-11.jpg","return-11.jpg"],"entry":{"A":[[268,268,268,268,268,268,268,268],[435,509,533,495,533,483,533,533],[435,501,501,495,501,483,501,501],[435,509,580,495,680,483,680,680],[435,464,464,464,464,464,464,464],[435,509,580,495,753,483,891,725],[435,509,580,495,612,483,612,612],[435,509,580,495,753,483,828,725]],"B":[[268,268,268,268,268,268,268,268],[435,540,580,468,624,388,624,624],[427,427,427,427,427,388,427,427],[435,540,580,468,717,388,824,824],[435,465,465,465,465,388,465,465],[435,540,580,468,717,388,913,845],[435,540,580,468,612,388,612,612],[435,540,580,468,717,388,913,845]]},"contact":{"A":[[43,36,42,81,42,243,42,86],[104,92,104,445,104,230,104,248],[145,130,145,106,142,420,141,125],[129,100,127,140,128,425,126,182],[87,89,87,434,88,423,87,100],[141,97,141,139,140,163,140,344],[47,488,164,474,590,426,588,592],[99,484,96,470,25,423,8,634]],"B":[[43,36,42,81,42,251,42,86],[59,41,57,83,57,95,56,248],[145,130,145,106,142,88,141,125],[129,100,126,144,128,171,126,344],[87,89,87,400,88,368,87,100],[141,97,141,139,140,129,140,222],[47,520,164,446,590,365,587,588],[99,488,96,443,25,338,8,822]]}},{"name":"Cloudbell Conservatory","key":"cloudbell-conservatory","photos":["crossing-12.jpg","return-12.jpg"],"entry":{"A":[[969,969,969,950,969,885,969,969],[1093,1040,1116,950,1053,885,1147,1147],[1005,1005,1005,950,1005,885,1005,1005],[1093,1040,1116,950,1053,885,1285,1308],[1004,1004,1004,950,1004,885,1004,1004],[1093,1040,1116,950,1053,885,1285,1401],[867,867,867,867,867,867,867,867],[1093,1040,1116,950,1053,885,1281,1281]],"B":[[987,987,987,950,987,885,987,987],[1091,1040,1116,950,1053,885,1147,1147],[995,995,995,950,995,885,995,995],[1091,1040,1116,950,1053,885,1273,1273],[1004,1004,1004,950,1004,885,1004,1004],[1091,1040,1116,950,1053,885,1285,1392],[867,867,867,867,867,867,867,867],[1091,1040,1116,950,1053,885,1285,1316]]},"contact":{"A":[[52,422,71,417,416,389,422,462],[64,531,81,57,122,489,143,154],[551,551,550,550,550,550,551,552],[102,152,125,92,134,815,157,204],[420,428,413,410,409,370,425,475],[998,999,1001,953,187,950,280,243],[179,218,137,113,169,80,220,432],[677,681,716,657,671,659,731,770]],"B":[[52,422,71,417,416,389,422,462],[64,531,81,57,122,489,143,154],[551,551,550,550,550,550,551,552],[102,152,125,92,134,815,157,204],[420,428,413,410,409,370,425,475],[998,999,1001,953,187,941,280,243],[179,218,137,113,169,80,220,432],[677,681,716,657,671,659,731,770]]}},{"name":"Kestrel Cableway","key":"kestrel-cableway","photos":["crossing-13.jpg","return-13.jpg"],"entry":{"A":[[366,378,430,482,499,499,499,499],[366,378,430,435,435,435,435,435],[366,378,383,383,383,383,383,383],[366,378,430,482,629,596,629,629],[366,378,430,482,580,580,580,580],[366,378,430,482,691,596,807,803],[366,378,430,482,536,536,536,536],[366,378,430,482,691,596,700,700]],"B":[[324,370,449,482,499,499,499,499],[324,370,435,435,435,435,435,435],[324,370,375,375,375,375,375,375],[324,370,449,482,596,596,629,629],[324,370,449,482,546,546,546,546],[324,370,449,482,596,596,807,807],[324,370,449,482,574,574,574,574],[324,370,449,482,596,596,690,690]]},"contact":{"A":[[163,221,97,175,97,152,98,177],[49,46,50,192,52,94,52,132],[132,133,133,132,133,46,133,131],[188,264,143,263,145,253,154,373],[281,287,287,108,292,286,292,109],[176,258,130,244,133,154,174,443],[116,115,121,106,119,7,120,102],[118,119,130,102,126,81,129,97]],"B":[[163,184,97,175,97,152,98,177],[49,46,50,192,52,94,52,132],[132,133,133,132,134,46,133,131],[188,264,143,263,153,253,154,373],[281,287,292,108,292,286,292,109],[176,258,130,244,172,154,174,443],[116,115,121,106,122,7,120,102],[118,119,130,102,132,81,129,97]]}},{"name":"Spindle Quay","key":"cape-town","photos":["crossing-14.jpg","return-14.jpg"],"entry":{"A":[[649,649,649,649,649,649,649,649],[694,694,694,694,689,694,694,694],[735,735,723,735,689,735,735,735],[800,777,723,839,689,792,900,818],[660,660,660,660,660,660,660,660],[800,777,723,839,689,792,900,818],[800,777,723,821,689,792,821,818],[800,777,723,830,689,792,830,818]],"B":[[649,649,649,649,649,649,649,649],[724,724,723,724,685,724,724,724],[735,735,723,735,685,735,735,735],[800,777,723,840,685,792,900,818],[660,660,660,660,660,660,660,660],[800,777,723,840,685,792,900,818],[800,777,723,840,685,792,848,818],[800,777,723,830,685,792,830,818]]},"contact":{"A":[[219,290,200,311,184,348,302,212],[225,290,221,311,212,348,301,230],[324,327,296,328,281,372,345,325],[477,485,541,489,437,494,491,479],[218,290,199,312,97,349,303,209],[505,509,549,507,437,531,516,503],[219,290,200,312,159,356,310,218],[290,324,280,326,236,374,345,304]],"B":[[219,290,200,311,184,348,302,212],[225,290,221,311,212,348,301,230],[324,327,296,328,281,372,345,325],[477,485,541,489,437,494,491,479],[218,290,199,312,97,349,303,209],[505,509,549,507,437,531,516,503],[219,290,200,312,159,356,310,218],[290,324,280,326,236,374,345,304]]}},{"name":"Coalclay","key":"gyumri","photos":["crossing-15.jpg","return-15.jpg"],"entry":{"A":[[653,712,653,722,734,785,785,781],[653,712,653,722,734,793,793,781],[647,647,647,647,647,647,647,647],[653,712,653,722,734,878,867,781],[653,657,653,657,657,657,657,657],[653,712,653,722,734,878,867,781],[653,712,653,722,734,878,867,781],[653,712,653,722,734,833,833,781]],"B":[[666,748,701,785,785,785,785,785],[666,748,701,787,791,819,819,785],[647,647,647,647,647,647,647,647],[666,748,701,787,791,869,869,785],[657,657,657,657,657,657,657,657],[666,748,701,787,791,913,920,785],[666,748,701,787,791,899,899,785],[666,748,701,787,791,794,794,785]]},"contact":{"A":[[258,531,507,571,550,662,650,590],[260,289,265,331,308,681,664,353],[468,527,505,560,543,616,616,578],[260,288,265,330,307,695,423,352],[259,529,261,564,546,626,620,576],[260,289,265,332,309,698,678,356],[259,287,262,330,306,695,677,601],[259,287,263,328,305,677,661,346]],"B":[[519,560,553,625,628,682,669,619],[311,323,330,374,342,711,766,353],[517,551,545,607,609,615,612,603],[311,322,330,374,341,723,799,352],[518,555,549,598,600,595,601,596],[312,324,331,376,344,728,809,356],[311,322,330,641,645,722,796,635],[310,321,329,633,337,693,720,346]]}},{"name":"Cerulean Lift","key":"lisbon","photos":["crossing-16.jpg","return-16.jpg"],"entry":{"A":[[731,731,731,731,731,731,731,731],[864,928,764,986,845,837,877,827],[779,779,764,779,779,779,779,779],[796,796,764,796,796,796,796,796],[864,928,764,986,845,837,877,827],[864,928,764,973,845,837,877,827],[864,928,764,956,845,837,877,827],[668,668,668,668,668,668,668,668]],"B":[[760,760,760,760,760,751,760,760],[864,899,764,954,789,751,869,828],[689,689,689,689,689,689,689,689],[796,796,764,796,789,751,796,796],[864,899,764,986,789,751,869,828],[864,899,764,916,789,751,869,828],[864,899,764,956,789,751,869,828],[729,729,729,729,729,729,729,729]]},"contact":{"A":[[165,167,160,175,165,162,167,163],[305,308,299,309,304,301,307,303],[134,145,130,147,135,132,145,133],[111,121,107,125,112,109,121,109],[195,233,180,235,197,185,233,187],[253,291,235,294,258,242,290,249],[120,131,114,135,121,116,131,117],[38,54,27,56,39,28,50,29]],"B":[[165,167,160,175,165,162,167,163],[192,195,188,197,193,190,195,191],[134,145,130,147,135,132,145,133],[111,121,107,125,112,109,121,109],[195,233,180,235,197,185,233,187],[253,291,235,294,258,242,290,249],[120,131,114,135,121,116,131,117],[38,54,27,56,39,28,50,29]]}},{"name":"Dyer’s Cut","key":"marrakesh","photos":["crossing-17.jpg","return-17.jpg"],"entry":{"A":[[865,802,892,751,892,575,892,892],[743,743,743,743,743,575,743,743],[865,802,909,751,909,575,909,909],[865,802,867,751,867,575,867,867],[865,802,939,751,943,575,1089,1035],[763,763,763,751,763,575,763,763],[865,802,939,751,943,575,1096,1035],[865,802,929,751,929,575,929,929]],"B":[[760,760,760,751,760,575,760,760],[768,768,768,751,768,575,768,768],[865,802,904,751,904,575,904,904],[865,802,866,751,866,575,866,866],[865,802,939,751,943,575,982,982],[763,763,763,751,763,575,763,763],[865,802,939,751,943,575,946,946],[865,802,939,751,943,575,989,989]]},"contact":{"A":[[341,262,349,186,819,161,990,890],[733,261,787,184,791,42,990,883],[342,263,373,244,387,214,990,900],[743,681,813,631,817,81,990,883],[344,269,378,231,23,185,1018,914],[738,679,790,630,793,11,990,883],[343,277,376,274,58,229,1018,915],[341,263,819,190,823,116,989,909]],"B":[[739,680,771,631,773,35,960,853],[740,261,777,184,778,42,960,853],[344,305,379,299,390,214,960,900],[743,681,813,631,817,81,960,873],[407,405,408,402,47,723,987,484],[738,679,789,630,790,11,960,853],[359,263,818,240,58,227,978,911],[341,263,819,190,823,116,992,912]]}},{"name":"Ink Junction","key":"melbourne","photos":["crossing-18.jpg","return-18.jpg"],"entry":{"A":[[412,412,334,412,331,412,412,412],[464,536,334,640,331,640,471,556],[424,424,334,424,331,424,424,424],[464,536,334,840,331,799,471,556],[384,384,334,384,331,384,384,384],[464,536,334,785,331,785,471,556],[457,457,334,457,331,457,457,457],[464,520,334,520,331,520,471,520]],"B":[[412,412,334,412,331,412,412,412],[464,536,334,606,331,606,436,556],[424,424,334,424,331,424,424,424],[464,536,334,783,331,799,436,556],[349,349,334,349,331,349,349,349],[464,536,334,783,331,785,436,556],[457,457,334,457,331,457,436,457],[464,520,334,520,331,520,436,520]]},"contact":{"A":[[114,240,68,496,306,410,387,252],[130,245,22,501,305,472,410,256],[146,232,147,496,306,453,399,251],[357,362,314,507,314,505,410,363],[324,323,309,496,149,332,2,323],[145,249,132,9,305,18,410,264],[401,398,309,496,23,402,24,398],[116,244,68,498,305,461,411,255]],"B":[[114,240,68,495,306,409,387,252],[130,245,22,501,305,472,410,256],[146,232,147,495,306,451,399,251],[357,362,314,507,314,505,410,363],[324,323,309,495,149,332,2,323],[145,249,132,9,305,18,410,264],[401,398,309,494,23,402,24,398],[116,244,68,498,305,461,411,255]]}},{"name":"Frostwheel","key":"montreal","photos":["crossing-19.jpg","return-19.jpg"],"entry":{"A":[[385,385,362,385,385,385,385,385],[341,341,341,341,341,341,341,341],[365,365,362,365,365,365,365,365],[421,421,362,387,421,390,421,421],[477,534,362,387,533,390,444,515],[477,634,362,387,533,390,444,515],[477,624,362,387,533,390,444,515],[477,603,362,387,533,390,444,515]],"B":[[383,383,361,383,383,383,383,383],[437,437,361,386,437,389,437,437],[367,367,361,367,367,367,367,367],[396,396,361,386,396,389,396,396],[476,566,361,386,532,389,443,514],[476,582,361,386,532,389,443,514],[455,455,361,386,455,389,443,455],[476,632,361,386,532,389,443,514]]},"contact":{"A":[[316,328,282,295,321,296,312,319],[263,322,248,254,267,254,261,263],[298,346,273,283,302,284,295,301],[347,362,292,311,354,313,339,353],[350,434,271,283,383,285,331,381],[409,489,296,321,438,324,378,439],[400,511,289,314,422,317,368,429],[392,491,289,311,412,313,361,414]],"B":[[258,363,244,250,263,250,256,256],[335,350,277,300,341,302,329,340],[287,348,245,251,304,251,266,301],[299,347,273,284,303,284,296,302],[370,433,284,301,383,302,345,381],[370,462,285,308,399,311,356,397],[304,342,240,249,329,249,291,327],[381,494,284,301,408,302,348,409]]}},{"name":"Resonance","key":"rio-de-janeiro","photos":["crossing-20.jpg","return-20.jpg"],"entry":{"A":[[283,377,372,377,377,377,377,377],[283,436,372,436,427,436,436,436],[283,335,335,335,335,335,335,335],[283,458,372,530,427,530,438,530],[283,458,372,520,427,520,438,520],[283,458,372,584,427,535,438,598],[283,446,372,446,427,446,438,446],[283,458,372,584,427,535,438,691]],"B":[[283,377,372,377,377,377,377,377],[283,436,372,436,436,436,436,436],[283,335,335,335,335,335,335,335],[283,458,372,530,458,530,438,530],[283,458,372,520,458,520,438,520],[283,458,372,598,458,535,438,598],[283,446,372,446,446,446,438,446],[283,458,372,614,458,535,438,691]]},"contact":{"A":[[136,136,138,196,247,136,139,260],[14,102,90,207,59,136,108,267],[69,77,71,176,249,100,70,253],[115,124,112,248,115,123,129,295],[14,104,87,206,59,113,121,297],[13,105,92,210,60,121,132,323],[211,210,222,210,246,210,212,269],[158,171,220,243,157,194,150,307]],"B":[[136,136,138,196,247,136,139,260],[14,102,90,207,59,136,108,267],[69,77,71,176,249,100,70,253],[115,124,112,248,115,123,129,295],[14,104,87,206,59,113,121,297],[13,105,92,210,60,121,132,323],[211,210,222,210,246,210,212,269],[158,171,220,243,157,194,150,307]]}},{"name":"Glaze Circuit","key":"seoul","photos":["crossing-21.jpg","return-21.jpg"],"entry":{"A":[[843,797,843,821,843,843,843,843],[821,797,821,821,821,821,821,821],[791,791,791,791,791,791,791,791],[878,797,885,821,958,918,951,976],[878,797,885,821,958,918,951,997],[878,797,885,821,901,901,901,901],[878,797,885,821,958,918,951,958],[878,797,885,821,958,918,951,997]],"B":[[843,817,843,843,843,843,843,843],[821,817,821,821,821,821,821,821],[791,791,791,791,791,791,791,791],[887,817,887,887,887,887,887,887],[904,817,951,958,924,1017,1012,998],[901,817,901,901,901,901,901,901],[904,817,951,958,924,958,958,958],[904,817,951,958,924,1022,1012,998]]},"contact":{"A":[[58,31,34,158,58,29,30,125],[43,36,126,157,42,35,130,131],[41,594,55,95,38,724,53,72],[121,51,53,200,62,51,52,142],[109,32,48,232,75,31,39,150],[78,50,112,228,73,48,225,804],[40,726,44,55,39,767,43,52],[124,65,131,285,113,108,117,121]],"B":[[58,31,34,130,58,29,30,125],[43,36,126,137,42,35,130,131],[41,617,55,95,38,707,53,72],[78,51,53,113,78,51,52,109],[109,32,48,172,108,31,39,150],[78,50,112,227,76,48,225,771],[40,721,44,55,39,772,43,52],[124,107,131,122,119,108,117,121]]}},{"name":"Rime Ferry","key":"stockholm","photos":["crossing-22.jpg","return-22.jpg"],"entry":{"A":[[203,224,266,202,313,246,264,313],[203,224,242,202,242,242,242,242],[203,224,266,202,306,246,264,306],[203,224,266,202,369,246,264,369],[203,212,212,202,212,212,212,212],[203,224,233,202,233,233,233,233],[187,187,187,187,187,187,187,187],[203,224,266,202,341,246,264,341]],"B":[[202,224,266,202,313,246,264,313],[202,224,242,202,242,242,242,242],[202,224,266,202,306,246,264,306],[202,224,266,202,369,246,264,369],[202,212,212,202,212,212,212,212],[202,224,232,202,232,232,232,232],[187,187,187,187,187,187,187,187],[202,224,266,202,341,246,264,341]]},"contact":{"A":[[202,205,209,202,278,207,209,322],[178,178,180,178,274,179,182,321],[241,241,242,241,278,241,242,321],[178,184,212,177,284,203,212,322],[112,142,179,112,274,168,181,321],[110,142,179,111,274,168,181,321],[83,141,178,95,274,168,181,321],[198,206,243,197,283,241,243,322]],"B":[[202,205,209,202,278,207,209,321],[178,178,180,178,272,179,182,321],[239,240,242,239,278,241,242,321],[178,183,212,177,284,203,212,322],[112,142,179,112,272,168,181,321],[110,142,179,111,272,168,181,321],[83,141,178,95,272,168,181,321],[198,205,243,197,283,241,243,322]]}},{"name":"Coil Market","key":"tokyo","photos":["crossing-23.jpg","return-23.jpg"],"entry":{"A":[[460,247,504,461,504,504,504,468],[460,247,484,461,484,484,484,468],[339,247,339,339,339,339,339,339],[460,247,541,461,631,520,631,468],[407,247,407,407,407,407,407,407],[460,247,541,461,697,520,635,468],[460,247,477,461,477,477,477,468],[460,247,474,461,474,474,474,468]],"B":[[459,246,503,460,503,503,503,467],[459,246,484,460,484,484,484,467],[338,246,338,338,338,338,338,338],[459,246,570,460,630,519,630,467],[406,246,406,406,406,406,406,406],[459,246,570,460,730,519,647,467],[459,246,476,460,476,476,476,467],[459,246,473,460,473,473,473,467]]},"contact":{"A":[[71,70,71,251,206,321,242,71],[73,37,80,178,242,201,253,74],[202,72,10,216,134,322,161,172],[129,128,130,170,243,474,254,129],[73,68,81,264,93,323,93,71],[223,227,226,200,280,198,291,225],[40,10,57,264,70,324,70,30],[32,79,60,214,202,321,184,32]],"B":[[71,70,71,251,206,321,242,71],[73,37,80,178,242,201,253,74],[202,72,10,216,134,322,161,172],[129,128,130,170,243,474,254,129],[73,68,81,264,93,323,93,71],[223,227,226,200,280,198,291,225],[40,10,57,264,70,324,70,30],[32,79,60,214,202,321,184,32]]}},{"name":"Rosevault","key":"yerevan","photos":["crossing-24.jpg","return-24.jpg"],"entry":{"A":[[293,293,293,293,293,293,293,293],[217,217,217,217,217,217,217,217],[364,310,409,422,408,347,422,421],[364,310,409,467,408,347,428,421],[363,310,363,363,363,347,363,363],[273,273,273,273,273,273,273,273],[364,310,409,467,408,347,428,421],[364,310,409,467,408,347,428,421]],"B":[[293,293,293,293,293,293,293,293],[217,217,217,217,217,217,217,217],[364,310,409,422,408,347,422,421],[364,310,409,467,408,347,428,421],[363,310,363,363,363,347,363,363],[273,273,273,273,273,273,273,273],[364,310,409,467,408,347,428,421],[364,310,409,467,408,347,428,421]]},"contact":{"A":[[164,109,3,70,187,147,1,68],[42,101,122,124,82,141,64,83],[46,117,116,172,111,162,165,183],[242,127,44,130,258,164,130,130],[143,104,3,70,178,141,1,68],[42,101,133,176,82,141,160,90],[49,111,100,194,87,161,192,196],[245,127,14,76,100,164,55,153]],"B":[[164,109,3,70,187,147,1,68],[42,101,122,124,82,141,64,83],[46,117,116,172,111,162,165,183],[242,127,44,130,258,164,130,130],[143,104,3,70,178,141,1,68],[42,101,133,176,82,141,160,90],[49,111,100,194,87,161,192,196],[245,127,14,76,100,164,55,153]]}}]}, $=id=>document.getElementById(id);
+const poses=Object.keys(data.art), names={
+ bakery:"The stretcher","bakery-side":"Bakery wall","bakery-west":"Brass wheel","bakery-near":"From the ramp",street:"Delivery lane","market-east":"The jammed die","market-south":"South windows","market-grille":"Above the grille","market-north":"North wall","north-west":"Street arrows","deck-north":"From the deck",alley:"The crossing"
+};
+const $p=$("pose"),$t=$("tick"),$w=$("world");
+for(const key of poses){
+ const [a,b,c,mode,t]=key.split("-");
+ const name=t?a.toUpperCase()+" · "+b.toUpperCase()+" · "+c.toUpperCase()+" · "+"Run"+" · "+t:names[key];
+ $p.add(new Option(name,key));
+}
+function wipe(n){
+ $("split").value=n;
+ $("compare").style.setProperty("--split",n);
+ $("left").hidden=n<15;$("right").hidden=n>77;$("seam").hidden=n===0||n===100;
+}
+function photo(){
+ const path="art/"+$("engine").value.toLowerCase()+"-"+$p.value+".jpg";
+ $("prior").src=$("new").src=path;
+ const r=data.art[$p.value];
+ const captions={
+  bakery:"The worker in blue leads the stretcher. A brass wheel fastens the blanket.",
+  "bakery-side":"The wheel repeats above the ramp. Follow the chevrons to the end of the bakery.",
+  "bakery-west":"Four chevrons point west between the crosses.",
+  "bakery-near":"The top half of the wheel stays visible from the foot of the ramp.",
+  street:"From this corner you can see the workers and the sign for the medics together.",
+  "market-east":"The tilted die came to a stop above four empty moulds.",
+  "market-south":"A line of brass wheels runs between the market windows.",
+  "market-grille":"The lights and grilles below the windows stay uncovered.",
+  "market-north":"On the shaded side the arrows point right. Both walls send you west.",
+  "north-west":"White arrowheads stand out against the dark circles below the grilles.",
+  "deck-north":"The die and the crosses share a corner.",
+  alley:"The sign on the bakery points along the ramp toward the market."
+ };
+ $("detail").textContent=r.tick?"Cyan "+r.cyan+" / Amber "+r.amber+" · Tick "+r.tick+" · "+(r.pulse?"Clear centre shot":"Blocked centre shot"):captions[$p.value];
+}
+let tick=511;
+function plot(sync=true){
+ const run=$("run").value;
+ $("route").disabled=run!=="c7a2";
+ if($("route").disabled)$("route").value="ba";
+ const code=$("route").value,seat=$("seat").value==="cyan"?run.slice(0,2):run.slice(2);
+ const base=code+"-"+run+"-"+seat+"-aim-";
+ const choices=poses.filter(k=>k.startsWith(base)&&data.art[k].pair===run).map(k=>data.art[k].tick).sort((a,b)=>a-b);
+ if(!choices.includes(tick))tick=choices[0];
+ $t.replaceChildren();
+ for(const n of choices){
+  const b=document.createElement("button"),clear=data.art[base+n].pulse;
+  b.dataset.open=clear;b.setAttribute("aria-pressed",n===tick);
+  b.innerHTML=n+"<small>"+(clear?"Clear":"Blocked")+"</small>";
+  b.onclick=()=>{tick=n;plot()};$t.append(b)
+ }
+ const key=base+tick,open=data.art[key].pulse;
+ if(sync){$p.value=key;photo()}
+ $("preview").src="art/"+$("engine").value.toLowerCase()+"-"+key+".jpg";
+ $("state").dataset.open=open;
+ $("state").textContent="TICK "+tick+" / "+(open?"CLEAR":"BLOCKED");
+ const r=data.art[key];
+ function margin(mm,side,id){return "The shot "+(mm>0?"clears ":"hits ")+"the "+side+" edge of wall "+id+" by "+Math.abs(mm).toFixed(4)+" mm."}
+ $("caption").textContent=r.axis==="vertical"?
+   "The shot passes "+Math.abs(r.clearanceMm).toFixed(4)+" mm "+(r.clearanceMm>0?"above":"below")+" the "+r.edge+" surface.":
+   margin(r.clearanceMm,r.side,r.block)+(r.otherBlock!=null?" "+margin(r.otherClearanceMm,r.otherSide,r.otherBlock):"");
+}
+function select(){
+ const [code,pair,seat,mode,t]=$p.value.split("-");
+ if(t){
+  $("run").value=pair;$("route").value=code;
+  $("seat").value=seat.startsWith("c")?"cyan":"amber";tick=Number(t);plot(false)
+ }
+ photo()
+}
+function moment(){
+ const ticks=$("moment").value.split("-");
+ for(const [i,code] of ["ab","ba"].entries()){
+  const src="art/"+$("engine").value.toLowerCase()+"-"+code+"-c7a2-a2-aim-"+ticks[i]+".jpg";
+  $(code+"Label").textContent="Cyan → "+code[0].toUpperCase()+" · Tick "+ticks[i];
+  $(code).src=src;$(code+"Full").href=src
+ }
+}
+$("moment").onchange=moment;moment();
+let stage="shift";
+const scenes={
+ "shift": [
+  "Workers jammed the AI press to free a friend. Inspect the die or find the crew.",
+  [
+   "Die",
+   "die"
+  ],
+  [
+   "Crew",
+   "carry"
+  ]
+ ],
+ "die": [
+  "How many empty moulds sit under the tilted die?",
+  [
+   "Two",
+   "double"
+  ],
+  [
+   "Four",
+   "steps"
+  ]
+ ],
+ "double": [
+  "Look below the die. Count all the dark slots on the old enamel plate.",
+  [
+   "Retry",
+   "die"
+  ],
+  [
+   "Press",
+   "shift"
+  ]
+ ],
+ "steps": [
+  "Four empty moulds. The workers took their friend down these steps.",
+  [
+   "Crew",
+   "crewLast"
+  ],
+  [
+   "Die",
+   "die"
+  ]
+ ],
+ "carry": [
+  "The crew painted their rescue here. Which coat leads the stretcher?",
+  [
+   "Red",
+   "rear"
+  ],
+  [
+   "Blue",
+   "bundle"
+  ]
+ ],
+ "rear": [
+  "The red coat follows the stretcher. Look where both scarves blow.",
+  [
+   "Retry",
+   "carry"
+  ],
+  [
+   "Press",
+   "shift"
+  ]
+ ],
+ "bundle": [
+  "Blue leads. A brass wheel holds the blanket shut. Find its twin on the die.",
+  [
+   "Die",
+   "dieLast"
+  ],
+  [
+   "Crew",
+   "carry"
+  ]
+ ],
+ "crewLast": [
+  "The crew painted their rescue here. Which coat is in front?",
+  [
+   "Red",
+   "wrongRear"
+  ],
+  [
+   "Blue",
+   "join"
+  ]
+ ],
+ "wrongRear": [
+  "The red coat is at the back. Follow the workers’ gaze.",
+  [
+   "Retry",
+   "crewLast"
+  ],
+  [
+   "Steps",
+   "steps"
+  ]
+ ],
+ "dieLast": [
+  "The painted die has a brass wheel too. How many moulds did the crew leave empty?",
+  [
+   "Two",
+   "wrongSlots"
+  ],
+  [
+   "Four",
+   "join"
+  ]
+ ],
+ "wrongSlots": [
+  "Look at the old enamel plate. Count the dark slots along the bottom.",
+  [
+   "Retry",
+   "dieLast"
+  ],
+  [
+   "Wheel",
+   "bundle"
+  ]
+ ],
+ "join": [
+  "Four moulds. Two rescuers. Find the blanket clasp on the market wall.",
+  [
+   "Signs",
+   "signs"
+  ],
+  [
+   "Steps",
+   "stairs"
+  ]
+ ],
+ "stairs": [
+  "Follow the gold steps. Find the same wheel between the market windows.",
+  [
+   "Signs",
+   "signs"
+  ],
+  [
+   "Clasp",
+   "join"
+  ]
+ ],
+ "signs": [
+  "Which shape sits in the hub of each wheel?",
+  [
+   "Cross",
+   "chest"
+  ],
+  [
+   "Arrow",
+   "arrows"
+  ]
+ ],
+ "arrows": [
+  "The arrows show which way to go. Look up between the windows for the medics’ mark.",
+  [
+   "Back",
+   "signs"
+  ],
+  [
+   "Clasp",
+   "join"
+  ]
+ ],
+ "chest": [
+  "A white cross in a brass wheel. The medics got their friend out before the next shift.",
+  [
+   "Again",
+   "shift"
+  ],
+  [
+   "Signs",
+   "signs"
+  ]
+ ]
+};
+function story(key){
+ stage=key;
+ const src="story/"+key+"-"+$("size").value+".jpg";
+ $("trial").src=src;$("full").href=src;$("answers").replaceChildren();
+ function button(text,to){
+  const b=document.createElement("button");b.textContent=text;b.onclick=()=>story(to);$("answers").append(b)
+ }
+ const [hint,...choices]=scenes[key];
+ for(const [label,to] of choices)button(label,to)
+ $("hint").textContent=hint;$("trial").alt=hint
+}
+$("restart").onclick=()=>story("shift");$("size").onchange=()=>story(stage);
+story(stage);
+$p.onchange=select;$("engine").onchange=()=>{photo();plot(false);moment()};
+for(const [id,delta] of [["prev",-1],["next",1]])$(id).onclick=()=>{$p.selectedIndex=($p.selectedIndex+delta+poses.length)%poses.length;select()};
+for(const id of ["route","seat","run"])$(id).onchange=()=>plot();
+$("split").oninput=e=>wipe(+e.target.value);$("was").onclick=()=>wipe(100);$("now").onclick=()=>wipe(0);
+for(const w of data.worlds)$w.add(new Option(w.name,w.key));
+let cell=49,reverse=false;
+function grid(){
+ const w=data.worlds[$w.selectedIndex],mark=$("marks").value,root=$("grid");
+ const file=w.photos[+reverse];$("pair").src=file;$("pairLink").href=file;
+ $("wname").textContent=w.name+" · "+(reverse?"Return":"Approach");
+ root.replaceChildren();
+ function header(name){const e=document.createElement("b");e.textContent=name;root.append(e)}
+ header("");for(let j=0;j<8;j++)header("A"+(j+1));
+ for(let i=0;i<8;i++){
+  header("C"+(i+1));
+  for(let j=0;j<8;j++){
+   const count=i*8+j,open=w.contact[mark][i][j],entry=w.entry[mark][i][j],b=document.createElement("button");
+   b.textContent=open??"–";b.className=open>entry?"late":"";
+   b.setAttribute("aria-pressed",cell===count);
+   const label="C"+(i+1)+" / A"+(j+1)+" · First arrival "+entry+" · First clear shot "+(open??"outside trial");
+   b.setAttribute("aria-label",label);if(count===cell)$("race").textContent=label;
+   b.onclick=()=>{cell=count;root.querySelector('[aria-pressed=true]').setAttribute("aria-pressed",false);b.setAttribute("aria-pressed",true);$("race").textContent=label};
+   root.append(b)
+  }
+ }
+}
+$("reverse").onclick=()=>{reverse=!reverse;$("reverse").setAttribute("aria-pressed",reverse);grid()};
+$w.onchange=$("marks").onchange=grid;
+function go(){
+ const key=location.hash.slice(1);
+ if(data.worlds.some(w=>w.key===key)){$w.value=key;grid();$("worlds").scrollIntoView()}
+ if(key==="sight")plot();
+}
+$p.value="bakery";$w.value="montreal";$("marks").value="A";wipe(19);plot(false);photo();grid();go();
+window.addEventListener("hashchange",go);
+</script>
+</html>

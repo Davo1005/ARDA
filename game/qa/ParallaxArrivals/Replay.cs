@@ -2,6 +2,12 @@ using System.IO.Compression;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--frostwheel-lane", var publication, var report, var expectation])
+{
+    await OpeningRaces.FrostwheelLane(publication, report, expectation);
+    return;
+}
+
 await OpeningRaces.CompareArrivals(Path.GetFullPath(args[0]), Path.GetFullPath(args[1]),
     args[2], args.Length > 3 ? args[3] : "parallax");
 
@@ -113,6 +119,7 @@ internal static partial class OpeningRaces
             "rain" => ("rain-gardens", "Rain Gardens", 7),
             "cloudbell" => ("cloudbell-conservatory", "Cloudbell Conservatory", 6),
             "frostwheel" => ("montreal", "Frostwheel", 2),
+            "spindle" => ("cape-town", "Spindle Quay", 5),
             _ => throw new ArgumentException($"No signed routes for {location}.")
         };
         var world = new WorldCatalog(web).Get(key);
@@ -151,7 +158,8 @@ internal static partial class OpeningRaces
                           (location == "opal" && (c, a) is (8, 1) or (8, 8) or (4, 6) or (8, 3) or (6, 7)) ||
                           (location == "rain" && (c, a) is (8, 7) or (8, 2) or (2, 3) or (5, 3) or (8, 8)) ||
                           (location == "cloudbell" && (c, a) is (6, 6) or (1, 1) or (2, 4) or (6, 4) or (6, 7)) ||
-                          (location == "frostwheel" && (c, a) is (7, 8) or (7, 3) or (2, 8) or (8, 2) or (5, 5));
+                          (location == "frostwheel" && (c, a) is (7, 8) or (7, 3) or (2, 8) or (8, 2) or (5, 5)) ||
+                          (location == "spindle" && (c, a) is (5, 5) or (6, 3) or (4, 3) or (8, 8) or (1, 6));
             bool single = location == "saffron" && (c, a) == (7, 3);
             var left = new Course(world, deck, "cyan", c, cyanA);
             var right = new Course(world, deck, "amber", a, !cyanA);
@@ -291,6 +299,8 @@ internal static partial class OpeningRaces
             }, Format);
         }
         string returns = fileStem + "-returns.json";
+        if (location == "frostwheel")
+            FrostwheelSeats(world, mesh, web, fileStem, release, serverSha256);
         await (location switch
         {
             "switchyard" => SwitchyardReturn.Write(publication, returns, sheltered: true),
@@ -305,6 +315,7 @@ internal static partial class OpeningRaces
             "rain" => RainReturn.Write(publication, returns),
             "cloudbell" => CloudbellReturn.Write(publication, returns),
             "frostwheel" => FrostwheelReturn.Write(publication, returns),
+            "spindle" => SpindleReturn.Write(publication, returns),
             _ => ParallaxReturn.Write(publication, returns)
         });
     }

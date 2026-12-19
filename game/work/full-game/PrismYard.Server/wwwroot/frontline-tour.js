@@ -659,6 +659,69 @@ export function machineLog(world,scene){
 // detour cameras, on-foot checkpoints and match state independent.
 export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="montreal"){
+    // The die and the rescue can be read in either order. Keep the
+    // completed clue on retries without adding state to the saved walk.
+    const views=[],choices=[];
+    const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;
+    const go=(label,step)=>({label,step});
+    const diePic={name:"Shift record",x:25.47,y:0,z:-6.86,yaw:-1.245310464,detailHeight:0.49};
+    const plate={name:"Jammed die",x:-6.44,y:0,z:3.64,yaw:Math.PI/2,detailHeight:-.16};
+    const rescue={name:"Bakery",x:22.92,y:0,z:6.43,yaw:-3.0498,detailHeight:1.17};
+    const scarf={name:"Rear pole",x:22.81,y:0,z:-1.13,yaw:3.063,detailHeight:1.35};
+    const blanket={name:"Brass clasp",x:21.5,y:0,z:-2.16,yaw:Math.PI,detailHeight:0.96};
+    const signsPic={name:"Market windows",x:11.65,y:0,z:-14.23,yaw:0,detailHeight:1.69};
+    const arrowPic={name:"Stone course",x:10.65,y:0,z:-12.31,yaw:0,detailHeight:-1.26};
+    const shift=stop(machine,
+      "Workers jammed the AI press to free a friend. Inspect the die or find the crew.");
+    const die=stop(diePic,
+      "How many empty moulds sit under the tilted die?");
+    const double=stop(plate,
+      "Look below the die. Count all the dark slots on the old enamel plate.");
+    const steps=stop(machine.alternate,
+      "Four empty moulds. The workers took their friend down these steps.");
+    const carry=stop(rescue,
+      "The crew painted their rescue here. Which coat leads the stretcher?");
+    const rear=stop(scarf,
+      "The red coat follows the stretcher. Look where both scarves blow.");
+    const bundle=stop(blanket,
+      "Blue leads. A brass wheel holds the blanket shut. Find its twin on the die.");
+    const crewLast=stop(rescue,
+      "The crew painted their rescue here. Which coat is in front?");
+    const wrongRear=stop(scarf,
+      "The red coat is at the back. Follow the workers’ gaze.");
+    const dieLast=stop(diePic,
+      "The painted die has a brass wheel too. How many moulds did the crew leave empty?");
+    const wrongSlots=stop(plate,
+      "Look at the old enamel plate. Count the dark slots along the bottom.");
+    const join=stop(blanket,
+      "Four moulds. Two rescuers. Find the blanket clasp on the market wall.");
+    const stairs=stop(machine.alternate,
+      "Follow the gold steps. Find the same wheel between the market windows.");
+    const signs=stop(signsPic,
+      "Which shape sits in the hub of each wheel?");
+    const arrows=stop(arrowPic,
+      "The arrows show which way to go. Look up between the windows for the medics’ mark.");
+    const chest=stop(crew,
+      "A white cross in a brass wheel. The medics got their friend out before the next shift.");
+    choices[shift]=[go("Die",die),go("Crew",carry)];
+    choices[die]=[go("Two",double),go("Four",steps)];
+    choices[double]=[go("Retry",die),go("Press",shift)];
+    choices[steps]=[go("Crew",crewLast),go("Die",die)];
+    choices[carry]=[go("Red",rear),go("Blue",bundle)];
+    choices[rear]=[go("Retry",carry),go("Press",shift)];
+    choices[bundle]=[go("Die",dieLast),go("Crew",carry)];
+    choices[crewLast]=[go("Red",wrongRear),go("Blue",join)];
+    choices[wrongRear]=[go("Retry",crewLast),go("Steps",steps)];
+    choices[dieLast]=[go("Two",wrongSlots),go("Four",join)];
+    choices[wrongSlots]=[go("Retry",dieLast),go("Wheel",bundle)];
+    choices[join]=[go("Signs",signs),go("Steps",stairs)];
+    choices[stairs]=[go("Signs",signs),go("Clasp",join)];
+    choices[signs]=[go("Cross",chest),go("Arrow",arrows)];
+    choices[arrows]=[go("Back",signs),go("Clasp",join)];
+    choices[chest]=[go("Again",shift),go("Signs",signs)];
+    return {start:"Find the medics",views,choices};
+  }
   if(world==="cloudbell-conservatory"){
     const views=[],choices=[];
     const stop=(pose,text)=>views.push({...pose,arrivalClue:pose.name+" · "+text})-1;

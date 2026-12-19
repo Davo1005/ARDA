@@ -27,6 +27,56 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Spokeline checks
+
+Use the [two-build setup](#pinwheel-checks) with Petal (`85ab7845`) in `.local-check/old` and Spokeline in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Spokeline with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.
+
+```powershell
+$report = '.local-check/spokeline-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/spokeline'
+$tape = "$archive/montreal.json.gz"
+python tools/run_local.py --check-drafts
+python -B game/qa/ParallaxArrivals/run.py before .local-check/old "$report/native" Petal --world frostwheel
+python -B game/qa/ParallaxArrivals/run.py after .local-check/review "$report/native" Spokeline --world frostwheel
+dotnet build game/qa/BotNavigationChecks -c Release --artifacts-path "$report/native/check-artifacts" -o "$report/native/runner"
+Copy-Item -LiteralPath ".local-check/review/PrismYard.Server.dll" -Destination "$report/native/runner/PrismYard.Server.dll" -Force
+$check = "$report/native/runner/BotNavigationChecks.dll"
+$frostwheel = (Get-Content "$report/native/sealed/after-frostwheel-returns.json" -Raw | ConvertFrom-Json).world
+dotnet $check --moving-sight $frostwheel .local-check/old .local-check/review "$report/native/sealed/sight.json"
+dotnet $check --frostwheel-encounters .local-check/review "$report/native/sealed/frostwheel-rooms.json"
+dotnet "$report/native/bin-before/BotNavigationChecks.dll" .local-check/old "$report/native/spindle-data/before" Petal spindle
+dotnet "$report/native/bin-after/BotNavigationChecks.dll" .local-check/review "$report/native/spindle-data/after" Spokeline spindle
+dotnet $check --spindle-return .local-check/review "$report/native/sealed/spindle-return.json"
+$spindle = (Get-Content "$report/native/sealed/spindle-return.json" -Raw | ConvertFrom-Json).world
+dotnet $check --moving-sight $spindle .local-check/old .local-check/review "$report/native/sealed/spindle-sight.json"
+python -B game/qa/ParallaxArrivals/spindle_seed.py "$report/native" .local-check/review
+dotnet "$report/native/bin-before/BotNavigationChecks.dll" --frostwheel-lane .local-check/old "$report/native/sealed/lane/before.json" known
+dotnet "$report/native/bin-after/BotNavigationChecks.dll" --frostwheel-lane .local-check/review "$report/native/sealed/lane/after.json" fixed
+python -B game/qa/spokeline_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/spokeline_visibility.py --door-proof $old $new "$report/motion"
+python -B game/qa/spokeline_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python game/qa/spokeline_tour_check.py $new "$report/story"
+python game/qa/spokeline_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world montreal
+python game/qa/station_walk_check.py $new --world montreal --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+node game/qa/guided_walk_exit_check.mjs
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-frostwheel
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed montreal --include-unchanged
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --spokeline
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --spokeline
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --spokeline
+python game/qa/sidelight_timings.py $old $new "$report/inspection-late-quiet.json" --spokeline
+python game/qa/sidelight_timings.py $new $old "$report/inspection-late-reverse.json" --spokeline
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/art-compare" --world montreal --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape $tape
+python game/qa/frontline_replay_check.py .local-check/review --scratch "$report/toggle" --world montreal --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape $tape --capture-proof "$report/art-replay.json"
+```
+
+Open the [local gallery](../game/verification/arda-worlds/spokeline/index.html#sight) to compare both cameras around the market walls. The [native checks](../game/qa/ParallaxArrivals/README.md#testing-the-east-lane-exit) require the original failure on Petal and an unaided exit on Spokeline. The [door reproduction](../game/verification/arda-worlds/spokeline/motion/door-proof.json) records the outstanding eight ticks in Amber’s view. Compare [measurements](../game/verification/arda-worlds/spokeline/README.md#controls-and-performance) with their replay settings.
+
 ### Petal checks
 
 Use the [two-build setup](#pinwheel-checks) with Dewmark (`1dcc87b5`) in `.local-check/old` and Petal in `.local-check/review`. Use separate local profiles on ports 6101 and 6103. Run from Petal with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node. Run the native comparison on Windows.

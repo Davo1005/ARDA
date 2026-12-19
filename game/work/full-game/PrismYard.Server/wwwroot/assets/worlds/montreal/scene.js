@@ -1,3 +1,4 @@
+import {withSpokeline} from "./spokeline.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/montreal.json" with {type: "json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
@@ -158,4 +159,4 @@ const cityWithoutStreetDetail ={fitPressRecovery,materials:{...materials,...reco
     surfaceAtlas:{url:new URL("./triplex-surfaces.png",import.meta.url).href},
     lighting:{direction:[-.52,.74,-.33],color:"#ffe1ba",ambient:"#c6d0d7"}};
 
-export const worldScene = withCityStreetDetail(withTransomStudio(cityWithoutStreetDetail, studio), "montreal");
+export const worldScene = withSpokeline(withCityStreetDetail(withTransomStudio(cityWithoutStreetDetail, studio), "montreal"),layout);

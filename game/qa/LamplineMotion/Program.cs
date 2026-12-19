@@ -27,6 +27,20 @@ Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, do
 }
 Site[] sites = world.Key switch
 {
+    // Look across the ends of the market and the two ramp seams.
+    // The deck observers face one another from the foot of each incline.
+    "montreal" => [
+        new("street-south", 0, -3.8, true, 3, 1.3, 0, 2.25, 0),
+        new("street-north", 0, -.2, true, 3, 1.3, 0, 2.25, 0),
+        new("court-south", 14, 1.2, true, 3, 1.3, 0, 2.25, 0),
+        new("court-north", 14, 4.8, true, 3, 1.3, 0, 2.25, 0),
+        new("south-west", -.24, -7.24, false, 2, 2.2, 0, 2.2, 0, -1.6, .1),
+        new("south-east", 14.24, -7.24, false, 2, 2.2, 0, 2.2, 0, 1.6, .1),
+        new("north-east", 14.24, 7.24, false, 2, 2.2, 0, 2.2, 0, -1.6, .1),
+        Cover("medics", 0, rearOffset: 1.15, runout: 1.72, viewDistance: 2.65),
+        Cover("press", 1, runout: 1.175, viewDistance: 3.6, aimOffset: .85),
+        new("bakery", 18, -9, false, 1.4, .8, 0, .8, 0, 1.35, .1),
+        new("deck", 14.55, -13.5, false, 3.1, 4.25, 0, 4.25, 0, Step: .1)],
     // The passage beside the pressure cabinet is narrow. Keep the eastern
     // observer and both rear walks between the cabinet and the door frame.
     "cloudbell-conservatory" => [

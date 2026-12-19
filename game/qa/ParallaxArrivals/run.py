@@ -23,9 +23,10 @@ WORLDS = {
     "opal": ("Opal Viaduct", "brinefold/dispatch-races.json", 6, ((8, 1), (8, 3), (8, 8), (6, 7), (7, 6), (4, 6))),
     "rain": ("Rain Gardens", "waypost/canopy-races.json", 7, ((8, 7), (8, 2), (8, 8), (2, 3), (5, 3), (7, 7))),
     "cloudbell": ("Cloudbell Conservatory", "dewmark/canopy-races.json", 6, ((6, 6), (6, 4), (6, 7), (7, 6), (1, 1), (2, 4))),
+    "frostwheel": ("Frostwheel", "petal/sightlines-races.json", 2, ((7, 2), (7, 8), (7, 3), (2, 8), (8, 2), (5, 5))),
 }
 
-ARCHIVED_WORLDS = {"kiln", "ink", "saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell"}
+ARCHIVED_WORLDS = {"kiln", "ink", "saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell", "frostwheel"}
 
 
 def read(path):
@@ -640,6 +641,49 @@ def cloudbell_openings(pub, openings, replay, contact, parked):
     return post_trials(pub, openings, replay, contact, parked, "cloudbell-conservatory", seed, measure)
 
 
+def frostwheel_openings(pub, openings, replay, contact, parked):
+    """Compare the east corner and the raised deck at the same ticks in both assignments."""
+    seed = read(ARCHIVES / "petal/frostwheel-seed.json")
+    assets = pub / "wwwroot/assets"
+    world = contact["world"]
+    layout = read(assets / "frontlines.json")[world]
+    blocks = read(assets / "maps" / f"{world}.json")["blocks"] + layout["cover"]
+    surfaces = layout["walkSurfaces"]
+    check(surfaces == seed["surfaces"] and replay["deck"] in surfaces, "Frostwheel deck geometry")
+    check(all(v == blocks[int(k)] for k, v in seed["blocks"].items()), "Frostwheel wall geometry")
+
+    times = {(7, 2): (341, 342, 381, 382, 435, 436, 510, 511, 535, 536, 604, 605),
+             (5, 5): (512, 513, 514), (8, 2): (493, 494, 495)}
+
+    def wall(frame, index):
+        other = 27 if index == 29 else 29
+        edge = horizontal_edge(frame, blocks[index], index, "east")
+        gap = horizontal_gap(frame, blocks[other], "east")
+        faces = [[v["index"] for v in (frame[d]["centreHit"] or {}).get("faces", [])]
+                 for d in ("cyanToAmber", "amberToCyan")]
+        check(not edge["clear"] or (gap > 0 and not any(faces)), "both market walls cleared")
+        return dict(**edge, otherBlock=other, otherSide="east", otherClearanceMm=round(1000 * gap, 4),
+                    cyanFaces=faces[0], amberFaces=faces[1])
+
+    cases = []
+    for sample, frames, frozen in archived_trials(seed, openings, replay, contact, parked):
+        case = {k: v for k, v in sample.items() if k != "route"}
+        pair = sample["cyan"], sample["amber"]
+        for corner, crossing, probe, trial in (("corner", "crossing", "post", frames),
+                                               ("heldCorner", "heldCrossing", "heldPost", frozen)):
+            corners = [wall(trial[v["tick"]], v["block"]) for v in sample[corner]]
+            deck = [surface_edge(trial[v["tick"]], surfaces) for v in sample[crossing]]
+            check(corners == sample[corner] and deck == sample[crossing], "Frostwheel signed transitions")
+            if pair in times:
+                # Each route rounds the market before its own first deck interruption.
+                switch = deck[0]["tick"]
+                check(switch < deck[1]["tick"], "Frostwheel crossing order")
+                case[probe] = [dict(axis="horizontal", **wall(trial[t], corners[0]["block"])) if t < switch
+                               else dict(axis="vertical", **surface_edge(trial[t], surfaces)) for t in times[pair]]
+        cases.append(case)
+    return cases
+
+
 def certify(pub, folder, phase, label, world):
     title, archive_name, amber_focus, cases = WORLDS[world]
     prefix = phase + "-" + world
@@ -650,7 +694,13 @@ def certify(pub, folder, phase, label, world):
     replay = json.loads(gzip.decompress((folder / (prefix + "-tracks.json.gz")).read_bytes()))
     server = hashlib.sha256((pub / "PrismYard.Server.dll").read_bytes()).hexdigest()
     revision = visits["revision"]
-    for packet in (openings, contact, parked, replay):
+    packets = [openings, contact, parked, replay]
+    if world == "frostwheel":
+        seats = read(folder / (prefix + "-seats.json"))
+        check(seats["serverSha256"] == server and seats["world"] == visits["world"], "Frostwheel seats")
+        packets.append(seats)
+        visits.update({k: seats[k] for k in ("protections", "doorReturns", "eastLane")})
+    for packet in packets:
         check((packet["release"], packet["mapRevision"], packet["tickRate"]) == (label, revision, 60),
               "mixed publication or clock")
     check(all(x["serverSha256"] == server for x in (openings, visits, replay)), "server assembly")
@@ -696,6 +746,18 @@ def certify(pub, folder, phase, label, world):
             check(all(not any(m["lines"] + m["pulses"]) for v in protections for m in v["matrices"]),
                   "screened starts")
         sections = ("doorReturns", "trips", "protections", "bots")
+    if world == "frostwheel":
+        check(all(len(t["routes"]) == 28 and len(t["crossings"]) == 4 and len(t["rooms"]) == 5
+                  and len(t["sight"]) == 2 and len(t["visits"]) == 5 and len(t["views"]) == 4
+                  for t in visits["trips"]), "Frostwheel circuits")
+        check(all(len(bot["turns"]) == 11 for bot in visits["bots"]), "Frostwheel patrols")
+        check(all(len(d["doors"]) == 8 and len(d["shelterReturns"]) == 3
+                  for d in visits["doorReturns"]), "Frostwheel door and aid returns")
+        check(len(visits["eastLane"]) == 4 and all(
+            abs(v[tag]["x"] - 17.475) <= .003 and abs(v[tag]["z"] - z) <= .003
+            for v in visits["eastLane"] for tag, z in (("start", -8), ("end", -18), ("back", -8))
+        ), "Frostwheel east lane")
+        sections += ("eastLane",)
     if world == "cinder":
         check(all(len(d["doors"]) == 4 for d in visits["doorReturns"]), "Cinder door returns")
         check(all(len(v["turns"]) == 17 for v in visits["bots"]), "Cinder patrols")
@@ -750,7 +812,7 @@ def certify(pub, folder, phase, label, world):
         else:
             inspect = {"ink": ink_openings, "kiln": kiln_openings, "reedline": reedline_openings,
                        "cinder": cinder_openings, "salt": salt_openings, "opal": opal_openings,
-                       "rain": rain_openings, "cloudbell": cloudbell_openings}[world]
+                       "rain": rain_openings, "cloudbell": cloudbell_openings, "frostwheel": frostwheel_openings}[world]
             cases_by_mark = inspect(pub, openings, replay, contact, parked)
         focus, stopped = contact["assignments"], parked["assignments"]
     else:
@@ -805,7 +867,7 @@ def certify(pub, folder, phase, label, world):
     check(len(keys) == len(delays) == 128, "128 unique pairings")
     expected = {"parallax": (60, 469), "switchyard": (36, 404), "rime": (26, 134), "kiln": (13, 218),
                 "ink": (10, 146), "saffron": (0, 0), "reedline": (0, 0), "cinder": (0, 0), "salt": (0, 0), "opal": (0, 0),
-                "rain": (0, 0), "cloudbell": (4, 65)}[world]
+                "rain": (0, 0), "cloudbell": (4, 65), "frostwheel": (0, 0)}[world]
     check((sum(t > 0 for t in delays), max(0, max(delays))) == expected, "late sight distribution")
     fingerprints = dict(positions=digest(tracks), openings=digest(openings["contacts"]),
                         focus=digest(focus), stopped=digest(stopped if world != "parallax" else stopped["B"]),
@@ -823,11 +885,12 @@ def certify(pub, folder, phase, label, world):
         result["splitWindows"] = sum(len(v["cyanToAmber"]) > 1 for v in openings["contacts"])
         result["oneTickOpenings"] = sum(v["cyanToAmber"][0][1] == v["first"] for v in openings["contacts"])
         windows = {"kiln": (32, 3), "ink": (72, 0), "saffron": (100, 2), "reedline": (103, 4),
-                   "cinder": (95, 4), "salt": (109, 6), "opal": (64, 2), "rain": (86, 2), "cloudbell": (42, 0)}[world]
+                   "cinder": (95, 4), "salt": (109, 6), "opal": (64, 2), "rain": (86, 2), "cloudbell": (42, 0),
+                   "frostwheel": (109, 0)}[world]
         check((result["splitWindows"], result["oneTickOpenings"]) == windows, "split window distribution")
         if world == "saffron":
             fingerprints["single"] = digest(single["assignments"])
-        if world in ("saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell"):
+        if world in ("saffron", "reedline", "cinder", "salt", "opal", "rain", "cloudbell", "frostwheel"):
             result["oneTickWindows"] = [
                 dict(cyan=v["cyan"], amber=v["amber"], cyanMark=v["cyanMark"], tick=lo)
                 for v in openings["contacts"] for lo, hi in v["cyanToAmber"] if lo == hi
@@ -838,7 +901,7 @@ def certify(pub, folder, phase, label, world):
                 for v in openings["contacts"] if v["cyanToAmber"] != v["stopped"]["cyanToAmber"]
             ]
             expected_counts = {"saffron": (8, 5), "reedline": (4, 7), "cinder": (6, 0), "salt": (6, 4),
-                               "opal": (6, 0), "rain": (3, 0), "cloudbell": (0, 4)}[world]
+                               "opal": (6, 0), "rain": (3, 0), "cloudbell": (0, 4), "frostwheel": (0, 0)}[world]
             check((len(result["oneTickWindows"]), len(result["changedWhenHeld"])) == expected_counts,
                   title + " held and single tick windows")
             if world == "cloudbell":

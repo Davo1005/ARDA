@@ -2,6 +2,7 @@ namespace PrismYard.Server;
 
 internal sealed class BotRoute
 {
+    internal const double ArrivalRadius = .075;
     internal List<int> Cells { get; private set; } = [];
     internal int Cursor { get; private set; }
     internal bool Arrived => Cells.Count > 0 && Cursor == Cells.Count;
@@ -28,7 +29,7 @@ internal sealed class BotRoute
     internal void Steer(Player bot, BotNavigationMesh mesh, TimeSpan now, double? facing)
     {
         var position = BotPoint.At(bot);
-        while (Cursor < Cells.Count && position.Distance(mesh.Point(Cells[Cursor])) < .075)
+        while (Cursor < Cells.Count && position.Distance(mesh.Point(Cells[Cursor])) < ArrivalRadius)
         {
             Cursor++;
             if (Cursor == Cells.Count) break;
