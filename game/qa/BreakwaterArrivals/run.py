@@ -1,5 +1,6 @@
 """Compare the two Breakwater opening lanes using the released game rooms and map."""
 
+import argparse
 from pathlib import Path
 import sys
 
@@ -7,6 +8,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "ArrivalReplay"))
 from receipts import Study, base, run_suite, verify_focus
+from interception import seal_interception
 
 
 def clearance(cyan, amber, block, side):
@@ -104,3 +106,10 @@ if __name__ == "__main__":
     study = Study("Breakwater", "breakwater", "watermark/exposed-approaches-races.json",
                   "fenders/breakwater-return.json", ("trips","bots"))
     run_suite(HERE / "Breakwater.csproj", study, sight, prepare_focus)
+    # The shared runner already validated the full CLI, including optional flags in any position.
+    options = argparse.ArgumentParser(add_help=False)
+    options.add_argument("--return-control")
+    options.add_argument("--seal-existing", action="store_true")
+    supplied, (phase, _, output, release) = options.parse_known_args()
+    historic = supplied.seal_existing and release in ("Watermark", "Watchglass")
+    seal_interception(Path(output) / "sealed", phase, legacy=historic)

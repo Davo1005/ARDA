@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Sounding · Breakwater
+
+[Signal tug](../game/verification/arda-worlds/sounding/README.md) opens at either end of Follow the sand. The pilots identify the free pump by a fork-tailed fish. The machine marks the diverted timer with a hook. Visitors can trace either error back to its source and try again. Raising or lowering the flag changes the clue and camera. It leaves match state, Quay walk checkpoints, sound settings and world collision unchanged.
+
+[The cabinet experiment](../game/verification/arda-worlds/sounding/step.html) explains two existing effects. At tick 5 the collision disk of C1 extends beyond the edge even when the entire rendered body is hidden. At tick 29 in the reverse view, removing only C1 restores A3. Retain the cabinet, the player collision radii, teammate rules and smoothing settings. Use exact box substitution and individual removals only in QA. The next environment is Coalclay, where the latest 24-map run shows the largest difference between the two teams’ first arrivals.
+
 ### Handline · Cerulean Lift
 
 [Carry supplies](../game/verification/arda-worlds/handline/README.md) leaves the AI brake engaged. Porters can inspect the drum or take the stairs immediately. The raised load appears in the clue after each pull. The relief in the world stays fixed, so cover and deck access remain unchanged. The Bakery walk and the delivery keep independent state.

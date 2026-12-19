@@ -732,7 +732,33 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
   if(world==="harbor"){
     // The roof fills the last close-up. The standard view shows both banks.
     const tank={...machine.alternate,yaw:-1.01,detailHeight:3.13};
-    return {start:"Follow the sand",views:[crew,crew.alternate,cover,machine,tank]};
+    // Keep both entrances to the flag puzzle separate from the five sand
+    // stops. A wrong signal sends the visitor to its source for another look.
+    const flag=(view,signal,hint)=>({...view,signal,arrivalClue:view.name+" · "+hint});
+    const locker=flag(cover,"choose","The tug needs a safe passage. Which flag did the pilots leave on the locker?");
+    const snare=flag(machine,"hook","The hook belongs to the AI charger. Check the pilots’ locker again.");
+    const hoist=flag(crew.alternate,"fish","Fish pennant ready. Which timer gives the crew one full glass to pump?");
+    const trap=flag(tank,"divert","The AI siphons sand into the battery. Find a glass that fills at the bottom.");
+    const pump=flag(crew,"ready","Sand falls freely here. Raise the fish to start the pump.");
+    const water=flag(crew.alternate,"water","The crew have filled the tank. Lower the flag before the patrol returns.");
+    const clear=flag(cover,"clear","Flag stowed. The tug is clear and the pilots have fresh water.");
+    const views=[crew,crew.alternate,cover,machine,tank,locker,snare,hoist,trap,pump,water,clear];
+    const option=(label,view)=>({label,step:views.indexOf(view)});
+    const signal=option("Signal tug",locker),timers=option("Check timers",hoist);
+    return {
+      start:"Follow the sand",views,
+      choices:{
+        [views.indexOf(crew)]:[option(crew.alternate.name,crew.alternate),signal],
+        [views.indexOf(tank)]:[null,signal],
+        [views.indexOf(locker)]:[option("Hook",snare),option("Fish",hoist)],
+        [views.indexOf(snare)]:[option("Check locker",locker)],
+        [views.indexOf(hoist)]:[option("Tug glass",pump),option("Tank glass",trap)],
+        [views.indexOf(trap)]:[timers,option("Tug glass",pump)],
+        [views.indexOf(pump)]:[option("Raise flag",water),timers],
+        [views.indexOf(water)]:[option("Lower flag",clear)],
+        [views.indexOf(clear)]:[option("Replay",locker),option("See timers",crew)]
+      }
+    };
   }
   if(world==="rio-de-janeiro"){
     // Keep the tune in the inspection route. Every answer selects a camera

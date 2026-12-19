@@ -457,7 +457,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       const followingStory=progress?.storyStep!=null;
-      for(const key of ["repair","haul"]){
+      for(const key of ["repair","haul","signal"]){
         const badge=element("inspect-"+key);
         const stage=followingStory && progress.departure?.destination?.[key];
         if(stage)badge.dataset.stage=stage;

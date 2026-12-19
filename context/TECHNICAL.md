@@ -27,6 +27,45 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sounding checks
+
+Reproduce [Signal tug](../game/verification/arda-worlds/sounding/README.md) with the [two-build setup](#pinwheel-checks). Use Handline (`2fa8b58b`) in `.local-check/old` and Sounding in `.local-check/review`. Keep local profiles separate. Use the .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. Run these checks from the Sounding checkout.
+
+```powershell
+$report = '.local-check/sounding-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+node game/qa/guided_walk_exit_check.mjs
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot --baseline .local-check/old/wwwroot
+python game/qa/station_walk_check.py $new --world harbor --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+python game/qa/BreakwaterArrivals/run.py before .local-check/old "$report/native" Handline
+python game/qa/BreakwaterArrivals/run.py after .local-check/review "$report/native" Sounding
+python -B game/qa/sounding_views.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/sounding_gallery.py $old $new "$report/views"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world harbor
+python game/qa/sounding_check.py $old $new "$report/art"
+python game/qa/sounding_tour_check.py $new "$report/story"
+python game/qa/handline_tour_check.py $new "$report/handline-story"
+python game/qa/goldleaf_tour_check.py $new "$report/goldleaf-story"
+python game/qa/downbeat_tour_check.py $new "$report/downbeat-story"
+python game/qa/quill_tour_check.py $new "$report/quill-story"
+python game/qa/watchglass_tour_check.py $new "$report/breakwater"
+python game/qa/sidelight_timings.py $old $new "$report/inspection.json" --watchglass
+python game/qa/frontline_replay_check.py .local-check/review --world harbor --output "$report/performance.json" --scratch "$report/play" --toggle-multi-draw --fixed-range-audit --rounds 2 --block-frames 12 --check-load
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --breakwater-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --breakwater-encounters .local-check/review "$report/breakwater-rooms.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --breakwater-return .local-check/review "$report/breakwater-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --breakwater-sight .local-check/review "$report/breakwater-sight.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight harbor .local-check/old .local-check/review "$report/sight.json"
+python game/qa/occupied_visibility_audit.py game/verification/arda-worlds/sounding --check
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+Run [both native captures](../game/qa/BreakwaterArrivals/README.md) first. For the movement and room checks, build BotNavigationChecks against the server in the candidate publication. The executable verifies its loaded server DLL against the publication. The historical dock relocation test requires a different starting layout. For an unchanged layout use the moving sight test above.
+
+Open the [cabinet comparison](../game/verification/arda-worlds/sounding/step.html) from disk. The first four controls choose a camera, the second group swaps only the cabinet model in a recorded view. The timeline shows independently fired shots and supports both mark assignments. The [eight-map comparison](../game/verification/arda-worlds/sounding/visibility.html) includes all occupied hits for the selected pairs in the matching releases. Keep the older map folders for links to their source reports.
+
 ### Handline checks
 
 Reproduce [Carry supplies](../game/verification/arda-worlds/handline/README.md) with the [two-build setup](#pinwheel-checks). Use Goldleaf (`592cee99`) in `.local-check/old` and Handline in `.local-check/review`. Keep local profiles separate. Use the .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. Run these checks from the Handline checkout.

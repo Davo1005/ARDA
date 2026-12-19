@@ -1,6 +1,8 @@
+import {fitSounding,semaphorePaint} from "./sounding.js";
 import {panel} from "../../depot/panel.js";
 
 export const watchFinishes={
+  ...semaphorePaint,
   wgBrass:{color:"#efb65c"},wgSand:{color:"#fff1b7"},
   wgTap:{color:"#e59ac2"},wgFlow:{color:"#9dffec"},wgGlass:{color:"#346f85"}
 };
@@ -39,6 +41,7 @@ function timer(m,project,side,tapped=false){
 }
 
 export function fitWatchglass(folio,models){
+  fitSounding(folio,models);
   const unit=id=>models.find(m=>m.id===id);
   for(const side of [-1,1]){
     const mount=(id,w,h,d,x,y,z,sw,sh,tapped)=>{

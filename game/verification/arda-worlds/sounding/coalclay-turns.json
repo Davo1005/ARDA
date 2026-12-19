@@ -1,0 +1,430 @@
+{
+  "world": "gyumri",
+  "revision": "d7d90441807fdc4efbb534088e3315336373159a22efcc497bfaaafd8bf7a050",
+  "serverSha256": "2d4ae9ad98abf96dd5fc931c612cc78e80edf625320cb1bddb2148cfffe99d61",
+  "method": "Direction is chosen by the released BotRoute.Steer at 60 Hz. Goal decisions use seat-zero\u0027s 400 ms cadence. Bots use the released standing gait; the historical QA circuit uses crouched player physics. Held trials suppress movement for 84 ticks while steering continues. Lateral input replaces six movement inputs near the corner before handing control back to BotRoute.",
+  "corner": {
+    "scriptedWaypoint": {
+      "x": -2.4000000000000004,
+      "z": 2.8000000000000003
+    },
+    "adjustedWaypoint": {
+      "x": -2.406,
+      "z": 2.8000000000000003
+    },
+    "playerRadius": 0.45
+  },
+  "originalScripted": {
+    "replans": [
+      {
+        "at": {
+          "x": -2.3999996647637514,
+          "z": 3.1
+        },
+        "waypoint": {
+          "x": -2.4000000000000004,
+          "z": 2.8000000000000003
+        },
+        "goal": {
+          "x": -15,
+          "z": -8
+        }
+      }
+    ],
+    "returnError": 0.0019
+  },
+  "adjustedScripted": {
+    "replans": [],
+    "returnError": 0.0019
+  },
+  "trials": [
+    {
+      "scenario": "nominal",
+      "start": {
+        "x": -15,
+        "z": -8
+      },
+      "goal": {
+        "x": -0.08,
+        "z": 4.7
+      },
+      "end": {
+        "x": 0.056564108626103525,
+        "z": 4.801565271879287
+      },
+      "ticks": 673,
+      "anchorErrorMetres": 0.1702,
+      "closestCornerMetres": 0.0079,
+      "crossedArch": true,
+      "holdTick": -1,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -15,
+            "z": -8
+          },
+          "cells": 78
+        }
+      ]
+    },
+    {
+      "scenario": "left offset",
+      "start": {
+        "x": -15.1191766717334,
+        "z": -7.9404116641333
+      },
+      "goal": {
+        "x": -0.08,
+        "z": 4.7
+      },
+      "end": {
+        "x": 0.056571851050232935,
+        "z": 4.801566703801214
+      },
+      "ticks": 652,
+      "anchorErrorMetres": 0.1702,
+      "closestCornerMetres": 0.1274,
+      "crossedArch": true,
+      "holdTick": -1,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -15.1191766717334,
+            "z": -7.9404116641333
+          },
+          "cells": 79
+        }
+      ]
+    },
+    {
+      "scenario": "right offset",
+      "start": {
+        "x": -14.8808233282666,
+        "z": -8.0595883358667
+      },
+      "goal": {
+        "x": -0.08,
+        "z": 4.7
+      },
+      "end": {
+        "x": 0.056564108626103525,
+        "z": 4.801565271879287
+      },
+      "ticks": 667,
+      "anchorErrorMetres": 0.1702,
+      "closestCornerMetres": 0.0079,
+      "crossedArch": true,
+      "holdTick": -1,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -14.8808233282666,
+            "z": -8.0595883358667
+          },
+          "cells": 78
+        }
+      ]
+    },
+    {
+      "scenario": "fixed facing",
+      "start": {
+        "x": -15,
+        "z": -8
+      },
+      "goal": {
+        "x": -0.08,
+        "z": 4.7
+      },
+      "end": {
+        "x": 0.05656410862610352,
+        "z": 4.801565271879286
+      },
+      "ticks": 673,
+      "anchorErrorMetres": 0.1702,
+      "closestCornerMetres": 0.0079,
+      "crossedArch": true,
+      "holdTick": -1,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -15,
+            "z": -8
+          },
+          "cells": 78
+        }
+      ]
+    },
+    {
+      "scenario": "lateral input",
+      "start": {
+        "x": -15,
+        "z": -8
+      },
+      "goal": {
+        "x": -0.08,
+        "z": 4.7
+      },
+      "end": {
+        "x": 0.05656346963128135,
+        "z": 4.801565215893656
+      },
+      "ticks": 690,
+      "anchorErrorMetres": 0.1702,
+      "closestCornerMetres": 0.0084,
+      "crossedArch": true,
+      "holdTick": 504,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -15,
+            "z": -8
+          },
+          "cells": 78
+        }
+      ]
+    },
+    {
+      "scenario": "held at turn",
+      "start": {
+        "x": -15,
+        "z": -8
+      },
+      "goal": {
+        "x": -0.08,
+        "z": 4.7
+      },
+      "end": {
+        "x": 0.056564108626103525,
+        "z": 4.801565271879287
+      },
+      "ticks": 757,
+      "anchorErrorMetres": 0.1702,
+      "closestCornerMetres": 0.0079,
+      "crossedArch": true,
+      "holdTick": 504,
+      "cleared": 1,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -15,
+            "z": -8
+          },
+          "cells": 78
+        },
+        {
+          "tick": 576,
+          "here": {
+            "x": -2.7977939864882284,
+            "z": 2.6061931085520498
+          },
+          "cells": 21
+        }
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "start": {
+        "x": -0.07922556046346138,
+        "z": 4.700575965111726
+      },
+      "goal": {
+        "x": -15,
+        "z": -8
+      },
+      "end": {
+        "x": -14.743765521906019,
+        "z": -8.00020252911323
+      },
+      "ticks": 598,
+      "anchorErrorMetres": 0.2562,
+      "closestCornerMetres": 0.0002,
+      "crossedArch": true,
+      "holdTick": -1,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -0.07922556046346138,
+            "z": 4.700575965111726
+          },
+          "cells": 78
+        }
+      ]
+    },
+    {
+      "scenario": "left offset",
+      "start": {
+        "x": -0.19909960262923224,
+        "z": 4.760145870993865
+      },
+      "goal": {
+        "x": -15,
+        "z": -8
+      },
+      "end": {
+        "x": -14.743765521906019,
+        "z": -8.00020252911323
+      },
+      "ticks": 602,
+      "anchorErrorMetres": 0.2562,
+      "closestCornerMetres": 0.0002,
+      "crossedArch": true,
+      "holdTick": -1,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -0.19909960262923224,
+            "z": 4.760145870993865
+          },
+          "cells": 78
+        }
+      ]
+    },
+    {
+      "scenario": "right offset",
+      "start": {
+        "x": 0.04009352275592079,
+        "z": 4.640912215068637
+      },
+      "goal": {
+        "x": -15,
+        "z": -8
+      },
+      "end": {
+        "x": -14.743765521906019,
+        "z": -8.00020252911323
+      },
+      "ticks": 601,
+      "anchorErrorMetres": 0.2562,
+      "closestCornerMetres": 0.0002,
+      "crossedArch": true,
+      "holdTick": -1,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": 0.04009352275592079,
+            "z": 4.640912215068637
+          },
+          "cells": 78
+        }
+      ]
+    },
+    {
+      "scenario": "fixed facing",
+      "start": {
+        "x": -0.07922556046346138,
+        "z": 4.700575965111726
+      },
+      "goal": {
+        "x": -15,
+        "z": -8
+      },
+      "end": {
+        "x": -14.743765521906019,
+        "z": -8.00020252911323
+      },
+      "ticks": 598,
+      "anchorErrorMetres": 0.2562,
+      "closestCornerMetres": 0.0002,
+      "crossedArch": true,
+      "holdTick": -1,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -0.07922556046346138,
+            "z": 4.700575965111726
+          },
+          "cells": 78
+        }
+      ]
+    },
+    {
+      "scenario": "lateral input",
+      "start": {
+        "x": -0.07922556046346138,
+        "z": 4.700575965111726
+      },
+      "goal": {
+        "x": -15,
+        "z": -8
+      },
+      "end": {
+        "x": -14.743765521906019,
+        "z": -8.00020252911323
+      },
+      "ticks": 596,
+      "anchorErrorMetres": 0.2562,
+      "closestCornerMetres": 0.0001,
+      "crossedArch": true,
+      "holdTick": 112,
+      "cleared": 0,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -0.07922556046346138,
+            "z": 4.700575965111726
+          },
+          "cells": 78
+        }
+      ]
+    },
+    {
+      "scenario": "held at turn",
+      "start": {
+        "x": -0.07922556046346138,
+        "z": 4.700575965111726
+      },
+      "goal": {
+        "x": -15,
+        "z": -8
+      },
+      "end": {
+        "x": -14.797120789635756,
+        "z": -7.945692158590391
+      },
+      "ticks": 620,
+      "anchorErrorMetres": 0.21,
+      "closestCornerMetres": 0.1001,
+      "crossedArch": true,
+      "holdTick": 112,
+      "cleared": 1,
+      "plans": [
+        {
+          "tick": 0,
+          "here": {
+            "x": -0.07922556046346138,
+            "z": 4.700575965111726
+          },
+          "cells": 78
+        },
+        {
+          "tick": 192,
+          "here": {
+            "x": -1.7664513198507976,
+            "z": 3.1947946683993056
+          },
+          "cells": 62
+        }
+      ]
+    }
+  ]
+}

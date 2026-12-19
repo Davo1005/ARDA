@@ -253,6 +253,19 @@ dialog dd{margin:0;font-size:14px}
 #inspect-repair:is([data-stage="joined"],[data-stage="grown"]) .repair-parts,
 #inspect-repair:not([data-stage="grown"]) .repair-sprout { display:none; }
 #inspect-repair:not([data-stage="joined"],[data-stage="grown"]) .repair-seam { stroke:#0b151c; }
+#inspect-signal { display:none; flex:none; width:50px; color:#f9c85a; }
+#inspect-signal[data-stage] { display:block; }
+#inspect-signal[data-stage="choose"] .pilot-pennant { stroke-dasharray:4 3; color:#9dbbc7; }
+#inspect-signal:is([data-stage="hook"],[data-stage="divert"]) { color:#ff9ace; }
+#inspect-signal:not([data-stage="hook"],[data-stage="divert"]) .pilot-hook,
+#inspect-signal:not([data-stage="fish"],[data-stage="ready"],[data-stage="water"]) .pilot-fish,
+#inspect-signal:not([data-stage="water"]) .pilot-water,
+#inspect-signal:not([data-stage="clear"]) .pilot-clear,
+#inspect-signal[data-stage="clear"] .pilot-pennant { display:none; }
+#inspect-signal:is([data-stage="fish"],[data-stage="ready"]) .pilot-pennant { transform:translateY(6px); }
+@media (prefers-reduced-motion:no-preference) {
+  .pilot-pennant { transition:transform .3s ease-out; }
+}
 #inspect-haul { display:none; flex:none; width:48px; }
 #inspect-haul[data-stage] { display:block; }
 #inspect-haul:not([data-stage="locked"]) .haul-lock,
@@ -515,24 +528,24 @@ dialog dd{margin:0;font-size:14px}
 }
 
 @media (pointer: coarse) and (max-width: 420px) {
-  .inspect-toolbar:has(#inspect-haul[data-stage]) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) {
     display:grid;
     grid-template-columns:repeat(6,minmax(0,1fr));
     gap:4px;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage]) :is(.inspect-destination,.story-actions) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) :is(.inspect-destination,.story-actions) {
     grid-column:1 / -1;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage]) .story-actions button { flex:1; }
-  .inspect-toolbar:has(#inspect-haul[data-stage]) > button {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) .story-actions button { flex:1; }
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) > button {
     grid-column:span 2;
     min-width:0;
     line-height:1.15;
     white-space:normal;
     padding-block:3px;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage]) > :is(#inspect-scenic,#inspect-frontline,#inspect-place) {
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) > :is(#inspect-scenic,#inspect-frontline,#inspect-place) {
     grid-column:span 3;
   }
-  .inspect-toolbar:has(#inspect-haul[data-stage]) > #inspect-magnify { grid-column:span 1; }
+  .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage]) > #inspect-magnify { grid-column:span 1; }
 }
