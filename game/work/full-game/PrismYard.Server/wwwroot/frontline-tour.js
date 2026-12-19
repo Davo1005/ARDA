@@ -657,8 +657,42 @@ export function machineLog(world,scene){
 
 // These short Explore stories link existing viewpoints. Keep the regular
 // detour cameras, on-foot checkpoints and match state independent.
-export function fieldStory(world,crew,cover,machine){
+export function fieldStory(world,crew,cover,machine,panels=[]){
   if(!crew?.alternate || !machine?.alternate || !cover)return null;
+  if(world==="seoul"){
+    // Reuse the kiln circuit's brush. The two collection orders meet at
+    // the same firing stamp and share a single finished bowl.
+    const brush=panels.find(panel=>panel.name==="Gold brush");
+    if(!brush)return null;
+    const scenes={
+      start:[machine,"empty","The sorter rejects cracked bowls. Find the jade shard and gold lacquer."],
+      shard:[machine.alternate,"jade","One jade leaf saved from the clamp. Find the painters’ lacquer."],
+      paint:[brush,"gold","Gold lacquer collected. Look for a jade leaf beside the red X."],
+      supplies:[brush,"both","You have the leaf and the lacquer. Look for the kiln stamp."],
+      pieces:[machine.alternate,"both","You have the lacquer and the leaf. Look for the kiln stamp."],
+      stamp:[cover,"both","Two leaves meet above the vent. Fit the shard to its matching half."],
+      repair:[crew.alternate,"joined","The gold seam holds. The bowl can carry soil again."],
+      grow:[crew,"grown","The growers have a new seedling. Find both jade leaves under the gold seam."],
+      before:[machine,"empty","The sorter kept the broken bowl. Compare its empty socket with the repair."]
+    };
+    const names=Object.keys(scenes);
+    const views=Object.values(scenes).map(([view,repair,clue])=>({
+      ...view,repair,arrivalClue:view.name+" · "+clue
+    }));
+    const option=(label,to)=>({label,step:names.indexOf(to)});
+    const stamp=option("Check stamp","stamp");
+    const choices={
+      start:[option("Take shard","shard"),option("Find gold","paint")],
+      shard:[option("Find gold","supplies")],
+      paint:[option("Take shard","pieces")],
+      supplies:[stamp],pieces:[stamp],
+      stamp:[option("Fit leaves","repair")],
+      repair:[option("Sow seeds","grow")],
+      grow:[option("Before","before"),option("Start again","start")],
+      before:[option("After","grow"),option("Start again","start")]
+    };
+    return {start:"Mend the bowl",views,choices:names.map(name=>choices[name])};
+  }
   if(world==="harbor"){
     // The roof fills the last close-up. The standard view shows both banks.
     const tank={...machine.alternate,yaw:-1.01,detailHeight:3.13};

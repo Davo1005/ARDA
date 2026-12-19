@@ -298,6 +298,17 @@
         <h2 id="inspect-title">Explore world</h2>
         <button id="inspect-heading" type="button" class="dark-button" aria-label="Face north" aria-keyshortcuts="N" aria-controls="inspect-view" title="Face north (N)" hidden></button>
         <div id="inspect-arrival" hidden>
+          <svg id="inspect-repair" viewBox="0 0 56 48" aria-hidden="true" focusable="false">
+            <path class="repair-bowl" d="M6 19H50Q48 37 35 39V42H21V39Q8 36 6 19Z" fill="#34445b" stroke="#b8cdd3" stroke-width="2"/>
+            <path class="repair-seam" d="M28 20L24 27L30 32L27 40M24 27L19 25" fill="none" stroke="#ffd36a" stroke-width="2.5"/>
+            <g class="repair-parts" stroke-width="1.6">
+              <path class="repair-jade" d="M23 31C10 33 3 25 4 7C18 9 28 16 23 31Z"/>
+              <path class="repair-gold" d="M41 5C38 12 32 18 32 23A9 9 0 1 0 50 23C50 18 44 12 41 5Z"/>
+            </g>
+            <g class="repair-sprout" stroke="#b6f9c9" stroke-width="1.5" fill="#31b493">
+              <path d="M28 19C18 20 12 15 11 6C22 5 28 9 28 19ZM28 19Q27 3 45 3Q45 18 28 19Z"/>
+            </g>
+          </svg>
           <span id="inspect-arrival-text" role="status" aria-atomic="true"></span>
           <button type="button" id="inspect-arrival-dismiss" class="dark-button" aria-label="Dismiss arrival clue" title="Dismiss arrival clue">×</button>
         </div>

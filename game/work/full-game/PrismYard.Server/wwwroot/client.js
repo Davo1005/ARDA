@@ -429,7 +429,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const crew=crewView(world,inspectionArena.scene);
     const machine=machineLog(world,inspectionArena.scene);
     const outposts=[crew,machine].filter(stop=>stop?.alternate);
-    const story=fieldStory(world,crew,cover,machine);
+    const story=fieldStory(world,crew,cover,machine,platform[0]);
     function nextPanel(progress){
       if(progress?.storyStep!=null)return null;
       const departure=progress?.departure;
@@ -457,6 +457,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       machineVisit.title=machine?.name??"";
       reverseVisit.textContent=progress?.reverse ? "First side" : "Other side";
       const followingStory=progress?.storyStep!=null;
+      const badge=element("inspect-repair");
+      const stage=followingStory && progress.departure?.destination?.repair;
+      if(stage)badge.dataset.stage=stage;
+      else delete badge.dataset.stage;
       const options=storyOptions(story,progress);
       storyButtons.forEach((button,index)=>{
         button.hidden=!options[index];

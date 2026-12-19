@@ -1,3 +1,4 @@
+import {firingStamp,fitBowlGold,goldleafPaint,seizedShard} from "./goldleaf.js";
 import {box,face,instance,mesh,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 import {fracture,kilnStory} from "./seedling.js";
@@ -43,6 +44,7 @@ function vessel(m,width,height,centre,base,growing){
     m.faces.push({material:lining,indices:[inner[i],fill[i],fill[j],inner[j]]});
   }
   m.faces.push({material:growing?"ink":"granite",indices:fill.reverse()});
+  fitBowlGold(m,cast,rim,growing);
   for(const side of [-1,1]){
     const p=panel(m,([x,y,z])=>cast([x,y,z*side]),side);
     // Trace the break down the curved outer wall, including the fork.
@@ -112,6 +114,7 @@ function fitSorter(m,drum){
     p.disk("flSteel",-.248,1.407,.389,.179,12);
     p.disk("flRubber",-.248,1.407,.401,.133,12);
     p.disk("flGlow",-.248,1.407,.408,.075,8);
+    seizedShard(p);
     p.rect("flRubber",.573,1.594,.366,.744,.248);
     for(const k of [-1,1])p.brace(fault,.49,1.594-.084*k,.656,1.594+.084*k,.051,.375);
     for(const x of [.281,.865])p.rect("flAluminium",x,1.594,.373,.033,.137);
@@ -170,13 +173,13 @@ function trayMaterials(materials){
       for(const name of group)if(Object.hasOwn(materials,name))grouped[name]=materials[name];
     }else grouped[id]=material;
   }
-  return {...grouped,...finish};
+  return {...grouped,...finish,...goldleafPaint};
 }
 
 export function withSeedTrays(city){
-  const shed=nursery(),reject=kilnStory(false),grow=kilnStory(true);
+  const shed=nursery(),reject=kilnStory(false),grow=kilnStory(true),stamp=firingStamp();
   return {...city,fitSeedTray,fitSorter,materials:trayMaterials(city.materials),
-    meshes:[...city.meshes,shed,reject,grow],
+    meshes:[...city.meshes,shed,reject,grow,stamp],
     instances:[...city.instances,instance(shed.id,-12.8,0,-19),
-      instance(reject.id,1,0,-6.5),instance(grow.id,.5,0,-11.5)]};
+      instance(reject.id,1,0,-6.5),instance(grow.id,.5,0,-11.5),instance(stamp.id,-6.5,0,-18.5,Math.PI/2)]};
 }

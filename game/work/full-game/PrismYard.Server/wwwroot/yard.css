@@ -241,6 +241,18 @@ dialog dd{margin:0;font-size:14px}
 .inspect-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .inspect-destination { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; min-width: 0; margin-right: auto; }
 #inspect-arrival { display: flex; align-items: center; gap: 8px; max-width: 36ch; padding-left: 10px; border-left: 2px solid var(--cyan); }
+#inspect-repair { display:none; flex:none; width:48px; }
+#inspect-repair[data-stage] { display:block; }
+.repair-parts { fill:#162834; stroke:#9fbbbf; stroke-dasharray:3 2; }
+#inspect-repair:is([data-stage="jade"],[data-stage="both"]) .repair-jade {
+  fill:#31b493; stroke:#b6f9c9; stroke-dasharray:none;
+}
+#inspect-repair:is([data-stage="gold"],[data-stage="both"]) .repair-gold {
+  fill:#f2ab36; stroke:#ffe696; stroke-dasharray:none;
+}
+#inspect-repair:is([data-stage="joined"],[data-stage="grown"]) .repair-parts,
+#inspect-repair:not([data-stage="grown"]) .repair-sprout { display:none; }
+#inspect-repair:not([data-stage="joined"],[data-stage="grown"]) .repair-seam { stroke:#0b151c; }
 #inspect-arrival-text { color: var(--paper); font-size: 14px; line-height: 1.35; }
 #inspect-arrival-dismiss { flex: none; width: 32px; height: 32px; padding: 0; font-size: 20px; }
 @media (any-pointer: coarse) { #inspect-arrival-dismiss { width: 44px; height: 44px; } }
@@ -451,6 +463,14 @@ dialog dd{margin:0;font-size:14px}
   .inspect-toolbar > button, .story-actions button { min-height: 44px; padding-inline: 9px; }
   .inspect-destination { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; width: 100%; gap: 4px 8px; }
   #inspect-arrival { grid-column: 1 / -1; }
+  /* Keep the ceramic and the two choices visible together on a small phone. */
+  .inspect-toolbar:has(#inspect-repair[data-stage]) { column-gap:4px; }
+  .inspect-toolbar:has(#inspect-repair[data-stage]) #inspect-title { font-size:16px; }
+  .inspect-toolbar:has(#inspect-repair[data-stage]) :is(button.dark-button, .story-actions button) {
+    padding-inline:5px;
+  }
+  .inspect-toolbar:has(#inspect-repair[data-stage]) #inspect-arrival { gap:4px; padding-left:4px; }
+  .inspect-toolbar:has(#inspect-repair[data-stage]) #inspect-arrival-text { font-size:13px; }
   #station-walk { position: relative; display: block; padding: 6px 8px; }
   .station-walk-copy strong { padding-right: 62px; }
   #station-walk-bearing { position: absolute; right: 8px; top: 5px; }

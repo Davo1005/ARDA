@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Goldleaf · Glaze Circuit
+
+[Mend the bowl](../game/verification/arda-worlds/goldleaf/README.md) lets a visitor collect a jade leaf and lacquer in either order. Both paths converge at the firing stamp. A small bowl beside the clue records progress through repair and planting. Return restores the original camera and zoom. Exploration, marks, sound preferences and match state stay independent.
+
+In the [full room](../game/verification/arda-worlds/goldleaf/step.html#sight) the first hit can land on a hidden bystander. The published geometry fits both server boxes. Preserve those pieces and the existing collision radius. Separate the aimed actor, recipient and actual visible pixels in new reviews. [The cross-map check](../game/verification/arda-worlds/goldleaf/occupied-cases.json) excludes seat-removal trials and keeps the three displays separate. The Downbeat replay caption now explains the same 20 Hz moving-rival presentation.
+
 ### Downbeat · Resonance
 
 [Beat the loop](../game/verification/arda-worlds/downbeat/README.md) uses an engraved five-note pattern and an empty fifth socket. Keep the call visual. A failed note can be retried independently. Zoom changes the inspection lens while the feet remain on the ground. The route is optional and separate from the journal, on-foot checkpoints and match state.

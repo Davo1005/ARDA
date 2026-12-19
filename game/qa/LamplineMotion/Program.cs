@@ -40,6 +40,8 @@ Site[] sites = world.Key switch
     // The short screen immediately west of the carrier limits its rear walk.
     "rio-de-janeiro" => [Cover("radio", 0, runout: 1.15), Cover("carrier", 1, runout: 1.05, aimOffset: .5),
         Cover("speaker", 6, runout: 1.4)],
+    "seoul" => [Cover("growers", 0, runout: 1.3, viewDistance: 2.0),
+        Cover("sorting", 1, runout: 1.15), Cover("vents", 2, runout: .95, viewDistance: 1.65, aimOffset: -2.4)],
     _ => throw new ArgumentException($"No equipment paths are defined for {world.Key}.")
 };
 bool[] returnPasses = world.Key != "kestrel-cableway" ? [false, true] : [false];

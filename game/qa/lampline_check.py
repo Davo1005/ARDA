@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Callable
 from dataclasses import dataclass
 import gzip
 import hashlib
@@ -35,6 +36,7 @@ class ArrivalScenario:
     posture_control_ticks: frozenset[int] = frozenset()
     occlusion_mesh: str | None = None
     occlusion_cases: tuple[str, ...] = ()
+    occlusion_experiment: Callable | None = None
 
 
 KESTREL = ArrivalScenario(
@@ -127,6 +129,10 @@ def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team
         # Use actual recipient changes and every parked cylinder aligned on this
         # centre ray, including an aligned body beyond the intended rival.
         aligned = {b["body"] for b in row[team + "AimBodies"]}
+        if scenario.compact_gallery:
+            # In the reverse view the actual parked victim can cover the opponent.
+            reverse_team = "amber" if team == "cyan" else "cyan"
+            aligned.add(row["occupied"][reverse_team + "Recipient"])
         controls = [
             ("without-" + seat, seat, shot)
             for seat, shot in row["omittedSeats"].items()
@@ -416,7 +422,11 @@ def transition_gallery(inputs, labels, observations, contact, scenario):
                 continue
             # Full room at opening and the last damaging sample. Include the same
             # viewpoint with a parked body removed if it changes the visible shape.
-            for tick in (active[0], active[-1]):
+            checkpoints = {active[0], active[-1]}
+            for t in range(1, 61):
+                if recipients[t] and recipients[t - 1] and recipients[t] != recipients[t - 1]:
+                    checkpoints.update((t - 1, t))
+            for tick in sorted(checkpoints):
                 for target in {rival, recipients[tick]}:
                     key = f"{group}/{seat}/occupied/{target}/{tick}"
                     pictures.add(key)
@@ -596,8 +606,10 @@ def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
             )
         guides = guide_views(page, scenario, root) if mode == "360-on" and scenario.guide_stops else {}
         occlusion_control = (
-            probe_occluder(page, scenario, inputs, root if mode == "360-on" else None)
-            if scenario.occlusion_mesh
+            (scenario.occlusion_experiment or probe_occluder)(
+                page, scenario, inputs, root if mode == "360-on" else None
+            )
+            if scenario.occlusion_mesh or scenario.occlusion_experiment
             else None
         )
     results = dict(
@@ -679,13 +691,15 @@ def seal(work, scenario=KESTREL):
     for mode in MODES:
         dirs = {e: work / e / mode for e in contacts}
         data = {e: load(d / "samples.json") for e, d in dirs.items()}
-        if scenario.occlusion_mesh:
+        if scenario.occlusion_mesh or scenario.occlusion_experiment:
             occlusion_controls[mode] = {e: value["occlusionControl"] for e, value in data.items()}
             for e, control in occlusion_controls[mode].items():
                 if "photo" not in control:
                     continue
-                for variant in ("original", "removed"):
-                    file = dirs[e] / control["photo"][variant]
+                for variant, filename in control["photo"].items():
+                    if not isinstance(filename, str) or not filename.endswith(".png"):
+                        continue
+                    file = dirs[e] / filename
                     buf = file.read_bytes()
                     name = "photos/full-" + hashlib.sha256(buf).hexdigest()[:20] + ".png"
                     if not (root / name).exists():
@@ -1066,6 +1080,7 @@ def main(scenario=KESTREL):
             )
     if args.stage in ("seal", "all"):
         seal(w, scenario)
+    return args
 
 
 if __name__ == "__main__":
