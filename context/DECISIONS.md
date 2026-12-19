@@ -140,6 +140,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Catkin](../game/verification/arda-worlds/catkin/README.md) carries the nursery mark to the brass release and two waiting loading frames. The final tray seals stay on the existing wood. The first trial added tall leaves that hid parts of players behind the shelter. Keep the pontoon post and its screened sightline at deck centre. The three pulses are legible 51 cm along the deck. The original gate and quay cameras remain in place.
 
+[Sightglass](../game/verification/arda-worlds/sightglass/README.md) marks the manual lock with a brass key and the automated sorter with an eye. Keep the locker foot in place. Removing the print or the low lip alone exposes none of the 31 hidden duel poses. Removing the foot alone can expose shadows through solid cover. The 23 poses masked by a nearby teammate remain a separate problem. No change to damage, collision or audio defaults.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

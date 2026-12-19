@@ -57,6 +57,53 @@ function sortingDiagram(print){
   print(gold,[[.194,.366],[.236,.383],[.265,.352],[.222,.342]]);
 }
 
+// Two brass bobbins feed the courier's ribbon. On the sorter the same
+// guides carry a pulse past the reader. Stay inside the steel pull's rim.
+function sightglass(model,side){
+  const scan=side>0, rail=scan?signal:gold, red="postReject";
+  // Press the west rails against the aluminium. Their full relief hides
+  // a crouching player from the eighth seat with edge smoothing on.
+  const p=panel(model,([x,y,z])=>{
+    const depth=side<0 && Math.abs(x)>.16 ? .4925+(z-.4925)*.3 : z;
+    return [side*depth,y/1.85,-side*x/.65];
+  },1);
+  for(const sign of [-1,1]){
+    const u=sign*.227, v=1.081;
+    p.patch(ink,[[u-.039,.872,.494],[u+.039,.872,.494],
+      [u+.039,1.263,.494],[u,1.302,.494],[u-.039,1.263,.494]]);
+    p.rect(rail,u,1.064,.495,.012,.34);
+    if(scan){
+      for(let i=-2;i<=2;i++){
+        const y=v+i*.051;
+        p.rect(blue,u,y,.496,.069,.037);
+        p.rect(i===sign?red:signal,u+sign*.008,y,.498,i===sign?.046:.022,.019);
+      }
+    }else{
+      p.disk(ink,u,v,.496,.06,12);
+      p.disk(gold,u,v,.497,.048,12);
+      p.disk("postWax",u,v,.498,.034,10);
+      p.brace(paper,u-.017,v-sign*.017,u+.017,v+sign*.017,.012,.499);
+      for(const y of [.932,.961,1.201,1.23])p.rect(gold,u,y,.497,.043,.011);
+    }
+  }
+
+  // A single layer on the rubber below the pull. The negative space
+  // between the two eyelids leaves room for the scanner's red pupil.
+  const z=.49995, y=.966;
+  if(scan){
+    for(const sign of [-1,1]){
+      const h=y+sign*.053;
+      p.brace(signal,-.122,y,0,h,.013,z);
+      p.brace(signal,0,h,.122,y,.013,z);
+    }
+    p.disk(red,0,y,z,.031,10);
+  }else{
+    p.band(gold,-.071,y,.022,.044,z,z,12);
+    p.rect(gold,.048,y,z,.152,.018);
+    for(const x of [.061,.104])p.rect(gold,x,y-.023,z,.021,.03);
+  }
+}
+
 // A courier folded four corners of a rejected waybill into a pinwheel.
 // On the opposite end the sorter has pulled one blade into its reader.
 function pinwheel(model,side){
@@ -111,6 +158,7 @@ function pinwheel(model,side){
 export function printWinderLocker(model){
   for(const side of [1,-1]){
     pinwheel(model,side);
+    sightglass(model,side);
     const p=panel(model,([x,y,z])=>[x/.9,y/1.85,side*z/.65],side);
     // One ink plane, between the lacquer drawer at .2977 m and the first
     // physical label at .3003 m. Nothing extends past the existing hardware.

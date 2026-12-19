@@ -1024,11 +1024,15 @@ GLAZE-SEED is complete. [Six stops](../../game/verification/arda-worlds/seedling
 
 RIME-NURSERY is complete. In the [album](../../game/verification/arda-worlds/catkin/index.html) follow the one and two marks from the trays to the brass lever and the empty frames. Tall foliage hid players at the rack, so the final seals sit on wood. [All 3,648 target comparisons](../../game/verification/arda-worlds/catkin/rime-sight.json) matched Seedling. [The two teams](../../game/verification/arda-worlds/catkin/rime-return.json) kept their routes, [all 128 contact times](../../game/verification/arda-worlds/catkin/timing.json) matched and the original pontoon still screens the receiver at deck centre. See [checks and limits](../../game/verification/arda-worlds/catkin/README.md).
 
+## Sightglass · Coil Market
+
+COIL-CORNER isolated [31 locker cases and 23 teammate cases](../../game/verification/arda-worlds/sightglass/README.md). The [brass key and scanner](../../game/verification/arda-worlds/sightglass/index.html) identify opposite ends of the locker. The west rail trial hid four faint pixels at +410 mm. The shallower rail [restores them](../../game/verification/arda-worlds/sightglass/coil-three-way.json). All 54 occupied shots can still damage C8. Removing lettering did not recover a single hidden duel. Preserve the foot until a change passes both collision and visibility checks.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-CORNER | Gameplay QA · Rendering | Separate the 31 remaining locker cases from A1 occlusion. Check whether the original painted rim hides a subset with a clear native path. Retain the 28 A1 witnesses, the +440 mm controls, the 44 mm guard, the 0.4 mm west margin, centre walk and both bot patrols. |
-| SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | ROSEVAULT-CENTRE | Level design | [Eight centre shots remain](../../game/verification/arda-worlds/waybill/recipient-controls.json). Keep the station and house paths, spawn clearance and the 32 approaches. Test C1 and C5 with and without each intervening player. Reject any newly hidden damaging angle or transfer. |
+| COIL-FOOT | Rendering · Gameplay QA | Recheck the [31 isolated poses](../../game/verification/arda-worlds/sightglass/corner.json) while moving past the locker. Separate player colour from shadows. Reject any sight through solid cover. Retain the narrow west aisle, both guards, all 28 A1 and four A2 controls, the +410 mm smoothed duel and both patrols. |
+| SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | SWITCHYARD-EAST | Navigation | Preserve all 32 tracks and 68 rail returns. Recheck the [two-piece trial](../../game/verification/arda-worlds/fenders/east.json) at +0.378 and +0.432 m. Recover the 494-tick tenth patrol leg, both seventh seats and the exact reverse walk before release. |

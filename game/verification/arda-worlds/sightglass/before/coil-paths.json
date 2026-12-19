@@ -1,0 +1,886 @@
+{
+  "world": "Coil Market",
+  "build": "baseline",
+  "revision": "d814ef81491714db9bc8c8b651e83d6386ccf33469aa512ac10bb7a6dbb62732",
+  "serverSha256": "c973ade5b3e3b222cf4e2a6df6e1d4a7308bf6c98233dd6b013d298bdd46af9b",
+  "mapJsonSha256": "e3b44174460e677fad6941bd492aec0a50ec8672e7663df4a8da86ceaf43f40b",
+  "frontlineSha256": "1fc5739819a7f7c8ca085084505b37703b1385ef534eca117fa765bdc065568d",
+  "method": "Arena.TryTargetDistance gives first finite ray entry into a 450 mm cylinder and the centre projection. WorldDefinition.TracePulse checks legacy solids, current frontline boxes and flagged walking surfaces to target contact. Heights are native torso heights for standing or crouched shooter and target, interpolated per horizontal metre. Planar separations use the true finite shot segment and each physical footprint. Before-target omissions and nearest contact do not infer player visibility.",
+  "coordinates": {
+    "A8": [
+      0,
+      24
+    ],
+    "A1": [
+      0,
+      19
+    ],
+    "C8": [
+      0,
+      -24
+    ],
+    "targetRadiusM": 0.45,
+    "wayfinderStandingCrouchedM": [
+      1.25,
+      0.87
+    ],
+    "fitterStandingCrouchedM": [
+      1.21,
+      0.83
+    ],
+    "signalStandingCrouchedM": [
+      1.24,
+      0.86
+    ]
+  },
+  "physicalFootprints": {
+    "courierRack": {
+      "x": 4.0,
+      "z": -16.0,
+      "w": 3.8,
+      "d": 0.75,
+      "h": 1.85
+    },
+    "centreCabinet": {
+      "x": -1.375,
+      "z": -3.5,
+      "w": 0.9,
+      "d": 0.65,
+      "h": 1.85
+    },
+    "rearLocker": {
+      "x": 0.125,
+      "z": -21.5,
+      "w": 0.9,
+      "d": 0.65,
+      "h": 1.85
+    },
+    "rackClasp44mm": {
+      "x": 2.078,
+      "z": -16.29,
+      "w": 0.044,
+      "d": 0.17,
+      "h": 0.94
+    },
+    "foldedLip4_6mm": {
+      "x": -0.3273,
+      "z": -21.19,
+      "w": 0.0046,
+      "d": 0.03,
+      "h": 0.9
+    }
+  },
+  "positiveWestGapDefinition": "Positive means the ray passes west of the physical footprint at its north face. Negative means the ray is east of that boundary; the finite rectangle and vertical test still determine contact.",
+  "angle96Lip": {
+    "metresToClosestPlanarPoint": 45.17620238,
+    "lipHeightM": 0.9,
+    "standingToStandingTorsoM": 1.25,
+    "crouchedToStandingTorsoAtEntryM": 1.22765444,
+    "retainedPoseNames": [
+      "a8>c8/SS/96",
+      "a8>c8/CS/96"
+    ]
+  },
+  "extendedHitIdentification": "The original market-outer-1 railing begins at z=-25.91, beyond C8. Legacy rails use their planar entry when testing a pulse.",
+  "headingMeasurements": {
+    "15": {
+      "offsetM": 0.378,
+      "sweep": "atan2 target plane",
+      "yawRad": 3.14946749,
+      "dirXZ": [
+        -0.00787476,
+        -0.99996899
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55157083,
+      "firstEntryToC8CylinderM": 47.75432967,
+      "xzAtC8Cylinder": [
+        -0.37605369,
+        -23.75284898
+      ],
+      "extendedFirstPhysicalSolidM": 49.91154758,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2157.15101748
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62622867,
+          "southFaceRayDistanceM": 40.37625192,
+          "signedWestClearanceAtNorthFaceMm": 2412.046875,
+          "closestPlanarGapMm": 2411.97208618,
+          "rayDistanceAtClosestPointM": 39.60723439
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17584262,
+          "southFaceRayDistanceM": 27.82586278,
+          "signedWestClearanceAtNorthFaceMm": -1610.996875,
+          "closestPlanarGapMm": 705.85623828,
+          "rayDistanceAtClosestPointM": 27.8314214
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17640076,
+          "southFaceRayDistanceM": 45.82642091,
+          "signedWestClearanceAtNorthFaceMm": 30.753125,
+          "closestPlanarGapMm": 30.75217146,
+          "rayDistanceAtClosestPointM": 45.17615858
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20624665,
+          "southFaceRayDistanceM": 40.37625192,
+          "signedWestClearanceAtNorthFaceMm": 2372.614375,
+          "closestPlanarGapMm": 2372.54080884,
+          "rayDistanceAtClosestPointM": 40.18756289
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17640076,
+          "southFaceRayDistanceM": 45.20640169,
+          "signedWestClearanceAtNorthFaceMm": 26.153125,
+          "closestPlanarGapMm": 26.15231409,
+          "rayDistanceAtClosestPointM": 45.17619481
+        }
+      }
+    },
+    "16": {
+      "offsetM": 0.432,
+      "sweep": "atan2 target plane",
+      "yawRad": 3.15059241,
+      "dirXZ": [
+        -0.00899964,
+        -0.9999595
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55205298,
+      "firstEntryToC8CylinderM": 47.87199615,
+      "xzAtC8Cylinder": [
+        -0.43083052,
+        -23.87005745
+      ],
+      "extendedFirstPhysicalSolidM": 49.91202131,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2039.94254714
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62660478,
+          "southFaceRayDistanceM": 40.37663515,
+          "signedWestClearanceAtNorthFaceMm": 2456.625,
+          "closestPlanarGapMm": 2456.52551273,
+          "rayDistanceAtClosestPointM": 39.60449605
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17610057,
+          "southFaceRayDistanceM": 27.82612689,
+          "signedWestClearanceAtNorthFaceMm": -1580.425,
+          "closestPlanarGapMm": 674.54768137,
+          "rayDistanceAtClosestPointM": 27.83219782
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17682955,
+          "southFaceRayDistanceM": 45.82685587,
+          "signedWestClearanceAtNorthFaceMm": 81.575,
+          "closestPlanarGapMm": 81.57169641,
+          "rayDistanceAtClosestPointM": 45.17609541
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20662827,
+          "southFaceRayDistanceM": 40.37663515,
+          "signedWestClearanceAtNorthFaceMm": 2417.845,
+          "closestPlanarGapMm": 2417.74708323,
+          "rayDistanceAtClosestPointM": 40.18486855
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17682955,
+          "southFaceRayDistanceM": 45.20683077,
+          "signedWestClearanceAtNorthFaceMm": 76.975,
+          "closestPlanarGapMm": 76.9718827,
+          "rayDistanceAtClosestPointM": 45.1761368
+        }
+      }
+    },
+    "96": {
+      "offsetM": 0.35,
+      "sweep": "asin chord",
+      "yawRad": 3.14888438,
+      "dirXZ": [
+        -0.00729167,
+        -0.99997342
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55134641,
+      "firstEntryToC8CylinderM": 47.71588123,
+      "xzAtC8Cylinder": [
+        -0.3479283,
+        -23.71461272
+      ],
+      "extendedFirstPhysicalSolidM": 49.91132687,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2195.38727656
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62605344,
+          "southFaceRayDistanceM": 40.37607338,
+          "signedWestClearanceAtNorthFaceMm": 2388.93997301,
+          "closestPlanarGapMm": 2388.8764641,
+          "rayDistanceAtClosestPointM": 39.60863409
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17572245,
+          "southFaceRayDistanceM": 27.82573973,
+          "signedWestClearanceAtNorthFaceMm": -1626.84369044,
+          "closestPlanarGapMm": 722.08478429,
+          "rayDistanceAtClosestPointM": 27.83100508
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17620099,
+          "southFaceRayDistanceM": 45.82621827,
+          "signedWestClearanceAtNorthFaceMm": 4.40979888,
+          "closestPlanarGapMm": 4.40968165,
+          "rayDistanceAtClosestPointM": 45.17616883
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20606886,
+          "southFaceRayDistanceM": 40.37607338,
+          "signedWestClearanceAtNorthFaceMm": 2349.16925211,
+          "closestPlanarGapMm": 2349.10680049,
+          "rayDistanceAtClosestPointM": 40.1889395
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17620099,
+          "southFaceRayDistanceM": 45.20620179,
+          "signedWestClearanceAtNorthFaceMm": -0.19020112,
+          "closestPlanarGapMm": 0.0,
+          "rayDistanceAtClosestPointM": 45.17620238
+        }
+      }
+    },
+    "97": {
+      "offsetM": 0.36,
+      "sweep": "asin chord",
+      "yawRad": 3.14909272,
+      "dirXZ": [
+        -0.0075,
+        -0.99997187
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.5514246,
+      "firstEntryToC8CylinderM": 47.72864998,
+      "xzAtC8Cylinder": [
+        -0.35796487,
+        -23.72730759
+      ],
+      "extendedFirstPhysicalSolidM": 49.91140378,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2182.69240614
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.6261145,
+          "southFaceRayDistanceM": 40.37613559,
+          "signedWestClearanceAtNorthFaceMm": 2397.19585875,
+          "closestPlanarGapMm": 2397.12843667,
+          "rayDistanceAtClosestPointM": 39.60813553
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17576433,
+          "southFaceRayDistanceM": 27.82578261,
+          "signedWestClearanceAtNorthFaceMm": -1621.18176753,
+          "closestPlanarGapMm": 716.28648401,
+          "rayDistanceAtClosestPointM": 27.83115491
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.1762706,
+          "southFaceRayDistanceM": 45.82628888,
+          "signedWestClearanceAtNorthFaceMm": 13.8220295,
+          "closestPlanarGapMm": 13.82164075,
+          "rayDistanceAtClosestPointM": 45.17616694
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20613081,
+          "southFaceRayDistanceM": 40.37613559,
+          "signedWestClearanceAtNorthFaceMm": 2357.5459811,
+          "closestPlanarGapMm": 2357.47967419,
+          "rayDistanceAtClosestPointM": 40.18844922
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.1762706,
+          "southFaceRayDistanceM": 45.20627144,
+          "signedWestClearanceAtNorthFaceMm": 9.2220295,
+          "closestPlanarGapMm": 9.22177013,
+          "rayDistanceAtClosestPointM": 45.17620144
+        }
+      }
+    },
+    "98": {
+      "offsetM": 0.37,
+      "sweep": "asin chord",
+      "yawRad": 3.14930106,
+      "dirXZ": [
+        -0.00770833,
+        -0.99997029
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.551505,
+      "firstEntryToC8CylinderM": 47.74244897,
+      "xzAtC8Cylinder": [
+        -0.36801471,
+        -23.74103056
+      ],
+      "extendedFirstPhysicalSolidM": 49.91148285,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2168.96944345
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62617728,
+          "southFaceRayDistanceM": 40.37619956,
+          "signedWestClearanceAtNorthFaceMm": 2405.4517832,
+          "closestPlanarGapMm": 2405.38031808,
+          "rayDistanceAtClosestPointM": 39.60763526
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17580738,
+          "southFaceRayDistanceM": 27.8258267,
+          "signedWestClearanceAtNorthFaceMm": -1615.51981809,
+          "closestPlanarGapMm": 710.48814358,
+          "rayDistanceAtClosestPointM": 27.83130354
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17634217,
+          "southFaceRayDistanceM": 45.82636148,
+          "signedWestClearanceAtNorthFaceMm": 23.23430425,
+          "closestPlanarGapMm": 23.23361397,
+          "rayDistanceAtClosestPointM": 45.17616308
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20619451,
+          "southFaceRayDistanceM": 40.37619956,
+          "signedWestClearanceAtNorthFaceMm": 2365.92274936,
+          "closestPlanarGapMm": 2365.85245864,
+          "rayDistanceAtClosestPointM": 40.18795719
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17634217,
+          "southFaceRayDistanceM": 45.20634306,
+          "signedWestClearanceAtNorthFaceMm": 18.63430425,
+          "closestPlanarGapMm": 18.63375063,
+          "rayDistanceAtClosestPointM": 45.17619853
+        }
+      }
+    },
+    "99": {
+      "offsetM": 0.38,
+      "sweep": "asin chord",
+      "yawRad": 3.1495094,
+      "dirXZ": [
+        -0.00791667,
+        -0.99996866
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55158763,
+      "firstEntryToC8CylinderM": 47.75745639,
+      "xzAtC8Cylinder": [
+        -0.37807986,
+        -23.7559598
+      ],
+      "extendedFirstPhysicalSolidM": 49.91156409,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2154.04019567
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62624178,
+          "southFaceRayDistanceM": 40.37626528,
+          "signedWestClearanceAtNorthFaceMm": 2413.70774742,
+          "closestPlanarGapMm": 2413.63210834,
+          "rayDistanceAtClosestPointM": 39.60713326
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17585162,
+          "southFaceRayDistanceM": 27.82587199,
+          "signedWestClearanceAtNorthFaceMm": -1609.85784136,
+          "closestPlanarGapMm": 704.689763,
+          "rayDistanceAtClosestPointM": 27.83145096
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17641571,
+          "southFaceRayDistanceM": 45.82643608,
+          "signedWestClearanceAtNorthFaceMm": 32.64662435,
+          "closestPlanarGapMm": 32.64560129,
+          "rayDistanceAtClosestPointM": 45.17615725
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20625996,
+          "southFaceRayDistanceM": 40.37626528,
+          "signedWestClearanceAtNorthFaceMm": 2374.29955798,
+          "closestPlanarGapMm": 2374.22515385,
+          "rayDistanceAtClosestPointM": 40.18746342
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17641571,
+          "southFaceRayDistanceM": 45.20641665,
+          "signedWestClearanceAtNorthFaceMm": 28.04662435,
+          "closestPlanarGapMm": 28.04574544,
+          "rayDistanceAtClosestPointM": 45.17619367
+        }
+      }
+    },
+    "100": {
+      "offsetM": 0.39,
+      "sweep": "asin chord",
+      "yawRad": 3.14971774,
+      "dirXZ": [
+        -0.008125,
+        -0.99996699
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55167248,
+      "firstEntryToC8CylinderM": 47.77391616,
+      "xzAtC8Cylinder": [
+        -0.38816307,
+        -23.77233922
+      ],
+      "extendedFirstPhysicalSolidM": 49.9116475,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2137.66078285
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.626308,
+          "southFaceRayDistanceM": 40.37633276,
+          "signedWestClearanceAtNorthFaceMm": 2421.96375249,
+          "closestPlanarGapMm": 2421.88380745,
+          "rayDistanceAtClosestPointM": 39.60662954
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17589703,
+          "southFaceRayDistanceM": 27.82591849,
+          "signedWestClearanceAtNorthFaceMm": -1604.19583662,
+          "closestPlanarGapMm": 698.89134227,
+          "rayDistanceAtClosestPointM": 27.83159717
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.1764912,
+          "southFaceRayDistanceM": 45.82651266,
+          "signedWestClearanceAtNorthFaceMm": 42.05899101,
+          "closestPlanarGapMm": 42.05760272,
+          "rayDistanceAtClosestPointM": 45.17614947
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20632714,
+          "southFaceRayDistanceM": 40.37633276,
+          "signedWestClearanceAtNorthFaceMm": 2382.67640805,
+          "closestPlanarGapMm": 2382.59775982,
+          "rayDistanceAtClosestPointM": 40.1869679
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.1764912,
+          "southFaceRayDistanceM": 45.20649219,
+          "signedWestClearanceAtNorthFaceMm": 37.45899101,
+          "closestPlanarGapMm": 37.45775455,
+          "rayDistanceAtClosestPointM": 45.17618685
+        }
+      }
+    },
+    "101": {
+      "offsetM": 0.4,
+      "sweep": "asin chord",
+      "yawRad": 3.14992608,
+      "dirXZ": [
+        -0.00833333,
+        -0.99996528
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55175955,
+      "firstEntryToC8CylinderM": 47.79217802,
+      "xzAtC8Cylinder": [
+        -0.39826815,
+        -23.79051854
+      ],
+      "extendedFirstPhysicalSolidM": 49.91173308,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2119.48145632
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62637594,
+          "southFaceRayDistanceM": 40.37640198,
+          "signedWestClearanceAtNorthFaceMm": 2430.2197995,
+          "closestPlanarGapMm": 2430.1354154,
+          "rayDistanceAtClosestPointM": 39.60612411
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17594363,
+          "southFaceRayDistanceM": 27.8259662,
+          "signedWestClearanceAtNorthFaceMm": -1598.53380312,
+          "closestPlanarGapMm": 693.09288139,
+          "rayDistanceAtClosestPointM": 27.83174217
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17656866,
+          "southFaceRayDistanceM": 45.82659123,
+          "signedWestClearanceAtNorthFaceMm": 51.47140548,
+          "closestPlanarGapMm": 51.46961825,
+          "rayDistanceAtClosestPointM": 45.17613973
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20639608,
+          "southFaceRayDistanceM": 40.37640198,
+          "signedWestClearanceAtNorthFaceMm": 2391.05330066,
+          "closestPlanarGapMm": 2390.97027654,
+          "rayDistanceAtClosestPointM": 40.18647064
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17656866,
+          "southFaceRayDistanceM": 45.2065697,
+          "signedWestClearanceAtNorthFaceMm": 46.87140548,
+          "closestPlanarGapMm": 46.86977798,
+          "rayDistanceAtClosestPointM": 45.17617806
+        }
+      }
+    },
+    "102": {
+      "offsetM": 0.41,
+      "sweep": "asin chord",
+      "yawRad": 3.15013442,
+      "dirXZ": [
+        -0.00854167,
+        -0.99996352
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55184885,
+      "firstEntryToC8CylinderM": 47.81277656,
+      "xzAtC8Cylinder": [
+        -0.4084008,
+        -23.81103231
+      ],
+      "extendedFirstPhysicalSolidM": 49.91182082,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2098.96768708
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.6264456,
+          "southFaceRayDistanceM": 40.37647296,
+          "signedWestClearanceAtNorthFaceMm": 2438.4758895,
+          "closestPlanarGapMm": 2438.3869322,
+          "rayDistanceAtClosestPointM": 39.60561695
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.1759914,
+          "southFaceRayDistanceM": 27.82601511,
+          "signedWestClearanceAtNorthFaceMm": -1592.87174013,
+          "closestPlanarGapMm": 687.29438035,
+          "rayDistanceAtClosestPointM": 27.83188597
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17664808,
+          "southFaceRayDistanceM": 45.82667179,
+          "signedWestClearanceAtNorthFaceMm": 60.88386898,
+          "closestPlanarGapMm": 60.88164789,
+          "rayDistanceAtClosestPointM": 45.17612803
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20646676,
+          "southFaceRayDistanceM": 40.37647296,
+          "signedWestClearanceAtNorthFaceMm": 2399.43023691,
+          "closestPlanarGapMm": 2399.34270401,
+          "rayDistanceAtClosestPointM": 40.18597163
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17664808,
+          "southFaceRayDistanceM": 45.20664917,
+          "signedWestClearanceAtNorthFaceMm": 56.28386898,
+          "closestPlanarGapMm": 56.28181571,
+          "rayDistanceAtClosestPointM": 45.17616732
+        }
+      }
+    },
+    "103": {
+      "offsetM": 0.42,
+      "sweep": "asin chord",
+      "yawRad": 3.15034277,
+      "dirXZ": [
+        -0.00875,
+        -0.99996172
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55194038,
+      "firstEntryToC8CylinderM": 47.83660752,
+      "xzAtC8Cylinder": [
+        -0.41857032,
+        -23.83477624
+      ],
+      "extendedFirstPhysicalSolidM": 49.91191073,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2075.22375957
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62651698,
+          "southFaceRayDistanceM": 40.37654569,
+          "signedWestClearanceAtNorthFaceMm": 2446.73202359,
+          "closestPlanarGapMm": 2446.63835784,
+          "rayDistanceAtClosestPointM": 39.60510808
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17604035,
+          "southFaceRayDistanceM": 27.82606524,
+          "signedWestClearanceAtNorthFaceMm": -1587.20964691,
+          "closestPlanarGapMm": 681.49583917,
+          "rayDistanceAtClosestPointM": 27.83202855
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17672945,
+          "southFaceRayDistanceM": 45.82675434,
+          "signedWestClearanceAtNorthFaceMm": 70.29638273,
+          "closestPlanarGapMm": 70.29369164,
+          "rayDistanceAtClosestPointM": 45.17611436
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20653919,
+          "southFaceRayDistanceM": 40.37654569,
+          "signedWestClearanceAtNorthFaceMm": 2407.80721788,
+          "closestPlanarGapMm": 2407.71504224,
+          "rayDistanceAtClosestPointM": 40.18547087
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17672945,
+          "southFaceRayDistanceM": 45.2067306,
+          "signedWestClearanceAtNorthFaceMm": 65.69638273,
+          "closestPlanarGapMm": 65.69386774,
+          "rayDistanceAtClosestPointM": 45.17615461
+        }
+      }
+    },
+    "104": {
+      "offsetM": 0.43,
+      "sweep": "asin chord",
+      "yawRad": 3.15055111,
+      "dirXZ": [
+        -0.00895833,
+        -0.99995987
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55203413,
+      "firstEntryToC8CylinderM": 47.86540893,
+      "xzAtC8Cylinder": [
+        -0.42879429,
+        -23.86348825
+      ],
+      "extendedFirstPhysicalSolidM": 49.9120028,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2046.51175154
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62659008,
+          "southFaceRayDistanceM": 40.37662018,
+          "signedWestClearanceAtNorthFaceMm": 2454.98820283,
+          "closestPlanarGapMm": 2454.88969232,
+          "rayDistanceAtClosestPointM": 39.60459748
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17609049,
+          "southFaceRayDistanceM": 27.82611657,
+          "signedWestClearanceAtNorthFaceMm": -1581.54752273,
+          "closestPlanarGapMm": 675.69725783,
+          "rayDistanceAtClosestPointM": 27.83216993
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.1768128,
+          "southFaceRayDistanceM": 45.82683888,
+          "signedWestClearanceAtNorthFaceMm": 79.70894796,
+          "closestPlanarGapMm": 79.7057495,
+          "rayDistanceAtClosestPointM": 45.17609874
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20661336,
+          "southFaceRayDistanceM": 40.37662018,
+          "signedWestClearanceAtNorthFaceMm": 2416.18424466,
+          "closestPlanarGapMm": 2416.08729123,
+          "rayDistanceAtClosestPointM": 40.18496837
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.1768128,
+          "southFaceRayDistanceM": 45.206814,
+          "signedWestClearanceAtNorthFaceMm": 75.10894796,
+          "closestPlanarGapMm": 75.10593408,
+          "rayDistanceAtClosestPointM": 45.17613994
+        }
+      }
+    },
+    "105": {
+      "offsetM": 0.44,
+      "sweep": "asin chord",
+      "yawRad": 3.15075945,
+      "dirXZ": [
+        -0.00916667,
+        -0.99995799
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55213012,
+      "firstEntryToC8CylinderM": 47.90364348,
+      "xzAtC8Cylinder": [
+        -0.43911673,
+        -23.90163082
+      ],
+      "extendedFirstPhysicalSolidM": 49.91209705,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 2008.36918099
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62666491,
+          "southFaceRayDistanceM": 40.37669642,
+          "signedWestClearanceAtNorthFaceMm": 2463.2444283,
+          "closestPlanarGapMm": 2463.14093565,
+          "rayDistanceAtClosestPointM": 39.60408516
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.1761418,
+          "southFaceRayDistanceM": 27.82616911,
+          "signedWestClearanceAtNorthFaceMm": -1575.88536684,
+          "closestPlanarGapMm": 669.89863634,
+          "rayDistanceAtClosestPointM": 27.83231011
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.1768981,
+          "southFaceRayDistanceM": 45.82692541,
+          "signedWestClearanceAtNorthFaceMm": 89.12156589,
+          "closestPlanarGapMm": 89.11782147,
+          "rayDistanceAtClosestPointM": 45.17608115
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20668927,
+          "southFaceRayDistanceM": 40.37669642,
+          "signedWestClearanceAtNorthFaceMm": 2424.56131835,
+          "closestPlanarGapMm": 2424.45945096,
+          "rayDistanceAtClosestPointM": 40.18446413
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.1768981,
+          "southFaceRayDistanceM": 45.20689936,
+          "signedWestClearanceAtNorthFaceMm": 84.52156589,
+          "closestPlanarGapMm": 84.51801474,
+          "rayDistanceAtClosestPointM": 45.17612332
+        }
+      }
+    },
+    "106": {
+      "offsetM": 0.45,
+      "sweep": "asin chord",
+      "yawRad": 3.15096779,
+      "dirXZ": [
+        -0.009375,
+        -0.99995605
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55222833,
+      "firstEntryToC8CylinderM": 47.99789056,
+      "xzAtC8Cylinder": [
+        -0.44998022,
+        -23.99578123
+      ],
+      "extendedFirstPhysicalSolidM": 49.91219346,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 1914.21876899
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62674145,
+          "southFaceRayDistanceM": 40.37677441,
+          "signedWestClearanceAtNorthFaceMm": 2471.50070107,
+          "closestPlanarGapMm": 2471.39208782,
+          "rayDistanceAtClosestPointM": 39.60357113
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17619429,
+          "southFaceRayDistanceM": 27.82622286,
+          "signedWestClearanceAtNorthFaceMm": -1570.22317851,
+          "closestPlanarGapMm": 664.09997469,
+          "rayDistanceAtClosestPointM": 27.83244907
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17698536,
+          "southFaceRayDistanceM": 45.82701393,
+          "signedWestClearanceAtNorthFaceMm": 98.53423775,
+          "closestPlanarGapMm": 98.52990754,
+          "rayDistanceAtClosestPointM": 45.1760616
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20676694,
+          "southFaceRayDistanceM": 40.37677441,
+          "signedWestClearanceAtNorthFaceMm": 2432.93844004,
+          "closestPlanarGapMm": 2432.83152145,
+          "rayDistanceAtClosestPointM": 40.18395814
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17698536,
+          "southFaceRayDistanceM": 45.20698668,
+          "signedWestClearanceAtNorthFaceMm": 93.93423775,
+          "closestPlanarGapMm": 93.93010969,
+          "rayDistanceAtClosestPointM": 45.17610473
+        }
+      }
+    },
+    "108": {
+      "offsetM": 0.44999,
+      "sweep": "asin chord",
+      "yawRad": 3.15096758,
+      "dirXZ": [
+        -0.00937479,
+        -0.99995606
+      ],
+      "firstEntryToAlliedA1CylinderM": 4.55222823,
+      "firstEntryToC8CylinderM": 47.99489069,
+      "xzAtC8Cylinder": [
+        -0.4499421,
+        -23.99278159
+      ],
+      "extendedFirstPhysicalSolidM": 49.91219336,
+      "nearestLegacyStaticSolid": {
+        "id": "market-outer-1",
+        "planarGapMm": 1917.218414
+      },
+      "frontlineSolids": {
+        "courierRack": {
+          "northFaceRayDistanceM": 39.62674137,
+          "southFaceRayDistanceM": 40.37677433,
+          "signedWestClearanceAtNorthFaceMm": 2471.49244478,
+          "closestPlanarGapMm": 2471.38383671,
+          "rayDistanceAtClosestPointM": 39.60357164
+        },
+        "centreCabinet": {
+          "northFaceRayDistanceM": 27.17619424,
+          "southFaceRayDistanceM": 27.8262228,
+          "signedWestClearanceAtNorthFaceMm": -1570.22884071,
+          "closestPlanarGapMm": 664.10577337,
+          "rayDistanceAtClosestPointM": 27.83244893
+        },
+        "rearLocker": {
+          "northFaceRayDistanceM": 45.17698527,
+          "southFaceRayDistanceM": 45.82701384,
+          "signedWestClearanceAtNorthFaceMm": 98.52482505,
+          "closestPlanarGapMm": 98.52049545,
+          "rayDistanceAtClosestPointM": 45.17606162
+        },
+        "rackClasp44mm": {
+          "northFaceRayDistanceM": 40.20676686,
+          "southFaceRayDistanceM": 40.37677433,
+          "signedWestClearanceAtNorthFaceMm": 2432.9300629,
+          "closestPlanarGapMm": 2432.82314943,
+          "rayDistanceAtClosestPointM": 40.18395865
+        },
+        "foldedLip4_6mm": {
+          "northFaceRayDistanceM": 45.17698527,
+          "southFaceRayDistanceM": 45.20698659,
+          "signedWestClearanceAtNorthFaceMm": 93.92482505,
+          "closestPlanarGapMm": 93.92069759,
+          "rayDistanceAtClosestPointM": 45.17610475
+        }
+      }
+    }
+  },
+  "recommendation": "Retain the solid footprints. The prior controlled 14-position Keel search at fixed X found that a strip reaching the next +360 mm chord changed at least four exact deck routes. The central signed corridor prevents a full-height screening change farther north. A render-only adjustment inside the locker bounds is a separate candidate for checking actual viewpoint masks and every surviving damaging angle."
+}

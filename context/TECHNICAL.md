@@ -27,6 +27,30 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sightglass checks
+
+[Coil Market](../game/verification/arda-worlds/sightglass/README.md) uses the key `tokyo`. The brass key and machine eye share the existing locker pull in `assets/worlds/tokyo/winder.js`. Keep the west rails at 30% relief above the aluminium. The full-depth trial hid the last four samples in the standing-to-crouched A8 → C8 duel at +410 mm with landscape smoothing enabled. Keep the rubber foot, the west lip and the 44 mm rack guard.
+
+Use [the two-build setup](#pinwheel-checks) with Catkin (`bfb359e1`) as the old build on 6101 and Sightglass as the new one on 6103. Start each with a separate profile. The tests use .NET 10, Python, Playwright, Chrome and Pillow. Run from the checkout containing Sightglass.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/sightglass-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --coil-return .local-check/review "$report/coil-return.json"
+dotnet $runner --coil-sight .local-check/review "$report/cover-approaches.json"
+dotnet $runner --coil-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight tokyo .local-check/old .local-check/review "$report/sight.json"
+python game/qa/coil_corner_check.py $old $new "$report/corner.json"
+python game/qa/pinwheel_check.py $old $new "$report/panels" --world tokyo
+python game/qa/coil_check.py $old $new "$report/equipment"
+```
+
+The [duel probe](../game/qa/coil_corner_check.py) derives 31 locker and 23 teammate poses from the archived Pinwheel shots. It runs the actor draw with and without the returned foot shadows. Count a pose as visible only in the tested display mode. A few alpha samples cannot establish recognisability. Treatments other than `actual` are diagnostic copies of the earlier scene and never change the server. Use the [dispatch results](../game/verification/arda-worlds/sightglass/dispatch-races.json) to compare all 128 first-contact ticks. The historical `--coil-timing` check expects four earlier encounters from a previous change and rejects a zero-change comparison.
+
 ### Catkin checks
 
 [Rime Ferry](../game/verification/arda-worlds/catkin/README.md) keeps its original key `stockholm`. In `catkin.js`, the insulated tray fronts and lever tag use local cover coordinates. The ferry frames use metres around the bow centre. The white tally goes above each leaf so the ring buoy cannot hide the second mark at Quay view. Preserve the empty gap over the trays. Extra leaves there changed partial player silhouettes in the first trial.
