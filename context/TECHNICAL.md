@@ -27,6 +27,32 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Indigo checks
+
+[Dyer’s Cut](../game/verification/arda-worlds/indigo/README.md) uses the legacy key `marrakesh`. The street and alley share one screen. The cloth faces negative Z. The jar seals face positive Z. The camera for Wash line gains 4.55 m only at 2×, while the terrace at Cut wire has a 3 m walk surface. Keep that distinction in camera and postcard tests.
+
+Use [the two-build setup](#pinwheel-checks) with Switchback (`a7ef2930`) in `.local-check/old` and Indigo in `.local-check/review`. Serve both from separate profiles on 6101 and 6103 respectively. Use a fresh report directory, Chrome, Python with Playwright and Pillow, and the .NET 10 SDK.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/indigo-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+$runner = "$report/runner/BotNavigationChecks.dll"
+dotnet $runner --dyer-return .local-check/review "$report/dyer-return.json"
+dotnet $runner --dyer-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $runner --dyers-contact .local-check/review "$report/contact.json"
+dotnet $runner --dyer-encounters .local-check/review "$report/dyer-rooms.json"
+dotnet $runner --moving-sight marrakesh .local-check/old .local-check/review "$report/sight.json"
+python game/qa/pinwheel_check.py $old $new "$report/panels" --world marrakesh
+python game/qa/dyer_census_check.py $old $new "$report/equipment" --indigo
+python game/qa/frontline_crossings_check.py $new $old "$report/crossings" --phase frames --both-sides --changed marrakesh --include-unchanged
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+Use `--indigo` when both builds have the solid terrace. The historical `--selvage` mode expects the earlier change in pulse collision. The new check counts the drop by the bill, three jade diamonds in the pool, three small ones on the jar, two blue seals and the reader contacts with normal scene depth. The [12 paired rooms](../game/verification/arda-worlds/indigo/dyer-bot-rooms.json) and [occupied seat comparisons](../game/verification/arda-worlds/indigo/dyer-sight.json) use additional local fixtures. The records include both build identities and the limits of those tests.
+
 ### Switchback checks
 
 [Cerulean Lift](../game/verification/arda-worlds/switchback/README.md) uses the legacy key `lisbon`. The two market pictures in `assets/worlds/lisbon/switchback.js` share the clinic mesh. The ceramic path in `hillside-quarter.js` follows all 24 original treads. The continuous walk surface rises 3.6 m. The upper camera gets its height from the square. A camera placed at zero elevation there would look into the terrace.

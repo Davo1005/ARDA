@@ -130,6 +130,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Switchback](../game/verification/arda-worlds/switchback/README.md) gives the Cerulean Lift porters a visible route past the locked car. The market’s two blue tiles show the porter and the cable brake. The three gold inlays sit on treads 3, 11 and 19. Keep the lamp at the right edge of the upper square. Its recorded contact and sidestep matched Keel. The extra upper-square stop looks back down the full climb and tests an elevated detour from both directions. The original crossing, cover and sounds remain in place.
 
+[Indigo](../game/verification/arda-worlds/indigo/README.md) finishes the nine diamonds at Dyer’s Cut. Six flank the heron and three sit at its feet. The band over one jar repeats the three small diamonds. Preserve the drop in the bird’s bill and the two blue seals when changing the cloth. Keep both faces inside the existing frame. The five optional stops join the street, alley, wash line, terrace and gauge. The fixed opening trials still include exposed angles. Any changes to cover need a separate comparison against the door approaches and the terrace.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

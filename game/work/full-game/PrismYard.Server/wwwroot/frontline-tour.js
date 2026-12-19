@@ -213,6 +213,24 @@ const coverViews={
 // Aim at the server solid, so each face stays framed from the selected side.
 export function platformViews(world,scene,relay,reverse){
   if(!relay)return [];
+  if(world==="marrakesh"){
+    const stop=(name,x,z,yaw,clue,detail={})=>({
+      name,action:name,x,z,yaw,arrivalClue:name+" · "+clue,...detail
+    });
+    const circuit=[
+      stop("Nine diamonds",7.4,-25.25,0,
+        "Six diamonds flank the heron. Look for the three green ones at its feet on the other side of the cloth.",{lowPanel:true}),
+      stop("Indigo knot",7.4,-14.02,Math.PI,
+        "Three full jars, two blue seals. The dyers tied a strip of the heron cloth over the last seal.",{lowPanel:true}),
+      stop("Wash line",-8.64,-27.54,.659,
+        "Look up at 2×. The eye between the drying cloths can read only two seals. The hollow drop is the missing jar.",{detailHeight:4.55}),
+      stop("Cut wire",8,-.5,0,
+        "Follow the gold stitches onto the terrace. The copper line stops short of the third contact."),
+      stop("Tank gauge",1,22,Math.PI,
+        "One tank sits low, but the meter counts just two drops. The dyers got the third jar through.",{lowPanel:true})
+    ];
+    return [relay,...(reverse ? circuit.reverse() : circuit)];
+  }
   if(world==="lisbon"){
     const stop=(name,x,z,yaw,clue)=>({
       name,action:name,x,z,yaw,arrivalClue:name+" · "+clue
@@ -299,7 +317,7 @@ export function coverView(world,scene){
   if(!entry || !scene?.frontline)return null;
   // A binding can widen cover without moving the labels at the centre of the picture.
   const [x,z,index,name,detail,focusX,focusZ]=entry;
-  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring",lisbon:"Aid chest"}[world];
+  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring",lisbon:"Aid chest",marrakesh:"Dyed screens"}[world];
   const target=scene.frontline.cover[index];
   if(!target)return null;
   return {x,z,yaw:Math.atan2((focusX??target.x)-x,(focusZ??target.z)-z),name,action,arrivalClue:name+" · "+detail};

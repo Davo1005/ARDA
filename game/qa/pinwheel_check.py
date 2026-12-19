@@ -1,4 +1,4 @@
-"""Inspect the locker, loft and clinic circuits in both directions and compare the artwork."""
+"""Inspect the locker, loft, clinic and water circuits in both directions and compare the artwork."""
 import argparse
 import base64
 from pathlib import Path
@@ -10,6 +10,13 @@ from frontline_render_check import OPEN, write
 from platform_tour_check import OBSERVE, WALK
 
 CIRCUITS = {
+    'marrakesh': dict(
+        name='Dyer’s Cut', start='Dyed screens', end='Dyed screens', advance='Survey array',
+        stops={'Nine diamonds': (7.4, -25.25), 'Indigo knot': (7.4, -14.02),
+               'Wash line': (-8.64, -27.54), 'Cut wire': (8, -.5), 'Tank gauge': (1, 22)},
+        tags=['diamonds', 'knot', 'wash', 'wire', 'tank'],
+        postcards=['Nine diamonds', 'Indigo knot'], low=['Nine diamonds', 'Indigo knot', 'Tank gauge'],
+        heights={'Cut wire': 3}, detail_heights={'Wash line': 4.55}),
     'lisbon': dict(
         name='Cerulean Lift', start='Aid chest', end='Aid chest', advance='Aid station',
         stops={'Porter tile': (1.1, -24.95), 'Cable tile': (3.9, -24.95),
@@ -88,6 +95,7 @@ def inspect(browser, url, output, width, world):
             click('inspect-magnify')
             detail = pose(True)
             assert detail['crouch'] == (name in circuit['low'])
+            assert abs(detail['y'] - circuit.get('detail_heights', {}).get(name, height)) < 1e-6
             if name == circuit['postcards'][int(reverse)]:
                 record['photo'] = f'visit-{circuit["tags"][list(stops).index(name)]}-{width}.jpg'
                 page.screenshot(path=output / record['photo'], quality=93)
@@ -157,14 +165,18 @@ def pictures(browser, before, after, output, world):
             for tag, cam in zip(circuit['tags'], cameras):
                 for zoom in [False, True]:
                     if cam['name'] not in circuit['postcards']:
-                        if world == 'lisbon':
+                        if world == 'marrakesh':
+                            if (tag == 'wire') == zoom or (engine == 'canvas' and tag != 'wash'):
+                                continue
+                        elif world == 'lisbon':
                             if (tag == 'brake') != zoom or (engine == 'canvas' and tag != 'steps'):
                                 continue
                         elif not zoom or engine == 'canvas':
                             continue
                     elif engine == 'canvas' and not zoom:
                         continue
-                    data = page.evaluate(PHOTO, dict(cam=cam, zoom=zoom))
+                    shot = dict(cam, y=cam['detailHeight']) if zoom and 'detailHeight' in cam else cam
+                    data = page.evaluate(PHOTO, dict(cam=shot, zoom=zoom))
                     file = f'{engine}-{version}-{tag}-{2 if zoom else 1}x.png'
                     (output / file).write_bytes(base64.b64decode(data))
                     photos.append(dict(name=cam['name'], file=file, engine=engine, zoom=zoom))

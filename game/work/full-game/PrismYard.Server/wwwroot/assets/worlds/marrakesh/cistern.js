@@ -1,3 +1,4 @@
+import {bindJar} from "./indigo.js";
 import {inlayLedger,selvageMaterials,weaveHeron} from "./selvage.js";
 import {box,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
@@ -63,7 +64,7 @@ const handle=Array.from({length:10},(_,i)=>{
 
 // Turned earthenware in metres. Keep each handle, lip and stopper inside
 // the existing screen. Adjacent bands share their ring of vertices.
-function jug(m,x,scale,body){
+function jug(m,x,scale,body,hidden=false){
   const bands=[[.172,0],[.20,.052,clay],[.197,.116,body],[.28,.326,body],
     [.292,.442,body],[.292,.526,glaze],[.292,.557,salt],[.292,.74,glaze],
     [.292,.771,salt],[.292,.823,glaze],[.264,.917,body],[.119,1.044,body],
@@ -93,6 +94,7 @@ function jug(m,x,scale,body){
   const p=panel(m,([u,v,d])=>point(u,v,d),1);
   p.disk(ink,0,.65,.284,.139,12);
   drop(p,water,0,.64,.289,.089);
+  bindJar(p,hidden);
 }
 
 function hideJars(m){
@@ -117,7 +119,7 @@ function hideJars(m){
   }
   jug(m,-.833,.94,slip);
   jug(m,0,1.015,clay);
-  jug(m,.833,.871,slip);
+  jug(m,.833,.871,slip,true);
 }
 
 function scanner(m,[x,y,z]){

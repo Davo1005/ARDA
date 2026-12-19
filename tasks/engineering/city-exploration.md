@@ -1004,11 +1004,15 @@ COIL-REMAINDER reached the [limit of the current lip](../../game/verification/ar
 
 LIFT-STAIRS is complete. Art and Level design added [two market pictures and a marked stair route](../../game/verification/arda-worlds/switchback/index.html). The circuit includes the actual brake, the stair foot and a view back from the 3.6 m square. Gameplay QA retained the three open lanes and the [upper lamp bypass](../../game/verification/arda-worlds/switchback/stairs.json). Both teams’ 50-leg circuits, both patrols, all 12 paired rooms and the [nearby visibility cases](../../game/verification/arda-worlds/switchback/cerulean-sight.json) matched the previous build. The checks used desktop Chrome and emulated touch.
 
+## Indigo · Dyer’s Cut
+
+DYERS-JARS is complete. [Follow the nine diamonds](../../game/verification/arda-worlds/indigo/index.html) from the street to the cloth hiding the third seal. The circuit continues to the wash line, terrace and tank gauge. The [two-sided art checks](../../game/verification/arda-worlds/indigo/indigo.json) count the woven marks, jar seals and reader contacts. Both teams retained all door returns, both bot patrols and the existing alley cover. The [opening tests](../../game/verification/arda-worlds/indigo/damage.json) still contain the same 1,424 damaging samples. Preserve the previous approaches if revisiting those angles. Device coverage includes desktop Chrome and emulated touch.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| DYERS-JARS | Art · Level design · Gameplay QA | Follow the heron from the nine woven diamonds to the hidden water jars at Dyer’s Cut. Show why the machine counts the wrong water level. Keep the wash line, alley and both house entrances open. Compare human and scanner views on both approaches, then verify walking, bots, visibility, frame cost, saved zoom and quiet startup. |
+| FROSTWHEEL-PRESS | Art · Level design · Gameplay QA | Trace the gold wheel from the market medics to the jammed machine press. Find where the wheel drops out of sight in the snow. Show the die and four empty moulds on the return. Keep workshop access and the crossing open. Compare both teams, bot routes, cover, visibility, frame cost, saved zoom and audio settings. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | COIL-CORNER | Gameplay QA · Rendering | Separate the 31 remaining locker cases from A1 occlusion. Check whether the original painted rim hides a subset with a clear native path. Retain the 28 A1 witnesses, the +440 mm controls, the 44 mm guard, the 0.4 mm west margin, centre walk and both bot patrols. |
 | ROSEVAULT-CENTRE | Level design | [Eight centre shots remain](../../game/verification/arda-worlds/waybill/recipient-controls.json). Keep the station and house paths, spawn clearance and the 32 approaches. Test C1 and C5 with and without each intervening player. Reject any newly hidden damaging angle or transfer. |

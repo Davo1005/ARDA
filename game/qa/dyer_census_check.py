@@ -95,7 +95,30 @@ SELVAGE_SELECT = """
 """
 
 
-def check_ledger(url, path):
+# Keep the original masonry transition test available. On a later build the
+# terrace already blocks pulses, and both sides of the screen use jade thread.
+INDIGO_SELECT = """
+      if(m.id!=='frontline-canopy' && m.id!=='frontline-screen-0')return m;
+      const faces=m.faces.map(f=>{
+        const [,y,z]=m.vertices[f.indices[0]];
+        let tag;
+        if(m.id==='frontline-canopy'){
+          if(f.material==='svScan')tag='ports';
+          if(f.material==='svFault')tag='broken';
+        }else if(z<0){
+          if(f.material==='svCotton' && y>.4)tag='heron';
+          if(f.material==='svPool' && y>.5)tag='drop';
+          if(f.material==='svPool' && y<.27)tag='ripples';
+        }else{
+          if(f.material==='svScan')tag='seals';
+          if(f.material==='svPool' && z>.41)tag='knots';
+        }
+        return tag?{...f,material:'mask'+tag}:f;
+      });
+"""
+
+
+def check_ledger(url, path, *, indigo=False):
     report = json.loads(path.read_bytes())
     old, new = report['models']
     assert old['frontline-screen-0']['bounds'] == new['frontline-screen-0']['bounds']
@@ -103,8 +126,11 @@ def check_ledger(url, path):
     counts = dict(heron=None, drop=1, ripples=3, ports=2, broken=1)
     weave, ledger = ('heron', 'drop', 'ripples'), ('ports', 'broken')
     required = dict(indigo=weave, fringe=weave, hem=weave, reader=ledger, lead=ledger)
+    if indigo:
+        counts.update(seals=2, knots=3)
+        required['jars'] = ('seals', 'knots')
     capture = CAPTURE.replace('/* TAGS */', 'const tags='+json.dumps(list(counts))+';')
-    capture = capture.replace('/* SELECT */', SELVAGE_SELECT)
+    capture = capture.replace('/* SELECT */', INDIGO_SELECT if indigo else SELVAGE_SELECT)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         for mode in ('WebGL', 'Canvas'):
             page = browser.new_page()
@@ -128,19 +154,19 @@ def check_ledger(url, path):
         raise AssertionError(report['issues'])
 
 
-def check(before_url, after_url, output, *, selvage=False):
-    filename = 'selvage.json' if selvage else 'dyer.json'
+def check(before_url, after_url, output, *, selvage=False, indigo=False):
+    filename = 'indigo.json' if indigo else 'selvage.json' if selvage else 'dyer.json'
     compare_equipment(before_url, after_url, output, world='marrakesh',
                       title='Dyer’s Cut', weather='dust',
-                      cameras=SELVAGE_CAMERAS if selvage else CAMERAS,
+                      cameras=SELVAGE_CAMERAS if selvage or indigo else CAMERAS,
                       pulse_surfaces=MASONRY if selvage else (),
                       geometry=GEOMETRY, tags=TAGS, select=SELECT,
                       pairs=[('crew', 'back'), ('machine', 'opposite'), ('cover', 'rear')],
                       edges={'back': -.5}, validate=validate, filename=filename,
                       method='Follow three water marks to three jars hidden behind a screen. '
                              'Read two blue returns and one missing drop on the lens and the meters.')
-    if selvage:
-        check_ledger(after_url, output / filename)
+    if selvage or indigo:
+        check_ledger(after_url, output / filename, indigo=indigo)
 
 
 if __name__ == '__main__':
@@ -148,6 +174,8 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
-    parser.add_argument('--selvage', action='store_true', help='compare the solid terrace and the woven heron')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--indigo', action='store_true', help='compare the existing terrace, seals and knotted cloth')
+    mode.add_argument('--selvage', action='store_true', help='compare the solid terrace and the woven heron')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, selvage=args.selvage)
+    check(args.before_url, args.after_url, args.output, selvage=args.selvage, indigo=args.indigo)

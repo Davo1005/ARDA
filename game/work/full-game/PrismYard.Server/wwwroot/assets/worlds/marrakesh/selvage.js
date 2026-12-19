@@ -1,3 +1,4 @@
+import {embroiderPool} from "./indigo.js";
 import {panel} from "../../depot/panel.js";
 import {face} from "../../depot/geometry.js";
 
@@ -11,7 +12,8 @@ export const selvageMaterials={
 // The heron from the dyers' seal carries the uncounted drop in its bill.
 // The hand-stitched panel fits between the two cedar rails of the jar cache.
 export function weaveHeron(m){
-  const {rect,patch,brace,disk}=panel(m,([x,y,d])=>[x/3.5,y/1.85,-d/.72],-1);
+  const cloth=panel(m,([x,y,d])=>[x/3.5,y/1.85,-d/.72],-1);
+  const {rect,patch,brace,disk}=cloth;
   const stitch=(mat,d,...points)=>patch(mat,points.map(([x,y])=>[x,y,d]));
   rect(ink,0,.94,.339,.972,1.29);
   rect(blue,0,.94,.341,.894,1.224);
@@ -41,12 +43,8 @@ export function weaveHeron(m){
   disk(cotton,.196,1.289,.352,.078,10);
   disk(ink,.21,1.301,.354,.019,8);
   stitch(gold,.354,[.247,1.318],[.37,1.202],[.236,1.261]);
-  // The three marks under the bird correspond to the jars on the other side.
   stitch(pool,.355,[.337,1.138],[.393,1.037],[.337,.985],[.281,1.037]);
-  for(const x of [-.18,0,.18]){
-    brace(pool,x-.064,.487,x,.46,.022,.35);
-    brace(pool,x,.46,x+.064,.487,.022,.35);
-  }
+  embroiderPool(cloth);
 }
 
 // The machine logs two vessels. A cut copper lead ends at the empty contact.
