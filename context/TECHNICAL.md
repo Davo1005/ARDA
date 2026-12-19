@@ -27,6 +27,33 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Bobbin checks
+
+[Rosevault](../game/verification/arda-worlds/bobbin/README.md) uses the key `yerevan`. The sign is `frontline-screen-1` and uses cover entry 3. The two faces of `departures` in `platform-barriers.js` keep the 04 and 17 call signs. The porters record the five pulses from the adjacent relay. The scanner erases the short fourth pulse. The two approach clues live in `frontline-tour.js`.
+
+Follow the [Waybill setup](#waybill-checks) using Sightglass (`33880920`) for the previous publication and Bobbin for the new one. Launch them on 6101 and 6103 with separate profiles. From the Bobbin checkout run the following commands.
+
+```powershell
+$report = '.local-check/bobbin-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --waybill-damage --retained .local-check/old .local-check/review "$report/waybill-damage.json"
+dotnet $runner --rosevault-room-damage --west-approach .local-check/old .local-check/review "$report/west.json"
+dotnet $runner --rosevault-return .local-check/review "$report/rosevault-return.json"
+dotnet $runner --moving-sight yerevan .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --rosevault-encounters .local-check/review "$report/encounters.json"
+python game/qa/rosevault_signal_check.py $old $new "$report/boards" --bobbin
+python game/qa/platform_tour_check.py $new "$report/panels"
+python game/qa/ferry_banks_check.py $new "$report/radio" --world yerevan
+```
+
+The historical `--waybill-damage` command compares earlier unbound cover with the wider board and gate. It expects newly closed angles. Use `--retained` when both publications have those extensions. This mode requires equality of accepted shot counts and the ordered hit records, including actual recipients. It also checks the +54 mm closures and the C8 gate. The two comparisons are archived [from Fenders](../game/verification/arda-worlds/bobbin/bindings.json) and [from Sightglass](../game/verification/arda-worlds/bobbin/waybill-damage.json).
+
+To reproduce the remaining failure, run `dotnet $runner --rosevault-room-damage .local-check/old .local-check/review "$report/room-damage.json"`. The strict test exits 1 for 456 centre hits across the repeated roster and posture trials. Open the [seat comparison](../game/verification/arda-worlds/bobbin/centre.html) offline to isolate A3 and the intervening teammate. Keep the exchange corridor clear. The west face can only advance 2 mm before touching that walk.
+
 ### Sightglass checks
 
 [Coil Market](../game/verification/arda-worlds/sightglass/README.md) uses the key `tokyo`. The brass key and machine eye share the existing locker pull in `assets/worlds/tokyo/winder.js`. Keep the west rails at 30% relief above the aluminium. The full-depth trial hid the last four samples in the standing-to-crouched A8 → C8 duel at +410 mm with landscape smoothing enabled. Keep the rubber foot, the west lip and the 44 mm rack guard.

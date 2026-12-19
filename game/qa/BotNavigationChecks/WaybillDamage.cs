@@ -15,20 +15,27 @@ internal static class WaybillDamage
     private sealed record Hit(Fixture Pose, int Index, string Victim);
     private sealed record Run(string Revision, string Server, Dictionary<string,int> Shots, List<Hit> Damage);
 
-    public static bool Write(string previous, string current, string output)
+    public static bool Write(string previous, string current, string output, bool retained = false)
     {
         var before = RoomDamageReplay.Read<Run>(previous, typeof(WaybillDamage), nameof(Capture));
         var after = RoomDamageReplay.Read<Run>(current, typeof(WaybillDamage), nameof(Capture));
         var additions = after.Damage.Except(before.Damage).ToArray();
         var removed = before.Damage.Except(after.Damage).ToArray();
-        bool passed = additions.Length == 0 && before.Shots.SequenceEqual(after.Shots) &&
-            before.Damage.Any(h => h.Pose.Shooter == "c8" && h.Victim == "a3") &&
-            !after.Damage.Any(h => h.Pose.Shooter == "c8" && h.Victim == "a3") &&
-            new[] { "c1", "c5" }.All(shooter => removed.Any(h => h.Pose.Condition == "occupied" &&
-                h.Pose.Shooter == shooter && h.Victim == "a3" && Offsets[h.Index] == .054));
+        bool gateClosed = !after.Damage.Any(h => h.Pose.Shooter == "c8" && h.Victim == "a3");
+        bool BoardHit(Hit h) => h.Pose.Condition == "occupied" && h.Victim == "a3" &&
+            h.Pose.Shooter is "c1" or "c5" && Offsets[h.Index] == .054;
+        // The original fixture measures the two extensions against unbound cover.
+        // Later artwork must preserve every victim, including the known centre hits.
+        bool expected = retained
+            ? before.Damage.SequenceEqual(after.Damage) && !after.Damage.Any(BoardHit)
+            : before.Damage.Any(h => h.Pose.Shooter == "c8" && h.Victim == "a3") &&
+              new[] { "c1", "c5" }.All(shooter => removed.Any(h => h.Pose.Shooter == shooter && BoardHit(h)));
+        bool passed = additions.Length == 0 && before.Shots.SequenceEqual(after.Shots) && gateClosed && expected;
         var report = new {
             method = "Fire the M4A4 in a stopped room at centre yaw + atan2(offset, range). Test all opposing pairs in two uniform rosters, then C1 and C5 aiming at A7 with mixed models. Other seats are standing Wayfinders. noA3 repeats the absent seat for each of its three model assignments.",
-            criterion = "Require fewer occupied A3 hits at +54 mm from each shooter, closure of C8 to A3 and no new damage or transfers. Count all residual centre hits separately.",
+            criterion = retained
+                ? "Require the same accepted shots and recipients with both bindings intact. Preserve the C8 gate and the occupied +54 mm closures."
+                : "Require fewer occupied A3 hits at +54 mm from each shooter, closure of C8 to A3 and no new damage or transfers. Count all residual centre hits separately.",
             offsetsMetres = Offsets, before = Summary(before), after = Summary(after),
             removed = removed.Length, newlyDamaging = additions.Length, failures = additions.Take(12), passed
         };

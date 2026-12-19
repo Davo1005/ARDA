@@ -1,0 +1,137 @@
+{
+  "publication": {
+    "release": "Sightglass",
+    "rosevaultRevision": "2b3c027989710cb68bdf106e3a2a255b36d47c5cfd411d55a716b5adcc058bde",
+    "serverSha256": "033cba2e1bb3e158b99f259c335003eb1cf01d5061037c6025a4b623f40c0fd1",
+    "authoredMapSha256": "4954c935927176c5e1de6197fbd9f1f94d72d340f2821f829767fc6d7c125096",
+    "frontlinesSha256": "1fc5739819a7f7c8ca085084505b37703b1385ef534eca117fa765bdc065568d"
+  },
+  "scope": "An additional solid rising from the ground which intersects a centre ray before its first A3 contact. Horizontal collision uses the player 0.45 m axis-aligned half-span. Stance and actor model do not change the horizontal position. No claim about suspended or presentation-only changes.",
+  "measurements": {
+    "allDeckTracks": 32,
+    "sampledTickPositions": 12354,
+    "trackHash": "43632d63d8e49c8b3f29e6fe0af2589f8bfdfc010d90b324d940e41941e5f75e",
+    "equalsWaybillAccepted32": true,
+    "playerHalfSpanM": 0.45,
+    "spawnKeepoutRadiusM": 1.4,
+    "houseApproachFirstXZ": [
+      [
+        -2,
+        27
+      ],
+      [
+        -21.5,
+        27
+      ]
+    ],
+    "districtExchangeCentreline": [
+      [
+        "platform",
+        -2,
+        0,
+        -19
+      ],
+      [
+        "north-link",
+        -2,
+        0,
+        27
+      ]
+    ],
+    "signedStationFirstLegXZ": [
+      [
+        -2,
+        12
+      ],
+      [
+        -2,
+        27
+      ]
+    ],
+    "trackSampleMethod": "Actual 60 Hz opening racer first deck entry, from all 16 spawns to both marks. Individual recorded ticks suffice to exclude the residual. Adjacent ticks were not interpolated."
+  },
+  "centreRays": {
+    "c1>a7": {
+      "postures": [
+        "SS",
+        "SC",
+        "CS",
+        "CC"
+      ],
+      "headingRad": 0.014284742587396631,
+      "firstA3XZ": [
+        -1.5635071,
+        11.5545038
+      ],
+      "houseLaneRemainingLateralMarginAtImpactMm": 13.507,
+      "rearGapAfterLaneAndSpawnsZ": [],
+      "fullGapCoveredByEachOfTracks": [],
+      "individualTickExamples": [],
+      "unprotectedZAfterLaneSpawnsAndAllTracks": [],
+      "signedStationFirstLegOverlapsRayZ": [
+        [
+          11.55,
+          11.5545038
+        ]
+      ],
+      "existingCover3WestExpansionNeededMm": 30.214,
+      "cover3ExpansionUntilWalkBoundaryMm": 2.0
+    },
+    "c5>a7": {
+      "postures": [
+        "SS",
+        "SC",
+        "CS",
+        "CC"
+      ],
+      "headingRad": 0.013157135472755741,
+      "firstA3XZ": [
+        -1.5585024,
+        11.553819
+      ],
+      "houseLaneRemainingLateralMarginAtImpactMm": 8.502,
+      "rearGapAfterLaneAndSpawnsZ": [
+        [
+          -20.6001212,
+          -20.3998417
+        ]
+      ],
+      "fullGapCoveredByEachOfTracks": [
+        "c5-False",
+        "c5-True"
+      ],
+      "individualTickExamples": [
+        {
+          "track": "c5-False",
+          "tick": 47,
+          "centerXZ": [
+            -2.4277665,
+            -20.7968771
+          ],
+          "extraCoveredRayZMm": 52.965,
+          "minimumAxisMarginMm": 1.179
+        },
+        {
+          "track": "c5-True",
+          "tick": 47,
+          "centerXZ": [
+            -2.4277665,
+            -20.7968771
+          ],
+          "extraCoveredRayZMm": 52.965,
+          "minimumAxisMarginMm": 1.179
+        }
+      ],
+      "unprotectedZAfterLaneSpawnsAndAllTracks": [],
+      "signedStationFirstLegOverlapsRayZ": [
+        [
+          11.55,
+          11.553819
+        ]
+      ],
+      "existingCover3WestExpansionNeededMm": 24.039,
+      "cover3ExpansionUntilWalkBoundaryMm": 2.0
+    }
+  },
+  "conclusion": "No point on either horizontal centre ray before A3 lies outside all protected footprints. A finite grounded collider intercepting any of the eight occupied centre cases would violate at least one protected clearance or trace."
+}

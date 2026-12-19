@@ -96,6 +96,74 @@ function platformNumber(p,side){
   stamp(wire,.423,83,48,89,53,87,56,81,51);
 }
 
+// The lower row once displayed four blanks. The porters fit two tape
+// reels behind the first pair and read the five pulses from the relay.
+function departureTape(p,side){
+  const {strip,disk,stroke,ratio}=p;
+  const manual=side<0;
+  strip(manual?jade:panel,.414,59,36,31,21);
+  strip(black,.416,59.6,37.2,14.8,18.6);
+  for(const x of [63.5,70.5]){
+    if(manual){
+      disk(copper,.418,x,47,7.4,16);
+      disk(brass,.42,x,47,6.3,16);
+      for(let i=0;i<3;i++){
+        const a=(i*2+(x<67?0:1))*Math.PI/3;
+        disk(black,.422,x+ratio*3.8*Math.sin(a),47+3.8*Math.cos(a),1.52,7);
+      }
+      disk(paper,.422,x,47,1.54,8);
+    }else{
+      disk(ice,.418,x,47,7,8);
+      disk(panel,.42,x,47,5.4,8);
+      disk(black,.422,x,47,3.5,8);
+      strip(metal,.424,x-.4,45,.8,4);
+    }
+  }
+  if(manual){
+    stroke(wire,.424,.94,61,42,63,38.7);
+    strip(wire,.424,63,38.23,8,.94);
+    stroke(wire,.424,.94,71,38.7,73,42);
+    strip(scarlet,.426,66,37.7,2,2);
+  }else{
+    strip(signal,.426,60.3,43.5,13.4,1.1);
+  }
+  strip(black,.416,75.4,37.2,13.9,18.6);
+  for(const [i,h] of [5,8,10,4,6].entries()){
+    const x=76.7+i*2.45;
+    if(i!==3 || manual)strip(i===3?signal:manual?enamel:ice,.42,x,46.5-h*.7,1.55,h*1.4);
+    else{
+      for(const sign of [-1,1])stroke(signal,.42,1.1,x-.55,46.5-sign*3,x+2.1,46.5+sign*3);
+    }
+  }
+}
+
+// A brass hand points to four on the public side. The sorter opposite
+// closes its aperture over the fourth pulse.
+function windingDial(p,side){
+  const {disk,strip,stroke,ratio}=p;
+  const x=38,y=58.5;
+  if(side<0){
+    disk(copper,.416,x,y,8.5,16);
+    disk(paper,.418,x,y,7.6,16);
+    for(let i=0;i<4;i++){
+      const a=i*Math.PI/2,u=ratio*Math.sin(a),v=Math.cos(a);
+      stroke(iron,.42,1.2,x+5.4*u,y+5.4*v,x+6.9*u,y+6.9*v);
+    }
+    strip(black,.422,x-.26,y,.52,5.5);
+    stroke(scarlet,.423,1.5,x,y,x+ratio*4.33,y-2.5);
+    disk(iron,.424,x,y,1.2,8);
+  }else{
+    disk(metal,.416,x,y,8.5,8);
+    disk(panel,.418,x,y,7.2,8);
+    for(let i=0;i<6;i++){
+      const a=i*Math.PI/3;
+      stroke(ice,.42,1,x+ratio*6.2*Math.cos(a),y+6.2*Math.sin(a),
+        x+ratio*3.5*Math.cos(a+.65),y+3.5*Math.sin(a+.65));
+    }
+    disk(signal,.424,x,y,2.4,8);
+  }
+}
+
 function departures(p,side){
   const {strip,casework,stroke}=p;
   casework(5,30,41,60,black);
@@ -106,12 +174,15 @@ function departures(p,side){
     digit(p,m,23,y,6,15,paper);
     strip(iron,.421,9,y+7,22,.9);
     strip(y===63?signal:ice,.414,35,y+5,6,4);
+    if(y===39)continue;
     for(const x of [59,67,75,83]){
-      const live=(x===75 && y===63);
+      const live=x===75;
       strip(live?scarlet:iron,.414,x,y-2,7,19);
       if(!live)strip(x===67?metal:enamel,.417,x+1,y+6,5,2);
     }
   }
+  departureTape(p,side);
+  windingDial(p,side);
   stroke(wire,.425,1.8,74,63,83,80);
   if(side<0)stroke(black,.427,2.5,58,57,75,69);
 }

@@ -1,0 +1,204 @@
+{
+  "publication": {
+    "release": "Sightglass",
+    "rosevaultRevision": "2b3c027989710cb68bdf106e3a2a255b36d47c5cfd411d55a716b5adcc058bde",
+    "serverSha256": "033cba2e1bb3e158b99f259c335003eb1cf01d5061037c6025a4b623f40c0fd1",
+    "authoredMapSha256": "4954c935927176c5e1de6197fbd9f1f94d72d340f2821f829767fc6d7c125096",
+    "frontlinesSha256": "1fc5739819a7f7c8ca085084505b37703b1385ef534eca117fa765bdc065568d"
+  },
+  "trials": 9936,
+  "actualRecipientCounts": {
+    "a3": 3672,
+    "miss": 6192,
+    "c1": 72
+  },
+  "allRowsSha256": "62de49ce09dd4aad5402ec0605ed541bcac26292235c173e2afc7a3bb325cd34",
+  "scope": "Actual accepted game-room pulses in fresh occupied rosters at unchanged spawns. 0 and +54 mm are target-plane offsets. No renderer used.",
+  "inputs": {
+    "postures": [
+      "standing/standing",
+      "standing/crouched",
+      "crouched/standing",
+      "crouched/crouched"
+    ],
+    "models": [
+      "wayfinder",
+      "signal",
+      "fitter"
+    ],
+    "forwardModelAssignments": 27,
+    "controlModelAssignments": 9,
+    "fixtureLegend": {
+      "occupied": "all sixteen registered players",
+      "omit-<seat>": "remove this one player only after all original seat assignments",
+      "duel": "original shooter and aimed rival only",
+      "a3East": "move A3 one metre east using native movement",
+      "a3Crouched": "crouch A3 independently of shooter and aimed A7",
+      "isolatedA3": "shooter, aimed A7 and A3 only",
+      "noFriendly": "remove only other friendly players",
+      "noOtherRivals": "remove rival players other than the aimed recipient"
+    }
+  },
+  "directionFixtureOutcomes": {
+    "a3>c1": {
+      "0mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ],
+      "54mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ]
+    },
+    "a3>c5": {
+      "0mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ],
+      "54mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ]
+    },
+    "a7>c1": {
+      "0mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ],
+      "54mm c1, 50 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ]
+    },
+    "a7>c5": {
+      "0mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ],
+      "54mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ]
+    },
+    "c1>a3": {
+      "0mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ],
+      "54mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ]
+    },
+    "c1>a7": {
+      "0mm a3, 50 damage, 108 samples per fixture": [
+        "a3Crouched",
+        "isolatedA3",
+        "noFriendly",
+        "occupied",
+        "omit-a1",
+        "omit-a2",
+        "omit-a4",
+        "omit-a5",
+        "omit-a6",
+        "omit-a8",
+        "omit-c2",
+        "omit-c3",
+        "omit-c4",
+        "omit-c5",
+        "omit-c6",
+        "omit-c7",
+        "omit-c8"
+      ],
+      "0mm miss, 0 damage, 108 samples per fixture": [
+        "a3East",
+        "duel",
+        "noOtherRivals",
+        "omit-a3"
+      ],
+      "54mm miss, 0 damage, 108 samples per fixture": [
+        "a3Crouched",
+        "a3East",
+        "duel",
+        "isolatedA3",
+        "noFriendly",
+        "noOtherRivals",
+        "occupied",
+        "omit-a1",
+        "omit-a2",
+        "omit-a3",
+        "omit-a4",
+        "omit-a5",
+        "omit-a6",
+        "omit-a8",
+        "omit-c2",
+        "omit-c3",
+        "omit-c4",
+        "omit-c5",
+        "omit-c6",
+        "omit-c7",
+        "omit-c8"
+      ]
+    },
+    "c5>a3": {
+      "0mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ],
+      "54mm miss, 0 damage, 36 samples per fixture": [
+        "duel",
+        "occupied"
+      ]
+    },
+    "c5>a7": {
+      "0mm a3, 50 damage, 108 samples per fixture": [
+        "a3Crouched",
+        "isolatedA3",
+        "noFriendly",
+        "occupied",
+        "omit-a1",
+        "omit-a2",
+        "omit-a4",
+        "omit-a5",
+        "omit-a6",
+        "omit-a8",
+        "omit-c1",
+        "omit-c2",
+        "omit-c3",
+        "omit-c4",
+        "omit-c6",
+        "omit-c7",
+        "omit-c8"
+      ],
+      "0mm miss, 0 damage, 108 samples per fixture": [
+        "a3East",
+        "duel",
+        "noOtherRivals",
+        "omit-a3"
+      ],
+      "54mm miss, 0 damage, 108 samples per fixture": [
+        "a3Crouched",
+        "a3East",
+        "duel",
+        "isolatedA3",
+        "noFriendly",
+        "noOtherRivals",
+        "occupied",
+        "omit-a1",
+        "omit-a2",
+        "omit-a3",
+        "omit-a4",
+        "omit-a5",
+        "omit-a6",
+        "omit-a8",
+        "omit-c1",
+        "omit-c2",
+        "omit-c3",
+        "omit-c4",
+        "omit-c6",
+        "omit-c7",
+        "omit-c8"
+      ]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosevault / The centre line</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101d23;color:#f1eee2;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1136px,94%);margin:1.4rem auto}
+nav,section{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+nav{border-bottom:1px solid #405257;padding-bottom:1rem;justify-content:space-between}
+nav b,h2,dt{font:600 .8rem/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#ffce76}
+a{color:#92e8ea}
+h1{font-size:clamp(1.8rem,5vw,3rem);margin:1rem 0 .25rem;line-height:1.05;letter-spacing:-.035em}
+p{margin:.6rem 0 1rem;color:#c5d5d5}
+section{gap:.8rem 2rem;margin:1.2rem 0}
+fieldset{margin:0;padding:0;border:0;display:flex;gap:.4rem;flex-wrap:wrap;min-width:0}
+legend{font-weight:600;color:#c5d5d5;padding:0 0 .35rem}
+button{color:inherit;background:#1a3039;border:1px solid #49606a;border-radius:5px;min-height:44px;padding:.5rem .85rem;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ffce76;color:#10242c;border-color:#ffce76}
+:focus-visible{outline:3px solid #65efff;outline-offset:3px}
+article{display:grid;grid-template-columns:minmax(0,800px) minmax(250px,1fr);gap:1.5rem}
+.photo,.crop{overflow:hidden;border:1px solid #425960;border-radius:7px;background:#14282e}
+.photo{display:block;aspect-ratio:16/9}
+.photo img{width:100%;display:block}
+.crop{width:100%;aspect-ratio:1.5;position:relative}
+.crop img{width:555.56%;position:absolute;bottom:2%;right:2%;image-rendering:pixelated}
+aside{display:grid;align-content:start;gap:6px}
+h2{margin:0}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
+dl div{padding:.7rem 0;border-top:1px solid #46606a}
+dt{color:#96dee4;font-size:.72rem;letter-spacing:.04em}
+dd{font-size:clamp(1.1rem,3.4vw,1.8rem);font-weight:650;margin:.24rem 0}
+footer{border-top:1px solid #405257;padding:1rem 0;margin-top:1rem;font-size:.9rem;color:#b5c4c7}
+@media(max-width:790px){article{display:block}.crop{max-width:340px}button{font-size:.93rem}nav{gap:.4rem}}
+</style>
+<main>
+<nav><b>ARDA / Rosevault</b><a href="index.html">Timetable album</a><a href="README.md">Results</a></nav>
+<h1>Who takes the hit?</h1>
+<p>Both cyan players aim at Amber 7. Change the occupied seats to see who is visible and who loses health or armour.</p>
+<section>
+<fieldset><legend>Shooter</legend><button data-seat="c5">Cyan 5</button><button data-seat="c1">Cyan 1</button></fieldset>
+<fieldset><legend>Room</legend><button data-room="occupied">Full room</button><button data-room="ally" id="ally">Remove Cyan 1</button><button data-room="omit-a3">Remove Amber 3</button><button data-room="duel">Duel with Amber 7</button></fieldset>
+</section>
+<article>
+<div><a class="photo" id="photo"><img id="scene" alt=""></a>
+<div aria-live="polite">
+<dl><div><dt>Hit</dt><dd id="hit"></dd></div><div><dt>Amber 3</dt><dd id="a3"></dd></div><div><dt>Amber 7</dt><dd id="a7"></dd></div></dl>
+<p id="note"></p></div></div>
+<aside><h2>Centre detail</h2><div class="crop"><img id="mask" alt="Enlarged target mask at centre aim"></div>
+<p>Orange marks Amber 3. Cyan marks Amber 7. Pixel counts measure how much of each player survived the depth test.</p><a id="full">Open the labelled photograph</a></aside>
+</article>
+<footer>Standing Wayfinders · 800 × 450 · High detail · Bobbin · <a href="rosevault-centre.json">Recorded poses</a> · <a href="after-grounded-shielding.json">Route clearance</a></footer>
+</main>
+<script>
+const rows=[{"shooter":"c1","fixture":"occupied","before":{"actualRecipient":"a3","damage":50,"firingYaw":0.014284742587396631,"pixels":{"a7":39,"a3":153}},"after":{"actualRecipient":"a3","damage":50,"firingYaw":0.014284742587396631,"pixels":{"a7":39,"a3":153}},"file":"after-c1-to-a7-occupied.jpg"},{"shooter":"c1","fixture":"omit-c5","before":{"actualRecipient":"a3","damage":50,"firingYaw":0.014284742587396631,"pixels":{"a7":39,"a3":153}},"after":{"actualRecipient":"a3","damage":50,"firingYaw":0.014284742587396631,"pixels":{"a7":39,"a3":153}},"file":"after-c1-to-a7-omit-c5.jpg"},{"shooter":"c1","fixture":"omit-a3","before":{"actualRecipient":null,"damage":0,"firingYaw":0.014284742587396631,"pixels":{"a7":120}},"after":{"actualRecipient":null,"damage":0,"firingYaw":0.014284742587396631,"pixels":{"a7":120}},"file":"after-c1-to-a7-omit-a3.jpg"},{"shooter":"c1","fixture":"duel","before":{"actualRecipient":null,"damage":0,"firingYaw":0.014284742587396631,"pixels":{"a7":120}},"after":{"actualRecipient":null,"damage":0,"firingYaw":0.014284742587396631,"pixels":{"a7":120}},"file":"after-c1-to-a7-duel.jpg"},{"shooter":"c5","fixture":"occupied","before":{"actualRecipient":"a3","damage":50,"firingYaw":0.013157135472755741,"pixels":{"a7":0,"a3":0}},"after":{"actualRecipient":"a3","damage":50,"firingYaw":0.013157135472755741,"pixels":{"a7":0,"a3":0}},"file":"after-c5-to-a7-occupied.jpg"},{"shooter":"c5","fixture":"omit-c1","before":{"actualRecipient":"a3","damage":50,"firingYaw":0.013157135472755741,"pixels":{"a7":32,"a3":129}},"after":{"actualRecipient":"a3","damage":50,"firingYaw":0.013157135472755741,"pixels":{"a7":32,"a3":129}},"file":"after-c5-to-a7-omit-c1.jpg"},{"shooter":"c5","fixture":"omit-a3","before":{"actualRecipient":null,"damage":0,"firingYaw":0.013157135472755741,"pixels":{"a7":0}},"after":{"actualRecipient":null,"damage":0,"firingYaw":0.013157135472755741,"pixels":{"a7":0}},"file":"after-c5-to-a7-omit-a3.jpg"},{"shooter":"c5","fixture":"duel","before":{"actualRecipient":null,"damage":0,"firingYaw":0.013157135472755741,"pixels":{"a7":104}},"after":{"actualRecipient":null,"damage":0,"firingYaw":0.013157135472755741,"pixels":{"a7":104}},"file":"after-c5-to-a7-duel.jpg"}];
+const el=id=>document.getElementById(id);
+let seat='c5',room='occupied';
+function update(){
+ const other=seat==='c5'?'c1':'c5';
+ el('ally').textContent='Remove Cyan '+other[1];
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.seat===seat||b.dataset.room===room));
+ const key=room==='ally'?'omit-'+other:room;
+ const row=rows.find(t=>t.shooter===seat&&t.fixture===key);
+ const {actualRecipient,damage,pixels}=row.after;
+ el('hit').textContent=actualRecipient?actualRecipient.toUpperCase()+' · '+damage:'Miss';
+ for(const id of ['a3','a7'])el(id).textContent=id in pixels?pixels[id]+' px':'Absent';
+ el('scene').src=el('mask').src=el('photo').href=el('full').href=row.file;
+ el('scene').alt=seat.toUpperCase()+' aiming at A7, '+document.querySelector('[data-room][aria-pressed=true]').textContent;
+ el('note').textContent=actualRecipient?
+   (pixels.a3?'Amber 3 stands closer and takes all 50 points. Amber 7 remains unharmed.':'Cyan 1 hides both amber players. The shot still reaches Amber 3.'):
+   (pixels.a7?'Amber 7 is visible, but the server records no impact on this heading.':'Cyan 1 still hides Amber 7. Without Amber 3 in front, this shot misses.');
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{
+ if(b.dataset.seat)seat=b.dataset.seat;
+ if(b.dataset.room)room=b.dataset.room;
+ update();
+};
+update();
+</script>
+</html>

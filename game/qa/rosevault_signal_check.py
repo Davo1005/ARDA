@@ -198,13 +198,41 @@ WAYBILL_SELECT = """
 """
 
 
-def check_waybill(url, path):
+# Offset the close photographs along the platform to keep both the small
+# clock and the end of the five-bar trace inside the 2× frame.
+BOBBIN_CAMERAS = WAYBILL_CAMERAS + """
+  poses.winding={x:1.08,z:5.8,yaw:0,lowPanel:true};
+  poses.erasure={x:1.3,z:14.47,yaw:Math.PI+.295,lowPanel:true};
+"""
+BOBBIN_SELECT = """
+      const faces=m.faces.map(f=>{
+        if(m.id!=='frontline-screen-1')return f;
+        const [x,y,z]=m.vertices[f.indices[0]];
+        const u=50-100*x*Math.sign(z);
+        let tag;
+        if(z===-.423 && f.material==='clock-lacquer')tag='hand';
+        if(z===-.42 && f.material==='districtBrass' && f.indices.length===16)tag='reels';
+        if(z===-.42 && f.material==='flLamp' && u>75)tag='short';
+        if(z===.424 && f.material==='flLamp' && u<44)tag='iris';
+        if(z===.426 && f.material==='flLamp' && u>59)tag='scan';
+        if(z===.42 && f.material==='flLamp' && u>75)tag='cross';
+        return tag?{...f,material:'mask'+tag}:f;
+      });
+"""
+
+
+def check_waybill(url, path, bobbin=False):
     report = json.loads(path.read_bytes())
-    load = LOAD.replace('/* CAMERAS */', WAYBILL_CAMERAS).replace('/* GEOMETRY */', WAYBILL_GEOMETRY)
+    cameras = BOBBIN_CAMERAS if bobbin else WAYBILL_CAMERAS
+    load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', WAYBILL_GEOMETRY)
     tags = "const tags=['sun','ridge','punches','lens','bars','beam','inlay'];"
-    capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', WAYBILL_SELECT)
     needed = {'porter': ('sun', 'ridge', 'punches'), 'reader': ('lens', 'bars', 'beam'),
               'binding': ('inlay',), 'stripes': ('inlay',)}
+    passes = [('waybill', tags, WAYBILL_SELECT, needed)]
+    if bobbin:
+        passes.append(('bobbin', "const tags=['hand','reels','short','iris','scan','cross'];",
+                       BOBBIN_SELECT, {'winding': ('hand', 'reels', 'short'),
+                                       'erasure': ('iris', 'scan', 'cross')}))
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         for mode in ('WebGL', 'Canvas'):
             page = browser.new_page()
@@ -213,36 +241,44 @@ def check_waybill(url, path):
             info = page.evaluate(load, dict(world='yerevan', weather='dust'))
             assert info['revision'] == report['after'] and info['cover'][3] == BOUND
             assert info['cover'][7] == GUARDED
-            poses = {k: report['poses'][k] for k in needed}
-            result = page.evaluate(capture, dict(world='yerevan', poses=poses,
-                                                 canvas=mode=='Canvas', updated=True))
+            for label, tags, selector, required in passes:
+                capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', selector)
+                poses = {k: report['poses'][k] for k in required}
+                result = page.evaluate(capture, dict(world='yerevan', poses=poses,
+                                                     canvas=mode=='Canvas', updated=True))
+                rows = report['renders'][mode][label] = result['features']
+                assert len(rows) == len(required) * 6
+                for row in rows:
+                    for tag in required[row['name']]:
+                        if row[tag] < 4:
+                            report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
             page.close()
-            rows = report['renders'][mode]['waybill'] = result['features']
-            assert len(rows) == 24
-            for row in rows:
-                for tag in needed[row['name']]:
-                    if row[tag] < 4:
-                        report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
     write(path, report)
     if report['issues']:
         raise AssertionError(report['issues'])
 
 
-def check(before_url, after_url, output, *, conductor=False, retained=False, waybill=False):
+def check(before_url, after_url, output, *, conductor=False, retained=False, waybill=False, bobbin=False):
+    waybill = waybill or bobbin
     retained = retained or waybill
     conductor = conductor or retained
-    filename = 'waybill.json' if waybill else 'conductor.json' if conductor else 'rosevault.json'
+    filename = 'conductor.json' if conductor else 'rosevault.json'
+    if waybill:
+        filename = 'bobbin.json' if bobbin else 'waybill.json'
     walls = {(-2.8, 2.6): ('cover', 'rear')}
     if waybill:
         walls.update({(-4.5, 9.5): ('porter', 'reader'), (.601, 10.2): ('board', 'clock'),
                       (2.1825, -11.5): ('optical', 'exit')})
+    cameras = CABINET_CAMERAS if conductor else CAMERAS
+    if waybill:
+        cameras = BOBBIN_CAMERAS if bobbin else WAYBILL_CAMERAS
     compare_equipment(before_url, after_url, output, world='yerevan',
                       title='Rosevault', weather='dust',
-                      cameras=WAYBILL_CAMERAS if waybill else CABINET_CAMERAS if conductor else CAMERAS,
+                      cameras=cameras,
                       geometry=WAYBILL_GEOMETRY if waybill else CABINET_GEOMETRY if conductor else GEOMETRY,
                       added_cover=[CABINET] if conductor and not retained else (), tags=TAGS, select=SELECT,
                       pairs=[('crew', 'back'), ('machine', 'opposite')],
-                      west_extensions=[(BOARD, BOUND), (GATE, GUARDED)] if waybill else (),
+                      west_extensions=[(BOARD, BOUND), (GATE, GUARDED)] if waybill and not bobbin else (),
                       walls=walls, edges={'cover': -.5, 'rear': -.5},
                       validate=validate, filename=filename,
                       method='Check the radio lead, both clock tokens, the dropped pulse, original radio bands, '
@@ -250,7 +286,7 @@ def check(before_url, after_url, output, *, conductor=False, retained=False, way
     if conductor:
         check_cabinet(after_url, output / filename)
     if waybill:
-        check_waybill(after_url, output / filename)
+        check_waybill(after_url, output / filename, bobbin)
 
 
 if __name__ == '__main__':
@@ -260,7 +296,9 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--conductor', action='store_true')
+    mode.add_argument('--bobbin', action='store_true', help='check the clock and reel faces on two bound boards')
     mode.add_argument('--waybill', action='store_true', help='check the west binding and both luggage labels')
     mode.add_argument('--retained', action='store_true', help='compare two releases that include the cabinet')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, conductor=args.conductor, retained=args.retained, waybill=args.waybill)
+    check(args.before_url, args.after_url, args.output, conductor=args.conductor, retained=args.retained,
+          waybill=args.waybill, bobbin=args.bobbin)

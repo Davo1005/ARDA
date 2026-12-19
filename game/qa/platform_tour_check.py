@@ -95,8 +95,12 @@ def inspect(browser, url, output, width):
             travel = page.evaluate(WALK)
             assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise']) < 1e-6, (name, travel)
             record = dict(name=name, reverse=reverse, pose=frame, travel=travel)
+            suffix = ('return' if reverse else 'first') + '-' + str(width)
+            if name == 'Departure board':
+                record['clue'] = clue.inner_text()
+                record['photo'] = f'board-{suffix}.jpg'
+                page.screenshot(path=output / record['photo'], quality=91)
             if i == 1:
-                suffix = ('return' if reverse else 'first') + '-' + str(width)
                 record['photo'] = f'visit-{suffix}.jpg'
                 page.screenshot(path=output / record['photo'], quality=91)
                 with page.expect_download() as download:
@@ -115,6 +119,9 @@ def inspect(browser, url, output, width):
                 assert pose(True) == detail
             elif i > 1:
                 assert detail['crouch']
+                if name == 'Departure board':
+                    record['zoomPhoto'] = f'board-zoom-{suffix}.jpg'
+                    page.screenshot(path=output / record['zoomPhoto'], quality=91)
             visits.append(record)
             click('inspect-platform')
         assert pose() == relay

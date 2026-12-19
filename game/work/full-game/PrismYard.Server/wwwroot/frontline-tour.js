@@ -353,7 +353,9 @@ export function platformViews(world,scene,relay,reverse){
   ];
   if(world!=="yerevan")return [];
   const signs = [
-    [1,[.0125,6.2],[1.6,14.2],"Departure board","The machines froze the timetable. The porters use 04 and 17 as call signs."],
+    [1,[.0125,6.2],[1.6,14.2],"Departure board",reverse
+      ?"The sorter crossed out the fourth pulse. The porters still use 04 and 17 as call signs."
+      :"The brass clock reads four. Find the short fourth pulse beside the reels. The porters answer to 04 and 17."],
     [6,[-1,11],[-1,18],"Points levers","The handles are set by hand. One track still leads out of the station."],
     [2,[-5.1,5.5],[-5.1,13.5],"Left luggage","A paper tag marks the case with spare radio parts."],
     [0,[-7.7,0],[-6.1,8],"Platform 02","The last ticket is still in the slot. Follow the amber lamps to the track."],

@@ -142,6 +142,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Sightglass](../game/verification/arda-worlds/sightglass/README.md) marks the manual lock with a brass key and the automated sorter with an eye. Keep the locker foot in place. Removing the print or the low lip alone exposes none of the 31 hidden duel poses. Removing the foot alone can expose shadows through solid cover. The 23 poses masked by a nearby teammate remain a separate problem. No change to damage, collision or audio defaults.
 
+[Bobbin](../game/verification/arda-worlds/bobbin/README.md) keeps Rosevault’s station and house paths intact. A new ground barrier would block a signed walk, a start clearance or C5’s approach. The centre shots still hit A3. The [seat comparison](../game/verification/arda-worlds/bobbin/centre.html) shows how a nearby cyan player can conceal that hit. The new manual recorder and scanner sit inside the timetable frame. No gameplay or sound settings changed.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)
