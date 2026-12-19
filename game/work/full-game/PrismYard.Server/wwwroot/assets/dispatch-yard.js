@@ -263,9 +263,24 @@ function salvageWinch(m,b){
   return m;
 }
 
+// A low, lacquered strap guard on the west end of the courier rack.
+// Like the other covers, the scene scales this unit mesh to the server solid.
+function strapGuard(m){
+  let base=0;
+  for(const [top,material] of [[.12,tyre],[.18,brass],[.69,steel],[.76,vermilion],
+                                [.84,paper],[.91,vermilion],[1,iron]]){
+    box(m,material,0,(top+base)/2,0,1,top-base,1);
+    if(top<1)omitBuriedSides(m,4,5);
+    else omitBuriedSides(m,4);
+    base=top;
+  }
+  return m;
+}
+
 export function dispatchScreen(key,b,index,paintFace){
   const m=mesh("frontline-screen-"+index),length=Math.max(b.w,b.d);
   if(key==="saffron-tideworks" && index===2)return salvageWinch(m,b);
+  if(key==="tokyo" && index===5)return strapGuard(m);
   const depot=key==="tokyo",survey=key==="opal-viaduct";
   const colour=depot?vermilion:survey?patina:teal;
   box(m,iron,0,.5,0,.984,.955,.897);

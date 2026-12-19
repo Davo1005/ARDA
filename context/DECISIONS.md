@@ -116,6 +116,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Brinefall](../game/verification/arda-worlds/brinefall/README.md) places the brine collector 44 mm farther west than the first playable trial and increases its depth from 240 to 265 mm. The first shape hid six crouched A7 targets on a narrow screen while still allowing damage. The final position restores all six and keeps the 44 fully hidden A4 to C3 angles closed. Keep the 10 mm player-centre clearance at z = −17.6 and verify standing and crouched reversal after any movement change. The Reedline gallery drain stays in place. Changing its profile restored only two off-camera ticks between C8 and A6.
 
+[Winder](../game/verification/arda-worlds/winder/README.md) keeps the west rack guard at 44 mm wide and 940 mm high. At 62 mm it diverted players and blocked a visible standing-to-crouched shot. The 44 mm fitting removes only fully hidden shots in the tested grid and leaves 6 mm beside the x = 1.600 path after the player radius. Retain the original small locker dimensions. A collector behind the first amber seat blocks the signed market walk. Removing that teammate from the test restores a visible target at one or both widths for 19 of 56 samples. Test occupied rooms and duels separately.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

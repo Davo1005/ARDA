@@ -27,6 +27,45 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Winder checks
+
+[Winder](../game/verification/arda-worlds/winder/README.md) adds cover 8 to the `tokyo` entry in `assets/frontlines.json`. The server traces the height of frontline cover. Keep this guard in that list. A regular map block would also stop shots above the guard. The mesh uses the same bounds and rotates a quarter-turn to follow the narrow edge.
+
+Publish Brinefall (`35125850`) from a separate checkout into the current checkout’s `.local-check/old` directory. Use separate data directories for each local server. From the Winder repository root use a fresh report directory and the .NET 10 SDK.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$city = 'game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll'
+$report = '.local-check/winder-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+dotnet $runner --winder-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $runner --coil-sight .local-check/review "$report/coil-sight.json"
+dotnet $city --frontlines .local-check/review "$report/routes.json"
+dotnet $runner --moving-sight tokyo .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --coil-return .local-check/review "$report/coil-return.json"
+dotnet $runner --coil-encounters .local-check/review "$report/coil-rooms.json"
+dotnet $city --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+```
+
+The room check rejects new damage and interceptions. The paired check reads its output and requires precisely the six expected directions of aim for each shooter stance against crouched C2. To reproduce the paired pictures, run the published players in separate local profiles on 5082 and 5081. The scripts use Python 3 with Playwright, Chrome, NumPy and Pillow.
+
+```powershell
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python -X utf8 game/qa/winder_check.py $old $new $report --damage "$report/damage.json"
+python -X utf8 game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python -X utf8 game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python -X utf8 game/qa/frontline_replay_check.py .local-check/review --scratch "$report/replay" --world tokyo --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
+The new rack guard stops the legacy +432 mm yaw and chord offsets +390 to +430 mm in 10 mm steps against crouched C2 from either A2 stance. Keep the +440 mm standing-to-crouched witness visible at 800 × 450. Compare the complete [seat and model evidence](../game/verification/arda-worlds/winder/edge-index.json) and the [close crossings](../game/verification/arda-worlds/winder/close.json).
+
 ### Brinefall checks
 
 [Brinefall](../game/verification/arda-worlds/brinefall/README.md) keeps the original locker in place. The brine collector at (7.541, −17.0075) is a separate 0.2 × 0.265 × 1.85 m map solid. Its top and bottom bands belong inside that volume. The browser compares actor visibility with an opaque control of that exact size and checks the old two-sided gauge in the same run. Other dispatch screens retain their earlier panel designs.

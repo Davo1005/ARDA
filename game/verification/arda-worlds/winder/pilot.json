@@ -1,0 +1,377 @@
+{
+  "world": "Coil Market",
+  "scope": "A8 to C8 only. A2 is an independent fixture.",
+  "baseline": "Brinefall",
+  "baselineRevision": "8041cec0d77518f4044b635f5509b99153080db4f69b1648c1df1bc96021819f",
+  "serverSha256": "afdd342b6e9aa0685a70c247c576040dc901f19dbb299fe47f98f5202483d7fd",
+  "decision": "Keep the existing small locker. Every displaced trial changed deck movement. The full-closure collector between the amber seats also blocks the signed market walk. No candidate is recommended for release.",
+  "nativeProtocol": {
+    "occupiedUniformShotsPerGeometry": 167424,
+    "additionalDuelShots": 3924,
+    "additionalWithoutA1Shots": 1308,
+    "headings": 109,
+    "stances": 4,
+    "rosters": 3,
+    "directedOccupiedPairs": 128,
+    "denseStandingNativeOffsets": 901,
+    "deckMarks": 32
+  },
+  "initialWayfinderDamage": {
+    "A8ToC8": {
+      "occupied": 56,
+      "duel": 56,
+      "omitOnlyA1": 56
+    },
+    "C8ToA8": {
+      "occupied": 0,
+      "duel": 0
+    },
+    "A1ToC8": {
+      "occupied": 56,
+      "duel": 56
+    },
+    "C8ToA1Occupied": 0
+  },
+  "bystanderIsolation": {
+    "occupiedA8ToC8": {
+      "hiddenAtBothWidths": 56
+    },
+    "duelAndOmitA1": {
+      "hiddenAtBothWidths": 37,
+      "desktopOnly": 15,
+      "phoneOnly": 2,
+      "visibleAtBothWidths": 2
+    },
+    "bodyHitWhenA1Removed": "C8 for all 56; A1 affected image depth, not damage.",
+    "signedExamples": "+.432 m is hidden at both widths across all four duel stances. At +.378 m against standing C8, removing A1 reveals one desktop pixel. A1→C8 has visible signed shots at both offsets."
+  },
+  "constraints": {
+    "amberAndCentreStreet": "The authored district walk includes x=0 from z=31.5 to z=3; the rail passage continues x=0 to z=−19. Across z=24 to −19, even the outer 450 mm chord from A8 stays within 404 mm of this signed centreline, within the 450 mm player half-width. A grounded post on the ray in that interval conflicts with the signed walk.",
+    "lockerEnd": "South of the signed centreline the A8 and A1 angle bands begin to overlap. Small displaced western tips can isolate A8’s outermost 449.99/450 mm headings but change the two C8 deck approaches. Full-sized widening also removes A1’s visible shots.",
+    "testedCandidates": 33,
+    "cyanSideTips": 22,
+    "exactDeckCandidates": 0
+  },
+  "representativeRejectedTrials": {
+    "head": {
+      "block": {
+        "id": "parcel-collector",
+        "kind": "furniture",
+        "x": -0.025,
+        "z": 21.5,
+        "w": 0.09,
+        "d": 0.18,
+        "h": 1.27
+      },
+      "minSpawnClearanceM": 2.41,
+      "WayfinderFocusHitsByFixture": {
+        "uniform": {
+          "before": 56,
+          "after": 0
+        },
+        "duel": {
+          "before": 56,
+          "after": 0
+        },
+        "withoutA1": {
+          "before": 56,
+          "after": 0
+        }
+      },
+      "lostTargetAngles": [
+        {
+          "offset": 0.378,
+          "chord": false
+        },
+        {
+          "offset": 0.432,
+          "chord": false
+        },
+        {
+          "offset": 0.35,
+          "chord": true
+        },
+        {
+          "offset": 0.36,
+          "chord": true
+        },
+        {
+          "offset": 0.37,
+          "chord": true
+        },
+        {
+          "offset": 0.38,
+          "chord": true
+        },
+        {
+          "offset": 0.39,
+          "chord": true
+        },
+        {
+          "offset": 0.4,
+          "chord": true
+        },
+        {
+          "offset": 0.41,
+          "chord": true
+        },
+        {
+          "offset": 0.42,
+          "chord": true
+        },
+        {
+          "offset": 0.43,
+          "chord": true
+        },
+        {
+          "offset": 0.44,
+          "chord": true
+        },
+        {
+          "offset": 0.45,
+          "chord": true
+        },
+        {
+          "offset": 0.44999,
+          "chord": true
+        }
+      ],
+      "removedWayfinderDuelByPriorVisibility": {
+        "desktopOnly": 15,
+        "neitherVisible": 37,
+        "bothVisible": 2,
+        "phoneOnly": 2
+      },
+      "otherUniformLost": 0,
+      "newOrTransferred": 0,
+      "allA1ToC8Exact": true,
+      "deckChanges": [
+        {
+          "track": "a8-True",
+          "ticksBefore": 467,
+          "ticksAfter": 406
+        },
+        {
+          "track": "a8-False",
+          "ticksBefore": 468,
+          "ticksAfter": 407
+        }
+      ],
+      "movingSight": {
+        "samples": 92160,
+        "screened": 576,
+        "exposed": 208,
+        "positionChanges": 686
+      },
+      "nativeGuidedTripsPass": false,
+      "allGuidedTripsExact": false,
+      "allBotTurnsExact": false,
+      "archivedWalksPassed": 0,
+      "matchingFrames": 0
+    },
+    "rim22_25": {
+      "block": {
+        "id": "parcel-collector",
+        "kind": "furniture",
+        "x": -0.455484,
+        "z": -22.25,
+        "w": 0.045,
+        "d": 0.065,
+        "h": 1.26
+      },
+      "minSpawnClearanceM": 1.77124,
+      "WayfinderFocusHitsByFixture": {
+        "uniform": {
+          "before": 56,
+          "after": 48
+        },
+        "duel": {
+          "before": 56,
+          "after": 48
+        },
+        "withoutA1": {
+          "before": 56,
+          "after": 48
+        }
+      },
+      "lostTargetAngles": [
+        {
+          "offset": 0.45,
+          "chord": true
+        },
+        {
+          "offset": 0.44999,
+          "chord": true
+        }
+      ],
+      "removedWayfinderDuelByPriorVisibility": {
+        "neitherVisible": 8
+      },
+      "otherUniformLost": 0,
+      "newOrTransferred": 0,
+      "allA1ToC8Exact": true,
+      "deckChanges": [
+        {
+          "track": "c8-True",
+          "ticksBefore": 474,
+          "ticksAfter": 479
+        },
+        {
+          "track": "c8-False",
+          "ticksBefore": 473,
+          "ticksAfter": 478
+        }
+      ],
+      "movingSight": {
+        "samples": 92160,
+        "screened": 372,
+        "exposed": 516,
+        "positionChanges": 686
+      },
+      "nativeGuidedTripsPass": true,
+      "allGuidedTripsExact": true,
+      "allBotTurnsExact": true,
+      "archivedWalksPassed": 286,
+      "matchingFrames": 196788
+    },
+    "tip21_6": {
+      "block": {
+        "id": "parcel-collector",
+        "kind": "furniture",
+        "x": -0.435436,
+        "z": -21.6,
+        "w": 0.018,
+        "d": 0.045,
+        "h": 1.26
+      },
+      "minSpawnClearanceM": 2.41544,
+      "WayfinderFocusHitsByFixture": {
+        "uniform": {
+          "before": 56,
+          "after": 48
+        },
+        "duel": {
+          "before": 56,
+          "after": 48
+        },
+        "withoutA1": {
+          "before": 56,
+          "after": 48
+        }
+      },
+      "lostTargetAngles": [
+        {
+          "offset": 0.45,
+          "chord": true
+        },
+        {
+          "offset": 0.44999,
+          "chord": true
+        }
+      ],
+      "removedWayfinderDuelByPriorVisibility": {
+        "neitherVisible": 8
+      },
+      "otherUniformLost": 0,
+      "newOrTransferred": 0,
+      "allA1ToC8Exact": true,
+      "deckChanges": [
+        {
+          "track": "c8-True",
+          "ticksBefore": 474,
+          "ticksAfter": 483
+        },
+        {
+          "track": "c8-False",
+          "ticksBefore": 473,
+          "ticksAfter": 482
+        }
+      ],
+      "movingSight": {
+        "samples": 92160,
+        "screened": 688,
+        "exposed": 248,
+        "positionChanges": 602
+      },
+      "nativeGuidedTripsPass": true,
+      "allGuidedTripsExact": false,
+      "allBotTurnsExact": true,
+      "archivedWalksPassed": 286,
+      "matchingFrames": 196788
+    },
+    "tip21_85": {
+      "block": {
+        "id": "parcel-collector",
+        "kind": "furniture",
+        "x": -0.437916,
+        "z": -21.85,
+        "w": 0.018,
+        "d": 0.045,
+        "h": 1.26
+      },
+      "minSpawnClearanceM": 2.17031,
+      "WayfinderFocusHitsByFixture": {
+        "uniform": {
+          "before": 56,
+          "after": 48
+        },
+        "duel": {
+          "before": 56,
+          "after": 48
+        },
+        "withoutA1": {
+          "before": 56,
+          "after": 48
+        }
+      },
+      "lostTargetAngles": [
+        {
+          "offset": 0.45,
+          "chord": true
+        },
+        {
+          "offset": 0.44999,
+          "chord": true
+        }
+      ],
+      "removedWayfinderDuelByPriorVisibility": {
+        "neitherVisible": 8
+      },
+      "otherUniformLost": 0,
+      "newOrTransferred": 0,
+      "allA1ToC8Exact": true,
+      "deckChanges": [
+        {
+          "track": "c8-True",
+          "ticksBefore": 474,
+          "ticksAfter": 462
+        },
+        {
+          "track": "c8-False",
+          "ticksBefore": 473,
+          "ticksAfter": 461
+        }
+      ],
+      "movingSight": {
+        "samples": 92160,
+        "screened": 700,
+        "exposed": 252,
+        "positionChanges": 602
+      },
+      "nativeGuidedTripsPass": true,
+      "allGuidedTripsExact": false,
+      "allBotTurnsExact": true,
+      "archivedWalksPassed": 286,
+      "matchingFrames": 196788
+    }
+  },
+  "limits": "No final artwork or A1 raster was authored for rejected placements. Baseline visibility classifications come from the companion occupied / duel mask study at 360 and 800. The trials bound these grounded placements, not every possible geometry or game-rule change.",
+  "replayInStudy": [
+    "study.py",
+    "headscan.py",
+    "rim.py",
+    "tip.py",
+    "detail.py",
+    "summary.py"
+  ]
+}

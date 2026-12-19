@@ -1,3 +1,4 @@
+import {printWinderLocker} from "./winder.js";
 import {returnSlot, returnColours} from "./return-slot.js";
 import {box, strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
@@ -144,6 +145,7 @@ function fitPostmark(models,gate){
   const array=models.find(m=>m.id==="frontline-foundry");
   const row=models.find(m=>m.id==="frontline-screen-0");
   returnSlot(models,row);
+  printWinderLocker(models.find(m=>m.id==="frontline-screen-4"));
   const firstFitting=array.faces.length;
   for(const side of [-1,1]){
     van(truck,side);

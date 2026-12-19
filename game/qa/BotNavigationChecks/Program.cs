@@ -117,6 +117,9 @@ if (args is ["--reedline-return", var reedBuild, var reedReport])
     return 0;
 }
 
+if (args is ["--winder-damage", var priorMarket, var fittedMarket, var winderDamage])
+    return WinderDamage.Write(priorMarket, fittedMarket, winderDamage) ? 0 : 1;
+
 if (args is ["--locker-room-damage", var priorLocker, var newLocker, var lockerDamage])
     return LockerRoomDamage.Write(priorLocker, newLocker, lockerDamage) ? 0 : 1;
 

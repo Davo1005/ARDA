@@ -974,12 +974,20 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | SAFFRON-SAIL | Environment art | Three rescue lights face the clinic approach. The scanning panel shows two contacts and a missing reading. Tested both faces and the glass collector with WebGL and Canvas at both zooms. |
 | REEDLINE-CONTACT | Combat design | [Replayed both turns](../../game/verification/arda-worlds/brinefall/reedline-contact.json). The old 20-tick contact needed a deliberate camera turn. Keep the connected drain. The 63 mm control recovered only two ticks, still outside the steering views. |
 
+## Winder · Coil Market
+
+| Ticket | Owner and review | Outcome |
+|---|---|---|
+| COIL-LOCKERS | Level design · CTO | The [44 mm guard](../../game/verification/arda-worlds/winder/placement.json) protects crouching C2 from twelve unseen shots per model. The [close approach](../../game/verification/arda-worlds/winder/close.json) preserves the west grid crossing and all tested reversals. A8 geometry remains open after [33 rejected placements](../../game/verification/arda-worlds/winder/pilot.json). |
+| COIL-PRINT | Environment art · Gameplay QA | The [paper crane](../../game/verification/arda-worlds/winder/index.html) and automatic sorter share the return locker. All 56 paired equipment frames reproduced. The old door, scanner, slip and seals remain readable. |
+| COIL-REPLAY | Gameplay QA · CTO | [All 724 retained Wayfinder targets](../../game/verification/arda-worlds/winder/edge-index.json) kept identical pixel masks at both sizes and three detail tiers. [Two patrols and four circuits](../../game/verification/arda-worlds/winder/coil-return.json) include the yard returns. All 3,456 paired races kept their outcomes. CO accepted this local release and queued small-screen work. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-LOCKERS | Level design · Gameplay QA | [Ten invisible occupied-room hits](../../game/verification/arda-worlds/brinefall/next.json) involve A8 to C8 at the small locker (0.125, −21.5) and A2 to crouched C2 at the rack (4, −16). Separate true wall occlusion from A1 standing in the sightline. Check adjacent and reverse damage, all 16 spawns, both tours and the umbrella yard. [The 99 and 57 mm paired extension](../../game/verification/arda-worlds/brinefall/coil-study.json) also blocked eight visible A1 to C8 witnesses and two A2 to standing C2 witnesses in the 17-angle grid. Test each corner separately. |
 | SAFFRON-PHONE | Rendering · Gameplay QA | Inspect [35 pre-existing narrow-screen misses](../../game/verification/arda-worlds/brinefall/edges.json) in A7 to C5, A5 to C5 and A8 to C4. Retain all six C8 to crouched A7 witnesses at 360 and confirm all 692 surviving targets at 800. |
+| COIL-C8 | Rendering · Level design | [90 hits have zero recipient pixels at both widths](../../game/verification/arda-worlds/winder/edge-index.json). Isolate the 37 A8 → C8 cases that stay hidden in duels from the 19 hidden by A1. Preserve the 28 visible A1 → C8 witnesses, the +440 mm A2 → crouched C2 desktop witness, both deck approaches and the straight x = 0 walk. Keep the [44 mm guard](../../game/verification/arda-worlds/winder/close.json). |
 | CINDER-PHONE | Rendering · Gameplay QA | Assess the colour contrast and frame cost of vertical sampling on Cinder at 360 px. Recheck the +324 mm witness, all 380 retained hits and blocked directions. The 800 px image must remain unchanged. |
 | BREAKWATER-LOFT | Level design | Change the fore/aft placement, then reject a candidate immediately if either close approach stops early or any of the seven reciprocal 360 px shots loses its last pixel. |
 | INK-PHONE | Gameplay QA | The [23 narrow-frame misses](../../game/verification/arda-worlds/selvage/ink-cost.json) involve screen 2 for C5 to A5 and screen 0 for A4 to C6. Compare subpixel edges against the 800 px controls. Keep the delivery reader in place. |
