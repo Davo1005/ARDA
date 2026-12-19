@@ -1,3 +1,4 @@
+import {telltale} from "./telltale.js";
 import {withHandHoist} from "./vane.js";
 import {instance} from "../../depot/geometry.js";
 import {buildSaltPanBridge,saltBridgeMaterials} from "./salt-pan-bridge.js";
@@ -24,7 +25,7 @@ function viewFaces(camera, eye) {
 const originalScene = {...film.scene, viewFaces};
 
 const bridge=buildSaltPanBridge(plan), vista=buildSaltPanVista();
-const saltPans={...originalScene,
+const saltPans={...originalScene,telltale,
   materials:{...originalScene.materials,...saltBridgeMaterials,...saltPanVistaMaterials},
   meshes:[...originalScene.meshes,bridge,vista],instances:[...originalScene.instances,instance(bridge.id,0,0,0),instance(vista.id,0,0,0)],
   explorePlace:{name:"Salt Pan Footbridge",x:-16.5,z:-12,yaw:-Math.PI/2,

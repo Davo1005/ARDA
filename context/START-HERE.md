@@ -2,7 +2,7 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-**2026 թ. դեկտեմբերի 19 · Windbreak**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/windbreak/README.md)։
+**2026 թ. դեկտեմբերի 19 · Telltale**։ Շարունակիր GitHub-ի `main` ճյուղի թարմ տարբերակից։ Խաղում կան 24 քարտեզ, 10 կահավորված տուն և «Last Hope» բացման ֆիլմը։ [Արդյունքներ և լուսանկարներ](../game/verification/arda-worlds/telltale/README.md)։
 
 Տեղադրիր Git, .NET 10 **SDK** և Python 3։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
 
@@ -14,7 +14,7 @@ python tools/run_local.py --port 5081
 
 Եթե պահոցն արդեն կա, դրա արմատից ստուգիր `git status --short --branch`։ Մաքուր `main` ճյուղում գործարկիր `git pull --ff-only origin main`, հետո վերևի վերջին հրամանը։ Պահպանիր չհանձնված փոփոխությունները։ Linux-ում պետք է նաև համակարգային SQLite 3 գրադարանը։ Օգտագործիր `cd ARDA` և `python3 tools/run_local.py --port 5081`։
 
-Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Kestrel Cableway-ը](http://127.0.0.1:5081/?world=kestrel-cableway)։ **Skip → Explore world → Visit front line → Crew mark → Rescue watch → 2× → Rescue gondola → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
+Տերմինալը բաց պահիր։ Սերվերի մեկնարկից հետո բացիր [լոբբին](http://127.0.0.1:5081/) կամ [Saffron Tideworks-ը](http://127.0.0.1:5081/?world=saffron-tideworks)։ **Skip → Explore world → Visit front line → Crew mark → Open latch → 2× → Clinic case → Back to route** ճանապարհով կարելի է շրջել առանց հաշվի։ Խաղասենյակ մտնելու համար [գրանցվիր կամ մուտք գործիր](http://127.0.0.1:5081/account/?view=login)։ Հաստատման նամակը բացվում է տեղական փոստարկղից։ Սերվերը կանգնեցնելու համար սեղմիր **Ctrl+C**։
 
 Այս էջի հղումները բացվում են 5081 պորտով։ Առանց `--port` նշելու գործարկիչն ընտրում է 5080-ը։ Եթե 5081-ն արդեն զբաղված է, ստուգիր [սերվերի վիճակը](http://127.0.0.1:5081/health) և [քարտեզների ցանկը](http://127.0.0.1:5081/api/worlds)։ Այլ պորտ ընտրելիս փոխիր նաև հղման պորտը։
 
@@ -24,9 +24,9 @@ python tools/run_local.py --port 5081
 
 Բացիր **ARDA** պանակը, որտեղ գտնվում են `AGENTS.md` և `tools`։ Նոր չատում կարող ես ուղարկել այս տեքստը։
 
-> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Սկսիր SAFFRON-CENTRE-ից ու SAFFRON-SHELTER-ից։ Զուգահեռ ստուգիր SWITCHYARD-EDGE-ը և KESTREL-COST-ը։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
+> Կարդա AGENTS.md-ն, context/START-HERE.md-ն, context/DECISIONS.md-ի դեկտեմբերի 18-ի բաժինը և tasks/engineering/city-exploration.md-ի «Next in line» բաժինը։ Ստուգիր Git-ի վիճակն ու տեղական խաղը։ Սկսիր SWITCHYARD-CORNER-ից և SWITCHYARD-RAIL-ից։ Զուգահեռ ստուգիր SWITCHYARD-INTERCEPT-ը և TELLTALE-COST-ը։ Համակարգիր թիմը որպես CO և ամփոփիր հայերեն միայն այս չատում։
 
-**Հաջորդը [Saffron Tideworks](http://127.0.0.1:5081/?world=saffron-tideworks) քարտեզն է։** [24 քարտեզի սերվերային փորձերում](../game/verification/arda-worlds/windbreak/survey.json) միայն այստեղ կենտրոնին նշան բռնած կրակոցը վնասեց հակառակորդին։ Երկնագույն 7-րդ և սաթագույն 6-րդ խաղացողները երկուսն էլ կանգնած էին։ [72 կրակոցով ստուգված](../game/verification/arda-worlds/windbreak/saffron-centre.json) ինը զույգից ութը կարող են խոցել միմյանց։ Թեքահարթակի եզրն այստեղ 1,221 մ է։ Երկու Fitter-ի դեպքում 1,21 մ բարձրությամբ գիծը փակ է, երկու Wayfinder-ի դեպքում 1,25 մ գիծը բաց է։ Ստուգումը ներառիր ավտոմատ թեստերի մեջ։ Պահպանիր երկու թիմի ճանապարհներն ու գործող ձայնային կարգավորումները։
+**Հաջորդը [Switchyard](http://127.0.0.1:5081/?world=depot) քարտեզն է։** Երկու թիմի 4-րդ և 5-րդ խաղացողներն իրար խոցում են նույնիսկ մեկ սանտիմետր կողք նշան բռնելիս։ [55 808 կրակոցով փորձերում](../game/verification/arda-worlds/telltale/switchyard.json) 24 կրակոց դիպավ այլ հակառակորդի։ Կրկնիր երկկողմ փորձը բոլոր կերպարներով։ Ստուգիր պատնեշների արտաքին եզրերն ու ռելսերի մոտով անցնող ճանապարհները։ Պահպանիր թիմերի մեկնարկները, բոտերի տեղաշարժը, հարթակ հասնելու ժամանակներն ու ձայնի ընտրությունը։
 
 [Հիմնադրի որոշումներ](DECISIONS.md) · [Աշխատանքների հերթ](../tasks/engineering/city-exploration.md#next-in-line) · [Թիմի դերեր](../tasks/engineering/active-roster.md) · [Team Desk](../plugins/team-desk/skills/team-desk/SKILL.md) · [Երկու խաղացողի փորձեր](RESIDENTIAL-MULTIPLAYER.md) · [Քաղաքների ուղեցույց](CITIES.md)։
 
@@ -40,7 +40,7 @@ python tools/run_local.py --port 5081
 
 Բացիր [լոբբին](http://127.0.0.1:5081/), ընտրիր քարտեզ, ապա **Explore world → Visit front line → Visit crossing**։ Անցման մոտ քայլիր ուղիղ կամ **Other side**-ով անցիր մյուս ծայրը։ **First side**-ը վերադարձնում է սկզբնական կողմը։ **Visit machine** կամ **Visit outpost** կոճակը տանում է երրորդ կանգառ։ **Return to start** կոճակով վերադառնում ես նույն դիրքին, դիտանկյանն ու խոշորացմանը։ Կանգառների միջև ակնթարթային տեղափոխումը գործում է միայն շրջայցի ժամանակ։ Մարտական ընտրացանկի ու նոր շրջայցերի 24 անունները հորինված են։ Հին ցուցանակները, օրագիրն ու նախկին հղումները պահպանված են։ **Settings** բաժնում առանձին միացվում են միջավայրի ձայներն ու սեփական քայլերը։ Սկզբում երկուսն էլ անջատված են։ Անցման երկու կողմերից **Cover view** կոճակը տանում է տվյալ քարտեզի պատսպարանի մոտ։ Յուրաքանչյուր կանգառից **District view** կոճակով անցիր լայն դիտակետին։ **Back to route**-ը վերականգնում է դիրքը, խոշորացումն ու հուշումը։
 
-24 քարտեզներում կա պատսպարման 135 հատված։ Յուրաքանչյուր քարտեզ ունի մեկ բարձր անցում, երկու թեքահարթակ և գետնով շրջանցիկ ուղի։ [Գծերի չափումը](../game/verification/arda-worlds/windbreak/balance.json) և [լիքը սենյակում արձակված կրակոցները](../game/verification/arda-worlds/windbreak/survey.json) առանձին ստուգումներ են։ Խոցելի դիրքերը որոշելիս հաշվի առ, թե ում առողջությունը կամ զրահն է իրականում պակասել։
+24 քարտեզներում կա պատսպարման 136 հատված։ Յուրաքանչյուր քարտեզ ունի մեկ բարձր անցում, երկու թեքահարթակ և գետնով շրջանցիկ ուղի։ [Wayfinder-ի փորձերի ժամանակ](../game/verification/arda-worlds/telltale/survey.json) կենտրոնին նշան բռնած կրակոցները ոչ մի քարտեզում վնաս չտվեցին։ Կողքից խոցելի դիրքեր դեռ կան։ [Ստուգիր տարբեր հասակներով](../game/verification/arda-worlds/telltale/damage.json) և համեմատի՛ր, թե ում զրահը կամ առողջությունն է իրականում պակասել։
 
 **Saffron Tideworks**-ում բուժկետի ճախարակը ծածկում է երկու նախկինում տեսանելի մեկնարկային զույգերը։ **Kiln Arcade**-ի ձուլարանի սայլակը կանգնած է կենտրոնական ուղուց դուրս։ Այն փոխում է շարժվելիս առաջին հանդիպման պահը։ Երկու մեկնարկային զույգերը շարունակում են տեսնել իրար։
 
@@ -119,6 +119,12 @@ Glaze Circuit-ի հյուսիսային դռան մոտ կքանստած փոր�
 - **Visit front line → Machine log → Crane sling** քայլերով հասիր [կռունկի մոտ](../game/verification/arda-worlds/selvedge/crane-sling-320.jpg)։ **2×** խոշորացմամբ գտիր [կախված բեռի նշանը](../game/verification/arda-worlds/selvedge/crane-sling-320-2x.png)։ **Dock carrier** կոճակով վերադարձիր ստուգիչի մոտ։
 - **Visit front line → Visit crossing → Visit outpost → Crew mark → Sail patches** քայլերով հասիր [ջրի կետին](../game/verification/arda-worlds/selvedge/sail-patches-320.jpg)։ [Կարկատանների եզրերին](../game/verification/arda-worlds/selvedge/sail-patches-320-2x.png) երևում են ոսկեգույն կարերը։ **Twin sails** կոճակով վերադարձիր արկղի մոտ։
 - [Երկու թիմերով](../game/verification/arda-worlds/selvedge/spindle-return.json) ստուգել ենք 136 երթուղի, վեց շենքերի ներսն ու դռներով 224 գնալ-վերադարձ։ Բոտերը հաղթահարել են 70 հատված՝ առանց երթուղին փոխելու։ [Kestrel Cableway-ի](../game/verification/arda-worlds/selvedge/kestrel-cost.json) լեռնաշղթաների 208 եռանկյունիներն այժմ օգտագործում են 162 կետ՝ նախկին 624-ի փոխարեն։
+
+**Telltale · Saffron Tideworks**։ [Ջրի մակարդակի նոր չափիչը](../game/verification/arda-worlds/telltale/index.html) տեղադրված է թեքահարթակի եզրին։ Մի կողմում բուժկետի աշխատողների կարմիր լծակն է ու երկու բաց գույնի գիծը, հակառակ կողմում՝ մեքենայի կապույտ աչքը։
+
+- [Երկնագույն թիմի 7-րդ](../game/verification/arda-worlds/telltale/after-cyan7.jpg) և [սաթագույն թիմի 6-րդ](../game/verification/arda-worlds/telltale/after-amber6.jpg) խաղացողների միջև բաց ուղղությունը փակվեց։ Երեք կերպարներով, կանգնած ու կքանստած, 72 ուղիղ կրակոցից վնաս պատճառող 16-ը դարձան 0։ [Մյուս 26 112 կրակոցներում](../game/verification/arda-worlds/telltale/damage.json) նոր խոցելի դիրք չառաջացավ։
+- [Հարթակ հասնելու բոլոր 128 ժամանակները](../game/verification/arda-worlds/telltale/saffron-races.json) պահպանվեցին։ Առաջինը 60 անգամ հասավ երկնագույն թիմը, 68 անգամ՝ սաթագույնը։ [Դռներից 128 վերադարձը](../game/verification/arda-worlds/telltale/saffron-return.json) ստուգված է։ Երկու թիմի բոտերն էլ [արևմտյան աղավազաններ հասան գործող կամրջով](../game/verification/arda-worlds/telltale/path.json)՝ 152 ժամանակաքայլ ավելի շուտ։ Շրջադարձերի քանակը 41-ից դարձավ 31։
+- [Kestrel Cableway](../game/verification/arda-worlds/telltale/windbreak-cost.json) քարտեզում 20 տեսանկյունից գծագրման համար ընդհանուր ուղարկվում է 576 գագաթ պակաս։ Պատկերներն ու ստվերները համընկնում են։
 
 **Windbreak · Kestrel Cableway**։ [Փրկարարների երկու նարնջագույն վահանակների](../game/verification/arda-worlds/windbreak/index.html) մալուխները կտրված են։ Երրորդի կապույտ աչքը դեռ կարդում է խցիկից տրված կարճ, երկար, կարճ ազդանշանը։ Ալբոմը ներբեռնելուց հետո բացիր `index.html`-ը տեղական պանակից։
 

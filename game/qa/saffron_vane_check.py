@@ -1,8 +1,11 @@
 """Check the two-bar scoop, open case latch, hand winch and the empty wheel mount."""
 import argparse
+import json
 from pathlib import Path
 
-from equipment_comparison import compare_equipment
+from playwright.sync_api import sync_playwright
+
+from equipment_comparison import CAPTURE, LOAD, OPEN, compare_equipment, write
 
 
 CAMERAS = """const poses={
@@ -92,16 +95,81 @@ def validate(mode, row, issues):
             issues.append(f"{mode} {name} {row['zoom']}× tier {row['tier']} lost {tag}")
 
 
-def check(before_url, after_url, output):
+GAUGE = dict(x=18.39, z=-16.84, w=.53, d=.8, h=1.85)
+GAUGE_CAMERAS = CAMERAS + """
+  poses.dial={x:21.9,z:-16.84,yaw:-Math.PI/2,lowPanel:true};
+  poses.float={x:19.42,z:-20.4,yaw:Math.atan2(-1.03,3.56),lowPanel:true};
+  poses.level={x:19.42,z:-13.28,yaw:Math.atan2(-1.03,-3.56),lowPanel:true};
+  poses.reader={x:14,z:-19.65,yaw:Math.atan2(4.39,2.81)};
+"""
+GAUGE_GEOMETRY = GEOMETRY + """
+  if(s.frontline.cover.length===6){
+    const id='frontline-screen-3',gauge=s.meshes.find(m=>m.id===id);
+    const pose=s.instances.find(i=>i.mesh===id),box=s.frontline.cover[5];
+    if(!pose || pose.rotationY!==Math.PI/2 ||
+       pose.position.some((v,i)=>v!==[box.x,0,box.z][i]) ||
+       pose.scale.some((v,i)=>v!==[box.d,box.h,box.w][i]))
+      throw Error('Gauge transform disagrees with cover');
+    const extents=bounds(gauge);
+    if(extents.flat().some((v,i)=>Math.abs(v-[-.5,.5,0,1,-.5,.5][i])>1e-7))
+      throw Error('Gauge extends outside the casing');
+    shapes.gauge={bounds:extents,triangles:triangles(gauge)};
+  }
+"""
+
+# The seven IDs of the original pass are all in use. Give the gauge its own
+# pass so a white stripe on a distant hoist cannot count as a gauge mark.
+GAUGE_SELECT = """
+      if(m.id!=='frontline-screen-3')return m;
+      const labels={sfRim:'maskwater',sfBrass:'maskbrass',sfLatch:'maskstop',sfStripe:'maskscale'};
+      const faces=m.faces.map(f=>labels[f.material]?{...f,material:labels[f.material]}:f);
+"""
+
+
+def check_gauge(url, path):
+    report = json.loads(path.read_bytes())
+    load = LOAD.replace('/* CAMERAS */', GAUGE_CAMERAS).replace('/* GEOMETRY */', GAUGE_GEOMETRY)
+    capture = CAPTURE.replace('/* TAGS */', "const tags=['water','brass','stop','scale'];")
+    capture = capture.replace('/* SELECT */', GAUGE_SELECT)
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        for mode in ('WebGL', 'Canvas'):
+            page = browser.new_page()
+            page.goto(url.rstrip('/')+'/health')
+            page.evaluate(OPEN)
+            info = page.evaluate(load, dict(world='saffron-tideworks', weather='dust'))
+            assert info['revision'] == report['after'] and info['cover'][5:] == [GAUGE]
+            poses = {k: report['poses'][k] for k in ('dial', 'reader', 'float', 'level')}
+            result = page.evaluate(capture, dict(world='saffron-tideworks', poses=poses,
+                                                 canvas=mode=='Canvas', updated=True))
+            page.close()
+            rows = report['renders'][mode]['gauge'] = result['features']
+            assert len(rows) == 24
+            for row in rows:
+                required = {'reader': ('water',), 'dial': ('brass', 'scale', 'stop')}.get(
+                    row['name'], ('water', 'brass', 'scale'))
+                for tag in required:
+                    if row[tag] < 4:
+                        report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
+    write(path, report)
+    if report['issues']:
+        raise AssertionError(report['issues'])
+    print('Both scales, the hand dial and the reader passed at both zooms and all three tiers.')
+
+
+def check(before_url, after_url, output, *, telltale=False):
     compare_equipment(before_url, after_url, output, world='saffron-tideworks',
                       title='Saffron Tideworks', weather='dust',
-                      cameras=CAMERAS, geometry=GEOMETRY, tags=TAGS, select=SELECT,
+                      cameras=GAUGE_CAMERAS if telltale else CAMERAS,
+                      geometry=GAUGE_GEOMETRY if telltale else GEOMETRY, tags=TAGS, select=SELECT,
+                      added_cover=[GAUGE] if telltale else [],
                       pairs=[('crew', 'back'), ('machine', 'opposite')],
                       walls={(12.875, -15.25): ('cover', 'rear')}, edges={},
-                      validate=validate, filename='saffron.json',
+                      validate=validate, filename='telltale.json' if telltale else 'saffron.json',
                       method='Check all nineteen scoop centres, the empty top saddle, the open latch '
                              'and paired markings on the case, hoist, winch and wheel. Water and '
                              'scoop geometry must stay north of the playable boundary.')
+    if telltale:
+        check_gauge(after_url, output / 'telltale.json')
 
 
 if __name__ == '__main__':
@@ -109,5 +177,6 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--telltale', action='store_true')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output)
+    check(args.before_url, args.after_url, args.output, telltale=args.telltale)

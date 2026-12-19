@@ -1,0 +1,161 @@
+{
+  "world": "saffron-tideworks",
+  "goalIndex": 13,
+  "goalXZ": [
+    -43,
+    -12
+  ],
+  "method": "Replay original SaffronReturn.BotTurns goals 0 through 13 on each sealed assembly and published world at 60 Hz. Preserve continuous velocity, native planning cadence, cursor, movement and goal tolerance. At every turn-13 tick check grounded feet and world support, including four interpolated collision probes per step. Cross-score both initial plans against each mesh using the production edge costs.",
+  "limits": "These are directed autonomous navigation trials with one bot at a time. The test does not measure room combat or congestion.",
+  "before": {
+    "origin": [
+      19.19981,
+      -22.74416
+    ],
+    "end": [
+      -42.7429,
+      -11.99839
+    ],
+    "ticks": 1375,
+    "walkedMetres": 71.09591,
+    "peak": 0,
+    "plans": 1,
+    "wallContacts": 0,
+    "maxStep": 0.1,
+    "maxHeightStep": 0,
+    "supportMaxError": 0,
+    "failedClearanceSamples": 0,
+    "failedSupportSamples": 0,
+    "closestDistanceToPostFootprint": 4.73389,
+    "surfaces": [
+      {
+        "t": 1,
+        "surface": "ground",
+        "x": 19.19981,
+        "y": 0,
+        "z": -22.74
+      }
+    ],
+    "teamsTested": [
+      "cyan",
+      "amber"
+    ],
+    "identicalTeamTraces": true,
+    "mapRevision": "c93eac4f2fed7d1cf8c487ad29d7e15f0003baf3a7e8eaa56dd3d5f841fa1ac3",
+    "serverSha256": "47c99778bbaad20fa6a7b437123a5ea8df2564ea9db2fe4417a78543d95ea31b",
+    "arrivalErrorMetres": 0.25711,
+    "plannedCells": 183,
+    "pathCorners": 41,
+    "fullSpeedTicks": 363,
+    "ticksUnder035Metres": 692
+  },
+  "after": {
+    "origin": [
+      19.19981,
+      -22.74416
+    ],
+    "end": [
+      -42.74381,
+      -11.99994
+    ],
+    "ticks": 1223,
+    "walkedMetres": 71.48579,
+    "peak": 2,
+    "plans": 1,
+    "wallContacts": 0,
+    "maxStep": 0.1,
+    "maxHeightStep": 0.03333,
+    "supportMaxError": 0,
+    "failedClearanceSamples": 0,
+    "failedSupportSamples": 0,
+    "closestDistanceToPostFootprint": 3.4609,
+    "surfaces": [
+      {
+        "t": 1,
+        "surface": "ground",
+        "x": 19.19981,
+        "y": 0,
+        "z": -22.74
+      },
+      {
+        "t": 983,
+        "surface": "pan-east-ramp",
+        "x": -20.09952,
+        "y": 0.03317,
+        "z": -11.97681
+      },
+      {
+        "t": 1043,
+        "surface": "pan-view-deck",
+        "x": -26.09952,
+        "y": 2,
+        "z": -11.98294
+      },
+      {
+        "t": 1133,
+        "surface": "pan-west-ramp",
+        "x": -35.09951,
+        "y": 1.96683,
+        "z": -11.99213
+      },
+      {
+        "t": 1193,
+        "surface": "ground",
+        "x": -41.09951,
+        "y": 0,
+        "z": -11.99826
+      }
+    ],
+    "teamsTested": [
+      "cyan",
+      "amber"
+    ],
+    "identicalTeamTraces": true,
+    "mapRevision": "f9fbc5bb31b06f98840a7f2e8899df718eda522e7122c74823c4963f305edec2",
+    "serverSha256": "83149937c57b95e28182e0748bf94043250a8490624ca5e41ab68b1b51dd7fc3",
+    "arrivalErrorMetres": 0.25619,
+    "plannedCells": 183,
+    "pathCorners": 31,
+    "fullSpeedTicks": 456,
+    "ticksUnder035Metres": 526
+  },
+  "crossScoredPlans": [
+    {
+      "route": "before",
+      "mesh": "before",
+      "untraversableEdges": 0,
+      "weightedCost": 1820
+    },
+    {
+      "route": "before",
+      "mesh": "after",
+      "untraversableEdges": 0,
+      "weightedCost": 1820
+    },
+    {
+      "route": "after",
+      "mesh": "before",
+      "untraversableEdges": 0,
+      "weightedCost": 1820
+    },
+    {
+      "route": "after",
+      "mesh": "after",
+      "untraversableEdges": 0,
+      "weightedCost": 1820
+    }
+  ],
+  "postOnlyControl": {
+    "windbreakAddPost": {
+      "reproduces": "after",
+      "allRecordedMetricsAndCellSequencesIdentical": true,
+      "ticks": 1223
+    },
+    "telltaleRemovePost": {
+      "reproduces": "before",
+      "allRecordedMetricsAndCellSequencesIdentical": true,
+      "ticks": 1375
+    }
+  },
+  "finding": "Adding only the post switches which equal-cost route the A* search returns. The Telltale route uses the existing pan east ramp, view deck and west ramp as intended. Both routes are available in both meshes. Fewer steering corners increase average speed despite a slightly longer physical journey. Both teams remain grounded, stay clear of all solids and return through the marked west toe."
+}

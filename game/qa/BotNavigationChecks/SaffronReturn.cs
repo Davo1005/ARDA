@@ -269,6 +269,24 @@ internal static class SaffronReturn
         for(int i=0;i<cover.Length;i++)
         {
             var block=cover[i];
+            // The tide gauge stands flush against the sloping deck. A horizontal
+            // shot from the ramp side starts above the cabinet. Walk along the
+            // quay to test its two ends, with clear lanes on the ramp and outside.
+            if (i == 5)
+            {
+                const double south = -18, north = -15.6;
+                const double centreX = 18.4;
+                Sight("Tide gauge", new(centreX, south), new(centreX, north), block);
+                foreach (var x in new[] { 17.2, 19.2 })
+                {
+                    var a = new BotPoint(x, south);
+                    var b = new BotPoint(x, north);
+                    Sight(x < block.X ? "Ramp past gauge" : "Quay past gauge", a, b, null);
+                    walker.Walk(a);
+                    walker.Walk(b);
+                }
+                continue;
+            }
             var side=block.W>=block.D;
             foreach(var offset in new[]{0,-1,1})
             {

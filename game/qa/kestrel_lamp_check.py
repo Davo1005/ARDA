@@ -117,16 +117,18 @@ def check_wings(url, path):
     print('All three end plates passed at both zooms, both renderers and all three tiers.')
 
 
-def check(before_url, after_url, output, *, windbreak=False):
+def check(before_url, after_url, output, *, windbreak=False, retained=False):
+    windbreak = windbreak or retained
     compare_equipment(before_url, after_url, output, world='kestrel-cableway', title='Kestrel Cableway', weather='snow',
                       cameras=WING_CAMERAS if windbreak else CAMERAS,
                       geometry=WING_GEOMETRY if windbreak else GEOMETRY, tags=TAGS, select=SELECT,
-                      added_cover=WINGS if windbreak else (),
+                      added_cover=WINGS if windbreak and not retained else (),
                       pairs=[('crew', 'west'), ('lens', 'east'), (), ('cases', 'reverse')],
                       edges={'reverse': -.5}, validate=validate, filename='windbreak.json' if windbreak else 'kestrel.json',
                       method='Trace the amber marks on both sides of the rescue radio, cargo case and machine lens. '
                              'Look back to the lamp in the gondola against the snow.' +
-                             (' Compare with all three additional solid end plates.' if windbreak else ''))
+                             (' Both releases include all three plates.' if retained else
+                              ' Compare with all three additional solid end plates.' if windbreak else ''))
     if windbreak:
         check_wings(after_url, output / 'windbreak.json')
 
@@ -137,5 +139,6 @@ if __name__ == '__main__':
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
     parser.add_argument('--windbreak', action='store_true', help='Check the three fitted end plates')
+    parser.add_argument('--retained', action='store_true', help='Compare releases that both have end plates')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, windbreak=args.windbreak)
+    check(args.before_url, args.after_url, args.output, windbreak=args.windbreak, retained=args.retained)

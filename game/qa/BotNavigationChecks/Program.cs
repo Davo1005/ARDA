@@ -3,6 +3,9 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--saffron-room-damage", var oldSaffron, var newSaffron, var saffronDamageReport])
+    return SaffronRoomDamage.Write(oldSaffron, newSaffron, saffronDamageReport) ? 0 : 1;
+
 if (args is ["--kestrel-room-damage", var oldKestrel, var newKestrel, var kestrelDamageReport])
     return KestrelRoomDamage.Write(oldKestrel, newKestrel, kestrelDamageReport) ? 0 : 1;
 

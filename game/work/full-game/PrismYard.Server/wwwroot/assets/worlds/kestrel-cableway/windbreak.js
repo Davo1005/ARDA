@@ -12,7 +12,10 @@ export function windbreak(block,index){
   const human=index===4 || index===5;
   const paint=human?red:ink, lens=human?amber:beam;
   box(m,iron,0,.5,0,1,1,.83);
-  for(const x of [-.465,.465])box(m,rim,x,.51,0,.07,.89,1);
+  for(const x of [-.465,.465]){
+    box(m,rim,x,.51,0,.07,.89,1);
+    if(x<0)m.faces.splice(m.faces.length-2,1); // The sill encloses this rail foot.
+  }
   box(m,steel,0,.046,0,1,.092,1);
   box(m,snow,0,.974,0,1,.052,1);
   for(const side of [-1,1]){
