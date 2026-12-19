@@ -1,3 +1,4 @@
+import {spliceFinishes,spliceMark} from "./splice.js";
 import {mesh,instance} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 import {winchFinishes,markCradle,hangCradle} from "./winch.js";
@@ -5,7 +6,7 @@ import lines from "../../frontlines.json" with {type:"json"};
 
 const vermilion="opTrail",chalk="opChalk",black="opSlate",ice="opScan",pin="opPin",
   jade="opCar",saffron="opFlame",glass="opGlass",flag="opPennant";
-const finishes={...winchFinishes,
+const finishes={...spliceFinishes,...winchFinishes,
   [vermilion]:{color:"#f54524"},[chalk]:{color:"#fff1c3"},[black]:{color:"#142334"},
   [ice]:{color:"#4ee5fa"},[pin]:{color:"#ffbf52"},[jade]:{color:"#14746e"},
   [saffron]:{color:"#ffdc74"},[glass]:{color:"#234960"},[flag]:{color:"#d83722"}
@@ -56,9 +57,31 @@ function chart(m){
   for(const s of [-1,1])p.brace(vermilion,.326,.229+s*.074,.466,.229-s*.074,.042,.039);
 }
 
+function spliceFace(m,position,predicted){
+  const p=panel(m,position,position([0,0])[2]<0?-1:1);
+  spliceMark((mat,points)=>p.patch(mat,points),predicted);
+}
+
+// The checkers and their central diamonds retain their original faces.
+// The green header on each leaf carries the actual or projected splice.
+function splicePanels(m){
+  const step=.893/4;
+  for(const side of [-1,1])for(let j=0;j<4;j++){
+    const x=(j-1.5)*step;
+    spliceFace(m,([u,v])=>[x+side*u*step*.78,.788+v*.123,side*.45735],j>=2);
+  }
+}
+
 function crew(m){
   for(const side of [-1,1]){
     const p=panel(m,([u,y,d])=>[.182-side*u,y,side*d],side);
+    // The top marking follows the actual rake of the survey van glazing.
+    spliceFace(m,([u,v])=>{
+      const y=.715+v*.206;
+      return [.214-side*u*.184,y,side*(.424-.033*(y-.55)/.291+.00040)];
+    },false);
+    // The low copy remains visible when the guide crouches beside the door badge.
+    spliceFace(m,([u,v])=>[.025-side*u*.174,.435+v*.115,side*.43385],false);
     // Repeat the chart between the handle and the survey insignia.
     p.rect(black,0,.521,.446,.211,.087);
     for(const [x,y,u,v] of [[-.089,.538,-.063,.508],[-.063,.508,-.014,.508],
@@ -73,6 +96,10 @@ function crew(m){
 function scanner(m){
   for(const s of [-1,1]){
     const p=panel(m,([x,y,z])=>[-s*x,y,s*z],s);
+    for(const flank of [-1,1]){
+      spliceFace(m,([u,v])=>[flank*.242-s*u*.139,.653+v*.149,s*.33035],true);
+    }
+    spliceFace(m,([u,v])=>[-s*(.192+u*.149),.310+v*.064,s*.46035],true);
     // Above the original split-track diagram, a new prediction crosses
     // the two damaged ends. Keep the white train marker below the line.
     for(let i=0;i<5;i++)p.rect(ice,-.046+i*.027,.267,.483,.017,.026);
@@ -142,6 +169,8 @@ export function withTrestle(scene){
     else instances.push(placed);
   };
   add("chart",chart);
+  const target=lines["opal-viaduct"].cover[2];
+  add("splice-panels",splicePanels,target.x,target.z,0,[target.w,target.h,target.d]);
   add("scanner",scanner,lens.x,lens.z,Math.PI/2,[lens.d,lens.h,lens.w]);
   add("arcade",railway,14,-57,0,[1.18,1.18,1.18]);
   add("van",crew,van.x,van.z,0,[van.w,van.h,van.d]);

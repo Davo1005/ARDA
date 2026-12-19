@@ -10,10 +10,10 @@ if (server != Digest(Path.Combine(publication, "PrismYard.Server.dll")))
     throw new InvalidDataException("The selected publication must supply the server binary.");
 var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(args.Length == 3 ? args[2] : "kestrel-cableway");
 var nav = await BotNavigationMesh.Load(world);
-Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, double viewDistance = 3)
+Site Cover(string id, int slot, double rearOffset = 1.2, double runout = 2.1, double viewDistance = 3, double aimOffset = 0)
 {
     var block = world.Frontline!.Cover[slot];
-    return new(id, block.X, block.Z, block.D > block.W, Math.Max(block.W, block.D), rearOffset, runout, viewDistance);
+    return new(id, block.X, block.Z, block.D > block.W, Math.Max(block.W, block.D), rearOffset, runout, viewDistance, aimOffset);
 }
 Site[] sites = world.Key switch
 {
@@ -26,6 +26,10 @@ Site[] sites = world.Key switch
     // western strip runs between its casing and the neighbouring platform screen.
     "yerevan" => [Cover("clock", 0, viewDistance: 2.1), Cover("echo", 1),
         Cover("relay", 6, rearOffset: .83, runout: .94)],
+    // Keep the van and scanner walks inside the original viaduct walls.
+    // The survey panels share the south arch: both controls use its open entrance.
+    "opal-viaduct" => [Cover("van", 0, runout: 1.35), Cover("scanner", 1, runout: 1.7, viewDistance: 1.95),
+        Cover("panels", 2, rearOffset: 2.5, runout: .95, aimOffset: 3)],
     _ => throw new ArgumentException($"No equipment paths are defined for {world.Key}.")
 };
 bool[] returnPasses = world.Key != "kestrel-cableway" ? [false, true] : [false];
@@ -40,12 +44,12 @@ foreach (bool returning in returnPasses)
     var posture = (crouched ? "C" : "S") + (rivalCrouched ? "C" : "S");
     BotPoint Offset(double normal, double along) => site.AlongZ
         ? new(site.X + normal, site.Z + along) : new(site.X + along, site.Z + normal);
-    var camera = Place(side < 0 ? "cyan" : "amber", Offset(side * site.ViewDistance, 0));
+    var camera = Place(side < 0 ? "cyan" : "amber", Offset(side * site.ViewDistance, site.AimOffset));
     double span = site.Length / 2 + site.Runout;
     double direction = (side < 0 ? 1 : -1) * (returning ? -1 : 1);
     double rearOffset = site.RearOffset;
-    var start = Offset(-side * rearOffset, -direction * span);
-    var finish = Offset(-side * rearOffset, direction * span);
+    var start = Offset(-side * rearOffset, site.AimOffset - direction * span);
+    var finish = Offset(-side * rearOffset, site.AimOffset + direction * span);
     var rival = Place(side < 0 ? "amber" : "cyan", start);
     double yaw = Math.Atan2(finish.X - start.X, finish.Z - start.Z);
     rival.SetMovementInput(1, 0, yaw, rivalCrouched, false);
@@ -98,4 +102,4 @@ Player Place(string team, BotPoint feet)
 object Pose(Player p, string id) => new { id, p.Team, modelId = p.Model, p.X, p.Y, p.Z, p.Yaw,
     p.Crouching, p.Grounded, activeSlot = p.Loadout.ActiveSlot, p.SpawnSequence,
     p.WallContactSequence, pulseSequence = 0, isMoving = id == "rival" };
-internal record Site(string Id, double X, double Z, bool AlongZ, double Length, double RearOffset, double Runout, double ViewDistance);
+internal record Site(string Id, double X, double Z, bool AlongZ, double Length, double RearOffset, double Runout, double ViewDistance, double AimOffset);

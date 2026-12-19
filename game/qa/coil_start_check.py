@@ -84,7 +84,7 @@ def contact_sheet(path, photos, rows, directions):
     sheet.save(path, quality=91, optimize=True)
 
 
-def check(before_url, after_url, output, world='tokyo'):
+def check(before_url, after_url, output, world='tokyo', retained=False):
     primary = PRIMARY[world]
     output.mkdir(parents=True, exist_ok=True)
     issues, photos, rows, audit = [], {}, [], []
@@ -107,7 +107,10 @@ def check(before_url, after_url, output, world='tokyo'):
                                     camera=a, target=b, visible=counts, unobstructed=controls)
                 if not (low_eye or low_actor):
                     photos[key, edition] = base64.b64decode(page.evaluate(PHOTO, pose))
-            if not all(row['before']['visible']) and not (low_actor or low_eye):
+            if retained:
+                if row['before'] != row['after'] or not all(row['after']['unobstructed']):
+                    issues.append(f'Changed primary pose or empty control {key}')
+            elif not all(row['before']['visible']) and not (low_actor or low_eye):
                 issues.append(f'Baseline standing actor unseen {key}')
             if any(row['after']['visible']):
                 issues.append(f'Actor remains visible {key}, {row["observerStance"]}/{row["opposingStance"]}')
@@ -155,7 +158,12 @@ def check(before_url, after_url, output, world='tokyo'):
         rival = 'amber' if team == 'cyan' else 'cyan'
         group = changed_seats if seat_changed(team, origin) or seat_changed(rival, target) else fixed_seats
         group.append(row)
-    report = dict(world=world, method='One opposing Wayfinder per draw. The camera uses its actual stance eye and aims at the opponent. Each edition loads its own published map seats. Retained scene depth is compared to that same pose with cleared depth. Photos use the normal arena renderer. The additional standing survey covers every remaining pair in both directions at High.',
+    if retained:
+        if releases['before']['spawns'] != releases['after']['spawns']:
+            issues.append('Spawn assignment changed')
+        if changed_seats or fixed_seats:
+            issues.append(f'{len(changed_seats) + len(fixed_seats)} standing directions changed masks')
+    report = dict(world=world, retained=retained, method='One opposing Wayfinder per draw. The camera uses its actual stance eye and aims at the opponent. Each edition loads its own published map seats. Retained scene depth is compared to that same pose with cleared depth. Photos use the normal arena renderer. The additional standing survey covers every remaining pair in both directions at High.',
                   before=releases['before'], after=releases['after'], tiers=TIERS, raster=[360,204],
                   comparisonsPerEdition=len(rows)*len(TIERS), beforeVisible=before, afterVisible=after,
                   maxAfterPixels=max(max(row['after']['visible']) for row in rows), photo='starts.jpg', rows=rows,
@@ -182,6 +190,8 @@ if __name__ == '__main__':
                         help='compare the two Resonance lead seats')
     worlds.add_argument('--opal', dest='world', action='store_const', const='opal-viaduct',
                         help='compare the two Opal Viaduct lead seats')
+    cli.add_argument('--retained', action='store_true',
+                     help='Both editions already protect the primary seats. Require identical spawns and standing masks.')
     cli.set_defaults(world='tokyo')
     args = cli.parse_args()
-    check(args.before_url, args.after_url, args.output, args.world)
+    check(args.before_url, args.after_url, args.output, args.world, args.retained)

@@ -1,0 +1,2284 @@
+{
+  "world": "opal-viaduct",
+  "revision": "59243347b72fb346425bd61116d619e5ea2a356723c1a3ab00f5f1d77bc87875",
+  "serverSha256": "d30f52bf6cd601bf634bd96c15b3523dbe40ac65b11a1e9efaf2eb9326ac0a7c",
+  "layoutSha256": "43e138a2f50ee11499f0bdbde8e83dc4df9839b358668aaa96d02c02bb56a640",
+  "tickRate": 60,
+  "method": "Native grounded BotRoute steering to opposite quarter-deck marks, repeated after swapping marks. Each direction is aimed before sampling. Records extend through both first deck entries. Initial exposure ends on the first blocked aimed pulse tick. Shelter trials keep the opponent at spawn and sample all solid faces at \u003C=10 cm spacing, 2.5 cm beyond player-radius clearance. The shortest successfully walked route to an adjacent point screened by that solid is reported.",
+  "motion": [
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanCrouched": false,
+      "amberCrouched": false,
+      "cyanMark": "A",
+      "cyanArrival": 918,
+      "amberArrival": 791,
+      "endTick": 918,
+      "cyanToAmber": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 3.6896
+          },
+          "observer": {
+            "x": -5,
+            "z": -19.25
+          },
+          "target": {
+            "x": 0,
+            "z": 20
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 151,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 3.6896
+            },
+            "observer": {
+              "x": -5,
+              "z": -19.25
+            },
+            "target": {
+              "x": 0,
+              "z": 20
+            },
+            "travel": 0
+          },
+          {
+            "tick": 151,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 34.5734,
+              "firstHit": null
+            },
+            "observer": {
+              "x": -1.8956033255222429,
+              "z": -17.56973036470224
+            },
+            "target": {
+              "x": 1.8795657532121373,
+              "z": 16.796940440639997
+            },
+            "travel": 4.4753
+          },
+          {
+            "tick": 179,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.0855,
+              "firstHit": 31.4904
+            },
+            "observer": {
+              "x": -0.44875551895323657,
+              "z": -17.594906637953052
+            },
+            "target": {
+              "x": 2.2034794836656615,
+              "z": 16.387206667439624
+            },
+            "travel": 5.9229
+          },
+          {
+            "tick": 433,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.402,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 8.47839791879075,
+              "z": -15.178389840287478
+            },
+            "target": {
+              "x": 13.565303690403624,
+              "z": 14.795042449009845
+            },
+            "travel": 16.8624
+          }
+        ]
+      },
+      "amberToCyan": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 34.0731
+          },
+          "observer": {
+            "x": 0,
+            "z": 20
+          },
+          "target": {
+            "x": -5,
+            "z": -19.25
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 151,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 34.0731
+            },
+            "observer": {
+              "x": 0,
+              "z": 20
+            },
+            "target": {
+              "x": -5,
+              "z": -19.25
+            },
+            "travel": 0
+          },
+          {
+            "tick": 151,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 34.5734,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 1.8795657532121373,
+              "z": 16.796940440639997
+            },
+            "target": {
+              "x": -1.8956033255222429,
+              "z": -17.56973036470224
+            },
+            "travel": 4.8375
+          },
+          {
+            "tick": 179,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.0855,
+              "firstHit": 2.1939
+            },
+            "observer": {
+              "x": 2.2034794836656615,
+              "z": 16.387206667439624
+            },
+            "target": {
+              "x": -0.44875551895323657,
+              "z": -17.594906637953052
+            },
+            "travel": 5.4847
+          },
+          {
+            "tick": 433,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.402,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 13.565303690403624,
+              "z": 14.795042449009845
+            },
+            "target": {
+              "x": 8.47839791879075,
+              "z": -15.178389840287478
+            },
+            "travel": 18.139
+          }
+        ]
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanCrouched": false,
+      "amberCrouched": false,
+      "cyanMark": "B",
+      "cyanArrival": 918,
+      "amberArrival": 797,
+      "endTick": 918,
+      "cyanToAmber": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 3.6896
+          },
+          "observer": {
+            "x": -5,
+            "z": -19.25
+          },
+          "target": {
+            "x": 0,
+            "z": 20
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 151,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 3.6896
+            },
+            "observer": {
+              "x": -5,
+              "z": -19.25
+            },
+            "target": {
+              "x": 0,
+              "z": 20
+            },
+            "travel": 0
+          },
+          {
+            "tick": 151,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 34.5734,
+              "firstHit": null
+            },
+            "observer": {
+              "x": -1.8956033255222429,
+              "z": -17.56973036470224
+            },
+            "target": {
+              "x": 1.8795657532121373,
+              "z": 16.796940440639997
+            },
+            "travel": 4.4753
+          },
+          {
+            "tick": 179,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.0855,
+              "firstHit": 31.4904
+            },
+            "observer": {
+              "x": -0.44875551895323657,
+              "z": -17.594906637953052
+            },
+            "target": {
+              "x": 2.2034794836656615,
+              "z": 16.387206667439624
+            },
+            "travel": 5.9229
+          },
+          {
+            "tick": 433,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.4203,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 8.47839791879075,
+              "z": -15.178389840287478
+            },
+            "target": {
+              "x": 13.68577417664312,
+              "z": 14.79294263967364
+            },
+            "travel": 16.8624
+          }
+        ]
+      },
+      "amberToCyan": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 34.0731
+          },
+          "observer": {
+            "x": 0,
+            "z": 20
+          },
+          "target": {
+            "x": -5,
+            "z": -19.25
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 151,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 34.0731
+            },
+            "observer": {
+              "x": 0,
+              "z": 20
+            },
+            "target": {
+              "x": -5,
+              "z": -19.25
+            },
+            "travel": 0
+          },
+          {
+            "tick": 151,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 34.5734,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 1.8795657532121373,
+              "z": 16.796940440639997
+            },
+            "target": {
+              "x": -1.8956033255222429,
+              "z": -17.56973036470224
+            },
+            "travel": 4.8375
+          },
+          {
+            "tick": 179,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.0855,
+              "firstHit": 2.1939
+            },
+            "observer": {
+              "x": 2.2034794836656615,
+              "z": 16.387206667439624
+            },
+            "target": {
+              "x": -0.44875551895323657,
+              "z": -17.594906637953052
+            },
+            "travel": 5.4847
+          },
+          {
+            "tick": 433,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.4203,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 13.68577417664312,
+              "z": 14.79294263967364
+            },
+            "target": {
+              "x": 8.47839791879075,
+              "z": -15.178389840287478
+            },
+            "travel": 18.2594
+          }
+        ]
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanCrouched": false,
+      "amberCrouched": true,
+      "cyanMark": "A",
+      "cyanArrival": 918,
+      "amberArrival": 1426,
+      "endTick": 1426,
+      "cyanToAmber": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 3.6896
+          },
+          "observer": {
+            "x": -5,
+            "z": -19.25
+          },
+          "target": {
+            "x": 0,
+            "z": 20
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 152,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 3.6896
+            },
+            "observer": {
+              "x": -5,
+              "z": -19.25
+            },
+            "target": {
+              "x": 0,
+              "z": 20
+            },
+            "travel": 0
+          },
+          {
+            "tick": 152,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 35.1259,
+              "firstHit": null
+            },
+            "observer": {
+              "x": -1.8003176368674099,
+              "z": -17.57062717051973
+            },
+            "target": {
+              "x": 0.7936536163796244,
+              "z": 17.459383930312505
+            },
+            "travel": 4.5706
+          },
+          {
+            "tick": 211,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.2763,
+              "firstHit": 10.9675
+            },
+            "observer": {
+              "x": 0.411258768454032,
+              "z": -17.184678976644093
+            },
+            "target": {
+              "x": 1.157385724337547,
+              "z": 17.083449583706248
+            },
+            "travel": 7.1057
+          },
+          {
+            "tick": 249,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 33.6442,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 0.9604473811163353,
+              "z": -16.811899453358723
+            },
+            "target": {
+              "x": 1.61360305683684,
+              "z": 16.825987116484747
+            },
+            "travel": 7.9694
+          },
+          {
+            "tick": 291,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 32.9781,
+              "firstHit": 2.1753
+            },
+            "observer": {
+              "x": 2.098993887876039,
+              "z": -16.375260392750654
+            },
+            "target": {
+              "x": 1.969490986945017,
+              "z": 16.60255452795176
+            },
+            "travel": 9.4352
+          },
+          {
+            "tick": 479,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.866,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 9.617194571843106,
+              "z": -14.77069407037092
+            },
+            "target": {
+              "x": 7.240719792509054,
+              "z": 16.003706604974784
+            },
+            "travel": 18.3225
+          }
+        ]
+      },
+      "amberToCyan": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 34.0731
+          },
+          "observer": {
+            "x": 0,
+            "z": 20
+          },
+          "target": {
+            "x": -5,
+            "z": -19.25
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 152,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 34.0731
+            },
+            "observer": {
+              "x": 0,
+              "z": 20
+            },
+            "target": {
+              "x": -5,
+              "z": -19.25
+            },
+            "travel": 0
+          },
+          {
+            "tick": 152,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 35.1259,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 0.7936536163796244,
+              "z": 17.459383930312505
+            },
+            "target": {
+              "x": -1.8003176368674099,
+              "z": -17.57062717051973
+            },
+            "travel": 3.1668
+          },
+          {
+            "tick": 211,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.2763,
+              "firstHit": 22.6888
+            },
+            "observer": {
+              "x": 1.157385724337547,
+              "z": 17.083449583706248
+            },
+            "target": {
+              "x": 0.411258768454032,
+              "z": -17.184678976644093
+            },
+            "travel": 3.8293
+          },
+          {
+            "tick": 249,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 33.6442,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 1.61360305683684,
+              "z": 16.825987116484747
+            },
+            "target": {
+              "x": 0.9604473811163353,
+              "z": -16.811899453358723
+            },
+            "travel": 4.4731
+          },
+          {
+            "tick": 291,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 32.9781,
+              "firstHit": 30.4028
+            },
+            "observer": {
+              "x": 1.969490986945017,
+              "z": 16.60255452795176
+            },
+            "target": {
+              "x": 2.098993887876039,
+              "z": -16.375260392750654
+            },
+            "travel": 4.9985
+          },
+          {
+            "tick": 479,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.866,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 7.240719792509054,
+              "z": 16.003706604974784
+            },
+            "target": {
+              "x": 9.617194571843106,
+              "z": -14.77069407037092
+            },
+            "travel": 10.6762
+          }
+        ]
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanCrouched": false,
+      "amberCrouched": true,
+      "cyanMark": "B",
+      "cyanArrival": 918,
+      "amberArrival": 1434,
+      "endTick": 1434,
+      "cyanToAmber": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 3.6896
+          },
+          "observer": {
+            "x": -5,
+            "z": -19.25
+          },
+          "target": {
+            "x": 0,
+            "z": 20
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 152,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 3.6896
+            },
+            "observer": {
+              "x": -5,
+              "z": -19.25
+            },
+            "target": {
+              "x": 0,
+              "z": 20
+            },
+            "travel": 0
+          },
+          {
+            "tick": 152,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 35.1259,
+              "firstHit": null
+            },
+            "observer": {
+              "x": -1.8003176368674099,
+              "z": -17.57062717051973
+            },
+            "target": {
+              "x": 0.7936536163796244,
+              "z": 17.459383930312505
+            },
+            "travel": 4.5706
+          },
+          {
+            "tick": 211,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.2763,
+              "firstHit": 10.9675
+            },
+            "observer": {
+              "x": 0.411258768454032,
+              "z": -17.184678976644093
+            },
+            "target": {
+              "x": 1.157385724337547,
+              "z": 17.083449583706248
+            },
+            "travel": 7.1057
+          },
+          {
+            "tick": 249,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 33.6442,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 0.9604473811163353,
+              "z": -16.811899453358723
+            },
+            "target": {
+              "x": 1.61360305683684,
+              "z": 16.825987116484747
+            },
+            "travel": 7.9694
+          },
+          {
+            "tick": 291,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 32.9781,
+              "firstHit": 2.1753
+            },
+            "observer": {
+              "x": 2.098993887876039,
+              "z": -16.375260392750654
+            },
+            "target": {
+              "x": 1.969490986945017,
+              "z": 16.60255452795176
+            },
+            "travel": 9.4352
+          },
+          {
+            "tick": 479,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.866,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 9.617194571843106,
+              "z": -14.77069407037092
+            },
+            "target": {
+              "x": 7.240719792509054,
+              "z": 16.003706604974784
+            },
+            "travel": 18.3225
+          }
+        ]
+      },
+      "amberToCyan": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 34.0731
+          },
+          "observer": {
+            "x": 0,
+            "z": 20
+          },
+          "target": {
+            "x": -5,
+            "z": -19.25
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 152,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 34.0731
+            },
+            "observer": {
+              "x": 0,
+              "z": 20
+            },
+            "target": {
+              "x": -5,
+              "z": -19.25
+            },
+            "travel": 0
+          },
+          {
+            "tick": 152,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 35.1259,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 0.7936536163796244,
+              "z": 17.459383930312505
+            },
+            "target": {
+              "x": -1.8003176368674099,
+              "z": -17.57062717051973
+            },
+            "travel": 3.1668
+          },
+          {
+            "tick": 211,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.2763,
+              "firstHit": 22.6888
+            },
+            "observer": {
+              "x": 1.157385724337547,
+              "z": 17.083449583706248
+            },
+            "target": {
+              "x": 0.411258768454032,
+              "z": -17.184678976644093
+            },
+            "travel": 3.8293
+          },
+          {
+            "tick": 249,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 33.6442,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 1.61360305683684,
+              "z": 16.825987116484747
+            },
+            "target": {
+              "x": 0.9604473811163353,
+              "z": -16.811899453358723
+            },
+            "travel": 4.4731
+          },
+          {
+            "tick": 291,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 32.9781,
+              "firstHit": 30.4028
+            },
+            "observer": {
+              "x": 1.969490986945017,
+              "z": 16.60255452795176
+            },
+            "target": {
+              "x": 2.098993887876039,
+              "z": -16.375260392750654
+            },
+            "travel": 4.9985
+          },
+          {
+            "tick": 479,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.866,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 7.240719792509054,
+              "z": 16.003706604974784
+            },
+            "target": {
+              "x": 9.617194571843106,
+              "z": -14.77069407037092
+            },
+            "travel": 10.6762
+          }
+        ]
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanCrouched": true,
+      "amberCrouched": false,
+      "cyanMark": "A",
+      "cyanArrival": 1640,
+      "amberArrival": 791,
+      "endTick": 1640,
+      "cyanToAmber": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 3.6896
+          },
+          "observer": {
+            "x": -5,
+            "z": -19.25
+          },
+          "target": {
+            "x": 0,
+            "z": 20
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 674,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 3.6896
+            },
+            "observer": {
+              "x": -5,
+              "z": -19.25
+            },
+            "target": {
+              "x": 0,
+              "z": 20
+            },
+            "travel": 0
+          },
+          {
+            "tick": 674,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 22.5258,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 7.102507834335643,
+              "z": -16.006034458699876
+            },
+            "target": {
+              "x": 15.69896337531285,
+              "z": 4.814946694138947
+            },
+            "travel": 14.523
+          }
+        ]
+      },
+      "amberToCyan": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 34.0731
+          },
+          "observer": {
+            "x": 0,
+            "z": 20
+          },
+          "target": {
+            "x": -5,
+            "z": -19.25
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 674,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 34.0731
+            },
+            "observer": {
+              "x": 0,
+              "z": 20
+            },
+            "target": {
+              "x": -5,
+              "z": -19.25
+            },
+            "travel": 0
+          },
+          {
+            "tick": 674,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 22.5258,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 15.69896337531285,
+              "z": 4.814946694138947
+            },
+            "target": {
+              "x": 7.102507834335643,
+              "z": -16.006034458699876
+            },
+            "travel": 29.9569
+          }
+        ]
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanCrouched": true,
+      "amberCrouched": false,
+      "cyanMark": "B",
+      "cyanArrival": 1640,
+      "amberArrival": 797,
+      "endTick": 1640,
+      "cyanToAmber": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 3.6896
+          },
+          "observer": {
+            "x": -5,
+            "z": -19.25
+          },
+          "target": {
+            "x": 0,
+            "z": 20
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 678,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 3.6896
+            },
+            "observer": {
+              "x": -5,
+              "z": -19.25
+            },
+            "target": {
+              "x": 0,
+              "z": 20
+            },
+            "travel": 0
+          },
+          {
+            "tick": 678,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 24.0449,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 7.19966343983788,
+              "z": -16.004855984887968
+            },
+            "target": {
+              "x": 15.965357705927714,
+              "z": 6.385351882398582
+            },
+            "travel": 14.6202
+          }
+        ]
+      },
+      "amberToCyan": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 34.0731
+          },
+          "observer": {
+            "x": 0,
+            "z": 20
+          },
+          "target": {
+            "x": -5,
+            "z": -19.25
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 678,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 34.0731
+            },
+            "observer": {
+              "x": 0,
+              "z": 20
+            },
+            "target": {
+              "x": -5,
+              "z": -19.25
+            },
+            "travel": 0
+          },
+          {
+            "tick": 678,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 24.0449,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 15.965357705927714,
+              "z": 6.385351882398582
+            },
+            "target": {
+              "x": 7.19966343983788,
+              "z": -16.004855984887968
+            },
+            "travel": 28.6307
+          }
+        ]
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanCrouched": true,
+      "amberCrouched": true,
+      "cyanMark": "A",
+      "cyanArrival": 1640,
+      "amberArrival": 1426,
+      "endTick": 1640,
+      "cyanToAmber": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 3.6896
+          },
+          "observer": {
+            "x": -5,
+            "z": -19.25
+          },
+          "target": {
+            "x": 0,
+            "z": 20
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 262,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 3.6896
+            },
+            "observer": {
+              "x": -5,
+              "z": -19.25
+            },
+            "target": {
+              "x": 0,
+              "z": 20
+            },
+            "travel": 0
+          },
+          {
+            "tick": 262,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 34.649,
+              "firstHit": null
+            },
+            "observer": {
+              "x": -1.9051086287197658,
+              "z": -17.636482547722697
+            },
+            "target": {
+              "x": 1.8090582278544223,
+              "z": 16.81284178397978
+            },
+            "travel": 4.3612
+          },
+          {
+            "tick": 315,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.1476,
+              "firstHit": 31.5697
+            },
+            "observer": {
+              "x": -0.49038693128012567,
+              "z": -17.60219090201931
+            },
+            "target": {
+              "x": 2.2033610510604658,
+              "z": 16.439033031375963
+            },
+            "travel": 5.7764
+          },
+          {
+            "tick": 648,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 31.5398,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 5.944601208567358,
+              "z": -16.020079583816926
+            },
+            "target": {
+              "x": 10.097896764833093,
+              "z": 15.245097973722908
+            },
+            "travel": 13.365
+          },
+          {
+            "tick": 650,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 31.5304,
+              "firstHit": 5.7731
+            },
+            "observer": {
+              "x": 6.0445938528297205,
+              "z": -16.01886669741642
+            },
+            "target": {
+              "x": 10.17031036019756,
+              "z": 15.240443974564995
+            },
+            "travel": 13.465
+          },
+          {
+            "tick": 773,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.4215,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 8.512606497544157,
+              "z": -15.219825019021131
+            },
+            "target": {
+              "x": 13.381449059329421,
+              "z": 14.809534690723922
+            },
+            "travel": 16.6151
+          },
+          {
+            "tick": 1253,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 15.5499,
+              "firstHit": 12.8045
+            },
+            "observer": {
+              "x": 14.791106596823518,
+              "z": -10.82224542536428
+            },
+            "target": {
+              "x": 15.955594221055685,
+              "z": 4.684020872702765
+            },
+            "travel": 26.7243
+          },
+          {
+            "tick": 1330,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 13.2175,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 15.59114832909681,
+              "z": -9.807957952273544
+            },
+            "target": {
+              "x": 16.38138805605306,
+              "z": 3.3859142310619466
+            },
+            "travel": 28.4603
+          }
+        ]
+      },
+      "amberToCyan": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 34.0731
+          },
+          "observer": {
+            "x": 0,
+            "z": 20
+          },
+          "target": {
+            "x": -5,
+            "z": -19.25
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 262,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 34.0731
+            },
+            "observer": {
+              "x": 0,
+              "z": 20
+            },
+            "target": {
+              "x": -5,
+              "z": -19.25
+            },
+            "travel": 0
+          },
+          {
+            "tick": 262,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 34.649,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 1.8090582278544223,
+              "z": 16.81284178397978
+            },
+            "target": {
+              "x": -1.9051086287197658,
+              "z": -17.636482547722697
+            },
+            "travel": 4.669
+          },
+          {
+            "tick": 315,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.1476,
+              "firstHit": 2.246
+            },
+            "observer": {
+              "x": 2.2033610510604658,
+              "z": 16.439033031375963
+            },
+            "target": {
+              "x": -0.49038693128012567,
+              "z": -17.60219090201931
+            },
+            "travel": 5.3511
+          },
+          {
+            "tick": 648,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 31.5398,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 10.097896764833093,
+              "z": 15.245097973722908
+            },
+            "target": {
+              "x": 5.944601208567358,
+              "z": -16.020079583816926
+            },
+            "travel": 14.1067
+          },
+          {
+            "tick": 650,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 31.5304,
+              "firstHit": 25.5854
+            },
+            "observer": {
+              "x": 10.17031036019756,
+              "z": 15.240443974564995
+            },
+            "target": {
+              "x": 6.0445938528297205,
+              "z": -16.01886669741642
+            },
+            "travel": 14.1792
+          },
+          {
+            "tick": 773,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.4215,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 13.381449059329421,
+              "z": 14.809534690723922
+            },
+            "target": {
+              "x": 8.512606497544157,
+              "z": -15.219825019021131
+            },
+            "travel": 17.6784
+          },
+          {
+            "tick": 1253,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 15.5499,
+              "firstHit": 2.7242
+            },
+            "observer": {
+              "x": 15.955594221055685,
+              "z": 4.684020872702765
+            },
+            "target": {
+              "x": 14.791106596823518,
+              "z": -10.82224542536428
+            },
+            "travel": 29.8991
+          },
+          {
+            "tick": 1330,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 13.2175,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 16.38138805605306,
+              "z": 3.3859142310619466
+            },
+            "target": {
+              "x": 15.59114832909681,
+              "z": -9.807957952273544
+            },
+            "travel": 31.4898
+          }
+        ]
+      }
+    },
+    {
+      "cyanSeat": 1,
+      "amberSeat": 1,
+      "cyanCrouched": true,
+      "amberCrouched": true,
+      "cyanMark": "B",
+      "cyanArrival": 1640,
+      "amberArrival": 1434,
+      "endTick": 1640,
+      "cyanToAmber": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 3.6896
+          },
+          "observer": {
+            "x": -5,
+            "z": -19.25
+          },
+          "target": {
+            "x": 0,
+            "z": 20
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 262,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 3.6896
+            },
+            "observer": {
+              "x": -5,
+              "z": -19.25
+            },
+            "target": {
+              "x": 0,
+              "z": 20
+            },
+            "travel": 0
+          },
+          {
+            "tick": 262,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 34.649,
+              "firstHit": null
+            },
+            "observer": {
+              "x": -1.9051086287197658,
+              "z": -17.636482547722697
+            },
+            "target": {
+              "x": 1.8090582278544223,
+              "z": 16.81284178397978
+            },
+            "travel": 4.3612
+          },
+          {
+            "tick": 315,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.1476,
+              "firstHit": 31.5697
+            },
+            "observer": {
+              "x": -0.49038693128012567,
+              "z": -17.60219090201931
+            },
+            "target": {
+              "x": 2.2033610510604658,
+              "z": 16.439033031375963
+            },
+            "travel": 5.7764
+          },
+          {
+            "tick": 648,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 31.5398,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 5.944601208567358,
+              "z": -16.020079583816926
+            },
+            "target": {
+              "x": 10.097896764833093,
+              "z": 15.245097973722908
+            },
+            "travel": 13.365
+          },
+          {
+            "tick": 650,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 31.5304,
+              "firstHit": 5.7731
+            },
+            "observer": {
+              "x": 6.0445938528297205,
+              "z": -16.01886669741642
+            },
+            "target": {
+              "x": 10.17031036019756,
+              "z": 15.240443974564995
+            },
+            "travel": 13.465
+          },
+          {
+            "tick": 773,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.4352,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 8.512606497544157,
+              "z": -15.219825019021131
+            },
+            "target": {
+              "x": 13.4442790717,
+              "z": 14.813109984413293
+            },
+            "travel": 16.6151
+          },
+          {
+            "tick": 1255,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 16.9156,
+              "firstHit": 12.6271
+            },
+            "observer": {
+              "x": 14.874642602057108,
+              "z": -10.819948096739326
+            },
+            "target": {
+              "x": 16.0472963742831,
+              "z": 6.054999189819136
+            },
+            "travel": 26.8079
+          },
+          {
+            "tick": 1397,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 12.0374,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 15.966599475300338,
+              "z": -8.705798982753606
+            },
+            "target": {
+              "x": 16.760074388071683,
+              "z": 3.305385981992492
+            },
+            "travel": 29.8453
+          }
+        ]
+      },
+      "amberToCyan": {
+        "tickZero": {
+          "tick": 0,
+          "ray": {
+            "torsoVisible": false,
+            "pulseReaches": false,
+            "range": 39.5672,
+            "firstHit": 34.0731
+          },
+          "observer": {
+            "x": 0,
+            "z": 20
+          },
+          "target": {
+            "x": -5,
+            "z": -19.25
+          },
+          "travel": 0
+        },
+        "firstReachableTick": 262,
+        "firstScreenedTick": 0,
+        "initialExposureTicks": 0,
+        "initialExposureSeconds": 0,
+        "exposureContinuedAtEnd": false,
+        "changes": [
+          {
+            "tick": 0,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 39.5672,
+              "firstHit": 34.0731
+            },
+            "observer": {
+              "x": 0,
+              "z": 20
+            },
+            "target": {
+              "x": -5,
+              "z": -19.25
+            },
+            "travel": 0
+          },
+          {
+            "tick": 262,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 34.649,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 1.8090582278544223,
+              "z": 16.81284178397978
+            },
+            "target": {
+              "x": -1.9051086287197658,
+              "z": -17.636482547722697
+            },
+            "travel": 4.669
+          },
+          {
+            "tick": 315,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 34.1476,
+              "firstHit": 2.246
+            },
+            "observer": {
+              "x": 2.2033610510604658,
+              "z": 16.439033031375963
+            },
+            "target": {
+              "x": -0.49038693128012567,
+              "z": -17.60219090201931
+            },
+            "travel": 5.3511
+          },
+          {
+            "tick": 648,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 31.5398,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 10.097896764833093,
+              "z": 15.245097973722908
+            },
+            "target": {
+              "x": 5.944601208567358,
+              "z": -16.020079583816926
+            },
+            "travel": 14.1067
+          },
+          {
+            "tick": 650,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 31.5304,
+              "firstHit": 25.5854
+            },
+            "observer": {
+              "x": 10.17031036019756,
+              "z": 15.240443974564995
+            },
+            "target": {
+              "x": 6.0445938528297205,
+              "z": -16.01886669741642
+            },
+            "travel": 14.1792
+          },
+          {
+            "tick": 773,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 30.4352,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 13.4442790717,
+              "z": 14.813109984413293
+            },
+            "target": {
+              "x": 8.512606497544157,
+              "z": -15.219825019021131
+            },
+            "travel": 17.7411
+          },
+          {
+            "tick": 1255,
+            "ray": {
+              "torsoVisible": false,
+              "pulseReaches": false,
+              "range": 16.9156,
+              "firstHit": 4.0974
+            },
+            "observer": {
+              "x": 16.0472963742831,
+              "z": 6.054999189819136
+            },
+            "target": {
+              "x": 14.874642602057108,
+              "z": -10.819948096739326
+            },
+            "travel": 28.5719
+          },
+          {
+            "tick": 1397,
+            "ray": {
+              "torsoVisible": true,
+              "pulseReaches": true,
+              "range": 12.0374,
+              "firstHit": null
+            },
+            "observer": {
+              "x": 16.760074388071683,
+              "z": 3.305385981992492
+            },
+            "target": {
+              "x": 15.966599475300338,
+              "z": -8.705798982753606
+            },
+            "travel": 31.8536
+          }
+        ]
+      }
+    }
+  ],
+  "shelters": [
+    {
+      "team": "cyan",
+      "seat": 1,
+      "crouched": false,
+      "opposingSeat": 1,
+      "opposingCrouched": false,
+      "start": {
+        "x": -5,
+        "z": -19.25
+      },
+      "nearestSolid": {
+        "blockIndex": 25,
+        "solid": {
+          "x": -4.375,
+          "z": -15.25,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "faceMetres": 3.66
+      },
+      "shelter": {
+        "blockIndex": 25,
+        "solid": {
+          "x": -4.375,
+          "z": -15.25,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "feet": {
+          "x": -5.024616693443621,
+          "z": -16.06698894159292
+        },
+        "straightMetres": 3.1851,
+        "walkedMetres": 3.1831,
+        "ticks": 86,
+        "firstPulseContact": 34.1264
+      }
+    },
+    {
+      "team": "amber",
+      "seat": 1,
+      "crouched": false,
+      "opposingSeat": 1,
+      "opposingCrouched": false,
+      "start": {
+        "x": 0,
+        "z": 20
+      },
+      "nearestSolid": {
+        "blockIndex": 26,
+        "solid": {
+          "x": -4,
+          "z": 15.875,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "faceMetres": 4.0191
+      },
+      "shelter": {
+        "blockIndex": 26,
+        "solid": {
+          "x": -4,
+          "z": 15.875,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "feet": {
+          "x": -1.3507534076028966,
+          "z": 16.691828502282213
+        },
+        "straightMetres": 3.5753,
+        "walkedMetres": 3.5733,
+        "ticks": 90,
+        "firstPulseContact": 3.6788
+      }
+    },
+    {
+      "team": "cyan",
+      "seat": 1,
+      "crouched": false,
+      "opposingSeat": 1,
+      "opposingCrouched": true,
+      "start": {
+        "x": -5,
+        "z": -19.25
+      },
+      "nearestSolid": {
+        "blockIndex": 25,
+        "solid": {
+          "x": -4.375,
+          "z": -15.25,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "faceMetres": 3.66
+      },
+      "shelter": {
+        "blockIndex": 25,
+        "solid": {
+          "x": -4.375,
+          "z": -15.25,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "feet": {
+          "x": -5.024616693443621,
+          "z": -16.06698894159292
+        },
+        "straightMetres": 3.1851,
+        "walkedMetres": 3.1831,
+        "ticks": 86,
+        "firstPulseContact": 34.1264
+      }
+    },
+    {
+      "team": "amber",
+      "seat": 1,
+      "crouched": true,
+      "opposingSeat": 1,
+      "opposingCrouched": false,
+      "start": {
+        "x": 0,
+        "z": 20
+      },
+      "nearestSolid": {
+        "blockIndex": 26,
+        "solid": {
+          "x": -4,
+          "z": 15.875,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "faceMetres": 4.0191
+      },
+      "shelter": {
+        "blockIndex": 26,
+        "solid": {
+          "x": -4,
+          "z": 15.875,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "feet": {
+          "x": -1.3507627369243125,
+          "z": 16.691805653555697
+        },
+        "straightMetres": 3.5753,
+        "walkedMetres": 3.5733,
+        "ticks": 176,
+        "firstPulseContact": 3.6788
+      }
+    },
+    {
+      "team": "cyan",
+      "seat": 1,
+      "crouched": true,
+      "opposingSeat": 1,
+      "opposingCrouched": false,
+      "start": {
+        "x": -5,
+        "z": -19.25
+      },
+      "nearestSolid": {
+        "blockIndex": 25,
+        "solid": {
+          "x": -4.375,
+          "z": -15.25,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "faceMetres": 3.66
+      },
+      "shelter": {
+        "blockIndex": 25,
+        "solid": {
+          "x": -4.375,
+          "z": -15.25,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "feet": {
+          "x": -5.024616840735931,
+          "z": -16.066969896262687
+        },
+        "straightMetres": 3.1851,
+        "walkedMetres": 3.1831,
+        "ticks": 168,
+        "firstPulseContact": 34.1264
+      }
+    },
+    {
+      "team": "amber",
+      "seat": 1,
+      "crouched": false,
+      "opposingSeat": 1,
+      "opposingCrouched": true,
+      "start": {
+        "x": 0,
+        "z": 20
+      },
+      "nearestSolid": {
+        "blockIndex": 26,
+        "solid": {
+          "x": -4,
+          "z": 15.875,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "faceMetres": 4.0191
+      },
+      "shelter": {
+        "blockIndex": 26,
+        "solid": {
+          "x": -4,
+          "z": 15.875,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "feet": {
+          "x": -1.3507534076028966,
+          "z": 16.691828502282213
+        },
+        "straightMetres": 3.5753,
+        "walkedMetres": 3.5733,
+        "ticks": 90,
+        "firstPulseContact": 3.6788
+      }
+    },
+    {
+      "team": "cyan",
+      "seat": 1,
+      "crouched": true,
+      "opposingSeat": 1,
+      "opposingCrouched": true,
+      "start": {
+        "x": -5,
+        "z": -19.25
+      },
+      "nearestSolid": {
+        "blockIndex": 25,
+        "solid": {
+          "x": -4.375,
+          "z": -15.25,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "faceMetres": 3.66
+      },
+      "shelter": {
+        "blockIndex": 25,
+        "solid": {
+          "x": -4.375,
+          "z": -15.25,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "feet": {
+          "x": -5.024616840735931,
+          "z": -16.066969896262687
+        },
+        "straightMetres": 3.1851,
+        "walkedMetres": 3.1831,
+        "ticks": 168,
+        "firstPulseContact": 34.1264
+      }
+    },
+    {
+      "team": "amber",
+      "seat": 1,
+      "crouched": true,
+      "opposingSeat": 1,
+      "opposingCrouched": true,
+      "start": {
+        "x": 0,
+        "z": 20
+      },
+      "nearestSolid": {
+        "blockIndex": 26,
+        "solid": {
+          "x": -4,
+          "z": 15.875,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "faceMetres": 4.0191
+      },
+      "shelter": {
+        "blockIndex": 26,
+        "solid": {
+          "x": -4,
+          "z": 15.875,
+          "w": 5.297,
+          "d": 0.68,
+          "h": 1.85
+        },
+        "feet": {
+          "x": -1.3507627369243125,
+          "z": 16.691805653555697
+        },
+        "straightMetres": 3.5753,
+        "walkedMetres": 3.5733,
+        "ticks": 176,
+        "firstPulseContact": 3.6788
+      }
+    }
+  ]
+}

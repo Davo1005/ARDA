@@ -28,6 +28,7 @@ class ArrivalScenario:
     equipment_description: str
     photograph_reentries: bool = False
     additional_pairs: tuple[tuple[str, str], ...] = ()
+    guide_stops: tuple[str, ...] = ()
 
 
 KESTREL = ArrivalScenario(
@@ -96,21 +97,43 @@ def assignment_ids(assignment, scenario):
     return cyan + assignment["cyanMark"] + "-" + amber + assignment["amberMark"], cyan, amber
 
 
-def rosevault_occupied_cases(
-    inputs, labels, pictures, contact, scenario, group, id_, team, tick, row, camera, remote
-):
+def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team, tick, row, camera, remote):
     """Measure intended and actual bodies at the same centre aim, in the real occupied roster."""
     pose = contact["rosterAtSpawn"]
-    actors = {key: {**actor(body), "walkPhase": 0, "walkAmount": 0} for key, body in pose.items() if key != id_}
+    actors = {
+        key: {**actor(body), "walkPhase": 0, "walkAmount": 0} for key, body in pose.items() if key != id_
+    }
+    for seat, occupied in row.get("occupiedMovers", {}).items():
+        # The room and two-player racer use different respawn sequence numbers.
+        if seat == id_:
+            camera = {**camera, "spawnSequence": occupied["spawnSequence"]}
+        if seat == remote["id"]:
+            remote = {**remote, "spawnSequence": occupied["spawnSequence"]}
     actors[remote["id"]] = remote
     for key, body in row["occupied"].get("otherRecipientPoses", {}).items():
         if key != id_ and key != remote["id"]:
             actors[key] = {**actor(body), "walkPhase": 0, "walkAmount": 0}
-    pair = {row["cyan"]["id"], row["amber"]["id"]}
-    other_cyan = next(s for s in ("c1", "c5") if s not in pair)
-    for roster, omit in (("occupied", None), ("withoutA3", "a3"), ("withoutOtherCyan", other_cyan)):
-        checkpoint = tick in scenario.photo_ticks or tick in (20, 21, 28)
-        recipient = row[roster][team + "Recipient"]
+    if "omittedSeats" in row:
+        # Use actual recipient changes and every parked cylinder aligned on this
+        # centre ray, including an aligned body beyond the intended rival.
+        aligned = {b["body"] for b in row[team + "AimBodies"]}
+        controls = [
+            ("without-" + seat, seat, shot)
+            for seat, shot in row["omittedSeats"].items()
+            if seat in aligned or shot[team + "Recipient"] != row["occupied"][team + "Recipient"]
+        ]
+        checkpoints = scenario.photo_ticks
+    else:
+        pair = {row["cyan"]["id"], row["amber"]["id"]}
+        other_cyan = next(s for s in ("c1", "c5") if s not in pair)
+        controls = [
+            ("withoutA3", "a3", row["withoutA3"]),
+            ("withoutOtherCyan", other_cyan, row["withoutOtherCyan"]),
+        ]
+        checkpoints = scenario.photo_ticks | {20, 21, 28}
+    for roster, omit, outcome in [("occupied", None, row["occupied"]), *controls]:
+        checkpoint = tick in checkpoints
+        recipient = outcome[team + "Recipient"]
         for target_id in dict.fromkeys((remote["id"], recipient)):
             if target_id is None or target_id == omit:
                 continue
@@ -126,6 +149,12 @@ def rosevault_occupied_cases(
                 renderedTarget=target_id,
                 recipient=recipient,
             )
+            if omit and "omittedSeats" in row:
+                labels[key]["removedSeat"] = omit
+            if scenario.world == "opal-viaduct":
+                if tick in scenario.photo_ticks and roster == "occupied":
+                    pictures.add(key)
+                continue
             if checkpoint and (
                 roster == "occupied"
                 and (target_id == recipient or tick in (0, 1, 20, 21))
@@ -138,8 +167,8 @@ def rosevault_occupied_cases(
 
 def make_cases(page, contact, equipment, scenario=KESTREL):
     inputs, labels, pictures = {}, {}, set()
-    if scenario.world == "yerevan" and len(contact.get("rosterAtSpawn", {})) != 16:
-        raise ValueError("The Rosevault room controls require all 16 native seats.")
+    if scenario.world in ("yerevan", "opal-viaduct") and len(contact.get("rosterAtSpawn", {})) != 16:
+        raise ValueError("The occupied-room controls require all 16 native seats.")
     assignments_seen = set()
     for assignment in contact["assignments"]:
         name, cyan, amber = assignment_ids(assignment, scenario)
@@ -177,8 +206,8 @@ def make_cases(page, contact, equipment, scenario=KESTREL):
                         )
                         if model == "20Hz" and tick in scenario.photo_ticks | extra:
                             pictures.add(key)
-                if scenario.world == "yerevan":
-                    rosevault_occupied_cases(
+                if contact.get("rosterAtSpawn"):
+                    occupied_cases(
                         inputs,
                         labels,
                         pictures,
@@ -214,6 +243,37 @@ def make_cases(page, contact, equipment, scenario=KESTREL):
             inputs[key] = query(row["camera"], target, row["tick"])
             labels[key] = dict(tick=row["tick"], site=route["site"], pulse=row["pulse"])
     return inputs, labels, pictures
+
+
+def guide_views(page, scenario, folder):
+    stops = page.evaluate(
+        """async ([world,keys])=>{const tour=await import('/frontline-tour.js');
+        return keys.map(key=>tour[key](world,view.scene));}""",
+        [scenario.world, list(scenario.guide_stops)],
+    )
+    gallery = {}
+    for main_stop in stops:
+        for pose in (main_stop, main_stop.get("alternate")):
+            if not pose:
+                continue
+            for zoom in (1, 2):
+                camera = dict(
+                    id="guide",
+                    team="cyan",
+                    modelId="wayfinder",
+                    grounded=True,
+                    crouching=bool(zoom == 2 and pose.get("lowPanel")),
+                    x=pose["x"],
+                    y=pose.get("detailHeight", pose.get("y", 0)) if zoom == 2 else pose.get("y", 0),
+                    z=pose["z"],
+                    yaw=pose["yaw"],
+                )
+                key = pose["name"] + "/" + str(zoom) + "x"
+                name = "guide-" + key.lower().replace(" ", "-").replace("/", "-") + ".png"
+                picture = original(page, dict(camera=camera, actors=[], target="rival", timeMs=4500), zoom)
+                picture.save(folder / name, compress_level=2)
+                gallery[key] = dict(file=name, camera=camera)
+    return gallery
 
 
 def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
@@ -296,7 +356,7 @@ def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
             # when only the body selected for measurement changes.
             scene_token = (
                 json.dumps((q["camera"], q["actors"], q["timeMs"]), sort_keys=True)
-                if scenario.world == "yerevan"
+                if scenario.world in ("yerevan", "opal-viaduct")
                 else k
             )
             if scene_token in full_colour:
@@ -307,10 +367,13 @@ def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
             gallery[k] = dict(
                 file=name, camera=q["camera"], actor=next(a for a in q["actors"] if a["id"] == q["target"])
             )
-    write(
-        root / "samples.json",
-        dict(revision=native_pose["revision"], observations=observations, labels=labels, gallery=gallery),
+        guides = guide_views(page, scenario, root) if mode == "360-on" and scenario.guide_stops else {}
+    results = dict(
+        revision=native_pose["revision"], observations=observations, labels=labels, gallery=gallery
     )
+    if guides:
+        results["guides"] = guides
+    write(root / "samples.json", results)
     print(label, mode, len(observations), "complete", flush=True)
 
 
@@ -327,7 +390,12 @@ def seal(work, scenario=KESTREL):
         d.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
     for name in dict.fromkeys(
-        (scenario.release + "_check.py", "lampline_check.py", "flaskline_check.py", "coalclay_motion_check.py")
+        (
+            scenario.release + "_check.py",
+            "lampline_check.py",
+            "flaskline_check.py",
+            "coalclay_motion_check.py",
+        )
     ):
         shutil.copyfile(here / name, source / name)
     shutil.copyfile(probe_path(), source / "probe.js")
@@ -345,7 +413,9 @@ def seal(work, scenario=KESTREL):
     ):
         raise ValueError("Physical poses, signed lines or routes changed between publications.")
     for e in contacts:
-        shutil.copyfile(work / (e + "-contact.json"), fixtures / (f"{e}-{scenario.contact_name}-contact.json"))
+        shutil.copyfile(
+            work / (e + "-contact.json"), fixtures / (f"{e}-{scenario.contact_name}-contact.json")
+        )
         archive(fixtures / (e + "-equipment.json.gz"), equipment[e])
     shots = {}
     for assignment in contacts["after"]["assignments"]:
@@ -358,11 +428,15 @@ def seal(work, scenario=KESTREL):
                         for roster in ("duel", "occupied", "withoutA3", "withoutOtherCyan")
                         if roster in row
                     }
+                    for omitted, result in row.get("omittedSeats", {}).items():
+                        shots[key, seat, row["tick"]]["without-" + omitted] = result[side + "Recipient"]
     all_samples = {}
     events = {}
     changed = []
     records = []
+    guide_records = []
     occupied_visibility = {}
+    roster_comparisons = {}
     totals = {}
     risks = []
     for mode in MODES:
@@ -381,7 +455,9 @@ def seal(work, scenario=KESTREL):
             old = b[k]
             info = final["labels"][k]
             site = info["site"]
-            counts = totals[mode].setdefault(site, dict(samples=0, offscreen=0, covered=0, partial=0, clear=0))
+            counts = totals[mode].setdefault(
+                site, dict(samples=0, offscreen=0, covered=0, partial=0, clear=0)
+            )
             counts["samples"] += 1
             counts[
                 (
@@ -440,7 +516,9 @@ def seal(work, scenario=KESTREL):
                     by_case.setdefault(k.rsplit("/", 1)[0], []).append(row)
             for group, seq in by_case.items():
                 sample = {r["tick"]: r for r in seq}
-                positive = onset([tick in sample and sample[tick]["after"]["onBody"] > 0 for tick in range(61)])
+                positive = onset(
+                    [tick in sample and sample[tick]["after"]["onBody"] > 0 for tick in range(61)]
+                )
                 occupied_visibility[mode][group] = dict(
                     measuredTicks=sorted(sample),
                     firstColour=positive["first"],
@@ -472,7 +550,11 @@ def seal(work, scenario=KESTREL):
                     else:
                         reason = "covered; no single tested bystander restored it"
                     restorations = {}
-                    for trial, seat in [("withoutA3", "a3"), ("withoutOtherCyan", other_cyan)]:
+                    if scenario.world == "opal-viaduct":
+                        trials = [("without-" + seat, seat) for seat in contacts["after"]["rosterAtSpawn"]]
+                    else:
+                        trials = [("withoutA3", "a3"), ("withoutOtherCyan", other_cyan)]
+                    for trial, seat in trials:
                         ctrl = all_samples[mode].get(f"{assignment}/{observer}/{trial}/{target}/{tick}")
                         if ctrl and ctrl["after"]["body"]:
                             val = ctrl["after"]
@@ -491,10 +573,78 @@ def seal(work, scenario=KESTREL):
                 event["victims"] = {
                     roster: {
                         victim: onset([r["recipients"][roster] == victim for r in seq])["windows"]
-                        for victim in sorted({r["recipients"][roster] for r in seq if r["recipients"][roster]})
+                        for victim in sorted(
+                            {r["recipients"][roster] for r in seq if r["recipients"][roster]}
+                        )
                     }
                     for roster in seq[0]["recipients"]
                 }
+        if scenario.world == "opal-viaduct":
+            comparisons = {}
+            for key, row in all_samples[mode].items():
+                if row["site"] != "occupied":
+                    continue
+                assignment, seat, roster, target, tick = key.split("/")
+                reference = (
+                    f"{assignment}/{seat}/aim/20Hz/{tick}"
+                    if roster == "occupied"
+                    else f"{assignment}/{seat}/occupied/{target}/{tick}"
+                )
+                control = all_samples[mode][reference]
+                name = "occupiedVersusDuel" if roster == "occupied" else roster + "VersusOccupied"
+                counts = comparisons.setdefault(name, {})
+                for edition in ("before", "after"):
+                    delta = counts.setdefault(
+                        edition,
+                        dict(
+                            samples=0,
+                            changedAlpha=0,
+                            changedColourSupport=0,
+                            changedColourDelta=0,
+                            lostAllColour=0,
+                            gainedFirstColour=0,
+                            minPixelDelta=0,
+                            maxPixelDelta=0,
+                        ),
+                    )
+                    v, c = row[edition], control[edition]
+                    delta["samples"] += 1
+                    delta["changedAlpha"] += v["bodyHash"] != c["bodyHash"]
+                    delta["changedColourSupport"] += v["colourSupportHash"] != c["colourSupportHash"]
+                    delta["changedColourDelta"] += v["colourDeltaHash"] != c["colourDeltaHash"]
+                    delta["lostAllColour"] += bool(c["onBody"]) and not v["onBody"]
+                    delta["gainedFirstColour"] += bool(v["onBody"]) and not c["onBody"]
+                    pixel_delta = v["onBody"] - c["onBody"]
+                    delta["minPixelDelta"] = min(delta["minPixelDelta"], pixel_delta)
+                    delta["maxPixelDelta"] = max(delta["maxPixelDelta"], pixel_delta)
+            roster_comparisons[mode] = comparisons
+        for key, item in final.get("guides", {}).items():
+            files = {}
+            for edition in data:
+                shot = data[edition]["guides"][key]
+                if shot["camera"] != item["camera"]:
+                    raise ValueError("Changed signed guide pose at " + key)
+                buf = (dirs[edition] / shot["file"]).read_bytes()
+                name = "photos/full-" + hashlib.sha256(buf).hexdigest()[:20] + ".png"
+                if not (root / name).exists():
+                    (root / name).write_bytes(buf)
+                files[edition] = name
+            with Image.open(root / files["before"]) as old, Image.open(root / files["after"]) as new:
+                diff = ImageChops.difference(old, new)
+                bounds = diff.getbbox()
+                changed_pixels = (
+                    sum(pixel != (0, 0, 0) for pixel in diff.crop(bounds).getdata()) if bounds else 0
+                )
+            guide_records.append(
+                dict(
+                    key=key,
+                    mode=mode,
+                    camera=item["camera"],
+                    files=files,
+                    changedNaturalBounds=bounds,
+                    changedNaturalPixels=changed_pixels,
+                )
+            )
         for k, item in final["gallery"].items():
             if k not in baseline["gallery"]:
                 raise RuntimeError("The paired edge-photo selection changed at " + k)
@@ -549,7 +699,10 @@ def seal(work, scenario=KESTREL):
                 )
             )
     archive(fixtures / "samples.json.gz", all_samples)
-    write(root / "photos.json", dict(records=records))
+    gallery = dict(records=records)
+    if guide_records:
+        gallery["guideViews"] = guide_records
+    write(root / "photos.json", gallery)
     receipt = dict(
         world=scenario.world,
         revisions={e: v["mapRevision"] for e, v in contacts.items()},
@@ -572,6 +725,11 @@ def seal(work, scenario=KESTREL):
         receipt["methods"].append(
             "The race site renders only the two competitors. The occupied controls use all 16 actual native seat poses, exclude the local camera, and measure the aimed body and the recipient at the unchanged centre-aim yaw. The moving rival uses 20 Hz presentation. The withoutA3 and withoutOtherCyan controls remove precisely the named native seat at every sampled tick. An unmeasured tick is absent from measuredTicks."
         )
+    if scenario.world == "opal-viaduct":
+        receipt["rosterComparisons"] = roster_comparisons
+        receipt["methods"][
+            -1
+        ] = "Duel photos show the two racers only. Occupied cameras use the identical centre aim and the full room. All 14 single-seat omissions are tested in the native input. Visual omissions select a parked body on the signed aim ray or a removal that changes the actual impact. An unmeasured tick is absent from measuredTicks."
     write(root / (scenario.release + "-sight.json"), receipt)
     print(
         "paired",
@@ -605,7 +763,8 @@ def main(scenario=KESTREL):
             continue
         native(getattr(args, label + "_publication"), w, label, scenario)
         shutil.copyfile(
-            args.contact_dir / (f"{label}-{scenario.contact_name}-contact.json"), w / (label + "-contact.json")
+            args.contact_dir / (f"{label}-{scenario.contact_name}-contact.json"),
+            w / (label + "-contact.json"),
         )
         with ThreadPoolExecutor(3) as pool:
             list(

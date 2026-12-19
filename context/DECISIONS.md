@@ -186,6 +186,10 @@ Keep the existing gallery corner, the two ramps and the receiver. The [first-sec
 
 The porters’ key sits on both the upper radio face and the lower chest. Keep both marks so the crouched 2× view remains legible. The [first-second comparison](../game/verification/arda-worlds/fourfold/step.html#sight) separates the direct line, the player shown and the actual recipient. In a full room Cyan 1 hides Amber 3 from Cyan 5. Removing that teammate restores Amber 3 in the picture and leaves the first 21 hit outcomes unchanged. Preserve the current rules for teammates, the two bindings, station walks and luggage bell. [West cover](../game/verification/arda-worlds/fourfold/west.json) remains intact. The strict all-centres test still counts 456 old hits. Keep this limitation visible when comparing any future cover changes.
 
+### Splice · Opal Viaduct
+
+Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

@@ -191,7 +191,7 @@ const coverViews={
   "salt-archive": [32.655, -9.758, 6, "Archive drawers", "The labels are handwritten. The blue strip shows which drawers the machines have scanned.", 30.4],
   "tideglass-works": [20.047, -10.208, 2, "Sluice wheel", "The crew kept the manual wheel. The small gauge beside it records the last safe water level."],
   "reedline-conservatory": [-9.479, 19.854, 2, "Seed freight", "A white sprout marks the crates the greenhouse crew saved from the sorting line."],
-  "opal-viaduct": [-0.81, -20.955, 2, "Survey panels", "Inspectors sealed the lane with four survey panels. The rail arches stand beyond them."],
+  "opal-viaduct": [-0.81, -20.955, 2, "Survey panels", "Compare the four panels. The inspectors marked a detour on foot. The blue line goes straight across."],
   "cinder-library": [1.443, -14.907, 3, "Book barricade", "The binders strapped the last volumes to a shelf below the damaged mast.", 4, -19],
   "saffron-tideworks": [10.72, -11.93, 4, "Clinic winch", "The clinic crew fitted a hand wheel over the hoist controls. The cable hangs loose."],
   "cloudbell-conservatory": [18.928, 6.783, 2, "Pressure cabinet", "The two gauges tell the growers which glasshouse line still holds pressure."],
@@ -439,7 +439,7 @@ const crewViews={
   "salt-archive": [14.661, -15.86, -1, "Salt peaks", "Two heaps of salt hide a copy of the register. The battery crew kept its location off the network."],
   "tideglass-works": [-1.221, -16.082, -1, "Half gate", "The crew lower three flasks of drinking water under the stuck gate. Find the rope loop beneath the middle flask."],
   "reedline-conservatory": [-19.737, -11.706, -1, "Reed cuttings", "Three seed heads mark the cuttings the crew saved when the glasshouse went dark."],
-  "opal-viaduct": [-9.916, -16.105, -1, "Broken span", "The gap in the gold rail marks the break. The survey crew still cross below it on foot."],
+  "opal-viaduct": [-9.916, -16.105, -1, "Broken span", "The rail split between the bolts. Follow the bootprints on the van to the path under the arches."],
   "cinder-library": [-10.839, -16.337, -1, "Binders’ stamp", "The gold bookmark points to the page where the binders hid their radio schedule."],
   "saffron-tideworks": [0.279, -20.197, -1, "Clinic case", "The port medics left this mark on the cases they slipped off the automatic hoist."],
   "cloudbell-conservatory": [-22.114, -6.763, -1, "Glass dome", "The gold line marks the last safe fill level before the relay took over the pumps."],
@@ -484,9 +484,9 @@ const outpostViews={
   ],
   "opal-viaduct":[
     {from:"Broken span",name:"Footpath chart",x:4.602,y:0,z:-20.26,yaw:0,
-      clue:"The red footpath on the station chart runs under the arches."},
+      clue:"Trace the red footpath under the arches. The inspectors walked it to reach the rescue cradle."},
     {from:"Span survey",name:"Stranded car",x:14.45,y:0,z:22,yaw:Math.PI+.095,detailHeight:11.5,
-      clue:"A cable hangs from the break. The scanner still plots the car’s path across it."}
+      clue:"Look below the last carriage for the rescue cradle. A cable hangs where the scanner drew a rail."}
   ],
   "salt-archive":[
     {from:"Salt peaks",name:"Paper drawer",x:30.4,y:0,z:-11.41,yaw:0,lowPanel:true,
@@ -629,7 +629,7 @@ const machineLogs={
   "salt-archive": [13.108, 18.192, "Missing record", "One slot is unreadable. The last unscanned register is buried between the salt heaps."],
   "tideglass-works": [18.445, -4.274, "Gate fault", "The AI gripper caught the rope. A brass flask tag hangs from the broken end. The water got through."],
   "reedline-conservatory": [-4.845, 23.038, "Nursery feed", "The main line is dark beyond the break. One amber pulse comes from a portable seed bed."],
-  "opal-viaduct": [-1.701, 8.702, "Span survey", "The white block is the stranded car. The scanner keeps plotting a path across the broken track."],
+  "opal-viaduct": [-1.701, 8.702, "Span survey", "The scanner drew a blue joint across the break. No bolts hold it. The white car is still stranded."],
   "cinder-library": [17.669, 7.108, "Index fault", "The relay counted four volumes. The binders kept the bookmarked copy off the shelf."],
   "saffron-tideworks": [17.226, 5.33, "Hoist hold", "The cable stopped above a clinic case. A medic has taken the controls at the hand wheel."],
   "cloudbell-conservatory": [22.446, -1.845, "Pressure spike", "A sharp peak follows each seal check. The growers prop one petal open to vent the glasshouse."],

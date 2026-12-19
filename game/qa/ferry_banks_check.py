@@ -417,10 +417,11 @@ def inspect(browser, url, output, width, stop):
         expect(clue).to_contain_text('below the half-raised gate')
         expect(clue).to_contain_text('gold drop seal')
     if stop['name'] == 'Footpath chart':
-        expect(clue).to_contain_text('red footpath')
+        expect(clue).to_contain_text('red footpath under the arches')
+        expect(clue).to_contain_text('rescue cradle')
     if stop['name'] == 'Stranded car':
-        expect(clue).to_contain_text('cable hangs from the break')
-        expect(clue).to_contain_text('scanner still plots')
+        expect(clue).to_contain_text('last carriage for the rescue cradle')
+        expect(clue).to_contain_text('cable hangs where the scanner drew a rail')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     travel = page.evaluate(WALK)
     assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise'] - height) < 1e-6

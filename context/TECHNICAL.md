@@ -27,6 +27,27 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Splice checks
+
+For [Opal Viaduct](../game/verification/arda-worlds/splice/README.md) use the [two-build setup](#pinwheel-checks) with Fourfold (`2b46206b`) at `.local-check/old` and Splice at `.local-check/review`. Use separate profiles on 6101 and 6103. From the Splice root with .NET 10 SDK, Python 3.10+, Chrome, Playwright and Pillow installed, run
+
+```powershell
+$report = '.local-check/splice-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/OpalArrivals/run.py before .local-check/old "$report/native" Fourfold
+python game/qa/OpalArrivals/run.py after .local-check/review "$report/native" Splice
+python -B game/qa/splice_check.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/splice_views.py $old $new "$report/views"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world opal-viaduct
+python game/qa/opal_span_check.py $old $new "$report/fixtures"
+python game/qa/opal_winch_check.py $old $new "$report/winch"
+python game/qa/coil_start_check.py $old $new "$report/starts" --opal --retained
+python game/qa/sidelight_timings.py $old $new "$report/timing.json" --splice
+```
+
+The default start check tests the original repair and expects the earlier lead pair to be visible. Both of these releases already shelter it. `--retained` requires identical spawns and primary poses, visible controls with cleared depth, hidden lead seats, and unchanged masks in the remaining 126 standing directions. Compare [native checks](../game/qa/OpalArrivals/README.md) with BotNavigationChecks `--opal-return`, `--opal-sight` and `--opal-encounters` for each publication. Use `--moving-sight opal-viaduct` and `--opal-timing` on the pair. Preserve the 1× and 2× van and scanner views and the 11.5 m inspection height at Stranded car.
+
 ### Fourfold checks
 
 [Rosevault](../game/verification/arda-worlds/fourfold/README.md) uses `yerevan`. Keep the complete brass key on both the high radio panel and the low red chest. The 2× Station clock guide crouches and crops the upper key. The keyway stays inside the relay dial. The sorter holds the loose fourth petal away from the other three. Geometry is in `fourfold.js`, `chime.js` and `platform-barriers.js` under the map's asset directory.
