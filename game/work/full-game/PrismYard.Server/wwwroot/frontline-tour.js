@@ -372,9 +372,13 @@ export function platformViews(world,scene,relay,reverse){
     [1,[.0125,6.2],[1.6,14.2],"Departure board",reverse
       ?"The sorter crossed out the fourth pulse. The porters still use 04 and 17 as call signs."
       :"The brass clock reads four. Find the short fourth pulse beside the reels. The porters answer to 04 and 17."],
-    [6,[-1,11],[-1,18],"Points levers","The handles are set by hand. One track still leads out of the station."],
+    [6,[-1,11],[-1,18],"Points levers",reverse
+      ?"Striped clamps hold the levers. A blue reader fills each socket where the brass keys used to turn."
+      :"The porters wired the points by hand. Find the twin peaks on the red keys. Their letters carry the same mark."],
     [2,[-5.1,5.5],[-5.1,13.5],"Left luggage","A paper tag marks the case with spare radio parts."],
-    [0,[-7.7,0],[-6.1,8],"Platform 02","The last ticket is still in the slot. Follow the amber lamps to the track."],
+    [0,[-7.7,0],[-6.1,8],"Platform 02",reverse
+      ?"The sorter reads a barcode through the fold. Four holes in the ticket still show beneath the letter."
+      :"The porters tucked a letter over the last ticket. The wax seal matches the peaks on the lever keys."],
     [3,[-1.4,-7.7],[-1.4,.3],"Ticket punch",reverse
       ?"The scanner crossed out the fourth hole. A blue line cuts through the ticket code."
       :"Look for the ridge stamp from the luggage desk. Light shines through the fourth hole in the ticket."],

@@ -15,7 +15,7 @@ RENDER = """({pose, zoom, first, count, readback}) => {
   view.exploreMagnified=zoom===2;
   const frame={...pose, id:'sidelight-camera', crouching:zoom===2};
   // Close-ups can submit faster than the clock resolution. Synchronise
-  // both builds to a single pixel in the Switchyard measurement.
+  // both builds to a single pixel when readback is enabled.
   const pixel=readback?new Uint8Array(4):null;
   const samples=[];
   for(let i=first;i<first+count;i++){
@@ -34,13 +34,16 @@ RENDER = """({pose, zoom, first, count, readback}) => {
 }"""
 
 
-def measure(before_url, after_url, target, switchyard=False):
+def measure(before_url, after_url, target, switchyard=False, lastpost=False):
     if switchyard:
         from flagman_check import CAMERAS as cameras, GEOMETRY as geometry
         world, weather = 'depot', 'ash'
     else:
         cameras, geometry = CAMERAS, WAYBILL_GEOMETRY
         world, weather = 'yerevan', 'dust'
+    if lastpost:
+        from lastpost_check import CAMERAS as cameras
+    readback = switchyard or lastpost
     setup = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         pages = [browser.new_page() for _ in range(2)]
@@ -56,13 +59,13 @@ def measure(before_url, after_url, target, switchyard=False):
             assert all(pose[k] == info[1]['poses'][name][k] for k in ('x', 'y', 'z', 'yaw'))
             for zoom in (1, 2):
                 for page in pages:
-                    page.evaluate(RENDER, dict(pose=pose, zoom=zoom, first=-4, count=4, readback=switchyard))
+                    page.evaluate(RENDER, dict(pose=pose, zoom=zoom, first=-4, count=4, readback=readback))
                 # Each edition leads two blocks. Both see identical timestamps.
                 values = [[], []]
                 for i in range(4):
                     for edition in ((0, 1) if i % 2 == 0 else (1, 0)):
                         samples = pages[edition].evaluate(
-                            RENDER, dict(pose=pose, zoom=zoom, first=i*6, count=6, readback=switchyard))
+                            RENDER, dict(pose=pose, zoom=zoom, first=i*6, count=6, readback=readback))
                         values[edition].extend(samples)
                 results.append(dict(stop=name, zoom=zoom, beforeMs=values[0], afterMs=values[1]))
         stats = {}
@@ -71,7 +74,7 @@ def measure(before_url, after_url, target, switchyard=False):
             assert len(values) == 192 and min(values) > 0
             stats[edition] = dict(samples=len(values), median=round(statistics.median(values), 3),
                                   p95=round(values[182], 3))
-        sync = 'WebGL finish and one-pixel readback' if switchyard else 'WebGL finish'
+        sync = 'WebGL finish and one-pixel readback' if readback else 'WebGL finish'
         write(target, dict(browser=browser.version, before=info[0]['revision'], after=info[1]['revision'],
                            method='800 × 450 High, empty inspection view. Four warmup frames per pose. '
                                   'Four six-frame blocks with alternating lead, slight yaw movement, '
@@ -86,6 +89,8 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('report', type=Path)
-    parser.add_argument('--switchyard', action='store_true')
+    views = parser.add_mutually_exclusive_group()
+    views.add_argument('--switchyard', action='store_true')
+    views.add_argument('--lastpost', action='store_true')
     args = parser.parse_args()
-    measure(args.before_url, args.after_url, args.report, args.switchyard)
+    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost)

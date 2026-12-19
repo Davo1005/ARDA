@@ -150,6 +150,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Flagman](../game/verification/arda-worlds/flagman/README.md) tells the last tram story on two existing Switchyard drawers. The optional interlock loop leaves the main crossing and the crew and machine walks intact. Keep the reader collision from Turnback. [The moving check](../game/verification/arda-worlds/flagman/step.html) shows that the 360 mm block holds at spawn and releases on the first eastward step. At 432 mm, a brief flash on the small display precedes two blank ticks. Preserve the smoothing preference while the team checks edge sampling.
 
+[Lastpost](../game/verification/arda-worlds/lastpost/README.md) uses the same crest on Rosevault’s lever keys and the last letter at Platform 02. The sorter seals the handles and reads the same letter on the opposite face. Preserve the station sequence and both fitted edges. A delayed or omitted C1 update can shift [continuous sight](../game/verification/arda-worlds/lastpost/step.html) by two ticks while the native hits remain identical. Keep the existing presentation and shot rules pending a full room snapshot comparison.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

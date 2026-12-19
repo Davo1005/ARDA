@@ -1,0 +1,496 @@
+{
+  "release": "Flagman",
+  "world": "Rosevault",
+  "revision": "5ce8aa0256d8971985ffb27174743cb372292e0b8322b72f3f8ff5f0cb4a7d29",
+  "serverSha256": "13f43beeadb30ebfd54351daefe5829cb1a96aabdd7588cdb0e3b4388c3eb3f9",
+  "publication": {
+    "fileCount": 2654,
+    "manifestSha256": "14a7adc96b2e8a5590aaa65e74fefab8a7cd216cd60b5fcc0a3d21cd396a1917",
+    "format": "UTF-8, every relative path in ordinal order, tab, lowercase SHA-256 of file, LF"
+  },
+  "framesFile": "before-c1-delivery-frames.json.gz",
+  "uncompressedSha256": "5235118ce9fe92c8437d3253448c40fe3301a4fe79fa05069247537a105245e5",
+  "frames": 248,
+  "nativeShots": 1400,
+  "actualRecipientAndDamage": {
+    "a3/50": 752,
+    "miss/0": 636,
+    "c1/50": 12
+  },
+  "independentOccupiedCentreShots": {
+    "a3": 248
+  },
+  "signedSidelightDifferences": {
+    "frames": 0,
+    "staticControls": 0
+  },
+  "signedSidelightFramesSha256": "bc1e141b743624c55b92de8349f834f71acd235fddd3b2d47580a997869d67fe",
+  "timing": {
+    "moduleSha256": "d19092d37d20201c9e8c978f9691a97258dc12c8877ae0364fce86dd66edc1b2",
+    "frequencyHz": {
+      "native": 60,
+      "snapshots": 20,
+      "display": 60
+    },
+    "alterations": "The snapshot sampled at the selected native tick is delivered two display ticks later, or independently omitted. Every other snapshot keeps its original arrival tick. Only remote C1 is disturbed. Omission retains the player object and lets its actual client interpolation run.",
+    "selectedSourceTicks": {
+      "standingC5": 9,
+      "crouchedC5Left": 6,
+      "crouchedC5Right": 3
+    },
+    "displayArrays": {
+      "ideal": "renderActors",
+      "delayed": "delayedActors",
+      "omitted": "omittedActors"
+    },
+    "age": "sourceAgeTicks is measured from the native state captured. ticksSinceArrival is measured from the most recent real observe call. Render ticks last 1/60 s. Observe is called at arrival wall time using the original source pose. The next regularly scheduled C1 snapshot arrives one tick after the delayed snapshot."
+  },
+  "routes": {
+    "completeTracks": 32,
+    "positionSamples": 12354,
+    "allXYZSha256": "86689b8627bc90a48289bd2219ad67e9b0d6921986a1bd7239843f0cc83da573",
+    "legacyXZSha256": "43632d63d8e49c8b3f29e6fe0af2589f8bfdfc010d90b324d940e41941e5f75e",
+    "allXZMatchBobbin": true,
+    "sidelightRouteFieldsMatched": {
+      "views": true,
+      "protections": true,
+      "contacts": true,
+      "doorReturns": true,
+      "trips": true,
+      "bots": true
+    },
+    "signedTeamStanceTrips": 4,
+    "signedStationWalks": 8,
+    "patrolTurns": {
+      "cyan": 53,
+      "amber": 53
+    }
+  },
+  "series": [
+    {
+      "side": "left",
+      "posture": "SS",
+      "selectedC1SourceTick": 9,
+      "delayedArrivalTick": 11,
+      "nextOnTimeSnapshotTick": 12,
+      "stats": {
+        "delayed": {
+          "maxDisplayXDifferenceM": 0.125,
+          "positionDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "gaitDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "positionRejoinsIdealAtTick": 15,
+          "gaitRejoinsIdealAtTick": 18
+        },
+        "omitted": {
+          "maxDisplayXDifferenceM": 0.1875,
+          "positionDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "gaitDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "positionRejoinsIdealAtTick": 15,
+          "gaitRejoinsIdealAtTick": 18
+        }
+      }
+    },
+    {
+      "side": "left",
+      "posture": "SC",
+      "selectedC1SourceTick": 9,
+      "delayedArrivalTick": 11,
+      "nextOnTimeSnapshotTick": 12,
+      "stats": {
+        "delayed": {
+          "maxDisplayXDifferenceM": 0.125,
+          "positionDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "gaitDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "positionRejoinsIdealAtTick": 15,
+          "gaitRejoinsIdealAtTick": 18
+        },
+        "omitted": {
+          "maxDisplayXDifferenceM": 0.1875,
+          "positionDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "gaitDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "positionRejoinsIdealAtTick": 15,
+          "gaitRejoinsIdealAtTick": 18
+        }
+      }
+    },
+    {
+      "side": "left",
+      "posture": "CS",
+      "selectedC1SourceTick": 6,
+      "delayedArrivalTick": 8,
+      "nextOnTimeSnapshotTick": 9,
+      "stats": {
+        "delayed": {
+          "maxDisplayXDifferenceM": 0.075,
+          "positionDifferenceTicks": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "gaitDifferenceTicks": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "positionRejoinsIdealAtTick": 12,
+          "gaitRejoinsIdealAtTick": 15
+        },
+        "omitted": {
+          "maxDisplayXDifferenceM": 0.1125,
+          "positionDifferenceTicks": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "gaitDifferenceTicks": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "positionRejoinsIdealAtTick": 12,
+          "gaitRejoinsIdealAtTick": 15
+        }
+      }
+    },
+    {
+      "side": "left",
+      "posture": "CC",
+      "selectedC1SourceTick": 6,
+      "delayedArrivalTick": 8,
+      "nextOnTimeSnapshotTick": 9,
+      "stats": {
+        "delayed": {
+          "maxDisplayXDifferenceM": 0.075,
+          "positionDifferenceTicks": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "gaitDifferenceTicks": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "positionRejoinsIdealAtTick": 12,
+          "gaitRejoinsIdealAtTick": 15
+        },
+        "omitted": {
+          "maxDisplayXDifferenceM": 0.1125,
+          "positionDifferenceTicks": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "gaitDifferenceTicks": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "positionRejoinsIdealAtTick": 12,
+          "gaitRejoinsIdealAtTick": 15
+        }
+      }
+    },
+    {
+      "side": "right",
+      "posture": "SS",
+      "selectedC1SourceTick": 9,
+      "delayedArrivalTick": 11,
+      "nextOnTimeSnapshotTick": 12,
+      "stats": {
+        "delayed": {
+          "maxDisplayXDifferenceM": 0.125,
+          "positionDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "gaitDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "positionRejoinsIdealAtTick": 15,
+          "gaitRejoinsIdealAtTick": 18
+        },
+        "omitted": {
+          "maxDisplayXDifferenceM": 0.1875,
+          "positionDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "gaitDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "positionRejoinsIdealAtTick": 15,
+          "gaitRejoinsIdealAtTick": 18
+        }
+      }
+    },
+    {
+      "side": "right",
+      "posture": "SC",
+      "selectedC1SourceTick": 9,
+      "delayedArrivalTick": 11,
+      "nextOnTimeSnapshotTick": 12,
+      "stats": {
+        "delayed": {
+          "maxDisplayXDifferenceM": 0.125,
+          "positionDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "gaitDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "positionRejoinsIdealAtTick": 15,
+          "gaitRejoinsIdealAtTick": 18
+        },
+        "omitted": {
+          "maxDisplayXDifferenceM": 0.1875,
+          "positionDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "gaitDifferenceTicks": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "positionRejoinsIdealAtTick": 15,
+          "gaitRejoinsIdealAtTick": 18
+        }
+      }
+    },
+    {
+      "side": "right",
+      "posture": "CS",
+      "selectedC1SourceTick": 3,
+      "delayedArrivalTick": 5,
+      "nextOnTimeSnapshotTick": 6,
+      "stats": {
+        "delayed": {
+          "maxDisplayXDifferenceM": 0.025,
+          "positionDifferenceTicks": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaitDifferenceTicks": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "positionRejoinsIdealAtTick": 9,
+          "gaitRejoinsIdealAtTick": 12
+        },
+        "omitted": {
+          "maxDisplayXDifferenceM": 0.0375,
+          "positionDifferenceTicks": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaitDifferenceTicks": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "positionRejoinsIdealAtTick": 9,
+          "gaitRejoinsIdealAtTick": 12
+        }
+      }
+    },
+    {
+      "side": "right",
+      "posture": "CC",
+      "selectedC1SourceTick": 3,
+      "delayedArrivalTick": 5,
+      "nextOnTimeSnapshotTick": 6,
+      "stats": {
+        "delayed": {
+          "maxDisplayXDifferenceM": 0.025,
+          "positionDifferenceTicks": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaitDifferenceTicks": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "positionRejoinsIdealAtTick": 9,
+          "gaitRejoinsIdealAtTick": 12
+        },
+        "omitted": {
+          "maxDisplayXDifferenceM": 0.0375,
+          "positionDifferenceTicks": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaitDifferenceTicks": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "positionRejoinsIdealAtTick": 9,
+          "gaitRejoinsIdealAtTick": 12
+        }
+      }
+    }
+  ],
+  "scope": "One selected C1 update per walk, three independent presentations of the same native state. Deterministic local arrival times at 60 Hz, 20 Hz authoritative snapshots. Native shots fire once per sampled pose/roster, independently of presentation. First visible pixels and first sustained natural colour are measured by the renderer fixture."
+}

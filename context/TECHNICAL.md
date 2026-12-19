@@ -27,6 +27,36 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Lastpost checks
+
+[Rosevault](../game/verification/arda-worlds/lastpost/README.md) uses the saved key `yerevan`. Its levers and mail slot occupy the existing `frontline-screen-6` and `frontline-screen-0` in `assets/worlds/yerevan/platform-barriers.js`. The clues in `frontline-tour.js` follow the same cameras in both directions. Only this map revision changed.
+
+Follow the [Waybill setup](#waybill-checks) with Flagman (`7f8f14e0`) published into `.local-check/old` and Lastpost into `.local-check/review`. Serve those games with isolated test profiles on ports 6101 and 6103. Use .NET 10 SDK, Python 3, Node 22.13 or newer, Chrome, Playwright and Pillow. Run from the Lastpost checkout.
+
+```powershell
+$report = '.local-check/lastpost-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/RosevaultDelivery/run.py before .local-check/old $report Flagman
+python game/qa/RosevaultDelivery/run.py after .local-check/review $report Lastpost
+python game/verification/arda-worlds/lastpost/source/run.py "$report/views" $old "$report/sealed/before-c1-delivery-frames.json.gz" $new "$report/sealed/after-c1-delivery-frames.json.gz"
+python game/qa/lastpost_check.py $old $new "$report/stamps"
+python game/qa/sidelight_check.py $old $new "$report/gates"
+python game/qa/rosevault_signal_check.py $old $new "$report/boards" --bobbin
+python game/qa/platform_tour_check.py $new "$report/panels"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-times.json" --lastpost
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --waybill-damage --retained .local-check/old .local-check/review "$report/waybill-damage.json"
+dotnet $runner --rosevault-room-damage --west-approach .local-check/old .local-check/review "$report/west.json"
+dotnet $runner --rosevault-return .local-check/review "$report/rosevault-return.json"
+dotnet $runner --rosevault-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight yerevan .local-check/old .local-check/review "$report/sight.json"
+```
+
+The [delivery fixture](../game/qa/RosevaultDelivery/README.md) exercises the published client’s RivalMotion with one C1 update delivered two render ticks late or omitted. C5 holds position and aims at A7. The nearer A3 takes the hit. Open [the interactive comparison](../game/verification/arda-worlds/lastpost/step.html) locally to inspect the first and continuous colour ticks at each display size. The [station album](../game/verification/arda-worlds/lastpost/index.html) includes all 24 crossings.
+
 ### Flagman checks
 
 [Switchyard](../game/verification/arda-worlds/flagman/README.md) keeps the key `depot`. The two drawer meshes inherit the east service benches in `assets/depot/semaphore.js`. The four low views in `frontline-tour.js` start and end at Tram interlock. Only the depot revision changed.

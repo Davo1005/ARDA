@@ -62,12 +62,38 @@ function digit(p,value,x,y,w,h,colour){
   }
 }
 
-function ticket(p,x,y,w,h){
-  const {strip,stamp}=p;
-  stamp(paper,.428,x,y+2,x+2,y,x+w,y+2,x+w,y+h,x,y+h);
-  strip(paint,.43,x+1,y+h*.6,w-2,h*.17);
-  strip(brass,.43,x+2,y+h*.38,w-4,1.3);
-  for(let i=0;i<4;i++)strip(black,.432,x+w*(.1+.22*i),y+2,w*.09,1.6);
+// The mail rides behind the last punched ticket. Match the seal to the
+// round brass key on the turnout. Keep the bottom perforations exposed.
+function lastLetter({strip,stamp,stroke,disk},side){
+  const manual=side<0,seal=manual?scarlet:ice;
+  strip(paper,.426,64,46,17,20);
+  for(let i=0;i<4;i++)strip(black,.429,65.7+3.72*i,47.2,1.48,1.9);
+  for(let x=64.6;x<81;x+=2)strip(paint,.428,x,50.5,1.2,.42);
+  stamp(black,.43,61,52,83.5,52,83.5,69,61,69);
+  strip(wire,.432,61.6,53,21.3,15.3);
+  for(const s of [-1,1]){
+    const edge=72.25+s*10.15;
+    stroke(brass,.434,.7,edge,53.7,72.25,62.5);
+    stroke(jade,.435,1,edge,67.5,72.25,58.8);
+  }
+  if(manual){
+    stamp(enamel,.436,62.6,67.7,72.25,59.8,81.9,67.7);
+    disk(brass,.438,72.25,60,4.35,16);
+    disk(seal,.44,72.25,60,3.55,16);
+    stamp(wire,.442,70.6,59,71.8,61.9,73.2,59);
+    stamp(wire,.443,72.3,59,73.2,61,74,59);
+    for(let i=0;i<3;i++)strip(scarlet,.44,63+i*1.8,54.4,1,.9);
+  }else{
+    strip(black,.438,65,56,14.5,9);
+    for(const [x,w] of [[66,1],[68,.5],[69,2],[72,1],[74,2.4],[77,1.5]])
+      strip(wire,.44,x,57,w,7);
+    strip(seal,.442,59.7,59.8,26,1);
+    for(const s of [-1,1])stroke(signal,.444,1.2,80,58,86,58+s*4.5);
+  }
+  for(const x of [60,86]){
+    strip(metal,.421,x,70,3,4);
+    strip(manual?signal:ice,.424,x+.6,70.8,1.8,2.4);
+  }
 }
 
 function splice(p,x,y,points){
@@ -91,7 +117,7 @@ function platformNumber(p,side){
   casework(55,33,39,54,scarlet);
   strip(black,.414,59,59,31,17);
   strip(side===1?metal:brass,.417,61,60,27,3);
-  ticket(p,64,45,17,21);
+  lastLetter(p,side);
   strip(black,.415,60,39,28,3);
   stamp(wire,.423,83,48,89,53,87,56,81,51);
 }
@@ -311,6 +337,49 @@ function opticalGate(p,side){
   for(let i=0;i<5;i++)strip(i===3?signal:manual?enamel:ice,.42,65+i*3.96,81,2.4,i===3?1.1:2.5);
 }
 
+// A notched brass collar turns with each handle. A service clamp locks
+// both handles on the far face, where the reader replaces the crest.
+function switchKey({strip,stroke,stamp,disk},x,tip,manual){
+  const sense=Math.sign(tip-x);
+  for(const s of [-1,1]){
+    strip(iron,.411,x+s*5.5-.55,52,1.1,24);
+    for(let y=55;y<=75;y+=5)strip(metal,.413,x+s*6.9-1,y,2,.66);
+    disk(brass,.408,x+s*15,80,1.25,8);
+    stroke(black,.411,.45,x+s*15-.55,79.5,x+s*15+.55,80.5);
+  }
+  disk(black,.419,x,47,9,20);
+  disk(manual?brass:metal,.421,x,47,8,20);
+  disk(iron,.423,x,47,6.8,18);
+  for(let i=0;i<8;i++){
+    const a=Math.PI*i/4;
+    disk(metal,.425,x+4.72*Math.cos(a),47+5.65*Math.sin(a),.73,6);
+  }
+  stroke(wire,.419,.67,x+.65,54,tip,68);
+  for(const dx of [-4.5,4.5])strip(brass,.425,tip+dx-.35,68.7,.7,6.6);
+  if(manual){
+    disk(scarlet,.428,x,47,4.4,16);
+    stamp(wire,.43,x-3,45.8,x-.9,49.4,x+1.2,45.8);
+    stamp(wire,.431,x+.2,45.8,x+1.55,48.3,x+2.9,45.8);
+    // The porters looped wire between the pivot and a pair of binding posts.
+    const binding=x-sense*13;
+    stroke(copper,.424,1.18,x-sense*6.4,45,binding,49);
+    stroke(copper,.424,1.18,binding,49,binding,62);
+    for(const y of [49,62]){
+      disk(black,.425,binding,y,3);
+      disk(brass,.427,binding,y,2);
+      disk(signal,.43,binding,y,.9,8);
+    }
+  }else{
+    disk(black,.427,x,47,4.42,14);
+    disk(ice,.429,x,47,3.5,14);
+    strip(black,.432,x-.72,44.4,1.44,5.2);
+    strip(black,.425,x-11,56,22,8);
+    strip(metal,.427,x-10.5,57,21,6);
+    for(let i=0;i<5;i++)stroke(black,.429,1.9,x-10+4*i,57,x-7.4+4*i,63);
+    strip(signal,.431,x-12,59.25,24,1.5);
+  }
+}
+
 function points(p,side){
   const {casework,strip,stroke,disk}=p;
   for(const x of [6,54]){
@@ -322,6 +391,7 @@ function points(p,side){
     strip(black,.42,tip-6,68,12,8);
     strip(x===6?paper:wire,.423,tip-5,72,10,3);
     strip(x===6?ice:signal,.417,x+28,39,6,3);
+    switchKey(p,u,tip,side<0);
   }
 }
 

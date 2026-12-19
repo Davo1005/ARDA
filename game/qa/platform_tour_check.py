@@ -96,7 +96,11 @@ def inspect(browser, url, output, width):
             assert travel['clearance'] >= .45 and travel['metres'] > .999 and abs(travel['rise']) < 1e-6, (name, travel)
             record = dict(name=name, reverse=reverse, pose=frame, travel=travel)
             suffix = ('return' if reverse else 'first') + '-' + str(width)
-            label = {'Departure board': 'board', 'Ticket punch': 'ticket', 'Optical gate': 'lens'}.get(name)
+            label = {'Departure board': 'board', 'Ticket punch': 'ticket', 'Optical gate': 'lens',
+                     'Points levers': 'points', 'Platform 02': 'letter'}.get(name)
+            if name in ('Points levers', 'Platform 02'):
+                expect(clue).to_contain_text(('clamps' if reverse else 'keys') if name == 'Points levers'
+                                             else ('barcode' if reverse else 'wax seal'))
             if label:
                 record['clue'] = clue.inner_text()
                 record['photo'] = f'{label}-{suffix}.jpg'
