@@ -372,7 +372,11 @@ export function platformViews(world,scene,relay,reverse){
       "Blue eyes replace the wheels. Red jaws close around the letter as a beam reads the fold.");
     const bars=stop("Kite scan",-5.5,16.5,Math.PI,
       "The sorter split the kite into four triangles. Two crossed codes take the place of the spools.");
-    const circuit=[crane,wind,kite,ribbon,jaws,bars,sorter,cut];
+    const canopy=stop("Paper umbrella",-1.375,-7.4,0,
+      "The umbrella makers sheltered a letter beneath the red folds. Look for the gold seal above the curved handle.");
+    const ribs=stop("Rib scan",-1.375,.4,Math.PI,
+      "The sorter pulled out one gold panel. Follow the blue beam to the jaws holding the letter.");
+    const circuit=[crane,wind,canopy,ribs,kite,ribbon,jaws,bars,sorter,cut];
     return [relay,...(reverse ? circuit.reverse() : circuit)];
   }
   if(world==="stockholm")return [

@@ -156,6 +156,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Twinfare](../game/verification/arda-worlds/twinfare/README.md) closes a half-millimetre visual seam beside the Switchyard reader with a short steel plate inside the existing cover. Keep the two ticket stops between Hand switch and Flag locker. The isolated flash disappeared with both smoothing settings. Keep the player's current choice. The early hit before first visible colour remains open. Use the [fixed-step fixture](../game/qa/SwitchyardStep/README.md) to separate intentional movement from scheduling delays when comparing releases.
 
+[Hemside](../game/verification/arda-worlds/hemside/README.md) keeps Coil Market’s existing return locker. The four faint pixels at tick 14 come from a view around its recessed edge. Increasing internal width to 450 columns made five previously hidden duel starts visible and lost 39 previously positive westward samples. Keep the rendering defaults and audio settings. The reliefs on the middle locker show the same umbrella before and after scanning. Preserve the order of the two stops in both directions.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

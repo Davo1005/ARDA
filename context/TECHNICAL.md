@@ -27,6 +27,37 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Hemside checks
+
+[Coil Market](../game/verification/arda-worlds/hemside/README.md) keeps the key `tokyo`. The umbrella fits `frontline-screen-2` at (−1.375, −3.5) in `assets/worlds/tokyo/postmark.js`. The two low views in `frontline-tour.js` use the original walkable ground. The westward visibility test starts behind the separate return locker, `frontline-screen-4`. A longer walk brings the middle locker into the line of fire.
+
+Use [the two-build setup](#pinwheel-checks) with Twinfare (`9d322f63`) as the earlier publication and Hemside as the candidate. Use isolated profiles on 6101 and 6103. Run from the Hemside root with .NET 10 SDK, Node 22.13 or later, Python 3, Pillow, Playwright and Chrome. [Native replay instructions](../game/verification/arda-worlds/hemside/native/README.md) include the 45-tick extension and the extra Foldline reference at commit `5c79b0fd`. The commands below use the archived poses for the visual replay.
+
+```powershell
+$report = '.local-check/hemside-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$proof = 'game/verification/arda-worlds/hemside'
+$revision = (Get-Content "$proof/before-coil-foot.json" -Raw | ConvertFrom-Json).revision
+python -B "$proof/source/run.py" "$report/views" $old $new "$proof/inputs"
+python -B "$proof/widths.py" $old "$report/widths"
+python game/qa/coil_corner_check.py $old $new "$report/corner.json" --baseline-revision $revision
+python game/qa/pinwheel_check.py $old $new "$report/panels" --world tokyo
+python game/qa/hemside_check.py $old $new "$report/relief"
+python game/qa/foldline_check.py $old $new "$report/stamps"
+python game/qa/coil_check.py $old $new "$report/equipment"
+python game/qa/sidelight_timings.py $old $new "$report/inspection.json" --hemside
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --coil-return .local-check/review "$report/coil-return.json"
+dotnet $runner --coil-sight .local-check/review "$report/cover-approaches.json"
+dotnet $runner --coil-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight tokyo .local-check/old .local-check/review "$report/sight.json"
+```
+
+Open the [photo album](../game/verification/arda-worlds/hemside/index.html) and [46-tick viewer](../game/verification/arda-worlds/hemside/step.html) directly from a local checkout. Switch between the two 360 × 204 settings before comparing the desktop view. The separate width experiment changes only an isolated test page.
+
 ### Twinfare checks
 
 [Switchyard](../game/verification/arda-worlds/twinfare/README.md) uses the key `depot`. The west ticket drawers are in `assets/depot/semaphore.js`. The steel strip in `assets/depot/scene.js` bridges the gantry and the eastern reader. The two optional low views are in `frontline-tour.js`. Collision, player movement and sound settings are unchanged.

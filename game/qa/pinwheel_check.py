@@ -46,12 +46,14 @@ CIRCUITS = {
     'tokyo': dict(
         name='Coil Market', start='Courier lockers', end='Locker bank', advance='Survey array',
         stops={'Paper crane': (.05, -17.55), 'Pinwheel': (-3.78, -21.5),
+               'Paper umbrella': (-1.375, -7.4), 'Rib scan': (-1.375, .4),
                'Kite doors': (-5.5, 8.5), 'Red ribbon': (3.125, 2.5),
                'Mail clamp': (3.125, 10.5), 'Kite scan': (-5.5, 16.5),
                'Wing scan': (.05, -25.45), 'Missing blade': (4.03, -21.5)},
-        tags=['crane', 'west', 'kites', 'ribbon', 'cut', 'teeth', 'sorter', 'east'],
+        tags=['crane', 'west', 'umbrella', 'ribs', 'kites', 'ribbon', 'cut', 'teeth', 'sorter', 'east'],
         postcards=['Pinwheel', 'Missing blade'], extra_postcards=['Red ribbon', 'Kite scan'],
-        low=['Paper crane', 'Pinwheel', 'Kite doors', 'Red ribbon', 'Mail clamp',
+        market_pair=['Paper umbrella', 'Rib scan'],
+        low=['Paper crane', 'Pinwheel', 'Paper umbrella', 'Rib scan', 'Kite doors', 'Red ribbon', 'Mail clamp',
              'Kite scan', 'Wing scan', 'Missing blade']),
     'harbor': dict(
         name='Breakwater', start='Life ring locker', end='Life ring', advance='Charge bank',
@@ -65,7 +67,10 @@ CIRCUITS = {
 def inspect(browser, url, output, width, world):
     circuit = CIRCUITS[world]
     stops = circuit['stops']
-    extra = circuit.get('extra_postcards', [])
+    postcard_pairs = [circuit['postcards']]
+    for optional in ('extra_postcards', 'market_pair'):
+        if optional in circuit:
+            postcard_pairs.append(circuit[optional])
     postcards = 0
     touch = width == 320
     page = browser.new_page(viewport={'width':width, 'height':568 if touch else 790},
@@ -122,9 +127,9 @@ def inspect(browser, url, output, width, world):
             detail = pose(True)
             assert detail['crouch'] == (name in circuit['low'])
             assert abs(detail['y'] - circuit.get('detail_heights', {}).get(name, height)) < 1e-6
-            if name in extra:
+            if name in stops:
                 record['clue'] = clue.inner_text()
-            if name == circuit['postcards'][int(reverse)] or (extra and name == extra[int(reverse)]):
+            if any(name == pair[int(reverse)] for pair in postcard_pairs):
                 postcards += 1
                 record['photo'] = f'visit-{circuit["tags"][list(stops).index(name)]}-{width}.jpg'
                 page.screenshot(path=output / record['photo'], quality=93)
@@ -193,7 +198,7 @@ def pictures(browser, before, after, output, world):
                 page.evaluate('()=>{view.depot=null}')
             for tag, cam in zip(circuit['tags'], cameras):
                 for zoom in [False, True]:
-                    if cam['name'] not in circuit['postcards']:
+                    if cam['name'] not in circuit['postcards'] + circuit.get('market_pair', []):
                         if world == 'rio-de-janeiro':
                             if tag != 'cord' and (not zoom or engine == 'canvas'):
                                 continue

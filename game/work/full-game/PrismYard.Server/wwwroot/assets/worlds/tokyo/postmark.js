@@ -248,6 +248,78 @@ function ribbonBank(m,side){
   }
 }
 
+// The umbrella occupies three recessed drawer panels to the left of the
+// original steel pulls. The highest bamboo knot sits behind the end trim.
+function umbrellaLocker(m,side){
+  const p=plate(m,side,.9,1.85,.65),manual=side<0;
+  for(const y of [.501,.936,1.371]){
+    p.rect(manual?wax:"flSteel",-.101,y,.303,.510,.389);
+    p.rect(manual?enamel:shade,-.101,y,.304,.494,.373);
+  }
+
+  // Each rib bows twice. The paper dips between ribs and rises at the
+  // middle of every scallop. These are sloping faces, even in a side view.
+  const crown=[-.105,1.511,.310];
+  const knees=[[-.301,1.368],[-.246,1.405],[-.180,1.429],[-.106,1.437],
+    [-.035,1.425],[.030,1.400],[.093,1.350]];
+  const tips=[[-.342,1.189],[-.283,1.208],[-.199,1.224],[-.111,1.233],
+    [-.023,1.224],[.061,1.207],[.139,1.185]];
+  function sector(i,offsetX,offsetY,first,second){
+    const point=([x,y],d)=>[x+offsetX,y+offsetY,d];
+    const ridge=(a,b,d)=>point([(a[0]+b[0])/2,(a[1]+b[1])/2],d);
+    const a=point(knees[i],.313),b=point(knees[i+1],.313);
+    const c=point(tips[i],.312),d=point(tips[i+1],.312);
+    const mid=ridge(knees[i],knees[i+1],.307),hem=ridge(tips[i],tips[i+1],.307);
+    hem[1]+=.027;
+    const top=point(crown,.310);
+    p.patch(first,[top,a,mid]);p.patch(second,[top,mid,b]);
+    p.patch(first,[a,c,hem,mid]);p.patch(second,[mid,hem,d,b]);
+    for(const edge of [c,d]){
+      const back=[edge[0],edge[1]-.012,.305];
+      p.patch(oak,[edge,hem,back]);
+    }
+  }
+  for(let i=0;i<6;i++){
+    if(!manual && i===4)continue;
+    const bright=i===4?stamp:i%2?red:"dyLacquer";
+    const folded=i===4?wax:i%2?"dyLacquer":red;
+    sector(i,0,0,manual?bright:"flSteel",manual?folded:enamel);
+  }
+  p.disk(manual?stamp:blue,crown[0],crown[1],.314,.021,8);
+  if(manual){
+    // A ferrule and bent cane project just above the underpainting. The
+    // umbrella maker ties the folded letter to the shaft under the canopy.
+    p.brace(oak,-.106,1.232,-.106,.601,.032,.309);
+    p.rect(stamp,-.106,1.189,.311,.040,.054);
+    const hook=[[-.106,.606],[-.123,.559],[-.166,.535],[-.217,.543],[-.247,.580],[-.250,.622]];
+    for(let i=1;i<hook.length;i++)p.brace(oak,...hook[i-1],...hook[i],.035,.310);
+    p.disk(stamp,-.250,.623,.312,.023,8);
+    for(const [x,y] of tips)p.disk(flap,x,y,.314,.011,6);
+    p.brace(stamp,-.105,1.077,-.205,1.015,.013,.310);
+    envelope(p,-.097,.920,.305,.373,.197,true);
+  }else{
+    // The reader lifts out the same gold fold, intact, and stores it in
+    // the bottom drawer. The letter stops between two opposed steel jaws.
+    sector(4,-.085,-.812,stamp,wax);
+    p.rect(blue,-.020,1.357,.314,.013,.163);
+    for(const x of [-.295,.083]){
+      p.rect("flSteel",x,1.133,.307,.075,.050);
+      p.rect(blue,x,1.131,.309,.046,.021);
+    }
+    p.rect(blue,-.106,1.154,.313,.391,.012);
+    p.rect("flSteel",-.113,.363,.309,.280,.032);
+    envelope(p,-.103,.902,.305,.312,.167,true);
+    for(const s of [-1,1]){
+      const x=-.103+s*.182;
+      p.rect("flSteel",x,.903,.308,.059,.171);
+      for(const y of [.846,.960]){
+        p.brace("flAluminium",x,y,x-s*.047,y+(y>.9?-.018:.018),.031,.312);
+      }
+      p.rect(red,x,.903,.314,.028,.065);
+    }
+  }
+}
+
 function fitPostmark(models,gate){
   const truck=models.find(m=>m.id==="frontline-salvage");
   const array=models.find(m=>m.id==="frontline-foundry");
@@ -256,12 +328,14 @@ function fitPostmark(models,gate){
   printWinderLocker(models.find(m=>m.id==="frontline-screen-4"));
   const kite=models.find(m=>m.id==="frontline-screen-1");
   const ribbon=models.find(m=>m.id==="frontline-screen-3");
+  const umbrella=models.find(m=>m.id==="frontline-screen-2");
   const firstFitting=array.faces.length;
   for(const side of [-1,1]){
     van(truck,side);
     lockers(row,side);
     kiteBank(kite,side);
     ribbonBank(ribbon,side);
+    umbrellaLocker(umbrella,side);
     sorter(array,side);
     mailCarrier(gate,side);
   }

@@ -1064,11 +1064,19 @@ COIL-FOOT compared [31 moving angles and the +410 mm control](../../game/verific
 
 SWITCHYARD-FLICKER passed on both 360 × 204 settings. The [standing comparison](../../game/verification/arda-worlds/twinfare/step.html) shows the original +432 mm flash and the sealed joint. Removing just the joining strip reproduced every one of the 1,152 earlier samples. In the shipped scene, only the 16 small-screen samples at ±432 mm on tick zero changed. The reverse view still shows the opponent. The earlier 360 mm control, both patrols, 32 deck tracks and 68 rail returns match. The [clock check](../../game/verification/arda-worlds/twinfare/switchyard-clock.json) explains the correction to the native fixture. COIL-EDGE is next because its one-frame glimpse can be checked with the same camera and edge tests.
 
+## Hemside · Coil Market
+
+[The shelter and scanner](../../game/verification/arda-worlds/hemside/index.html) show why the umbrella makers kept mail under the red canopy. The reader holds the letter and stores one gold fold in a separate drawer. Both low views sit between Pinwheel and Kite doors in the original circuit. Both directions return to the same view and zoom.
+
+COIL-EDGE compared [46 ticks at the return locker](../../game/verification/arda-worlds/hemside/step.html). At +380 mm on the small display, tick 14 has four faint pixels with smoothing enabled and none with it disabled. The independent solid shapes and denser grids place this glimpse at the recessed edge. Both small views hold colour from tick 16 through 39. The shot reaches the middle locker at tick 36. Keep the original foot, straps, guard and sampling. [All 10,554 distinct native cases](../../game/verification/arda-worlds/hemside/after-comparison.json) retained recipients and damage.
+
+ROSEVAULT-SNAPSHOT is next. Use the distinction between first colour and sustained colour to check how a delayed room update affects a second moving player.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-EDGE | Rendering · Gameplay QA | Use [the measured edge recess](../../game/verification/arda-worlds/foldline/coil-solid.json) to distinguish collision-only edge samples from the real profile. Test whether the single tick 14 glint in the +380 mm crouched duel persists at fixed resolution with smoothing off. Preserve the +410 mm duel, rack guard, low lip, crossings and both patrols. |
-| SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | ROSEVAULT-SNAPSHOT | Gameplay QA · Rendering | Compare [the isolated C1 delay](../../game/verification/arda-worlds/lastpost/step.html) with a delayed complete snapshot in a local room. Move a second actor during the gap. Retain all recipients and separate the first colour from continuous sight. Keep the signed station walk and both board bindings. |
+| SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | SWITCHYARD-FIRST-HIT | Gameplay QA · Rendering | Use the [sealed seam](../../game/verification/arda-worlds/twinfare/step.html) as the baseline. Compare the visible character silhouette and the server target cylinder on ticks 0–3 at +378 and +432 mm. Identify which parts extend beyond the model from each end of the track. Keep hit recipients, the blocked 360 mm start and the new steel strip. |
+| COIL-READABILITY | Rendering · Gameplay QA | On a handset measure the actual edge of the crouched model at +380, +430 and +432 mm. Compare visibility at ticks 12–17 and frame times with the [desktop reference](../../game/verification/arda-worlds/hemside/step.html). Preserve the +410 mm control, all 31 signed starts and earlier positive samples. The 450-column trial lost 39 previously positive frames. |
