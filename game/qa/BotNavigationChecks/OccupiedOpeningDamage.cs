@@ -5,7 +5,8 @@ internal static class OccupiedOpeningDamage
 {
     internal sealed record Scenario(string World, string MixedFixture, int DirectedPairs,
         string Description, Func<string, string, bool> MixedPair,
-        Func<string, string, string?>? OmittedSeat = null, bool IsolatePair = false);
+        Func<string, string, string?>? OmittedSeat = null, bool IsolatePair = false,
+        bool RequireNoInterceptions = false);
     private static readonly string[] Models = ["fitter", "signal", "wayfinder"];
     private static readonly string[] Teams = ["cyan", "amber"];
     private static readonly bool[] Stances = [false, true];
@@ -28,12 +29,14 @@ internal static class OccupiedOpeningDamage
         var before = RoomDamageReplay.Read<Edition>(oldPublication, owner, captureMethod);
         var after = RoomDamageReplay.Read<Edition>(newPublication, owner, captureMethod);
         var differences = after.Hits.Except(before.Hits).ToArray();
-        bool passed = differences.Length == 0;
+        bool passed = differences.Length == 0 &&
+            (!scenario.RequireNoInterceptions || after.Hits.All(h => h.Pose.Target == h.Victim));
         var report = new {
             world = scenario.World, aims = Aims,
             method = scenario.Description,
             angle = "Legacy yaw is centre plus atan2(offset, range); chord yaw is centre plus asin(offset / range). Aim indices are zero-based; seats are one-based.",
-            comparisonRule = "Reject a newly damaging fixture, pose, aim and victim combination, including an existing angle that switches victim. Residual earlier hits are reported.",
+            comparisonRule = "Reject a newly damaging fixture, pose, aim and victim combination, including an existing angle that switches victim. " +
+                (scenario.RequireNoInterceptions ? "Every hit must reach the intended target." : "Residual earlier hits are reported."),
             limits = "Static occupied starts, finite aim angles, and standing bystanders. This does not simulate movement or every other player's stance.",
             before = Summary(before, scenario), after = Summary(after, scenario),
             comparison = new { passed, newlyDamagingSamples = differences.Length, newDamage = Group(differences) }

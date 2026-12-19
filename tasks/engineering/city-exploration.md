@@ -901,12 +901,23 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | BREAKWATER-PHONE | Gameplay QA | The [5 mm and 20 mm trials](../../game/verification/arda-worlds/waybill/breakwater.json) hid surviving recipients. A 35 mm return left four phone cases. No change shipped there. |
 | FENDERS-COST | Technical art | [Retained the backing](../../game/verification/arda-worlds/waybill/fenders-cost.json). Looking lengthwise through the upright exposed removed faces on both renderers. |
 
+## Dripline · Rain Gardens
+
+[Before and after](../../game/verification/arda-worlds/dripline/README.md) against Waybill, 19 December.
+
+| Ticket | Owner | Result |
+|---|---|---|
+| GARDENS-RECEIVER | Gameplay QA · Level design | [C4 aiming at A6 no longer hits A3](../../game/verification/arda-worlds/dripline/damage.json). The south extension stops the same angles in a duel and after removing only A3. Four walkthroughs, 32 door returns and 78 bot legs passed. |
+| GARDENS-IRRIGATION | Environment art | Added the [handwheel and copper tap](../../game/verification/arda-worlds/dripline/webgl-pipe-1.jpg) and the [eight live outlets](../../game/verification/arda-worlds/dripline/webgl-panel-2.jpg) to opposite faces. Verified both renderers at three detail settings and two zooms. |
+| WAYBILL-COST | Technical art | [Retained the station bindings](../../game/verification/arda-worlds/dripline/waybill-cost.json). Removing the roof and sill ends changed 46 shallow views. The base trial changed seven. All 81 orderings tied. |
+| BREAKWATER-RETURN | Environment art · Gameplay QA | [A painted 35 mm trial](../../game/verification/arda-worlds/dripline/breakwater.json) matched the solid reference. Sixteen closed cases formerly showed one phone pixel. Four C4 phone cases remain. The trial stays outside this release. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| GARDENS-RECEIVER | Gameplay QA · Level design | In [Rain Gardens](../../game/verification/arda-worlds/waybill/next.json), C4 aiming at A6 hits A3 at +378 and +432 mm in all four stance combinations. Identify the occluder at 360 and 800. Protect the recipient without a transfer. Keep nursery access, the rain gauge and bot turns. |
-| BREAKWATER-RETURN | Environment art · Gameplay QA | Prototype the [35 mm return](../../game/verification/arda-worlds/waybill/breakwater-shell-35mm.json) with actual art. Compare all remaining hits, C4 to A2 and the 16 barely visible C3 hits that would close. Require both walks and every bot turn. |
-| WAYBILL-COST | Technical art | Check the [new end bindings](../../game/verification/arda-worlds/waybill/views.json) for enclosed faces. Retest shallow views along both edges, the scanner and the illuminated bands at both zooms, including Canvas. |
+| INK-SIGHT | Level design · Gameplay QA | At [Ink Junction](../../game/verification/arda-worlds/dripline/next.json), A6 hits C6 at +432 mm in all four posture pairs with no target pixels at either width. C6 stays hidden in a duel, and removing the street screen at (−7.875, −16.875) reveals C6. Try a west binding near the 40 mm gap. Check the full roster and duel at 360 and 800. Preserve the delivery route, radio, bot turns and deck tracks. |
+| BREAKWATER-RETURN | Level design | Assess the [35 mm painted return](../../game/verification/arda-worlds/dripline/breakwater.jpg) alongside the remaining four C4 to A2 phone angles. The 21 mm secondary trial removes 40 visible samples to close those four. Preserve the authored pier walks, patrols and all unchanged contacts. Reject a new hidden recipient at either width. |
+| DRIPLINE-COST | Technical art | Inspect the planter faces behind the pressure dial and regulator. Compare shallow views from both sides, the 13 dial marks, all eight live contacts, two tap ends, the locked port and the existing gauge in both renderers. |
 | ROSEVAULT-CENTRE | Level design | [Eight centre shots remain](../../game/verification/arda-worlds/waybill/recipient-controls.json). Keep the station and house paths, spawn clearance and the 32 approaches. Test C1 and C5 with and without each intervening player. Reject any newly hidden damaging angle or transfer. |
 | SWITCHYARD-EAST | Navigation | Preserve all 32 tracks and 68 rail returns. Recheck the [two-piece trial](../../game/verification/arda-worlds/fenders/east.json) at +0.378 and +0.432 m. Recover the 494-tick tenth patrol leg, both seventh seats and the exact reverse walk before release. |

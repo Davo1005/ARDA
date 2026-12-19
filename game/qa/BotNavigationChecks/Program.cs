@@ -75,6 +75,15 @@ if (args is ["--rosevault-return", var rosevaultBuild, var rosevaultReport])
     return 0;
 }
 
+if (args is ["--rain-room-damage", var priorGarden, var newGarden, var gardenDamage])
+    return RainRoomDamage.Write(priorGarden, newGarden, gardenDamage) ? 0 : 1;
+
+if (args is ["--rain-encounters", var gardenRooms, var gardenTimes])
+{
+    await EncounterChecks.Write(gardenRooms, gardenTimes, "rain-gardens");
+    return 0;
+}
+
 if (args is ["--rosevault-encounters", var rosevaultRooms, var rosevaultTimes])
 {
     await EncounterChecks.Write(rosevaultRooms, rosevaultTimes, "yerevan");

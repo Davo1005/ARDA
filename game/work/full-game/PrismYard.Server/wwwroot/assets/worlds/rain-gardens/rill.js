@@ -1,3 +1,4 @@
+import {fitDripline,irrigationMaterials} from "./dripline.js";
 import {box,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -128,14 +129,15 @@ function collector(m){
   }
 }
 
-function fitRainGarden(models,roof){
+function fitRainGarden(models,roof,cover){
   const model=id=>models.find(m=>m.id===id);
   chest(model("frontline-salvage"));
   survey(model("frontline-foundry"));
   nursery(model("frontline-screen-0"));
+  fitDripline(model("frontline-screen-2"),cover[4]);
   collector(roof);
 }
 
 export function withRill(scene){
-  return {...scene,fitRainGarden,materials:{...scene.materials,...materials}};
+  return {...scene,fitRainGarden,materials:{...scene.materials,...materials,...irrigationMaterials}};
 }

@@ -1,0 +1,761 @@
+{
+  "world": "Breakwater",
+  "worldKey": "harbor",
+  "baseline": "Waybill",
+  "commit": "606d2258",
+  "mapRevision": "2d4d962736a12ac6298667e43cc2f9af189939c2e126a5712ebfed91137ff3e8",
+  "serverSha256": "0726511cf55f81c37c8649563a36f2d2e18dc8b5816c944ef2dc8a35c99c14bb",
+  "method": "The actual Waybill WebGL scene was rendered before and after instancing its own painted dockFender(8) mesh. Tested the 56 previously damaging Wayfinder samples in the C3-to-A3 and C4-to-A2 directions, at their actual native aim and occupied 8v8 start positions. Measured depth-tested recipient pixels at 360x204 and 800x450 in High, Balanced and Low. Native full rooms replayed the 1,020 previously positive 109-angle cases with production geometry and returned actual recipients.",
+  "construction": {
+    "module": "assets/worlds/harbor/fenders.js",
+    "factory": "dockFender(8)",
+    "instance": {
+      "position": [
+        3.7425,
+        0,
+        2.25
+      ],
+      "rotationY": 0,
+      "scale": [
+        0.035,
+        1.85,
+        0.1
+      ]
+    },
+    "collision": {
+      "x": 3.7425,
+      "z": 2.25,
+      "width": 0.035,
+      "depth": 0.1,
+      "height": 1.85
+    },
+    "source": {
+      "mesh": "harbor-short-fender-return",
+      "faces": 42,
+      "materials": [
+        "quayCase",
+        "quayRubber",
+        "quayPin",
+        "quayEnamel",
+        "quayChart"
+      ],
+      "vertices": 80
+    },
+    "description": "Ten horizontal iron, rubber, amber, enamel and teal bands retain the parent fender material heights. No overlap: the eastern face at x=3.76 sits flush with the west face of the original fender. No details project beyond the collision dimensions. The parent chart and backing stay in place."
+  },
+  "nativeControls": {
+    "baselineConfirmedDamage": 1020,
+    "retainedAfter35mm": 988,
+    "lostAfter35mm": 32,
+    "redirectsOnReplay": [],
+    "lostAllC3ToA3": true,
+    "remainingFocalShots": 24
+  },
+  "artMaskChecks": {
+    "casesPerScene": 56,
+    "renderCombinationsIncludingControls": 672,
+    "distinctPixelMaskAndUnobstructedChecksumsMatchFendersBefore": {
+      "360": 56,
+      "800": 56
+    },
+    "matchesGeometricShellAfter": {
+      "360": 56,
+      "800": 56
+    },
+    "countsSameInEveryTier": true,
+    "nativePositivePixelHistograms": {
+      "before": {
+        "360": {
+          "c3>a3": {
+            "0": 16,
+            "1": 16
+          },
+          "c4>a2": {
+            "0": 4,
+            "1": 15,
+            "2": 5
+          }
+        },
+        "800": {
+          "c3>a3": {
+            "1": 8,
+            "2": 22,
+            "3": 1,
+            "4": 1
+          },
+          "c4>a2": {
+            "4": 10,
+            "5": 7,
+            "6": 5,
+            "7": 2
+          }
+        }
+      },
+      "after": {
+        "360": {
+          "c3>a3": {},
+          "c4>a2": {
+            "0": 4,
+            "1": 15,
+            "2": 5
+          }
+        },
+        "800": {
+          "c3>a3": {},
+          "c4>a2": {
+            "4": 10,
+            "5": 7,
+            "6": 5,
+            "7": 2
+          }
+        }
+      }
+    },
+    "previouslyVisibleC3ShotsClosedAt360": 16,
+    "newlyHiddenActualHits": {
+      "360": 0,
+      "800": 0
+    },
+    "remainingZeroPixelC4ShotsAt360": [
+      "c4>a2/CS/107",
+      "c4>a2/SC/19",
+      "c4>a2/SC/21",
+      "c4>a2/SS/19"
+    ],
+    "remainingZeroPixelActualHitsAt800": 0
+  },
+  "secondaryCollisionOnlyVariants": {
+    "plus11": {
+      "additionalCover": {
+        "x": -6.4055,
+        "z": -1.69,
+        "w": 0.011,
+        "d": 0.1,
+        "h": 1.85
+      },
+      "newlyClosedAcrossKnownPositives": 20,
+      "zeroPixelC4ResidualsClosed": 1,
+      "zeroPixelC4ResidualsRemaining": 3,
+      "newlyClosedPreviouslyVisibleAt360": 19,
+      "closedC4A2": 8,
+      "newTransfersOnPositiveReplay": 0
+    },
+    "plus12": {
+      "additionalCover": {
+        "x": -6.406000000000001,
+        "z": -1.69,
+        "w": 0.012,
+        "d": 0.1,
+        "h": 1.85
+      },
+      "newlyClosedAcrossKnownPositives": 24,
+      "zeroPixelC4ResidualsClosed": 3,
+      "zeroPixelC4ResidualsRemaining": 1,
+      "newlyClosedPreviouslyVisibleAt360": 21,
+      "closedC4A2": 12,
+      "newTransfersOnPositiveReplay": 0
+    },
+    "plus13": {
+      "additionalCover": {
+        "x": -6.4065,
+        "z": -1.69,
+        "w": 0.013,
+        "d": 0.1,
+        "h": 1.85
+      },
+      "newlyClosedAcrossKnownPositives": 28,
+      "zeroPixelC4ResidualsClosed": 3,
+      "zeroPixelC4ResidualsRemaining": 1,
+      "newlyClosedPreviouslyVisibleAt360": 25,
+      "closedC4A2": 16,
+      "newTransfersOnPositiveReplay": 0
+    },
+    "plus20": {
+      "additionalCover": {
+        "x": -6.41,
+        "z": -1.69,
+        "w": 0.02,
+        "d": 0.1,
+        "h": 1.85
+      },
+      "newlyClosedAcrossKnownPositives": 36,
+      "zeroPixelC4ResidualsClosed": 3,
+      "zeroPixelC4ResidualsRemaining": 1,
+      "newlyClosedPreviouslyVisibleAt360": 33,
+      "closedC4A2": 20,
+      "newTransfersOnPositiveReplay": 0
+    },
+    "plus21": {
+      "additionalCover": {
+        "x": -6.410500000000001,
+        "z": -1.69,
+        "w": 0.021,
+        "d": 0.1,
+        "h": 1.85
+      },
+      "newlyClosedAcrossKnownPositives": 44,
+      "zeroPixelC4ResidualsClosed": 4,
+      "zeroPixelC4ResidualsRemaining": 0,
+      "newlyClosedPreviouslyVisibleAt360": 40,
+      "closedC4A2": 24,
+      "newTransfersOnPositiveReplay": 0
+    },
+    "plus30": {
+      "additionalCover": {
+        "x": -6.415,
+        "z": -1.69,
+        "w": 0.03,
+        "d": 0.1,
+        "h": 1.85
+      },
+      "newlyClosedAcrossKnownPositives": 48,
+      "zeroPixelC4ResidualsClosed": 4,
+      "zeroPixelC4ResidualsRemaining": 0,
+      "newlyClosedPreviouslyVisibleAt360": 44,
+      "closedC4A2": 24,
+      "newTransfersOnPositiveReplay": 0
+    }
+  },
+  "caseKey": "shooter>aimed/shooter-aimed stance (S standing, C crouching)/native offset index",
+  "caseValue": [
+    "targetPlaneOffsetM",
+    "yawRadians",
+    "stillDamagesAfter35mm",
+    "baselineVisible360",
+    "baselineVisible800",
+    "paintedVisible360",
+    "paintedVisible800"
+  ],
+  "cases": {
+    "c3>a3/CC/0": [
+      -0.432,
+      -0.021596641708,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "c3>a3/CC/107": [
+      -0.44999,
+      -0.022501398744,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "c3>a3/CC/17": [
+      -0.45,
+      -0.02250189887,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "c3>a3/CC/18": [
+      -0.44,
+      -0.022001775053,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CC/19": [
+      -0.43,
+      -0.02150165674,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CC/20": [
+      -0.42,
+      -0.021001543806,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CC/21": [
+      -0.41,
+      -0.020501436126,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CC/22": [
+      -0.4,
+      -0.020001333573,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "c3>a3/CS/0": [
+      -0.432,
+      -0.021596641708,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CS/107": [
+      -0.44999,
+      -0.022501398744,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CS/17": [
+      -0.45,
+      -0.02250189887,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CS/18": [
+      -0.44,
+      -0.022001775053,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "c3>a3/CS/19": [
+      -0.43,
+      -0.02150165674,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CS/20": [
+      -0.42,
+      -0.021001543806,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CS/21": [
+      -0.41,
+      -0.020501436126,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/CS/22": [
+      -0.4,
+      -0.020001333573,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SC/0": [
+      -0.432,
+      -0.021596641708,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "c3>a3/SC/107": [
+      -0.44999,
+      -0.022501398744,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SC/17": [
+      -0.45,
+      -0.02250189887,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SC/18": [
+      -0.44,
+      -0.022001775053,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SC/19": [
+      -0.43,
+      -0.02150165674,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SC/20": [
+      -0.42,
+      -0.021001543806,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SC/21": [
+      -0.41,
+      -0.020501436126,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SC/22": [
+      -0.4,
+      -0.020001333573,
+      0,
+      0,
+      4,
+      0,
+      0
+    ],
+    "c3>a3/SS/0": [
+      -0.432,
+      -0.021596641708,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SS/107": [
+      -0.44999,
+      -0.022501398744,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "c3>a3/SS/17": [
+      -0.45,
+      -0.02250189887,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "c3>a3/SS/18": [
+      -0.44,
+      -0.022001775053,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SS/19": [
+      -0.43,
+      -0.02150165674,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SS/20": [
+      -0.42,
+      -0.021001543806,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "c3>a3/SS/21": [
+      -0.41,
+      -0.020501436126,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c3>a3/SS/22": [
+      -0.4,
+      -0.020001333573,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "c4>a2/CC/0": [
+      -0.432,
+      0.168016147758,
+      1,
+      2,
+      4,
+      2,
+      4
+    ],
+    "c4>a2/CC/107": [
+      -0.44999,
+      0.167170306165,
+      1,
+      1,
+      5,
+      1,
+      5
+    ],
+    "c4>a2/CC/18": [
+      -0.44,
+      0.167637719936,
+      1,
+      1,
+      5,
+      1,
+      5
+    ],
+    "c4>a2/CC/19": [
+      -0.43,
+      0.168105597084,
+      1,
+      1,
+      4,
+      1,
+      4
+    ],
+    "c4>a2/CC/20": [
+      -0.42,
+      0.168573469829,
+      1,
+      1,
+      4,
+      1,
+      4
+    ],
+    "c4>a2/CC/21": [
+      -0.41,
+      0.169041338272,
+      1,
+      1,
+      6,
+      1,
+      6
+    ],
+    "c4>a2/CS/0": [
+      -0.432,
+      0.168016147758,
+      1,
+      2,
+      4,
+      2,
+      4
+    ],
+    "c4>a2/CS/107": [
+      -0.44999,
+      0.167170306165,
+      1,
+      0,
+      5,
+      0,
+      5
+    ],
+    "c4>a2/CS/18": [
+      -0.44,
+      0.167637719936,
+      1,
+      2,
+      6,
+      2,
+      6
+    ],
+    "c4>a2/CS/19": [
+      -0.43,
+      0.168105597084,
+      1,
+      1,
+      4,
+      1,
+      4
+    ],
+    "c4>a2/CS/20": [
+      -0.42,
+      0.168573469829,
+      1,
+      1,
+      5,
+      1,
+      5
+    ],
+    "c4>a2/CS/21": [
+      -0.41,
+      0.169041338272,
+      1,
+      1,
+      7,
+      1,
+      7
+    ],
+    "c4>a2/SC/0": [
+      -0.432,
+      0.168016147758,
+      1,
+      1,
+      4,
+      1,
+      4
+    ],
+    "c4>a2/SC/107": [
+      -0.44999,
+      0.167170306165,
+      1,
+      1,
+      5,
+      1,
+      5
+    ],
+    "c4>a2/SC/18": [
+      -0.44,
+      0.167637719936,
+      1,
+      1,
+      6,
+      1,
+      6
+    ],
+    "c4>a2/SC/19": [
+      -0.43,
+      0.168105597084,
+      1,
+      0,
+      4,
+      0,
+      4
+    ],
+    "c4>a2/SC/20": [
+      -0.42,
+      0.168573469829,
+      1,
+      2,
+      4,
+      2,
+      4
+    ],
+    "c4>a2/SC/21": [
+      -0.41,
+      0.169041338272,
+      1,
+      0,
+      6,
+      0,
+      6
+    ],
+    "c4>a2/SS/0": [
+      -0.432,
+      0.168016147758,
+      1,
+      1,
+      4,
+      1,
+      4
+    ],
+    "c4>a2/SS/107": [
+      -0.44999,
+      0.167170306165,
+      1,
+      1,
+      5,
+      1,
+      5
+    ],
+    "c4>a2/SS/18": [
+      -0.44,
+      0.167637719936,
+      1,
+      1,
+      7,
+      1,
+      7
+    ],
+    "c4>a2/SS/19": [
+      -0.43,
+      0.168105597084,
+      1,
+      0,
+      4,
+      0,
+      4
+    ],
+    "c4>a2/SS/20": [
+      -0.42,
+      0.168573469829,
+      1,
+      2,
+      5,
+      2,
+      5
+    ],
+    "c4>a2/SS/21": [
+      -0.41,
+      0.169041338272,
+      1,
+      1,
+      6,
+      1,
+      6
+    ]
+  },
+  "earlierMovement": {
+    "nativeMovementSamples": 92160,
+    "newlyExposed": 0,
+    "newlyScreened": 10,
+    "coordinatesChanged": 0,
+    "archivedDirectedWalks": 22,
+    "matchingFrames": 7602,
+    "teamStanceCircuits": 4,
+    "botCircuits": 2
+  },
+  "scopeLimits": "The painted artwork was measured on this Waybill session. Movement values are the previously recorded 35 mm study. The 1,020 game-room positives and the two selected view directions were replayed. This comparison does not certify every previous miss, other angles, other models or an integrated publication. Secondary C4 candidates are native-only; they need signed movement and new actor masks before use.",
+  "photo": {
+    "file": "breakwater.jpg",
+    "sha256": "e87cbb87abab65eb2f889051d80f483cd18c812fcee38c17bcee28c0e1a4b54b",
+    "camera": {
+      "x": 2.35,
+      "z": 0.65,
+      "crouching": true,
+      "lookAtXZ": [
+        3.95,
+        2.47
+      ]
+    },
+    "caption": "Same crouched camera beside the fender on Waybill and with the trial painted return."
+  },
+  "reproduce": "From the repository root with Playwright/Chrome and PIL, run python .local-check/dripline-placement/breakwater.py <Waybill-URL> ; then dotnet .local-check/dripline-placement/break21-bin/BotNavigationChecks.dll .local-check/waybill-player .local-check/dripline-placement/break-native-expanded.json .local-check/fenders-edges/after/shots.json and python .local-check/dripline-placement/breakwater-summary.py."
+}

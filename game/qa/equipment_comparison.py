@@ -165,7 +165,7 @@ ADD_SOLID = """async blocks => {
 def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
                       tags, select, pairs, edges, validate, filename, method, walls=None,
                       sealed_centres=(), solid_index=None, added_cover=(), edge_clearances=None,
-                      west_extensions=()):
+                      west_extensions=(), south_extensions=()):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -181,18 +181,19 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                 info.append(page.evaluate(load, dict(world=world, weather=weather)))
             old, new = info
             controls = list(added_cover)
-            for prior, wider in west_extensions:
-                # Render just the new strip over the archived model. A full box
-                # would also paper over existing gaps around the inset clock.
+            # Render just the extensions. A full box would fill existing recesses.
+            extensions = [(a, b, 'w', 'x') for a, b in west_extensions]
+            extensions.extend((a, b, 'd', 'z') for a, b in south_extensions)
+            for prior, wider, size, axis in extensions:
                 assert not added_cover and solid_index is None
-                gain = wider['w'] - prior['w']
-                assert gain > 0 and abs(wider['x'] + gain/2 - prior['x']) < 1e-9
-                assert all(prior[k] == wider[k] for k in ('h', 'z', 'd'))
-                controls.append(dict(prior, x=prior['x'] - wider['w']/2, w=gain))
+                gain = wider[size] - prior[size]
+                assert gain > 0 and abs(wider[axis] + gain/2 - prior[axis]) < 1e-9
+                assert all(prior[k] == wider[k] for k in prior if k not in (size, axis))
+                controls.append({**prior, axis: prior[axis] - wider[size]/2, size: gain})
             for field in ('cover', 'blocks', 'surfaces'):
                 expected = old[field].copy()
                 if field != 'surfaces':
-                    for prior, wider in west_extensions:
+                    for prior, wider, _, _ in extensions:
                         assert expected.count(prior) == 1
                         expected[expected.index(prior)] = wider
                     expected.extend(added_cover)

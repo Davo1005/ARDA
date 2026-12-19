@@ -543,7 +543,7 @@ export function addCanopySite(scene,key,drum){
   const m=mesh("frontline-canopy"),detail=mesh("frontline-workbench");
   const scanner=build(m,detail,drum);
   scene.fitCastingTrolley?.(scene.meshes);
-  scene.fitRainGarden?.(scene.meshes,m);
+  scene.fitRainGarden?.(scene.meshes,m,scene.frontline.cover);
   if(key==="marrakesh"){
     addWaterRoute(scene);
     scene.fitCistern(scene.meshes,m,scanner);

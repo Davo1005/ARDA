@@ -27,6 +27,45 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Dripline checks
+
+[Dripline evidence](../game/verification/arda-worlds/dripline/README.md) compares Rain Gardens with Waybill (`606d2258`). The fifth planter extends 45 mm south. Keep the nursery, the dish and the gauge in view. The camera comparison draws just that extension on the previous scene for the solid reference. The three rows of machine contacts have distinct colour IDs because several contacts share the same screen columns.
+
+For reproduction, publish Waybill from a separate checkout into `.local-check/old` under the new checkout. Use fresh data directories and the two isolated test profiles described under Fenders. In a terminal at the new checkout root, prepare the candidate and check server geometry with .NET 10 SDK and Node.js.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$city = 'game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll'
+$report = '.local-check/dripline-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+dotnet $runner --rain-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $city --canopy-access .local-check/review "$report/access.json"
+dotnet $runner --moving-sight rain-gardens .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --rain-return .local-check/review "$report/rain-return.json"
+dotnet $runner --rain-encounters .local-check/review "$report/rain-rooms.json"
+dotnet $city --houses .local-check/review
+dotnet $city --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+```
+
+The damage command rejects any new damaging pose, offset or recipient, and rejects every residual interception. The historical Rosevault all-centre test remains separate. Six directed pairings in the 109-angle Rain Gardens test can still reach the intended target.
+
+For browser tests install Python 3, Playwright, Chrome, NumPy and Pillow. Run the Waybill baseline on 5082 and Dripline on 5081 in the two isolated profiles. Use a fresh scratch directory so a tape from another revision cannot be reused.
+
+```powershell
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python -X utf8 game/qa/rain_tray_check.py $old $new $report --dripline
+python -X utf8 game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python -X utf8 game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python -X utf8 game/qa/frontline_replay_check.py .local-check/review --scratch "$report/replay" --world rain-gardens --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
 ### Waybill checks
 
 The [Waybill evidence](../game/verification/arda-worlds/waybill/README.md) compares Rosevault against Fenders (`58026f66`). The two west extensions work together. The first closes a near-centre intercept. The second blocks the diagonal that would otherwise hit an invisible player. Use [the documented local launch](START-HERE.md) to play. No review dependencies are required to play.

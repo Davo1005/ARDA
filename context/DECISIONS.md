@@ -102,6 +102,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Waybill](../game/verification/arda-worlds/waybill/README.md) keeps both Rosevault bindings together. Widening only the departure board made the recipient disappear while C8 could still hit A3. The optical gate closes that angle. The 23 mm and 35 mm strips preserve the authored station crossings, both house entries and the original starts. The C1 and C5 centre shots at A7 still reach A3. Keep checking the actual victim and the visible pixels on each surviving shot. A half-metre shift of A3 transferred 64 hits to A7. Keep the current audio defaults and the player’s saved choices.
 
+[Dripline](../game/verification/arda-worlds/dripline/README.md) protects the fifth planter in Rain Gardens. Keep the north face fixed. The 45 mm south extension closes the C4 shot aimed at A6 that was striking A3. A 44 mm trial still hit A3 at the outermost tested offset. Removing A3 on the previous map exposed A6. Both players are protected on that line in the revised map. The two controls on the planter are visual details. The growers’ hand valve and the machine’s eight illuminated ports leave movement, weapons, saved settings and water effects unchanged.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

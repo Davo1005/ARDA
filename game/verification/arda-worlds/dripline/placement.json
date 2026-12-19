@@ -1,0 +1,268 @@
+{
+  "world": "Rain Gardens",
+  "release": "Waybill",
+  "sourceCommit": "606d2258",
+  "worldKey": "rain-gardens",
+  "baselineRevision": "b61a91630652301ab6ee32dcd5e50297b52086692b3ab27f6ef6aaba29b5c0b1",
+  "trialRevision": "9c2b7934da0feaa0d599ee4106fe172211a899af1e17d0cbf7c749d3fb91e121",
+  "serverSha256": "0726511cf55f81c37c8649563a36f2d2e18dc8b5816c944ef2dc8a35c99c14bb",
+  "previousCover5": {
+    "x": -12.0,
+    "z": 11.0,
+    "w": 3.8,
+    "d": 0.75,
+    "h": 1.85
+  },
+  "selectedCover5": {
+    "x": -12.0,
+    "z": 10.9775,
+    "w": 3.8,
+    "d": 0.795,
+    "h": 1.85
+  },
+  "faces": {
+    "originalSouthZ": 10.625,
+    "newSouthZ": 10.58,
+    "fixedNorthZ": 11.375,
+    "fixedEastX": -10.1
+  },
+  "geometry": "At the eastern edge of this shelter the +378 and +432 mm C4-to-A6 shots cross z=10.6101641 and 10.5881253. At +450 mm they cross z=10.5807844. A 44 mm south extension leaves an edge shot, while 45 mm is the smallest whole-millimetre southward extension that closes the full investigated target span. The corner of the alternate western shelter is about 1.54 m from the +432 mm line.",
+  "comparison": {
+    "fullRoom": {
+      "models": "All three uniform rosters across 128 opposing directions and four shooter/target stances. Focal C4-to-A6 tests combine all 27 shooter/target/A3 model assignments with A3 standing, crouching, or removed. Every accepted stationary pulse was scored by actual health or armor loss.",
+      "offsetGrid": "107 signed offsets in target-plane metres: -0.45 to +0.45 every .010, the original 17 at .054 spacing and both \u00b1.44999 endpoints after deduplication.",
+      "shotsPerPublication": 199020,
+      "fixtureSamples": {
+        "uniform": 164352,
+        "occupied": 11556,
+        "A3crouch": 11556,
+        "noA3": 11556
+      },
+      "baselineDamageSamples": 7416,
+      "selectedDamageSamples": 2412,
+      "removedDamageSamples": 5004,
+      "newDamagingRecipientSamples": 0,
+      "uniformBefore": {
+        "a3>c4 hit c4": 468,
+        "a4>c4 hit c4": 636,
+        "a6>c4 hit c4": 372,
+        "a7>c6 hit c6": 132,
+        "c4>a3 hit a3": 468,
+        "c4>a4 hit a4": 636,
+        "c4>a6 hit a3": 168
+      },
+      "uniformAfter": {
+        "a3>c4 hit c4": 360,
+        "a4>c4 hit c4": 636,
+        "a6>c4 hit c4": 276,
+        "a7>c6 hit c6": 132,
+        "c4>a3 hit a3": 372,
+        "c4>a4 hit a4": 636
+      },
+      "focalC4ToA6": {
+        "occupied": {
+          "shots": 11556,
+          "damagingBefore": 1512,
+          "damagingAfter": 0
+        },
+        "A3crouch": {
+          "shots": 11556,
+          "damagingBefore": 1512,
+          "damagingAfter": 0
+        },
+        "noA3": {
+          "shots": 11556,
+          "damagingBefore": 1512,
+          "damagingAfter": 0
+        }
+      },
+      "original17WayfinderOffsets": {
+        "shotsPerPublication": 8704,
+        "before": {
+          "intended": 140,
+          "intercepted": 8
+        },
+        "after": {
+          "intended": 128,
+          "intercepted": 0
+        }
+      }
+    },
+    "cylinderSurvey": {
+      "definition": "901 lateral offsets (-.4499955 through +.4499955 m), all 128 standing seat directions with a single intended target. Counts are clear angles, separate from actual room recipients.",
+      "baseline": {
+        "c4>a3": 330,
+        "c4>a4": 441,
+        "c4>a6": 109,
+        "a3>c4": 324,
+        "a4>c4": 442,
+        "a6>c4": 251,
+        "a7>c6": 75
+      },
+      "selected": {
+        "c4>a3": 251,
+        "c4>a4": 441,
+        "a3>c4": 241,
+        "a4>c4": 442,
+        "a6>c4": 187,
+        "a7>c6": 75
+      },
+      "remnantC4A6BySouthExtensionMm": {
+        "37": 18,
+        "38": 16,
+        "44": 1,
+        "45": 0,
+        "187": 0
+      }
+    },
+    "millimetreActualC4ToA6": {
+      "method": "901 target-plane offsets every 1 mm, 4 shooter/aimed stances, uniform Wayfinder and three A3 arrangements.",
+      "results": {
+        "base": {
+          "shots": 10812,
+          "outcomes": {
+            "occupied": {
+              "countsByRecipient": {
+                "a3": 436
+              },
+              "offsetRangeMm": [
+                342,
+                450
+              ]
+            },
+            "A3crouch": {
+              "countsByRecipient": {
+                "a3": 436
+              },
+              "offsetRangeMm": [
+                342,
+                450
+              ]
+            },
+            "noA3": {
+              "countsByRecipient": {
+                "a6": 436
+              },
+              "offsetRangeMm": [
+                342,
+                450
+              ]
+            }
+          }
+        },
+        "south044": {
+          "shots": 10812,
+          "outcomes": {
+            "occupied": {
+              "countsByRecipient": {
+                "a3": 4
+              },
+              "offsetRangeMm": [
+                450,
+                450
+              ]
+            },
+            "A3crouch": {
+              "countsByRecipient": {
+                "a3": 4
+              },
+              "offsetRangeMm": [
+                450,
+                450
+              ]
+            },
+            "noA3": {
+              "countsByRecipient": {
+                "a6": 4
+              },
+              "offsetRangeMm": [
+                450,
+                450
+              ]
+            }
+          }
+        },
+        "south045": {
+          "shots": 10812,
+          "outcomes": {
+            "occupied": {
+              "countsByRecipient": {},
+              "offsetRangeMm": []
+            },
+            "A3crouch": {
+              "countsByRecipient": {},
+              "offsetRangeMm": []
+            },
+            "noA3": {
+              "countsByRecipient": {},
+              "offsetRangeMm": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "motion": {
+    "equalDeckTracks": 32,
+    "totalTracks": 32,
+    "nativePositionSamplesAcrossTracks": 27416,
+    "trackDefinition": "Every native 60 Hz (x,z) sample to first deck entry, each of eight seats on both teams at both marks.",
+    "movingSight": {
+      "ticks": 360,
+      "rate": 60,
+      "samples": 92160,
+      "screened": 100,
+      "exposed": 0,
+      "positionChanges": 0,
+      "relocatedSamples": 0
+    }
+  },
+  "authored": {
+    "directedWalks": 286,
+    "matchingFrames": 196788,
+    "teamStanceTrips": 4,
+    "exactTripFields": [
+      "team",
+      "crouch",
+      "spawn",
+      "visits",
+      "routes",
+      "rooms",
+      "crossings",
+      "gaugeSight",
+      "traySight",
+      "views",
+      "replans",
+      "spawnError"
+    ],
+    "routesPerTrip": 28,
+    "viewsPerTrip": 5,
+    "bothGaugesAndTraySightEqual": true,
+    "allDoorReturnsEqual": true,
+    "doorReturns": 32,
+    "identicalBotTurnRecordsByTeam": {
+      "cyan": 39,
+      "amber": 39
+    },
+    "proceduralInspection": "The six forward/reverse probes generated from shelter 5 move with its face. They pass at the new geometry and change aggregate trip length and tick total. Authored routes, visits, rooms, views, and crossings are identical."
+  },
+  "largerOption": {
+    "southExtensionM": 0.187,
+    "cylinderSurvivors": {
+      "c4>a4": 441,
+      "a4>c4": 422,
+      "a7>c6": 75
+    },
+    "rejection": "More direct hits are screened. Door-return records and authored visit and gauge-view positions change."
+  },
+  "limits": "Room trials use stationary spawn poses and a finite aim grid. The 360-tick moving sweep tests the two deck routes. Visual occlusion for the retained intended hits requires the separate raster audit.",
+  "reproduce": {
+    "relativeTo": "Repository directory containing game/",
+    "geometryAndControl": "python .local-check/dripline-placement/trial.py",
+    "room": "dotnet .local-check/dripline-placement/native-bin/BotNavigationChecks.dll <publication> <room.json>",
+    "fineRoom": "dotnet .local-check/dripline-placement/mm-bin/BotNavigationChecks.dll <publication> <fine.json>",
+    "gameplay": "dotnet .local-check/waybill-release/release/BotNavigationChecks.dll --rain-return <publication> <routes.json>",
+    "moving": "dotnet .local-check/waybill-release/release/BotNavigationChecks.dll --moving-sight rain-gardens <baseline> <candidate> <sight.json>",
+    "walks": "node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs <baseline>/wwwroot <candidate>/wwwroot <paths.json> --all"
+  }
+}
