@@ -1,3 +1,4 @@
+import {loadingFrames} from "./catkin.js";
 import {box,face,mesh,strut} from "../../depot/geometry.js";
 
 // The playable quay ends at z = -32. The waiting ferry, lock and its two
@@ -93,6 +94,7 @@ function waitingFerry(){
     part(s<0?paint:"rimeTray",s*1.74,3.7,-43.23,.24,.22,.32);
     for(const z of [-42,-48])cable([s*2.05,1.02,z],[s*4.4,.18,z+1.8],.056,"timber");
   }
+  loadingFrames(m,cx);
   return m;
 }
 

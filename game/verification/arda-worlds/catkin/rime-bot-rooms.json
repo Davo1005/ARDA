@@ -1,0 +1,1033 @@
+{
+  "world": "Rime Ferry",
+  "key": "stockholm",
+  "builds": {
+    "Seedling": {
+      "mapJsonSha256": "37822f5ab8eac34e2f3d9e06992bc38f82b2e189823bd19ed77eb75922651ccd",
+      "serverSha256": "a2701657ca3fb19b43e2027bf9d8e6c88f07d2942b23f0a22218372ca47ae0a3",
+      "packageSha256": "e4f875828d075b462555508f451da7aaf7c898934e5ee00d8768af02c36140ff",
+      "files": 2651,
+      "bytes": 84633080,
+      "mapRevision": "57e44b3bdbdc6a7731514cd05fffdc3dbf02b157edab7ad15da4f538e109c44c"
+    },
+    "Catkin": {
+      "mapJsonSha256": "37822f5ab8eac34e2f3d9e06992bc38f82b2e189823bd19ed77eb75922651ccd",
+      "serverSha256": "c973ade5b3e3b222cf4e2a6df6e1d4a7308bf6c98233dd6b013d298bdd46af9b",
+      "packageSha256": "45e2f4dc8cb9e5a382b8cf8791bb2ecabee3488283b0ef23fd104bac0f368b10",
+      "files": 2654,
+      "bytes": 84647158,
+      "mapRevision": "de09ecdb0e0d6291476be6862eb18380bea1e181952b3f04ecefdf7ae7475f04"
+    }
+  },
+  "packageMethod": "SHA-256 over every published file, sorted by relative POSIX path. For each file append UTF-8 relative path, a null byte, then the raw 32-byte SHA-256 of its entire contents. The server digest is also checked against the assembly actually loaded.",
+  "method": "Production GameRoom.Tick with three normal console bots and a stationary lead host, two seats per team. Classic and gun-game, both possible host sides, and three fixed repeating clocks. Run until the first round ends or 90 seconds. Report actual native impacts, including impacts on the stationary host. Per-bot movement sums ordinary per-tick travel, excluding displacements over two metres. Motion digest covers per-tick X/Z double bit patterns, and impact digest covers the ordered impacts including time, seats, device, outcome and positions to three decimals.",
+  "perBuildSummary": {
+    "Seedling": {
+      "rooms": 12,
+      "botRuns": 36,
+      "moved": 36,
+      "fired": 36,
+      "pulses": 177,
+      "botOnBotImpacts": 114,
+      "botOnHostImpacts": 63,
+      "byMode": {
+        "classic": {
+          "rooms": 6,
+          "botOnBotImpacts": 46,
+          "botOnHostImpacts": 27
+        },
+        "gun-game": {
+          "rooms": 6,
+          "botOnBotImpacts": 68,
+          "botOnHostImpacts": 36
+        }
+      }
+    },
+    "Catkin": {
+      "rooms": 12,
+      "botRuns": 36,
+      "moved": 36,
+      "fired": 36,
+      "pulses": 177,
+      "botOnBotImpacts": 114,
+      "botOnHostImpacts": 63,
+      "byMode": {
+        "classic": {
+          "rooms": 6,
+          "botOnBotImpacts": 46,
+          "botOnHostImpacts": 27
+        },
+        "gun-game": {
+          "rooms": 6,
+          "botOnBotImpacts": 68,
+          "botOnHostImpacts": 36
+        }
+      }
+    }
+  },
+  "comparison": {
+    "pairedRooms": 12,
+    "sameBotTraces": 12,
+    "sameActualImpactSequences": 12,
+    "allObservationsIdentical": true,
+    "repeatSeedlingIdentical": true,
+    "repeatCatkinIdentical": true
+  },
+  "matchedFixtures": [
+    {
+      "fixture": 1,
+      "before": {
+        "host": "cyan",
+        "mode": "classic",
+        "stepSequenceMs": [
+          35
+        ],
+        "durationMs": 7105,
+        "ticks": 203,
+        "finalPhase": "finished",
+        "botPulses": 11,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 2,
+        "botOnHostImpacts": 9,
+        "firstBotImpact": {
+          "ms": 5740,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -11.565,
+            -13.35
+          ],
+          "impactXYZ": [
+            -5.958,
+            1.21,
+            -19.336
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4025,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -5.176,
+            -21.182
+          ],
+          "impactXYZ": [
+            -10,
+            1.21,
+            -17
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "motionSha256": "3f096cea1a97117980db384329cee7bb9fa02a3672d57abb58b3a58e8d971790",
+        "impactSha256": "4b50e44a8202d2553cb98c932e68e8ff2005738743ebf7f7670450e212f4d2fd",
+        "bots": [
+          {
+            "seat": "amber 1",
+            "pulses": 5,
+            "firstPulseMs": 4025,
+            "travelMetres": 20.868,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "cyan 1": 5
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 2,
+            "firstPulseMs": 5740,
+            "travelMetres": 19.469,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "amber 1": 2
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 4,
+            "firstPulseMs": 4900,
+            "travelMetres": 22.244,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "cyan 1": 4
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 2,
+      "before": {
+        "host": "cyan",
+        "mode": "classic",
+        "stepSequenceMs": [
+          42
+        ],
+        "durationMs": 7182,
+        "ticks": 171,
+        "finalPhase": "finished",
+        "botPulses": 10,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 1,
+        "botOnHostImpacts": 9,
+        "firstBotImpact": {
+          "ms": 7014,
+          "shooter": "cyan 2",
+          "victim": "amber 2",
+          "shooterXZ": [
+            -10.783,
+            -10.692
+          ],
+          "impactXYZ": [
+            -9.591,
+            1.21,
+            -19.352
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4032,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -5.202,
+            -20.954
+          ],
+          "impactXYZ": [
+            -10,
+            1.21,
+            -17
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "motionSha256": "2fdddcd50709b2c6d23ebc2092f09ffe9e82e7e570d039dd10ae79cd19ff4bd7",
+        "impactSha256": "c6ff453ad2611549a61705291f845a73d799fee9cebbfa2b27990371ad696294",
+        "bots": [
+          {
+            "seat": "amber 1",
+            "pulses": 5,
+            "firstPulseMs": 4032,
+            "travelMetres": 21.58,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "cyan 1": 5
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 1,
+            "firstPulseMs": 7014,
+            "travelMetres": 20.18,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "amber 2": 1
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 4,
+            "firstPulseMs": 4914,
+            "travelMetres": 24.148,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "cyan 1": 4
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 3,
+      "before": {
+        "host": "cyan",
+        "mode": "classic",
+        "stepSequenceMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "durationMs": 7742,
+        "ticks": 196,
+        "finalPhase": "finished",
+        "botPulses": 12,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 3,
+        "botOnHostImpacts": 9,
+        "firstBotImpact": {
+          "ms": 5925,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -11.59,
+            -12.804
+          ],
+          "impactXYZ": [
+            -6.097,
+            1.21,
+            -19.208
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4064,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -5.194,
+            -20.978
+          ],
+          "impactXYZ": [
+            -10,
+            1.21,
+            -17
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "motionSha256": "9a5e2fc8a196b412549948af0ac08fcca4489d21497cbaf41f82d3a441bb7a01",
+        "impactSha256": "4590e0b99991e8c793c7a2a7de8825844c4b3568ed1512b272aecd3608d17b5a",
+        "bots": [
+          {
+            "seat": "amber 1",
+            "pulses": 5,
+            "firstPulseMs": 4064,
+            "travelMetres": 22.925,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "cyan 1": 5
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 3,
+            "firstPulseMs": 5925,
+            "travelMetres": 20.978,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "amber 1": 3
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 4,
+            "firstPulseMs": 5486,
+            "travelMetres": 22.581,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "cyan 1": 4
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 4,
+      "before": {
+        "host": "cyan",
+        "mode": "gun-game",
+        "stepSequenceMs": [
+          35
+        ],
+        "durationMs": 9310,
+        "ticks": 266,
+        "finalPhase": "finished",
+        "botPulses": 15,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 3,
+        "botOnHostImpacts": 12,
+        "firstBotImpact": {
+          "ms": 5740,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -11.565,
+            -13.35
+          ],
+          "impactXYZ": [
+            -5.958,
+            1.21,
+            -19.336
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4025,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -5.176,
+            -21.182
+          ],
+          "impactXYZ": [
+            -10,
+            1.21,
+            -17
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "motionSha256": "397ff210b83ae35c3e20b25243cdb241dcc5448a01ebcd82b6ed4251b9f0ffe3",
+        "impactSha256": "a631998f3ff2c487ad20b52d856309078aff0f9f5b8872d54d6e2ada30c71cac",
+        "bots": [
+          {
+            "seat": "amber 1",
+            "pulses": 5,
+            "firstPulseMs": 4025,
+            "travelMetres": 26.702,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "cyan 1": 5
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 3,
+            "firstPulseMs": 5740,
+            "travelMetres": 29.859,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "amber 1": 3
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 7,
+            "firstPulseMs": 4900,
+            "travelMetres": 26.786,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "cyan 1": 7
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 5,
+      "before": {
+        "host": "cyan",
+        "mode": "gun-game",
+        "stepSequenceMs": [
+          42
+        ],
+        "durationMs": 8694,
+        "ticks": 207,
+        "finalPhase": "finished",
+        "botPulses": 13,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 1,
+        "botOnHostImpacts": 12,
+        "firstBotImpact": {
+          "ms": 7014,
+          "shooter": "cyan 2",
+          "victim": "amber 2",
+          "shooterXZ": [
+            -10.783,
+            -10.692
+          ],
+          "impactXYZ": [
+            -9.591,
+            1.21,
+            -19.352
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4032,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -5.202,
+            -20.954
+          ],
+          "impactXYZ": [
+            -10,
+            1.21,
+            -17
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "motionSha256": "d36414a66403ab7150dac59463aaf4a7ad5905487422c7bcf7511e24fcb47c8f",
+        "impactSha256": "b16ddf96bdbbfeacb4f0a93fbfeb1401d9ee1f5e80d5c4710895590258b67be5",
+        "bots": [
+          {
+            "seat": "amber 1",
+            "pulses": 6,
+            "firstPulseMs": 4032,
+            "travelMetres": 30.76,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "cyan 1": 6
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 1,
+            "firstPulseMs": 7014,
+            "travelMetres": 27.158,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "amber 2": 1
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 6,
+            "firstPulseMs": 4914,
+            "travelMetres": 27.427,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "cyan 1": 6
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 6,
+      "before": {
+        "host": "cyan",
+        "mode": "gun-game",
+        "stepSequenceMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "durationMs": 9989,
+        "ticks": 253,
+        "finalPhase": "finished",
+        "botPulses": 15,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 3,
+        "botOnHostImpacts": 12,
+        "firstBotImpact": {
+          "ms": 5925,
+          "shooter": "cyan 2",
+          "victim": "amber 1",
+          "shooterXZ": [
+            -11.59,
+            -12.804
+          ],
+          "impactXYZ": [
+            -6.097,
+            1.21,
+            -19.208
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": {
+          "ms": 4064,
+          "shooter": "amber 1",
+          "victim": "cyan 1",
+          "shooterXZ": [
+            -5.194,
+            -20.978
+          ],
+          "impactXYZ": [
+            -10,
+            1.21,
+            -17
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "motionSha256": "2143b011414019144e4450126b003f581ffec018ac1fd772af152806b6131a6a",
+        "impactSha256": "89963a3f19f63fb3dec32d5f28518a8be1cfdb0ad634aa64443f34cb3877c15a",
+        "bots": [
+          {
+            "seat": "amber 1",
+            "pulses": 5,
+            "firstPulseMs": 4064,
+            "travelMetres": 30.558,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "cyan 1": 5
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 3,
+            "firstPulseMs": 5925,
+            "travelMetres": 30.776,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "amber 1": 3
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 7,
+            "firstPulseMs": 5486,
+            "travelMetres": 28.616,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "cyan 1": 7
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 7,
+      "before": {
+        "host": "amber",
+        "mode": "classic",
+        "stepSequenceMs": [
+          35
+        ],
+        "durationMs": 18235,
+        "ticks": 521,
+        "finalPhase": "finished",
+        "botPulses": 12,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 12,
+        "botOnHostImpacts": 0,
+        "firstBotImpact": {
+          "ms": 4865,
+          "shooter": "cyan 1",
+          "victim": "amber 2",
+          "shooterXZ": [
+            -6.784,
+            -10.449
+          ],
+          "impactXYZ": [
+            -5.516,
+            1.21,
+            -20.802
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": null,
+        "motionSha256": "b829f12bdf255ca2855cfc1747e76f236b16ab208c211273e421412bfd171320",
+        "impactSha256": "f8d9e5eeb294f5f944e6e4450b71e4062006519d21377473c8cb4b1b8f90a912",
+        "bots": [
+          {
+            "seat": "cyan 1",
+            "pulses": 6,
+            "firstPulseMs": 4865,
+            "travelMetres": 51.154,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "amber 2": 6
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 3,
+            "firstPulseMs": 5740,
+            "travelMetres": 57.505,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "amber 2": 3
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 3,
+            "firstPulseMs": 4900,
+            "travelMetres": 60.54,
+            "positionChangesOver2m": 3,
+            "victims": {
+              "cyan 1": 3
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 8,
+      "before": {
+        "host": "amber",
+        "mode": "classic",
+        "stepSequenceMs": [
+          42
+        ],
+        "durationMs": 17472,
+        "ticks": 416,
+        "finalPhase": "finished",
+        "botPulses": 13,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 13,
+        "botOnHostImpacts": 0,
+        "firstBotImpact": {
+          "ms": 3654,
+          "shooter": "cyan 2",
+          "victim": "amber 2",
+          "shooterXZ": [
+            -13.85,
+            -18
+          ],
+          "impactXYZ": [
+            -2.768,
+            1.934,
+            -21.205
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": null,
+        "motionSha256": "4e41538ebbcff864ec71a9d9153bf59792ca518588eae3403e9216ce22296b79",
+        "impactSha256": "bc484d76360ece25a76356bde391acfe5aeeb9f19b9098fd093721a3e0c540ea",
+        "bots": [
+          {
+            "seat": "cyan 1",
+            "pulses": 4,
+            "firstPulseMs": 9912,
+            "travelMetres": 46.464,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "amber 2": 4
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 5,
+            "firstPulseMs": 3654,
+            "travelMetres": 48.766,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "amber 2": 5
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 4,
+            "firstPulseMs": 3654,
+            "travelMetres": 60.6,
+            "positionChangesOver2m": 3,
+            "victims": {
+              "cyan 2": 3,
+              "cyan 1": 1
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 9,
+      "before": {
+        "host": "amber",
+        "mode": "classic",
+        "stepSequenceMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "durationMs": 16748,
+        "ticks": 424,
+        "finalPhase": "finished",
+        "botPulses": 15,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 15,
+        "botOnHostImpacts": 0,
+        "firstBotImpact": {
+          "ms": 3749,
+          "shooter": "cyan 2",
+          "victim": "amber 2",
+          "shooterXZ": [
+            -13.889,
+            -18.001
+          ],
+          "impactXYZ": [
+            -2.943,
+            1.849,
+            -21.208
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": null,
+        "motionSha256": "3a525cc40b59dae465ccfb668ac435e2f25bd6263eeb1e285cbe386b4a2d24b8",
+        "impactSha256": "b5c65dff1c7ada632fcce86096fc116442ea104cb121d2706ccae7d7bc005155",
+        "bots": [
+          {
+            "seat": "cyan 1",
+            "pulses": 3,
+            "firstPulseMs": 4934,
+            "travelMetres": 48.96,
+            "positionChangesOver2m": 0,
+            "victims": {
+              "amber 2": 3
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 6,
+            "firstPulseMs": 3749,
+            "travelMetres": 40.797,
+            "positionChangesOver2m": 2,
+            "victims": {
+              "amber 2": 6
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 6,
+            "firstPulseMs": 3749,
+            "travelMetres": 58.704,
+            "positionChangesOver2m": 3,
+            "victims": {
+              "cyan 2": 6
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 10,
+      "before": {
+        "host": "amber",
+        "mode": "gun-game",
+        "stepSequenceMs": [
+          35
+        ],
+        "durationMs": 23205,
+        "ticks": 663,
+        "finalPhase": "finished",
+        "botPulses": 18,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 18,
+        "botOnHostImpacts": 0,
+        "firstBotImpact": {
+          "ms": 4865,
+          "shooter": "cyan 1",
+          "victim": "amber 2",
+          "shooterXZ": [
+            -6.784,
+            -10.449
+          ],
+          "impactXYZ": [
+            -5.516,
+            1.21,
+            -20.802
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": null,
+        "motionSha256": "ae8fb97d71ffc3f1c5515c4b3560d28df197043196798e5828f81033e49c0563",
+        "impactSha256": "a1ae639094f64bc271f13cdf726869d69cd41835cef10deb2468e174955409d6",
+        "bots": [
+          {
+            "seat": "cyan 1",
+            "pulses": 6,
+            "firstPulseMs": 4865,
+            "travelMetres": 60.65,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "amber 2": 6
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 6,
+            "firstPulseMs": 5740,
+            "travelMetres": 73.782,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "amber 2": 6
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 6,
+            "firstPulseMs": 4900,
+            "travelMetres": 78.908,
+            "positionChangesOver2m": 4,
+            "victims": {
+              "cyan 1": 3,
+              "cyan 2": 3
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 11,
+      "before": {
+        "host": "amber",
+        "mode": "gun-game",
+        "stepSequenceMs": [
+          42
+        ],
+        "durationMs": 24402,
+        "ticks": 581,
+        "finalPhase": "finished",
+        "botPulses": 20,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 20,
+        "botOnHostImpacts": 0,
+        "firstBotImpact": {
+          "ms": 3654,
+          "shooter": "cyan 2",
+          "victim": "amber 2",
+          "shooterXZ": [
+            -13.85,
+            -18
+          ],
+          "impactXYZ": [
+            -2.768,
+            1.934,
+            -21.205
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": null,
+        "motionSha256": "0fa98fd3e6af9c1e807f0719f0f49eddeb176a30f144d6c481ae1263587eb37d",
+        "impactSha256": "ade6e6c2e7f87d0a6712630241be34d3fd8bb21204000793fbde42d8b81c07f1",
+        "bots": [
+          {
+            "seat": "cyan 1",
+            "pulses": 6,
+            "firstPulseMs": 9912,
+            "travelMetres": 70.013,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "amber 2": 6
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 6,
+            "firstPulseMs": 3654,
+            "travelMetres": 67.044,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "amber 2": 6
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 8,
+            "firstPulseMs": 3654,
+            "travelMetres": 82.365,
+            "positionChangesOver2m": 4,
+            "victims": {
+              "cyan 2": 3,
+              "cyan 1": 5
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    },
+    {
+      "fixture": 12,
+      "before": {
+        "host": "amber",
+        "mode": "gun-game",
+        "stepSequenceMs": [
+          35,
+          44,
+          42,
+          37,
+          36,
+          43
+        ],
+        "durationMs": 30810,
+        "ticks": 780,
+        "finalPhase": "finished",
+        "botPulses": 23,
+        "movingBots": 3,
+        "firingBots": 3,
+        "botOnBotImpacts": 23,
+        "botOnHostImpacts": 0,
+        "firstBotImpact": {
+          "ms": 3749,
+          "shooter": "cyan 2",
+          "victim": "amber 2",
+          "shooterXZ": [
+            -13.889,
+            -18.001
+          ],
+          "impactXYZ": [
+            -2.943,
+            1.849,
+            -21.208
+          ],
+          "device": "m4a4",
+          "outcome": "hit"
+        },
+        "firstHostImpact": null,
+        "motionSha256": "9a65a5726a73048b3df805e51548bfaa7f62ae836f25876c281e15e50f96b9de",
+        "impactSha256": "fd5b878e511f1af6b047b53ac66c33fd07da6380cb802b4fc311a0381830535e",
+        "bots": [
+          {
+            "seat": "cyan 1",
+            "pulses": 7,
+            "firstPulseMs": 4934,
+            "travelMetres": 91.587,
+            "positionChangesOver2m": 1,
+            "victims": {
+              "amber 2": 7
+            }
+          },
+          {
+            "seat": "cyan 2",
+            "pulses": 7,
+            "firstPulseMs": 3749,
+            "travelMetres": 77.883,
+            "positionChangesOver2m": 2,
+            "victims": {
+              "amber 2": 7
+            }
+          },
+          {
+            "seat": "amber 2",
+            "pulses": 9,
+            "firstPulseMs": 3749,
+            "travelMetres": 103.078,
+            "positionChangesOver2m": 4,
+            "victims": {
+              "cyan 2": 6,
+              "cyan 1": 3
+            }
+          }
+        ]
+      },
+      "after": "identical to before"
+    }
+  ],
+  "limits": "Controlled opening-round schedules, not a networked match with human decisions. Damage records and sampled movement do not establish play balance outside these fixtures."
+}

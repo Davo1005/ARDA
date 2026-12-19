@@ -1,3 +1,4 @@
+import {cargoTag,traySeals} from "./catkin.js";
 import {emptyClips,handRelease} from "./hand-release.js";
 import {face} from "../../depot/geometry.js";
 
@@ -31,6 +32,7 @@ function painter(m,point) {
 
 export function fitNursery(m){
   for(const side of [-1,1]){
+    traySeals(m,side);
     emptyClips(m,side);
     // The long faces of the two wooden trays sit 0.404 units out.
     // Leave their rails visible around the insulating liners.
@@ -75,6 +77,7 @@ export function fitNursery(m){
 // square units after the 3.10 m by 1.30 m receiver is scaled into the world.
 export function fitReceiver(m){
   for(const side of [-1,1]){
+    cargoTag(m,side);
     handRelease(m,side);
     const {rect,patch}=painter(m,(x,y,d)=>[-side*(x-60)*.0053,.555+y*.0128,side*d]);
     rect(black,.367,0,0,120,28);

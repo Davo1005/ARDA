@@ -204,7 +204,7 @@ const coverViews={
   "montreal": [-6.23, -11.145, 0, "Market first aid", "The medics strapped bandages to the red chest. Its gold-spoked wheel marks the way back from the press."],
   "rio-de-janeiro": [2.13, 24.608, 6, "Speaker bank", "Three speaker cabinets face the square. Only the centre cabinet’s strip lights up when the relay answers."],
   "seoul": [-2.407, -21.057, 2, "Kiln vents", "The tile setters left two circular vents open. Orange light still leaks through the grilles."],
-  "stockholm": [5.661, -4.914, 1, "Ferry receiver", "The crew can read three amber bars from the brick lane. The ferry is calling from the far bank."],
+  "stockholm": [5.661, -4.914, 1, "Ferry receiver", "Three amber bars carry the ferry’s call. The crew pinned a green nursery tag beside the lever."],
   "tokyo": [6.557, -20.093, 2, "Courier lockers", "Two envelopes mark unopened compartments. Look above the market lockers for the mail gantry."],
   "yerevan": [0.862, 0.312, 6, "Platform relay", "The clock stopped at four. The porters bridged the radio terminals with copper wire to keep one channel open."]
 };
@@ -347,9 +347,9 @@ export function platformViews(world,scene,relay,reverse){
   if(world==="stockholm")return [
     relay,
     {name:"Frozen gate",x:0,z:-22.25,yaw:Math.PI,action:"Trace signal",
-      arrivalClue:"Frozen gate · The red bolt holds both shutters shut. Two gold funnels rise beyond the gate."},
+      arrivalClue:"Frozen gate · The red bolt holds both shutters shut. Beyond it, look for two green frames on either side of the ring buoy."},
     {name:"Waiting ferry",x:6,z:-27,yaw:Math.atan2(-6.35,-19),action:"Quay view",
-      arrivalClue:"Waiting ferry · The lights are on in the wheelhouse. The crew is waiting for the seedlings."}
+      arrivalClue:"Waiting ferry · One white notch on the left, two on the right. The empty frames match the insulated trays across the canal."}
   ];
   if(world!=="yerevan")return [];
   const signs = [
@@ -405,7 +405,7 @@ const crewViews={
   "montreal": [-6.918, -13.779, 1, "Market wheel", "The medics fixed a gold-spoked wheel to their chest. Workers coming down from the press could find it through the snow."],
   "rio-de-janeiro": [-4.737, -8.706, -1, "Five beats", "Five amber lines rise to different heights above the radio buttons. The musicians tap that rhythm before they speak."],
   "seoul": [-11.323, -25.351, -1, "Sprouting bowl", "The kiln crew plant food in chipped bowls. The sorting arms reject anything cracked."],
-  "stockholm": [-22.337, -10.661, -1, "Winter ferry", "Two gold funnels mark the ferry across the channel. The seedlings are still here in two insulated trays."],
+  "stockholm": [-22.337, -10.661, -1, "Winter ferry", "Look for the small green seals beside the handles. One notch marks the lower tray and two mark the upper one."],
   "tokyo": [-3.51, -17.829, -1, "Sealed letter", "A gold seal tells the couriers to deliver by hand. The sorting gantry opens every other letter."],
   "yerevan": [-3.386, -15.263, 1, "Station clock", "The clock stopped at four. The porters still transmit at that hour through the old relay."]
 };
@@ -509,9 +509,9 @@ const outpostViews={
   ],
   stockholm:[
     {from:"Winter ferry",name:"Both banks",x:-22.5,z:-9,yaw:1.77092,
-      clue:"Look past the nursery shelter to the receiver on the brick bank."},
+      clue:"Find the two leaves on the nursery hood. Look across the canal for the same mark by the receiver on the brick bank."},
     {from:"Sluice lock",name:"Hand release",x:12.1,y:0,z:-8.15,yaw:-1.1985654647482151,lowPanel:true,
-      clue:"Both shutters are locked. The nursery crew are easing one free with a brass lever."}
+      clue:"Both shutters are locked. The nursery crew marked the green tag beside the brass lever. Match its notches to the trays."}
   ],
   gyumri:[
     {from:"Power diversion",name:"Cold kilns",x:16.78,y:1.4,z:-23,yaw:1.577,

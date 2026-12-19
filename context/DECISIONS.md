@@ -138,6 +138,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Seedling](../game/verification/arda-worlds/seedling/README.md) keeps the fork on the original bowl as the clue. The growers’ lacquer and seed bird appear beside the kiln vents on both approaches. The six views are optional. Each team can walk the same ground in either direction. The cover dimensions, machine hit areas and sound defaults stay as shipped in Backbeat.
 
+[Catkin](../game/verification/arda-worlds/catkin/README.md) carries the nursery mark to the brass release and two waiting loading frames. The final tray seals stay on the existing wood. The first trial added tall leaves that hid parts of players behind the shelter. Keep the pontoon post and its screened sightline at deck centre. The three pulses are legible 51 cm along the deck. The original gate and quay cameras remain in place.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

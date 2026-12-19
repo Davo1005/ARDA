@@ -27,6 +27,38 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Catkin checks
+
+[Rime Ferry](../game/verification/arda-worlds/catkin/README.md) keeps its original key `stockholm`. In `catkin.js`, the insulated tray fronts and lever tag use local cover coordinates. The ferry frames use metres around the bow centre. The white tally goes above each leaf so the ring buoy cannot hide the second mark at Quay view. Preserve the empty gap over the trays. Extra leaves there changed partial player silhouettes in the first trial.
+
+Use [the two-build setup](#pinwheel-checks) with Seedling (`21858abf`) on 6101 and Catkin on 6103, each with its own profile. The browser checks use Chrome, Python with Playwright, NumPy and Pillow. Use .NET 10 for the server and native checks.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/catkin-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/old/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --rime-return .local-check/old "$report/rime-earlier.json"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --rime-return .local-check/review "$report/rime-return.json"
+dotnet $runner --rime-timing .local-check/old .local-check/review "$report/timing.json"
+dotnet $runner --rime-encounters .local-check/review "$report/encounters.json"
+dotnet $runner --moving-sight stockholm .local-check/old .local-check/review "$report/sight.json"
+python game/qa/rime_catkin_check.py $old $new "$report/labels"
+python game/qa/ferry_signal_check.py $old $new "$report/signal"
+python game/qa/ferry_lock_check.py $old $new "$report/lock"
+python game/qa/rime_release_check.py $old $new "$report/equipment"
+python game/qa/rime_boom_check.py $old $new "$report/pontoon"
+python game/qa/ferry_tour_check.py $new "$report/tour"
+python game/qa/ferry_banks_check.py $new "$report/banks" --world stockholm
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_replay_check.py .local-check/review --world stockholm --toggle-multi-draw --fixed-range-audit --rounds 2 --block-frames 12 --check-load --tape game/verification/arda-worlds/boom/stockholm.json.gz --capture-proof game/verification/arda-worlds/boom/performance.json --focus-frame 93 --focus-frame 96 --focus-frame 99 --output "$report/performance.json" --scratch "$report/replay"
+```
+
+The [signal check](../game/verification/arda-worlds/catkin/signal/ferry-signal.json) checks the pontoon post at deck centre and requires both shutters, the latch and three pulses at x = −0.24 m on the same deck. The historical `--boom-sight` test requires Winch as the older build because it expects two seat relocations. Use `--moving-sight stockholm` for two releases with identical starts. The [paired rooms](../game/verification/arda-worlds/catkin/rime-bot-rooms.json), [starting shots](../game/verification/arda-worlds/catkin/rime-opening-damage.json), [target masks](../game/verification/arda-worlds/catkin/rime-sight.json) and [six camera timings](../game/verification/arda-worlds/catkin/tour-times.json) are separate local measurements.
+
 ### Seedling checks
 
 [Glaze Circuit](../game/verification/arda-worlds/seedling/README.md) uses the existing key `seoul`. The arm, tray and both kiln paintings take their fork from `fracture` in `assets/worlds/seoul/seedling.js`. The vessels use the curve in three dimensions. The kiln tiles trace its elevation. Keep the two meshes inside cover 4 and 3, with at least 0.59 m free to either side of the centre. The straight reverse view of the brush meets a workshop wall. The test looks around the corner from the lane.

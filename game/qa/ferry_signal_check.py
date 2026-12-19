@@ -21,13 +21,17 @@ OPEN_FERRY = """async () => {
         receiver:stops[0],brick:tour.coverView(key,scene),lock:tour.machineLog(key,scene),
         detour:{x:-22.5,z:-9,y:0,yaw:1.77092},ramp:stops[1],return:cross,
         deckReceiver:at(deck.x,deck.z,deck.startY,cover[1]),deckNursery:at(deck.x,deck.z,deck.startY,cover[0])};
+    // The yellow post on the pontoon now screens the receiver from deck
+    // centre. Retain that exact sightline and also look around the post.
+    cameras.deckLane=at(deck.x+.51,deck.z,deck.startY,cover[1]);
+    const hasBoom=scene.instances.some(i=>i.mesh==='ferry-boom');
     for(const [name,p] of Object.entries(cameras)){
         p.y??=0;
         if(Math.abs((view.floorAt.heightAt.supportAt?.(p.x,p.z)??0)-p.y)>.001 ||
            layout.blocks.some(b=>Math.abs(b.x-p.x)<b.w/2+.45 && Math.abs(b.z-p.z)<b.d/2+.45))
             throw Error('Invalid walkable camera '+name);
     }
-    return {cameras,cover,blocks:layout.blocks,walkSurfaces:layout.walkSurfaces,revision:layout.mapRevision};
+    return {cameras,hasBoom,cover,blocks:layout.blocks,walkSurfaces:layout.walkSurfaces,revision:layout.mapRevision};
 }"""
 
 MEASURE = """async ({cameras,updated})=>{
@@ -54,7 +58,7 @@ MEASURE = """async ({cameras,updated})=>{
         }
       }
     }
-    const photoPoses=new Set(['crew','market','brick','lock','nursery','receiver','ramp','return','deckReceiver','deckNursery','detour']);
+    const photoPoses=new Set(['crew','market','brick','lock','nursery','receiver','ramp','return','deckReceiver','deckLane','deckNursery','detour']);
     const records=[],photos={};
     for(const [name,pose] of Object.entries(cameras))for(const zoom of [1,2])for(const tier of tiers)
        records.push({name,pose,zoom,tier});
@@ -181,6 +185,8 @@ def check(before_url, after_url, output):
         old, new = info
         for key in ('cover','blocks','walkSurfaces'):
             assert old[key] == new[key], f'Changed published {key}'
+        if old['hasBoom'] and not new['hasBoom']:
+            raise AssertionError('The existing pontoon is missing')
         cams = new['cameras']
         for name,pose in cams.items():
             assert all(pose[field]==old['cameras'][name][field] for field in ('x','y','z','yaw')), name
@@ -223,7 +229,10 @@ def check(before_url, after_url, output):
             photos.append(dict(image=file,changed=prior!=current))
         for row in after['counts']:
             side,f=row['name'],row['features']
-            if side in ('brick','lock','receiver','detour','deckReceiver'):
+            if side == 'deckReceiver' and new['hasBoom']:
+                if any(f[k]['pixels'] for k in ('pulse','gate','latch','funnel')) or any(row['partPixels'].values()):
+                    issues.append(f'Deck centre {row["zoom"]}x {row["tier"]}: yellow post no longer screens the receiver')
+            elif side in ('brick','lock','receiver','detour','deckReceiver','deckLane'):
                 for name in ('pulse','gate','latch'):
                     if f[name]['pixels']<10:issues.append(f'{side} {row["zoom"]}x {row["tier"]}: {name} hidden')
                 for name in ('bar1','bar2','bar3','shutter1','shutter2'):
@@ -255,7 +264,7 @@ def check(before_url, after_url, output):
         assert all(v == [{'bed':.37, 'steps':.62}, {'muted':True, 'volume':.41}] for v in mix)
         report=dict(savedMix=mix[1],sector='Rime Ferry',before=old['revision'],after=new['revision'],weather='snow',
                     browser=browser.version,poses=cams,solids=new['cover'],beforeBounds=before['localBounds'],
-                    afterBounds=after['localBounds'],photos=photos,features=after['counts'],actorMasks=actors,
+                    afterBounds=after['localBounds'],pontoon=new['hasBoom'],photos=photos,features=after['counts'],actorMasks=actors,
                     silhouettes=masks,issues=list(dict.fromkeys(issues)),
                     method='Fixed time 4500 ms, unmodified Explore render at 800 by 450. 1x and 2x use the game lens. Feature-colour and black reference passes preserve scene depth, snow and tier. Native 2x, Low and sheltered poses suppress airborne particles. Part pixels count distinct ID-buffer hits from a 19 by 15 sampling grid on each physical shutter, bar and tray. Each component has at least four adjacent pixels. Actor alpha masks keep full scene depth or clear it for the reference rig. Closed interiors and isolated mesh outlines are compared from both sides.')
         write(output/'ferry-signal.json',report)
