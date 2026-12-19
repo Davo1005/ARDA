@@ -152,14 +152,14 @@ def check_binding(url, path):
         raise AssertionError(report['issues'])
 
 
-def check(before_url, after_url, output, *, counterfoil=False):
+def check(before_url, after_url, output, *, counterfoil=False, retained=False):
     filename = 'counterfoil.json' if counterfoil else 'salt.json'
     register = ('seal', 'punch') if counterfoil else ()
     compare_equipment(before_url, after_url, output, world='salt-archive',
                       title='Salt Archive', weather='dust',
                       cameras=BINDING_CAMERAS if counterfoil else CAMERAS,
                       geometry=BINDING_GEOMETRY if counterfoil else GEOMETRY, tags=TAGS, select=SELECT,
-                      east_extensions=[(REGISTER, NEW_REGISTER), (DRAWER, NEW_DRAWER)] if counterfoil else (),
+                      east_extensions=[(REGISTER, NEW_REGISTER), (DRAWER, NEW_DRAWER)] if counterfoil and not retained else (),
                       pairs=[('crew', 'back'), ('machine', 'opposite'), (), register, (), (),
                              ('cover', 'rear')],
                       edges={}, validate=validate, filename=filename,
@@ -176,5 +176,7 @@ if __name__ == '__main__':
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
     parser.add_argument('--counterfoil', action='store_true', help='check the two new east bindings')
+    parser.add_argument('--retained', action='store_true',
+                        help='Compare two editions with both east bindings already fitted')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, counterfoil=args.counterfoil)
+    check(args.before_url, args.after_url, args.output, counterfoil=args.counterfoil or args.retained, retained=args.retained)

@@ -1,3 +1,4 @@
+import {watermarkFinishes,foldedCopy,scanningDie} from "./watermark.js";
 import {box,instance,mesh,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 import {bindCase,fitDrawer} from "./counterfoil.js";
@@ -5,7 +6,7 @@ import lines from "../../frontlines.json" with {type:"json"};
 
 const ink="lgInk",sand="lgSalt",paper="lgPaper",ochre="lgOchre",binding="lgRed";
 const glass="lgGlass",blue="lgRead",amber="lgGap",fold="lgFold",brass="lgLatch";
-const finishes={
+const finishes={...watermarkFinishes,
   cfSeal:{color:"#bd3020"},cfLens:{color:"#fbf3c8"},
   cfReject:{color:"#ff971b"},cfPunch:{color:"#53f1ff"},
   [ink]:{color:"#101e29"},[glass]:{color:"#284052"},[sand]:{color:"#fff5ce"},
@@ -35,6 +36,12 @@ function peaks(m){
   for(const side of [-1,1]){
     // At the signed close view the front strap is out of frame. A smaller
     // label sits to the right of the three tuning bands on that side.
+    const copyAt=(x,y,z,w,h)=>foldedCopy(m,([u,v,d])=>
+      [x-side*u*w,y+v*h,side*(z+d*.0014)],side,Math.min(1,h*1.85/(w*2.75)));
+    // The first sheet lies under the dial. Its full-size carbon copy is
+    // fastened to the solid service box, clear of the painted chevrons.
+    copyAt(.17,.679,.37025,.257,.109);
+    copyAt(.372,.398,.45125,.126,.221);
     const p=panel(m,([u,v,d])=>side>0
       ? [-.272-u/2.75,.76+v/1.85,d/1.2]
       : [.294+u*.116,.775+v*.215,-.401-(d-.515)*.39],side);
@@ -61,6 +68,14 @@ function drawers(m){
   const pitch=.85/5;
   for(const side of [-1,1]){
     const p=panel(m,([x,y,d])=>[x,y,side*d],side);
+    // A folded proof sits under the cabinet cap, directly above the one
+    // dark drawer. Its full-size impression follows it onto a drawer front.
+    const proofAt=(x,y,z,w,h)=>foldedCopy(m,([u,v,d])=>
+      [x-side*u*w,y+v*h,side*(z+d*.0015)],side,Math.min(1,h*1.85/(w*3.35)));
+    proofAt(side*.029,.949,.49125,.262,.09);
+    const leftBay=side<0?1:3;
+    const leaf=-.425+(leftBay+.50)*pitch;
+    proofAt(leaf-side*.051,.482,.450,.064,.191);
     for(let col=0;col<4;col++)for(let row=0;row<3;row++){
       const bay=side<0?col:4-col;
       const x=-.425+(bay+.48)*pitch,y=.16+row*.235;
@@ -102,6 +117,15 @@ function chargeBank(m){
       p.rect(ink,x,0,.465,.327,.465);
     }
     readout(p,pitch,.146,.468,.586);
+    // The central header is a continuous rail; the equipment below it
+    // remains open between stacks. The split dies never bridge those gaps.
+    for(const j of [-1,1]){
+      scanningDie(m,([u,v,d])=>[-s*(j*.069+u*.112),.951+v*.131,s*(.4293+d*.0014)],s,j);
+    }
+    for(const [col,hand] of [[1,-1],[3,1]]){
+      const x=(col-1.5)*pitch;
+      scanningDie(m,([u,v,d])=>[-s*(.0765+(x+u*.236)/3.1),.752+v*.129/1.3,s*(.4686+d*.0014)/1.2],s,hand);
+    }
   }
 }
 
@@ -118,6 +142,15 @@ function receiver(m){
   const p=panel(m,([x,y,d])=>[-x,y,d],1);
   p.rect(ink,0,0,.125,3.602,1.929);
   readout(p,.89,.611,.132);
+  for(const [col,hand] of [[1,-1],[3,1]]){
+    const x=(col-1.5)*.89;
+    scanningDie(m,([u,v,d])=>[-x-u*.603,v*.515,.133+d*.003],1,hand);
+  }
+  // The dish has a solid brass pickup mount behind its sight. Its face
+  // carries the matched pair, well inside the existing roof silhouette.
+  for(const hand of [-1,1]){
+    scanningDie(m,([u,v,d])=>[hand*.253+u*.47,1.488+v*.84,-1.509+d*.002],1,hand);
+  }
   for(const s of [-1,1])for(const t of [-1,1])
     p.rect(sand,s*1.873,t*.838,.159,.122,.081);
 }

@@ -57,6 +57,7 @@ function followArrow(layout, checkpoint, headingDegrees, walk) {
 
 // Each pair of saved stops approaches a tight turn from different starting points.
 const walks = [
+  {world: "salt-archive", completion: "Register walk complete", checkpoints: [0, 1, 2, 3, 4], degreeStep: 1, commandLimit: 240},
   {world: "tideglass-works", completion: "Gauge walk complete", checkpoints: [0, 1, 2, 3], degreeStep: 2, commandLimit: 260},
   {world: "rain-gardens", completion: "Seed walk complete", checkpoints: [0, 1, 2, 3], degreeStep: 2, commandLimit: 200},
   {world: "kiln-arcade", completion: "Glaze walk complete", checkpoints: [0, 1, 2], degreeStep: 2, commandLimit: 160},
@@ -74,6 +75,13 @@ export function checkWalkExits(world) {
     const mapUrl = new URL(`../work/full-game/PrismYard.Server/wwwroot/assets/maps/${walk.world}.json`, import.meta.url);
     const layout = JSON.parse(readFileSync(mapUrl, "utf8"));
     layout.world = layout.key;
+    // Explore also loads the field equipment and both slopes beside the archive.
+    if (walk.world === "salt-archive") {
+      const lines = new URL("../work/full-game/PrismYard.Server/wwwroot/assets/frontlines.json", import.meta.url);
+      const sector = JSON.parse(readFileSync(lines, "utf8"))[walk.world];
+      layout.blocks.push(...sector.cover);
+      layout.walkSurfaces = [...(layout.walkSurfaces ?? []), ...sector.walkSurfaces];
+    }
     for (const checkpoint of walk.checkpoints) {
       for (let degrees = -180; degrees < 180; degrees += walk.degreeStep) {
         followArrow(layout, checkpoint, degrees, walk);

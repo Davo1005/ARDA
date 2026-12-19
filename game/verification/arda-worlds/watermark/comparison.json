@@ -1,0 +1,1408 @@
+{
+  "publications": [
+    {
+      "release": "Splice",
+      "world": "salt-archive",
+      "mapRevision": "8b114d87448345fef68b19e50a09c50f46ddd3c90dfacf5d3946f8c07e655def",
+      "serverSha256": "811c1d92e7d0474fd38a8b9f92b3791801bfb1ddb322aef1d866b04ebe8a54c9",
+      "geometrySha256": "43e138a2f50ee11499f0bdbde8e83dc4df9839b358668aaa96d02c02bb56a640"
+    },
+    {
+      "release": "Watermark",
+      "world": "salt-archive",
+      "mapRevision": "29e32aaa48cd3cdea2164697e79bda4a241a477b1caedc00344f4f85d7e82415",
+      "serverSha256": "38f7997fcb434b3794c52fb94652b53347e67838928fff223438fa906100841f",
+      "geometrySha256": "43e138a2f50ee11499f0bdbde8e83dc4df9839b358668aaa96d02c02bb56a640"
+    }
+  ],
+  "split": {
+    "winnersByControl": {
+      "distanceOnly": {
+        "cyan": 48,
+        "amber": 80
+      },
+      "withMagnitude": {
+        "cyan": 60,
+        "amber": 68
+      },
+      "native": {
+        "cyan": 59,
+        "amber": 68,
+        "tie": 1
+      }
+    },
+    "distanceToNative": {
+      "cyanToCyan": 41,
+      "amberToAmber": 61,
+      "amberToCyan": 18,
+      "cyanToAmber": 7,
+      "amberToTie": 1
+    },
+    "magnitudeToNative": {
+      "cyanToCyan": 59,
+      "amberToAmber": 68,
+      "cyanToTie": 1
+    },
+    "byCyanMark": {
+      "A": {
+        "cyan": 29,
+        "amber": 34,
+        "tie": 1
+      },
+      "B": {
+        "cyan": 30,
+        "amber": 34
+      }
+    },
+    "firstEntriesPerSeat": {
+      "cyan": [
+        14,
+        13,
+        4,
+        8,
+        1,
+        11,
+        0,
+        8
+      ],
+      "amber": [
+        13,
+        16,
+        6,
+        11,
+        4,
+        6,
+        3,
+        9
+      ]
+    },
+    "markSwapReversals": [
+      {
+        "cyan": 2,
+        "amber": 1,
+        "cyanMarkA": {
+          "winner": "cyan",
+          "cyanMinusAmberTicks": -44
+        },
+        "cyanMarkB": {
+          "winner": "amber",
+          "cyanMinusAmberTicks": 12
+        }
+      },
+      {
+        "cyan": 5,
+        "amber": 7,
+        "cyanMarkA": {
+          "winner": "amber",
+          "cyanMinusAmberTicks": 90
+        },
+        "cyanMarkB": {
+          "winner": "cyan",
+          "cyanMinusAmberTicks": -1
+        }
+      },
+      {
+        "cyan": 6,
+        "amber": 4,
+        "cyanMarkA": {
+          "winner": "amber",
+          "cyanMinusAmberTicks": 35
+        },
+        "cyanMarkB": {
+          "winner": "cyan",
+          "cyanMinusAmberTicks": -5
+        }
+      },
+      {
+        "cyan": 8,
+        "amber": 8,
+        "cyanMarkA": {
+          "winner": "tie",
+          "cyanMinusAmberTicks": 0
+        },
+        "cyanMarkB": {
+          "winner": "amber",
+          "cyanMinusAmberTicks": 22
+        }
+      }
+    ]
+  },
+  "routeCount": 32,
+  "samples": 16181,
+  "arrivalFirsts": {
+    "pairedRounds": 64,
+    "races": 128,
+    "cyanFirstEntries": 59,
+    "amberFirstEntries": 68,
+    "tiedEntries": 1,
+    "medianFirstContactSeconds": 2.275,
+    "medianFirstDeckSeconds": 6.867,
+    "worstExposedSeats": [
+      {
+        "team": "amber",
+        "slot": 1,
+        "opponentsWithSight": 0
+      },
+      {
+        "team": "cyan",
+        "slot": 1,
+        "opponentsWithSight": 0
+      }
+    ],
+    "seatsTiedAtMaximumExposure": 16
+  },
+  "timing": {
+    "centralWalks": {
+      "cyan": {
+        "names": [
+          "c8-B",
+          "c4-A"
+        ],
+        "arrivalTicks": 516.0,
+        "rampTicks": 488.5,
+        "climbTicks": 27.5,
+        "metres": 22.514642154994654,
+        "turns15": 18.0,
+        "slowTicks": 164.5,
+        "reducedInputTicks": 362.0,
+        "distanceS": 3.7524403591657665,
+        "startS": 0.09999999999996231,
+        "throttleS": 4.470580311173882,
+        "steeringS": 0.2769793296603897,
+        "terrainS": 0.0,
+        "collisionS": 0.0
+      },
+      "amber": {
+        "names": [
+          "a8-B",
+          "a6-A"
+        ],
+        "arrivalTicks": 516.5,
+        "rampTicks": 486.5,
+        "climbTicks": 30.0,
+        "metres": 20.24680696081184,
+        "turns15": 20.0,
+        "slowTicks": 183.0,
+        "reducedInputTicks": 398.0,
+        "distanceS": 3.3744678268019648,
+        "startS": 0.09999999999994286,
+        "throttleS": 4.869130451358378,
+        "steeringS": 0.2647350551730483,
+        "terrainS": 0.0,
+        "collisionS": 0.0
+      }
+    },
+    "cyanMinusAmber": {
+      "arrivalTicks": -0.5,
+      "rampTicks": 2.0,
+      "climbTicks": -2.5,
+      "metres": 2.2678351941828154,
+      "turns15": -2.0,
+      "slowTicks": -18.5,
+      "reducedInputTicks": -36.0,
+      "distanceS": 0.3779725323638017,
+      "startS": 1.9456658506555868e-14,
+      "throttleS": -0.3985501401844962,
+      "steeringS": 0.012244274487341389,
+      "terrainS": 0.0,
+      "collisionS": 0.0
+    },
+    "elapsedGapSeconds": -0.008333333333333333,
+    "approachGapSeconds": 0.03333333333333333,
+    "climbGapSeconds": -0.041666666666666664
+  },
+  "exposure": {
+    "trials": 128,
+    "withContact": 128,
+    "medianFirstTick": 136.5,
+    "windowCount": {
+      "cyanToAmber": 269,
+      "amberToCyan": 269
+    },
+    "focusScreen": {
+      "block": {
+        "x": 22,
+        "z": 2.25,
+        "w": 0.75,
+        "d": 4.2,
+        "h": 1.85
+      },
+      "eastEdgeX": 22.375,
+      "southFaceZ": 0.1499999999999999,
+      "northFaceZ": 4.35,
+      "clearance": "Minimum centre-ray X at the two Z faces minus the east edge X. Positive clears the whole solid."
+    },
+    "cases": [
+      {
+        "pair": "c4-a2",
+        "cyanMark": "A",
+        "amberMark": "B",
+        "first": 5,
+        "cyanToAmber": [
+          [
+            5,
+            17
+          ],
+          [
+            255,
+            531
+          ]
+        ],
+        "amberToCyan": [
+          [
+            5,
+            17
+          ],
+          [
+            255,
+            531
+          ]
+        ],
+        "cyanMovesAloneThrough60": [],
+        "amberMovesAloneThrough60": [
+          [
+            5,
+            14
+          ]
+        ],
+        "roomReceivers": {
+          "occupied": [
+            {
+              "start": 0,
+              "end": 4,
+              "recipients": [
+                null,
+                null
+              ]
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "recipients": [
+                "a2",
+                "c4"
+              ]
+            },
+            {
+              "start": 18,
+              "end": 60,
+              "recipients": [
+                null,
+                null
+              ]
+            }
+          ],
+          "duel": [
+            {
+              "start": 0,
+              "end": 4,
+              "recipients": [
+                null,
+                null
+              ]
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "recipients": [
+                "a2",
+                "c4"
+              ]
+            },
+            {
+              "start": 18,
+              "end": 60,
+              "recipients": [
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        "omittedSeatsChecked": [
+          "a1",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8",
+          "c1",
+          "c2",
+          "c3",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "otherRecipients": [],
+        "selectedTicks": [
+          {
+            "tick": 0,
+            "openingEastClearanceMm": -83.82352941176663,
+            "closingWestClearanceMm": 151.4705882352949,
+            "cyanOnlyOpeningClearanceMm": -83.82352941176663,
+            "amberOnlyOpeningClearanceMm": -83.82352941176663,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -3.1086244689504383e-15,
+                "entryM": 16.81267650163207,
+                "blockerM": 1.6754950722172304,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "openingEastClearanceMm": -27.230792515052116,
+            "closingWestClearanceMm": 169.51651281593527,
+            "cyanOnlyOpeningClearanceMm": -87.40979349838796,
+            "amberOnlyOpeningClearanceMm": -23.627450980395537,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": 0,
+                "entryM": 16.74954811984677,
+                "blockerM": 1.6737737715875756,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "openingEastClearanceMm": 5.270348718120488,
+            "closingWestClearanceMm": 174.0523706279049,
+            "cyanOnlyOpeningClearanceMm": -88.74937320741694,
+            "amberOnlyOpeningClearanceMm": 10.2328431372527,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -3.1086244689504383e-15,
+                "entryM": 16.72410939274137,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": 0.44865330671139514,
+                "entryM": 26.251638601314113,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "openingEastClearanceMm": 45.429573025554504,
+            "closingWestClearanceMm": 175.93313592147197,
+            "cyanOnlyOpeningClearanceMm": -89.9460054870822,
+            "amberOnlyOpeningClearanceMm": 51.61764705882277,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -3.1086244689504383e-15,
+                "entryM": 16.69954401607569,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": 0.4058989555622663,
+                "entryM": 26.086084676950467,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 16,
+            "openingEastClearanceMm": 806.6339962455445,
+            "closingWestClearanceMm": 72.62321338976818,
+            "cyanOnlyOpeningClearanceMm": -95.24782337514637,
+            "amberOnlyOpeningClearanceMm": 819.1176470588282,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": 2.220446049250313e-15,
+                "entryM": 16.46803837372213,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": -0.13706060320202873,
+                "entryM": 25.743526605681065,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 17,
+            "openingEastClearanceMm": 898.7183776675209,
+            "closingWestClearanceMm": 39.18636961405397,
+            "cyanOnlyOpeningClearanceMm": -93.29880565937998,
+            "amberOnlyOpeningClearanceMm": 909.4117647058865,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": 2.886579864025407e-15,
+                "entryM": 16.451130121344125,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": -0.1617256342158555,
+                "entryM": 25.740796665270597,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 18,
+            "openingEastClearanceMm": 991.5981929656006,
+            "closingWestClearanceMm": -0.9393499379477532,
+            "cyanOnlyOpeningClearanceMm": -90.55151357399538,
+            "amberOnlyOpeningClearanceMm": 999.7058823529485,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -2.220446049250313e-16,
+                "entryM": 16.436399353622527,
+                "blockerM": 13.936195412471315,
+                "reachableEnemy": false
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": -0.17393201270154846,
+                "entryM": 25.734728873942004,
+                "blockerM": 13.936195412471315,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 60,
+            "openingEastClearanceMm": 4371.783971628797,
+            "closingWestClearanceMm": -1334.4512183978595,
+            "cyanOnlyOpeningClearanceMm": -6.037958205446614,
+            "amberOnlyOpeningClearanceMm": 4199.117647058866,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -1.1102230246251565e-15,
+                "entryM": 15.756315369310272,
+                "blockerM": 13.206568753134015,
+                "reachableEnemy": false
+              }
+            ]
+          }
+        ],
+        "removalsChangingRecipient": []
+      },
+      {
+        "pair": "c7-a2",
+        "cyanMark": "A",
+        "amberMark": "B",
+        "first": 6,
+        "cyanToAmber": [
+          [
+            6,
+            11
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            226,
+            759
+          ]
+        ],
+        "amberToCyan": [
+          [
+            6,
+            11
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            226,
+            759
+          ]
+        ],
+        "cyanMovesAloneThrough60": [],
+        "amberMovesAloneThrough60": [
+          [
+            6,
+            15
+          ]
+        ],
+        "roomReceivers": {
+          "occupied": [
+            {
+              "start": 0,
+              "end": 5,
+              "recipients": [
+                null,
+                null
+              ]
+            },
+            {
+              "start": 6,
+              "end": 11,
+              "recipients": [
+                "a2",
+                "c4"
+              ]
+            },
+            {
+              "start": 12,
+              "end": 60,
+              "recipients": [
+                null,
+                null
+              ]
+            }
+          ],
+          "duel": [
+            {
+              "start": 0,
+              "end": 5,
+              "recipients": [
+                null,
+                null
+              ]
+            },
+            {
+              "start": 6,
+              "end": 11,
+              "recipients": [
+                "a2",
+                "c7"
+              ]
+            },
+            {
+              "start": 12,
+              "end": 60,
+              "recipients": [
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        "omittedSeatsChecked": [
+          "a1",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c8"
+        ],
+        "otherRecipients": [
+          "c4"
+        ],
+        "selectedTicks": [
+          {
+            "tick": 0,
+            "openingEastClearanceMm": -121.15384615384528,
+            "closingWestClearanceMm": 465.3846153846182,
+            "cyanOnlyOpeningClearanceMm": -121.15384615384528,
+            "amberOnlyOpeningClearanceMm": -121.15384615384528,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -8.881784197001252e-16,
+                "entryM": 25.85589287593181,
+                "blockerM": 1.6694124325110575,
+                "reachableEnemy": false
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": -0.3801429606348532,
+                "entryM": 17.017676523107106,
+                "blockerM": 1.6694124325110575,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "openingEastClearanceMm": -16.98717948718098,
+            "closingWestClearanceMm": 361.21794871795385,
+            "cyanOnlyOpeningClearanceMm": -114.54326923076863,
+            "amberOnlyOpeningClearanceMm": -23.59775641025763,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -8.881784197001252e-16,
+                "entryM": 25.85589287593181,
+                "blockerM": 1.6694124325110575,
+                "reachableEnemy": false
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": -0.27718757546291606,
+                "entryM": 16.88815563903198,
+                "blockerM": 1.6694124325110575,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "openingEastClearanceMm": 28.8461538461533,
+            "closingWestClearanceMm": 315.38461538461956,
+            "cyanOnlyOpeningClearanceMm": -111.63461538461661,
+            "amberOnlyOpeningClearanceMm": 19.326923076921076,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -8.881784197001252e-16,
+                "entryM": 25.85589287593181,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": -0.23188720598726187,
+                "entryM": 16.85002872201201,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "openingEastClearanceMm": 83.01282051282044,
+            "closingWestClearanceMm": 261.2179487179525,
+            "cyanOnlyOpeningClearanceMm": -108.19711538461618,
+            "amberOnlyOpeningClearanceMm": 70.05608974358779,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -8.881784197001252e-16,
+                "entryM": 25.85589287593181,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": -0.1783504056978531,
+                "entryM": 16.814297570311748,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "openingEastClearanceMm": 292.98531784206716,
+            "closingWestClearanceMm": 69.97194844925758,
+            "cyanOnlyOpeningClearanceMm": -97.23904113229054,
+            "amberOnlyOpeningClearanceMm": 269.07051282050884,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -4.440892098500626e-16,
+                "entryM": 25.8498663056775,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": 0.005941816574889014,
+                "entryM": 16.74520063649308,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "openingEastClearanceMm": 377.874834406974,
+            "closingWestClearanceMm": 4.423740971635226,
+            "cyanOnlyOpeningClearanceMm": -94.29663995199888,
+            "amberOnlyOpeningClearanceMm": 351.0176282051241,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": 5.329070518200751e-15,
+                "entryM": 25.843703756531795,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": 0.06587036422100612,
+                "entryM": 16.736955395560067,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "openingEastClearanceMm": 470.23419008538883,
+            "closingWestClearanceMm": -62.19659844532188,
+            "cyanOnlyOpeningClearanceMm": -91.68888683768728,
+            "amberOnlyOpeningClearanceMm": 440.76923076922725,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": 4.440892098500626e-16,
+                "entryM": 25.835600356761354,
+                "blockerM": 13.604339896034933,
+                "reachableEnemy": false
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": 0.12527914682623642,
+                "entryM": 16.735909261803503,
+                "blockerM": 13.604339896034933,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 60,
+            "openingEastClearanceMm": 4938.993947549107,
+            "closingWestClearanceMm": -2607.03770283445,
+            "cyanOnlyOpeningClearanceMm": -45.80018934056085,
+            "amberOnlyOpeningClearanceMm": 4710.000000000051,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -3.2751579226442118e-15,
+                "entryM": 24.76081625294762,
+                "blockerM": 13.126418378526848,
+                "reachableEnemy": false
+              }
+            ]
+          }
+        ],
+        "removalsChangingRecipient": [
+          "c4"
+        ]
+      },
+      {
+        "pair": "c4-a2",
+        "cyanMark": "B",
+        "amberMark": "A",
+        "first": 5,
+        "cyanToAmber": [
+          [
+            5,
+            17
+          ],
+          [
+            253,
+            531
+          ]
+        ],
+        "amberToCyan": [
+          [
+            5,
+            17
+          ],
+          [
+            253,
+            531
+          ]
+        ],
+        "cyanMovesAloneThrough60": [],
+        "amberMovesAloneThrough60": [
+          [
+            5,
+            14
+          ]
+        ],
+        "roomReceivers": {
+          "occupied": [
+            {
+              "start": 0,
+              "end": 4,
+              "recipients": [
+                null,
+                null
+              ]
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "recipients": [
+                "a2",
+                "c4"
+              ]
+            },
+            {
+              "start": 18,
+              "end": 60,
+              "recipients": [
+                null,
+                null
+              ]
+            }
+          ],
+          "duel": [
+            {
+              "start": 0,
+              "end": 4,
+              "recipients": [
+                null,
+                null
+              ]
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "recipients": [
+                "a2",
+                "c4"
+              ]
+            },
+            {
+              "start": 18,
+              "end": 60,
+              "recipients": [
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        "omittedSeatsChecked": [
+          "a1",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8",
+          "c1",
+          "c2",
+          "c3",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "otherRecipients": [],
+        "selectedTicks": [
+          {
+            "tick": 0,
+            "openingEastClearanceMm": -83.82352941176663,
+            "closingWestClearanceMm": 151.4705882352949,
+            "cyanOnlyOpeningClearanceMm": -83.82352941176663,
+            "amberOnlyOpeningClearanceMm": -83.82352941176663,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -3.1086244689504383e-15,
+                "entryM": 16.81267650163207,
+                "blockerM": 1.6754950722172304,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 4,
+            "openingEastClearanceMm": -27.230792515052116,
+            "closingWestClearanceMm": 169.51651281593527,
+            "cyanOnlyOpeningClearanceMm": -87.40979349838796,
+            "amberOnlyOpeningClearanceMm": -23.627450980395537,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": 0,
+                "entryM": 16.74954811984677,
+                "blockerM": 1.6737737715875756,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "openingEastClearanceMm": 5.270348718120488,
+            "closingWestClearanceMm": 174.0523706279049,
+            "cyanOnlyOpeningClearanceMm": -88.74937320741694,
+            "amberOnlyOpeningClearanceMm": 10.2328431372527,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -3.1086244689504383e-15,
+                "entryM": 16.72410939274137,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": 0.44865330671139514,
+                "entryM": 26.251638601314113,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "openingEastClearanceMm": 45.429573025554504,
+            "closingWestClearanceMm": 175.93313592147197,
+            "cyanOnlyOpeningClearanceMm": -89.9460054870822,
+            "amberOnlyOpeningClearanceMm": 51.61764705882277,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -3.1086244689504383e-15,
+                "entryM": 16.69954401607569,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": 0.4058989555622663,
+                "entryM": 26.086084676950467,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 16,
+            "openingEastClearanceMm": 806.6339962455445,
+            "closingWestClearanceMm": 72.62321338976818,
+            "cyanOnlyOpeningClearanceMm": -95.24782337514637,
+            "amberOnlyOpeningClearanceMm": 819.1176470588282,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": 2.220446049250313e-15,
+                "entryM": 16.46803837372213,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": -0.13706060320202873,
+                "entryM": 25.743526605681065,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 17,
+            "openingEastClearanceMm": 898.7183776675209,
+            "closingWestClearanceMm": 39.18636961405397,
+            "cyanOnlyOpeningClearanceMm": -93.29880565937998,
+            "amberOnlyOpeningClearanceMm": 909.4117647058865,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": 2.886579864025407e-15,
+                "entryM": 16.451130121344125,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": -0.1617256342158555,
+                "entryM": 25.740796665270597,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 18,
+            "openingEastClearanceMm": 991.5981929656006,
+            "closingWestClearanceMm": -0.9393499379477532,
+            "cyanOnlyOpeningClearanceMm": -90.55151357399538,
+            "amberOnlyOpeningClearanceMm": 999.7058823529485,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -2.220446049250313e-16,
+                "entryM": 16.436399353622527,
+                "blockerM": 13.936195412471315,
+                "reachableEnemy": false
+              },
+              {
+                "body": "c7",
+                "signedOffsetM": -0.17393201270154846,
+                "entryM": 25.734728873942004,
+                "blockerM": 13.936195412471315,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 60,
+            "openingEastClearanceMm": 4371.783971628797,
+            "closingWestClearanceMm": -1334.4512183978595,
+            "cyanOnlyOpeningClearanceMm": -6.037958205446614,
+            "amberOnlyOpeningClearanceMm": 4199.117647058866,
+            "amberAimBodies": [
+              {
+                "body": "c4",
+                "signedOffsetM": -1.1102230246251565e-15,
+                "entryM": 15.756315369310272,
+                "blockerM": 13.206568753134015,
+                "reachableEnemy": false
+              }
+            ]
+          }
+        ],
+        "removalsChangingRecipient": []
+      },
+      {
+        "pair": "c7-a2",
+        "cyanMark": "B",
+        "amberMark": "A",
+        "first": 6,
+        "cyanToAmber": [
+          [
+            6,
+            11
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            226,
+            759
+          ]
+        ],
+        "amberToCyan": [
+          [
+            6,
+            11
+          ],
+          [
+            87,
+            88
+          ],
+          [
+            226,
+            759
+          ]
+        ],
+        "cyanMovesAloneThrough60": [],
+        "amberMovesAloneThrough60": [
+          [
+            6,
+            15
+          ]
+        ],
+        "roomReceivers": {
+          "occupied": [
+            {
+              "start": 0,
+              "end": 5,
+              "recipients": [
+                null,
+                null
+              ]
+            },
+            {
+              "start": 6,
+              "end": 11,
+              "recipients": [
+                "a2",
+                "c4"
+              ]
+            },
+            {
+              "start": 12,
+              "end": 60,
+              "recipients": [
+                null,
+                null
+              ]
+            }
+          ],
+          "duel": [
+            {
+              "start": 0,
+              "end": 5,
+              "recipients": [
+                null,
+                null
+              ]
+            },
+            {
+              "start": 6,
+              "end": 11,
+              "recipients": [
+                "a2",
+                "c7"
+              ]
+            },
+            {
+              "start": 12,
+              "end": 60,
+              "recipients": [
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        "omittedSeatsChecked": [
+          "a1",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c8"
+        ],
+        "otherRecipients": [
+          "c4"
+        ],
+        "selectedTicks": [
+          {
+            "tick": 0,
+            "openingEastClearanceMm": -121.15384615384528,
+            "closingWestClearanceMm": 465.3846153846182,
+            "cyanOnlyOpeningClearanceMm": -121.15384615384528,
+            "amberOnlyOpeningClearanceMm": -121.15384615384528,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -8.881784197001252e-16,
+                "entryM": 25.85589287593181,
+                "blockerM": 1.6694124325110575,
+                "reachableEnemy": false
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": -0.3801429606348532,
+                "entryM": 17.017676523107106,
+                "blockerM": 1.6694124325110575,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 5,
+            "openingEastClearanceMm": -16.98717948718098,
+            "closingWestClearanceMm": 361.21794871795385,
+            "cyanOnlyOpeningClearanceMm": -114.54326923076863,
+            "amberOnlyOpeningClearanceMm": -23.59775641025763,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -8.881784197001252e-16,
+                "entryM": 25.85589287593181,
+                "blockerM": 1.6694124325110575,
+                "reachableEnemy": false
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": -0.27718757546291606,
+                "entryM": 16.88815563903198,
+                "blockerM": 1.6694124325110575,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 6,
+            "openingEastClearanceMm": 28.8461538461533,
+            "closingWestClearanceMm": 315.38461538461956,
+            "cyanOnlyOpeningClearanceMm": -111.63461538461661,
+            "amberOnlyOpeningClearanceMm": 19.326923076921076,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -8.881784197001252e-16,
+                "entryM": 25.85589287593181,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": -0.23188720598726187,
+                "entryM": 16.85002872201201,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 7,
+            "openingEastClearanceMm": 83.01282051282044,
+            "closingWestClearanceMm": 261.2179487179525,
+            "cyanOnlyOpeningClearanceMm": -108.19711538461618,
+            "amberOnlyOpeningClearanceMm": 70.05608974358779,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -8.881784197001252e-16,
+                "entryM": 25.85589287593181,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": -0.1783504056978531,
+                "entryM": 16.814297570311748,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 10,
+            "openingEastClearanceMm": 292.98531784206716,
+            "closingWestClearanceMm": 69.97194844925758,
+            "cyanOnlyOpeningClearanceMm": -97.23904113229054,
+            "amberOnlyOpeningClearanceMm": 269.07051282050884,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -4.440892098500626e-16,
+                "entryM": 25.8498663056775,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": 0.005941816574889014,
+                "entryM": 16.74520063649308,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 11,
+            "openingEastClearanceMm": 377.874834406974,
+            "closingWestClearanceMm": 4.423740971635226,
+            "cyanOnlyOpeningClearanceMm": -94.29663995199888,
+            "amberOnlyOpeningClearanceMm": 351.0176282051241,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": 5.329070518200751e-15,
+                "entryM": 25.843703756531795,
+                "blockerM": null,
+                "reachableEnemy": true
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": 0.06587036422100612,
+                "entryM": 16.736955395560067,
+                "blockerM": null,
+                "reachableEnemy": true
+              }
+            ]
+          },
+          {
+            "tick": 12,
+            "openingEastClearanceMm": 470.23419008538883,
+            "closingWestClearanceMm": -62.19659844532188,
+            "cyanOnlyOpeningClearanceMm": -91.68888683768728,
+            "amberOnlyOpeningClearanceMm": 440.76923076922725,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": 4.440892098500626e-16,
+                "entryM": 25.835600356761354,
+                "blockerM": 13.604339896034933,
+                "reachableEnemy": false
+              },
+              {
+                "body": "c4",
+                "signedOffsetM": 0.12527914682623642,
+                "entryM": 16.735909261803503,
+                "blockerM": 13.604339896034933,
+                "reachableEnemy": false
+              }
+            ]
+          },
+          {
+            "tick": 60,
+            "openingEastClearanceMm": 4938.993947549107,
+            "closingWestClearanceMm": -2607.03770283445,
+            "cyanOnlyOpeningClearanceMm": -45.80018934056085,
+            "amberOnlyOpeningClearanceMm": 4710.000000000051,
+            "amberAimBodies": [
+              {
+                "body": "c7",
+                "signedOffsetM": -3.2751579226442118e-15,
+                "entryM": 24.76081625294762,
+                "blockerM": 13.126418378526848,
+                "reachableEnemy": false
+              }
+            ]
+          }
+        ],
+        "removalsChangingRecipient": [
+          "c4"
+        ]
+      }
+    ],
+    "roomShots": {
+      "duel": {
+        "miss": 412,
+        "accepted": 488,
+        "intendedHit": 76
+      },
+      "occupied": {
+        "miss": 412,
+        "accepted": 488,
+        "intendedHit": 64,
+        "interception": 12
+      },
+      "singleOmission": {
+        "miss": 5768,
+        "accepted": 6832,
+        "intendedHit": 908,
+        "interception": 156
+      }
+    }
+  },
+  "physical": {
+    "views": 4,
+    "protections": 2,
+    "doorReturns": 32,
+    "trips": 4,
+    "bots": 2
+  },
+  "patrolLegs": {
+    "cyan": 49,
+    "amber": 49
+  },
+  "equalities": {
+    "walks": "eb8db1f8334017f94d169ce6d25b2927bfbe276a4c35ddb8e51651623a5f6c7c",
+    "openings": "58b51e3178bd50d96449b9c2c1bedfa076881b8ede831e7448cd96a340c15de6",
+    "focus": "435832ed25fd0003d1f00a7a310ae81862e4998392b24c1c8116e924e61c7318",
+    "roster": "a62755f8b791e88258568d07bdf440bd6ede2716eec169323dedda5328fcf9a3",
+    "signedReturns": "40f17811a22094dce779bbe7c6cfc8af4f9bf7bc1e716e6c139cfd61c3088542"
+  },
+  "scope": "128 paired standing races. Each focused tick includes fresh native shots in a duel, full room, and all fourteen single-bystander omissions. Bystanders keep their original spawn positions."
+}

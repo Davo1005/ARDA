@@ -27,6 +27,32 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Watermark checks
+
+For [Salt Archive](../game/verification/arda-worlds/watermark/README.md), follow the [two-build setup](#pinwheel-checks) with Splice (`b010f960`) at `.local-check/old` and Watermark at `.local-check/review` on separate profiles. Use .NET 10 SDK, Python 3.10+, compatible Node with JSON module support, Chrome, Playwright, Pillow and NumPy. From the Watermark checkout run
+
+```powershell
+$report = '.local-check/watermark-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+node game/qa/guided_walk_exit_check.mjs
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot --baseline .local-check/old/wwwroot
+python game/qa/station_walk_check.py $new --world salt-archive --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+python game/qa/SaltArrivals/run.py before .local-check/old "$report/native" Splice
+python game/qa/SaltArrivals/run.py after .local-check/review "$report/native" Watermark
+python -B game/qa/watermark_check.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python game/qa/watermark_views.py $old $new "$report/views"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world salt-archive
+python game/qa/salt_register_check.py $old $new "$report/fixtures" --retained
+python game/qa/sidelight_timings.py $old $new "$report/inspection.json" --watermark
+python game/qa/frontline_replay_check.py .local-check/review --world salt-archive --output "$report/performance.json" --scratch "$report/play" --toggle-multi-draw --fixed-range-audit --rounds 2 --block-frames 12 --check-load --focus-frame 4 --focus-frame 9 --focus-frame 17 --focus-frame 26 --focus-frame 33 --focus-frame 39
+```
+
+The default `frontline-walks.mjs` compares bare maps to field equipment. It still flags a 5.6 mm movement difference near the pottery studio on the original layout. The new `--baseline` mode compares both deployed collision sets, checks that earlier walks still exist and runs all current paths through both camera implementations. Register walk uses the ground west of the deck. The archive has no stamp. Verify independent progress and resume from the first and third stops.
+
+Use `--retained` for two releases that already have the east bindings. Keep `--counterfoil` for the original extension. In BotNavigationChecks compare `--salt-return`, `--salt-encounters`, `--salt-room-damage` and `--moving-sight salt-archive`. The [native guide](../game/qa/SaltArrivals/README.md) documents the 16 rosters. [Opal replay](../game/verification/arda-worlds/watermark/opal-regression.json) verifies the shared native recorder against its previous results. For performance, a sample with only hidden opponents fails the capture requirement. Use a fresh scratch folder to record another full room.
+
 ### Splice checks
 
 For [Opal Viaduct](../game/verification/arda-worlds/splice/README.md) use the [two-build setup](#pinwheel-checks) with Fourfold (`2b46206b`) at `.local-check/old` and Splice at `.local-check/review`. Use separate profiles on 6101 and 6103. From the Splice root with .NET 10 SDK, Python 3.10+, Chrome, Playwright and Pillow installed, run

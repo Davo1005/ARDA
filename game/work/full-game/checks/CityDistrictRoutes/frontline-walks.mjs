@@ -9,6 +9,22 @@ const load = name => import(pathToFileURL(path.join(web, name)));
 const {connectCityWalk, walkDestinations} = await load("city-walk-guide.js");
 const {SoloCamera} = await load("solo-camera.js");
 const sectors = read("assets/frontlines.json");
+// The original test compares a base map to its first field deployment. For
+// later releases load the prior cover too, including any signed extensions.
+const previous = process.argv[3] === "--baseline" ? path.resolve(process.argv[4]) : null;
+const readPrior = name => JSON.parse(fs.readFileSync(path.join(previous, name), "utf8"));
+const priorSectors = previous && readPrior("assets/frontlines.json");
+const priorCamera = previous ? (await import(pathToFileURL(path.join(previous, "solo-camera.js")))).SoloCamera : SoloCamera;
+if (previous) {
+  const earlier = await import(pathToFileURL(path.join(previous, "city-walk-guide.js")));
+  const current = new Set(walkDestinations.map(route => route.world));
+  for (const {world} of earlier.walkDestinations) assert.ok(current.has(world), "Missing walk " + world);
+}
+
+function deployed(map, front) {
+  return {...map, world: map.key, blocks: [...map.blocks, ...front.cover],
+    walkSurfaces: [...(map.walkSurfaces ?? []), ...front.walkSurfaces]};
+}
 let stopCount = 0, frameCount = 0;
 
 function control() {
@@ -21,14 +37,13 @@ function control() {
 
 for (const {world} of walkDestinations) {
   const map = read("assets/maps/" + world + ".json");
-  const front = sectors[world];
-  const layout = {...map, world, blocks: [...map.blocks, ...front.cover],
-    walkSurfaces: [...(map.walkSurfaces ?? []), ...front.walkSurfaces]};
+  const layout = deployed(map, sectors[world]);
+  const priorLayout = previous ? deployed(readPrior("assets/maps/" + world + ".json"), priorSectors[world]) : map;
   let camera, original, pose;
   const ui = Object.fromEntries(["button","panel","stop","clue","bearing","arrow","distance","restart"].map(key => [key,control()]));
   const guide = connectCityWalk({...ui, cameraPose: () => pose, focusView() {}, onOpen() {}});
   guide.ready(layout, true, start => {
-    original = new SoloCamera(map, start);
+    original = new priorCamera(priorLayout, start);
     camera = new SoloCamera(layout, start);
     original.setKey("KeyW", true);
     camera.setKey("KeyW", true);

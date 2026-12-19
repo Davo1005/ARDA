@@ -9,6 +9,7 @@ from journal_travel_check import ready
 
 
 ROUTES = {
+    "salt-archive": "Register walk",
     "tideglass-works": "Gauge walk",
     "rain-gardens": "Seed walk",
     "kiln-arcade": "Glaze walk",
@@ -162,6 +163,13 @@ def check(browser, origin, width, height, output):
 
     start("rain-gardens", "Rain Gardens")
     expect(stop).to_have_text("Stop 1 of 4 · Seed packet cabinet")
+    activate(back)
+    ready(page, "Seoul")
+    assert pose() == original
+
+    start("salt-archive", "Salt Archive")
+    expect(stop).to_have_text("Stop 1 of 5 · Salt peaks")
+    photo("register-walk")
     activate(back)
     ready(page, "Seoul")
     assert pose() == original

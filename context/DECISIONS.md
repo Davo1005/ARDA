@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Watermark · Salt Archive
+
+The crew’s six-point imprint survives on paper. Keep the split impression on the readers, the one unlit slot and the three groups of four, three and four blue returns. [Register walk](../game/verification/arda-worlds/watermark/walks.json) uses the level strip west of the crossing. It belongs to the guided walks directory and leaves the eleven stamp destinations unchanged. The 20 deployed walks cover 68 stops. The [shot replay](../game/verification/arda-worlds/watermark/step.html#sight) distinguishes a nearer opponent intercepting a shot from a teammate hiding its destination. Neither rule changed.
+
+For the earlier Splice release, the two 2× crew and machine pictures in the supplementary motion report used a standing eye. Use its [main paired views](../game/verification/arda-worlds/splice/splice-views.json) for the crouched cameras. Watermark’s motion check now follows the same crouch as the game.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

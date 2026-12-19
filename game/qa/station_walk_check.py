@@ -8,6 +8,12 @@ from playwright.sync_api import sync_playwright
 
 
 WALKS = {
+    "salt-archive": {
+        "label": "Register walk", "start": [14.661, -21.4], "first_floor": 0, "journal_city": "Salt Archive",
+        "stops": [("Salt peaks", [14.661, -15.86]), ("Paper drawer", [30.4, -11.41]),
+                  ("Dish reader", [35.5, 12.5]), ("Missing record", [13.108, 18.192]),
+                  ("Core Gallery", [6.6, 20.75])],
+    },
     "tideglass-works": {
         "label": "Gauge walk", "start": [-26.1, -30.5], "first_floor": 0, "third_floor": .24,
         "journal_city": "Tideglass Works",
@@ -129,6 +135,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
       SoloCamera.prototype.step = function(...args) {
         const pose = step.apply(this, args);
         window.walkFeet = [pose.x, pose.y, pose.z];
+        window.walkYaw = pose.yaw;
         return pose;
       };
     }""")
@@ -243,6 +250,35 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
             assert page.locator("#station-walk-arrow").evaluate("e => parseFloat(e.style.transform.slice(7))") == round(angle)
         scenic_detours.append(dict(feet=before, stop=stop, clue=cue, bearing=direction, turnedOnReturn=True))
 
+    def face_archive_stop(index):
+        # The arrow also allows backpedalling. Turn towards each subject
+        # using normal controls before taking the arrival photograph.
+        x, _, z = feet()
+        tx, tz = [(14.5, -13), (30.4, -6.15), (10.36, 2.58), (14, 13), (6.6, 22.9)][index]
+        target = math.atan2(tx - x, tz - z)
+        for _ in range(18):
+            angle = math.remainder(target - page.evaluate("walkYaw"), 2 * math.pi)
+            if abs(angle) < .105:
+                return
+            key = "ArrowRight" if angle > 0 else "ArrowLeft"
+            duration = min(550, max(26, abs(angle) * 400))
+            if phone:
+                button = page.locator(f'#inspect-touch [data-key="{key}"]')
+                box = button.bounding_box()
+                point = {"x": box["x"] + box["width"] / 2, "y": box["y"] + box["height"] / 2, "id": 1}
+                touch.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [point]})
+            else:
+                page.keyboard.down(key)
+            try:
+                page.wait_for_timeout(duration)
+            finally:
+                if phone:
+                    touch.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+                else:
+                    page.keyboard.up(key)
+            page.wait_for_timeout(50)
+        raise AssertionError(("Cannot face checkpoint", index, target, page.evaluate("walkYaw")))
+
     def follow_to(expected, destination, floor=0):
         for _ in range(350):
             heading = page.evaluate("""() => ({
@@ -278,6 +314,12 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         x, y, z = feet()
         assert abs(y - floor) <= .18 and math.dist((x, z), destination) < 1.7, (expected, x, y, z)
         positions.append([round(v, 3) for v in (x, y, z)])
+        if world == "salt-archive":
+            face_archive_stop(len(positions) - 1)
+            assert feet() == [x, y, z]
+        if world == "salt-archive" and evidence:
+            evidence.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=evidence / f"checkpoint-{len(positions)}.jpg", quality=91)
 
     def wait_at(point):
         page.wait_for_function("([x,z]) => window.walkFeet && Math.hypot(walkFeet[0]-x,walkFeet[2]-z)<.02", arg=point)
@@ -349,7 +391,7 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
         assert title.inner_text() == labels[2] and abs(feet()[1] - 1.6) < .01
     for index in range(2, len(stops)):
         follow_to(labels[index + 1], stops[index][1], route.get("third_floor", 0) if index == 2 else 0)
-        if world in ("tideglass-works", "rain-gardens", "marrakesh", "montreal", "seoul") and index == 2:
+        if world in ("salt-archive", "tideglass-works", "rain-gardens", "marrakesh", "montreal", "seoul") and index == 2:
             # Resume at the third stop and reach the fourth on foot.
             page.locator("#inspect-close").click()
             lobby.click()
@@ -411,7 +453,11 @@ def check(browser, origin, evidence, world="yerevan", phone=False):
                 assert any(phrase in cue for cue in checked_clues), (phrase, checked_clues)
         if world == "yerevan":
             assert any("pottery shelf is opposite" in cue for cue in checked_clues)
-        if world in ("tideglass-works", "rain-gardens", "kiln-arcade", "cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
+        if world == "salt-archive":
+            assert "middle core" in finish_clue
+            for phrase in ("salt", "folded corner", "broken dish", "empty slot", "middle salt core"):
+                assert any(phrase in cue for cue in checked_clues), (phrase, checked_clues)
+        if world in ("salt-archive", "tideglass-works", "rain-gardens", "kiln-arcade", "cloudbell-conservatory", "harbor", "melbourne", "lisbon", "saffron-tideworks", "kestrel-cableway", "reedline-conservatory"):
             assert page.locator("#journal-progress").inner_text() == "0/11"
         elif world in ("cape-town", "marrakesh", "montreal", "seoul"):
             room = {"cape-town": "harbour-sail-repair-loft", "marrakesh": "indigo-dye-court",

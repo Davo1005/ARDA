@@ -30,6 +30,8 @@ Site[] sites = world.Key switch
     // The survey panels share the south arch: both controls use its open entrance.
     "opal-viaduct" => [Cover("van", 0, runout: 1.35), Cover("scanner", 1, runout: 1.7, viewDistance: 1.95),
         Cover("panels", 2, rearOffset: 2.5, runout: .95, aimOffset: 3)],
+    // The neighbouring case occupies the south-west end of the drawers. Walk the open east end.
+    "salt-archive" => [Cover("crew", 0), Cover("receiver", 1), Cover("drawers", 6, runout: .92, aimOffset: 1.2)],
     _ => throw new ArgumentException($"No equipment paths are defined for {world.Key}.")
 };
 bool[] returnPasses = world.Key != "kestrel-cableway" ? [false, true] : [false];

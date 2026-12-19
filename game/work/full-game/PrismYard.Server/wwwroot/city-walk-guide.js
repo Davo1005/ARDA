@@ -16,6 +16,7 @@ import {overflowWalk} from "./cloudbell-overflow-walk.js";
 import {quayWalk} from "./harbor-quay-walk.js";
 import {weaverWalk} from "./reedline-weaver-walk.js";
 import {saltWalk} from "./saffron-salt-walk.js";
+import {registerWalk} from "./archive-register-walk.js";
 import {gaugeWalk} from "./tideglass-gauge-walk.js";
 
 const walks = {
@@ -37,6 +38,7 @@ const walks = {
   "reedline-conservatory": weaverWalk,
   "kiln-arcade": glazeWalk,
   "rain-gardens": seedWalk,
+  "salt-archive": registerWalk,
   "tideglass-works": gaugeWalk
 };
 

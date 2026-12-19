@@ -104,7 +104,11 @@ def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team
         key: {**actor(body), "walkPhase": 0, "walkAmount": 0} for key, body in pose.items() if key != id_
     }
     for seat, occupied in row.get("occupiedMovers", {}).items():
-        # The room and two-player racer use different respawn sequence numbers.
+        # The duel presentation is shareable only if the occupied room followed
+        # the same measured position, stance, heading and loadout on every tick.
+        racer = row[occupied["team"]]
+        if any(racer[field] != value for field, value in occupied.items() if field != "spawnSequence"):
+            raise ValueError(f"Occupied and duel racers diverged at {group}/{seat}/{tick}.")
         if seat == id_:
             camera = {**camera, "spawnSequence": occupied["spawnSequence"]}
         if seat == remote["id"]:
@@ -131,6 +135,20 @@ def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team
             ("withoutOtherCyan", other_cyan, row["withoutOtherCyan"]),
         ]
         checkpoints = scenario.photo_ticks | {20, 21, 28}
+    true_recipient = row["occupied"][team + "Recipient"]
+    if true_recipient and true_recipient != remote["id"] and "omittedSeats" in row:
+        # Same camera, time, yaw and parked recipient as the complete room.
+        # Hide the other actors to distinguish model overlap from solid cover.
+        key = f"{group}/{id_}/recipient-alone/{true_recipient}/{tick}"
+        inputs[key] = query(camera, actors[true_recipient], tick)
+        labels[key] = dict(
+            tick=tick,
+            site="recipient-control",
+            renderedTarget=true_recipient,
+            actualRoomRecipient=true_recipient,
+        )
+        if tick in scenario.photo_ticks:
+            pictures.add(key)
     for roster, omit, outcome in [("occupied", None, row["occupied"]), *controls]:
         checkpoint = tick in checkpoints
         recipient = outcome[team + "Recipient"]
@@ -151,8 +169,12 @@ def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team
             )
             if omit and "omittedSeats" in row:
                 labels[key]["removedSeat"] = omit
-            if scenario.world == "opal-viaduct":
-                if tick in scenario.photo_ticks and roster == "occupied":
+            if "omittedSeats" in row:
+                reverse_team = "amber" if team == "cyan" else "cyan"
+                reverse_recipient = row["occupied"][reverse_team + "Recipient"]
+                if tick in scenario.photo_ticks and (
+                    roster == "occupied" or recipient != true_recipient or (omit and omit == reverse_recipient)
+                ):
                     pictures.add(key)
                 continue
             if checkpoint and (
@@ -167,7 +189,10 @@ def occupied_cases(inputs, labels, pictures, contact, scenario, group, id_, team
 
 def make_cases(page, contact, equipment, scenario=KESTREL):
     inputs, labels, pictures = {}, {}, set()
-    if scenario.world in ("yerevan", "opal-viaduct") and len(contact.get("rosterAtSpawn", {})) != 16:
+    if (
+        scenario.world in ("yerevan", "opal-viaduct", "salt-archive")
+        and len(contact.get("rosterAtSpawn", {})) != 16
+    ):
         raise ValueError("The occupied-room controls require all 16 native seats.")
     assignments_seen = set()
     for assignment in contact["assignments"]:
@@ -252,7 +277,7 @@ def guide_views(page, scenario, folder):
         [scenario.world, list(scenario.guide_stops)],
     )
     gallery = {}
-    for main_stop in stops:
+    for stop_kind, main_stop in zip(scenario.guide_stops, stops, strict=True):
         for pose in (main_stop, main_stop.get("alternate")):
             if not pose:
                 continue
@@ -262,7 +287,14 @@ def guide_views(page, scenario, folder):
                     team="cyan",
                     modelId="wayfinder",
                     grounded=True,
-                    crouching=bool(zoom == 2 and pose.get("lowPanel")),
+                    crouching=bool(
+                        zoom == 2
+                        and not pose.get("detailHeight")
+                        and (
+                            pose.get("lowPanel")
+                            or (pose is main_stop and stop_kind in ("crewView", "machineLog"))
+                        )
+                    ),
                     x=pose["x"],
                     y=pose.get("detailHeight", pose.get("y", 0)) if zoom == 2 else pose.get("y", 0),
                     z=pose["z"],
@@ -323,6 +355,26 @@ def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
                         pictures.update((f"{group}/{t-1}", f"{group}/{t}"))
             if first is not None:
                 pictures.update(f"{group}/{tick}" for tick in (max(0, first - 1), first))
+        # Preserve a direct visual witness when a friendly body completely hides
+        # a damaged enemy and a single-seat removal reveals it. Include its onset.
+        if mode == "360-on":
+            for key, info in labels.items():
+                if not info.get("removedSeat"):
+                    continue
+                assignment, observer, roster, target, tick = key.split("/")
+                occupied = f"{assignment}/{observer}/occupied/{target}/{tick}"
+                full = labels.get(occupied, {})
+                if (
+                    full.get("recipient") != target
+                    or observations[occupied]["body"]
+                    or not observations[key]["onBody"]
+                ):
+                    continue
+                for t in (max(0, int(tick) - 1), int(tick)):
+                    for name in ("occupied", roster):
+                        photo_key = f"{assignment}/{observer}/{name}/{target}/{t}"
+                        if photo_key in inputs:
+                            pictures.add(photo_key)
         # Select actual partial silhouettes on every equipment face, in both target stances.
         for site in (s["id"] for s in native_pose["sites"]):
             prefixes = {
@@ -356,7 +408,7 @@ def capture(url, work, label, mode, photos_only=False, scenario=KESTREL):
             # when only the body selected for measurement changes.
             scene_token = (
                 json.dumps((q["camera"], q["actors"], q["timeMs"]), sort_keys=True)
-                if scenario.world in ("yerevan", "opal-viaduct")
+                if contact.get("rosterAtSpawn")
                 else k
             )
             if scene_token in full_colour:
@@ -417,6 +469,7 @@ def seal(work, scenario=KESTREL):
             work / (e + "-contact.json"), fixtures / (f"{e}-{scenario.contact_name}-contact.json")
         )
         archive(fixtures / (e + "-equipment.json.gz"), equipment[e])
+    individual_omissions = "omittedSeats" in contacts["after"]["assignments"][0]["samples"][0]
     shots = {}
     for assignment in contacts["after"]["assignments"]:
         key, cyan, amber = assignment_ids(assignment, scenario)
@@ -437,6 +490,7 @@ def seal(work, scenario=KESTREL):
     guide_records = []
     occupied_visibility = {}
     roster_comparisons = {}
+    intercepted_views = {}
     totals = {}
     risks = []
     for mode in MODES:
@@ -550,7 +604,7 @@ def seal(work, scenario=KESTREL):
                     else:
                         reason = "covered; no single tested bystander restored it"
                     restorations = {}
-                    if scenario.world == "opal-viaduct":
+                    if individual_omissions:
                         trials = [("without-" + seat, seat) for seat in contacts["after"]["rosterAtSpawn"]]
                     else:
                         trials = [("withoutA3", "a3"), ("withoutOtherCyan", other_cyan)]
@@ -579,7 +633,7 @@ def seal(work, scenario=KESTREL):
                     }
                     for roster in seq[0]["recipients"]
                 }
-        if scenario.world == "opal-viaduct":
+        if individual_omissions:
             comparisons = {}
             for key, row in all_samples[mode].items():
                 if row["site"] != "occupied":
@@ -590,8 +644,16 @@ def seal(work, scenario=KESTREL):
                     if roster == "occupied"
                     else f"{assignment}/{seat}/occupied/{target}/{tick}"
                 )
+                # The duel has no parked bystander. Its intended rival cannot
+                # serve as a visual control for a different occupied-room victim.
+                if roster == "occupied" and row["renderedTarget"] != row["aimed"]:
+                    reference = f"{assignment}/{seat}/recipient-alone/{target}/{tick}"
+                if reference not in all_samples[mode]:
+                    continue
                 control = all_samples[mode][reference]
                 name = "occupiedVersusDuel" if roster == "occupied" else roster + "VersusOccupied"
+                if "/recipient-alone/" in reference:
+                    name = "occupiedVersusIsolatedRecipient"
                 counts = comparisons.setdefault(name, {})
                 for edition in ("before", "after"):
                     delta = counts.setdefault(
@@ -618,6 +680,28 @@ def seal(work, scenario=KESTREL):
                     delta["minPixelDelta"] = min(delta["minPixelDelta"], pixel_delta)
                     delta["maxPixelDelta"] = max(delta["maxPixelDelta"], pixel_delta)
             roster_comparisons[mode] = comparisons
+            for key, row in all_samples[mode].items():
+                if row.get("roster") != "occupied" or row["renderedTarget"] == row["aimed"]:
+                    continue
+                assignment, observer, _, actual, tick = key.split("/")
+                intended = row["aimed"]
+                base = f"{assignment}/{observer}"
+                keys = {
+                    "recipientInRoom": key,
+                    "recipientAlone": f"{base}/recipient-alone/{actual}/{tick}",
+                    "aimedInRoom": f"{base}/occupied/{intended}/{tick}",
+                    "aimedAfterRemovingRecipient": f"{base}/without-{actual}/{intended}/{tick}",
+                    "aimedInDuel": f"{base}/aim/20Hz/{tick}",
+                }
+                entries = intercepted_views.setdefault(mode, {}).setdefault(base, [])
+                entry = dict(tick=row["tick"], aimed=intended, recipient=actual)
+                for name, case in keys.items():
+                    if case in all_samples[mode]:
+                        sample = all_samples[mode][case]
+                        entry[name] = {
+                            e: [sample[e]["body"], sample[e]["onBody"]] for e in ("before", "after")
+                        }
+                entries.append(entry)
         for key, item in final.get("guides", {}).items():
             files = {}
             for edition in data:
@@ -725,8 +809,11 @@ def seal(work, scenario=KESTREL):
         receipt["methods"].append(
             "The race site renders only the two competitors. The occupied controls use all 16 actual native seat poses, exclude the local camera, and measure the aimed body and the recipient at the unchanged centre-aim yaw. The moving rival uses 20 Hz presentation. The withoutA3 and withoutOtherCyan controls remove precisely the named native seat at every sampled tick. An unmeasured tick is absent from measuredTicks."
         )
-    if scenario.world == "opal-viaduct":
+    if individual_omissions:
         receipt["rosterComparisons"] = roster_comparisons
+        if intercepted_views:
+            receipt["interceptedViews"] = intercepted_views
+            receipt["interceptedViewFields"] = ["depth-tested body pixels", "natural on-body colour pixels"]
         receipt["methods"][
             -1
         ] = "Duel photos show the two racers only. Occupied cameras use the identical centre aim and the full room. All 14 single-seat omissions are tested in the native input. Visual omissions select a parked body on the signed aim ray or a removal that changes the actual impact. An unmeasured tick is absent from measuredTicks."

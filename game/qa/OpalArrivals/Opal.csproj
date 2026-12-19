@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="PrismYard.Server"><HintPath>$(GameDir)/PrismYard.Server.dll</HintPath></Reference>
+    <Compile Include="../ArrivalReplay/*.cs" Link="Shared/%(Filename)%(Extension)" />
     <Compile Include="../TideglassArrivals/Contact.cs" Link="Shared/Contact.cs" />
     <Compile Include="../BotNavigationChecks/OpeningRaces.cs" Link="Shared/OpeningRaces.cs"/>
     <Compile Include="../SwitchyardStep/DeckTracks.cs" Link="Shared/DeckTracks.cs"/>

@@ -188,7 +188,7 @@ const coverViews={
   "harbor": [-6.988, -5.662, 3, "Life ring locker", "The pilots left one flotation ring here. The tug lies beyond the mooring posts."],
   "kiln-arcade": [8.0, 26.9, 5, "Casting trolley", "The foundry crew patched the cracked casing. The firing stacks still feed the assembly line."],
   "rain-gardens": [-2.943, 15.093, 2, "Nursery trays", "Nine seed trays survived the purge. The growers moved them behind the wall."],
-  "salt-archive": [32.655, -9.758, 6, "Archive drawers", "The labels are handwritten. The blue strip shows which drawers the machines have scanned.", 30.4],
+  "salt-archive": [32.655, -9.758, 6, "Archive drawers", "A blue strip marks each scanned drawer. Look for the crew’s crystal on the one they skipped.", 30.4],
   "tideglass-works": [20.047, -10.208, 2, "Sluice wheel", "The crew kept the manual wheel. The small gauge beside it records the last safe water level."],
   "reedline-conservatory": [-9.479, 19.854, 2, "Seed freight", "A white sprout marks the crates the greenhouse crew saved from the sorting line."],
   "opal-viaduct": [-0.81, -20.955, 2, "Survey panels", "Compare the four panels. The inspectors marked a detour on foot. The blue line goes straight across."],
@@ -436,7 +436,7 @@ const crewViews={
   "harbor": [-3.529, -7.99, -1, "Water tug", "A gold stack marks the boat with a working pump. The crew fill the tanks between patrols."],
   "kiln-arcade": [-7.737, -21.591, -1, "Night furnaces", "Two stacks and a spark. The medics still use the old shift signal to call the furnace crew home."],
   "rain-gardens": [-20.443, -7.677, -1, "Rain leaf", "The drop marks seeds that germinate in rainwater. The pumps now belong to the survey station."],
-  "salt-archive": [14.661, -15.86, -1, "Salt peaks", "Two heaps of salt hide a copy of the register. The battery crew kept its location off the network."],
+  "salt-archive": [14.661, -15.86, -1, "Salt peaks", "The crew pressed a salt crystal into the paper copy. Find its six points between the salt heaps."],
   "tideglass-works": [-1.221, -16.082, -1, "Half gate", "The crew lower three flasks of drinking water under the stuck gate. Find the rope loop beneath the middle flask."],
   "reedline-conservatory": [-19.737, -11.706, -1, "Reed cuttings", "Three seed heads mark the cuttings the crew saved when the glasshouse went dark."],
   "opal-viaduct": [-9.916, -16.105, -1, "Broken span", "The rail split between the bolts. Follow the bootprints on the van to the path under the arches."],
@@ -490,9 +490,9 @@ const outpostViews={
   ],
   "salt-archive":[
     {from:"Salt peaks",name:"Paper drawer",x:30.4,y:0,z:-11.41,yaw:0,lowPanel:true,
-      clue:"One of twelve drawers is dark. Its latch holds a folded paper corner."},
+      clue:"One of twelve drawers is dark. The folded paper corner by the latch bears a salt crystal."},
     {from:"Missing record",name:"Dish reader",x:35.5,y:0,z:12.5,yaw:-1.9391690133095505,detailHeight:7.19,
-      clue:"The dish shows eleven blue returns and one hollow amber mark."}
+      clue:"The dish shows eleven blue returns and one hollow amber mark. The crew kept the last page on paper."}
   ],
   marrakesh:[
     {from:"Heron seal",name:"Hidden jars",x:7.4,y:0,z:-14.25,yaw:Math.PI,lowPanel:true,
@@ -626,7 +626,7 @@ const machineLogs={
   "harbor": [-4.274, 6.463, "Tug reserve", "The tug is almost dry. The charge bank still draws power while the last tank empties."],
   "kiln-arcade": [0.077, 7.155, "Casting queue", "Three moulds are full. The arm has stopped over a fourth where the night shift left a splint."],
   "rain-gardens": [11.202, 16.793, "Missing tray", "The camera found eight growing beds. One amber square marks the tray hidden under canvas."],
-  "salt-archive": [13.108, 18.192, "Missing record", "One slot is unreadable. The last unscanned register is buried between the salt heaps."],
+  "salt-archive": [13.108, 18.192, "Missing record", "The scanner caught two halves of the crystal. The empty space between them hides a missing record."],
   "tideglass-works": [18.445, -4.274, "Gate fault", "The AI gripper caught the rope. A brass flask tag hangs from the broken end. The water got through."],
   "reedline-conservatory": [-4.845, 23.038, "Nursery feed", "The main line is dark beyond the break. One amber pulse comes from a portable seed bed."],
   "opal-viaduct": [-1.701, 8.702, "Span survey", "The scanner drew a blue joint across the break. No bolts hold it. The white car is still stranded."],
