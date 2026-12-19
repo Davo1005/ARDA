@@ -35,8 +35,17 @@ RENDER = """({pose, zoom, first, count, readback}) => {
 }"""
 
 
-def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False, flaskline=False, lampline=False, broadsheet=False, fourfold=False, splice=False, watermark=False, watchglass=False, quill=False, downbeat=False, goldleaf=False, handline=False, parallax=False, rime=False, slipmark=False, register=False, tideprint=False, wildleaf=False, vellum=False, brinefold=False, waypost=False, dewmark=False, petal=False, spokeline=False, archlight=False, tidemark=False):
-    if tidemark:
+def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False, flaskline=False, lampline=False, broadsheet=False, fourfold=False, splice=False, watermark=False, watchglass=False, quill=False, downbeat=False, goldleaf=False, handline=False, parallax=False, rime=False, slipmark=False, register=False, tideprint=False, wildleaf=False, vellum=False, brinefold=False, waypost=False, dewmark=False, petal=False, spokeline=False, archlight=False, tidemark=False, rebate=False):
+    if rebate:
+        world, weather = 'cape-town', 'rain'
+        cameras = """const poses={};
+          for(const [key,x,z,u,v] of [['street',12,3,7.25,3],['hall',3.5,3,7.25,3],
+              ['south',9.25,-1.3,7.25,.4],['north',9.25,7.9,7.25,6.03],
+              ['amber',7.330404407,10.392538594,7.211733402,-18.557755784],
+              ['cyan',7.211733402,-18.557755784,7.330404407,10.392538594]])
+            poses[key]={x,y:0,z,yaw:Math.atan2(u-x,v-z)};"""
+        geometry = "const shapes={};"
+    elif tidemark:
         world, weather = 'cape-town', 'rain'
         cameras = """const poses={};
           for(const [key,x,z,u,v] of [['market',14.03,-4.15,7.25,-4.15],['boat',21,-11.91,21,2.5],
@@ -194,7 +203,7 @@ def measure(before_url, after_url, target, switchyard=False, lastpost=False, fol
             from lastpost_check import CAMERAS as cameras
         if postbell:
             from postbell_check import CAMERAS as cameras
-    readback = tidemark or archlight or spokeline or petal or dewmark or waypost or brinefold or vellum or wildleaf or tideprint or register or slipmark or rime or parallax or handline or goldleaf or downbeat or quill or watchglass or watermark or splice or fourfold or broadsheet or lampline or flaskline or eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
+    readback = rebate or tidemark or archlight or spokeline or petal or dewmark or waypost or brinefold or vellum or wildleaf or tideprint or register or slipmark or rime or parallax or handline or goldleaf or downbeat or quill or watchglass or watermark or splice or fourfold or broadsheet or lampline or flaskline or eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
     setup = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         pages = [browser.new_page() for _ in range(2)]
@@ -246,6 +255,7 @@ if __name__ == '__main__':
     views.add_argument('--dewmark', action='store_true')
     views.add_argument('--petal', action='store_true')
     views.add_argument('--tidemark', action='store_true')
+    views.add_argument('--rebate', action='store_true')
     views.add_argument('--archlight', action='store_true')
     views.add_argument('--spokeline', action='store_true')
     views.add_argument('--waypost', action='store_true')
@@ -275,4 +285,4 @@ if __name__ == '__main__':
     views.add_argument('--twinfare', action='store_true')
     views.add_argument('--hemside', action='store_true')
     args = parser.parse_args()
-    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind, args.flaskline, args.lampline, args.broadsheet, args.fourfold, args.splice, args.watermark, args.watchglass, args.quill, args.downbeat, args.goldleaf, args.handline, args.parallax, args.rime, args.slipmark, args.register, args.tideprint, args.wildleaf, args.vellum, args.brinefold, args.waypost, args.dewmark, args.petal, args.spokeline, args.archlight, args.tidemark)
+    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind, args.flaskline, args.lampline, args.broadsheet, args.fourfold, args.splice, args.watermark, args.watchglass, args.quill, args.downbeat, args.goldleaf, args.handline, args.parallax, args.rime, args.slipmark, args.register, args.tideprint, args.wildleaf, args.vellum, args.brinefold, args.waypost, args.dewmark, args.petal, args.spokeline, args.archlight, args.tidemark, args.rebate)

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spindle Quay · The north shutter</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#eef4fb;--muted:#adc1cd;--cyan:#7ce0de;--gold:#ffc375;--edge:#304658}
+body{margin:auto;max-width:1130px;padding:0 clamp(14px,4vw,50px);font:16px/1.55 system-ui,sans-serif;background:#0a1c23;color:var(--ink)}
+a{color:var(--cyan);text-underline-offset:4px}
+header,footer,.row,figcaption{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header,footer{padding:22px 0}
+header{border-bottom:1px solid var(--edge);font-size:.95rem}
+header b,small,.tag{font:700 .8rem/1.6 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{display:flex;gap:12px;align-items:center;color:var(--gold)}
+header svg{width:32px}
+section{border-bottom:1px solid var(--edge);padding:40px 0}
+h1,h2{margin:.3em 0;line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+h1{font-size:clamp(2.35rem,6vw,4.7rem)}
+h2{font-size:clamp(1.85rem,4vw,3rem)}
+p{max-width:69ch;margin:.8em 0 1.35em;color:#c3d1dd}
+strong{color:white}
+.tag{color:var(--cyan)}
+button,select{background:#162d41;color:var(--ink);padding:9px 14px;min-height:44px;border:1px solid #496173;font-weight:600;line-height:1.4;font-family:inherit;font-size:.94rem;cursor:pointer;border-radius:6px;max-width:100%}
+button:hover,select:hover{border-color:#a8d1da}
+:focus-visible{outline:3px solid #ffce85;outline-offset:3px}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#112335;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls>*{min-width:0}
+.controls select{flex:1 1 auto}
+#ticks{margin:16px 0 10px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;min-height:44px}
+#ticks button{font-variant-numeric:tabular-nums;padding:6px 0;display:grid;gap:4px;align-content:center}
+#ticks button span{font-size:.72rem}
+#ticks button:not([aria-pressed=true]) span{color:var(--cyan)}
+#ticks button[data-open=false]:not([aria-pressed=true]) span{color:#ffc792}
+#ticks.short{grid-template-columns:repeat(5,1fr)}
+#state,#count{font-variant-numeric:tabular-nums}
+#state{font-weight:700;color:var(--gold)}
+#count{color:var(--muted)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;min-width:0}
+figcaption{padding:.55rem 0;color:var(--muted)}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption strong{font-size:.94rem;font-variant-numeric:tabular-nums}
+figure.after small,figure.after strong{color:var(--cyan)}
+.pane{position:relative;display:block;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:#162636}
+.pane img{width:200.3125%;height:111.11112%;position:absolute;top:-11.11111%;max-width:none}
+figure:first-child img{left:0}
+.after img{right:0}
+.pane:hover{box-shadow:0 0 0 2px var(--cyan)}
+.zoom img{image-rendering:pixelated;transform:scale(4)}
+.zoom figure:first-child img{transform-origin:24.961% 55%}
+.zoom figure.after img{transform-origin:75.039% 55%}
+.note{font-size:.9rem;max-width:88ch;color:var(--muted)}
+aside{border-left:3px solid var(--gold);padding-left:15px;margin-top:24px}
+aside p{margin:.2em 0}
+#zoom{display:flex;gap:10px;margin-left:auto}
+#zoom button{font-size:.85rem}
+#zoom button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan)}
+#site{flex:1}
+#caption{min-height:2em}
+footer{color:var(--muted);font-size:.9rem}
+@media(max-width:700px){
+ .photos{grid-template-columns:1fr;gap:5px}
+ #ticks{grid-template-columns:repeat(4,1fr)}
+ #ticks.short{grid-template-columns:repeat(5,1fr)}
+ section{padding:28px 0}
+ #zoom{margin:0}
+ header,footer{font-size:.88rem}
+ button,select{font-size:.86rem;padding:8px 10px}
+}
+.trace{display:flex;align-items:end;gap:3px;height:148px;border-bottom:1px solid var(--edge);margin:20px 0 0;background:linear-gradient(transparent 49%,#203447 50%,transparent 51%)}
+.bucket{height:100%;flex:1;display:flex;align-items:end;gap:8%}
+.bucket i{display:block;flex:1;background:#d6dae5}
+.bucket i+i{background:#7ce0de}
+.bucket.active{background:#76552c66;outline:1px solid #ffc375}
+.scale{display:flex;justify-content:space-between;font:13px/2 monospace;color:var(--muted)}
+#scrub{accent-color:var(--gold);width:100%;margin:6px 0;min-height:36px;cursor:pointer}
+#read{font-variant-numeric:tabular-nums;color:var(--ink)}
+#trace p{margin-bottom:.65rem}
+#ticks.small{grid-template-columns:repeat(3,1fr)}
+#bars i{min-width:3px}
+#read{display:block;padding-top:14px}
+#hint{max-width:78ch}
+.scale{font-variant-numeric:tabular-nums}
+#trace label{display:grid;gap:3px;color:var(--muted);font-size:.87rem}
+#trace .controls{align-items:end}
+.tag{color:#72dfcf}
+#shape{max-width:650px;margin:22px auto 4px}
+#shape div{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
+#shape b{display:block;border-left:2px solid white;height:14px;margin-bottom:12px;background:#8b979f}
+#shape b:last-child{background:var(--cyan);width:40%}
+.body-edge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin:24px 0 0;padding:20px;background:#122937;border-radius:8px}
+.body-edge p{margin:.3em 0}
+.body-edge svg{width:100%;display:block}
+.body-edge h3{font-weight:650;margin:0;font-size:1.22rem;line-height:1.3}
+@media(max-width:700px){.body-edge{grid-template-columns:1fr;padding:13px;gap:12px}h1{font-size:2.12rem}}
+</style>
+<header><b><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 31V3h32v28M3 6h11v24H3zM20 6h11v24H20zM3 28l11-12M20 16l11 12M3 16h11M20 16h11"/></svg> ARDA / SPINDLE QUAY</b>
+<nav><a href="#trace">Visibility</a> · <a href="#court">Doorway</a> · <a href="README.md">Field notes</a></nav></header>
+<main>
+<section id="sight">
+<span class="tag">The market &nbsp; / &nbsp; North shutter</span>
+<h1>The first clear shot</h1>
+<p>Amber 5 has a clear shot at tick 97. The old timber shutter kept Cyan 5 out of sight for one more tick. Look down the edge of the door, then compare ticks 96 and 98.</p>
+<div class="controls">
+<select id="run" aria-label="Runners and destinations"><option value="ab-c5a5">Cyan 5 → A / Amber 5 → B</option><option value="ba-c5a5">Cyan 5 → B / Amber 5 → A</option><option value="ab-c1a6">Cyan 1 → A / Amber 6 → B</option><option value="ba-c1a6">Cyan 1 → B / Amber 6 → A</option><option value="ab-c6a3">Cyan 6 → A / Amber 3 → B</option><option value="ba-c6a3">Cyan 6 → B / Amber 3 → A</option></select>
+<select id="seat" aria-label="Camera"><option value="amber">Amber view</option><option value="cyan">Cyan view</option></select>
+<select id="engine" aria-label="Renderer"><option>WebGL</option><option>Canvas</option></select>
+</div>
+<div id="ticks" aria-label="Recorded ticks"></div>
+<div id="later" class="controls"></div>
+<div class="row" style="margin-top:18px"><span id="state" aria-live="polite"></span><div id="zoom"><button id="full">Full view</button><button id="crop">4× detail</button></div></div>
+<div id="shot" class="photos"></div>
+<p class="note" id="count"></p>
+<aside><strong id="moment"></strong><p id="hint"></p></aside>
+<p class="note">One tick takes 1/60 second. “Clear” means the server allows the shot. Other trim can still cross the reticle. Each count compares a frame with the rival present to the same frame without them. It includes equipment and shadow. WebGL uses 1280 × 720 pixels and Canvas uses 640 × 360. Compare counts within one renderer. Select a picture for the full pair.</p>
+</section>
+
+<section id="trace">
+<span class="tag">Visibility &nbsp; / &nbsp; Ticks 92–102</span>
+<h2>When does the rival appear?</h2>
+<p>Grey bars show the earlier view. Teal bars show the shallower shutter. Select a camera and move the slider to inspect each tick. Both teams reach the same firing line when they exchange objectives.</p>
+<div class="body-edge">
+<div>
+<h3>What Amber sees at tick 97</h3>
+<p>In the old view none of the body was visible. The 12 coloured cells show the edge that now appears just left of the reticle. Brighter cells contain more of the player.</p>
+<span class="tag">640 × 360 · Smoothing off · Cyan to A</span>
+</div>
+<svg id="mask" role="img" aria-label="Twelve visible pixels in the aimed body mask, left of the screen centre" viewBox="0 0 336 176" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><rect x=".5" y=".5" width="15" height="15" fill="#0b1b26"/></pattern></defs>
+<rect width="336" height="176" fill="url(#grid)"/>
+<g id="body-cells" fill="#73fced"></g>
+<path stroke="#ffbe71" stroke-width="2.5" d="M202 64h17m10 0h17M224 42v17m0 10v17"/>
+<text x="240" y="55" font-family="system-ui" font-size="13" fill="#ffca8a">Centre</text>
+</svg>
+</div>
+<div class="controls" style="margin-top:24px">
+<button id="a5">Amber 5</button><button id="c5">Cyan 5</button>
+<label>Assignment<select id="marks"><option value="ab">Cyan to A</option><option value="ba">Cyan to B</option></select></label>
+<label>View<select id="sampling"><option value="640-off">640 · Smoothing off</option><option value="360-off">360 · Smoothing off</option><option value="360-on">360 · Smoothing on</option></select></label>
+</div>
+<output id="read" for="scrub"></output>
+<div id="bars" class="trace" aria-hidden="true"></div>
+<div class="scale"><span>92</span><span>97 · first clear</span><span>102</span></div>
+<input id="scrub" type="range" min="92" max="102" value="97" aria-label="Tick at the market corner">
+<p class="note">These <a href="motion/rebate-sight.json">aimed body masks</a> exclude boot shadows. The pictures above use a separate colour comparison. Compare the two bars at the same setting.</p>
+</section>
+<section id="court">
+<span class="tag">Auction hall &nbsp; / &nbsp; 12 views</span>
+<h2>Behind the timber brace</h2>
+<p>The carpenter set the northern oak panel and its cedar rails closer to the wall. The southern shutter stays in place. The street door still opens four metres wide.</p>
+<div id="shape" aria-label="Maximum projection past the outer wall"><div>Before <span>136 mm</span></div><b></b><div>After <span>54.4 mm</span></div><b></b></div>
+<div class="controls"><button id="prev" aria-label="Previous view">←</button><select id="site" aria-label="Doorway view"></select><button id="next" aria-label="Next view">→</button><select id="render" aria-label="Architectural renderer"><option>WebGL</option><option>Canvas</option></select></div>
+<div class="photos" id="walls"></div><p id="caption"></p>
+</section></main>
+
+<footer><span>Tidemark → Rebate</span><a href="art/rebate.json">Pixel counts</a><a href="rebate-navigation.json">Both routes</a><a href="../tidemark/index.html#route">Pass the scan</a></footer>
+<script>
+const data={"sample":[[315,180,128],[314,181,64],[315,181,191],[314,182,191],[315,182,191],[313,183,64],[314,183,255],[315,183,191],[313,184,64],[314,184,255],[315,184,191],[314,185,64]],"body":{"640-off":{"c5-a5-ab/c5/aim":{"before":[3,3,6,10,13,18,20,25,30,44,69],"after":[3,3,6,10,13,18,20,25,30,44,69]},"c5-a5-ab/a5/aim":{"before":[0,0,0,0,0,0,5,31,45,69,71],"after":[0,0,0,0,0,12,16,31,45,69,71]},"c5-a5-ba/c5/aim":{"before":[3,3,6,10,13,18,20,25,30,44,69],"after":[3,3,6,10,13,18,20,25,30,44,69]},"c5-a5-ba/a5/aim":{"before":[0,0,0,0,0,0,5,31,45,69,71],"after":[0,0,0,0,0,12,16,31,45,69,71]}},"360-on":{"c5-a5-ab/c5/aim":{"before":[6,8,10,10,18,18,18,22,24,44,60],"after":[6,8,10,10,18,18,18,22,24,44,60]},"c5-a5-ab/a5/aim":{"before":[0,0,0,0,0,0,8,40,60,64,72],"after":[0,0,0,0,0,12,16,40,60,64,72]},"c5-a5-ba/c5/aim":{"before":[6,8,10,10,18,18,18,22,24,44,60],"after":[6,8,10,10,18,18,18,22,24,44,60]},"c5-a5-ba/a5/aim":{"before":[0,0,0,0,0,0,8,40,60,64,72],"after":[0,0,0,0,0,12,16,40,60,64,72]}},"360-off":{"c5-a5-ab/c5/aim":{"before":[1,1,3,3,4,5,6,11,13,19,22],"after":[1,1,3,3,4,5,6,11,13,19,22]},"c5-a5-ab/a5/aim":{"before":[0,0,0,0,0,0,2,14,20,20,35],"after":[0,0,0,0,0,5,5,14,20,20,35]},"c5-a5-ba/c5/aim":{"before":[1,1,3,3,4,5,6,11,13,19,22],"after":[1,1,3,3,4,5,6,11,13,19,22]},"c5-a5-ba/a5/aim":{"before":[0,0,0,0,0,0,2,14,20,20,35],"after":[0,0,0,0,0,5,5,14,20,20,35]}}},"shots":{"street":{"site":"street"},"hall":{"site":"hall"},"north-post":{"site":"north-post"},"south-post":{"site":"south-post"},"return-north":{"site":"return-north"},"return-south":{"site":"return-south"},"street-north":{"site":"street-north"},"street-south":{"site":"street-south"},"lane-north":{"site":"lane-north"},"lane-south":{"site":"lane-south"},"quay":{"site":"quay"},"quay-hall":{"site":"quay-hall"},"ab-c1a6-c1-aim-560":{"tick":560,"assignment":"ab","seat":"c1","pair":"c1a6","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c1a6-c1-aim-561":{"tick":561,"assignment":"ab","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-c1-aim-562":{"tick":562,"assignment":"ab","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-c1-aim-563":{"tick":563,"assignment":"ab","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-c1-aim-564":{"tick":564,"assignment":"ab","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-c1-aim-565":{"tick":565,"assignment":"ab","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-c1-aim-566":{"tick":566,"assignment":"ab","seat":"c1","pair":"c1a6","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c1a6-a6-aim-560":{"tick":560,"assignment":"ab","seat":"a6","pair":"c1a6","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c1a6-a6-aim-561":{"tick":561,"assignment":"ab","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-a6-aim-562":{"tick":562,"assignment":"ab","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-a6-aim-563":{"tick":563,"assignment":"ab","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-a6-aim-564":{"tick":564,"assignment":"ab","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-a6-aim-565":{"tick":565,"assignment":"ab","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c1a6-a6-aim-566":{"tick":566,"assignment":"ab","seat":"a6","pair":"c1a6","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c5a5-c5-aim-95":{"tick":95,"assignment":"ab","seat":"c5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":[5]},"ab-c5a5-c5-aim-96":{"tick":96,"assignment":"ab","seat":"c5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":[5]},"ab-c5a5-c5-aim-97":{"tick":97,"assignment":"ab","seat":"c5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c5a5-c5-aim-98":{"tick":98,"assignment":"ab","seat":"c5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c5a5-c5-aim-99":{"tick":99,"assignment":"ab","seat":"c5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c5a5-a5-aim-95":{"tick":95,"assignment":"ab","seat":"a5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":[5]},"ab-c5a5-a5-aim-96":{"tick":96,"assignment":"ab","seat":"a5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":[5]},"ab-c5a5-a5-aim-97":{"tick":97,"assignment":"ab","seat":"a5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c5a5-a5-aim-98":{"tick":98,"assignment":"ab","seat":"a5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c5a5-a5-aim-99":{"tick":99,"assignment":"ab","seat":"a5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c6a3-c6-aim-548":{"tick":548,"assignment":"ab","seat":"c6","pair":"c6a3","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c6a3-c6-aim-549":{"tick":549,"assignment":"ab","seat":"c6","pair":"c6a3","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c6a3-c6-aim-550":{"tick":550,"assignment":"ab","seat":"c6","pair":"c6a3","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c6a3-a3-aim-548":{"tick":548,"assignment":"ab","seat":"a3","pair":"c6a3","held":false,"pulse":false,"sight":false,"hit":[84]},"ab-c6a3-a3-aim-549":{"tick":549,"assignment":"ab","seat":"a3","pair":"c6a3","held":false,"pulse":true,"sight":true,"hit":[]},"ab-c6a3-a3-aim-550":{"tick":550,"assignment":"ab","seat":"a3","pair":"c6a3","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c1a6-c1-aim-560":{"tick":560,"assignment":"ba","seat":"c1","pair":"c1a6","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c1a6-c1-aim-561":{"tick":561,"assignment":"ba","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-c1-aim-562":{"tick":562,"assignment":"ba","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-c1-aim-563":{"tick":563,"assignment":"ba","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-c1-aim-564":{"tick":564,"assignment":"ba","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-c1-aim-565":{"tick":565,"assignment":"ba","seat":"c1","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-c1-aim-566":{"tick":566,"assignment":"ba","seat":"c1","pair":"c1a6","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c1a6-a6-aim-560":{"tick":560,"assignment":"ba","seat":"a6","pair":"c1a6","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c1a6-a6-aim-561":{"tick":561,"assignment":"ba","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-a6-aim-562":{"tick":562,"assignment":"ba","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-a6-aim-563":{"tick":563,"assignment":"ba","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-a6-aim-564":{"tick":564,"assignment":"ba","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-a6-aim-565":{"tick":565,"assignment":"ba","seat":"a6","pair":"c1a6","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c1a6-a6-aim-566":{"tick":566,"assignment":"ba","seat":"a6","pair":"c1a6","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c5a5-c5-aim-95":{"tick":95,"assignment":"ba","seat":"c5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":[5]},"ba-c5a5-c5-aim-96":{"tick":96,"assignment":"ba","seat":"c5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":[5]},"ba-c5a5-c5-aim-97":{"tick":97,"assignment":"ba","seat":"c5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c5a5-c5-aim-98":{"tick":98,"assignment":"ba","seat":"c5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c5a5-c5-aim-99":{"tick":99,"assignment":"ba","seat":"c5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c5a5-a5-aim-95":{"tick":95,"assignment":"ba","seat":"a5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":[5]},"ba-c5a5-a5-aim-96":{"tick":96,"assignment":"ba","seat":"a5","pair":"c5a5","held":false,"pulse":false,"sight":false,"hit":[5]},"ba-c5a5-a5-aim-97":{"tick":97,"assignment":"ba","seat":"a5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c5a5-a5-aim-98":{"tick":98,"assignment":"ba","seat":"a5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c5a5-a5-aim-99":{"tick":99,"assignment":"ba","seat":"a5","pair":"c5a5","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c6a3-c6-aim-548":{"tick":548,"assignment":"ba","seat":"c6","pair":"c6a3","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c6a3-c6-aim-549":{"tick":549,"assignment":"ba","seat":"c6","pair":"c6a3","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c6a3-c6-aim-550":{"tick":550,"assignment":"ba","seat":"c6","pair":"c6a3","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c6a3-a3-aim-548":{"tick":548,"assignment":"ba","seat":"a3","pair":"c6a3","held":false,"pulse":false,"sight":false,"hit":[84]},"ba-c6a3-a3-aim-549":{"tick":549,"assignment":"ba","seat":"a3","pair":"c6a3","held":false,"pulse":true,"sight":true,"hit":[]},"ba-c6a3-a3-aim-550":{"tick":550,"assignment":"ba","seat":"a3","pair":"c6a3","held":false,"pulse":true,"sight":true,"hit":[]}},"pixels":{"WebGL":{"ab-c1a6-c1-aim-560":{"before":5836,"after":5836,"gained":0,"lost":0},"ab-c1a6-c1-aim-561":{"before":5844,"after":5844,"gained":0,"lost":0},"ab-c1a6-c1-aim-562":{"before":6635,"after":6635,"gained":0,"lost":0},"ab-c1a6-c1-aim-563":{"before":6826,"after":6826,"gained":0,"lost":0},"ab-c1a6-c1-aim-564":{"before":6762,"after":6762,"gained":0,"lost":0},"ab-c1a6-c1-aim-565":{"before":6886,"after":6886,"gained":0,"lost":0},"ab-c1a6-c1-aim-566":{"before":7012,"after":7012,"gained":0,"lost":0},"ab-c1a6-a6-aim-560":{"before":6321,"after":6321,"gained":0,"lost":0},"ab-c1a6-a6-aim-561":{"before":6463,"after":6463,"gained":0,"lost":0},"ab-c1a6-a6-aim-562":{"before":6521,"after":6521,"gained":0,"lost":0},"ab-c1a6-a6-aim-563":{"before":6462,"after":6462,"gained":0,"lost":0},"ab-c1a6-a6-aim-564":{"before":6285,"after":6285,"gained":0,"lost":0},"ab-c1a6-a6-aim-565":{"before":6234,"after":6234,"gained":0,"lost":0},"ab-c1a6-a6-aim-566":{"before":6293,"after":6293,"gained":0,"lost":0},"ab-c5a5-c5-aim-95":{"before":28,"after":28,"gained":0,"lost":0,"withoutShutter":28},"ab-c5a5-c5-aim-96":{"before":41,"after":41,"gained":0,"lost":0,"withoutShutter":41},"ab-c5a5-c5-aim-97":{"before":54,"after":54,"gained":0,"lost":0,"withoutShutter":54},"ab-c5a5-c5-aim-98":{"before":70,"after":70,"gained":0,"lost":0,"withoutShutter":70},"ab-c5a5-c5-aim-99":{"before":87,"after":87,"gained":0,"lost":0,"withoutShutter":87},"ab-c5a5-a5-aim-95":{"before":0,"after":0,"gained":0,"lost":0,"withoutShutter":0},"ab-c5a5-a5-aim-96":{"before":0,"after":0,"gained":0,"lost":0,"withoutShutter":0},"ab-c5a5-a5-aim-97":{"before":0,"after":40,"gained":40,"lost":0,"withoutShutter":40},"ab-c5a5-a5-aim-98":{"before":17,"after":53,"gained":36,"lost":0,"withoutShutter":53},"ab-c5a5-a5-aim-99":{"before":102,"after":105,"gained":3,"lost":0,"withoutShutter":105},"ab-c6a3-c6-aim-548":{"before":1462,"after":1462,"gained":0,"lost":0},"ab-c6a3-c6-aim-549":{"before":1521,"after":1521,"gained":0,"lost":0},"ab-c6a3-c6-aim-550":{"before":1597,"after":1597,"gained":0,"lost":0},"ab-c6a3-a3-aim-548":{"before":1811,"after":1811,"gained":0,"lost":0},"ab-c6a3-a3-aim-549":{"before":1806,"after":1806,"gained":0,"lost":0},"ab-c6a3-a3-aim-550":{"before":1862,"after":1862,"gained":0,"lost":0},"ba-c1a6-c1-aim-560":{"before":5836,"after":5836,"gained":0,"lost":0},"ba-c1a6-c1-aim-561":{"before":5844,"after":5844,"gained":0,"lost":0},"ba-c1a6-c1-aim-562":{"before":6635,"after":6635,"gained":0,"lost":0},"ba-c1a6-c1-aim-563":{"before":6826,"after":6826,"gained":0,"lost":0},"ba-c1a6-c1-aim-564":{"before":6762,"after":6762,"gained":0,"lost":0},"ba-c1a6-c1-aim-565":{"before":6886,"after":6886,"gained":0,"lost":0},"ba-c1a6-c1-aim-566":{"before":7012,"after":7012,"gained":0,"lost":0},"ba-c1a6-a6-aim-560":{"before":6321,"after":6321,"gained":0,"lost":0},"ba-c1a6-a6-aim-561":{"before":6463,"after":6463,"gained":0,"lost":0},"ba-c1a6-a6-aim-562":{"before":6521,"after":6521,"gained":0,"lost":0},"ba-c1a6-a6-aim-563":{"before":6462,"after":6462,"gained":0,"lost":0},"ba-c1a6-a6-aim-564":{"before":6285,"after":6285,"gained":0,"lost":0},"ba-c1a6-a6-aim-565":{"before":6234,"after":6234,"gained":0,"lost":0},"ba-c1a6-a6-aim-566":{"before":6293,"after":6293,"gained":0,"lost":0},"ba-c5a5-c5-aim-95":{"before":28,"after":28,"gained":0,"lost":0,"withoutShutter":28},"ba-c5a5-c5-aim-96":{"before":41,"after":41,"gained":0,"lost":0,"withoutShutter":41},"ba-c5a5-c5-aim-97":{"before":54,"after":54,"gained":0,"lost":0,"withoutShutter":54},"ba-c5a5-c5-aim-98":{"before":70,"after":70,"gained":0,"lost":0,"withoutShutter":70},"ba-c5a5-c5-aim-99":{"before":87,"after":87,"gained":0,"lost":0,"withoutShutter":87},"ba-c5a5-a5-aim-95":{"before":0,"after":0,"gained":0,"lost":0,"withoutShutter":0},"ba-c5a5-a5-aim-96":{"before":0,"after":0,"gained":0,"lost":0,"withoutShutter":0},"ba-c5a5-a5-aim-97":{"before":0,"after":40,"gained":40,"lost":0,"withoutShutter":40},"ba-c5a5-a5-aim-98":{"before":17,"after":53,"gained":36,"lost":0,"withoutShutter":53},"ba-c5a5-a5-aim-99":{"before":102,"after":105,"gained":3,"lost":0,"withoutShutter":105},"ba-c6a3-c6-aim-548":{"before":1462,"after":1462,"gained":0,"lost":0},"ba-c6a3-c6-aim-549":{"before":1521,"after":1521,"gained":0,"lost":0},"ba-c6a3-c6-aim-550":{"before":1597,"after":1597,"gained":0,"lost":0},"ba-c6a3-a3-aim-548":{"before":1811,"after":1811,"gained":0,"lost":0},"ba-c6a3-a3-aim-549":{"before":1806,"after":1806,"gained":0,"lost":0},"ba-c6a3-a3-aim-550":{"before":1862,"after":1862,"gained":0,"lost":0}},"Canvas":{"ab-c1a6-c1-aim-560":{"before":1408,"after":1408,"gained":0,"lost":0},"ab-c1a6-c1-aim-561":{"before":1407,"after":1407,"gained":0,"lost":0},"ab-c1a6-c1-aim-562":{"before":1607,"after":1607,"gained":0,"lost":0},"ab-c1a6-c1-aim-563":{"before":1650,"after":1650,"gained":0,"lost":0},"ab-c1a6-c1-aim-564":{"before":1627,"after":1627,"gained":0,"lost":0},"ab-c1a6-c1-aim-565":{"before":1671,"after":1671,"gained":0,"lost":0},"ab-c1a6-c1-aim-566":{"before":1688,"after":1688,"gained":0,"lost":0},"ab-c1a6-a6-aim-560":{"before":1505,"after":1505,"gained":0,"lost":0},"ab-c1a6-a6-aim-561":{"before":1567,"after":1567,"gained":0,"lost":0},"ab-c1a6-a6-aim-562":{"before":1572,"after":1572,"gained":0,"lost":0},"ab-c1a6-a6-aim-563":{"before":1570,"after":1570,"gained":0,"lost":0},"ab-c1a6-a6-aim-564":{"before":1516,"after":1516,"gained":0,"lost":0},"ab-c1a6-a6-aim-565":{"before":1518,"after":1518,"gained":0,"lost":0},"ab-c1a6-a6-aim-566":{"before":1516,"after":1516,"gained":0,"lost":0},"ab-c5a5-c5-aim-95":{"before":6,"after":6,"gained":0,"lost":0,"withoutShutter":6},"ab-c5a5-c5-aim-96":{"before":6,"after":6,"gained":0,"lost":0,"withoutShutter":6},"ab-c5a5-c5-aim-97":{"before":10,"after":10,"gained":0,"lost":0,"withoutShutter":10},"ab-c5a5-c5-aim-98":{"before":12,"after":12,"gained":0,"lost":0,"withoutShutter":12},"ab-c5a5-c5-aim-99":{"before":15,"after":15,"gained":0,"lost":0,"withoutShutter":15},"ab-c5a5-a5-aim-95":{"before":0,"after":0,"gained":0,"lost":0,"withoutShutter":0},"ab-c5a5-a5-aim-96":{"before":0,"after":0,"gained":0,"lost":0,"withoutShutter":0},"ab-c5a5-a5-aim-97":{"before":0,"after":8,"gained":8,"lost":0,"withoutShutter":8},"ab-c5a5-a5-aim-98":{"before":3,"after":8,"gained":5,"lost":0,"withoutShutter":8},"ab-c5a5-a5-aim-99":{"before":13,"after":13,"gained":0,"lost":0,"withoutShutter":13},"ab-c6a3-c6-aim-548":{"before":331,"after":331,"gained":0,"lost":0},"ab-c6a3-c6-aim-549":{"before":350,"after":350,"gained":0,"lost":0},"ab-c6a3-c6-aim-550":{"before":370,"after":370,"gained":0,"lost":0},"ab-c6a3-a3-aim-548":{"before":407,"after":407,"gained":0,"lost":0},"ab-c6a3-a3-aim-549":{"before":421,"after":421,"gained":0,"lost":0},"ab-c6a3-a3-aim-550":{"before":430,"after":430,"gained":0,"lost":0},"ba-c1a6-c1-aim-560":{"before":1408,"after":1408,"gained":0,"lost":0},"ba-c1a6-c1-aim-561":{"before":1407,"after":1407,"gained":0,"lost":0},"ba-c1a6-c1-aim-562":{"before":1607,"after":1607,"gained":0,"lost":0},"ba-c1a6-c1-aim-563":{"before":1650,"after":1650,"gained":0,"lost":0},"ba-c1a6-c1-aim-564":{"before":1627,"after":1627,"gained":0,"lost":0},"ba-c1a6-c1-aim-565":{"before":1671,"after":1671,"gained":0,"lost":0},"ba-c1a6-c1-aim-566":{"before":1688,"after":1688,"gained":0,"lost":0},"ba-c1a6-a6-aim-560":{"before":1505,"after":1505,"gained":0,"lost":0},"ba-c1a6-a6-aim-561":{"before":1567,"after":1567,"gained":0,"lost":0},"ba-c1a6-a6-aim-562":{"before":1572,"after":1572,"gained":0,"lost":0},"ba-c1a6-a6-aim-563":{"before":1570,"after":1570,"gained":0,"lost":0},"ba-c1a6-a6-aim-564":{"before":1516,"after":1516,"gained":0,"lost":0},"ba-c1a6-a6-aim-565":{"before":1518,"after":1518,"gained":0,"lost":0},"ba-c1a6-a6-aim-566":{"before":1516,"after":1516,"gained":0,"lost":0},"ba-c5a5-c5-aim-95":{"before":6,"after":6,"gained":0,"lost":0,"withoutShutter":6},"ba-c5a5-c5-aim-96":{"before":6,"after":6,"gained":0,"lost":0,"withoutShutter":6},"ba-c5a5-c5-aim-97":{"before":10,"after":10,"gained":0,"lost":0,"withoutShutter":10},"ba-c5a5-c5-aim-98":{"before":12,"after":12,"gained":0,"lost":0,"withoutShutter":12},"ba-c5a5-c5-aim-99":{"before":15,"after":15,"gained":0,"lost":0,"withoutShutter":15},"ba-c5a5-a5-aim-95":{"before":0,"after":0,"gained":0,"lost":0,"withoutShutter":0},"ba-c5a5-a5-aim-96":{"before":0,"after":0,"gained":0,"lost":0,"withoutShutter":0},"ba-c5a5-a5-aim-97":{"before":0,"after":8,"gained":8,"lost":0,"withoutShutter":8},"ba-c5a5-a5-aim-98":{"before":3,"after":8,"gained":5,"lost":0,"withoutShutter":8},"ba-c5a5-a5-aim-99":{"before":13,"after":13,"gained":0,"lost":0,"withoutShutter":13},"ba-c6a3-c6-aim-548":{"before":331,"after":331,"gained":0,"lost":0},"ba-c6a3-c6-aim-549":{"before":350,"after":350,"gained":0,"lost":0},"ba-c6a3-c6-aim-550":{"before":370,"after":370,"gained":0,"lost":0},"ba-c6a3-a3-aim-548":{"before":407,"after":407,"gained":0,"lost":0},"ba-c6a3-a3-aim-549":{"before":421,"after":421,"gained":0,"lost":0},"ba-c6a3-a3-aim-550":{"before":430,"after":430,"gained":0,"lost":0}}},"crops":["crop-webgl-ab-c5a5-c5-aim-95.jpg","crop-webgl-ab-c5a5-c5-aim-96.jpg","crop-webgl-ab-c5a5-c5-aim-97.jpg","crop-webgl-ab-c5a5-c5-aim-98.jpg","crop-webgl-ab-c5a5-c5-aim-99.jpg","crop-webgl-ab-c5a5-a5-aim-95.jpg","crop-webgl-ab-c5a5-a5-aim-96.jpg","crop-webgl-ab-c5a5-a5-aim-97.jpg","crop-webgl-ab-c5a5-a5-aim-98.jpg","crop-webgl-ab-c5a5-a5-aim-99.jpg","crop-webgl-ba-c5a5-c5-aim-95.jpg","crop-webgl-ba-c5a5-c5-aim-96.jpg","crop-webgl-ba-c5a5-c5-aim-97.jpg","crop-webgl-ba-c5a5-c5-aim-98.jpg","crop-webgl-ba-c5a5-c5-aim-99.jpg","crop-webgl-ba-c5a5-a5-aim-95.jpg","crop-webgl-ba-c5a5-a5-aim-96.jpg","crop-webgl-ba-c5a5-a5-aim-97.jpg","crop-webgl-ba-c5a5-a5-aim-98.jpg","crop-webgl-ba-c5a5-a5-aim-99.jpg","crop-canvas-ab-c5a5-c5-aim-95.jpg","crop-canvas-ab-c5a5-c5-aim-96.jpg","crop-canvas-ab-c5a5-c5-aim-97.jpg","crop-canvas-ab-c5a5-c5-aim-98.jpg","crop-canvas-ab-c5a5-c5-aim-99.jpg","crop-canvas-ab-c5a5-a5-aim-95.jpg","crop-canvas-ab-c5a5-a5-aim-96.jpg","crop-canvas-ab-c5a5-a5-aim-97.jpg","crop-canvas-ab-c5a5-a5-aim-98.jpg","crop-canvas-ab-c5a5-a5-aim-99.jpg","crop-canvas-ba-c5a5-c5-aim-95.jpg","crop-canvas-ba-c5a5-c5-aim-96.jpg","crop-canvas-ba-c5a5-c5-aim-97.jpg","crop-canvas-ba-c5a5-c5-aim-98.jpg","crop-canvas-ba-c5a5-c5-aim-99.jpg","crop-canvas-ba-c5a5-a5-aim-95.jpg","crop-canvas-ba-c5a5-a5-aim-96.jpg","crop-canvas-ba-c5a5-a5-aim-97.jpg","crop-canvas-ba-c5a5-a5-aim-98.jpg","crop-canvas-ba-c5a5-a5-aim-99.jpg"],"gaps":{"c1a6":{"345":-95.1275,"346":-52.7642,"347":-15.1881,"348":18.1778,"349":47.8327,"350":74.2102,"557":96.0133,"558":63.2911,"559":34.5178,"560":11.9708,"561":-4.1858,"562":-13.7734,"563":-16.6116,"564":-12.8913,"565":-2.9647,"566":13.2258,"567":35.8258,"568":65.0488,"569":101.1819},"c5a5":{"94":-32.194,"95":-18.1142,"96":-5.7965,"97":5.011,"98":14.5246,"99":22.931,"100":30.3909,"368":151.5624,"369":86.1336,"370":13.1515,"371":-67.347,"372":-155.3158,"373":-247.5216,"395":-70.3118,"396":-42.2394,"397":-17.2627,"398":4.9744,"399":24.7837,"400":42.439},"c6a3":{"546":-87.4707,"547":-60.4428,"548":-31.3089,"549":0.8353,"550":36.8205,"551":75.9929,"552":117.0952}}}, $=id=>document.getElementById(id);
+const sites={
+ street:["Street entrance","Compare the opening between the oak shutters."],
+ hall:["Inside the hall","The full opening remains available from the auction floor."],
+ "north-post":["North shutter","The oak panel, cedar rails and diagonal brace project 81.6 mm less at their outermost point."],
+ "south-post":["South shutter","The original depth is preserved on this side."],
+ "return-north":["North from inside","Look past the northern edge of the opening to the street."],
+ "return-south":["South from inside","Check the line back to the opposite shutter."],
+ "street-north":["Street from the north","Follow the timber past the edge of the doorway."],
+ "street-south":["Street from the south","Look back across the opening from the far side."],
+ "lane-north":["Along the north wall","Sight along the brace towards the south end of the lane."],
+ "lane-south":["Along the south wall","Look for the northern leaf beyond the opening."],
+ quay:["Quay entrance","The metal shutters at the other entrance have the same dimensions."],
+ "quay-hall":["Quay from inside","Look out of the hall towards the landing."]
+};
+function photos(id){
+ for(const [i,name] of ["Before","After"].entries()){
+  const fig=document.createElement("figure");fig.className=i?"after":"before";
+  fig.innerHTML="<figcaption><small>"+name+"</small><strong></strong></figcaption><a class='pane'><img></a>";
+  $(id).append(fig)
+ }
+}
+function assign(id,src,label,readings=[],link=src){
+ [...$(id).children].forEach((f,i)=>{
+  const pic=f.querySelector("img");
+  pic.alt=(i?"After · ":"Before · ")+label;
+  pic.src="art/"+src;
+  f.querySelector("a").href="art/"+link;
+  f.querySelector("strong").textContent=readings[i]||""
+ })
+}
+photos("shot");photos("walls");
+function pressed(node,state){node.setAttribute("aria-pressed",state)}
+let tick=97,zoom=true;
+function show(){
+ const run=$("run").value,side=$("seat").value,mode=$("engine").value;
+ const camera=side==="amber"?run.slice(5,7):run.slice(3,5);
+ const prefix=run+"-"+camera+"-aim-";
+ const series=Object.keys(data.shots).filter(k=>k.startsWith(prefix)).map(k=>data.shots[k].tick).sort((a,b)=>a-b);
+ if(!series.includes(tick))tick=series[Math.floor(series.length/2)];
+ $("ticks").classList.toggle("short",series.length===5);
+ $("ticks").classList.toggle("small",series.length===3);
+ if($("ticks").dataset.prefix!==prefix){
+  $("ticks").replaceChildren();$("later").replaceChildren();$("ticks").dataset.prefix=prefix;
+  series.forEach((n,i)=>{
+   const b=document.createElement("button"),open=data.shots[prefix+n].pulse;
+   b.innerHTML=n+" <span>"+(open?"Clear":"Blocked")+"</span>";b.dataset.open=open;b.value=n;
+   b.onclick=()=>{tick=n;show()};$(i<10?"ticks":"later").append(b)
+  })
+ }
+ for(const b of document.querySelectorAll("#ticks button,#later button"))pressed(b,Number(b.value)===tick);
+ const key=prefix+tick,r=data.shots[key],stat=data.pixels[mode][key];
+ const file=mode.toLowerCase()+"-"+key+".jpg",detail=zoom&&data.crops.includes("crop-"+file);
+ $("shot").classList.toggle("zoom",zoom&&!detail);
+ pressed($("full"),!zoom);pressed($("crop"),zoom);
+ const state="Tick "+tick+" · "+(r.pulse?"Clear centre shot":"Centre shot blocked");
+ $("state").textContent=state;
+ assign("shot",detail?"crop-"+file:file,state,[stat.before+" px",stat.after+" px"],file);
+ $("count").textContent=stat.gained+" pixels gained · "+stat.lost+" lost"+(stat.withoutShutter==null?"":" · "+stat.withoutShutter+" visible with the north shutter omitted in the test");
+
+ const pair=run.slice(3),gap=data.gaps[pair][tick];
+ const result=gap==null?"":"The server line "+(gap<0?"clips the corner by ":"clears the corner by ")+Math.abs(gap).toFixed(2)+" mm. ";
+ let title,desc;
+ if(pair==="c5a5"){
+  title=tick===97?"The first clear tick":tick<97?"The wall still blocks the shot":"Past the corner";
+  desc=result+(side==="amber"?"Look just left of centre for the first sliver of Cyan. Switch to Cyan to check the other view.":"Cyan already sees Amber at the opening. The improvement is visible from Amber’s side.")
+ }else if(pair==="c1a6"){
+  title="West side of the receiver";
+  desc=result+"The server blocks ticks 561–565. The sloped casing still reveals part of the rival in both builds."
+ }else{
+  title="East side of the receiver";
+  desc=result+"The first clear centre shot stays at tick 549. The shutter does not affect this line."
+ }
+ $("moment").textContent=title;$("hint").textContent=desc
+}
+for(const id of ["seat","engine","run"])$(id).onchange=show;
+$("crop").onclick=()=>{zoom=true;show()};$("full").onclick=()=>{zoom=false;show()};
+for(const [key,site] of Object.entries(sites))$("site").add(new Option(site[0],key));
+function door(){
+ const key=$("site").value,mode=$("render").value;
+ assign("walls",mode.toLowerCase()+"-"+key+".jpg",sites[key][0]);
+ $("caption").textContent=sites[key][1]
+}
+for(const [id,n] of [["prev",-1],["next",1]])$(id).onclick=()=>{
+ const s=$("site");s.selectedIndex=(s.selectedIndex+n+s.length)%s.length;door()
+};
+$("site").onchange=$("render").onchange=door;
+
+for(const [x,y,a] of data.sample){
+ const cell=document.createElementNS("http://www.w3.org/2000/svg","rect");
+ for(const [prop,value] of Object.entries({x:(x-306)*16+.5,y:(y-176)*16+.5,width:15,height:15,opacity:a/255}))cell.setAttribute(prop,value);
+ $("body-cells").append(cell)
+}
+let viewSeat="a5";
+function trace(){
+ const n=Number($("scrub").value),table=data.body[$("sampling").value]["c5-a5-"+$("marks").value+"/"+viewSeat+"/aim"];
+ const peak=Math.max(1,...table.before,...table.after);
+ const read=key=>table[key][n-92];
+ $("read").textContent="Tick "+n+" · Before "+read("before")+" px · After "+read("after")+" px";
+ for(const s of ["a5","c5"])pressed($(s),viewSeat===s);
+ $("bars").replaceChildren();
+ for(let i=0;i<11;i++){
+  const group=document.createElement("div");
+  group.className="bucket"+(n===i+92?" active":"");
+  for(const k of ["before","after"]){
+   const bar=document.createElement("i");bar.style.height=(100*table[k][i]/peak)+"%";group.append(bar)
+  }
+  group.onclick=()=>{$("scrub").value=i+92;trace()};$("bars").append(group)
+ }
+}
+for(const s of ["a5","c5"])$(s).onclick=()=>{viewSeat=s;trace()};
+$("scrub").oninput=trace;
+
+$("marks").onchange=$("sampling").onchange=trace;
+show();door();trace();
+</script>
+</html>

@@ -1256,13 +1256,19 @@ The sailmakers pass the water off as canvas. At the quay, count the jars beneath
 
 [Play the stills](../../game/verification/arda-worlds/tidemark/index.html#route) · [Check both approaches](../../game/verification/arda-worlds/tidemark/water-navigation.json) · [Evidence and limits](../../game/verification/arda-worlds/tidemark/README.md)
 
+### SPINDLE-SHUTTER · Rebate
+
+The north oak shutter now projects 54.4 mm at its thickest brace. At tick 97 Amber 5 can see the first edge of Cyan 5 in either assignment. The wall still protects the player at 96. The four-metre exit, other shutter, paths, guided walk, AI scanner story and collision geometry are unchanged.
+
+[Compare both sides](../../game/verification/arda-worlds/rebate/index.html) · [First twelve pixels](../../game/verification/arda-worlds/rebate/index.html#trace) · [Limits and timings](../../game/verification/arda-worlds/rebate/README.md)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SPINDLE-SHUTTER | Environment · Rendering · QA | At [tick 97](../../game/verification/arda-worlds/tidemark/index.html#sight) A5 can hit C5 but the north wooden door hides the target. Isolate the 42 faces in `cape-auction-hall-fittings` near z = 6.03. Test a shallower profile from x = 7.25. Keep the door, collision, both passages, shot timing and all existing positive masks. Compare both assignments at 95–99 to the [12 and 16 pixel control](../../game/verification/arda-worlds/tidemark/motion/door-proof.json). |
-| SPINDLE-RECEIVER | Environment · Navigation · QA | Check the sloped shoulder beside [block 84](../../game/verification/arda-worlds/tidemark/water-navigation.json) from C1 and A6. Make blocked shots at 561–565 legible while retaining 560 and 566 and the C6/A3 opening at 549. Preserve the 1.4 × 1.3 × 3.1 m collider and all player routes. |
+| SPINDLE-RECEIVER | Environment · Navigation · QA | Fit the west shoulder at [receiver 84](../../game/verification/arda-worlds/rebate/rebate-navigation.json) to its rectangular corner near (10.8, −2.05). At tick 563 the pulse traverses 28.06 mm of cover and misses visible steel by 442.08 mm along X. Compare C1/A6 in both directions and both assignments at 560–566. Preserve shots at 560 and 566, all five interruptions, the +0.8353 mm east clearance at C6/A3 tick 549, the original collider and the new C5/A5 edge. |
 | COIL-MARKET | Narrative · Environment · QA | Help the couriers deliver the sealed letter past the sorter. Connect the two envelope marks, dispatch gate 07 and the gold seal. Preserve [79 split assignments and 14 changed by holding](../../game/verification/arda-worlds/tidemark/coil-seed.json), [returns](../../game/verification/arda-worlds/tidemark/coil-return.json) and [moving sight](../../game/verification/arda-worlds/tidemark/coil-sight.json). Compare C2/A2 at 37 and on both sides of post 109 with the marks swapped. |
+| SPINDLE-CENTRE | Rendering · Environment · QA | Isolate the downpipe, south leaf and four painted stripes in [otherFacesAt97](../../game/verification/arda-worlds/rebate/rebate-navigation.json). The improved north shutter clears the actual torso ray, but the three other surfaces still cross it. Test against the complete visible model and the original shot mask. Keep the 12 body pixels at 97 and 16 at 98, both doors, mural and collision. |
 | OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |
 | SALT-FRAMES | Rendering · QA | In the six [Salt inspection views](../../game/verification/arda-worlds/brinefold/README.md#controls-and-performance), p95 rose 0.6–1.2 ms. Recheck on a physical handset and a quiet desktop, including the swivel past both drawer ends. Compare the renderer settings separately from the two map revisions. Keep the 746 corrected silhouettes and the deck clue visible. |
 | LIFT-LANTERN | Environment · QA | At [tick 28](../../game/verification/arda-worlds/handline/step.html#sight), compare the lamp’s 0.105 m shaft with its 0.44 m collision footprint on hardware. Test a visual cue at the base. Keep the post, the four interceptions, deck timings and stairs intact. |

@@ -1,17 +1,19 @@
-"""Check both Spindle Quay builds, retain the water-route summary and seed Coil Market."""
+"""Check both Spindle Quay builds and either seed Coil Market or compare shutter and receiver geometry."""
 import argparse
 import gzip
 import json
+import math
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 
 from coil_seed import write as seed_coil
-from run import certify, check, digest, read
+from run import certify, check, digest, horizontal_edge, read
 from trim_navigation import QA, file_hash, room_summary, run
 
 
-def capture(builds, output):
+def capture(builds, output, rebate=False):
     sealed = output / "sealed"
     runner = output / "runner"
     checker = "BotNavigationChecks.dll"
@@ -20,13 +22,17 @@ def capture(builds, output):
     for phase, label, pub in builds:
         run(sys.executable, "-B", QA / "run.py", phase, pub, output, label, "--world", "spindle")
         run("dotnet", output / f"bin-{phase}" / checker, "--spindle-water", pub, sealed / f"{phase}-spindle-water.json")
-        run("dotnet", output / f"bin-{phase}" / checker, pub, output / "coil-data" / phase, label, "coil")
+        if not rebate:
+            run("dotnet", output / f"bin-{phase}" / checker, pub, output / "coil-data" / phase, label, "coil")
         shutil.copyfile(pub / "PrismYard.Server.dll", runner / "PrismYard.Server.dll")
         rooms = "before-spindle-rooms.json" if phase == "before" else "spindle-rooms.json"
         run("dotnet", runner / checker, "--spindle-encounters", pub, sealed / rooms)
     before, after = (build[2] for build in builds)
-    run("dotnet", runner / checker, "--coil-return", after, sealed / "coil-return.json")
-    for source, target in (("after-spindle-returns.json", "sight.json"), ("coil-return.json", "coil-sight.json")):
+    controls = [("after-spindle-returns.json", "sight.json")]
+    if not rebate:
+        run("dotnet", runner / checker, "--coil-return", after, sealed / "coil-return.json")
+        controls.append(("coil-return.json", "coil-sight.json"))
+    for source, target in controls:
         key = read(sealed / source)["world"]
         run("dotnet", runner / checker, "--moving-sight", key, before, after, sealed / target)
 
@@ -108,9 +114,53 @@ def carriers(sealed, phase, state):
                 traceSha256=digest(trips))
 
 
-def summarize(builds, output):
+def shot_profiles(sealed, phase, pub, blocks):
+    """Measure the side of the housing facing each shot, independently of pixel coverage."""
+    path = sealed / f"{phase}-spindle-contact.json"
+    cuts = json.loads(subprocess.check_output(["node", QA / "spindle_slice.mjs", pub, path]))
+    rows = read(path)["assignments"]
+    check(cuts["height"] == 1.21 and len(cuts["shutter"]) == 16, "north leaf, runners and brace")
+    profiles = {}
+    for cyan, amber, first, last, index, side in (
+            (5, 5, 95, 101, 5, "east"), (1, 6, 560, 566, 84, "west"), (6, 3, 548, 550, 84, "east")):
+        key = f"C{cyan}/A{amber}"
+        part = "shutter" if index == 5 else "receiver"
+        edges = cuts[part]
+        sign = 1 if side == "east" else -1
+        trials = [q for q in rows if (q["samples"][0]["cyan"]["seat"], q["samples"][0]["amber"]["seat"])
+                  == (cyan, amber)]
+        check(sorted(q["cyanMark"] for q in trials) == ["A", "B"], key + " both assignments")
+        points = []
+        for tick in range(first, last + 1):
+            frame = trials[0]["samples"][tick]
+            check(frame == trials[1]["samples"][tick] and frame["tick"] == tick, key + " swapped samples")
+            c, a = frame["cyan"], frame["amber"]
+            check(c["torsoY"] == a["torsoY"] == cuts["height"] and c["z"] < a["z"], "horizontal pulse")
+            margin = horizontal_edge(frame, blocks[index], index, side)["clearanceMm"]
+            # The signed distance along X varies linearly over each face cut.
+            # Interpolate X on the infinite line, then bound the limiting point to the shot.
+            gap, x, z = min((sign * (c["x"] + (a["x"]-c["x"]) * (v-c["z"]) / (a["z"]-c["z"]) - u), u, v)
+                            for _, p, q in edges for u, v in (p, q))
+            check(c["z"] <= z <= a["z"], "limiting edge on segment")
+            point = [round(x, 7), round(z, 7)]
+            if not points:
+                corner = point
+            check(point == corner, key + " shoulder")
+            length = 0
+            if margin < 0:
+                hits = [frame[k]["pulseHit"] for k in ("cyanToAmber", "amberToCyan")]
+                check(all(any(face["index"] == index for face in hit["faces"]) for hit in hits), "pulse blocker")
+                length = math.dist(*[(hit["x"], hit["z"]) for hit in hits])
+            points.append([tick, margin, round(1000 * gap, 4), round(1000 * length, 4)])
+        profiles[key] = dict(part=part, block=index, side=side, limitingCornerXZ=corner, samples=points)
+    return dict(torsoY=cuts["height"], fields=["tick", "nativeGapMm", "meshGapMm", "chordInBlockMm"],
+                otherFacesAt97=cuts["otherHits"], profiles=profiles)
+
+
+def summarize(builds, output, rebate=False):
     sealed = output / "sealed"
     reports = []
+    profiles = []
     for phase, label, pub in builds:
         certify(pub, sealed, phase, label, "spindle")
         state = read(sealed / f"{phase}-spindle.json")
@@ -136,10 +186,18 @@ def summarize(builds, output):
         reports.append(dict(release=label, revision=revision, serverSha256=server, mapSha256=visits["mapSha256"],
                             sceneSha256=file_hash(scene / "scene.js"),
                             rooms=room_summary(read(sealed / rooms), pub, revision, server)))
-        if phase == "after":
+        if phase == "after" or rebate:
             reports[-1]["tidemarkSha256"] = file_hash(scene / "tidemark.js")
+        if rebate:
+            reports[-1]["environmentSha256"] = file_hash(scene / "environment.js")
+            blocks = read(assets / "maps" / f"{key}.json")["blocks"] + read(assets / "frontlines.json")[key]["cover"]
+            profiles.append(shot_profiles(sealed, phase, pub, blocks))
     check(reports[0]["mapSha256"] == reports[1]["mapSha256"], "Spindle solids")
-    check(reports[0]["sceneSha256"] != reports[1]["sceneSha256"], "Tidemark scene")
+    if rebate:
+        check(all(reports[0][k] == reports[1][k] for k in ("sceneSha256", "tidemarkSha256"))
+              and reports[0]["environmentSha256"] != reports[1]["environmentSha256"], "shutter publication")
+    else:
+        check(reports[0]["sceneSha256"] != reports[1]["sceneSha256"], "Tidemark scene")
     sight = read(sealed / "sight.json")
     check(sight["key"] == key and sight["priorRevision"] == reports[0]["revision"]
           and sight["revision"] == reports[1]["revision"] and sight["serverSha256"] == reports[1]["serverSha256"]
@@ -187,20 +245,38 @@ def summarize(builds, output):
         movingSight={k: sight[k] for k in ("samples", "unchangedVisible", "screened", "exposed",
                                            "positionChanges", "relocatedSamples")},
         sampleFields=["tick", "block", "side", "horizontalClearanceMm"], focus=focus)
-    seed_coil(output, builds[1][2])
-    path = sealed / "water-navigation.json"
+    if rebate:
+        before, after = profiles
+        check(before["otherFacesAt97"] == after["otherFacesAt97"], "unmodified distant fittings")
+        for pair in ("C1/A6", "C6/A3"):
+            check(before["profiles"][pair] == after["profiles"][pair], pair + " receiver shoulder")
+        old, new = (p["profiles"]["C5/A5"] for p in profiles)
+        check(old["samples"][2][2] < 0 < new["samples"][2][2]
+              and all(gap > 0 for _, _, gap, _ in new["samples"][2:]), "north brace clear at 97 and beyond")
+        after["beforeShutter"] = old
+        after["method"] = ("Both assignments match. Signed X gaps use the native horizontal torso line at "
+                           "each limiting corner. Positive values clear the indicated part. Other mesh faces "
+                           "crossing the C5/A5 torso line at 97 are listed by mesh, face and Z in metres. "
+                           "These are geometric cuts, independent of camera offsets and visible pixel counts.")
+        summary["shotProfiles"] = after
+        path = sealed / "rebate-navigation.json"
+    else:
+        seed_coil(output, builds[1][2])
+        path = sealed / "water-navigation.json"
     path.write_bytes((json.dumps(summary, indent=2) + "\n").encode())
     print("PASS", path, summary["split"], "split openings and", proof["interruptions"], "interruptions")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archlight", type=Path)
-    parser.add_argument("tidemark", type=Path)
+    parser.add_argument("before", type=Path)
+    parser.add_argument("after", type=Path)
+    parser.add_argument("--rebate", action="store_true", help="Compare Tidemark to Rebate using Node 22.12+ for mesh cuts.")
     parser.add_argument("output", type=Path)
     parser.add_argument("--summarize", action="store_true", help="Reuse existing captures.")
     args = parser.parse_args()
-    builds = [("before", "Archlight", args.archlight), ("after", "Tidemark", args.tidemark)]
+    labels = ("Tidemark", "Rebate") if args.rebate else ("Archlight", "Tidemark")
+    builds = [("before", labels[0], args.before), ("after", labels[1], args.after)]
     if not args.summarize:
-        capture(builds, args.output)
-    summarize(builds, args.output)
+        capture(builds, args.output, args.rebate)
+    summarize(builds, args.output, args.rebate)

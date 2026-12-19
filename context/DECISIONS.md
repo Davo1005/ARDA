@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Rebate · First sight at the market
+
+Keep the four-metre opening and the server wall intact. Move the north shutter’s oak panel and cedar rails closer to the face of the wall. The first prototype retained 65% of the depth. It recovered the target outline, yet the central ray still crossed the brace by 25.25 mm. At 40% depth the brace clears that ray by 8.75 mm on the first open tick. Both marks show the same first sliver. [See the side-by-side views and the independent body mask](../game/verification/arda-worlds/rebate/index.html).
+
+The [geometry report](../game/verification/arda-worlds/rebate/rebate-navigation.json) separates gameplay clearance, the visible mesh and on-screen pixels. The pipe, other shutter and four painted stripes still cross the centre line. Track them separately from the receiver, where a shot can stop in front of the sloped casing.
+
 ### Tidemark · Spindle Quay water delivery
 
 The AI reads two sails as a roll of canvas. The dock crew use that error to get drinking water onto the market side. The same two sails appear on the bags, the boat and both ramp faces. The westbound route points left from the south and right from the north. Both choices reach the bowl. The scanner story leaves the three-stop walk, zoom restoration and saved audio preferences intact.
