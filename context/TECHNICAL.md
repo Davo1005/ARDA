@@ -27,6 +27,31 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Turnback checks
+
+[Switchyard](../game/verification/arda-worlds/turnback/README.md) uses the key `depot`. Entry `cover[9]` in `assets/frontlines.json` holds the east reader. Its mesh is `frontline-screen-7` in `assets/depot/lockplate.js`. The inner face stays at x = 7 m. The outer face reaches x = 7.15 m. The ends reach z = ±1.55 m. The red and gold bands tile the end faces. Recessing the sheets 6.2 mm left 46 extra standing pixels at the near edge.
+
+Follow the [Waybill setup](#waybill-checks) using Bobbin (`b08c0477`) as the previous publication and Turnback as the new one. Use separate data directories on 6101 and 6103. From the Turnback checkout run these checks with the browser dependencies in place.
+
+```powershell
+$report = '.local-check/turnback-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --switchyard-room-damage .local-check/old .local-check/review "$report/room-damage.json"
+dotnet $runner --switchyard-return --sheltered .local-check/review "$report/switchyard-return.json"
+dotnet $runner --switchyard-sight .local-check/review "$report/cover-approaches.json"
+dotnet $runner --moving-sight depot .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --switchyard-encounters .local-check/review "$report/encounters.json"
+python game/qa/turnback_check.py $old $new "$report/reader"
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --include-unchanged
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+```
+
+Compare [baseline turns and trips](../game/verification/arda-worlds/turnback/earlier-return.json) with the new records. Check the full records including the tenth leg. The old two-piece fix still reached every destination. Compare [the reader](../game/verification/arda-worlds/turnback/reader.json) with three strips added to the old depth buffer. Each stance must have identical front, partial edge and hidden centre masks on all three settings. All 24 revisions rotate because the layout is a shared input. Compare the parsed layouts separately.
+
 ### Bobbin checks
 
 [Rosevault](../game/verification/arda-worlds/bobbin/README.md) uses the key `yerevan`. The sign is `frontline-screen-1` and uses cover entry 3. The two faces of `departures` in `platform-barriers.js` keep the 04 and 17 call signs. The porters record the five pulses from the adjacent relay. The scanner erases the short fourth pulse. The two approach clues live in `frontline-tour.js`.

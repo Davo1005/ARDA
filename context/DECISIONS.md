@@ -144,6 +144,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Bobbin](../game/verification/arda-worlds/bobbin/README.md) keeps Rosevault’s station and house paths intact. A new ground barrier would block a signed walk, a start clearance or C5’s approach. The centre shots still hit A3. The [seat comparison](../game/verification/arda-worlds/bobbin/centre.html) shows how a nearby cyan player can conceal that hit. The new manual recorder and scanner sit inside the timetable frame. No gameplay or sound settings changed.
 
+[Turnback](../game/verification/arda-worlds/turnback/README.md) extends Switchyard’s east reader by 5 cm at each end. A second guard shortened both patrols and changed the reverse walk. The single casing closes the 360 mm shot in both directions, keeps the full routes and leaves the 378 and 432 mm shots open. Its painted end faces cover the same edge as the server solid. The common layout file changes every map revision. Only Switchyard’s `cover[9]` changes shape. Player controls, movement, weapons, bot rules and audio settings stay as before.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

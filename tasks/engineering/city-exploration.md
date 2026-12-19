@@ -1032,11 +1032,15 @@ COIL-CORNER isolated [31 locker cases and 23 teammate cases](../../game/verifica
 
 ROSEVAULT-CENTRE reproduced all eight hits. [Remove one player at a time](../../game/verification/arda-worlds/bobbin/centre.html) to see where C1 hides A3. The [measured clearances](../../game/verification/arda-worlds/bobbin/after-grounded-shielding.json) leave no space for another grounded screen. Keep both existing bindings. The [departure board](../../game/verification/arda-worlds/bobbin/index.html) shows the porters’ recording and the sorter’s erased fourth pulse. [All 32 approaches and both patrols](../../game/verification/arda-worlds/bobbin/README.md) stayed intact. Recheck the moving view in ROSEVAULT-STEP.
 
+## Turnback · Switchyard
+
+SWITCHYARD-EAST closed the 360 mm line in both directions between the two fifth seats. The [reader](../../game/verification/arda-worlds/turnback/index.html) extends 5 cm past each end of the gantry. The [two-piece trial](../../game/verification/arda-worlds/turnback/switchyard-alternatives.json) changed both tenth legs to 467 ticks. The shipped plate retains [both 494-tick legs, both seventh seats and every return](../../game/verification/arda-worlds/turnback/switchyard-native.json). The wider shots remain open under SWITCHYARD-VISIBILITY.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SWITCHYARD-EAST | Navigation | Preserve all 32 tracks and 68 rail returns. Recheck the [two-piece trial](../../game/verification/arda-worlds/fenders/east.json) at +0.378 and +0.432 m. Recover the 494-tick tenth patrol leg, both seventh seats and the exact reverse walk before release. |
 | ROSEVAULT-STEP | Gameplay QA · Rendering | Measure the first moment [C5 can see A3](../../game/verification/arda-worlds/bobbin/centre.html) as C1 leaves the centre line. Compare natural colour, body masks and actual recipients across four postures on both approaches. Preserve all station walks, the two bindings and every spawn. |
+| SWITCHYARD-VISIBILITY | Navigation · Gameplay QA | Start with [the signed 378 and 432 mm shots](../../game/verification/arda-worlds/turnback/switchyard-sight.json). Find the first visible player pixels from both fifth seats in motion. Preserve the 360 mm closure, 32 tracks, 68 returns, both 494-tick legs and all four exact reverse walks. Reject any new hit or redirected shot. |
 | COIL-FOOT | Rendering · Gameplay QA | Recheck the [31 isolated poses](../../game/verification/arda-worlds/sightglass/corner.json) while moving past the locker. Separate player colour from shadows. Reject any sight through solid cover. Retain the narrow west aisle, both guards, all 28 A1 and four A2 controls, the +410 mm smoothed duel and both patrols. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |

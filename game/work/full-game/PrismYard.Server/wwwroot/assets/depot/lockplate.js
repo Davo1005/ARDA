@@ -46,7 +46,26 @@ function trackReader(p){
   p.disk(blue,0,1.036,.461,.267,20);
   p.disk(ink,0,1.036,.468,.152,16);
   p.disk(ivory,-.098,1.156,.472,.047,9);
-  for(const x of [-.24,0,.24])p.rect(blue,x,.466,.455,.14,.046);
+  // The crew joined the two stop circuits below the live eye. The two
+  // gold leads follow the same route as the rails on the driver's board.
+  for(const s of [-1,1]){
+    p.rect(green,s*1.334,.735,.456,.228,.498);
+    p.rect(ink,s*1.334,.735,.462,.18,.434);
+    p.disk(rim,s*1.334,.82,.468,.074,12);
+    p.disk(iron,s*1.334,.82,.474,.042,8);
+    p.brace(ivory,s*1.36,.842,s*1.308,.798,.016,.48);
+    for(let i=0;i<2;i++){
+      const y=.344+i*.104, x=1.38-i*.096;
+      p.brace(gold,s*x,.636,s*x,y+.122,.044,.466);
+      p.brace(gold,s*x,y+.132,s*(x-.13),y,.044,.465);
+      p.rect(copper,s*x,.635,.475,.07,.117);
+    }
+  }
+  for(let i=0;i<2;i++)p.rect(gold,0,.344+i*.104,.467,2.52-i*.192,.044);
+  for(const x of [-.792,.792]){
+    p.rect(iron,x,.396,.477,.118,.231);
+    p.rect(rim,x,.396,.485,.044,.218);
+  }
 }
 
 // A freestanding fuse post guards the cable entering the south cabinet.
@@ -74,16 +93,41 @@ export function lockplate(b,index){
   // The common screen transform turns local +Z towards the east siding.
   const side=b.x<0?-1:1;
   const front=panel(m,([x,y,z])=>[side*x/b.d,y/b.h,side*z],1);
-  box(m,iron,0,.5,0,1,1,.856);
+  const width=side<0?1:.996;
+  box(m,iron,0,.5,0,width,1,.856);
   m.faces.splice(-2,1); // The sill covers the underside of the backing.
   box(m,ink,0,.055,0,1,.11,1);
   box(m,steel,0,.962,0,1,.076,1);
   for(const sign of [-1,1]){
-    box(m,rim,sign*.487,.517,0,.026,.82,1);
+    if(side<0)box(m,rim,sign*.487,.517,0,.026,.82,1);
+    else{
+      box(m,rim,sign*.487,.517,0,.026,.814,1);
+      m.faces.splice(m.faces.length-(sign<0?4:3),1); // Painted end below.
+    }
     for(const y of [.287,1.61])front.disk(iron,sign*1.33,y,.45,.029,7);
     const edge=panel(m,([x,y,z])=>[sign*z,y/b.h,-sign*x],1);
-    edge.rect(ink,0,1.01,.496,.852,1.308);
-    for(const y of [.596,.798,1.223,1.425])edge.rect(side<0?gold:stop,0,y,.498,.706,.102);
+    if(side<0){
+      edge.rect(ink,0,1.01,.496,.852,1.308);
+      for(const y of [.596,.798,1.223,1.425])edge.rect(gold,0,y,.498,.706,.102);
+    }else{
+      // Tile the entire end in one plane. The outer corners must coincide
+      // with the hit box even at a grazing angle from the opposite track.
+      let low=.11*b.h,high=low;
+      function strip(mat,left,right=left){
+        edge.patch(mat,[[-.5,low,.5],[.5,high,.5],[.5,right,.5],[-.5,left,.5]]);
+        low=left;
+        high=right;
+      }
+      for(const y of [.344,.448]){
+        strip(ink,y-.026);
+        strip(gold,y+.026);
+      }
+      for(const y of [.782,1.114,1.446]){
+        strip(ink,y-.144,y+.032);
+        strip(stop,y-.032,y+.144);
+      }
+      strip(ink,.924*b.h);
+    }
   }
   if(side<0)handSwitch(front);
   else trackReader(front);

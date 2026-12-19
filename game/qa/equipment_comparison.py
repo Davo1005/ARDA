@@ -166,7 +166,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                       tags, select, pairs, edges, validate, filename, method, walls=None,
                       sealed_centres=(), solid_index=None, added_cover=(), edge_clearances=None,
                       west_extensions=(), east_extensions=(), south_extensions=(), pulse_surfaces=(),
-                      added_blocks=()):
+                      added_blocks=(), north_extensions=()):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -186,6 +186,7 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
             extensions = [(a, b, 'w', 'x', -1) for a, b in west_extensions]
             extensions.extend((a, b, 'w', 'x', 1) for a, b in east_extensions)
             extensions.extend((a, b, 'd', 'z', -1) for a, b in south_extensions)
+            extensions.extend((a, b, 'd', 'z', 1) for a, b in north_extensions)
             for prior, wider, size, axis, direction in extensions:
                 assert not added_cover and solid_index is None
                 gain = wider[size] - prior[size]
