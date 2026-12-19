@@ -27,6 +27,62 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Icewire checks
+
+Use the [two-build setup](#pinwheel-checks) with Seedwake (`898f1801`) in `.local-check/old` and Icewire in `.local-check/review`. Start the two servers on 6101 and 6103 with separate scratch profiles. Run from the Icewire checkout with the .NET 10 SDK, Python 3.10+, Playwright, Chrome, Pillow, NumPy and Node with JSON module support.
+
+```powershell
+$report = '.local-check/icewire-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+node game/qa/guided_walk_exit_check.mjs
+node game/work/full-game/checks/CityDistrictRoutes/frontline-walks.mjs .local-check/review/wwwroot --baseline .local-check/old/wwwroot
+python game/qa/parallax_exposure_check.py $new "$report/exposure"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+python game/qa/ParallaxArrivals/run.py before .local-check/old "$report/native" Seedwake --world rime
+python game/qa/ParallaxArrivals/run.py after .local-check/review "$report/native" Icewire --world rime
+python -B game/qa/seedwake_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion" --icewire
+python game/qa/ferry_banks_check.py $new "$report/panels" --world stockholm
+python game/qa/icewire_check.py $old $new "$report/art" --nav "$report/native/sealed" --prefix both
+python game/qa/seedwake_tour_check.py $new "$report/story"
+python game/qa/seedwake_light_check.py $new "$report/trays"
+python game/qa/icewire_gallery_check.py game/verification/arda-worlds/icewire --output "$report/gallery-checks.json"
+python game/qa/bellcord_tour_check.py $new "$report/bellcord-story"
+python game/qa/bellcord_light_check.py $new "$report/cord"
+python game/qa/sunletter_tour_check.py $new "$report/sunletter-story"
+python game/qa/sunletter_light_check.py $new "$report/signal"
+python game/qa/highbeam_tour_check.py $new "$report/highbeam-story"
+python game/qa/highbeam_light_check.py $new "$report/lamp"
+python game/qa/ferryman_tour_check.py $new "$report/ferryman-story"
+python game/qa/ferryman_passage_check.py $new "$report/passage"
+python game/qa/station_walk_check.py $new --world stockholm --channel chrome --evidence "$report/walk"
+python game/qa/rime_catkin_check.py $old $new "$report/fixtures"
+python game/qa/rime_release_check.py $old $new "$report/lever"
+python game/qa/rekindle_tour_check.py $new "$report/rekindle-story"
+python game/qa/rekindle_fire_check.py $new "$report/fire"
+python game/qa/sounding_tour_check.py $new "$report/sounding-story"
+python game/qa/handline_tour_check.py $new "$report/handline-story"
+python game/qa/goldleaf_tour_check.py $new "$report/goldleaf-story"
+python game/qa/downbeat_tour_check.py $new "$report/downbeat-story"
+python game/qa/quill_tour_check.py $new "$report/quill-story"
+python game/qa/watchglass_tour_check.py $new "$report/sand"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --rime
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --rime
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --rime
+python game/qa/frontline_replay_check.py .local-check/review --world stockholm --output "$report/performance.json" --scratch "$report/play" --toggle-multi-draw --fixed-range-audit --rounds 2 --block-frames 12 --check-load --tape game/verification/arda-worlds/boom/stockholm.json.gz --capture-proof game/verification/arda-worlds/boom/performance.json --focus-frame 93 --focus-frame 96 --focus-frame 99
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --rime-encounters .local-check/review "$report/rime-rooms.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --rime-return .local-check/review "$report/rime-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight stockholm .local-check/old .local-check/review "$report/sight.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --kiln-return .local-check/review "$report/kiln-return.json"
+dotnet run -c Release --project game/qa/BotNavigationChecks -- --moving-sight kiln-arcade .local-check/old .local-check/review "$report/kiln-sight.json"
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_render_check.py $new $old $report --mode fallback
+```
+
+The [photo test](../game/qa/icewire_check.py) needs both native runs for matched target poses. The [motion check](../game/qa/seedwake_visibility.py) uses both servers during the final comparison to query the visible floor in addition to checking body coverage. The overhead lines in the [viewer](../game/verification/arda-worlds/icewire/index.html#sight) use native torso rays. The screen pictures interpolate remote movement. Use the [Kiln Arcade observations](../game/verification/arda-worlds/icewire/kiln-seed.json) as inputs to the next door checks. Run the three inspections in both orders and compare the replay modes inside the same build.
+
 ### Seedwake checks
 
 Reproduce [Load ferry](../game/verification/arda-worlds/seedwake/README.md) with the [two-build setup](#pinwheel-checks). Use Bellcord (`3ec792ab`) in `.local-check/old` and Seedwake in `.local-check/review`. Keep local profiles separate. Use the .NET 10 SDK, Python 3.10+, Node with JSON module support, Chrome, Playwright, Pillow and NumPy. Run these checks from the Seedwake checkout.

@@ -1,3 +1,4 @@
+import {markChannel,icewireMaterials} from "./icewire.js";
 import {ferryBoom,boomMaterials} from "./boom.js";
 import {lockMeshes} from "./waiting-ferry.js";
 import {fitNursery,fitReceiver,signalMaterials} from "./ferry-signal.js";
@@ -23,7 +24,7 @@ const colors = {
   berry: "#aa524b", spruce: "#425e54", brass: "#d7af61"
 };
 const materials = Object.fromEntries(Object.entries(colors).map(([name,color]) => [name,{color}]));
-Object.assign(materials,boomMaterials,signalMaterials,exchangeMaterials,waterfrontMaterials,chartMaterials,quayMarkMaterials,ferryMaterials);
+Object.assign(materials,icewireMaterials,boomMaterials,signalMaterials,exchangeMaterials,waterfrontMaterials,chartMaterials,quayMarkMaterials,ferryMaterials);
 // Blue-grey cut stone is laid in long courses on the raised route. The quay
 // retains its small warm setts, so the two levels read even beyond the railing.
 for (const [name,color] of Object.entries({
@@ -106,6 +107,11 @@ for (const z of [-24.55,-19.95]) {
   strut(water,"iron",[-4.5,.68,z],[4.5,.68,z],.075);
   for (const x of [-4.3,-2,0,2,4.3]) box(water,"iron",x,.33,z,.08,.7,.08);
 }
+
+// The painted boundary must never supply a floor height or footstep material.
+const channelMarks=mesh("icewire-channel");
+channelMarks.decoration=true;
+markChannel(channelMarks,layout.blocks.find(block=>block.id==="central-canal"));
 
 function layBridgePaving(surface) {
   const alongX=surface.axis==="x";
@@ -299,7 +305,7 @@ strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x-.38,7.04,dialZ-.04],.072);
 strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x+.16,7.36,dialZ-.04],.055);
 
 const marketLayout={...layout,doors:layout.doors.filter(d=>d.id==="quay-door" || d.id==="stone-lane-door")};
-const meshes=[streets,water,bridges,houses,market,clock,...lockMeshes,marketArchitecture(marketLayout),makePilotHouse(layout),makeChartPavilion(layout),quayMarks,ferryOffice(layout),ferryBoom()];
+const meshes=[streets,water,channelMarks,bridges,houses,market,clock,...lockMeshes,marketArchitecture(marketLayout),makePilotHouse(layout),makeChartPavilion(layout),quayMarks,ferryOffice(layout),ferryBoom()];
 const cityWithoutStreetDetail ={
   fitNursery,fitReceiver,
   viewFaces:nurseryLoad,

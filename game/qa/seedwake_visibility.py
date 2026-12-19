@@ -3,6 +3,7 @@
 Run ParallaxArrivals/run.py with --world rime for both builds, then supply its sealed folder.
 """
 import argparse
+import hashlib
 import json
 import math
 import shutil
@@ -157,8 +158,8 @@ def run_build(url, contacts, work, edition):
             job.result()
 
 
-def isolate(url, work, mode):
-    """Remove only Seedwake artwork for the observations with changed colour."""
+def isolate(url, work, mode, icewire=False):
+    """Hide one release's artwork for the observations with changed colour."""
     width, height, smooth = VIEWS[mode]
     dest = work / "after" / mode
     equipment = load(work / "after-equipment.json")
@@ -187,14 +188,18 @@ def isolate(url, work, mode):
                 inputs[key], old[key], new[key] = views[key], a[key], b[key]
         assert measure(page, inputs) == new
         details = {}
-        for mesh in ("frontline-salvage", "frontline-foundry", "rime-ferry"):
-            removed = page.evaluate("""id => {
+        fixtures = ("icewire-channel",) if icewire else (
+            "frontline-salvage", "frontline-foundry", "rime-ferry")
+        for mesh in fixtures:
+            removed = page.evaluate("""([id, prefix]) => {
                 const scene = view.scene, part = scene.meshes.find(m=>m.id===id);
-                const kept = part.faces.filter(f=>!f.material.startsWith("sw"));
+                const kept = part.faces.filter(f=>!f.material.startsWith(prefix));
+                if(prefix==="iw" && (!part.decoration || kept.length))
+                    throw Error("Channel marks must occupy a separate decorative mesh outside the floor lookup");
                 const meshes = scene.meshes.map(m=>m.id===id ? {...m,faces:kept} : m);
                 view.depot.setScene({...scene,meshes},'stockholm');
                 return part.faces.length-kept.length;
-            }""", mesh)
+            }""", [mesh, "iw" if icewire else "sw"])
             assert removed
             rows = measure(page, inputs)
             details[mesh] = dict(faces=removed, restored=[k for k in rows if rows[k] == old[k]],
@@ -251,7 +256,34 @@ def matched_inputs(work):
     return builds, poses["after"]
 
 
-def seal(work):
+def floor_lookup(work, before_url, after_url):
+    """Check the published client's material and height at each target centre."""
+    probes = {}
+    with sync_playwright() as pw, pw.chromium.launch(channel="chrome", args=["--mute-audio"]) as browser:
+        for edition, url in (("before", before_url), ("after", after_url)):
+            page = browser.new_page(viewport={"width": 640, "height": 360})
+            page.goto(url.rstrip("/") + "/health")
+            source = load(work / f"{edition}-contact.json")
+            revision = page.evaluate(OPEN.replace("gyumri", SCENARIO.world))
+            assert revision == source["mapRevision"]
+            queries, _ = race_cases(page, source, False)
+            # Travel repeats the same target pose as aim, with a different camera yaw.
+            points = {k: [q["actors"][0]["x"], q["actors"][0]["z"]]
+                      for k, q in queries.items() if "/travel/" not in k}
+            assert len(points) == 3248
+            probes[edition] = page.evaluate("""pts => Object.fromEntries(Object.entries(pts).map(
+                ([k,[x,z]]) => [k,[x,z,view.floorAt(x,z),view.floorAt.heightAt(x,z)]]))""", points)
+            page.close()
+    if probes["before"] != probes["after"]:
+        raise RuntimeError("Target position, surface material or client floor height changed")
+    raw = json.dumps(probes["after"], sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return dict(samples=len(points), materialChanges=0, heightChanges=0, sha256=hashlib.sha256(raw).hexdigest(),
+                method="Both C7/A8 assignments and directions, ticks 0 through 405. Each native and interpolated "
+                       "aim key maps to target x, z, floorAt material and heightAt in the published client. "
+                       "Digest uses compact sorted JSON for the identical records on both builds.")
+
+
+def seal(work, icewire=False, floor=None):
     out = work / "sealed"
     (out / "photos").mkdir(exist_ok=True, parents=True)
     builds, inputs = matched_inputs(work)
@@ -293,6 +325,8 @@ def seal(work):
             for key, name in after["gallery"].items():
                 row = records[mode][key]
                 retain = family == "equipment" or (row["site"] == "aim" and row["tick"] in (187, 320, 321, 322))
+                if icewire and row["site"] == "parked" and row["tick"] in (320, 321, 322):
+                    retain = True
                 photos.append(view_pair(out, work, mode, key, name, row, retain))
         assert len(records[mode]) == 7968
         first_sight[mode] = windows(records[mode])
@@ -309,14 +343,21 @@ def seal(work):
                       "Aim faces the rival's true torso bearing throughout both 406-frame C7/A8 assignments. Parked keeps Cyan at its true first deck pose and yaw, clearing its movement flag thereafter. Both use the on-time 20 Hz remote presentation.",
                       "Additional controls throughout both assignments follow movement yaw (travel) or use the native target position and yaw with the same gait and aimed camera (native). Windows are inclusive and limited to the sampled ranges.",
                       "Canal controls count 60 Hz ticks when block 19 stops the native pulse but at least nine tenths of the rival's unobstructed on-screen body pixels contribute colour. This threshold describes a pixel count, not a player recognition test.",
-                      "Contrast controls hide the new markings on one fixture at a time. Each restored key matches the earlier measurement exactly. The final pass restores all artwork.",
+                      ("Contrast controls verify that the channel markings occupy a decorative mesh excluded from the floor lookup. They hide only those markings, check each changed reading against the earlier one, then restore all artwork." if icewire else
+                       "Contrast controls hide the new markings on one fixture at a time. Each restored key matches the earlier measurement exactly. The final pass restores all artwork."),
                       "Depth-tested body alpha excludes boot shadows. Natural colour is the RGB change on that mask when suppressing the actor but retaining the shadow. A clear-depth control distinguishes offscreen and hidden bodies. These local measurements do not establish actual network latency or human recognition.",
                       "The two letters in each race camera filename are the Cyan and Amber marks, respectively. The 640 by 360 photos show the same ticks on both builds. The 360 by 204 equipment shots select the earlier standing and crouched frames nearest half exposure."
                   ])
-    write(out / "seedwake-sight.json", report)
+    if icewire:
+        assert floor and floor["samples"] == 3248
+        report["floorLookup"] = floor
+    write(out / ("icewire-sight.json" if icewire else "seedwake-sight.json"), report)
     print(report["pairedComparisons"], "paired observations,", len(changes), "changes,", len(risks), "risks")
     if risks:
         raise RuntimeError(f"Changed body mask or lost colour: {risks[:8]}")
+    if icewire and any(c["unexplained"] or set(c["controls"]) != {"icewire-channel"}
+                       for c in report["background"].values()):
+        raise RuntimeError("Icewire contrast controls failed to recover the earlier actor readings")
 
 
 def main():
@@ -326,6 +367,7 @@ def main():
     for name in ("before_publication", "after_publication", "contacts", "work"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--stage", choices=("before", "after", "seal", "all"), default="all")
+    parser.add_argument("--icewire", action="store_true", help="Compare Seedwake with the Icewire channel markings.")
     args = parser.parse_args()
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -335,11 +377,12 @@ def main():
             run_build(getattr(args, edition + "_url"), args.contacts, work, edition)
             if edition == "after":
                 with ThreadPoolExecutor(3) as pool:
-                    jobs = [pool.submit(isolate, args.after_url, work, mode) for mode in VIEWS]
+                    jobs = [pool.submit(isolate, args.after_url, work, mode, args.icewire) for mode in VIEWS]
                     for job in jobs:
                         job.result()
     if args.stage in ("all", "seal"):
-        seal(work)
+        floor = floor_lookup(work, args.before_url, args.after_url) if args.icewire else None
+        seal(work, args.icewire, floor)
 
 
 if __name__ == "__main__":

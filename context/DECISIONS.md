@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Icewire · Rime Ferry
+
+A centre shot can hit the canal boundary while the far runner remains visible. [Icewire](../game/verification/arda-worlds/icewire/index.html#sight) marks both banks and the south corners with the AI gate’s padlock, a red seam and paired gold bands. The paint stays fixed. It gives a bearing without reporting the other player's position. Keep the current rule for shots and cover.
+
+The first paint sat in the water mesh and the client treated some strokes as flooring. The released version separates the marks into a decorative mesh and leaves stone exposed where boots cross. Trimming the rail paint restored the last held silhouette. [The checks](../game/verification/arda-worlds/icewire/README.md) now compare floor material and height as well as body coverage. Next inspect the three doorways at Kiln Arcade, where a clear shot can last one simulation tick.
+
 ### Seedwake · Rime Ferry
 
 The eleventh [interactive story](../game/verification/arda-worlds/seedwake/README.md) gives the nursery crew two trays to rescue while the AI holds the canal. Follow the three amber bars, match the notches in either order and signal the crew. Keep the moving crane and the reply in Explore. Preserve both retry paths, reduced motion, camera return and silence.
