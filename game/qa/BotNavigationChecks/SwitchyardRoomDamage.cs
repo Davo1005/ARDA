@@ -1,8 +1,3 @@
-using System.Diagnostics;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Runtime.Loader;
-using System.Security.Cryptography;
 using System.Text.Json;
 using PrismYard.Server;
 
@@ -20,24 +15,15 @@ internal static class SwitchyardRoomDamage
         new("chord", -.44999), new("chord", .44999)
     ];
 
-    private static readonly ClientCommand Fire = new("pulse", null, null, null);
     private static readonly JsonSerializerOptions Format = new(JsonSerializerDefaults.Web) { WriteIndented = true, NewLine = "\n" };
     private sealed record Pose(string Shooter, string Target, string ShooterModel, string TargetModel, bool ShooterCrouched, bool TargetCrouched);
     private sealed record Hit(string Fixture, Pose Pose, int AimIndex, string Victim);
     private sealed record Edition(string MapRevision, string ServerSha256, Dictionary<string,int> Shots, Hit[] Hits);
 
-    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "clock")]
-    private static extern ref Stopwatch RoomClock(GameRoom room);
-    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "lastMove")]
-    private static extern ref TimeSpan LastMove(GameRoom room);
-    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_elapsed")]
-    private static extern ref long ClockTicks(Stopwatch clock);
-
-
     internal static bool Write(string oldPublication, string newPublication, string output)
     {
-        var before = Read(oldPublication);
-        var after = Read(newPublication);
+        var before = RoomDamageReplay.Read<Edition>(oldPublication, typeof(SwitchyardRoomDamage), nameof(Capture));
+        var after = RoomDamageReplay.Read<Edition>(newPublication, typeof(SwitchyardRoomDamage), nameof(Capture));
         var differences = after.Hits.Except(before.Hits).ToArray();
         bool passed = differences.Length == 0;
         var report = new {
@@ -72,24 +58,9 @@ internal static class SwitchyardRoomDamage
         damage = Group(edition.Hits)
     };
 
-    private static Edition Read(string publication)
-    {
-        var context = new AssemblyLoadContext("Switchyard room replay", isCollectible: true);
-        try
-        {
-            context.LoadFromAssemblyPath(Path.GetFullPath(Path.Combine(publication, "PrismYard.Server.dll")));
-            var checker = context.LoadFromAssemblyPath(typeof(SwitchyardRoomDamage).Assembly.Location);
-            var capture = checker.GetType(nameof(SwitchyardRoomDamage), true)!.GetMethod(nameof(Capture), BindingFlags.Static | BindingFlags.NonPublic)!;
-            return JsonSerializer.Deserialize<Edition>((string)capture.Invoke(null, [publication])!)!;
-        }
-        finally { context.Unload(); }
-    }
-
     private static string Capture(string publication)
     {
-        static string Hash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
-        var sha = Hash(typeof(GameRoom).Assembly.Location);
-        if (sha != Hash(Path.Combine(publication, "PrismYard.Server.dll"))) throw new InvalidDataException("Wrong Switchyard server loaded.");
+        var sha = RoomDamageReplay.ServerHash(publication);
         var world = new WorldCatalog(Path.Combine(publication, "wwwroot")).Get(WorldKey);
 
         var hits = new List<Hit>();
@@ -115,22 +86,10 @@ internal static class SwitchyardRoomDamage
 
         void Run(string fixture, Pose pose, string bystanderModel)
         {
-            var room = new GameRoom("switchyard-corner", world, 8);
-            var clock = RoomClock(room);
-            clock.Reset();
-            var players = new Player[16];
-            for (int i = 0; i < players.Length; i++)
-            {
-                string expected = Label(Teams[i % 2], i / 2);
-                string model = expected == pose.Shooter ? pose.ShooterModel : expected == pose.Target ? pose.TargetModel : bystanderModel;
-                var player = room.TryJoin($"Seat {i + 1}", model)!;
-                if (Label(player.Team, player.Slot) != expected || player.Model != model)
-                    throw new InvalidDataException("Unexpected seat assignment or model.");
-                players[i] = player;
-            }
-            var source = players.Single(p => Label(p.Team, p.Slot) == pose.Shooter);
-            var target = players.Single(p => Label(p.Team, p.Slot) == pose.Target);
-            var starts = players.Select(p => world.Spawn(p.Team, p.Slot)).ToArray();
+            var room = new StationaryDamageRoom(world, seat =>
+                seat == pose.Shooter ? pose.ShooterModel : seat == pose.Target ? pose.TargetModel : bystanderModel);
+            var source = room[pose.Shooter];
+            var target = room[pose.Target];
             target.SetMovementInput(0, 0, target.Yaw, pose.TargetCrouched, false);
             double dx = target.X - source.X, dz = target.Z - source.Z;
             double range = double.Hypot(dx, dz), yaw = Math.Atan2(dx, dz);
@@ -138,28 +97,8 @@ internal static class SwitchyardRoomDamage
             {
                 var aim = Aims[iAim];
                 double angle = aim.Sweep == "legacy" ? Math.Atan2(aim.Metres, range) : Math.Asin(aim.Metres / range);
-                source.SetMovementInput(0, 0, yaw + angle, pose.ShooterCrouched, false);
-                // Advance the real magazine cadence without integrating movement or recoil at spawn.
-                ClockTicks(clock) = (iAim + 1L) * Stopwatch.Frequency / 2;
-                LastMove(room) = clock.Elapsed;
-                source.Loadout.RestoreOnSpawn();
-                int sequence = source.Loadout.PulseSequence;
-                room.Apply(source, Fire);
-                if (source.Loadout.PulseSequence != sequence + 1) throw new InvalidDataException($"Rejected Switchyard shot: {pose}, sample {iAim}.");
-                string? victim = null;
-                for (int i = 0; i < players.Length; i++)
-                {
-                    var player = players[i];
-                    if (player.X != starts[i].X || player.Z != starts[i].Z) throw new InvalidDataException("Opening shot moved a player.");
-                    if (player.Loadout.Hp < Loadout.FullHealth || player.Loadout.Armor < Loadout.FullArmor)
-                    {
-                        if (victim != null || player.Team == source.Team) throw new InvalidDataException("Unexpected M4A4 damage.");
-                        victim = Label(player.Team, player.Slot);
-                        hits.Add(new Hit(fixture, pose, iAim, victim));
-                        player.Loadout.RestoreOnSpawn();
-                    }
-                    while (player.Outbox.TryRead(out _)) { }
-                }
+                var victim = room.FireAt(source, yaw + angle, pose.ShooterCrouched);
+                if (victim != null) hits.Add(new Hit(fixture, pose, iAim, victim));
                 shots[fixture]++;
             }
         }

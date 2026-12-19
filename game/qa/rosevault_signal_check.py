@@ -1,8 +1,11 @@
 """Compare the porters’ rewired receiver, stalled sorting arm and platform relay."""
 import argparse
+import json
 from pathlib import Path
 
-from equipment_comparison import compare_equipment
+from playwright.sync_api import sync_playwright
+
+from equipment_comparison import CAPTURE, LOAD, OPEN, compare_equipment, write
 
 
 CAMERAS = """const poses={
@@ -83,15 +86,84 @@ def validate(mode, row, issues):
             issues.append(f"{mode} {name} {row['zoom']}× tier {row['tier']} lost {tag}")
 
 
-def check(before_url, after_url, output):
+CABINET = dict(x=-2.89, z=-.88, w=.86, d=.55, h=1.85)
+CABINET_CAMERAS = CAMERAS + """
+  poses.punch={x:-2.89,z:-3.98,yaw:0,lowPanel:true};
+  poses.gate={x:-1.53,z:1.57,yaw:Math.atan2(-1.36,-2.45),lowPanel:true};
+  poses.ramp={x:-3.8,z:-6.68,yaw:Math.atan2(.91,5.8),lowPanel:true};
+  poses.corner={x:.23,z:.12,yaw:Math.atan2(-3.12,-1),lowPanel:true};
+"""
+CABINET_GEOMETRY = GEOMETRY + """
+  if(s.frontline.cover.length===10){
+    const id='frontline-screen-7',m=s.meshes.find(m=>m.id===id);
+    const pose=s.instances.find(i=>i.mesh===id),box=s.frontline.cover[9];
+    if(!pose || pose.rotationY!==0 ||
+       pose.position.some((v,i)=>v!==[box.x,0,box.z][i]) ||
+       pose.scale.some((v,i)=>v!==[box.w,box.h,box.d][i]))
+      throw Error('Ticket cabinet disagrees with cover');
+    const extent=bounds(m);
+    if(extent.flat().some((v,i)=>Math.abs(v-[-.5,.5,0,1,-.5,.5][i])>1e-7))
+      throw Error('Ticket cabinet outside its mount');
+    shapes[id]={bounds:extent,triangles:triangles(m)};
+  }
+"""
+
+# Identify each face independently. A distant signal must never contribute
+# to the number of visible pixels in the punch or ticket scanner.
+CABINET_SELECT = """
+      if(m.id!=='frontline-screen-7')return m;
+      const faces=m.faces.map(f=>{
+        const labels=m.vertices[f.indices[0]][2]<0
+          ? {flChalk:'paper',flLamp:'hand',flCopper:'slot'}
+          : {flGlow:'eye',flLamp:'cross',districtBrass:'jaw'};
+        const tag=labels[f.material];
+        return tag?{...f,material:'mask'+tag}:f;
+      });
+"""
+
+
+def check_cabinet(url, path):
+    report = json.loads(path.read_bytes())
+    load = LOAD.replace('/* CAMERAS */', CABINET_CAMERAS).replace('/* GEOMETRY */', CABINET_GEOMETRY)
+    capture = CAPTURE.replace('/* TAGS */', "const tags=['paper','hand','slot','eye','cross','jaw'];")
+    capture = capture.replace('/* SELECT */', CABINET_SELECT)
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        for mode in ('WebGL', 'Canvas'):
+            page = browser.new_page()
+            page.goto(url.rstrip('/')+'/health')
+            page.evaluate(OPEN)
+            info = page.evaluate(load, dict(world='yerevan', weather='dust'))
+            assert info['revision'] == report['after'] and info['cover'][9:] == [CABINET]
+            poses = {k: report['poses'][k] for k in ('punch', 'gate', 'ramp', 'corner')}
+            result = page.evaluate(capture, dict(world='yerevan', poses=poses,
+                                                 canvas=mode=='Canvas', updated=True))
+            page.close()
+            rows = report['renders'][mode]['cabinet'] = result['features']
+            assert len(rows) == 24
+            for row in rows:
+                required = ('paper', 'hand', 'slot') if row['name'] in ('punch', 'ramp') else ('eye', 'cross', 'jaw')
+                for tag in required:
+                    if row[tag] < 4:
+                        report['issues'].append(f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']} missing {tag}")
+    write(path, report)
+    if report['issues']:
+        raise AssertionError(report['issues'])
+    print('Ticket punch and scanner passed at both zooms and all three tiers.')
+
+
+def check(before_url, after_url, output, *, conductor=False):
     compare_equipment(before_url, after_url, output, world='yerevan',
                       title='Rosevault', weather='dust',
-                      cameras=CAMERAS, geometry=GEOMETRY, tags=TAGS, select=SELECT,
+                      cameras=CABINET_CAMERAS if conductor else CAMERAS,
+                      geometry=CABINET_GEOMETRY if conductor else GEOMETRY,
+                      added_cover=[CABINET] if conductor else (), tags=TAGS, select=SELECT,
                       pairs=[('crew', 'back'), ('machine', 'opposite')],
                       walls={(-2.8, 2.6): ('cover', 'rear')}, edges={'cover': -.5, 'rear': -.5},
-                      validate=validate, filename='rosevault.json',
+                      validate=validate, filename='conductor.json' if conductor else 'rosevault.json',
                       method='Check the radio lead, both clock tokens, the dropped pulse, original radio bands, '
                              'sorter trace and copper splice on the relay. Check hand direction on both faces.')
+    if conductor:
+        check_cabinet(after_url, output / 'conductor.json')
 
 
 if __name__ == '__main__':
@@ -99,5 +171,6 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--conductor', action='store_true')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output)
+    check(args.before_url, args.after_url, args.output, conductor=args.conductor)

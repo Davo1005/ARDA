@@ -119,14 +119,15 @@ def check_fittings(url, path):
     print('Hand switch, machine reader and fuse post passed at both zooms and all three tiers.')
 
 
-def check(before_url, after_url, output, *, lockplate=False):
+def check(before_url, after_url, output, *, lockplate=False, retained=False):
+    lockplate = lockplate or retained
     # The two interlocking panels share the north seam. Use the free south
     # edge. From the oblique scanner view, project the far corner through
     # the near face, so the actor stands beyond it, partly in view.
     compare_equipment(before_url, after_url, output, world='depot', title='Switchyard', weather='ash',
                       cameras=LOCK_CAMERAS if lockplate else CAMERAS,
                       geometry=LOCK_GEOMETRY if lockplate else GEOMETRY,
-                      added_cover=FITTINGS if lockplate else (), tags=TAGS, select=SELECT,
+                      added_cover=FITTINGS if lockplate and not retained else (), tags=TAGS, select=SELECT,
                       pairs=[('crew', 'rear'), ('lock', 'east'), (), (), (), (), (), ('scanner', 'tape')],
                       edges={'scanner': -1.09, 'tape': -.5, 'lock': -.5},
                       validate=validate, filename='lockplate.json' if lockplate else 'switchyard.json',
@@ -141,6 +142,8 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
-    parser.add_argument('--lockplate', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--lockplate', action='store_true')
+    mode.add_argument('--retained', action='store_true', help='Both builds already have the three fittings')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output, lockplate=args.lockplate)
+    check(args.before_url, args.after_url, args.output, lockplate=args.lockplate, retained=args.retained)

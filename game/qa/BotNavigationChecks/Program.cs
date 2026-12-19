@@ -3,6 +3,12 @@ using System.Diagnostics;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--rosevault-room-damage", var oldRosevault, var newRosevault, var rosevaultDamageReport])
+    return RosevaultRoomDamage.Write(oldRosevault, newRosevault, rosevaultDamageReport) ? 0 : 1;
+
+if (args is ["--rosevault-room-damage", "--west-approach", var oldRosevaultWest, var newRosevaultWest, var rosevaultWestReport])
+    return RosevaultRoomDamage.Write(oldRosevaultWest, newRosevaultWest, rosevaultWestReport, westApproach: true) ? 0 : 1;
+
 if (args is ["--switchyard-room-damage", var oldSwitchyard, var newSwitchyard, var switchyardDamageReport])
     return SwitchyardRoomDamage.Write(oldSwitchyard, newSwitchyard, switchyardDamageReport) ? 0 : 1;
 

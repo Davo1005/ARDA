@@ -53,6 +53,7 @@ function trackReader(p){
 // Broad bands wrap all four sides so the post reads from either ramp.
 function fusePost(m){
   box(m,iron,0,.5,0,.82,1,.82);
+  m.faces.splice(-2,1); // The full-width footing covers the underside of the post.
   box(m,steel,0,.08,0,1,.16,1);
   box(m,ink,0,.78775,0,1,.0555,1);
   box(m,ink,0,.94525,0,1,.1095,1);
@@ -74,6 +75,7 @@ export function lockplate(b,index){
   const side=b.x<0?-1:1;
   const front=panel(m,([x,y,z])=>[side*x/b.d,y/b.h,side*z],1);
   box(m,iron,0,.5,0,1,1,.856);
+  m.faces.splice(-2,1); // The sill covers the underside of the backing.
   box(m,ink,0,.055,0,1,.11,1);
   box(m,steel,0,.962,0,1,.076,1);
   for(const sign of [-1,1]){

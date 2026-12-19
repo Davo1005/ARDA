@@ -1,3 +1,4 @@
+import {conductor} from "./conductor.js";
 import {withClockSignal} from "./chime.js";
 import {platformBarrier} from "./platform-barriers.js";
 import {finishStationMesh} from "./station-meshes.js";
@@ -48,7 +49,7 @@ const {skylineUrl, skylineFallbackMeshIds, ...station} = addPottersLane(furnishS
 const furnishedStation=addStationWaitingRoom(addStationWalkSigns(addClockmakersRoom(station)));
 const fallback = withClockSignal({
   ...furnishedStation, meshes:furnishedStation.meshes.map(finishStationMesh),
-  viewFaces:stationView, platformBarrier
+  viewFaces:stationView, platformBarrier, conductor
 });
 
 let panorama;

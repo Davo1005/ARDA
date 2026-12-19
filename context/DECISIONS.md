@@ -90,6 +90,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Lockplate](../game/verification/arda-worlds/lockplate/README.md) protects the outer gantries at Switchyard and screens a hidden player beside the south cabinet. Keep both rail approaches and the exact bot turn times. Compare the damaged seat on every sampled shot. A missed target can conceal damage to a different occupant. [Rosevault](../game/verification/arda-worlds/lockplate/rosevault.json) accounts for all eight such centre shots on the current 24-map grid. Count both kinds of hit separately and retain depth masks at the tested yaw. Two Switchyard edges still allow a hidden graze at 36–45 cm. These are engineering findings from the December 18 scope.
 
+[Conductor](../game/verification/arda-worlds/conductor/README.md) keeps the station and house approaches open. The west cabinet screens cyan 6 against amber 3 and protects cyan 2 from amber 3. Eight centre interceptions remain in the uniform survey. Cyan 1 has a visible target on the signed walkway. Cyan 5 strikes an unseen player behind a teammate. [The failed placements](../game/verification/arda-worlds/conductor/trials.json) violated spawn clearance or walking space. Keep the strict centre test and the west-approach result separate. Check the damaged player at the actual yaw in a full room before placing more cover.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)
