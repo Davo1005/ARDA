@@ -77,9 +77,9 @@ export function worldTriangles(scene,world) {
           const v=horizontal ? z : -y;
           if(finish && !finish.inferred){
             const visibility=.58+.42*exposure(x+normal[0]*.06,z+normal[2]*.06,y+normal[1]*.06);
-            groups[group].push(x,y,z,...color.map(c=>c*visibility),u/metres,v/metres);
-          }else groups[group].push(x,y,z,...color,u/metres,v/metres);
-          normals[group].push(...normal);
+            groups[group].push(x,y,z,color[0]*visibility,color[1]*visibility,color[2]*visibility,u/metres,v/metres);
+          }else groups[group].push(x,y,z,color[0],color[1],color[2],u/metres,v/metres);
+          normals[group].push(normal[0],normal[1],normal[2]);
         }
       }
     }

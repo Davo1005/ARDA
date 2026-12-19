@@ -27,6 +27,44 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Selvage checks
+
+[Selvage](../game/verification/arda-worlds/selvage/README.md) compares Dyer’s Cut with Newsprint (`a95e2c81`). Only the three masonry surfaces of the eastern terrace opt into `blocksPulse`. New walk surfaces still default to pass-through underneath, which keeps open walkways and upper rooms playable. The existing frontline slopes keep their previous behaviour. Both bot line of sight and the room’s damage check use the same height-aware trace.
+
+For reproduction, publish Newsprint from a separate checkout into `.local-check/old` under the new checkout. Use fresh data directories and the two isolated test profiles described under Fenders. In a terminal at the new checkout root, prepare the candidate and check server geometry with .NET 10 SDK and Node.js.
+
+```powershell
+python tools/run_local.py --check-drafts
+dotnet publish game/work/full-game/PrismYard.Server -c Release -o .local-check/review
+dotnet build game/qa/BotNavigationChecks -c Release
+dotnet build game/work/full-game/checks/CityDistrictRoutes -c Release
+$runner = 'game/qa/BotNavigationChecks/bin/Release/net10.0/BotNavigationChecks.dll'
+$city = 'game/work/full-game/checks/CityDistrictRoutes/bin/Release/net10.0/CityDistrictRoutes.dll'
+$report = '.local-check/selvage-tour'
+New-Item -ItemType Directory -Force -Path $report | Out-Null
+Copy-Item .local-check/review/PrismYard.Server.dll (Split-Path $runner) -Force
+dotnet $runner --dyer-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $city --frontlines .local-check/review "$report/routes.json"
+dotnet $runner --moving-sight marrakesh .local-check/old .local-check/review "$report/sight.json"
+dotnet $runner --dyer-return .local-check/review "$report/dyer-return.json"
+dotnet $runner --dyer-encounters .local-check/review "$report/dyer-rooms.json"
+dotnet $city --houses .local-check/review
+dotnet $city --balance .local-check/old .local-check/review "$report/balance.json"
+node game/work/full-game/checks/CityDistrictRoutes/frontline-paths.mjs .local-check/old/wwwroot .local-check/review/wwwroot "$report/paths.json" --all
+```
+
+The damage harness rejects any surviving A7 to C3, A7 to C7 or A5 to C5 hit, including duels. It also rejects a new damaging angle or a change of victim. A separate control checks contact at half-height on both slopes, a side ray through the landing, a clear ray over the crest and both side lanes. A full comparison needs the baseline DLL when replaying baseline rooms. Use the same checkout for all the route fixtures.
+For browser tests install Python 3, Playwright, Chrome, NumPy and Pillow. Run the Newsprint baseline on 5082 and Selvage on 5081 in the two isolated profiles. Use a fresh scratch directory so a tape from another revision cannot be reused.
+
+```powershell
+$old = 'http://127.0.0.1:5082'
+$new = 'http://127.0.0.1:5081'
+python -X utf8 game/qa/dyer_census_check.py $old $new $report --selvage
+python -X utf8 game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python -X utf8 game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python -X utf8 game/qa/frontline_replay_check.py .local-check/review --scratch "$report/replay" --world marrakesh --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit
+```
+
 ### Newsprint checks
 
 [Newsprint](../game/verification/arda-worlds/newsprint/README.md) compares Ink Junction against Dripline (`7c8ba987`). The seventh collider is an 85 × 120 mm post, rendered as screen 4 with the long axis along Z. Screen 0 carries the poster and reader inside the original collider. For the camera reference, add only the post to the old scene. Retain the full before and after masks for both screen faces and the two sides of the post.

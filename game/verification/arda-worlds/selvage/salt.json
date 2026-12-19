@@ -1,0 +1,159 @@
+{
+  "world": "Salt Archive",
+  "key": "salt-archive",
+  "baseline": "Selvage",
+  "worldRevision": "e8765aa89de7d044349868310d5c4fc75c1fdd7aef1c928003ec4bcf5941532c",
+  "serverSha256": "d92e527a7b448fe5a03a53379d4d64c241c0a0c0344db6172abbf8b719bf9863",
+  "observed": {
+    "actualSampledShots": 8704,
+    "damaging": 112,
+    "invisibleAtBothSizesOnAllTiers": 12,
+    "invisibleAt360OnAllTiers": 16,
+    "bothHiddenByPair": {
+      "c5>a8": 4,
+      "c8>a8": 8
+    }
+  },
+  "measurements": [
+    {
+      "coverZeroBasedIndex": 6,
+      "direction": "c8>a8",
+      "baseline": {
+        "x": 30.4,
+        "z": -6.15,
+        "w": 3.35,
+        "d": 0.75,
+        "h": 1.85
+      },
+      "extensionDirection": "East; keep west face and depth fixed.",
+      "maxArchivedPositiveTargetPlaneOffsetM": 0.432,
+      "continuousEastExtensionAtArchivedOffsetMm": 73.88571,
+      "minimalWholeMmArchived": 74,
+      "archivedGridReplacement": {
+        "x": 30.437,
+        "z": -6.15,
+        "w": 3.424,
+        "d": 0.75,
+        "h": 1.85
+      },
+      "plus450PlaneRequiredMm": 80.08929,
+      "plus450ChordRequiredMm": 80.09819,
+      "minimalWholeMmFull": 81,
+      "fullSpanReplacement": {
+        "x": 30.4405,
+        "z": -6.15,
+        "w": 3.431,
+        "d": 0.75,
+        "h": 1.85
+      }
+    },
+    {
+      "coverZeroBasedIndex": 3,
+      "direction": "c5>a8",
+      "baseline": {
+        "x": 26.5,
+        "z": 7.5,
+        "w": 3.8,
+        "d": 0.75,
+        "h": 1.85
+      },
+      "extensionDirection": "East; keep west face and depth fixed.",
+      "maxArchivedPositiveTargetPlaneOffsetM": 0.432,
+      "continuousEastExtensionAtArchivedOffsetMm": 22.27392,
+      "minimalWholeMmArchived": 23,
+      "archivedGridReplacement": {
+        "x": 26.5115,
+        "z": 7.5,
+        "w": 3.823,
+        "d": 0.75,
+        "h": 1.85
+      },
+      "plus450PlaneRequiredMm": 33.83095,
+      "plus450ChordRequiredMm": 33.85191,
+      "minimalWholeMmFull": 34,
+      "fullSpanReplacement": {
+        "x": 26.517,
+        "z": 7.5,
+        "w": 3.834,
+        "d": 0.75,
+        "h": 1.85
+      }
+    }
+  ],
+  "method": "For each east face, intersect the archived native yaw against both ends of the rectangular slab and find the smallest positive face extension that reaches the ray. Full-span measurements include both target-plane atan2 and circular chord asin conventions through the positive 450 mm extreme. The west face, heights and depth are fixed.",
+  "limits": "No painted artwork, final-build actor masks, moving-sight sweep, or signed return/patrol checks. These geometry values are trial proposals.",
+  "native": {
+    "method": "Occupied 8v8 Wayfinder GameRoom pulses; score actual health/armour change on all 16 players. Each variant fires 8,704 all-seat 17-angle/four-posture samples and 14,416 fine samples on the two focal pairs (901 millimetre offsets, two angle conventions, four stances each). Compare every (x,z) at 60 Hz to first deck entry at 32 assignments.",
+    "results": [
+      {
+        "name": "base",
+        "coarseHits": 112,
+        "fineHits": 2284,
+        "coarseChangedOrNew": 0,
+        "fineChangedOrNew": 0,
+        "changedTracks": [],
+        "fineRemaining": [],
+        "originalBothSizeHiddenClosed": 0,
+        "priorDamageSamplesClosed": 0
+      },
+      {
+        "name": "recorded",
+        "coarseHits": 84,
+        "fineHits": 276,
+        "coarseChangedOrNew": 0,
+        "fineChangedOrNew": 0,
+        "changedTracks": [],
+        "fineRemaining": [
+          "c5>a8/434",
+          "c5>a8/435",
+          "c5>a8/436",
+          "c5>a8/437",
+          "c5>a8/438",
+          "c5>a8/439",
+          "c5>a8/440",
+          "c5>a8/441",
+          "c5>a8/442",
+          "c5>a8/443",
+          "c5>a8/444",
+          "c5>a8/445",
+          "c5>a8/446",
+          "c5>a8/447",
+          "c5>a8/448",
+          "c5>a8/449",
+          "c5>a8/450",
+          "c8>a8/433",
+          "c8>a8/434",
+          "c8>a8/435",
+          "c8>a8/436",
+          "c8>a8/437",
+          "c8>a8/438",
+          "c8>a8/439",
+          "c8>a8/440",
+          "c8>a8/441",
+          "c8>a8/442",
+          "c8>a8/443",
+          "c8>a8/444",
+          "c8>a8/445",
+          "c8>a8/446",
+          "c8>a8/447",
+          "c8>a8/448",
+          "c8>a8/449",
+          "c8>a8/450"
+        ],
+        "originalBothSizeHiddenClosed": 12,
+        "priorDamageSamplesClosed": 28
+      },
+      {
+        "name": "full",
+        "coarseHits": 84,
+        "fineHits": 0,
+        "coarseChangedOrNew": 0,
+        "fineChangedOrNew": 0,
+        "changedTracks": [],
+        "fineRemaining": [],
+        "originalBothSizeHiddenClosed": 12,
+        "priorDamageSamplesClosed": 28
+      }
+    ]
+  }
+}

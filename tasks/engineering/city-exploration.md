@@ -922,14 +922,24 @@ The CTO team and CO reviewed the [Brass comparisons](../../game/verification/ard
 | INK-PRESS | Environment art · QA | Three hand-set letters and two columns face the delivery entrance. A lens with two clamps and a seven-bar code faces the arcade. [Both renderers](../../game/verification/arda-worlds/newsprint/newsprint.json) show the marks at both zooms and three tiers. |
 | DRIPLINE-COST | Technical art | [Keep the backing and trim](../../game/verification/arda-worlds/newsprint/dripline-cost.json). Removing the backing changed rear depth. Regrouping intact parts increased submitted vertices in the 15-bot replay. |
 
+## Selvage · Dyer’s Cut
+
+[Compare the cloth and the terrace](../../game/verification/arda-worlds/selvage/index.html) or [inspect the shooting controls](../../game/verification/arda-worlds/selvage/README.md).
+
+| Ticket | Owner | Result |
+|---|---|---|
+| DYE-SIGHT | Level design · Gameplay QA | All three terrace surfaces block shots below the masonry. The four visitor circuits and both 43-leg patrols matched. The 109-angle test removed 300 hidden hits from each uniform roster. All 712 remaining recipients were visible at both widths. |
+| DYE-WEAVE | Environment art | The Heron seal repeats across the street tapestry and the three jar marks. The landing counts two working contacts and one broken line. Both renderers show the pattern and the two live rings. |
+| INK-CANVAS | Rendering | [Phase measurements](../../game/verification/arda-worlds/selvage/ink-cost.json) attribute 381.7 ms of one 425.1 ms QA frame to pixel readback. Direct numeric writes reduced median first draw in the cold test. The original readback spike did not recur in the controlled sample. |
+| NEWSPRINT-COST | Technical art | Shared corner positions reduce the delivery reader from 232 authored vertices to 60. All 116 submitted triangles and their materials match. |
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| DYE-SIGHT | Level design · Gameplay QA | [Forty A7 shots and four A5 shots](../../game/verification/arda-worlds/newsprint/next.json) reach unseen opponents. Isolate the thread hall and street meshes. The [three collision additions](../../game/verification/arda-worlds/newsprint/dye-trials.json) close 44 standard and 256 extra samples without transfer. Confirm each in real art, compare two-way movement, 32 approaches, 109 angles, duels and all 16 players at 360 and 800 px. |
-| INK-CANVAS | Rendering | Investigate [intermittent 425 ms Canvas frames](../../game/verification/arda-worlds/newsprint/newsprint-idle.json) by separating scheduling, draw and readback. Check the 19 C5 to A5 and four A4 to C6 opening samples with no 360 px silhouette. |
-| BREAKWATER-RETURN | Level design · Environment art | Compare the [21 mm study](../../game/verification/arda-worlds/newsprint/breakwater.json) on top of the [35 mm trial](../../game/verification/arda-worlds/dripline/breakwater.json) to a visible pier fitting. Keep both pier approaches and every signed route open. Audit all 16 seats, both stances, 360 and 800 px, transfers, visible losses, 32 deck tracks and the complete bot return. |
-| NEWSPRINT-COST | Technical art | Measure the striped gate reader at oblique angles. Keep the post solid, preserve the seven code bars, both clamps and press lettering. Test fixed views and replay before replacing individual bands with a shared strip. |
+| SALT-SIGHT | Level design · Gameplay QA | [Two screens hide Amber 8](../../game/verification/arda-worlds/selvage/next.json). Test C8 and C5 separately. Review the [81 and 34 mm east extensions](../../game/verification/arda-worlds/selvage/salt.json), especially the 16 additional lost hits. The 74 and 23 mm alternatives cover the +432 mm grid only. Keep all signed archive visits, 32 approaches and both patrols. Repeat actual recipients in crowded rooms and duels on both widths before releasing art. |
+| BREAKWATER-RETURN | Environment art · QA | The [23 mm fin](../../game/verification/arda-worlds/selvage/breakwater.json) at x −6.6423, z −3 holds routes alongside the 35 mm edge. Give it a visible fitting. Audit nearby movement and all 360 and 800 px masks, including lost visible hits, before shipping. |
+| INK-PHONE | Gameplay QA | The [23 narrow-frame misses](../../game/verification/arda-worlds/selvage/ink-cost.json) involve screen 2 for C5 to A5 and screen 0 for A4 to C6. Compare subpixel edges against the 800 px controls. Keep the delivery reader in place. |
 | DRIPLINE-DIAL | Camera QA | Recover the three cropped dial marks in the 2× crouched inspection. Keep the standing view, taps and contact rows readable at both zooms, then exit to the original route. |
 | ROSEVAULT-CENTRE | Level design | [Eight centre shots remain](../../game/verification/arda-worlds/waybill/recipient-controls.json). Keep the station and house paths, spawn clearance and the 32 approaches. Test C1 and C5 with and without each intervening player. Reject any newly hidden damaging angle or transfer. |
 | SWITCHYARD-EAST | Navigation | Preserve all 32 tracks and 68 rail returns. Recheck the [two-piece trial](../../game/verification/arda-worlds/fenders/east.json) at +0.378 and +0.432 m. Recover the 494-tick tenth patrol leg, both seventh seats and the exact reverse walk before release. |

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA / Dyer’s Cut</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f1de;--fog:#afc4c2;--sea:#83e5da;--line:#34575b;--ink:#101c20;--amber:#ffc567}
+*{box-sizing:border-box}
+body{max-width:1152px;margin:auto;padding:0 28px 28px;font:16px/1.5 system-ui,sans-serif;color:var(--paper);background:#122328}
+header,nav,.row,footer,.toolbar,.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:18px 0;color:var(--fog)}
+header{border-bottom:1px solid var(--line)}
+b,label,.meta,small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header b{color:var(--amber);letter-spacing:.2em}
+header b:before{content:"◆";color:#f16f4a;margin-right:12px}
+a{color:var(--sea);text-underline-offset:4px}
+nav{padding:22px 0 16px}
+h1{font-size:clamp(28px,4.1vw,50px);line-height:1.12;letter-spacing:-.045em;margin:5px 0}
+.meta{color:var(--sea)}
+button,select{min-height:44px;background:#162b2f;color:var(--paper);border:1px solid #3e5559;font:600 14px system-ui;border-radius:4px;padding:8px 15px;cursor:pointer}
+select{max-width:17rem;min-width:0}
+button:hover,select:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{gap:7px;flex-wrap:nowrap;min-width:0}
+.toolbar{padding:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;isolation:isolate;background:var(--ink);overflow:hidden;border-radius:6px}
+.stage div{position:absolute;inset:0;overflow:hidden}
+.stage img{position:absolute;width:200.25%;height:111.111%;bottom:0;max-width:none;user-select:none;pointer-events:none}
+#prior img{left:0}
+#current img{right:0}
+#prior{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#guide{left:var(--split);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
+#guide:after{content:"↔";font:700 21px/34px system-ui;color:var(--ink);text-align:center;background:var(--paper);border-radius:50%;width:34px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.stage div#guide{overflow:visible}
+.stage b{position:absolute;top:14px;background:#071315e3;padding:7px 11px;border-radius:3px}
+#current b{right:14px;color:var(--sea)}
+#prior b{left:14px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1px}
+.stage:focus-within{outline:3px solid var(--sea)}
+.caption{display:flex;justify-content:space-between;gap:18px;margin:10px 0 18px;color:var(--fog);font-size:14px;flex-wrap:wrap}
+p{margin:0}
+#story{font-size:18px;max-width:49rem}
+.numbers{border-block:1px solid var(--line);margin:10px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+small{color:var(--fog)}
+details{border-bottom:1px solid var(--line);padding:16px 0;color:var(--fog)}
+summary{color:var(--paper);cursor:pointer;font-weight:600}
+details p{max-width:48rem;margin:10px 0}
+#local{margin-top:20px;font:600 14px system-ui;color:var(--amber)}
+#local[hidden]{display:none}
+@media(max-width:710px){
+body{padding:0 13px 22px}.toolbar,.caption,header,footer,nav{gap:10px}
+.row{width:100%}select{flex:1;max-width:none}button{padding:6px 10px}
+.toolbar button{flex:1;font-size:13px;padding:5px 6px}
+.toolbar .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.toolbar .row button{font-size:12px;padding:4px 1px}
+header a,footer,.caption{font-size:13px}
+.stage b{top:7px;font-size:10px;padding:4px 7px}
+#prior b{left:6px}#current b{right:6px}
+#story{font-size:16px}
+.numbers{grid-template-columns:1fr 1fr;gap:12px}
+small{font-size:11px}
+}
+</style>
+<header><b>ARDA / Dyer’s Cut</b><a href="README.md">Test results</a><a href="damage.json">Shot angles</a><a href="placement.json">Geometry</a></header>
+<main>
+<nav aria-label="Dyer’s Cut view">
+<div aria-live="polite"><div class="meta" id="counter"></div><h1></h1></div>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="choose" aria-label="Select view"></select><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="toolbar">
+<div class="row" role="group" aria-label="Compare renderers">
+<button id="first">WebGL</button><button id="other">Canvas</button>
+</div>
+<a href="#3">Broken contact</a>
+<a href="#1">The third drop</a>
+<a id="full" href="">Open both frames</a>
+</div>
+<div class="stage" style="--split:18%">
+<div id="current"><img alt=""><b>After</b></div>
+<div id="prior"><img alt=""><b>Before</b></div>
+<div id="guide"></div>
+<input id="slider" type="range" min="0" max="100" value="18" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><p>Drag across the image or use the arrow keys.</p><p id="scope"></p></div>
+<p id="story"></p>
+<p id="local"></p>
+<details open><summary>Visit the dyers</summary>
+<p>Choose Explore world → Visit front line → Crew mark → Hidden jars. Select Heron seal to return.</p>
+<div class="row"><a href="hidden-jars-320.jpg">Phone</a><a href="hidden-jars-1120.jpg">Desktop</a></div></details>
+<details open><summary>Visit the machine</summary>
+<p>Choose Visit front line → Visit crossing → Visit machine → Machine log → Census lens. Choose Water census to go back.</p>
+<div class="row"><a href="census-lens-320.jpg">Phone</a><a href="census-lens-1120.jpg">Desktop</a></div></details>
+<footer><a href="selvage.json">Visibility</a><a href="dyer-return.json">Team routes</a><a href="../newsprint/index.html">Previous album</a></footer>
+</main>
+<script>
+const data=[{"area": "Crew", "name": "The third drop", "clue": "A gold thread crosses the setting sun. Beneath the heron, three stitches count the jars on the other side.", "files": ["webgl-indigo-1.jpg", "canvas-indigo-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "The third drop at 2×", "clue": "A gold thread crosses the setting sun. Beneath the heron, three stitches count the jars on the other side.", "files": ["webgl-indigo-2.jpg", "canvas-indigo-2.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Broken contact", "clue": "The two blue rings agree with the census. The third lead is cut.", "files": ["webgl-reader-1.jpg", "canvas-reader-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Broken contact at 2×", "clue": "The two blue rings agree with the census. The third lead is cut.", "files": ["webgl-reader-2.jpg", "canvas-reader-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Hidden jars", "clue": "Three water seals survive in the shade behind the weaving.", "files": ["webgl-jars-1.jpg", "canvas-jars-1.jpg"], "same": [false, true]}, {"area": "Crew", "name": "Hidden jars at 2×", "clue": "Three water seals survive in the shade behind the weaving.", "files": ["webgl-jars-2.jpg", "canvas-jars-2.jpg"], "same": [false, true]}, {"area": "Machine", "name": "Copper lead", "clue": "Look across the landing to the break in the right-hand wire.", "files": ["webgl-lead-1.jpg", "canvas-lead-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Copper lead at 2×", "clue": "Look across the landing to the break in the right-hand wire.", "files": ["webgl-lead-2.jpg", "canvas-lead-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Western hem", "clue": "Alternating stitches hold the indigo cloth between the old cedar rails.", "files": ["webgl-fringe-1.jpg", "canvas-fringe-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Western hem at 2×", "clue": "Alternating stitches hold the indigo cloth between the old cedar rails.", "files": ["webgl-fringe-2.jpg", "canvas-fringe-2.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Eastern hem", "clue": "From the other edge, check the drop falling from the bird’s bill.", "files": ["webgl-hem-1.jpg", "canvas-hem-1.jpg"], "same": [false, false]}, {"area": "Crew", "name": "Eastern hem at 2×", "clue": "From the other edge, check the drop falling from the bird’s bill.", "files": ["webgl-hem-2.jpg", "canvas-hem-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "North stairs", "clue": "These steps now stop shots below the surface of the masonry. The treads follow the same old slope.", "files": ["webgl-stairs-1.jpg", "canvas-stairs-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "North stairs at 2×", "clue": "These steps now stop shots below the surface of the masonry. The treads follow the same old slope.", "files": ["webgl-stairs-2.jpg", "canvas-stairs-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "South ramp", "clue": "The ramp still reaches the three-metre landing. The two side paths remain open.", "files": ["webgl-slope-1.jpg", "canvas-slope-1.jpg"], "same": [false, true]}, {"area": "Route", "name": "South ramp at 2×", "clue": "The ramp still reaches the three-metre landing. The two side paths remain open.", "files": ["webgl-slope-2.jpg", "canvas-slope-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Dyed screens", "clue": "Two fields of woven diamonds flank a new central panel.", "files": ["webgl-cover-1.jpg", "canvas-cover-1.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Dyed screens at 2×", "clue": "Two fields of woven diamonds flank a new central panel.", "files": ["webgl-cover-2.jpg", "canvas-cover-2.jpg"], "same": [false, false]}, {"area": "Shelter", "name": "Behind the cloth", "clue": "From the lane the curtains part to reveal the third jar.", "files": ["webgl-rear-1.jpg", "canvas-rear-1.jpg"], "same": [false, true]}, {"area": "Shelter", "name": "Behind the cloth at 2×", "clue": "From the lane the curtains part to reveal the third jar.", "files": ["webgl-rear-2.jpg", "canvas-rear-2.jpg"], "same": [false, true]}, {"area": "Crew", "name": "Heron seal", "clue": "Count the three painted drops on the water cart.", "files": ["webgl-crew-1.jpg", "canvas-crew-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Heron seal at 2×", "clue": "Count the three painted drops on the water cart.", "files": ["webgl-crew-2.jpg", "canvas-crew-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Reverse seal", "clue": "Couriers can read the seal on either side of the cart.", "files": ["webgl-back-1.jpg", "canvas-back-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Reverse seal at 2×", "clue": "Couriers can read the seal on either side of the cart.", "files": ["webgl-back-2.jpg", "canvas-back-2.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Water point", "clue": "The hand cart marks the southern outpost.", "files": ["webgl-pump-1.jpg", "canvas-pump-1.jpg"], "same": [true, true]}, {"area": "Crew", "name": "Water point at 2×", "clue": "The hand cart marks the southern outpost.", "files": ["webgl-pump-2.jpg", "canvas-pump-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Water census", "clue": "The machine records two water levels. One indicator is empty.", "files": ["webgl-machine-1.jpg", "canvas-machine-1.jpg"], "same": [false, true]}, {"area": "Machine", "name": "Water census at 2×", "clue": "The machine records two water levels. One indicator is empty.", "files": ["webgl-machine-2.jpg", "canvas-machine-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Rear meter", "clue": "The opposite face repeats the same count.", "files": ["webgl-opposite-1.jpg", "canvas-opposite-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Rear meter at 2×", "clue": "The opposite face repeats the same count.", "files": ["webgl-opposite-2.jpg", "canvas-opposite-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Survey array", "clue": "The meter stands beyond the western crossing.", "files": ["webgl-array-1.jpg", "canvas-array-1.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Survey array at 2×", "clue": "The meter stands beyond the western crossing.", "files": ["webgl-array-2.jpg", "canvas-array-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Census lens", "clue": "The suspended reader counts the jars from the drying line.", "files": ["webgl-lens-1.jpg", "canvas-lens-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Census lens at 2×", "clue": "The suspended reader counts the jars from the drying line.", "files": ["webgl-lens-2.jpg", "canvas-lens-2.jpg"], "same": [true, true]}, {"area": "Machine", "name": "Roller", "clue": "Inspect the carriage from the opposite approach.", "files": ["webgl-roller-1.jpg", "canvas-roller-1.jpg"], "same": [false, false]}, {"area": "Machine", "name": "Roller at 2×", "clue": "Inspect the carriage from the opposite approach.", "files": ["webgl-roller-2.jpg", "canvas-roller-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Drying line", "clue": "The ground-level view looks under the scanner toward the gateway.", "files": ["webgl-line-1.jpg", "canvas-line-1.jpg"], "same": [false, false]}, {"area": "Route", "name": "Drying line at 2×", "clue": "The ground-level view looks under the scanner toward the gateway.", "files": ["webgl-line-2.jpg", "canvas-line-2.jpg"], "same": [false, false]}, {"area": "Route", "name": "Raised crossing", "clue": "Follow the western deck between the two outposts.", "files": ["webgl-approach-1.jpg", "canvas-approach-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Raised crossing at 2×", "clue": "Follow the western deck between the two outposts.", "files": ["webgl-approach-2.jpg", "canvas-approach-2.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return crossing", "clue": "Walk the opposite approach and check the tally beyond the crossing.", "files": ["webgl-return-1.jpg", "canvas-return-1.jpg"], "same": [true, true]}, {"area": "Route", "name": "Return crossing at 2×", "clue": "Walk the opposite approach and check the tally beyond the crossing.", "files": ["webgl-return-2.jpg", "canvas-return-2.jpg"], "same": [true, true]}];
+const $=id=>document.getElementById(id);
+let index=0,side=0;
+data.forEach((v,n)=>$("choose").add(new Option(String(n+1).padStart(2,"0")+" / "+v.name,n)));
+function draw(){
+ const n=Number(location.hash.slice(1))-1;
+ index=Number.isInteger(n)&&n>=0&&n<data.length?n:0;
+ const item=data[index],file=item.files[side];
+ const labels=["WebGL","Canvas"];
+ $("scope").textContent="Newsprint → Selvage · 800 × 450";
+ $("counter").textContent=item.area+" / "+String(index+1).padStart(2,"0")+" of "+data.length;
+ document.querySelector("h1").textContent=item.name;
+ $("choose").value=index;
+ $("story").textContent=item.clue;
+ $("local").textContent=item.same[side]?"The two frames match.":"";
+ for(const [i,id] of ["first","other"].entries()){
+   $(id).textContent=labels[i];
+   $(id).setAttribute("aria-pressed",side===i);
+ }
+ for(const img of document.querySelectorAll("img"))img.src=file;
+ $("full").href=file;
+}
+for(const [i,id] of ["first","other"].entries())$(id).onclick=()=>{side=i;draw()};
+$("slider").oninput=()=>document.querySelector(".stage").style.setProperty("--split",$("slider").value+"%");
+$("choose").onchange=()=>location.hash=Number($("choose").value)+1;
+$("prev").onclick=()=>location.hash=(index+data.length-1)%data.length+1;
+$("next").onclick=()=>location.hash=(index+1)%data.length+1;
+window.onhashchange=draw;
+draw();
+</script>
+</html>

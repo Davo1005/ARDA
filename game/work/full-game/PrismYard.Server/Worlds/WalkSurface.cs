@@ -2,6 +2,11 @@ namespace PrismYard.Server;
 
 internal sealed record WalkSurface(double X, double Z, double Width, double Depth, string Axis, double StartY, double EndY)
 {
+    // Some legacy meshes are solid masonry. Others are suspended floors with
+    // playable space underneath, so only marked surfaces stop pulses.
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool BlocksPulse { get; init; }
+
     internal bool IsValid(double halfSize) =>
         Axis is "x" or "z" && Width > 0 && Depth > 0
         && Math.Abs(X) + Width / 2 <= halfSize && Math.Abs(Z) + Depth / 2 <= halfSize

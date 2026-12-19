@@ -1,3 +1,4 @@
+import {inlayLedger,selvageMaterials,weaveHeron} from "./selvage.js";
 import {box,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -138,6 +139,8 @@ function fitCistern(models,line,origin){
   const at=id=>models.find(m=>m.id==="frontline-"+id);
   fieldMarks(at("salvage"),at("foundry"));
   hideJars(at("screen-0"));
+  weaveHeron(at("screen-0"));
+  inlayLedger(line);
   scanner(line,origin);
   const gate=at("meter");
   const p=panel(gate,([u,v,d])=>[-20+u,v,-17.4+d],1);
@@ -146,5 +149,5 @@ function fitCistern(models,line,origin){
 }
 
 export function withCistern(scene){
-  return {...scene,fitCistern,materials:{...scene.materials,...materials}};
+  return {...scene,fitCistern,materials:{...scene.materials,...materials,...selvageMaterials}};
 }

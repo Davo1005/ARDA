@@ -4,6 +4,8 @@ internal readonly record struct PulseContact(double Distance, double Y);
 
 internal sealed partial class WorldDefinition
 {
+    private readonly WalkSurface[] pulseSurfaces;
+
     internal PulseContact? TracePulse(double x, double y, double z, double dx, double dz,
         double slope, double distance)
     {
@@ -16,10 +18,10 @@ internal sealed partial class WorldDefinition
             distance = hit;
             contact = new(hit, Math.Min(y + hit * slope, block.H));
         }
-        if (Frontline is null) return contact;
-        foreach (var block in Frontline.Cover)
-            CheckSolid(block.X, block.Z, block.W, block.D, block.H, null);
-        foreach (var surface in Frontline.WalkSurfaces)
+        if (Frontline is not null)
+            foreach (var block in Frontline.Cover)
+                CheckSolid(block.X, block.Z, block.W, block.D, block.H, null);
+        foreach (var surface in pulseSurfaces)
             CheckSolid(surface.X, surface.Z, surface.Width, surface.Depth, 0, surface);
         return contact;
 

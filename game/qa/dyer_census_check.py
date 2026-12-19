@@ -1,8 +1,11 @@
 """Compare the dyers' water jars with the pump, the suspended reader and both meters."""
 import argparse
+import json
 from pathlib import Path
 
-from equipment_comparison import compare_equipment
+from playwright.sync_api import sync_playwright
+
+from equipment_comparison import CAPTURE, LOAD, OPEN, compare_equipment, write
 
 
 CAMERAS = """const poses={
@@ -65,14 +68,79 @@ def validate(mode, row, issues):
             issues.append(f"{mode} {name} at {row['zoom']}× cannot separate {count} marks in {tag}")
 
 
-def check(before_url, after_url, output):
+MASONRY = [dict(x=8, z=z, width=4.8, depth=depth, axis='z', startY=start, endY=end)
+           for z, depth, start, end in [(-8, 12, 0, 3), (2, 8, 3, 3), (11, 10, 3, 0)]]
+
+SELVAGE_CAMERAS = CAMERAS + """
+  poses.indigo={x:7.4,z:-22.62,yaw:0,lowPanel:true};
+  poses.fringe={x:5.06,z:-21.86,yaw:Math.atan2(2.34,2.66),lowPanel:true};
+  poses.hem={x:9.95,z:-22.26,yaw:Math.atan2(-2.55,3.06),lowPanel:true};
+  poses.reader={x:8,z:-2.96,y:2.76,yaw:0};
+  poses.lead={x:6.24,z:-2.96,y:2.76,yaw:Math.atan2(1.76,7.83)};
+  poses.slope={x:8,z:-15,yaw:0};
+  poses.stairs={x:8,z:17.6,yaw:Math.PI};
+"""
+
+SELVAGE_SELECT = """
+      if(m.id!=='frontline-canopy' && m.id!=='frontline-screen-0')return m;
+      const faces=m.faces.map(f=>{
+        const [,y]=m.vertices[f.indices[0]];
+        let tag;
+        if(f.material==='svCotton')tag='heron';
+        if(f.material==='svPool')tag=y>.4?'drop':'ripples';
+        if(f.material==='svScan')tag='ports';
+        if(f.material==='svFault')tag='broken';
+        return tag?{...f,material:'mask'+tag}:f;
+      });
+"""
+
+
+def check_ledger(url, path):
+    report = json.loads(path.read_bytes())
+    old, new = report['models']
+    assert old['frontline-screen-0']['bounds'] == new['frontline-screen-0']['bounds']
+    load = LOAD.replace('/* CAMERAS */', SELVAGE_CAMERAS).replace('/* GEOMETRY */', GEOMETRY)
+    counts = dict(heron=None, drop=1, ripples=3, ports=2, broken=1)
+    weave, ledger = ('heron', 'drop', 'ripples'), ('ports', 'broken')
+    required = dict(indigo=weave, fringe=weave, hem=weave, reader=ledger, lead=ledger)
+    capture = CAPTURE.replace('/* TAGS */', 'const tags='+json.dumps(list(counts))+';')
+    capture = capture.replace('/* SELECT */', SELVAGE_SELECT)
+    with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
+        for mode in ('WebGL', 'Canvas'):
+            page = browser.new_page()
+            page.goto(url.rstrip('/')+'/health')
+            page.evaluate(OPEN)
+            info = page.evaluate(load, dict(world='marrakesh', weather='dust'))
+            assert info['revision'] == report['after']
+            poses = {k: report['poses'][k] for k in required}
+            result = page.evaluate(capture, dict(world='marrakesh', poses=poses,
+                                                 canvas=mode=='Canvas', updated=True))
+            page.close()
+            rows = report['renders'][mode]['ledger'] = result['features']
+            assert len(rows) == len(required)*6
+            for row in rows:
+                for tag in required[row['name']]:
+                    if row[tag] < 4 or (counts[tag] and row['groups'][tag] != counts[tag]):
+                        label = f"{mode} {row['name']} at {row['zoom']}× tier {row['tier']}"
+                        report['issues'].append(f"{label} cannot distinguish {tag}")
+    write(path, report)
+    if report['issues']:
+        raise AssertionError(report['issues'])
+
+
+def check(before_url, after_url, output, *, selvage=False):
+    filename = 'selvage.json' if selvage else 'dyer.json'
     compare_equipment(before_url, after_url, output, world='marrakesh',
                       title='Dyer’s Cut', weather='dust',
-                      cameras=CAMERAS, geometry=GEOMETRY, tags=TAGS, select=SELECT,
+                      cameras=SELVAGE_CAMERAS if selvage else CAMERAS,
+                      pulse_surfaces=MASONRY if selvage else (),
+                      geometry=GEOMETRY, tags=TAGS, select=SELECT,
                       pairs=[('crew', 'back'), ('machine', 'opposite'), ('cover', 'rear')],
-                      edges={'back': -.5}, validate=validate, filename='dyer.json',
+                      edges={'back': -.5}, validate=validate, filename=filename,
                       method='Follow three water marks to three jars hidden behind a screen. '
                              'Read two blue returns and one missing drop on the lens and the meters.')
+    if selvage:
+        check_ledger(after_url, output / filename)
 
 
 if __name__ == '__main__':
@@ -80,5 +148,6 @@ if __name__ == '__main__':
     parser.add_argument('before_url')
     parser.add_argument('after_url')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--selvage', action='store_true', help='compare the solid terrace and the woven heron')
     args = parser.parse_args()
-    check(args.before_url, args.after_url, args.output)
+    check(args.before_url, args.after_url, args.output, selvage=args.selvage)

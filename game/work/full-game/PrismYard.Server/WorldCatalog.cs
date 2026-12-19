@@ -88,6 +88,8 @@ internal sealed partial class WorldDefinition
                 throw new InvalidDataException($"Loading {key} found an invalid walk surface: {surface}.");
             }
         }
+        pulseSurfaces = [.. frontline?.WalkSurfaces ?? [],
+            .. (walkSurfaces ?? []).Where(surface => surface.BlocksPulse)];
         this.cyanSpawns = Array.AsReadOnly(cyanSpawns.ToArray());
         this.amberSpawns = Array.AsReadOnly(amberSpawns.ToArray());
         MapRevision = ArenaVersion.ComputeMapRevision(webRoot, key, mapId, halfSize, Blocks, mapData, frontline is not null);

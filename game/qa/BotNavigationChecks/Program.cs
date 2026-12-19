@@ -384,6 +384,9 @@ if (args is ["--salt-encounters", var saltRooms, var saltTimes])
     return 0;
 }
 
+if (args is ["--dyer-room-damage", var priorTerrace, var newTerrace, var terraceDamage])
+    return DyerRoomDamage.Write(priorTerrace, newTerrace, terraceDamage) ? 0 : 1;
+
 if (args is ["--dyer-encounters", var dyerRooms, var dyerTimes])
 {
     await EncounterChecks.Write(dyerRooms, dyerTimes, "marrakesh");

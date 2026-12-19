@@ -106,6 +106,8 @@ The twenty-four machine displays correspond to the human outposts. Keep the pane
 
 [Newsprint](../game/verification/arda-worlds/newsprint/README.md) adds a striped reader to the delivery yard in Ink Junction. The press retains its winged proof on one side and the machine has clamped a lens over the reverse. Keep the old cabinet footprint. Widening it by 56 mm delayed a patrol turn from 99 to 151 ticks. The separate post preserves both patrols and closes the unseen A6 to C6 shot. Keep the Rain Gardens backing in place after the [depth and replay comparison](../game/verification/arda-worlds/newsprint/dripline-cost.json). The [Breakwater candidate](../game/verification/arda-worlds/newsprint/breakwater.json) remains a study.
 
+[Selvage](../game/verification/arda-worlds/selvage/README.md) makes the masonry terrace at Dyer’s Cut stop pulses below its existing surface. The three added street guards changed four approaches, so the production map keeps every footprint. Do not infer solidity for other walk surfaces. The woven heron and three stitches mark a cache that the machine counted as two jars. Preserve the original outpost and scanner stops. [Ink Junction profiling](../game/verification/arda-worlds/selvage/ink-cost.json) separates the slow pixel read from the renderer. Use direct numeric buffer writes and shared gate-reader corners after byte-identical geometry checks.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

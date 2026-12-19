@@ -1,5 +1,5 @@
 import {panel} from "../../depot/panel.js";
-import {face,mesh} from "../../depot/geometry.js";
+import {mesh} from "../../depot/geometry.js";
 
 // The printers keep the winged proof, right down to its registration strip.
 // Someone has taken a second copy and fitted a scanner across the reverse.
@@ -52,17 +52,20 @@ export function gateReader(index){
   const m=mesh("frontline-screen-"+index);
   const corners=[[-.5,-.5],[-.5,.5],[.5,.5],[.5,-.5]];
   const ring=y=>corners.map(([x,z])=>[x,y,z]);
-  face(m,"flSteel",ring(1));
-  face(m,"flRubber",ring(0).reverse());
-  let last=ring(0);
+  // Adjacent colored bands and the caps share the same four corners at each height.
+  m.vertices.push(...ring(0),...ring(1));
+  m.faces.push({material:"flSteel",indices:[4,5,6,7]},
+    {material:"flRubber",indices:[3,2,1,0]});
+  let last=0;
   for(const [top,mat] of [[.14,"flIron"],[.17,"pressGold"],[.53,"flPaintSteel"],
       [.56,"pressGold"],[.6,"flIron"],[.63,"pressGold"],[.76,"flSteel"],
       [.81,"flIron"],[.855,"flGlow"],[.883,"flIron"],[.904,"flLamp"],
       [.932,"flIron"],[.977,"flGlow"],[1,"flSteel"]]){
-    const next=ring(top);
+    const next=top===1?4:m.vertices.length;
+    if(top!==1)m.vertices.push(...ring(top));
     for(let i=0;i<4;i++){
       const j=(i+1)%4;
-      face(m,mat,[last[i],last[j],next[j],next[i]]);
+      m.faces.push({material:mat,indices:[last+i,last+j,next+j,next+i]});
     }
     last=next;
   }

@@ -5,7 +5,7 @@ internal static class CompetitiveBalance
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
-    // Each comparison is bound to an exact old seat, new seat and team.
+    // Accept only the recorded seat changes and the three solid terrace surfaces.
     // All other fields, including yaw and the authored paths, must match.
     private static bool SameLayout(string key, byte[] before, byte[] after)
     {
@@ -20,7 +20,20 @@ internal static class CompetitiveBalance
             seat["z"] = z;
             return true;
         }
+        bool SolidTerrace()
+        {
+            if (original?["walkSurfaces"] is not JsonArray surfaces || surfaces.Count < 3) return false;
+            var i = 0;
+            foreach (var (z, depth, startY, endY) in new[] { (-8, 12, 0, 3), (2, 8, 3, 3), (11, 10, 3, 0) })
+            {
+                var expected = JsonSerializer.SerializeToNode(new { x = 8, z, width = 4.8, depth, axis = "z", startY, endY });
+                if (!JsonNode.DeepEquals(surfaces[i], expected)) return false;
+                surfaces[i++]!["blocksPulse"] = true;
+            }
+            return true;
+        }
         var known = key switch {
+            "marrakesh" => SolidTerrace(),
             "kiln-arcade" => Move("cyan", -16, 2.25, -16),
             "tokyo" => Move("cyan", -19, 3.6, -18.4),
             "stockholm" => Move("cyan", -19, -12, -19.5, -12, 6) && Move("amber", -14, 10.5, -13, 10, 4),

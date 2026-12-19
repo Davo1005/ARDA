@@ -165,7 +165,7 @@ ADD_SOLID = """async blocks => {
 def compare_equipment(before_url, after_url, output, *, world, title, weather, cameras, geometry,
                       tags, select, pairs, edges, validate, filename, method, walls=None,
                       sealed_centres=(), solid_index=None, added_cover=(), edge_clearances=None,
-                      west_extensions=(), south_extensions=()):
+                      west_extensions=(), south_extensions=(), pulse_surfaces=()):
     load = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     capture = CAPTURE.replace('/* TAGS */', tags).replace('/* SELECT */', select)
     output.mkdir(parents=True, exist_ok=True)
@@ -197,6 +197,12 @@ def compare_equipment(before_url, after_url, output, *, world, title, weather, c
                         assert expected.count(prior) == 1
                         expected[expected.index(prior)] = wider
                     expected.extend(added_cover)
+                else:
+                    # Existing masonry may acquire pulse collision. Compare all
+                    # signed dimensions and heights, including unmarked surfaces.
+                    for solid in pulse_surfaces:
+                        assert expected.count(solid) == 1
+                        expected[expected.index(solid)] = {**solid, 'blocksPulse': True}
                 assert expected == new[field], field
             for name, cam in new['poses'].items():
                 assert all(cam[k] == old['poses'][name][k] for k in ('x','y','z','yaw'))

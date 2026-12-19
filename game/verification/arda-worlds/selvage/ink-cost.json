@@ -1,0 +1,1420 @@
+{
+  "ticket": "INK-CANVAS",
+  "sector": "Ink Junction / melbourne",
+  "baseline": {
+    "release": "Newsprint",
+    "mapRevision": "335ad9631eab503952c42951d494e99db2a4f1fc98f5f21dfbde6b0eb777426e",
+    "serverSha256": "3f1bfe2e44a3ce77b30479df627b812947da84de4e1c7286c9174ed9b3a18a7a",
+    "Chrome": "159.0.8154.107",
+    "pose": {
+      "x": 1.55,
+      "z": 10.756,
+      "yaw": 0.523599,
+      "y": 0
+    },
+    "width": 800,
+    "height": 450
+  },
+  "finding": "The archived 425.1 ms sample includes 381.7 ms in the synchronous 1x1 Canvas readback. No callback was scheduled between render and readback in that measurement. A separate first-entry stall reproduces in geometry preparation before the first software raster.",
+  "protocol": "One foreground Chromium page at a time with WebGL disabled for timing. The six blocks rotate the default 1-pixel read, validation deferred until after the timed run, and a main 2D canvas requested with willReadFrequently. Every fresh page draws its first and first-held frames, waits for image decoding, and renders eight moved/held pairs. RAF enqueue-to-entry, timestamp lateness, draw, software draw (nested), putImageData, drawImage (nested), readback and time to completion are recorded separately. Correctness is checked on the same frozen final pose. The independent exact-protocol runs use the original two angles, 180-ms wait, one-pixel reads and both asset states on a new page.",
+  "historical": {
+    "newsprint-idle": {
+      "sha256": "b4f577c9d20373c110007b681b48864c99f1de2db65a968188eba5edef744eed",
+      "n": 32,
+      "above120ms": [
+        {
+          "pair": 3,
+          "edition": "after",
+          "state": "initial",
+          "sample": 1,
+          "renderMs": 43.4,
+          "softwareMs": 43.1,
+          "readbackMs": 381.7,
+          "totalMs": 425.1
+        },
+        {
+          "pair": 3,
+          "edition": "after",
+          "state": "decoded",
+          "sample": 1,
+          "renderMs": 70,
+          "softwareMs": 69.5,
+          "readbackMs": 326.6,
+          "totalMs": 396.6
+        },
+        {
+          "pair": 4,
+          "edition": "after",
+          "state": "decoded",
+          "sample": 1,
+          "renderMs": 36.4,
+          "softwareMs": 36.3,
+          "readbackMs": 179.6,
+          "totalMs": 216.0
+        },
+        {
+          "pair": 4,
+          "edition": "before",
+          "state": "initial",
+          "sample": 1,
+          "renderMs": 157.2,
+          "softwareMs": 156.5,
+          "readbackMs": 7.5,
+          "totalMs": 164.7
+        }
+      ]
+    },
+    "newsprint-repeat": {
+      "sha256": "0d6ff3b2315da3486b425249f1e3cb9522fe4b78b795c4c67f5bc00a4fc16a43",
+      "n": 32,
+      "above120ms": [
+        {
+          "pair": 3,
+          "edition": "after",
+          "state": "initial",
+          "sample": 1,
+          "renderMs": 42.5,
+          "softwareMs": 42.2,
+          "readbackMs": 435.8,
+          "totalMs": 478.3
+        },
+        {
+          "pair": 4,
+          "edition": "after",
+          "state": "decoded",
+          "sample": 1,
+          "renderMs": 23.6,
+          "softwareMs": 23.4,
+          "readbackMs": 297.7,
+          "totalMs": 321.3
+        }
+      ]
+    }
+  },
+  "new": {
+    "gpuRead": {
+      "cold": {
+        "queued": {
+          "n": 6,
+          "p50": 99.25,
+          "p95": 140.6,
+          "max": 140.6
+        },
+        "rafLag": {
+          "n": 6,
+          "p50": 101.8,
+          "p95": 141.2,
+          "max": 141.2
+        },
+        "render": {
+          "n": 6,
+          "p50": 385.45,
+          "p95": 472.6,
+          "max": 472.6
+        },
+        "software": {
+          "n": 6,
+          "p50": 47.8,
+          "p95": 69,
+          "max": 69
+        },
+        "put": {
+          "n": 6,
+          "p50": 0.6,
+          "p95": 0.8,
+          "max": 0.8
+        },
+        "drawImage": {
+          "n": 6,
+          "p50": 0.1,
+          "p95": 0.2,
+          "max": 0.2
+        },
+        "read": {
+          "n": 6,
+          "p50": 3.75,
+          "p95": 36.2,
+          "max": 36.2
+        },
+        "wall": {
+          "n": 6,
+          "p50": 507.6,
+          "p95": 533.1,
+          "max": 533.1
+        }
+      },
+      "coldHeld": {
+        "queued": {
+          "n": 6,
+          "p50": 22.1,
+          "p95": 85.2,
+          "max": 85.2
+        },
+        "rafLag": {
+          "n": 6,
+          "p50": 36.4,
+          "p95": 89.8,
+          "max": 89.8
+        },
+        "render": {
+          "n": 6,
+          "p50": 1.4,
+          "p95": 1.7,
+          "max": 1.7
+        },
+        "software": {
+          "n": 6,
+          "p50": 1.15,
+          "p95": 1.3,
+          "max": 1.3
+        },
+        "put": {
+          "n": 6,
+          "p50": 0.2,
+          "p95": 0.2,
+          "max": 0.2
+        },
+        "drawImage": {
+          "n": 6,
+          "p50": 0.1,
+          "p95": 0.1,
+          "max": 0.1
+        },
+        "read": {
+          "n": 6,
+          "p50": 5.4,
+          "p95": 11.6,
+          "max": 11.6
+        },
+        "wall": {
+          "n": 6,
+          "p50": 31.95,
+          "p95": 93.9,
+          "max": 93.9
+        }
+      },
+      "moved": {
+        "queued": {
+          "n": 48,
+          "p50": 0.35,
+          "p95": 15.5,
+          "max": 18.1
+        },
+        "rafLag": {
+          "n": 48,
+          "p50": 0.65,
+          "p95": 5.1,
+          "max": 5.6
+        },
+        "render": {
+          "n": 48,
+          "p50": 23.25,
+          "p95": 41.6,
+          "max": 47.3
+        },
+        "software": {
+          "n": 48,
+          "p50": 22.8,
+          "p95": 40.9,
+          "max": 46.6
+        },
+        "put": {
+          "n": 48,
+          "p50": 0.2,
+          "p95": 0.3,
+          "max": 0.3
+        },
+        "drawImage": {
+          "n": 48,
+          "p50": 0.4,
+          "p95": 0.6,
+          "max": 0.7
+        },
+        "read": {
+          "n": 48,
+          "p50": 4.2,
+          "p95": 7.3,
+          "max": 7.7
+        },
+        "wall": {
+          "n": 48,
+          "p50": 30.4,
+          "p95": 56.9,
+          "max": 69.4
+        }
+      },
+      "held": {
+        "queued": {
+          "n": 48,
+          "p50": 0.3,
+          "p95": 1.1,
+          "max": 12
+        },
+        "rafLag": {
+          "n": 48,
+          "p50": 11.2,
+          "p95": 15.7,
+          "max": 16
+        },
+        "render": {
+          "n": 48,
+          "p50": 1.2,
+          "p95": 1.5,
+          "max": 2
+        },
+        "software": {
+          "n": 48,
+          "p50": 0.7,
+          "p95": 1,
+          "max": 1.3
+        },
+        "put": {
+          "n": 48,
+          "p50": 0.15,
+          "p95": 0.3,
+          "max": 0.6
+        },
+        "drawImage": {
+          "n": 48,
+          "p50": 0.4,
+          "p95": 0.6,
+          "max": 0.6
+        },
+        "read": {
+          "n": 48,
+          "p50": 5.8,
+          "p95": 8.2,
+          "max": 9.1
+        },
+        "wall": {
+          "n": 48,
+          "p50": 7.45,
+          "p95": 10.2,
+          "max": 20.2
+        }
+      },
+      "nextRafAfterFinalFrame": {
+        "n": 6,
+        "p50": 0.3,
+        "p95": 0.3,
+        "max": 0.3
+      },
+      "finalUntimedFullRead": {
+        "n": 6,
+        "p50": 1.05,
+        "p95": 1.1,
+        "max": 1.1
+      },
+      "contextReadFrequently": false,
+      "proof": {
+        "rasterHash": [
+          "d7f97fa984ce5f7edd849f672a23510c8682cde747325b84bc64827638329701"
+        ],
+        "rgbaHash": [
+          "a1fa2e742c438686a8f9b8ec4d49a988e301e4c0bf75be1819d21f241912f22e"
+        ],
+        "depthHash": [
+          "57dc85afcc8d053884c94c182d2c5f36963aa15c78fb41282df175b6cb3dee71"
+        ]
+      }
+    },
+    "deferred": {
+      "cold": {
+        "queued": {
+          "n": 6,
+          "p50": 81.15,
+          "p95": 155.7,
+          "max": 155.7
+        },
+        "rafLag": {
+          "n": 6,
+          "p50": 95.15,
+          "p95": 156.4,
+          "max": 156.4
+        },
+        "render": {
+          "n": 6,
+          "p50": 405.2,
+          "p95": 417.2,
+          "max": 417.2
+        },
+        "software": {
+          "n": 6,
+          "p50": 50.7,
+          "p95": 56.2,
+          "max": 56.2
+        },
+        "put": {
+          "n": 6,
+          "p50": 0.6,
+          "p95": 0.7,
+          "max": 0.7
+        },
+        "drawImage": {
+          "n": 6,
+          "p50": 0.1,
+          "p95": 0.2,
+          "max": 0.2
+        },
+        "read": {
+          "n": 6,
+          "p50": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "wall": {
+          "n": 6,
+          "p50": 478.1,
+          "p95": 560.4,
+          "max": 560.4
+        }
+      },
+      "coldHeld": {
+        "queued": {
+          "n": 6,
+          "p50": 15.05,
+          "p95": 78,
+          "max": 78
+        },
+        "rafLag": {
+          "n": 6,
+          "p50": 30.0,
+          "p95": 77.1,
+          "max": 77.1
+        },
+        "render": {
+          "n": 6,
+          "p50": 1.65,
+          "p95": 11.3,
+          "max": 11.3
+        },
+        "software": {
+          "n": 6,
+          "p50": 1.3,
+          "p95": 11,
+          "max": 11
+        },
+        "put": {
+          "n": 6,
+          "p50": 0.2,
+          "p95": 0.6,
+          "max": 0.6
+        },
+        "drawImage": {
+          "n": 6,
+          "p50": 0.0,
+          "p95": 0.1,
+          "max": 0.1
+        },
+        "read": {
+          "n": 6,
+          "p50": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "wall": {
+          "n": 6,
+          "p50": 16.6,
+          "p95": 89.3,
+          "max": 89.3
+        }
+      },
+      "moved": {
+        "queued": {
+          "n": 48,
+          "p50": 11.85,
+          "p95": 17.2,
+          "max": 17.7
+        },
+        "rafLag": {
+          "n": 48,
+          "p50": 0.2,
+          "p95": 0.4,
+          "max": 0.7
+        },
+        "render": {
+          "n": 48,
+          "p50": 23.05,
+          "p95": 36.5,
+          "max": 37.6
+        },
+        "software": {
+          "n": 48,
+          "p50": 22.75,
+          "p95": 36.3,
+          "max": 37.3
+        },
+        "put": {
+          "n": 48,
+          "p50": 0.2,
+          "p95": 0.2,
+          "max": 0.4
+        },
+        "drawImage": {
+          "n": 48,
+          "p50": 0.0,
+          "p95": 0.2,
+          "max": 0.2
+        },
+        "read": {
+          "n": 48,
+          "p50": 0.0,
+          "p95": 0,
+          "max": 0.1
+        },
+        "wall": {
+          "n": 48,
+          "p50": 34.9,
+          "p95": 53.1,
+          "max": 54.3
+        }
+      },
+      "held": {
+        "queued": {
+          "n": 48,
+          "p50": 0.3,
+          "p95": 0.3,
+          "max": 0.4
+        },
+        "rafLag": {
+          "n": 48,
+          "p50": 5.65,
+          "p95": 13.4,
+          "max": 16.1
+        },
+        "render": {
+          "n": 48,
+          "p50": 0.6,
+          "p95": 1.1,
+          "max": 1.8
+        },
+        "software": {
+          "n": 48,
+          "p50": 0.5,
+          "p95": 0.8,
+          "max": 1.6
+        },
+        "put": {
+          "n": 48,
+          "p50": 0.1,
+          "p95": 0.4,
+          "max": 0.5
+        },
+        "drawImage": {
+          "n": 48,
+          "p50": 0.0,
+          "p95": 0.1,
+          "max": 0.1
+        },
+        "read": {
+          "n": 48,
+          "p50": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "wall": {
+          "n": 48,
+          "p50": 0.9,
+          "p95": 1.3,
+          "max": 2
+        }
+      },
+      "nextRafAfterFinalFrame": {
+        "n": 6,
+        "p50": 0.3,
+        "p95": 0.3,
+        "max": 0.3
+      },
+      "finalUntimedFullRead": {
+        "n": 6,
+        "p50": 3.7,
+        "p95": 4.5,
+        "max": 4.5
+      },
+      "contextReadFrequently": false,
+      "proof": {
+        "rasterHash": [
+          "d7f97fa984ce5f7edd849f672a23510c8682cde747325b84bc64827638329701"
+        ],
+        "rgbaHash": [
+          "a1fa2e742c438686a8f9b8ec4d49a988e301e4c0bf75be1819d21f241912f22e"
+        ],
+        "depthHash": [
+          "57dc85afcc8d053884c94c182d2c5f36963aa15c78fb41282df175b6cb3dee71"
+        ]
+      }
+    },
+    "cpuRead": {
+      "cold": {
+        "queued": {
+          "n": 6,
+          "p50": 96.1,
+          "p95": 177.4,
+          "max": 177.4
+        },
+        "rafLag": {
+          "n": 6,
+          "p50": 107.1,
+          "p95": 191.3,
+          "max": 191.3
+        },
+        "render": {
+          "n": 6,
+          "p50": 391.25,
+          "p95": 418,
+          "max": 418
+        },
+        "software": {
+          "n": 6,
+          "p50": 47.95,
+          "p95": 52.1,
+          "max": 52.1
+        },
+        "put": {
+          "n": 6,
+          "p50": 0.6,
+          "p95": 0.7,
+          "max": 0.7
+        },
+        "drawImage": {
+          "n": 6,
+          "p50": 1.35,
+          "p95": 1.5,
+          "max": 1.5
+        },
+        "read": {
+          "n": 6,
+          "p50": 4.65,
+          "p95": 5.2,
+          "max": 5.2
+        },
+        "wall": {
+          "n": 6,
+          "p50": 497.85,
+          "p95": 566,
+          "max": 566
+        }
+      },
+      "coldHeld": {
+        "queued": {
+          "n": 6,
+          "p50": 23.7,
+          "p95": 81.6,
+          "max": 81.6
+        },
+        "rafLag": {
+          "n": 6,
+          "p50": 38.35,
+          "p95": 87.9,
+          "max": 87.9
+        },
+        "render": {
+          "n": 6,
+          "p50": 1.3,
+          "p95": 1.5,
+          "max": 1.5
+        },
+        "software": {
+          "n": 6,
+          "p50": 1.0,
+          "p95": 1.3,
+          "max": 1.3
+        },
+        "put": {
+          "n": 6,
+          "p50": 0.15,
+          "p95": 0.3,
+          "max": 0.3
+        },
+        "drawImage": {
+          "n": 6,
+          "p50": 0.1,
+          "p95": 0.1,
+          "max": 0.1
+        },
+        "read": {
+          "n": 6,
+          "p50": 2.9,
+          "p95": 4.1,
+          "max": 4.1
+        },
+        "wall": {
+          "n": 6,
+          "p50": 28.15,
+          "p95": 85.3,
+          "max": 85.3
+        }
+      },
+      "moved": {
+        "queued": {
+          "n": 48,
+          "p50": 5.85,
+          "p95": 17.8,
+          "max": 18
+        },
+        "rafLag": {
+          "n": 48,
+          "p50": 0.2,
+          "p95": 1,
+          "max": 3.3
+        },
+        "render": {
+          "n": 48,
+          "p50": 23.15,
+          "p95": 35.9,
+          "max": 41.5
+        },
+        "software": {
+          "n": 48,
+          "p50": 23.0,
+          "p95": 35.8,
+          "max": 41.3
+        },
+        "put": {
+          "n": 48,
+          "p50": 0.2,
+          "p95": 0.3,
+          "max": 0.3
+        },
+        "drawImage": {
+          "n": 48,
+          "p50": 0.1,
+          "p95": 0.1,
+          "max": 0.2
+        },
+        "read": {
+          "n": 48,
+          "p50": 2.1,
+          "p95": 4.5,
+          "max": 5.2
+        },
+        "wall": {
+          "n": 48,
+          "p50": 32.6,
+          "p95": 55.5,
+          "max": 61.6
+        }
+      },
+      "held": {
+        "queued": {
+          "n": 48,
+          "p50": 0.2,
+          "p95": 0.3,
+          "max": 0.7
+        },
+        "rafLag": {
+          "n": 48,
+          "p50": 8.7,
+          "p95": 15,
+          "max": 16.7
+        },
+        "render": {
+          "n": 48,
+          "p50": 0.8,
+          "p95": 1.3,
+          "max": 1.4
+        },
+        "software": {
+          "n": 48,
+          "p50": 0.6,
+          "p95": 1,
+          "max": 1.2
+        },
+        "put": {
+          "n": 48,
+          "p50": 0.1,
+          "p95": 0.3,
+          "max": 0.3
+        },
+        "drawImage": {
+          "n": 48,
+          "p50": 0.0,
+          "p95": 0.1,
+          "max": 0.2
+        },
+        "read": {
+          "n": 48,
+          "p50": 2.55,
+          "p95": 4.5,
+          "max": 5.1
+        },
+        "wall": {
+          "n": 48,
+          "p50": 3.7,
+          "p95": 5.6,
+          "max": 5.9
+        }
+      },
+      "nextRafAfterFinalFrame": {
+        "n": 6,
+        "p50": 0.2,
+        "p95": 0.3,
+        "max": 0.3
+      },
+      "finalUntimedFullRead": {
+        "n": 6,
+        "p50": 2.05,
+        "p95": 2.5,
+        "max": 2.5
+      },
+      "contextReadFrequently": true,
+      "proof": {
+        "rasterHash": [
+          "d7f97fa984ce5f7edd849f672a23510c8682cde747325b84bc64827638329701"
+        ],
+        "rgbaHash": [
+          "a1fa2e742c438686a8f9b8ec4d49a988e301e4c0bf75be1819d21f241912f22e"
+        ],
+        "depthHash": [
+          "57dc85afcc8d053884c94c182d2c5f36963aa15c78fb41282df175b6cb3dee71"
+        ]
+      }
+    }
+  },
+  "exactRetest": {
+    "gpuRead": {
+      "initial": {
+        "renderMs": {
+          "n": 12,
+          "p50": 37.0,
+          "p95": 54.2,
+          "max": 54.2
+        },
+        "softwareMs": {
+          "n": 12,
+          "p50": 36.75,
+          "p95": 54,
+          "max": 54
+        },
+        "readbackMs": {
+          "n": 12,
+          "p50": 4.95,
+          "p95": 12,
+          "max": 12
+        },
+        "total": {
+          "n": 12,
+          "p50": 41.3,
+          "p95": 62.9,
+          "max": 62.9
+        }
+      },
+      "decoded": {
+        "renderMs": {
+          "n": 12,
+          "p50": 25.6,
+          "p95": 33.1,
+          "max": 33.1
+        },
+        "softwareMs": {
+          "n": 12,
+          "p50": 25.5,
+          "p95": 32.7,
+          "max": 32.7
+        },
+        "readbackMs": {
+          "n": 12,
+          "p50": 3.3,
+          "p95": 4.8,
+          "max": 4.8
+        },
+        "total": {
+          "n": 12,
+          "p50": 28.65,
+          "p95": 37.9,
+          "max": 37.9
+        }
+      }
+    },
+    "cpuRead": {
+      "initial": {
+        "renderMs": {
+          "n": 12,
+          "p50": 38.0,
+          "p95": 59.6,
+          "max": 59.6
+        },
+        "softwareMs": {
+          "n": 12,
+          "p50": 37.8,
+          "p95": 59.4,
+          "max": 59.4
+        },
+        "readbackMs": {
+          "n": 12,
+          "p50": 3.7,
+          "p95": 5.6,
+          "max": 5.6
+        },
+        "total": {
+          "n": 12,
+          "p50": 41.0,
+          "p95": 64.0,
+          "max": 64.0
+        }
+      },
+      "decoded": {
+        "renderMs": {
+          "n": 12,
+          "p50": 27.0,
+          "p95": 31.2,
+          "max": 31.2
+        },
+        "softwareMs": {
+          "n": 12,
+          "p50": 26.65,
+          "p95": 30.8,
+          "max": 30.8
+        },
+        "readbackMs": {
+          "n": 12,
+          "p50": 3.15,
+          "p95": 7.2,
+          "max": 7.2
+        },
+        "total": {
+          "n": 12,
+          "p50": 30.6,
+          "p95": 35.1,
+          "max": 35.1
+        }
+      }
+    }
+  },
+  "limitations": [
+    "JavaScript wall clocks include OS descheduling or internal GPU/driver waits within each measured call. The archived split identifies the blocking API; the old samples contain no scheduler or GPU trace proving a lower-level cause.",
+    "A fresh page is a cold renderer/scene, not a flushed OS or browser-disk cache. Moved and held are decoded warm world draws. Timings come from one machine.",
+    "Beginning the original synchronous timer immediately before draw excluded the pre-callback scheduling interval. A queued frame interval includes movement of the next display refresh.",
+    "The new exact-protocol runs did not reproduce the 400-ms readback. Their maxima cannot bound rare stalls. No gameplay frame-loop readback was found in ArenaView.render or SoftwareWorld.draw."
+  ],
+  "qaRecommendation": "Time render submission before any pixel read, report callback delay separately and do final pixel/depth validation outside the measured series. A paired synchronous-read control remains useful when the readback path itself is under test. Full hashes on the final frame agree across all 18 contexts.",
+  "coldGeometry": {
+    "description": "Tiny isolated write-path change in worldTriangles: use the three known RGB and normal components directly when filling the static buffers. Six alternating paired builds time the bake, software index construction and first frame. The stock renderer and pointer order are otherwise identical.",
+    "original": {
+      "scene": {
+        "n": 6,
+        "p50": 268.7,
+        "p95": 295.5,
+        "max": 295.5
+      },
+      "total": {
+        "n": 6,
+        "p50": 356.35,
+        "p95": 381.1,
+        "max": 381.1
+      },
+      "bake": {
+        "n": 6,
+        "p50": 292.25,
+        "p95": 311.2,
+        "max": 311.2
+      },
+      "index": {
+        "n": 6,
+        "p50": 20.75,
+        "p95": 22.6,
+        "max": 22.6
+      },
+      "rasterAndRest": {
+        "n": 6,
+        "p50": 44.65,
+        "p95": 50.0,
+        "max": 50.0
+      }
+    },
+    "proposal": {
+      "scene": {
+        "n": 6,
+        "p50": 270.7,
+        "p95": 309.3,
+        "max": 309.3
+      },
+      "total": {
+        "n": 6,
+        "p50": 312.95,
+        "p95": 329.3,
+        "max": 329.3
+      },
+      "bake": {
+        "n": 6,
+        "p50": 247.5,
+        "p95": 261,
+        "max": 261
+      },
+      "index": {
+        "n": 6,
+        "p50": 20.5,
+        "p95": 21.6,
+        "max": 21.6
+      },
+      "rasterAndRest": {
+        "n": 6,
+        "p50": 46.0,
+        "p95": 47.4,
+        "max": 47.4
+      }
+    },
+    "perPair": [
+      {
+        "total": -41.9,
+        "bake": -39.5,
+        "index": 0.2,
+        "rasterAndRest": -2.6
+      },
+      {
+        "total": -26.6,
+        "bake": -32.3,
+        "index": 2.1,
+        "rasterAndRest": 3.6
+      },
+      {
+        "total": -68.9,
+        "bake": -63.5,
+        "index": -2.2,
+        "rasterAndRest": -3.2
+      },
+      {
+        "total": -42.8,
+        "bake": -46.0,
+        "index": 2.7,
+        "rasterAndRest": 0.5
+      },
+      {
+        "total": -35.4,
+        "bake": -37.2,
+        "index": -0.2,
+        "rasterAndRest": 2.0
+      },
+      {
+        "total": -48.3,
+        "bake": -48.6,
+        "index": -1.5,
+        "rasterAndRest": 1.8
+      }
+    ],
+    "originalModuleSha256": "b7546834c0ebf70b19fc2ddb8a48dbb047c963e2daec0f3a55583fc4818537cb",
+    "proposalModuleSha256": "fb15783ff93e624eeb106567b12939394b94d59e4c7dfc5d596c21805ab93d58",
+    "patchSha256": "74b38f3ad9d14c8c46e5fc3cb5c09fbde6138a7607ac5193ae967f18d6ac1171",
+    "pixelAndDepthSha256": {
+      "data": "34e0bddd42fbc8f011d8407dddf870f37f531a5ce56a0757df05b4ef8a947feb",
+      "normals": "fcb7ebeaa2c43be2234897ac8941bacb4bf2fc955759dbdecbe0bf967bff1c47",
+      "depth": "57dc85afcc8d053884c94c182d2c5f36963aa15c78fb41282df175b6cb3dee71",
+      "raster": "ac8ff29a00989cf2ef3819d545411b1f3c6821e5fe9cc2d8dffb0c08825a53ca",
+      "rgba": "0e4b9e70e0d388e1f78beb337d5592870d53988dbbcfc3cf522ad698b7a1dcd6"
+    },
+    "vertices": 182547,
+    "allSectors": {
+      "count": 24,
+      "proof": "For each sector, compare packed Float32 world vertices (including color and UV), normals and batch offsets/count/extent attributes between the two module implementations. Every digest matched on the same dressed scene.",
+      "perWorld": [
+        {
+          "key": "depot",
+          "revision": "851b83bc2a3da2259ec8bbf74e850dca1e4c2488bca5f79107297ebb4873bbfa",
+          "vertices": 117888,
+          "vertexSha256": "aaf7d1bf329c0aecb4f097ef4af57ec3aa5017af09e5ebda8595f095acfd9a5d",
+          "normalSha256": "a4c784228195fd3bf5b5279605a9350b1a5156e8817a71579032dd73767fd58d",
+          "batchSha256": "5377dfab22d14086d31b56794a63b4ff3ee816236fe775045604a6427d82619a"
+        },
+        {
+          "key": "observatory",
+          "revision": "eb12e9f0e88e60c158918ae36941fa549d8af87ab1138366e271b56c1740c45c",
+          "vertices": 77142,
+          "vertexSha256": "18959130b0f2f7e761c840306f614cd9f60b0807f6777a23e9c470d0c85c1781",
+          "normalSha256": "f135a4b28212016b20cce51557e490833407cd504bd3cd1c978d85b579bb9619",
+          "batchSha256": "d0c159b2c6b6f587caa31e46bd6013684463f0d1a33ae07932c49aba08671324"
+        },
+        {
+          "key": "harbor",
+          "revision": "66a4f6434ad22571ed41941f6e2a42c991ad39a57e89b078a45a95a7f0bcd50c",
+          "vertices": 115104,
+          "vertexSha256": "d0b4d25cd48fa96e0eeb2dd42b11de278b4352ee010b4f06aad36474bb761ed3",
+          "normalSha256": "056e41c428257d64fc597ba98ed31866283ba1bc86e4d2dca8bab0b2246a7fab",
+          "batchSha256": "0ad2420f1c0fb09a55812752b845930f1716c242177158b5efbdb0cedbb1697a"
+        },
+        {
+          "key": "kiln-arcade",
+          "revision": "a5fbfa3c4b0d816899463f4be05fbc36c4887ff5ed50cbae91dde92b65c93653",
+          "vertices": 118521,
+          "vertexSha256": "73bc7a4f136a0463f75436be1c4976abfb5e85623bb5052adea46178e8bdb1c3",
+          "normalSha256": "1addaa18278349be1b1787ac373b5c468308b5d3a9c9ff4ef577a4d89379fcd1",
+          "batchSha256": "a9d19c53aee55fd0ea1c8755b1a51f0a2ee315768a7dfe023085b692a4ba5b3b"
+        },
+        {
+          "key": "rain-gardens",
+          "revision": "427f813ae7b8052b4851f78b33a439c3b1e2efda90b10771b731049bee5db7bc",
+          "vertices": 77391,
+          "vertexSha256": "c7fdf6bd3f027e89f5a578f2cb5b7763ce35815172c396e02d83f996a4f32f72",
+          "normalSha256": "dc91eebb1e579782c395b3c61b423a7767e1206307cf634c8494e55c4c919d46",
+          "batchSha256": "8f451f546250428992b4e529a1c813361534689a0c609461d29613b224f83dea"
+        },
+        {
+          "key": "salt-archive",
+          "revision": "b4462dcae9bdb12326dc33b93ca3c31e26d4db4d9feb3f78b4272413fd46b80d",
+          "vertices": 77793,
+          "vertexSha256": "172d9b96449e562ba2969de85fa0fb584f78699b56539eec658d0d3a6e0f4e58",
+          "normalSha256": "615d233a8a5982cf38e5ac0ad323a2defc2e1e414abe91e875cae7aa5a11eaf1",
+          "batchSha256": "05981985a08a161d228424190389c76f382d63b253bd39f9a4489e4d4d1a5922"
+        },
+        {
+          "key": "tideglass-works",
+          "revision": "92cc06b71eb07eb67b675e48e65ef7547976267d9e412ea4c46c00243d5c205c",
+          "vertices": 60690,
+          "vertexSha256": "56c63f90d2ef5bf4e2c4dc6d0ab500669de29eb23745560c848bd53034480ed7",
+          "normalSha256": "bfab591316f6aa260538841323227a77986cef28fea01231dbf7fffe7ea10786",
+          "batchSha256": "97ebc4bd5a7208bbfb8cd431ac70fd8c472d7d83e4e258683e7238a576feab01"
+        },
+        {
+          "key": "reedline-conservatory",
+          "revision": "d6cc629b275c0e8356e8bfa5c4cef0efbb558ba66853e1e845b4bbed0788c9fb",
+          "vertices": 131517,
+          "vertexSha256": "6111b1e04b2db79fa8fdca4101143fda854bdc4086d68a109f00e9e93b133840",
+          "normalSha256": "f3eacec1225ec5169fecec0fdec6edafbe48abea06fceda7733bec75a3562d70",
+          "batchSha256": "85e327361ad7c9ae91d5e4ba39d88facdc5ee172a713a04ffc257f8b9965921f"
+        },
+        {
+          "key": "opal-viaduct",
+          "revision": "db285671e4abca6b56dd518907c09893c201566c0998740b334c1f3d353a3935",
+          "vertices": 119457,
+          "vertexSha256": "0daf67e1fbaa4762ab4f8f266b57419f53b329fa02a262568beaf9f29ff3c3d5",
+          "normalSha256": "e613f66fe06e990a5a79f982ff2407be24ecb550d22e6dc075cdb3d5b9c3c0d5",
+          "batchSha256": "c2946bdcf60cbb142173abfc655f68d2f7f4fb83d042659e56047779755ec1da"
+        },
+        {
+          "key": "cinder-library",
+          "revision": "fb7cd16ec62db46e776626a32286e787dfe7f8a1ab9ec7c4728b034a8a2c6577",
+          "vertices": 166008,
+          "vertexSha256": "f9ea282a20423d0026ed84579e3eb6e1685cca2d1682527f39d853560ade88d9",
+          "normalSha256": "cfc4e65b919a1479c0941fb18b99ce46651c8423dd3611b5c3f1714789898aaf",
+          "batchSha256": "3c43c65356788a7123a4ec06627c5fc7e1ff9b1ff104f4e0ac41e0072d061192"
+        },
+        {
+          "key": "saffron-tideworks",
+          "revision": "be8866e1eaaf49cbbea9cf105042beb1f485efb4a8e4dcd3bbc64dd67929c39f",
+          "vertices": 147501,
+          "vertexSha256": "23b65556fab0e1927f55cb19508d441dbb8217426449324b51478e3b9e0a1a45",
+          "normalSha256": "1bea36c73dd1aaf5c8c21df0dbc2895126b40b5c2938787b0b1af630009a725b",
+          "batchSha256": "f7c7c929863d91d76700e66edb1b76c9ecc2fe6a7469beba39cd9f3941c8927a"
+        },
+        {
+          "key": "cloudbell-conservatory",
+          "revision": "f42c6de0bb2206225bb4dd883579e5675713ff4d2b04b96c465a27e3bf4fa5ac",
+          "vertices": 184797,
+          "vertexSha256": "abd964b8f0100980e867620aa81efdc06c10e6bbf489b89f29ed68af989c8dd9",
+          "normalSha256": "532de40f459f3e5350e7b23434f8200d4a4bf4939859a76b1921255bb186983e",
+          "batchSha256": "3426a93d49e6f44661f03f5f5f73ce8bb0400862a1abf19a2d48a91c7f068f18"
+        },
+        {
+          "key": "kestrel-cableway",
+          "revision": "244a1b6d9e0040fa128df99596df7bd63b6cff42b2e39ad813bf048164e9911a",
+          "vertices": 124248,
+          "vertexSha256": "b954df61e2dab0cadbe6ab38c2494602acc98d62702134ff29c0eb73e544315f",
+          "normalSha256": "692bcd7e847a1dc248ec7a2b56e113dfea64fe48849fc90a330b14c521d2baab",
+          "batchSha256": "c16b96462e582a68d6a21b6172a95392d874b89e427272610860b3ea93f9b650"
+        },
+        {
+          "key": "cape-town",
+          "revision": "72eb19e4181f91880faeb25003e1edaf96061245ec44b4764f0e52218d9ae6e8",
+          "vertices": 160956,
+          "vertexSha256": "b06302f7ab526dc3f5e86558c3d9916cd75098dddb0cb28fdce70783676c240b",
+          "normalSha256": "a8b2ad99f53012839cf0b6cb8ae4b69b568b198bc8ce412a2e17d677ce6bf05b",
+          "batchSha256": "d59770dd5e53559e918f572545ba9c52353dd73d5cca338e3efb644ee1dad28f"
+        },
+        {
+          "key": "gyumri",
+          "revision": "3fe2cf405f16ae38dd78d20ff477e9eb2dff49765ba14a61ac063d62ce2a8d5a",
+          "vertices": 207411,
+          "vertexSha256": "287177c5363e8d615301c6e33e662eefa1e8636539f54b29dceff9fcbe9ac31b",
+          "normalSha256": "4cd156b9924b64e660cf3126310d483483332f853571d305b02bdb23c0e6a4da",
+          "batchSha256": "a8848faa7fd531c6dc4312f2a3ef9d7c32510c7f0579fea5961051094d605987"
+        },
+        {
+          "key": "lisbon",
+          "revision": "c51d4c075563819f06cf674ba91cec6e32cc5d7cd954e4c51ab5f23b4cc4c179",
+          "vertices": 204024,
+          "vertexSha256": "ba207d75e7ba9eb9d34707ff7d788ac3b57bf62e698f2bbb13c0cc128f5baa05",
+          "normalSha256": "ff4e51ed86ce981f6ebae699922def784b067017a65998a673e2525c822449dd",
+          "batchSha256": "5231eb9b14eb212eca323413c854d746051f0259ed69395eeaa3a71d5f9ca7fb"
+        },
+        {
+          "key": "marrakesh",
+          "revision": "706114fac93219320fad683a9fba43c7ba8fb28270435707295f0ae1da026e06",
+          "vertices": 149370,
+          "vertexSha256": "07dfe2c752e82dbdf5c8b466273338c53f0a858e5c61107d27c4215d993a77d5",
+          "normalSha256": "5101e49cf12ec660bb7d75089dc8598cbdced959be6891364730feb55c1cb5d9",
+          "batchSha256": "e3277875bb7465d7e620077feb86eea5f6f63e7b3a3a43d6af1facc4f75429d4"
+        },
+        {
+          "key": "melbourne",
+          "revision": "335ad9631eab503952c42951d494e99db2a4f1fc98f5f21dfbde6b0eb777426e",
+          "vertices": 182547,
+          "vertexSha256": "34e0bddd42fbc8f011d8407dddf870f37f531a5ce56a0757df05b4ef8a947feb",
+          "normalSha256": "fcb7ebeaa2c43be2234897ac8941bacb4bf2fc955759dbdecbe0bf967bff1c47",
+          "batchSha256": "f84065e51c2dc0feecf02161ff772f40878a0075d962d8664a03a41d6cd8ea97"
+        },
+        {
+          "key": "montreal",
+          "revision": "bccc13782302f2efb9d6f0dfecfdb3140581efb298f8573c8326c3f60113d8b4",
+          "vertices": 123414,
+          "vertexSha256": "4c0f6cb06106469e64204c7493a993c9cef959ed9ea2e2d89799e5eeb3134390",
+          "normalSha256": "4a3fac639cb25be525e147d6713e8e499bba4bbea873e29024357e1629d9c0dc",
+          "batchSha256": "4fe2942ae3529aac7e77b83be254065cc4702943d3a2a25dc911f289b787685d"
+        },
+        {
+          "key": "rio-de-janeiro",
+          "revision": "1464e9cd4f2bdecbc34ddb05e5fa2fc330a00d1305fba86d93f0d2e40fe94b38",
+          "vertices": 344502,
+          "vertexSha256": "a31f5138870323536eea8116b02e03c69da4b30bf6472fba85e291ca54530aa3",
+          "normalSha256": "c1380c5da95a89cb4e3a9a751f61eb469302f4f4963068222ce31b5c5efa3275",
+          "batchSha256": "7ccd7f1c667c3a196b1a42d62e42888cb1265b3112104d016a4ec252d21d315b"
+        },
+        {
+          "key": "seoul",
+          "revision": "debcdbebb731a274c892be46d893c0f53106dda5572af35d0e7c144c1077e7ff",
+          "vertices": 175431,
+          "vertexSha256": "1a26aa836fef7e69f530ca6d21118194d887b3e12cfcaf7e4dc8f192d8e95251",
+          "normalSha256": "6e001fb88eed46f0f3ec1318eacc89b4a558d1210fdad9094e06aee1b6cbeb77",
+          "batchSha256": "d293a58a214ef2e0870a76c32484708f32314ba82cbfe5cc429ee57c97eaaafd"
+        },
+        {
+          "key": "stockholm",
+          "revision": "7de61d1b669ae351b3837e0d04d34db9682f86b73544502fca6d0d8949d4b6ad",
+          "vertices": 122541,
+          "vertexSha256": "0765a555b6638fb838355624cabbb0aa8ddf49c62f3122de949ab94f4d07ee6c",
+          "normalSha256": "afc82e08ed53cbb0a15ae40f2e4b766a5bbbf14c988842193b9d3886dbfec90b",
+          "batchSha256": "7495f8900bc4453a23031385bba73ea92e15ab8fea218ef5f57f42773ba5b619"
+        },
+        {
+          "key": "tokyo",
+          "revision": "d2fdc3081a0391d73ec22932abe801a12b655dc1c369116595c4aaeeb6db9caa",
+          "vertices": 356169,
+          "vertexSha256": "53fbfc9b682aece888e7c9609a8ff4dc3f0038bfda2bd66357faa17df15a5c65",
+          "normalSha256": "3dedda97620ba32a57f51b74f3c0fe66b95ea55696c721a387255815719e5a96",
+          "batchSha256": "bd0c1ec4d90131d344145e3c4abf54c8134a1ce37081bdc16192175a703a77c5"
+        },
+        {
+          "key": "yerevan",
+          "revision": "b028c2da64a290fe718882b23f8a04d156d600fb401f247f43435a232f6963df",
+          "vertices": 367182,
+          "vertexSha256": "0404a4ec45893bd5152217b6785e3cd292d8f4d40efc66091f0c2d9ce1dcf464",
+          "normalSha256": "2204300be4d895d0b869aad32af8f3b065b0a7df193196d87a4fddf2130047ff",
+          "batchSha256": "ab8ff385d106e027645ac43e96970af4a97e6d368c344dd2ce350ba82efed21c"
+        }
+      ]
+    }
+  },
+  "post": {
+    "baseline": {
+      "positions": 232,
+      "faces": 58,
+      "triangles": 116,
+      "geometrySha256": "de5d48c3b5bff2e68254e67dd5864fa6c169d9d66a62f1d5197cd05a7282504b",
+      "bounds": [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ]
+    },
+    "proposal": {
+      "positions": 60,
+      "faces": 58,
+      "triangles": 116,
+      "geometrySha256": "de5d48c3b5bff2e68254e67dd5864fa6c169d9d66a62f1d5197cd05a7282504b",
+      "bounds": [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ]
+    },
+    "moduleBytes": [
+      2805,
+      3038
+    ],
+    "moduleSha256": [
+      "7264d2c9379da5a0328fe73fe56ed4402e0ba2e3aacf89d61c65ac43417a3307",
+      "ae1504d6edd5e0634df9db617920ffabc313754d1c1352e3060e6b4bdbc18a88"
+    ],
+    "method": "Ordered material and XYZ coordinates of every face, mesh bounds and complete composed Ink vertex, normal and batch buffers are identical. Sharing the fourteen band junctions reduces source positions transformed from 232 to 60. Triangle and submission counts stay identical; no standalone frame-time improvement is claimed.",
+    "worldProof": {
+      "id": "frontline-screen-4",
+      "geometryHash": [
+        "34e0bddd42fbc8f011d8407dddf870f37f531a5ce56a0757df05b4ef8a947feb",
+        "fcb7ebeaa2c43be2234897ac8941bacb4bf2fc955759dbdecbe0bf967bff1c47",
+        "f84065e51c2dc0feecf02161ff772f40878a0075d962d8664a03a41d6cd8ea97"
+      ]
+    },
+    "patchSha256": "ec35b5cc8d1385e242d84e69ffd03bb9a05beb42402cffb9beb74200fa7d8eed"
+  },
+  "visibility": {
+    "method": "Match original and Newsprint dense native victims, headings, damage and compressed raw mask hashes at 360x204 and 800x450. Fresh occupied and target-only reruns use the same angles, posture and referee depth at all three tiers. 540x304 is an intermediate control. A 30-ray geometric survey spanning both eye heights, five target heights and three offsets nominates a static instance; remove that single instance in rendering and rerun 360px occupied masks to establish its contribution.",
+    "byDirection": {
+      "c5>a5": {
+        "cases": 19,
+        "damage": [
+          50
+        ],
+        "stagesUnchanged": true,
+        "sizes": {
+          "360": {
+            "visibleAllTiers": 0,
+            "occupiedVisiblePixels": [
+              0,
+              0
+            ],
+            "duelIdentical": true,
+            "allTiersIdentical": true
+          },
+          "540": {
+            "visibleAllTiers": 14,
+            "occupiedVisiblePixels": [
+              0,
+              2
+            ],
+            "duelIdentical": true,
+            "allTiersIdentical": true
+          },
+          "800": {
+            "visibleAllTiers": 19,
+            "occupiedVisiblePixels": [
+              2,
+              10
+            ],
+            "duelIdentical": true,
+            "allTiersIdentical": true
+          }
+        },
+        "keys": [
+          "c5>a5/SS/15",
+          "c5>a5/SS/98",
+          "c5>a5/SS/99",
+          "c5>a5/CS/15",
+          "c5>a5/CS/97",
+          "c5>a5/CS/98",
+          "c5>a5/CS/99",
+          "c5>a5/CS/102",
+          "c5>a5/CS/103",
+          "c5>a5/CC/14",
+          "c5>a5/CC/94",
+          "c5>a5/CC/96",
+          "c5>a5/CC/97",
+          "c5>a5/CC/98",
+          "c5>a5/CC/101",
+          "c5>a5/CC/102",
+          "c5>a5/CC/105",
+          "c5>a5/CC/106",
+          "c5>a5/CC/108"
+        ],
+        "digestOfArchivedMaskPairs": "89705fc669142ac8110f09e9526ffaeb11e7d287a876ee67da2df4db7f1c414d",
+        "closestSurveyInstances": [
+          {
+            "index": "26",
+            "hits": 30,
+            "mesh": "frontline-screen-2",
+            "position": [
+              4,
+              0,
+              -8
+            ]
+          }
+        ],
+        "singleRemoved": {
+          "26": {
+            "visibleAllTiers": 19,
+            "rangePixels": [
+              27,
+              38
+            ]
+          }
+        }
+      },
+      "a4>c6": {
+        "cases": 4,
+        "damage": [
+          50
+        ],
+        "stagesUnchanged": true,
+        "sizes": {
+          "360": {
+            "visibleAllTiers": 0,
+            "occupiedVisiblePixels": [
+              0,
+              0
+            ],
+            "duelIdentical": true,
+            "allTiersIdentical": true
+          },
+          "540": {
+            "visibleAllTiers": 4,
+            "occupiedVisiblePixels": [
+              2,
+              4
+            ],
+            "duelIdentical": true,
+            "allTiersIdentical": true
+          },
+          "800": {
+            "visibleAllTiers": 4,
+            "occupiedVisiblePixels": [
+              2,
+              5
+            ],
+            "duelIdentical": true,
+            "allTiersIdentical": true
+          }
+        },
+        "keys": [
+          "a4>c6/SS/23",
+          "a4>c6/SC/28",
+          "a4>c6/CS/23",
+          "a4>c6/CC/28"
+        ],
+        "digestOfArchivedMaskPairs": "bc361fde619795ff1122cfce69a68ef1c4e9ee6aca547d7ff875a07839b1e948",
+        "closestSurveyInstances": [
+          {
+            "index": "24",
+            "hits": 30,
+            "mesh": "frontline-screen-0",
+            "position": [
+              -7.875,
+              0,
+              -16.875
+            ]
+          }
+        ],
+        "singleRemoved": {
+          "24": {
+            "visibleAllTiers": 4,
+            "rangePixels": [
+              24,
+              34
+            ]
+          }
+        }
+      }
+    }
+  },
+  "decisions": [
+    "Prioritize phase-separated timings for QA; the archived readback spike does not establish a live 425-ms drawing cost.",
+    "The direct numeric write patch is a verified, separate cold-start improvement suitable for follow-up.",
+    "The post-index patch is optional authoring cleanup with identical submitted geometry.",
+    "Ink screen 2 and screen 0 account for the respective low-resolution slivers. These cases existed before the release and retain normal high-resolution recipient visibility."
+  ],
+  "rerun": "With Chromium, Playwright and the sealed local Newsprint server, run the scratch profile.py with its base URL. cold.py and worlds.py run the paired bake and geometry controls. residual.py and scene.py check the historical native/mask controls. All trial code is scratch-only."
+}
