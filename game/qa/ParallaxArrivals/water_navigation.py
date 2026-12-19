@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 from coil_seed import write as seed_coil
-from run import certify, check, digest, horizontal_edge, read
+from run import ARCHIVES, certify, check, digest, horizontal_edge, read
 from trim_navigation import QA, file_hash, room_summary, run
 
 
@@ -114,13 +114,47 @@ def carriers(sealed, phase, state):
                 traceSha256=digest(trips))
 
 
-def shot_profiles(sealed, phase, pub, blocks):
+def guard_contacts(guard, frame):
+    """Intersect the horizontal shot with the released mesh cut and compare both entry points."""
+    c, a = frame["cyan"], frame["amber"]
+    slope = (a["x"] - c["x"]) / (a["z"] - c["z"])
+    hits = []
+    for face, (x, z), (u, v) in guard["edges"]:
+        left = x - (c["x"] + slope * (z - c["z"]))
+        right = u - (c["x"] + slope * (v - c["z"]))
+        if left * right > 0 or left == right:
+            continue
+        t = left / (left - right)
+        depth = z + t * (v - z)
+        if c["z"] < depth < a["z"]:
+            hits.append((depth, x + t * (u - x), face))
+    check(bool(hits) != frame["cyanToAmber"]["pulseReaches"], "guard contact timing")
+    if hits:
+        near, far = min(hits), max(hits)
+        for key, point in (("cyanToAmber", near), ("amberToCyan", far)):
+            pulse = frame[key]["pulseHit"]
+            check(math.dist((pulse["z"], pulse["x"]), point[:2]) < 1e-8, key + " guard contact")
+        return [frame["tick"], near[2], far[2], round(near[1], 8), round(far[0], 8)]
+
+
+def shot_profiles(sealed, phase, pub, blocks, sweep=False):
     """Measure the side of the housing facing each shot, independently of pixel coverage."""
     path = sealed / f"{phase}-spindle-contact.json"
-    cuts = json.loads(subprocess.check_output(["node", QA / "spindle_slice.mjs", pub, path]))
+    command = ["node", QA / "spindle_slice.mjs", pub, path]
+    if sweep:
+        command.append("--sweep")
+    cuts = json.loads(subprocess.check_output(command))
     rows = read(path)["assignments"]
     check(cuts["height"] == 1.21 and len(cuts["shutter"]) == 16, "north leaf, runners and brace")
-    profiles = {}
+    profiles, crossings = {}, []
+    guard = cuts["guard"]
+    if guard["edges"]:
+        wall = blocks[84]
+        limits = [(wall["x"] - wall["w"]/2, wall["x"] + wall["w"]/2), (0, wall["h"]),
+                  (wall["z"] - wall["d"]/2, wall["z"] + wall["d"]/2)]
+        check(all(lo - 1e-8 <= a <= b <= hi + 1e-8
+                  for (lo, hi), (a, b) in zip(limits, guard["bounds"], strict=True)), "guard inside cover")
+        cuts["receiver"].extend(guard["edges"])
     for cyan, amber, first, last, index, side in (
             (5, 5, 95, 101, 5, "east"), (1, 6, 560, 566, 84, "west"), (6, 3, 548, 550, 84, "east")):
         key = f"C{cyan}/A{amber}"
@@ -151,13 +185,38 @@ def shot_profiles(sealed, phase, pub, blocks):
                 hits = [frame[k]["pulseHit"] for k in ("cyanToAmber", "amberToCyan")]
                 check(all(any(face["index"] == index for face in hit["faces"]) for hit in hits), "pulse blocker")
                 length = math.dist(*[(hit["x"], hit["z"]) for hit in hits])
+            if guard["edges"] and key == "C1/A6":
+                crossing = guard_contacts(guard, frame)
+                if crossing:
+                    crossings.append(crossing)
             points.append([tick, margin, round(1000 * gap, 4), round(1000 * length, 4)])
         profiles[key] = dict(part=part, block=index, side=side, limitingCornerXZ=corner, samples=points)
-    return dict(torsoY=cuts["height"], fields=["tick", "nativeGapMm", "meshGapMm", "chordInBlockMm"],
+    if guard["edges"]:
+        check([hit[0] for hit in crossings] == list(range(561, 566)), "five guard contacts")
+        profiles["C1/A6"].update(guardFields=["tick", "cyanFace", "amberFace", "cyanEntryX", "amberEntryZ"],
+                                 guardContacts=crossings)
+    return cuts.get("sweep"), dict(torsoY=cuts["height"], fields=["tick", "nativeGapMm", "meshGapMm", "chordInBlockMm"],
                 otherFacesAt97=cuts["otherHits"], profiles=profiles)
 
 
-def summarize(builds, output, rebate=False):
+def coil_reference(sealed):
+    """Keep one archive. Release labels and server assembly IDs change with a new build."""
+    result = {}
+    for key in ("seed", "return", "sight"):
+        name = f"coil-{key}.json"
+        current, reference = read(sealed / name), read(ARCHIVES / "tidemark" / name)
+        if key == "seed":
+            for data in (current, reference):
+                for publication in data["publications"]:
+                    del publication["release"], publication["serverSha256"]
+        else:
+            del current["serverSha256"], reference["serverSha256"]
+        check(current == reference, "Coil Market archive " + key)
+        result[key] = "tidemark/" + name
+    return result
+
+
+def summarize(builds, output, rebate=False, fender=False):
     sealed = output / "sealed"
     reports = []
     profiles = []
@@ -186,14 +245,25 @@ def summarize(builds, output, rebate=False):
         reports.append(dict(release=label, revision=revision, serverSha256=server, mapSha256=visits["mapSha256"],
                             sceneSha256=file_hash(scene / "scene.js"),
                             rooms=room_summary(read(sealed / rooms), pub, revision, server)))
-        if phase == "after" or rebate:
+        if phase == "after" or rebate or fender:
             reports[-1]["tidemarkSha256"] = file_hash(scene / "tidemark.js")
-        if rebate:
+        if rebate or fender:
             reports[-1]["environmentSha256"] = file_hash(scene / "environment.js")
             blocks = read(assets / "maps" / f"{key}.json")["blocks"] + read(assets / "frontlines.json")[key]["cover"]
-            profiles.append(shot_profiles(sealed, phase, pub, blocks))
+            sweep, profile = shot_profiles(sealed, phase, pub, blocks, fender)
+            profiles.append(profile)
+            if fender:
+                for policy, stats in sweep.items():
+                    expected = proof["totals"][policy]
+                    check(all(stats[k] == v for k, v in expected.items()) and not stats["clearHits"],
+                          policy + " clear pulse sweep")
+                reports[-1]["torsoSweep"] = sweep
     check(reports[0]["mapSha256"] == reports[1]["mapSha256"], "Spindle solids")
-    if rebate:
+    if fender:
+        check(all(reports[0][k] == reports[1][k] for k in ("environmentSha256", "tidemarkSha256"))
+              and reports[0]["sceneSha256"] != reports[1]["sceneSha256"], "guard publication")
+        reports[1]["fenderSha256"] = file_hash(scene / "fender.js")
+    elif rebate:
         check(all(reports[0][k] == reports[1][k] for k in ("sceneSha256", "tidemarkSha256"))
               and reports[0]["environmentSha256"] != reports[1]["environmentSha256"], "shutter publication")
     else:
@@ -245,21 +315,37 @@ def summarize(builds, output, rebate=False):
         movingSight={k: sight[k] for k in ("samples", "unchangedVisible", "screened", "exposed",
                                            "positionChanges", "relocatedSamples")},
         sampleFields=["tick", "block", "side", "horizontalClearanceMm"], focus=focus)
-    if rebate:
+    if rebate or fender:
         before, after = profiles
         check(before["otherFacesAt97"] == after["otherFacesAt97"], "unmodified distant fittings")
-        for pair in ("C1/A6", "C6/A3"):
-            check(before["profiles"][pair] == after["profiles"][pair], pair + " receiver shoulder")
-        old, new = (p["profiles"]["C5/A5"] for p in profiles)
-        check(old["samples"][2][2] < 0 < new["samples"][2][2]
-              and all(gap > 0 for _, _, gap, _ in new["samples"][2:]), "north brace clear at 97 and beyond")
-        after["beforeShutter"] = old
+        for pair in ("C5/A5" if fender else "C1/A6", "C6/A3"):
+            check(before["profiles"][pair] == after["profiles"][pair], pair + " unchanged profile")
+        if fender:
+            old, new = (p["profiles"]["C1/A6"] for p in profiles)
+            check(all(row[2] > 0 for row in old["samples"]) and "guardContacts" in new
+                  and all(native == mesh for _, native, mesh, _ in new["samples"]), "guard flush at both edges")
+            for policy in ("moving", "held"):
+                prior, current = (r["torsoSweep"][policy] for r in reports)
+                check(prior["receiverHits"] == current["receiverHits"] and not prior["guardHits"]
+                      and current["guardOnly"] == prior["unmatched"] - current["unmatched"] > 0,
+                      policy + " new guard contacts")
+            summary["sweepMethod"] = ("Intersect every 3D torso segment with both sides of the housing and guard "
+                                      "triangles. Level clear counts both torsos at 1.21 m. Unmatched counts blocked "
+                                      "segments missing both meshes, grouped by entry and exit faces of block 84.")
+            after["beforeReceiver"] = old
+            seed_coil(output, builds[1][2])
+            summary["coilReference"] = coil_reference(sealed)
+        else:
+            old, new = (p["profiles"]["C5/A5"] for p in profiles)
+            check(old["samples"][2][2] < 0 < new["samples"][2][2]
+                  and all(gap > 0 for _, _, gap, _ in new["samples"][2:]), "north brace clear at 97 and beyond")
+            after["beforeShutter"] = old
         after["method"] = ("Both assignments match. Signed X gaps use the native horizontal torso line at "
                            "each limiting corner. Positive values clear the indicated part. Other mesh faces "
                            "crossing the C5/A5 torso line at 97 are listed by mesh, face and Z in metres. "
                            "These are geometric cuts, independent of camera offsets and visible pixel counts.")
         summary["shotProfiles"] = after
-        path = sealed / "rebate-navigation.json"
+        path = sealed / ("fender-navigation.json" if fender else "rebate-navigation.json")
     else:
         seed_coil(output, builds[1][2])
         path = sealed / "water-navigation.json"
@@ -271,12 +357,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
-    parser.add_argument("--rebate", action="store_true", help="Compare Tidemark to Rebate using Node 22.12+ for mesh cuts.")
+    release = parser.add_mutually_exclusive_group()
+    release.add_argument("--rebate", action="store_true", help="Compare Tidemark to Rebate using Node for mesh cuts.")
+    release.add_argument("--fender", action="store_true", help="Compare Rebate to Fender and recheck Coil Market.")
     parser.add_argument("output", type=Path)
     parser.add_argument("--summarize", action="store_true", help="Reuse existing captures.")
     args = parser.parse_args()
     labels = ("Tidemark", "Rebate") if args.rebate else ("Archlight", "Tidemark")
+    if args.fender:
+        labels = ("Rebate", "Fender")
     builds = [("before", labels[0], args.before), ("after", labels[1], args.after)]
     if not args.summarize:
         capture(builds, args.output, args.rebate)
-    summarize(builds, args.output, args.rebate)
+    summarize(builds, args.output, args.rebate, args.fender)

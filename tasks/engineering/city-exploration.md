@@ -1262,12 +1262,18 @@ The north oak shutter now projects 54.4 mm at its thickest brace. At tick 97 Amb
 
 [Compare both sides](../../game/verification/arda-worlds/rebate/index.html) · [First twelve pixels](../../game/verification/arda-worlds/rebate/index.html#trace) · [Limits and timings](../../game/verification/arda-worlds/rebate/README.md)
 
+### SPINDLE-RECEIVER · Fender
+
+The receiver’s striped steel post now covers the five blocked C1/A6 shots at ticks 561–565. The neighbouring open shots, the C6/A3 east clearance and the C5/A5 shutter opening remain intact in both assignments. The 128 races and 192 walks retained their original paths. Across the full receiver sweep each movement policy gained 616 matches with visible cover and kept 59,676 open lines.
+
+[Step through the impact](../../game/verification/arda-worlds/fender/index.html#trace) · [Route sweep](../../game/verification/arda-worlds/fender/fender-navigation.json) · [Visibility and timings](../../game/verification/arda-worlds/fender/README.md)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SPINDLE-RECEIVER | Environment · Navigation · QA | Fit the west shoulder at [receiver 84](../../game/verification/arda-worlds/rebate/rebate-navigation.json) to its rectangular corner near (10.8, −2.05). At tick 563 the pulse traverses 28.06 mm of cover and misses visible steel by 442.08 mm along X. Compare C1/A6 in both directions and both assignments at 560–566. Preserve shots at 560 and 566, all five interruptions, the +0.8353 mm east clearance at C6/A3 tick 549, the original collider and the new C5/A5 edge. |
 | COIL-MARKET | Narrative · Environment · QA | Help the couriers deliver the sealed letter past the sorter. Connect the two envelope marks, dispatch gate 07 and the gold seal. Preserve [79 split assignments and 14 changed by holding](../../game/verification/arda-worlds/tidemark/coil-seed.json), [returns](../../game/verification/arda-worlds/tidemark/coil-return.json) and [moving sight](../../game/verification/arda-worlds/tidemark/coil-sight.json). Compare C2/A2 at 37 and on both sides of post 109 with the marks swapped. |
+| SPINDLE-SHOULDER | Environment · Navigation · QA | Inspect the 2,455 remaining [receiver mismatches](../../game/verification/arda-worlds/fender/fender-navigation.json) per movement policy. Begin with C2 → A and A8 → B at ticks 399–448 in the gap between the casing and the new post. Recheck both assignments, crouched and standing views, 59,676 clear shots and the five C1/A6 impacts before widening any visible surface. |
 | SPINDLE-CENTRE | Rendering · Environment · QA | Isolate the downpipe, south leaf and four painted stripes in [otherFacesAt97](../../game/verification/arda-worlds/rebate/rebate-navigation.json). The improved north shutter clears the actual torso ray, but the three other surfaces still cross it. Test against the complete visible model and the original shot mask. Keep the 12 body pixels at 97 and 16 at 98, both doors, mural and collision. |
 | OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |
 | SALT-FRAMES | Rendering · QA | In the six [Salt inspection views](../../game/verification/arda-worlds/brinefold/README.md#controls-and-performance), p95 rose 0.6–1.2 ms. Recheck on a physical handset and a quiet desktop, including the swivel past both drawer ends. Compare the renderer settings separately from the two map revisions. Keep the 746 corrected silhouettes and the deck clue visible. |

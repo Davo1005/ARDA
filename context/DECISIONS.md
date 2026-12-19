@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Fender · The west corner of the receiver
+
+Leave the harbour receiver’s collision shape and the two opposing routes intact. At Spindle Quay both runners can see one another while their torso shots stop at the corner for five ticks. Fit a striped steel post along the two existing blocking planes. At tick 563 the shot travels 28.06 mm through the post. Both ends of the interval remain open. Keep the gold bands below the top of the cover.
+
+[Both cameras and the impact point](../game/verification/arda-worlds/fender/index.html#trace) show the change. The [full route sweep](../game/verification/arda-worlds/fender/fender-navigation.json) finds 616 more matches between a stopped shot and visible steel per movement policy. The guard intersects zero of 59,676 clear lines. Track the other 2,455 gaps separately. Preserve the market shutter correction and the harbour delivery when revisiting the receiver.
+
 ### Rebate · First sight at the market
 
 Keep the four-metre opening and the server wall intact. Move the north shutter’s oak panel and cedar rails closer to the face of the wall. The first prototype retained 65% of the depth. It recovered the target outline, yet the central ray still crossed the brace by 25.25 mm. At 40% depth the brace clears that ray by 8.75 mm on the first open tick. Both marks show the same first sliver. [See the side-by-side views and the independent body mask](../game/verification/arda-worlds/rebate/index.html).

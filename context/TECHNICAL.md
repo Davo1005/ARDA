@@ -27,6 +27,45 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Fender checks
+
+Follow the [two-build setup](#pinwheel-checks) on Windows with Rebate (`f243b0f6`) in `.local-check/old` and Fender in `.local-check/review`. Start each on a separate loopback port with its own local profile. Run from the Fender repository root with the .NET 10 SDK, Node, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Use a fresh report directory.
+
+```powershell
+$report = '.local-check/fender-review'
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$archive = 'game/verification/arda-worlds/fender'
+$tape = "$archive/cape-town.json.gz"
+python tools/run_local.py --check-drafts
+python -B game/qa/ParallaxArrivals/water_navigation.py .local-check/old .local-check/review "$report/native" --fender
+node game/qa/fender_geometry.mjs .local-check/old .local-check/review "$report/geometry.json"
+python -B game/qa/fender_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B game/qa/fender_prop.py $old $new "$report/motion" "$report/prop.json"
+python -B game/qa/fender_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python game/qa/tidemark_tour_check.py $new "$report/story"
+python game/qa/fender_gallery_check.py $archive --output "$report/gallery.json"
+python game/qa/ferry_banks_check.py $new "$report/panels" --world cape-town
+python game/qa/station_walk_check.py $new --world cape-town --channel chrome --evidence "$report/walk"
+python game/qa/journal_find_walks_check.py $new --channel chrome --evidence "$report/journal"
+node game/qa/guided_walk_exit_check.mjs
+python game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --repainted-spindle
+python game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --changed cape-town --include-unchanged
+python game/qa/frontline_static_check.py $new $old "$report/static.json" --compare-poses "$report/views.json"
+python game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python game/qa/frontline_lighting_check.py $new --output "$report/lighting.json"
+python game/qa/sidelight_timings.py $old $new "$report/inspection-first.json" --fender
+python game/qa/sidelight_timings.py $old $new "$report/inspection-quiet.json" --fender
+python game/qa/sidelight_timings.py $new $old "$report/inspection-reverse.json" --fender
+python game/qa/sidelight_timings.py $old $new "$report/inspection-late-quiet.json" --fender
+python game/qa/sidelight_timings.py $new $old "$report/inspection-late-reverse.json" --fender
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/art-compare" --world cape-town --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape $tape --capture-proof game/verification/arda-worlds/tidemark/art-replay.json
+python game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/art-late" --world cape-town --output "$report/art-late.json" --rounds 3 --block-frames 12 --check-load --tape $tape --capture-proof game/verification/arda-worlds/tidemark/art-replay.json
+python game/qa/frontline_replay_check.py .local-check/review --scratch "$report/toggle" --world cape-town --output "$report/performance.json" --rounds 2 --block-frames 12 --check-load --toggle-multi-draw --fixed-range-audit --tape $tape --capture-proof "$report/art-replay.json"
+```
+
+Use [the comparison](../game/verification/arda-worlds/fender/index.html) offline. The [notes](../game/verification/arda-worlds/fender/README.md) explain how matching the collision corner affects the two player views. The prop check reads the raw work directory from the preceding visibility run. Use the same 16-seat recording and Tidemark capture receipt for both timing runs.
+
 ### Rebate checks
 
 Follow the [two-build setup](#pinwheel-checks) on Windows with Tidemark (`74593103`) in `.local-check/old` and Rebate in `.local-check/review`. Start each on a separate loopback port with its own local profile. Run from the Rebate repository root with the .NET 10 SDK, Node, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Use a fresh report directory.

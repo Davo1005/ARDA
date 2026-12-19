@@ -1,3 +1,4 @@
+import {withFender} from "./fender.js";
 import {withTidemark} from "./tidemark.js";
 import {withSelvedge} from "./selvedge.js";
 import {withCityStreetDetail} from "../city-street-details.js";
@@ -250,7 +251,8 @@ const cityWithoutStreetDetail =applyRepairLoft(applySailmakerFurnishings(applyCa
   skyline360:true,
   materials:{...materials,...iceHouseMaterials,...iceFittingsMaterials},meshes,instances:meshes.map(m=>instance(m.id,0,0,0))
 })),layout);
-export const worldScene = withTidemark(withSelvedge(withCityStreetDetail(cityWithoutStreetDetail, "cape-town")),layout);
+const quay = withSelvedge(withCityStreetDetail(cityWithoutStreetDetail, "cape-town"));
+export const worldScene = withFender(withTidemark(quay,layout));
 const exposure=createSceneLightLookup(worldScene);
 samplePanelLight(streets,exposure,4,{brick:.85,paving:.85});
 samplePanelLight(buildings,exposure,1.75);
