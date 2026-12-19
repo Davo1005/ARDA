@@ -56,7 +56,7 @@ TRAVERSE = """async ([key,reverse])=>{
 }"""
 
 
-def capture(browser, current, prior, out, only, both_sides=False, original=False, changed=None):
+def capture(browser, current, prior, out, only, both_sides=False, original=False, changed=None, include_unchanged=False):
     def viewer(url):
         page = browser.new_page()
         page.goto(url+'/health')
@@ -84,7 +84,8 @@ def capture(browser, current, prior, out, only, both_sides=False, original=False
                 assert latest['jpeg'] == prior_frame['jpeg'], f'Unversioned change in {key}, reverse={reverse}'
                 row.update(comparison=None, priorRevision=prior_frame['revision'],
                            revision=latest['revision'], identicalJpeg=True)
-                return row
+                if not include_unchanged:
+                    return row
             pair = page.evaluate(PAIR, [prior_frame['jpeg'], latest['jpeg'], row['name']])
             image = ('return' if reverse else 'crossing') + f'-{serial:02}.jpg'
             (out / image).write_bytes(base64.b64decode(pair))
@@ -374,6 +375,7 @@ def main():
     p.add_argument('output', type=Path)
     p.add_argument('--only', nargs='+')
     p.add_argument('--changed', nargs='+', help='Require new revisions only for these sectors and identical JPEGs elsewhere')
+    p.add_argument('--include-unchanged', action='store_true', help='Also save pairs for byte-identical crossings')
     p.add_argument('--channel', default='chrome')
     p.add_argument('--phase', choices=['all','frames','desktop','phone'], default='all')
     p.add_argument('--districts', action='store_true', help='Check the detour against the wide photographs in districts.json')
@@ -395,7 +397,8 @@ def main():
     with sync_playwright() as driver, driver.chromium.launch(channel=args.channel,
             args=['--enable-unsafe-swiftshader']) as browser:
         if args.phase in ('all','frames'):
-            capture(browser, args.current, args.prior, args.output, args.only, args.both_sides, args.original, args.changed)
+            capture(browser, args.current, args.prior, args.output, args.only, args.both_sides, args.original,
+                    args.changed, args.include_unchanged)
         for phase,width in [('desktop',1120),('phone',320)]:
             if args.phase in ('all',phase):
                 inspect(browser, args.current, args.output, width, args.districts, args.covers, args.crew,

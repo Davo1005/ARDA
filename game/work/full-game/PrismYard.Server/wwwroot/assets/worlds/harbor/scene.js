@@ -1,3 +1,4 @@
+import {keelPaint,paintLoft} from "./keel.js";
 import {dockFender,fenderMaterials,netWatch,paintCrossing} from "./fenders.js";
 import plan from "../../maps/harbor.json" with {type:"json"};
 import {buildMendingShed, mendingShedMaterials} from "./mending-shed.js";
@@ -116,6 +117,7 @@ function serviceHouse() {
     box(m,"glassDeep",x,3.52,0,.05,.56,.67);
     for(const z of [-2.15,2.15]) box(m,"glass",x,1.95,z,.05,.98,.84);
   }
+  paintLoft(m);
   return m;
 }
 
@@ -299,7 +301,7 @@ export const harborLayout={
 const models=[workingPier(),harborWater(),breakwater(),lighthouse(),serviceHouse(),netCrate(),netWatch(),pilotBoat(),stage,pilotLadderHatch()];
 const originalScene={
   dockFender,paintCrossing,
-  materials:{...materials,...fenderMaterials},meshes:models,
+  materials:{...materials,...fenderMaterials,...keelPaint},meshes:models,
   instances:[
     instance("granite-quay-and-timber-pier",0,0,0),instance("tidal-basin",0,0,0),
     instance("granite-breakwater",5.3,0,26.8),instance("north-breakwater-light",5.3,.24,26.8),

@@ -1,0 +1,249 @@
+{
+  "decision": "Retain the Pinwheel lip. No tested fore/aft alternative closes an additional always-hidden duel while preserving all deck approaches.",
+  "world": "Coil Market",
+  "baselineRevision": "d814ef81491714db9bc8c8b651e83d6386ccf33469aa512ac10bb7a6dbb62732",
+  "serverSha256": "9c95568e936760979c40748eb005a6dcd90f2d69d44a442b07276f13a18912f6",
+  "testedStationaryPerTrial": {
+    "uniform": 167424,
+    "duel": 3924,
+    "withoutA1": 1308
+  },
+  "headings": 109,
+  "stances": 4,
+  "modelRosters": 3,
+  "publishedLip": {
+    "x": -0.3273,
+    "z": -21.19,
+    "w": 0.0046,
+    "d": 0.03,
+    "h": 0.9
+  },
+  "geometryBounds": {
+    "fixedWestX": -0.3296,
+    "fixedEastX": -0.325,
+    "nextEligibleA8ChordM": 0.36,
+    "nearestZForThatChord": -19.945431,
+    "minimumNorthExtensionM": 1.229569,
+    "northCrossAisleZ": -20.71,
+    "maxAttachedNorthExtensionM": 0.015,
+    "reason": "The 450 mm player clearance permits at most 15 mm growth toward the cross-aisle. The next ray requires over 1.22 m. Extending south cannot catch these outward-diverging rays. Dropping the north edge can only relinquish the protected +350 mm cases. A detached plate bypasses the cross-aisle, but intersects deck navigation."
+  },
+  "trials": {
+    "safe": {
+      "geometry": {
+        "x": -0.3273,
+        "z": -21.495,
+        "w": 0.0046,
+        "d": 0.66,
+        "h": 0.9
+      },
+      "method": "replace published lip",
+      "stationary": {
+        "nativeLostOccupiedByModel": {
+          "wayfinder": [],
+          "fitter": [],
+          "signal": []
+        },
+        "newOrRedirected": 0,
+        "remainingA8AlwaysHiddenDuelWayfinder": 31,
+        "retainedA1Controls": 28,
+        "retainedA2Plus440Controls": 4,
+        "otherDirectionsChanged": 0
+      },
+      "changedDeckTracks": {},
+      "eightSignedAisleWalksIdentical": 8
+    },
+    "long": {
+      "geometry": {
+        "x": -0.3273,
+        "w": 0.0046,
+        "h": 0.9,
+        "z": -20.545,
+        "d": 1.32
+      },
+      "method": "replace published lip",
+      "stationary": {
+        "nativeLostOccupiedByModel": {
+          "wayfinder": [
+            "a1>c8/CC/97",
+            "a8>c8/CC/97"
+          ],
+          "fitter": [
+            "a1>c8/CC/97",
+            "a1>c8/SC/97",
+            "a8>c8/CC/97",
+            "a8>c8/SC/97"
+          ],
+          "signal": [
+            "a1>c8/CC/97",
+            "a1>c8/SC/97",
+            "a8>c8/CC/97",
+            "a8>c8/SC/97"
+          ]
+        },
+        "newOrRedirected": 0,
+        "remainingA8AlwaysHiddenDuelWayfinder": 30,
+        "retainedA1Controls": 28,
+        "retainedA2Plus440Controls": 4,
+        "otherDirectionsChanged": 0
+      },
+      "changedDeckTracks": {
+        "c2-True": [
+          484,
+          661
+        ],
+        "c2-False": [
+          484,
+          660
+        ],
+        "c6-True": [
+          780,
+          807
+        ],
+        "c6-False": [
+          745,
+          794
+        ]
+      },
+      "closeWalkResult": "Failed at x=-0.7796, z=-20.48 approaching the reverse small-locker west-face probe (-0.77,-20.48). Continuous footprint also overlaps the z=-20.71 signed crossing."
+    },
+    "detached": {
+      "geometry": {
+        "x": -0.3273,
+        "w": 0.0046,
+        "h": 0.9,
+        "z": -19.9,
+        "d": 0.03
+      },
+      "method": "retain lip and append a separate plate",
+      "stationary": {
+        "nativeLostOccupiedByModel": {
+          "wayfinder": [
+            "a1>c8/CC/97",
+            "a8>c8/CC/97"
+          ],
+          "fitter": [
+            "a1>c8/CC/97",
+            "a1>c8/SC/97",
+            "a8>c8/CC/97",
+            "a8>c8/SC/97"
+          ],
+          "signal": [
+            "a1>c8/CC/97",
+            "a1>c8/SC/97",
+            "a8>c8/CC/97",
+            "a8>c8/SC/97"
+          ]
+        },
+        "newOrRedirected": 0,
+        "remainingA8AlwaysHiddenDuelWayfinder": 30,
+        "retainedA1Controls": 28,
+        "retainedA2Plus440Controls": 4,
+        "otherDirectionsChanged": 0
+      },
+      "changedDeckTracks": {
+        "c2-True": [
+          484,
+          661
+        ],
+        "c2-False": [
+          484,
+          660
+        ],
+        "c6-True": [
+          780,
+          807
+        ],
+        "c6-False": [
+          745,
+          794
+        ]
+      },
+      "eightSignedAisleWalksIdentical": 8,
+      "movingSight": {
+        "samples": 92160,
+        "screened": 1094,
+        "exposed": 590,
+        "positionChanges": 902
+      },
+      "archivedWalksEqual": 286,
+      "archivedFramesEqual": 196788,
+      "nativeSignedCircuitsUnchanged": 0,
+      "nativePatrolsUnchanged": 0
+    }
+  },
+  "targetDuelHistoricalPixelsFiveSettings": {
+    "a8>c8/CC/97": {
+      "360-off": 0,
+      "360-on": 0,
+      "800-off": 0,
+      "334-off": 0,
+      "334-on": 0
+    }
+  },
+  "twoMillimetreDepthDetachedSearch": {
+    "widthM": 0.0046,
+    "heightM": 0.9,
+    "centreX": -0.3273,
+    "centresAndChangedTrackCounts": [
+      [
+        -19.945,
+        4
+      ],
+      [
+        -19.91,
+        4
+      ],
+      [
+        -19.85,
+        4
+      ],
+      [
+        -19.8,
+        4
+      ],
+      [
+        -19.755,
+        4
+      ],
+      [
+        -19.7,
+        4
+      ],
+      [
+        -19.65,
+        6
+      ],
+      [
+        -19.6,
+        6
+      ],
+      [
+        -19.55,
+        6
+      ],
+      [
+        -19.5,
+        6
+      ],
+      [
+        -19.455,
+        6
+      ],
+      [
+        -19.445,
+        6
+      ],
+      [
+        -19.4,
+        6
+      ],
+      [
+        -19.35,
+        6
+      ]
+    ],
+    "all32EqualPlacements": 0
+  },
+  "scope": "Actual native occupied, duel, omit-A1, model and posture fixtures; empirical 60 Hz movement with both deck marks. The five-setting raster evidence is the archived Pinwheel baseline at the additional affected Wayfinder duel. Rejected geometry was not rendered. The probe centres are sampled tick-by-tick, not a continuous search of every detached position."
+}

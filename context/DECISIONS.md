@@ -126,6 +126,8 @@ Ink Junction keeps original sampling in portrait. The raw option erased the last
 
 [Pinwheel](../game/verification/arda-worlds/pinwheel/README.md) keeps Coil Market’s west aisle and the centre rail. A 4.6 mm folded edge on the return locker blocks four hidden angles against crouching C8. Only 0.4 mm remains on the measured west walk. The first raised envelope erased the last desktop pixels in two standing-target views. Pressing the upper west print closer to the metal restored both. The [five display checks](../game/verification/arda-worlds/pinwheel/coil-index.json) separate locker occlusion from a teammate obscuring the view. Keep the two cases separate when changing cover. The courier circuit uses the existing crossing controls and restores the saved approach and zoom.
 
+[Keel](../game/verification/arda-worlds/keel/README.md) puts the pilots’ tug and the patrol’s paper decoy below opposite windows on Breakwater’s net loft. The tern and sensor flank the working gauge. Only the two lower paintings use a crouched camera at 2×. The first side-wall trial hid the tug behind the life ring case. Moving those paintings to the two ends gave the crew and patrol their own clear approaches. Keep the existing server layout. A longer Coil Market guard changed four deck tracks and an isolated strip changed both patrols. The tested Breakwater fins also failed the combined movement and sight checks.
+
 ## December 15 city work
 
 The CO chose Gyumri as the eleventh city. Its pottery workshop has doors on both the public street and the apricot courtyard. Visitors earn the new journal stamp at the wheel and can photograph the fired ceramics along the opposite wall. [Courtyard and workshop](../game/verification/arda-cities/gyumri-yard/city.jpg)

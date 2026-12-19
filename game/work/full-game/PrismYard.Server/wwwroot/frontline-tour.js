@@ -213,6 +213,24 @@ const coverViews={
 // Aim at the server solid, so each face stays framed from the selected side.
 export function platformViews(world,scene,relay,reverse){
   if(!relay)return [];
+  if(world==="harbor"){
+    // Read the two ends of the same loft from the water side and
+    // from the charging station. Only the murals sit below the sill.
+    const stop=(name,x,z,yaw,detail,lowPanel=false)=>({
+      name,action:name,x,z,yaw,lowPanel,arrivalClue:name+" · "+detail
+    });
+    const circuit=[
+      stop("Water run",-10,-8.48,0,
+        "Two barrels ride under the white flag. The pilots fill them while the scanner watches the far channel.",true),
+      stop("Brass key",-3.42,0,Math.atan2(-3.58,-1.228),
+        "The tern carries the pump key. The crew painted its mark beside the pressure gauge."),
+      stop("Patrol eye",-3.42,0,Math.atan2(-3.58,1.228),
+        "The scanner beside the gauge follows a red signal. Look for the same eye beyond the loft."),
+      stop("Paper boat",-10,8.48,Math.PI,
+        "The pilots put the signal on a paper boat. The patrol follows its wake while the tug slips past.",true)
+    ];
+    return [relay,...(reverse ? circuit.reverse() : circuit)];
+  }
   if(world==="tokyo"){
     // Both ends belong to the same return locker. Keep the player's
     // approach to the raised crossing when circling back to the rack.
@@ -263,7 +281,7 @@ export function coverView(world,scene){
   if(!entry || !scene?.frontline)return null;
   // A binding can widen cover without moving the labels at the centre of the picture.
   const [x,z,index,name,detail,focusX,focusZ]=entry;
-  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank"}[world];
+  const action={stockholm:"Receiver",yerevan:"Clock relay",tokyo:"Locker bank",harbor:"Life ring"}[world];
   const target=scene.frontline.cover[index];
   if(!target)return null;
   return {x,z,yaw:Math.atan2((focusX??target.x)-x,(focusZ??target.z)-z),name,action,arrivalClue:name+" · "+detail};

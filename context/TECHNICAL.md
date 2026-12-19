@@ -27,6 +27,31 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Keel checks
+
+[Breakwater](../game/verification/arda-worlds/keel/README.md) uses the legacy key `harbor`. The paintings are part of the net loft mesh in `assets/worlds/harbor/keel.js`. The existing pressure gauge stays in front of the door. The other 23 map revisions and both directions of their crossing photographs must match.
+
+Use the two-checkout setup in [Pinwheel checks](#pinwheel-checks) with Pinwheel (`867d8d64`) in `.local-check/old` and Keel in `.local-check/review`. Build the same runner against the published Keel server and use a fresh report directory. Run the two local builds with separate profiles on ports 6101 and 6103.
+
+```powershell
+$report = '.local-check/keel-review'
+dotnet build game/qa/BotNavigationChecks -c Release -o "$report/runner"
+$runner = "$report/runner/BotNavigationChecks.dll"
+Copy-Item .local-check/review/PrismYard.Server.dll "$report/runner" -Force
+dotnet $runner --breakwater-room-damage .local-check/old .local-check/review "$report/damage.json"
+dotnet $runner --breakwater-return .local-check/review "$report/dock-return.json"
+dotnet $runner --breakwater-sight .local-check/review "$report/dock-sight.json"
+dotnet $runner --breakwater-encounters .local-check/review "$report/dock-rooms.json"
+dotnet $runner --moving-sight harbor .local-check/old .local-check/review "$report/sight.json"
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+python game/qa/pinwheel_check.py $old $new "$report/loft" --world harbor
+python game/qa/pinwheel_check.py $old $new "$report/locker"
+python game/qa/frontline_crossings_check.py $new $old "$report/crossings" --phase frames --both-sides --changed harbor --include-unchanged
+```
+
+The fixed-start moving comparison checks the current two rosters. The older `--dock-sight` experiment requires the historical spawn relocation. Use `--include-unchanged` to save the other 46 pairs after their JPEG equality checks.
+
 ### Pinwheel checks
 
 [Coil Market](../game/verification/arda-worlds/pinwheel/README.md) uses the legacy key `tokyo`. The ninth cover in `assets/frontlines.json` is the low return-locker edge. The server checks height here. Render it with `frontline-screen-6` and keep the older `frontline-screen-5` in place. The illustrations in `assets/worlds/tokyo/winder.js` sit on `frontline-screen-4`. The west envelope uses one fifth of the usual relief to preserve two grazing views. The tour reads the return locker at cover index 6.
