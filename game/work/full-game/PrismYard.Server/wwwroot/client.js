@@ -7,6 +7,7 @@ import {connectFieldJournal} from "./field-journal.js";
 import {connectCityWalk} from "./city-walk-guide.js";
 import {atDestinationBlind,locatePostcardPlaces} from "./postcard-places.js";
 import {connectJournalPhotoViewer} from "./journal-photo-viewer.js";
+import {connectSectorAtlas} from "./sector-atlas.js";
 import {connectExplorePostcard} from "./explore-postcard.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
 import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
@@ -235,6 +236,13 @@ element("inspect-arrival-dismiss").addEventListener("click",()=>{
   clearArrivalClue();
   inspectionView.focus({preventScroll:true});
 });
+const sectorAtlas=connectSectorAtlas({
+  openButton:element("journal-atlas-open"),
+  currentWorld:()=>inspection?.world,
+  canVisit:key=>Boolean(inspection?.ready && (inspection.world===key ||
+    (inspection.opener===lobbyInspect && !socket && worldChoices.some(choice=>choice.key===key)))),
+  travel:travelFromJournal
+});
 const photoViewer=connectJournalPhotoViewer({
   dialog:element("postcard-preview"), image:element("postcard-preview-image"), title:element("postcard-preview-label"),
   save:element("journal-download-png"), close:element("postcard-preview-close"), zoom:element("journal-photo-zoom"), viewport:element("journal-photo-viewport")
@@ -332,6 +340,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   clearArrivalClue();
   exploreTouch.clear();
   releaseExploreDrag();
+  sectorAtlas.dismiss();
   photoViewer.dismiss(false);
   postcard.clear(keepPostcard);
   clearVisitPlaces();
@@ -352,6 +361,7 @@ function travelFromJournal(world, destination="entrance") {
   if(inspection?.world===world && !inspection.failed){
     if(destination==="walk"){ walkGuide.startFromJournal(); return; }
     if(destination==="landmark"){ scenicButton.click(); return; }
+    if(destination.startsWith("atlas-")){ inspection.visitAtlas?.(destination); return; }
   }
   if(inspection?.opener!==lobbyInspect || socket || !worldChoices.some(choice=>choice.key===world))return;
   let previousVisit=inspection.previousVisit;
@@ -359,7 +369,7 @@ function travelFromJournal(world, destination="entrance") {
     previousVisit={world:inspection.world,fromJournal:inspection.fromJournal,
       camera:inspection.camera,revision:inspection.revision,atScenicView:inspection.atScenicView,
       frontline:inspection.frontline,
-      magnified:destination==="landmark" && inspectionArena?.exploreMagnified};
+      magnified:(destination==="landmark" || destination.startsWith("atlas-")) && inspectionArena?.exploreMagnified};
   }
   if(previousVisit?.world===world)previousVisit=null;
   closeInspection(false,{keepPostcard:true});
@@ -822,45 +832,57 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       arrival.hidden=false;
       arrivalText.textContent=clue;
     }
+    function rememberSpot(){
+      current.scenicDeparture ??= {
+        camera:current.camera, magnified:inspectionArena.exploreMagnified,
+        atScenicView:current.atScenicView, frontline:current.frontline, clue:arrival.hidden ? "" : arrivalText.textContent,
+        resumeWalk:walkGuide.pauseForScenicView()
+      };
+      scenicReturn.hidden=false;
+    }
     if(scenicView){
-      if(current.atScenicView){
-        showScenicClue();
-      }
+      if(current.atScenicView)showScenicClue();
       scenicButton.title=scenicView.name;
       scenicButton.onclick=()=>{
         journal.escape();
-        current.scenicDeparture ??= {
-          camera:current.camera, magnified:inspectionArena.exploreMagnified,
-          atScenicView:current.atScenicView, frontline:current.frontline, clue:arrival.hidden ? "" : arrivalText.textContent,
-          resumeWalk:walkGuide.pauseForScenicView()
-        };
+        rememberSpot();
         moveCamera(scenicView);
-        scenicReturn.hidden=false;
         current.atScenicView=true;
         showScenicClue();
         focusInspectionAfterTravel();
       };
-      scenicReturn.onclick=()=>{
-        const departure=current.scenicDeparture;
-        if (!departure) return;
-        journal.escape();
-        clearExploreInput();
-        clearArrivalClue();
-        current.exhibitSwitch?.reset();
-        current.camera=departure.camera;
-        setTour(departure.frontline);
-        current.atScenicView=departure.atScenicView;
-        setMagnification(departure.magnified);
-        if (departure.clue) {
-          arrivalText.textContent=departure.clue;
-          arrival.hidden=false;
-        }
-        departure.resumeWalk?.(current.camera);
-        clearScenicReturn();
-        focusInspectionAfterTravel();
-      };
       scenicButton.hidden=false;
     }
+    scenicReturn.onclick=()=>{
+      const departure=current.scenicDeparture;
+      if (!departure) return;
+      journal.escape();
+      clearExploreInput();
+      clearArrivalClue();
+      current.exhibitSwitch?.reset();
+      current.camera=departure.camera;
+      setTour(departure.frontline);
+      current.atScenicView=departure.atScenicView;
+      setMagnification(departure.magnified);
+      if (departure.clue) {
+        arrivalText.textContent=departure.clue;
+        arrival.hidden=false;
+      }
+      departure.resumeWalk?.(current.camera);
+      clearScenicReturn();
+      focusInspectionAfterTravel();
+    };
+    current.visitAtlas=(key,remember=true)=>{
+      const target={"atlas-front":stops[0],"atlas-crew":crew,"atlas-machine":machine}[key];
+      if(!target)return;
+      journal.escape();
+      if(remember)rememberSpot();
+      moveCamera(target);
+      arrivalText.textContent=target.arrivalClue;
+      arrival.hidden=false;
+      focusInspectionAfterTravel();
+    };
+    if(destination.startsWith("atlas-"))current.visitAtlas(destination,false);
     postcard.ready(world,()=>current.frontline ? sectors[world].name : current.name,()=>{
       if(current.atScenicView)return scenicView.name;
       const stop=current.frontline?.departure?.destination ?? (current.frontline?.reverse ? reverseStop :

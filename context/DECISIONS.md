@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Glint · Comparing a sector across releases
+
+The [Sector atlas](../game/verification/arda-worlds/glint/README.md) pairs a fixed pre-Frontlines camera with the same view on Glint. Keep the original photographs, viewpoint numbers and fictional sector names stable. Refresh current plates and their capture ledger when a visible scene changes. Use the existing Explore cameras for visits. The lobby choice stays put and a waiting room only permits jumps in its own world. Keep the photographs on demand.
+
+[All eleven blocked controls](../game/verification/arda-worlds/glint/art/index.html) show carried equipment at the edge of cover. The torso remains hidden. Keep the original shot decisions and the two exposed controls. Check opaque mesh intersections separately from the simplified collision boxes.
+
 ### Crossgrain · Projecting the same view
 
 Reuse the static camera triangle and a double-precision projection buffer per software renderer. Clip near faces before projecting. Use the current vertex count when reading the buffer, even after a larger face. Preserve all three samples around the reticle, material interpolation, actor masks and WebGL output. [Compare the camera timings](../game/verification/arda-worlds/crossgrain/index.html) at each resolution, including cached views. The secondary profiler estimates where time goes. Use the uninstrumented game for frame times.

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glint · Opal Viaduct · ARDA</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103137;--deep:#09272c;--sand:#f3f1e8;--amber:#ffbe61;--mint:#96eed2;--hot:#ff42a4;--mute:#486065;--line:#b5c3b9}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1180px,94%);margin:auto}
+header,footer{background:var(--ink);color:#fffefa}
+h1,h2,p,figure{margin:0}
+a{color:inherit;text-underline-offset:4px}
+nav,.row,.bar,.tools,figcaption,.name{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav{border-bottom:1px solid #446269;padding:14px 0;font-size:14px}
+.brand{letter-spacing:.09em;font-size:15px}
+.brand b{color:var(--amber)}
+.intro{display:grid;grid-template-columns:1fr minmax(270px,46%);gap:5%;align-items:center;padding:24px 0 28px}
+small,.micro{font-weight:700;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+small{color:var(--mint)}
+h1{font-size:clamp(30px,3.5vw,50px);line-height:1.07;letter-spacing:-.04em;margin-top:6px}
+.intro p{color:#dfece8;font-size:16px;line-height:1.55}
+.intro strong{color:var(--amber)}
+.bar{margin:20px 0 16px}
+.chooser{display:flex;gap:6px;min-width:0}
+button,select{font:inherit;color:var(--ink);background:#fffef9;border:1px solid var(--line);border-radius:6px;cursor:pointer;min-height:44px;padding:7px 14px}
+button{font-weight:650}
+button:hover,select:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #b34a0c;outline-offset:3px}
+header :focus-visible,footer :focus-visible{outline-color:var(--amber)}
+select{min-width:0;flex:1}
+.step{font-size:22px;line-height:1;padding:0;width:44px}
+.shortcuts{display:flex;gap:8px}
+.shortcuts button{border-color:#7d9992;background:none}
+.shortcuts button[aria-pressed="true"]{color:var(--sand);background:var(--ink)}
+.name{justify-content:flex-start;flex-wrap:wrap;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.02em}
+#state{padding:4px 9px;border-radius:4px;background:#ffe0ac;color:#663509}
+#state.clear{background:#b2ebd9;color:#063f34}
+#actor{margin-left:auto;color:var(--mute);font-size:14px}
+.tools{align-items:flex-end;margin-bottom:14px;flex-wrap:wrap}
+.group{display:flex;gap:4px;align-items:center}
+.group button{font-size:15px}
+.group span{margin-right:7px;color:var(--mute)}
+.group [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#legend{padding-bottom:14px;color:var(--mute);font-size:14px}
+#legend i{display:inline-block;width:10px;height:10px;background:#de187f;margin-right:7px}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{min-width:0;background:var(--deep);color:white;border-radius:7px;overflow:hidden}
+figure .row{padding:10px 14px;font-size:16px}
+figure b{color:var(--mint)}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.zoom img{image-rendering:pixelated}
+figcaption{padding:10px 14px;font-size:14px;color:#d3e5df}
+figcaption a{flex-shrink:0}
+.reading{border-left:4px solid #e49d3b;margin:22px 0;padding-left:14px}
+.reading h2{font-size:19px;margin-bottom:5px}
+.reading p{font-size:15px;max-width:93ch}
+details{border-top:1px solid var(--line);padding:12px 0 24px}
+summary{cursor:pointer;font-weight:650;min-height:38px;padding-top:6px}
+details p{font-size:14px;color:var(--mute);margin:7px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{font-weight:normal;text-align:right;padding:7px;border-bottom:1px solid #d7dbd1}
+th{font-weight:700}
+th:first-child,td:first-child{text-align:left}
+.sample{margin:12px 0 0;padding:10px;background:#fffef9;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
+footer .row{font-size:14px;padding:18px 0;flex-wrap:wrap}
+@media(max-width:850px){
+ .intro{grid-template-columns:1fr;gap:12px;padding:18px 0}
+ .tools,.bar{display:grid;grid-template-columns:1fr;gap:10px}
+ .group span{width:92px}
+ .shortcuts button{flex:1}
+ #actor{margin-left:0}
+}
+@media(max-width:650px){
+ .frames{grid-template-columns:1fr;gap:10px}
+ .name{gap:8px}
+ .intro p{font-size:14px}
+ .wrap{width:calc(100% - 24px)}
+ nav{font-size:13px}
+ .bar{margin:14px 0 10px}
+ select,button,.group button{font-size:14px;padding:6px}
+ h2{font-size:18px}
+ .group{display:grid;grid-template-columns:auto 1fr 1fr}
+ .group:last-child{grid-template-columns:auto 1fr 1fr 1fr}
+ .group span{font-size:10px;width:52px;margin-right:0}
+ .group button{padding:6px 2px;font-size:13px}
+ #legend,figcaption,#actor{font-size:13px}
+ figure .row,figcaption{padding:8px 10px}
+ table{font-size:13px}
+ td,th{padding:6px 2px}
+ .brand{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><span class="brand"><b>ARDA</b> / GLINT</span><a href="../README.md">Methods ↗</a></nav>
+<div class="intro">
+<div><small>Opal Viaduct · 640 × 360</small><h1>A glint beyond cover</h1></div>
+<p>In <strong>11 blocked views</strong>, WebGL shows one to three pixels of a rival’s weapon. Canvas shows none. Remove the weapon and every trace disappears. In <strong>two clear views</strong>, the rival’s body remains visible.</p>
+</div></div></header>
+<main class="wrap">
+<div class="bar">
+<div class="chooser">
+<button class="step" id="prev" aria-label="Previous view">←</button>
+<select id="choose" aria-label="Choose encounter"></select>
+<button class="step" id="next" aria-label="Next view">→</button>
+</div>
+<div class="shortcuts" aria-label="Jump to group"><button id="blocked">11 blocked</button><button id="controls">2 clear controls</button></div>
+</div>
+<section aria-labelledby="heading">
+<div class="name" aria-live="polite"><span class="micro" id="state"></span><h2 id="heading"></h2><span id="actor"></span></div>
+<div class="tools">
+<div class="group" role="group" aria-label="Clean full frames">
+<span class="micro">Full</span><button data-view="rival">Rival</button><button data-view="empty">No rival</button>
+</div>
+<div class="group" role="group" aria-label="Magnified detail">
+<span class="micro" id="scale">Detail</span><button data-view="cropRival">Rival</button><button data-view="cropEmpty">No rival</button><button data-view="overlay">Overlay</button>
+</div>
+</div>
+<p id="legend" aria-live="polite"></p>
+<div class="frames" id="frames">
+<figure id="WebGL"><div class="row"><strong>WebGL</strong><b></b></div>
+<img width="640" height="360" alt=""><figcaption><span></span><a>Open PNG ↗</a></figcaption></figure>
+<figure id="Canvas"><div class="row"><strong>Canvas</strong><b></b></div>
+<img width="640" height="360" alt=""><figcaption><span></span><a>Open PNG ↗</a></figcaption></figure>
+</div>
+</section>
+<section class="reading" aria-live="polite"><h2 id="result"></h2><p id="body"></p></section>
+<details id="measure"><summary>Pixel measurements</summary>
+<p id="rect"></p>
+<table><thead><tr><th>Renderer</th><th>Changed</th><th>Δ ≥ 32</th><th>Peak Δ</th></tr></thead><tbody id="counts"></tbody></table>
+<p>Δ is the largest absolute change in a red, green or blue channel when the rival is added. Each channel runs from 0 to 255. Counts always compare clean frames at the original resolution.</p>
+<div id="samples"></div>
+</details>
+</main>
+<footer><div class="wrap row"><span>ARDA · Opal Viaduct</span><a href="glint.json">Pixel data</a><a href="../README.md">Methods and findings</a></div></footer>
+<script type="application/json" id="data">{"revision":"080ce07786c9e4cea3dca2b625396060058b70adc2c01b27f8f6846d0d3bdf52","source":"286be607de3cb4b22dd6348f9119931b116b64032e2e4a18c504d8085e323f0d","renders":{"WebGL":{"c4-a4-ba/c4/342":{"pixels":1,"strong":1,"peak":36,"hits":[[323,180,36]],"empty":"webgl-c4-a4-ba-c4-342-empty.png","cropEmpty":"webgl-c4-a4-ba-c4-342-cropEmpty.png","rival":"webgl-c4-a4-ba-c4-342-rival.png","cropRival":"webgl-c4-a4-ba-c4-342-cropRival.png","overlay":"webgl-c4-a4-ba-c4-342-overlay.png"},"c8-a1-ab/c8/aim/316":{"pixels":1,"strong":0,"peak":6,"hits":[[323,181,6]],"empty":"webgl-c8-a1-ab-c8-aim-316-empty.png","cropEmpty":"webgl-c8-a1-ab-c8-aim-316-cropEmpty.png","rival":"webgl-c8-a1-ab-c8-aim-316-rival.png","cropRival":"webgl-c8-a1-ab-c8-aim-316-cropRival.png","overlay":"webgl-c8-a1-ab-c8-aim-316-overlay.png"},"c8-a1-ba/c8/aim/316":{"pixels":1,"strong":0,"peak":6,"hits":[[323,181,6]],"empty":"webgl-c8-a1-ab-c8-aim-316-empty.png","cropEmpty":"webgl-c8-a1-ab-c8-aim-316-cropEmpty.png","rival":"webgl-c8-a1-ab-c8-aim-316-rival.png","cropRival":"webgl-c8-a1-ab-c8-aim-316-cropRival.png","overlay":"webgl-c8-a1-ab-c8-aim-316-overlay.png"},"c8-a3-ab/a3/aim/110":{"pixels":1,"strong":0,"peak":6,"hits":[[317,180,6]],"empty":"webgl-c8-a3-ab-a3-aim-110-empty.png","cropEmpty":"webgl-c8-a3-ab-a3-aim-110-cropEmpty.png","rival":"webgl-c8-a3-ab-a3-aim-110-rival.png","cropRival":"webgl-c8-a3-ab-a3-aim-110-cropRival.png","overlay":"webgl-c8-a3-ab-a3-aim-110-overlay.png"},"c8-a3-ab/c8/aim/431":{"pixels":1,"strong":0,"peak":11,"hits":[[323,180,11]],"empty":"webgl-c8-a3-ab-c8-aim-431-empty.png","cropEmpty":"webgl-c8-a3-ab-c8-aim-431-cropEmpty.png","rival":"webgl-c8-a3-ab-c8-aim-431-rival.png","cropRival":"webgl-c8-a3-ab-c8-aim-431-cropRival.png","overlay":"webgl-c8-a3-ab-c8-aim-431-overlay.png"},"c8-a3-ba/a3/aim/110":{"pixels":1,"strong":0,"peak":6,"hits":[[317,180,6]],"empty":"webgl-c8-a3-ab-a3-aim-110-empty.png","cropEmpty":"webgl-c8-a3-ab-a3-aim-110-cropEmpty.png","rival":"webgl-c8-a3-ab-a3-aim-110-rival.png","cropRival":"webgl-c8-a3-ab-a3-aim-110-cropRival.png","overlay":"webgl-c8-a3-ab-a3-aim-110-overlay.png"},"c8-a3-ba/c8/aim/431":{"pixels":1,"strong":0,"peak":11,"hits":[[323,180,11]],"empty":"webgl-c8-a3-ab-c8-aim-431-empty.png","cropEmpty":"webgl-c8-a3-ab-c8-aim-431-cropEmpty.png","rival":"webgl-c8-a3-ab-c8-aim-431-rival.png","cropRival":"webgl-c8-a3-ab-c8-aim-431-cropRival.png","overlay":"webgl-c8-a3-ab-c8-aim-431-overlay.png"},"south/north/CS/back/21":{"pixels":3,"strong":2,"peak":49,"hits":[[249,139,24],[249,140,49],[249,141,49]],"empty":"webgl-south-north-CS-back-21-empty.png","cropEmpty":"webgl-south-north-CS-back-21-cropEmpty.png","rival":"webgl-south-north-CS-back-21-rival.png","cropRival":"webgl-south-north-CS-back-21-cropRival.png","overlay":"webgl-south-north-CS-back-21-overlay.png"},"south/north/SS/back/21":{"pixels":3,"strong":0,"peak":31,"hits":[[249,181,16],[249,182,31],[249,183,15]],"empty":"webgl-south-north-SS-back-21-empty.png","cropEmpty":"webgl-south-north-SS-back-21-cropEmpty.png","rival":"webgl-south-north-SS-back-21-rival.png","cropRival":"webgl-south-north-SS-back-21-cropRival.png","overlay":"webgl-south-north-SS-back-21-overlay.png"},"south/south/CS/back/21":{"pixels":3,"strong":2,"peak":61,"hits":[[249,139,28],[249,140,58],[249,141,61]],"empty":"webgl-south-south-CS-back-21-empty.png","cropEmpty":"webgl-south-south-CS-back-21-cropEmpty.png","rival":"webgl-south-south-CS-back-21-rival.png","cropRival":"webgl-south-south-CS-back-21-cropRival.png","overlay":"webgl-south-south-CS-back-21-overlay.png"},"south/south/SS/back/21":{"pixels":3,"strong":3,"peak":88,"hits":[[249,181,44],[249,182,88],[249,183,44]],"empty":"webgl-south-south-SS-back-21-empty.png","cropEmpty":"webgl-south-south-SS-back-21-cropEmpty.png","rival":"webgl-south-south-SS-back-21-rival.png","cropRival":"webgl-south-south-SS-back-21-cropRival.png","overlay":"webgl-south-south-SS-back-21-overlay.png"},"c6-a7-ab/c6/389":{"pixels":31,"strong":13,"peak":72,"hits":[[319,177,22],[320,177,16],[319,178,35],[320,178,19],[319,179,37],[320,179,32],[319,180,22],[320,180,25],[319,181,24],[320,181,2],[319,182,26],[320,182,5],[319,183,29],[320,183,4],[319,184,26],[320,184,6],[319,185,72],[320,185,33],[319,186,36],[320,186,25],[319,187,27],[320,187,24],[319,188,27],[320,188,24],[319,189,39],[320,189,36],[319,190,38],[320,190,37],[319,191,38],[319,192,36],[320,192,34]],"empty":"webgl-c6-a7-ab-c6-389-empty.png","cropEmpty":"webgl-c6-a7-ab-c6-389-cropEmpty.png","rival":"webgl-c6-a7-ab-c6-389-rival.png","cropRival":"webgl-c6-a7-ab-c6-389-cropRival.png","overlay":"webgl-c6-a7-ab-c6-389-overlay.png"},"c3-a6-ab/a6/235":{"pixels":36,"strong":15,"peak":69,"hits":[[320,176,33],[319,177,29],[320,177,69],[319,178,13],[320,178,42],[319,179,14],[320,179,36],[319,180,22],[320,180,30],[319,181,2],[320,181,34],[319,182,8],[320,182,21],[319,183,13],[320,183,25],[319,184,14],[320,184,30],[319,185,14],[320,185,29],[319,186,15],[320,186,29],[319,187,15],[320,187,30],[319,188,40],[320,188,55],[319,189,39],[320,189,39],[319,190,39],[320,190,39],[319,191,38],[320,191,38],[319,192,38],[320,192,10],[319,193,27],[320,193,27],[320,194,40]],"empty":"webgl-c3-a6-ab-a6-235-empty.png","cropEmpty":"webgl-c3-a6-ab-a6-235-cropEmpty.png","rival":"webgl-c3-a6-ab-a6-235-rival.png","cropRival":"webgl-c3-a6-ab-a6-235-cropRival.png","overlay":"webgl-c3-a6-ab-a6-235-overlay.png"}},"Canvas":{"c4-a4-ba/c4/342":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-c4-a4-ba-c4-342-empty.png","cropEmpty":"canvas-c4-a4-ba-c4-342-cropEmpty.png","rival":"canvas-c4-a4-ba-c4-342-empty.png","cropRival":"canvas-c4-a4-ba-c4-342-cropEmpty.png","overlay":"canvas-c4-a4-ba-c4-342-overlay.png"},"c8-a1-ab/c8/aim/316":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-c8-a1-ab-c8-aim-316-empty.png","cropEmpty":"canvas-c8-a1-ab-c8-aim-316-cropEmpty.png","rival":"canvas-c8-a1-ab-c8-aim-316-empty.png","cropRival":"canvas-c8-a1-ab-c8-aim-316-cropEmpty.png","overlay":"canvas-c8-a1-ab-c8-aim-316-overlay.png"},"c8-a1-ba/c8/aim/316":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-c8-a1-ab-c8-aim-316-empty.png","cropEmpty":"canvas-c8-a1-ab-c8-aim-316-cropEmpty.png","rival":"canvas-c8-a1-ab-c8-aim-316-empty.png","cropRival":"canvas-c8-a1-ab-c8-aim-316-cropEmpty.png","overlay":"canvas-c8-a1-ab-c8-aim-316-overlay.png"},"c8-a3-ab/a3/aim/110":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-c8-a3-ab-a3-aim-110-empty.png","cropEmpty":"canvas-c8-a3-ab-a3-aim-110-cropEmpty.png","rival":"canvas-c8-a3-ab-a3-aim-110-empty.png","cropRival":"canvas-c8-a3-ab-a3-aim-110-cropEmpty.png","overlay":"canvas-c8-a3-ab-a3-aim-110-overlay.png"},"c8-a3-ab/c8/aim/431":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-c8-a3-ab-c8-aim-431-empty.png","cropEmpty":"canvas-c8-a3-ab-c8-aim-431-cropEmpty.png","rival":"canvas-c8-a3-ab-c8-aim-431-empty.png","cropRival":"canvas-c8-a3-ab-c8-aim-431-cropEmpty.png","overlay":"canvas-c8-a3-ab-c8-aim-431-overlay.png"},"c8-a3-ba/a3/aim/110":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-c8-a3-ab-a3-aim-110-empty.png","cropEmpty":"canvas-c8-a3-ab-a3-aim-110-cropEmpty.png","rival":"canvas-c8-a3-ab-a3-aim-110-empty.png","cropRival":"canvas-c8-a3-ab-a3-aim-110-cropEmpty.png","overlay":"canvas-c8-a3-ab-a3-aim-110-overlay.png"},"c8-a3-ba/c8/aim/431":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-c8-a3-ab-c8-aim-431-empty.png","cropEmpty":"canvas-c8-a3-ab-c8-aim-431-cropEmpty.png","rival":"canvas-c8-a3-ab-c8-aim-431-empty.png","cropRival":"canvas-c8-a3-ab-c8-aim-431-cropEmpty.png","overlay":"canvas-c8-a3-ab-c8-aim-431-overlay.png"},"south/north/CS/back/21":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-south-north-CS-back-21-empty.png","cropEmpty":"canvas-south-north-CS-back-21-cropEmpty.png","rival":"canvas-south-north-CS-back-21-empty.png","cropRival":"canvas-south-north-CS-back-21-cropEmpty.png","overlay":"canvas-south-north-CS-back-21-overlay.png"},"south/north/SS/back/21":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-south-north-SS-back-21-empty.png","cropEmpty":"canvas-south-north-SS-back-21-cropEmpty.png","rival":"canvas-south-north-SS-back-21-empty.png","cropRival":"canvas-south-north-SS-back-21-cropEmpty.png","overlay":"canvas-south-north-SS-back-21-overlay.png"},"south/south/CS/back/21":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-south-south-CS-back-21-empty.png","cropEmpty":"canvas-south-south-CS-back-21-cropEmpty.png","rival":"canvas-south-south-CS-back-21-empty.png","cropRival":"canvas-south-south-CS-back-21-cropEmpty.png","overlay":"canvas-south-south-CS-back-21-overlay.png"},"south/south/SS/back/21":{"pixels":0,"strong":0,"peak":0,"hits":[],"empty":"canvas-south-south-SS-back-21-empty.png","cropEmpty":"canvas-south-south-SS-back-21-cropEmpty.png","rival":"canvas-south-south-SS-back-21-empty.png","cropRival":"canvas-south-south-SS-back-21-cropEmpty.png","overlay":"canvas-south-south-SS-back-21-overlay.png"},"c6-a7-ab/c6/389":{"pixels":24,"strong":4,"peak":46,"hits":[[319,177,18],[320,177,12],[319,178,19],[320,178,23],[319,179,27],[320,179,28],[319,180,23],[320,180,24],[319,181,21],[320,181,6],[319,182,22],[320,182,5],[319,183,29],[320,183,5],[319,184,24],[320,184,2],[319,185,41],[320,185,39],[319,186,27],[320,186,23],[320,187,23],[320,188,23],[320,189,45],[320,190,46]],"empty":"canvas-c6-a7-ab-c6-389-empty.png","cropEmpty":"canvas-c6-a7-ab-c6-389-cropEmpty.png","rival":"canvas-c6-a7-ab-c6-389-rival.png","cropRival":"canvas-c6-a7-ab-c6-389-cropRival.png","overlay":"canvas-c6-a7-ab-c6-389-overlay.png"},"c3-a6-ab/a6/235":{"pixels":34,"strong":14,"peak":52,"hits":[[319,177,39],[320,177,39],[319,178,39],[320,178,38],[319,179,17],[320,179,17],[319,180,16],[320,180,30],[319,181,1],[320,181,12],[319,182,5],[320,182,13],[319,183,19],[320,183,19],[319,184,14],[320,184,15],[319,185,14],[320,185,14],[319,186,13],[320,186,13],[319,187,13],[320,187,13],[319,188,48],[320,188,48],[319,189,49],[320,189,48],[319,190,48],[320,190,48],[320,191,48],[319,192,11],[320,192,11],[319,193,36],[320,193,36],[320,194,52]],"empty":"canvas-c3-a6-ab-a6-235-empty.png","cropEmpty":"canvas-c3-a6-ab-a6-235-cropEmpty.png","rival":"canvas-c3-a6-ab-a6-235-rival.png","cropRival":"canvas-c3-a6-ab-a6-235-cropRival.png","overlay":"canvas-c3-a6-ab-a6-235-overlay.png"}}},"details":{"c4-a4-ba/c4/342":{"pair":"C4/A4 BA","seat":"c4","tick":342,"gap":null,"faces":[27],"pulse":false,"sight":false,"active":true,"target":"a4","crop":{"x":307,"y":171,"width":32,"height":18,"scale":20}},"c8-a1-ab/c8/aim/316":{"site":"aim","tick":316,"assignment":"c8-a1-ab","pulse":false,"sight":false,"active":false,"target":"a1","crop":{"x":307,"y":172,"width":32,"height":18,"scale":20}},"c8-a1-ba/c8/aim/316":{"site":"aim","tick":316,"assignment":"c8-a1-ba","pulse":false,"sight":false,"active":false,"target":"a1","crop":{"x":307,"y":172,"width":32,"height":18,"scale":20}},"c8-a3-ab/a3/aim/110":{"site":"aim","tick":110,"assignment":"c8-a3-ab","pulse":false,"sight":false,"active":false,"target":"c8","crop":{"x":301,"y":171,"width":32,"height":18,"scale":20}},"c8-a3-ab/c8/aim/431":{"site":"aim","tick":431,"assignment":"c8-a3-ab","pulse":false,"sight":false,"active":false,"target":"a3","crop":{"x":307,"y":171,"width":32,"height":18,"scale":20}},"c8-a3-ba/a3/aim/110":{"site":"aim","tick":110,"assignment":"c8-a3-ba","pulse":false,"sight":false,"active":false,"target":"c8","crop":{"x":301,"y":171,"width":32,"height":18,"scale":20}},"c8-a3-ba/c8/aim/431":{"site":"aim","tick":431,"assignment":"c8-a3-ba","pulse":false,"sight":false,"active":false,"target":"a3","crop":{"x":307,"y":171,"width":32,"height":18,"scale":20}},"south/north/CS/back/21":{"site":"south","tick":21,"pulse":false,"active":false,"target":"rival","crop":{"x":233,"y":131,"width":32,"height":18,"scale":20}},"south/north/SS/back/21":{"site":"south","tick":21,"pulse":false,"active":false,"target":"rival","crop":{"x":233,"y":173,"width":32,"height":18,"scale":20}},"south/south/CS/back/21":{"site":"south","tick":21,"pulse":false,"active":false,"target":"rival","crop":{"x":233,"y":131,"width":32,"height":18,"scale":20}},"south/south/SS/back/21":{"site":"south","tick":21,"pulse":false,"active":false,"target":"rival","crop":{"x":233,"y":173,"width":32,"height":18,"scale":20}},"c6-a7-ab/c6/389":{"pair":"C6/A7 AB","seat":"c6","tick":389,"gap":null,"faces":[],"pulse":true,"sight":true,"active":false,"target":"a7","crop":{"x":287,"y":166,"width":64,"height":36,"scale":10}},"c3-a6-ab/a6/235":{"pair":"C3/A6 AB","seat":"a6","tick":235,"gap":null,"faces":[],"pulse":true,"sight":true,"active":false,"target":"c3","crop":{"x":287,"y":167,"width":64,"height":36,"scale":10}}},"photos":["webgl-c4-a4-ba-c4-342-empty.png","webgl-c4-a4-ba-c4-342-cropEmpty.png","webgl-c4-a4-ba-c4-342-rival.png","webgl-c4-a4-ba-c4-342-cropRival.png","webgl-c4-a4-ba-c4-342-overlay.png","canvas-c4-a4-ba-c4-342-empty.png","canvas-c4-a4-ba-c4-342-cropEmpty.png","canvas-c4-a4-ba-c4-342-overlay.png","webgl-c8-a1-ab-c8-aim-316-empty.png","webgl-c8-a1-ab-c8-aim-316-cropEmpty.png","webgl-c8-a1-ab-c8-aim-316-rival.png","webgl-c8-a1-ab-c8-aim-316-cropRival.png","webgl-c8-a1-ab-c8-aim-316-overlay.png","canvas-c8-a1-ab-c8-aim-316-empty.png","canvas-c8-a1-ab-c8-aim-316-cropEmpty.png","canvas-c8-a1-ab-c8-aim-316-overlay.png","webgl-c8-a3-ab-a3-aim-110-empty.png","webgl-c8-a3-ab-a3-aim-110-cropEmpty.png","webgl-c8-a3-ab-a3-aim-110-rival.png","webgl-c8-a3-ab-a3-aim-110-cropRival.png","webgl-c8-a3-ab-a3-aim-110-overlay.png","canvas-c8-a3-ab-a3-aim-110-empty.png","canvas-c8-a3-ab-a3-aim-110-cropEmpty.png","canvas-c8-a3-ab-a3-aim-110-overlay.png","webgl-c8-a3-ab-c8-aim-431-empty.png","webgl-c8-a3-ab-c8-aim-431-cropEmpty.png","webgl-c8-a3-ab-c8-aim-431-rival.png","webgl-c8-a3-ab-c8-aim-431-cropRival.png","webgl-c8-a3-ab-c8-aim-431-overlay.png","canvas-c8-a3-ab-c8-aim-431-empty.png","canvas-c8-a3-ab-c8-aim-431-cropEmpty.png","canvas-c8-a3-ab-c8-aim-431-overlay.png","webgl-south-north-CS-back-21-empty.png","webgl-south-north-CS-back-21-cropEmpty.png","webgl-south-north-CS-back-21-rival.png","webgl-south-north-CS-back-21-cropRival.png","webgl-south-north-CS-back-21-overlay.png","canvas-south-north-CS-back-21-empty.png","canvas-south-north-CS-back-21-cropEmpty.png","canvas-south-north-CS-back-21-overlay.png","webgl-south-north-SS-back-21-empty.png","webgl-south-north-SS-back-21-cropEmpty.png","webgl-south-north-SS-back-21-rival.png","webgl-south-north-SS-back-21-cropRival.png","webgl-south-north-SS-back-21-overlay.png","canvas-south-north-SS-back-21-empty.png","canvas-south-north-SS-back-21-cropEmpty.png","canvas-south-north-SS-back-21-overlay.png","webgl-south-south-CS-back-21-empty.png","webgl-south-south-CS-back-21-cropEmpty.png","webgl-south-south-CS-back-21-rival.png","webgl-south-south-CS-back-21-cropRival.png","webgl-south-south-CS-back-21-overlay.png","canvas-south-south-CS-back-21-empty.png","canvas-south-south-CS-back-21-cropEmpty.png","canvas-south-south-CS-back-21-overlay.png","webgl-south-south-SS-back-21-empty.png","webgl-south-south-SS-back-21-cropEmpty.png","webgl-south-south-SS-back-21-rival.png","webgl-south-south-SS-back-21-cropRival.png","webgl-south-south-SS-back-21-overlay.png","canvas-south-south-SS-back-21-empty.png","canvas-south-south-SS-back-21-cropEmpty.png","canvas-south-south-SS-back-21-overlay.png","webgl-c6-a7-ab-c6-389-empty.png","webgl-c6-a7-ab-c6-389-cropEmpty.png","webgl-c6-a7-ab-c6-389-rival.png","webgl-c6-a7-ab-c6-389-cropRival.png","webgl-c6-a7-ab-c6-389-overlay.png","canvas-c6-a7-ab-c6-389-empty.png","canvas-c6-a7-ab-c6-389-cropEmpty.png","canvas-c6-a7-ab-c6-389-rival.png","canvas-c6-a7-ab-c6-389-cropRival.png","canvas-c6-a7-ab-c6-389-overlay.png","webgl-c3-a6-ab-a6-235-empty.png","webgl-c3-a6-ab-a6-235-cropEmpty.png","webgl-c3-a6-ab-a6-235-rival.png","webgl-c3-a6-ab-a6-235-cropRival.png","webgl-c3-a6-ab-a6-235-overlay.png","canvas-c3-a6-ab-a6-235-empty.png","canvas-c3-a6-ab-a6-235-cropEmpty.png","canvas-c3-a6-ab-a6-235-rival.png","canvas-c3-a6-ab-a6-235-cropRival.png","canvas-c3-a6-ab-a6-235-overlay.png"],"samples":4,"method":"Regular 640 × 360 frames, active equipment for the C4 edge and unheld for the earlier crossings and two controls. Empty removes the one rival. Hits are [x, y, largest absolute RGB channel change] from the top left, zero based. Strong counts changes of 32 or above. Both detail images are exact nearest-neighbour enlargements of the same rectangle. Only the overlay dims the occupied scene and marks changed samples pink. No mark means no visible colour difference. Matching PNG payloads share filenames."}</script>
+<script>
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el('data').textContent), keys=Object.keys(data.details);
+const captions={rival:'Clean full frame with rival',empty:'Clean full frame without rival',cropRival:'Clean detail with rival',cropEmpty:'Clean detail without rival',overlay:'Changed pixels'};
+const modes=['WebGL','Canvas'];
+let index=0,view='overlay';
+function name(key){
+  const [pair,seat,stance]=key.split('/'), tick=data.details[key].tick;
+  if(pair==='south') return 'South post · '+seat+' side · '+(stance==='CS'?'crouched':'standing');
+  const [c,a,mark]=pair.split('-'),other=seat===c?a:c;
+  return (seat+' → '+other+' · '+mark).toUpperCase()+' · tick '+tick;
+}
+function count(n){return n+' '+(n===1?'pixel':'pixels')}
+function select(i){location.hash=String(1+(i+keys.length)%keys.length)}
+function draw(){
+  const key=keys[index], meta=data.details[key], crop=meta.crop, clear=meta.pulse;
+  const zoom=!['empty','rival'].includes(view), overlay=view==='overlay';
+  el('choose').selectedIndex=index;
+  el('heading').textContent=name(key);
+  el('state').textContent=clear?'Clear':'Blocked';
+  el('state').classList.toggle('clear',clear);
+  el('blocked').setAttribute('aria-pressed',!clear);
+  el('controls').setAttribute('aria-pressed',clear);
+  el('actor').textContent='View '+(index+1)+' / '+keys.length+' · '+(meta.active?'Viewer equipped':'Viewer unequipped');
+  el('scale').textContent=crop.scale+'×';
+  for(const button of document.querySelectorAll('[data-view]'))button.setAttribute('aria-pressed',view===button.dataset.view);
+  el('legend').innerHTML=overlay?'<i></i>Pink squares mark every changed pixel. A blank overlay means the two frames match.':
+    captions[view]+'. Counts compare this scene with and without the rival.';
+  el('frames').classList.toggle('zoom',zoom);
+  el('samples').replaceChildren();
+  el('counts').replaceChildren();
+  for(const mode of modes){
+    const row=data.renders[mode][key], box=el(mode);
+    const image=box.querySelector('img'), link=box.querySelector('a');
+    image.src=link.href=row[view];
+    image.alt=mode+' · '+name(key)+' · '+captions[view];
+    link.setAttribute('aria-label','Open '+image.alt);
+    box.querySelector('b').textContent=count(row.pixels)+' changed';
+    box.querySelector('figcaption span').textContent=(zoom?crop.scale+'×':'640 × 360')+' · '+(overlay?'Overlay':view.toLowerCase().includes('empty')?'Clean, no rival':'Clean, with rival');
+    const tr=el('counts').insertRow();
+    for(const cell of [mode,row.pixels,row.strong,row.peak])tr.insertCell().textContent=cell;
+    const item=document.createElement('div');
+    item.className='sample';
+    item.textContent=mode+' · '+(row.hits.map(([x,y,d])=>'('+x+', '+y+') Δ'+d).join('   /   ')||'No changed samples');
+    el('samples').append(item);
+  }
+  const gl=data.renders.WebGL[key], sw=data.renders.Canvas[key];
+  el('result').textContent=clear?'The body remains visible':'Only the weapon reaches the edge';
+  el('body').textContent=clear?
+    'The shot is clear. In WebGL the same '+count(gl.pixels)+' show the rival with or without the weapon. Canvas shows '+count(sw.pixels)+' in the full view.':
+    'The shot hits cover. A separate WebGL test without the rival’s weapon leaves zero body pixels. Drawing the weapon alone reproduces '+(gl.pixels===1?'the single changed pixel':'all '+gl.pixels+' changed pixels')+'.';
+  el('rect').textContent='Detail begins at ('+crop.x+', '+crop.y+') and measures '+crop.width+' × '+crop.height+' original pixels. Coordinates start at (0, 0) in the upper left. Each source pixel fills a '+crop.scale+' × '+crop.scale+' square in the detail PNG.';
+}
+function route(){
+  const fragment=location.hash.slice(1);
+  let requested=Number(fragment)-1;
+  if(!Number.isInteger(requested)||requested<0||requested>=keys.length){
+    try{requested=keys.indexOf(decodeURIComponent(fragment))}catch{requested=-1}
+  }
+  index=Math.max(0,requested);
+  draw();
+}
+keys.forEach((key,i)=>el('choose').add(new Option((i+1)+' · '+name(key),String(i))));
+el('choose').onchange=e=>select(e.currentTarget.selectedIndex);
+el('prev').onclick=()=>select(index-1);
+el('next').onclick=()=>select(index+1);
+el('blocked').onclick=()=>select(0);
+el('controls').onclick=()=>select(keys.findIndex(k=>data.details[k].pulse));
+for(const button of document.querySelectorAll('[data-view]'))button.onclick=()=>{view=button.dataset.view;draw()};
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

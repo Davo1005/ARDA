@@ -27,6 +27,27 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Glint checks
+
+Use the [two-build setup](#pinwheel-checks) and [Prismline prerequisites](#prismline-checks). Publish Crossgrain (`a9dccaaf`) in `.local-check/old` and Glint in `.local-check/review` on independent scratch databases. The atlas uses a third build of the game from 18 December (`568ef297824f85b71237c122e7ae01049af31a8b`) for its historical plates. Only start that build to recapture the photographs. Keep the checkout, browser and image encoding stable when comparing hashes.
+
+```powershell
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/glint-review'
+$ledger = 'game/verification/arda-worlds/glint/atlas.json'
+New-Item -ItemType Directory $report | Out-Null
+python -B -X utf8 game/qa/glint_atlas_check.py $new $ledger "$report/atlas"
+python -B -X utf8 game/qa/glint_landings.py $new $ledger "$report/landings.json"
+python -B -X utf8 game/qa/glint_poses.py $new "$report/poses.json"
+python -B -X utf8 game/qa/glint_visibility.py $new "$report/poses.json" "$report/motion"
+node game/qa/ParallaxArrivals/glint.mjs .local-check/review "$report/poses.json" "$report/motion/sealed/glint-sight.json" "$report/glint-rays.json"
+python -B -X utf8 game/qa/glint_art.py $new "$report/poses.json" "$report/art"
+Copy-Item game/verification/arda-worlds/glint/art/index.html "$report/art/index.html"
+python -B -X utf8 game/qa/glint_gallery_check.py "$report/art"
+```
+
+To reproduce the plates with the historical server on 6105, run `python -B -X utf8 game/qa/glint_capture.py http://127.0.0.1:6105 $new "$report/photos"`. The command writes `atlas.json` and a `sectors` folder with 144 WebPs and `views.js`. For a new release, keep matching historical plates when updating a scene. Review both sides at the same coordinates. Copy approved assets to `game/work/full-game/PrismYard.Server/wwwroot/assets/sector-atlas`, preserve the old report, and record a new ledger. Republish before checking the served bytes. The [Glint report](../game/verification/arda-worlds/glint/README.md) includes the controls and measurement limits.
+
 ### Crossgrain checks
 
 Use the [two-build setup](#pinwheel-checks) with Prismline (`7baf421d`) in `.local-check/old` and Crossgrain in `.local-check/review`, with separate scratch databases. Follow the [Prismline prerequisites](#prismline-checks). Start each publication on the appropriate local port. Use a fresh output folder.

@@ -1328,11 +1328,18 @@ Rendering and gameplay QA restored both clear views in the [Opal comparison](../
 
 Rendering and QA moved static camera triangles and projected corners into reusable buffers. The [eight-pose replay and 52 pairs](../../game/verification/arda-worlds/crossgrain/index.html) compare moving and parked cameras in both test orders. All 1,648 full-frame pairs preserve the colour and depth buffers, including the 24- and 34-pixel views. Rechecked both approaches on all 24 maps and all 3,456 opening races. [Measurements and limits](../../game/verification/arda-worlds/crossgrain/README.md).
 
+### Glint · Sector atlas and OPAL-BLOCKED
+
+[Open the atlas report](../../game/verification/arda-worlds/glint/README.md). Explore now compares three fixed views per sector across all 24 worlds. Each view leads back into the scene. Both screen sizes passed all 72 pairs. The desktop test also returned to a magnified origin from every angle. Crossgrain routes, cover and map identities stay in place.
+
+OPAL-BLOCKED closed. [The 13 views](../../game/verification/arda-worlds/glint/art/index.html) distinguish the eleven hidden torsos from two exposed controls. All 25 visible WebGL samples on blocked views came from equipment. None passed through opaque surfaces. Keep the signed shots.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| OPAL-BLOCKED | Gameplay QA · Rendering | Isolate the one WebGL-only pixel from C4 opposite A4 at BA tick 342 and the ten older blocked controls in [the sight report](../../game/verification/arda-worlds/prismline/motion/prismline-sight.json). Compare body, equipment, light and shadow separately before any adjustment. Keep every original blocked shot. |
+| GARDENS-TRAY | Environment art · Level design · QA | Follow [Rain Gardens’ missing tray](../../game/verification/arda-worlds/glint/atlas/1120-rain-gardens-machine.jpg) from the AI panel to the crew side. Match the amber slot to a physical tray tucked under the canvas. Distinguish damp fabric, sprouts and the tray rim at 1× on both renderers. Keep [the handwheel and eight outlets](../../game/verification/arda-worlds/dripline/README.md), both exits and C4/A6 cover. Compare all three atlas angles, bot routes, firing lines and frame times before and after. |
+| OPAL-SEAMS | Rendering · Gameplay QA | Inspect the [22 samples](../../game/verification/arda-worlds/glint/native/glint-rays.json) that clear opaque mesh inside simplified cover boxes. Recheck panels 27, 29 and 30 while strafing at multiple scales. Only adjust if the discrepancy affects play. Preserve the two visible controls and eleven blocked shots. |
 | OPAL-HANDSET | Rendering · QA | Test [the two markers](../../game/verification/arda-worlds/kitewire/index.html#controls) on a physical phone at 37 m, then approach the posts. Record colour identification separately from hole counting. Verify the portrait controls and reduced motion. |
 | LIFT-LANTERN-DEVICE | Rendering · QA | On a physical handset, check whether the new stripes communicate the 44 cm footprint. Use [ticks 28 and 36–39](../../game/verification/arda-worlds/wickglass/README.md) and test the 1,799 outer contacts separately from A3. Keep all four interceptions and revisit the reverse clinic timing. |
 | SALT-FRAMES | Rendering · QA | In the six [Salt inspection views](../../game/verification/arda-worlds/brinefold/README.md#controls-and-performance), p95 rose 0.6–1.2 ms. Recheck on a physical handset and a quiet desktop, including the swivel past both drawer ends. Compare the renderer settings separately from the two map revisions. Keep the 746 corrected silhouettes and the deck clue visible. |

@@ -7,6 +7,7 @@
   <title>ARDA — Room lobby</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="yard.css">
+  <link rel="stylesheet" href="sector-atlas.css">
   <link rel="stylesheet" href="loadout-hud.css">
   <link rel="stylesheet" href="assets/loadout/ui/hud-art.css">
   <link rel="stylesheet" href="zone-hud.css">
@@ -466,6 +467,7 @@
     <section id="field-journal" tabindex="0" aria-label="Field journal" hidden>
       <div class="journal-header">
         <p id="journal-instruction">Reach each place on foot to collect its stamp.</p>
+        <button id="journal-atlas-open" type="button" class="dark-button" aria-controls="sector-atlas" aria-haspopup="dialog">Sector atlas</button>
         <label>Show <select id="journal-filter">
           <option value="all">All places</option>
           <option value="walks">Guided walks</option>
@@ -492,6 +494,42 @@
         <p id="journal-pin-status" role="status"></p>
       </div>
     </section>
+    <dialog id="sector-atlas" aria-labelledby="atlas-title">
+      <header class="atlas-strip">
+        <h2 id="atlas-title">Sector atlas</h2>
+        <span id="atlas-count"></span>
+        <button class="dark-button" id="atlas-close" type="button" aria-label="Close sector atlas" autofocus>×</button>
+      </header>
+      <div class="atlas-strip atlas-route">
+        <button class="dark-button" id="atlas-prev" type="button" aria-label="Previous sector">←</button>
+        <select id="atlas-world" aria-label="Sector"></select>
+        <button class="dark-button" id="atlas-next" type="button" aria-label="Next sector">→</button>
+        <div role="group" aria-label="Viewpoint" class="atlas-buttons">
+          <button id="atlas-front" type="button">Front line</button>
+          <button id="atlas-crew" type="button">Crew</button>
+          <button id="atlas-machine" type="button">AI</button>
+        </div>
+      </div>
+      <div class="atlas-photo" id="atlas-photo">
+        <img id="atlas-new" width="960" height="540" alt="">
+        <img id="atlas-old" width="960" height="540" alt="">
+        <div class="atlas-divider" aria-hidden="true"></div>
+        <input type="range" id="atlas-range" min="0" max="100" value="50" aria-label="Compare then and now" aria-describedby="atlas-help">
+        <span id="atlas-status" role="status" hidden></span>
+      </div>
+      <div class="atlas-strip atlas-tools">
+        <div role="group" aria-label="Photo comparison" class="atlas-buttons">
+          <button id="atlas-then" type="button">Then</button>
+          <button id="atlas-split" type="button">Split</button>
+          <button id="atlas-now" type="button">Now</button>
+        </div>
+        <span id="atlas-help">Drag the divider or use the arrow keys.</span>
+      </div>
+      <footer class="atlas-strip">
+        <p id="atlas-note" aria-live="polite"></p>
+        <button id="atlas-visit" type="button">Visit view ↗</button>
+      </footer>
+    </dialog>
     <dialog id="postcard-preview" aria-labelledby="postcard-preview-label">
       <div class="postcard-preview-bar">
         <h2 id="postcard-preview-label"></h2>

@@ -1,0 +1,55 @@
+#journal-atlas-open { display:inline-flex; align-items:center; gap:8px; padding:7px 12px; min-height:40px; color:var(--cyan); font-weight:700; }
+#journal-atlas-open::before { content:""; width:16px; height:12px; border:1px solid currentColor; background:linear-gradient(90deg,currentColor 45%,transparent 45%); }
+@media(max-width:460px) {
+  #field-journal .journal-header { column-gap:4px; }
+  #journal-atlas-open { min-height:44px; padding-inline:6px; font-size:13px; }
+  #journal-atlas-open::before { display:none; }
+}
+
+#sector-atlas {
+  --gold:#ffc278; --aqua:#94ebdc; --then:50%;
+  box-sizing:border-box; width:min(950px,96vw); max-width:none; max-height:96dvh;
+  padding:16px 20px; overflow-y:auto; overscroll-behavior:contain; color:#f6f3e8;
+  background:linear-gradient(140deg,#19363a,#0e2228 65%); border:1px solid #527271;
+  border-top:3px solid var(--gold); border-radius:5px;
+}
+#sector-atlas::backdrop { background:#070f15db; }
+#sector-atlas .atlas-strip { display:flex; align-items:center; gap:10px; }
+#sector-atlas h2 { margin:0; color:var(--gold); font:700 14px/1.3 var(--mono); text-transform:uppercase; letter-spacing:.11em; }
+#atlas-count { font:14px var(--mono); color:var(--aqua); }
+#sector-atlas :is(select,button) { min-width:42px; min-height:42px; margin:0; border:1px solid #5e7b7a; border-radius:4px; background:#102328; color:inherit; padding:5px 13px; font-size:15px; line-height:1.3; }
+#sector-atlas button:hover { border-color:var(--aqua); }
+#sector-atlas #atlas-close { margin-left:auto; font-size:24px; }
+#sector-atlas #atlas-world { flex:1; font-size:19px; font-weight:700; }
+#sector-atlas .atlas-route { margin:10px 0 14px; }
+.atlas-buttons { display:flex; gap:4px; }
+#sector-atlas button[aria-pressed="true"] { background:var(--aqua); color:#0c2c30; border-color:transparent; font-weight:700; }
+.atlas-photo { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:16/9; background:#071819; margin:auto; width:min(100%,92.44dvh); max-width:100%; }
+.atlas-photo img { display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; object-fit:fill; }
+#atlas-old { clip-path:inset(0 calc(100% - var(--then)) 0 0); }
+.atlas-divider { position:absolute; inset-block:0; left:var(--then); width:2px; background:#fff7db; box-shadow:0 0 5px #172625; pointer-events:none; }
+.atlas-divider::after { content:"‹  ›"; text-align:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border:2px solid #fff7db; background:#0e2228; font:700 22px/34px var(--mono); width:38px; height:38px; border-radius:50%; }
+#atlas-range { position:absolute; inset:0; opacity:0; border:0; width:100%; height:100%; margin:0; padding:0; cursor:ew-resize; touch-action:pan-y; }
+.atlas-photo:has(:focus-visible) { outline:3px solid var(--aqua); outline-offset:2px; }
+.atlas-photo:is(.atlas-loading,.atlas-whole) .atlas-divider,.atlas-photo.atlas-loading img { visibility:hidden; }
+#atlas-status { position:absolute; inset:0; display:grid; place-items:center; text-align:center; color:#deede9; }
+#sector-atlas .atlas-tools { padding:10px 0; border-bottom:1px solid #365356; }
+#atlas-help { margin-left:auto; color:#b8cfce; font-size:14px; }
+#sector-atlas footer { padding-top:12px; justify-content:space-between; }
+#atlas-note { margin:0; max-width:70ch; font-size:15px; line-height:1.4; color:#e4eeeb; }
+#atlas-note strong { display:block; color:var(--gold); font-size:17px; }
+#sector-atlas #atlas-visit { flex:none; font-weight:700; border:0; color:#24221a; background:var(--gold); padding-inline:20px; }
+@media(max-width:730px) {
+  #sector-atlas { padding:9px 11px 13px; }
+  #sector-atlas .atlas-strip { gap:6px; }
+  #sector-atlas .atlas-route { flex-wrap:wrap; margin-block:7px; }
+  #sector-atlas .atlas-buttons { width:100%; }
+  #sector-atlas .atlas-buttons button { flex:1; white-space:nowrap; }
+  #sector-atlas :is(button,select) { padding:4px 7px; font-size:14px; min-height:44px; }
+  #sector-atlas #atlas-world { font-size:16px; }
+  #sector-atlas :is(footer,.atlas-tools) { flex-wrap:wrap; padding-block:7px; }
+  #atlas-help { display:none; }
+  #atlas-note { font-size:14px; }
+  #sector-atlas #atlas-visit { width:100%; }
+}
+@media(max-height:490px) { .atlas-photo { max-height:none; width:min(100%,105dvh); } }
