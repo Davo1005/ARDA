@@ -32,6 +32,18 @@ See the [1280 crop](marks/crop-30-webgl-1280-ab-a8-aim-42.jpg) and [all six mode
 - Both movement policies retained all 86,116 clear segments out of 141,594 each. The bench intersects 84 segments that were already blocked. In each policy, 135 blocked segments still miss the visible geometry. [The recorded entry and exit coordinates](native/opal-edges.json) isolate 69 at cover 27 and 40 at cover 23. Start with 27. Keep clear lines, routes and the one-tick openings intact.
 - Across 24 maps, [286 directed walks](paths.json) match over 196,788 frames. The [22 guided walks](walks.json) match over 9,002 camera frames. All 3,456 opening races across ten files match. [Background audio and footsteps](audio.json) start off and follow the player’s choices.
 
+## Next experiment at cover 27
+
+An [offline model](native/corners.json) places three vertical strips between 1.14 and 1.28 m on the existing faces at z = −10.125 and −10.875. A 10 mm strip intersects 47 of the 69 unexplained stops, 15 mm reaches 64 and 20 mm reaches all 69. Both policies retain 86,116 clear lines each. The game still renders the original corners. A visual prototype needs to check actor silhouettes and the 66 other residuals.
+
+| X and Z corner (metres) | Recorded stops | Check at 60 Hz |
+| --- | ---: | --- |
+| 6.8, −10.125 | 12 | C3/A6 BA, tick 236 |
+| 9.2, −10.875 | 35 | C6/A1 AB, tick 548 |
+| 9.2, −10.125 | 22 | C4/A8 AB, tick 403 |
+
+The separate blocked C6/A7 probe at tick 388 crosses cover 26. That pair has an opening for one tick at 389. Reproduce the corner trial from the repository root with `node game/qa/ParallaxArrivals/opal_corners.mjs game/verification/arda-worlds/kitewire/native`.
+
 ## Timing and reproduction
 
 The 129-frame High replay had p95 of 1.4 → 1.4 ms [initially](art-replay.json), 1.6 → 1.5 ms [on repeat](art-late.json) and 1.5 → 1.6 ms [over five rounds](quiet.json). [Batching](performance.json) also covers Balanced and Low. The paired frames retained actor IDs, both actor masks and static alpha.
