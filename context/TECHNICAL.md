@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Reedwax checks
+
+For the [Coalclay release](../game/verification/arda-worlds/reedwax/README.md) run `python -B game/qa/reedwax_smoke.py` from the checkout. Add `--url http://127.0.0.1:5081` after starting the game. The standard-library test verifies the catalog, published script, pictures, actor checks, camera stops, controls and release evidence. Open [the comparison](../game/verification/arda-worlds/reedwax/index.html) from disk. The toolbar changes the in-game stance and zoom. The 5× control enlarges the saved raster.
+
+[Room timing](../game/verification/arda-worlds/reedwax/checks/rooms.md) is sensitive to the host clock. Use the same interval sequence before comparing Gun Game impacts. All 46 schedules agreed across the four server and web combinations. The [sign timing](../game/verification/arda-worlds/reedwax/gate/README.md) separates each sign from an identical scene rebuild and reverses the load order. At 640 × 360 the Canvas median is still 25.10 ms. Repeat direction recognition and frame pacing on physical hardware.
+
 ### Loomshade checks
 
 Run `python -B game/qa/loomshade_smoke.py` in this release with Python alone. Add `--url http://127.0.0.1:5081` to compare the running server. [Replay instructions](../game/verification/arda-worlds/loomshade/README.md) include the two publications and detailed checks. Only `assets/worlds/opal-viaduct/kitewire.js` changed in the game. Opal revision `9e06b4059aeb99192e3001b2380a887905df6d7c54c91d6580ac994bf7b76c80` leaves all static geometry and all 144 atlas pictures intact.

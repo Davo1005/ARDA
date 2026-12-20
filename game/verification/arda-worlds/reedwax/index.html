@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Բրուտների դարպասը · ARDA</title>
+  <link rel="stylesheet" href="reedwax.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <rect x="1" y="4" width="32" height="28" rx="7" fill="#102f35" stroke="#efa451" stroke-width="2"/>
+    <path d="M7 13 Q17 4 27 13 Q17 21 7 13" fill="#63afbc"/>
+    <path d="M12 19 22 7M10 22l4 5m1-5 4 5m1-5 4 5" stroke="#ffe8ab" stroke-width="2"/>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="signal">Ցուցանակները</button>
+    <button data-page="play">Երթուղին</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="cabinet">
+    <section class="settings">
+      <label>Կադր<select id="eye"></select></label>
+      <label>Էկրան<select id="mode"></select></label>
+      <label>Դիրք և խոշորացում<select id="stance"></select></label>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Տեսարանը թարմացումից հետո"><img id="before" alt="Տեսարանը թարմացումից առաջ"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="20" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 5×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small id="firstLabel"></small><strong id="markers"></strong></div>
+        <div><small id="secondLabel"></small><strong id="pixels"></strong></div>
+        <div><small id="thirdLabel"></small><strong id="pulse"></strong></div>
+      </div>
+    </section>
+  </article>
+  <footer><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a href="http://127.0.0.1:5081/?world=gyumri">Բացել Coalclay-ը խաղում ↗</a></footer>
+</main>
+<script src="samples.js"></script>
+<script src="reedwax.js"></script>
+</body>
+</html>

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Reedwax · keep the gatehouse silhouettes
+
+The potters reuse two machine plates. Give the arrow more area inside each rim and repair the cut beneath it with three copper staples. Keep the yard and ramp signs 1.29–2.33 m above the lane. A [lowered control](../game/verification/arda-worlds/reedwax/routes/README.md) blocked eight successful shots. The wider marks gained strong pixels in every measured gate view without moving the wall, cover or either clue. Preserve the original card and tile sequence.
+
+Keep both [Salt Archive forecasts](../game/verification/arda-worlds/reedwax/salt/README.md) private. A wider projected gap catches more encounters but still leaves 72 overlaps in each order. The gold oval on the [Coil Market letter](../game/verification/arda-worlds/reedwax/wax/README.md) retains both arms at every tested offset, but its tip flattens at eight offsets under smoothing. Neither experiment changes the shipped game.
+
 ### Loomshade · show the diversion after the crew recognises the star
 
 The final Opal Viaduct clue says that the watch lens follows the kite. The original red eye looked the same on successful and failed pulls. Only the correct answer should turn the eye and light the space to the spar. Keep the kite, puzzle, pennants, camera, saved audio choices and reduced-motion behaviour intact. [Compare the seven moments](../game/verification/arda-worlds/loomshade/index.html).

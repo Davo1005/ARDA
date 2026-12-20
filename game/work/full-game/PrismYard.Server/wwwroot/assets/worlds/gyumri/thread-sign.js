@@ -24,7 +24,7 @@ function plaque(wall,side){
     const vane=(t,w,d)=>[-.61+dx*t-w*dy/n,-.205+dy*t+w*dx/n,d];
     p.patch(copper,[vane(.03,0,4),vane(.62,-.076,4),vane(.84,-.055,4),
       vane(1,0,4),vane(.68,.094,4)]);
-    p.patch(ivory,[vane(.05,0,5),vane(.68,-.032,5),vane(.91,0,5),vane(.58,.019,5)]);
+    p.patch(ivory,[vane(.05,0,5),vane(.68,-.042,5),vane(.91,0,5),vane(.58,.03,5)]);
   }
   p.disk(gold,-.61,-.24,5.5,.103,8);
   p.disk(ink,-.61,-.24,6.6,.042,6);
@@ -36,10 +36,28 @@ function plaque(wall,side){
   p.patch("eastwindFault",[[.415,.055,4],[.455,.22,4],[.706,.36,4],[.556,.075,4]]);
   p.patch(ivory,[[.572,.04,5],[.697,.224,5],[.926,.272,5],[.746,.119,5]]);
 
-  // Three short stitches identify the potters' mend in either direction.
-  for(const u of [-.167,0,.167])p.brace(copper,u-.046,-.276,u+.046,-.184,.052,4);
-  p.rect(ivory,side*.074,.068,4,.255,.065);
-  p.patch(ivory,[[-side*.218,.068,4],[-side*.028,-.059,4],[-side*.028,.195,4]]);
+  // A salvaged machine seal. The potters cut the blue eye at the join
+  // and laced the broken clay back together below the direction arrow.
+  for(const s of [-1,1]){
+    const stamp=(x,y)=>[s*x,.325+y,4];
+    p.patch("rkJaw",[stamp(.018,.082),stamp(.112,.063),stamp(.221,0),
+      stamp(.112,-.063),stamp(.018,-.082)]);
+    p.brace("rkJaw",s*.242,.325,s*.31,.325,.025,4);
+  }
+  p.disk(ink,0,.325,5,.067,10);
+  p.disk("eastwindIce",0,.325,5.7,.032,8);
+  p.brace("rkNick",-.068,.217,.071,.432,.041,6.4);
+
+  // Copper staples bridge a dark fissure. Small pale caps catch the light.
+  p.rect("rkCut",0,-.25,3.4,.51,.055);
+  for(const u of [-.169,0,.169]){
+    p.brace(copper,u-.05,-.317,u+.05,-.183,.076,4.4);
+    p.brace("rkNick",u-.015,-.271,u+.05,-.183,.076,5.6);
+  }
+  // Scale the head and shaft together. The face toward the yard points
+  // to the key, the opposite face to the bowl over the ramp.
+  p.rect(ivory,side*.084,.018,4,.266,.094);
+  p.patch(ivory,[[-side*.25,.018,4],[-side*.049,-.135,4],[-side*.049,.171,4]]);
   return m;
 }
 
