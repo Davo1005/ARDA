@@ -26,9 +26,11 @@ function paint(m){
 function shore({shape,rect,disk,line}){
   const cut=(c,d,p,t)=>shape(c,d,[p+t,p],[380-p-t,p],[380-p,p+t],[380-p,220-p-t],
     [380-p-t,220-p],[p+t,220-p],[p,220-p-t],[p,p+t]);
-  cut(night,0,0,14);
-  cut(amber,1,3,12);
+  // Draw the inset first so depth can reject the two hidden backing layers.
+  // Keep the finer overlapping marks in their painted order.
   cut(sea,2,5,11);
+  cut(amber,1,3,12);
+  cut(night,0,0,14);
   // Morning through the courtyard grille. The lower edge follows the roofs.
   disk(honey,3,76,133,64,30);
   disk(amber,4,76,133,59,30);

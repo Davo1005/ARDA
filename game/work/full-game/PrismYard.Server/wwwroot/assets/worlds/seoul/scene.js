@@ -1,3 +1,4 @@
+import {kilnmark} from "./kilnmark.js";
 import {seedVault,vaultEdge} from "./slipcase.js";
 import {kilnPost,paperShuttle} from "./shuttle.js";
 import {withSeedTrays} from "./seed-trays.js";
@@ -207,6 +208,7 @@ buildPineHanok(section("pine-hanok"), roof, layout);
 
 buildGlazeStudio(section("moon-jar-studio"), layout, roof);
 
+parts.push(...kilnmark());
 const cityWithoutStreetDetail = {
   kilnPost, paperShuttle, seedVault, vaultEdge,
   explorePlace:glazeVisit, viewFaces:glazeLighting,

@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Kilnmark checks
+
+[Release](../game/verification/arda-worlds/kilnmark/release.json) follows Fifthnote `4574ced4`. Only Glaze Circuit `d20b92ca` and Resonance `25e168cf` changed. Both ports matched 1,124 served files each and both guided walks replayed after a reload on keyboard and portrait touch emulation. All 144 atlas images match the [pose manifest](../game/verification/arda-worlds/kilnmark/atlas.json).
+
+[Reproduction](../game/verification/arda-worlds/kilnmark/README.md) uses `game/qa/kilnmark_*` with two isolated publications. The gate median moved from 6.7 to 6.4 ms in a local 800 × 450 draw test. The return view stayed at 7.3 ms and the studio stayed at 5.3 ms across four cameras. The gate comparison restores the order of two exchanged faces before hashing all 164 oriented polygons. Studio tests keep 60,207 triangles and identify 446 added triangles in three decorations.
+
+[Navigation](../game/verification/arda-worlds/kilnmark/routes/README.md) retains the 34.38 mm minimum gap and both crouched corner retries. [Visibility](../game/verification/arda-worlds/kilnmark/checks/README.md) retains the interception on both assignments. At tick 29 the target A6 has 49 pixels and A2 has zero. Omitting the shuttle or clasp reveals 74 or six pixels respectively. Keep those diagnostic removals confined to the test. Check the frame before changing any geometry or aiming rule.
+
 ### Fifthnote checks
 
 [Five scene modules](../game/verification/arda-worlds/fifthnote/release.json) add three decorative meshes to Resonance. The studio and street use the same local scene construction in both lighting paths. All earlier triangles, 24 gameplay layouts and the three atlas photographs for the changed sector matched their references. Use the [Fifthnote atlas](../game/verification/arda-worlds/fifthnote/atlas.json) for the next refresh.

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Kilnmark · the broken bowl and the printer’s turn
+
+[Glaze Circuit](../game/verification/arda-worlds/kilnmark/index.html) uses the blue diamond, gold seam and green leaves from the existing mended bowl. The rack points into the lane, three trials sit above the bowl and a potter repairs the rejected vessel on the wall facing the courtyard. Leave the collection sequence, reward, kiln stamp, room geometry and sound choices intact. At the [Resonance gate](../game/verification/arda-worlds/kilnmark/gate/README.md) draw the three opaque fields inside out. Preserve every other overlap. Both renderers retained every reference image.
+
+The [Rime Ferry turn](../game/verification/arda-worlds/kilnmark/ferry/README.md) needs two cues. Keep the left arrow toward the wide opening. Show the next right turn from the quay. The opening between the post and paper chest looks inviting but cannot fit a player in either stance. Keep the furniture and use the printer’s island motif to relate the chart to the nursery crossing.
+
 ### Fifthnote · the score, the maker and the west gate
 
 In Resonance the four identical relay lights give way to the musician’s fifth beat. The instrument maker winds a pickup and connects it to a radio. The sailboat and instrument stencils point out the return path in both directions. Retain the original music stand, workshop fixtures, legacy key, silent defaults, doors, three guide stops and all shot rules. The signs are visual cues.
