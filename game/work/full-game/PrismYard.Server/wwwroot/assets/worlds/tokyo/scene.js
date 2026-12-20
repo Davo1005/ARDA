@@ -1,3 +1,4 @@
+import {marketMantle} from "./pinwing.js";
 import {withPostmark} from "./postmark.js";
 import plan from "../../maps/tokyo.json" with {type:"json"};
 import {withUmbrellaYard} from "./umbrella-yard.js";
@@ -24,4 +25,10 @@ const cityWithoutStreetDetail = addLanternCourt(neighborhood);
 export const ambientUrl = new URL("./station-street.wav", import.meta.url).href;
 export const entryRadioUrl = new URL("./tokyo-radio-performance.wav", import.meta.url).href;
 
-export const worldScene = withPostmark(withUmbrellaYard(withCityStreetDetail(cityWithoutStreetDetail, "tokyo"),plan));
+const streets = withPostmark(withUmbrellaYard(withCityStreetDetail(cityWithoutStreetDetail, "tokyo"),plan));
+// The high-resolution skyline replaces the initial scene after image decode.
+const dress = city => ({...city, crewOutfit:marketMantle});
+export const worldScene = dress(streets);
+if (streets.prepareBackground) {
+  worldScene.prepareBackground = async () => dress(await streets.prepareBackground());
+}

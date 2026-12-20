@@ -324,15 +324,20 @@ function compileRig(model, poseOnly=false) {
   return {joints,data};
 }
 
-const rigs = new Map();
+const baseRigs = new Map();
+const outfitRigs = new WeakMap();
 const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
-function rigFor(rival) {
+function rigFor(rival, outfit) {
+  // The same team and loadout can visit several sectors in a single tab.
+  if (outfit && !outfitRigs.has(outfit)) outfitRigs.set(outfit,new Map());
+  const rigs=outfit ? outfitRigs.get(outfit) : baseRigs;
   const id=rival.modelId ?? rival.model ?? "fitter";
   const skinId=skinForPlayerDevice(rival);
   const pose=echoPoseForPlayer(rival,reducedMotion?.matches?0:Date.now());
   const key=[id,rival.team,rival.activeSlot ?? 0,skinId,pose,Boolean(rival.echoTarget)].join("/");
   if (!rigs.has(key)) {
-    const model=equipAvatar(getAvatarModel(id,rival.team),rival.activeSlot,skinId,pose);
+    const avatar=getAvatarModel(id,rival.team);
+    const model=equipAvatar(outfit ? outfit(avatar) : avatar,rival.activeSlot,skinId,pose);
     // The lit border surrounds the original team symbol on both sides of the vest.
     const materials={...model.materials};
     if (rival.echoTarget) {
@@ -507,7 +512,7 @@ export class MechanicRenderer {
     for(const rival of players){
       if(rival.id===player.id)continue;
       gl.uniform1f(this.exposureGain,deviceExposure(rival,this.exposure));
-      const rig=rigFor(rival);
+      const rig=rigFor(rival,this.crewOutfit);
       const matrices=poseMatrices(rival,now,rig,heightAt);
       if(!this.buffers.has(rig)){
         const buffer=gl.createBuffer();
@@ -567,6 +572,7 @@ export class SoftwareWorld {
     this.geometry=geometry.data;
     this.light=geometry.light;
     this.exposure=geometry.exposure;
+    this.crewOutfit=geometry.crewOutfit;
     this.finishes=new Map();
     for(const batch of geometry.batches)if(batch.finish)this.finishes.set(batch,batch.finish.tile);
     // Projection is synchronous. Reuse one camera triangle and one flat
@@ -836,7 +842,7 @@ export class SoftwareWorld {
     const shadows=[];
     for(const rival of players){
       if(!actorInView(rival,player,this.sin,this.cos,this.w/(2*this.f)))continue;
-      const rig=rigFor(rival);
+      const rig=rigFor(rival,this.crewOutfit);
       const matrices=poseMatrices(rival,now,rig,heightAt);
       const gain=deviceExposure(rival,this.exposure);
       for(const [i,joint] of rig.joints.entries()){

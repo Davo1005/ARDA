@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Pinwing · the courier’s shoulders
+
+Environment and Rendering extended the kingfisher motif from the press to both teams’ rain capes in Coil Market. Use the normal depth-tested torso mesh. An indicator could reveal a concealed rival. Keep the 450 mm target radius and all cover. In [paired movement](../game/verification/arda-worlds/pinwing/motion/README.md), 36 of the 38 previously concealed offsets now expose the rival. Two crouched kitchen views remain hidden. Fifteen blocked centre views show more cloth. The native recipient still determines damage.
+
+Navigation retained the shipping layout. [All 35 depth trials](../game/verification/arda-worlds/pinwing/routes/README.md) kept the measured routes, yet the widest permitted faces still leave C8 exposed. Test a lateral step next. QA verified the default audio state, both teams, saved routes and [all 24 maps](../game/verification/arda-worlds/pinwing/checks/README.md). The next art review follows the feather marks back to Coalclay.
+
 ### Inkflight · the letter in the drying room
 
 Give the printed sheets above the press a story that can be read from either door. The numbered marks lead from the automatic inspection eye to the envelope arriving on the far bank. Opposite the press the kingfisher follows a pilot's signal across the beam. Keep the two exits, the open street, the clamps, the press and the checkpoint sequence. This is an optional stop for people who leave the marked walk.

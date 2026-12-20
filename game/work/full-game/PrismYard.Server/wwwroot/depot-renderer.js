@@ -104,7 +104,7 @@ export function worldTriangles(scene,world) {
     return {first,count:group.length/8,finish:finishes[index],emissive:index===glowGroup,decal:index===decalGroup,x:(left+right)/2,z:(near+far)/2,
       radiusX:(right-left)/2,radiusZ:(far-near)/2};
   });
-  return {data,batches,normalData,light,exposure};
+  return {data,batches,normalData,light,exposure,crewOutfit:scene.crewOutfit};
 }
 
 // Preserve triangle order for coplanar decals. Large materials can span several
@@ -370,6 +370,7 @@ export class DepotRenderer {
     this.worldTiles.clear();
     const geometry=worldTriangles(scene,world);
     this.mechanics.exposure=geometry.exposure;
+    this.mechanics.crewOutfit=geometry.crewOutfit;
     this.count=geometry.data.length/8;
     this.batches=cameraBatches(geometry);
     // Disjoint visible ranges reuse these two lists for every material and frame.

@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Pinwing checks
+
+Coil Market supplies `marketMantle` as `scene.crewOutfit` on both the initial scene and the scene returned by `prepareBackground()`. WebGL and Canvas receive the same function from `worldTriangles`. The renderer caches each outfit separately by function identity. The market clones the torso mesh before loading the vest. Base rigs and the pulse calculation share their original joints. Check a market → Switchyard → market round trip in one tab with the same team, model, skin and slot. A rig probe outside the draw loop must pass the prepared scene’s outfit to `rigFor` when measuring these sleeves.
+
+[Reproduction](../game/verification/arda-worlds/pinwing/README.md) covers both publications. Shared renderer hashes renew all 24 map revisions. Only Coil Market supplies an outfit. The 72 current atlas views agreed across both builds. The older Salt Archive machine plate differs from both recaptures and stays in the atlas. Body counts, contact with posed triangles and the native damage recipient are separate checks. See [door turns](../game/verification/arda-worlds/pinwing/motion/README.md) and [the real peak reaction](../game/verification/arda-worlds/pinwing/routes/README.md).
+
 ### Inkflight checks
 
 Only the print workshop in Coil Market changes. `assets/worlds/tokyo/market-district-art.js` calls `inkflight.js` at the original press and wall anchors. Five old marks become individually registered illustrations. The long print projects less than 14 mm from the plaster below the south sill. All other static geometry, 200 retained workshop faces and the packed sun shadow match Leafpress. The 31 cm service gap remains.
