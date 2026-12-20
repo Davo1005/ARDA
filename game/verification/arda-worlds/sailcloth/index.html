@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Առագաստի գաղտնիքը · ARDA</title>
+<link rel="stylesheet" href="review.css">
+<header><div class="bar">
+  <span class="brand"><img alt="" src="boat.svg" width="46" height="38"> ARDA <b>Spindle Quay</b></span>
+  <a class="game" href="http://127.0.0.1:5081/?world=cape-town">Բացել խաղը ↗</a>
+</div></header>
+<main>
+  <section class="lead">
+    <div><h1>Առագաստի գաղտնիքը</h1>
+    <p>ԱԲ-ի զննիչը բեռի վրա երկու առագաստ է տեսնում։ Զննիչի համար դա առագաստի կտոր է։ Նավահանգստի վարպետներն այդ նշանի տակ խմելու ջուր են անցկացնում։</p></div>
+    <div class="stamps" aria-label="Դիտել նշանները պատին">
+      <button data-mark="eye" aria-label="Դիտել զննիչը"><img alt="" src="eye.svg"></button>
+      <button data-mark="boat" aria-label="Դիտել նավակը"><img alt="" src="boat.svg"></button>
+      <button data-mark="drop" aria-label="Դիտել ջրի կաթիլը"><img alt="" src="drop.svg"></button>
+    </div>
+  </section>
+  <section class="spread">
+    <div class="pictures">
+      <div class="tools">
+        <div id="paths" role="group" aria-label="Մուտքը"><button>Նավամատույց</button><button>Շուկա</button></div>
+        <div id="modes" role="group" aria-label="Պատկերի մշակում"><button>WebGL</button><button>Canvas</button></div>
+      </div>
+      <div class="scene">
+        <img id="after" alt="Նոր տեսքը" width="960" height="540">
+        <img id="before" alt="Նախկին տեսքը" width="960" height="540">
+        <div class="divider"><span>‹ ›</span></div>
+        <input aria-label="Նախկին նկարի բաժինը" type="range" min="0" max="100" value="20" id="wipe">
+      </div>
+      <div class="tools legend"><button id="old">Նախկին</button><span>Սահեցրու գիծը</span><button id="new">Նոր</button></div>
+      <nav id="frames" aria-label="Ընտրել կադրը"></nav>
+    </div>
+    <aside>
+      <div class="tools"><button id="prev" aria-label="Նախորդ կադրը">←</button><span id="number"></span><button id="next" aria-label="Հաջորդ կադրը">→</button></div>
+      <div class="pair">
+        <figure><canvas id="left" width="320" height="300"></canvas><figcaption>Նախկին</figcaption></figure>
+        <figure><canvas id="right" width="320" height="300"></canvas><figcaption>Նոր</figcaption></figure>
+      </div>
+      <div class="copy" aria-live="polite"><h2 id="name"></h2><p id="story"></p></div>
+      <div class="meta"><span id="view"></span><a id="full" target="_blank" rel="noopener">Բացել կադրը ↗</a></div>
+    </aside>
+  </section>
+
+  <section class="cargo">
+    <a href="../../../work/full-game/PrismYard.Server/wwwroot/assets/sector-atlas/14-crew-now.webp">
+      <img alt="Նույն նշանը ջրի երեք պարկերին" src="../../../work/full-game/PrismYard.Server/wwwroot/assets/sector-atlas/14-crew-now.webp" width="960" height="540">
+    </a>
+    <div><h2>Նույն հետքը՝ երեք պարկերին</h2>
+      <p>Նայիր շուկայի մուտքի մոտ դրված պարկերին։ Ձախ առագաստն աջից բարձր է, իսկ ներքևում մի դեղին կար կա։ Այդ նույն նախշը հիմա կարող ես տեսնել կտրելու սեղանին, կարի մեքենային ու մեծ առագաստի կարկատանին։</p>
+      <p>Արհեստանոց հասնելու համար ընտրիր <strong>Explore world → Harbour walk</strong>։ Թեքահարթակի ձախ պատին հետևիր ոսկեգույն կարին։ Վերևում սլաքները տանում են դեպի մեծ առագաստը։</p>
+      <a class="print" href="Spindle-Quay.svg" download="Spindle-Quay.svg">Պահել պատի երեք նշանները · SVG ↓</a>
+    </div>
+  </section>
+  <details>
+    <summary>Բազրիքը երկու խաղացողների տեսանկյունից</summary>
+    <div class="rail">
+      <figure><img alt="Տեսքը նավամատույցից" src="sight/after/360-off-quay-rail-0-SS.webp" width="360" height="204"><figcaption>Նավամատույցից</figcaption></figure>
+      <figure><img alt="Տեսքը թեքահարթակից" src="sight/after/360-off-quay-rail-1-SS.webp" width="360" height="204"><figcaption>Թեքահարթակից</figcaption></figure>
+      <p>Այս հատվածում բազրիքն ավելի բարձր է փակում կրակի գիծը, քան երևում է նկարում։ Բոլոր ութ կրակոցները կանգնեցին բազրիքի մոտ։ Վեց դեպքում նշանառության գիծն անցնում էր ձողերի միջև։ Սա դեռ բաց խնդիր է։</p>
+    </div>
+  </details>
+  <footer><a href="README.md">Ստուգումների արդյունքներ ↗</a><a href="sight/README.md">Տեսանելիություն ↗</a><a href="routes/README.md">Երթուղիներ ↗</a></footer>
+</main>
+<script src="print.js"></script>
+<script src="review.js"></script>
+</html>

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Sailcloth · the water crew at Spindle Quay
+
+The scanner mistakes the water carriers’ twin sails for a shipment of spare canvas. Connect the [original sacks](../game/work/full-game/PrismYard.Server/wwwroot/assets/sector-atlas/14-crew-now.webp) to their maker. Standing at the cutting bench puts the sail patch above the screen. From the market the display wall hides it entirely. Repeat the pattern on the machine and the unrolled fabric, then use the blank face of the wall to show the scanner, the decoy and the fresh water. Keep the sewing tools, stitch pattern, routes and existing stories.
+
+Keep the 24 maps and shared mechanics intact. The [next cover review](../game/verification/arda-worlds/sailcloth/routes/README.md) concerns two open railings. The eastern house and western repair loft have distinct route records. Leave the eastern steering change in a private replay until both rates have been checked.
+
 ### Northreed · a return mark visible in motion
 
 Use the same 8 mm enamel height on both sides of the Cerulean Lift lamp. A single fixed view favoured the thinner 4 mm stripe. On the [61-position approach](../game/verification/arda-worlds/northreed/index.html#motion) it disappears completely in three small Canvas frames. A 6 mm stripe disappears once. The 8 mm stripe is the smallest tested height visible in all of them. Its extra coverage reduces 60 broad silhouettes compared with 36 for 4 mm. Both preserve every previously visible rival and all open paths. This is a desktop measurement. At distance, even the final stripe can appear broken.

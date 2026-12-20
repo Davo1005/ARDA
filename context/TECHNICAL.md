@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sailcloth checks
+
+[Archive and commands](../game/verification/arda-worlds/sailcloth/README.md) · baseline 1b1f2c69a798 · only cape-town changed to e3fa6aabbc20. The only runtime edit is assets/worlds/cape-town/repair-loft.js. All original 30 mesh fingerprints remain. The new decoration mesh quay-sailmakers adds 173 faces and 555 triangles. The patch follows the existing 18 cloth triangles. All 20 perimeter stitches stay clear. The SVGs derive from the captured mesh in views/print.json.
+
+Both local ports matched 1,144 served assets each and the saved 24 revisions. The fresh launch used 1,318 tracked runtime files. The 144 existing atlas images stayed byte-identical. Both layouts preserved Harbour walk and the 1.6 m loft return. Desktop Chrome with simulated touch measured a +0.15 ms paired median difference at six viewpoints overall and +1.05 ms close to the central print. Test a non-overlapping border in isolation before altering the print. At the separate Coalclay return, the wall contributed +0.300 ms versus +0.175 ms on the same-build control. The released badge retained all 100 shaft readings. No Coalclay runtime change.
+
+The western repair loft had zero contact from all 16 bot starts. The eastern loft has 16 contacts with wall 20 and 13 with wall 21. Second contacts occur 126 ticks after the first. The [rail photos](../game/verification/arda-worlds/sailcloth/sight/README.md) use actual room start positions. Reuse the same cameras, all 72 room shots and 112 clear controls.
+
 ### Northreed checks
 
 [Review](../game/verification/arda-worlds/northreed/README.md) · Bluewire b7835c1a77d1 → Cerulean Lift 87f583dd0f2c. Only assets/worlds/lisbon/fanlight.js changes at runtime. The 4 mm pilot 853b0d614296 dropped three complete Canvas frames on the [return sweep](../game/verification/arda-worlds/northreed/return/README.md). The 8 mm version retains all 61 positions in both renderers, with as few as five strong pixels in Canvas. All 144 atlas photos match. Repeat on a physical phone if available. Desktop checks used emulated touch.

@@ -1,4 +1,5 @@
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
+import {panel} from "../../depot/panel.js";
 
 const visit={name:"Quay Sail Loft",x:-19,z:-31.4,yaw:0};
 const palette={
@@ -198,7 +199,172 @@ function paintedSign(m){
   strut(m,brass,[x-.72,2.54,z-.047],[x+.85,2.54,z-.047],.047);
 }
 
-function sailExhibit(m){
+// The dock scanner reads a tall mainsail, a short jib and an ochre line.
+// Use the sack's proportions on the sail, the cutting pattern and the signs.
+const navy="scInk",teal="scDeep",blue="scBay",mint="scFoam",gold="scYarn",
+  ivory="scLinen",orange="scCopper",red="scSignal",shadow="scShade";
+const printColours={
+  [navy]:"#081c33",[teal]:"#07516a",[blue]:"#0a9cbb",[mint]:"#8ff7df",
+  [gold]:"#ffc248",[ivory]:"#fff6d2",[orange]:"#e58431",[red]:"#ff514c",
+  [shadow]:"#862337"
+};
+
+function twinSails(p,cloth,x,y,z,r){
+  const at=(u,v)=>[x+u*r,y+v*r,z];
+  p.patch(cloth,[at(-.46,-.21),at(-.064,.43),at(-.064,-.21)]);
+  p.patch(cloth,[at(.063,-.21),at(.063,.262),at(.46,-.21)]);
+  p.rect(gold,x,y-.314*r,z,.87*r,.077*r);
+}
+
+// Clip each piece to the original cloth triangles. Interpolate depth from
+// their edges so the embroidery bends over the existing repair at every seam.
+function sewPatch(m,patchPoint){
+  const side=([x,y],[u,v],[s,t])=>(u-x)*(t-y)-(v-y)*(s-x);
+  const cells=[];
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+    const a=patchPoint(i/3,j/3),b=patchPoint((i+1)/3,j/3);
+    const c=patchPoint((i+1)/3,(j+1)/3),d=patchPoint(i/3,(j+1)/3);
+    cells.push([a,b,c],[a,c,d]);
+  }
+  function piece(material,pattern){
+    for(const [a,b,c] of cells){
+      let points=pattern;
+      for(const [start,end] of [[a,b],[b,c],[c,a]]){
+        const inside=[];
+        for(let i=0;i<points.length;i++){
+          const p=points[i],q=points[(i+1)%points.length];
+          const s=side(start,end,p),t=side(start,end,q);
+          if(s>=0)inside.push(p);
+          if((s<0)!==(t<0))inside.push(p.map((v,k)=>v+(q[k]-v)*s/(s-t)));
+        }
+        points=inside;
+      }
+      if(points.length<3)continue;
+      const area=side(a,b,c);
+      const project=([x,y,h])=>{
+        const u=side(c,a,[x,y])/area,v=side(a,b,[x,y])/area;
+        return [x,y,a[2]+u*(b[2]-a[2])+v*(c[2]-a[2])-h];
+      };
+      if(side(points[0],points[1],points[2])>0)points.reverse();
+      face(m,material,points.map(project));
+    }
+  }
+  const cloth={patch:piece,rect:(mat,x,y,z,w,h)=>piece(mat,[
+    [x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z]
+  ])};
+  twinSails(cloth,ivory,-16.25,4.347,.004,.405);
+  // Folded hems on the two different cuts. Leave the white edge stitches free.
+  piece("loft-buff",[[-16.431,4.266,.0056],[-16.279,4.510,.0056],[-16.378,4.266,.0056]]);
+  piece("loft-buff",[[-16.221,4.267,.0056],[-16.221,4.440,.0056],[-16.186,4.267,.0056]]);
+  for(let i=0;i<5;i++)cloth.rect(mint,-16.39+i*.07,4.178,.004,.037,.008);
+}
+
+function cuttingPattern(m,b){
+  // The stencil lies between the chalk dashes and the roll.
+  const cloth=panel(m,([u,v,d])=>[b.x+.682+u,b.h+.019+d*.00065,b.z+.023+v],1);
+  cloth.rect(navy,0,0,0,.505,.261);
+  cloth.rect(teal,0,0,1,.481,.238);
+  twinSails(cloth,ivory,0,-.008,2,.272);
+  for(const side of [-1,1]){
+    for(let i=-1;i<=1;i++)cloth.rect(gold,side*.208,i*.066,2,.011,.039);
+    cloth.brace("loft-buff",side*.165,.13,side*.20,.084,.042,3);
+  }
+  // A brass inlay follows the slope of the cast arm.
+  const plate=panel(m,([u,v,d])=>[b.x-.408+u,b.h+.525+v-u*.0222,b.z-.149-d*.0008],-1);
+  plate.rect(orange,0,0,0,.336,.078);
+  plate.rect(navy,0,0,1,.315,.065);
+  twinSails(plate,ivory,0,-.002,2,.073);
+  for(const s of [-1,1]){
+    plate.disk(gold,s*.139,0,2,.009,6);
+    plate.rect(gold,s*.082,0,2,.052,.008);
+  }
+}
+
+// Three prints follow the rising market ramp. Seen from the ramp, the
+// scanner is on the left. The thread passes the boat and ends at the water.
+function marketPrints(m){
+  const x0=-16.825;
+  const sign=(cx,cy)=>panel(m,([u,v,d])=>[cx-u,cy+v,-9.986+d*.00065],1);
+  const centres=[-15.59,x0,-18.06];
+  const height=x=>1.405+(-14.2-x)/3;
+  function cloth(x){
+    const p=sign(x,height(x));
+    const cut=(color,w,h,c,d)=>p.patch(color,[
+      [-w+c,-h,d],[w-c,-h,d],[w,-h+c,d],[w,h-c,d],[w-c,h,d],[-w+c,h,d],[-w,h-c,d],[-w,-h+c,d]
+    ]);
+    cut(navy,.529,.431,.087,0);
+    cut(gold,.510,.412,.079,1);
+    cut(teal,.497,.399,.072,2);
+    cut(navy,.468,.371,.058,3);
+    for(const i of [-1,1])for(const j of [-1,1]){
+      p.disk(orange,.455*i,.356*j,4,.022,8);
+      p.disk(navy,.455*i,.356*j,5,.009,6);
+    }
+    return p;
+  }
+  for(const x of centres.slice(0,-1)){
+    const p=sign(x,height(x));
+    for(let i=0;i<5;i++){
+      const u=.525+i*.041;
+      p.brace(gold,u,u/3,u+.028,(u+.028)/3,.023,2);
+    }
+  }
+  const eye=cloth(centres[0]);
+  for(const s of [-1,1]){
+    eye.rect(red,s*.372,.033,4,.026,.116);
+    for(const j of [-1,1])eye.brace(orange,s*.371,.033+j*.06,s*.30,.033+j*.14,.021,4);
+  }
+  eye.patch(shadow,[[-.35,-.285,4],[-.09,.018,4],[.09,.018,4],[.35,-.285,4]]);
+  for(const i of [-1,0,1])eye.brace(red,0,.02,i*.24,-.262,.012,5);
+  eye.patch(red,[[-.334,.066,6],[-.17,.211,6],[0,.254,6],[.17,.211,6],[.334,.066,6],[.148,-.049,6],[0,-.086,6],[-.148,-.049,6]]);
+  eye.disk(navy,0,.079,7,.137,16);
+  eye.disk(orange,0,.079,8,.094,12);
+  eye.disk(ivory,-.02,.098,9,.043,10);
+  for(let i=-2;i<=2;i++)eye.rect(i===0?ivory:gold,i*.104,-.265,6,.062,.035);
+
+  const boat=cloth(centres[1]);
+  boat.disk(teal,0,.035,4,.305,20);
+  boat.disk(orange,-.255,.188,5,.071,12);
+  boat.disk(gold,-.244,.197,6,.056,12);
+  twinSails(boat,ivory,0,.028,7,.68);
+  boat.patch(orange,[[-.263,-.212,7],[.256,-.212,7],[.182,-.26,7],[-.196,-.26,7]]);
+  for(const side of [-1,1]){
+    boat.brace(mint,side*.346,.002,side*.346,.104,.018,5);
+    for(const j of [-1,1])boat.rect(mint,side*.314,.053+j*.052,5,.078,.017);
+  }
+
+  const drop=cloth(centres[2]);
+  const water=(x,y,r,tint,d)=>{
+    drop.patch(tint,[[x,y+1.73*r,d],[x-.86*r,y+.50*r,d],[x+.86*r,y+.50*r,d]]);
+    drop.disk(tint,x,y,d+.5,r,16);
+  };
+  water(0,-.048,.214,blue,4);
+  water(.032,-.058,.166,mint,6);
+  water(.052,-.035,.138,teal,8);
+  drop.disk(ivory,-.099,.013,10,.038,8);
+  for(const s of [-1,1]){
+    drop.brace(gold,s*.27,.108,s*.32,.185,.018,7);
+    drop.brace(gold,s*.296,.028,s*.396,.07,.018,7);
+    drop.brace(gold,s*.284,-.066,s*.37,-.082,.018,7);
+  }
+  for(const p of [boat,drop])for(let i=0;i<8;i++){
+    const u=-.384+i*.096;
+    p.brace(i%2?mint:blue,u,-.307+(i%2)*.03,u+.096,-.277-(i%2)*.03,.023,10);
+  }
+}
+
+// Read left from the market ramp, toward the bench rather than the sea.
+function landingTurn(m,rail){
+  const p=panel(m,([u,v,d])=>[rail.x+rail.w/2+.001+d*.0007,rail.h-.06+v,rail.z+u],1);
+  p.rect(navy,0,0,0,.79,.099);
+  twinSails(p,ivory,.012,-.003,1,.103);
+  for(const u of [-.342,-.24,-.138]){
+    for(const v of [-.036,.036])p.brace(gold,u,0,u+.063,v,.019,1);
+  }
+  for(let i=0;i<3;i++)p.rect(mint,.142+i*.087,0,1,.052,.016);
+}
+
+function sailExhibit(m,marks){
   // Bilinear sections narrow from foot to head. Camber and the catenary
   // at the foot carry through the stripes, seams and separate repair patch.
   function point(u,v,lift=0){
@@ -242,6 +408,7 @@ function sailExhibit(m){
     const u=i/3,t=j/3,v=(i+1)/3,w=(j+1)/3;
     face(m,"loft-tab",[patchPoint(u,t),patchPoint(v,t),patchPoint(v,w),patchPoint(u,w)]);
   }
+  sewPatch(marks,patchPoint);
   for(let i=0;i<4;i++){
     const [u,v]=patch[i],[t,w]=patch[(i+1)%4];
     for(let j=0;j<5;j++){
@@ -300,7 +467,16 @@ for(let i=0;i<4;i++){
 export function applyRepairLoft(city,layout){
   const m=mesh("cape-quay-sail-loft"),anchors=new Map(layout.blocks.map(b=>[b.id,b]));
   for(const s of layout.walkSurfaces.filter(s=>s.id?.startsWith("repair-loft-")))timberDeck(m,s);
-  shell(m,anchors); paintedSign(m); quayDirections(m); sailExhibit(m); cuttingBench(m,anchors.get("repair-loft-cutting-bench"));
+  const marks=mesh("quay-sailmakers"),bench=anchors.get("repair-loft-cutting-bench");
+  marks.decoration=true;
+  shell(m,anchors); paintedSign(m); quayDirections(m); sailExhibit(m,marks); cuttingBench(m,bench);
+  marks.groups={patch:marks.faces.length};
+  cuttingPattern(marks,bench);
+  marks.groups.bench=marks.faces.length;
+  marketPrints(marks);
+  marks.groups.market=marks.faces.length;
+  landingTurn(marks,anchors.get("repair-loft-landing-west"));
+  marks.groups.turn=marks.faces.length;
   for(const x of [-19.7,-16.4])floodLamp(m,x,4.95,-14.35);
   // A life ring on the open gallery locates the little turning landing.
   ring(m,"loft-stripe",-20.30,2.19,-7.94,.31,.31,.080);
@@ -308,8 +484,9 @@ export function applyRepairLoft(city,layout){
     const a=i*Math.PI/2,point=(r,t)=>[-20.30+r*Math.cos(t),2.19+r*Math.sin(t),-7.949];
     face(m,"loft-light",[point(.31,a-.13),point(.31,a+.13),point(.23,a+.13),point(.23,a-.13)]);
   }
-  return {...city,explorePlace:visit,materials:{...city.materials,...palette},
-    meshes:[...city.meshes,m],instances:[...city.instances,instance(m.id,0,0,0)],
+  const ink=Object.fromEntries(Object.entries(printColours).map(([key,color])=>[key,{color}]));
+  return {...city,explorePlace:visit,materials:{...city.materials,...palette,...ink},
+    meshes:[...city.meshes,m,marks],instances:[...city.instances,instance(m.id,0,0,0),instance(marks.id,0,0,0)],
     viewFaces:(camera,eye,context)=>(city.viewFaces?.(camera,eye,context)??[]).concat(
       Math.abs(camera.x+18)<16 && Math.abs(camera.z+14)<17?lightPatches:[])};
 }
