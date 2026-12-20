@@ -1,4 +1,5 @@
 // Use the published scene so the cut follows the actual fittings and rotation.
+import {sub,triangle} from "./scene_segments.mjs";
 import {centreCheck} from "./spindle_centre.mjs";
 import {gunzipSync} from "node:zlib";
 import {readFileSync} from "node:fs";
@@ -11,26 +12,6 @@ const {worldScene}=await import(new URL("worlds/cape-town/scene.js",root));
 const world="cape-town", map=await json("maps/cape-town.json"), line=(await json("frontlines.json"))[world];
 const scene=dressSector(worldScene,{...map,world,blocks:[...map.blocks,...line.cover],
   walkSurfaces:[...map.walkSurfaces,...line.walkSurfaces]});
-
-const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
-const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-
-// Intersect the entire torso segment with either side of a published triangle.
-// Precompute the axes for barycentric coordinates, scaled by squared area.
-function triangle(a,b,c) {
-  const u=sub(b,a),v=sub(c,a),n=cross(u,v),offset=dot(n,a);
-  const axes=[cross(v,n),cross(n,u)], area=dot(n,n);
-  return (p,d)=>{
-    const scale=dot(n,d);
-    if(Math.abs(scale)<1e-12)return false;
-    const t=(offset-dot(n,p))/scale;
-    if(t<=0||t>=1)return false;
-    const q=[p[0]+t*d[0]-a[0],p[1]+t*d[1]-a[1],p[2]+t*d[2]-a[2]];
-    const x=dot(q,axes[0]),y=dot(q,axes[1]);
-    return x>=0&&y>=0&&x+y<=area?t:false;
-  };
-}
 
 const {x,z,h,w,d}=line.cover[1];
 const box=[[x-w/2,x+w/2],[0,h],[z-d/2,z+d/2]];
@@ -201,7 +182,7 @@ if(compare){
   const {contacts}=JSON.parse(readFileSync(prefix+"-openings.json","utf8"));
   if(process.argv.includes("--gullwing")){
     const parked=JSON.parse(readFileSync(prefix+"-parked.json","utf8"));
-    result.centre=centreCheck(scene,triangle,tracks,contacts,contact,parked);
+    result.centre=centreCheck(scene,tracks,contacts,contact,parked);
   }
   result.sweep={moving:sweep(false,tracks,contacts),held:sweep(true,tracks,contacts)};
 }

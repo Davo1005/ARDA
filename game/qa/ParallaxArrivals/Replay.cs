@@ -2,6 +2,12 @@ using System.IO.Compression;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--opal-guide", var opal, var guideFile, var opalReport])
+{
+    await OpeningRaces.GateWalk(opal, guideFile, opalReport);
+    return;
+}
+
 if (args is ["--coil-walk", var walkBuild, var walkReport])
 {
     await OpeningRaces.CoilWalk(walkBuild, walkReport);

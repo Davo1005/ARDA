@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Kitewire · A kite over the cut
+
+Use colour and shape together at [Opal Viaduct](../game/verification/arda-worlds/kitewire/index.html). A single teal ring leads to the train. Two gold bars identify the footpath. At 37 m, a 360-pixel view gives the far plate fewer than three pixels. Keep the close inspection stops and the bare east end of post 29. The [resolution comparisons](../game/verification/arda-worlds/kitewire/index.html#controls) use desktop renders.
+
+Keep the signal bench flush with the inside wall. The moving cloth, watch lens and reply flags belong to Explore only. Show the star on a successful pull and raise the flags after the player identifies it. Reduced motion uses the settled state at each step. Wrap the navigation labels when both landmarks and the sequel are present so the small portrait view keeps its height.
+
+The [line audit](../game/verification/arda-worlds/kitewire/native/kitewire-navigation.json) preserved all sampled openings. Treat the 135 existing stops without visible geometry separately. Start with the 69 on cover 27 and keep both the server collision boxes and the sightlines fixed.
+
 ### Wickglass · The night line
 
 Keep the existing lamp shaft and the collision square at Cerulean Lift. A full-width solid post changes 132 of 360 focused masks. The new foot, glass and tiled relief retain all measured character pixels. The visible shaft is still narrower than the solid volume. The [controls](../game/verification/arda-worlds/wickglass/index.html#controls) show why a teammate also needs a separate visibility check.

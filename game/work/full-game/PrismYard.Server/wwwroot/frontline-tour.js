@@ -1723,6 +1723,29 @@ export function wickglassStory(){
     choices:scenes.map(([,,,left,a,right,b])=>[{label:left,step:a},{label:right,step:b}])};
 }
 
+// The inspectors' spare kite can carry a warning over the cut rail.
+export function kitewireStory(){
+  const reel={name:"Signal bench",x:-.85,z:-6.65,yaw:-Math.PI/2,detailHeight:.19};
+  const single={name:"Rail stamp",x:-.125,z:30.55,yaw:Math.PI,detailHeight:.117};
+  const twin={name:"Path stamp",x:.9,z:-3.25,yaw:Math.PI,detailHeight:.117};
+  const dial={name:"Wind vane",x:-3.35,z:-5.9,yaw:-Math.PI/2,detailHeight:.19};
+  const bridge={name:"South span",x:14.45,z:22,yaw:Math.PI+.095,detailHeight:11.5};
+  const nodes=[
+    [reel,"The AI still signals a safe crossing. Match the twin holes on the kite reel to a post.",null,"Teal",1,"Gold",2],
+    [single,"One hole takes you back to the train. Look for a pair on a gold plate.",null,"Bench",0,"Gold",2],
+    [twin,"Two holes unlock the line. Read the vane or try the kite now.",null,"Vane",3,"Fly",4],
+    [dial,"The gold arrow shows which way the line should pull. Remember its tip.",null,"Fly",4,"Posts",0],
+    [bridge,"The watch lens is closing in. Which way did the gold arrow point?","launch","Left",5,"Right",6],
+    [bridge,"The line went slack. Check the vane or pull the other way.","stall","Vane",3,"Right",6],
+    [bridge,"The kite caught the wind. Which emblem flashes on its sail?","soar","Moon",7,"Star",8],
+    [bridge,"Trace the bright points on the red sail. The crew are waiting.","soar","Replay",6,"Star",8],
+    [bridge,"The watch lens follows the kite. Two flags mark the safe path below.","safe","Again",0,"Replay",6]
+  ];
+  return {start:"Fly signal",
+    views:nodes.map(([pose,text,kite])=>({...pose,y:0,kite,arrivalClue:pose.name+" · "+text})),
+    choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
+}
+
 export function storyOptions(story,progress){
   if(!story || (progress && progress.storyStep==null))return [];
   if(!progress)return [{label:story.start,step:0}];

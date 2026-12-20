@@ -1,3 +1,4 @@
+import {withKitewire} from "./kitewire.js";
 import {withWaypost} from "./waypost.js";
 import {withTrestle} from "./trestle.js";
 import {instance} from "../../depot/geometry.js";
@@ -22,4 +23,4 @@ function withChamber(base) {
   };
   return withArcadeFinder(withLandmark(chamber));
 }
-export const worldScene=withWaypost(withTrestle(withTracingYard(withChamber(hall),plan)),plan);
+export const worldScene=withKitewire(withWaypost(withTrestle(withTracingYard(withChamber(hall),plan)),plan));

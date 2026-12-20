@@ -27,6 +27,31 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Kitewire checks
+
+Follow the [two-build setup](#pinwheel-checks) with Wickglass (`bbe806ff`) in `.local-check/old` and Kitewire in `.local-check/review`. Use separate scratch profiles. Run the commands from the repository root with the .NET 10 SDK, Node with JSON imports, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Use a fresh report directory. The movement run creates the input files for the three camera checks.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/kitewire-review'
+$archive = 'game/verification/arda-worlds/kitewire'
+New-Item -ItemType Directory $report | Out-Null
+node game/qa/kitewire_story.mjs .local-check/old .local-check/review "$report/geometry.json"
+python -B -X utf8 game/qa/ParallaxArrivals/kitewire.py .local-check/old .local-check/review "$report/native"
+python -B -X utf8 game/qa/kitewire_marks.py $old $new "$report/marks" --nav "$report/native/sealed"
+python -B -X utf8 game/qa/kitewire_gallery.py $old $new "$report/art" --nav "$report/native/sealed"
+python -B -X utf8 game/qa/kitewire_views.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B -X utf8 game/qa/kitewire_tour_check.py $new "$report/sky"
+python -B -X utf8 game/qa/waypost_tour_check.py $new "$report/story"
+python -B -X utf8 game/qa/kitewire_flight.py $new "$report/film"
+python -B -X utf8 game/qa/kitewire_gallery_check.py $archive --output "$report/gallery.json"
+python -B -X utf8 game/qa/sidelight_timings.py $old $new "$report/inspection.json" --waypost
+python -B -X utf8 game/qa/sidelight_timings.py $new $old "$report/reverse.json" --waypost
+```
+
+Read [Kitewire results and limits](../game/verification/arda-worlds/kitewire/README.md). Retain the [entry and exit coordinates](../game/verification/arda-worlds/kitewire/native/opal-edges.json) alongside the native report. Compare static stops independently of whether a character is visible. At tick 44 part of a character is visible while the shot is blocked. Test the original ending on a 320 × 568 viewport with both landmarks, both choices and **Fly signal** visible.
+
 ### Wickglass checks
 
 Follow the [two-build setup](#pinwheel-checks) with Gullwing (`e226c905`) in `.local-check/old` and Wickglass in `.local-check/review`. Run each server with a separate scratch profile. Use the repository root, .NET 10 SDK, Chrome, Playwright, Pillow, NumPy, Python 3.10+ and Node. Create a fresh report directory each time. New route feeds depend on both publications.

@@ -108,6 +108,43 @@ function footpath(p){
   kite(p,.04,1.415,.252,9);
 }
 
+// Broad foil reflectors remain distinct from the metal case at a distance.
+// At the gate each upright carries one hole, like the ticket on the wall.
+function reflector(p,count){
+  const y=1.447;
+  if(count===1){
+    p.rect("wpInk",0,y,1,.412,.385);
+    p.disk("wpFoam",0,y,2,.179,16);
+    p.disk("wpInk",0,y,3,.088,16);
+    for(const s of [-1,1])for(const k of [-1,1]){
+      const corner=(u,v)=>[s*u,y+k*v,2];
+      p.patch("wpSurf",[corner(.193,.179),corner(.09,.179),corner(.193,.076)]);
+    }
+    return;
+  }
+  // Across the span, stacked cutouts would alternate with the backing at
+  // near-equal depth. Tile the twin foil strips on one flush face instead.
+  const d=3, pitch=.117, half=.078;
+  p.rect("wpInk",0,y,d,.078,.385);
+  for(const s of [-1,1]){
+    const x=s*pitch;
+    p.rect("wpInk",s*.2005,y,d,.011,.385);
+    for(const k of [-1,1]){
+      p.rect("wpInk",x,y+k*.1845,d,.156,.016);
+      p.rect("wpLight",x,y+k*.1545,d,.156,.044);
+      p.rect("wpAmber",x,y+k*.10525,d,.156,.0545);
+    }
+    const ring=(i,outer)=>{
+      const a=i*Math.PI/8,c=Math.cos(a),v=Math.sin(a);
+      const r=outer?half/Math.max(Math.abs(c),Math.abs(v)):.059;
+      return [x+r*c,y+r*v,d];
+    };
+    p.disk("wpInk",x,y,d,.059,16);
+    for(let i=0;i<16;i++)
+      p.patch("wpAmber",[ring(i,false),ring(i,true),ring(i+1,true),ring(i+1,false)]);
+  }
+}
+
 // dispatchScreen's short steel face is recessed to 49.25% of its length.
 // Keep every layer below the edge and leave its central slot exposed.
 function punch(m,b,count,sides=[-1,1]){
@@ -115,9 +152,7 @@ function punch(m,b,count,sides=[-1,1]){
   for(const s of sides){
     const offset=s*.4925*span;
     const p=alongX?plane(m,b.x+offset,b.z,"x",s):plane(m,b.x,b.z+offset,"z",s);
-    p.rect("wpInk",0,1.447,1,.412,.385);
-    p.rect("wpAmber",0,1.447,2,.363,.337);
-    for(let i=0;i<count;i++)p.disk("wpInk",(i-(count-1)/2)*.14,1.447,3,.05);
+    reflector(p,count);
     p.rect("wpDeep",0,.536,1,.412,.554);
     kite(p,.04,.565,.178,2);
   }

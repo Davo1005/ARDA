@@ -1312,11 +1312,16 @@ The [shutters](../../game/verification/arda-worlds/gullwing/index.html#inspect) 
 
 Environment and QA verified a [base marker and a working tram](../../game/verification/arda-worlds/wickglass/index.html) at Cerulean Lift. The foot now shows its width and the clinic route has a second entry. Both assignments retain four A3 interceptions, the same deck timings and all 11,178 sampled actor readings. [Compare the lamp and teammate separately](../../game/verification/arda-worlds/wickglass/index.html#controls). The shaft above the base remains narrower than the collision volume. The device follow-up stays open.
 
+### OPAL-DISTANCE · Kitewire
+
+The [two-tone markers](../../game/verification/arda-worlds/kitewire/index.html#controls) preserve the seven punches and the post 29 correction. At 37 m the original colours separated in 0 of 36 A8 trials. The updated colours separated in all 36. The [flight](../../game/verification/arda-worlds/kitewire/index.html) connects the markers to a nine-stop warning for the stranded crew. All 18,342 actor masks and 828 recipient checks match. The [portrait fix](../../game/verification/arda-worlds/kitewire/toolbar.json) restores the original car view to 138 px at 320 × 568 with the new action present. Physical handset checks stay open.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |
+| OPAL-EDGES | Environment · Rendering · QA | Start with the 69 [empty-looking stops at cover 27](../../game/verification/arda-worlds/kitewire/native/opal-edges.json) and then the 40 at cover 23. Compare C6/A7 ticks 388–390 before and after. Preserve the opening at 389, all 86,116 clear segments per policy, both teams’ masks, the collision boxes and post 29. |
+| OPAL-HANDSET | Rendering · QA | Test [the two markers](../../game/verification/arda-worlds/kitewire/index.html#controls) on a physical phone at 37 m, then approach the posts. Record colour identification separately from hole counting. Verify the portrait controls and reduced motion. |
 | LIFT-LANTERN-DEVICE | Rendering · QA | On a physical handset, check whether the new stripes communicate the 44 cm footprint. Use [ticks 28 and 36–39](../../game/verification/arda-worlds/wickglass/README.md) and test the 1,799 outer contacts separately from A3. Keep all four interceptions and revisit the reverse clinic timing. |
 | SALT-FRAMES | Rendering · QA | In the six [Salt inspection views](../../game/verification/arda-worlds/brinefold/README.md#controls-and-performance), p95 rose 0.6–1.2 ms. Recheck on a physical handset and a quiet desktop, including the swivel past both drawer ends. Compare the renderer settings separately from the two map revisions. Keep the 746 corrected silhouettes and the deck clue visible. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |

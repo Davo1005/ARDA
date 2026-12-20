@@ -462,3 +462,15 @@ The `receiver` section checks every tick from first sight through the second dec
 ### Coil Market reference
 
 C2 against A2 first sees an opening at tick 37 on both assignments. On BA, the line opens again at tick 236 and stays clear through 484 if both players keep moving. If Amber stops at the deck on tick 246, post 109 interrupts the line from 257 through 303 and from 339 through 371. In `coil-seed.json`, compare `corner` and `heldCorner` using each trial’s own transition times.
+
+### Opal Viaduct · Kitewire
+
+Use .NET 10, Python 3 and Node 22 or newer. Run from the checkout root.
+
+```powershell
+python -B -X utf8 game/qa/ParallaxArrivals/kitewire.py .local-check/wickglass-final .local-check/kitewire .local-check/kite-nav
+```
+
+The command replays all 128 assignments twice to check moving and held sight lines, loads the new guide on both builds and checks four local rooms on each. Add `--summarize` to reuse completed captures and repeat the geometry checks. The output directory’s `sealed` folder includes the navigation summary and `opal-edges.json`, the entry and exit points of blocked lines with no static triangle contact.
+
+Each guide state includes a 0.2 m forward step. The room controls replay C8/A8, C8/A3 and C6/A7 from signed input, checking the actual damage recipient on both marks. Each probe is repeated in a duel, a full room and a room with one parked bystander absent. The contact and recipient files distinguish where a runner was aiming from which body actually took the hit. Renderer timing, antialiasing and visible pixels need separate camera tests.
