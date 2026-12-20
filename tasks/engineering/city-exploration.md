@@ -1334,11 +1334,15 @@ Rendering and QA moved static camera triangles and projected corners into reusab
 
 OPAL-BLOCKED closed. [The 13 views](../../game/verification/arda-worlds/glint/art/index.html) distinguish the eleven hidden torsos from two exposed controls. All 25 visible WebGL samples on blocked views came from equipment. None passed through opaque surfaces. Keep the signed shots.
 
+### GARDENS-TRAY · Rainfold
+
+The [paired gallery](../../game/verification/arda-worlds/rainfold/art/index.html) follows the amber slot on the scanner to the covered middle tray. Both faces of the rack show the opening. The [Explore switch](../../game/verification/arda-worlds/rainfold/switch/switch.json) restores the cloth on departure at both zooms. Moving the cuttings below the cart rail preserved the four crouching controls. [Both approaches](../../game/verification/arda-worlds/rainfold/native/after-rain-tray.json) and [all damage outcomes](../../game/verification/arda-worlds/rainfold/native/damage.json) match Glint. [Results and limits](../../game/verification/arda-worlds/rainfold/README.md).
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| GARDENS-TRAY | Environment art · Level design · QA | Follow [Rain Gardens’ missing tray](../../game/verification/arda-worlds/glint/atlas/1120-rain-gardens-machine.jpg) from the AI panel to the crew side. Match the amber slot to a physical tray tucked under the canvas. Distinguish damp fabric, sprouts and the tray rim at 1× on both renderers. Keep [the handwheel and eight outlets](../../game/verification/arda-worlds/dripline/README.md), both exits and C4/A6 cover. Compare all three atlas angles, bot routes, firing lines and frame times before and after. |
+| GARDENS-REVERSE | Gameplay QA · Rendering | Replay the [92 A6 to C4 hits](../../game/verification/arda-worlds/dripline/README.md) from the [current damage records](../../game/verification/arda-worlds/rainfold/native/damage.json) in both renderers at 360 and 800 px. Isolate camera height, body and equipment, visual cover and native hits. Check the six A7 to C6 small-view misses separately. Keep C4 to A6 blocked, preserve both tray approaches and compare movement at the corner before any geometry change. |
 | OPAL-SEAMS | Rendering · Gameplay QA | Inspect the [22 samples](../../game/verification/arda-worlds/glint/native/glint-rays.json) that clear opaque mesh inside simplified cover boxes. Recheck panels 27, 29 and 30 while strafing at multiple scales. Only adjust if the discrepancy affects play. Preserve the two visible controls and eleven blocked shots. |
 | OPAL-HANDSET | Rendering · QA | Test [the two markers](../../game/verification/arda-worlds/kitewire/index.html#controls) on a physical phone at 37 m, then approach the posts. Record colour identification separately from hole counting. Verify the portrait controls and reduced motion. |
 | LIFT-LANTERN-DEVICE | Rendering · QA | On a physical handset, check whether the new stripes communicate the 44 cm footprint. Use [ticks 28 and 36–39](../../game/verification/arda-worlds/wickglass/README.md) and test the 1,799 outer contacts separately from A3. Keep all four interceptions and revisit the reverse clinic timing. |

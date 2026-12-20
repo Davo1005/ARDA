@@ -1,3 +1,4 @@
+import {ninthTray,nurseryCart,surveyIris,rainfoldMaterials} from "./rainfold.js";
 import {fitDripline,irrigationMaterials} from "./dripline.js";
 import {box,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
@@ -23,6 +24,7 @@ function drop(p,x,y,r,d){
 function chest(m){
   for(const side of [-1,1]){
     const p=panel(m,([x,y,d])=>[x/3.25,y/1.45,side*d/1.4],side);
+    nurseryCart(p);
     // Stitch the seal between the straps of the canvas roll.
     p.rect(navy,-.882,1.079,.601,.66,.49);
     for(const sign of [-1,1]){
@@ -39,25 +41,13 @@ function chest(m){
   }
 }
 
-function nursery(m){
+function nursery(m,open){
   // The second bay has a short end margin. Keep the cover inside its
   // wooden frame, above the bottom rail and clear of the next row.
   const x=-.0152;
   for(const side of [-1,1]){
     const p=panel(m,([u,v,d])=>[(x+u)/3.8,v/1.85,side*d/.75],side);
-    const hem=[[-.509,.332],[-.511,.707],[-.388,.735],[.369,.727],[.517,.685],[.51,.336]];
-    p.patch(flax,hem.map(([u,v])=>[u,v,.352]));
-    for(const s of [-1,1]){
-      p.patch(fold,[[s*.488,.699,.353],[s*.263,.702,.353],[s*.405,.355,.353],[s*.5,.344,.353]]);
-      p.patch(navy,[[s*.337,.698,.354],[s*.385,.677,.354],[s*.405,.355,.354]]);
-      p.brace(edge,s*.452,.358,s*.409,.706,.016,.355);
-      p.disk(copper,s*.439,.398,.357,.032,8);
-      p.disk(navy,s*.439,.398,.359,.015,8);
-      for(let j=0;j<4;j++)p.rect(edge,s*(.064+j*.094),.369,.356,.052,.011);
-    }
-    p.rect(edge,0,.706,.356,.783,.022);
-    p.disk(navy,0,.535,.357,.167,12);
-    drop(p,0,.511,.118,.36);
+    ninthTray(p,drop,open);
   }
 }
 
@@ -66,6 +56,7 @@ function survey(m){
   // one without a return. The scanner still has both of its original lenses.
   for(const side of [-1,1]){
     const p=panel(m,([x,y,d])=>[x/3.6,y/1.9,side*d/1.4],side);
+    surveyIris(p);
     p.rect(navy,-.793,1.357,.518,.738,.523);
     for(let row=0;row<3;row++)for(let col=0;col<3;col++){
       const x=-.793+.219*(col-1),y=1.218+row*.144;
@@ -129,15 +120,29 @@ function collector(m){
   }
 }
 
-function fitRainGarden(models,roof,cover){
+function fitRainGarden(models,roof,cover,open=false){
   const model=id=>models.find(m=>m.id===id);
   chest(model("frontline-salvage"));
   survey(model("frontline-foundry"));
-  nursery(model("frontline-screen-0"));
+  nursery(model("frontline-screen-0"),open);
   fitDripline(model("frontline-screen-2"),cover[4]);
   collector(roof);
 }
 
 export function withRill(scene){
-  return {...scene,fitRainGarden,materials:{...scene.materials,...materials,...irrigationMaterials}};
+  let lifted;
+  return {...scene,fitRainGarden,
+    materials:{...scene.materials,...materials,...irrigationMaterials,...rainfoldMaterials},
+    // dressSector caches a separate dressed scene for the lifted cloth.
+    // The default scene remains shared with matches and other visitors.
+    hiddenTrayScene(position){
+      if(position===1)return this;
+      return lifted??={...this,fitRainGarden:(models,roof,cover)=>fitRainGarden(models,roof,cover,true)};
+    },
+    facingTray({x,z,yaw}){
+      const dx=-5.5152-x,dz=11-z,distance=Math.hypot(dx,dz);
+      return distance<=5.05 && Math.abs(dz)>.48 &&
+        dx*Math.sin(yaw)+dz*Math.cos(yaw)>.80*distance;
+    }
+  };
 }

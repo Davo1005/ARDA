@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Rainfold · A tray under canvas
+
+The lower middle cell on the AI scanner corresponds to the nursery’s ninth tray. In Explore the visitor can lift the stitched cloth from either side and see the pink cosmos. Use the original cover, camera and zoom. Return to the closed state on departure. Keep the two cuttings below the cart rail. The first, taller placement hid part of a crouching player in four reference poses. The [revised comparison](../game/verification/arda-worlds/rainfold/motion/rainfold-sight.json) preserves actor coverage. Keep a single amber cell on the scanner.
+
+The [atlas](../game/verification/arda-worlds/rainfold/atlas.json) updates the three current Rain Gardens plates. All historical photographs stay fixed. The next review concerns the reverse line from A6 to C4. Separate the earlier visibility finding from the unchanged damage outcomes.
+
 ### Glint · Comparing a sector across releases
 
 The [Sector atlas](../game/verification/arda-worlds/glint/README.md) pairs a fixed pre-Frontlines camera with the same view on Glint. Keep the original photographs, viewpoint numbers and fictional sector names stable. Refresh current plates and their capture ledger when a visible scene changes. Use the existing Explore cameras for visits. The lobby choice stays put and a waiting room only permits jumps in its own world. Keep the photographs on demand.

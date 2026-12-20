@@ -27,6 +27,41 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Rainfold checks
+
+Use the [two-build setup](#pinwheel-checks) with Glint (`fd2ec568`) and Rainfold. Publish to `.local-check/old` and `.local-check/review`. Use a separate scratch database for each server. Follow the [Glint prerequisites](#glint-checks). The latest [atlas ledger](../game/verification/arda-worlds/rainfold/atlas.json) includes the three refreshed plates for Rain Gardens. The historical plates still use the 18 December build.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/rainfold-review'
+$glint = 'game/verification/arda-worlds/glint/atlas.json'
+$latest = 'game/verification/arda-worlds/rainfold/atlas.json'
+New-Item -ItemType Directory $report | Out-Null
+python -B -X utf8 game/qa/rainfold_art.py $old $new "$report/art"
+python -B -X utf8 game/qa/rainfold_tray_check.py $new "$report/switch"
+python -B -X utf8 game/qa/dewmark_tour_check.py $new "$report/story"
+python -B -X utf8 game/qa/rain_tray_check.py $old $new "$report/rack"
+python -B -X utf8 game/qa/rainfold_visibility.py before $old "$report/motion"
+python -B -X utf8 game/qa/rainfold_visibility.py after $new "$report/motion"
+python -B -X utf8 game/qa/refresh_sector_atlas.py $new $glint "$report/update" rain-gardens
+python -B -X utf8 game/qa/glint_atlas_check.py $new $latest "$report/atlas"
+```
+
+The refresh command outputs the requested current plates and catalogue in `update/sectors` alongside `update/atlas.json`. It checks the saved camera first. Review the images and hashes against the [gallery](../game/verification/arda-worlds/rainfold/art/index.html). For subsequent changes use the latest ledger as input and list the changed sector keys after the output folder.
+
+Build the route runner once per publication. Use the [Dripline checks](#dripline-checks) for the room, damage and door commands with the matching server assembly. The extension to the fifth planter is already present in both builds.
+
+```powershell
+foreach ($phase in 'old','review') {
+    $pub = (Resolve-Path ".local-check/$phase").Path
+    dotnet build game/qa/rainfold_route -c Release --artifacts-path "$report/$phase-build" -p:GameDir="$pub" -o "$report/$phase-route"
+    dotnet "$report/$phase-route/BotNavigationChecks.dll" $pub "$report/$phase-tray.json"
+}
+$source = 'game/verification/arda-worlds/dripline'
+python -B -X utf8 game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/replay" --world rain-gardens --output "$report/replay.json" --rounds 3 --block-frames 12 --check-load --tape "$source/rain-gardens.json.gz" --capture-proof "$source/performance.json"
+```
+
 ### Glint checks
 
 Use the [two-build setup](#pinwheel-checks) and [Prismline prerequisites](#prismline-checks). Publish Crossgrain (`a9dccaaf`) in `.local-check/old` and Glint in `.local-check/review` on independent scratch databases. The atlas uses a third build of the game from 18 December (`568ef297824f85b71237c122e7ae01049af31a8b`) for its historical plates. Only start that build to recapture the photographs. Keep the checkout, browser and image encoding stable when comparing hashes.

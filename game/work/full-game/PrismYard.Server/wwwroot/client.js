@@ -599,6 +599,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const spokeButton=element("inspect-spoke");
     const dispatchButton=element("inspect-dispatch");
     const weaveButton=element("inspect-weave");
+    const trayButton=element("inspect-tray");
     const petalButton=element("inspect-petal");
     const mosaicRoom=layout.rooms?.find(room=>room.id==="mosaic-setters-workshop");
     const shelter=layout.rooms?.find(room=>room.id==="rush-weavers-shelter");
@@ -617,6 +618,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         pose=>dispatchRoom && Math.abs(pose.x-dispatchRoom.x)<=2.32 &&
           pose.z>=dispatchRoom.z+.55 && pose.z<=dispatchRoom.z+2.15 && postcardPlace(pose)==="Cableway Dispatch Office",
         stop=>{dispatchButton.textContent=stop===1 ? "Send to summit" : "Return to valley";},redrawExhibit) ??
+      connectExhibitSwitch(trayButton,inspectionArena,inspectionArena.scene?.hiddenTrayScene,
+        pose=>inspectionArena.scene.facingTray(pose),
+        position=>{trayButton.textContent=position===1 ? "Lift cloth" : "Lower cloth";},redrawExhibit) ??
       connectExhibitSwitch(weaveButton,inspectionArena,inspectionArena.scene?.weaveShelterScene,
         pose=>shelter && pose.x>=shelter.x-2.45 && pose.x<=shelter.x-.20 &&
           pose.z>=shelter.z+.42 && pose.z<=shelter.z+2.00 && postcardPlace(pose)==="Rush Weaver’s Shelter",
