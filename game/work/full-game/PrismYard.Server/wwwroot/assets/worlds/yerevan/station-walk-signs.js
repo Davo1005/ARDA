@@ -1,3 +1,4 @@
+import {panel} from "../../depot/panel.js";
 import layout from "../../maps/yerevan.json" with {type:"json"};
 import {box, face, instance, mesh} from "../../depot/geometry.js";
 
@@ -50,8 +51,41 @@ function potteryDirection(m){
     silhouette([[u-.028,v],[u,v+.035],[u+.028,v],[u,v-.035]],"clock-honey");
   }
 }
+// Returning along the lane, the original jug is nearly edge-on. Across
+// the corner a second enamel plate points back to the shelter and station.
+function returnClock(){
+  const m=mesh("rosevault-return-clock");
+  const wall=layout.blocks.find(b=>b.id==="market-cooperative");
+  const x=wall.x+wall.w/2-1.03,z=wall.z+wall.d/2,y=2.26;
+  const p=panel(m,([u,v,d])=>[x-u,y+v,z+d],-1);
+  const cream="clock-enamel",blue="houseStudio-indigo",gold="clock-honey";
+  box(m,"districtBrass",x,y,z+.032,1.82,1.34,.064);
+  for(const u of [-.426,.426])for(const v of [-.306,.306])
+    box(m,blue,x-u,y+v,z+.076,.838,.596,.024);
+  for(const u of [-.77,.77])for(const v of [-.53,.53])p.disk(gold,u,v,.094,.032,8);
+  p.disk(gold,.313,0,.092,.392,40);
+  p.disk(cream,.313,0,.095,.349,40);
+  for(let j=0;j<12;j++){
+    const a=j*Math.PI/6;
+    p.brace("clock-ink",.313+.31*Math.sin(a),.31*Math.cos(a),
+      .313+.247*Math.sin(a),.247*Math.cos(a),.027,.098);
+  }
+  p.brace("clock-ink",.313,0,.185,.104,.048,.100);
+  p.brace("clock-ink",.313,0,.497,.142,.041,.101);
+  p.disk("clock-vermilion",.313,0,.104,.047);
+  p.rect(cream,-.329,0,.095,.375,.11);
+  p.patch(cream,[[-.734,0,.096],[-.437,-.204,.096],[-.437,.204,.096]]);
+  for(const s of [-1,1]){
+    p.patch(gold,[[-.466,.326,.096],[-.412,.326+s*.155,.096],[-.358,.326,.096]]);
+    p.patch(cream,[[-.412,.283,.100],[-.412+s*.134,.326,.100],[-.412,.369,.100]]);
+  }
+  return m;
+}
+
 export function addStationWalkSigns(city){
   const m=mesh("yerevan-station-walk-signs");
   watchDirection(m);potteryDirection(m);
-  return {...city,meshes:[...city.meshes,m],instances:[...city.instances,instance(m.id,0,0,0)]};
+  const clock=returnClock();
+  return {...city,meshes:[...city.meshes,m,clock],
+    instances:[...city.instances,instance(m.id,0,0,0),instance(clock.id,0,0,0)]};
 }

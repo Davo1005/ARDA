@@ -492,7 +492,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const dial=progress?.departure?.destination;
       inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback));
       const seedChoices=dial?.survey && ["water","packets","harvest"].includes(dial.survey);
-      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!seedChoices || !!dial?.seedPocket ||
+      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || progress?.onTrail && world==="yerevan" && progress.storyStep>=9 || !!seedChoices || !!dial?.seedPocket ||
         (followingStory && ["cinder-library","reedline-conservatory","cloudbell-conservatory"].includes(world)));
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
@@ -629,7 +629,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
-      if((detail?.overview || detail?.haulback || detail?.bellows || detail?.moonwake || detail?.kite || detail?.irrigation || detail?.lantern) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
+      if((detail?.overview || detail?.haulback || detail?.pinion || detail?.bellows || detail?.moonwake || detail?.kite || detail?.irrigation || detail?.lantern) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
         view={...view,y:detail.detailHeight};
       if(detail?.kite || detail?.wick || detail?.gull || detail?.irrigation || detail?.lantern){
         const signal=detail.kite ? "kite" : detail.wick ? "wick" : detail.gull ? "gull" :
@@ -658,6 +658,15 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
             detail.survey==="map" ? scene.wellSites : detail.survey==="packets" ? scene.seedPackets :
             detail.survey==="wheel" ? scene.orchardWheel : null;
           if(sites)choiceView={view,sites,stop:detail};
+        }
+      }
+      if(detail?.pinion){
+        const {started,from}=current.frontline.departure;
+        view={...view,pinion:{stage:detail.pinion,level:detail.level,from,
+          elapsed:Math.max(0,now-started),still:motionPreference.matches}};
+        if(pose.x===detail.x && pose.z===detail.z){
+          const scene=inspectionArena.scene;
+          choiceView={view,stop:detail,radius:.24,sites:detail.pinion==="wind"?scene.pinionKey:scene.pinionTiles};
         }
       }
       if(detail?.underleaf){
@@ -875,6 +884,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         const resumeZoom=destination.overview ? closeUp : undefined;
         const turning=destination.sun==="aim" && progress?.departure?.destination?.mirror!=null;
         const departure={destination,started:performance.now(),turning};
+        if(destination.pinion==="wind" && destination.level){
+          // Keep a fast second wind continuous even during the first turn.
+          const prior=progress.departure;
+          const t=motionPreference.matches?1:Math.max(0,Math.min(1,(departure.started-prior.started)/480));
+          const from=prior.from??prior.destination.level;
+          departure.from=from+(prior.destination.level-from)*t*t*(3-2*t);
+        }
         if(destination.seedPocket)
           departure.order=(progress.departure.pollen??[]).map(visit=>visit.slot);
         if(destination.underleaf){

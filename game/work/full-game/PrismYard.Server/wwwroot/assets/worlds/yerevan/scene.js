@@ -1,4 +1,5 @@
 import {conductor} from "./conductor.js";
+import {pinionFaces,pinionKey,pinionTiles} from "./pinion.js";
 import {withWaymarks} from "./waymark.js";
 import {withPorterPlates} from "./bell-metal.js";
 import {withCallBox,trainReply} from "./bellflower.js";
@@ -44,6 +45,7 @@ function stationView(camera, eye, context = {}) {
   const faces=stationTicketFaces(now - visit.since).concat(passengerFaces(gesture,!!scarf),
     stationGlassFaces(camera, eye, wipe), platformGlassFaces(camera, eye), arcadeGlassFaces(camera, eye),
     Math.abs(camera.x + 30.8) < 18 && Math.abs(camera.z - 54) < 18 ? diningRoomShadows : []);
+  if(!context.active && context.player?.pinion)return faces.concat(pinionFaces(context));
   const reply=trainReply(camera,context);
   return reply ? faces.concat(reply) : faces;
 }
@@ -56,7 +58,7 @@ const {skylineUrl, skylineFallbackMeshIds, ...station} = addPottersLane(furnishS
 const furnishedStation=addStationWaitingRoom(addStationWalkSigns(addClockmakersRoom(station)));
 const fallback = withWaymarks(withCallBox(withPorterPlates(withClockSignal({
   ...furnishedStation, meshes:furnishedStation.meshes.map(finishStationMesh),
-  viewFaces:stationView, platformBarrier, conductor
+  viewFaces:stationView, platformBarrier, conductor, pinionKey, pinionTiles
 }))));
 
 let panorama;

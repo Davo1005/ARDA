@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Pinion · A clock for the way back
+
+Keep the family’s original twenty choices. At the shelter, a third choice carries the four-point star to the station clock. The AI eye closes in three turns. The bird borrows the two white bands of the mother’s scarf. Its reflection draws attention to the same four blue tiles the player will see in the lane. The moving pieces live in the Explore camera. Leave the clocks, train and passenger animation on their existing schedules. Winding and flight introduce no sound.
+
+The first return view shows only two columns of jug at 1×. Put the clock and a left arrow on the other side of the corner so the player can read the way home before reaching the post. [Compare the two faces](../game/verification/arda-worlds/pinion/tiles/README.md). Keep the physical wall and the post. Pixel counts measure the projected mark. A reader still has to identify the symbol.
+
+Use Z 30.20 at the bench. The first camera position at Z 30.00 clipped the door frame by 25 mm. The corrected position clears by 175 mm. Keep the bird in the fixed view. The tip can project above part of a player pressed against the bench if the mechanism is forced on in free movement. [Route tests and envelope](../game/verification/arda-worlds/pinion/routes/README.md) document that limit and the existing shot rule for low furniture.
+
 ### Homewake · The clinic signals the skiff home
 
 Keep **Replay** and **Again** at the original clinic delivery. The new **Signal** choice leads to the same harbour after sunset. The clinic case’s two white bands determine the reply. Let the player darken the lamp with a direct tap, a number key or the named control. Taking the lit boat out draws the scanner. Retry returns to the signal reply and the successful crossing ends by the lighthouse. The scene is local to Explore. There is no audio clue, timer or persistent change to the match.

@@ -27,6 +27,25 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Pinion checks
+
+Use [separate packages and profiles](#pinwheel-checks) for Homewake (`25c7fc44` at `$oldUrl`) and Pinion (`$url`). For the browser checks use [the QA setup](#glint-checks), Chrome, NumPy and Pillow with animated WebP support. The first three Python commands verify archived material locally. Use a separate output folder when recapturing.
+
+```powershell
+$qa = '.local-check/pinion-review'
+$proof = 'game/verification/arda-worlds/pinion'
+python -B -X utf8 game/qa/pinion_routes.py verify "$proof/routes"
+python -B -X utf8 game/qa/pinion_tour.py "$proof/story"
+python -B -X utf8 game/qa/pinion_viewer.py "$qa/gallery"
+python -B -X utf8 game/qa/waymark_tour_check.py $url "$qa/waymark"
+python -B -X utf8 game/qa/pinion_tour.py "$qa/story" --url $url
+python -B -X utf8 game/qa/pinion_film.py $oldUrl $url "$qa/film"
+python -B -X utf8 game/qa/pinion_cost.py $url "$qa/film/cost.json"
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/homewake/atlas.json "$qa/atlas" yerevan
+```
+
+Generate [movement traces](../game/verification/arda-worlds/pinion/routes/README.md) before the [matched photographs](../game/verification/arda-worlds/pinion/tiles/README.md). The viewer checks both image digests before generating each entry. Use `--refresh` only to rebuild `frames.js` from approved photographs. The normal and crouched eyes differ in the market control. Keep their height and the raised story camera separate. Run [the world checks and match replay](../game/verification/arda-worlds/pinion/checks/README.md) with the GPU free for timings. Compare [the publication hashes](../game/verification/arda-worlds/pinion/release.json) before playing the two saved postcard routes on a replacement host.
+
 ### Homewake checks
 
 Use the [two-build setup](#pinwheel-checks) with Underleaf (`2f12b0df`) at `$oldUrl` and Homewake at `$url`. Keep profiles separate. See [browser setup](#glint-checks) and add NumPy and Pillow with animated WebP support. From the repository root, the first four commands after the variables check archived photos and downloaded postcards without running either server.

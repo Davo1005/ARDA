@@ -1627,6 +1627,7 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
 // Optional station trail. The train call, original panels and their
 // saved camera indices remain independent of the porters' stitch marks.
 export function waymarkStory(){
+  const bench={x:-15.72,z:30.20,yaw:0,detailHeight:.51};
   const needle={name:"Blind eye",x:-.82,z:-.88,yaw:-Math.PI/2,detailHeight:-.436};
   const porter={name:"Porter",x:-8.46,z:3.06,yaw:Math.atan2(1.585,.94),detailHeight:-.436};
   const child={name:"Lost luggage",x:-1.78,z:9.26,yaw:Math.atan2(-1.72,.24),detailHeight:-.436};
@@ -1642,7 +1643,14 @@ export function waymarkStory(){
     look:[window,"Two bands, just like the child’s. She points past the luggage.","still"],
     roof:[arch,"The porters hid the family route under an arch. Which sign is above it?"],
     scan:[needle,"The eye belongs to the AI. Go back to the shelter and look above the arch."],
-    safe:[arch,"Two people, one star. The porters got mother and child through together."]
+    safe:[arch,"Two people, one star. The porters got mother and child through together."],
+    clock:[{...bench,name:"Star key",pinion:"wind",level:0},"The AI locked the clockmaker’s bird. Tap the star key three times."],
+    first:[{...bench,name:"First turn",pinion:"wind",level:1},"One turn. The brass wheels are moving. Wind twice more."],
+    second:[{...bench,name:"Second turn",pinion:"wind",level:2},"Two turns. One more will close the eye."],
+    ready:[{...bench,name:"Spring set",pinion:"wind",level:3},"The eye is shut. Tap the star to let the bird out."],
+    flight:[{...bench,name:"Clockwork bird",pinion:"flight",level:3},"It points left. Find the blue tiles in the mirror or save the bird’s portrait."],
+    tiles:[{name:"Four blue tiles",x:-35.3,z:33.97,yaw:-Math.PI/2,detailHeight:.39},"At the jug, turn right for the shutters. Look back from the lane for the clock."],
+    homeClock:[{name:"Way home",x:-37.45,z:38.42,yaw:Math.atan2(-1.98,-3.016),detailHeight:.93},"Follow the clock arrow back to the station. Station walk keeps your place."]
   };
   const keys=Object.keys(scenes);
   const go=(label,key)=>({label,step:keys.indexOf(key)});
@@ -1656,7 +1664,14 @@ export function waymarkStory(){
     look:[go("Replay","rider"),go("Arch","roof")],
     roof:[go("Star","safe"),go("Eye","scan")],
     scan:[go("Arch","roof"),go("Train","rider")],
-    safe:[go("Again","thread"),go("Window","rider")]
+    safe:[go("Again","thread"),go("Window","rider"),go("Clock","clock")],
+    clock:[go("Wind","first"),go("Arch","safe")],
+    first:[go("Wind","second"),go("Reset","clock")],
+    second:[go("Wind","ready"),go("Reset","clock")],
+    ready:[go("Fly","flight"),go("Reset","clock")],
+    flight:[go("Replay","flight"),go("Tiles","tiles"),go("Reset","clock")],
+    tiles:[go("Look back","homeClock"),go("Bird","flight")],
+    homeClock:[go("Tiles","tiles"),go("Arch","safe")]
   };
   const views=Object.values(scenes).map(([pose,text,scarf])=>({
     ...pose,scarf,arrivalClue:pose.name+" · "+text

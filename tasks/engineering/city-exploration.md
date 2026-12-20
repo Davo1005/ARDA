@@ -1423,13 +1423,18 @@ Rendering repeated the [static pass and replay](../../game/verification/arda-wor
 
 [Inspect 94 warmed-up frames and all six repetitions](../../game/verification/arda-worlds/homewake/timing/index.html). Drawell's matched p95 was 0.10 and 0.11 ms higher than Frond's in the two comparison orders. The pooled p95 was lower in both. All 106 actor sets and 16 image checkpoints agreed. The [two same-build controls](../../game/verification/arda-worlds/homewake/timing/README.md) give context for the noise. No change to the renderer or orchard is warranted by these runs alone.
 
+### ROSEVAULT-CLOCK and ROSEVAULT-TILES · Pinion
+
+The shelter star winds a clock at the station. [Turn the key](../../game/verification/arda-worlds/pinion/index.html) three times and open the shutters. The bird points to the reflected jug. From the lane use **Look back** to find the return clock. The player can reset the spring, replay the flight, save both views and resume the station walk. Reduced motion skips the travel between poses.
+
+The first standing view on the return shows 11 high-contrast jug pixels and 353 clock-board pixels. The near post masks part of the dial. [Inspect 48 matched views](../../game/verification/arda-worlds/pinion/tiles/README.md) through both zooms and stances. Moving the inspection 20 cm off the door frame kept [both walks and the bot routes](../../game/verification/arda-worlds/pinion/routes/README.md) clear. [The release record](../../game/verification/arda-worlds/pinion/README.md) covers the original choices, the remaining worlds and the measured cost.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| ROSEVAULT-CLOCK | Environment art · Explore | At the station clockmaker’s bench, restore a mechanical bird that the AI silenced. Carry the star from the family shelter to the clock, wind the brass train and let the bird point towards the four blue pottery tiles. Include the changing reflection, reduced motion, replay and a return to the existing walk. Keep the station quiet until the player enables sound. |
-| ROSEVAULT-TILES | Level design · QA | Check how early the jug on the four glazed tiles is visible on the station → clockmaker → potters’ lane route. Compare the reverse walk, both teams, standing and crouched, both zooms, day and shadow. Check the threshold and any changed furniture against previous cover, bot paths and arrival photos. |
 | SALT-SPIKES | Rendering · QA | The [longer comparison](../../game/verification/arda-worlds/homewake/timing/README.md) puts 58, 78 and 83 in the top three in all eight series. Compare those exact timestamps with their neighbours. Separate static work, actors, uploads and browser delays before changing the renderer. Keep the 106 actor sets and 16 checkpoints. |
+| COALCLAY-GLAZE | Explore · Environment art | After **Turn key**, let the potters reveal the hoopoe on a fired tile. Use the three copper stitches to match the lost feather. Give the player a drying-rack view, a way to retry and a postcard. Keep the two other kilns cold. Preserve the existing vent controls, east ramp, cover and bot paths. Compare the view before and after with motion reduced and enabled. |
 | CLOUDBELL-DEVICE | Environment art · QA | Walk from the east arch toward the bell and back on a physical phone. Check whether the threshold and the tip communicate the turn at 1× and from a distance at 2×. Record the change when nearby floor leaves the zoomed view. Compare with the [matched photos](../../game/verification/arda-worlds/frond/index.html). |
 | REEDLINE-DEVICE | Rendering · QA | On a physical phone try Guide moth at both zooms. Check whether players can distinguish all three groups of dots, see the vault on alarm and tap the intended flower. Measure the lamp and flight cost in both smoothing settings. |
 | CINDER-DEVICE | Rendering · QA | Check the three roof lights and two stars on a real phone in both zooms. Repeat the three detail tiers at 360 × 204. Log temperature and recognition separately from pixel counts. |
