@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Leafpress checks
+
+Rosevault keeps the same ring dimensions, 1,911 × 724, and projection in 8 px strips. Prepare an ImageBitmap once from the joined RGBA data to avoid sampling the source canvas for every strip on a read-heavy destination. The temporary buffer is about 5.28 MiB. Retain the existing canvas for missing bitmap support, read access errors or a rejected bitmap. A failed image decode still selects the mesh fallback.
+
+Use [the frame replay](../game/verification/arda-worlds/leafpress/README.md) to separate active frames, synchronized reads, browser fallback and order effects. The 105-read sequence is a diagnostic workload. Never wait for a specific threshold in game code. [Salt's paired timing](../game/verification/arda-worlds/leafpress/edges/README.md) tests the front-first draw order against both the untouched file and a duplicate routed through the same browser override.
+
 ### Nightferry checks
 
 Only Salt Archive changes from Wickflash. The new module attaches to Threadwell at shelf 20. The shelf has 2,310 triangles, up from 2,005. The other 26,982 triangles and light projection match. Twelve of 262,144 depth texels change in the fine channel. The paired shots, body and equipment masks and shadow controls match. [Evidence and replay commands](../game/verification/arda-worlds/nightferry/README.md).

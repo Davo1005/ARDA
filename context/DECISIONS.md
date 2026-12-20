@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Leafpress · keep the scene, reduce repeat work
+
+Keep Rosevault's horizon framing, wrap seam, photograph, geometry and fallback. The station prepares the joined panorama once and can draw from its pixel snapshot after repeated reads. Keep the original canvas if the browser cannot supply the snapshot. No global readback flag or change to the scope is justified. The station clock, gate and potters' lane remain the visual checks.
+
+In Salt Archive, submit the three opaque backing sheets front to back. The old and new photos, shadows, shots and actors agree. Discard the rim cutouts, which changed pixels. Reject the western return anchor at shelf 19 as well. It was reachable but increased travel time and wall contacts. [Release and experiments](../game/verification/arda-worlds/leafpress/README.md).
+
 ### Nightferry · tell the story from both sides of the shelf
 
 Keep the collector and the two narrow lamps as the turning point on shelf 20. On the south face the human courier sends a page across the lake under the search beam. On the north face the red sail becomes a fox beside the open book. The two prints fit inside the existing cabinet. They carry no prompts, sound, collision or objective. Refresh the two visible atlas views at their existing coordinates.

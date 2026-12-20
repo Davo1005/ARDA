@@ -30,6 +30,21 @@ function makeRing(image) {
   return ring;
 }
 
+// Each strip samples the same finished image. Once the destination canvas
+// switches to software, sampling a GPU canvas can read the whole ring back
+// for every strip. Snapshot the joined pixels once while loading the scene.
+async function prepareRing(image) {
+  const ring = makeRing(image);
+  if (typeof createImageBitmap !== "function") return ring;
+  try {
+    const pixels = ring.getContext("2d").getImageData(0, 0, ring.width, ring.height);
+    return await createImageBitmap(pixels);
+  } catch {
+    // A cross-origin image can still be drawn when pixel access is denied.
+    return ring;
+  }
+}
+
 export async function loadStationPanorama(url) {
   const image = new Image();
   image.src = url;
@@ -38,7 +53,7 @@ export async function loadStationPanorama(url) {
   } catch {
     return null;
   }
-  const ring = makeRing(image);
+  const ring = await prepareRing(image);
   const centre = image.naturalWidth / 2;
 
   return function drawStationPanorama(ctx, width, horizon, focal, yaw) {

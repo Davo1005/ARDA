@@ -7,9 +7,9 @@ const ice="bfIce",paper="bfSalt",fold="bfFold",rust="bfClay",red="bfFlare",sun="
 // round the keeper's post. Each image is in millimetres from its centre.
 function crossing(p,landed){
   const shape=(mat,d,...points)=>p.patch(mat,points.map(([x,y])=>[x,y,d]));
-  p.rect(night,0,0,0,1980,1200);
-  p.rect(sun,0,0,1,1934,1158);
   p.rect(sky,0,0,2,1918,1142);
+  p.rect(sun,0,0,1,1934,1158);
+  p.rect(night,0,0,0,1980,1200);
   const light=landed ? 495 : -505;
   p.disk(landed ? fold : sun,light,172,3,304,24);
   for(const [x,y,r] of [[-831,346,16],[-279,438,13],[69,389,9],[246,501,11],[846,462,14]]){

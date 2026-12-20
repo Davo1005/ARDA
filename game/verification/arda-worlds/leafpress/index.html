@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Կայարանի շուրջը · ARDA</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#262628;--paper:#f5eedf;--tile:#9b3d2a;--line:#c7bca6;--teal:#12665f}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif;max-width:1220px;padding:24px clamp(14px,4vw,55px)}
+header,footer,.row,.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-block:1px solid;padding:9px 0;letter-spacing:2px;font:700 13px monospace;color:var(--tile)}
+h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,"Sylfaen",serif;line-height:1.2}
+h1{font-size:clamp(29px,4.6vw,60px);margin:22px 0}h2{font-size:clamp(23px,3vw,34px)}
+button,a,input{font:inherit;touch-action:manipulation;cursor:pointer}
+button{background:transparent;border:1px solid var(--line);border-radius:3px;color:inherit;font-weight:650;padding:8px 13px}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--tile);outline-offset:3px}
+a{color:var(--teal);text-underline-offset:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:26px}
+img{width:100%;display:block;aspect-ratio:16/9;background:#282426}
+figure{min-width:0}figure img{touch-action:pan-y;cursor:ew-resize}
+figcaption{margin-top:14px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+figcaption button{font:bold 21px monospace;min-width:46px}input{accent-color:var(--tile);min-width:0;width:100%}
+aside{border-top:4px solid var(--tile);display:flex;flex-direction:column;gap:14px;padding-top:12px}
+output{font:bold 24px monospace;color:var(--tile)}.chip{font:700 13px monospace;color:var(--teal);letter-spacing:1px}
+.strip{justify-content:flex-start;gap:7px;margin-top:auto}
+#pins{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:22px}
+#pins button{position:relative;border:0;border-radius:0;padding:0;text-align:left}
+#pins span{position:absolute;bottom:0;left:0;background:#191817e8;color:white;font:600 14px monospace;padding:4px 9px}
+#pins button[aria-pressed=true] span{background:var(--tile)}
+section{border-top:1px solid var(--line);padding-top:23px;margin-top:34px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+#gallery{display:grid;gap:12px}#gallery .strip{margin:0}
+#note,p{max-width:66ch}section p{margin:12px 0}
+#metrics{margin:24px 0}
+.meter{display:grid;grid-template-columns:92px auto 90px;align-items:center;font:bold 14px/2.3 monospace;gap:7px}
+.meter i{background:var(--teal);height:12px;min-width:1px}.meter:first-of-type i{background:var(--tile)}
+.meter b{text-align:right}
+small{display:block;color:#5d554b;font-size:14px;line-height:1.6}
+footer{font-size:14px;justify-content:flex-start;gap:18px;margin:25px 0;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:825px){main,.grid{grid-template-columns:1fr;gap:16px}aside{gap:8px}#pins{order:2}#pins span{font-size:12px}header{letter-spacing:.5px}}
+@media(max-width:420px){body{font-size:15px}#pins{grid-template-columns:repeat(2,1fr)}button{padding:7px 10px}.meter{grid-template-columns:77px auto 80px}.strip{gap:5px}}
+</style>
+<header><span>ARDA / ROSEVAULT</span><span>24 × 15°</span></header>
+<h1>Կայարանի շուրջը</h1>
+<main>
+<figure>
+<img id="scene" alt="Կայարանի տեսարանը ժամացույցի մոտից" width="640" draggable="false">
+<figcaption><button id="prev" aria-label="Ձախ">←</button>
+<input type="range" min="0" max="23" value="0" aria-label="Դիտման անկյուն">
+<button id="next" aria-label="Աջ">→</button></figcaption>
+<div id="pins"></div>
+</figure>
+<aside>
+<div class="row"><span class="chip">01 / 02</span><output id="angle"></output></div>
+<h2>Ժամացույցի մոտ</h2>
+<p>Շարժիր սահիչը կամ մատով թերթիր նկարը։ Փնտրիր սարերի շղթան տանիքների արանքում։ Մի լրիվ պտույտը 24 լուսանկար է նույն կետից։</p>
+<p>Փոխիր տարբերակը և նայիր հորիզոնին։ Նույն պատկերը հիմա կառուցվում է նախապես պատրաստված մեկ շերտից։</p>
+<div class="strip" id="edition"><button>Նախկին</button><button>Նոր</button></div>
+<small>Ընտրված տարբերակը գործում է նաև ստորև։</small>
+<a href="http://127.0.0.1:5081/?world=yerevan">Գնալ կայարան ↗</a>
+</aside>
+</main>
+<section class="grid">
+<div id="gallery"><div class="chip">02 / 02</div>
+<h2>Մինչև բրուտների նրբանցք</h2>
+<img id="stop" alt="Երթուղու ընտրված կետը">
+<div class="strip" id="places"><button>Արհեստանոց</button><button>Մուտք</button><button>Դարպաս</button><button>Կուժեր</button></div>
+<div class="strip" id="mode"><button>WebGL</button><button>Canvas</button></div>
+</div>
+<div>
+<h2>Որտե՞ղ էր դադարը</h2>
+<p>Փորձարկման ժամանակ ամեն կադրից մեկ պիքսել էինք կարդում։ Մոտ հարյուր ընթերցումից հետո սարերի պատկերի փոխանցումը դանդաղում էր։ Հիմա խաղը համայնապատկերի պատրաստի պատճենը պահում է միանգամից։</p>
+<div id="metrics"><div class="meter"><span>Նախկին</span><div><i style="width:76.029%;display:block"></i></div><b>746,5 մվ</b></div>
+<div class="meter"><span>Կրկնօրինակ</span><div><i style="width:100.000%;display:block"></i></div><b>981,8 մվ</b></div>
+<div class="meter"><span>Նոր</span><div><i style="width:4.237%;display:block"></i></div><b>41,6 մվ</b></div></div>
+<small>Անընդմեջ 105 ընթերցումից վերջին չորսի միջնարժեքը՝ երկու հերթականությամբ։ Սա հատուկ փորձարկում է նույն համակարգչում։ Խաղի սովորական արագությունը չափել ենք առանձին։</small>
+</div>
+</section>
+<footer><a href="README.md">Արդյունքներ</a><a href="pace.json">Չափումներ</a><a href="edges/README.md">Աղի արխիվ</a><a href="routes/README.md">Երթուղիներ</a><a href="checks/README.md">24 աշխարհներ</a></footer>
+<script src="tour.js"></script>
+</html>
