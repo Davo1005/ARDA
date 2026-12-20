@@ -1,0 +1,1 @@
+const shots = [{"tick":39,"before":4.51089,"after":3.81286},{"tick":60,"before":4.51089,"after":2.89462},{"tick":90,"before":4.51089,"after":1.4387},{"tick":126,"before":4.51089,"after":0.62172},{"tick":145,"before":4.51089,"after":0.05727}];

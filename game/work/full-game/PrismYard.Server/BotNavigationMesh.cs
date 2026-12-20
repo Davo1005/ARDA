@@ -231,6 +231,54 @@ internal sealed class BotNavigationMesh
         }
     }
 
+    // A shove beside a raised edge can leave no straight way onto the mesh.
+    // Try a short parallel approach toward the new goal, then step across
+    // onto the same row. Only the ordinary planner can continue from there.
+    internal BotPoint? EdgeEntry(BotPoint position, BotPoint goal, IReadOnlySet<int> busy,
+        int avoid, out BotPoint corner)
+    {
+        corner = default;
+        if (!world.CanOccupy(position.X, position.Z) || !world.CanOccupy(goal.X, goal.Z)) return null;
+        var bounds = Bounds(position, 0, 0);
+        var cell = bounds.Top * width + bounds.Left;
+        var nearest = Point(cell);
+        var floor = world.GroundHeight(position.X, position.Z);
+        if (component[cell] == 0 || cell == avoid || busy.Contains(cell) || !CanWalk(nearest, position) ||
+            Math.Abs(world.GroundHeight(nearest.X, nearest.Z) - floor) > LimitTolerance) return null;
+
+        var dx = goal.X - position.X;
+        var dz = goal.Z - position.Z;
+        var alongX = Math.Abs(dx) > Math.Abs(dz);
+        var advance = alongX ? dx : dz;
+        var sign = Math.Sign(advance);
+        if (sign == 0) return null;
+        var inward = alongX ? position with { Z = nearest.Z } : position with { X = nearest.X };
+        if (CanWalk(position, inward)) return null;
+
+        // Limit the approach to six metres of connected cells. A teammate reserving
+        // the passage, a break in the row or a ledge rules it out entirely.
+        var direction = (alongX ? 0 : 1) + (sign < 0 ? 2 : 0);
+        var reach = Math.Min(Math.Abs(advance), 6);
+        for (var i = 0; i * Cell < reach; i++)
+        {
+            if ((edges[cell] & (1 << direction)) == 0) break;
+            cell += offsets[direction];
+            var entry = Point(cell);
+            if (cell == avoid || busy.Contains(cell) ||
+                Math.Abs(world.GroundHeight(entry.X, entry.Z) - floor) > LimitTolerance) break;
+            corner = alongX ? entry with { Z = position.Z } : entry with { X = position.X };
+            if (corner.Distance(position) > reach) break;
+            if (!CanWalk(corner, entry)) continue;
+            // Steering can begin its turn a little before reaching the corner.
+            var margin = sign * BotRoute.ArrivalRadius;
+            var early = alongX ? corner with { X = corner.X - margin } : corner with { Z = corner.Z - margin };
+            var across = alongX ? early with { Z = entry.Z } : early with { X = entry.X };
+            if (CanWalk(early, across) && CanWalk(early, entry))
+                return CanWalk(position, corner) ? entry : null;
+        }
+        return null;
+    }
+
     internal bool Visible(BotPoint from, BotPoint to, double? fromY = null, double? toY = null)
     {
         var length = from.Distance(to);

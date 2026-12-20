@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Rimshift · changing goals beside a ramp
+
+When the usual route is empty, look for a clear entry along the edge toward the latest goal. Check the known floor, the connected grid cells, reservations and the earliest possible turn before accepting it. Restrict the approach to six metres. This works even if the old plan is gone. It avoids probing the pathfinder every frame and keeps the existing retry cadence.
+
+[Both fresh and reused routes](../game/verification/arda-worlds/rimshift/routes/README.md) cleared all eight retained failures. The 144 extra requests include occupied cells, a release, a moving destination, reversal, an unreachable pillar and a target too close for a safe turn. Keep the refusal cases as tests.
+
 ### Wheeltrack · departure from a raised edge
 
 Keep the authored route and speed. Let the bot follow its existing line beside a deck when the first inward step would clip the lip. Use only a clear parallel segment with a verified turn and onward connection. A lateral push invalidates the old line. This resolved every measured departure from the east stop for both teams without changing the 24 maps or any client assets.

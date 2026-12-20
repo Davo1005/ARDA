@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Rimshift checks
+
+[BotNavigationMesh.EdgeEntry](../game/work/full-game/PrismYard.Server/BotNavigationMesh.cs) is consulted by BotRoute only after an empty plan. It checks a one-way obstruction across the nearest line and walks at most 15 links along the dominant goal axis. The entry requires clear parallel and lateral sweeps plus an early transverse and diagonal sweep at the 75 mm turn margin. The transverse check prevents early contact when the axes are exchanged. Planning resumes at the candidate cell. Steering walks to the corner first and resets it on each plan. The room still samples allied reservations at decision time.
+
+[Five WebGL pairs](../game/verification/arda-worlds/rimshift/index.html) use the same cameras at each time. The old trace ends at tick 126. Its last pose is held for the comparison at 145. [Both server ports](../game/verification/arda-worlds/rimshift/release.json) match all 24 previous map revisions. See [the report](../game/verification/arda-worlds/rimshift/README.md) for offline verification and measurement limits.
+
 ### Wheeltrack checks
 
 [Wheeltrack](../game/verification/arda-worlds/wheeltrack/README.md) changes only server steering. On a reused first anchor with a turn ahead, BotRoute checks the transverse step from the current position and follows a verified parallel segment while blocked. The cached segment expires on a new plan. Any lateral drift or motion outside the checked interval needs another sweep. Goal selection, cell plans, collision and the 75 mm arrival radius remain unchanged.

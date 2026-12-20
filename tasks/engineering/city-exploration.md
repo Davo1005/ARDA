@@ -1483,11 +1483,14 @@ The [repair aisle](../../game/verification/arda-worlds/ferrule/index.html) now s
 
 [Four photo pairs](../../game/verification/arda-worlds/wheeltrack/index.html) show the first cyan runner taking the turn 13 ticks earlier. The [server change](../../game/verification/arda-worlds/wheeltrack/README.md) removes 15 contacts on the 16 east departures and clears all 7,152 off-axis tests. The approach and the standard routes retain their existing contacts. All 24 world revisions, cover, sight, guides, audio choices and race outcomes matched Ferrule. The additional controls recovered 52 runs and expose a remaining problem when the goal moves.
 
+### FROSTWHEEL-RETARGET · Rimshift
+
+Navigation and Simulation recovered the eight retargets on each route object with a bounded approach to the latest target. [Paired traces](../../game/verification/arda-worlds/rimshift/README.md) show all 288 arrivals, unchanged motion in the 272 prior successes, 72 additional legal arrivals and 72 refusals. The old approach, normal departures, 384 ordinary pursuits, eleven Coalclay ledgers and all 24 worlds passed. The next environment work begins at the music stand.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| FROSTWHEEL-RETARGET | Navigation · Simulation | Reproduce [eight failed switches](../../game/verification/arda-worlds/wheeltrack/routes/README.md) and the eight fresh controls. Test a bounded retry while following a still-safe path until the transverse step clears. Reject obsolete goals and occupied cells. Cover both axes, moving goals and ordinary traffic. Budget pathfinder calls, avoid per-frame planning and rerun all 288 perturbations, 7,152 starts, Coalclay and all 24 worlds. |
 | REST-RIGHT | Environment art · Explore | From the [side gate](../../game/verification/arda-worlds/ferrule/resonance/gate.webp) show a fifth note that breaks the AI’s four-pulse signal and points right. Preserve the score, gate, lobby sightlines and passage to the instrument maker. Recheck walking and crouching from the third stop. |
 | REST-BENCH | Environment art · QA | On the [backboard](../../game/verification/arda-worlds/ferrule/resonance/bench.webp) show how the crew makes a shortwave pickup. Keep the braces, strings, hanging tools, camera close-ups and usable aisle clear. |
 | REST-EXIT | City art · Navigation | Repeat the fifth note at the [second exit](../../game/verification/arda-worlds/ferrule/resonance/exit.webp) to lead back toward the yard. Verify both approaches, the original rehearsal tour and both teams’ routes. |

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Նոր նպատակ · Frostwheel · ARDA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2eee2;color:#132c35;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main{max-width:1220px;margin:auto;padding:24px 3vw}
+header,footer,figcaption,nav,.measures{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{border-top:4px solid;border-bottom:1px solid;padding:10px 0;font:700 14px/1.4 Consolas,monospace;letter-spacing:2px}
+h1{font:700 clamp(28px,4.6vw,54px)/1.15 Georgia,serif;margin:22px 0 6px}
+p{max-width:76ch;margin:6px 0 18px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px}
+button{background:transparent;color:inherit;border:1px solid #8e9d99;border-radius:5px;padding:8px;cursor:pointer;font:600 15px/1.5 "Segoe UI",Arial,sans-serif;min-height:50px}
+button:hover,button[aria-pressed=true]{background:#132c35;color:white}
+button:focus-visible{outline:3px solid #c05320;outline-offset:2px}
+button strong,button span{display:block}button span{font:14px/1.4 Consolas,monospace}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{--color:#ecaf58;margin:0;background:#132c35;color:white;overflow:hidden;border-radius:7px}
+figure+figure{--color:#67daca}
+figure img{display:block;width:100%;aspect-ratio:16/9}
+figcaption{font-weight:600;padding:10px 14px}
+figcaption output{font:700 21px/1 Consolas,monospace;color:var(--color)}
+.track{background:#3c5058;height:7px}
+.track i{display:block;background:var(--color);height:100%}
+section{padding:14px 0 12px}section p{max-width:94ch}small{display:block;font-size:14px;color:#4b6068}
+footer{border-top:1px solid #8e9d99;padding-top:14px}
+a{color:#095c5e;font-weight:600;text-underline-offset:4px}
+@media(max-width:720px){
+main{padding:12px}nav{grid-template-columns:repeat(6,minmax(0,1fr))}button{grid-column:span 2;padding:6px 2px}
+button:nth-child(n+4){grid-column:span 3}.pair{grid-template-columns:1fr;gap:8px}header{font-size:12px}
+figcaption{padding:7px 12px}figcaption output{font-size:17px}
+}
+</style>
+<main>
+<header><span>ARDA &nbsp;/&nbsp; FROSTWHEEL</span><span>+74 mm &nbsp; · &nbsp; 60 Hz</span></header>
+<h1>Նոր նպատակ՝ ճանապարհին</h1>
+<p>Կողային հրումից կես վայրկյան հետո բոտը նոր նպատակ է ստանում։ Ընտրիր պահը և համեմատիր՝ որքան ճանապարհ է մնում մինչև նոր կետը։</p>
+<nav aria-label="Նպատակը փոխելուց հետո անցած ժամանակը"></nav>
+<div class="pair">
+<figure><img id="before" alt="Մինչև ուղղումը՝ հարթակի եզրին կանգնած բոտը"><div class="track"><i id="beforeBar"></i></div>
+<figcaption>Առաջ <output id="beforeM"></output></figcaption></figure>
+<figure><img id="after" alt="Ուղղումից հետո՝ դեպի նոր կետը շարժվող բոտը"><div class="track"><i id="afterBar"></i></div>
+<figcaption>Հիմա <output id="afterM"></output></figcaption></figure>
+</div>
+<section>
+<p id="note" aria-live="polite"></p>
+<small>Թվերն ու գծերը ցույց են տալիս մնացած ուղիղ հեռավորությունը։ Սկզբում այն 4,81 մ էր։ Բոտը հասած է համարվում վերջին 7,5 սմ-ի սահմաններում։ Յուրաքանչյուր զույգի տեսախցիկը նույն դիրքում է։</small>
+</section>
+<footer>
+<a href="README.md">Արդյունքներ</a><a href="routes/README.md">Նպատակի փոփոխություն</a>
+<a href="checks/README.md">24 աշխարհներ</a><a href="../wheeltrack/index.html">Նախորդ շրջադարձը</a>
+<a href="http://127.0.0.1:5081/?world=montreal">Բացել խաղը ↗</a>
+</footer>
+</main>
+<script src="frames.js"></script>
+<script>
+const titles = ["Մեկնարկ", "Եզրի մոտ", "Անցուղի", "Վերջին փորձ", "Նոր կետ"];
+const notes = [
+  "Առաջ բոտն արգելակում էր ու մնում հարթակի մոտ։ Նոր երթուղին նախ անցնում է եզրին զուգահեռ։",
+  "Բոտն անցել է հարթակի անկյունը։ Հիմա դեպի կողք քայլելու տեղ կա։",
+  "Բոտը նորից շարժվում է սովորական երթուղով։ Նախորդ տարբերակում այն դեռ նույն տեղում էր։",
+  "Նախորդ տարբերակի չորրորդ կրկնափորձից հետո երթուղին դեռ փակ էր։ Այստեղ ավարտվում է ձախ կողմի գրանցումը։",
+  "Բոտը հասել է նոր նպատակին՝ առանց պատին հպվելու։ Ձախ նկարում պահել ենք հին փորձի վերջին դիրքը՝ 0,32 վայրկյան առաջ ավարտված գրանցումից։"
+];
+const byId = id => document.getElementById(id);
+function select(index) {
+  const current = shots[index];
+  buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+  for (const side of ["before", "after"]) {
+    const m = current[side];
+    byId(side).src = "views/" + side + "/" + current.tick + ".webp";
+    byId(side + "Bar").style.width = (100 * m / 4.81) + "%";
+    byId(side + "M").textContent = m.toFixed(2).replace(".", ",") + " մ";
+  }
+  byId("note").textContent = notes[index];
+}
+const buttons = shots.map(({tick}, i) => {
+  const b = document.createElement("button");
+  const label = document.createElement("strong");
+  const time = document.createElement("span");
+  label.textContent = titles[i];
+  time.textContent = "+" + ((tick + 1 - 30) / 60).toFixed(2).replace(".", ",") + " վ";
+  b.append(label, time);
+  b.onclick = () => select(i);
+  document.querySelector("nav").append(b);
+  return b;
+});
+select(3);
+</script>
+</html>

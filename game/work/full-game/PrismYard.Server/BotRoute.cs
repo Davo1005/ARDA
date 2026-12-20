@@ -11,6 +11,7 @@ internal sealed class BotRoute
 
     private BotPoint? destination;
     private BotPoint? turnTarget;
+    private BotPoint? entryCorner;
     private bool reuseAnchor;
     private int firstRun;
     private BotPoint? checkedFrom;
@@ -22,6 +23,12 @@ internal sealed class BotRoute
     internal void Plan(BotNavigationMesh mesh, BotPoint position, BotPoint goal, IReadOnlySet<int> busy, TimeSpan now)
     {
         Cells = mesh.Plan(position, goal, busy, avoid);
+        entryCorner = null;
+        if (Cells.Count == 0 && mesh.EdgeEntry(position, goal, busy, avoid, out var corner) is { } entry)
+        {
+            Cells = mesh.Plan(entry, goal, busy, avoid);
+            if (Cells.Count > 0) entryCorner = corner;
+        }
         destination = Cells.Count == 0 ? null : goal;
         turnTarget = null;
         firstRun = 0;
@@ -111,6 +118,12 @@ internal sealed class BotRoute
             return;
         }
         var waypoint = turnTarget ?? mesh.Point(Cells[Cursor]);
+        if (entryCorner is { } corner)
+        {
+            if (Cursor == 0 && position.Distance(corner) >= ArrivalRadius)
+                waypoint = corner;
+            else entryCorner = null;
+        }
         if (firstRun != 0 && Cursor == firstRun)
         {
             // A diagonal sweep can start beyond the lip. Check the transverse
