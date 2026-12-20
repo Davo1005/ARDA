@@ -1,3 +1,6 @@
+import {northTerrace} from "./north-terrace.js";
+import {birdRelay} from "./bird-relay.js";
+import {firedWing} from "./fired-wing.js";
 import {box, face, mesh, instance} from "../../depot/geometry.js";
 import {karasYardBounds} from "./karas-yard-bounds.js";
 import {karasMaterials,buildKarasVessels} from "./karas-vessels.js";
@@ -102,7 +105,7 @@ export function addKarasYard(scene,arena) {
   const shelf=door("karas-shelf-gate"),north=door("karas-north-gate");
   if(!arena.rooms.some(room=>room.id==="karas-jar-yard")||!unfinished||!fired||!curb||!shelf||!north)return scene;
   const shell=yardShell(shelf,north,curb),vessels=buildKarasVessels(unfinished,fired);
-  return {...scene,materials:{...scene.materials,...finishes},meshes:[...scene.meshes,shell,vessels],
-    instances:[...scene.instances,instance(shell.id,0,0,0),instance(vessels.id,0,0,0)]};
+  const details=[northTerrace(arena.halfSize),birdRelay(),...firedWing(fired)];
+  return {...scene,materials:{...scene.materials,...finishes},meshes:[...scene.meshes,shell,vessels,...details],
+    instances:[...scene.instances,instance(shell.id,0,0,0),instance(vessels.id,0,0,0),...details.map(m=>instance(m.id,0,0,0))]};
 }
-

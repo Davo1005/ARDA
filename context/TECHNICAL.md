@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Claywing checks
+
+[Rosevault](../game/verification/arda-worlds/claywing/README.md) attaches three decorative meshes to the existing yard when the plinths, curb and gates are present. Inner ground sits below the old flags. The outer rise ends at z 92. A test base ending at z 129 changed the shadow footprint and all three current sector photos. The [final light and extent](../game/verification/arda-worlds/claywing/platform/survey.json) match the baseline exactly. Keep this check on future background work. All 144 atlas photos match. The new revision is in the [atlas ledger](../game/verification/arda-worlds/claywing/atlas.json).
+
+[Route tests](../game/verification/arda-worlds/claywing/routes/README.md) include the 30.90 m loop, platform tangent and both jar plinths. The 25 mm margin belongs to the original platform at x −2. [Visibility](../game/verification/arda-worlds/claywing/checks/README.md) changed on 115 of 4,224 local comparisons. Lost silhouette samples were confined to the bottom three rows. No actor disappeared. The 120 offset shots with hidden or almost hidden targets need separate follow-up.
+
+[Rendering checks](../game/verification/arda-worlds/claywing/timing.json) measured a median 8.6 → 8.8 ms over 2,880 local draws per edition. The median paired changes were +0.45 ms overall and +0.80 ms at both the north gate and the jar. Keep those views in any cost comparison.
+
 ### Goldfold checks
 
 [Coil Market](../game/verification/arda-worlds/goldfold/README.md) uses the same umbrella yard attachment point in both scene paths. Three static meshes add 968 triangles. The 120,677 prior triangles have the same digest. Keep the kitchen arrow above the foreground bowls and fit the second tip inside the right edge from the original lantern view. Compare all 52 cameras per renderer. The three sector photos are byte-identical. Use the new atlas ledger for the next release.

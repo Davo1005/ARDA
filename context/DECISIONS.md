@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Claywing · a message in fired clay
+
+The [station to yard guide](../game/verification/arda-worlds/claywing/index.html) pairs the clockmaker's bird with a human hand interrupting an AI scan. Leave the unfinished jar bare. Use a gold arrow on the shutter, paired arrows on the terrace and two feather marks in the paving. Keep the three original checkpoints, jar loop, scripted bird flight and both gates.
+
+The first landscape extended the ground too far and reduced the precision of shadows elsewhere in the district. Bring the outer rise inside the original light projection. Preserve atlas and station framing. Keep the two existing combat questions separate from the visual change. A static offset hit on a hidden target needs a trace through the collision shapes. It does not establish a shot through a wall.
+
 ### Goldfold · the sealed letter
 
 Continue the established delivery from the last stop of Market walk. Keep its three checkpoints. A patched red umbrella, a closed letter and a bent arrow lead left from the bowls, then right from the lanterns. The courier in the repair yard uses the canopy to intercept the sorter's beam. The winged seal repeats at both ends so either entrance tells the same story. [Compare the two editions](../game/verification/arda-worlds/goldfold/index.html).
