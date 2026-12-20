@@ -27,6 +27,22 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Wayfern checks
+
+Use the [two-build setup](#pinwheel-checks) with Fernspring (`eb3f991b`) at `$oldUrl` and Wayfern at `$url`. Follow the [browser setup](#glint-checks). Include Pillow with WebP support and NumPy. Run these commands from the checkout root.
+
+```powershell
+$qa = '.local-check/wayfern-recheck'
+python -B game/qa/wayfern_views.py $oldUrl "$qa/photos" before
+python -B game/qa/wayfern_views.py $url "$qa/photos" after --archive "$qa/gallery/photos"
+Copy-Item game/verification/arda-worlds/wayfern/index.html "$qa/gallery/"
+python -B game/qa/wayfern_gallery.py "$qa/viewer" --page "$qa/gallery"
+python -B -X utf8 game/qa/highbeam_tour_check.py $url "$qa/kestrel"
+python -B game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/bookcloth/atlas.json "$qa/atlas" cloudbell-conservatory saffron-tideworks reedline-conservatory
+```
+
+The [offline comparison](../game/verification/arda-worlds/wayfern/index.html) needs its adjacent `photos` tree. The recording script checks camera, zoom, clearance and lossless decoding. Keep the original atlas poses. Reedline needs a new revision entry since Bookcloth even though its three pictures match. Only two current Cloudbell plates change. Check the [Cloudbell replay and route suite](../game/verification/arda-worlds/wayfern/checks/README.md) and [Saffron sightlines](../game/verification/arda-worlds/wayfern/saffron/README.md) on separate runs for timing. Use the [release record](../game/verification/arda-worlds/wayfern/release.json) for runtime hashes.
+
 ### Fernspring checks
 
 Follow the [two-build setup](#pinwheel-checks) with Moonwake (`820c5b92`) as the baseline and Fernspring as the candidate. Use the [Glint browser setup](#glint-checks). From the repository root, set `$oldUrl` and `$url` to the respective servers. Keep scratch data and player profiles separate.

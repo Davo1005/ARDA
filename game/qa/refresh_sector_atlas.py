@@ -18,6 +18,8 @@ def refresh(url, previous, output, keys):
     plates = output/'sectors'
     plates.mkdir(parents=True, exist_ok=True)
     load = LOAD.replace('width:640px;height:360px', 'width:960px;height:540px')
+    # Some sectors supply a skyline on the scene without a separate art layer.
+    load = load.replace('view.art.skyline', 'view.art?.skyline')
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome', args=['--mute-audio']) as browser:
         page = browser.new_page(viewport=dict(width=960, height=540))
         page.goto(url.rstrip('/')+'/health')

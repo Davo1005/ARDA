@@ -1,4 +1,5 @@
 import {withBellows} from "./bellows.js";
+import {withWayfern} from "./wayfern.js";
 import {withPetal} from "./petal.js";
 import {withVent} from "./vent.js";
 import {instance} from "../../depot/geometry.js";
@@ -44,4 +45,4 @@ function withFernNursery(scene){
   return nursery;
 }
 
-export const worldScene=withBellows(withPetal(withVent(withFernNursery(rainCourtScene())),plan.blocks));
+export const worldScene=withWayfern(withBellows(withPetal(withVent(withFernNursery(rainCourtScene())),plan.blocks)));

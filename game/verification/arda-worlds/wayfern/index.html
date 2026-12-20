@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Պտերների արահետն ու նավամատույցը</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f9edce;--grey:#adbbb7;--brass:#ecc172;--line:#374d4b;--sea:#81d8ca}
+body{margin:0;background:#0b191c;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1310px;margin:auto;padding:clamp(12px,3vw,46px)}
+header,footer,nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header,footer{justify-content:space-between;padding:1rem 0;color:var(--grey)}
+header{border-bottom:1px solid var(--line);padding-top:0}
+small,header,footer,.count,label,.tag{font:600 .76rem/1.6 ui-monospace,monospace;letter-spacing:.03em}
+header strong,.count{color:var(--brass)}a{color:var(--sea)}
+h1{font:500 clamp(1.8rem,4vw,3.6rem)/1.1 Georgia,serif;margin:.6em 0 .5em;letter-spacing:-.025em}
+button,select{font:inherit;color:var(--ink);border:1px solid var(--line);background:#13292c;min-height:44px;padding:.48rem .92rem;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:var(--brass)}
+button[aria-pressed=true]{color:#0e2123;background:var(--brass);border-color:var(--brass);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+nav{margin:0 0 1.35rem}
+section{display:grid;grid-template-columns:minmax(0,3.8fr) minmax(270px,1fr);gap:clamp(.75rem,2vw,2rem)}
+figure{margin:0}
+#frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1d3035;--at:35%}
+#frame img{position:absolute;width:100%;height:100%;inset:0;display:block}
+#past{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+#divider{pointer-events:none;background:#fff3cb;position:absolute;left:var(--at);top:0;bottom:0;width:2px;box-shadow:0 0 5px #000a}
+#divider:after{content:"‹  ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;color:#13282b;background:#fff3cb;width:38px;height:38px;line-height:36px;font-size:19px;text-align:center}
+.tag{position:absolute;bottom:9px;padding:.2em .6em;color:white;background:#0b191cee;pointer-events:none}
+#bt{left:9px}#at{right:9px}
+#frame input{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#frame:focus-within{outline:3px solid var(--sea)}
+figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.75rem 0;color:var(--grey);font-size:.9rem}
+aside{padding:1.1rem 1.25rem;background:#102528;border-top:2px solid var(--brass)}
+aside h2{font:400 1.72rem/1.15 Georgia,serif;margin:.4em 0}
+aside p{margin:.7rem 0 1.1rem;color:#d1ddd6;font-size:.95rem}
+label,select{display:block;width:100%}label{color:var(--grey);margin:.65rem 0 .25rem}
+footer{border-top:1px solid var(--line);margin-top:1rem;text-transform:none;letter-spacing:0;font-weight:400}
+@media(max-width:850px){section{grid-template-columns:100%}nav{gap:.34rem;margin-bottom:.8rem}button{padding:.42rem .58rem;font-size:.92rem}}
+
+select{min-width:0;max-width:100%;font-size:.94rem}
+aside,figure{min-width:0}
+aside h2{font-size:1.5rem}
+aside p{line-height:1.55}
+@media(max-width:500px){aside{padding:.8rem}h1{font-size:1.55rem}.bar{gap:.35rem}.tag{font-size:.65rem}}
+</style>
+<main>
+<header><strong>ARDA &nbsp; / &nbsp; WAYFERN</strong>16 դիտակետ &nbsp; · &nbsp; 64 զույգ նկար</header>
+<h1>Որտե՞ղ թեքվել պատսպարանի մոտ</h1>
+<nav aria-label="Վայր">
+<button>Ջերմոց</button><button>Հյուսիսային պահարան</button><button>Հարավային պահարան</button>
+</nav>
+<section>
+<figure>
+<div id="frame">
+<img id="current" alt="Հետո">
+<img id="past" alt="Մինչև">
+<span class="tag" id="bt">Մինչև</span><span class="tag" id="at">Հետո</span>
+<span id="divider"></span>
+<input aria-label="Ցույց տալ նախորդ տեսքը" type="range" value="0" min="0" max="100">
+</div>
+<figcaption>
+<div class="bar"><button data-cut="100">Մինչև</button><button data-cut="50">Երկուսը</button><button data-cut="0">Հետո</button></div>
+<span>Քաշիր բաժանարարը կամ սեղմիր ← →</span>
+</figcaption>
+</figure>
+<aside>
+<div aria-live="polite"><div class="count"></div><h2></h2><p></p></div>
+<label for="angle">Դիտակետ</label>
+<select id="angle"></select>
+<label for="mode">Պատկերի չափ և եղանակ</label>
+<select id="mode">
+<option value="webgl-960">960 × 540 · WebGL</option>
+<option value="canvas-960">960 × 540 · Canvas</option>
+<option value="webgl-640">640 × 360 · WebGL</option>
+<option value="webgl-360">360 × 204 · WebGL</option>
+</select>
+</aside>
+</section>
+<footer><span>Fernspring → Wayfern &nbsp; · &nbsp; Նույն դիրքը, դիտանկյունն ու լուսավորությունը</span>
+<a href="../fernspring/route.html">Ջերմոցի երթուղին ↗</a>
+<a href="README.md">Չափումներ և սահմանափակումներ ↗</a></footer>
+</main>
+<script>
+const greenhouse=[
+ ["arch","Արևելյան կամար · 1×"],["inward","Մուտքից ներս · 1×"],
+ ["bend","Շրջադարձից · 1×"],["centre","Կենտրոնից · 1×"],["outward","Դեպի ելք · 1×"],
+ ["north","Հյուսիսից · 2×"],["east","Արևելքից · 2×"],["west","Արևմուտքից · 2×"]
+];
+const lockers=[["lane","Անցուղի · 1×"],["corner","Անկյուն · 2×"],["end","Կողք · 2×"],["face","Դիմացից · 2×"]];
+const sites=[
+ ["","Cloudbell","Պտերների արահետը","Արևելյան կամարից հետևիր հատակի պտերներին։ Ոսկեգույն շեղանկյան մոտ թեքվիր դեպի կենտրոն։ Հետդարձին նայիր պահարանի կողքերին։",greenhouse],
+ ["north-","Saffron","Հյուսիսային պահարան","Երկու բաց գույնի գծերը փաթաթվում են պահարանի անկյան շուրջ։ Կանաչ նշանները բարձրանում են դեպի բուժկետի կնիքը։",lockers],
+ ["south-","Saffron","Հարավային պահարան","Անցուղու մյուս կողմում երկգիծ նշանը շարունակվում է կողային պատին։ Այստեղ կապույտ նշաններն իջնում են։",lockers]
+];
+const get=id=>document.getElementById(id),frame=get('frame'),slider=frame.querySelector('input');
+const buttons=[...document.querySelectorAll('nav button')],angle=get('angle'),mode=get('mode');
+let chosen=0;
+function draw(){
+ const [prefix,map,name]=sites[chosen],key=prefix+angle.value;
+ const view=angle.selectedOptions[0].text;
+ frame.style.aspectRatio=mode.value==='webgl-360'?'360 / 204':'16 / 9';
+ for(const [id,era,title] of [['past','before','Մինչև'],['current','after','Հետո']]){
+  get(id).src='photos/'+era+'/'+key+'-'+mode.value+'.webp';
+  get(id).alt=[map,name,view,title].join(' · ');
+ }
+}
+function choose(index){
+ const [prefix,map,name,clue,positions]=sites[index],previous=angle.value;
+ chosen=index;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===chosen));
+ document.querySelector('.count').textContent='0'+(index+1)+' / '+map;
+ document.querySelector('h2').textContent=name;
+ document.querySelector('p').textContent=clue;
+ angle.replaceChildren(...positions.map(([value,label])=>new Option(label,value)));
+ if(positions.some(([value])=>value===previous))angle.value=previous;
+ draw();
+}
+function split(){
+ const v=Number(slider.value);
+ frame.style.setProperty('--at',v+'%');
+ get('bt').hidden=v<27;get('at').hidden=v>73;
+ get('divider').hidden=v===0||v===100;
+ slider.setAttribute('aria-valuetext','Նախորդ տեսքը՝ '+v+'%');
+ for(const b of document.querySelectorAll('[data-cut]'))b.setAttribute('aria-pressed',slider.value===b.dataset.cut);
+}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+for(const b of document.querySelectorAll('[data-cut]'))b.onclick=()=>{slider.value=b.dataset.cut;split()};
+angle.onchange=mode.onchange=draw;
+slider.oninput=split;choose(0);split();
+</script>
+</html>

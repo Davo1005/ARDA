@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Wayfern · A turn in the greenhouse and clinic stripes at the quay
+
+The growers painted a fern route on the glasshouse tiles and cabinet 19. The gold seed at (8, 3) marks where to turn between the arch and the centre. Keep steering manual. The direct diagonal still clips the cabinet with some eight-direction inputs. The [paired views](../game/verification/arda-worlds/wayfern/index.html) show both approaches. Keep the floor lookup on the original tile faces.
+
+In Saffron, carry two 64 mm clinic bands from each locker face onto its existing end panel. A rising green sequence and a falling blue one distinguish the ends. Preserve the case dimensions and the thin metal ties. The [edge measurements](../game/verification/arda-worlds/wayfern/saffron/README.md) still have 374 Saffron and 36 Cinder probes where surface and collision disagree. The [Cloudbell tests](../game/verification/arda-worlds/wayfern/checks/README.md) keep every sampled opponent visible when previously visible. Strict pixel equality fails at some edges. Preserve these cases for comparison.
+
 ### Fernspring · Open the greenhouse vent
 
 Cloudbell’s [working pump](../game/verification/arda-worlds/fernspring/README.md) sits over the three-spoke picture during the optional Pump air sequence. Preserve Free the vent, the older wheel, the butterfly, rain chain, and routes in and out of the nursery. The needle, lit chambers, arrows and check marks communicate pressure without relying on colour alone. The strokes are counted even when several arrive during a single frame.

@@ -1,4 +1,4 @@
-import {box,instance,mesh} from "../../depot/geometry.js";
+import {box,face,instance,mesh} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 import lines from "../../frontlines.json" with {type:"json"};
 
@@ -163,6 +163,54 @@ function supplySeal(m,b,side){
   stripes(p,0,.576,.103,.061,.0018);
 }
 
+// Wrap the two 64 mm clinic strokes across the aluminium fold. Cut the
+// colour into the two existing planes so a grazing view gets no extra lip.
+// Distance along the unfolded metal increases towards the circular seal.
+function paintLocker(m,b,index){
+  const side=index===0 ? 1 : -1;
+  const field=index===0 ? "tpGreen" : "tpBlue";
+  const undercoat=index===0 ? "tpTurquoise" : "tpCopper";
+  const original=m.faces;
+  m.faces=[];
+  for(const f of original){
+    const points=f.indices.map(i=>m.vertices[i]);
+    const end=points.every(([x])=>Math.abs(x*side-.4925)<1e-8);
+    const fold=points.every(([x,,z])=>x*side>0 && Math.abs(z*side+.486)<1e-8);
+    if(f.material!=="flAluminium"||(!end&&!fold)){
+      m.faces.push(f);
+      continue;
+    }
+    const axis=end?2:0;
+    const coords=points.map(p=>p[axis]),heights=points.map(p=>p[1]);
+    const low=Math.min(...heights),high=Math.max(...heights);
+    const start=side>0?Math.min(...coords):Math.max(...coords);
+    const finish=side>0?Math.max(...coords):Math.min(...coords);
+    // One uninterrupted rim joins the corner to the centre of the seal.
+    // The sea-green case climbs towards it, the blue case descends.
+    const boundaries=end?[start,0,finish]:[start,finish];
+    const contour=u=>[
+      [low,"flAluminium"],[(1.257+u)/b.h,"tpInk"],[(1.269+u)/b.h,"tpGold"],
+      [(1.28+u)/b.h,field],[(1.312+u)/b.h,"tpInk"],[(1.322+u)/b.h,"tpRed"],
+      [(1.35+u)/b.h,"tpIce"],[(1.414+u)/b.h,"tpRed"],
+      [(1.45+u)/b.h,"tpIce"],[(1.514+u)/b.h,"tpRed"],[(1.542+u)/b.h,"tpInk"],
+      [(1.552+u)/b.h,field],[(1.584+u)/b.h,undercoat],[(1.598+u)/b.h,"tpInk"],
+      [(1.61+u)/b.h,"flAluminium"],[high]
+    ];
+    const shifts=end?[-side*.032,0,0]:[-side*.060,-side*.032];
+    const at=(v,y)=>end?[points[0][0],y,v]:[v,y,points[0][2]];
+    for(let i=0;i<boundaries.length-1;i++){
+      const l=boundaries[i],r=boundaries[i+1];
+      const a=contour(shifts[i]),c=contour(shifts[i+1]);
+      for(let k=0;k<a.length-1;k++){
+        const mat=end&&i===1?"flAluminium":a[k][1];
+        const strip=[at(l,a[k][0]),at(r,c[k][0]),at(r,c[k+1][0]),at(l,a[k+1][0])];
+        face(m,mat,strip.reverse());
+      }
+    }
+  }
+  return m;
+}
+
 export function withTideprint(scene,plan){
   const m=mesh("tideprint-cues"),site=lines["saffron-tideworks"];
   m.decoration=true;
@@ -178,6 +226,11 @@ export function withTideprint(scene,plan){
     box(m,"tpCopper",far.x-far.w/2+.027,y,far.z+far.d/2-.0055,.007,.002,.011);
   supplySeal(m,near,1);
   supplySeal(m,far,-1);
-  return {...scene,materials:{...scene.materials,...finishes},meshes:[...scene.meshes,m],
+  // The dispatch yard calls fitPostmark after building both locker meshes.
+  return {...scene,fitPostmark(models){
+      paintLocker(models.find(part=>part.id==="frontline-screen-0"),near,0);
+      paintLocker(models.find(part=>part.id==="frontline-screen-1"),far,1);
+    },
+    materials:{...scene.materials,...finishes},meshes:[...scene.meshes,m],
     instances:[...scene.instances,instance(m.id,0,0,0)]};
 }
