@@ -27,6 +27,16 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Goldfold checks
+
+[Coil Market](../game/verification/arda-worlds/goldfold/README.md) uses the same umbrella yard attachment point in both scene paths. Three static meshes add 968 triangles. The 120,677 prior triangles have the same digest. Keep the kitchen arrow above the foreground bowls and fit the second tip inside the right edge from the original lantern view. Compare all 52 cameras per renderer. The three sector photos are byte-identical. Use the new atlas ledger for the next release.
+
+[Route evidence](../game/verification/arda-worlds/goldfold/routes/README.md) preserves 16,166 native player steps and 112 reciprocal shot tests. The rail blocks x 53.60. Follow x 53.075, then turn at z −11.36. See the [Glaze controls](../game/verification/arda-worlds/goldfold/turn/README.md) before changing any doorway or steering tolerance.
+
+The [repeat](../game/verification/arda-worlds/goldfold/timing.json) took 10.2 → 10.9 ms median over 2,880 draws per version. Median paired block change was +0.20 ms overall and +0.80 ms at the mural. The [first run](../game/verification/arda-worlds/goldfold/timing-under-load.json) gave +0.10 and +0.40 ms respectively. Compare within each run. Neither run measures full match frame time.
+
+[Rosevault survey](../game/verification/arda-worlds/goldfold/rose/README.md) includes the return at z 61.25 behind the signed gate. Check the outer ground in the prepared panorama and its fallback. Keep the work floor bounds, paving heights, collision and both open gates.
+
 ### Inkferry checks
 
 [Release](../game/verification/arda-worlds/inkferry/release.json) follows Kilnmark `3ed128e5`. Rime Ferry `6dccfd2e` changes three modules and two current atlas images. All 1,126 served files match on both ports. [Reproduction](../game/verification/arda-worlds/inkferry/README.md) covers 46 paired cameras in two renderers. The original 42,691 triangles remain. Five decorative meshes add 934 triangles. A 2.5 mm offset between enamel layers keeps the distant sign clear. Rebuilding the original sunlight texture isolates the shadow on the right of the bench. The plates remain untouched. A local five-camera test at 800 × 450 measured 5.7 → 5.6 ms median and 8.8 ms p95 in both builds.

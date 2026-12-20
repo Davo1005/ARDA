@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Goldfold · the sealed letter
+
+Continue the established delivery from the last stop of Market walk. Keep its three checkpoints. A patched red umbrella, a closed letter and a bent arrow lead left from the bowls, then right from the lanterns. The courier in the repair yard uses the canopy to intercept the sorter's beam. The winged seal repeats at both ends so either entrance tells the same story. [Compare the two editions](../game/verification/arda-worlds/goldfold/index.html).
+
+Retain the existing Glaze Circuit movement. The [instrumented corner](../game/verification/arda-worlds/goldfold/turn/README.md) separated a scripted crouched retry from shipped steering. A 6 mm split turn worked in a diagnostic copy. Forcing crouch throughout steering also produced retries. Revisit this if bots acquire a crouching policy.
+
 ### Inkferry · the printer’s passage
 
 Keep the island arrow pointing left to the 3.07 m gap. A new print roller across the quay points right at the next turn. The shop repeats that mark. Four impressions on the clipped sheets show the route refused by the lock and redrawn by hand for a ferry carrying the nursery. [The comparison and replay](../game/verification/arda-worlds/inkferry/index.html) use the existing path and the two teams’ actual detours. The narrow gap still passes a shot and blocks players. The channel uses the earlier Icewire rule.

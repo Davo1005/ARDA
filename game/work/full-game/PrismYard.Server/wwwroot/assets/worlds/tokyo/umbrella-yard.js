@@ -1,3 +1,5 @@
+import {shelter} from "./shelter.js";
+import {lanternSeal} from "./lantern-seal.js";
 import {buildUmbrellaSpecimens, umbrellaSpecimenMaterials} from "./umbrella-specimens.js";
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
@@ -112,10 +114,11 @@ export function withUmbrellaYard(scene,plan) {
       || walls.some(w=>!w) || doors.some(d=>!d))return scene;
   const shell=buildUmbrellaYardShell(walls,doors,block("market-fish-hall-south-right"),block("lantern-court-east-south"));
   const exhibits=buildUmbrellaSpecimens();
+  const signs=[...lanternSeal(),...shelter()];
   const decorate=base=>({...base,
     materials:{...base.materials,...umbrellaYardMaterials,...umbrellaSpecimenMaterials},
-    meshes:[...base.meshes,shell,exhibits],
-    instances:[...base.instances,instance(shell.id,0,0,0),instance(exhibits.id,0,0,0)]
+    meshes:[...base.meshes,shell,exhibits,...signs],
+    instances:[...base.instances,instance(shell.id,0,0,0),instance(exhibits.id,0,0,0),...signs.map(m=>instance(m.id,0,0,0))]
   });
   const yard=decorate(scene);
   if(scene.prepareBackground)yard.prepareBackground=async()=>decorate(await scene.prepareBackground());
