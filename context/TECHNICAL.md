@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Fanlight checks
+
+Cerulean Lift builds one `fanlight-frame` decoration alongside `wickglass-marker`. Both the initial scene and the prepared river use the same assembly. The frame fits inside the original lamp footprint and ends below the illuminated glass. Room contact and rendering answer different questions. Use [the native replay](../game/verification/arda-worlds/fanlight/routes/README.md) for shot recipients and [the screen checks](../game/verification/arda-worlds/fanlight/edges/README.md) for partial occlusion.
+
+Use [the new atlas ledger](../game/verification/arda-worlds/fanlight/atlas.json) as the input to the next refresh. Only `16-front-now.webp` changed. [Reproduction](../game/verification/arda-worlds/fanlight/README.md) covers both renderers, the two load orders and the independent approach replay. The 24-map clean startup used Git content and a temporary data directory. The two local player ports use the normal data location.
+
 ### Quillfire checks
 
 Coalclay loads the nine `quillfire-inlays` panels from `drying-yard.js` and their glaze palette through `rekindle.js`. Their coordinates use the east-facing basis and 0.88 scale of `winterKilns`. Keep each panel within its recess. The broad ivory rib is local to `kilnBadge`. Keep the existing jar, rack and van die. Use the [raster checks](../game/verification/arda-worlds/quillfire/edges/README.md) at the original return yaw and the [deck lines](../game/verification/arda-worlds/quillfire/routes/README.md) before editing the mark.

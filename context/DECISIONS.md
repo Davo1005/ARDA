@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Fanlight · the clinic lamp
+
+Keep the iron frame open. The four corner bars carry the stone footprint up to the lantern, where the machine’s red enamel meets the porters’ gold. A solid visual replacement left six pixels of A3 in the small unsmoothed uphill view. The open frame leaves fifteen, down from nineteen with the bare shaft. [Compare both controls](../game/verification/arda-worlds/fanlight/edges/README.md). All tested clear lines remain open. A view through the railing can still be inside the solid collision box. Preserve the original collision and distinguish these gaps from player interceptions.
+
+In Coil Market, A1 can take every one of the 72 shots that would have reached A8 on the 550 ms left step. The 900 ms left step has no clear headings even with A1 absent. [The private replay](../game/verification/arda-worlds/fanlight/routes/README.md) supports keeping the released cover and hit selection. Investigate the remaining kitchen silhouettes separately.
+
 ### Quillfire · the kiln wall
 
 Environment and QA restored the third feather in the return view by widening the ivory inlay on the kiln alone. The previous shaft fell between all eight sampled rows of pixel centres. The nine panels under the snow sill show the potters carrying a spark past the machine. Keep the old die on the mended jar and retain the original interactive fire. [Measurements](../game/verification/arda-worlds/quillfire/README.md) show the cooling cycle and saved states survived. Review the extra cost on the return path.

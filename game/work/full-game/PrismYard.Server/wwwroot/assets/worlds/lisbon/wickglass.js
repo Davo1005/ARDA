@@ -1,3 +1,4 @@
+import {fanlight} from "./fanlight.js";
 import {box,instance,mesh} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -145,7 +146,9 @@ export function withWickglass(scene){
   plinth(m);
   lantern(m);
   nightLine(m);
-  return {...scene,meshes:[...scene.meshes,m],instances:[...scene.instances,instance(m.id,0,0,0)]};
+  const frame=fanlight(postX,postZ);
+  return {...scene,meshes:[...scene.meshes,m,frame],
+    instances:[...scene.instances,instance(m.id,0,0,0),instance(frame.id,0,0,0)]};
 }
 
 const black=[16,36,54],brass=[225,137,45],amber=[255,209,67],light=[255,255,198],
