@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Sealwake · let the player inspect the third seal
+
+At Tideglass Works the [three gold marks](../game/verification/arda-worlds/sealwake/glass/README.md) confirm that the crew received the water. Check seals has its own flag because reduced motion completes the crossing instantly. Replay returns the waiting flask to shadow. Preserve the die, sling and both wakes. [The live rooms](../game/verification/arda-worlds/sealwake/routes/README.md) retained all 1,168 shot outcomes and showed no inspection flag in combat.
+
+[Salt Archive](../game/verification/arda-worlds/sealwake/salt/README.md) remains experimental. Reading both current commands and widening the trigger removed the 34 closer passes per order at the expense of 85 earlier arrivals. The 121 mm A6 encounter remains. Keep the [Opal post changes](../game/verification/arda-worlds/sealwake/post/README.md) in the browser until smaller turns, both teams and the original coverage are verified.
+
 ### Tuglight · confirm the delivery on the tug
 
 The wheelhouse now answers the crew's raised flag. The [drop and two waves](../game/verification/arda-worlds/tuglight/water/README.md) share the timer and fish's sightline without covering either clue. They survive the postcard, then disappear when the visitor lowers the flag or enters a match. All 24 static scenes, movement and sound preferences stay intact.

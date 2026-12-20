@@ -51,5 +51,14 @@ export function ferryPassage(camera,eye,{active,player}){
     plane(wax,.445,[0,.697],[.196,.399],[.163,.242],[0,.166],[-.163,.242],[-.196,.399]);
     plane(cream,.45,[.036,.23],[.134,.313],[.129,.423],[.065,.32]);
   }
+  // Only Check seals catches the light. The tow can finish before inspection.
+  // Follow the original brass die at the gate scale, behind the carrying net.
+  if(player.checkedSeal && progress===1 && camera.z>-72){
+    const seal=(color,offset,pts)=>face(color,...pts.map(([u,v])=>[
+      1.32+.83*.58*u,.83*(1.088+.58*v),-71+.83*(-1.287+offset)]));
+    seal(wax,0,[[0,.83],[.51,.125],[.49,-.222],[.29,-.474],[0,-.56],
+      [-.29,-.474],[-.49,-.222],[-.51,.125]]);
+    seal(cream,.003,[[.13,-.42],[.33,-.198],[.34,.10],[.195,-.154]]);
+  }
   return faces;
 }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Երրորդ կնիքը · ARDA</title>
+  <link rel="stylesheet" href="sealwake.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <path d="M17 2C14 8 6 14 9 20Q17 28 25 20C28 14 20 8 17 2" fill="#ffc147" stroke="#fff1ca" stroke-width="2"/>
+    <path d="M2 28q4-3 9 0t10 0t11 0m-29 5q5-3 9 0t10 0t10 0" stroke="#74ecdb" stroke-width="2" fill="none"/>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="glass">Կնիքը</button>
+    <button data-page="play">Երթուղին</button>
+    <button data-page="salt">Բոտերի փորձը</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="cabinet">
+    <section class="settings">
+      <label>Կադր<select id="eye"></select></label>
+      <label>Էկրան<select id="mode"></select></label>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Ջրարգելակը թարմացումից հետո"><img id="before" alt="Ջրարգելակը թարմացումից առաջ"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="20" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 5×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small id="firstLabel"></small><strong id="markers"></strong></div>
+        <div><small id="secondLabel"></small><strong id="pixels"></strong></div>
+        <div><small id="thirdLabel"></small><strong id="pulse"></strong></div>
+      </div>
+    </section>
+  </article>
+  <section id="track" hidden>
+    <div class="settings">
+      <label>Հերթականություն<select id="order"><option value="a1First">Նախ A1</option><option value="allyFirst">Նախ A2</option></select></label>
+      <label>Քայլերի տևողություն, մվ<select id="clock"></select></label>
+      <label>Կանխատեսման ձև<select id="rule">
+        <option value="available">Առկա հրաման · 110 սմ</option>
+        <option value="updated">Նոր հրաման · 110 սմ</option>
+        <option value="wider">Առկա հրաման · 120 սմ</option>
+        <option value="combined" selected>Նոր հրաման · 120 սմ</option>
+      </select></label>
+      <p id="summary"></p>
+    </div>
+    <div>
+      <div id="legend"><span>Խաղ</span><span>Փորձ</span></div>
+      <svg id="board" role="img" aria-label="Բոտերի ամենափոքր հեռավորությունը՝ ըստ մեկնարկի պահի" viewBox="0 0 710 290">
+        <g id="grid"></g><path id="pathA"/><path id="pathB"/>
+        <line id="needle" stroke="#eee" y1="21" y2="244" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle id="A" r="7"/><circle id="B" r="4"/>
+      </svg>
+      <label for="tick">A2-ի մեկնարկը <output id="time"></output></label>
+      <input type="range" min="2400" max="2600" step="1" value="2533" id="tick">
+      <div class="facts" aria-live="polite">
+        <div><small>Խաղում</small><strong id="space"></strong></div>
+        <div><small>Փորձում</small><strong id="held"></strong></div>
+        <div><small>Կանխատեսում</small><strong id="turn"></strong></div>
+      </div>
+    </div>
+  </section>
+  <footer><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a href="http://127.0.0.1:5081/?world=tideglass-works">Բացել Tideglass Works-ը խաղում ↗</a></footer>
+</main>
+<script src="samples.js"></script>
+<script src="sealwake.js"></script>
+</body>
+</html>

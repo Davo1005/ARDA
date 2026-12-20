@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sealwake checks
+
+[Verify the checkout](../game/verification/arda-worlds/sealwake/README.md#starting-elsewhere) with sealwake_smoke.py. The Explore client passes checkedSeal only on ferry poses and sets it true at safe. At progress 1, water-run.js adds two opaque faces on the near side of the centre flask. The [pixel test](../game/qa/sealwake_glass.js) projects the existing twelve-sided surround at the actual lens height, then checks both renderers and 61 progress samples. The 1× phone view changes eight pixels. Physical recognition remains untested.
+
+The [Opal trial](../game/qa/sealwake_post.py) changes the width of the centre stripe only above and below the two punches. Keep the complete 18-pose sequence and mode order when comparing anti-aliased frames. The [turn sweep](../game/qa/sealwake_yaw.py) varies yaw by up to half a pixel around each original aim. The [Salt comparison](../game/verification/arda-worlds/sealwake/salt/comparison.json) stores the A6 near approach under closestUnchanged. Reproduce step 432 before changing the shared-cell policy.
+
 ### Tuglight checks
 
 Run [the clean-checkout test](../game/verification/arda-worlds/tuglight/README.md#starting-elsewhere). The Breakwater scene adds a viewFaces callback for the copied Explore pose. The paint is lazy, restricted to the front of pane 459 and absent whenever active is true. Compare at identical time and size. Rain moves at 1× and some screens reflow after Raise flag. [The live transition](../game/verification/arda-worlds/tuglight/routes/README.md) exited straight from the delivered view and recorded 294 active frames without the tag. The cabinet interception at tick 5 predates this change.

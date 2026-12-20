@@ -727,7 +727,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       if(detail?.ferry==="load" || detail?.ferry==="safe" || detail?.ferry==="tow"){
         const elapsed=now-current.frontline.departure.started;
         const travel=detail.ferry==="safe" || motionPreference.matches ? 1 : Math.min(1,Math.max(0,elapsed/3600));
-        view={...view,flaskTravel:detail.ferry==="load" ? 0 : travel};
+        view={...view,checkedSeal:detail.ferry==="safe",flaskTravel:detail.ferry==="load" ? 0 : travel};
       }
       if(detail?.haulback){
         view={...view,haulback:{stage:detail.haulback,code:detail.reply,still:motionPreference.matches,
