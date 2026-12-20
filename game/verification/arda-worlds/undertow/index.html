@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARDA · Շրջադարձի պահը</title>
+  <link rel="stylesheet" href="undertow.css">
+  <script src="loft/frames.js" defer></script>
+  <script src="views/frames.js" defer></script>
+  <script src="undertow.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 38 30" width="38" height="30" aria-hidden="true"><path fill="currentColor" d="M1 28 16 2h7L8 28zm12 0 9-16 4 7-5 9zm15 0-4-7 3-6 8 13z"/></svg>ARDA</div>
+    <span>UNDERTOW</span><span class="date">20 · 12 · 2026</span>
+  </header>
+  <main>
+    <nav aria-label="Երթուղիներ">
+      <button data-place="loft" aria-pressed="true">01　Նավամատույց</button>
+      <button data-place="salt" aria-pressed="false">02　Աղի պահոց</button>
+    </nav>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <div id="state"></div>
+        <h1 id="title"></h1>
+        <p id="summary"></p>
+      </div>
+      <div class="gain"><strong id="saved"></strong><span id="duration"></span></div>
+    </section>
+    <section aria-label="Կադրերի համեմատություն" class="viewer">
+      <div class="tools">
+        <label>Փորձը <select id="trial"></select></label>
+        <div role="group" aria-label="Պատկերման եղանակը" class="modes">
+          <button data-view="webgl" aria-pressed="true">WebGL</button>
+          <button data-view="canvas" aria-pressed="false">Canvas</button>
+        </div>
+      </div>
+      <div class="photos">
+        <figure><figcaption id="left"></figcaption><a target="_blank" rel="noopener"><img id="before" width="640" height="360" alt=""></a></figure>
+        <figure><figcaption id="right"></figcaption><a target="_blank" rel="noopener"><img id="after" width="640" height="360" alt=""></a></figure>
+      </div>
+      <div class="stepbar">
+        <div class="time"><span id="index"></span><span id="time"></span></div>
+        <div class="rail" role="group" aria-label="Շարժման քայլերը">
+          <button id="back" aria-label="Նախորդ քայլը">←</button>
+          <div id="steps"></div>
+          <button id="next" aria-label="Հաջորդ քայլը">→</button>
+        </div>
+        <span id="gap" role="status"></span>
+      </div>
+    </section>
+    <aside><div><h2 id="heading"></h2><p id="note"></p></div><a id="evidence">Չափումների աղբյուրը ↗</a></aside>
+  </main>
+</body>
+</html>

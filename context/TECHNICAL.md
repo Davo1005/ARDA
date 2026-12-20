@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Undertow checks
+
+Both local ports run [Undertow](../game/verification/arda-worlds/undertow/release.json). Only `BotRoute.cs` changed in the player. Follow [Starting elsewhere](../game/verification/arda-worlds/undertow/README.md#starting-elsewhere) and pass a fresh Release publication to `game/qa/undertow_smoke.py --build`. The 24 catalog revisions also match Glasswing. Use the native run to distinguish the two builds.
+
+[Movement checks](../game/verification/arda-worlds/undertow/regression/README.md) cover both teams, opening races, visibility, saved sound and the 22 guided walks. The [Salt Archive driver](../game/verification/arda-worlds/undertow/routes/README.md#repeat) runs only in a private test assembly. The [boundary frames](../game/verification/arda-worlds/undertow/boundary.json) are zero-based like the Quay sweep. Salt Archive witness steps start at one.
+
 ### Glasswing checks
 
 [Glasswing](../game/verification/arda-worlds/glasswing/README.md#starting-elsewhere) changes the clinic lamp module and one atlas image. The existing sector key `lisbon` now resolves to `74997de1`. Both player ports matched the [release manifest](../game/verification/arda-worlds/glasswing/release.json). Use `python -B game/qa/glasswing_smoke.py` for the archive. Append `--url http://127.0.0.1:5081` to check the running game at this revision. All other sector versions and both server navigation files match Keelson.

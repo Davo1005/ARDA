@@ -161,6 +161,10 @@ internal sealed class BotRoute
                 // feet are already on the exit side, keep rolling slowly only
                 // if the projected drift stays clear of the inside edge.
                 if (!parallelExit || remaining <= 0 || side * next >= 0) return true;
+                // Reserve the slow roll for the last part of the approach.
+                // Farther out it can carry the bot past the next offset
+                // and cost a full update cycle at the stairs.
+                if (remaining > 5 * ArrivalRadius) return true;
                 var offset = alongX ? position.Z - waypoint.Z : position.X - waypoint.X;
                 var room = offset * Math.Sign(next);
                 if (room <= 2 * ArrivalRadius) return true;

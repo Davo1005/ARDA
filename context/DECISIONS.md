@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Undertow · keep the turn near the rail
+
+On a single offset between parallel runs, allow continued slow movement within five arrival radii. The [three limits](../game/verification/arda-worlds/undertow/quay/README.md#selecting-the-steering-limit) show why 375 mm was chosen. The two shorter limits helped more previously delayed visits and introduced delays elsewhere. The selected limit recovered 52 of the 124 delayed visits with no new delay in either extended grid. Preserve the 72 outstanding cases and all 520 earlier contacts at 97 ms as explicit controls.
+
+Keep the [Salt Archive experiment](../game/verification/arda-worlds/undertow/routes/README.md) private. Releasing input once avoided the second contact at 60 Hz. Steering against lateral drift helped more runs across both clocks. Test uneven updates at the released entry before considering a change to player code.
+
 ### Glasswing · leave the north glass open
 
 Keep the [16 mm right upright](../game/verification/arda-worlds/glasswing/README.md) on the south side of the clinic lamp. At step 130 both players can see why the shot stops. The 14 mm alternative disappears on the Canvas wall approach. A wider bar would obscure more moving figures. The three northern trials shrink small targets on either C6/A1 or C7/A2. Recheck both crossings before marking the opposite pane. Keep the enclosure, four earlier marks, signal timing and hit recipients intact.
