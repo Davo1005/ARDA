@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Աղի արխիվը</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f5ec;--ink:#182f32;--teal:#006c61;--rust:#a33d23;--rule:#c5caba;--night:#132f33;--mono:Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 "Segoe UI",sans-serif}
+main{margin:auto;max-width:1250px;padding:0 clamp(12px,4vw,54px)}
+header,footer,.bar,nav,fieldset,.axis,.key{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,footer,.bar,.axis{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding:16px 0}
+header strong{font:700 16px var(--mono);letter-spacing:.08em}
+header a,footer a,summary{color:var(--teal);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #de813e;outline-offset:3px}
+h1,h2{font:normal clamp(27px,4vw,48px)/1.2 Sylfaen,Georgia,serif;margin:23px 0 8px}
+h2{font-size:clamp(24px,3vw,32px);margin:6px 0}
+p{max-width:81ch;margin:4px 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(300px,1fr);gap:22px;align-items:start;margin-top:17px}
+button{cursor:pointer;min-height:44px;min-width:44px;border:1px solid #95a69a;padding:6px 11px;color:inherit;background:none;border-radius:7px;font:600 15px "Segoe UI",sans-serif;touch-action:manipulation}
+button:hover{background:#e1e7d9}
+button[aria-pressed=true]{background:var(--night);color:white;border-color:var(--night)}
+nav{gap:6px}
+#target button{flex:1}
+#stepper{font:16px var(--mono);flex-wrap:nowrap}
+.screen{position:relative;overflow:hidden;margin:12px 0;background:var(--night);border-radius:12px;aspect-ratio:16/9}
+img{display:block;width:100%;height:auto}
+#time{color:#dddccd;position:absolute;top:10px;left:10px;background:#0f2226e8;padding:4px 9px;font:14px var(--mono);border-radius:5px}
+#source{font:600 14px var(--mono);color:var(--teal)}
+small,summary,footer{font-size:14px}
+.caption{display:block;padding:6px 0 10px}
+aside{background:#132f33;color:white;padding:19px 22px;border-radius:12px}
+aside p,aside small{color:#d1e2df;font-size:14px}
+aside p{margin:5px 0}
+aside .eyebrow{font:600 14px var(--mono);color:#edc787;letter-spacing:.1em}
+table{font-size:14px;border-collapse:collapse;width:100%;margin:11px 0}
+td,th{padding:10px 0;border-bottom:1px solid #456063;text-align:left;font-weight:400}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;padding-left:7px}
+td:nth-child(n+2){font:600 17px var(--mono)}
+tr:first-child td{font-weight:700}
+tr:first-child td:nth-child(n+2){font-size:23px}
+th:nth-child(2),td:nth-child(2){color:#ffb496}
+th:last-child,td:last-child{color:#74e1cb}
+td:first-child{max-width:145px}
+#element{margin:3px 0 0;font-size:14px}
+#plot{background:#fffef9;border:1px solid var(--rule);padding:14px 18px;margin:24px 0 11px;border-radius:12px}
+#graph{display:block;width:100%;height:168px;overflow:visible}
+.key{font-size:14px}
+.key i{display:inline-block;height:4px;width:20px;background:var(--teal)}
+.key i:first-child{background:var(--rust)}
+.axis{font:14px var(--mono)}
+#plot p{font-size:14px;margin-bottom:6px}
+#graph text{font:600 14px var(--mono);fill:var(--ink)}
+details{max-width:85ch}
+summary{cursor:pointer;font-weight:600;padding:9px 0}
+footer{border-top:1px solid var(--rule);margin-top:20px;padding:18px 0 30px}
+@media(max-width:915px){.grid{grid-template-columns:1fr;gap:8px}td:first-child{max-width:unset}aside{padding:18px}}
+@media(max-width:540px){header strong{font-size:13px}header a{font-size:14px}nav{flex:1 0 100%;justify-content:space-between}nav button{flex:1}#stepper span{min-width:100px;text-align:center}button{font-size:14px;padding:5px 8px}h1{margin-top:18px}p{font-size:15px}#plot{padding:9px;margin-top:14px}#time{font-size:12px;top:5px;left:5px}td:first-child{max-width:123px}aside{padding:15px}td:nth-child(n+2){font-size:16px}}
+</style>
+<main>
+<header>
+<strong>ARDA / DETENT</strong>
+<a href="http://127.0.0.1:5081/?world=salt-archive">Խաղալ ↗</a>
+</header>
+<h1>Աղի արխիվի երեք դանդաղ կադրերը</h1>
+<p>Խաղի գրանցումը կրկնելիս նոր հանդերձանքի առաջին ցուցադրումը երկար տևեց։ Ընտրիր դրվագն ու համեմատիր հարևան կադրերը։</p>
+<div class="grid">
+<section>
+<div class="bar">
+<nav id="target" aria-label="Դրվագ"><button data-id="58">58</button><button data-id="78">78</button><button data-id="83">83</button></nav>
+<nav id="stepper"><button id="prev" aria-label="Նախորդ կադրը">←</button><span id="frame"></span><button id="next" aria-label="Հաջորդ կադրը">→</button></nav>
+</div>
+<div class="screen"><img id="photo" alt="Աղի արխիվի բակը" width="800" height="450"><span id="time"></span></div>
+<div class="bar">
+<nav id="era"><button data-id="before">Մինչև</button><button data-id="after">Հետո</button></nav>
+<nav id="mode"><button data-id="webgl">WebGL</button><button data-id="canvas">Canvas</button></nav>
+</div>
+<small class="caption"><span id="source"></span> · <span id="desc"></span></small>
+</section>
+<aside aria-live="polite">
+<span class="eyebrow">WEBGL · HIGH · 800 × 450</span>
+<h2 id="title"></h2>
+<p id="element"></p>
+<table>
+<thead><tr><th>Միլիվայրկյան</th><th>Մինչև</th><th>Հետո</th></tr></thead>
+<tbody id="numbers"></tbody>
+</table>
+<p id="hint"></p>
+<small>Առաջին տողը 12 կրկնության միջնարժեքն է։ Մյուս տողերը չափվել են առանձին։ Տեսաքարտն աշխատում է պրոցեսորին զուգահեռ։ Կերպարների ժամանակը ներառում է մոդելի պատրաստումն ու փոխանցումը։</small>
+</aside>
+</div>
+<section id="plot">
+<div class="bar">
+<h2>Նույն 94 կադրերը</h2>
+<div class="key"><i></i>Մինչև<i></i>Հետո</div>
+</div>
+<p>Ամեն կետի բարձրությունը մեկ կադրի մշակման ժամանակն է։ Ցածր կետը նշանակում է ավելի արագ մշակում։</p>
+<div class="axis"><span id="scale"></span><span id="selection"></span></div>
+<svg id="graph" role="img" aria-label="Մինչև և հետո չափված ժամանակները՝ 12-ից 105-րդ կադրերում"></svg>
+<div class="axis"><span>12</span><span>105</span></div>
+</section>
+<p>78-րդ ու 83-րդ կադրերն ավելի արագ մշակվեցին երկու հերթականությամբ էլ։ 58-րդի արդյունքը կախված էր փորձարկման հերթից։ Բոլոր 94 կադրերի միջնարժեքը մնաց 1 մվ։</p>
+<details>
+<summary>Ինչպես ենք ստուգել տարբերությունը</summary>
+<p>Կրկնել ենք 16 խաղացողի նույն հանդիպումը՝ մեկ մարդ և 15 բոտ։ Ստուգել ենք 106 կադրի կերպարները։ Առաջին 12 կադրը տաքացման համար են։ Ժամանակները չափել ենք Chrome-ում, տարբերակների հերթը փոխելով։</p>
+<p>Նախապես պատրաստված մոդելներով նույն երեք կադրերը դարձել են արագ, թեև դրանք դեռ փոխանցվում էին տեսաքարտին։ Հիմա խաղը նախ հաշվում է եռանկյունների քանակը, ապա գագաթների տվյալները միանգամից գրում անհրաժեշտ չափի հիշողության մեջ։</p>
+<p>Պատկերը կարելի է դիտել նաև Canvas-ով։ Ժամանակի չափումները վերաբերում են WebGL-ին։ Ամեն դիտակետում նույն ռեժիմի երկու տարբերակների նկարները պիքսել առ պիքսել համընկել են։ Սկզբնական խաղի ժամանակ հանդերձանքները կարող էին ավելի շուտ պատրաստ լինել։</p>
+</details>
+<footer><a href="README.md">Չափումներ</a><a href="views/README.md">Լուսանկարներ</a><a href="rigs/README.md">Հանդերձանք</a><a href="checks/README.md">24 քարտեզ</a></footer>
+</main>
+<script src="timing/frames.js"></script>
+<script>
+const $=id=>document.getElementById(id), stops=[57,58,59,77,78,79,82,83,84];
+let index=4, mode='webgl', era='after';
+const fmt=n=>n.toFixed(2).replace('.',',');
+const ns='http://www.w3.org/2000/svg';
+function draw(){
+ const root=$('graph'),w=root.clientWidth,h=root.clientHeight;
+ root.replaceChildren();
+ const rows=Object.values(replay.frames).slice(12);
+ const limit=Math.ceil(Math.max(...rows.flatMap(r=>[r.before,r.after]))+1);
+ const x=i=>2+(w-4)*(i-12)/93,y=n=>h-2-n*(h-6)/limit;
+ function add(type,attrs,text){
+  const el=document.createElementNS(ns,type);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  if(text)el.textContent=text;
+  root.append(el);
+ }
+ const selected=stops[index];
+ $('scale').textContent=limit+' մվ';
+ $('selection').textContent='Կադր '+selected;
+ for(let i=0;i<=4;i++)add('path',{d:'M0 '+y(i*limit/4)+'h'+w,stroke:'#dedfd4'});
+ add('path',{d:'M'+x(selected)+' 0V'+h,stroke:'#d99e44','stroke-width':3});
+ for(const [key,color] of [['before','#a33d23'],['after','#006c61']]){
+  add('polyline',{points:rows.map((r,i)=>x(i+12)+','+y(r[key])).join(' '),fill:'none',stroke:color,'stroke-linejoin':'round','stroke-width':2});
+  add('circle',{cx:x(selected),cy:y(replay.frames[selected][key]),r:5,fill:color,stroke:'white'});
+ }
+ for(const i of [58,78,83])add('text',{x:x(i)+(i===78?-5:5),y:14,'text-anchor':i===78?'end':'start'},i);
+}
+function show(){
+ const i=stops[index],t=stops[3*Math.floor(index/3)+1],row=replay.frames[i];
+ for(const [group,id] of Object.entries({target:t,mode,era})){
+  for(const b of $(group).children)b.setAttribute('aria-pressed',String(id)===b.dataset.id);
+ }
+ $('photo').src='views/'+era+'/'+mode+'-'+i+'.webp';
+ $('photo').alt='Աղի արխիվ · '+mode+' · կադր '+i;
+ $('frame').textContent='Կադր '+i;
+ $('source').textContent=(era==='after'?'Detent':'Pinion')+' / '+(mode==='webgl'?'WebGL':'Canvas');
+ $('time').textContent='+'+fmt((row.now-replay.frames[0].now)/1000)+' վ';
+ $('desc').textContent=t===58?'Պատն ամբողջությամբ փակում է բակը։ Ընտրված ռեժիմում երկու նկարները նույնն են։':'Արևային վահանակների առջև կերպարների դիրքն ու լուսավորությունը պահպանվել են։';
+ $('title').textContent=i===t?'Նոր հանդերձանք':i<t?'Մեկ կադր առաջ':'Մեկ կադր հետո';
+ $('element').textContent=row.key?(i===58?'Սաթագույն':'Երկնագույն')+' թիմ · Fitter · '+(i===83?'AK-47':'Five-SeveN'):'Այս կադրում կերպարների բոլոր մոդելներն արդեն պատրաստ են։';
+ $('numbers').replaceChildren();
+ for(const [label,key] of [['Ամբողջ կադրը',''],['Միջավայրի GPU-ն','gpu'],['Կերպարները','actors'],['Պատրաստում','compile'],['Փոխանցում','upload'],['Էֆեկտներ','effects'],['Վերջնական սպասում','finish']]){
+  const tr=document.createElement('tr');
+  const values=['before','after'].map(k=>fmt(key?row[k+'Probe'].cold[key]:row[k]));
+  for(const value of [label,...values]){
+   const td=document.createElement('td');td.textContent=value;tr.append(td);
+  }
+  $('numbers').append(tr);
+ }
+ $('hint').textContent=row.bytes?'Փոխանցվել է նույն '+row.bytes.toLocaleString('fr-FR')+' բայթը երկու տարբերակներում։':'Կերպարների նոր մոդել չի փոխանցվել։';
+ draw();
+}
+for(const b of $('target').children)b.onclick=()=>{index=stops.indexOf(Number(b.dataset.id));show()};
+for(const b of $('mode').children)b.onclick=()=>{mode=b.dataset.id;show()};
+for(const b of $('era').children)b.onclick=()=>{era=b.dataset.id;show()};
+function move(n){index=(index+n+stops.length)%stops.length;show()}
+$('next').onclick=()=>move(1);
+$('prev').onclick=()=>move(-1);
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+});
+new ResizeObserver(draw).observe($('graph'));
+show();
+</script>
+</html>

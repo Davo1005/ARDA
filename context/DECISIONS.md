@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Detent · First use of a loadout
+
+A fresh replay of the Salt Archive match first draws an Amber Fitter with slot 18 at frame 58, a Cyan Fitter with slot 18 at 78 and a Cyan Fitter with slot 33 at 83. These are the only three new character buffers after warm-up. A player can change equipment before entering view. At 58 a wall hides the actor even though the renderer admitted it.
+
+The diagnostic prepared CPU rigs before replaying the same positions. That removed the three build costs and left the same WebGL uploads in the same frames. Count the triangles of each face fan once, allocate the final typed array and write the thirteen floats of each vertex directly. Keep joint ranges, winding, colours, surface normals and light channels in their original order. Leave the existing cache and the pose-only path intact. [Compare the geometry](../game/verification/arda-worlds/detent/rigs/README.md) and [inspect the replay](../game/verification/arda-worlds/detent/index.html).
+
+Keep this result scoped to first use. The original live submission samples at those timestamps were already short. The replay omits intermediate calls and begins in a new browser context. Measure a full-rate cold start before drawing conclusions about typical live play or phones.
+
 ### Pinion · A clock for the way back
 
 Keep the family’s original twenty choices. At the shelter, a third choice carries the four-point star to the station clock. The AI eye closes in three turns. The bird borrows the two white bands of the mother’s scarf. Its reflection draws attention to the same four blue tiles the player will see in the lane. The moving pieces live in the Explore camera. Leave the clocks, train and passenger animation on their existing schedules. Winding and flight introduce no sound.

@@ -277,11 +277,22 @@ function bootSole(vertices) {
   return {center:[(left+right)/2, y, (heel+toe)/2], width:right-left, length:toe-heel};
 }
 
+// The triangle fan size is known before packing. Write straight into the
+// upload buffer so a new loadout never grows and copies a boxed number array.
+function rigBuffer(model) {
+  let triangles=0;
+  for(const part of model.parts){
+    for(const face of part.mesh.faces)triangles+=Math.max(0,face.indices.length-2);
+  }
+  return new Float32Array(triangles*3*rigVertexFloats);
+}
+
 function compileRig(model, poseOnly=false) {
-  const data=[];
+  const data=poseOnly ? new Float32Array(0) : rigBuffer(model);
+  let cursor=0;
   const parents=new Map();
   const joints=model.parts.map((part,i)=>{
-    const first=data.length/rigVertexFloats;
+    const first=cursor/rigVertexFloats;
     const vertices=part.mesh.vertices;
     const parent=parents.get(part.parent);
     parents.set(part.id,i);
@@ -295,17 +306,22 @@ function compileRig(model, poseOnly=false) {
       const grainMaterial=grainChannel ? emitterGrainMaterial(grainChannel) : null;
       const rgb=parseInt(hex.slice(1),16);
       const color=[rgb>>16,(rgb>>8)&255,rgb&255];
+      const red=color[0]/255, green=color[1]/255, blue=color[2]/255;
       for(let k=1;k<indices.length-1;k++){
-        for(const index of [a,indices[k],indices[k+1]]){
-          data.push(...vertices[index],color[0]/255,color[1]/255,color[2]/255,...normal,ambient,diffuse,rim,grainChannel);
+        for(let corner=0;corner<3;corner++){
+          const v=vertices[corner===0 ? a : indices[k+corner-1]];
+          data[cursor++]=v[0];data[cursor++]=v[1];data[cursor++]=v[2];
+          data[cursor++]=red;data[cursor++]=green;data[cursor++]=blue;
+          data[cursor++]=normal[0];data[cursor++]=normal[1];data[cursor++]=normal[2];
+          data[cursor++]=ambient;data[cursor++]=diffuse;data[cursor++]=rim;data[cursor++]=grainChannel;
         }
       }
       return {indices,normal,color,emitterLight,grainMaterial};
     });
     const grainUVs=faces.some(face=>face.grainMaterial) ? vertices.map(emitterGrainUV) : null;
-    return {id:part.id,pivot:part.pivot,parent,vertices,faces,grainUVs,sole,first,count:data.length/rigVertexFloats-first};
+    return {id:part.id,pivot:part.pivot,parent,vertices,faces,grainUVs,sole,first,count:cursor/rigVertexFloats-first};
   });
-  return {joints,data:new Float32Array(data)};
+  return {joints,data};
 }
 
 const rigs = new Map();

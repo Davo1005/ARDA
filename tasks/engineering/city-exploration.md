@@ -1429,12 +1429,19 @@ The shelter star winds a clock at the station. [Turn the key](../../game/verific
 
 The first standing view on the return shows 11 high-contrast jug pixels and 353 clock-board pixels. The near post masks part of the dial. [Inspect 48 matched views](../../game/verification/arda-worlds/pinion/tiles/README.md) through both zooms and stances. Moving the inspection 20 cm off the door frame kept [both walks and the bot routes](../../game/verification/arda-worlds/pinion/routes/README.md) clear. [The release record](../../game/verification/arda-worlds/pinion/README.md) covers the original choices, the remaining worlds and the measured cost.
 
+### SALT-SPIKES · Detent
+
+[Inspect the three timestamps and both neighbours](../../game/verification/arda-worlds/detent/index.html). After the initial second, the only new character buffers arrived at 58, 78 and 83. Preparing the character models before the replay kept the same uploads but removed the compilation delay. The renderer now packs the final buffer directly. [The 4,548 loadout comparisons](../../game/verification/arda-worlds/detent/rigs/README.md) and [24-world checks](../../game/verification/arda-worlds/detent/checks/README.md) retained the same geometry, camera paths and cover. Both builds admit the same actors for all 106 frames. All 16 historical checkpoints and six additional ones match.
+
+The [paired replay](../../game/verification/arda-worlds/detent/README.md) shows faster whole frames at 78 and 83 in both orders. The effect at 58 varies. The median across 94 warmed timestamps remains 1.00 ms. The original live calls at those times were already short. Check a full-rate live recording separately.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SALT-SPIKES | Rendering · QA | The [longer comparison](../../game/verification/arda-worlds/homewake/timing/README.md) puts 58, 78 and 83 in the top three in all eight series. Compare those exact timestamps with their neighbours. Separate static work, actors, uploads and browser delays before changing the renderer. Keep the 106 actor sets and 16 checkpoints. |
 | COALCLAY-GLAZE | Explore · Environment art | After **Turn key**, let the potters reveal the hoopoe on a fired tile. Use the three copper stitches to match the lost feather. Give the player a drying-rack view, a way to retry and a postcard. Keep the two other kilns cold. Preserve the existing vent controls, east ramp, cover and bot paths. Compare the view before and after with motion reduced and enabled. |
+| COALCLAY-RACK | Navigation · QA | Follow the golden bowl from the east ramp to the drying rack and back. Check when the copper feather can be seen standing and crouched from both approaches. Confirm the firing doors, cover and bot paths still work for both teams. |
+| SALT-LIVE | Rendering · QA | Capture a cold room at full frame rate through the first loadout changes. Label the first visible frame separately from the equipment switch. Compare it with the [sampled Salt replay](../../game/verification/arda-worlds/detent/README.md) and check later attempts in the same room. Keep physical phone results separate. |
 | CLOUDBELL-DEVICE | Environment art · QA | Walk from the east arch toward the bell and back on a physical phone. Check whether the threshold and the tip communicate the turn at 1× and from a distance at 2×. Record the change when nearby floor leaves the zoomed view. Compare with the [matched photos](../../game/verification/arda-worlds/frond/index.html). |
 | REEDLINE-DEVICE | Rendering · QA | On a physical phone try Guide moth at both zooms. Check whether players can distinguish all three groups of dots, see the vault on alarm and tap the intended flower. Measure the lamp and flight cost in both smoothing settings. |
 | CINDER-DEVICE | Rendering · QA | Check the three roof lights and two stars on a real phone in both zooms. Repeat the three detail tiers at 360 × 204. Log temperature and recognition separately from pixel counts. |

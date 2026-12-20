@@ -27,6 +27,30 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Detent checks
+
+Use the [two-package setup](#pinwheel-checks) with Pinion (`f71a0907`) at `$oldUrl` and Detent at `$url`. Keep their server data separate. Use [Chrome and the QA environment](#glint-checks), NumPy, Pillow, Node and the .NET 10 SDK. The first two Python commands check the archive and the offline comparison. Subsequent commands use fresh output folders. Let the rig sweep finish before starting timed runs.
+
+```powershell
+$qa = '.local-check/detent-review'
+$old = '.local-check/pinion-clock'
+$new = '.local-check/detent-still'
+$proof = 'game/verification/arda-worlds/detent'
+python -B -X utf8 game/qa/detent_timing.py
+python -B -X utf8 game/qa/detent_viewer.py "$qa/gallery"
+node --max-old-space-size=768 game/qa/detent_rigs.mjs "$old/wwwroot" "$new/wwwroot" "$qa/rigs"
+python -B -X utf8 game/qa/detent_views.py $oldUrl $url "$qa/views"
+$keys = (Get-Content -Raw "$proof/release.json" | ConvertFrom-Json).changedWorlds
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/pinion/atlas.json "$qa/atlas" @keys
+./game/qa/detent_checks.ps1 -Before $old -After $new -Old $oldUrl -New $url -Scratch "$qa/checks" -Output "$qa/verified"
+python -B -X utf8 game/qa/detent_probe.py $oldUrl "$qa/timing/before.json.gz"
+python -B -X utf8 game/qa/detent_probe.py $url "$qa/timing/after.json.gz"
+./game/qa/detent_replay.ps1 -Pinion $old -Detent $new -Work "$qa/salt"
+python -B -X utf8 game/qa/detent_timing.py --raw "$qa/salt" --timing "$qa/timing"
+```
+
+The [replay notes](../game/verification/arda-worlds/detent/README.md) separate whole-frame wall time from the diagnostic hooks. The latter use isolated tabs and instrument a copy of the renderer in memory. The 13 historical map IDs continue to use their archived renderer inputs in `ArenaVersion.cs`. Compare the current renderer hash and [package records](../game/verification/arda-worlds/detent/release.json) when identifying the build. The other 11 IDs include the current renderer. All camera and atlas image hashes survived this change.
+
 ### Pinion checks
 
 Use [separate packages and profiles](#pinwheel-checks) for Homewake (`25c7fc44` at `$oldUrl`) and Pinion (`$url`). For the browser checks use [the QA setup](#glint-checks), Chrome, NumPy and Pillow with animated WebP support. The first three Python commands verify archived material locally. Use a separate output folder when recapturing.
