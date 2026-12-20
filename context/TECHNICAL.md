@@ -27,6 +27,43 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Wickglass checks
+
+Follow the [two-build setup](#pinwheel-checks) with Gullwing (`e226c905`) in `.local-check/old` and Wickglass in `.local-check/review`. Run each server with a separate scratch profile. Use the repository root, .NET 10 SDK, Chrome, Playwright, Pillow, NumPy, Python 3.10+ and Node. Create a fresh report directory each time. New route feeds depend on both publications.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/wickglass-review'
+$archive = 'game/verification/arda-worlds/wickglass'
+New-Item -ItemType Directory $report | Out-Null
+python tools/run_local.py --check-drafts
+node game/qa/wickglass_geometry.mjs .local-check/old .local-check/review "$report/geometry.json"
+node game/qa/bellflower_story.mjs .local-check/old .local-check/review "$report/tours.json" --retained
+node game/qa/waymark_story.mjs .local-check/old .local-check/review "$report/gestures.json"
+python -B -X utf8 game/qa/CeruleanArrivals/wickglass.py .local-check/old .local-check/review "$report/native"
+python -B -X utf8 game/qa/wickglass_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python -B -X utf8 game/qa/wickglass_views.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B -X utf8 game/qa/wickglass_tram.py $new "$report/film"
+python -B -X utf8 game/qa/wickglass_tour_check.py $new "$report/night"
+python -B -X utf8 game/qa/gullwing_tour_check.py $new "$report/hall"
+python -B -X utf8 game/qa/breakline_tour_check.py $new "$report/trail"
+python -B -X utf8 game/qa/handline_tour_check.py $new "$report/story"
+python -B -X utf8 game/qa/waymark_tour_check.py $new "$report/rosevault"
+python -B -X utf8 game/qa/bellflower_departures.py $new $archive "$report/departures.json"
+python -B -X utf8 game/qa/ferry_banks_check.py $new "$report/panels" --world lisbon
+python -B -X utf8 game/qa/station_walk_check.py $new --world lisbon --channel chrome --evidence "$report/walk"
+python -B -X utf8 game/qa/wickglass_gallery_check.py $archive --output "$report/gallery.json"
+python -B -X utf8 game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python -B -X utf8 game/qa/sidelight_timings.py $old $new "$report/inspection.json" --handline
+python -B -X utf8 game/qa/sidelight_timings.py $new $old "$report/reverse-inspection.json" --handline
+python -B -X utf8 game/qa/sidelight_timings.py $old $new "$report/marker-cost.json" --wickglass
+python -B -X utf8 game/qa/sidelight_timings.py $new $old "$report/reverse-marker-cost.json" --wickglass
+python -B -X utf8 game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/compare" --world lisbon --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape "$archive/lisbon.json.gz" --capture-proof "$archive/art-replay.json"
+```
+
+The [navigation report](../game/verification/arda-worlds/wickglass/native/wickglass-navigation.json) includes the marker guard for both background outcomes, post contacts and native recipients. Compare against [actor measurements](../game/verification/arda-worlds/wickglass/motion/wickglass-sight.json) at a fixed resolution. See [the archive](../game/verification/arda-worlds/wickglass/README.md) for the remaining device check and rendering times.
+
 ### Gullwing checks
 
 Follow the [two-build setup](#pinwheel-checks) with Breakline (`75450c33`) in `.local-check/old` and Gullwing in `.local-check/review`. Run each server with a separate scratch profile. Use the repository root, .NET 10 SDK, Chrome, Playwright, Pillow, NumPy, Python 3.10+ and Node. Create a fresh report directory each time. New route feeds depend on both publications.

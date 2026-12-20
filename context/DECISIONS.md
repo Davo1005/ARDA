@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Wickglass · The night line
+
+Keep the existing lamp shaft and the collision square at Cerulean Lift. A full-width solid post changes 132 of 360 focused masks. The new foot, glass and tiled relief retain all measured character pixels. The visible shaft is still narrower than the solid volume. The [controls](../game/verification/arda-worlds/wickglass/index.html#controls) show why a teammate also needs a separate visibility check.
+
+Attach the marker and Explore animation to both background outcomes. A first pass lost the new mesh when the river bank finished loading. Check both branches and the loaded browser view on future changes. The painted tram carries a spare cell only in Explore. The existing lift delivery, bakery route, controls and matches remain independent. [Verification](TECHNICAL.md#wickglass-checks).
+
 ### Gullwing · Six lights for Gull Hall
 
 Keep the hall collision, doors and receiver fixed. A server-clear shot skimmed timber, paint and a drainpipe at head-on viewing angles. Move the fittings back towards the wall and test the complete rendered scene from both assignments. Checking only C5 and A5 missed the longer C7/A8 approach and the C8/A7 opening. The [sweep](../game/verification/arda-worlds/gullwing/native/gullwing-navigation.json) now covers open and stopped lines.

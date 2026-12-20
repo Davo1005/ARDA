@@ -35,7 +35,7 @@ RENDER = """({pose, zoom, first, count, readback}) => {
 }"""
 
 
-def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False, flaskline=False, lampline=False, broadsheet=False, fourfold=False, splice=False, watermark=False, watchglass=False, quill=False, downbeat=False, goldleaf=False, handline=False, parallax=False, rime=False, slipmark=False, register=False, tideprint=False, wildleaf=False, vellum=False, brinefold=False, waypost=False, dewmark=False, petal=False, spokeline=False, archlight=False, tidemark=False, rebate=False, fender=False):
+def measure(before_url, after_url, target, switchyard=False, lastpost=False, foldline=False, twinfare=False, hemside=False, postbell=False, kilnthread=False, eastwind=False, flaskline=False, lampline=False, broadsheet=False, fourfold=False, splice=False, watermark=False, watchglass=False, quill=False, downbeat=False, goldleaf=False, handline=False, parallax=False, rime=False, slipmark=False, register=False, tideprint=False, wildleaf=False, vellum=False, brinefold=False, waypost=False, dewmark=False, petal=False, spokeline=False, archlight=False, tidemark=False, rebate=False, fender=False, wickglass=False):
     if fender:
         world, weather = 'cape-town', 'rain'
         cameras = """const poses={};
@@ -154,6 +154,20 @@ def measure(before_url, after_url, target, switchyard=False, lastpost=False, fol
     elif parallax:
         from parallax_sweep_check import CAMERAS as cameras, GEOMETRY as geometry
         world, weather = 'observatory', 'snow'
+    elif wickglass:
+        world, weather = 'lisbon', 'rain'
+        cameras = """const poses={
+           corner:{x:11.55,z:-25.1,y:.62,yaw:-Math.PI/4},
+           arrows:{x:6.55,z:-22.65,y:-1.11,yaw:0},
+           seal:{x:9.10,z:-20.1,y:-1.11,yaw:-Math.PI/2},
+           lamp:{x:6.55,z:-22.65,y:2.14,yaw:0},
+           tiles:{x:10.95,z:-6.55,y:1.72,yaw:-Math.PI/2}
+        };
+        for(const pose of Object.values(poses)){
+           pose.closeup={crouching:false,y:pose.y};
+           pose.y=0;
+        }"""
+        geometry = "const shapes={};"
     elif handline:
         from handline_gallery import CAMERAS as cameras, GEOMETRY as geometry
         world, weather = 'lisbon', 'rain'
@@ -212,7 +226,7 @@ def measure(before_url, after_url, target, switchyard=False, lastpost=False, fol
             from lastpost_check import CAMERAS as cameras
         if postbell:
             from postbell_check import CAMERAS as cameras
-    readback = fender or rebate or tidemark or archlight or spokeline or petal or dewmark or waypost or brinefold or vellum or wildleaf or tideprint or register or slipmark or rime or parallax or handline or goldleaf or downbeat or quill or watchglass or watermark or splice or fourfold or broadsheet or lampline or flaskline or eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
+    readback = wickglass or fender or rebate or tidemark or archlight or spokeline or petal or dewmark or waypost or brinefold or vellum or wildleaf or tideprint or register or slipmark or rime or parallax or handline or goldleaf or downbeat or quill or watchglass or watermark or splice or fourfold or broadsheet or lampline or flaskline or eastwind or kilnthread or postbell or hemside or twinfare or switchyard or lastpost or foldline
     setup = LOAD.replace('/* CAMERAS */', cameras).replace('/* GEOMETRY */', geometry)
     with sync_playwright() as pw, pw.chromium.launch(channel='chrome') as browser:
         pages = [browser.new_page() for _ in range(2)]
@@ -265,6 +279,7 @@ if __name__ == '__main__':
     views.add_argument('--petal', action='store_true')
     views.add_argument('--tidemark', action='store_true')
     views.add_argument('--rebate', action='store_true')
+    views.add_argument('--wickglass', action='store_true')
     views.add_argument('--fender', action='store_true')
     views.add_argument('--archlight', action='store_true')
     views.add_argument('--spokeline', action='store_true')
@@ -295,4 +310,4 @@ if __name__ == '__main__':
     views.add_argument('--twinfare', action='store_true')
     views.add_argument('--hemside', action='store_true')
     args = parser.parse_args()
-    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind, args.flaskline, args.lampline, args.broadsheet, args.fourfold, args.splice, args.watermark, args.watchglass, args.quill, args.downbeat, args.goldleaf, args.handline, args.parallax, args.rime, args.slipmark, args.register, args.tideprint, args.wildleaf, args.vellum, args.brinefold, args.waypost, args.dewmark, args.petal, args.spokeline, args.archlight, args.tidemark, args.rebate, args.fender)
+    measure(args.before_url, args.after_url, args.report, args.switchyard, args.lastpost, args.foldline, args.twinfare, args.hemside, args.postbell, args.kilnthread, args.eastwind, args.flaskline, args.lampline, args.broadsheet, args.fourfold, args.splice, args.watermark, args.watchglass, args.quill, args.downbeat, args.goldleaf, args.handline, args.parallax, args.rime, args.slipmark, args.register, args.tideprint, args.wildleaf, args.vellum, args.brinefold, args.waypost, args.dewmark, args.petal, args.spokeline, args.archlight, args.tidemark, args.rebate, args.fender, args.wickglass)

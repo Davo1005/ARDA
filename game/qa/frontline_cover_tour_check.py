@@ -79,6 +79,7 @@ def main():
     paint.add_argument('--repainted-cloudbell', dest='repainted', action='store_const', const='cloudbell-conservatory')
     paint.add_argument('--repainted-frostwheel', dest='repainted', action='store_const', const='montreal')
     paint.add_argument('--repainted-spindle', dest='repainted', action='store_const', const='cape-town')
+    paint.add_argument('--repainted-cerulean', dest='repainted', action='store_const', const='lisbon')
     paint.add_argument('--repainted-rosevault', dest='repainted', action='store_const', const='yerevan')
     paint.add_argument('--repainted-coil', dest='repainted', action='store_const', const='tokyo')
     parser.add_argument('--renderer-only', nargs='+', help='Require new revisions with identical cover views')

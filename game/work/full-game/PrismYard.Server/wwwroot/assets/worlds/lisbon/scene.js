@@ -1,3 +1,4 @@
+import {withWickglass,wickFaces} from "./wickglass.js";
 import {withCableClinic} from "./cable-clinic.js";
 import {withPaversYard} from "./pavers-yard.js";
 import {withCityStreetDetail} from "../city-street-details.js";
@@ -82,4 +83,16 @@ const cityWithoutStreetDetail = {
   }
 };
 
-export const worldScene = withCityStreetDetail(cityWithoutStreetDetail, "lisbon");
+// The decoded opposite bank replaces the scene at startup. Attach the
+// same route board on both paths, including the flat skyline fallback.
+const square = withCityStreetDetail(cityWithoutStreetDetail, "lisbon");
+function nightRoute(base){
+  const painted=withWickglass(base);
+  return {...painted,viewFaces(camera,eye,context){
+    const faces=base.viewFaces?.(camera,eye,context) ?? [];
+    return context?.player?.wick && !context.active ? faces.concat(wickFaces(context)) : faces;
+  }};
+}
+export const worldScene = {...nightRoute(square),
+  async prepareBackground(){return nightRoute(await square.prepareBackground())}
+};

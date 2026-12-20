@@ -1,0 +1,273 @@
+{
+  "intervals": {
+    "foot": [
+      [
+        6.33,
+        6.77396
+      ],
+      [
+        0.010000000000000009,
+        0.432
+      ],
+      [
+        -20.32204,
+        -19.880000000000003
+      ]
+    ],
+    "glass": [
+      [
+        6.3625,
+        6.7375
+      ],
+      [
+        3.2415,
+        3.7185
+      ],
+      [
+        -20.2875,
+        -19.944247974588457
+      ]
+    ],
+    "tiles": [
+      [
+        6.195,
+        6.236400000000001
+      ],
+      [
+        2.33,
+        3.7699999999999996
+      ],
+      [
+        -7.82,
+        -5.279999999999999
+      ]
+    ]
+  },
+  "materials": {
+    "hlEdge": 31,
+    "hoistBrass": 36,
+    "hoistGlaze": 30,
+    "hlSling": 49,
+    "flRubber": 36,
+    "hoistBone": 53,
+    "hlKnot": 5,
+    "hoistRed": 8,
+    "hlLock": 9,
+    "tileBlue": 8,
+    "hlFold": 5
+  },
+  "faces": 270,
+  "stops": [
+    {
+      "text": "Market corner · The AI cut power to the clinic stairs. Which mark belongs to the porters?",
+      "name": "Market corner",
+      "x": 11.55,
+      "z": -25.1,
+      "yaw": -0.7853981633974483,
+      "detailHeight": 0.62,
+      "overview": true,
+      "wick": null,
+      "choices": [
+        {
+          "label": "Gold",
+          "step": 2
+        },
+        {
+          "label": "Red",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "text": "Lockout · A red eye seals the switch. Check the gold side of the lamp.",
+      "name": "Lockout",
+      "x": 9.1,
+      "z": -20.1,
+      "yaw": -1.5707963267948966,
+      "detailHeight": -1.11,
+      "wick": null,
+      "choices": [
+        {
+          "label": "Gold",
+          "step": 2
+        },
+        {
+          "label": "Back",
+          "step": 0
+        }
+      ]
+    },
+    {
+      "text": "Porters’ mark · Count the arrows pointing up. Each one gives the lamp a spark.",
+      "name": "Porters’ mark",
+      "x": 6.55,
+      "z": -22.65,
+      "yaw": 0,
+      "detailHeight": -1.11,
+      "wick": null,
+      "choices": [
+        {
+          "label": "Two",
+          "step": 3
+        },
+        {
+          "label": "Three",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "text": "Porters’ mark · One on each side and one in the middle. Try the switch again.",
+      "name": "Porters’ mark",
+      "x": 6.55,
+      "z": -22.65,
+      "yaw": 0,
+      "detailHeight": -1.11,
+      "wick": null,
+      "choices": [
+        {
+          "label": "Three",
+          "step": 4
+        },
+        {
+          "label": "Back",
+          "step": 0
+        }
+      ]
+    },
+    {
+      "text": "Night lamp · The glass lights up. Which sign shines inside its blue circle?",
+      "name": "Night lamp",
+      "x": 6.55,
+      "z": -22.65,
+      "yaw": 0,
+      "detailHeight": 2.14,
+      "wick": "spark",
+      "choices": [
+        {
+          "label": "Sun",
+          "step": 5
+        },
+        {
+          "label": "Moon",
+          "step": 6
+        }
+      ]
+    },
+    {
+      "text": "Night lamp · Look at the curve in the blue glass. The night shift uses a crescent.",
+      "name": "Night lamp",
+      "x": 6.55,
+      "z": -22.65,
+      "yaw": 0,
+      "detailHeight": 2.14,
+      "wick": "spark",
+      "choices": [
+        {
+          "label": "Moon",
+          "step": 6
+        },
+        {
+          "label": "Base",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "text": "Night line · The moon wakes a model tram. Which way should it carry the spare cell?",
+      "name": "Night line",
+      "x": 10.95,
+      "z": -6.55,
+      "yaw": -1.5707963267948966,
+      "detailHeight": 1.72,
+      "wick": "wait",
+      "choices": [
+        {
+          "label": "Pier",
+          "step": 7
+        },
+        {
+          "label": "Clinic",
+          "step": 8
+        }
+      ]
+    },
+    {
+      "text": "Night line · The AI still watches the pier. Send the cell up to the cross.",
+      "name": "Night line",
+      "x": 10.95,
+      "z": -6.55,
+      "yaw": -1.5707963267948966,
+      "detailHeight": 1.72,
+      "wick": "alarm",
+      "choices": [
+        {
+          "label": "Retry",
+          "step": 6
+        },
+        {
+          "label": "Clinic",
+          "step": 8
+        }
+      ]
+    },
+    {
+      "text": "Night line · Watch the tram climb. What lights up along the stairs?",
+      "name": "Night line",
+      "x": 10.95,
+      "z": -6.55,
+      "yaw": -1.5707963267948966,
+      "detailHeight": 1.72,
+      "wick": "ride",
+      "choices": [
+        {
+          "label": "Windows",
+          "step": 9
+        },
+        {
+          "label": "Stars",
+          "step": 10
+        }
+      ]
+    },
+    {
+      "text": "Night line · The windows stay dark. Watch the gold trail below the tram.",
+      "name": "Night line",
+      "x": 10.95,
+      "z": -6.55,
+      "yaw": -1.5707963267948966,
+      "detailHeight": 1.72,
+      "wick": "lit",
+      "choices": [
+        {
+          "label": "Replay",
+          "step": 8
+        },
+        {
+          "label": "Stars",
+          "step": 10
+        }
+      ]
+    },
+    {
+      "text": "Market corner · The stairs are lit. The night porters can reach the clinic again.",
+      "name": "Market corner",
+      "x": 11.55,
+      "z": -25.1,
+      "yaw": -0.7853981633974483,
+      "detailHeight": 0.62,
+      "overview": true,
+      "wick": "home",
+      "choices": [
+        {
+          "label": "Again",
+          "step": 0
+        },
+        {
+          "label": "Replay",
+          "step": 8
+        }
+      ]
+    }
+  ]
+}

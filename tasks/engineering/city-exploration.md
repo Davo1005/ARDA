@@ -1308,12 +1308,16 @@ Guide tug lets the visitor send the scanner towards the buoy and free the water 
 
 The [shutters](../../game/verification/arda-worlds/gullwing/index.html#inspect) now clear all 59,676 open lines in each policy. All 50,881 stopped lines still meet geometry. The first two 640-wide A5 views at ticks 97 and 98 grew from 12 and 16 to 93 and 112 visible pixels. The pipe, clips, two leaves and mural were isolated in 32 combinations. Both doors and the receiver remain usable. [Gull Hall](../../game/verification/arda-worlds/gullwing/index.html) continues the rescue with four cameras and three pairs of lamps. [Evidence and limits](../../game/verification/arda-worlds/gullwing/README.md).
 
+### LIFT-LANTERN · Wickglass
+
+Environment and QA verified a [base marker and a working tram](../../game/verification/arda-worlds/wickglass/index.html) at Cerulean Lift. The foot now shows its width and the clinic route has a second entry. Both assignments retain four A3 interceptions, the same deck timings and all 11,178 sampled actor readings. [Compare the lamp and teammate separately](../../game/verification/arda-worlds/wickglass/index.html#controls). The shaft above the base remains narrower than the collision volume. The device follow-up stays open.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| LIFT-LANTERN | Environment · QA | At [tick 28](../../game/verification/arda-worlds/handline/step.html#sight), compare the lamp’s 0.105 m shaft with its 0.44 m collision footprint on hardware. Test a visual cue at the base. Keep the post, the four interceptions, deck timings and stairs intact. |
 | OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |
+| LIFT-LANTERN-DEVICE | Rendering · QA | On a physical handset, check whether the new stripes communicate the 44 cm footprint. Use [ticks 28 and 36–39](../../game/verification/arda-worlds/wickglass/README.md) and test the 1,799 outer contacts separately from A3. Keep all four interceptions and revisit the reverse clinic timing. |
 | SALT-FRAMES | Rendering · QA | In the six [Salt inspection views](../../game/verification/arda-worlds/brinefold/README.md#controls-and-performance), p95 rose 0.6–1.2 ms. Recheck on a physical handset and a quiet desktop, including the swivel past both drawer ends. Compare the renderer settings separately from the two map revisions. Keep the 746 corrected silhouettes and the deck clue visible. |
 | SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
 | COIL-READABILITY | Rendering · Gameplay QA | On a handset measure the actual edge of the crouched model at +380, +430 and +432 mm. Compare visibility at ticks 12–17 and frame times with the [desktop reference](../../game/verification/arda-worlds/hemside/step.html). Preserve the +410 mm control, all 31 signed starts and earlier positive samples. The 450-column trial lost 39 previously positive frames. |

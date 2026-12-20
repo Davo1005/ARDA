@@ -87,7 +87,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -433,7 +433,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const outposts=[crew,machine].filter(stop=>stop?.alternate);
     const story=fieldStory(world,crew,cover,machine,platform[0]);
     const trail=world==="yerevan" ? waymarkStory() :
-      world==="cape-town" ? breaklineStory() : null;
+      world==="cape-town" ? breaklineStory() :
+      world==="lisbon" ? wickglassStory() : null;
     const hall=world==="cape-town" ? gullwingStory() : null;
     const currentStory=progress=>progress?.atHall ? hall : progress?.onTrail ? trail : story;
     function nextPanel(progress){
@@ -519,10 +520,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
-      if(detail?.gull!=null){
-        if(detail.overview && pose.x===detail.x && pose.z===detail.z && pose.y===0)
-          view={...view,y:detail.detailHeight};
-        if(detail.gull)view={...view,gull:{stage:detail.gull,still:motionPreference.matches,
+      if(detail?.overview && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
+        view={...view,y:detail.detailHeight};
+      if(detail?.wick || detail?.gull){
+        const signal=detail.wick ? "wick" : "gull";
+        view={...view,[signal]:{stage:detail[signal],still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
       }
       if(detail?.tug){

@@ -1698,6 +1698,31 @@ export function gullwingStory(){
     choices:scenes.map(([,,,left,a,right,b])=>[{label:left,step:a},{label:right,step:b}])};
 }
 
+// A painted night route connects the porters' lamp to the clinic.
+export function wickglassStory(){
+  const corner={name:"Market corner",x:11.55,z:-25.1,yaw:-Math.PI/4,detailHeight:.62,overview:true};
+  const base={name:"Porters’ mark",x:6.55,z:-22.65,yaw:0,detailHeight:-1.11};
+  const eye={name:"Lockout",x:9.10,z:-20.1,yaw:-Math.PI/2,detailHeight:-1.11};
+  const glass={name:"Night lamp",x:6.55,z:-22.65,yaw:0,detailHeight:2.14};
+  const tiles={name:"Night line",x:10.95,z:-6.55,yaw:-Math.PI/2,detailHeight:1.72};
+  const scenes=[
+    [corner,"The AI cut power to the clinic stairs. Which mark belongs to the porters?",null,"Gold",2,"Red",1],
+    [eye,"A red eye seals the switch. Check the gold side of the lamp.",null,"Gold",2,"Back",0],
+    [base,"Count the arrows pointing up. Each one gives the lamp a spark.",null,"Two",3,"Three",4],
+    [base,"One on each side and one in the middle. Try the switch again.",null,"Three",4,"Back",0],
+    [glass,"The glass lights up. Which sign shines inside its blue circle?","spark","Sun",5,"Moon",6],
+    [glass,"Look at the curve in the blue glass. The night shift uses a crescent.","spark","Moon",6,"Base",2],
+    [tiles,"The moon wakes a model tram. Which way should it carry the spare cell?","wait","Pier",7,"Clinic",8],
+    [tiles,"The AI still watches the pier. Send the cell up to the cross.","alarm","Retry",6,"Clinic",8],
+    [tiles,"Watch the tram climb. What lights up along the stairs?","ride","Windows",9,"Stars",10],
+    [tiles,"The windows stay dark. Watch the gold trail below the tram.","lit","Replay",8,"Stars",10],
+    [corner,"The stairs are lit. The night porters can reach the clinic again.","home","Again",0,"Replay",8]
+  ];
+  return {start:"Light path",
+    views:scenes.map(([pose,text,wick])=>({...pose,wick,arrivalClue:pose.name+" · "+text})),
+    choices:scenes.map(([,,,left,a,right,b])=>[{label:left,step:a},{label:right,step:b}])};
+}
+
 export function storyOptions(story,progress){
   if(!story || (progress && progress.storyStep==null))return [];
   if(!progress)return [{label:story.start,step:0}];
