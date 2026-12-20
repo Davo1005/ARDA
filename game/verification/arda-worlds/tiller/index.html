@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Արհեստանոցի շրջադարձը · ARDA</title>
+<link rel="stylesheet" href="tiller.css">
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+      <path d="M2 30H39L33 37H10Z" fill="#f4ba54"/>
+      <path d="M18 9L5 26H18ZM22 3V26H38Z" fill="#e3f1eb"/>
+      <path d="M9 4H18V8H9Z" fill="#60c9c2"/>
+    </svg>
+    ARDA <span>Spindle Quay</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=cape-town">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <h1>Արհեստանոցի շրջադարձը</h1>
+    <p>Շրջվելիս C5 բոտը կանգ էր առնում աստիճանների մոտ։ Հիմա, երբ պատի մոտ բավական տեղ կա, բոտը շրջվում է քայլքի արագության մեկ քառորդով։</p>
+    <div class="facts">
+      <span><b>1</b> Նախկինում<strong>21,289 վ</strong></span>
+      <span><b>2</b> Հիմա<strong>21,184 վ</strong></span>
+      <span><b>3</b> Ժամանում<strong>105 մվ շուտ</strong></span>
+    </div>
+  </div>
+  <nav aria-label="Լուսանկարներ">
+    <label for="route">Քայլ
+      <select id="route">
+        <option>417 · Մոտեցում</option>
+        <option>427 · Շրջադարձից առաջ</option>
+        <option>428 · Առաջին շեղումը</option>
+        <option selected>429 · Կանգառի պահը</option>
+        <option>431 · Պատին ամենամոտ կետը</option>
+        <option>433 · Թափ հավաքելիս</option>
+        <option>450 · Վերին հարթակը</option>
+        <option>490 · Ժամանում</option>
+      </select>
+    </label>
+    <div class="buttons" role="group" aria-label="Նկարման եղանակը">
+      <button data-mode="webgl" aria-pressed="true">WebGL</button>
+      <button data-mode="canvas" aria-pressed="false">Canvas</button>
+    </div>
+  </nav>
+  <section class="pictures" aria-label="Նույն պահը խաղում">
+    <figure id="before"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նախկին երթուղին"></a>
+      <figcaption><b class="legend old">Նախկին</b><span class="stamp"></span></figcaption></figure>
+    <figure id="after"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նոր երթուղին"></a>
+      <figcaption><b class="legend new">Նոր</b><span class="stamp"></span></figcaption></figure>
+  </section>
+  <div class="framebar">
+    <div class="buttons">
+      <button id="prev" aria-label="Նախորդ զույգը">←</button>
+      <button id="next" aria-label="Հաջորդ զույգը">→</button>
+    </div>
+    <p id="stamp" aria-live="polite"></p>
+    <button id="zoom" aria-pressed="false">Խոշորացնել 2×</button>
+  </div>
+  <section class="diagram" id="turn">
+    <div class="planhead"><h2>Շարժումը վերևից</h2><strong id="coords"></strong></div>
+    <p>Նշանը ցույց է տալիս բոտի կենտրոնը։ Մուգ գոտիները պատերի մոտ են։ Բոտի կենտրոնը գոտու եզրին հասնելիս բոտն արդեն դիպչում է պատին։ Շրջադարձի մոտ գծագիրը խոշորանում է։</p>
+    <div class="maps"></div>
+    <div class="bar">
+      <button id="play">Դիտել դանդաղ</button>
+      <input type="range" id="frame" min="407" max="490" value="429" step="1" aria-label="Շարժման քայլ">
+      <button id="reset">Դեպի կադրը</button>
+    </div>
+    <p id="info" class="legend-note"></p>
+  </section>
+  <section class="results">
+    <h2>Անցումների ստուգումը</h2>
+    <p>Արևելյան արհեստանոցի 25 600 անցումից 208-ն ավարտվեց ավելի շուտ։ Մյուս 25 392-ի ժամանակը մնաց նույնը։ Բոտերը փորձերի ընթացքում պատերին չդիպան։</p>
+    <p>Ավելի վաղ տարբերակում C5-ը տեղ էր հասնում 20,644 վայրկյանում և երկու անգամ դիպչում պատին։ Այդ տարբերակի համեմատ ճանապարհը դեռ 540 մվ ավելի է տևում։</p>
+  </section>
+  <footer>
+    <a href="README.md">Ստուգումների արդյունքները</a>
+    <a href="../starboard/index.html">Շուկայի առագաստները ↗</a>
+    <a href="../caprail/index.html">Նախորդ փորձերը ↗</a>
+  </footer>
+</main>
+<script src="traces/route.js"></script>
+<script src="views/frames.js"></script>
+<script src="tiller.js"></script>
+</body>
+</html>

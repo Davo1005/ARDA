@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Tiller checks
+
+[New computer](../game/verification/arda-worlds/tiller/README.md#starting-elsewhere) · [Controls](../game/verification/arda-worlds/tiller/checks/README.md) · [Movement comparison](../game/verification/arda-worlds/tiller/index.html)
+
+`python -B game/qa/tiller_smoke.py` reads the offline evidence. Add `--build .local-check/tiller-repeat` after publishing the server there to exercise its actual steering. The optional `--url` checks sector data. All sector revisions match Starboard, so use the native visit to distinguish server behaviour. The publication changes only `BotRoute.cs`.
+
+`tiller_trace.py verify` checks matched C5 frames from three builds. Its `ms` is elapsed time at the end of the update. `tiller_sweep.py verify` includes both lofts, the 5,052 clear times and CPU batches. `tiller_clocks.py verify` compares all 100 integral substitutions in the east. The samples overlap. `tiller_return.py verify` covers the separate [Frostwheel comparison](../game/verification/arda-worlds/tiller/return/comparison.json). That tape records the start as `ms` and the end as `elapsedMs`.
+
 ### Starboard checks
 
 [Release and reproduction](../game/verification/arda-worlds/starboard/README.md) · [Market ramp](../game/verification/arda-worlds/starboard/index.html#motion) · [All worlds](../game/verification/arda-worlds/starboard/checks/README.md)

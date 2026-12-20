@@ -103,7 +103,7 @@ internal sealed class BotRoute
 
     // A turn can be accepted just short of its grid point. The bot can
     // still carry enough speed to reach the wall on the far side.
-    private bool NeedsTurnBrake(Player bot, BotNavigationMesh mesh, BotPoint position, BotPoint waypoint, double speed)
+    private bool NeedsTurnBrake(Player bot, BotNavigationMesh mesh, BotPoint position, BotPoint waypoint, ref double speed)
     {
         if (Cursor < 2 || !bot.Grounded) return false;
         const double clearance = .003;
@@ -135,11 +135,25 @@ internal sealed class BotRoute
         var lateral = Math.Abs(side);
         var threshold = leavingTurn is { Limit: .25 } ? .45 : .9;
         if (lateral <= threshold || Cells[Cursor - 1] - Cells[Cursor - 2] != step) return false;
-        var gain = Math.Max(0, speed * MovementPhysics.WalkSpeed - forward);
-        var drift = lateral * double.Hypot(lateral, gain) * scale + clearance;
-        var offset = Math.CopySign(drift, side);
-        var limit = alongX ? position with { Z = position.Z + offset } : position with { X = position.X + offset };
-        return !mesh.CanWalk(position, limit);
+
+        bool DriftsIntoWall(double pace)
+        {
+            var gain = Math.Max(0, pace * MovementPhysics.WalkSpeed - forward);
+            var drift = lateral * double.Hypot(lateral, gain) * scale + clearance;
+            var offset = Math.CopySign(drift, side);
+            var limit = alongX ? position with { Z = position.Z + offset } : position with { X = position.X + offset };
+            return !mesh.CanWalk(position, limit);
+        }
+        if (!DriftsIntoWall(speed)) return false;
+
+        // Only roll through an overshoot if the old axis can settle
+        // within one arrival radius and the slower turn clears the wall.
+        // Hold the lower limit until SteeringSpeed releases the turn.
+        if (leavingTurn is not { Limit: .5 } turn || speed <= .25 ||
+            lateral * lateral * scale > ArrivalRadius || DriftsIntoWall(.25)) return true;
+        speed = .25;
+        leavingTurn = (turn.Corner, speed);
+        return false;
     }
 
     private double SteeringSpeed(BotPoint position, BotPoint waypoint)
@@ -319,7 +333,7 @@ internal sealed class BotRoute
         var speed = SteeringSpeed(position, waypoint);
         // Release input for the normal braking step. Recheck from the actual
         // feet on the next update without dropping the route or changing yaw.
-        if (NeedsTurnBrake(bot, mesh, position, waypoint, speed)) speed = 0;
+        if (NeedsTurnBrake(bot, mesh, position, waypoint, ref speed)) speed = 0;
         bot.SetInput(speed * Math.Cos(movementYaw - yaw), speed * Math.Sin(movementYaw - yaw), yaw);
     }
 }

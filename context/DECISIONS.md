@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Tiller · keep moving when the slower exit is clear
+
+The [Spindle Quay replay](../game/verification/arda-worlds/tiller/README.md) keeps C5 on the planned cells. When a half-speed turn would put the runner into a wall, try quarter speed only if sideways stopping distance fits a 75 mm radius and the slower projected drift clears the wall. Retain the lower limit through the initial exit. Releasing it at the next short update reintroduced contact. A trial without the stopping-distance check delayed C6 and C7 by 43 ms.
+
+C5 reaches the loft in 21,184 ms, 105 ms earlier than Starboard and still 540 ms later than the Sailframe visit with two wall contacts. Its closest sampled clearance at wall 22 is 5.21 mm. [Local steering time](../game/verification/arda-worlds/tiller/sweep/README.md#local-steering-cost) rose by up to 4.77 µs per visit. Keep the steering rule independent of seat, world, clock and player input. Recheck the wider 25,600 visits when changing braking.
+
 ### Starboard · sight over the market panel
 
 Keep the bottom edge and grade of the twin sails on Spindle Quay. Lower the top by 55 mm. The standing pair with the highest sampled shot needs 691.702 mm at the inset sheet. A 695 mm panel keeps 3.298 mm above that line. Raising the lower edge gave [the same visible area](../game/verification/arda-worlds/starboard/trial.json) at equal top heights. The two prints keep their dimensions. No other geometry, collision or player rule changes.
