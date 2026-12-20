@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Shutterfin checks
+
+[Coil Market](../game/verification/arda-worlds/shutterfin/README.md) adds `shutterfin-counter` to the umbrella yard decoration list when `lantern-court-counter` exists. Its rear rail is at z −7.31, with a cap at y 1.715 and an east end at x 51.465. The original counter still ends at x 51.775. Keep the bench, pot, table and west wall intact. Check the [eastern lane](../game/verification/arda-worlds/shutterfin/checks/README.md) at x 52.095 in both crouched views. The narrowest sampled hit still exposes 14 WebGL pixels.
+
+The [south test pocket](../game/verification/arda-worlds/shutterfin/routes/README.md) at z −8.09 has room for a stationary rig. All 16 bot routes assigned there stop on the north side. Check the final coordinates even if the path planner reports arrival. [Walnut pilot](../game/verification/arda-worlds/shutterfin/edges/receipt.json) records the exact browser change under `rose.browserOnly`. Repeat that trial with a published build before accepting it.
+
 ### Brassline checks
 
 [Rosevault platform](../game/verification/arda-worlds/brassline/README.md) adds one decorative mesh through `withWaymarks`. Compute the centreline from cover entry 8, 0.915 m west of the cabinet face. Lay the floor at y 0.002 and print the upper compass over the west panel. Both use ordered decal faces. Keep them out of the depth buffer and the foot surface lookup. Compare the [60 platform pairs](../game/verification/arda-worlds/brassline/checks/README.md) before changing either renderer.

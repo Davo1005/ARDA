@@ -1,3 +1,4 @@
+import {serviceRail} from "./shutterfin.js";
 import {shelter} from "./shelter.js";
 import {lanternSeal} from "./lantern-seal.js";
 import {buildUmbrellaSpecimens, umbrellaSpecimenMaterials} from "./umbrella-specimens.js";
@@ -115,6 +116,8 @@ export function withUmbrellaYard(scene,plan) {
   const shell=buildUmbrellaYardShell(walls,doors,block("market-fish-hall-south-right"),block("lantern-court-east-south"));
   const exhibits=buildUmbrellaSpecimens();
   const signs=[...lanternSeal(),...shelter()];
+  const counter=block("lantern-court-counter");
+  if(counter)signs.push(serviceRail(counter));
   const decorate=base=>({...base,
     materials:{...base.materials,...umbrellaYardMaterials,...umbrellaSpecimenMaterials},
     meshes:[...base.meshes,shell,exhibits,...signs],

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Shutterfin · the carp carries a letter
+
+In Coil Market place a lacquered screen behind the two bowls. The [carp and sealed letter](../game/verification/arda-worlds/shutterfin/index.html) repeat the route to the patched umbrella, visible even when the previous sign is hidden by the screen. The machine eye stays on the opposite side of the seal. Keep the original goods, passage, counter collision and shot handling.
+
+The screen ends 310 mm before the east end. Filling the whole width hid a rival on a damaging oblique line. The [paired controls](../game/verification/arda-worlds/shutterfin/checks/README.md) preserve visibility in all 108 sampled successful headings. Reserve the cook's side for diagnostics. The [room replay](../game/verification/arda-worlds/shutterfin/routes/README.md) proves that the occupied start positions need separate review. Leave the Rosevault frame experiment out of this release until its route, lighting and station checks pass.
+
 ### Brassline · a second way past the relay
 
 On the Rosevault platform the original walk passes the relay with 25 mm to spare. Keep it for recorded journeys. For manual movement, put the porters' compass on the pavement 440 mm west of that line and above the family portrait on the machine. The marker works in both directions when the guide is hidden. The [interactive diagram](../game/verification/arda-worlds/brassline/index.html) measures lateral clearance at the cabinet.
