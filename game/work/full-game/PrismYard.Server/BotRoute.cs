@@ -118,6 +118,17 @@ internal sealed class BotRoute
         // While still walking, slowing to zero takes v/a seconds and covers
         // v²/(2a). Test the current line and the inside edge of the corner.
         var stoppingDistance = forward * forward * scale;
+        // Near the final cell, a long stride can skip the entire arrival
+        // circle. Release input only if the normal approach would overshoot
+        // and braking along the current velocity stops inside that circle.
+        if (Cursor == Cells.Count - 1 && forward > 0 && remaining > 0 &&
+            remaining <= 2 * ArrivalRadius && stoppingDistance > remaining + ArrivalRadius)
+        {
+            var coast = double.Hypot(vx, vz) * bot.Loadout.MoveScale / (2 * MovementPhysics.Braking);
+            var stop = new BotPoint(position.X + vx * coast, position.Z + vz * coast);
+            if (stop.Distance(waypoint) < ArrivalRadius && mesh.CanWalk(position, stop)) return true;
+        }
+
         if (forward > 0 && stoppingDistance > remaining && Cursor + 1 < Cells.Count)
         {
             var next = Cells[Cursor + 1] - Cells[Cursor];

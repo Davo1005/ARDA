@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Runout · brake inside the last approach
+
+On the [Frostwheel return](../game/verification/arda-worlds/runout/README.md), two samples could straddle the full arrival circle. Retain the 75 mm sampled test. Release bot input only on a grounded final approach within two radii when normal slowing would overrun the far edge and braking projects a clear stop inside the circle. Use both velocity components and share the existing braking constant. Preserve the player's movement, the route plan and the accepted corner crossings.
+
+This saves 251 ms at 94/60 with no delays against Tiller over 25,344 interval visits. The [CPU comparison](../game/verification/arda-worlds/runout/sweep/README.md) records up to 2.494 µs more steering time per visit. Against Typebar a single 5 ms delay remains at 100/63, phase 5.
+
 ### Tiller · keep moving when the slower exit is clear
 
 The [Spindle Quay replay](../game/verification/arda-worlds/tiller/README.md) keeps C5 on the planned cells. When a half-speed turn would put the runner into a wall, try quarter speed only if sideways stopping distance fits a 75 mm radius and the slower projected drift clears the wall. Retain the lower limit through the initial exit. Releasing it at the next short update reintroduced contact. A trial without the stopping-distance check delayed C6 and C7 by 43 ms.

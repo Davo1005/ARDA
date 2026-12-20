@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Runout checks
+
+Use the [portable build steps](../game/verification/arda-worlds/runout/README.md#starting-elsewhere) for the 24-sector smoke test. The local Release on ports 5081 and 5080 is Runout. The [manifest](../game/verification/arda-worlds/runout/release.json) records server source and assembly hashes. All map revisions and web assets match Tiller. Comparing the sector list alone cannot identify this change.
+
+Run `python -B game/qa/runout_smoke.py --build .local-check/runout-repeat` against a new publication. Both Frostwheel clocks must match every A2 and C2 frame. At 94/60 the first input difference is step 278. A2 enters the 75 mm circle at 279, arrives at 280 and rests at 281. Use the first arrival for timing. Extra frames up to 285 exist for [paired photographs](../game/verification/arda-worlds/runout/views/README.md). Recheck the [interval comparison](../game/verification/arda-worlds/runout/sweep/README.md) and [all-world controls](../game/verification/arda-worlds/runout/checks/README.md) for future steering edits.
+
 ### Tiller checks
 
 [New computer](../game/verification/arda-worlds/tiller/README.md#starting-elsewhere) · [Controls](../game/verification/arda-worlds/tiller/checks/README.md) · [Movement comparison](../game/verification/arda-worlds/tiller/index.html)

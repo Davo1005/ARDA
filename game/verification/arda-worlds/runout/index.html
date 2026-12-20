@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ինչպես է A2-ը կանգ առնում · ARDA</title>
+<link rel="stylesheet" href="runout.css">
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="17" stroke="#87d3cd" fill="none" stroke-width="3"/>
+      <path d="M22 1V43M4 11L40 33M4 33L40 11" stroke="#e3f1eb" stroke-width="3"/>
+      <circle cx="22" cy="22" r="6" fill="#f4ba54"/>
+    </svg>
+    ARDA <span>Frostwheel</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=montreal">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <h1>Ինչպես է A2-ը կանգ առնում</h1>
+    <p>Նախկինում A2-ը մեկ քայլով անցնում էր նշանակետի վրայով ու հետ դառնում։ Հիմա բոտն ավելի շուտ է արգելակում ու առաջին իսկ փորձից կանգնում է նշանակետից 35 մմ հեռու։</p>
+    <div class="facts">
+      <span><b>1</b> Նախկինում<strong>11,244 վ</strong></span>
+      <span><b>2</b> Հիմա<strong>10,993 վ</strong></span>
+      <span><b>3</b> Ժամանում<strong>251 մվ շուտ</strong></span>
+    </div>
+  </div>
+  <nav aria-label="Լուսանկարներ">
+    <label for="route">Քայլ
+      <select id="route">
+        <option>278 · Արգելակում</option>
+        <option>279 · Սահմանի հատում</option>
+        <option>280 · Նոր ժամանում</option>
+        <option selected>281 · Կանգառ</option>
+        <option>282 · Հետդարձ</option>
+        <option>283 · Մոտեցում</option>
+        <option>284 · Սահմանի եզրին</option>
+        <option>285 · Վերադարձ գոտի</option>
+      </select>
+    </label>
+    <div class="buttons" role="group" aria-label="Նկարման եղանակը">
+      <button data-mode="webgl" aria-pressed="true">WebGL</button>
+      <button data-mode="canvas" aria-pressed="false">Canvas</button>
+    </div>
+  </nav>
+  <section class="pictures" aria-label="Նույն պահը խաղում">
+    <figure id="before"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նախկին երթուղին"></a>
+      <figcaption><b class="legend old">Նախկին</b><span class="stamp"></span></figcaption></figure>
+    <figure id="after"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նոր երթուղին"></a>
+      <figcaption><b class="legend new">Նոր</b><span class="stamp"></span></figcaption></figure>
+  </section>
+  <div class="framebar">
+    <div class="buttons">
+      <button id="prev" aria-label="Նախորդ զույգը">←</button>
+      <button id="next" aria-label="Հաջորդ զույգը">→</button>
+    </div>
+    <p id="stamp" aria-live="polite"></p>
+    <button id="zoom" aria-pressed="false">Խոշորացնել 2×</button>
+  </div>
+  <section class="diagram" id="turn">
+    <div class="planhead"><h2>Հեռավորությունը նշանակետից</h2><strong id="coords"></strong></div>
+    <p>Կանաչ գոտին կենտրոնից 75 մմ է երկու կողմում։ Կետերը ցույց են տալիս բոտի դիրքն ամեն քայլից հետո։ Ժամանումը գրանցվում է հաջորդ քայլի սկզբում։</p>
+    <div class="maps"></div>
+    <div class="bar">
+      <button id="play">Դիտել դանդաղ</button>
+      <input type="range" id="frame" min="278" max="285" value="281" step="1" aria-label="Շարժման քայլ">
+      <button id="reset">Սկիզբ</button>
+    </div>
+    <p id="info" class="legend-note">Գծագրում պատկերված է շարժումն ուղու երկայնքով։ Թվերը ցույց են տալիս բոտի իրական հեռավորությունը կենտրոնից։ Կանգառից հետո լուսանկարների համար ժամացույցը շարունակել ենք մինչև 285-րդ քայլը։</p>
+  </section>
+  <section class="results">
+    <h2>Անցումների ստուգումը</h2>
+    <p>25 344 անցումից 440-ն ավարտվեց շուտ, մյուսների տևողությունը չփոխվեց։ Մյուս թիմի C2 բոտի բոլոր 12 672 անցումները համընկան։</p>
+    <p>Ավելի վաղ՝ Typebar տարբերակի համեմատ դեռ կա մեկ ուշացում։ 100/63 փորձի 5-րդ փուլում A2-ին պետք է 5 մվ ավելի։</p>
+  </section>
+  <footer>
+    <a href="README.md">Ստուգումների արդյունքները</a>
+    <a href="../tiller/index.html">Արհեստանոցի շրջադարձը ↗</a>
+    <a href="../spoke/index.html">Նախորդ փորձերը ↗</a>
+  </footer>
+</main>
+<script src="traces/route.js"></script>
+<script src="views/frames.js"></script>
+<script src="runout.js"></script>
+</body>
+</html>

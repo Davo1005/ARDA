@@ -4,7 +4,7 @@ internal sealed class MovementPhysics
 {
     internal const double WalkSpeed = 6;
     internal const double Acceleration = 30;
-    private const double Braking = 60;
+    internal const double Braking = 60;
     private const double JumpSpeed = 3;
     private const double Gravity = 12;
     private double velocityX;
