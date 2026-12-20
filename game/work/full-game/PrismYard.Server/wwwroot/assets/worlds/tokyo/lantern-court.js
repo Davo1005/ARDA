@@ -93,8 +93,10 @@ export function addLanternCourt(scene) {
   const back=slab("back","lime");
   for (const id of ["west","east-south","east-north"]) {
     const b=slab(id,"cedar");
+    // The east slats run behind the seal and beside the open sightline.
+    const relief=id==="east-south" ? .002 : .024;
     for(let z=b.z-b.d/2+.15;z<b.z+b.d/2;z+=.32)
-      put("beam",b.x,b.h/2,z,b.w+.024,b.h,.037);
+      put("beam",b.x,b.h/2,z,b.w+relief,b.h,.037);
     put("tile",b.x,b.h+.05,b.z,b.w+.11,.10,b.d+.03);
   }
   // Low pitched tiled roof with its eave facing the court; the courtyard stays open to sky.
@@ -141,7 +143,8 @@ export function addLanternCourt(scene) {
   for(let x=counter.x-counter.w/2+.09;x<counter.x+counter.w/2;x+=.24){
     put("cedar",x,.50,counter.z+counter.d/2+.018,.20,.91,.049);
   }
-  put("end",counter.x,1.012,counter.z,counter.w+.16,.083,counter.d+.11);
+  // Leave 8 cm at the west end and 1 cm at the east post.
+  put("end",counter.x-.035,1.012,counter.z,counter.w+.09,.083,counter.d+.11);
   const cooker=slab("cooktop","tile");
   put("steel",cooker.x,.96,cooker.z,cooker.w+.08,.08,cooker.d+.08);
   put("tile",back.x,1.69,back.z+.115,back.w-.22,1.24,.046);

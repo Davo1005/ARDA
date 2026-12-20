@@ -14,7 +14,8 @@ function board(id,x,y,z,w,h,gate=false){
   const shape=(c,d,...points)=>p.patch(c,points.map(([u,v])=>[u,v,d]));
   function finish(){
     m.vertices=m.vertices.map(([u,v,d])=>{
-      const depth=.0014+d*.00036;
+      // Keep the gate print between the cedar battens and the open aisle.
+      const depth=.0014+d*(gate ? .00009 : .00036);
       return gate?[x-depth,y+v*.01,z-u*.01]:[x-u*.01,y+v*.01,z+depth];
     });
     return m;
@@ -81,11 +82,69 @@ function kitchen(){
   return p.finish();
 }
 
+// A folded paper boat carries the couriers' seal below the scanner.
+// The small impression at the side gate repeats the folds on the counter.
+function boat(p,x,y,s){
+  const fold=(colour,d,...pts)=>p.shape(colour,d,...pts.map(([u,v])=>[x+u*s,y+v*s]));
+  fold(cream,4.5,[-23,1],[20,1],[13,-8],[-15,-8]);
+  fold(flap,5,[-15,-8],[-23,1],[-4,-2]);
+  fold(bamboo,5,[-4,-2],[20,1],[13,-8]);
+  fold(cream,6,[-14,0],[-3,14],[8,0]);
+  fold(gold,7,[-3,14],[14,0],[1,0]);
+  fold(flap,7,[-14,0],[-3,14],[-7,0]);
+  fold(ink,8,[-4,-2],[7,0],[3,-4]);
+  p.disk(wax,x,y+1.3*s,9,4.5*s,10);
+  p.disk(gold,x,y+1.3*s,10,3.6*s,10);
+  for(const i of [-1,1])p.brace(leather,x,y-.3*s,x+i*2.1*s,y+1.3*s,.95*s,11);
+}
+
+function harbour(){
+  const p=board("paper-boat",51.55,.14,-6.445,196,74);
+  // Distance marks along the two edges of the print.
+  for(const v of [6,68]){
+    p.rect(bamboo,98,v,3,160,.58);
+    for(const u of [12,184])p.disk(gold,u,v,4,1.5,6);
+  }
+  for(const x of [30,53,77]){
+    const h=18+(x%15);
+    p.rect(blue,x,24+h*.5,3,17,h);
+    p.rect(bamboo,x,24+h,4,19,1.1);
+    for(let i=0;i<3;i++)p.rect(turquoise,x+i*4-4,19+h,4,1.4,3);
+  }
+  p.shape(blue,3,[98,49],[112,61],[131,61],[144,49],[131,37],[112,37]);
+  for(const s of [-1,1]){
+    p.brace(turquoise,98,49,121,49+s*12,1.2,4);
+    p.brace(turquoise,121,49+s*12,144,49,1.2,4);
+  }
+  p.disk(turquoise,121,49,5,8.3,16);
+  p.disk(ink,121,49,6,6.5,16);
+  p.rect(turquoise,121,49,7,2.3,8.3);
+  for(const y of [45,49,53])p.brace(turquoise,145,y,155,y,1,4);
+  p.brace(wax,154,41,161,57,3,5);
+  for(let i=0;i<3;i++)p.brace(gold,168+i*4,51-i,172+i*4,57-i,1.5,5);
+  for(let j=0;j<3;j++){
+    const y=12+6*j;
+    for(let i=0;i<8;i++){
+      const x=14+i*21+(j%2)*4;
+      p.brace(j===1?patch:blue,x,y,x+11,y+3,2,3);
+      p.brace(j===1?patch:blue,x+11,y+3,x+18,y,2,3);
+    }
+  }
+  boat(p,60,32,1.87);
+  // Ripples break around the folded keel.
+  p.brace(patch,39,16,58,14,.9,6);
+  p.brace(patch,59,14,79,16,.9,6);
+  for(const [u,v] of [[111,28],[125,28],[139,28]])p.rect(bamboo,u,v,5,9,1.3);
+  p.shape(gold,5,[160,28],[149,33],[149,23]);
+  return p.finish();
+}
+
 function lantern(){
   // The sightline through the gate passes above the low fence.
-  const p=board("lantern",51.998,.45,-4.775,94,77,true);
+  const p=board("lantern",52.010,.45,-4.775,94,77,true);
   canopy(p,32,50,.75);
   letter(p,32,25,.72);
+  boat(p,73.5,16,.60);
   p.rect(gold,60,32,4,8,28);
   p.rect(gold,64,47,4,16,8);
   p.shape(gold,4,[70,33],[88,47],[70,61]);
@@ -93,5 +152,5 @@ function lantern(){
 }
 
 export function lanternSeal(){
-  return [kitchen(),lantern()];
+  return [kitchen(),lantern(),harbour()];
 }

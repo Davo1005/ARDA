@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Gatefoil checks
+
+[Gatefoil](../game/verification/arda-worlds/gatefoil/README.md) compares Coil Market `53aa8efc` with Nutfall `f6909a14`. Only `lantern-court.js` and `lantern-seal.js` changed in the game. [Paired scenes](../game/verification/arda-worlds/gatefoil/views/comparison.json) retain the light transform and all 110,955 prepared triangles outside the court, gate sign and new boat. Reproduce the [508 angle controls](../game/verification/arda-worlds/gatefoil/checks/README.md) using fixed Nutfall rays and the same first opaque triangle calculation on both scenes.
+
+The [movement check](../game/qa/gatefoil_motion.py) needs NumPy and Pillow. It fixes the clock, shifts the camera and repeats every third pose in reverse. Two Canvas samples differed inside a locally uniform patch when a private page increased the layer spacing fourfold. [Project the sign](../game/qa/gatefoil_ribs.py) against the same checkout to locate the two pixel centres relative to the umbrella rib. [Both edge distances](../game/verification/arda-worlds/gatefoil/ribs.json) change sign with about 0.10 px displacement. The [screen profile](../game/verification/arda-worlds/gatefoil/screen.json) retains the full light bake in every browser-only variant.
+
 ### Nutfall checks
 
 Compare [Nutfall](../game/verification/arda-worlds/nutfall/README.md) with Shutterfin on separate ports. Rosevault changes from `9c2b217e` to `39c35f9b` with three client modules. [The scene comparison](../game/verification/arda-worlds/nutfall/views/comparison.json) removes the room, pottery yard and plan before hashing 124,207 retained triangles. The room exposes four extra faces. The new plan and jamb relief use 223 decorative faces. The panorama and fallback each retain their own lighting transform. Use the [offline viewer check](../game/qa/nutfall_viewer.py) to verify the 256 scene files and 72 sightline frames against the two capture scripts.

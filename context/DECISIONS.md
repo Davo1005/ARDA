@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Gatefoil · a second life for the sealed letter
+
+The [paper boat](../game/verification/arda-worlds/gatefoil/index.html) carries the carp's letter under the scanner. Repeat the folded boat on the gate sign. Recess the side slats, counter cap and sign against the existing surfaces. The room still accepts the same shots. The [two published scenes](../game/verification/arda-worlds/gatefoil/checks/README.md) now show zero early trim crossings among 508 sampled hits, down from 46. Preserve the existing gap and both shutter pictures.
+
+Keep the [opening cover layouts](../game/verification/arda-worlds/gatefoil/routes/README.md) experimental. Replaying the ten recorded headings alone would suggest all ten are protected by six fitted plates. A wider sweep still finds 981 hits across seven directions. Count the full angle sweep, simultaneous advances and second shooters alongside all 48 travel histories.
+
+Return next to the Salt Archive shelves. [The earlier replay](../game/verification/arda-worlds/wellmark/README.md) records different recipients depending on whether A2 keeps moving, releases input or freezes. Verify both the seen actor and the actual recipient before adding a wayfinding mark.
+
 ### Nutfall · a plan for the clockwork bird
 
 Give the clockmaker a brass drawing of the bird carrying a shield past the blue eye. Repeat the wheel at the west exit. [The door and gate comparison](../game/verification/arda-worlds/nutfall/index.html) shows where the old timber or stone projected across the line of sight. Fit those decorative edges to the existing wall. Preserve the collision layout and the original way through the workshop.
