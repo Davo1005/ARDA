@@ -14,7 +14,7 @@ VIEWS={k:{p:cameras()[k][p]for p in ('x','y','z','yaw')}for k in ('gate','shelte
 RENDER=MEASURE.replace('crouching: zoom === 2','crouching:false')
 
 
-def measure(browser, urls, name, reverse):
+def measure(browser, urls, name, reverse, after_faces=260):
     width, height = MODES[name]
     load = LOAD.replace('view.art.skyline', 'view.art?.skyline').replace(
         '640px;height:360px', f'{width}px;height:{height}px')
@@ -24,7 +24,8 @@ def measure(browser, urls, name, reverse):
         page.goto(urls[tag].rstrip('/') + '/health')
         page.evaluate(OPEN)
         revisions[tag] = page.evaluate(load, "tokyo")
-        assert page.evaluate("()=>view.scene.meshes.find(m=>m.id==='goldfold-shelter').faces.length")==260
+        expected = after_faces if tag == 'after' else 260
+        assert page.evaluate("()=>view.scene.meshes.find(m=>m.id==='goldfold-shelter').faces.length") == expected
     assert revisions['before'] == revisions['control'] != revisions['after']
     for index, (view, pose) in enumerate(VIEWS.items()):
         for zoom in (1, 2):
@@ -60,7 +61,7 @@ def report(rows):
                                                for key in VIEWS})
 
 
-def run(urls,out):
+def run(urls,out,after_faces=260):
     out.mkdir(parents=True,exist_ok=True)
     data, blocks = {}, {}
     with sync_playwright() as pw:
@@ -68,7 +69,7 @@ def run(urls,out):
             rows=[]
             for reverse in (False,True):
                 with pw.chromium.launch(channel='chrome',args=['--mute-audio']) as browser:
-                    versions, batch = measure(browser,urls,mode,reverse)
+                    versions, batch = measure(browser,urls,mode,reverse,after_faces)
                     if 'versions' not in data:
                         data=dict(versions=versions,browser=browser.version,modes={})
                     assert versions==data['versions']

@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Nightpost checks
+
+Run `python -B game/qa/nightpost_smoke.py` from the repository root. Add `--url http://127.0.0.1:5081` after startup. The [release guide](../game/verification/arda-worlds/nightpost/README.md) covers the offline gallery, movement controls and a fresh capture. [Nightpost](../game/verification/arda-worlds/nightpost/index.html) adds two pairs of rooftop cameras along the walking line and 36 cm farther back. The first screen lets the player switch between the two ends of the same wall. The comparison includes 160 game views, 26 story visits and five enlarged details.
+
+The shelter mesh has 396 faces. The shared measurement code still expects 260 on both Quilltip builds by default. Nightpost supplies 396 for the new build alone and checks both release identifiers. On this desktop [paired changes](../game/verification/arda-worlds/nightpost/timing.json) were 0.00 ms and +0.05 ms for WebGL 800 and 360. Canvas added 0.20 ms with a +0.05 ms control. The east and west wall views added 0.30 and 0.275 ms on Canvas. Preserve the paper silhouettes and verify both approaches when testing any reduction in paint cost.
+
+The [private A6 trial](../game/verification/arda-worlds/nightpost/salt/README.md) compares projected stopping distances along the route with a radial estimate. Keep the forecast fallback and record untriggered overlaps separately from activated ones. Map, bot code, collisions, saved settings and routes remain unchanged outside the Coil Market artwork.
+
 ### Quilltip checks
 
 From the checkout run `python -B game/qa/quilltip_smoke.py`. After starting the game, append `--url http://127.0.0.1:5081` to check the running catalog and the delivered wall art. The [release guide](../game/verification/arda-worlds/quilltip/README.md) covers the clean launch and the [local viewer](../game/verification/arda-worlds/quilltip/index.html). Its second tab compares 34 gate angles and 180 walking views. Each diagram uses pixels that change by at least 32 channel levels when the ink is removed. Its before and after grids share a bounding box.

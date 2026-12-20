@@ -27,6 +27,81 @@ function skyline({rect,disk,shape,line}){
   }
 }
 
+// West of the courier, the print houses pass sealed letters over the roofs.
+// Each bird folds one light and one shaded wing around a red-paper breast.
+function paperBird({shape},x,y,s){
+  const fold=(c,d,...pts)=>shape(c,d,...pts.map(([u,v])=>[x+s*u,y+s*v]));
+  fold("soba-glaze",10,[-9,-2],[-4,20],[5,2]);
+  fold(night,11,[-9,-4],[-23,20],[5,2]);
+  fold(cream,12,[-9,-3],[-21,18],[3,2]);
+  fold(moon,13,[-8,1],[-25,-9],[1,-5]);
+  fold(flame,14,[-9,-3],[3,2],[10,1],[1,-7]);
+  fold(cream,15,[1,-5],[10,11],[14,10],[9,0]);
+  fold(s>1?berry:gold,16,[12,11],[21,6],[12,7]);
+}
+
+function printRoofs(p){
+  const {shape,line,rect,disk}=p;
+  disk(bronze,-268,72,4,23,18);
+  disk(gold,-268,72,5,20,18);
+  // A sagging strand of paper lamps joins the two attic workshops.
+  line(bronze,6,1.8,[-271,42],[-238,23],[-196,15],[-146,19],[-107,46]);
+  for(const [x,y] of [[-246,27],[-223,20],[-198,16],[-171,17],[-148,20],[-133,28]]){
+    rect(red,x,y-5,7,9,12);
+    rect(gold,x,y-5,8,5,9);
+    rect(ink,x,y+1,9,8,2);
+  }
+  for(const x of [-271,-106]){
+    rect(berry,x,23,8,25,42);
+    shape(red,9,[x-20,40],[x,53],[x+20,40]);
+    line(gold,10,2.4,[x-19,40],[x,52],[x+19,40]);
+    rect(ink,x,25,10,20,22);
+    for(const k of [-1,1]){
+      rect(gold,x+k*4.4,26,11,6.5,15);
+      rect(cream,x+k*4.4,31,12,6.5,5);
+    }
+    rect(bronze,x,12,12,29,4);
+  }
+  paperBird(p,-268,70,1.06);
+  paperBird(p,-111,89,.73);
+  paperBird(p,-218,94,.57);
+}
+
+// At the east gate the machine reads open mail. Its inspection cone stops at
+// the red sorting tray. Repeat its toothed eye at a smaller scale over the roofs.
+function scanRoofs({shape,line,rect,disk}){
+  for(const x of [108,269]){
+    shape(bay,5,[x-17,2],[x-17,36],[x-9,45],[x+9,45],[x+17,36],[x+17,2]);
+    for(const side of [-1,1]){
+      rect(steel,x+side*14,25,6,4,37);
+      rect(sky,x+side*14,39,7,4,9);
+    }
+    shape("soba-glaze",8,[x-13,16],[x-3,66],[x+3,66],[x+13,16]);
+    line(sky,9,1.6,[x-12,17],[x-3,66],[x+3,66],[x+12,17]);
+    rect(ink,x,18,10,27,16);
+    rect(moon,x,21,11,20,10);
+    line(shade,12,2,[x-10,26],[x,19],[x+10,26]);
+    rect(beam,x,14,13,27,5);
+    for(const y of [32,39])rect(sky,x,y,10,10,1.6);
+    const y=x===108?80:70;
+    for(const side of [-1,1]){
+      line(steel,9,5,[x+side*9,y+3],[x+side*14,y+13],[x+side*20,y+13]);
+      rect(beam,x+side*17,y+16,10,13,3);
+    }
+    disk(steel,x,y,10,16,8);
+    disk(ink,x,y,11,13,8);
+    shape(sky,12,[x-12,y],[x,y+7],[x+12,y],[x,y-7]);
+    disk(bay,x,y,13,7,12);
+    disk(ink,x,y,14,4.8,10);
+    disk(sky,x-2,y+2,15,2.9,6);
+  }
+  for(const x of [150,180,210]){
+    rect(ink,x,12,5,24,21);
+    rect(steel,x,23,6,26,4);
+    for(const offset of [-7,0,7])rect(beam,x+offset,15,7,3,8);
+  }
+}
+
 function wings({disk,line,shape},x,y,s){
   for(const k of [-1,1])for(let i=0;i<3;i++){
     const u=k*(2.72-.36*i),v=.90-i*.46;
@@ -52,9 +127,9 @@ function envelope({shape,rect},x,y,w){
     x+w*rx*Math.cos(i*Math.PI/7),cy+w*ry*Math.sin(i*Math.PI/7)]));
   oval(bronze,19,.327,.241,y-.022*w);
   oval(gold,20,.305,.219,y);
-  for(const k of [-1,1])shape(night,21,[x,y-.073*w],
-    [x+k*.19*w,y+.135*w],[x+k*.26*w,y+.092*w],
-    [x+k*.26*w,y+.014*w],[x+k*.034*w,y-.181*w],[x,y-.206*w]);
+  for(const k of [-1,1])shape(night,21,[x,y-.084*w],
+    [x+k*.188*w,y+.135*w],[x+k*.26*w,y+.092*w],
+    [x+k*.26*w,y+.014*w],[x+k*.034*w,y-.182*w],[x,y-.206*w]);
 }
 
 function courier({shape,disk,line,rect}){
@@ -163,6 +238,8 @@ export function shelter(){
   };
   const kit={...p,shape,line};
   skyline(kit);
+  printRoofs(kit);
+  scanRoofs(kit);
   wings(kit,-180,66,27);
   wings(kit,180,66,27);
   sorter(kit);

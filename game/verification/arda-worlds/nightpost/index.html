@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Գիշերային փոստ · ARDA</title>
+  <link rel="stylesheet" href="../quilltip/quilltip.css">
+  <link rel="stylesheet" href="nightpost.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <path fill="#70a8ac" d="M8 21 17 2 21 20Z"/>
+    <path fill="#fff5da" d="m13 26-12-21 20 15 8-11 2 4-8 11Z"/>
+    <path fill="#f07252" d="m3 30 14-10 7 3-6 6Z"/>
+    <path fill="#faca62" d="m29 9 5 5-4-1Z"/>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="signal">Տանիքները</button>
+    <button data-page="play">Կնիքը</button>
+    <button data-page="mail">Նամակը</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="cabinet">
+    <section class="settings">
+      <label>Կադր<select id="eye"></select></label>
+      <label>Էկրան<select id="mode"></select></label>
+      <label id="height">Դիրք և խոշորացում<select id="stance"></select></label>
+      <div id="quick" class="steppers">
+        <button data-pick="lanterns">Արևմուտք</button>
+        <button data-pick="drones">Արևելք</button>
+      </div>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Տեսարանը թարմացումից հետո"><img id="before" alt="Տեսարանը թարմացումից առաջ"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="0" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 5×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small id="firstLabel"></small><strong id="markers"></strong></div>
+        <div><small id="secondLabel"></small><strong id="pixels"></strong></div>
+        <div><small id="thirdLabel"></small><strong id="pulse"></strong></div>
+      </div>
+    </section>
+  </article>
+  <footer><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a href="http://127.0.0.1:5081/?world=tokyo">Բացել Coil Market-ը խաղում ↗</a></footer>
+</main>
+<script src="samples.js"></script>
+<script src="nightpost.js"></script>
+</body>
+</html>

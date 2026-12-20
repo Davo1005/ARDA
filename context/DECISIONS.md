@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Nightpost · the two ends of the market wall
+
+At the eastern entrance readers see two machines inspecting unsealed mail. Past the courier, a strand of six lamps connects the print houses beneath three folded birds. Both scenes use the existing panel, palette and winged emblems. They leave the two-way passage and every physical obstacle in place. [Compare the two ends](../game/verification/arda-worlds/nightpost/index.html) at standing height and 1×. Keep the ink change that improved three more angles at 475 without losing a previous success. Step 474 still has nine flat tips across the two sweeps.
+
+The [private braking test](../game/verification/arda-worlds/nightpost/salt/README.md) measures separation along the trailing actor's heading. It resolves all triggered overlaps on the two stressed grids. The early-departure sweep still has hundreds of untriggered overlaps. Leave the live movement rules unchanged.
+
 ### Quilltip · both trips past the courier
 
 Keep the wax the same width and height. A small bevel on each lower edge gives the ink a broader base before it meets at a deeper tip. At 360 × 204, [outbound step 475 and return step 83](../game/verification/arda-worlds/quilltip/cut/README.md) retain two arms and a distinct low point. Step 475 has one fewer strong pixel. Measure the shape as well as the count. The wall, winged marks, scanner, routes and camera positions stay fixed. Keep separate results for [nearby turns](../game/verification/arda-worlds/quilltip/tip/README.md) and for physical phone tests.
