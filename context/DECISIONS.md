@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Breakwater · turning after passing the corner
+
+Keep the same planned cells, player physics and aiming rules. At the stair divider, a bot could arrive inside the 75 mm tolerance on the far side of its waypoint. Its old velocity still pointed toward the wall. Asking for full forward input along the new run spent much of its available acceleration on the other axis. The original approach test could miss the wall from the centre of the waypoint.
+
+Check the remaining space from the actual feet when the bot has already passed the turn. Limit the new movement request to half for the first 75 mm if the next 150 mm in the incoming direction are blocked. A private quarter-speed trial here moved some contacts to wall 20. The quarter-speed limit on already identified tight approaches stays in place. The [published comparisons](../game/verification/arda-worlds/breakwater/traces/README.md) retain every planned route and every primary arrival time, with no new wall in the extended trials. Keep the remaining timing cases separate from the fixed-rate suite.
+
 ### Bluewake · a third enamel tie
 
 The lamp already stops shots across its invisible volume. Mark the lower south crossing with the porters’ blue enamel. Keep the original rails, glass opening, signal and collision model. [Six controlled trials](../game/verification/arda-worlds/bluewake/motion/trial.json) showed why we went beyond the proposed 5 and 6 mm. Those versions disappeared at 19 and 13 of 61 south Canvas positions. At 10 mm, three positions still failed and the newly marked C6/A8 crossing lay 0.066 mm inside the packed face. At 12 mm every tested frame on both approaches kept at least five high-contrast pixels and that crossing had 1.066 mm to spare. The wider 14 mm strip marked the same set.

@@ -12,7 +12,7 @@ internal sealed class BotRoute
     private BotPoint? destination;
     private BotPoint? turnTarget;
     private int brakeAt = -1;
-    private BotPoint? leavingTurn;
+    private (BotPoint Corner, double Limit)? leavingTurn;
     private BotPoint? entryCorner;
     private bool reuseAnchor;
     private int firstRun;
@@ -65,22 +65,35 @@ internal sealed class BotRoute
         return true;
     }
 
-    // Check the end of a combined run once. Only a perpendicular turn
-    // into another run can request sustained sideways acceleration here.
-    private bool NeedsTurnClearance(BotNavigationMesh mesh, int step)
+    private bool TurnsIntoRun(int step)
     {
         if (Cursor + 2 >= Cells.Count) return false;
         var nextStep = Cells[Cursor + 1] - Cells[Cursor];
-        if (Math.Abs(step) == Math.Abs(nextStep) || Cells[Cursor + 2] - Cells[Cursor + 1] != nextStep)
-            return false;
+        return Math.Abs(step) != Math.Abs(nextStep) && Cells[Cursor + 2] - Cells[Cursor + 1] == nextStep;
+    }
 
-        // Probe the incoming direction, preserving the actual cell and goal.
-        var corner = mesh.Point(Cells[Cursor]);
-        var margin = Math.CopySign(ArrivalRadius / 2, step);
+    private static bool BlockedAhead(BotNavigationMesh mesh, BotPoint origin, int step, double distance)
+    {
+        var margin = Math.CopySign(distance, step);
         var beyond = Math.Abs(step) == 1
-            ? corner with { X = corner.X + margin }
-            : corner with { Z = corner.Z + margin };
-        return !mesh.CanWalk(corner, beyond);
+            ? origin with { X = origin.X + margin }
+            : origin with { Z = origin.Z + margin };
+        return !mesh.CanWalk(origin, beyond);
+    }
+
+    private (BotPoint Corner, double Limit)? TurnExit(BotNavigationMesh mesh, BotPoint position)
+    {
+        if (Cursor == 0) return null;
+        var corner = mesh.Point(Cells[Cursor]);
+        if (Cursor == brakeAt) return (corner, .25);
+
+        // A long step can carry the bot past a corner that was clear on
+        // approach. Test the next two arrival radii from the actual feet.
+        var step = Cells[Cursor] - Cells[Cursor - 1];
+        if (!TurnsIntoRun(step)) return null;
+        var offset = Math.Abs(step) == 1 ? position.X - corner.X : position.Z - corner.Z;
+        if (offset * step <= 0 || !BlockedAhead(mesh, position, step, 2 * ArrivalRadius)) return null;
+        return (corner, .5);
     }
 
     private double SteeringSpeed(BotPoint position, BotPoint waypoint)
@@ -89,13 +102,13 @@ internal sealed class BotRoute
         var speed = Cursor == brakeAt
             ? Math.Min(1, distance / 1.05)
             : Math.Clamp(distance / .95, .15, 1);
-        if (leavingTurn is not { } corner) return speed;
+        if (leavingTurn is not { } turn) return speed;
 
         // Both axes share one acceleration budget. Let the old velocity
         // decay before asking for full speed along the wall.
         var alongX = Math.Abs(Cells[Cursor] - Cells[Cursor - 1]) == 1;
-        var travel = alongX ? position.X - corner.X : position.Z - corner.Z;
-        if (Math.Abs(travel) < ArrivalRadius) return Math.Min(speed, .25);
+        var travel = alongX ? position.X - turn.Corner.X : position.Z - turn.Corner.Z;
+        if (Math.Abs(travel) < ArrivalRadius) return Math.Min(speed, turn.Limit);
         leavingTurn = null;
         return speed;
     }
@@ -106,7 +119,7 @@ internal sealed class BotRoute
         while (Cursor < Cells.Count && position.Distance(mesh.Point(Cells[Cursor])) < ArrivalRadius)
         {
             turnTarget = null;
-            leavingTurn = Cursor == brakeAt ? mesh.Point(Cells[Cursor]) : null;
+            leavingTurn = TurnExit(mesh, position);
             Cursor++;
             if (Cursor == Cells.Count) break;
             // A fresh destination can reuse the previous stop's anchor.
@@ -114,7 +127,8 @@ internal sealed class BotRoute
             var first = Cursor;
             var step = Cells[Cursor] - Cells[Cursor - 1];
             while (Cursor + 1 < Cells.Count && Cells[Cursor + 1] - Cells[Cursor] == step) Cursor++;
-            brakeAt = NeedsTurnClearance(mesh, step) ? Cursor : -1;
+            brakeAt = TurnsIntoRun(step) && BlockedAhead(mesh, mesh.Point(Cells[Cursor]), step, ArrivalRadius / 2)
+                ? Cursor : -1;
             if (!reuseAnchor || first != 1 || Cursor == first) continue;
             var end = mesh.Point(Cells[Cursor]);
             // The mesh links cardinal neighbours only. A row step is ±1.

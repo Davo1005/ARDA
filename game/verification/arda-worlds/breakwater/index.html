@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Շրջադարձը սանդուղքի մոտ · ARDA</title>
+<link rel="stylesheet" href="stairs.css">
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <svg width="38" height="34" viewBox="0 0 40 36" aria-hidden="true">
+      <path fill="#a3ebdb" d="M4 25 21 3v22zm20 0V9l11 16z"/><path fill="#f7ae52" d="M2 28h36l-4 5H8z"/>
+    </svg>
+    ARDA <span>Spindle Quay</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=cape-town">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <section class="title">
+    <div><h1>Շրջադարձը սանդուղքի մոտ</h1>
+    <p>Արևելյան արհեստանոցում բոտերը դիպչում էին բազրիքին ու պատին։ Համեմատիր նույն քայլը երկու տարբերակներում։</p></div>
+  </section>
+  <nav aria-label="Ընտրել տեսարանը">
+    <div class="buttons" role="group" aria-label="Անկյունը" data-key="part">
+      <button data-choice="rail" aria-pressed="true">Բազրիք · 26</button>
+      <button data-choice="wall" aria-pressed="false">Պատ · 22</button>
+    </div>
+    <div class="buttons" role="group" aria-label="Խաղացողը" data-key="seat">
+      <button data-choice="c4" aria-pressed="true"><i class="cyan"></i>C4</button>
+      <button data-choice="a2" aria-pressed="false"><i class="amber"></i>A2</button>
+    </div>
+    <div class="buttons" role="group" aria-label="Պատկերման եղանակը" data-key="mode">
+      <button data-choice="webgl" aria-pressed="true">WebGL</button>
+      <button data-choice="canvas" aria-pressed="false">Canvas</button>
+    </div>
+  </nav>
+  <section class="pictures" aria-label="Նույն դիրքից արված կադրերը" aria-live="polite">
+    <figure id="before"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նախկին ընթացքը"></a>
+      <figcaption><span class="legend old">Նախկին</span><strong></strong></figcaption></figure>
+    <figure id="after"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նոր ընթացքը"></a>
+      <figcaption><span class="legend new">Նոր</span><strong></strong></figcaption></figure>
+  </section>
+  <div class="framebar"><div id="stamp"></div><button id="zoom" aria-pressed="false">Մոտեցնել քայլը 3×</button></div>
+  <section class="diagram">
+    <div class="map">
+      <svg viewBox="0 0 375 340" role="img" aria-labelledby="plan">
+        <title id="plan">Վերևից դիտված ուղին։ Կետագիծը նախկին շարժումն է, հոծ գիծը՝ նորը։</title>
+        <defs>
+          <pattern id="grid" patternUnits="userSpaceOnUse" width="25" height="25"><path d="M0 25V0H25" fill="none" stroke="#d5e1dd" stroke-width="1"/></pattern>
+          <pattern id="step" patternUnits="userSpaceOnUse" width="146" height="17"><path d="M0 1H146" stroke="#bdcfcb" stroke-width="2"/></pattern>
+        </defs>
+        <rect width="375" height="340" fill="url(#grid)"/>
+        <rect x="205" width="146" height="200" fill="url(#step)"/>
+        <path d="M195 0v200h10V0M351 0v316H0v24h375V0" fill="#365764"/>
+        <path id="chosen" stroke="#1d3445" stroke-width="5" fill="none"/>
+        <g class="note"><text x="176" y="29" text-anchor="end">26</text><text x="340" y="29" text-anchor="end">22</text></g>
+        <g fill="none" stroke-width="4" stroke-linejoin="round">
+          <path id="newPath" stroke="#08736a"/>
+          <path id="oldPath" stroke="#b44918" stroke-dasharray="7 5"/>
+        </g>
+        <rect id="oldBox" x="-45" y="-45" width="90" height="90" fill="#db8054" fill-opacity=".13" stroke="#b44918" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect id="newBox" x="-45" y="-45" width="90" height="90" fill="#46b49a" fill-opacity=".12" stroke="#08736a" stroke-width="2"/>
+        <circle id="oldDot" r="9" fill="#fff3db" stroke="#b44918" stroke-width="4"/>
+        <path id="newDot" d="M0 -7 7 0 0 7 -7 0Z" fill="#00675d" stroke="white" stroke-width="1.6"/>
+      </svg>
+    </div>
+    <div class="steps">
+      <h2>Ինչպե՞ս է փոխվել ուղին</h2>
+      <p>Սահեցրու՝ բոտի շարժմանը հետևելու համար։ Քառակուսին ցույց է տալիս նրա զբաղեցրած տեղը։ Լուսանկարներում հին հպման պահն է։</p>
+      <div class="numbers">
+        <div><span class="legend old">Նախկին</span><b id="first"></b></div>
+        <div><span class="legend new">Նոր</span><b id="last"></b></div>
+      </div>
+      <input id="frame" type="range" min="0" aria-label="Շարժման քայլը">
+      <div class="bar"><output id="moment" for="frame"></output><button id="reset">Վերադառնալ հպման պահին</button></div>
+      <p class="fine">Թվերը ցույց են տալիս քառակուսու եզրից մինչև ընտրված արգելքը մնացած բացը։ Երկու փորձերում էլ քայլերի տևողությունը նույն հերթականությամբ փոխվում է 2-ից 100 մվ։</p>
+    </div>
+  </section>
+  <footer><a href="views/README.md">Չափման եղանակը</a><a href="../keelturn/index.html">Նախորդ փորձը ↗</a></footer>
+</main>
+<script src="passage.js"></script>
+<script src="stairs.js"></script>
+</body>
+</html>

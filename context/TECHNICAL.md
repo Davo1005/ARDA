@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Breakwater checks
+
+[Replay and photographs](../game/verification/arda-worlds/breakwater/index.html) · [Native traces](../game/verification/arda-worlds/breakwater/traces/README.md) · [Cross-world comparison](../game/verification/arda-worlds/breakwater/checks/README.md). Baseline Bluewake `368a0e10b573`, Windows server DLL `f7249a8c98bb` → `7f4cccae1902`. All 3,094 published client files match. Revision strings alone cannot identify this steering change. Rebuild and restart the server after pulling.
+
+[BotRoute.cs](../game/work/full-game/PrismYard.Server/BotRoute.cs) shares the perpendicular run and forward-clearance checks between approach and exit. TurnExit uses the signed incoming offset. SteeringSpeed applies the chosen limit until the bot travels one arrival radius along the new axis. Planning resets it. The new branch has no world, team, seat, tick or wall identifiers. The 2,048 stress runs kept their cell sequences and finish times. The 3,456 extra trials retain 906 contacts in 532 visits. The measured steering cost rose about 12 µs per east visit and 7 µs per west visit.
+
+Use `python game/qa/breakwater_smoke.py` to replay the four irregular schedules, 160 fixed-rate loft visits and two street turns without a browser. Optionally pass a published game directory. For the independent interval variations and 24-world suite follow the [reproduction notes](../game/verification/arda-worlds/breakwater/README.md#repeat).
+
 ### Bluewake checks
 
 [Photo comparison](../game/verification/arda-worlds/bluewake/index.html) · [Reproduction and timing](../game/verification/arda-worlds/bluewake/README.md) · [Checks](../game/verification/arda-worlds/bluewake/checks/README.md). Keelturn `fc338e025b72` is the baseline. Only the [clinic frame](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/lisbon/fanlight.js) changed in the game. The south enamel tie spans 408 × 12 × 6 mm at (6.55, 1.212, −20.31) inside collider 78. The frame has 298 faces and 580 triangles. The map revision is now `fc4c832a2479`. Server source, paths, player physics, controls and 144 atlas images match the previous build.
