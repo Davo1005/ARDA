@@ -45,7 +45,8 @@ function signedGate(m,door,shelf) {
   const radius=door.width/2, head=door.height, depth=shelf?.45:.47;
   for(const sign of [-1,1]){
     const u=sign*(radius+.087);
-    part("districtPale",u,head/2,0,.165,head,depth+.103);
+    // Seat the jamb on the wall face. The plinth and capital keep their relief.
+    part("districtPale",u,head/2,0,.165,head,shelf?.422:.452);
     part("districtShale",u,.11,0,.173,.22,depth+.121);
     part("districtRusset",u,head-.133,0,.175,.174,depth+.127);
   }

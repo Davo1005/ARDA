@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Nutfall checks
+
+Compare [Nutfall](../game/verification/arda-worlds/nutfall/README.md) with Shutterfin on separate ports. Rosevault changes from `9c2b217e` to `39c35f9b` with three client modules. [The scene comparison](../game/verification/arda-worlds/nutfall/views/comparison.json) removes the room, pottery yard and plan before hashing 124,207 retained triangles. The room exposes four extra faces. The new plan and jamb relief use 223 decorative faces. The panorama and fallback each retain their own lighting transform. Use the [offline viewer check](../game/qa/nutfall_viewer.py) to verify the 256 scene files and 72 sightline frames against the two capture scripts.
+
+For the [edge traces](../game/verification/arda-worlds/nutfall/edges/README.md), hold the original accepted yaw. Inspect the first solid, first visible triangle and target entry separately. The before and after masks use the same actor, clock and slot. The [all-world replay](../game/verification/arda-worlds/nutfall/checks/README.md) keeps the 120 yaw samples separate from the 6,144 centred mask tests. Coil Market has the same room and client assets in both packages. Its 860 visual cases are shared. Its room checks ran twice.
+
 ### Shutterfin checks
 
 [Coil Market](../game/verification/arda-worlds/shutterfin/README.md) adds `shutterfin-counter` to the umbrella yard decoration list when `lantern-court-counter` exists. Its rear rail is at z −7.31, with a cap at y 1.715 and an east end at x 51.465. The original counter still ends at x 51.775. Keep the bench, pot, table and west wall intact. Check the [eastern lane](../game/verification/arda-worlds/shutterfin/checks/README.md) at x 52.095 in both crouched views. The narrowest sampled hit still exposes 14 WebGL pixels.

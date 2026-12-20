@@ -1,3 +1,4 @@
+import {clockworkPlans} from "./clockwork-plans.js";
 import layout from "../../maps/yerevan.json" with {type:"json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
@@ -110,14 +111,15 @@ function walls(m){
   const entry=layout.doors.find(d=>d.id==="clockmaker-market-door");
   box(m,"districtPale",entry.x,3.12,entry.z,entry.width+.12,.94,.34);
   for(const side of [-1,1]){
-    box(m,walnut,entry.x+1.22*side,1.32,entry.z,.094,2.64,.32);
-    box(m,"districtApricot",entry.x+1.45*side,1.57,entry.z-.088,.28,3.13,.30);
+    box(m,walnut,entry.x+.005+1.296*side,1.32,entry.z,.094,2.64,.252);
+    box(m,"districtApricot",entry.x+1.45*side,1.57,entry.z-.03,.28,3.13,.25);
     box(m,"districtPale",entry.x+1.45*side,.25,entry.z-.12,.35,.5,.35);
     box(m,"districtPale",entry.x+1.45*side,2.68,entry.z-.11,.36,.18,.34);
   }
   box(m,walnut,entry.x,2.62,entry.z,2.54,.10,.33);
   box(m,"districtPale",-20,3.14,32.55,.27,1.02,1.8);
-  for(const z of [31.705,33.397])box(m,walnut,-20,1.31,z,.29,2.62,.065);
+  // Leave a 1 mm timber lip on the stone opening, clear of grazing views.
+  for(const z of [31.6535,33.4565])box(m,walnut,-20,1.31,z,.252,2.62,.065);
   box(m,"districtCopper",-20,2.65,32.55,.30,.105,1.78);
   for(const [y,w,h,d,mat] of [[3.64,8.48,.16,5.95,"districtApricot"],[3.78,8.69,.13,6.12,"districtPale"],[3.90,8.53,.15,6.00,"districtCopper"]])
     box(m,mat,-16,y,32.25,w,h,d);
@@ -264,7 +266,9 @@ function joinConcourse(m){
 }
 export function addClockmakersRoom(city){
   const m=mesh("yerevan-clockmakers-room");
+  const plans=clockworkPlans();
   walls(m);facade(m);shelfAndBench(m);regulator(m);lamp(m);
   return {...city,explorePlace:visit,materials:{...city.materials,...finishes},
-    meshes:[...city.meshes.map(part=>part.id==="platform-clock-benches-and-concourse"?joinConcourse(part):part),m],instances:[...city.instances,instance(m.id,0,0,0)]};
+    meshes:[...city.meshes.map(part=>part.id==="platform-clock-benches-and-concourse"?joinConcourse(part):part),m,plans],
+    instances:[...city.instances,instance(m.id,0,0,0),instance(plans.id,0,0,0)]};
 }

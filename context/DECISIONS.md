@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Nutfall · a plan for the clockwork bird
+
+Give the clockmaker a brass drawing of the bird carrying a shield past the blue eye. Repeat the wheel at the west exit. [The door and gate comparison](../game/verification/arda-worlds/nutfall/index.html) shows where the old timber or stone projected across the line of sight. Fit those decorative edges to the existing wall. Preserve the collision layout and the original way through the workshop.
+
+The [body-only tests](../game/verification/arda-worlds/nutfall/edges/README.md) recover 36 views at the west door and 60 at the three other openings. A thin strip of an arm can account for a positive result. Solid masonry still hides 24 static hits and one moving hit where the hit radius extends beyond the visible model. Keep the wall and the damage model intact.
+
+Keep the [Coil Market cover alternatives](../game/verification/arda-worlds/nutfall/routes/README.md) in the test harness. Wider end plates stop all ten initial attack directions but shift 44 of 48 travel times. Raising two obstacles alone retains 2,109 of the original 2,157 hits.
+
 ### Shutterfin · the carp carries a letter
 
 In Coil Market place a lacquered screen behind the two bowls. The [carp and sealed letter](../game/verification/arda-worlds/shutterfin/index.html) repeat the route to the patched umbrella, visible even when the previous sign is hidden by the screen. The machine eye stays on the opposite side of the seal. Keep the original goods, passage, counter collision and shot handling.
