@@ -1,4 +1,5 @@
 import {box} from "../../depot/geometry.js";
+import {nightFerry} from "./nightferry.js";
 import {panel} from "../../depot/panel.js";
 
 const ink="bfNight",sky="bfBlue",ridge="bfSlate",ice="bfIce",teal="bfWater";
@@ -116,4 +117,5 @@ export function threadwell(m,b){
     (u,v,d)=>[.5+d/(b.w*1000),.538+v/(b.h*1000),u/(b.d*1000)]);
   keeper(end.p);
   end.seal();
+  nightFerry(m,b);
 }

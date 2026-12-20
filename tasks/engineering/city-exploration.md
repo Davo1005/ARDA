@@ -1511,6 +1511,12 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Nightferry · Salt Archive
+
+[Follow the folded page](../../game/verification/arda-worlds/nightferry/index.html) from the human boat to the fox and ledger. Check the pinned corners at both heights and turn past the original keeper. The new prints occupy the two long faces of shelf 20. Both atlas pictures use their previous viewpoints. The two sides still pass the same shots, cover and patrols.
+
+[Results](../../game/verification/arda-worlds/nightferry/README.md) close WICKFLASH-FRAME, SALT-LANTERN-COST and SALT-A1-EXIT. Keep the full lamps and the released planner. The next checks separate synchronous image reads from frame pacing and test the first cell of the return.
+
 ## Wickflash · Salt Archive and Rosevault
 
 **SALT-FIRST-FEEDBACK** completed. The rifle and scope now share one central confirmation. The [comparison](../../game/verification/arda-worlds/wickflash/index.html) includes the occupied shelf, both pottery openings and two additional moving crossings. All 24 miss images match. In 56 hit pairs only the central 34 × 34 pixels differ. [Shot results](../../game/verification/arda-worlds/wickflash/routes/README.md) and audio calls match. The existing hit radius still permits a contact before an opponent is visible.
@@ -1557,10 +1563,9 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| WICKFLASH-FRAME | Rendering · QA | Recheck [the full room cost](../../game/verification/arda-worlds/wickflash/timing.json) against two identical builds and the prior game. Warm each site, separate readback and first draw from repeated draws, include the same misses and compare the 1× and 3× controls before the lantern pass. |
-
-| SALT-LANTERN-COST | Rendering · Art | Repeat [the east view and turn](../../game/verification/arda-worlds/threadwell/timing.json) with the end panel and the two narrow lights isolated. Try simpler disks on a test page. Keep the eye, knots, lamp, silhouette, shadow and arm coverage at both zooms. |
-| SALT-A1-EXIT | Navigation · QA | Replay [the late controls](../../game/verification/arda-worlds/wickflash/routes/README.md) at 60 Hz with orders at 1,300 and 1,350 ms. The same plan ticks led to 442 and 576 updates. Exchange departure position and lateral velocity separately. Check the 1,250 / 1,850 ms extra plan and all 640 late cases. Keep changes in the isolated harness. |
+| ROSE-READBACK | Rendering · QA | Compare [the two Rosevault openings and Salt control](../../game/verification/arda-worlds/nightferry/frame.json) in real frame loops with and without synchronous pixel reads. Repeat with identical builds in both orders. Separate cold and warm draws, Canvas frequent reads, WebGL, reduced motion, 1× and 3×. Check the mural and actor masks before changing the player. |
+| SALT-PRINT-COST | Environment art · Rendering | The [two broadside views](../../game/verification/arda-worlds/nightferry/timing.json) cost about 1 ms more in both orders. Try removing fully hidden backing geometry in a scratch scene. Keep the pins, the folded corners, the shadow and both 1× and 2× reads. Compare to an unchanged second copy and rerun actor and shot checks. |
+| SALT-A1-ANCHOR | Navigation · QA | At [shelf 19](../../game/verification/arda-worlds/nightferry/routes/README.md) try the western return cell only after a legal sweep from the actual feet. Replay all 640 schedules across both rates, including the 1,900 ms cooldown. Reject regressions in arrivals, contacts or paths. Keep this experiment isolated. |
 | COIL-FRAME-DEVICE | Rendering · Environment art | Repeat the [seven-face omission](../../game/verification/arda-worlds/threadwell/counter.json) on target hardware with a no-op control. Check shadow stability, both prints, 31 cm clearance and the five partial figures through camera motion before adopting it. |
 | COIL-OPENING-TURNS | Navigation · Balance | Start with [the 349 mm plate at 108](../../game/verification/arda-worlds/gatefoil/routes/plates.json). Test combined placements including the first steering change and costs of missing neighbouring cells at 111. Check all headings, moving and return shots and 48 path hashes. Keep trials isolated. |
 | COIL-MURAL-COST | Rendering · QA | Repeat the [isolated repair wall timings](../../game/verification/arda-worlds/shutterfin/README.md) on target hardware in both orders. Keep the rain, courier, eye, patch and both seals in the player build. |

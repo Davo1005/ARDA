@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Nightferry checks
+
+Only Salt Archive changes from Wickflash. The new module attaches to Threadwell at shelf 20. The shelf has 2,310 triangles, up from 2,005. The other 26,982 triangles and light projection match. Twelve of 262,144 depth texels change in the fine channel. The paired shots, body and equipment masks and shadow controls match. [Evidence and replay commands](../game/verification/arda-worlds/nightferry/README.md).
+
+The 640 late A1 schedules isolate the departure cell, velocity and planning cooldown. The 1,900 ms order needs a separate deadline control. Leave BotRoute and BotNavigationMesh unchanged. At Rosevault the synchronized pixel read can dominate test time. Preserve the first draw and the repeated draws separately when comparing the two identical processes.
+
 ### Wickflash checks
 
 [Larkstamp at bab92048](../game/verification/arda-worlds/wickflash/../larkstamp/release.json) is the prior publication. Changes to [four client files](../game/verification/arda-worlds/wickflash/release.json) move the confirmation out of HeldDeviceView. LongEmitterFeedback uses the local player's pulse sequence, current round, spawn, firearm slot and accepted result. Its existing audio and world trace calls remain in place. ArenaView draws once after the scope or held weapon. The high-contrast strokes hold for 115 ms and fade over 60 ms. A duplicate snapshot cannot restart the clock.

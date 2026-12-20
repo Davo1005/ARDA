@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Nightferry · tell the story from both sides of the shelf
+
+Keep the collector and the two narrow lamps as the turning point on shelf 20. On the south face the human courier sends a page across the lake under the search beam. On the north face the red sail becomes a fox beside the open book. The two prints fit inside the existing cabinet. They carry no prompts, sound, collision or objective. Refresh the two visible atlas views at their existing coordinates.
+
+Retain the full lamp. Reducing the disks saved triangles but the timings varied by angle. Keep the production A1 steering as well. The earlier return trial changes the first accessible cell and can delay arrival. See the [paired views and decisions](../game/verification/arda-worlds/nightferry/README.md).
+
 ### Wickflash · confirmation at a covered corner
 
 A rifle hit can be accepted before the target's visible shoulder clears a wall. In the [three opening tests](../game/verification/arda-worlds/wickflash/index.html) the wall or another actor also hid the impact ring. The old marker was painted with the weapon, and scoping removed that layer. Draw the local confirmation once after the scope or held item, using the accepted snapshot and the same design for every recipient. Keep the aiming dot and scope axes open. A miss clears the cue.
