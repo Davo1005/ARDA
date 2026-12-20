@@ -27,6 +27,60 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Bookcloth checks
+
+Use the [two build setup](#pinwheel-checks) with Nightfold (`0f0d55e2`) as the baseline and Bookcloth as the candidate. From the repository root use the [Glint prerequisites](#glint-checks) and the two isolated servers. No production data is needed.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$work = '.local-check/bookcloth-review'
+$before = (Resolve-Path .local-check/old).Path
+$after = (Resolve-Path .local-check/review).Path
+New-Item -ItemType Directory -Force $work | Out-Null
+python -B -X utf8 game/qa/bookcloth_views.py $old $new "$work/details"
+python -B -X utf8 game/qa/frontline_cover_tour_check.py $new $old "$work/retained" --retained --repainted-worlds cinder-library saffron-tideworks
+dotnet build game/qa/bookcloth_sweep.csproj -c Release --artifacts-path "$work/grid-obj" -o "$work/grid" "-p:GameDir=$before"
+foreach ($map in 'cinder','saffron') {
+    $dst = "$work/$map"
+    $fixture = if ($map -eq 'cinder') { 'lantern' } else { 'skiff' }
+    $capture = if ($map -eq 'cinder') { 'vellum' } else { 'tideprint' }
+    foreach ($phase in 'before','after') {
+        $pub = if ($phase -eq 'before') { $before } else { $after }
+        $label = if ($phase -eq 'before') { 'Nightfold' } else { 'Bookcloth' }
+        python -B -X utf8 game/qa/ParallaxArrivals/run.py $phase $pub $dst $label --world $map
+        dotnet build "game/qa/${fixture}_arrivals.csproj" -c Release --artifacts-path "$dst/obj-$phase" -o "$dst/bin-$phase" "-p:GameDir=$pub"
+        $extra = @()
+        if ($map -eq 'cinder') { $extra = @("$dst/sealed/$phase-cinder-static.json") }
+        dotnet "$dst/bin-$phase/BotNavigationChecks.dll" $pub "$dst/$phase-native.json" @extra
+        $opts = @()
+        if ($phase -eq 'after') { $opts = @('--bookcloth') }
+        node "game/qa/${fixture}_arrivals.mjs" $pub $dst $phase @opts
+        if ($phase -eq 'before') {
+            python -B -X utf8 "game/qa/${capture}_visibility.py" $old $new $before $after "$dst/sealed" "$dst/motion" --stage before
+        }
+    }
+    node game/qa/bookcloth_edges.mjs $after $work $before $map
+    dotnet "$work/grid/BotNavigationChecks.dll" $before "$dst/sealed/before-$map-readability.json" "$work/$map-input.json"
+    python -B -X utf8 game/qa/bookcloth_visibility.py $map $new $after $work
+}
+node game/qa/bookcloth_sweep.mjs $before $after $work "$work/intervals.json"
+python -B -X utf8 game/qa/bookcloth_readability.py $old $work before "$work/colour/before"
+python -B -X utf8 game/qa/bookcloth_readability.py $new $work after "$work/colour/after" --compare "$work/colour/before"
+```
+
+The original exact comparison raises a mask mismatch on this pair of releases. Preserve that result. For each map where the capture produced the complete paired report and the failure concerns edge pixels, inspect the changed poses using the following commands. Other failures require investigation before packaging.
+
+```powershell
+foreach ($map in 'cinder','saffron') {
+    python -B -X utf8 game/qa/bookcloth_pixels.py $map $new $work
+    if ($LASTEXITCODE) { throw "Target visibility changed on $map" }
+    python -B -X utf8 game/qa/bookcloth_visibility.py $map $new $after $work --edge-review
+}
+```
+
+Run the camera timings and isolated 16-seat replays from [Nightfold](#nightfold-checks) and [Skiff](#skiff-checks) using separate output folders. Use the Errata tape for Cinder and the Skiff tape with the Brinefall receipt for Saffron. [Full findings](../game/verification/arda-worlds/bookcloth/README.md) · [Next baseline](../game/verification/arda-worlds/bookcloth/atlas.json)
+
 ### Nightfold checks
 
 For normal play see the [player handoff](START-HERE.md). For comparison use [two builds](#pinwheel-checks), Skiff (`f248fe10`) at `.local-check/old` and Nightfold at `.local-check/review`, with separate test databases. Use the [Glint prerequisites](#glint-checks), .NET 10 SDK, Node, Chrome, Python, Playwright, Pillow and NumPy. Run these PowerShell commands from the repository root.

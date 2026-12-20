@@ -81,7 +81,16 @@ if(phase==="after"){
   assert.deepEqual(poses,before.poses);
   const baseline=JSON.parse(readFileSync(work+"/sealed/before-saffron-readability-summary.json"));
   assert.deepEqual(stops,baseline.stops);
-  assert.deepEqual(staticScene,baseline.staticScene);
+  if (process.argv[5] === "--bookcloth") {
+    assert.equal(Object.keys(baseline.staticScene.unmarked).length,6);
+    assert.deepEqual(staticScene.unmarked,{});
+    assert.equal(staticScene.clear,baseline.staticScene.clear);
+    // bookcloth_edges.mjs also compares the complete ordered hit lists
+    // with the added faces excluded, including already blocked shots.
+    assert.equal(Object.values(staticScene.hits).reduce((n,x)=>n+x,0),accepted-staticScene.clear);
+  } else {
+    assert.deepEqual(staticScene,baseline.staticScene);
+  }
 }
 const feed=JSON.stringify({revision:mapRevision,serverSha256,poses,labels})+"\n";
 writeFileSync(stem+".json",feed);

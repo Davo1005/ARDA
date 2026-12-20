@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookcloth · Field photographs</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f9edce;--grey:#adbbb7;--brass:#ecc172;--line:#374d4b;--sea:#81d8ca}
+body{margin:0;background:#0b191c;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1310px;margin:auto;padding:clamp(12px,3vw,46px)}
+header,footer,nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header,footer{justify-content:space-between;padding:1rem 0;color:var(--grey)}
+header{border-bottom:1px solid var(--line);padding-top:0}
+small,header,footer,.count,label,.tag{font:600 .76rem/1.6 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header strong,.count{color:var(--brass)}a{color:var(--sea)}
+h1{font:500 clamp(1.8rem,4vw,3.6rem)/1.1 Georgia,serif;margin:.6em 0 .5em;letter-spacing:-.025em}
+button,select{font:inherit;color:var(--ink);border:1px solid var(--line);background:#13292c;min-height:44px;padding:.48rem .92rem;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:var(--brass)}
+button[aria-pressed=true]{color:#0e2123;background:var(--brass);border-color:var(--brass);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+nav{margin:0 0 1.35rem}
+section{display:grid;grid-template-columns:minmax(0,3.8fr) minmax(220px,1fr);gap:clamp(.75rem,2vw,2rem)}
+figure{margin:0}
+#frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1d3035;--at:35%}
+#frame img{position:absolute;width:100%;height:100%;inset:0;display:block}
+#past{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+#divider{pointer-events:none;background:#fff3cb;position:absolute;left:var(--at);top:0;bottom:0;width:2px;box-shadow:0 0 5px #000a}
+#divider:after{content:"‹  ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;color:#13282b;background:#fff3cb;width:38px;height:38px;line-height:36px;font-size:19px;text-align:center}
+.tag{position:absolute;bottom:9px;padding:.2em .6em;color:white;background:#0b191cee;pointer-events:none}
+#bt{left:9px}#at{right:9px}
+#frame input{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#frame:focus-within{outline:3px solid var(--sea)}
+figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.75rem 0;color:var(--grey);font-size:.9rem}
+aside{padding:1.1rem 1.25rem;background:#102528;border-top:2px solid var(--brass)}
+aside h2{font:400 1.72rem/1.15 Georgia,serif;margin:.4em 0}
+aside p{margin:.7rem 0 1.1rem;color:#d1ddd6;font-size:.95rem}
+label,select{display:block;width:100%}label{color:var(--grey);margin:.65rem 0 .25rem}
+footer{border-top:1px solid var(--line);margin-top:1rem;text-transform:none;letter-spacing:0;font-weight:400}
+@media(max-width:850px){section{grid-template-columns:100%}nav{gap:.34rem;margin-bottom:.8rem}button{padding:.42rem .58rem;font-size:.92rem}}
+</style>
+<main>
+<header><strong>ARDA &nbsp; / &nbsp; 24 sectors</strong>Bookcloth &nbsp; · &nbsp; Field photographs</header>
+<h1>At the edge of cover</h1>
+<nav aria-label="Location"><button aria-pressed="true">Bindery</button><button aria-pressed="false">North locker</button><button aria-pressed="false">South locker</button></nav>
+<section>
+<figure>
+<div id="frame">
+<img id="current" alt="Bookcloth">
+<img id="past" alt="Nightfold">
+<span class="tag" id="bt">Before</span><span class="tag" id="at">After</span>
+<span id="divider"></span>
+<input aria-label="Reveal the previous view" type="range" value="35" min="0" max="100">
+</div>
+<figcaption>
+<div class="bar"><button data-cut="100">Before</button><button data-cut="35">Split</button><button data-cut="0">After</button></div>
+<span>Drag the divider or use ← →</span>
+</figcaption>
+</figure>
+<aside>
+<div aria-live="polite"><div class="count"></div><h2></h2><p></p></div>
+<label for="angle">Viewpoint</label>
+<select id="angle"><option value="corner">Corner · 2×</option><option value="lane">Lane · 1×</option><option value="face">Front · 2×</option><option value="end">End · 2×</option></select>
+<label for="mode">Renderer</label>
+<select id="mode"><option value="webgl">WebGL</option><option value="canvas">Canvas</option></select>
+</aside>
+</section>
+<footer><span>Nightfold → Bookcloth · same position, camera and light · 960 × 540</span>
+<a href="README.md">Measurements and limitations ↗</a></footer>
+</main>
+<script>
+const sites=[
+ ["book","Cinder Library","Bookcase 19","A gilt key repeats the mark on the end panel. Follow the stitches across the corner where the books meet the metal upright."],
+ ["north","Saffron Tideworks","North locker 19","The clinic’s two white bands sit inside a copper seal. The copper ties wrap the corner beside the painted boat."],
+ ["south","Saffron Tideworks","South locker 20","Follow the chevrons to the matching seal across the lane. Two short copper ties join the end panel to the face."]
+];
+const get=id=>document.getElementById(id), frame=get('frame'), slider=frame.querySelector("input");
+const buttons=[...document.querySelectorAll("nav button")];
+let chosen=0;
+function draw(){
+ const [key,map,name,clue]=sites[chosen];
+ buttons.forEach((b,i)=>b.setAttribute("aria-pressed",i===chosen));
+ document.querySelector(".count").textContent="0"+(chosen+1)+" / "+map;
+ document.querySelector("h2").textContent=name;
+ document.querySelector("p").textContent=clue;
+ for(const [id,era] of [["past","before"],["current","after"]]){
+  get(id).src="details/"+era+"/"+key+"-"+get("angle").value+"-"+get("mode").value+".png";
+  get(id).alt=map+" · "+name+" · "+era;
+ }
+}
+function split(){
+ frame.style.setProperty("--at",slider.value+"%");
+ const v=Number(slider.value);
+ get("bt").hidden=v<23;get("at").hidden=v>77;
+ get("divider").hidden=v===0||v===100;
+ slider.setAttribute("aria-valuetext",v+"% before");
+}
+buttons.forEach((b,i)=>b.onclick=()=>{chosen=i;draw()});
+for(const b of document.querySelectorAll("[data-cut]"))b.onclick=()=>{slider.value=b.dataset.cut;split()};
+get("angle").onchange=get("mode").onchange=draw;
+slider.oninput=split;draw();split();
+</script>
+</html>

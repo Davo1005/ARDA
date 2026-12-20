@@ -82,12 +82,14 @@ def main():
     paint.add_argument('--repainted-cerulean', dest='repainted', action='store_const', const='lisbon')
     paint.add_argument('--repainted-rosevault', dest='repainted', action='store_const', const='yerevan')
     paint.add_argument('--repainted-coil', dest='repainted', action='store_const', const='tokyo')
+    paint.add_argument('--repainted-worlds', nargs='+', help='Allow cover art changes only on these revised worlds')
     parser.add_argument('--renderer-only', nargs='+', help='Require new revisions with identical cover views')
     args = parser.parse_args()
     shared = set(args.renderer_only or ())
-    if args.repainted in shared:
+    painted = set(args.repainted_worlds or ([args.repainted] if args.repainted else []))
+    if painted & shared:
         parser.error('Supply a separate repaint for renderer-only checks')
-    if (args.repainted or shared) and not args.retained:
+    if (painted or shared) and not args.retained:
         parser.error('Screen repaint checks require --retained')
     args.output.mkdir(exist_ok=True, parents=True)
     rows = []
@@ -102,7 +104,7 @@ def main():
             original.goto(args.original.rstrip('/') + '/health')
             original.evaluate(OPEN)
         keys = current.evaluate("async()=>Object.keys((await import('/assets/sector-profiles.js')).approaches)")
-        assert len(keys) == 24 and shared.issubset(keys)
+        assert len(keys) == 24 and (shared | painted).issubset(keys)
         for n, key in enumerate(keys, 1):
             row = current.evaluate(VISIT, key)
             pose = {k: row['stop'][k] for k in ('x', 'z', 'yaw')}
@@ -113,17 +115,17 @@ def main():
             row['before'] = old['revision']
             row['after'] = new['revision']
             row['comparison'] = f'cover-{n:02}.jpg'
-            if args.repainted or shared:
-                assert (old['revision'] != new['revision']) == (key == args.repainted or key in shared), key
+            if painted or shared:
+                assert (old['revision'] != new['revision']) == (key in painted or key in shared), key
                 assert row['stop'] == pages[0].evaluate(VISIT, key)['stop'], key
-                if key != args.repainted:
-                    assert old['jpeg'] == new['jpeg'], key
+                row['pictureChanged'] = old['jpeg'] != new['jpeg']
+                if key not in painted:
+                    assert not row['pictureChanged'], key
             if key in ('saffron-tideworks', 'kiln-arcade'):
                 # Both modes require a new revision. The check above already
                 # requires identical image bytes for renderer-only changes.
-                if key == args.repainted or key in shared:
+                if key in painted or key in shared:
                     assert pages[0].evaluate(COVER) == current.evaluate(COVER), key
-                    row['pictureChanged'] = old['jpeg'] != new['jpeg']
                 elif args.retained:
                     assert new['revision'] == old['revision'] and new['jpeg'] == old['jpeg']
                 else:

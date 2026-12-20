@@ -1,4 +1,4 @@
-import {instance,mesh} from "../../depot/geometry.js";
+import {box,instance,mesh} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 import lines from "../../frontlines.json" with {type:"json"};
 
@@ -133,6 +133,36 @@ function conveyor(m,deck){
   }
 }
 
+// The same brass seal caps both silver locker ends. It sits on the
+// aluminium (.4925 of the locker width from its centre), above the latch.
+function supplySeal(m,b,side){
+  const p=panel(m,([u,y,d])=>[b.x+side*(b.w*.4925+d),y,b.z-side*u],1);
+  const h=1.432;
+  for(const s of [-1,1]){
+    const u=s*.272;
+    p.rect("tpCopper",u,1.076,.00047,.024,1.013);
+    p.rect("tpInk",u,1.018,.00083,.009,.64);
+    for(const v of [.581,1.234,1.559]){
+      p.disk("tpInk",u,v,.00092,.027,8);
+      p.disk("tpGold",u,v,.00133,.015,8);
+    }
+    for(const v of [h-.086,h+.086])p.rect("tpCopper",s*.186,v,.00052,.16,.022);
+  }
+  p.disk("tpInk",0,h,.0008,.185,28);
+  p.disk("tpCopper",0,h,.00113,.17,28);
+  p.disk("tpGold",0,h,.00143,.156,28);
+  p.disk("tpGreen",0,h,.00178,.138,28);
+  p.disk("tpIce",0,h-.025,.00213,.076,18);
+  p.patch("tpIce",[[-.069,h+.005,.00216],[0,h+.113,.00216],[.069,h+.005,.00216]]);
+  p.rect("tpRed",0,h-.021,.00254,.189,.077);
+  stripes(p,0,h-.021,.112,.058,.003);
+  p.rect("tpInk",0,.576,.00062,.559,.137);
+  p.rect("tpGold",0,.576,.00098,.53,.108);
+  p.rect("tpBlue",0,.576,.00135,.497,.084);
+  for(const s of [-1,1])p.rect("tpLamp",s*.154,.576,.00175,.112,.018);
+  stripes(p,0,.576,.103,.061,.0018);
+}
+
 export function withTideprint(scene,plan){
   const m=mesh("tideprint-cues"),site=lines["saffron-tideworks"];
   m.decoration=true;
@@ -140,6 +170,14 @@ export function withTideprint(scene,plan){
   header(m,site.cover[2]);
   approaches(m,site.walkSurfaces);
   conveyor(m,site.walkSurfaces.find(s=>s.startY===s.endY));
+  // Small copper ferrules on the two exposed returns of the locker run.
+  const [,,near,far]=site.cover;
+  for(const y of [1.165,1.25])
+    box(m,"tpCopper",near.x+near.w/2-.0145,y,near.z-near.d/2+.0385,.029,.002,.016);
+  for(const y of [1.219,1.25])
+    box(m,"tpCopper",far.x-far.w/2+.027,y,far.z+far.d/2-.0055,.007,.002,.011);
+  supplySeal(m,near,1);
+  supplySeal(m,far,-1);
   return {...scene,materials:{...scene.materials,...finishes},meshes:[...scene.meshes,m],
     instances:[...scene.instances,instance(m.id,0,0,0)]};
 }

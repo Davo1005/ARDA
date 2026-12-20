@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Bookcloth · Mark the limits of cover
+
+The original case ends stopped some shots short of the visible metal. Keep the server shape, body cylinder, movement and sound settings. The first solid strip on the Cinder shelf hid a previously visible player. At Saffron the broad clamp also hid C8’s view of A7. Use short ties and face decoration instead. [Before and after](../game/verification/arda-worlds/bookcloth/index.html) opens from a local checkout.
+
+The [measurements](../game/verification/arda-worlds/bookcloth/README.md) distinguish physical contact from visible pixels. The original 22 gaps are marked but the denser sample has 410 remaining gaps. Some moving silhouettes lose edge pixels. Preserve the original exact comparison and record the independent checks alongside it. Use the [Bookcloth atlas](../game/verification/arda-worlds/bookcloth/atlas.json) as the next baseline.
+
 ### Nightfold · A message from Cinder Library
 
 Keep the pop-up book exclusive to Explore. Offer **Fold moth** after **Find book five** and from the initial view. The paper courier carries the binders’ radio schedule through the patched window. Three round lanterns acknowledge the message. Keep the keyed story, Key walk and the archive pictures available.

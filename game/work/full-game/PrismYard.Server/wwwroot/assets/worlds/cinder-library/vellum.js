@@ -1,4 +1,4 @@
-import {instance,mesh} from "../../depot/geometry.js";
+import {box,instance,mesh} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 import lines from "../../frontlines.json" with {type:"json"};
 
@@ -152,6 +152,30 @@ function mosaic(m){
   }
 }
 
+// A stamped clasp on the steel corner. Its two pairs of gilt stitches
+// fold around the 20.625 mm return between the post and the shelf edge.
+function clasp(m,b){
+  const x=b.x-b.w/2,z=b.z+b.d/2;
+  const p=panel(m,([u,y,d])=>[x+.032+u,y,z-.020625+d],1);
+  p.rect("veGold",0,1.06,.00047,.041,.56);
+  p.rect("veReef",0,1.06,.00079,.032,.537);
+  for(const s of [-1,1]){
+    const h=1.06+s*.1725;
+    for(const v of [-1,1]){
+      const y=h+v*.0175;
+      box(m,"veGold",x+.008,y,z-.0105,.01,.003,.021);
+      p.rect("veGold",0,y,.00114,.04,.003);
+    }
+    p.disk("veCream",0,h,.00125,.01,6);
+    p.disk("veInk",0,h,.00163,.005,6);
+    p.disk("veGold",0,1.06+s*.237,.00115,.012,4);
+  }
+  p.rect("veGold",0,1.045,.00115,.007,.09);
+  p.disk("veGold",0,1.09,.00125,.016,14);
+  p.disk("veInk",0,1.09,.00166,.009,12);
+  for(const y of [1.003,1.021])p.rect("veGold",.006,y,.00151,.015,.007);
+}
+
 export function withVellum(scene,plan){
   const cues=mesh("vellum-cues"),path=mesh("vellum-path");
   cues.decoration=path.decoration=true;
@@ -165,6 +189,7 @@ export function withVellum(scene,plan){
   spine(surface(cues,reader,"z",1,reader.x),false);
   fresco(surface(cues,plan.blocks.find(b=>b.id==="east-south"),"x",1,-5.86,.0011));
   mosaic(path);
+  clasp(cues,shelf);
   return {...scene,materials:{...scene.materials,...finishes},
     meshes:[...scene.meshes,cues,path],
     instances:[...scene.instances,instance(cues.id,0,0,0),instance(path.id,0,0,0)]};
