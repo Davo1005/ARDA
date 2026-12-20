@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Անձրևը նավամատույցում · ARDA</title>
+<link rel="stylesheet" href="quay.css">
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <svg width="42" height="38" viewBox="0 0 44 40" aria-hidden="true">
+      <path stroke="#a3deda" stroke-width="2" stroke-linecap="round" d="m6 8-2 6m9-9-2 6m25-7-2 6m7 1-2 6"/>
+      <path fill="#f6c470" d="M6 27 23 4v23z"/><path fill="#edf6ff" d="M26 27V12l10 15z"/>
+      <path fill="#9ce1db" d="M3 30h38l-6 5H10z"/>
+    </svg>
+    ARDA <span>Spindle Quay</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=cape-town">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <h1>Անձրևը նավամատույցում</h1>
+    <p>Համեմատիր երեք պահ նույն դիտակետից։ Ներսում անձրևի հետքեր փնտրիր հատակին ու պատերին, դրսում՝ բաց երկնքի տակ։</p>
+  </div>
+  <nav aria-label="Տեսարանի ընտրություն">
+    <label for="route">Դիտակետ
+      <select id="route">
+        <optgroup label="Առագաստագործի տուն">
+          <option value="entry">Դռան շեմ · A2</option>
+          <option value="stairs">Սանդուղքի տակ</option>
+          <option value="door">Դեպի բակ</option>
+          <option value="window">Վերին պատուհան</option>
+        </optgroup>
+        <optgroup label="Նավամատույց">
+          <option value="outside">Բաց հրապարակ</option>
+          <option value="ice">Սառցատան դուռ</option>
+          <option value="loft">Նորոգման արհեստանոց</option>
+          <option value="hall">Ծածկած շուկա</option>
+        </optgroup>
+      </select>
+    </label>
+    <div class="buttons" role="group" aria-label="Պատկերման եղանակը">
+      <button data-choice="webgl" aria-pressed="true">WebGL</button>
+      <button data-choice="canvas" aria-pressed="false">Canvas</button>
+    </div>
+  </nav>
+  <section class="pictures" aria-label="Նույն պահի լուսանկարները">
+    <figure id="before">
+      <div class="photo"><div class="layer">
+        <img width="640" height="360" alt="">
+        <canvas width="640" height="360" aria-hidden="true"></canvas>
+      </div></div>
+      <figcaption><a target="_blank" rel="noopener">Նախկին ↗</a><span>Անձրև · <strong></strong></span></figcaption>
+    </figure>
+    <figure id="after">
+      <div class="photo"><div class="layer">
+        <img width="640" height="360" alt="">
+        <canvas width="640" height="360" aria-hidden="true"></canvas>
+      </div></div>
+      <figcaption><a target="_blank" rel="noopener">Նոր ↗</a><span>Անձրև · <strong></strong></span></figcaption>
+    </figure>
+  </section>
+  <section class="controls">
+    <div class="strip">
+      <button id="play" aria-pressed="false">Դիտել</button>
+      <input id="frame" type="range" min="0" max="2" step="1" value="1" aria-label="Նույն պահը երկու կադրում">
+      <output id="moment" for="frame"></output>
+    </div>
+    <div class="tools">
+      <button id="zoom" aria-pressed="false">Մոտեցնել 4×</button>
+      <button id="mark" aria-pressed="false">Ընդգծել անձրևը</button>
+    </div>
+  </section>
+  <section class="notes">
+    <div><h2 id="place"></h2><p id="note"></p></div>
+    <div><h2>Ի՞նչ են ցույց տալիս թվերը</h2>
+      <p>Հաշվել ենք անձրևից փոխված պիքսելները։ Դեղին գույնով կարող ես տեսնել դրանց տեղերը։ Մոտեցնելուց հետո սեղմիր կադրի վրա՝ դիտման կենտրոնը փոխելու համար։</p>
+    </div>
+  </section>
+  <footer><a href="views/README.md">Չափման եղանակը</a><a href="../breakwater/index.html">A2-ի ուղին ↗</a></footer>
+</main>
+<script src="frames.js"></script>
+<script src="quay.js"></script>
+</body>
+</html>

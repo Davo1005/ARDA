@@ -1,4 +1,5 @@
 import {hallLights,withGullwing} from "./gullwing.js";
+import {quayRain} from "./rain.js";
 import {withBreakline} from "./breakline.js";
 import {tugFaces} from "./rescue-tug.js";
 import {withFender} from "./fender.js";
@@ -260,7 +261,7 @@ const cityWithoutStreetDetail =applyRepairLoft(applySailmakerFurnishings(applyCa
 })),layout);
 const quay = withSelvedge(withCityStreetDetail(cityWithoutStreetDetail, "cape-town"));
 const harbourFront = withGullwing(withBreakline(withFender(withTidemark(quay,layout))));
-export const worldScene = {...harbourFront,viewFaces(camera,eye,context){
+export const worldScene = {...harbourFront,drawRain:quayRain(layout),viewFaces(camera,eye,context){
   const faces=harbourFront.viewFaces(camera,eye,context);
   if(context?.player?.gull && !context.active)return faces.concat(hallLights(context.player.gull));
   return context?.player?.tug && !context.active ? faces.concat(tugFaces(camera,context)) : faces;

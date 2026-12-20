@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Drydock checks
+
+[Release and timings](../game/verification/arda-worlds/drydock/README.md) · [48 visual pairs](../game/verification/arda-worlds/drydock/index.html) · [1,352 weather comparisons](../game/verification/arda-worlds/drydock/rain/README.md) · [24-world regression](../game/verification/arda-worlds/drydock/checks/README.md). Start the player and run `python game/qa/drydock_smoke.py` with Chrome, Playwright and Pillow. The optional argument is a local game URL.
+
+[ArenaView](../game/work/full-game/PrismYard.Server/wwwroot/arena.js) invokes the scene's optional drawRain hook after drawing the world and actors. The hook runs only for rain under the existing weather settings. [Spindle Quay](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/cape-town/rain.js) projects the near and far door edges, clips against the eye plane and protects people on the same sheltered floor. Keep the window inset, eaves and door trim in sync with the meshes. World geometry, light lookup, audio shelter, airborne timing and server movement are unchanged. Shared renderer hashing refreshes 11 map revisions, while 13 historical hashes stay fixed. All 33 refreshed atlas shots were identical to their existing plates.
+
 ### Icebound checks
 
 [Before and after](../game/verification/arda-worlds/icebound/index.html) · [Motion](../game/verification/arda-worlds/icebound/traces/README.md) · [Gameplay](../game/verification/arda-worlds/icebound/checks/README.md). Compare Breakwater `5bbc04256244` to Icebound. The Windows assembly changed from `7f4cccae1902` to `d3159d06cced` with the same 24 map revisions and 3,094 client files. Restart the game after pulling. The new `python game/qa/icebound_smoke.py` builds a visitor against a fresh publication or a directory passed on the command line.

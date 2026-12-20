@@ -336,8 +336,12 @@ export class ArenaView {
     }
     if(this.scene.frontline){
       this.sheltered=this.scene.shelterAt(camera.x,camera.z,eye);
-      if(!this.sheltered && !scoped && !magnified && !this.reducedMotion?.matches && this.environmentDetail)
-        airborne(ctx,width,height,this.scene.atmosphere,yaw,now,this.environmentDetail);
+      if(!scoped && !magnified && !this.reducedMotion?.matches && this.environmentDetail){
+        const draw=()=>airborne(ctx,width,height,this.scene.atmosphere,yaw,now,this.environmentDetail);
+        if(this.scene.drawRain && this.scene.atmosphere.weather==="rain")
+          this.scene.drawRain(ctx,camera,eye,yaw,focal,this.sheltered,visiblePlayers,draw);
+        else if(!this.sheltered)draw();
+      }
       this.environmentAudio?.update(this,player,yaw,active);
     }
     if(active && effects?.beacons.length)labelBeacons(ctx,effects.beacons,camera,yaw,eye,focal);
