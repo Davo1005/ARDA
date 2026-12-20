@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Northreed checks
+
+[Review](../game/verification/arda-worlds/northreed/README.md) · Bluewire b7835c1a77d1 → Cerulean Lift 87f583dd0f2c. Only assets/worlds/lisbon/fanlight.js changes at runtime. The 4 mm pilot 853b0d614296 dropped three complete Canvas frames on the [return sweep](../game/verification/arda-worlds/northreed/return/README.md). The 8 mm version retains all 61 positions in both renderers, with as few as five strong pixels in Canvas. All 144 atlas photos match. Repeat on a physical phone if available. Desktop checks used emulated touch.
+
+Both versions explain 82 extra lamp stops. The final 8 mm tie has 3.999987 mm minimum packed margin on those new lines. All 94,668 previously clear rays remain free. The additional 44-line south study is isolated. For 360 paired blocks of 800 × 450 WebGL draws, the median finish time went from 15.3 to 15.7 ms and p95 from 32.5 to 34.8 ms. The median paired difference was +0.2 ms overall, +0.2 ms on return and +0.45 ms northbound. Both loading and measurement orders were alternated. Two local ports matched all 24 revisions, 1,144 individual HTTP files each and the complete Bakery walk. The clean source launch used 1,318 Git files.
+
+[Rosevault visibility](../game/verification/arda-worlds/northreed/glimpse/README.md) compares the earlier recorded 60 Hz positions with 20 Hz sample delivery using the same gait. At the workshop the reverse view reaches ten strong pixels two or three steps later with interpolation. The 24 original hidden hits remain open. The server simulation is unchanged.
+
 ### Bluewire checks
 
 [Package and reproduction](../game/verification/arda-worlds/bluewire/README.md) · baseline 31adbfab9bf2 · only lisbon changes to 4f36591b3c25. The server and bot sources stay fixed. Rebuild from the Git checkout on a new machine. Both player ports matched all 24 revisions and 1,144 served assets each. Touch and keyboard completed Bakery walk, including resume and replay. The 144 atlas pictures keep their camera locations. Only 16-front-now.webp changed.

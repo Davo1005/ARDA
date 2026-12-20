@@ -40,8 +40,9 @@ export function fanlight(x,z){
       trim.disk("hoistBone",0,y,6,.012,4);
     }
   }
-  // The porters' blue enamel marks the blocked uphill sight line. Join
-  // only the south uprights, leaving the downhill view through the glass.
+  // Porters mark the blocked lines with blue enamel. The narrow return
+  // strip catches the lower sight line without closing the glass.
   box(frame,blue,x,1.979,z-.21,.408,.008,.006);
+  box(frame,blue,x,1.21,z+.21,.408,.008,.006);
   return frame;
 }

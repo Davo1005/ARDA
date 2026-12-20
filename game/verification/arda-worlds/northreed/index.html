@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Վերադարձի նշանը · ARDA</title>
+<link rel="stylesheet" href="review.css">
+<header>
+  <div class="bar">
+    <div class="brand">
+      <svg width="43" height="40" viewBox="-22 -18 44 42" aria-hidden="true">
+        <g stroke="#f8c253" fill="#0d5972" stroke-width="1.6">
+          <path d="M-12 -10L0 -17L12 -10V10L0 18L-12 10Z"/>
+          <path d="M-17 -10H17M-16 10H16M0-17V-22"/>
+          <path d="M0-7A8 8 0 1 0 7 5A9 9 0 0 1 0-7Z" fill="#ffda87" stroke="none"/>
+          <path d="M4-6L7-3L4 0L1-3Z" fill="#fff9dd" stroke="none"/>
+          <path d="M-14 14H14" stroke="#6fd2e8" stroke-width="2.6"/>
+        </g>
+      </svg>
+      <strong>ARDA</strong><span lang="en">Cerulean Lift</span>
+    </div>
+    <a href="http://127.0.0.1:5081/?world=lisbon">Բացել խաղը ↗</a>
+  </div>
+</header>
+<main>
+  <div class="heading">
+    <div>
+      <h1>Վերադարձի նշանը</h1>
+      <p>Բեռնակիրները բուժարանի լապտերը կապույտով նշել են նաև ջրի կողմից։ Հիմա երկու կողմերից էլ երևում է, թե որտեղ է մետաղը փակում կրակոցի ուղին։</p>
+    </div>
+    <a class="save" id="save" target="_blank" rel="noopener">Բացել նոր կադրը ↗</a>
+  </div>
+  <div class="layout">
+    <section class="compare" aria-label="Խաղի լուսանկարները">
+      <div class="tools">
+        <div id="series" role="group" aria-label="Նկարաշար">
+          <button aria-pressed="true">Փողոց</button>
+          <button aria-pressed="false">Մոտիկից</button>
+        </div>
+        <div id="renderer" role="group" aria-label="Պատկերի մշակում">
+          <button aria-pressed="true">WebGL</button>
+          <button aria-pressed="false">Canvas</button>
+        </div>
+      </div>
+      <div class="stage">
+        <img id="after" alt="Նոր տեսքը" width="960" height="540">
+        <img id="before" alt="Նախկին տեսքը" width="960" height="540">
+        <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+        <input id="slider" type="range" min="0" max="100" value="26" aria-label="Նախկին նկարի բաժինը" aria-describedby="tip">
+      </div>
+      <div class="legend">
+        <button id="old">Նախկին</button>
+        <span id="tip">Սահեցրու գիծը՝ համեմատելու համար</span>
+        <button id="fresh">Նոր</button>
+      </div>
+      <nav id="shots" aria-label="Ընտրել նկարը"></nav>
+    </section>
+    <aside>
+      <div class="controls">
+        <button id="prev" aria-label="Նախորդ նկարը">←</button>
+        <span id="count"></span>
+        <button id="next" aria-label="Հաջորդ նկարը">→</button>
+      </div>
+      <div id="details">
+        <div id="zoom" role="group" aria-label="Հատվածի խոշորացում">
+          <button aria-pressed="true">Հատված</button>
+          <button aria-pressed="false">Խոշոր</button>
+        </div>
+        <div class="pair">
+          <figure><div><img id="cropOld" alt="Նախկին հատվածը"></div><figcaption>Նախկին</figcaption></figure>
+          <figure><div><img id="cropNew" alt="Նոր հատվածը"></div><figcaption>Նոր</figcaption></figure>
+        </div>
+      </div>
+      <div class="story" aria-live="polite">
+        <h2 id="label"></h2>
+        <p id="caption"></p>
+      </div>
+      <div id="foot"></div>
+    </aside>
+  </div>
+  <section id="motion" aria-labelledby="approach">
+    <div class="tools">
+      <h2 id="approach">Վերադարձ դեպի լապտերը</h2>
+      <div id="engine" role="group" aria-label="Շարժվող պատկերի մշակում">
+        <button aria-pressed="false">WebGL</button><button aria-pressed="true">Canvas</button>
+      </div>
+    </div>
+    <p>Փոքր էկրանին բարակ շերտը մի պահ լրիվ անհետանում էր։ Կանգ առ 6-րդ, 7-րդ կամ 14-րդ կադրում և համեմատիր 4 և 8 մմ շերտերը։ Ներքևում սլաքները ցույց են տալիս շերտի բարձրությունը։</p>
+    <div class="triptych">
+      <figure><figcaption>Նախկին</figcaption><canvas width="360" height="318" aria-label="Առանց հյուսիսային շերտի"></canvas><small>360 × 204</small></figure>
+      <figure><figcaption>Փորձ · 4 մմ</figcaption><canvas width="360" height="318" aria-label="Փորձնական շերտ"></canvas><small></small></figure>
+      <figure><figcaption>Խաղում · 8 մմ</figcaption><canvas width="360" height="318" aria-label="Ընտրված շերտ"></canvas><small></small></figure>
+    </div>
+    <div class="scrub">
+      <button id="run">Դիտել</button>
+      <input type="range" id="walk" min="0" max="60" value="6" aria-label="Մոտեցման կադրը">
+      <output id="tick" for="walk">6 / 60</output>
+    </div>
+    <div class="jump" role="group" aria-label="Անցնել կադրին">
+      <button>0</button><button>6</button><button>7</button><button>14</button><button>30</button><button>60</button>
+    </div>
+    <p class="note">Թիվը ցույց է տալիս, թե քանի պիքսելի գույնն է փոխվել նախկին պատկերի համեմատ առնվազն մեկ ալիքով ավելի քան 16 միավորով։ Ստորին պատկերը խոշորացված է 3 անգամ։ Կադրերը դանդաղեցված են։</p>
+  </section>
+  <section class="hill" aria-labelledby="rise">
+    <div>
+      <h2 id="rise">Երկու թիմի հայացքով</h2>
+      <p>Ընտրիր պահը և համեմատիր թիրախի ուրվագիծը։ Վերևում երևում է խաղը, ներքևում՝ թիրախի տեսանելի մասը սպիտակով։</p>
+      <div id="moments" role="group" aria-label="Ընտրել կադրը">
+        <button aria-pressed="false">A6 → C6</button>
+        <button aria-pressed="false">C6 → A6</button>
+        <button aria-pressed="true">A8 → C6</button>
+        <button aria-pressed="false">C6 → A8</button>
+      </div>
+      <p id="impact" aria-live="polite"></p>
+      <small>WebGL · 800 × 450 · 4× խոշորացում<br>Մեկ քայլը վայրկյանի 1/60 մասն է։</small>
+    </div>
+    <div class="targets">
+      <figure>
+        <div><img src="lamp/before/crossings.png" alt="Նախկին պատկերը և թիրախի ուրվագիծը" width="1024" height="512"></div>
+        <figcaption>Նախկին</figcaption>
+      </figure>
+      <figure>
+        <div><img src="lamp/after/crossings.png" alt="Նոր պատկերը և թիրախի ուրվագիծը" width="1024" height="512"></div>
+        <figcaption>Նոր</figcaption>
+      </figure>
+    </div>
+  </section>
+  <p class="rose-link"><a href="../bluewire/oblique/index.html">Բրուտների նրբանցք · Ե՞րբ է երևում թիրախը ↗</a><a href="glimpse/README.md">Հակառակ կողմից դիտելիս ↗</a></p>
+  <footer>
+    <p>Խաղում ընտրիր <b>Explore world → Light path</b>։ Գիշերային ազդանշանի համար հետևիր այս նշաններին՝ Gold → Three → Moon → Clinic → Stars։</p>
+    <a href="README.md">Ստուգումների արդյունքները ↗</a>
+  </footer>
+</main>
+<script src="return/frames.js"></script>
+<script src="return/thin.js"></script>
+<script src="review.js"></script>
+</html>

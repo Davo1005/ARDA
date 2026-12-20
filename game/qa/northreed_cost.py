@@ -1,0 +1,75 @@
+"""Time paired draws from standing positions on both sides of the lamp."""
+from argparse import ArgumentParser
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from frontline_render_check import write
+from bluewire_views import WORLD, pictures, LOAD, OPEN
+from wellmark_timings import TIME, paired
+
+VANTAGES={k:v for k,v in pictures().items() if v['y']==0}
+
+
+def capture(browser, urls, reverse, poses):
+    pages, editions, rows = {}, {}, []
+    load = LOAD.replace('view.art.skyline','view.art?.skyline').replace('640px;height:360px','800px;height:450px')
+    for n in (reverse, 1-reverse):
+        page = pages[n] = browser.new_page()
+        page.goto(urls[n].rstrip('/')+'/health')
+        page.evaluate(OPEN)
+        editions[n] = page.evaluate(load, WORLD)
+        assert page.evaluate('view.scene.meshes.find(m=>m.id==="fanlight-frame").faces.length')==286+6*n
+    for i,(name, view) in enumerate(poses.items()):
+        for p in pages.values():
+            assert p.evaluate("""p=>Math.abs((view.floorAt.heightAt.supportAt(p.x,p.z)??0)-p.y)<.0001 &&
+                !view.layout.blocks.some(b=>Math.abs(p.x-b.x)<.45+b.w/2 &&
+                Math.abs(p.z-b.z)<.45+b.d/2 && b.h>p.y)""",view)
+        for tier in (1,.5,0):
+            for zoom in (1,2):
+                args=dict(pose=view,zoom=zoom,tier=tier,swing=False)
+                for p in pages.values():
+                    p.evaluate(TIME,dict(args,first=-4,count=4))
+                for block in range(6):
+                    start=(block+i+reverse+zoom)%2
+                    row=dict(view=name,zoom=zoom,lead=start,tier=tier,loadedFirst=reverse,first=block*6)
+                    for n in (start,1-start):
+                        row[('before','after')[n]]=pages[n].evaluate(TIME,dict(args,first=row['first'],count=6))
+                    rows.append(row)
+    return [editions[0],editions[1]],rows
+
+
+def report(args):
+    samples=[]
+    poses=({key:VANTAGES[key] for key in ('return','northbound','westbound')}
+           if args.approaches else VANTAGES)
+    with sync_playwright() as pw:
+        for reverse in ((1,0) if args.approaches else (0,1)):
+            with pw.chromium.launch(channel='chrome',args=['--mute-audio']) as browser:
+                versions, rows = capture(browser, [args.before,args.after], reverse, poses)
+                if samples:
+                    assert versions==original
+                else:
+                    original=versions
+                samples.extend(rows)
+                print(reverse,paired(rows),flush=True)
+                version=browser.version
+    by_view={}
+    for name in poses:
+        sub=[s for s in samples if s['view']==name]
+        stats=by_view[name]=paired(sub)
+        assert stats['blocks']==72
+        for k in ('lead','loadedFirst'):
+            stats[k]={str(v):paired([s for s in sub if s[k]==v]) for v in (0,1)}
+    return dict(browser=version,revisions=versions,views=poses,size=[800,450],summary=paired(samples),
+                byView=by_view,samples=samples)
+
+
+if __name__=='__main__':
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('before')
+    parser.add_argument('after')
+    parser.add_argument('output',type=Path)
+    parser.add_argument('--approaches',action='store_true',help='Retest the three closer positions in reverse order')
+    options=parser.parse_args()
+    write(options.output,report(options))

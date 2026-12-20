@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Northreed · a return mark visible in motion
+
+Use the same 8 mm enamel height on both sides of the Cerulean Lift lamp. A single fixed view favoured the thinner 4 mm stripe. On the [61-position approach](../game/verification/arda-worlds/northreed/index.html#motion) it disappears completely in three small Canvas frames. A 6 mm stripe disappears once. The 8 mm stripe is the smallest tested height visible in all of them. Its extra coverage reduces 60 broad silhouettes compared with 36 for 4 mm. Both preserve every previously visible rival and all open paths. This is a desktop measurement. At distance, even the final stripe can appear broken.
+
+Next, connect the sailmakers’ workshop to the water delivery story. The two sails on the sacks can identify the crew at the source of the repairs. Use the existing patch on the exhibit. The additional south strip remains a private [precision study](../game/verification/arda-worlds/northreed/routes/README.md).
+
 ### Bluewire · the south tie and the two corners
 
 Ship the single enamel crosspiece on the south face of Cerulean Lift’s lamp. It joins the painted uprights and explains eight additional stops without closing a clear sightline. Keep the existing fan, star, lunar signal and light sequence. Preserve the atlas camera. Only its front photograph for this world needs replacing. The [north study](../game/verification/arda-worlds/bluewire/lamp/trial/README.md) leaves a broken line in the narrow software view. Test 4 mm in motion separately.
