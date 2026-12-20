@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Goldtrace · repeat the trail and keep the seal as the clue
+
+The [two ends](../game/verification/arda-worlds/goldtrace/views/README.md) repeat the same three mirror symbols. The end sign carries the route through the turn without disclosing the answer. [All twelve dial positions](../game/verification/arda-worlds/goldtrace/tour/README.md) still work. The closer view of the crates keeps the original focus on the red seal.
+
+Two studies stay separate from the release. The [water mark](../game/verification/arda-worlds/goldtrace/water/README.md) needs live match checks before use. The [extended forecast](../game/verification/arda-worlds/goldtrace/salt/README.md) still lets bots pass closer together in two cases. Preserve the published steering.
+
 ### Foilmark · keep the porters’ copy visible at the turn
 
 Fit the [paper and both tags](../game/verification/arda-worlds/foilmark/views/README.md) inside cabinet 19. Only the tags reach the direct side views. The front, clips, neighbouring drawers and [occupied sight lines](../game/verification/arda-worlds/foilmark/routes/README.md) retain their profiles.

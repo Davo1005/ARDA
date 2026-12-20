@@ -1,3 +1,4 @@
+import {face} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
 const enamel={
@@ -62,6 +63,36 @@ function mirrorFrames(m,side){
   letter(panel(m,([u,v,d])=>plate([-side*u*.147,.71+v*.147,.368+d*.005]),-1));
 }
 
+// Open the backing around the seat. Replace the coplanar rubber face with
+// a bevel, then repeat the three gold triangles over three equal mirrors.
+function trailEnd(m,side){
+  function takeCap(material){
+    const i=m.faces.findIndex(f=>f.material===material &&
+      f.indices.every(i=>{const [x,y]=m.vertices[i];return x===side*.5 && y>.11}));
+    if(i<0)throw Error("Missing mirror cap");
+    return m.faces.splice(i,1)[0].indices.map(i=>m.vertices[i]);
+  }
+  const steel=takeCap("flSteel"),rubber=takeCap("flRubber");
+  const bed=rubber.map(([x,y,z])=>[side*.498,.511+(y-.511)*.91,z*.92]);
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4;
+    face(m,"flSteel",[steel[i],steel[j],rubber[j],rubber[i]]);
+    face(m,"flRubber",[rubber[i],rubber[j],bed[j],bed[i]]);
+  }
+  face(m,"slInk",bed);
+  const tile=(mat,h,...points)=>face(m,mat,points.map(([x,y])=>
+    [side*(.498+h*.00031),.511+y/1.85,-side*x/.75]));
+  for(const k of [-1,0,1]){
+    const u=.125*k;
+    tile("slGold",1,[u-.055,.028],[u+.055,.028],[u,.139]);
+    tile("apBrass",1,[u-.059,-.062],[u-.031,-.125],[u+.031,-.125],[u+.059,-.062],
+      [u+.031,.001],[u-.031,.001]);
+    tile("apShadow",2,[u-.045,-.062],[u-.023,-.109],[u+.023,-.109],[u+.045,-.062],
+      [u+.023,-.015],[u-.023,-.015]);
+    tile("apFacet",3,[u-.045,-.062],[u+.023,-.015],[u-.023,-.015]);
+  }
+}
+
 function receiver(m,side){
   const p=panel(m,([u,y,d])=>[u/2.45,y/1.30,side*d/.95],side);
   // Copper bypass at the left end. Keep the centre of each cut wire
@@ -84,6 +115,7 @@ export function withSunletter(scene){
     const screen=models.find(m=>m.id==="frontline-screen-2");
     const lens=models.find(m=>m.id==="frontline-foundry");
     for(const side of [-1,1]){
+      trailEnd(screen,side);
       mirrorFrames(screen,side);
       receiver(lens,side);
     }

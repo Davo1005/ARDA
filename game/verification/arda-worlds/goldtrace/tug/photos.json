@@ -1,0 +1,451 @@
+{
+  "world": "harbor",
+  "chrome": "159.0.8154.107",
+  "assembly": "07968c83f473b05d0f80ae8256a1665a34664d69f4dc75b7c864e7f70477a2ad",
+  "target": {
+    "instance": {
+      "mesh": "frontline-folio",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "index": 459,
+    "material": "flGlass",
+    "vertices": [
+      [
+        -10.512,
+        1.72,
+        -17.051
+      ],
+      [
+        -9.542,
+        1.72,
+        -17.051
+      ],
+      [
+        -9.412,
+        2.717,
+        -16.902
+      ],
+      [
+        -10.382,
+        2.717,
+        -16.902
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "width": 360,
+      "height": 740,
+      "input": "touch",
+      "revision": "f4d51702f4b89219b88c261bd7d3dcb73ce1a512000071945f63a93eca238e26",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": -5,
+        "yaw": 3.141592653589793,
+        "crouch": false,
+        "zoom": false
+      },
+      "returned": true,
+      "controls": [
+        {
+          "action": "Signal tug",
+          "step": "locker",
+          "phase": "choose",
+          "waterBadge": false,
+          "clue": "Life ring locker · The tug needs a safe passage. Which flag did the pilots leave on the locker?"
+        },
+        {
+          "action": "Fish",
+          "step": "hoist",
+          "phase": "fish",
+          "waterBadge": false,
+          "clue": "Transfer hose · Fish pennant ready. Which timer gives the crew one full glass to pump?"
+        },
+        {
+          "action": "Tug glass",
+          "step": "pump",
+          "phase": "ready",
+          "waterBadge": false,
+          "clue": "Water tug · Sand falls freely here. Raise the fish to start the pump."
+        },
+        {
+          "action": "Raise flag",
+          "step": "water",
+          "phase": "water",
+          "waterBadge": true,
+          "clue": "Transfer hose · The crew have filled the tank. Lower the flag before the patrol returns."
+        },
+        {
+          "action": "Lower flag",
+          "step": "clear",
+          "phase": "clear",
+          "waterBadge": false,
+          "clue": "Life ring locker · Flag stowed. The tug is clear and the pilots have fresh water."
+        }
+      ],
+      "frames": [
+        {
+          "step": "hoist",
+          "zoom": 2,
+          "reducedMotion": false,
+          "camera": {
+            "x": -9.1,
+            "y": 0,
+            "z": -5,
+            "yaw": -2.95,
+            "crouch": false,
+            "zoom": true
+          },
+          "canvas": {
+            "width": 328,
+            "height": 313,
+            "bounds": [
+              [
+                79,
+                127
+              ],
+              [
+                96,
+                141
+              ]
+            ],
+            "difference": null,
+            "rgba": "b30ecc26d3723390780dad44d3b73ca81ee182d3ab2fd0112ef2f5f4b0fc4cea",
+            "windowRgba": "b7e4db8712d6be3455b8cc758fea48757d9b2f669a5171b2b0f0b83cc1d1e508"
+          },
+          "file": "360-hoist-2x.webp",
+          "sha256": "9660602aac9afb4ffa4bb236afb583ca51e2cb763941debf68e9df814537af06"
+        },
+        {
+          "step": "hoist",
+          "zoom": 1,
+          "reducedMotion": true,
+          "camera": {
+            "x": -9.1,
+            "y": 0,
+            "z": -5,
+            "yaw": -2.95,
+            "crouch": false,
+            "zoom": false
+          },
+          "canvas": {
+            "width": 328,
+            "height": 313,
+            "bounds": [
+              [
+                121,
+                146
+              ],
+              [
+                126,
+                149
+              ]
+            ],
+            "difference": null,
+            "rgba": "78b78f63d8fd4c2cd6ad8e90ce512f30f3c844ff026f610a47964a466efd10f4",
+            "windowRgba": "65c3f531fe5eeed46225a6cae3314dd27392d630dbed15167a295ccf06b516dc"
+          },
+          "file": "360-hoist-1x.webp",
+          "sha256": "a22a25191c6a21e6347253673f51e95c51050fe872604a922269952d66cf763a"
+        },
+        {
+          "step": "water",
+          "zoom": 2,
+          "reducedMotion": false,
+          "camera": {
+            "x": -9.1,
+            "y": 0,
+            "z": -5,
+            "yaw": -2.95,
+            "crouch": false,
+            "zoom": true
+          },
+          "canvas": {
+            "width": 328,
+            "height": 313,
+            "bounds": [
+              [
+                79,
+                127
+              ],
+              [
+                96,
+                141
+              ]
+            ],
+            "difference": {
+              "changed": 0,
+              "inPane": 0,
+              "bounds": null
+            },
+            "rgba": "b30ecc26d3723390780dad44d3b73ca81ee182d3ab2fd0112ef2f5f4b0fc4cea",
+            "windowRgba": "b7e4db8712d6be3455b8cc758fea48757d9b2f669a5171b2b0f0b83cc1d1e508"
+          },
+          "file": "360-water-2x.webp",
+          "sha256": "8209426d0922fc46b7344e28fefcbf7f7dbe158656c160e35b255b2d84670546"
+        },
+        {
+          "step": "water",
+          "zoom": 1,
+          "reducedMotion": true,
+          "camera": {
+            "x": -9.1,
+            "y": 0,
+            "z": -5,
+            "yaw": -2.95,
+            "crouch": false,
+            "zoom": false
+          },
+          "canvas": {
+            "width": 328,
+            "height": 313,
+            "bounds": [
+              [
+                121,
+                146
+              ],
+              [
+                126,
+                149
+              ]
+            ],
+            "difference": {
+              "changed": 0,
+              "inPane": 0,
+              "bounds": null
+            },
+            "rgba": "78b78f63d8fd4c2cd6ad8e90ce512f30f3c844ff026f610a47964a466efd10f4",
+            "windowRgba": "65c3f531fe5eeed46225a6cae3314dd27392d630dbed15167a295ccf06b516dc"
+          },
+          "file": "360-water-1x.webp",
+          "sha256": "644de469e11e593b206246e2741abdf01759dae61e050503da71453b0c224395"
+        }
+      ],
+      "comparison": [
+        {
+          "zoom": 2,
+          "sameFrame": true,
+          "samePane": true
+        },
+        {
+          "zoom": 1,
+          "sameFrame": true,
+          "samePane": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1200,
+      "input": "keyboard",
+      "revision": "f4d51702f4b89219b88c261bd7d3dcb73ce1a512000071945f63a93eca238e26",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": -5,
+        "yaw": 3.141592653589793,
+        "crouch": false,
+        "zoom": false
+      },
+      "returned": true,
+      "controls": [
+        {
+          "action": "Signal tug",
+          "step": "locker",
+          "phase": "choose",
+          "waterBadge": false,
+          "clue": "Life ring locker · The tug needs a safe passage. Which flag did the pilots leave on the locker?"
+        },
+        {
+          "action": "Fish",
+          "step": "hoist",
+          "phase": "fish",
+          "waterBadge": false,
+          "clue": "Transfer hose · Fish pennant ready. Which timer gives the crew one full glass to pump?"
+        },
+        {
+          "action": "Tug glass",
+          "step": "pump",
+          "phase": "ready",
+          "waterBadge": false,
+          "clue": "Water tug · Sand falls freely here. Raise the fish to start the pump."
+        },
+        {
+          "action": "Raise flag",
+          "step": "water",
+          "phase": "water",
+          "waterBadge": true,
+          "clue": "Transfer hose · The crew have filled the tank. Lower the flag before the patrol returns."
+        },
+        {
+          "action": "Lower flag",
+          "step": "clear",
+          "phase": "clear",
+          "waterBadge": false,
+          "clue": "Life ring locker · Flag stowed. The tug is clear and the pilots have fresh water."
+        }
+      ],
+      "frames": [
+        {
+          "step": "hoist",
+          "zoom": 2,
+          "reducedMotion": false,
+          "camera": {
+            "x": -9.1,
+            "y": 0,
+            "z": -5,
+            "yaw": -2.95,
+            "crouch": false,
+            "zoom": true
+          },
+          "canvas": {
+            "width": 1328,
+            "height": 898,
+            "bounds": [
+              [
+                322,
+                511
+              ],
+              [
+                207,
+                384
+              ]
+            ],
+            "difference": null,
+            "rgba": "476794347d8a38d80ba13901ecaeda339ffcae65f2df74090f6679492ebdda49",
+            "windowRgba": "3134807c9d676e0cd5cd163739df5a3217a84abb1bb8ae87fe03cedfb59756a7"
+          },
+          "file": "1920-hoist-2x.webp",
+          "sha256": "a3c69a6baf3022f27e1f928fbc76a8d25c7fe764fb9d27ac78f14c026b139281"
+        },
+        {
+          "step": "hoist",
+          "zoom": 1,
+          "reducedMotion": true,
+          "camera": {
+            "x": -9.1,
+            "y": 0,
+            "z": -5,
+            "yaw": -2.95,
+            "crouch": false,
+            "zoom": false
+          },
+          "canvas": {
+            "width": 1328,
+            "height": 898,
+            "bounds": [
+              [
+                493,
+                588
+              ],
+              [
+                328,
+                417
+              ]
+            ],
+            "difference": null,
+            "rgba": "3afc8fa093fde146d1ae35903d7fc4c63e9436fd973528a50556a004ace96eef",
+            "windowRgba": "5ac5759d5496c8a72fe64ea6ba4087d2a0c501df1879565b60536f6315a24080"
+          },
+          "file": "1920-hoist-1x.webp",
+          "sha256": "45cc94f2f6088c5656368bd1be6a24a3c793b4f203c5a9b2a267ef39a7206054"
+        },
+        {
+          "step": "water",
+          "zoom": 2,
+          "reducedMotion": false,
+          "camera": {
+            "x": -9.1,
+            "y": 0,
+            "z": -5,
+            "yaw": -2.95,
+            "crouch": false,
+            "zoom": true
+          },
+          "canvas": {
+            "width": 1328,
+            "height": 898,
+            "bounds": [
+              [
+                322,
+                511
+              ],
+              [
+                207,
+                384
+              ]
+            ],
+            "difference": {
+              "changed": 0,
+              "inPane": 0,
+              "bounds": null
+            },
+            "rgba": "476794347d8a38d80ba13901ecaeda339ffcae65f2df74090f6679492ebdda49",
+            "windowRgba": "3134807c9d676e0cd5cd163739df5a3217a84abb1bb8ae87fe03cedfb59756a7"
+          },
+          "file": "1920-water-2x.webp",
+          "sha256": "412360f1f3fb0b9d9f0d659c7d9f60d66a0c02389385077c29e143d09dbe4b5c"
+        },
+        {
+          "step": "water",
+          "zoom": 1,
+          "reducedMotion": true,
+          "camera": {
+            "x": -9.1,
+            "y": 0,
+            "z": -5,
+            "yaw": -2.95,
+            "crouch": false,
+            "zoom": false
+          },
+          "canvas": {
+            "width": 1328,
+            "height": 898,
+            "bounds": [
+              [
+                493,
+                588
+              ],
+              [
+                328,
+                417
+              ]
+            ],
+            "difference": {
+              "changed": 0,
+              "inPane": 0,
+              "bounds": null
+            },
+            "rgba": "3afc8fa093fde146d1ae35903d7fc4c63e9436fd973528a50556a004ace96eef",
+            "windowRgba": "5ac5759d5496c8a72fe64ea6ba4087d2a0c501df1879565b60536f6315a24080"
+          },
+          "file": "1920-water-1x.webp",
+          "sha256": "5a436b8e1f70eda025bb8d4b6415331a5d151f5a4ea3c7a7b5a649b54cce05f6"
+        }
+      ],
+      "comparison": [
+        {
+          "zoom": 2,
+          "sameFrame": true,
+          "samePane": true
+        },
+        {
+          "zoom": 1,
+          "sameFrame": true,
+          "samePane": true
+        }
+      ]
+    }
+  ]
+}

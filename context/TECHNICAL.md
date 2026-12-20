@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Goldtrace checks
+
+[Start from a clean checkout](../game/verification/arda-worlds/goldtrace/README.md#starting-elsewhere) and run goldtrace_smoke.py. Only the Parallax revision changed. Sunletter fits both ends of block 7. The old steel and rubber surfaces overlapped. The [area and winding checks](../game/qa/goldtrace_views.py) retain 598 faces on the rack and seven snow markers. The [sweep](../game/qa/goldtrace_sweep.py) isolates the wax and the three markers in separate passes because the tinted channels have different thresholds. The [native comparison](../game/verification/arda-worlds/goldtrace/routes/README.md) keeps the original openings and 3,696 masks.
+
+For [Breakwater](../game/verification/arda-worlds/goldtrace/water/README.md) the UI can resize the canvas after raising the flag. Compare the same delivered camera, dimensions and timestamp with and without paint. Use the existing client-side Explore state and keep the glass behind the fish clear. In [Salt Archive](../game/verification/arda-worlds/goldtrace/salt/README.md) compare time, minimum separation and contacts independently.
+
 ### Foilmark checks
 
 Use [foilmark_smoke.py](../game/qa/foilmark_smoke.py) after a [clean start](../game/verification/arda-worlds/foilmark/README.md#starting-elsewhere). The shared frontline-art.js call advances all 24 revisions. Only Salt Archive block 19 gains artwork. The [scene comparison](../game/verification/arda-worlds/foilmark/checks/README.md) matches every other assembled mesh, placement and material. Only 06-machine-now.webp changed in the atlas. [Spindle Quay controls](../game/qa/foilmark_controls.py) check each native recording against its own catalog and compare every remaining field to the historical trace.

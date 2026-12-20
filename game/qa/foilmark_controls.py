@@ -14,9 +14,10 @@ import undertow_quay
 ROOT = Path(__file__).resolve().parents[1]/'verification/arda-worlds/foilmark'
 
 
-def check(path,stage):
-    sector=json.loads((ROOT/'atlas.json').read_bytes())['sectors']['cape-town']
-    reports=json.loads((ROOT/'checks/regression.json').read_bytes())
+def check(path,stage,release=ROOT):
+    sector=json.loads((release/'atlas.json').read_bytes())['sectors']['cape-town']
+    original=json.loads((ROOT/'atlas.json').read_bytes())['sectors']['cape-town']
+    reports=json.loads((release/'checks/regression.json').read_bytes())
     server=sha256((path/'PrismYard.Server.dll').read_bytes()).hexdigest()
     assert server==reports['assemblies'][stage]
     results={}
@@ -24,7 +25,7 @@ def check(path,stage):
     def compare(key,current,prior):
         # Historical recordings have the old shared art revision. Check both
         # revisions independently, then compare the entire native payload.
-        assert prior['mapRevision']==sector['before']
+        assert prior['mapRevision']==original['before']
         assert current==dict(prior,server=server,mapRevision=sector[stage]),key
         payload={k:v for k,v in current.items() if k not in ('mapRevision','server')}
         results[key]=sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
@@ -49,9 +50,10 @@ if __name__=='__main__':
     ap=ArgumentParser(description=__doc__)
     ap.add_argument('before',type=Path)
     ap.add_argument('after',type=Path)
-    ap.add_argument('--out',type=Path,default=ROOT/'controls.json')
+    ap.add_argument('--release',type=Path,default=ROOT,help='Directory with atlas and paired assembly checks')
+    ap.add_argument('--out',type=Path)
     args=ap.parse_args()
-    data=check(args.before.resolve(),'before')
-    assert data==check(args.after.resolve(),'after')
-    args.out.write_bytes((json.dumps(data,indent=2)+'\n').encode())
+    data=check(args.before.resolve(),'before',args.release)
+    assert data==check(args.after.resolve(),'after',args.release)
+    (args.out or args.release/'controls.json').write_bytes((json.dumps(data,indent=2)+'\n').encode())
     print('Both publications match the four rail turns and seven C5 controls.')

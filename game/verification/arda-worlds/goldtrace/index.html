@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ոսկե հետքը · ARDA</title>
+  <link rel="stylesheet" href="goldtrace.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <path d="M1 12 17 3l16 9v15l-16 8-16-8Z" fill="#4d809d" stroke="#f7d78d" stroke-width="1.5"/>
+    <path d="M5 24 17 5l12 19Z" fill="#ffbf48"/><path d="m13 18 4-7 5 7Z" fill="#fcf4df"/>
+    <path d="m3 29 14-5 14 5" stroke="#e1fcff" stroke-width="2" fill="none"/>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="tour">Կանգառներ</button>
+    <button data-page="ends">Երկու ծայրերը</button>
+    <button data-page="play">Խաղի էկրանը</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="cabinet">
+    <section class="settings">
+      <label>Դիտակետ<select id="eye"></select></label>
+      <label>Էկրան<select id="mode"></select></label>
+      <div id="trail">
+        <label for="stop">Դիրք <output id="place"></output></label>
+        <input id="stop" type="range" min="0" max="6" value="3" step="1">
+        <div class="group"><button id="west">← Արևմուտք</button><button id="east">Արևելք →</button></div>
+      </div>
+      <div id="icons" aria-label="Ոսկեգույն եռանկյուններ"></div>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Հայելիները թարմացումից հետո"><img id="before" alt="Հայելիները թարմացումից առաջ"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="45" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 3×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small id="firstLabel"></small><strong id="markers"></strong></div>
+        <div><small id="secondLabel"></small><strong id="pixels"></strong></div>
+        <div><small id="thirdLabel"></small><strong id="pulse"></strong></div>
+      </div>
+    </section>
+  </article>
+  <details id="track">
+    <summary>Արահետից մինչև նամակը · 61 դիտակետ</summary>
+    <p>Խցիկը հավասար քայլերով տեղափոխել ենք երկու կանգառների միջև։ Շարժիր ցուցիչը՝ տեսնելու, թե որ անկյուններից են երևում նշաններն ու մոմակնիքը։ Մոխրագույնը ցույց է տալիս այն կետերը, որտեղ տվյալ նշանը չի երևում։</p>
+    <div class="group">
+      <label>Էկրան<select id="screen"></select></label>
+      <label>Խոշորացում<select id="lens"><option value="1">1×</option><option value="2" selected>2×</option></select></label>
+    </div>
+    <div id="strips" aria-hidden="true"></div>
+    <label for="sample" id="sampleLabel">Դիտակետ <output id="counter"></output></label>
+    <input type="range" min="0" max="60" value="27" id="sample">
+    <div id="reading" aria-live="polite"></div>
+  </details>
+  <footer><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a href="http://127.0.0.1:5081/?world=observatory">Բացել Parallax-ը խաղում ↗</a></footer>
+</main>
+<script src="samples.js"></script>
+<script src="goldtrace.js"></script>
+</body>
+</html>
