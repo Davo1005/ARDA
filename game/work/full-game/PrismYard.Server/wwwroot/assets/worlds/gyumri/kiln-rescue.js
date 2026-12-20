@@ -1,5 +1,6 @@
 import {fitRekindle,jarKey,rekindlePaint} from "./rekindle.js";
-import {face} from "../../depot/geometry.js";
+import {box,face,solid} from "../../depot/geometry.js";
+import {panel} from "../../depot/panel.js";
 
 const glaze="clayCeladon", slip="claySlip", repair="clayGold", lead="clayLead",
   fuse="clayFuse", cold="clayShutter", wire="clayWire", iron="flIron", rubber="flRubber",
@@ -137,6 +138,78 @@ function reliefJar({patch,vertex,quad},cx,scale,mat){
   }
 }
 
+// A salvaged scanner housing holds the potters' tiles. The local +X end
+// faces south after placement. Fold the back against the rake of the glass.
+// The two corner irons reach the exact collision edge at X .5, Z ±.5.
+function tileChest(m){
+  const rim=(mat,x,y,z,w,h,d)=>box(m,mat,x,y,z,w,h,d);
+  // Wrap both ends of the steel sill. Even a low sightline clears the
+  // bumper by a few centimetres. Keep the headlamps and rear glass clear.
+  for(const end of [-1,1]){
+    rim(iron,end*.476,.499,0,.048,.03,.892);
+    for(const side of [-1,1])rim(copper,end*.482,.528,side*.473,.036,.088,.054);
+  }
+  for(const s of [-1,1]){
+    rim(lead,-.459,.746,s*.429,.082,.348,.142);
+    rim(wood,-.459,.93,s*.448,.082,.02,.104);
+    // A brass insert sits between the upright and the jar rack.
+    rim(copper,-.413,.746,s*.481,.01,.348,.036);
+  }
+  const section=z=>[[.391,.56,z],[.492,.56,z],[.492,.953,z],[.247,.953,z]];
+  solid(m,lead,[...section(-.472),...section(.472)]);
+  rim(rubber,.442,.565,0,.114,.038,.992);
+  rim(wood,.369,.954,0,.251,.036,.974);
+  rim(iron,.369,.976,0,.258,.02,.988);
+  rim(snow,.361,.992,-.013,.231,.016,.944);
+
+  // Riveted posts bridge the bumper and lid. The old amber lamps remain
+  // visible below the box. The painted sides mirror the jar's copper seam.
+  for(const s of [-1,1]){
+    rim(copper,.482,.777,s*.473,.036,.41,.054);
+    rim("rkNick",.497,.778,s*.452,.005,.37,.009);
+    const p=panel(m,([u,v,d])=>[.398+s*u/3.5,(1.27+v)/1.65,s*(.472+d/1200)],s);
+    p.brace(wood,-s*.009,-.306,-s*.464,.277,.045,2);
+    p.brace("rkFeather",-s*.010,-.29,-s*.455,.28,.012,4);
+    p.rect(wood,s*.19,0,3,.072,.575);
+    for(const y of [-.212,.208]){
+      p.disk(iron,s*.19,y,5,.029,8);
+      p.disk("rkNick",s*.19,y,7,.014,6);
+    }
+    // A sun over a cream quill, with three fired copper barbs.
+    p.disk("rkFeather",-s*.063,.112,5,.104,12);
+    p.patch(slip,[[s*.115,-.083,7],[-s*.086,.001,7],[-s*.21,.21,7],
+      [-s*.082,.17,7],[s*.09,.079,7]]);
+    p.brace(repair,s*.166,-.172,-s*.135,.139,.018,9);
+    for(let i=0;i<3;i++){
+      const u=s*(.015-.049*i),v=.004+.043*i;
+      p.brace("kilnCrest",u,v,u+s*.056,v+.089,.021,11);
+    }
+  }
+
+  // The potters cut the machine's lens in two and wired a brass clasp
+  // across the break. All relief remains behind the iron corner guards.
+  const f=panel(m,([u,v,d])=>[.492+d/3500,(1.27+v)/1.65,-u/1.2],1);
+  for(const s of [-1,1]){
+    f.rect(rubber,s*.381,0,3,.107,.592);
+    f.rect(wood,s*.381,0,5,.069,.592);
+    for(const y of [-.224,.224]){
+      f.rect(copper,s*.381,y,7,.093,.075);
+      f.disk("rkNick",s*.381,y,10,.016,6);
+    }
+    for(let i=0;i<3;i++)f.rect(iron,s*.232,.062*i-.062,3,.107,.031);
+  }
+  f.patch(iron,[[-.316,0,5],[-.092,-.143,5],[.092,-.143,5],[.316,0,5],[.092,.143,5],[-.092,.143,5]]);
+  f.disk(glaze,0,0,8,.119,12);
+  f.disk(rubber,0,0,10,.089,12);
+  f.disk(fuse,0,0,12,.046,10);
+  f.brace(rubber,-.107,.161,.096,-.158,.053,14);
+  for(const v of [-.083,0,.083]){
+    const u=-.64*v;
+    f.brace("rkFeather",u-.064,v-.026,u+.064,v+.026,.036,16);
+    for(const side of [-1,1])f.disk("rkNick",u+side*.064,v+side*.026,19,.016,6);
+  }
+}
+
 function pottersVan(s){
   const {rect}=s;
   rect(rubber,-.192,.579,.418,.443,.325);
@@ -225,6 +298,7 @@ function shardTray({patch,rect}){
 
 export function fitKilnEquipment(truck,rack){
   fitRekindle(truck,rack);
+  tileChest(truck);
   for(const side of [-1,1]){
     pottersVan(surface(truck,side));
     const bank=surface(rack,side);

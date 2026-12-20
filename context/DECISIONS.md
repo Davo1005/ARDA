@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Clasp · The potters’ van
+
+The two unexplained stops from Sunplume were at the grille. Local +X faces negative world Z after rotation. A test of both ends also found gaps near the rear window and just above the steel sill. We attached a tile chest made from a discarded AI housing to the windscreen and wrapped the sill at both ends. Only Coalclay’s [kiln equipment](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/gyumri/kiln-rescue.js) and two current atlas photographs changed in the game.
+
+Keep the original server footprint and shot outcomes. [Every one of 80 hits and 140 stops](../game/verification/arda-worlds/clasp/routes/README.md) now agrees with the static mesh. A narrow glimpse around the corner is still possible on a blocked centreline. The raised case hides some previously visible body pixels. [Actor tests](../game/verification/arda-worlds/clasp/checks/README.md) retained a visible target on every tested hit.
+
+The movement issue deserves its own change. At 20 Hz, a team ping from the south can leave the bot 31.34 mm inside the inflated row even after reaching the first goal within its allowed 75 mm. It touches the corner on the next long segment. The northern control and all five ordinary patrol rooms avoided the delay. Check the combined run from the actual arrival position before changing the planner. The 35 cm offset in the test is diagnostic. Preserve destinations and the common movement rules.
+
 ### Sunplume · A feather on the potters’ tile
 
 After firing the right kiln, the player can use the jar’s three copper stitches to mend a hoopoe tile. The AI shutters, feather and wing move only during inspection. The player can return to the jar, the two cold doors or the lit kiln. Reduced motion goes straight to the same finished picture. There is no new sound. On a 320 × 568 emulated viewport the third choice costs 10.78 CSS pixels of the lit view. All previous actions remain reachable.

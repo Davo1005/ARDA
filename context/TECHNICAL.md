@@ -27,6 +27,28 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Clasp checks
+
+Use the [two-package setup](#pinwheel-checks) with Sunplume (`96e5f471`) at `$oldUrl` and Clasp at `$url`. Keep separate data directories. Use [the Chrome setup](#glint-checks) with Python, Pillow, NumPy, Playwright, Node, PowerShell and the .NET 10 SDK. From the repository root check the archived room records and [offline viewer](../game/verification/arda-worlds/clasp/index.html) first.
+
+```powershell
+$proof = 'game/verification/arda-worlds/clasp'
+$review = '.local-check/clasp-review'
+python -B -X utf8 game/qa/clasp_nav.py verify "$proof/routes"
+python -B -X utf8 game/qa/clasp_viewer.py "$review/gallery"
+```
+
+Set `$old` and `$new` to the respective publish directories. Run the [paired game checks](../game/verification/arda-worlds/clasp/checks/README.md#reproduce), including their two native capture commands. Then run these comparisons separately to keep other GPU work out of the timing samples.
+
+```powershell
+python -B -X utf8 game/qa/clasp_views.py $oldUrl $url "$review/views"
+python -B -X utf8 game/qa/clasp_cost.py $oldUrl $url "$review/cost.json"
+python -B -X utf8 game/qa/sunplume_tour.py "$review/story" --url $url
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/sunplume/atlas.json "$review/atlas" gyumri
+```
+
+The [story record](../game/verification/arda-worlds/clasp/story.json) retains camera states and postcard hashes. It omits the live lobby screenshots. The [current plates](../game/verification/arda-worlds/clasp/atlas.json) replace only `15-front-now.webp` and `15-crew-now.webp`. The capture package and final publish had identical server assemblies and rendered world files. The release adds those two refreshed photographs. Check the [three source hashes](../game/verification/arda-worlds/clasp/release.json) on another computer. A fresh server build can embed a different Git revision in the assembly.
+
 ### Sunplume checks
 
 Use [two isolated packages](#pinwheel-checks) with Detent (`bd7f3671`) at `$oldUrl` and Sunplume at `$url`. Set `$old` and `$new` to their publish directories. Use [the Chrome setup](#glint-checks), .NET 10, Node, PowerShell, Python with Pillow, NumPy and Playwright. Run from the repository root. The first block reads committed captures and opens the offline viewer in Chrome.

@@ -1441,11 +1441,17 @@ The fired kiln now offers **Tile**. Lift the AI shutters, read the stitches on t
 
 [Both teams](../../game/verification/arda-worlds/sunplume/routes/README.md) covered 13,232 ticks without a wall contact. The two builds agreed on all 88 shots. The signs clear 936 grazing lines. All 42 extra bot goals completed, with four replans by the van in each build. All 24 maps, 22 walks and the original 54 kiln views passed their [regression checks](../../game/verification/arda-worlds/sunplume/README.md).
 
+### COALCLAY-VAN · Clasp
+
+Environment art, Navigation and QA delivered [the repaired potters’ van](../../game/verification/arda-worlds/clasp/README.md). Both old Wayfinder stops were at the front. Testing three models found 30 more stops without matching surfaces at the two ends. The potters’ reclaimed scanner case and sill guards account for all 32. All 80 hits still land and all 140 stops still block. Both teams completed the rack walk and its return. [Compare the two-centimetre step](../../game/verification/arda-worlds/clasp/index.html) from either side.
+
+The [bot investigation](../../game/verification/arda-worlds/clasp/routes/README.md#how-to-reproduce-the-bot-pause) reproduced a short wait after host pings from the south. The offset goal avoided the wait. No patrol, goal, collision or steering code changed. Navigation owns the follow-up below.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COALCLAY-VAN | Environment art · Navigation | At cover 47 compare standing Wayfinder shots 50 and 51 across the rear of the jar van near Z −24.738. Make each blocked shot readable from both sides. Preserve the 44 clear and 44 blocked shots, crouch views, rack path and server limits. Replay the four scripted bot retries and the Z −20.40 control. Check whether production bots take the same turn. |
+| COALCLAY-PING | Navigation · QA | Reproduce C2’s contact at tick 311 in the [20 Hz team-ping run](../../game/verification/arda-worlds/clasp/routes/README.md#how-to-reproduce-the-bot-pause). Check the route from the actual position when BotRoute combines straight runs. Preserve goals, cover, player motion and weapon outcomes. Confirm the south and north controls in both directions, the 60 Hz rack circuit, and bots and openings on all 24 maps. Keep the 35 cm offset test-only. |
 | INK-EDITION | Explore · Environment art | In Ink Junction follow **Find the bird → South face → Left sheet → See mark → Three → On air**. After the warning, let the player use the hand press to restore the missing ink layer of the courier’s bird print. Use four colour marks, give a retry and a postcard, and preserve both approaches and the AI interruption. Compare motion and reduced motion. |
 | COALCLAY-GATE-COST | Rendering · QA | Repeat the gate replay with both build orders on target hardware. Time the same static draws with each sign isolated. Keep actor masks, shot clearance and recognisability at 1×. Report physical phone results separately. |
 | SALT-LIVE | Rendering · QA | Capture a cold room at full frame rate through the first loadout changes. Label the first visible frame separately from the equipment switch. Compare it with the [sampled Salt replay](../../game/verification/arda-worlds/detent/README.md) and check later attempts in the same room. Keep physical phone results separate. |

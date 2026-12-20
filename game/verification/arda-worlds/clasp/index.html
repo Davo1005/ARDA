@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clasp · Բրուտների մեքենան</title>
+<style>
+*{box-sizing:border-box}
+:root{--sea:#133f46;--ink:#132f37;--cream:#fff4d9;--paper:#faf5eb;--gold:#ffbd71}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 clamp(10px,3vw,38px) 28px}
+nav,header,.controls,.bar,footer,.directions,.split{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,header,.bar,footer,.split{justify-content:space-between}
+nav{padding:18px 0 12px;border-bottom:1px solid #c7c3b8;font-size:.84rem}
+.brand{font-weight:bold;letter-spacing:.12em;color:#95491d}
+h1{font-size:clamp(1.45rem,3.8vw,2.5rem);line-height:1.27;letter-spacing:-.02em;margin:15px 0}
+a{color:#18555d;text-underline-offset:4px}
+button,select{font:inherit;cursor:pointer;color:var(--ink);background:#fffaf2;border:1px solid #bbb9ad;border-radius:6px;min-height:42px;padding:6px 12px}
+button:hover,select:hover{border-color:var(--sea)}
+:focus-visible{outline:3px solid #dd6918;outline-offset:2px}
+button[aria-pressed=true],#play{background:var(--sea);border-color:var(--sea);color:white}
+#play{padding:9px 13px;text-decoration:none;border-radius:6px}
+header{margin-bottom:8px}
+.bar{padding:9px 0}
+select{max-width:100%;min-width:0;flex:1}
+.controls{gap:6px}
+.directions{flex-wrap:nowrap;min-width:min(100%,350px);flex:1;gap:5px}
+.directions button{font-size:21px;line-height:1}
+#frame{position:relative;aspect-ratio:16/9;background:#153b3f;border-radius:10px;overflow:hidden;--pos:34%}
+#frame img{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+#older{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#frame.zoom img{object-fit:cover;object-position:50% 50%;width:200%;height:200%;inset:-50%}
+#frame.zoom #older{clip-path:inset(0 calc(75% - var(--pos) / 2) 0 0)}
+#frame b{position:absolute;top:10px;color:white;background:#122a30e6;border-radius:4px;font-size:.8rem;padding:4px 10px;pointer-events:none}
+#first{left:10px}#last{right:10px}
+#rail{position:absolute;inset:0 auto 0 var(--pos);border-left:2px solid #fff6df;filter:drop-shadow(0 0 3px #172f34bb);pointer-events:none}
+#rail:before{content:"‹  ›";font:bold 22px/36px system-ui;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:36px;height:36px;text-align:center;background:var(--gold);border-radius:50%;color:#292015}
+#splitter{position:absolute;inset:0;margin:0;height:100%;width:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#frame:focus-within{outline:3px solid #cc6822;outline-offset:2px}
+.split{padding:9px 0;font-size:.91rem}
+#count{font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{max-width:690px;margin:4px 0}
+#compare{background:var(--sea);color:var(--cream);border-radius:9px;padding:16px 20px;margin-top:6px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+#compare button{background:var(--gold);border:none;white-space:nowrap;font-weight:600}
+#compare p{margin:0}
+#gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 22px}
+#gallery button{padding:3px;font-size:.81rem;text-align:left;overflow:hidden;display:flex;flex-direction:column}
+#gallery img{width:100%;aspect-ratio:16/9;border-radius:3px}
+#gallery span{padding:4px;overflow-wrap:anywhere}
+footer{border-top:1px solid #c7c3b8;padding-top:14px;font-size:.9rem}
+[hidden]{display:none!important}
+@media(max-width:700px){
+  #gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #compare{flex-wrap:wrap;padding:12px}
+  #play{font-size:.86rem}
+  .bar,.controls{gap:5px}
+  .controls button{font-size:.87rem;padding:6px 8px}
+  #tip{font-size:.87rem}
+  .directions{flex-basis:100%}
+  header{gap:0}
+}
+@media(max-width:420px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}h1{margin-bottom:5px}}
+</style>
+<main>
+  <nav><span class="brand">ARDA  /  COALCLAY</span><span>Clasp · 20.12.2026</span></nav>
+  <header><h1>Բրուտների մեքենան</h1><a id="play" href="http://127.0.0.1:5081/?world=gyumri">Բացել տեղական խաղը ↗</a></header>
+  <div class="bar">
+    <div class="directions"><button id="prev" aria-label="Նախորդ տեսարանը">←</button><select id="view" aria-label="Դիտակետ"></select><button id="next" aria-label="Հաջորդ տեսարանը">→</button></div>
+    <div class="controls"><button id="stance" aria-pressed="false">Կքանստել</button><button id="lens" aria-pressed="false">Դիտակ 2×</button><button id="crop" aria-pressed="false">Խոշորացնել</button></div>
+  </div>
+  <div id="frame">
+    <img id="newer" alt="Փոփոխությունից հետո"><img id="older" alt="Փոփոխությունից առաջ">
+    <b id="first">Մինչև</b><b id="last">Հետո</b><div id="rail"></div>
+    <input id="splitter" type="range" min="0" max="100" value="34" aria-label="Նախկին կադրի տեսանելի մասը">
+  </div>
+  <div class="split"><div class="controls"><button id="before">Մինչև</button><button id="both">Համեմատել</button><button id="after">Հետո</button></div><span id="count"></span></div>
+  <section id="compare"><p id="text" aria-live="polite"></p><button id="step">Փորձել 2 սմ քայլը</button></section>
+  <p id="tip">Տեղաշարժիր գիծը՝ նույն կադրը փոփոխությունից առաջ ու հետո տեսնելու համար։</p>
+  <div id="gallery" aria-label="Բոլոր դիտակետերը"></div>
+  <footer><a href="README.md">Ստուգման արդյունքները</a><a href="../sunplume/index.html">Հոպոպի կորած փետուրը →</a></footer>
+</main>
+<script>
+const spots=[
+ ['south-west','Պղնձե փետուրը'],['nose','ԱԲ-ի փակված աչքը'],['south-east','Մյուս կողը'],
+ ['north-west','Մեքենայի հետևում'],['north-east','Հետևի անկյունը'],
+ ['approach','Ճանապարհը դեպի դարակ'],['return','Վերադարձը'],['display','Կուժերի դարակը'],
+ ['far-side','Կուժերը հակառակ կողմից'],['graze-west','Ձախ եզրը'],['graze-east','Աջ եզրը'],
+ ['line-open-west','Արևմուտքից · բաց'],['line-blocked-west','Արևմուտքից · փակ'],
+ ['line-open-east','Արևելքից · բաց'],['line-blocked-east','Արևելքից · փակ']
+];
+const $=id=>document.getElementById(id),view=$('view'),gallery=$('gallery');
+const entries=spots.flatMap(([name])=>['s','c'].flatMap(stance=>
+  (name.startsWith('line-')?[1]:[1,2]).map(zoom=>name+'-'+stance+'-'+zoom+'x')));
+let low=false,scope=false;
+function divide(n){
+  $('splitter').value=n;
+  $('frame').style.setProperty('--pos',n+'%');
+  $('rail').hidden=n==0||n==100;
+  $('first').hidden=n<24;$('last').hidden=n>76;
+}
+const press=(id,value)=>$(id).setAttribute('aria-pressed',String(value));
+function show(i){
+  i=(i+spots.length)%spots.length;
+  view.selectedIndex=i;
+  const [name,label]=spots[i],duel=name.startsWith('line-'),blocked=name.includes('blocked');
+  const key=name+'-'+(low?'c':'s')+'-'+(scope&&!duel?'2x':'1x');
+  $('lens').hidden=duel;
+  press('stance',low);press('lens',scope&&!duel);
+  $('stance').textContent=low?'Կանգնել':'Կքանստել';
+  $('count').textContent=(entries.indexOf(key)+1)+' / '+entries.length;
+  $('older').src='views/before/'+key+'.webp';
+  $('newer').src='views/after/'+key+'.webp';
+  for(const [j,btn] of [...gallery.children].entries())btn.setAttribute('aria-pressed',String(i===j));
+  $('step').textContent=duel?(blocked?'Քայլ դեպի դուրս':'Քայլ դեպի ներս'):'Փորձել 2 սմ քայլը';
+  $('text').textContent=duel?(blocked?
+    'Հակառակորդի մի մասը երևում է, բայց ուղիղ կրակագիծը հատում է պղնձե անկյունը։':
+    'Ուղիղ կրակագիծը բաց է։ Մոտ 2 սմ դեպի մեքենան շարժվելիս այն կփակվի։'):
+    name==='nose'?'ԱԲ-ի կոտրված տվիչը բրուտներն ամրացրել են երեք պղնձե կապով։':
+    name==='display'||name==='far-side'?'Բաց գույնի կուժի երեք կարերը հուշում են, թե ինչպես վերականգնել հոպոպի փետուրը։':
+    name==='return'||name==='approach'?'Դարպասի ցուցանակը ցույց է տալիս տանող և վերադարձի ճանապարհները։':
+    name.startsWith('north')?'Մեքենայի հետնամասի հենակներն ընդգծում են պատսպարանի եզրերը։':
+    'Բրուտներն ԱԲ-ի հին սարքի պատյանի մեջ պահում են սալիկները։ Պղնձե անկյունները ցույց են տալիս պատսպարանի եզրը։';
+}
+spots.forEach(([name,label],i)=>{
+  view.add(new Option(label,name));
+  const btn=document.createElement('button'),img=new Image(),caption=document.createElement('span');
+  img.src='views/after/'+name+'-s-1x.webp';img.alt='';caption.textContent=label;
+  btn.append(img,caption);btn.onclick=()=>{show(i);view.focus({preventScroll:true});$('view').scrollIntoView({block:'start'})};
+  gallery.append(btn);
+});
+view.onchange=()=>show(view.selectedIndex);
+$('splitter').oninput=e=>divide(e.target.value);
+$('prev').onclick=()=>show(view.selectedIndex-1);
+$('next').onclick=()=>show(view.selectedIndex+1);
+$('before').onclick=()=>divide(100);
+$('after').onclick=()=>divide(0);
+$('both').onclick=()=>divide(50);
+$('stance').onclick=()=>{low=!low;show(view.selectedIndex)};
+$('lens').onclick=()=>{scope=!scope;show(view.selectedIndex)};
+$('crop').onclick=()=>press('crop',$('frame').classList.toggle('zoom'));
+$('step').onclick=()=>{
+  const key=view.value;
+  const target=key.startsWith('line-')?(key.includes('blocked')?key.replace('blocked','open'):key.replace('open','blocked')):
+    'line-open-'+(key.endsWith('east')?'east':'west');
+  show(spots.findIndex(([name])=>name===target));
+  divide(0);
+};
+show(0);divide(34);
+</script>
+</html>
