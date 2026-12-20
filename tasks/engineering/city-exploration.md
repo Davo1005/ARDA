@@ -1471,12 +1471,16 @@ Navigation measured [three marked departures](../../game/verification/arda-world
 
 [The global checks](../../game/verification/arda-worlds/goldspoke/checks/README.md) cover both teams, all 24 worlds and 22 walks. Local shot recipients and actor masks matched. The paired draw median rose 0.3 ms. Follow up on the old cover gaps inside the repair shop and the delayed exit east of the deck.
 
+### FROSTWHEEL-APRON · Spokeguard
+
+The [rack and tool case](../../game/verification/arda-worlds/spokeguard/index.html) fill 42 centre gaps. All 128 direct targets stayed visible. The 72 blocked centre shots meet a visible surface. The usable 1.51 m aisle passed 96 tests. [The two inputs](../../game/verification/arda-worlds/spokeguard/routes/README.md) kept all four stops and the glass studio return. The opening races, routes and 24 worlds passed the paired checks. Both six-view runs finished at a median of 3.8 ms.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| FROSTWHEEL-APRON | Environment art · Combat QA | [Goldspoke](../../game/verification/arda-worlds/goldspoke/checks/README.md) found 30 shots blocked through visible gaps at the stand and 12 at the bench. Give the solid hit surfaces readable faces within their existing bounds. Preserve the wheel, worktop, courier, both doors and every direct hit. Compare all centre rays, both renderers, cost and guide completion. |
-| FROSTWHEEL-EAST | Navigation · Simulation | [15 of 16 starts](../../game/verification/arda-worlds/goldspoke/routes/README.md) brush the deck edge. Verify the lateral offset through the whole run and next turn on both axes. Compare 20 and 60 Hz, drifting starts, both teams, Coalclay’s blocked diagonal and ordinary routes in every world. Keep the exact planned cells, speed limits and final arrival. |
+| FROSTWHEEL-ANGLE | Environment art · Combat QA | [Probe both corners](../../game/verification/arda-worlds/spokeguard/checks/README.md#off-centre-follow-up) using stand/3/a/SS/10 and bench/2/a/SS/11 first. Reduce the remaining 777 stand and 224 bench gaps. Keep all 12,892 direct shots clear, all 72 centre blocks visible, the 1.51 m aisle, both wheels and the mural. Compare actor silhouettes, both renderers, cost and guide progress. |
+| FROSTWHEEL-EAST | Navigation · Simulation | [Reproduce the two plan resets](../../game/verification/arda-worlds/spokeguard/east/README.md) and the 362 trial contacts after outward input. Test velocity on the first step, facing overrides and the next corner. Retain the 16 original departures, Coalclay’s blocked diagonal and both teams’ ordinary paths in all worlds. |
 | COALCLAY-GATE-COST | Rendering · QA | Repeat the gate replay with both build orders on target hardware. Time the same static draws with each sign isolated. Keep actor masks, shot clearance and recognisability at 1×. Report physical phone results separately. |
 | SALT-LIVE | Rendering · QA | Capture a cold room at full frame rate through the first loadout changes. Label the first visible frame separately from the equipment switch. Compare it with the [sampled Salt replay](../../game/verification/arda-worlds/detent/README.md) and check later attempts in the same room. Keep physical phone results separate. |
 | CLOUDBELL-DEVICE | Environment art · QA | Walk from the east arch toward the bell and back on a physical phone. Check whether the threshold and the tip communicate the turn at 1× and from a distance at 2×. Record the change when nearby floor leaves the zoomed view. Compare with the [matched photos](../../game/verification/arda-worlds/frond/index.html). |

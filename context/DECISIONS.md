@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Spokeguard · read cover from both sides
+
+The [bike rack and tool case](../game/verification/arda-worlds/spokeguard/index.html) show the existing shot stops without moving the bicycle, changing cover or narrowing the route. All 42 mismatches on the centre lines now meet visible geometry. The [angular check](../game/verification/arda-worlds/spokeguard/checks/README.md#off-centre-follow-up) leaves 1,001 gaps and keeps all 12,892 direct lines clear. Track shoulders separately from full visibility when testing further trim.
+
+The [east deck experiment](../game/verification/arda-worlds/spokeguard/east/README.md) improved arrivals from 1,786 to 1,788 in synthetic starts. All 362 remaining contacts followed a positive lateral pulse. Keep the experiment separate until the turn, carried speed, Coalclay and other maps have been checked together.
+
 ### Goldspoke · the reclaimed wheel
 
 The [workshop mural](../game/verification/arda-worlds/goldspoke/index.html) puts the AI press to the left of the real handlebars and a courier to the right. The golden spokes carry across to the tools. From inside the rear door the same wheel marks the left turn toward the parcel and the glass studio. Both loading fronts and the kerb sit beyond the district line. The two painted turns use the existing pavement decal pass. Preserve the physical stand, bench, clearance and guide.

@@ -27,6 +27,22 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Spokeguard checks
+
+Against Goldspoke `1f7cee1e` only the Frostwheel scene and the [decorative apron](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/montreal/apron.js) changed in the shipped browser assets. The [release record](../game/verification/arda-worlds/spokeguard/release.json) lists all 24 revisions. Use the same prerequisites as [Goldspoke](#goldspoke-checks). From a local checkout run the first three checks offline. For the last two use separate publications of Goldspoke at $oldUrl and Spokeguard at $url.
+
+```powershell
+$review = '.local-check/spokeguard-review'
+$proof = 'game/verification/arda-worlds/spokeguard'
+python -B -X utf8 tools/run_local.py --check-drafts
+python -B -X utf8 game/qa/spokeguard_nav.py verify "$proof/routes"
+python -B -X utf8 game/qa/spokeguard_viewer.py "$review/gallery"
+python -B -X utf8 game/qa/spokeguard_views.py $oldUrl $url "$review/views"
+python -B -X utf8 game/qa/spokeguard_cost.py $oldUrl $url "$review/timing.json"
+```
+
+See [movement and geometry](../game/verification/arda-worlds/spokeguard/routes/README.md), [24-world and angular replay](../game/verification/arda-worlds/spokeguard/checks/README.md) and [the east deck fixture](../game/verification/arda-worlds/spokeguard/east/README.md). The last fixture ends at the first route reset. It does not measure recovery after a replan. The experimental steering code appears only in the test notes.
+
 ### Goldspoke checks
 
 [Goldspoke](../game/verification/arda-worlds/goldspoke/README.md) changes the Frostwheel scene and two decorative meshes. The catalog key remains `montreal`. Only this map revision changed against Punchmark `2fbcf311`. The three refreshed atlas views and the generated view table matched the tracked bytes. The 24 current hashes are in the [release record](../game/verification/arda-worlds/goldspoke/release.json). On another machine compare the map revisions and source digests. Rebuilding embeds the Git revision into the server assembly.

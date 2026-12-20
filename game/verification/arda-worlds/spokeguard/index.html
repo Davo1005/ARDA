@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Հեծանվի հենակը · Frostwheel · ARDA</title>
+<style>
+:root{--paper:#fcfffd;--ink:#1c2940;--sea:#087366;--gold:#f8bd4b;--brick:#ac3925}
+*{box-sizing:border-box}
+body{margin:0;background:#e4eeef;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1240px;margin:auto;padding:18px 3vw 28px}
+header,footer,.line,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:14px}
+header{border-block:4px solid var(--ink);border-bottom-width:1px;padding:10px 0;font:bold 13px/1.4 Consolas,monospace;letter-spacing:2px}
+h1{font:bold clamp(31px,4vw,56px)/1.22 Georgia,serif;letter-spacing:-1px;margin:19px 0 5px}
+p{margin:0 0 14px}
+h2{font-size:18px;margin:0}
+a{color:var(--sea);font-weight:650;text-underline-offset:4px}
+button,select{line-height:1.3;font-family:inherit;font-size:14px;font-weight:bold;color:inherit;background:none;border:1px solid #bdb9ad;border-radius:5px;padding:8px 12px;min-height:43px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d75524;outline-offset:2px}
+select:hover{border-color:var(--sea)}select{max-width:100%;min-width:0;flex:1;background:var(--paper)}
+.spread{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(320px,1fr);gap:18px;align-items:start}
+article{background:var(--paper);padding:16px;border:1px solid #bacfd4;border-radius:8px}
+figure{margin:14px 0 0}
+#stage{position:relative;isolation:isolate;aspect-ratio:16/9;background:var(--ink);overflow:hidden;border-radius:5px}
+#stage img{display:block;width:100%;height:100%;position:absolute;inset:0}
+#new{clip-path:inset(0 0 0 var(--clip))}
+#seam{position:absolute;left:var(--clip);top:0;bottom:0;width:2px;background:var(--paper)}
+#seam::before{content:'↔';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);font:bold 20px/34px Arial;width:34px;text-align:center;background:var(--paper);border-radius:50%}
+#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#stage:focus-within{outline:4px solid var(--gold)}
+#stage[data-edge=true] #seam{display:none}
+.tools{margin:10px 0;gap:6px}
+.tools button{flex:1;padding:6px 8px}
+.tools i{border-right:1px solid #b3aea4;height:23px;margin:0 4px}
+#caption{font-size:15px;min-height:45px;margin-bottom:8px}
+#count,.code,time{font:600 14px/1.4 Consolas,monospace;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+nav button{min-width:0;padding:0;border-radius:4px;border:2px solid transparent;overflow:hidden;position:relative;min-height:0}
+nav img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+nav button[aria-pressed=true]{border-color:var(--sea);outline:1px solid var(--sea)}
+nav span{position:absolute;left:3px;bottom:3px;padding:1px 5px;background:var(--ink);color:white;border-radius:3px;font-size:12px}
+footer{margin-top:18px;border-top:1px solid #918a7d;padding-top:13px}
+@media(max-width:830px){.spread{grid-template-columns:minmax(0,1fr)}main{max-width:750px}nav{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:490px){body{font-size:15px}main{padding:12px}article{padding:10px}.tools i{display:none}.tools{display:grid;grid-template-columns:repeat(6,1fr)}.tools button{grid-column:span 2;font-size:12px;padding-inline:2px}.tools button:nth-last-child(-n+2){grid-column:span 2}.line{gap:6px}header{font-size:12px;letter-spacing:1px}#count{display:none}.line button{padding-inline:9px}.route svg{max-height:315px}#caption{min-height:auto}nav{grid-template-columns:repeat(4,1fr)}}
+button:disabled{opacity:.45;cursor:default}
+#card{background:#112e45;color:#fff7e6;position:relative;border-radius:9px;padding:20px}
+#card a{color:#8eecd3}
+#card p{font-size:15px;margin:9px 0}
+#card h2{font-size:21px}
+#card svg{display:block;width:100%;background:#183b55;border-radius:6px;margin-top:14px}
+#card small{color:#b5dae5}
+#card button{border-color:#6691ab;flex:1;min-width:104px}
+#card button:hover,#card button[aria-pressed=true]{color:#142f49;background:var(--gold)}
+#card .line{gap:6px;margin:16px 0}
+#canvas:disabled{opacity:.5}
+#guide{padding-top:13px;border-top:1px dashed #88aebc}
+#marker{pointer-events:none}
+@media(max-width:490px){#card{padding:14px}nav button{min-height:44px}.line #view{flex-basis:100%}.line #count{display:inline;margin-right:auto;order:1}.line #prev,.line #next{order:2;min-width:48px}}
+</style>
+<main>
+<header><span>ARDA &nbsp; / &nbsp; FROSTWHEEL</span><span>BICYCLE WALK &nbsp; 03</span></header>
+<h1>Հեծանվի հենակը</h1>
+<p>Կրակոցը կանգնում էր այնտեղ, որտեղ հեծանվի կողքից բաց տեղ էր երևում։ Համադրիր կադրերն ու երկու կողմից նայիր նոր ճաղերին և գործիքների տուփին։</p>
+<div class="spread">
+<article>
+<div class="line"><span id="count"></span><select id="view" aria-label="Տեսակետ"></select>
+<button id="prev" aria-label="Նախորդ պատկերը">←</button><button id="next" aria-label="Հաջորդ պատկերը">→</button></div>
+<figure>
+<div id="stage">
+<img id="old" alt="Տեսարանն առաջ"><img id="new" alt="Տեսարանը հիմա">
+<div id="seam"></div><input type="range" id="split" value="0" aria-label="Տեղաշարժիր բաժանարար գիծը">
+</div>
+<div class="tools"><button id="past">Առաջ</button><button id="both">Համադրել</button><button id="now">Հիմա</button><i></i>
+<button id="stance">Կքանիստ</button><button id="lens">2×</button><button id="canvas">Canvas</button></div>
+<figcaption id="caption" aria-live="polite"></figcaption>
+</figure>
+<nav id="strip" aria-label="Ընտրիր տեսարանը"></nav>
+</article>
+<article id="card">
+<h2>Որտե՞ղ է կանգնում կրակոցը</h2>
+<p>Դեղին կետերը ցույց են տալիս նախկինում անտեսանելի խոչընդոտի տեղերը։ Սպիտակ սլաքը շարժվում է տեսարանի հետ։</p>
+<svg viewBox="0 0 300 275" role="img" aria-labelledby="mapTitle">
+<title id="mapTitle">Հեծանվի և աշխատասեղանի միջև բաց անցուղին</title>
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#254962"/></pattern></defs>
+<rect width="300" height="275" fill="url(#grid)"/>
+<g transform="translate(-424 450) scale(26 -26)">
+<rect x="19.15" y="7.5" width="6" height="9" fill="#236274"/>
+<g id="walls" fill="#95cccf"/>
+<path d="M22 9.84V10.86M23.51 9.84V10.86M22 10.35H23.51" fill="none" stroke="#ffefcb" stroke-width=".05"/>
+<g id="hits" fill="#ffbd36" stroke="#102638" stroke-width=".054"/>
+<g id="marker"><path d="M0 .67L-.305 -.34L0 -.17L.305 -.34Z" fill="#fff" stroke="#081e2c" stroke-width=".078"/></g>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="12" fill="#fff4d3">
+<text x="143" y="16">Ելք</text><text x="133" y="270">Մուտք</text>
+<text x="8" y="171">Հենակ</text><text x="8" y="188" fill="#ffbd36">30</text>
+<text x="247" y="128">Սեղան</text><text x="247" y="145" fill="#ffbd36">12</text>
+<path stroke="#a3dedc" stroke-width="2" fill="none" d="M264 54V23M258 31L264 23L270 31"/>
+<text x="264" y="70" text-anchor="middle">Հս</text>
+<path stroke="#a3dedc" d="M14 242v6h52v-6" fill="none" stroke-width="2"/>
+<text x="40" y="235" text-anchor="middle">2 մ</text></g></svg>
+<div class="line"><button data-go="rear">Հենակ</button><button data-go="side">Սեղան</button>
+<button data-go="caddy">Տուփ</button><button data-go="exit">Ելք</button></div>
+<p id="guide">Խաղացողի կենտրոնը կարող է շարժվել 1.51 մ լայնությամբ շերտում։ 200 փորձից 128 կրակոցը հասել է թիրախին, 72-ը՝ խոչընդոտին։ Այժմ բոլոր 72 ուղղություններում տեսանելի է ծածկը։</p>
+<small>Մի կետը կարող է մի քանի փորձ ցույց տալ։ Canvas-ում համեմատիր կանգնած 1× ու կքանիստ 2× կադրերը։</small>
+</article>
+</div>
+<footer><a href="../goldspoke/index.html">Արհեստանոցից դեպի բակ</a><a href="views/README.md">Տեսանկյունները</a><a href="routes/README.md">Անցուղու չափերը</a><a href="README.md">Թողարկման արդյունքները</a><a href="http://127.0.0.1:5081/?world=montreal">Բացել տեղական խաղը ↗</a></footer>
+</main>
+<script src="route.js"></script>
+<script src="review.js"></script>
+</html>

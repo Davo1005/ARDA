@@ -5,7 +5,10 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 
-const [folder,pairsFile,fixtureFile,out]=process.argv.slice(2);
+const [folder,pairsFile,fixtureFile,out,mode]=process.argv.slice(2);
+const oblique=mode==='--angles';
+assert(!mode || oblique);
+const ranges=oblique ? [[19.5,25.1],[.86,1.26],[8.3,14.5]] : [[20,24.6],[.87,1.25],[8.8,14.1]];
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
 const pairs=json(pairsFile),sample=json(fixtureFile);
 const {worldScene:scene}=await import(pathToFileURL(resolve(folder,'wwwroot/assets/worlds/montreal/scene.js')).href);
@@ -24,7 +27,6 @@ for (const {mesh,position,scale,rotationY} of scene.instances) {
   for (const {indices,material} of shape.faces) {
     for(let i=1;i<indices.length-1;i++){
       const points=[indices[0],indices[i],indices[i+1]].map(j=>vertices[j]);
-      const ranges=[[20,24.6],[.87,1.25],[8.8,14.1]];
       if (ranges.some(([lo,hi],j)=>points.every(p=>p[j]<lo)||points.every(p=>p[j]>hi))) continue;
       const [a,b,d]=points;
       triangles.push({mesh,material,a,u:sub(b,a),v:sub(d,a)});
@@ -58,7 +60,7 @@ function entry(origin,ray,block,limit){
   }
   return lo<=hi?origin.map((v,i)=>v+lo*ray[i]):null;
 }
-const results={};
+const results={},tangent=[];
 for(const [key,outcomes] of Object.entries(sample.local)){
   const [place,i,side,stance]=key.split('/');
   if(!['stand','bench'].includes(place))continue;
@@ -68,12 +70,35 @@ for(const [key,outcomes] of Object.entries(sample.local)){
   const ray=sub([X,height(stance[1]),Z],origin).map(v=>v/distance);
   const block=blocks[place==='stand'?40:41];
   assert.equal(block.id,place==='stand'?'velo-repair-stand':'velo-wheel-bench');
+  if(oblique){
+    // Match the two yaw families in goldspoke_checks_room. End at the
+    // near side of the target cylinder. Native outcomes decide who was hit.
+    const yaw=Math.atan2(X-x,Z-z);
+    for(let j=0;j<outcomes.length;j++){
+      const offset=sample.offsets[j];
+      const turn=j<17?Math.atan2(offset,distance):Math.asin(offset/distance);
+      const mid=distance*Math.cos(turn),lateral=distance*Math.sin(turn);
+      const direction=[Math.sin(yaw+turn),(height(stance[1])-origin[1])/mid,Math.cos(yaw+turn)];
+      const limit=mid-Math.sqrt(Math.max(0,.45*.45-lateral*lateral));
+      const wall=entry(origin,direction,block,limit);
+      const id=key+'/'+j;
+      assert(outcomes[j]==='.' || outcomes[j]==='*');
+      if(!wall && outcomes[j]==='.'){
+        assert(Math.abs(Math.abs(lateral)-.45)<1e-8,id);
+        tangent.push(id);
+        continue;
+      }
+      assert.equal(Boolean(wall),outcomes[j]==='.',id);
+      results[id]={wall,mesh:firstHit(origin,direction,limit)};
+    }
+    continue;
+  }
   const wall=entry(origin,ray,block,distance-.45),mesh=firstHit(origin,ray,distance-.45);
   assert.equal(Boolean(wall),outcomes[8]==='.',key);
   results[key]={wall,mesh};
 }
-assert.equal(Object.keys(results).length,200);
-writeFileSync(out,JSON.stringify(results));
-console.log('Workshop direct rays',Object.values(results).reduce((c,{wall,mesh})=>{
+assert.equal(Object.keys(results).length+tangent.length,oblique?200*sample.offsets.length:200);
+writeFileSync(out,JSON.stringify(oblique?{results,tangent}:results));
+console.log(oblique?'Workshop angular sweep':'Workshop direct rays',Object.values(results).reduce((c,{wall,mesh})=>{
   const k=(wall?'blocked':'hit')+(mesh?'Art':'Gap');c[k]=(c[k]??0)+1;return c;
 },{}));
