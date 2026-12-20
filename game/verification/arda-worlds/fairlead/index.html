@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARDA · Բազրիքի շրջադարձը</title>
+  <link rel="stylesheet" href="fairlead.css">
+  <script src="views/turn.js" defer></script>
+  <script src="views/frames.js" defer></script>
+  <script src="salt/clock.js" defer></script>
+  <script src="fairlead.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 38 30" width="38" height="30" aria-hidden="true"><path fill="currentColor" d="M1 28 16 2h7L8 28zm12 0 9-16 4 7-5 9zm15 0-4-7 3-6 8 13z"/></svg>ARDA</div>
+    <span>FAIRLEAD</span>
+    <nav aria-label="Երթուղիներ">
+      <button data-place="loft" aria-pressed="true">Նավամատույց</button>
+      <button data-place="salt" aria-pressed="false">Աղի պահոց</button>
+      <button data-place="lift" aria-pressed="false">Կլինիկա</button>
+    </nav>
+  </header>
+  <main>
+    <section id="loft" aria-labelledby="title">
+      <div class="intro">
+        <div>
+          <small>SPINDLE QUAY　/　Տեղական թողարկում</small>
+          <h1 id="title">C5-ի անցումը բազրիքի մոտ</h1>
+          <p>Բոտը շրջվելիս հաշվի է առնում նաև կողային արագությունը։ Ընտրիր քայլի տևողությունը և հետևիր բազրիքի մոտով անցնելուն։</p>
+        </div>
+        <div class="gain"><strong>856 → 0</strong><span>հպում՝ 76 800 անցումներում</span></div>
+      </div>
+      <div class="viewer">
+        <div class="tools">
+          <div class="controls" role="group" aria-label="196-րդ քայլի տևողությունը">
+            <span>Քայլ 196</span>
+            <button data-ms="37">37 մվ</button><button data-ms="38">38 մվ</button>
+            <button data-ms="63">63 մվ</button><button data-ms="64">64 մվ</button>
+          </div>
+          <div class="controls"><button id="zoom" aria-pressed="false">Մոտեցնել 2×</button>
+            <button data-view="webgl">WebGL</button><button data-view="canvas">Canvas</button>
+          </div>
+        </div>
+        <div class="photos">
+          <figure id="before"><div class="frame"><img alt="" width="640" height="360"></div>
+            <figcaption><span>Մինչև · Undertow</span><b></b></figcaption>
+          </figure>
+          <figure id="after"><div class="frame"><img alt="" width="640" height="360"></div>
+            <figcaption><span>Հետո · Fairlead</span><b></b></figcaption>
+          </figure>
+        </div>
+        <div class="stepbar">
+          <div class="time"><span id="index"></span><span id="time"></span></div>
+          <div class="rail" role="group" aria-label="Շարժման քայլերը">
+            <button id="back" aria-label="Նախորդ քայլը">←</button>
+            <div id="steps"></div>
+            <button id="next" aria-label="Հաջորդ քայլը">→</button>
+          </div>
+          <span id="gap" role="status"></span>
+        </div>
+      </div>
+      <aside>
+        <div><h2>Հեռավորությունը բազրիքից</h2>
+          <p id="detail"></p>
+          <p>Հաշվարկը ներառում է խաղացողի 45 սմ շառավիղը։ Զրոն նշանակում է հպում։</p>
+        </div>
+        <a href="views/README.md">Չափումները ↗</a>
+      </aside>
+      <details>
+        <summary>Ինչպես որոշվեց կանգ առնելու պահը</summary>
+        <p id="reason"></p>
+        <dl>
+          <div><dt>Մինչև բազրիքի եզրը</dt><dd id="left"></dd></div>
+          <div><dt>Նախկին հաշվարկը</dt><dd id="axis"></dd></div>
+          <div><dt>Կողային շարժումը ներառելով</dt><dd id="joint"></dd></div>
+          <div><dt>Կանգառից մինչև շրջադարձը</dt><dd id="stop"></dd></div>
+        </dl>
+        <p>Նոր հաշվարկում ներառված է 3 մմ պահուստ։ Բոտը դանդաղում է, եթե կանգառը շրջադարձից 75 մմ-ի սահմաններում է, և ճանապարհը դեպի այդ դիրքն ազատ է։</p>
+      </details>
+    </section>
+    <section id="salt" hidden aria-labelledby="stitle">
+      <div class="intro">
+        <div>
+          <small>SALT ARCHIVE　/　Միայն փորձնական</small>
+          <h1 id="stitle">A1-ի վերադարձը դեպի դարակը</h1>
+          <p>169-րդ քայլին բոտը նորից ուղղվում է դեպի 19-րդ դարակը։ Փոխիր մեկ քայլի տևողությունը և համեմատիր երեք փորձի արդյունքները։</p>
+        </div>
+        <div class="gain"><strong id="saved"></strong><span>շահում կողային ուղղումով</span></div>
+      </div>
+      <div class="viewer">
+        <div class="tools">
+          <label for="trial">Փոփոխվող քայլը
+            <select id="trial">
+              <option value="0">Հավասար քայլեր · 60 Հց</option>
+              <option value="168">168</option><option value="169" selected>169</option>
+              <option value="170">170</option><option value="171">171</option><option value="172">172</option>
+            </select>
+          </label>
+          <label for="duration" class="range">Տևողությունը
+            <input type="range" id="duration" min="1" max="100" value="35">
+            <output id="durationText" for="duration"></output>
+          </label>
+        </div>
+        <div id="results" aria-live="polite"></div>
+        <p id="clockHint"></p>
+      </div>
+      <aside><div><h2>Ինչու է սա առանձին փորձ</h2>
+        <p>Բոլոր տարբերակներում առաջին հպումը 47-րդ քայլին է։ Համեմատում ենք երկրորդ հպումը։ Այս փորձերը վերարտադրում են մեկ երթուղի չորս դիտուղղությամբ։ Խաղում պահպանվել է սկզբնական կառավարումը։</p>
+      </div><a href="salt/README.md">Փորձի տվյալները ↗</a></aside>
+    </section>
+    <section id="lift" hidden aria-labelledby="ltitle">
+      <div class="intro">
+        <div>
+          <small>CERULEAN LIFT　/　Գունային փորձ</small>
+          <h1 id="ltitle">Կլինիկայի լապտերը</h1>
+          <p>Դիմադրության անդամները կավճագույն ներկով նշել են վերանորոգված հատվածները։ Նարնջագույնը հսկիչ համակարգի նշանն է։ Փորձնական գույները դեռ խաղում չեն։</p>
+        </div>
+        <div class="gain"><strong id="strong"></strong><span>նկատելիորեն փոխված պիքսել</span></div>
+      </div>
+      <div class="viewer">
+        <div class="tools">
+          <div class="controls" role="group" aria-label="Դիտակետ">
+            <span>Դիտակետ</span>
+            <button data-eye="c6">C6 · մոտիկից</button>
+            <button data-eye="a1">A1 · հեռվից</button>
+          </div>
+          <div class="controls">
+            <label>Ներկը
+              <select id="paint">
+                <option value="bands">Կավճագույն շերտեր</option>
+                <option value="amber">Սաթագույն սյուներ</option>
+                <option value="trial">Երկգույն սյուներ</option>
+              </select>
+            </label>
+            <button id="enlarge" aria-pressed="false">Մոտեցնել 4×</button>
+          </div>
+        </div>
+        <div class="photos">
+          <figure><div class="frame"><img id="liveLamp" width="360" height="204" alt="Խաղում գործող լապտերը"></div>
+            <figcaption>Խաղում</figcaption>
+          </figure>
+          <figure><div class="frame"><img id="testLamp" width="360" height="204" alt="Լապտերի փորձնական ներկը"></div>
+            <figcaption>Փորձում</figcaption>
+          </figure>
+        </div>
+      </div>
+      <aside>
+        <div><h2 id="pose"></h2><p>Հաշվել ենք այն պիքսելները, որոնց գոնե մեկ գունային բաղադրիչը փոխվել է առնվազն 32 միավորով։ Հեռվից շերտերը թույլ են երևում։</p></div>
+        <a href="lift/paint/README.md">Գույների փորձերը ↗</a>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

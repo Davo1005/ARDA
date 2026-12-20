@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Fairlead · allow for sideways motion at the loft
+
+At Spindle Quay the bot has to shed two components of velocity together. Check the inside edge using the forward share of that drift. Allow coasting to a stop only inside the existing arrival radius with a clear walk to the stop. This keeps the mesh and player physics intact. [The sweep](../game/verification/arda-worlds/fairlead/sweep/README.md) removes 856 rail contacts at the same arrival times. The 72 older delays remain open.
+
+Keep the [Salt Archive correction](../game/verification/arda-worlds/fairlead/salt/README.md) private until it faces traffic outside one restored approach. Try the [clinic repair paint](../game/verification/arda-worlds/fairlead/lift/paint/README.md) as scenery. Six distinct pixels at distance give little help for navigation.
+
 ### Undertow · keep the turn near the rail
 
 On a single offset between parallel runs, allow continued slow movement within five arrival radii. The [three limits](../game/verification/arda-worlds/undertow/quay/README.md#selecting-the-steering-limit) show why 375 mm was chosen. The two shorter limits helped more previously delayed visits and introduced delays elsewhere. The selected limit recovered 52 of the 124 delayed visits with no new delay in either extended grid. Preserve the 72 outstanding cases and all 520 earlier contacts at 97 ms as explicit controls.

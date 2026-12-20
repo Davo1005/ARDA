@@ -154,6 +154,16 @@ internal sealed class BotRoute
                     var target = speed * MovementPhysics.WalkSpeed * bot.StanceSpeedScale;
                     var approach = ApproachDistance(bot, forward, target, scale) + clearance;
                     if (BlockedAhead(mesh, edge, step, approach)) speed *= .25;
+
+                    // Sideways speed also takes time to shed. Estimate the
+                    // forward drift while both axes slow together. Release
+                    // input only if the braking stop is inside the turn.
+                    var pace = double.Hypot(vx, vz);
+                    var brakeScale = pace * bot.Loadout.MoveScale / (2 * MovementPhysics.Braking);
+                    var rest = new BotPoint(position.X + vx * brakeScale, position.Z + vz * brakeScale);
+                    if (rest.Distance(waypoint) < ArrivalRadius &&
+                        BlockedAhead(mesh, edge, step, forward * pace * scale + clearance) &&
+                        mesh.CanWalk(position, rest)) return true;
                 }
                 if (!BlockedAhead(mesh, edge, step, stoppingDistance)) return false;
 

@@ -1,0 +1,64 @@
+@import url("../undertow/undertow.css");
+:root { --accent: #8de4cc; --panel: #15242d; background: #091720 }
+[hidden] { display: none !important }
+header { flex-wrap: wrap; gap: 16px; padding-block: 14px }
+nav { margin: 0 0 0 auto; font: 600 15px/1.4 "Segoe UI", "Noto Sans Armenian", sans-serif; letter-spacing: normal }
+.intro { margin: 22px 0 16px }
+small { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--accent) }
+#salt small, #before b { color: #ffd39b }
+.frame { overflow: hidden; border-radius: 6px; line-height: 0 }
+.zoom img { transform: scale(2); transform-origin: 48% 56% }
+.controls, figcaption { display: flex; align-items: center; gap: 4px; flex-wrap: wrap }
+.controls span { color: var(--muted); margin-right: 8px }
+.controls button { border-color: var(--line) }
+#zoom { margin-right: 10px }
+figcaption, figure + figure figcaption {
+  position: static; padding: 10px 4px 5px; justify-content: space-between;
+  font-weight: 500; color: var(--muted); font-size: 15px; background: transparent;
+}
+figcaption b { color: var(--accent); font: bold 17px/1.4 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums }
+#detail { color: var(--ink); margin: 6px 0 }
+aside { align-items: flex-start }
+#salt .viewer { padding: clamp(12px, 3vw, 32px) }
+.range { flex: 1; justify-content: flex-end }
+input { min-width: 0; width: min(260px, 100%); accent-color: var(--accent) }
+output { min-width: 76px; color: var(--ink); font-variant-numeric: tabular-nums }
+#results { margin-block: 18px }
+article { padding: 22px 0; border-top: 1px solid var(--line) }
+article strong { display: block; font-size: 18px; font-variant-numeric: tabular-nums }
+.track { height: 10px; border-radius: 4px; overflow: hidden; background: #091720; margin: 8px 0 10px }
+.track span { display: block; background: #ffd39b; height: 100%; border-radius: inherit }
+article.clear .track span { background: var(--accent) }
+article.clear p { color: var(--accent) }
+#clockHint { padding: 14px; border-radius: 6px; background: #0c1b23; max-width: none; color: #e1ebe4 }
+@media (max-width:920px) {
+  .tools { gap: 10px }
+  .range { flex-basis: 100%; justify-content: flex-start }
+  #gap, .time { font-size: 13px }
+  #steps button, .rail button { padding: 8px 6px }
+}
+@media (max-width:740px) {
+  header { gap: 10px }
+  nav { flex-basis: 100%; margin: 2px 0 0 }
+  .controls span { width: 100% }
+  .controls button { font-size: 13px }
+  .rail { flex-wrap: wrap }
+  #steps button, .rail button { font-size: 12px; padding: 9px clamp(3px,1vw,7px) }
+  figcaption, figure + figure figcaption { font-size: 12px; padding: 5px 1px }
+  figcaption b { font-size: 14px }
+  article strong { font-size: 16px }
+  .range input { width: calc(100% - 88px) }
+  .gain strong { font-size: 23px }
+  small { font-size: 12px }
+}
+details { border: 1px solid var(--line); padding: 12px 16px; border-radius: 10px }
+summary { font-weight: 600; color: var(--accent); cursor: pointer }
+details p { margin-top: 12px }
+dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(215px,100%),1fr)); gap: 14px }
+dl div { padding: 12px; background: var(--panel); border-radius: 6px }
+dt { font-size: 14px; color: var(--muted) }
+dd { font-size: 19px; font-weight: 600; margin: 4px 0 0 }
+
+.close img { transform: scale(4); transform-origin: 50% 51%; image-rendering: pixelated }
+#lift small { color: #ffd39b }
+@media(max-width: 740px) { nav button { min-width: max-content } }

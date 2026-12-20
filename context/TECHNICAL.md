@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Fairlead checks
+
+[Publish from a clean checkout](../game/verification/arda-worlds/fairlead/README.md#starting-elsewhere) and use fairlead_smoke.py with --build. The map catalog cannot distinguish the two assemblies. BotRoute.NeedsTurnBrake now accounts for lateral drift in the inside-edge test. The projected stop uses the braking rate and must pass CanWalk and the existing 75 mm arrival test.
+
+[Step 209](../game/verification/arda-worlds/fairlead/views/README.md) at 97 ms and phase 2 clears rail 40 by 78.156 and 65.741 mm with 38 and 63 ms at step 196. The 37 and 64 ms controls match throughout. The [24-world comparison](../game/verification/arda-worlds/fairlead/regression/README.md) includes 384 starts, 150 cover positions, 2,368 clear fixed visits, 384 pursuits with six existing contacts, 2,211,840 sight decisions, 22 walks and saved audio settings. Local steering cost rose by up to 5.874 ns per call across the measured medians. Browser tests used keyboard and emulated touch.
+
 ### Undertow checks
 
 Both local ports run [Undertow](../game/verification/arda-worlds/undertow/release.json). Only `BotRoute.cs` changed in the player. Follow [Starting elsewhere](../game/verification/arda-worlds/undertow/README.md#starting-elsewhere) and pass a fresh Release publication to `game/qa/undertow_smoke.py --build`. The 24 catalog revisions also match Glasswing. Use the native run to distinguish the two builds.
