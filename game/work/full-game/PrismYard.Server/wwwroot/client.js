@@ -88,7 +88,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,afterrainStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -445,6 +445,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const trail=world==="yerevan" ? waymarkStory() :
       world==="cape-town" ? breaklineStory() :
       world==="lisbon" ? wickglassStory() :
+      world==="rain-gardens" ? afterrainStory() :
       world==="opal-viaduct" ? kitewireStory() : null;
     const hall=world==="cape-town" ? gullwingStory() : null;
     const currentStory=progress=>progress?.atHall ? hall : progress?.onTrail ? trail : story;
@@ -531,8 +532,12 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
-      if((detail?.overview || detail?.kite) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
+      if((detail?.overview || detail?.kite || detail?.irrigation) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
         view={...view,y:detail.detailHeight};
+      if(detail?.irrigation){
+        view={...view,irrigation:{stage:detail.irrigation,still:motionPreference.matches,
+          elapsed:Math.max(0,now-current.frontline.departure.started)}};
+      }
       if(detail?.kite || detail?.wick || detail?.gull){
         const signal=detail.kite ? "kite" : detail.wick ? "wick" : "gull";
         view={...view,[signal]:{stage:detail[signal],still:motionPreference.matches,
@@ -619,7 +624,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           pose.z>=dispatchRoom.z+.55 && pose.z<=dispatchRoom.z+2.15 && postcardPlace(pose)==="Cableway Dispatch Office",
         stop=>{dispatchButton.textContent=stop===1 ? "Send to summit" : "Return to valley";},redrawExhibit) ??
       connectExhibitSwitch(trayButton,inspectionArena,inspectionArena.scene?.hiddenTrayScene,
-        pose=>inspectionArena.scene.facingTray(pose),
+        pose=>!current.frontline?.departure?.destination?.irrigation && inspectionArena.scene.facingTray(pose),
         position=>{trayButton.textContent=position===1 ? "Lift cloth" : "Lower cloth";},redrawExhibit) ??
       connectExhibitSwitch(weaveButton,inspectionArena,inspectionArena.scene?.weaveShelterScene,
         pose=>shelter && pose.x>=shelter.x-2.45 && pose.x<=shelter.x-.20 &&

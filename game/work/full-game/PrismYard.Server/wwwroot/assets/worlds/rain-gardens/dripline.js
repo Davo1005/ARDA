@@ -12,6 +12,30 @@ export const irrigationMaterials={
 
 // All dimensions in metres. The growers have spliced a hand valve into
 // the line below the meter. There is still water behind the shutoff.
+// Copper risers join the existing hand tap to both gauge columns.
+// The stamp between the dial and the rim survives when the pump is idle.
+function risers({rect,brace,patch,disk}){
+  for(const s of [-1,1]){
+    for(const [material,width,depth] of [[boot,.096,.362],[copper,.067,.365],[light,.012,.368]]){
+      const x=s*.744;
+      brace(material,x,.573,x,.981,width,depth);
+      brace(material,x,.96,s*.578,1.123,width,depth);
+      brace(material,s*.60,1.113,s*.496,1.113,width,depth);
+    }
+    rect(boot,s*.743,.759,.371,.164,.211);
+    rect(steel,s*.743,.759,.373,.139,.198);
+    rect(dark,s*.743,.759,.375,.111,.116);
+    for(let j=-1;j<=1;j++)rect(wet,s*.743,.759+j*.03,.379,.077,.013);
+    for(const y of [.687,.829])disk(iron,s*.744,y,.377,.012,6);
+    disk(boot,s*.743,.565,.394,.068,10);
+    disk(copper,s*.743,.565,.396,.053,8);
+    disk(light,s*.743,.565,.398,.032,6);
+  }
+  brace(boot,-.151,.846,.099,.846,.053,.402);
+  brace("cwBrass",-.117,.846,.071,.846,.022,.404);
+  patch("cwBrass",[[.068,.89,.405],[.143,.846,.405],[.068,.802,.405]]);
+}
+
 function bypass(p){
   const {rect,disk,brace,patch,band}=p;
   rect(boot,0,.948,.371,1.063,1.239);
@@ -104,5 +128,6 @@ export function fitDripline(m,block){
   const front=panel(m,([x,y,z])=>[x/w,y/h,(extra/2-z)/d],-1);
   const rear=panel(m,([x,y,z])=>[x/w,y/h,(extra/2+z)/d],1);
   bypass(front);
+  risers(front);
   regulator(rear);
 }

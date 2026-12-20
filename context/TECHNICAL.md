@@ -27,9 +27,44 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Afterrain checks
+
+Use [the two test servers](#pinwheel-checks) and [Glint prerequisites](#glint-checks). Publish Rainfold (`f62d50b7`) to `.local-check/old` and Afterrain to `.local-check/review`. Keep the two scratch databases separate. Start these commands at the repository root. For an ordinary visit use [the player setup](START-HERE.md). The commands here are for reproducing the [comparison](../game/verification/arda-worlds/afterrain/README.md).
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/afterrain-review'
+$evidence = 'game/verification/arda-worlds/afterrain'
+New-Item -ItemType Directory -Force $report | Out-Null
+python -B -X utf8 game/qa/afterrain_tour_check.py $old $new "$report/story"
+python -B -X utf8 game/qa/rainfold_tray_check.py $new "$report/switch"
+python -B -X utf8 game/qa/dewmark_tour_check.py $new "$report/tour"
+python -B -X utf8 game/qa/rain_tray_check.py $old $new "$report/rack"
+python -B -X utf8 game/qa/glint_atlas_check.py $new "$evidence/atlas.json" "$report/atlas"
+python -B -X utf8 game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --renderer-only rain-gardens
+```
+
+The [latest atlas](../game/verification/arda-worlds/afterrain/atlas.json) records Rain Gardens revision `5427eea8`. Its three photographs remain byte-identical to Rainfold. Use this ledger as the input for the next sector refresh. For geometry, use .NET 10 SDK and Node.js. The reference damage files below contain the original headings. For a changed map, first regenerate its damage file with the [room harness](#dripline-checks).
+
+```powershell
+foreach ($phase in 'old','review') {
+    $pub = (Resolve-Path ".local-check/$phase").Path
+    $ledger = if ($phase -eq 'old') { 'game/verification/arda-worlds/rainfold/native/damage.json' } else { "$evidence/native/damage.json" }
+    dotnet build game/qa/afterrain_route -c Release --artifacts-path "$report/$phase-build" -p:GameDir="$pub" -o "$report/$phase-route"
+    dotnet "$report/$phase-route/BotNavigationChecks.dll" $pub "$report/$phase-pulses.json" $ledger
+    node game/qa/afterrain_route/geometry.mjs $pub "$report/$phase-pulses.json" "$report/$phase-rays.json"
+}
+python -B -X utf8 game/qa/afterrain_art.py $old "$report/old-pulses.json" "$report/art"
+python -B -X utf8 game/qa/afterrain_visibility.py $old "$report/old-pulses.json" "$report/before"
+python -B -X utf8 game/qa/afterrain_visibility.py $new "$report/review-pulses.json" "$report/after"
+```
+
+Use a fresh output directory when changing builds. The sight checks keep the native headings, the viewer eye, the mesh intersection and the final pixel count separate. Canvas caps an 800 × 450 view at 640 × 360. The 320 px story test uses touch emulation. No physical phone was profiled. See [Rainfold checks](#rainfold-checks) for the tray circuits and replay commands.
+
 ### Rainfold checks
 
-Use the [two-build setup](#pinwheel-checks) with Glint (`fd2ec568`) and Rainfold. Publish to `.local-check/old` and `.local-check/review`. Use a separate scratch database for each server. Follow the [Glint prerequisites](#glint-checks). The latest [atlas ledger](../game/verification/arda-worlds/rainfold/atlas.json) includes the three refreshed plates for Rain Gardens. The historical plates still use the 18 December build.
+Use the [two-build setup](#pinwheel-checks) with Glint (`fd2ec568`) and Rainfold. Publish to `.local-check/old` and `.local-check/review`. Use a separate scratch database for each server. Follow the [Glint prerequisites](#glint-checks). The Rainfold [atlas ledger](../game/verification/arda-worlds/rainfold/atlas.json) includes the three refreshed plates for Rain Gardens. The historical plates still use the 18 December build.
 
 ```powershell
 $old = 'http://127.0.0.1:6101'

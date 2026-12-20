@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Afterrain · The nursery pump
+
+The growers can bypass the AI cutoff in Explore. The existing amber cross identifies the sealed outlet. A right turn raises the dial and lights three blue windows. Water from two spouts opens five pink cosmos above the covered pocket. Use the player’s motion preference. Show the settled pose immediately when motion is reduced. Keep the old tray path available. Restore the initial view on return. No sound source, reward, match state or collision volume was added.
+
+Keep both shelter edges where they are. A3 and the rack hide C4 from A6 together. The server ignores allied bodies for damage. At A7 the native rays graze a target cylinder beyond the visible model. In the [isolated comparison](../game/verification/arda-worlds/afterrain/README.md) a 10 mm trim restored six small WebGL samples for Wayfinder and none for Fitter. Shipping it would widen the gap between the visual corner and the collision box. Gameplay QA will measure the moving Fitter silhouette separately. Rendering takes the 22 Opal seam samples next.
+
 ### Rainfold · A tray under canvas
 
 The lower middle cell on the AI scanner corresponds to the nursery’s ninth tray. In Explore the visitor can lift the stitched cloth from either side and see the pink cosmos. Use the original cover, camera and zoom. Return to the closed state on departure. Keep the two cuttings below the cart rail. The first, taller placement hid part of a crouching player in four reference poses. The [revised comparison](../game/verification/arda-worlds/rainfold/motion/rainfold-sight.json) preserves actor coverage. Keep a single amber cell on the scanner.

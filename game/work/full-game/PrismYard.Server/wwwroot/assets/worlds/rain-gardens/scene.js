@@ -1,5 +1,6 @@
 import {withDewmark} from "./dewmark.js";
 import {withRill} from "./rill.js";
+import {withAfterrain} from "./afterrain.js";
 import {buildExchangeYard,exchangeYardMaterials} from "./exchange-yard.js";
 import {buildSeedExhibits,seedExhibitMaterials} from "./seed-exhibits.js";
 import {withLandmark} from "./scenic-detail.js";
@@ -147,7 +148,7 @@ const originalScene={materials,meshes,instances,lighting:{direction:[-.33,.88,.3
 
 const garden=withLandmark(originalScene);
 const exchange=[buildExchangeYard(),buildSeedExhibits()];
-export const worldScene=withDewmark(withRill({
+export const worldScene=withAfterrain(withDewmark(withRill({
   ...garden,
   materials:{...garden.materials,...exchangeYardMaterials,...seedExhibitMaterials},
   meshes:[...garden.meshes,...exchange],
@@ -156,4 +157,4 @@ export const worldScene=withDewmark(withRill({
     name:"Seed Exchange",x:23,z:15,yaw:Math.atan2(4.75,2.8),
     arrivalClue:"Match the flower on each seed packet to its trial bed. Follow the timber crossings between the rows."
   }
-}),layout,ground,stones);
+}),layout,ground,stones));

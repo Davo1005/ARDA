@@ -1746,6 +1746,27 @@ export function kitewireStory(){
     choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
 }
 
+export function afterrainStory(){
+  const lock={name:"Ninth outlet",x:-12,z:14.7,yaw:Math.PI,detailHeight:-.39};
+  const pump={name:"Hand pump",x:-12,z:8.95,yaw:0,detailHeight:-.454,overview:true};
+  const bed={name:"Nursery rail",x:-5.5,z:15.74,yaw:Math.PI,detailHeight:.993};
+  const nodes=[
+    [lock,"The AI cut water to one bed. Which mark seals its outlet?",null,"Bar",1,"Cross",2],
+    [lock,"Green bars mark live lines. Find the amber mark in the bottom row.",null,"Cross",2,"Check",0],
+    [pump,"The growers fitted a bypass. Turn the wheel the way the gold arrow points.","idle","Left",3,"Right",4],
+    [pump,"The line lost pressure. Try the other direction.","vent","Retry",2,"Right",4],
+    [pump,"Three blue lights. The line is full. Send rainwater to the nursery.","fill","Water",5,"Reset",2],
+    [bed,"The pipe is running. Which colour is opening above the cloth?","water","Pink",7,"Blue",6],
+    [bed,"Blue is the mark on the cloth. Look at the petals above it.","bloom","Pink",7,"Replay",5],
+    [bed,"The cosmos survived. Check the tray under the blue drop.","bloom","Tray",8,"Replay",5],
+    [{name:"Seed pocket",x:-5.5,z:15.2,yaw:Math.PI,detailHeight:-.778},
+      "Lift the cloth. The AI still counts eight beds. The growers have nine.",null,"Again",0,"Replay",5]
+  ];
+  return {start:"Divert rain",
+    views:nodes.map(([pose,text,irrigation])=>({...pose,y:0,irrigation,arrivalClue:pose.name+" · "+text})),
+    choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
+}
+
 export function storyOptions(story,progress){
   if(!story || (progress && progress.storyStep==null))return [];
   if(!progress)return [{label:story.start,step:0}];
