@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Fallboard · turn toward a clear ledge exit while slowing
+
+Keep the [earlier approach](../game/verification/arda-worlds/fallboard/README.md) for a runner more than 150 mm off line on the open side of a marked ledge. Require a walkable diagonal and a projected stop within 37.5 mm along the running axis for the early turn. Keep the existing decision close to the exit, the 75 mm arrival radius and the normal movement rates.
+
+Amber 2 arrived 105 ms earlier on the 100/63 phase 5 clock. The [timing study](../game/verification/arda-worlds/fallboard/sweep/README.md) found 718 earlier arrivals among 25,344 trials, no delays and a small increase in steering cost. All 12,672 Cyan 2 trials stayed identical. The old 5 ms gap to Typebar is closed.
+
+Retain the 8 mm [Cerulean Lift lamp strip](../game/verification/arda-worlds/fallboard/lamp/README.md). The estimate changed sign with load order at every camera. All 61 views per renderer retained the marker. The strip covers all 82 historic crossings. Six of them also intersect the south rail.
+
 ### Windlass · keep the clear turn and protect the stair entry
 
 Use the [Windlass steering change](../game/verification/arda-worlds/windlass/README.md) for an offset between parallel runs. When the current path and projected stop are clear on the exit side, cap the request at quarter pace. For tight marked turns include cruise travel over the longest game step before deciding how much to slow. Relaxing the first brake alone caused new contacts in the single-step tests.

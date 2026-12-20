@@ -244,6 +244,17 @@ internal sealed class BotRoute
         return mesh.ClearLevelTurn(previous, position, corner, mesh.Point(Cells[Cursor + 1]));
     }
 
+    private static bool CanSlowAtExit(Player bot, bool alongX, double remaining)
+    {
+        var (vx, vz) = bot.WalkVelocity;
+        var speed = alongX ? vx : vz;
+        if (speed * remaining <= 0) return false;
+
+        // Reserve half the arrival radius for the sideways correction.
+        var distance = speed * speed * bot.Loadout.MoveScale / (2 * MovementPhysics.Acceleration);
+        return Math.Abs(distance - Math.Abs(remaining)) <= ArrivalRadius / 2;
+    }
+
     internal void Steer(Player bot, BotNavigationMesh mesh, TimeSpan now, double? facing)
     {
         var position = BotPoint.At(bot);
@@ -346,15 +357,14 @@ internal sealed class BotRoute
             var alongX = Math.Abs(Cells[Cursor] - Cells[Cursor - 1]) == 1;
             var remaining = alongX ? waypoint.X - position.X : waypoint.Z - position.Z;
             var offset = alongX ? position.Z - waypoint.Z : position.X - waypoint.X;
-            if (Math.Abs(remaining) <= ArrivalRadius)
-            {
-                // A runner more than one arrival diameter off the line
-                // needs several steps to rejoin it. Keep aiming at the
-                // clear exit even if momentum carries us past the turn.
-                if (!towardsRise && Math.Abs(offset) > 2 * ArrivalRadius && mesh.CanWalk(position, waypoint))
-                    ledgeRun = -1;
-            }
-            else
+            var atExit = Math.Abs(remaining) <= ArrivalRadius;
+            // From the open side, a wide offset takes several steps to
+            // recover. Start aiming at the exit when normal slowing would
+            // bring the runner level with it and the diagonal is walkable.
+            if (!towardsRise && Math.Abs(offset) > 2 * ArrivalRadius &&
+                (atExit || CanSlowAtExit(bot, alongX, remaining)) && mesh.CanWalk(position, waypoint))
+                ledgeRun = -1;
+            else if (!atExit)
             {
                 // If the incoming stride ran towards the rise, aim just
                 // ahead on the centre line while there is room to recover.

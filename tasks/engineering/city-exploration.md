@@ -1511,6 +1511,14 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Fallboard · Frostwheel market turn and Cerulean Lift lamp
+
+Completed FROSTWHEEL-A2-100 on December 20. [Compare 16 photo pairs and 182 steps](../../game/verification/arda-worlds/fallboard/index.html). The old 5 ms gap to Typebar came from a late turn and a final update inside the arrival circle. Amber 2 now starts the last leg 139 ms earlier than Windlass, takes 34 ms longer on that stretch and finishes at 10,877 ms. [No visits slowed](../../game/verification/arda-worlds/fallboard/sweep/README.md) among 25,344 paired trials. The 60 Hz steering calculation rose from 80.718 to 82.004 µs per visit.
+
+[All 24 worlds](../../game/verification/arda-worlds/fallboard/checks/README.md) retained both teams’ routes, cover, lighting, target visibility, 22 walks and independent audio settings. The 20 Spindle Quay contacts in special tests remain for QUAY-C5-WALL40.
+
+Completed LIFT-RETURN-COST on December 20. The [three camera tests](../../game/verification/arda-worlds/fallboard/lamp/README.md) found no repeatable timing penalty from the 12 triangles. Keep the 8 mm strip. WebGL and Canvas matched all 61 samples each. Of 82 historic crossings, 76 depend on this strip alone and six also cross the south rail.
+
 ## Windlass · approach to the eastern stairs
 
 Completed QUAY-C5-APPROACH on December 20. [Compare 16 photo pairs and 221 steps](../../game/verification/arda-worlds/windlass/index.html). At step 204 C5 stays in motion while the projected stop clears the inside edge. A separate pace adjustment protects the stair turn. [Twelve crossings](../../game/verification/arda-worlds/windlass/traces/comparison.json) show the full 345 ms gain before the stairs. C5 arrived without contact in 20,839 ms, 195 ms behind the earlier run with two contacts.
@@ -1708,8 +1716,6 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| FROSTWHEEL-A2-100 | Bot navigation · QA | Trace the [one remaining Typebar delay](../../game/verification/arda-worlds/runout/sweep/comparison.json) at 100/63, phase 5. Account for 10,982 ms against 10,977 ms before changing steering. Preserve all 25,344 visits, both control clocks, C2 and the 75 mm circle. |
-| LIFT-RETURN-COST | Rendering · QA | Repeat the [lamp measurements](../../game/verification/arda-worlds/northreed/timing.json) with an identical-build control and the three approach views in both load orders. Northbound moved by +0.175 and +0.550 ms and the return by +0.175 and +0.425 ms. Keep all 61 narrow samples and the same 82 contacts. Separate thermal and load effects from the twelve extra triangles before changing geometry. |
 | QUAY-C5-WALL40 | Bot navigation · QA | Investigate the [20 remaining contacts](../../game/verification/arda-worlds/windlass/sweep/README.md) at wall 40. Compare the 100 ms clock with step 199 changed to 16 ms and the 99 ms clock with step 209 changed to 70 ms. Inspect the 124 slower cases. Keep the 20,839 ms finish, both stair walls clear and the 25,600 control visits. |
 | LIFT-GLASS-READ | Environment art · Gameplay QA | Group the [1,158 remaining unmarked segments](../../game/verification/arda-worlds/filigree/routes/README.md) by pane and first obstruction from each side. Test the most frequent gap with moving figures near C7/A2 at step 126. Preserve the already small target, all 224 nearby hits, the four existing markers and the signal before accepting more art. |
 | SALT-A1-RESTORE | Navigation · QA | [At update 103](../../game/verification/arda-worlds/leafpress/routes/README.md) predict whether lateral velocity will break clearance on the restored segment before update 114. Try it in the private replay only. Check both rates, all 640 schedules, first arrival and contacts. Keep the released entry cell. |

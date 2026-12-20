@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Երբ է A2-ը սկսում շրջվել · ARDA</title>
+<link rel="stylesheet" href="fallboard.css">
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="17" stroke="#87d3cd" fill="none" stroke-width="3"/>
+      <path d="M22 1V43M4 11L40 33M4 33L40 11" stroke="#e3f1eb" stroke-width="3"/>
+      <circle cx="22" cy="22" r="6" fill="#f4ba54"/>
+    </svg>
+    ARDA <span>Frostwheel</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=montreal">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <h1>Երբ է A2-ը սկսում շրջվել</h1>
+    <p>Բոտը նեղ հատվածում շարժվում է եզրից հեռու։ Նախկինում մինչև վերջ ուղիղ էր գնում, հետո հետ էր դառնում դեպի շրջադարձը։ Հիմա, երբ անկյուն տանող ուղին բաց է և արգելակելու տեղ կա, բոտն ավելի շուտ է թեքվում։</p>
+    <div class="facts">
+      <span><b>1</b> Նախկինում<strong>10,982 վ</strong></span>
+      <span><b>2</b> Հիմա<strong>10,877 վ</strong></span>
+      <span><b>3</b> Ժամանում<strong>105 մվ շուտ</strong></span>
+    </div>
+  </div>
+  <nav aria-label="Լուսանկարներ">
+    <label for="route">Քայլ
+      <select id="route">
+        <option>93 · Մուտք</option>
+        <option selected>153 · Առաջին ելք</option>
+        <option>155 · Ուղղության փոփոխություն</option>
+        <option>157 · Երկրորդ ելք</option>
+        <option>158 · Վերջին ուղիղը</option>
+        <option>269 · Նոր ժամանում</option>
+        <option>270 · Սահմանի ներսում</option>
+        <option>271 · Նախկին ժամանում</option>
+      </select>
+    </label>
+    <div class="buttons" role="group" aria-label="Նկարման եղանակը">
+      <button data-mode="webgl" aria-pressed="true">WebGL</button>
+      <button data-mode="canvas" aria-pressed="false">Canvas</button>
+    </div>
+  </nav>
+  <section class="pictures" aria-label="Նույն պահը խաղում">
+    <figure id="before"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նախկին երթուղին"></a>
+      <figcaption><b class="legend old">Նախկին</b><span class="stamp"></span></figcaption></figure>
+    <figure id="after"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նոր երթուղին"></a>
+      <figcaption><b class="legend new">Նոր</b><span class="stamp"></span></figcaption></figure>
+  </section>
+  <div class="framebar">
+    <div class="buttons">
+      <button id="prev" aria-label="Նախորդ զույգը">←</button>
+      <button id="next" aria-label="Հաջորդ զույգը">→</button>
+    </div>
+    <p id="stamp" aria-live="polite"></p>
+    <button id="zoom" aria-pressed="false">Խոշորացնել 2×</button>
+  </div>
+  <section class="diagram" id="turn">
+    <div class="planhead"><h2>Շարժումը վերևից</h2><strong id="coords"></strong></div>
+    <p>Կանաչ շրջանի շառավիղը 75 մմ է։ Սահիչով համեմատիր բոտերի դիրքերը նույն պահին։ 147-րդ քայլից նոր ուղին թեքվում է դեպի ելքը։</p>
+    <div class="maps"></div>
+    <div class="bar">
+      <button id="play">Դիտել դանդաղ</button>
+      <input type="range" id="frame" min="90" max="271" value="153" step="1" aria-label="Շարժման քայլ">
+      <button id="reset">Դեպի կադրը</button>
+    </div>
+    <p id="info" class="legend-note"></p>
+  </section>
+  <section class="results">
+    <h2>Որտեղից է առաջացել 105 մվ տարբերությունը</h2>
+    <p>Ժամանակները հաշվվում են մեկնարկից՝ միլիվայրկյաններով։ Սեղմիր ընդգծված թվին՝ համապատասխան քայլը գծագրում տեսնելու համար։</p>
+    <table>
+      <thead><tr><th>Տարբերակ</th><th>Մուտք</th><th>Ելք</th><th>Ժամանում</th></tr></thead>
+      <tbody>
+        <tr><th>Typebar</th><td>3 876</td><td>6 245</td><td>10 977</td></tr>
+        <tr><th>Նախկին</th><td><button data-t="91">3 661</button></td><td><button data-t="157">6 319</button></td><td><button data-t="271">10 982</button></td></tr>
+        <tr><th>Նոր</th><td><button data-t="91">3 661</button></td><td><button data-t="153">6 180</button></td><td><button data-t="269">10 877</button></td></tr>
+      </tbody>
+    </table>
+    <p>Մուտքն ու ելքը գրանցվում են քայլի սկզբին, իսկ ժամանումը՝ քայլի ավարտին։ Նոր տարբերակում A2-ը 139 մվ շուտ է հասնում ելքին։ Վերջին ուղիղ հատվածը տևում է 34 մվ ավելի։</p>
+    <p>25 344 փորձից 718-ն ավարտվեց ավելի շուտ, մնացածի ժամանակը չփոխվեց։ Մյուս թիմի C2 բոտի բոլոր 12 672 անցումները համընկան։</p>
+  </section>
+  <footer>
+    <a href="README.md">Ստուգումների արդյունքները</a>
+    <a href="../runout/index.html">Արգելակումը վերջնագծին ↗</a>
+    <a href="../windlass/index.html">Նավամատույցի աստիճանները ↗</a>
+  </footer>
+</main>
+<script src="traces/route.js"></script>
+<script src="views/frames.js"></script>
+<script src="fallboard.js"></script>
+</body>
+</html>

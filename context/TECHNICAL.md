@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Fallboard checks
+
+[Both local ports](../game/verification/arda-worlds/fallboard/release.json) served Fallboard with the same 24 sector revisions as Windlass. Use a fresh [Release build](../game/verification/arda-worlds/fallboard/README.md#starting-elsewhere), then run `python -B game/qa/fallboard_smoke.py --build .local-check/fallboard-repeat --url http://127.0.0.1:5081`. With no arguments the script checks archived evidence offline. Compare the actual movement records when checking the server version.
+
+[Amber 2](../game/verification/arda-worlds/fallboard/traces/comparison.json) first changes direction at step 147. The replay repeats 43, 2, 63, 3, 71, 36, 100 and 5 ms. Steps start at zero. Turns use the beginning of an update and arrivals include the final update. The reference times on 94/60, 99/54 and 100/63 are 10,993, 11,169 and 10,877 ms. The controls for Cyan 2 are 13,711, 13,673 and 13,566 ms.
+
+Verify [the lamp measurements](../game/verification/arda-worlds/fallboard/lamp/README.md) with `python -B game/qa/fallboard_lamp.py verify`. Use Pillow for image comparisons. A and B use the published geometry. C omits the strip in memory. Compare the three directions in both load orders. The 216 blocks gave a median paired difference of 0.000 ms, with a 0.750 ms median absolute difference between the identical controls.
+
 ### Windlass checks
 
 Both local player ports serve [Windlass](../game/verification/arda-worlds/windlass/release.json). The server changed while all 24 sector revisions stayed fixed. Run `python -B game/qa/windlass_smoke.py --build .local-check/windlass-repeat --url http://127.0.0.1:5081` after the [Release publish](../game/verification/arda-worlds/windlass/README.md#starting-elsewhere). All 483 C5 frames must match. The archive also verifies offline without arguments.
