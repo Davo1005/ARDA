@@ -1,3 +1,4 @@
+import {imprintFaces,imprintSites,imprintDuration} from "./imprint.js";
 import {withRegister} from "./register.js";
 import {gateReader,streetPress} from "./newsprint.js";
 import {broadsheetPosters,clockBroadcast,fitPressEquipment,pressMaterials,radioStudio} from "./hand-press.js";
@@ -143,6 +144,7 @@ const cityWithoutStreetDetail = {
   explorePlace:{name:"Feather Press",x:20.9,z:20.05,yaw:Math.atan2(19.45-20.9,12-20.05)},
   surfaceAtlas:{url:new URL("./finishes.png",import.meta.url).href},
   fitPressEquipment, gateReader, streetPress,
+  viewFaces:imprintFaces, imprintSites, imprintDuration,
   materials:{...materials,...pressMaterials,...houseFinishes,...bookExchangeMaterials,...inkMaterials}, meshes, instances: meshes.map(part=>instance(part.id,0,0,0)),
   lighting:{direction:[-.48,.80,.36],color:"#ffe8c9",ambient:"#c8d8e3"}
 };

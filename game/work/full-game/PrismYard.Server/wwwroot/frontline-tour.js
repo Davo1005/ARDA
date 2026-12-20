@@ -1149,6 +1149,22 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
       choices[miss]=[go("Retry",pick),go("Switch",start)];
       choices[found]=[go("See mark",code),go("Switch",start)];
     }
+    // Keep both poster routes and their numbering. The courier brings the
+    // portable press to the registration mark after the relay interruption.
+    const proof=(name,imprint,text)=>stop({name,imprint,x:end.x,y:end.y,z:end.z,yaw:end.yaw},text);
+    const choose=proof("Hand press","choose","The AI erased the sun. Which ink brings it back?");
+    const mint=proof("Mint leaf","mint","The leaf is mint. Find the sun on the ink tray.");
+    const red=proof("Red eye","red","Red is the relay’s eye. Look for the sun.");
+    const ready=proof("Gold ink","ready","Pull the brass handle to print the sun.");
+    const rolling=proof("Hand press","print","The roller lays down the gold ink.");
+    const printed=proof("Sunbird print","proof","Save a postcard. Pass the warning on.");
+    views[rolling].landing=printed;
+    choices[finish].push(go("Hand press",choose));
+    choices[choose]=[go("Mint",mint),go("Red",red),go("Gold",ready)];
+    choices[mint]=choices[red]=[go("Retry",choose),go("Mark",code),go("On air",finish)];
+    choices[ready]=[go("Pull",rolling),go("Ink",choose),go("On air",finish)];
+    choices[rolling]=[go("Show",printed),go("Ink",choose),go("On air",finish)];
+    choices[printed]=[go("Again",rolling),go("Ink",choose),go("On air",finish)];
     return {start:"Find the bird",views,choices};
   }
   if(world==="kiln-arcade"){

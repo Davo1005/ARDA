@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Imprint · Ink Junction hand press and the Coalclay departure
+
+The original broadcast still ends with the AI in control. A third action opens the courier’s press. The player can choose ink by a symbol, colour, number or tap, pull the handle and keep a postcard. The press uses camera-specific geometry in Explore. The two poster routes, cover, active-match image, current atlas and the saved house draft retain their original content. Only the draft manifest’s release reference follows the new scene file.
+
+The [van trial](../game/verification/arda-worlds/imprint/routes/README.md) showed a bot starting within the arrival tolerance but on the blocked side of the new path. An initial attempt checked every combined turn and altered other trips. We limited the sweep to a fresh plan that already satisfies its first cell. When that straight run is blocked the bot visits the next cell. It aims 37.5 mm into the clear side only if both segments pass the existing sweep. All team marks, player motion, grid cells, weapon rules and timeout values stay fixed. This adds CPU time and allocations on some new plans. Navigation owns the follow-up measurement.
+
+The [Book walk approach](../game/verification/arda-worlds/imprint/checks/README.md#book-walk-corner) is separate. The 15 cm offset is a tested proposal. The current driver needed an extra step east in both releases. Keep the rail and adjust guidance first.
+
 ### Clasp · The potters’ van
 
 The two unexplained stops from Sunplume were at the grille. Local +X faces negative world Z after rotation. A test of both ends also found gaps near the rear window and just above the steel sill. We attached a tile chest made from a discarded AI housing to the windscreen and wrapped the sill at both ends. Only Coalclay’s [kiln equipment](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/gyumri/kiln-rescue.js) and two current atlas photographs changed in the game.

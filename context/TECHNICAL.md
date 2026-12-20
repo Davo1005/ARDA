@@ -27,6 +27,33 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Imprint checks
+
+Use the [two-package setup](#pinwheel-checks) with Clasp (`8df0033e`) at `$oldUrl` and Imprint at `$url`, using separate data directories. Use the .NET 10 SDK, Node, PowerShell, [Chrome](#glint-checks) and Python with Playwright, Pillow and NumPy. The first block works from a checkout without a server.
+
+```powershell
+$proof = 'game/verification/arda-worlds/imprint'
+$review = '.local-check/imprint-review'
+python -B -X utf8 tools/run_local.py --check-drafts
+python -B -X utf8 game/qa/imprint_nav.py verify "$proof/routes"
+python -B -X utf8 game/qa/imprint_tour.py "$proof/story"
+python -B -X utf8 game/qa/imprint_viewer.py "$review/gallery"
+```
+
+Use [the native ping suite](../game/verification/arda-worlds/imprint/routes/README.md#repeat) and [both-build regression](../game/verification/arda-worlds/imprint/checks/README.md#reproduce). With both releases running, compare the original two approaches and the new print. Run the last timing command with other GPU tasks idle.
+
+```powershell
+python -B -X utf8 game/qa/register_tour_check.py $oldUrl "$review/before"
+python -B -X utf8 game/qa/register_tour_check.py $url "$review/after"
+python -B -X utf8 game/qa/imprint_tour.py "$review/story" --url $url
+python -B -X utf8 game/qa/imprint_film.py $oldUrl $url "$review/film"
+python -B -X utf8 game/qa/imprint_replay.py $oldUrl $url "$review/walk"
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/clasp/atlas.json "$review/atlas" melbourne
+python -B -X utf8 game/qa/imprint_cost.py $url "$review/film/cost.json"
+```
+
+The [release](../game/verification/arda-worlds/imprint/release.json) identifies the four browser assets and the source of the server change. Check the BotRoute.cs SHA-256 separately from map revisions. The [viewer](../game/verification/arda-worlds/imprint/index.html) uses a copy of the original PNG in postcard.js because Chrome can open local PNG links as separate origins. The viewer check verifies the copy or refreshes it from the archived postcard with `--refresh`. The [C2 view](../game/verification/arda-worlds/imprint/walk/walk.json) uses the archived south-approach samples at each indicated server tick.
+
 ### Clasp checks
 
 Use the [two-package setup](#pinwheel-checks) with Sunplume (`96e5f471`) at `$oldUrl` and Clasp at `$url`. Keep separate data directories. Use [the Chrome setup](#glint-checks) with Python, Pillow, NumPy, Playwright, Node, PowerShell and the .NET 10 SDK. From the repository root check the archived room records and [offline viewer](../game/verification/arda-worlds/clasp/index.html) first.

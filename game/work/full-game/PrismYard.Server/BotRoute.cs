@@ -10,6 +10,8 @@ internal sealed class BotRoute
         now >= retryAfter && (destination is null || destination.Value.Distance(goal) > 1);
 
     private BotPoint? destination;
+    private BotPoint? turnTarget;
+    private bool reuseAnchor;
     private BotPoint progressPosition;
     private TimeSpan progressAt;
     private TimeSpan retryAfter;
@@ -19,7 +21,9 @@ internal sealed class BotRoute
     {
         Cells = mesh.Plan(position, goal, busy, avoid);
         destination = Cells.Count == 0 ? null : goal;
+        turnTarget = null;
         Cursor = 0;
+        reuseAnchor = Cells.Count > 2 && position.Distance(mesh.Point(Cells[0])) < ArrivalRadius;
         progressAt = now;
         progressPosition = position;
         retryAfter = now + TimeSpan.FromMilliseconds(400);
@@ -31,11 +35,29 @@ internal sealed class BotRoute
         var position = BotPoint.At(bot);
         while (Cursor < Cells.Count && position.Distance(mesh.Point(Cells[Cursor])) < ArrivalRadius)
         {
+            turnTarget = null;
             Cursor++;
             if (Cursor == Cells.Count) break;
-            // Combine straight runs, stopping accurately at every corner.
+            // A fresh destination can reuse the previous stop's anchor.
+            // The bot never walks onto that cell before combining the run.
+            var first = Cursor;
             var step = Cells[Cursor] - Cells[Cursor - 1];
             while (Cursor + 1 < Cells.Count && Cells[Cursor + 1] - Cells[Cursor] == step) Cursor++;
+            if (!reuseAnchor || first != 1 || Cursor == first) continue;
+            var end = mesh.Point(Cells[Cursor]);
+            // The mesh links cardinal neighbours only. A row step is ±1.
+            var alongX = Math.Abs(step) == 1;
+            var offset = alongX ? end.Z - position.Z : end.X - position.X;
+            if (offset == 0 || mesh.CanWalk(position, end)) continue;
+
+            // Take the first step on the clear side, still inside that cell's
+            // arrival tolerance. Leave both the grid and the final goal intact.
+            Cursor = first;
+            var next = mesh.Point(Cells[first]);
+            var margin = Math.CopySign(ArrivalRadius / 2, offset);
+            var safe = alongX ? next with { Z = next.Z + margin } : next with { X = next.X + margin };
+            if (mesh.CanWalk(position, safe) && mesh.CanWalk(safe, end))
+                turnTarget = safe;
         }
         if (Cursor >= Cells.Count)
         {
@@ -56,7 +78,7 @@ internal sealed class BotRoute
             bot.SetInput(0, 0, facing ?? bot.Yaw);
             return;
         }
-        var waypoint = mesh.Point(Cells[Cursor]);
+        var waypoint = turnTarget ?? mesh.Point(Cells[Cursor]);
         var movementYaw = Math.Atan2(waypoint.X - bot.X, waypoint.Z - bot.Z);
         var yaw = facing ?? movementYaw;
         var speed = Math.Clamp(position.Distance(waypoint) / .95, .15, 1);

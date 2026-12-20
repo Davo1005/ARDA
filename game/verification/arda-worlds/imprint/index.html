@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imprint · Տպարանի վերջին թերթը</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#13293c;--teal:#08625e;--leaf:#73e2be;--red:#cf3e25;--gold:#ffc85c;--paper:#fcf5e5;--rule:#b9b4a6}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1230px;margin:auto;padding:0 clamp(12px,3.4vw,44px) 35px}
+header,nav,.links,.flex,footer,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.flex{justify-content:space-between}
+header{padding:21px 0 14px;border-bottom:4px double var(--ink)}
+nav{font-size:.91rem}
+a{color:var(--teal);text-underline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.18;text-wrap:balance}
+h1{font-size:clamp(1.88rem,4vw,3.1rem);letter-spacing:-.033em}
+h2{font-size:clamp(1.39rem,3.3vw,2.25rem);letter-spacing:-.02em}
+h3{font-size:1.3rem}
+.mast{font-weight:800;letter-spacing:.18em}
+.target{width:29px;height:29px;border:2px solid var(--ink);border-radius:50%;background:conic-gradient(var(--leaf) 0 25%,var(--gold) 25% 50%,var(--red) 50% 75%,var(--paper) 75%);position:relative}
+.target:after,.target:before{content:"";position:absolute;inset:12px -6px auto;height:2px;background:var(--ink)}
+.target:after{transform:rotate(90deg)}
+section{padding:26px 0 30px;border-bottom:1px solid var(--ink)}
+.eyebrow{font-size:.82rem;letter-spacing:.11em;font-weight:800;color:#ab3525}
+.title{margin:0 0 16px}
+.lede{margin:10px 0 18px;max-width:76ch}
+.workshop{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(240px,1fr);gap:12px;align-items:stretch}
+.art,.pic{position:relative;overflow:hidden;background:var(--ink)}
+.art{align-self:center}
+.art img,.pic img,.pair img{display:block;aspect-ratio:16/9;width:100%;height:auto;object-fit:cover}
+aside{padding:clamp(15px,2vw,26px);background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:12px}
+#stage{color:var(--gold);letter-spacing:.12em;font-weight:bold;font-size:.82rem}
+button,select,.link{cursor:pointer;font:inherit;padding:9px 13px;border-radius:5px;border:1px solid #9a9d93;background:#fffaf1;color:var(--ink);min-height:44px;text-decoration:none}
+button:hover,.link:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+:focus-visible{outline:3px solid #ec663f;outline-offset:2px}
+.cta{background:var(--teal);color:white;border-color:transparent;font-weight:600}
+.inks{display:flex;flex-wrap:wrap;gap:6px}
+.inks button{display:flex;align-items:center;text-align:left;gap:9px;min-height:44px;flex:1 1 100%;background:#203d50;border-color:#527082;color:white}
+.inks button:hover{background:#2c516a}
+i{width:20px;height:20px;display:inline-block;border:1px solid #fcecca;flex-shrink:0}
+.inks button:nth-child(1) i{background:var(--leaf);border-radius:100% 0}
+.inks button:nth-child(2) i{background:#ff6247;transform:rotate(45deg) scale(.76)}
+.inks button:nth-child(3) i{background:var(--gold);border-radius:50%}
+.hotspot{position:absolute;top:65%;width:23%;height:23%;background:transparent;border:0;border-radius:50%;min-height:0}
+.hotspot:hover,.hotspot:focus-visible{box-shadow:0 0 0 3px var(--paper)}
+#h0{left:14%}#h1{left:38.5%}#h2{left:63%}
+#arm{top:20%;left:74%;width:16%;height:23%}
+#primary,#save{background:var(--gold);color:#142c3a;border:0;font-weight:700;text-align:center}
+#reset{border:1px solid #81a2ae;background:transparent;color:var(--paper)}
+#keys{font-size:.85rem;color:#d1e4e2}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+figcaption{padding:6px 0;font-size:.93rem;font-weight:650}
+.controls{padding:12px 0 2px;gap:8px}
+input[type=range]{flex:1;min-width:80px;accent-color:var(--teal);height:26px}
+output{font-variant-numeric:tabular-nums;font-weight:bold;min-width:70px}
+#view{max-width:100%}
+.small{font-size:.91rem;color:#3a5058}
+footer{font-size:.92rem;padding-top:20px}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ .workshop{grid-template-columns:1fr;gap:0}
+ .inks button{flex:1 0 auto;justify-content:center}
+ .pair{grid-template-columns:1fr}
+ aside{padding:17px;gap:9px}
+ nav{font-size:.85rem;gap:9px}
+ .pair .pic{max-width:100%}
+}
+@media(max-width:540px){
+ header{padding:14px 0}
+ section{padding:20px 0}
+ .inks button{padding:8px}
+ .controls{gap:5px}
+ .controls button{padding:8px;min-width:39px}
+ .small{font-size:.84rem}
+ .links{gap:9px}
+ #keys{display:none}
+}
+</style>
+<main>
+<header>
+ <div class="links mast"><span class="target"></span> ARDA / IMPRINT</div>
+ <nav><a href="#photos">Լուսանկարներ</a><a href="#van">Բոտի երթուղին</a><a href="http://127.0.0.1:5081/?world=melbourne" class="link cta">Բացել խաղը ↗</a></nav>
+</header>
+<section id="studio">
+ <div class="title"><div class="eyebrow">01 &nbsp; / &nbsp; INK JUNCTION</div><h1>Տպարանի վերջին թերթը</h1></div>
+ <p class="lede">ԱԲ-ն վերահսկում է ռադիոաշտարակը։ Սուրհանդակը փրկել է նախազգուշացման մի օրինակ, բայց արևն անհետացել է։ Վերականգնիր թերթը ձեռքի մամլիչով։</p>
+ <div class="workshop">
+  <div class="art">
+   <img id="press" src="film/choose.webp" alt="Տպագրական մամլիչը, թռչնի ուրվագիծը և երեք ներկամանները">
+   <button class="hotspot" id="h0" aria-label="Ընտրել տերևը"></button><button class="hotspot" id="h1" aria-label="Ընտրել աչքը"></button><button class="hotspot" id="h2" aria-label="Ընտրել արևը"></button>
+   <button class="hotspot" id="arm" aria-label="Քաշել մամլիչի լծակը" hidden></button>
+  </div>
+  <aside>
+   <div id="stage">01 / 03</div>
+   <h3 id="prompt" aria-live="polite">Ո՞ր ներկն է պակասում։</h3>
+   <p id="hint">Նայիր թերթի կենտրոնին և ընտրիր նույն նշանով ներկամանը։</p>
+   <div class="inks" id="inks"><button><i></i>Կանաչ</button><button><i></i>Կարմիր</button><button><i></i>Ոսկեգույն</button></div>
+   <a class="link" id="save" href="story/webgl-1120-motion-proof.png" download="ARDA-Imprint.png" hidden>Պահել բացիկը ↓</a>
+   <button id="primary" hidden></button><button id="reset" hidden>Ընտրել ուրիշ ներկ</button>
+   <p id="keys">Կարող ես սեղմել նաև 1, 2 կամ 3։</p>
+  </aside>
+ </div>
+</section>
+<section id="photos">
+ <div class="eyebrow">02 &nbsp; / &nbsp; INK JUNCTION</div>
+ <div class="flex"><h2>Նույն դիտակետից</h2>
+ <select id="view" aria-label="Ընտրել դիտակետը">
+ <option value="proof">Տպված թերթը</option><option value="ready">Ոսկեգույն ներկը</option><option value="roller">Գլանի ընթացքը</option><option value="lift">Թերթի բարձրացումը</option>
+ <option value="bench">Պահարանն առանց մամլիչի</option><option value="south">Հարավային պաստառը</option><option value="north">Հյուսիսային պաստառը</option><option value="mark">Չորս գույների նշանը</option><option value="tower">Ռադիոաշտարակը</option><option value="lane">Սուրհանդակի փողոցը</option>
+ </select></div>
+ <div class="pair">
+ <figure><div class="pic"><img id="before" src="film/before-bench.webp" alt="Նախորդ տարբերակի դիտակետը"></div><figcaption>Մինչև · Clasp</figcaption></figure>
+ <figure><div class="pic"><img id="after" src="film/proof.webp" alt="Նոր տարբերակի դիտակետը"></div><figcaption>Հետո · Imprint</figcaption></figure>
+ </div>
+ <p class="small" id="caption"></p>
+</section>
+<section id="van">
+ <div class="eyebrow">03 &nbsp; / &nbsp; COALCLAY</div>
+ <h2>Շրջադարձն առանց դադարի</h2>
+ <p class="lede">Թիմակիցը նշել է նույն կետը։ Նախկինում C2 բոտը դիպչում էր մեքենայի անկյանը։ Այժմ այն առաջին քայլով ուղղում է դիրքն ու անցնում եզրով։ Երկու կադրերում նշումից հետո նույնքան ժամանակ է անցել։</p>
+ <div class="controls">
+   <button id="prev" aria-label="Նախորդ պահը">←</button><input id="moment" aria-label="Նշումից հետո անցած ժամանակը" type="range" min="0" max="5" value="3"><button id="next" aria-label="Հաջորդ պահը">→</button>
+   <output for="moment" id="seconds">1,40 վ</output>
+ </div>
+ <div class="pair">
+ <figure><div class="pic"><img id="oldWalk" src="walk/before-328.webp" alt="Բոտի հին երթուղին"></div><figcaption>Մինչև · 2,70 վ</figcaption></figure>
+ <figure><div class="pic"><img id="newWalk" src="walk/after-328.webp" alt="Բոտի նոր երթուղին"></div><figcaption>Հետո · 1,40 վ</figcaption></figure>
+ </div>
+ <p id="walkText" aria-live="polite"></p>
+ <p class="small">Կադրերը վերակառուցվել են խաղի շարժիչով՝ ըստ սերվերի գրանցած դիրքերի։ Երկու տարբերակներում էլ չափել ենք մեքենայի մյուս կողմում նույն գիծն անցնելու ժամանակը։</p>
+</section>
+<footer>
+ <div class="links"><a href="README.md">Չափումները</a><a href="../clasp/index.html">Մեքենայի կառուցվածքը</a></div>
+ <a href="../sunplume/index.html">Բրուտների կորած փետուրը ↗</a>
+</footer>
+</main>
+<script src="postcard.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const copy={
+ choose:['01','Ո՞ր ներկն է պակասում։','Նայիր թերթի կենտրոնին և ընտրիր նույն նշանով ներկամանը։'],
+ mint:['01','Տերևի գույնն արդեն կա։','Գտիր արևի նշանով ներկամանը։','Կրկին փորձել'],
+ red:['01','Աչքը ռադիոաշտարակի նշանն է։','Ընտրիր թռչնի հետևի արևի գույնը։','Կրկին փորձել'],
+ ready:['02','Չորրորդ գույնը պատրաստ է։','Քաշիր աջ կողմի լծակը կամ սեղմիր կոճակը։','Քաշել լծակը'],
+ print:['02','Գլանը ծածկում է թերթը։','Տպվում է ոսկեգույն շերտը։','Բացել թերթը'],
+ proof:['03','Թռչունն անցավ արգելքի միջով։','Տպված նախազգուշացումը պատրաստ է։ Պահիր բացիկը։','Նորից տպել']
+};
+let current='choose',pending,version=0;
+function show(stage){
+  clearTimeout(pending);
+  if(stage==='print'&&reduced.matches)stage='proof';
+  current=stage;
+  const press=$('press'),[num,title,description,label]=copy[stage];
+  press.onload=null;
+  if(stage==='print'){
+    press.onload=()=>{if(current==='print')pending=setTimeout(()=>show('proof'),4780)};
+    press.src='film/imprint.webp?run='+ ++version;
+  }else press.src='film/'+stage+'.webp';
+  press.alt=title;
+  $('stage').textContent=num+' / 03';
+  $('prompt').textContent=title;$('hint').textContent=description;
+  $('inks').hidden=$('keys').hidden=stage!=='choose';
+  $('primary').hidden=!label;$('primary').textContent=label||'';
+  $('save').hidden=stage!=='proof';
+  $('reset').hidden=num==='01';
+  $('arm').hidden=stage!=='ready';
+  for(const i of [0,1,2])$('h'+i).hidden=stage!=='choose';
+}
+for(const [i,button] of [...$('inks').children].entries()){
+  button.onclick=$('h'+i).onclick=()=>show(['mint','red','ready'][i]);
+}
+$('arm').onclick=()=>show('print');
+$('primary').onclick=()=>show(({ready:'print',print:'proof',proof:'print'})[current]||'choose');
+$('reset').onclick=()=>show('choose');
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.matches('select,input'))return;
+  if(current==='choose'&&/^[123]$/.test(e.key))$('h'+(Number(e.key)-1)).click();
+  else if(e.key==='1'&&current!=='choose')$('primary').click();
+});
+reduced.addEventListener('change',()=>{if(current==='print'&&reduced.matches)show('proof')});
+function picture(){
+  const key=$('view').value,event=['proof','ready','roller','lift'].includes(key);
+  $('before').src='film/before-'+(event?'bench':key)+'.webp';
+  $('after').src='film/'+(event?key:'after-'+key)+'.webp';
+  $('caption').textContent=event?'Մամլիչը երևում է պատմության այս հատվածում։ Խաղի ընթացքում միջանցքն ազատ է։':
+   'Այս դիտակետի երկու կադրերը համընկնում են։ Պատմության սկզբնական երթուղին պահպանվել է։';
+}
+$('view').onchange=picture;
+const frames=[300,311,318,328,340,354];
+const moments=['C2-ը ստացավ թիմակցի նշանը։','Նախկին դիրքը հասավ մեքենայի անկյանը։ Նոր երթուղին մի փոքր ավելի լայն է։',
+ 'C2-ն անցնում է մեքենայի կողքով։ Հին տարբերակում դեռ սպասում է։','Նոր երթուղով բոտն արդեն անցել է ստուգման գիծը։',
+ 'Նախկին տարբերակում բոտը կրկին շարժվում է։','Երկու տարբերակներում էլ բոտն անցել է գիծը։ Տարբերությունը 1,30 վայրկյան է։'];
+function seek(value){
+  const i=Math.max(0,Math.min(5,Number(value))),tick=frames[i];
+  $('moment').value=i;
+  $('seconds').textContent=((tick-300)/20).toFixed(2).replace('.',',')+' վ';
+  $('walkText').textContent=moments[i];
+  $('oldWalk').src='walk/before-'+tick+'.webp';$('newWalk').src='walk/after-'+tick+'.webp';
+  $('prev').disabled=i===0;$('next').disabled=i===frames.length-1;
+}
+$('moment').oninput=e=>seek(e.target.value);
+$('prev').onclick=()=>seek(Number($('moment').value)-1);
+$('next').onclick=()=>seek(Number($('moment').value)+1);
+picture();seek(3);show('choose');
+</script>
+</html>

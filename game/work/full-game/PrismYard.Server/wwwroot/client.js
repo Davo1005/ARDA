@@ -492,7 +492,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const dial=progress?.departure?.destination;
       inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback));
       const seedChoices=dial?.survey && ["water","packets","harvest"].includes(dial.survey);
-      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!dial?.glaze || dial?.kiln==="fired" && !dial.overview || progress?.onTrail && world==="yerevan" && progress.storyStep>=9 || !!seedChoices || !!dial?.seedPocket ||
+      const options=storyOptions(currentStory(progress),progress);
+      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!dial?.glaze ||
+        (world==="melbourne" && options.length===3) || dial?.kiln==="fired" && !dial.overview || progress?.onTrail && world==="yerevan" && progress.storyStep>=9 || !!seedChoices || !!dial?.seedPocket ||
         (followingStory && ["cinder-library","reedline-conservatory","cloudbell-conservatory"].includes(world)));
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
@@ -503,7 +505,6 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(notes?.[i])mark.dataset.beat=notes[i];
         else delete mark.dataset.beat;
       });
-      const options=storyOptions(currentStory(progress),progress);
       threadVisit.hidden=!trail || !!progress && (progress.atHall || progress.onTrail || progress.storyStep!==story.views.length-1);
       const showHall=world==="opal-viaduct" && !progress || progress?.onTrail && progress.storyStep===trail.views.length-1;
       hallVisit.hidden=!hall || !showHall;
@@ -698,6 +699,20 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       if(detail?.waxwing){
         view={...view,waxwing:{stage:detail.waxwing,still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
+      }
+      if(detail?.imprint){
+        const trip=current.frontline;
+        const elapsed=Math.max(0,now-trip.departure.started);
+        const {imprintSites,imprintDuration}=inspectionArena.scene;
+        if(detail.landing!=null && (motionPreference.matches || elapsed>=imprintDuration)){
+          const step=detail.landing;
+          detail=story.views[step];
+          setTour({...trip,storyStep:step,departure:{...trip.departure,destination:detail}});
+          arrivalText.textContent=detail.arrivalClue;
+        }
+        view={...view,imprint:{stage:detail.imprint,elapsed,still:motionPreference.matches}};
+        if(pose.x===detail.x && pose.z===detail.z)
+          choiceView={view,sites:imprintSites[detail.imprint]??[],radius:.15,stop:detail};
       }
       if(detail?.glaze){
         const elapsed=Math.max(0,now-current.frontline.departure.started);
