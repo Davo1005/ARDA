@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Sunplume · A feather on the potters’ tile
+
+After firing the right kiln, the player can use the jar’s three copper stitches to mend a hoopoe tile. The AI shutters, feather and wing move only during inspection. The player can return to the jar, the two cold doors or the lit kiln. Reduced motion goes straight to the same finished picture. There is no new sound. On a 320 × 568 emulated viewport the third choice costs 10.78 CSS pixels of the lit view. All previous actions remain reachable.
+
+The [rack](../game/verification/arda-worlds/sunplume/routes/README.md) sits outside the walkable boundary. The camera is on the playable side at X −25.322, Z −19.025, yaw 4.023461. A bowl and feather at the gatehouse bridge the gap where neither landmark is visible. We raised both signs by 16 cm, leaving the bottom at Y 1.29. At the lower height the art would cross eight successful shots and 452 of 936 grazing lines. The final height clears all of them. Neither shot logic nor movement changed.
+
+Two blocked shots at the back of the jar van still have no matching surface in either build. Both teams’ extra scripted bot route also needed a replan each way. Moving two test goals 35 cm cleared the delays. Check the live destinations before deciding whether the game needs a navigation change. [Sunplume results](../game/verification/arda-worlds/sunplume/README.md) include both run orders for frame timings.
+
 ### Detent · First use of a loadout
 
 A fresh replay of the Salt Archive match first draws an Amber Fitter with slot 18 at frame 58, a Cyan Fitter with slot 18 at 78 and a Cyan Fitter with slot 33 at 83. These are the only three new character buffers after warm-up. A player can change equipment before entering view. At 58 a wall hides the actor even though the renderer admitted it.

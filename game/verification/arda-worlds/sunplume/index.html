@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunplume · Հոպոպի կորած փետուրը</title>
+<style>
+:root{--sea:#125865;--ink:#1a3040;--clay:#9e402a;--pale:#fff6e7;--gold:#ffc960;--line:#d2c6a8}
+*{box-sizing:border-box}
+body{background:var(--pale);color:var(--ink);margin:0;font:16px/1.62 "Segoe UI",sans-serif}
+main{max-width:1184px;padding:0 clamp(12px,3vw,40px);margin:auto}
+header,nav,footer,.row,.links{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+footer{padding:18px 0;border-top:1px solid var(--line);margin-top:22px}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.1em;font:bold 15px Consolas,monospace}
+h1,h2{font-family:Sylfaen,Georgia,serif;font-weight:500;line-height:1.24;text-wrap:balance}
+h1{font-size:clamp(29px,4.2vw,54px);margin:25px 0 16px}
+h2{font-size:clamp(22px,2.3vw,30px);margin:8px 0}
+button,a,select,input,summary{cursor:pointer;touch-action:manipulation}
+button,select{padding:7px 13px;border:1px solid #91886e;background:transparent;color:inherit;font:inherit;font-size:15px;min-height:44px;border-radius:8px}
+button:hover,select:hover{border-color:var(--sea);background:#ede6d2}
+button[aria-pressed=true],button.primary{background:var(--sea);border-color:var(--sea);color:white}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b55532;outline-offset:3px}
+a{color:var(--sea);text-underline-offset:4px}
+img{display:block;max-width:100%;width:100%;height:auto}
+p{margin:8px 0 15px}
+small,.tip{font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,2.33fr) minmax(270px,1fr);gap:22px;align-items:start}
+.scene{overflow:hidden;position:relative;border-radius:13px;background:#0f2731;aspect-ratio:16/9}
+.spot{position:absolute;transform:translate(-50%,-50%);background:transparent;padding:0;border:2px solid transparent;min-width:43px;border-radius:50%}
+.spot:hover{background:#ffce5c1a;border-color:var(--gold)}
+#lock{left:50%;top:48%;width:23%;height:38%}
+.quill{top:79%;width:23%;height:19%;border-radius:8px}
+#left{left:26%}#middle{left:50%}#right{left:74%}
+aside select{width:100%;background:#173f51;color:#fff;border-color:#7aa3a8;margin:12px 0}
+aside select:hover{background:#17485d}#strip{margin-bottom:8px}
+#picks button{padding:7px 4px}#picks{gap:5px}
+#preview{margin:17px 0 0;font-size:14px}#gallery button{flex:1}
+#gallery{margin:13px 0}
+@media(max-width:520px){#gallery{display:grid;grid-template-columns:1fr 1fr}}
+#picks2{margin:14px 0;gap:6px}
+#picks2 button{flex:1}
+aside{background:#0f3144;border-radius:14px;padding:22px;color:#faf4e5}
+aside button{border-color:#83a7ae}
+aside button:hover{background:#184356;border-color:#f5d284}
+aside button.primary{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+aside nav{margin-top:16px}
+aside nav button{flex:1}
+.eyebrow{font:bold 14px/1.4 Consolas,monospace;letter-spacing:.12em;color:var(--gold)}
+
+
+
+#status{min-height:80px}
+#legend,#instruction{display:block;color:#c3d7df}
+#restart{margin-top:10px;width:100%}
+summary{padding:9px 0;min-height:44px;font-weight:bold;color:var(--sea)}
+#path .grid{margin-top:17px}
+#path p{max-width:80ch}
+#split img{position:absolute;inset:0}
+#new{clip-path:inset(0 0 0 var(--cut))}
+#bar{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;background:var(--gold);transform:translateX(-50%);pointer-events:none}
+#bar::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-content:center;font-size:23px;width:36px;height:36px;border-radius:50%;color:#172732;background:var(--gold)}
+#split{--cut:28%;touch-action:pan-y;cursor:ew-resize}
+#slider{flex:1;min-width:90px;accent-color:var(--sea);height:42px;margin:0}
+#strip{margin-top:11px;flex-wrap:nowrap}
+#strip button{flex:1}
+#point{max-width:100%;width:100%;font-weight:600;margin:2px 0 13px}
+#options{justify-content:space-between}
+#metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#metrics div{background:#1e485a;padding:11px;border-radius:8px}
+#metrics b{font:600 24px/1.2 Consolas,monospace;color:#ffd486;display:block}
+#legend{margin:14px 0}
+#detail{margin:12px 0 0;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:100%;gap:10px}header nav{width:100%;order:3}nav button{flex:1}aside{padding:18px}#status{min-height:0}#options nav{flex:1;min-width:251px}}
+@media(max-width:520px){header{padding:11px 0}.brand{font-size:13px;gap:7px}.brand svg{width:38px;height:38px}h1{margin:19px 0 14px}button,select{font-size:14px;padding:7px}#picks2{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 0}#strip{gap:6px}.tip{font-size:13px}.grid{gap:12px}#metrics div{padding:9px}footer{font-size:14px}}
+</style>
+<main>
+<header>
+<div class="brand">
+<svg width="46" height="46" viewBox="0 0 56 56" aria-hidden="true">
+<rect width="56" height="56" rx="12" fill="#0f3144"/>
+<g fill="#ffb552" stroke="#cc6532" stroke-width="1.3"><path id="plume" d="M28 37l-4-17 4-13 4 13z"/>
+<use href="#plume" transform="rotate(-39 28 37)"/><use href="#plume" transform="rotate(39 28 37)"/></g>
+<circle cx="28" cy="40" r="5" fill="none" stroke="#ffdb86" stroke-width="3.5"/></svg>
+ARDA / SUNPLUME</div>
+<nav id="tabs"><button data-id="shop">Սալիկը</button><button data-id="path">Երթուղին</button></nav>
+<a href="http://127.0.0.1:5081/?world=gyumri">Խաղալ ↗</a>
+</header>
+<section id="shop">
+<h1>Հոպոպի կորած փետուրը</h1>
+<div class="grid">
+<div>
+<div class="scene">
+<img id="photo" src="film/seal.webp" width="960" height="540" alt="Փակ դռնակները">
+<button id="lock" class="spot" aria-label="Բացել դռնակները"></button>
+<button id="left" class="spot quill" aria-label="Ձախ փետուրը" hidden></button>
+<button id="middle" class="spot quill" aria-label="Միջին փետուրը" hidden></button>
+<button id="right" class="spot quill" aria-label="Աջ փետուրը" hidden></button>
+</div>
+<nav id="gallery"><button data-id="before-jar">Կուժը</button><button data-id="before-rack">Դարակը</button><button data-id="seal">Դռնակները</button><button data-id="whole">Սալիկը</button></nav>
+<details><summary>Ինչպես խաղալ Coalclay-ում</summary>
+<p>Ընտրիր <b>Skip trailer → Explore world → Light a kiln → Find key → Trace power → Follow reel → Feather → Right kiln → Turn key → Tile</b>։</p>
+<p>Հպվիր կարմիր աչքին կամ սեղմիր <b>Open</b>։ Ընտրիր փետուրը հպումով կամ <b>1</b>, <b>2</b>, <b>3</b> ստեղներով։ Կրկին փորձելու համար ընտրիր <b>Retry</b>։ Ավարտելուց հետո <b>Save postcard</b>-ով պահիր սալիկը։</p></details>
+</div>
+<aside>
+<span class="eyebrow">COALCLAY</span>
+<div aria-live="polite"><h2 id="title"></h2><p id="status"></p></div>
+<nav id="picks"></nav>
+<nav><button id="film">▶ Դիտել ամբողջը</button><button id="restart">Սկզբից</button></nav>
+<p id="preview"><small id="instruction">Կարող ես հպվել նաև հենց նկարին։</small></p>
+</aside></div></section>
+<section id="path" hidden>
+<h1>Ոսկե թասից մինչև դարակ</h1>
+<p>Թեքահարթակից թասը երևում է պատուհանների վերևում։ Իջնելիս այն ծածկվում է, իսկ փետուրը դեռ հեռու է։ Նոր սլաքները հուշում են շրջադարձը երկու կողմից։ Քաշիր բաժանարարը՝ նույն վայրը համեմատելու համար։</p>
+<div class="row" id="options">
+<nav id="pose"><button data-id="s">Կանգնած</button><button data-id="c">Կքանստած</button></nav>
+<nav id="zoom"><button data-id="1x">1×</button><button data-id="2x">2×</button></nav>
+</div>
+<div class="grid"><div>
+<select aria-label="Դիտակետ" id="point"></select>
+<div class="scene" id="split"><img id="old" width="640" height="360" alt="Մինչև փոփոխությունը"><img id="new" width="640" height="360" alt="Նոր նշաններով"><div id="bar"></div></div>
+<div id="strip" class="row"><button id="before">Մինչև</button><input aria-label="Բաժանարար" type="range" min="0" max="100" value="28" id="slider"><button id="after">Հետո</button></div>
+<nav class="rail"><button id="back">← Նախորդ</button><button id="next">Հաջորդ →</button></nav>
+</div>
+<aside aria-live="polite"><span class="eyebrow" id="where"></span>
+<select id="object" aria-label="Չափվող նշանը"><option value="yard">Դեպի դարակ</option><option value="ramp">Դեպի թեքահարթակ</option><option value="bowl">Ոսկե թաս</option><option value="key">Բանալին ամբողջությամբ</option><option value="copper">Միայն պղինձը</option></select>
+<p id="readout"></p>
+<div id="metrics"><div>Մինչև<b id="n0"></b></div><div>Հետո<b id="n1"></b></div></div>
+<small id="legend">Քանի պիքսելի գույնն է փոխվում, երբ ընտրված նշանը հանում ենք կադրից։ Հաշվում ենք 32 կամ ավելի միավորի տարբերությունը գոնե մեկ գունային ալիքով։</small>
+<p id="detail"></p>
+</aside></div></section>
+<footer><a href="story/webgl-1120-motion-tile.png">Բացել բացիկը</a><a href="film/sunplume.webp">Դիտել շարժումը</a><a href="README.md">Ստուգումներ</a></footer>
+</main>
+<script src="frames.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const scenes={
+ 'before-jar':['Երեք պղնձե կար','Նայիր սպիտակ կուժի հոպոպին։ Պոչի փետուրը պահում են երեք կարերը։',['Դեպի դարակ','before-rack']],
+ 'before-rack':['Երեք փետուր','Բրուտները փետուրների տեսքով բանալի են թողել դարակին։ Բանալին բացում է աջ վառարանը։',['Բացել պահարանը','seal']],
+ seal:['Բացիր դռնակները','ԱԲ-ն խլել էր վառարանների հոսանքը։ Բրուտներին հաջողվեց թրծել մեկ սալիկ։ Հպվիր կարմիր աչքին, որ տեսնես այն։',['Բացել','choose']],
+ choose:['Ընտրիր փետուրը','Ո՞ր փետուրն ունի կուժի երեք կարերը։ Սեղմիր փետուրին կամ ընտրիր կոճակով։',['Ձախ','one'],['Միջին','whole'],['Աջ','two']],
+ one:['Միայն մեկ կար','Երկու անցք դեռ բաց է։ Փնտրիր երեք բաց գույնի գծեր։',['Կրկնել','choose'],['Կուժը','before-jar']],
+ two:['Միայն երկու կար','Մեկ անցք դեռ բաց է։ Հիշիր կուժի երեք կարերը։',['Կրկնել','choose'],['Կուժը','before-jar']],
+ whole:['Փետուրն իր տեղում է','Երեք կարերը համընկան։ Դարակի մոտից դեպի թեքահարթակ վերադառնալիս հետևիր պատի ոսկե թասին։',['Երթուղին','path'],['Կրկնել','choose']],
+ sunplume:['Երեք կար ու թևի շարժում','Փետուրը նստում է ակոսի մեջ։ Պղնձե կարերն առանձին փայլում են, և հոպոպը բարձրացնում է թևը։',['Կանգնեցնել','whole']]
+};
+let stage;
+function select(id,val){
+ for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.id===val);
+}
+function show(id){
+ if(id==='path'){tab(id);$('point').focus();return}
+ stage=id;
+ const [title,desc,...options]=scenes[id];
+ $('title').textContent=title;$('status').textContent=desc;
+ $('photo').alt=title;$('photo').src='film/'+id+'.webp';
+ $('lock').hidden=id!=='seal';
+ for(const b of document.querySelectorAll('.quill'))b.hidden=id!=='choose';
+ $('preview').hidden=!['choose','seal'].includes(id);
+ $('picks').replaceChildren();
+ options.forEach(([text,dest],i)=>{
+   const b=document.createElement('button');b.textContent=text;
+   if(!i&&id!=='choose')b.className='primary';
+   b.onclick=()=>show(id==='choose'&&dest==='whole'&&!reduced.matches?'sunplume':dest);
+   $('picks').appendChild(b);
+ });
+ select('gallery',id);
+}
+function tab(id){
+ select('tabs',id);
+ $('shop').hidden=id!=='shop';$('path').hidden=id!=='path';
+ if(id==='path'){
+  if(stage==='sunplume')show('whole');
+  compare();
+ }
+}
+for(const b of $('tabs').children)b.onclick=()=>tab(b.dataset.id);
+for(const b of $('gallery').children)b.onclick=()=>show(b.dataset.id);
+for(const [i,id] of ['left','middle','right'].entries())$(id).onclick=()=>$('picks').children[i].click();
+$('lock').onclick=()=>show('choose');
+$('restart').onclick=()=>show('seal');
+$('film').onclick=()=>show('sunplume');
+document.addEventListener('keydown',e=>{
+ if(!$('shop').hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&/^[1-3]$/.test(e.key))$('picks').children[Number(e.key)-1]?.click();
+});
+const point=$('point'),names={
+ 'east-ramp':'Արևելյան թեքահարթակ',deck:'Բարձր հարթակ',entry:'Միջանցքի մուտք',
+ corridor:'Միջանցք',turn:'Դեպի դարակ',edge:'Անկյան մոտ',jar:'Կուժի մոտ',inspect:'Չորացման դարակ',
+ 'return':'Հետդարձի սկիզբ',retrace:'Դեպի թեքահարթակ',east:'Արևելյան հատված','return-bowl':'Հետ նայել թասին'
+};
+for(const [id,name] of Object.entries(names))point.add(new Option(name,id));
+point.value='turn';
+let pose='s', zoom='2x';
+function compare(){
+ const tag=point.value,key=[tag,pose,zoom].join('-'),row=shots[key];
+ select('pose',pose);select('zoom',zoom);
+ $('old').src='views/before/'+key+'.webp';$('new').src='views/after/'+key+'.webp';
+ $('where').textContent=(point.selectedIndex+1)+' / '+point.length+' · '+zoom.replace('x','×');
+ const [a,b,c,d]=row[$('object').value];
+ $('n0').textContent=a;$('n1').textContent=b;
+ $('readout').textContent=!b?'Նշանն այս դիտակետից չափելի հետք չունի։':!a?'Նոր նշանը տեսանելի է այս դիտակետից։':'Պատկերների վրա ստուգիր՝ ճանաչելի՞ է նշանը։';
+ $('detail').textContent='Առանց ստվերների՝ '+c+' → '+d+' պիքսել։ Դիտակետը՝ X '+row.x+' մ, Z '+row.z+' մ։';
+}
+for(const b of $('pose').children)b.onclick=()=>{pose=b.dataset.id;compare()};
+for(const b of $('zoom').children)b.onclick=()=>{zoom=b.dataset.id;compare()};
+$('object').onchange=compare;
+point.onchange=()=>{
+ const i=point.selectedIndex;
+ $('object').value=(i<2||i===11)?'bowl':i<=4?'yard':i<8?'copper':'ramp';compare();
+};
+function shiftPoint(n){point.selectedIndex=(point.selectedIndex+n+point.length)%point.length;point.onchange()}
+$('back').onclick=()=>shiftPoint(-1);
+$('next').onclick=()=>shiftPoint(1);
+function cut(n){
+ $('slider').value=n;
+ const pct=Number($('slider').value);
+ $('split').style.setProperty('--cut',pct+'%');
+ $('bar').hidden=pct===0||pct===100;
+}
+$('slider').oninput=e=>cut(e.target.value);
+$('before').onclick=()=>cut(100);
+$('after').onclick=()=>cut(0);
+function drag(e){
+ const box=$('split').getBoundingClientRect();
+ cut((e.clientX-box.left)*100/box.width);
+}
+$('split').onpointerdown=e=>{e.preventDefault();$('split').setPointerCapture(e.pointerId);drag(e)};
+$('split').onpointermove=e=>{if($('split').hasPointerCapture(e.pointerId))drag(e)};
+tab('shop');show('seal');
+</script>
+</html>

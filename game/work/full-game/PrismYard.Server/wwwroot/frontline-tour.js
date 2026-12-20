@@ -1430,6 +1430,7 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
     const doors={...machine.alternate,overview:true};
     const sight=(name,z)=>({...machine.alternate,name,yaw:Math.atan2(42.7-doors.x,z-doors.z)});
     const right=sight("Feather kiln",-31.56);
+    const tile=(name,glaze,text)=>[{name,x:-25.322,y:0,z:-19.025,yaw:4.023461,glaze},"fired",text];
     const scenes={
       jar:[crew,"jar","Three copper stitches hold the hoopoe’s tail. Find that mark on the drying rack."],
       rack:[crew.alternate,"key","The potters left a three-feather key here. Find where the AI took the power."],
@@ -1441,7 +1442,12 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
       right:[right,"ready","The three feathers fit. Turn the key to light the kiln."],
       lit:[right,"fired","The firebox glows. The potters can fire the jars again."],
       yard:[doors,"fired","One warm kiln under the gantry. The other two stay dark."],
-      cold:[right,"ready","The potters closed the vents. Turn the key to relight the kiln."]
+      cold:[right,"ready","The potters closed the vents. Turn the key to relight the kiln."],
+      seal:tile("Fired tile","seal","The AI sealed the potters’ tile on the rack. Tap the red eye to open the shutters."),
+      choose:tile("Lost feather","choose","The hoopoe needs a tail feather. Which one has the jar’s three stitches?"),
+      one:tile("One stitch","one","One stitch leaves two holes. Look for three pale bars on a feather."),
+      two:tile("Two stitches","two","Two stitches leave one hole. The potters used three on the jar."),
+      whole:tile("Sunbird tile","whole","The three stitches fit. Save the hoopoe or look back at the drying rack.")
     };
     const names=Object.keys(scenes);
     const views=Object.values(scenes).map(([view,kiln,detail])=>({
@@ -1459,9 +1465,14 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
       doors:[go("Left kiln","left"),go("Right kiln","right")],
       left:[compare],
       right:[light,compare],
-      lit:[go("See all three","yard"),close],
+      lit:[go("See all three","yard"),close,go("Tile","seal")],
       yard:[close,again],
-      cold:[light,again]
+      cold:[light,again],
+      seal:[go("Open","choose"),go("Kiln","lit")],
+      choose:[go("Left","one"),go("Middle","whole"),go("Right","two")],
+      one:[go("Retry","choose"),go("Jar","jar")],
+      two:[go("Retry","choose"),go("Jar","jar")],
+      whole:[go("Replay","whole"),go("Rack","rack"),go("Kiln","lit")]
     };
     return {start:"Light a kiln",views,choices:names.map(name=>choices[name])};
   }

@@ -27,6 +27,32 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sunplume checks
+
+Use [two isolated packages](#pinwheel-checks) with Detent (`bd7f3671`) at `$oldUrl` and Sunplume at `$url`. Set `$old` and `$new` to their publish directories. Use [the Chrome setup](#glint-checks), .NET 10, Node, PowerShell, Python with Pillow, NumPy and Playwright. Run from the repository root. The first block reads committed captures and opens the offline viewer in Chrome.
+
+```powershell
+$proof = 'game/verification/arda-worlds/sunplume'
+$qa = '.local-check/sunplume-review'
+python -B -X utf8 game/qa/sunplume_routes.py verify "$proof/routes"
+python -B -X utf8 game/qa/sunplume_tour.py "$proof/story"
+python -B -X utf8 game/qa/sunplume_viewer.py "$qa/gallery"
+```
+
+With both servers running, follow the [route checks](../game/verification/arda-worlds/sunplume/routes/README.md#repeat) and [paired camera checks](../game/verification/arda-worlds/sunplume/views/README.md#repeat) using the corresponding packages and URLs. Keep GPU measurements separate from other tests. For the reversed replay, Sunplume occupies the field named `before`.
+
+```powershell
+python -B -X utf8 game/qa/sunplume_film.py $oldUrl $url "$qa/film"
+python -B -X utf8 game/qa/sunplume_cost.py $url "$qa/film/cost.json"
+python -B -X utf8 game/qa/rekindle_tour_check.py $url "$qa/rekindle"
+python -B -X utf8 game/qa/sunplume_tour.py "$qa/story" --url $url
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/detent/atlas.json "$qa/atlas" gyumri
+./game/qa/sunplume_checks.ps1 -Before $old -After $new -Old $oldUrl -New $url -Scratch "$qa/checks" -Output "$qa/verified"
+python -B -X utf8 game/qa/frontline_replay_check.py $new --candidate $old --compare-artwork --tier high --scratch "$qa/reverse" --world gyumri --output "$qa/reverse.json" --rounds 4 --block-frames 12 --check-load --tape "$proof/checks/gyumri.json.gz" --capture-proof game/verification/arda-worlds/rekindle/performance.json
+```
+
+Check the [five asset hashes](../game/verification/arda-worlds/sunplume/release.json) before comparing the [timings and actor masks](../game/verification/arda-worlds/sunplume/checks/README.md). The [gallery](../game/verification/arda-worlds/sunplume/index.html) opens directly from the checkout. The earlier `enamel` archive belongs to a different release.
+
 ### Detent checks
 
 Use the [two-package setup](#pinwheel-checks) with Pinion (`f71a0907`) at `$oldUrl` and Detent at `$url`. Keep their server data separate. Use [Chrome and the QA environment](#glint-checks), NumPy, Pillow, Node and the .NET 10 SDK. The first two Python commands check the archive and the offline comparison. Subsequent commands use fresh output folders. Let the rig sweep finish before starting timed runs.

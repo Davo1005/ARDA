@@ -1435,12 +1435,19 @@ The first standing view on the return shows 11 high-contrast jug pixels and 353 
 
 The [paired replay](../../game/verification/arda-worlds/detent/README.md) shows faster whole frames at 78 and 83 in both orders. The effect at 58 varies. The median across 94 warmed timestamps remains 1.00 ms. The original live calls at those times were already short. Check a full-rate live recording separately.
 
+### COALCLAY-GLAZE and COALCLAY-RACK · Sunplume
+
+The fired kiln now offers **Tile**. Lift the AI shutters, read the stitches on the cream jar and return the feather to the potters’ hoopoe. Both decoys explain their missing stitches. The repair supports replay, reduced motion and a saved postcard. In the world, the gatehouse now points toward the feather on the way out and the bowl on the way back. [Try the tile and compare 48 photo pairs offline](../../game/verification/arda-worlds/sunplume/index.html).
+
+[Both teams](../../game/verification/arda-worlds/sunplume/routes/README.md) covered 13,232 ticks without a wall contact. The two builds agreed on all 88 shots. The signs clear 936 grazing lines. All 42 extra bot goals completed, with four replans by the van in each build. All 24 maps, 22 walks and the original 54 kiln views passed their [regression checks](../../game/verification/arda-worlds/sunplume/README.md).
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COALCLAY-GLAZE | Explore · Environment art | After **Turn key**, let the potters reveal the hoopoe on a fired tile. Use the three copper stitches to match the lost feather. Give the player a drying-rack view, a way to retry and a postcard. Keep the two other kilns cold. Preserve the existing vent controls, east ramp, cover and bot paths. Compare the view before and after with motion reduced and enabled. |
-| COALCLAY-RACK | Navigation · QA | Follow the golden bowl from the east ramp to the drying rack and back. Check when the copper feather can be seen standing and crouched from both approaches. Confirm the firing doors, cover and bot paths still work for both teams. |
+| COALCLAY-VAN | Environment art · Navigation | At cover 47 compare standing Wayfinder shots 50 and 51 across the rear of the jar van near Z −24.738. Make each blocked shot readable from both sides. Preserve the 44 clear and 44 blocked shots, crouch views, rack path and server limits. Replay the four scripted bot retries and the Z −20.40 control. Check whether production bots take the same turn. |
+| INK-EDITION | Explore · Environment art | In Ink Junction follow **Find the bird → South face → Left sheet → See mark → Three → On air**. After the warning, let the player use the hand press to restore the missing ink layer of the courier’s bird print. Use four colour marks, give a retry and a postcard, and preserve both approaches and the AI interruption. Compare motion and reduced motion. |
+| COALCLAY-GATE-COST | Rendering · QA | Repeat the gate replay with both build orders on target hardware. Time the same static draws with each sign isolated. Keep actor masks, shot clearance and recognisability at 1×. Report physical phone results separately. |
 | SALT-LIVE | Rendering · QA | Capture a cold room at full frame rate through the first loadout changes. Label the first visible frame separately from the equipment switch. Compare it with the [sampled Salt replay](../../game/verification/arda-worlds/detent/README.md) and check later attempts in the same room. Keep physical phone results separate. |
 | CLOUDBELL-DEVICE | Environment art · QA | Walk from the east arch toward the bell and back on a physical phone. Check whether the threshold and the tip communicate the turn at 1× and from a distance at 2×. Record the change when nearby floor leaves the zoomed view. Compare with the [matched photos](../../game/verification/arda-worlds/frond/index.html). |
 | REEDLINE-DEVICE | Rendering · QA | On a physical phone try Guide moth at both zooms. Check whether players can distinguish all three groups of dots, see the vault on alarm and tap the intended flower. Measure the lamp and flight cost in both smoothing settings. |

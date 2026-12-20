@@ -492,7 +492,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const dial=progress?.departure?.destination;
       inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback));
       const seedChoices=dial?.survey && ["water","packets","harvest"].includes(dial.survey);
-      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || progress?.onTrail && world==="yerevan" && progress.storyStep>=9 || !!seedChoices || !!dial?.seedPocket ||
+      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!dial?.glaze || dial?.kiln==="fired" && !dial.overview || progress?.onTrail && world==="yerevan" && progress.storyStep>=9 || !!seedChoices || !!dial?.seedPocket ||
         (followingStory && ["cinder-library","reedline-conservatory","cloudbell-conservatory"].includes(world)));
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
@@ -698,6 +698,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       if(detail?.waxwing){
         view={...view,waxwing:{stage:detail.waxwing,still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
+      }
+      if(detail?.glaze){
+        const elapsed=Math.max(0,now-current.frontline.departure.started);
+        view={...view,glaze:{stage:detail.glaze,elapsed,still:motionPreference.matches}};
+        const sites=inspectionArena.scene.glazeSites[detail.glaze];
+        if(sites && pose.x===detail.x && pose.z===detail.z)
+          choiceView={view,sites,radius:.25,stop:detail};
       }
       if(detail?.kiln==="fired"){
         view={...view,kilnFired:true,kilnStill:motionPreference.matches};

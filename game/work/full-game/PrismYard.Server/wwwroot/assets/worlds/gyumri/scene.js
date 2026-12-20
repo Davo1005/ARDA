@@ -1,3 +1,5 @@
+import {glazeFaces,glazeSites} from "./glaze.js";
+import {threadSign} from "./thread-sign.js";
 import {kilnFire} from "./kiln-fire.js";
 import {eastwindMarks,eastwindMaterials} from "./eastwind.js";
 import {dryingYard} from "./drying-yard.js";
@@ -12,9 +14,12 @@ import {makePotteryWorkshop, potteryMaterials} from "./pottery-workshop.js";
 import {makeCoppersmithShop,smithMaterials} from "./coppersmith-shop.js";
 import {buildCopperware,copperwareMaterials} from "./copperware.js";
 
-const meshes=[...buildDistrict(plan),makePotteryWorkshop(plan),makeCoppersmithShop(plan),buildCopperware(),...dryingYard(plan.halfSize),...eastwindMarks()];
+const meshes=[...buildDistrict(plan),makePotteryWorkshop(plan),makeCoppersmithShop(plan),buildCopperware(),...dryingYard(plan.halfSize),...eastwindMarks(),...threadSign()];
 const cityWithoutStreetDetail ={
-  viewFaces:kilnFire,
+  glazeSites,
+  viewFaces(camera,eye,context){
+    return context.player?.glaze ? glazeFaces(camera,eye,context) : kilnFire(camera,eye,context);
+  },
   exploreDisplayPose:{x:-8.6,z:-5.75,yaw:.66},
   explorePlace:{name:"Gyumri Pottery Workshop",x:8,z:-8.15,yaw:0},
   fitKilnEquipment,
