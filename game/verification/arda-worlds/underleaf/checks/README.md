@@ -25,6 +25,20 @@ The four stops from the seed packet cabinet to the cosmos bed worked with keyboa
 
 Both tests used 800 × 450 on High. CPU wall time includes WebGL finish. Static GPU time came from a separate run. The results include scheduling noise and exclude the optional Explore animation, physical phone latency and display scanout.
 
+## Saffron follow-up
+
+[Underleaf’s 230-shot control](saffron.json) repeated the [Skiff poses](../../skiff/native/after-saffron-readability-summary.json) with the released server. All 90 hits on C5 and the original cover contacts agree. The six former gaps now have surface intersections. The [374 finer samples](../../wayfern/saffron/README.md) between the 50 mm steps need their own test.
+
+To reproduce, set `$game` to the absolute path of the published server directory. Use the before phase to record the current baseline.
+
+```powershell
+$dir = '.local-check/underleaf-edge'
+New-Item -ItemType Directory -Force "$dir/sealed" | Out-Null
+dotnet build game/qa/skiff_arrivals.csproj --artifacts-path "$dir/obj" -c Release -p:GameDir="$game" -o "$dir/bin"
+dotnet "$dir/bin/BotNavigationChecks.dll" "$game" "$dir/before-native.json"
+node game/qa/skiff_arrivals.mjs $game $dir before
+```
+
 ## Reproduce
 
 Serve both builds locally with separate data folders. Use the .NET 10 SDK, Python with Playwright, Pillow and NumPy, Chrome and Node. Keep the GPU free for the last two measurements. The [runner](../../../../qa/underleaf_regression.ps1) serializes the independent checks. Run from the repository root.
