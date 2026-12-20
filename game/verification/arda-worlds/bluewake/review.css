@@ -1,0 +1,19 @@
+@import url("../northreed/review.css");
+.switches,#side{display:flex;gap:6px;flex-wrap:wrap}
+.switches{gap:16px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,1.4vw,17px)}
+.strip figure{min-width:0;margin:0}
+.strip canvas{display:block;width:100%;image-rendering:pixelated;border-radius:6px}
+.strip figcaption{font-weight:700;color:var(--slate);margin:0 0 7px}
+.strip figure+figure figcaption{color:var(--sea)}
+#strength{float:right;font-weight:500;font-variant-numeric:tabular-nums}
+#motion .note{max-width:100%}
+#motion button:disabled{cursor:default;opacity:.55}
+@media(max-width:580px){
+  .switches,.jump{gap:3px}
+  .switches{width:100%;justify-content:space-between}
+  #motion button{padding:5px 6px;font-size:12px}
+  #motion #run{min-width:82px}
+  #motion .jump button{min-width:32px}
+  #strength{font-size:12px;line-height:23px}
+}

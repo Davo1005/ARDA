@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Bluewake · a third enamel tie
+
+The lamp already stops shots across its invisible volume. Mark the lower south crossing with the porters’ blue enamel. Keep the original rails, glass opening, signal and collision model. [Six controlled trials](../game/verification/arda-worlds/bluewake/motion/trial.json) showed why we went beyond the proposed 5 and 6 mm. Those versions disappeared at 19 and 13 of 61 south Canvas positions. At 10 mm, three positions still failed and the newly marked C6/A8 crossing lay 0.066 mm inside the packed face. At 12 mm every tested frame on both approaches kept at least five high-contrast pixels and that crossing had 1.066 mm to spare. The wider 14 mm strip marked the same set.
+
+Accept the small [target area reductions](../game/verification/arda-worlds/bluewake/lamp/README.md) with all 72 nearby hits preserved. Keep the vertical rail proposal in the test queue until its moving views, trajectories and actual room shots are checked.
+
 ### Keelturn · east loft steering
 
 The intended grid line leaves 10 mm beside the wall. On the turn, a full sideways request consumed most of the shared acceleration budget while the bot still carried velocity toward the wall. Keep the walls, spawn positions, planner and human movement intact. Slow the approach and limit the first sideways input where a short forward step would be blocked. A cell-count check excludes single-step turns. The rule needs no place names or wall indices.

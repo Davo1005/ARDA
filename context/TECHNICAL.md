@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Bluewake checks
+
+[Photo comparison](../game/verification/arda-worlds/bluewake/index.html) · [Reproduction and timing](../game/verification/arda-worlds/bluewake/README.md) · [Checks](../game/verification/arda-worlds/bluewake/checks/README.md). Keelturn `fc338e025b72` is the baseline. Only the [clinic frame](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/lisbon/fanlight.js) changed in the game. The south enamel tie spans 408 × 12 × 6 mm at (6.55, 1.212, −20.31) inside collider 78. The frame has 298 faces and 580 triangles. The map revision is now `fc4c832a2479`. Server source, paths, player physics, controls and 144 atlas images match the previous build.
+
+Use `python game/qa/bluewake_smoke.py` for the offline records. Pass `--url http://127.0.0.1:5081` while this release is current to compare all 24 live revisions and the served module. On 360 × 204 both renderers keep at least five strong pixels at each of 61 positions per direction. The third tie marks 46 more stopped lines while 1,202 remain unmarked. All 3,616 successful pulses still reach the same recipients. The paired WebGL completion delta was +0.050 ms across 360 blocks. A second copy of the previous build measured +0.175 ms against the same reference.
+
 ### Keelturn checks
 
 [Offline comparison and reproduction](../game/verification/arda-worlds/keelturn/README.md) · baseline 850fbfe3dd64 · server assembly 3b4d837ff3be on this Windows build. The browser package, all 24 world revisions, layout and navigation mesh match Tideguard. Map hashes cannot establish which steering code is running. Rebuild and restart the server after pulling. Run `python game/qa/keelturn_smoke.py` for a fresh publication and 162 checks without browser dependencies.
