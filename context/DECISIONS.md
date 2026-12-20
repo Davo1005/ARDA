@@ -190,6 +190,10 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Sailframe · reuse Canvas lighting calculations while turning
+
+Store inverse ray lengths separately for centre and aiming samples. Discard them on a new lens or image size. Keep the colour and depth precision, including the actor at the workshop stairs. [Paired measurements](../game/verification/arda-worlds/sailframe/README.md#what-improved) support the change at both internal sizes. The full player showed mixed results at 360 × 204 and the original pauses did not recur on either build. Do not trade away the open-door rain, resolution or aim samples to improve a timing chart.
+
 ### Freewheel · recognize a crossed ledge turn
 
 Check the actual X then Z stride only when a grounded bot passes a ledge corner and the next cell is reachable at the same height. A broad crossing rule let runners lose footing. Steering back to the centre also clipped the rise on reverse approaches. Keep the parallel route on the open side. The [two-way replay](../game/verification/arda-worlds/freewheel/traces/README.md) preserves every plan, removes all 42 footing or floor failures in the interval sweep and records a maximum 102 ms delay among 32 slower trials. Retain that sweep when changing steering.

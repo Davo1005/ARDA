@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Առագաստների արվեստանոցը · ARDA</title>
+<link rel="stylesheet" href="quay.css">
+<script defer src="samples.js"></script>
+<script defer src="quay.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#f2ba6c" d="M20 1v29H3z"/><path fill="#72d6c3" d="M24 7v23h15z"/><path fill="none" stroke="currentColor" stroke-width="2.5" d="M2 34h40l-7 6H9z"/></svg>
+    ARDA <span>Spindle Quay</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=cape-town">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="intro"><div>
+    <p class="kicker">SAILFRAME &nbsp; / &nbsp; 01 – 07</p>
+    <h1>Առագաստների արվեստանոցը</h1>
+  </div>
+  <div class="tools">
+    <fieldset><legend>Նկարման եղանակը</legend>
+      <label><input type="radio" name="mode" value="canvas" checked><span>Canvas</span></label>
+      <label><input type="radio" name="mode" value="webgl"><span>WebGL</span></label>
+    </fieldset>
+    <fieldset><legend>Էկրանի չափը</legend>
+      <label><input type="radio" name="size" value="800" checked><span>800 × 450</span></label>
+      <label><input type="radio" name="size" value="360"><span>360 × 204</span></label>
+    </fieldset>
+  </div></div>
+  <div class="layout">
+    <section aria-label="Լուսանկարներ">
+      <figure><a id="full" target="_blank" rel="noopener"><img id="photo" alt=""></a>
+        <figcaption><div><span id="number"></span><h2 id="place"></h2></div>
+          <div class="step"><button id="prev" aria-label="Նախորդ տեսարանը">←</button><button id="next" aria-label="Հաջորդ տեսարանը">→</button></div>
+        </figcaption>
+      </figure>
+      <nav aria-label="Ընտրել տեսարանը" id="views"></nav>
+    </section>
+    <section class="report" aria-label="Չափումներ">
+      <div class="match">✓ &nbsp; Երկու նկարները նույնն են</div>
+      <p id="detail"></p>
+      <div id="timings">
+        <label class="metric">Չափում
+          <select id="kind"><option value="0">Նկարման ժամանակը</option><option value="1">Կադրերի միջակայքը</option></select>
+        </label>
+        <div class="numbers" aria-live="polite">
+          <span></span><b>Միջնարժեք</b><b>95-րդ տոկոսական</b>
+          <span class="old">Մինչև</span><strong id="b50"></strong><strong id="b95"></strong>
+          <span class="new">Հետո</span><strong id="a50"></strong><strong id="a95"></strong>
+        </div>
+        <section class="chart" aria-label="Երկու փորձի 72 կադրերի ժամանակները միլիվայրկյաններով">
+          <div class="scale"><span id="peak"></span><span>մվ</span></div>
+          <svg id="plot" viewBox="0 0 360 108" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <input id="frame" aria-label="Կադրի համարը" type="range" min="1" max="72" value="18">
+          <output for="frame" id="readout"></output>
+        </section>
+        <p id="hint"></p>
+      </div>
+      <aside id="portrait" hidden>Այս դիրքում ստուգել ենք խաղացողի տեսանելիությունն ու անձրևը։ Ժամանակները համեմատելու համար ընտրիր շեմի, դռան, աստիճանների կամ բակի տեսարանը։</aside>
+    </section>
+  </div>
+  <footer>28 զույգ լուսանկար · 67 կադր շարժման ընթացքում · 24 աշխարհ <a href="README.md">Ստուգումների ամփոփում ↗</a></footer>
+</main>
+</body></html>

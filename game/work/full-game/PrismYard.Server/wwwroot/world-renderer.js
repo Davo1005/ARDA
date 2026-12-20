@@ -592,7 +592,8 @@ export class SoftwareWorld {
         let material=orientations.get(key);
         if(!material){
           const [lx,ly,lz]=this.light,twice=2*(lx*nx+ly*ny+lz*nz);
-          material={finish:batch.finish,worldNormal:[nx,ny,nz],worldReflection:[twice*nx-lx,twice*ny-ly,twice*nz-lz]};
+          material={finish:batch.finish,normal:[0,0,0],reflection:[0,0,0],
+            worldNormal:[nx,ny,nz],worldReflection:[twice*nx-lx,twice*ny-ly,twice*nz-lz]};
           orientations.set(key,material);this.orientations.push(material);
         }
         this.faceMaterials[vertex/3]=material;
@@ -711,7 +712,7 @@ export class SoftwareWorld {
   materialSpan(begin,end,y,depth,dd,u,du,v,dv,color,material,base,shift) {
     const {tile,finish,normal,reflection}=material;
     const r=color&255,g=(color>>>8)&255,b=(color>>>16)&255;
-    const vy=(y+.5-this.h*.5)/this.f;
+    const vy=(y+.5-this.h*.5)/this.f, rgba=this.colours;
     for(let start=begin;start<end;start+=8){
       // Preserve the original eight-pixel sampling grid and step depth and
       // texture coordinates identically when nearer geometry hides a span.
@@ -727,11 +728,16 @@ export class SoftwareWorld {
         }
       }
       let sheen=0;
-      if(!finish.inferred || finish.specular>.15){
-        const vx=(this.w*.5-start-.5-shift)/this.f, norm=1/Math.hypot(vx,vy,1);
+      if(finish.specular && (!finish.inferred || finish.specular>.15)){
+        // The packed address distinguishes both side samples from the
+        // centre ray. Its length depends on the lens, never the material or yaw.
+        const vx=(this.w*.5-start-.5-shift)/this.f;
+        let norm=this.rayScale[index];
+        if(!norm)this.rayScale[index]=norm=1/Math.hypot(vx,vy,1);
         const grazing=1-Math.min(1,Math.abs((normal[0]*vx+normal[1]*vy-normal[2])*norm));
-        const highlight=Math.max(0,(reflection[0]*vx+reflection[1]*vy-reflection[2])*norm);
-        sheen=255*finish.specular*(.36*Math.pow(highlight,68-63*finish.roughness)+.15*grazing*grazing);
+        const highlight=(reflection[0]*vx+reflection[1]*vy-reflection[2])*norm;
+        const specular=highlight>0 ? .36*Math.pow(highlight,68-63*finish.roughness) : 0;
+        sheen=255*finish.specular*(specular+.15*grazing*grazing);
       }
       const footprint=Math.max(Math.abs(du*depth-u*dd),Math.abs(dv*depth-v*dd))/(depth*depth);
       const vertical=1/(Math.max(.0001,depth)*this.f*finish.metres);
@@ -742,7 +748,11 @@ export class SoftwareWorld {
         const tx=Math.floor(u/depth*size)&mask,ty=Math.floor(v/depth*size)&mask;
         const light=1+finish.strength*(values[ty*size+tx]/128-1);
         this.depth[index]=depth;
-        this.pixels[index]=opaqueColor(r*light+.86*sheen,g*light+.91*sheen,b*light+.94*sheen);
+        const offset=index*4;
+        rgba[offset]=r*light+.86*sheen;
+        rgba[offset+1]=g*light+.91*sheen;
+        rgba[offset+2]=b*light+.94*sheen;
+        rgba[offset+3]=255;
       }
     }
   }
@@ -781,10 +791,14 @@ export class SoftwareWorld {
       this.colours=new Uint8ClampedArray(this.pixels.buffer);
       this.image=new ImageData(this.colours.subarray(0,w*h*4),w,h);
       this.depth=new Float32Array(count);
+      this.rayScale=new Float64Array(count);
       this.staticDepth=new Float32Array(count);this.staticPixels=new Uint32Array(count);
       this.cameraKey=null;
     }
-    this.f=focal*w/ctx.canvas.width;this.eye=eye;this.sin=Math.sin(yaw);this.cos=Math.cos(yaw);
+    // A scope or exploration zoom can change the lens without a resize.
+    const lens=focal*w/ctx.canvas.width;
+    if(this.f!==lens)this.rayScale.fill(0);
+    this.f=lens;this.eye=eye;this.sin=Math.sin(yaw);this.cos=Math.cos(yaw);
     this.x=player.x;this.z=player.z;
     const cameraKey=[player.x,player.z,yaw,this.f,eye].join("/");
     for(const [batch,tile] of this.finishes){
@@ -793,17 +807,23 @@ export class SoftwareWorld {
     if(this.cameraKey!==cameraKey){
       this.depth.fill(0);this.pixels.fill(0);
       const data=this.geometry;
-      const toCamera=([x,y,z])=>[x*this.cos-z*this.sin,y,x*this.sin+z*this.cos];
+      // Reuse both direction vectors for each surface orientation when panning.
+      const toCamera=(out,v)=>{
+        out[0]=v[0]*this.cos-v[2]*this.sin;
+        out[1]=v[1];
+        out[2]=v[0]*this.sin+v[2]*this.cos;
+      };
       for(const material of this.orientations){
-        material.normal=toCamera(material.worldNormal);
-        material.reflection=toCamera(material.worldReflection);
+        toCamera(material.normal,material.worldNormal);
+        toCamera(material.reflection,material.worldReflection);
         material.tile=material.finish.tile;
       }
       const cosAbs=Math.abs(this.cos),sinAbs=Math.abs(this.sin);
       const tanX=this.w/(2*this.f),tanY=this.h/(2*this.f);
       for(const run of this.runs){
         const {batch}=run;
-        const [cx,cy,cz]=this.cameraPoint(run.x,run.y,run.z);
+        const dx=run.x-this.x,dz=run.z-this.z;
+        const cx=dx*this.cos-dz*this.sin,cy=run.y-this.eye,cz=dx*this.sin+dz*this.cos;
         const far=cz+run.rx*sinAbs+run.rz*cosAbs;
         if(far<.06 || Math.abs(cx)>far*tanX+run.rx*cosAbs+run.rz*sinAbs || Math.abs(cy)>far*tanY+run.ry)continue;
         const finish=batch.finish;
@@ -878,4 +898,3 @@ export class SoftwareWorld {
     ctx.drawImage(this.surface,0,0,ctx.canvas.width,ctx.canvas.height);
   }
 }
-

@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sailframe checks
+
+[Release and measurements](../game/verification/arda-worlds/sailframe/README.md) · [Offline viewer](../game/verification/arda-worlds/sailframe/index.html) · [Camera checks](../game/verification/arda-worlds/sailframe/views/README.md) · [Gameplay checks](../game/verification/arda-worlds/sailframe/checks/README.md)
+
+Use `node game/qa/sailframe_rays.mjs` and `node game/qa/prismline_coverage.mjs` for the renderer. From the project root, `python -B game/qa/sailframe_times.py`, `python -B game/qa/sailframe_control.py` and `python -B game/qa/sailframe_gallery.py --verify` verify the saved samples with Python 3.10+. Supply the two live URLs only when collecting fresh measurements. Avoid running other browser jobs during capture.
+
+The packed ray cache is a Float64Array alongside depth in SoftwareWorld. It occupies 1,972,800 bytes at 640 × 360 and 629,136 bytes at 360 × 204. The same pixel offset inside a different aim plane has a different horizontal shift. Do not share its ray with the centre pixel. Lens changes clear the table and a new internal size replaces it. This update refreshes 11 layout hashes under ArenaVersion. The remaining 13 use the archived renderer digest. All 24 layout payloads agree after removing the revision field.
+
 ### Freewheel checks
 
 [Release](../game/verification/arda-worlds/freewheel/README.md) · [Armenian viewer](../game/verification/arda-worlds/freewheel/index.html) · [CPU and turn traces](../game/verification/arda-worlds/freewheel/traces/README.md) · [World checks](../game/verification/arda-worlds/freewheel/checks/README.md)
