@@ -190,6 +190,10 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Spoke · keep steering towards the open exit
+
+At Frostwheel the quarter-speed entry was correct. The runner lost time by cancelling its turn after overshooting the exit. Once the bot is within 75 mm along the ledge, more than 150 mm off the line and facing a walkable return from the open side, let it finish the turn. Preserve the old behaviour beside the rise and for small offsets. An earlier trial applied the correction to every offset and slowed 52 of 12,672 trials. With the narrower rule [both headings](../game/verification/arda-worlds/spoke/README.md#how-much-changed) complete without a later arrival than Caprail. A2 recovers 102 ms on the 99/54 clock. Its measured steering cost increases by 0.541 µs per visit.
+
 ### Caprail · slow the bot when it would slide into a wall
 
 A runner can enter the 75 mm turning radius before reaching the centre of the planned cell. Use the actual walking velocity to check the available space on approach and on the way out. If the remaining motion would carry the bot through a blocked edge, release input for one update and let the movement code brake. Preserve its aim, route and the player's acceleration and collision rules. A broader slowdown changed ordinary visits at Dyer’s Cut and Switchyard. [The two controls](../game/verification/arda-worlds/caprail/checks/README.md#two-sensitive-turns) now match.

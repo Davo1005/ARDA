@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Spoke checks
+
+From the repository root run `python -B game/qa/spoke_smoke.py` with Python 3.10+ and .NET 10 SDK. The optional argument points to a published game directory. The temporary .NET visitor checks 4,736 main records and 25,344 additional ones, including the previous 2,992 variations. Use `--verify` for the saved interval grid and `python -B game/qa/spoke_trace.py verify` for the [four-build comparison](../game/verification/arda-worlds/spoke/traces/README.md). All times use zero-based step numbers. A turn is selected at the start of a step and the photograph shows its end.
+
+The [installed server](../game/verification/arda-worlds/spoke/release.json) differs from Caprail in BotRoute alone. Map revisions cannot identify the assembly. Compare the DLL hash when checking the recorded publication. The [42 photo pairs](../game/verification/arda-worlds/spoke/views/README.md) use the same cameras with two renderers. The [24-world checks](../game/verification/arda-worlds/spoke/checks/README.md) include live matches, both player stances, guides and audio preferences.
+
 ### Caprail checks
 
 Run `python -B game/qa/caprail_smoke.py` with Python 3.10+ and .NET 10 SDK. To reuse a published game, pass its directory as an argument. The driver compiles a temporary visitor against the server assembly and checks the [step schedules](../game/verification/arda-worlds/caprail/traces/README.md) and [16-clock sweep](../game/verification/arda-worlds/caprail/sweep/comparison.json). No running server, browser or real account is required. Use `--verify` for the archived sweep and `python -B game/qa/caprail_trace.py verify` for the original schedules and steering times.

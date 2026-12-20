@@ -292,9 +292,17 @@ internal sealed class BotRoute
             // line at the exit, where there is room to move sideways again.
             var alongX = Math.Abs(Cells[Cursor] - Cells[Cursor - 1]) == 1;
             var remaining = alongX ? waypoint.X - position.X : waypoint.Z - position.Z;
-            if (Math.Abs(remaining) > ArrivalRadius)
+            var offset = alongX ? position.Z - waypoint.Z : position.X - waypoint.X;
+            if (Math.Abs(remaining) <= ArrivalRadius)
             {
-                var offset = alongX ? position.Z - waypoint.Z : position.X - waypoint.X;
+                // A runner more than one arrival diameter off the line
+                // needs several steps to rejoin it. Keep aiming at the
+                // clear exit even if momentum carries us past the turn.
+                if (!towardsRise && Math.Abs(offset) > 2 * ArrivalRadius && mesh.CanWalk(position, waypoint))
+                    ledgeRun = -1;
+            }
+            else
+            {
                 // If the incoming stride ran towards the rise, aim just
                 // ahead on the centre line while there is room to recover.
                 // From the open side, keep the safe offset until the exit.

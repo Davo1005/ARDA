@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ինչպե՞ս է A2-ը շահում 102 մվ · ARDA</title>
+<link rel="stylesheet" href="bend.css">
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="19" cy="20" r="14" fill="none" stroke="#a1dbf5" stroke-width="3"/>
+      <path d="M2 21h20l13-11m-9-1h10v10" stroke="#ffe28c" stroke-width="4" fill="none"/>
+    </svg>
+    ARDA <span>Frostwheel</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=montreal">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <h1>Ինչպե՞ս է A2-ը շահում 102 մվ</h1>
+    <p>Մինչև 159-րդ քայլի ավարտը A2-ի երկու ուղիները համընկնում են։ Հաջորդ քայլին բոտը փոխում է ուղղությունը։ Աստիճանների մոտ նա շրջվում է 178 մվ շուտ և հակառակ բազա հասնում 102 մվ շուտ։</p>
+    <div class="facts">
+      <span><b>1</b> Մուտքի սկիզբ <strong id="begin"></strong></span>
+      <span><b>2</b> Ելքի սկիզբ <strong id="depart"></strong></span>
+      <span><b>3</b> Ժամանում <strong id="goal"></strong></span>
+    </div>
+  </div>
+  <nav aria-label="Տեսարանի ընտրություն">
+    <label for="route">Տեսարան
+      <select id="route">
+        <optgroup label="1 · A2 · Մուտք">
+          <option value="entry">Շրջադարձի կետը · 95</option>
+          <option value="start">Նոր ուղղությունը · 96</option>
+          <option value="push">Դիրքը մուտքից հետո · 97</option>
+          <option value="ledge">Եզրի երկայնքով · 99</option>
+        </optgroup>
+        <optgroup label="2 · A2 · Ելք">
+          <option value="approach">Մոտեցում · 155</option>
+          <option value="cross">Անկյունը · 159</option>
+          <option value="change">Առաջին փոփոխությունը · 160</option>
+          <option value="coast">Դանդաղում · 161</option>
+          <option value="recover">Դիրքի ուղղում · 162</option>
+          <option value="pivot">Դիրքը կողքից · 164</option>
+          <option value="turn" selected>Շրջադարձը կողքից · 165</option>
+          <option value="exit">Հին ուղու շրջադարձը · 169</option>
+          <option value="leave">Ելքը · 171</option>
+          <option value="away">Աստիճաններից հետո · 175</option>
+          <option value="aligned">Նույն շրջադարձը երկու ուղիներում</option>
+        </optgroup>
+        <optgroup label="3 · A2 · Վերջնակետ">
+          <option value="lane">Փողոցի վերջում · 275</option>
+          <option value="last">Մոտեցում բազային · 279</option>
+          <option value="together">Նոր ուղու ավարտը · 284</option>
+          <option value="finish">Երկու ուղիների ավարտը</option>
+        </optgroup>
+        <optgroup label="Ստուգում · C2">
+          <option value="control">Հակառակ կողմից · 153</option>
+          <option value="control-exit">Նույն քայլը · 154</option>
+        </optgroup>
+      </select>
+    </label>
+    <div class="buttons" role="group" aria-label="Պատկերման եղանակը">
+      <button data-choice="webgl" aria-pressed="true">WebGL</button>
+      <button data-choice="canvas" aria-pressed="false">Canvas</button>
+    </div>
+  </nav>
+  <section class="pictures" aria-live="polite" aria-label="Ուղիների լուսանկարներ">
+    <figure id="before"><a target="_blank" rel="noopener"><img width="640" height="360" alt=""></a>
+      <figcaption><b class="legend old">Նախկին</b><span class="stamp"></span></figcaption></figure>
+    <figure id="after"><a target="_blank" rel="noopener"><img width="640" height="360" alt=""></a>
+      <figcaption><b class="legend new">Նոր</b><span class="stamp"></span></figcaption></figure>
+  </section>
+  <div class="framebar"><p id="stamp"></p><button id="pair">Համեմատել</button><button id="zoom" aria-pressed="false">Մոտեցնել 3×</button></div>
+  <section class="diagram">
+    <div class="planhead">
+      <h2>Ընտրված հատվածը վերևից</h2>
+      <span id="coords"></span>
+    </div>
+    <p>Դեղին գոտու շառավիղը 75 մմ է։ Կետագիծը նախորդ ուղին է։ Սպիտակ կետը քայլի սկիզբն է, գունավորը՝ վերջը։ Սլաքը ցույց է տալիս բոտի հայացքի ուղղությունը։ Թվերը ցույց են տալիս ուղղագիծ հատվածի հեռավորությունը կենտրոնից՝ միլիմետրերով։</p>
+    <div class="maps">
+      <article class="old">
+        <div class="row"><b>Նախկին</b><span class="step"></span></div>
+        <svg viewBox="0 0 400 228" aria-label="Նախկին ուղին վերևից" role="img">
+          <path d="M0 114H400 M200 0V228" stroke="#cbdae3" stroke-width="1.5"/>
+          <circle cx="200" cy="114" class="ring" stroke="#886100" stroke-dasharray="6 3" stroke-width="1.75" fill="#ffdd82" fill-opacity=".6"/>
+          <path d="M195 114h10 M200 109v10" stroke="#86610a" stroke-width="2"/>
+          <path class="trail" stroke="currentColor" opacity=".66" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <path class="stepLine" stroke="currentColor" stroke-width="4"/>
+          <circle class="origin" r="5.5" fill="white" stroke="currentColor" stroke-width="3"/>
+          <g class="direction" stroke="white" stroke-width="1.6" fill="currentColor">
+            <path d="M0 -21 8 -6 0 -9 -8 -6 Z"/><circle r="6.5"/>
+          </g>
+        </svg>
+        <div class="values"><span>Սկիզբ<b class="d0"></b></span><span>Նվազագույն<b class="d1"></b></span><span>Վերջ<b class="d2"></b></span></div>
+        <div class="phase"></div>
+        <div class="velocity"><strong></strong><span><i></i></span></div>
+      </article>
+      <article class="new">
+        <div class="row"><b>Նոր</b><span class="step"></span></div>
+        <svg viewBox="0 0 400 228" aria-label="Նոր ուղին վերևից" role="img">
+          <path d="M0 114H400 M200 0V228" stroke="#cbdae3" stroke-width="1.5"/>
+          <circle cx="200" cy="114" class="ring" stroke="#886100" stroke-dasharray="6 3" stroke-width="1.75" fill="#ffdd82" fill-opacity=".6"/>
+          <path d="M195 114h10 M200 109v10" stroke="#86610a" stroke-width="2"/>
+          <path class="trail" stroke="currentColor" opacity=".66" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <path class="stepLine" stroke="currentColor" stroke-width="4"/>
+          <circle class="origin" r="5.5" fill="white" stroke="currentColor" stroke-width="3"/>
+          <g class="direction" stroke="white" stroke-width="1.6" fill="currentColor">
+            <path d="M0 -21 8 -6 0 -9 -8 -6 Z"/><circle r="6.5"/>
+          </g>
+        </svg>
+        <div class="values"><span>Սկիզբ<b class="d0"></b></span><span>Նվազագույն<b class="d1"></b></span><span>Վերջ<b class="d2"></b></span></div>
+        <div class="phase"></div>
+        <div class="velocity"><strong></strong><span><i></i></span></div>
+      </article>
+    </div>
+    <div class="bar">
+      <button id="play" aria-pressed="false">Դիտել</button>
+      <input id="frame" type="range" min="0" aria-label="Քայլը գծապատկերում">
+      <button id="reset">Դեպի լուսանկարի պահը</button>
+    </div>
+    <p class="legend-note">Սահեցրու գծապատկերները համեմատելու համար։ Երկուսն էլ նույն մասշտաբով են և խոշորանում են գոտուն մոտենալիս։ Լուսանկարները մնում են ընտրված պահին։</p>
+    <p class="legend-note">Քայլերի համարակալումը սկսվում է զրոյից։ Ժամանակը հաշվում ենք մեկնարկից։ Քայլերի տևողությունները կրկնվում են նույն հերթով՝ 3, 71, 36, 99, 5, 43, 2 և 54 մվ։</p>
+    <div class="times"><span id="exit"></span><span id="arrival"></span></div>
+  </section>
+  <footer><a href="views/README.md">Չափման եղանակը</a><a href="../freewheel/index.html">Նախորդ փորձը ↗</a></footer>
+</main>
+<script src="route.js"></script>
+<script src="bend.js"></script>
+</body>
+</html>
