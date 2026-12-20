@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Աղի արխիվ</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f8f1e2;--ink:#172f31;--brick:#9c321f;--rule:#bbc2af;--sea:#006859;--honey:#ffc258}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,sans-serif}
+main{margin:auto;max-width:1250px;padding:clamp(12px,3vw,44px)}
+.row,nav,header,footer,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+header,footer{justify-content:space-between;font-size:14px;gap:15px}
+header{padding-bottom:15px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;gap:11px;align-items:center;font:bold 15px monospace;letter-spacing:.07em}
+.brand svg{width:51px;height:38px}
+button,a{color:inherit;font:inherit}
+button{background:transparent;border:1px solid #7d9289;border-radius:6px;min-height:44px;padding:.45em .85em;cursor:pointer}
+button:hover{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid #d66938;outline-offset:3px}
+a{text-decoration-thickness:1px;text-underline-offset:4px}
+header a{font-weight:700;color:var(--sea)}
+h1,h2{font-family:Georgia,"Sylfaen",serif;font-weight:500;line-height:1.22}
+h1{font-size:clamp(1.85rem,4.5vw,3.8rem);margin:24px 0 16px}
+h2{margin:.5em 0;font-size:clamp(1.4rem,2.5vw,2rem)}
+p{margin:10px 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(272px,1fr);gap:clamp(14px,2vw,28px);margin-top:20px}
+.grid>*{min-width:0}
+.media{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16383a;border-radius:6px}
+article{border-top:3px solid var(--brick);padding:.9em 0}
+.kicker{font:bold .85rem/1.5 monospace;color:var(--brick);letter-spacing:.055em}
+#story{margin-top:18px}
+#story button{flex:1;font-size:.93rem;white-space:nowrap}
+#play{color:var(--ink);background:var(--honey);border-color:#bd8128;font-weight:600;width:100%}
+details{margin-top:18px}
+summary{cursor:pointer;color:var(--sea);font-weight:600}
+footer{margin-top:22px;padding:16px 0;border-top:1px solid var(--rule)}
+#lab nav{margin-bottom:10px}
+#lab button{font-size:.9rem}
+#tick{margin-top:12px}
+#tick button{flex:1;font:700 1rem monospace;min-width:0;padding:6px 0}
+figure{margin:0}
+#zoom{width:100%;display:block;image-rendering:pixelated}
+.legend{margin:9px 0;font-size:.85rem;gap:12px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{border:1px solid #415051;width:13px;height:13px}
+#lab article{border-color:var(--sea)}
+#lab article p{margin:8px 0}
+#outcome{font-size:1.15rem;font-weight:650}
+#lab figure{border:1px solid #173337;position:relative;overflow:hidden}
+#frameBox{position:absolute;pointer-events:none;border:1.5px solid #ffe291;box-shadow:0 0 0 1px #0e2626}
+#markers{margin:11px 0}
+#markers button{flex:1;padding:7px 2px}
+.note{color:#415e5a;font-size:.9rem}
+@media(max-width:840px){.grid{grid-template-columns:1fr;gap:18px}#lab article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}header nav{width:100%}header nav button{flex:1}}
+@media(max-width:545px){#lab article{display:block}button{padding:7px 9px;font-size:.89rem}#story button{flex-basis:42%}header nav{gap:5px}header nav button{padding:6px 2px}header{gap:10px}#lab nav button{flex:1}h1{margin-top:18px}.brand{font-size:13px}#lab .row button{padding:5px}#lab nav button{padding:6px 4px}footer{gap:14px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 65 50">
+<path d="M13 34 27 3 43 36" fill="none" stroke="#156250" stroke-width="4"/>
+<path d="M27 4 46 1 62 15 42 14Z" fill="#0b785e"/><path d="M27 4 62 15 48 6Z" fill="#8cb64c"/>
+<g fill="#ba2f32"><circle cx="13" cy="35" r="12"/><circle cx="43" cy="37" r="12"/></g>
+<g fill="#ffe4be"><circle cx="10" cy="31" r="3"/><circle cx="40" cy="33" r="3"/></g>
+</svg>ARDA / DRAWELL</div>
+<nav id="tabs"><button data-id="grove">Այգին</button><button data-id="lab">Դարակի մոտ</button></nav>
+<a href="http://127.0.0.1:5081/?world=salt-archive">Խաղալ ↗</a>
+</header>
+<section id="grove">
+<h1>Առաջին բերքը</h1>
+<div class="grid">
+<div>
+<img id="scene" class="media" src="film/harvest.webp" alt="Բալենին ծաղիկներով ու հասած մրգերով">
+<nav id="story">
+<button data-id="before-well">Մինչև</button><button data-id="packets">Սերմերը</button>
+<button data-id="wheel">Ջրանիվը</button><button data-id="harvest">Բերքը</button>
+</nav>
+</div>
+<article aria-live="polite">
+<div class="kicker" id="chapter"></div><h2 id="title"></h2><p id="caption"></p>
+<button id="play">▶ Դիտել աճը · 4,8 վ</button>
+<details><summary>Ինչպես բացել խաղում</summary><p>Աղի արխիվում բացիր <b>Explore world → Mark well</b>։ Սեղմիր <b>Right → Seeds</b>։ Բանալու վրայի կետերով գտիր ճիշտ փաթեթը։ Կոճակների փոխարեն կարող ես օգտագործել 1–3 ստեղները։ Հետո սեղմիր ջրանիվին ու պահիր բացիկը։</p></details>
+</article></div>
+</section>
+<section id="lab" hidden>
+<h1>Մեկ քայլի տարբերությամբ</h1>
+<p>Շարժման կոճակը բաց թողնելուց հետո A2-ն անցնում է ևս 30 սմ։ Համեմատիր նույն պահը, երբ փորձի համար A2-ին անմիջապես կանգնեցնում ենք։ Մեկ քայլը վայրկյանի 1/60 մասն է։</p>
+<nav id="method"><button data-id="released">Բաց թողնել</button><button data-id="held">Սառեցնել դիրքը</button></nav>
+<nav id="seat"><button data-id="a2">A2-ի տեսքը</button><button data-id="c5">C5-ի տեսքը</button></nav>
+<div class="grid">
+<div>
+<figure><img class="media" id="frame" alt="Դարակի մոտ կանգնած կերպարները"><div id="frameBox"></div></figure>
+<nav id="tick" aria-label="Քայլը"><button data-id="310">310</button><button data-id="311">311</button><button data-id="312">312</button><button data-id="313">313</button><button data-id="314">314</button></nav>
+<p id="outcome" aria-live="polite"></p>
+<p id="explain"></p>
+<nav id="era"><button data-id="before">Մինչև</button><button data-id="after">Հետո</button></nav>
+<p class="note">Երկու թողարկումներում մարտի բոլոր 20 զույգ կադրերը նույնն են։ Այգին բացվում է միայն ուսումնասիրության ռեժիմում։</p>
+</div>
+<article><div><div class="kicker">ՀԱՏՎԱԾ · 96 × 80</div>
+<canvas id="zoom" width="384" height="320" aria-label="Ընտրված հատվածը քառակի խոշորացմամբ"></canvas>
+<nav id="markers"><button data-id="off">Առանց գույնի</button><button data-id="body">Մարմին</button><button data-id="full">Զենքով</button></nav>
+</div>
+<div><div id="legend" class="legend"></div>
+<p id="pixelNote" class="note"></p>
+<p class="note">Գույնը ցույց է տալիս, թե կերպարի որ մասն է երևում։ Կրակոցի արդյունքը հաշվարկում է սերվերը՝ առանձին ստուգելով գիծը դեպի յուրաքանչյուր կերպարի իրանը։</p>
+<a href="sight/README.md">Կադրերի չափումները ↗</a>
+</div></article></div>
+</section>
+<footer><a href="../wellmark/replay/village.webp" id="archive">Ջրհորի պատմությունը</a><a href="story/webgl-1120-motion-harvest.png">Բացել բացիկը</a><a href="README.md">Ստուգումներ</a></footer>
+</main>
+<script src="frames.js"></script>
+<script>
+const byId=id=>document.getElementById(id);
+const story={
+ "before-well":["01 / 04","Ջուրը հասավ գյուղ","Նախորդ տարբերակում ջրհորը վերականգնելուց հետո այստեղ ավարտվում էր պատմությունը։ Այժմ գյուղացիներին պետք են նաև սերմեր։"],
+ packets:["02 / 04","Աղվեսի բանալին","ԱԲ-ն փակել է սերմերի պահոցը։ Թղթե աղվեսը բերել է բանալին։ Նրա երկու ոսկեգույն կետերը կրկնվում են բալի փաթեթի վրա։"],
+ wheel:["03 / 04","Չոր առուն","Կորիզն արդեն հողում է։ Պտտիր ձախ կողմի ջրանիվը, որպեսզի ջրհորի ջուրը հասնի մատղաշին։"],
+ harvest:["04 / 04","Բալենին","Ջուրը հասել է արմատներին։ Գյուղի առաջին բալենին ծաղկել է, իսկ ճյուղերին արդեն երևում են զույգ բալերը։"]
+};
+const state={tabs:"grove",story:"harvest",method:"released",seat:"a2",tick:"312",era:"after",markers:"full"};
+function mark(name){
+ for(const b of byId(name).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.id===state[name]);
+}
+function scene(){
+ const [a,b,c]=story[state.story];
+ byId('scene').src='film/'+state.story+'.webp';
+ byId('scene').alt=b;byId('chapter').textContent=a;byId('title').textContent=b;byId('caption').textContent=c;
+}
+const colors={a2:'#ffb937',c5:'#15e3e6',c7:'#ff59b0',mixed:'#fffbbb'};
+let version=0;
+async function frame(){
+ const v=++version,k=[state.method,state.seat,state.tick].join('-'),row=images[k];
+ const img=byId('frame'),cx=byId('zoom').getContext('2d'),a=state.seat==='a2';
+ img.src='sight/'+state.era+'/'+k+'.webp';
+ try{await img.decode()}catch(e){if(v!==version)return;throw e}
+ if(v!==version)return;
+ const x=272,y=a?185:118;
+ Object.assign(byId('frameBox').style,{left:x/6.4+'%',top:y/3.6+'%',width:96/6.4+'%',height:80/3.6+'%'});
+ cx.imageSmoothingEnabled=false;
+ cx.drawImage(img,x,y,96,80,0,0,384,320);
+ const hits=new Map(),type=state.markers;
+ const legend=byId("legend");legend.replaceChildren();
+ function key(color,text){
+   const entry=document.createElement('span'),swatch=document.createElement('i');
+   swatch.style.background=color;entry.append(swatch,text);legend.append(entry);
+ }
+ if(type!=='off'){
+   for(const [id,m] of Object.entries(row.masks)){
+     const pixels=m[type];key(colors[id],id.toUpperCase()+' · '+pixels.length);
+     for(const i of pixels)hits.set(i,hits.has(i)?'mixed':id);
+   }
+   let mix=0;
+   for(const [i,id] of hits){
+     cx.fillStyle=colors[id];
+     cx.fillRect((i%640-x)*4,(Math.floor(i/640)-y)*4,4,4);
+     if(id==='mixed')mix++;
+   }
+   if(mix)key(colors.mixed,'Ընդհանուր · '+mix);
+ }
+ byId('pixelNote').textContent=type==='off'?'Նույն կադրն առանց լրացուցիչ նշումների։':'Թվերը ցույց են տալիս տեսանելի պիքսելների քանակը։ Երկու կերպարների եզրերը երբեմն նույն պիքսելում են։';
+ byId('outcome').textContent='Քայլ '+state.tick+' · '+state.seat.toUpperCase()+(row.hit?' → '+row.hit.toUpperCase():' · կրակոցը ոչ մեկին չի հասնում');
+ byId('explain').textContent=a?(row.hit==='c7'?'C7-ն ավելի հեռու է։ Դարակը փակում է գիծը դեպի C5-ի իրանը, իսկ C7-ի ուղղությամբ գիծն անցնում է դարակի վրայով։':row.hit?'Դեպի C5 տանող գիծն անցնում է դարակի եզրով։ C5-ն ավելի մոտ է, ու կրակոցը հասնում է նրան։':'Երկու կերպարներն էլ երևում են։ Դեպի C5 գիծը փակ է, իսկ C7-ը դեռ կրակոցի ուղղությունից դուրս է։'):(row.hit?'Դարակի անկյունն այլևս չի փակում գիծը դեպի A2-ի իրանը։':'A2-ի մի մասն արդեն երևում է, բայց դարակը դեռ փակում է դեպի իրանը տանող գիծը։');
+ byId("zoom").dataset.ready=[k,state.era,type].join('-');
+}
+for(const name of Object.keys(state)){
+ mark(name);
+ byId(name).onclick=e=>{
+   if(!e.target.dataset.id)return;
+   state[name]=e.target.dataset.id;mark(name);
+   byId('grove').hidden=state.tabs!=='grove';byId('lab').hidden=state.tabs!=='lab';
+   if(state.tabs==='lab')frame();else scene();
+ };
+}
+byId('play').onclick=()=>{
+ state.story='harvest';mark('story');scene();
+ byId('scene').src='film/orchard.webp';
+ byId('scene').alt='Ծառի աճը ջրելուց մինչև բերքահավաք';
+};
+scene();
+</script>
+</html>

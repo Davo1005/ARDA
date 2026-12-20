@@ -491,7 +491,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       }
       const dial=progress?.departure?.destination;
       inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback));
-      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || (followingStory && ["cinder-library","reedline-conservatory","cloudbell-conservatory"].includes(world)));
+      const seedChoices=dial?.survey && ["water","packets","harvest"].includes(dial.survey);
+      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!seedChoices ||
+        (followingStory && ["cinder-library","reedline-conservatory","cloudbell-conservatory"].includes(world)));
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
         element("inspect-sun").querySelector(".sun-ray").setAttribute("transform","rotate("+degrees+" 32 31)");
@@ -637,7 +639,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           const scene=inspectionArena.scene;
           const sites=detail.moonwake==="shade" ? scene.moonwakeSites :
             detail.paperMoth==="fold" ? scene.mothSites : detail.skiff==="cargo" ? scene.skiffSites :
-            detail.survey==="map" ? scene.wellSites : null;
+            detail.survey==="map" ? scene.wellSites : detail.survey==="packets" ? scene.seedPackets :
+            detail.survey==="wheel" ? scene.orchardWheel : null;
           if(sites)choiceView={view,sites,stop:detail};
         }
       }

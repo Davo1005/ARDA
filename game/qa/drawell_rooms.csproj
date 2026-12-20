@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>BotNavigationChecks</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PrismYard.Server"><HintPath>$(GameDir)/PrismYard.Server.dll</HintPath></Reference>
+    <Compile Include="drawell_rooms.cs"/>
+    <Compile Include="BotNavigationChecks/OpeningRaces.cs"/>
+    <Compile Include="BotNavigationChecks/RoomDamageReplay.cs"/>
+    <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+  </ItemGroup>
+</Project>

@@ -1,4 +1,5 @@
 import {box,mesh,strut} from "../../depot/geometry.js";
+import {makeDrawell} from "./drawell.js";
 import {panel} from "../../depot/panel.js";
 
 // The survey is pinned to a slanting mahogany board. Coordinates are mm
@@ -313,10 +314,13 @@ function drawSheet({player,canvas}){
 }
 
 export function withWellmark(scene){
-  return {...scene,wellSites,viewFaces(camera,eye,context){
+  const orchard=makeDrawell(project,perch,runner);
+  return {...scene,wellSites,seedPackets:orchard.packets,orchardWheel:[orchard.wheelSite],viewFaces(camera,eye,context){
     const prior=scene.viewFaces?.(camera,eye,context);
     if(context.active || !context.player?.survey)return prior;
-    const sheet=drawSheet(context);
+    const stage=context.player.survey.stage;
+    const sheet=stage==="packets" || stage==="sealed" || stage==="wheel" || stage==="harvest"
+      ? orchard.draw(context) : drawSheet(context);
     return prior?.length?prior.concat(sheet):sheet;
   }};
 }

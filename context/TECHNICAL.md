@@ -27,6 +27,25 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Drawell checks
+
+Use the [two-build setup](#pinwheel-checks) with Frond (`c9e40b1b`) at `$oldUrl` and Drawell at `$url`. Use separate profiles and the [browser setup](#glint-checks) with NumPy and Pillow including animated WebP support. Start in the repository root.
+
+```powershell
+$qa = '.local-check/drawell-review'
+$proof = 'game/verification/arda-worlds/drawell'
+python -B -X utf8 game/qa/drawell_rooms.py verify "$proof/rooms"
+python -B -X utf8 game/qa/drawell_sight.py verify
+python -B -X utf8 game/qa/drawell_survey.py "$proof/story"
+python -B -X utf8 game/qa/drawell_viewer.py "$qa/viewer"
+python -B -X utf8 game/qa/drawell_film.py $oldUrl $url "$qa/film"
+python -B -X utf8 game/qa/drawell_survey.py "$qa/story" --url $url
+python -B -X utf8 game/qa/drawell_cost.py $url "$qa/film/cost.json"
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/frond/atlas.json "$qa/atlas" salt-archive
+```
+
+The first four commands read archived evidence. The viewer loads from disk and Chrome needs no game server for it. After new [native room recordings](../game/verification/arda-worlds/drawell/rooms/README.md) and [rendered frames](../game/verification/arda-worlds/drawell/sight/README.md) agree, use `--refresh` on the viewer check to regenerate its local mask table. Run the [paired regressions](../game/verification/arda-worlds/drawell/checks/README.md) and [order controls](../game/verification/arda-worlds/drawell/timing/README.md) separately with the GPU free. Use Drawell’s atlas as the next baseline.
+
 ### Frond checks
 
 Use the [two-build setup](#pinwheel-checks) with Haulback (`726afc13`) at `$oldUrl` and Frond at `$url`. Use distinct profiles. See [browser dependencies](#glint-checks) and add NumPy and Pillow with WebP support. From the checkout root, check the archived photographs, run the offline viewer and capture the three current Cloudbell plates.

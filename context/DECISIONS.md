@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Drawell · A cherry orchard in Salt Archive
+
+The restored well now feeds a village orchard. The fox has a brass key with two pins. The cherry packet has the same two marks. Keep the number cues, fruit silhouettes and text buttons so a player can solve the vault without relying on colour. The wheel, blossoms and harvest belong to the [Explore relief](../game/verification/arda-worlds/drawell/index.html). The survey still offers Replay and Again. Return closes the relief and restores the previous camera.
+
+The [two approaches to shelf 18](../game/verification/arda-worlds/drawell/rooms/README.md) explain the different hits. Releasing the movement key lets A2 coast 30 cm. At tick 312 the shelf blocks the line to C5’s torso. The shallower line to C7 clears the top. C5 is closer and eligible one tick later. Freezing the deck position delays that transition another tick. Keep the original ray checks, braking, cover, bot paths and audio preferences. The [frame comparison](../game/verification/arda-worlds/drawell/sight/README.md) supports both targets in the same image. A small patch of colour alone cannot establish player recognition.
+
+Retain the Cloudbell inlay. The [repeat measurements](../game/verification/arda-worlds/drawell/timing/README.md) place the earlier static pass increase in context. Reversing the packages gave 2.67 ms for Frond and 2.68 ms for Haulback at p95.
+
 ### Frond · The growers’ turn at Cloudbell
 
 Keep a small brass husk at the threshold and point both amber tips toward the pump. The first tip leads to the seed at (8, 3). The second leads from there to the bell. From the exit the cabinet carries the same pattern. The [matched views](../game/verification/arda-worlds/frond/index.html) show why the very short trial alone was easy to miss in shadow. The closest ground cue falls below the return camera at 2×.

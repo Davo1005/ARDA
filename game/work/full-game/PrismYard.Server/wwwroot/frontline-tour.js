@@ -1884,12 +1884,21 @@ export function wellmarkStory(){
   const stop=(name,stage,slot,text)=>({...sheet,name,survey:stage,slot,arrivalClue:name+" · "+text});
   const sites=[{label:"Left",step:1},{label:"Middle",step:2},{label:"Right",step:3}];
   const retry=[{label:"Retry",step:0}];
+  const packets=[{label:"Pear",step:5},{label:"Cherry",step:6},{label:"Plum",step:7}];
+  const vault=[{label:"Retry",step:4}];
   return {start:"Mark well",views:[
     stop("Lost well","map",null,"The AI erased the well. Follow the rust channel. Tap a ring or press 1–3."),
     stop("Dry ground","wrong",0,"The channel stops short. Try the hills beyond the fox."),
     stop("Dry ground","wrong",1,"The fox marks the path. Follow the rust line past it."),
-    stop("Well restored","water",2,"Water reaches the village. Save a postcard for the archive.")
-  ],choices:[sites,retry,retry,[{label:"Replay",step:3},{label:"Again",step:0}]]};
+    stop("Well restored","water",2,"Water reaches the village. Open Seeds to plant the orchard."),
+    stop("Seed vault","packets",null,"The AI sealed the seeds. Match the dots on the fox’s key. Tap a packet or press 1–3."),
+    stop("One dot","sealed",0,"The pear needs one pin. Count the gold dots on the key."),
+    stop("Cherry stones","wheel",1,"The two pins fit. Tap the wheel to water the orchard."),
+    stop("Three dots","sealed",2,"The plum needs three pins. The key has fewer."),
+    stop("First harvest","harvest",1,"The village has fruit again. Save the orchard as a postcard.")
+  ],choices:[sites,retry,retry,[{label:"Replay",step:3},{label:"Again",step:0},{label:"Seeds",step:4}],
+    packets,vault,[{label:"Draw water",step:8},{label:"Seeds",step:4}],vault,
+    [{label:"Replay",step:8},{label:"Again",step:4},{label:"Map",step:0}]]};
 }
 
 export function afterrainStory(){

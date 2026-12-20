@@ -41,7 +41,7 @@ def compare(browser, previous, current, output):
     return shots
 
 
-def run(browser, url, output, width, software=False, motion=False):
+def run(browser, url, output, width, software=False, motion=False, *, orchard=False):
     touch = width == 320
     mode = 'canvas' if software else 'webgl'
     prefix = f"{mode}-{width}-{'motion' if motion else 'still'}"
@@ -97,6 +97,19 @@ def run(browser, url, output, width, software=False, motion=False):
                 bounds.append(box)
             assert all(a['x']+a['width']<=b['x'] and abs(a['y']-b['y'])<1
                        for a,b in zip(bounds,bounds[1:])), bounds
+        elif stage in ('water','packets','harvest') and orchard:
+            buttons = [control(name) for name in ('story','story-other','story-third')]
+            labels = {'water':['Replay','Again','Seeds'], 'packets':['Pear','Cherry','Plum'],
+                      'harvest':['Replay','Again','Map']}
+            for button, label in zip(buttons, labels[stage]):
+                expect(button).to_have_text(label)
+                expect(button).to_be_in_viewport()
+                box = button.bounding_box()
+                if touch:
+                    assert min(box['width'],box['height'])>=44, box
+        elif stage == 'water' and control('story-third').is_visible():
+            # The original 20-state run can also exercise the updated survey.
+            expect(control('story-third')).to_have_text('Seeds')
         else:
             expect(control('story-third')).to_be_hidden()
         report['visits'].append(dict(stage=stage,slot=slot,camera=view,frame=rect))
@@ -158,6 +171,60 @@ def run(browser, url, output, width, software=False, motion=False):
     snap('well')
     if motion or (touch and not software):
         report['postcard'] = download(page,'salt-archive','Well restored',output/f'{prefix}-postcard.png')
+    if orchard:
+        def tap_site(x, y, depth):
+            box = control('view').bounding_box()
+            scale = min(.77*box['width'],1.25*box['height']) / (2.63+.32*y-depth)
+            if page.evaluate('visit.zoom'):
+                scale *= 2
+            u = box['x']+box['width']/2 + x*scale
+            v = box['y']+box['height']/2 - y*scale
+            page.touchscreen.tap(u,v) if touch else page.mouse.click(u,v)
+
+        press('story-third','Seeds')
+        state('packets')
+        snap('packets')
+        tap_site(-.464,-.051,.058)
+        state('sealed',0)
+        press('story','Retry')
+        state('packets')
+        press('magnify')
+        page.wait_for_function('!visit.zoom')
+        tap_site(.464,-.201,.058)
+        state('sealed',2)
+        press('story','Retry')
+        state('packets')
+        tap_site(0,-.051,.058)
+        state('wheel',1)
+        tap_site(-.517,-.074,.122)
+        state('harvest',1)
+        press('magnify')
+        page.wait_for_function('visit.zoom')
+        press('story','Replay')
+        state('harvest',1)
+        page.wait_for_function('sheet.still || sheet.elapsed>=4800')
+        snap('harvest')
+        if motion or (touch and not software):
+            report['orchard'] = download(page,'salt-archive','First harvest',output/f'{prefix}-harvest.png')
+        press('story-other','Again')
+        state('packets')
+        page.keyboard.press('Digit3')
+        state('sealed',2)
+        press('story','Retry')
+        state('packets')
+        page.keyboard.press('Numpad2')
+        state('wheel',1)
+        press('story-other','Seeds')
+        state('packets')
+        press('story-other','Cherry')
+        state('wheel',1)
+        snap('wheel')
+        press('story','Draw water')
+        state('harvest',1)
+        press('story-third','Map')
+        state('map')
+        press('story-third','Right')
+        state('water',2)
     press('story','Replay')
     state('water',2)
     press('story-other','Again')
@@ -181,6 +248,13 @@ def run(browser, url, output, width, software=False, motion=False):
         state('map')
     press('story-third','Right')
     state('water',2)
+    if orchard:
+        press('story-third','Seeds')
+        state('packets')
+        press('story-other','Cherry')
+        state('wheel',1)
+        page.keyboard.press('Digit1')
+        state('harvest',1)
     restore()
     assert not errors, errors
     page.close()
