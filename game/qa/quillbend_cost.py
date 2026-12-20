@@ -12,7 +12,7 @@ from quillbend_views import POSES
 VIEWS = {key: POSES[key] for key in ('approach', 'return', 'tram', 'door', 'deck')}
 
 
-def measure(browser, urls, views=VIEWS):
+def measure(browser, urls, views=VIEWS, world='melbourne'):
     pages, revisions = [], []
     load = LOAD.replace('width:640px;height:360px', 'width:800px;height:450px')
     load = load.replace('view.art.skyline', 'view.art?.skyline')
@@ -20,7 +20,7 @@ def measure(browser, urls, views=VIEWS):
         page = browser.new_page()
         page.goto(url.rstrip('/') + '/health')
         page.evaluate(OPEN)
-        revisions.append(page.evaluate(load, 'melbourne'))
+        revisions.append(page.evaluate(load, world))
         pages.append(page)
     assert revisions[0] != revisions[1]
 

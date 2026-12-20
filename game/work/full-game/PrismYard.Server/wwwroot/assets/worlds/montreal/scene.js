@@ -1,3 +1,5 @@
+import {goldspoke} from "./goldspoke.js";
+import {courierYard} from "./courier-yard.js";
 import {withSpokeline} from "./spokeline.js";
 import {withCityStreetDetail} from "../city-street-details.js";
 import layout from "../../maps/montreal.json" with {type: "json"};
@@ -148,7 +150,7 @@ for(const b of layout.blocks.filter(b=>b.id.includes("maple"))) {
         }
     }
 }
-const parts=[streets,houses,market,winterMarket(),bayFour(),stairs,tower,garden,...streetscape(layout),marketHall(layout),greenDoorHome(layout),winterCycleWorkshop(layout)];
+const parts=[streets,houses,market,winterMarket(),bayFour(),stairs,tower,garden,...streetscape(layout),marketHall(layout),greenDoorHome(layout),winterCycleWorkshop(layout),goldspoke(),courierYard()];
 // Turn the commuter across the street sightline and place it on its collision footprint.
 const mountedBike=repairStand();
 const stand=layout.blocks.find(block=>block.id==="velo-repair-stand");

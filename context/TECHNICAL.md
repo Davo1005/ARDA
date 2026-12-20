@@ -27,6 +27,24 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Goldspoke checks
+
+[Goldspoke](../game/verification/arda-worlds/goldspoke/README.md) changes the Frostwheel scene and two decorative meshes. The catalog key remains `montreal`. Only this map revision changed against Punchmark `2fbcf311`. The three refreshed atlas views and the generated view table matched the tracked bytes. The 24 current hashes are in the [release record](../game/verification/arda-worlds/goldspoke/release.json). On another machine compare the map revisions and source digests. Rebuilding embeds the Git revision into the server assembly.
+
+Use Python 3.10+, Pillow, NumPy, Playwright and [Chrome](#glint-checks). The first three checks below read the local archive. For the last two use [isolated publications](#pinwheel-checks) of Punchmark at $oldUrl and Goldspoke at $url. Run the [native and browser route suite](../game/verification/arda-worlds/goldspoke/routes/README.md) and [combat and audio checks](../game/verification/arda-worlds/goldspoke/checks/README.md) with .NET 10 SDK, PowerShell and Node.
+
+```powershell
+$review = '.local-check/goldspoke-review'
+$proof = 'game/verification/arda-worlds/goldspoke'
+python -B -X utf8 tools/run_local.py --check-drafts
+python -B -X utf8 game/qa/goldspoke_nav.py verify "$proof/routes"
+python -B -X utf8 game/qa/goldspoke_viewer.py "$review/gallery"
+python -B -X utf8 game/qa/goldspoke_views.py $oldUrl $url "$review/views"
+python -B -X utf8 game/qa/goldspoke_cost.py $oldUrl $url "$review/timing.json"
+```
+
+Open [the offline gallery](../game/verification/arda-worlds/goldspoke/index.html). Its walls come from the physical layout, its line joins the keyboard driver's recorded stops, and its arrow follows each camera's position and yaw. If replacing the evidence, use the viewer's `--refresh` once after updating the route and the photos, then verify without that flag.
+
 ### Punchmark checks
 
 [The release record](../game/verification/arda-worlds/punchmark/release.json) lists five browser files and three server source files. The browser changes include two renderers shared by every world, so compare all 24 current revisions. Gameplay sources outside the three movement files and all map data stay as in Quillbend (`3db59a94`). Use the [two-package instructions](#pinwheel-checks) with Quillbend in `$previous` at `$oldUrl` and Punchmark in `$current` at `$url`. Use distinct storage folders. The archived checks below work without the servers.
