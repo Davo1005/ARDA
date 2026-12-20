@@ -1765,6 +1765,20 @@ export function scallopStory(){
     choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
 }
 
+// The paper survey can also be reached directly from the end of Find the well.
+export function wellmarkStory(){
+  const sheet={x:6.6,y:0,z:19.25,yaw:0};
+  const stop=(name,stage,slot,text)=>({...sheet,name,survey:stage,slot,arrivalClue:name+" · "+text});
+  const sites=[{label:"Left",step:1},{label:"Middle",step:2},{label:"Right",step:3}];
+  const retry=[{label:"Retry",step:0}];
+  return {start:"Mark well",views:[
+    stop("Lost well","map",null,"The AI erased the well. Follow the rust channel. Tap a ring or press 1–3."),
+    stop("Dry ground","wrong",0,"The channel stops short. Try the hills beyond the fox."),
+    stop("Dry ground","wrong",1,"The fox marks the path. Follow the rust line past it."),
+    stop("Well restored","water",2,"Water reaches the village. Save a postcard for the archive.")
+  ],choices:[sites,retry,retry,[{label:"Replay",step:3},{label:"Again",step:0}]]};
+}
+
 export function afterrainStory(){
   const lock={name:"Ninth outlet",x:-12,z:14.7,yaw:Math.PI,detailHeight:-.39};
   const pump={name:"Hand pump",x:-12,z:8.95,yaw:0,detailHeight:-.454,overview:true};

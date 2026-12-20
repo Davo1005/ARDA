@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Wellmark · Put the well back on the survey
+
+The AI survey conceals the village well. In **Mark well** the player can follow the rust channel and restore it. Keep the sheet local to the Explore story. Its animated relief, water and input have no active-round geometry, sound or account dependencies. The original **Find the well** still ends at Core Gallery with both exit choices.
+
+Distinguish normal braking from a forced hold. A2 travels another 30 cm after movement is released at tick 239, reopening the C5 line one tick sooner than the frozen control. [Room checks and performance](../game/verification/arda-worlds/wellmark/README.md) separate those cases. Leave gameplay and graphics defaults intact. Use the [updated atlas](../game/verification/arda-worlds/wellmark/atlas.json) for the next comparison.
+
 ### Sunshower · Three flowers on the nursery rail
 
 The nursery is optional in Explore. **Pink** enables flower picking only at the rail. **Tray** and **Replay** stay available and the visit order is local to that stop. A reduced-motion visit lands immediately. No match geometry, sound, inventory or account state is added.

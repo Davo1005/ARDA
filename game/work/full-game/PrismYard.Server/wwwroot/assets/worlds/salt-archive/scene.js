@@ -1,3 +1,4 @@
+import {withWellmark} from "./wellmark.js";
 import {withBrinefold} from "./brinefold.js";
 import {withLedger} from "./ledger.js";
 import {buildCoreGallery,coreGalleryMaterials} from "./core-gallery.js";
@@ -158,4 +159,4 @@ const registered=withLedger({
     arrivalClue:"Find the rust-red band on each salt core, then follow its numbered mark to the same layer on the section drawing."
   }
 });
-export const worldScene=withBrinefold(registered,layout);
+export const worldScene=withWellmark(withBrinefold(registered,layout));

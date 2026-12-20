@@ -27,6 +27,36 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Wellmark checks
+
+See the [player handoff](START-HERE.md) for play on a new computer. To repeat the comparison from the repo root follow [the two-build setup](#pinwheel-checks) with Sunshower (`173b4335`) in `.local-check/old` and Wellmark in `.local-check/review`. Use .NET 10 SDK, Node, Chrome and [the Glint prerequisites](#glint-checks) including Python, Playwright and Pillow. Give each loopback server its own test databases. Start them from the corresponding published folders. PowerShell commands follow.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$out = '.local-check/wellmark-review'
+$proof = 'game/verification/arda-worlds/wellmark'
+New-Item -ItemType Directory -Force $out | Out-Null
+python -B -X utf8 game/qa/wellmark_tour_check.py $old $new "$out/story"
+python -B -X utf8 game/qa/wellmark_film.py $new "$out/replay"
+python -B -X utf8 game/qa/brinefold_tour_check.py $new "$out/original"
+python -B -X utf8 game/qa/station_walk_check.py $new --world salt-archive --channel chrome --evidence "$out/walk"
+python -B -X utf8 game/qa/salt_register_check.py $old $new "$out/fixtures" --retained
+python -B -X utf8 game/qa/glint_atlas_check.py $new "$proof/atlas.json" "$out/atlas"
+foreach ($phase in 'before','after') {
+    $pub = if ($phase -eq 'before') { (Resolve-Path .local-check/old).Path } else { (Resolve-Path .local-check/review).Path }
+    $label = if ($phase -eq 'before') { 'Sunshower' } else { 'Wellmark' }
+    python -B -X utf8 game/qa/ParallaxArrivals/run.py $phase $pub $out $label --world salt
+    dotnet build game/qa/wellmark_arrivals.csproj -c Release --artifacts-path "$out/obj-$phase" -o "$out/bin-$phase" "-p:GameDir=$pub"
+    dotnet "$out/bin-$phase/BotNavigationChecks.dll" $pub "$out/sealed" $phase
+}
+python -B -X utf8 game/qa/wellmark_arrivals.py $old $new .local-check/old .local-check/review "$out/sealed" "$out/motion"
+python -B -X utf8 game/qa/wellmark_timings.py $old $new "$out/timings.json" --rounds 2 --exact
+python -B -X utf8 game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$out/match" --world salt-archive --output "$out/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape "$proof/salt-archive.json.gz" --capture-proof game/verification/arda-worlds/counterfoil/performance.json --focus-frame 62 --focus-frame 64 --focus-frame 66 --focus-frame 76 --focus-frame 77 --focus-frame 78
+```
+
+Run timings after other renders finish. The [archived comparison](../game/verification/arda-worlds/wellmark/README.md#performance) uses Vellum (`25181197`) and Brinefold (`c58a2640`) with the current runner. Use the same timing command with those two URLs and omit `--rounds 2 --exact` because the older artwork differs. Repeat with Brinefold at both URLs and `--exact` for a control. Use `game/qa/sidelight_timings.py $old $new "$out/legacy.json" --brinefold` via Python for the original six stops. The [Wellmark ledger](../game/verification/arda-worlds/wellmark/atlas.json) is the next atlas baseline.
+
 ### Sunshower checks
 
 Follow the [two-build setup](#pinwheel-checks) with Scallop (`4ee6c2dd`) at `.local-check/old` and Sunshower at `.local-check/review`. Use isolated test databases and start each release from its own published folder. The [player guide](START-HERE.md) only needs the game. For the tests use the [Glint prerequisites](#glint-checks), .NET 10 SDK, Node, Chrome, Python, Playwright and Pillow. Run from the repository root. The first two commands below need the servers at ports 6101 and 6103.

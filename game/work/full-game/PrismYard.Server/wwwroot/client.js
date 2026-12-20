@@ -88,7 +88,8 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory} from "./frontline-tour.js";
+import {eyeHeight} from "./movement-stance.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -206,7 +207,7 @@ const explorePace=element("inspect-pace");
 const exploreTouch=connectExploreTouch(element("inspect-touch"),explorePace);
 const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
   if(inspection?.ready)inspection.camera.turn(inspectionArena.exploreMagnified ? delta/2 : delta);
-},on=>inspection?.magnify?.(on),point=>inspection?.visitFlower?.(point));
+},on=>inspection?.magnify?.(on),point=>inspection?.pickDetail?.(point));
 const lobbyInspect=element("inspect-lobby");
 const frontlineVisit=element("inspect-frontline");
 const districtVisit=element("inspect-district");
@@ -214,7 +215,7 @@ const coverVisit=element("inspect-cover");
 const platformVisit=element("inspect-platform");
 const threadVisit=element("inspect-thread");
 const hallVisit=element("inspect-hall");
-const storyButtons=[element("inspect-story"),element("inspect-story-other")];
+const storyButtons=[element("inspect-story"),element("inspect-story-other"),element("inspect-story-third")];
 const crewVisit=element("inspect-crew");
 const machineVisit=element("inspect-machine");
 const reverseVisit=element("inspect-reverse");
@@ -445,6 +446,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const trail=world==="yerevan" ? waymarkStory() :
       world==="cape-town" ? breaklineStory() :
       world==="lisbon" ? wickglassStory() :
+      world==="salt-archive" ? wellmarkStory() :
       world==="rain-gardens" ? afterrainStory() :
       world==="opal-viaduct" ? kitewireStory() : null;
     const hall=world==="cape-town" ? gullwingStory() : world==="opal-viaduct" ? scallopStory() : null;
@@ -522,8 +524,32 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       setMagnification(false);
     }
     const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
-    let flowerView=null;
-    current.visitFlower=choice=>{
+    let flowerView=null,surveyView=null;
+    function surveySite(point){
+      const rect=inspectionView.getBoundingClientRect();
+      const focal=Math.min(rect.width*.77,rect.height*1.25)*(inspectionArena.exploreMagnified?2:1);
+      const x=point.clientX-rect.left-rect.width/2,y=point.clientY-rect.top-rect.height/2;
+      const view=surveyView,s=Math.sin(view.yaw),c=Math.cos(view.yaw);
+      let closest=Infinity,picked=-1;
+      for(const [slot,[u,v,w]] of inspectionArena.scene.wellSites.entries()){
+        const dx=u-view.x,dz=w-view.z,depth=dx*s+dz*c;
+        if(depth<=0)continue;
+        const scale=focal/depth;
+        const distance=Math.hypot(x-(dx*c-dz*s)*scale,y-(eyeHeight(view)-v)*scale);
+        if(distance<Math.max(22,.16*scale) && distance<closest){
+          closest=distance;
+          picked=slot;
+        }
+      }
+      return picked;
+    }
+    current.pickDetail=choice=>{
+      if(surveyView && current.ready && current.frontline?.departure?.destination?.survey==="map"){
+        const slot=typeof choice==="number" ? choice : surveySite(choice);
+        if(slot<0 || slot>=storyButtons.length)return false;
+        storyButtons[slot].click();
+        return true;
+      }
       const trip=current.frontline?.departure;
       if(!current.ready || !trip?.pollen || !flowerView)return false;
       const slot=typeof choice==="number" ? choice :
@@ -546,7 +572,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       return true;
     };
     function renderPose(pose,now) {
-      flowerView=null;
+      flowerView=surveyView=null;
       current.exhibitSwitch?.update(pose);
       // Frame the overhead lettering or the low plates at 2× without changing
       // the visitor's footing, saved route camera or stance.
@@ -564,6 +590,12 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           detail.irrigation ? "irrigation" : "lantern";
         view={...view,[signal]:{stage:detail[signal],still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
+      }
+      if(detail?.survey){
+        view={...view,survey:{stage:detail.survey,slot:detail.slot,still:motionPreference.matches,
+          elapsed:Math.max(0,now-current.frontline.departure.started)}};
+        if(detail.survey==="map" && pose.x===detail.x && pose.z===detail.z)
+          surveyView=view;
       }
       if(detail?.pollinate){
         const trip=current.frontline.departure;
@@ -969,7 +1001,7 @@ inspectionPanel.addEventListener("keydown",event=>{
 inspectionView.addEventListener("keydown",event=>{
   if(event.altKey||event.metaKey)return;
   if(!event.ctrlKey && !event.repeat && /^(Digit|Numpad)[1-5]$/.test(event.code) &&
-     inspection?.visitFlower?.(Number(event.code.at(-1))-1)){
+     inspection?.pickDetail?.(Number(event.code.at(-1))-1)){
     event.preventDefault();
     return;
   }
