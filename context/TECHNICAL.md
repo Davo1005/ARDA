@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Twinfoil checks
+
+Run `python -B game/qa/twinfoil_smoke.py` from the root with the standard library. Add `--url http://127.0.0.1:5081` to compare the served marker and all 24 map revisions. [Reproduction](../game/verification/arda-worlds/twinfoil/README.md) lists the browser checks. Published Opal revision `9e5b3c0448a77aa2037c21c767090c87b942ae79c8d09c9e17caf40319860fc4` changes just `assets/worlds/opal-viaduct/waypost.js`. Its decoration gains four faces and keeps its placement, materials and all occupied geometry.
+
+The shape check compares both assembled planes for filled area, winding, overlap and identical ring vertices. The [fixed and turning cameras](../game/verification/arda-worlds/twinfoil/posts/comparison.json) preserve colour and hole samples. [Live handoffs](../game/verification/arda-worlds/twinfoil/routes/README.md) keep 108 permanent lights and remove both flags once 16 players enter. The compressed mask records include some new colour deltas under smoothing. Reconstruct them on the saved baseline before comparing hashes. The paired block median changed by 0.00 ms on each of the three tested surfaces. Keep the p95s and duplicate baseline with those local results.
+
 ### Sealwake checks
 
 [Verify the checkout](../game/verification/arda-worlds/sealwake/README.md#starting-elsewhere) with sealwake_smoke.py. The Explore client passes checkedSeal only on ferry poses and sets it true at safe. At progress 1, water-run.js adds two opaque faces on the near side of the centre flask. The [pixel test](../game/qa/sealwake_glass.js) projects the existing twelve-sided surround at the actual lens height, then checks both renderers and 61 progress samples. The 1× phone view changes eight pixels. Physical recognition remains untested.

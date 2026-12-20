@@ -125,15 +125,24 @@ function reflector(p,count){
   // Across the span, stacked cutouts would alternate with the backing at
   // near-equal depth. Tile the twin foil strips on one flush face instead.
   const d=3, pitch=.117, half=.078;
-  p.rect("wpInk",0,y,d,.078,.385);
+  // The divider opens at the shoulders. Keep the punched row at its
+  // original width and tile the two strips flush with the dark enamel.
+  p.rect("wpInk",0,y,d,.078,.156);
+  for(const k of [-1,1]){
+    const levels=[[.078,.039],[.1325,.062],[.1765,.062]];
+    for(let j=0;j<2;j++){
+      const [v,a]=levels[j],[w,b]=levels[j+1];
+      const u=y+k*v,t=y+k*w;
+      p.patch("wpInk",[[-a,u,d],[a,u,d],[b,t,d],[-b,t,d]]);
+      for(const s of [-1,1]){
+        p.patch(j?"wpLight":"wpAmber",[[s*a,u,d],[s*.195,u,d],[s*.195,t,d],[s*b,t,d]]);
+      }
+    }
+    p.rect("wpInk",0,y+k*.1845,d,.390,.016);
+  }
   for(const s of [-1,1]){
     const x=s*pitch;
     p.rect("wpInk",s*.2005,y,d,.011,.385);
-    for(const k of [-1,1]){
-      p.rect("wpInk",x,y+k*.1845,d,.156,.016);
-      p.rect("wpLight",x,y+k*.1545,d,.156,.044);
-      p.rect("wpAmber",x,y+k*.10525,d,.156,.0545);
-    }
     const ring=(i,outer)=>{
       const a=i*Math.PI/8,c=Math.cos(a),v=Math.sin(a);
       const r=outer?half/Math.max(Math.abs(c),Math.abs(v)):.059;

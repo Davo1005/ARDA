@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Twinfoil · keep the two holes in the same place
+
+On Opal Viaduct, the crew's foil and the AI signal compete for attention. At the far approach the two strips can occupy fewer than three pixels in total. Extending a uniform gap through their middle cost four previously legible views. The [new shoulders](../game/verification/arda-worlds/twinfoil/posts/README.md) keep 78 mm through the punched row and open out to 124 mm at both ends. Preserve the split, the warm and cool identities and the untouched reverse of post 29. Count actual punch samples separately from edge contrast.
+
+Only this print is enabled. The [Salt Archive test](../game/verification/arda-worlds/twinfoil/salt/README.md) shows why a shared route cell alone should not stop a bot. A1 can arrive a quarter second later and still overlap A6 on some clocks. Keep normal movement and player settings while testing the next proposal.
+
 ### Sealwake · let the player inspect the third seal
 
 At Tideglass Works the [three gold marks](../game/verification/arda-worlds/sealwake/glass/README.md) confirm that the crew received the water. Check seals has its own flag because reduced motion completes the crossing instantly. Replay returns the waiting flask to shadow. Preserve the die, sling and both wakes. [The live rooms](../game/verification/arda-worlds/sealwake/routes/README.md) retained all 1,168 shot outcomes and showed no inspection flag in combat.
