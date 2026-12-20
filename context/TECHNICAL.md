@@ -27,6 +27,47 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Nightfold checks
+
+For normal play see the [player handoff](START-HERE.md). For comparison use [two builds](#pinwheel-checks), Skiff (`f248fe10`) at `.local-check/old` and Nightfold at `.local-check/review`, with separate test databases. Use the [Glint prerequisites](#glint-checks), .NET 10 SDK, Node, Chrome, Python, Playwright, Pillow and NumPy. Run these PowerShell commands from the repository root.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$out = '.local-check/nightfold-review'
+$proof = 'game/verification/arda-worlds/nightfold'
+New-Item -ItemType Directory -Force $out | Out-Null
+python -B -X utf8 game/qa/nightfold_tour_check.py $old $new "$out/story"
+python -B -X utf8 game/qa/nightfold_film.py $new "$out/replay"
+python -B -X utf8 game/qa/vellum_tour_check.py $new "$out/original"
+python -B -X utf8 game/qa/station_walk_check.py $new --world cinder-library --channel chrome --evidence "$out/walk"
+python -B -X utf8 game/qa/nightfold_panels.py $old $new "$out/panels"
+python -B -X utf8 game/qa/frontline_cover_tour_check.py $new $old "$out/retained" --retained --renderer-only cinder-library
+python -B -X utf8 game/qa/glint_atlas_check.py $new "$proof/atlas.json" "$out/atlas"
+foreach ($phase in 'before','after') {
+    $pub = if ($phase -eq 'before') { (Resolve-Path .local-check/old).Path } else { (Resolve-Path .local-check/review).Path }
+    $label = if ($phase -eq 'before') { 'Skiff' } else { 'Nightfold' }
+    $url = if ($phase -eq 'before') { $old } else { $new }
+    python -B -X utf8 game/qa/ParallaxArrivals/run.py $phase $pub $out $label --world cinder
+    dotnet build game/qa/lantern_arrivals.csproj -c Release --artifacts-path "$out/shot-obj-$phase" -o "$out/shot-bin-$phase" "-p:GameDir=$pub"
+    dotnet "$out/shot-bin-$phase/BotNavigationChecks.dll" $pub "$out/$phase-native.json" "$out/sealed/$phase-cinder-static.json"
+    node game/qa/lantern_arrivals.mjs $pub $out $phase
+    python -B -X utf8 game/qa/vellum_visibility.py $old $new .local-check/old .local-check/review "$out/sealed" "$out/motion" --stage $phase
+    $base = @()
+    if ($phase -eq 'after') { $base = @('--compare',"$out/colour/before") }
+    foreach ($test in 'static','readability') {
+        python -B -X utf8 game/qa/lantern_readability.py $url "$out/sealed/$phase-cinder-$test.json" "$out/colour/$phase" @base
+    }
+    python -B -X utf8 game/qa/lantern_profile.py $url "$out/sealed/$phase-cinder-readability.json" "$out/colour/$phase"
+}
+python -B -X utf8 game/qa/lantern_arrivals.py $out
+python -B -X utf8 game/qa/nightfold_cost.py $new "$out/flight.json"
+python -B -X utf8 game/qa/sidelight_timings.py $old $new "$out/inspection.json" --vellum
+python -B -X utf8 game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$out/match" --world cinder-library --output "$out/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape game/verification/arda-worlds/errata/cinder-library.json.gz --capture-proof game/verification/arda-worlds/errata/performance.json --focus-frame 62 --focus-frame 64 --focus-frame 66 --focus-frame 76 --focus-frame 77 --focus-frame 78
+```
+
+Run the profile, flight, camera and replay measurements separately from captures. Compare [the two positions of C5](../game/verification/arda-worlds/nightfold/README.md#visibility) at aim 14. Hold the server and current settings constant when trying a change to shelf 19. Use [Nightfold](../game/verification/arda-worlds/nightfold/atlas.json) for subsequent comparisons.
+
 ### Skiff checks
 
 For normal play see the [player handoff](START-HERE.md). For comparison use [two builds](#pinwheel-checks), Wellmark (`341ebe0c`) at `.local-check/old` and Skiff at `.local-check/review`, with separate test databases. Use the [Glint prerequisites](#glint-checks), .NET 10 SDK, Node, Chrome, Python, Playwright, Pillow and NumPy. Run these PowerShell commands from the repository root.

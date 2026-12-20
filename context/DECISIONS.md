@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Nightfold · A message from Cinder Library
+
+Keep the pop-up book exclusive to Explore. Offer **Fold moth** after **Find book five** and from the initial view. The paper courier carries the binders’ radio schedule through the patched window. Three round lanterns acknowledge the message. Keep the keyed story, Key walk and the archive pictures available.
+
+At the narrow angle in [Cinder Library](../game/verification/arda-worlds/nightfold/README.md#visibility) the 20 Hz presentation can show only equipment or no target while the same shot does damage. Smoothing changes which pixels survive. Leave the default off. Inspect the corner of case 19 independently of interpolation. Use the [Nightfold atlas](../game/verification/arda-worlds/nightfold/atlas.json) as the next baseline.
+
 ### Skiff · Clinic delivery at Saffron Tideworks
 
 **Deliver case** opens independently or after **Free the case**. The crane, cargo, AI eye, shutter, boat and clinic are a working model in Explore. The model is absent from live rounds. Keep the paper survey and flower controls available on their own maps. The narrow layout keeps all three cases together.

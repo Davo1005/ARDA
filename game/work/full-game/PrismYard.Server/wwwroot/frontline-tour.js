@@ -1765,6 +1765,30 @@ export function scallopStory(){
     choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
 }
 
+export function paperMothStory(){
+  const book={x:16,y:0,z:4,yaw:0};
+  const stop=(name,stage,slot,text,settled=false)=>({...book,name,paperMoth:stage,slot,settled,arrivalClue:name+" · "+text});
+  const retry={label:"Retry",step:0},again={label:"Again",step:0};
+  const tilt={label:"Tilt glass",step:5},fly={label:"Fly",step:6},replay={label:"Replay",step:6};
+  return {start:"Fold moth",views:[
+    stop("Book five","fold",null,"Fold the schedule into wings with two gold stars. Tap a pair or press 1–3."),
+    stop("Moon seal","wrong",0,"The moons mark a decoy. Find two stars."),
+    stop("Paper courier","ready",1,"The AI beam cuts across the arch. Use the violet patch to turn it aside."),
+    stop("Diamond seal","wrong",2,"Diamonds mark the AI copy. Find the stars."),
+    stop("Caught","caught",1,"The beam caught the moth. Turn the violet glass to bend the light."),
+    stop("Open arch","shield",1,"The beam misses the arch. Send the moth to the rooftop receiver."),
+    stop("Night watch","sent",1,"Watch the moth land. How many round gold lanterns light up on the roofs?"),
+    stop("Count again","sent",1,"Count the gold circles from right to left. Ignore the square windows.",true),
+    stop("Signal received","sent",1,"Three lights. The binders have the schedule for tonight’s broadcast.",true)
+  ],choices:[
+    [{label:"Left",step:1},{label:"Middle",step:2},{label:"Right",step:3}],
+    [retry],[tilt,{label:"Fly",step:4}],[retry],
+    [tilt,{label:"Retry",step:2}],[fly,again],
+    [{label:"Two",step:7},{label:"Three",step:8},replay],
+    [replay,{label:"Three",step:8}],[replay,again]
+  ]};
+}
+
 export function skiffStory(){
   const coast={x:12,y:0,z:-12,yaw:0};
   const stop=(name,stage,slot,text)=>({...coast,name,skiff:stage,slot,arrivalClue:name+" · "+text});

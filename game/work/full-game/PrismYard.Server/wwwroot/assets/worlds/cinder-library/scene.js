@@ -1,3 +1,4 @@
+import {withPaperMoth} from "./paper-moth.js";
 import {withVellum} from "./vellum.js";
 import {withBookmark} from "./bookmark.js";
 import {buildCourtShell,courtShellMaterials} from "./court-shell.js";
@@ -46,4 +47,4 @@ const workyard={...originalScene,
   explorePlace:{name:"Marbled Endpaper Court",x:8.8,z:20,yaw:Math.atan2(4.4-8.8,22.2-20),
     arrivalClue:"Compare the comb tracks in the bath with the hanging sheets, then pass between the racks to the north yard."}
 };
-export const worldScene=withVellum(withBookmark(withLandmark(workyard)),plan);
+export const worldScene=withPaperMoth(withVellum(withBookmark(withLandmark(workyard)),plan));

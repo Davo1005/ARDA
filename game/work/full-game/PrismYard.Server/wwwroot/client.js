@@ -89,7 +89,7 @@ let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
 import {eyeHeight} from "./movement-stance.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory,paperMothStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -446,6 +446,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const trail=world==="yerevan" ? waymarkStory() :
       world==="cape-town" ? breaklineStory() :
       world==="lisbon" ? wickglassStory() :
+      world==="cinder-library" ? paperMothStory() :
       world==="saffron-tideworks" ? skiffStory() :
       world==="salt-archive" ? wellmarkStory() :
       world==="rain-gardens" ? afterrainStory() :
@@ -486,7 +487,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else delete badge.dataset.stage;
       }
       const dial=progress?.departure?.destination;
-      storyButtons[0].parentElement.toggleAttribute("data-skiff",!!dial?.skiff);
+      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || (world==="cinder-library" && followingStory));
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
         element("inspect-sun").querySelector(".sun-ray").setAttribute("transform","rotate("+degrees+" 32 31)");
@@ -593,12 +594,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         view={...view,[signal]:{stage:detail[signal],still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
       }
-      if(detail?.survey || detail?.skiff){
-        const key=detail.skiff ? "skiff" : "survey";
-        view={...view,[key]:{stage:detail[key],slot:detail.slot,still:motionPreference.matches,
+      if(detail?.survey || detail?.skiff || detail?.paperMoth){
+        const key=detail.paperMoth ? "paperMoth" : detail.skiff ? "skiff" : "survey";
+        view={...view,[key]:{stage:detail[key],slot:detail.slot,still:motionPreference.matches || !!detail.settled,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
-        if((detail.survey==="map" || detail.skiff==="cargo") && pose.x===detail.x && pose.z===detail.z){
-          const sites=detail.skiff ? inspectionArena.scene.skiffSites : inspectionArena.scene.wellSites;
+        const selecting=detail.survey==="map" || detail.skiff==="cargo" || detail.paperMoth==="fold";
+        if(selecting && pose.x===detail.x && pose.z===detail.z){
+          const scene=inspectionArena.scene;
+          const sites=detail.paperMoth ? scene.mothSites : detail.skiff ? scene.skiffSites : scene.wellSites;
           choiceView={view,sites,stop:detail};
         }
       }
