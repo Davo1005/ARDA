@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Typebar · clear the press on the way to the deck
+
+The last fixed visit contact arose at full speed. At step 65 the Amber runner followed the expanded wall boundary exactly, so the contact was genuine even though the collision sweep accepted the entire 100 mm step. Retain that boundary, the human controls and the contact event.
+
+For an aligned opening run that passes a whole wall, steer towards a point 10 mm clear at the far end if the mesh accepts the approach, return and turn. The planned cells stay fixed. The choice matters to a pursuing bot. A 37.5 mm trial moved its first sight from step 215 to 304. With 10 mm all [74 runs](../game/verification/arda-worlds/typebar/traces/README.md) kept their times and the [pursuer](../game/verification/arda-worlds/typebar/checks/README.md) kept every plan, position and visibility decision.
+
 ### Drydock · rain at an open threshold
 
 The Breakwater A2 observer stands 22 cm beyond the edge of the roof. The original airborne pass painted the whole room from there and disappeared entirely from a step inside. Keep the ceiling query for audio. Give Spindle Quay a local rain pass that clips the existing streaks to both sides of each open doorway. Protect nearby indoor players and let rain fall in front of players in the yard. Keep the existing aim exclusion, scope, magnification, motion and quality settings.

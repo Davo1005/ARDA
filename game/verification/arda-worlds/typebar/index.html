@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Շրջանցելով մամլիչը · ARDA</title>
+<link rel="stylesheet" href="press.css">
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="25" cy="12" r="9" fill="#f6bc57"/>
+      <path fill="#f3eee1" d="M3 5 20 16 28 11 38 16 29 17 21 26 1 27 12 20z"/>
+      <path fill="#81d0c1" d="M3 32h35v4H3z"/>
+    </svg>
+    ARDA <span>Ink Junction</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=melbourne">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <h1>Շրջանցելով մամլիչը</h1>
+    <p>A5-ը նախկինում անցնում էր ուղիղ մամլիչի սահմանով։ Խաղը հպում էր գրանցում 1,1 վայրկյան անց, թեև վազքը չէր դադարում։ Համեմատիր ոտքերի դիրքն ու անցման բացը։</p>
+  </div>
+  <nav aria-label="Տեսարանի ընտրություն">
+    <label for="route">Տեսարան
+      <select id="route">
+        <optgroup label="A5 · Մամլիչի արևելյան կողմը">
+          <option value="corner">Դիմացից · 65</option><option value="back">Հետևից · 65</option>
+          <option value="along">Մամլիչի կողքով · 76</option><option value="turn">Շրջադարձ · 112</option>
+        </optgroup>
+        <optgroup label="Այլ ուղիներ">
+          <option value="west">A3 · Արևմտյան եզր · 117</option>
+          <option value="deck">C5 · Դիմացի թեքահարթակ · 380</option>
+        </optgroup>
+      </select>
+    </label>
+    <div class="buttons" role="group" aria-label="Պատկերման եղանակը">
+      <button data-choice="webgl" aria-pressed="true">WebGL</button>
+      <button data-choice="canvas" aria-pressed="false">Canvas</button>
+    </div>
+  </nav>
+  <section class="pictures" aria-label="Նույն քայլը երկու տարբերակներում" aria-live="polite">
+    <figure id="before"><a target="_blank" rel="noopener"><img width="640" height="360" alt=""></a>
+      <figcaption><span class="legend old">Նախկին</span><span class="caption"><span></span> <strong></strong></span></figcaption></figure>
+    <figure id="after"><a target="_blank" rel="noopener"><img width="640" height="360" alt=""></a>
+      <figcaption><span class="legend new">Նոր</span><span class="caption"><span></span> <strong></strong></span></figcaption></figure>
+  </section>
+  <div class="framebar"><div id="stamp"></div><button id="zoom" aria-pressed="false">Մոտեցնել քայլը 3×</button></div>
+  <section class="diagram">
+    <div class="map">
+      <svg viewBox="0 0 470 350" role="img" aria-labelledby="plan">
+        <title id="plan">Ուղիները վերևից։ Կետագիծը նախկին շարժումն է, հոծ գիծը՝ նորը։</title>
+        <defs>
+          <pattern id="grid" patternUnits="userSpaceOnUse" width="35" height="35"><path d="M0 35V0H35" fill="none" stroke="#d5e0d9" stroke-width="1"/></pattern>
+          <pattern id="type" patternUnits="userSpaceOnUse" width="15" height="14"><path d="M1 3V14" stroke="#558284" stroke-width="4"/></pattern>
+        </defs>
+        <rect width="470" height="350" fill="url(#grid)"/>
+        <g id="press">
+          <rect x="94.5" y="101.5" width="280" height="147" fill="#edc677" fill-opacity=".22" stroke="#755919" stroke-width="1.8" stroke-dasharray="8 4"/>
+          <rect x="126" y="133" width="217" height="84" fill="#1b4048"/>
+          <rect x="133" y="140" width="203" height="18" fill="url(#type)"/>
+          <path fill="#cea24a" d="M133 203h202v5H133Z"/>
+          <text x="234" y="188" text-anchor="middle">Մամլիչ · 51</text>
+          <path d="M374.5 101.5h19m-19 147h19" stroke="#755919" stroke-width="2"/>
+        </g>
+        <g id="platform">
+          <rect x="138.25" width="192.5" height="192.5" fill="#91c0b9" fill-opacity=".38"/>
+          <rect x="138.25" y="192.5" width="192.5" height="157.5" fill="url(#type)" opacity=".4"/>
+          <path d="M138.25 192.5H330.75M138.25 0V350M330.75 0V350" fill="none" stroke="#486567" stroke-width="3"/>
+          <circle cx="234.5" cy="35" r="11" fill="#ffc753" stroke="#484931" stroke-width="4"/>
+          <text x="219" y="41" text-anchor="end">Նպատակ</text>
+        </g>
+        <g fill="none" stroke-width="4" stroke-linejoin="round">
+          <path id="newPath" stroke="#08736a"/>
+          <path id="oldPath" stroke="#b44918" stroke-dasharray="7 5"/>
+        </g>
+        <rect id="oldBox" x="-31.5" y="-31.5" width="63" height="63" fill="#db8054" fill-opacity=".14" stroke="#b44918" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect id="newBox" x="-31.5" y="-31.5" width="63" height="63" fill="#46b49a" fill-opacity=".12" stroke="#08736a" stroke-width="2"/>
+        <circle id="oldDot" r="9" fill="#fff3db" stroke="#b44918" stroke-width="4"/>
+        <path id="newDot" d="M0 -7 7 0 0 7 -7 0Z" fill="#00675d" stroke="white" stroke-width="1.6"/>
+        <path d="M165 315v8h70v-8" stroke="#23445f" stroke-width="2" fill="none" id="scale"/>
+        <text x="200" y="312" text-anchor="middle" fill="#23445f" id="unit">1 մ</text>
+      </svg>
+    </div>
+    <div class="steps">
+      <h2 id="caption"></h2>
+      <p id="explain"></p>
+      <div class="numbers">
+        <div><span class="legend old">Նախկին</span><b id="first"></b></div>
+        <div><span class="legend new">Նոր</span><b id="last"></b></div>
+      </div>
+      <div id="detail">
+        <div id="gauge"><b>Բացը խոշոր պլանով</b><span id="limit"></span></div>
+        <div class="ruler"><i id="oldGap"></i><i id="newGap"></i></div>
+      </div>
+      <input id="frame" type="range" min="0" aria-label="Շարժման քայլը">
+      <div class="bar">
+        <button id="play" aria-pressed="false">Դիտել</button>
+        <output id="moment" for="frame"></output>
+        <button id="reset">Դեպի լուսանկարի պահը</button>
+      </div>
+      <p class="fine" id="legend"></p>
+      <p class="fine" id="finish"></p>
+    </div>
+  </section>
+  <footer><a href="views/README.md">Չափման եղանակը</a><a href="../icebound/index.html">Frostwheel · Շարժման փորձ ↗</a></footer>
+</main>
+<script src="traces.js"></script>
+<script src="press.js"></script>
+</body>
+</html>

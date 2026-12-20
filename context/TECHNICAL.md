@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Typebar checks
+
+[Release](../game/verification/arda-worlds/typebar/README.md) · [Photographs and foot positions](../game/verification/arda-worlds/typebar/index.html) · [Native movement](../game/verification/arda-worlds/typebar/traces/README.md) · [Gameplay](../game/verification/arda-worlds/typebar/checks/README.md). Drydock `8e211587829f` and Typebar share the same 24 map revisions. The server assembly changed from `c8159a61bdad` to `1ee78278ad56` in the tested Windows publications.
+
+[BotRoute](../game/work/full-game/PrismYard.Server/BotRoute.cs) checks the first combined run from a reused anchor when its transverse offset is exactly zero and another cell follows. [ClearTangent](../game/work/full-game/PrismYard.Server/BotNavigationMesh.cs) checks the same radius-expanded boundary as the contact test. Both ends have to lie beyond the wall. It skips cover beneath the floor and tests all three walks before setting a temporary target within the existing 75 mm arrival tolerance. A narrow opposing wall, an already clear line or an unfinished pass keeps the ordinary target.
+
+Run `python game/qa/typebar_smoke.py` with the .NET 10 SDK and Python 3. The optional argument is a publication directory. It replays five fixed rates, four irregular schedules at eight phases, both headings and all 16 starting slots. Extra tests cover six lateral offsets, both movement axes, both travel directions, both wall sides and a narrow channel. The previous floor and stair tests remain relevant for changes to the shared cursor.
+
 ### Drydock checks
 
 [Release and timings](../game/verification/arda-worlds/drydock/README.md) · [48 visual pairs](../game/verification/arda-worlds/drydock/index.html) · [1,352 weather comparisons](../game/verification/arda-worlds/drydock/rain/README.md) · [24-world regression](../game/verification/arda-worlds/drydock/checks/README.md). Start the player and run `python game/qa/drydock_smoke.py` with Chrome, Playwright and Pillow. The optional argument is a local game URL.

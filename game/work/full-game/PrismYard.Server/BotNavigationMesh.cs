@@ -152,6 +152,35 @@ internal sealed class BotNavigationMesh
         }
     }
 
+    // A valid grid line may lie exactly on the boundary of cover. Only
+    // offset a straight approach with room both before and after the wall.
+    internal BotPoint? ClearTangent(BotPoint start, BotPoint end, BotPoint next, bool alongX)
+    {
+        var line = alongX ? end.Z : end.X;
+        var from = alongX ? start.X : start.Z;
+        var to = alongX ? end.X : end.Z;
+        foreach (var block in world.SweepBlocks)
+        {
+            var center = alongX ? block.Z : block.X;
+            var side = (alongX ? block.D : block.W) / 2 + Arena.PlayerRadius;
+            // Use the same inclusive boundary as Arena.TouchesWall.
+            if (line != center + side && line != center - side) continue;
+
+            var middle = alongX ? block.X : block.Z;
+            var half = (alongX ? block.W : block.D) / 2 + Arena.PlayerRadius;
+            if (Math.Min(from, to) >= middle - half || Math.Max(from, to) <= middle + half) continue;
+            var floor = alongX ? world.GroundHeight(middle, line) : world.GroundHeight(line, middle);
+            if (floor >= block.H) continue;
+
+            // One centimetre at the exit stays well inside the arrival radius.
+            const double clearance = .01;
+            var offset = line + Math.CopySign(clearance, line - center);
+            var exit = alongX ? end with { Z = offset } : end with { X = offset };
+            return CanWalk(start, exit) && CanWalk(exit, end) && CanWalk(exit, next) ? exit : null;
+        }
+        return null;
+    }
+
     internal bool CanWalk(BotPoint a, BotPoint b)
     {
         var count = Math.Max(1, (int)Math.Ceiling(a.Distance(b) / .23));

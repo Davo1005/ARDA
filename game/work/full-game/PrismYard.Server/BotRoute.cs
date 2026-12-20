@@ -143,7 +143,13 @@ internal sealed class BotRoute
             var alongX = Math.Abs(step) == 1;
             var offset = alongX ? end.Z - position.Z : end.X - position.X;
             if (Cursor + 1 < Cells.Count) firstRun = Cursor;
-            if (offset == 0 || mesh.CanWalk(position, end)) continue;
+            if (offset == 0)
+            {
+                if (firstRun != 0)
+                    turnTarget = mesh.ClearTangent(position, end, mesh.Point(Cells[Cursor + 1]), alongX);
+                continue;
+            }
+            if (mesh.CanWalk(position, end)) continue;
 
             var next = mesh.Point(Cells[first]);
             if (firstRun != 0 && !mesh.CanWalk(position, next))
