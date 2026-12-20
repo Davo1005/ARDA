@@ -78,8 +78,10 @@ internal sealed partial class WorldDefinition
         HalfSize = halfSize;
         frontline?.Validate(key, halfSize);
         Frontline = frontline;
-        Blocks = Array.AsReadOnly<ArenaBlock>([.. blocks, .. frontline?.Cover ?? []]);
-        WalkSurfaces = Array.AsReadOnly<WalkSurface>([.. walkSurfaces ?? [], .. frontline?.WalkSurfaces ?? []]);
+        blockData = [.. blocks, .. frontline?.Cover ?? []];
+        Blocks = Array.AsReadOnly(blockData);
+        surfaceData = [.. walkSurfaces ?? [], .. frontline?.WalkSurfaces ?? []];
+        WalkSurfaces = Array.AsReadOnly(surfaceData);
         Rooms = Array.AsReadOnly(rooms?.ToArray() ?? []);
         foreach (var surface in WalkSurfaces)
         {
@@ -100,6 +102,10 @@ internal sealed partial class WorldDefinition
     public string MapId { get; }
     public string MapRevision { get; }
     public double HalfSize { get; }
+    // The public views and the sweep loops share the same immutable layout.
+    private readonly ArenaBlock[] blockData;
+    private readonly WalkSurface[] surfaceData;
+    internal ReadOnlySpan<ArenaBlock> SweepBlocks => blockData;
     public IReadOnlyList<ArenaBlock> Blocks { get; }
     internal FrontlineLayout? Frontline { get; }
     public IReadOnlyList<MapRoom> Rooms { get; }

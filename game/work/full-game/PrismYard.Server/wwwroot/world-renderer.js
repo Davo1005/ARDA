@@ -615,7 +615,7 @@ export class SoftwareWorld {
     return [dx*this.cos-dz*this.sin,y-this.eye,dx*this.sin+dz*this.cos];
   }
 
-  polygon(points,color,opacity=1,material=null) {
+  polygon(points,color,opacity=1,material=null,decal=false) {
     const near=.06;
     let behind=0;
     for(let i=0;i<points.length;i++)if(points[i][2]<near)behind++;
@@ -685,7 +685,9 @@ export class SoftwareWorld {
         for(let x=begin,idx=base+begin;x<stop;x++,idx++,depth+=slope){
           if(depth<=this.depth[idx])continue;
           if(opacity===1){
-            this.depth[idx]=depth;
+            // Flat paint follows the existing depth test but the cached
+            // surface depth must still belong to the wall or pavement.
+            if(!decal)this.depth[idx]=depth;
             this.pixels[idx]=color;
           }else{
             const dest=this.colours, offset=idx*4;
@@ -821,7 +823,7 @@ export class SoftwareWorld {
             b[3]=data[i+14];b[4]=data[i+15];
             c[3]=data[i+22];c[4]=data[i+23];
           }
-          this.polygon(points,this.colors[i/24],1,finish?this.faceMaterials[i/24]:null);
+          this.polygon(points,this.colors[i/24],1,finish?this.faceMaterials[i/24]:null,batch.decal);
         }
       }
       this.staticDepth.set(this.depth);this.staticPixels.set(this.pixels);this.cameraKey=cameraKey;

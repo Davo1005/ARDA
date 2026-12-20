@@ -27,6 +27,38 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Punchmark checks
+
+[The release record](../game/verification/arda-worlds/punchmark/release.json) lists five browser files and three server source files. The browser changes include two renderers shared by every world, so compare all 24 current revisions. Gameplay sources outside the three movement files and all map data stay as in Quillbend (`3db59a94`). Use the [two-package instructions](#pinwheel-checks) with Quillbend in `$previous` at `$oldUrl` and Punchmark in `$current` at `$url`. Use distinct storage folders. The archived checks below work without the servers.
+
+```powershell
+$review = '.local-check/punchmark-review'
+$proof = 'game/verification/arda-worlds/punchmark'
+python -B -X utf8 tools/run_local.py --check-drafts
+python -B -X utf8 game/qa/punchmark_nav.py verify "$proof/routes"
+python -B -X utf8 game/qa/punchmark_viewer.py "$review/gallery"
+```
+
+Use .NET 10 SDK, Node, PowerShell, Python 3.10+, Pillow, NumPy, Playwright and [Chrome](#glint-checks). See the [navigation benchmarks](../game/verification/arda-worlds/punchmark/routes/README.md#repeat) and [two-build tests](../game/verification/arda-worlds/punchmark/checks/README.md#repeat). Save captures under the review directory. The poster tour uses the original Imprint visit and postcard controls. Allow the browser and GPU to settle before the final timing test.
+
+```powershell
+$keys = (Get-Content "$proof/release.json" -Raw | ConvertFrom-Json).changedWorlds
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/quillbend/atlas.json "$review/atlas" @keys
+python -B -X utf8 game/qa/punchmark_views.py $oldUrl $url "$review/views"
+python -B -X utf8 game/qa/punchmark_paint.py $oldUrl $url "$review/paint"
+node game/qa/quillbend_nav.mjs "$current/wwwroot" "$review/book" after
+python -B -X utf8 game/qa/station_walk_check.py $url --world melbourne --channel chrome --evidence "$review/direct"
+python -B -X utf8 game/qa/register_tour_check.py $oldUrl "$review/before"
+python -B -X utf8 game/qa/register_tour_check.py $url "$review/after"
+python -B -X utf8 game/qa/imprint_tour.py "$review/press" --url $url
+python -B -X utf8 game/qa/quillbend_story.py "$review/before" "$review/after" "$review/press" "$review/story.json"
+python -B -X utf8 game/qa/punchmark_scout.py $url "$review/workshop"
+python -B -X utf8 game/qa/station_walk_check.py $url --world montreal --channel chrome --evidence "$review/bicycle"
+python -B -X utf8 game/qa/punchmark_cost.py $oldUrl $url "$review/cost.json"
+```
+
+The [offline comparison](../game/verification/arda-worlds/punchmark/index.html) checks the three allocation pairs against the archived navigation results. Use the viewer test’s `--refresh` flag only when intentionally updating the embedded figures. The 12 gallery angles include eight that support the Canvas switch. See the [sampling limits](../game/verification/arda-worlds/punchmark/README.md#frame-time).
+
 ### Quillbend checks
 
 See the [walk and render results](../game/verification/arda-worlds/quillbend/README.md). Use the [two-package setup](#pinwheel-checks) with Imprint (`09414eb8`) at `$oldUrl` and Quillbend at `$url`, each with isolated storage. In the following commands `$previous` and `$current` are the two publication directories containing the server DLL and wwwroot. Run the offline checks first with Python 3.10+, [Playwright and Chrome](#glint-checks).

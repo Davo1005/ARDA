@@ -72,11 +72,19 @@ export function quillBend(){
   fascia(panel(m,([u,v,d])=>[-14.49954+d*.00019,2.627+v,17.25+u],-1));
   for(const s of [-1,1]){
     fascia(panel(m,([u,v,d])=>[-15.5+u,2.627+v,17.25+s*(1.25046+d*.00019)],s));
-    // The pavement is y=-.038, its raised mortar -.032. All painted
-    // layers remain below the walking plane and out of the surface query.
+    // Stack the inks in print order, then flatten them just above the grout.
+    // Paint is visible on stone but contributes no depth to a passing boot.
     const z=s<0?14.85:20.20;
-    const tile=panel(m,([u,v,d])=>[-13.4-u,-.031+d*.00042,z+s*v],s);
-    quill(tile,s<0);
+    const start=m.faces.length;
+    quill(panel(m,([u,v,layer])=>[-13.4-u,layer,z+s*v],s),s<0);
+    const layers=m.faces.splice(start);
+    const order=face=>m.vertices[face.indices[0]][1];
+    layers.sort((a,b)=>order(a)-order(b));
+    for(const face of layers){
+      face.decal=true;
+      for(const index of face.indices)m.vertices[index][1]=-.029;
+      m.faces.push(face);
+    }
   }
   return m;
 }

@@ -75,7 +75,7 @@ internal static class Arena
             return end;
         }
 
-        foreach (var block in world.Blocks)
+        foreach (var block in world.SweepBlocks)
         {
             var overlaps = alongX ? InsideSpan(across, block.Z, block.D) : InsideSpan(across, block.X, block.W);
             if (!overlaps)

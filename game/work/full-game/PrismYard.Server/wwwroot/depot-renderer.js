@@ -29,12 +29,15 @@ export function worldTriangles(scene,world) {
     sharedFinishes.set(finish,index);
     materialGroups.set(id,index);finishes[index]=finish;groups.push([]);normals[index]=[];
   }
-  const glowGroup=groups.length;
+  let glowGroup=-1;
   for(const id of ["flLamp","flSignal","flGlow"]){
     if(!scene.materials[id])continue;
-    if(!groups[glowGroup]){groups.push([]);normals.push([]);}
+    if(glowGroup<0){glowGroup=groups.length;groups.push([]);normals.push([]);}
     materialGroups.set(id,glowGroup);
   }
+  // Painted markings form the last, flat-colour batch. Preserve their layer
+  // order and let the supporting surface provide depth for the actor pass.
+  const decalGroup=groups.length;
   const exposure=createSceneLightLookup(scene);
   const light = scene.lighting.direction;
   const channelValues=hex=>[1,3,5].map(start=>parseInt(hex.slice(start,start+2),16)/255);
@@ -48,7 +51,7 @@ export function worldTriangles(scene,world) {
     const points = mesh.vertices.map(([x, y, z]) => [
       tx + c*x*sx + s*z*sz, ty + y*sy, tz - s*x*sx + c*z*sz
     ]);
-    for (const {indices, material} of mesh.faces) {
+    for (const {indices, material, decal} of mesh.faces) {
       const a=points[indices[0]], b=points[indices[1]], d=points[indices[2]];
       const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2];
       const vx=d[0]-a[0], vy=d[1]-a[1], vz=d[2]-a[2];
@@ -58,7 +61,8 @@ export function worldTriangles(scene,world) {
       const diffuse=Math.max(0,(nx*light[0]+ny*light[1]+nz*light[2])/normalLength);
       const shade=0.76+0.31*diffuse;
       const rgb=parseInt(scene.materials[material].color.slice(1), 16);
-      const assigned=materialGroups.get(material) ?? flatGroup;
+      if(decal && !groups[decalGroup]){groups.push([]);normals.push([]);}
+      const assigned=decal ? decalGroup : materialGroups.get(material) ?? flatGroup;
       // Tiny fasteners and lettering keep their painted colour. Their physical
       // footprint cannot resolve an architectural grain repeat at walking scale.
       const group=finishes[assigned]?.inferred && normalLength<.12 ? flatGroup : assigned;
@@ -97,7 +101,7 @@ export function worldTriangles(scene,world) {
       near=Math.min(near,group[i+2]);far=Math.max(far,group[i+2]);
     }
     offset+=group.length;
-    return {first,count:group.length/8,finish:finishes[index],emissive:index===glowGroup,x:(left+right)/2,z:(near+far)/2,
+    return {first,count:group.length/8,finish:finishes[index],emissive:index===glowGroup,decal:index===decalGroup,x:(left+right)/2,z:(near+far)/2,
       radiusX:(right-left)/2,radiusZ:(far-near)/2};
   });
   return {data,batches,normalData,light,exposure};
@@ -119,7 +123,7 @@ function cameraBatches({data,batches}) {
         y0=Math.min(y0,data[p+1]);y1=Math.max(y1,data[p+1]);
         z0=Math.min(z0,data[p+2]);z1=Math.max(z1,data[p+2]);
       }
-      ranges.push({slot,first:start,count:end-start,finish,emissive,drawnTile:null,
+      ranges.push({slot,first:start,count:end-start,finish,emissive,decal:batch.decal,drawnTile:null,
         x:(x0+x1)/2,y:(y0+y1)/2,z:(z0+z1)/2,
         radiusX:(x1-x0)/2,radiusY:(y1-y0)/2,radiusZ:(z1-z0)/2});
     }
@@ -557,6 +561,7 @@ export class DepotRenderer {
         }
       }
       if(length)this.drawRanges(length);
+      if(batch.decal)gl.depthMask(false);
       run=batch;
       rangeStarts[0]=first;
       rangeCounts[0]=count;
@@ -577,6 +582,7 @@ export class DepotRenderer {
       gl.uniform1f(this.uniforms.surfaceStrength,surface.strength);
     }
     if(length)this.drawRanges(length);
+    if(run?.decal)gl.depthMask(true);
 
     if(this.hasWorldNormals)gl.disableVertexAttribArray(this.surfaceNormal);
     gl.uniform1i(this.uniforms.environment,0);

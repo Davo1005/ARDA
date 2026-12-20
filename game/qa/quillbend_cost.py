@@ -12,7 +12,7 @@ from quillbend_views import POSES
 VIEWS = {key: POSES[key] for key in ('approach', 'return', 'tram', 'door', 'deck')}
 
 
-def measure(browser, urls):
+def measure(browser, urls, views=VIEWS):
     pages, revisions = [], []
     load = LOAD.replace('width:640px;height:360px', 'width:800px;height:450px')
     load = load.replace('view.art.skyline', 'view.art?.skyline')
@@ -26,7 +26,7 @@ def measure(browser, urls):
 
     samples = []
     for cycle in range(2):
-        for i, (key, (x, z, yaw)) in enumerate(VIEWS.items()):
+        for i, (key, (x, z, yaw)) in enumerate(views.items()):
             for tier, label in [(1, 'high'), (.5, 'balanced'), (0, 'low')]:
                 for zoom in (1, 2):
                     # TIME uses a standing camera at 1x and a crouched one at 2x.
@@ -43,9 +43,9 @@ def measure(browser, urls):
     groups = {tier: paired([row for row in samples if row['tier'] == tier])
               for tier in ('high', 'balanced', 'low')}
     for group in groups.values():
-        assert group['blocks'] == 80
-        assert group['before']['finish']['n'] == group['after']['finish']['n'] == 480
-    return dict(browser=browser.version, size=[800,450], revisions=revisions, views=VIEWS,
+        assert group['blocks'] == 16 * len(views)
+        assert group['before']['finish']['n'] == group['after']['finish']['n'] == 96 * len(views)
+    return dict(browser=browser.version, size=[800,450], revisions=revisions, views=views,
                 groups=groups, summary=paired(samples), samples=samples)
 
 

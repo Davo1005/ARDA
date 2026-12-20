@@ -1,4 +1,5 @@
 import {box, face, mesh, strut} from "../../depot/geometry.js";
+import {punchmark} from "./punchmark.js";
 
 // A pair of cut-paper-style wall paintings, composed directly on the west-facing brick returns.
 export function paintedLane() {
@@ -50,7 +51,13 @@ export function tramCar(stop) {
       box(tram,"ink",x+side*1.31,2.09,cz,.04,.85,.86);
       box(tram,"pane",x+side*1.34,2.09,cz,.025,.68,.71);
       box(tram,"glint",x+side*1.36,2.36,cz,.02,.08,.71);
-      if(bay===4) box(tram,"copper",x+side*1.36,1.07,cz,.025,.80,.83);
+      if(bay===4){
+        const first=tram.faces.length;
+        box(tram,"copper",x+side*1.36,1.07,cz,.025,.80,.83);
+        // Replace only the outward face. Keep the back and four returns.
+        tram.faces.splice(first+(side<0?2:3),1);
+        punchmark(tram,x,cz,side);
+      }
     }
     const end=z+side*d/2;
     box(tram,"ink",x,2.12,end,2.16,.86,.05);

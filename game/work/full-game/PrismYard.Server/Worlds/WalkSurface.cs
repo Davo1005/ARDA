@@ -28,7 +28,9 @@ internal sealed partial class WorldDefinition
 
     public double GroundHeight(double x, double z)
     {
-        foreach (var surface in WalkSurfaces)
+        // The first matching surface wins. Keep its order without allocating
+        // a read-only collection enumerator for each ground sample.
+        foreach (var surface in surfaceData)
         {
             if (surface.Contains(x, z))
             {
@@ -50,7 +52,7 @@ internal sealed partial class WorldDefinition
         }
         var direction = Math.Sign(end - start);
         var firstDrop = double.PositiveInfinity;
-        foreach (var surface in WalkSurfaces)
+        foreach (var surface in surfaceData)
         {
             var perpendicular = alongX ? surface.Z : surface.X;
             var halfSpan = (alongX ? surface.Depth : surface.Width) / 2;

@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Punchmark · a transfer for the last tram
+
+The courier punched the sunbird into the relay’s cancellation stripes. A bevel seats the two [printed tickets](../game/verification/arda-worlds/punchmark/views/README.md) within the existing copper panels. Keep the destination blind, three stops and saved route. At the last stop the full ticket is easiest to see a step back from the tram.
+
+The pavement needs colour at its own location and depth from the supporting stone. The final opaque paint batch tests against the street but leaves the depth buffer alone. The first pilot fixed WebGL while Canvas still clipped the boots. The software path now uses the same rule. [Both paths](../game/verification/arda-worlds/punchmark/checks/README.md) preserve the sampled actors. All 24 revision IDs changed because each includes the shared rendering files. The 72 current atlas plates matched and the 23 other worlds kept their art.
+
+The first navigation trial indexed the read-only views. It removed temporary objects but slowed the runs with tiered compilation disabled. The accepted code keeps one copy of each ordered array, exposes the same read-only views and iterates the underlying data directly in three movement queries. [Boundary and route checks](../game/verification/arda-worlds/punchmark/routes/README.md) retained the first matching floor, both directions at edges, all marked turns and the 24 worlds’ bot outcomes. The 840 bytes left in the test belong to planning. The timings vary between runs.
+
 ### Quillbend · the bookbinder’s turn
 
 [Fixed starts](../game/verification/arda-worlds/quillbend/routes/README.md) isolated two faces of one corner. The guide could point south with the player centre 11 cm inside the rail’s clearance boundary. Moving one intermediate point 15 cm east gives at least 4 cm of clearance when the cue changes. Keep the rail, collision radius, next point, checkpoint key and both tram routes. The unmodified real-time driver finished on both builds during this run. Its result depends on frame timing.
