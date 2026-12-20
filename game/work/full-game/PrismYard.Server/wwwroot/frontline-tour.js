@@ -1765,6 +1765,31 @@ export function scallopStory(){
     choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
 }
 
+export function bellowsStory(){
+  const wheel={x:-3.66,y:0,z:14.9,yaw:Math.PI,detailHeight:.29};
+  const views=[],choices=[];
+  const stop=(bellows,level,name,text)=>views.push({...wheel,bellows,level,name,arrivalClue:name+" · "+text})-1;
+  const start=stop("idle",0,"Air lock","Beat the AI clamp. Pump to the gold mark and lock. Tap or press 1–3.");
+  const levels=[0,1,2,3,4,5];
+  const reading=level=>level===3 ? "On the gold mark. Lock the wheel." :
+    level<3 ? "Below the mark. Pump to raise the needle." : "Above the mark. Bleed air to lower it.";
+  const stroke=(action,level)=>stop(action,level,"Pressure "+level+"/5",reading(level));
+  const pump=levels.map(level=>level>0 ? stroke("pump",level) : null);
+  const bleed=levels.map(level=>level<5 ? stroke("bleed",level) : null);
+  const open=stop("bloom",3,"Fresh air","The wheel holds. Watch the new fern tips uncurl in the breeze.");
+  const lock=levels.map(level=>level===3 ? open : level<3 ?
+    stop("under",level,"Loose catch","The AI clamp snapped shut. Give the bellows more air.") :
+    stop("over",level,"Too high","The clamp is jammed. Bleed air until the needle meets the mark."));
+  for(const [step,{level}] of views.entries()){
+    choices[step]=step===open ? [{label:"Replay",step:open},{label:"Again",step:start}] : [
+      {label:"Pump",step:pump[Math.min(level+1,5)]},
+      {label:"Lock",step:lock[level]},
+      {label:"Bleed",step:bleed[Math.max(level-1,0)]}
+    ];
+  }
+  return {start:"Pump air",views,choices};
+}
+
 export function moonwakeStory(){
   const bed={x:-20,y:0,z:-2.4,yaw:Math.PI,detailHeight:.9};
   const stop=(name,moonwake,text,slot=null)=>({...bed,name,moonwake,slot,arrivalClue:name+" · "+text});

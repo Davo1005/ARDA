@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloudbell · Երթուղու ստուգում</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a2027;color:#f6f5dc;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:940px;margin:24px auto;padding:0 15px}
+h1{margin:8px 0 5px;font-size:clamp(23px,4vw,36px)}
+header{font:600 13px monospace;color:#92e3da;letter-spacing:1px}
+p{margin:7px 0 15px}
+section,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+select{max-width:100%;font:inherit;background:#14303b;color:#fff;border:1px solid #52727b;padding:8px;border-radius:5px;min-height:44px}
+select:first-child{flex:auto}
+svg{display:block;width:100%;margin:18px 0 5px;background:#122f39;border-radius:10px}
+text{fill:#dcf3f1;font:19px sans-serif}
+path{stroke-linejoin:round;fill:none;stroke-linecap:round;stroke-width:4}
+input{width:100%;accent-color:#ffd86c;height:40px;margin:0}
+#direct{color:#ffad92}
+#turn{color:#78ebcf}
+#summary{color:#bcd5df;margin:14px 0}
+footer{margin-top:20px;border-top:1px solid #536d76;padding-top:10px}
+a{color:#92e3da}
+@media(max-width:540px){text{font-size:25px}body{font-size:14px}section{gap:5px}select{font-size:14px}}
+</style>
+<main>
+<header>ARDA / CLOUDBELL &nbsp;·&nbsp; 19</header>
+<h1>Պահարանի կողքով դեպի կամար</h1>
+<p>Անցիր պահարանի հյուսիսային կողմով։ Երկու ճանապարհն էլ սկսվում են նույն դիրքից ու նույն ուղղությամբ։ Շարժիր սահիչը՝ քայլերը համեմատելու համար։</p>
+<section>
+<select id="route" aria-label="Երթուղի"><option value="1">Կենտրոնից դեպի կամար</option><option value="2">Կամարի եզրից դեպի կենտրոն</option><option value="0">Կամարի միջից դեպի կենտրոն</option></select>
+<select id="rate" aria-label="Քայլերի հաճախություն"><option>60 Hz</option><option>30 Hz</option></select>
+</section>
+<svg viewBox="0 0 760 316" role="img" aria-label="Մեկ նպատակով և միջանկյալ կետով ճանապարհները">
+<defs><pattern id="grid" width="50" height="50" x="65" y="40" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="none" stroke="#284651"/></pattern></defs>
+<rect width="760" height="316" fill="url(#grid)"/>
+<g id="walls" fill="#8b6949" stroke="#d2a971" stroke-width="2"></g>
+<text x="558.75" y="203" text-anchor="middle">19</text>
+<path id="turnLine" stroke="#63ebc5"/><path id="directLine" stroke="#ff9879" stroke-dasharray="7 9"/>
+<g stroke="#efde87" stroke-width="2" fill="#122f39"><circle cx="65" cy="240" r="5"/><circle cx="465" cy="90" r="6"/><circle cx="665" cy="90" r="5"/></g>
+<text x="20" y="284">Կենտրոն</text><text x="421" y="53">8, 3</text><text x="615" y="53">Կամար</text>
+<circle id="turnDot" r="22.5" fill="#50d7b530" stroke="#63ebc5" stroke-width="3"/>
+<circle id="directDot" r="22.5" fill="#ff906f20" stroke="#ff9879" stroke-width="3" stroke-dasharray="5 4"/>
+</svg>
+<input id="scrub" type="range" min="0" value="0" aria-label="Շարժման քայլը">
+<section><output id="clock"></output><strong id="direct"></strong><strong id="turn"></strong></section>
+<p id="summary"></p>
+<footer>Շրջանները ցույց են տալիս խաղացողի 45 սմ շառավիղը։ <a href="index.html">Բացել ջերմոցը</a></footer>
+</main>
+<script>
+const data=/*TRACES*/;
+const get=id=>document.getElementById(id),scrub=get("scrub");
+const project=([x,z])=>[65+x*50,240-z*50];
+for(const {x,z,w,d} of data.blocks){
+  const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  const [u,v]=project([x-w/2,z+d/2]);
+  for(const [k,n] of Object.entries({x:u,y:v,width:w*50,height:d*50}))r.setAttribute(k,n);
+  get("walls").append(r);
+}
+function draw(reset=false){
+  const id=Number(get("route").value)+(get("rate").selectedIndex===0?3:0);
+  const {single,turn,heading}=data.examples[id], t=data.trials[id];
+  if(reset){
+    scrub.max=Math.max(single.length,turn.length)-1;
+    scrub.value=scrub.max;
+  }
+  const index=Number(scrub.value);
+  for(const [name,path] of [["direct",single],["turn",turn]]){
+    const points=path.slice(0,index+1).map(project);
+    get(name+"Line").setAttribute("d","M"+points.map(p=>p.join(",")).join(" L"));
+    get(name+"Dot").setAttribute("cx",points.at(-1)[0]);
+    get(name+"Dot").setAttribute("cy",points.at(-1)[1]);
+  }
+  get("clock").textContent=(index/t.hz).toFixed(2)+" վ";
+  get("direct").textContent="┄ "+(index<single.length-1?"Առանց շրջադարձի":t.blockedDirect?"Կանգ առավ":"Հասավ");
+  get("turn").textContent="━ "+(index<turn.length-1?"Շրջադարձով":"Շրջադարձով հասավ");
+  get("summary").textContent="Տեսախցիկի ուղղությունը՝ "+heading+"°։ Առանց շրջադարձի ստեղնաշարով շարժվելիս 360 ուղղություններից "+t.blockedDirect+" դեպքում կերպարը կանգ առավ։ Միջանկյալ կետով բոլոր 360 փորձերն ավարտվեցին հաջողությամբ։";
+}
+get("route").onchange=get("rate").onchange=()=>draw(true);
+scrub.oninput=()=>draw();
+draw(true);
+</script>
+</html>

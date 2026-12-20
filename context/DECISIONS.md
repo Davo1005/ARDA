@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Fernspring · Open the greenhouse vent
+
+Cloudbell’s [working pump](../game/verification/arda-worlds/fernspring/README.md) sits over the three-spoke picture during the optional Pump air sequence. Preserve Free the vent, the older wheel, the butterfly, rain chain, and routes in and out of the nursery. The needle, lit chambers, arrows and check marks communicate pressure without relying on colour alone. The strokes are counted even when several arrive during a single frame.
+
+The [return walk](../game/verification/arda-worlds/fernspring/checks/README.md) exposed a pre-existing snag with eight-direction steering at cabinet 19. Approach through (8, 3) or turn to face the centre. Keep the cabinet and add a cue for the turn. At Saffron and Cinder [foil on the ends](../game/verification/arda-worlds/fernspring/edges/README.md) closed the sampled geometric gaps in a diagnostic model but was almost invisible at normal magnification. A broad rail concealed an opponent. Keep the existing metal ties and investigate markings on the surfaces.
+
 ### Moonwake · Keep the scanner out of the vault
 
 At Reedline the growers hide their pollinator under a light hood on the existing portable bed. The two blue marks on the gold wings match one moonbell. Keep the sensor visible at the top right on phones. Show the extra model only during [Guide moth](../game/verification/arda-worlds/moonwake/README.md). Both openings of the woven shelter need the same scene hook. Retain the original story's Replay and Vault, the two zooms and the reduced-motion endpoints.

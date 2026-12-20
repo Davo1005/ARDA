@@ -27,6 +27,27 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Fernspring checks
+
+Follow the [two-build setup](#pinwheel-checks) with Moonwake (`820c5b92`) as the baseline and Fernspring as the candidate. Use the [Glint browser setup](#glint-checks). From the repository root, set `$oldUrl` and `$url` to the respective servers. Keep scratch data and player profiles separate.
+
+```powershell
+$qa = '.local-check/fernspring-recheck'
+python -B game/qa/fernspring_tour_check.py $oldUrl $url "$qa/story"
+python -B game/qa/fernspring_film.py $url "$qa/replay" --part capture
+python -B game/qa/fernspring_film.py $url "$qa/replay" --part profile
+```
+
+Run the final command with a quiet GPU. The [pressure test](../game/verification/arda-worlds/fernspring/README.md) follows every reachable transition and checks the rendered sequence. With no story active the frame under the same glasshouse window must match Moonwake. [Route and replay commands](../game/verification/arda-worlds/fernspring/checks/README.md) include the old straight approach to the cabinet and the measured turn. The [locker and shelf experiments](../game/verification/arda-worlds/fernspring/edges/README.md) use scratch variants. The player build retains the existing ties.
+
+To regenerate the [steering diagram](../game/verification/arda-worlds/fernspring/route.html), set `$oldGame` and `$game` to the Moonwake and Fernspring publish directories. The optional last argument saves a self-contained HTML file with the recorded paths.
+
+```powershell
+node game/qa/fernspring_regression_return.mjs "$oldGame/wwwroot" "$game/wwwroot" "$qa/sweep.json" "$qa/route.html"
+```
+
+The [standing target test](../game/verification/arda-worlds/fernspring/cinder/README.md) isolates shelf 19 at Cinder in the browser.
+
 ### Moonwake checks
 
 Use the [two-build setup](#pinwheel-checks) and [Glint prerequisites](#glint-checks). Set `$oldUrl` to Bookcloth (`9726e327`), `$url` to Moonwake and `$game` to the Moonwake publish directory. Run these checks from the repository root. Use a separate output directory for each build.

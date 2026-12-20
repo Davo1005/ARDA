@@ -89,7 +89,7 @@ let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
 import {eyeHeight} from "./movement-stance.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory,paperMothStory,moonwakeStory} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory,paperMothStory,moonwakeStory,bellowsStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -446,6 +446,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const trail=world==="yerevan" ? waymarkStory() :
       world==="cape-town" ? breaklineStory() :
       world==="lisbon" ? wickglassStory() :
+      world==="cloudbell-conservatory" ? bellowsStory() :
       world==="reedline-conservatory" ? moonwakeStory() :
       world==="cinder-library" ? paperMothStory() :
       world==="saffron-tideworks" ? skiffStory() :
@@ -488,8 +489,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else delete badge.dataset.stage;
       }
       const dial=progress?.departure?.destination;
-      inspectionView.toggleAttribute("data-moonwake",!!dial?.moonwake);
-      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || ((world==="cinder-library" || world==="reedline-conservatory") && followingStory));
+      inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows));
+      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || (followingStory && ["cinder-library","reedline-conservatory","cloudbell-conservatory"].includes(world)));
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
         element("inspect-sun").querySelector(".sun-ray").setAttribute("transform","rotate("+degrees+" 32 31)");
@@ -534,14 +535,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const rect=inspectionView.getBoundingClientRect();
       const focal=Math.min(rect.width*.77,rect.height*1.25)*(inspectionArena.exploreMagnified?2:1);
       const x=point.clientX-rect.left-rect.width/2,y=point.clientY-rect.top-rect.height/2;
-      const {view,sites}=choiceView,s=Math.sin(view.yaw),c=Math.cos(view.yaw);
+      const {view,sites,radius=.16}=choiceView,s=Math.sin(view.yaw),c=Math.cos(view.yaw);
       let closest=Infinity,picked=-1;
       for(const [slot,[u,v,w]] of sites.entries()){
         const dx=u-view.x,dz=w-view.z,depth=dx*s+dz*c;
         if(depth<=0)continue;
         const scale=focal/depth;
         const distance=Math.hypot(x-(dx*c-dz*s)*scale,y-(eyeHeight(view)-v)*scale);
-        if(distance<Math.max(22,.16*scale) && distance<closest){
+        if(distance<Math.max(22,radius*scale) && distance<closest){
           closest=distance;
           picked=slot;
         }
@@ -588,13 +589,21 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
-      if((detail?.overview || detail?.moonwake || detail?.kite || detail?.irrigation || detail?.lantern) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
+      if((detail?.overview || detail?.bellows || detail?.moonwake || detail?.kite || detail?.irrigation || detail?.lantern) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
         view={...view,y:detail.detailHeight};
       if(detail?.kite || detail?.wick || detail?.gull || detail?.irrigation || detail?.lantern){
         const signal=detail.kite ? "kite" : detail.wick ? "wick" : detail.gull ? "gull" :
           detail.irrigation ? "irrigation" : "lantern";
         view={...view,[signal]:{stage:detail[signal],still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
+      }
+      if(detail?.bellows){
+        const {started,pressure}=current.frontline.departure;
+        const bellows={stage:detail.bellows,from:pressure,level:detail.level,still:motionPreference.matches,
+          elapsed:Math.max(0,now-started)};
+        view={...view,bellows};
+        if(detail.bellows!=="bloom" && pose.x===detail.x && pose.z===detail.z)
+          choiceView={view,sites:inspectionArena.scene.bellowsSites,radius:.4,stop:detail};
       }
       const key=detail?.moonwake ? "moonwake" : detail?.paperMoth ? "paperMoth" :
         detail?.skiff ? "skiff" : detail?.survey ? "survey" : null;
@@ -796,8 +805,17 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         const closeUp=progress?.resumeZoom ?? (!progress || inspectionArena.exploreMagnified);
         const resumeZoom=destination.overview ? closeUp : undefined;
         const turning=destination.sun==="aim" && progress?.departure?.destination?.mirror!=null;
+        const departure={destination,started:performance.now(),turning};
+        if(destination.bellows){
+          // A rapid second stroke starts where the first needle is, even mid-swing.
+          const prior=progress?.departure;
+          const previous=prior?.destination;
+          departure.pressure=previous?.bellows && destination.bellows!=="idle" ?
+            inspectionArena.scene.bellowsPressure({stage:previous.bellows,level:previous.level,
+              from:prior.pressure,still:motionPreference.matches,elapsed:departure.started-prior.started}) : 0;
+        }
         visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,
-          onTrail:sequence===trail,atHall:sequence===hall,resumeZoom,departure:{destination,started:performance.now(),turning}});
+          onTrail:sequence===trail,atHall:sequence===hall,resumeZoom,departure});
         setMagnification(destination.overview ? false : closeUp);
         focusInspectionAfterTravel();
       }
