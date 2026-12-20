@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Ferrule · the corners of the repair aisle
+
+The [three adjacent shot pairs](../game/verification/arda-worlds/ferrule/index.html) show why the stand needs narrow end rails and the bench needs two tool holders. Both additions remain within the existing furniture. They close the 1,001 previously identified angular gaps. Keep 100 tangent misses separate in comparisons. The same 12,892 shots still reach their targets.
+
+[The movement trial](../game/verification/arda-worlds/ferrule/routes/east/README.md) follows the player’s current lateral coordinate while a transverse move is blocked. It avoids the first-plan resets on the transposed deck. Rechecking the whole run is expensive. Reuse a verified stretch only while coordinates, surface and route justify it. This release keeps the previous server movement code.
+
 ### Spokeguard · read cover from both sides
 
 The [bike rack and tool case](../game/verification/arda-worlds/spokeguard/index.html) show the existing shot stops without moving the bicycle, changing cover or narrowing the route. All 42 mismatches on the centre lines now meet visible geometry. The [angular check](../game/verification/arda-worlds/spokeguard/checks/README.md#off-centre-follow-up) leaves 1,001 gaps and keeps all 12,892 direct lines clear. Track shoulders separately from full visibility when testing further trim.

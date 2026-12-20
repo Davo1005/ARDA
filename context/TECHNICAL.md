@@ -27,6 +27,23 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Ferrule checks
+
+[The two changed game files](../game/verification/arda-worlds/ferrule/release.json) add a workshop mesh in Frostwheel. Spokeguard `ed95fa5f` is the comparison. Use the [same prerequisites](#goldspoke-checks). The first four commands use the repository archive. The last two need separate baseline and candidate URLs as described in [the publication instructions](#pinwheel-checks).
+
+```powershell
+$review = '.local-check/ferrule-review'
+$proof = 'game/verification/arda-worlds/ferrule'
+python -B -X utf8 tools/run_local.py --check-drafts
+python -B -X utf8 game/qa/ferrule_nav_walk.py verify "$proof/routes"
+python -B -X utf8 game/qa/ferrule_nav_results.py verify "$proof/routes/east"
+python -B -X utf8 game/qa/ferrule_viewer.py "$review/gallery"
+python -B -X utf8 game/qa/ferrule_views.py $oldUrl $url "$review/views"
+python -B -X utf8 game/qa/ferrule_cost.py $oldUrl $url "$review/timing.json"
+```
+
+[The gallery](../game/verification/arda-worlds/ferrule/views/README.md) projects same-stance contacts using the 8 cm difference between camera and pulse height. Only regenerate its data after repeating the [native and browser checks](../game/verification/arda-worlds/ferrule/checks/README.md). The [east deck driver](../game/verification/arda-worlds/ferrule/routes/east/README.md) builds the experimental server in scratch. The [Resonance survey](../game/verification/arda-worlds/ferrule/resonance/README.md) records eight views for the next area.
+
 ### Spokeguard checks
 
 Against Goldspoke `1f7cee1e` only the Frostwheel scene and the [decorative apron](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/montreal/apron.js) changed in the shipped browser assets. The [release record](../game/verification/arda-worlds/spokeguard/release.json) lists all 24 revisions. Use the same prerequisites as [Goldspoke](#goldspoke-checks). From a local checkout run the first three checks offline. For the last two use separate publications of Goldspoke at $oldUrl and Spokeguard at $url.

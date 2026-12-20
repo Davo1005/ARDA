@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Անիվի եզրով · Frostwheel · ARDA</title>
+<style>
+:root{--bg:#eff2ef;--ink:#142f3d;--green:#09685e;--paper:#fffefa;--gold:#ffbd45;--red:#a13928;--line:#c4d1cf;--signal:#ffbf47}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1240px;margin:auto;padding:15px 3vw 36px}
+header,footer,.row,.actions,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer{justify-content:space-between}
+header{padding:10px 0;border-block:4px solid var(--ink);border-bottom-width:1px;letter-spacing:2px;font:700 13px/1.6 Consolas,monospace}
+h1{font:700 clamp(32px,4.1vw,57px)/1.2 Georgia,serif;letter-spacing:-1px;margin:17px 0 6px}
+h2{font-size:19px;margin:0}
+p{margin:0 0 14px}
+a{color:var(--green);font-weight:650;text-underline-offset:4px}
+.spread{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(316px,1fr);gap:16px;align-items:start}
+article,aside{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper)}
+button,select{border:1px solid #afc2c0;background:transparent;border-radius:6px;font:600 14px/1.3 "Segoe UI",Arial,sans-serif;color:inherit;min-height:43px;cursor:pointer;padding:7px 10px}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,figure:focus-within{outline:3px solid #d48922;outline-offset:3px}
+select{flex:1;min-width:0;max-width:100%;background:white}
+#count{font:bold 14px/1.4 Consolas,monospace}
+figure{isolation:isolate;position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#102b3a;margin:12px 0 9px}
+figure img,figure input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#nowImg{clip-path:inset(0 0 0 var(--clip))}
+#seam{width:2px;background:white;position:absolute;top:0;bottom:0;left:var(--clip)}
+#seam::after{content:'↔';background:white;font:bold 19px/34px Arial;width:34px;text-align:center;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);border-radius:50%}
+#split{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#halo{position:absolute;left:50%;top:var(--impact);transform:translate(-50%,-50%);border:2px solid var(--signal);outline:1px solid #092331;box-shadow:inset 0 0 0 1px #092331;width:clamp(18px,5%,38px);aspect-ratio:1;border-radius:50%;pointer-events:none}
+.actions{gap:6px}.actions button{flex:auto;padding-inline:6px}
+#caption{font-size:15px;min-height:46px;margin:12px 0}
+nav{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+nav button{overflow:hidden;position:relative;min-width:0;padding:0;min-height:0;border-radius:4px;border:2px solid transparent}
+nav button[aria-pressed=true]{outline:1px solid var(--green);border-color:var(--green)}
+nav img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+nav span{position:absolute;left:1px;bottom:1px;padding:0 4px;border-radius:2px;background:#0d2939e6;color:white;font-size:12px}
+aside{color:#f4f7f2;background:#123445;border:0;padding:18px}
+aside p{font-size:14px;margin:10px 0}
+aside select{width:100%;color:var(--ink);margin:12px 0 8px}
+aside button{border-color:#6592a5;flex:1}
+aside button:hover,aside button[aria-pressed=true]{border-color:#f7be54;background:#f7be54;color:#122f40}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.detail>div{background:#244958;padding:8px 8px 11px;border-radius:6px}
+.detail small{font-size:13px;display:block;color:#e0eaea}
+.zoom{width:100%;aspect-ratio:1.34;overflow:hidden;position:relative;background:#102838;border-radius:4px;margin-bottom:4px}
+.zoom img{display:block;position:absolute;width:500%;left:-200%;top:calc(50% - var(--crop));image-rendering:pixelated}
+.zoom::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;outline:1px solid #051f2c;border:2px solid white}
+.zoom.plain::after{display:none}
+#tag{color:var(--signal);font-weight:700;font-size:20px}
+#plate{border-top:1px dashed #739699;margin:12px 0;padding-top:10px}
+#asideCopy{min-height:60px}
+#spot{width:100%;margin-top:4px}
+#spot:disabled{opacity:.55;cursor:default}
+footer{padding:14px 0;font-size:14px;border-top:1px solid #b1bfbe;margin-top:16px}
+@media(max-width:900px){.spread{grid-template-columns:minmax(0,1fr)}main{max-width:765px}.detail{max-width:380px}#caption,#asideCopy{min-height:0}}
+@media(max-width:550px){main{padding:11px}article,aside{padding:10px}header{font-size:12px;letter-spacing:1px}nav{grid-template-columns:repeat(4,1fr)}nav button{min-height:44px}.actions{display:grid;grid-template-columns:repeat(3,1fr)}.actions button{padding-inline:1px;font-size:12px}#view{flex-basis:100%}#count{order:1;margin-right:auto}#prev,#next{order:2;min-width:48px}}
+</style>
+<main>
+<header><span>ARDA &nbsp; / &nbsp; FROSTWHEEL</span><span>03 &nbsp; / &nbsp; FERRULE</span></header>
+<h1>Անիվի եզրով</h1>
+<p>Խաղացողները տեղում են մնում։ Թիրախի մոտ նշանառությունը 54 մմ փոխելիս կրակոցն անցնում է հենակի կողքով։ Փորձիր երկու ուղղություններն էլ։</p>
+<div class="spread">
+<article>
+<div class="row"><span id="count"></span><select id="view" aria-label="Տեսանկյուն"></select><button id="prev" aria-label="Նախորդ տեսարանը">←</button><button id="next" aria-label="Հաջորդ տեսարանը">→</button></div>
+<figure id="stage">
+<img id="old" alt="Նախկին տեսարանը"><img id="nowImg" alt="Նոր տեսարանը">
+<div id="halo" hidden></div><div id="seam" hidden></div>
+<input type="range" id="split" aria-label="Տեղափոխիր համեմատության սահմանը" value="0">
+</figure>
+<div class="actions">
+<button id="past">Առաջ</button><button id="both">Համադրել</button><button id="now">Հիմա</button>
+<button id="stance">Կքանիստ</button><button id="lens">2×</button><button id="canvas">Canvas</button>
+</div>
+<p id="caption" aria-live="polite"></p>
+<nav id="strip" aria-label="Ընտրիր կադրը"></nav>
+</article>
+<aside>
+<h2>Փոխիր նշանառությունը</h2>
+<select id="test" aria-label="Փորձի դիրքը">
+<option value="" disabled>Ընտրիր դիրքը</option><option value="rim">Հենակ · մուտքից</option><option value="lip">Աշխատասեղան</option>
+<option value="back">Հենակ · բակից</option>
+</select>
+<div class="row"><button id="near">108 մմ</button><button id="far">162 մմ</button></div>
+<div id="plate"><div id="tag" aria-live="polite"></div><p id="asideCopy"></p></div>
+<div class="detail">
+<div><div class="zoom"><img id="prior" alt="Հին կադրի հատվածը"></div><small>Առաջ</small></div>
+<div><div class="zoom"><img id="fresh" alt="Նոր կադրի հատվածը"></div><small>Հիմա</small></div>
+</div>
+<button id="spot">Ցույց տալ կետը</button>
+<p>Օղակը ցույց է տալիս խաղի հաշվարկած հպման տեղը։ Նույն կետն է երկու կադրերում։ Խաղի կանոններն ու ծածկի սահմանները նույնն են մնացել։</p>
+<p>Canvas-ում առկա են կանգնած 1× և կքանիստ 2× կադրերը։</p>
+</aside>
+</div>
+<footer>
+<a href="../spokeguard/index.html">Նախորդ ալբոմը</a><a href="checks/README.md">Կրակագծեր</a>
+<a href="routes/README.md">Երթուղիներ</a><a href="README.md">Ստուգումներ</a>
+<a href="http://127.0.0.1:5081/?world=montreal">Բացել տեղական խաղը ↗</a>
+</footer>
+</main>
+<script src="angles.js"></script>
+<script src="review.js"></script>
+</html>

@@ -37,16 +37,16 @@ def cameras():
     }
 
 
-def capture(browser,url,folder,after):
+def capture(browser,url,folder,after,*,shots=None,identity=CHECK,photo=ART,software=CANVAS):
     page=browser.new_page()
     page.goto(url.rstrip('/')+'/health')
     page.evaluate(OPEN)
     revision=page.evaluate(LOAD.replace('view.art.skyline','view.art?.skyline'),'montreal')
-    geometry=page.evaluate(CHECK,after)
-    shots=cameras()
-    photos=page.evaluate(ART,shots)
+    geometry=page.evaluate(identity,after)
+    if shots is None: shots=cameras()
+    photos=page.evaluate(photo,shots)
     sample={k:v for k,v in shots.items() if v['zoom']==1+v['crouch']}
-    fallback=page.evaluate(CANVAS,sample)
+    fallback=page.evaluate(software,sample)
     page.close()
     (folder/'canvas').mkdir(parents=True,exist_ok=True)
     for key,png in photos.items():
@@ -69,12 +69,12 @@ def read(path,meta):
         return im.convert('RGB')
 
 
-def compare(out,editions):
-    original=json.loads((PREVIOUS/'visibility.json').read_text())['editions']['after']
+def compare(out,editions,*,poses=None,previous=PREVIOUS,extra=EXTRA):
+    original=json.loads((previous/'visibility.json').read_text())['editions']['after']
     old,new=editions['before'],editions['after']
     assert old['mapRevision']==original['mapRevision']!=new['mapRevision']
     assert old['geometry']['digest']==new['geometry']['digest']
-    poses=cameras()
+    if poses is None: poses=cameras()
     sample={k for k,v in poses.items() if v['zoom']==1+v['crouch']}
     for name,edition in editions.items():
         assert set(poses)==set(edition['shots'])=={p.stem for p in (out/name).glob('*.webp')}
@@ -93,8 +93,8 @@ def compare(out,editions):
         row=difference(*captures)
         if backups:
             row['canvas']=difference(*backups)
-        if plan['tag'] not in EXTRA:
-            base=PREVIOUS/'after'
+        if plan['tag'] not in extra:
+            base=previous/'after'
             ref=original['shots'][key]
             row['reference']=difference(read(base/(key+'.webp'),ref),captures[0])
             assert not row['reference']['pixels'],key
@@ -102,7 +102,7 @@ def compare(out,editions):
                 result=difference(read(base/'canvas'/(key+'.webp'),ref['canvas']),backups[0])
                 assert not result['pixels'],key
                 row['canvas']['reference']=result
-        if plan['tag'] in ('side','straight','entry','rear','bench','caddy') and key.endswith('-s-1x'):
+        if extra is EXTRA and plan['tag'] in ('side','straight','entry','rear','bench','caddy') and key.endswith('-s-1x'):
             assert min(row['strong'],row['canvas']['strong'])>100,key
         if plan['tag']=='exit':
             assert row['pixels']==0 and not row.get('canvas',{}).get('pixels'),key
