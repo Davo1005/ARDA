@@ -1,6 +1,7 @@
 import arena from "../../maps/yerevan.json" with {type:"json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 
+import {stampGlazes,stampWall} from "./larkstamp.js";
 import {addKarasYard} from "./karas-yard.js";
 
 const block = id => arena.blocks.find(item => item.id === id);
@@ -47,7 +48,9 @@ function workshopDisplay(model, shop, centerZ) {
 
   // The brickwork wraps around an actual recess, with the unbroken collider behind its sill.
   for (const [a,b] of [[start,near],[far,end]]) {
-    put("districtRose",shop.x,shop.h/2,(a+b)/2,shop.w,shop.h,b-a);
+    if(shop.id==="potters-lane-workshop-north" && a===start)
+      stampWall(model,{...shop,z:(a+b)/2,d:b-a},true);
+    else put("districtRose",shop.x,shop.h/2,(a+b)/2,shop.w,shop.h,b-a);
   }
   put("districtRose",shop.x,bottom/2,centerZ,shop.w,bottom,span);
   put("districtRose",shop.x,(top+shop.h)/2,centerZ,shop.w,shop.h-top,span);
@@ -110,6 +113,7 @@ export function addPottersLane(scene) {
   const shop = shops[0], end = ends[0];
   for (const wall of [...shops,...ends]) {
     if (shops.includes(wall) && Math.abs(door.z-wall.z) < wall.d/2) workshopDisplay(lane,wall,door.z);
+    else if(wall.id==="potters-lane-end-east")stampWall(lane,wall,false);
     else put("districtRose",wall.x,wall.h/2,wall.z,wall.w,wall.h,wall.d);
     // On split walls the courses return flush into the jambs. The old continuous
     // frontages retain their original overhangs on both axes.
@@ -149,6 +153,6 @@ export function addPottersLane(scene) {
     strut(lane,wood,[x,2.36,wicket.z+.02],[x-sign*.22,2.66,wicket.z+.02],.073);
   }
   put(wood,wicket.x,wicket.height+.08,wicket.z,wicket.width+.53,.16,.34);
-  const street = {...scene, meshes:[...scene.meshes,lane], instances:[...scene.instances,instance(lane.id,0,0,0)]};
+  const street = {...scene, materials:{...scene.materials,...stampGlazes}, meshes:[...scene.meshes,lane], instances:[...scene.instances,instance(lane.id,0,0,0)]};
   return addKarasYard(street,arena);
 }

@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Larkstamp · the potters’ kiln
+
+Rosevault’s clockmaker gives the clay workshops a messenger. The red-scarfed lark flies under a crossed-out machine eye and carries a seed between two rooftops. The cut fruit next to the rack marks where it lands. Both approaches have the same potter’s stamp. Keep the existing jar signs, pottery and route. [See the eight views](../game/verification/arda-worlds/larkstamp/index.html).
+
+The [moving corner test](../game/verification/arda-worlds/larkstamp/edges/README.md) shows why a single stationary body sample misses an early arm. At both openings the offset shot can reach the target while the centre still meets masonry. Keep the existing radius and occlusion rules. Evaluate feedback only for server-confirmed hits and avoid giving away another player’s position.
+
+Reject the Salt Archive steering trial. Repeated changes of destination reverse one 20 Hz room result and delay a previously fast arrival at both tested rates. The [room sequence](../game/verification/arda-worlds/larkstamp/routes/README.md) joins the fixed orders as a regression case.
+
 ### Threadwell · the keeper’s lantern
 
 At the east end of Salt Archive shelf 20, the keeper takes a light across the pass beneath a machine search beam. Three knots mark the crossing. A matching lamp on each face guides players around the end. The illustrated panels sit in the original steel and rubber surfaces. The [paired views](../game/verification/arda-worlds/threadwell/index.html) let players follow the light from either direction.
