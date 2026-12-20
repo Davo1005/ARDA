@@ -1,0 +1,22 @@
+@import url("../bluewake/review.css");
+#motion .tools{flex-wrap:wrap}
+#side{gap:3px}
+#side button{padding:6px 9px;font-size:14px}
+#motion #profile{display:flex;align-items:flex-end;gap:2px;height:40px;margin:22px 0 9px}
+#profile span{flex:1;background:#69a4a8;border-radius:2px 2px 0 0;min-height:2px}
+#profile span.current{background:#b64623;box-shadow:0 0 0 1px #b64623}
+#gauge{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;margin:28px 0 35px;padding:32px 0 0;border-top:1px solid var(--line)}
+#gauge h2{color:var(--ink);font-size:clamp(22px,3vw,31px)}
+#gauge p{margin:14px 0;line-height:1.62;color:var(--slate)}
+#widths{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:22px 0 14px}
+#widths button{padding:7px 0;border:1px solid #adbbb8;min-height:44px}
+#widths [aria-pressed=true]{color:var(--gold);background:var(--ink);border-color:var(--ink)}
+.diagram{padding:12px 20px;border:1px solid var(--line);background:#fbfaf6;border-radius:9px}
+.diagram svg{display:block;height:auto;width:100%;max-width:415px;margin:auto}
+.diagram text{font:700 23px 'Segoe UI',sans-serif;fill:var(--ink)}
+#readout{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;background:var(--ink);color:#daefec;font-size:14px;border-radius:6px;padding:10px 5px}
+#readout strong{display:block;color:var(--gold);font-size:21px;font-variant-numeric:tabular-nums}
+#gauge #inGame{text-align:center;font-size:14px;margin:10px 0 0}
+@media(max-width:940px){#gauge{grid-template-columns:1fr 1fr;gap:16px}#widths{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){#gauge{grid-template-columns:1fr}.jump{flex-wrap:wrap}#motion .switches{flex-direction:column;gap:8px}#side button{padding:4px 6px;font-size:12px}#motion #profile{gap:1px}}
+@media(max-width:430px){#side{display:grid;grid-template-columns:1fr 1fr}#engine{justify-content:center}#motion #strength{display:block;float:none}.diagram{padding:9px}.strip{align-items:end}#readout strong{font-size:17px}.controls button{min-height:36px}}

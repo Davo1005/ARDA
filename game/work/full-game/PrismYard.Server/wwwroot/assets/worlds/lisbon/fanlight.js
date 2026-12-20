@@ -45,5 +45,7 @@ export function fanlight(x,z){
   box(frame,blue,x,1.979,z-.21,.408,.008,.006);
   box(frame,blue,x,1.21,z+.21,.408,.008,.006);
   box(frame,blue,x,1.212,z-.21,.408,.012,.006);
+  // A short enamel upright joins the south rails below the signal.
+  box(frame,blue,x-.163,1.891,z-.21,.014,.168,.006);
   return frame;
 }

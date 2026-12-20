@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Filigree checks
+
+Use `python -B game/qa/filigree_smoke.py` with Python 3.10+ for the [saved evidence](../game/verification/arda-worlds/filigree/README.md). Add `--url http://127.0.0.1:5081` for a running Filigree player. The [viewer](../game/verification/arda-worlds/filigree/index.html) runs from the checkout. Its four 61-frame paths use the same 160 × 112 crop in each renderer. The water-side views share identical frames.
+
+The final package on this workstation is `.local-check/filigree-sealed`. Its DLL matches the tested `.local-check/filigree-live` build. The final atlas export only changed `assets/sector-atlas/16-front-now.webp` and the generated asset manifest between those packages. See [the three uncompressed comparisons](../game/verification/arda-worlds/filigree/plates.json) and [final file digests](../game/verification/arda-worlds/filigree/release.json). The prior player is Spoke. Rebuild from tracked sources on a new machine.
+
 ### Spoke checks
 
 From the repository root run `python -B game/qa/spoke_smoke.py` with Python 3.10+ and .NET 10 SDK. The optional argument points to a published game directory. The temporary .NET visitor checks 4,736 main records and 25,344 additional ones, including the previous 2,992 variations. Use `--verify` for the saved interval grid and `python -B game/qa/spoke_trace.py verify` for the [four-build comparison](../game/verification/arda-worlds/spoke/traces/README.md). All times use zero-based step numbers. A turn is selected at the start of a step and the photograph shows its end.

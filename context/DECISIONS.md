@@ -190,6 +190,10 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Filigree · the clinic lamp’s south upright
+
+Use the [14 mm enamel upright](../game/verification/arda-worlds/filigree/README.md#why-14-mm) between the brass and blue rails. It marks 44 more blocked lines and leaves over 2 mm of margin from either direction. The 12 mm trial vanished for one frame beside the wall on small Canvas. The next wider option grazed two more lines within 0.002 mm of an edge. Keep the glass, gold arrows, three ties, AI markings, flashing signal and current collision box. At every successful shot in the two nearby replays the target remained visible. Eight equipped readings lost one pixel. Leave the 1,158 remaining unmarked lines for separate review.
+
 ### Spoke · keep steering towards the open exit
 
 At Frostwheel the quarter-speed entry was correct. The runner lost time by cancelling its turn after overshooting the exit. Once the bot is within 75 mm along the ledge, more than 150 mm off the line and facing a walkable return from the open side, let it finish the turn. Preserve the old behaviour beside the rise and for small offsets. An earlier trial applied the correction to every offset and slowed 52 of 12,672 trials. With the narrower rule [both headings](../game/verification/arda-worlds/spoke/README.md#how-much-changed) complete without a later arrival than Caprail. A2 recovers 102 ms on the 99/54 clock. Its measured steering cost increases by 0.541 µs per visit.
