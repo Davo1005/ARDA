@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Reedtip checks
+
+Coil Market’s kitchen is assembled in `assets/worlds/tokyo/lantern-court.js`. The end of the cedar and its cap are sloped above the original shoe. Both pairs of brass straps reach the old square edge. Keep the 450 mm native target radius, existing mantle, shop sign and 310 mm counter recess. The [38 doorway views](../game/verification/arda-worlds/reedtip/checks/README.md) measure visible body coverage. The [directional replay](../game/verification/arda-worlds/reedtip/routes/README.md) tests finite shot lines. Neither measure implies the other.
+
+Use [Reedtip’s ledger](../game/verification/arda-worlds/reedtip/atlas.json) for the next atlas refresh. All 144 pictures are unchanged. The current local package is `.local-check/reedtip-brass-live`. Rebuild on another machine with the standard launcher. [Replay instructions](../game/verification/arda-worlds/reedtip/README.md) include the two rejected profiles, held equipment, crouching, the three model tests and the 56 offline gallery frames.
+
 ### Fanlight checks
 
 Cerulean Lift builds one `fanlight-frame` decoration alongside `wickglass-marker`. Both the initial scene and the prepared river use the same assembly. The frame fits inside the original lamp footprint and ends below the illuminated glass. Room contact and rendering answer different questions. Use [the native replay](../game/verification/arda-worlds/fanlight/routes/README.md) for shot recipients and [the screen checks](../game/verification/arda-worlds/fanlight/edges/README.md) for partial occlusion.

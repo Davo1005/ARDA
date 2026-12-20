@@ -1,6 +1,7 @@
+import {panel} from "../../depot/panel.js";
 import {frameSideGate, hangMarketCurtains, markFishHall, stockFishCounter} from "./market-walk-art.js";
 import map from "../../maps/tokyo.json" with {type:"json"};
-import {box,face,instance,mesh,strut} from "../../depot/geometry.js";
+import {box,face,instance,mesh,strut,solid} from "../../depot/geometry.js";
 
 const prefix = "soba-";
 const cedar = new URL("./print-cedar.webp",import.meta.url).href;
@@ -68,6 +69,58 @@ function dish(m,x,y,z,r,tempura=false) {
     [x+r*1.3,y+r*.70,z+r*.62+offset],.017);
 }
 
+// The loading door meets the shoulder of a crouched courier almost edge-on.
+// Keep the stone shoe at the original footprint. Rake the cedar and its
+// overhanging cap back together, leaving the post and route sign in place.
+function reedJamb(m,b){
+  const l=b.x-b.w/2,r=b.x+b.w/2,back=b.z-b.d/2,end=b.z+b.d/2;
+  function taper(name,x0,x1,y0,y1,z0,z1,z2){
+    solid(m,material(name),[
+      [x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],
+      [x0,y0,z1],[x1,y0,z2],[x1,y1,z2],[x0,y1,z1]]);
+  }
+  box(m,material("tile"),b.x,.09,b.z,b.w,.18,b.d);
+  const start=end-.048,finish=end-.010;
+  taper("cedar",l,r,.18,b.h,back,start,finish);
+  taper("tile",l-.055,r+.055,b.h,b.h+.10,back-.015,end-.064,finish);
+
+  // Two pairs of narrow brass binding straps retain the square edge of
+  // the old gate. Their backs meet the raked cedar without overlap.
+  for(const y of [.87,.955,1.163,1.25]){
+    solid(m,material("brass"),[
+      [l,y-.011,start],[r,y-.011,finish],[r,y+.011,finish],[l,y+.011,start],
+      [l,y-.011,end],[r,y-.011,end],[r,y+.011,end],[l,y+.011,end]]);
+  }
+
+  // The night cooks paint a reed through the shuttered machine eye. The
+  // two halves of the cut red cable hang below the brass binding.
+  const p=panel(m,([u,y,layer])=>[b.x+u,y,start+(finish-start)*(.5+u/b.w)+.0005*layer],1);
+  const navy=material("ink"),rim=material("brass"),paper=material("cream"),
+    flame=material("red"),jade=material("glaze"),stem=material("leafLight");
+  p.rect(navy,0,.733,1,.156,1.024);
+  for(const side of [-1,1]){
+    p.rect(rim,side*.073,.733,2,.004,.992);
+    p.brace(flame,side*.048,.594,side*.032,.449,.009,3);
+    p.brace(flame,side*.032,.449,side*.058,.410,.009,3);
+    p.brace(flame,side*.058,.358,side*.016,.300,.009,3);
+    p.brace(paper,side*.058,.410,side*.056,.395,.005,4);
+    p.brace(paper,side*.058,.358,side*.059,.377,.005,4);
+    p.patch(flame,[[side*.056,.617,3],[0,.671,3],[0,.563,3]]);
+    p.patch(navy,[[side*.047,.617,4],[0,.656,4],[0,.578,4]]);
+    for(const y of [.256,1.211])p.disk(rim,side*.051,y,3,.009,8);
+  }
+  p.disk(flame,0,.617,5,.025,12);
+  p.brace(rim,-.016,.267,.017,1.12,.009,6);
+  for(let i=0;i<5;i++){
+    const y=.693+i*.083,x=.001+i*.0033,side=i%2?1:-1;
+    p.patch(i%2?stem:jade,[[x,y,7],[side*.043,y+.043,7],
+      [side*.060,y+.130,7],[x+side*.018,y+.069,7]]);
+    p.brace(paper,x,y,side*.039,y+.073,.003,8);
+  }
+  p.patch(paper,[[.017,1.083,7],[.033,1.135,7],[.015,1.19,7],[.002,1.135,7]]);
+  for(const y of [.204,1.262])p.rect(rim,0,y,3,.170,.014);
+}
+
 export function addLanternCourt(scene) {
   const m=mesh("tokyo-lantern-court");
   stockFishCounter(m,map.blocks.find(b=>b.id==="market-fish-counter"));
@@ -92,12 +145,14 @@ export function addLanternCourt(scene) {
 
   const back=slab("back","lime");
   for (const id of ["west","east-south","east-north"]) {
-    const b=slab(id,"cedar");
+    const corner=id==="east-south";
+    const b=corner ? anchor(id) : slab(id,"cedar");
+    if(corner)reedJamb(m,b);
     // The east slats run behind the seal and beside the open sightline.
     const relief=id==="east-south" ? .002 : .024;
     for(let z=b.z-b.d/2+.15;z<b.z+b.d/2;z+=.32)
       put("beam",b.x,b.h/2,z,b.w+relief,b.h,.037);
-    put("tile",b.x,b.h+.05,b.z,b.w+.11,.10,b.d+.03);
+    if(!corner)put("tile",b.x,b.h+.05,b.z,b.w+.11,.10,b.d+.03);
   }
   // Low pitched tiled roof with its eave facing the court; the courtyard stays open to sky.
   const rx=3.58, ridgeZ=-8.55, edgeZ=-5.95, backZ=-10.18;
