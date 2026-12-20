@@ -2,8 +2,8 @@ namespace PrismYard.Server;
 
 internal sealed class MovementPhysics
 {
-    private const double WalkSpeed = 6;
-    private const double Acceleration = 30;
+    internal const double WalkSpeed = 6;
+    internal const double Acceleration = 30;
     private const double Braking = 60;
     private const double JumpSpeed = 3;
     private const double Gravity = 12;
@@ -12,6 +12,7 @@ internal sealed class MovementPhysics
     private double verticalSpeed;
     private bool touchingWall;
 
+    internal (double X, double Z) WalkVelocity => (velocityX, velocityZ);
     public double Y { get; private set; }
     public bool Grounded { get; private set; } = true;
     public int LandingSequence { get; private set; }

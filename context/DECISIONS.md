@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Caprail · slow the bot when it would slide into a wall
+
+A runner can enter the 75 mm turning radius before reaching the centre of the planned cell. Use the actual walking velocity to check the available space on approach and on the way out. If the remaining motion would carry the bot through a blocked edge, release input for one update and let the movement code brake. Preserve its aim, route and the player's acceleration and collision rules. A broader slowdown changed ordinary visits at Dyer’s Cut and Switchyard. [The two controls](../game/verification/arda-worlds/caprail/checks/README.md#two-sensitive-turns) now match.
+
+Accept the [extra travel time](../game/verification/arda-worlds/caprail/README.md#results-and-limits) on previously blocked paths. All 5,052 clear visits in the extended check kept their arrival times. Retain C5's 645 ms delay and the 90 ms steering cost as open measurements.
+
 ### Sailframe · reuse Canvas lighting calculations while turning
 
 Store inverse ray lengths separately for centre and aiming samples. Discard them on a new lens or image size. Keep the colour and depth precision, including the actor at the workshop stairs. [Paired measurements](../game/verification/arda-worlds/sailframe/README.md#what-improved) support the change at both internal sizes. The full player showed mixed results at 360 × 204 and the original pauses did not recur on either build. Do not trade away the open-door rain, resolution or aim samples to improve a timing chart.

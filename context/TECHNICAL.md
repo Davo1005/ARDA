@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Caprail checks
+
+Run `python -B game/qa/caprail_smoke.py` with Python 3.10+ and .NET 10 SDK. To reuse a published game, pass its directory as an argument. The driver compiles a temporary visitor against the server assembly and checks the [step schedules](../game/verification/arda-worlds/caprail/traces/README.md) and [16-clock sweep](../game/verification/arda-worlds/caprail/sweep/comparison.json). No running server, browser or real account is required. Use `--verify` for the archived sweep and `python -B game/qa/caprail_trace.py verify` for the original schedules and steering times.
+
+The [release](../game/verification/arda-worlds/caprail/release.json) changes BotRoute, Player and MovementPhysics. Check the running assembly separately from map revisions because all 24 revisions match Sailframe. The [other-world tests](../game/verification/arda-worlds/caprail/checks/README.md) include the two near-threshold turns, the fixed cover and pursuit routes and both audio switches. The [viewer](../game/verification/arda-worlds/caprail/index.html) opens directly from the checkout.
+
 ### Sailframe checks
 
 [Release and measurements](../game/verification/arda-worlds/sailframe/README.md) · [Offline viewer](../game/verification/arda-worlds/sailframe/index.html) · [Camera checks](../game/verification/arda-worlds/sailframe/views/README.md) · [Gameplay checks](../game/verification/arda-worlds/sailframe/checks/README.md)

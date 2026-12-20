@@ -101,6 +101,47 @@ internal sealed class BotRoute
         return (corner, .5);
     }
 
+    // A turn can be accepted just short of its grid point. The bot can
+    // still carry enough speed to reach the wall on the far side.
+    private bool NeedsTurnBrake(Player bot, BotNavigationMesh mesh, BotPoint position, BotPoint waypoint, double speed)
+    {
+        if (Cursor < 2 || !bot.Grounded) return false;
+        const double clearance = .003;
+        var step = Cells[Cursor] - Cells[Cursor - 1];
+        var alongX = Math.Abs(step) == 1;
+        var (vx, vz) = bot.WalkVelocity;
+        var forward = (alongX ? vx : vz) * Math.Sign(step);
+        var side = alongX ? vz : vx;
+        var remaining = (alongX ? waypoint.X - position.X : waypoint.Z - position.Z) * Math.Sign(step);
+        var scale = bot.Loadout.MoveScale / (2 * MovementPhysics.Acceleration);
+
+        // While still walking, slowing to zero takes v/a seconds and covers
+        // v²/(2a). Test the current line and the inside edge of the corner.
+        var stoppingDistance = forward * forward * scale;
+        if (forward > 0 && stoppingDistance > remaining && Cursor + 1 < Cells.Count)
+        {
+            var next = Cells[Cursor + 1] - Cells[Cursor];
+            if (Math.Abs(next) != Math.Abs(step))
+            {
+                if (Cursor == brakeAt || BlockedAhead(mesh, position, step, stoppingDistance)) return true;
+                var inset = Math.CopySign(clearance, next);
+                var edge = alongX ? position with { Z = waypoint.Z - inset } : position with { X = waypoint.X - inset };
+                return BlockedAhead(mesh, edge, step, stoppingDistance);
+            }
+        }
+
+        // On a straight exit both axes share the acceleration budget. A
+        // quarter-speed corner has less room for the usual slow approach.
+        var lateral = Math.Abs(side);
+        var threshold = leavingTurn is { Limit: .25 } ? .45 : .9;
+        if (lateral <= threshold || Cells[Cursor - 1] - Cells[Cursor - 2] != step) return false;
+        var gain = Math.Max(0, speed * MovementPhysics.WalkSpeed - forward);
+        var drift = lateral * double.Hypot(lateral, gain) * scale + clearance;
+        var offset = Math.CopySign(drift, side);
+        var limit = alongX ? position with { Z = position.Z + offset } : position with { X = position.X + offset };
+        return !mesh.CanWalk(position, limit);
+    }
+
     private double SteeringSpeed(BotPoint position, BotPoint waypoint)
     {
         var distance = position.Distance(waypoint);
@@ -268,6 +309,9 @@ internal sealed class BotRoute
         var movementYaw = Math.Atan2(waypoint.X - bot.X, waypoint.Z - bot.Z);
         var yaw = facing ?? movementYaw;
         var speed = SteeringSpeed(position, waypoint);
+        // Release input for the normal braking step. Recheck from the actual
+        // feet on the next update without dropping the route or changing yaw.
+        if (NeedsTurnBrake(bot, mesh, position, waypoint, speed)) speed = 0;
         bot.SetInput(speed * Math.Cos(movementYaw - yaw), speed * Math.Sin(movementYaw - yaw), yaw);
     }
 }

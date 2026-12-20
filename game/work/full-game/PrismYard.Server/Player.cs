@@ -39,6 +39,7 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     public bool IsMoving { get; private set; }
     public double Y => movement.Y;
     public bool Grounded => movement.Grounded;
+    internal (double X, double Z) WalkVelocity => movement.WalkVelocity;
     public bool Crouching { get; private set; }
     public bool Sprinting { get; private set; }
     public double StanceSpeedScale => Crouching ? .5 : Sprinting ? 1.4 : 1;
