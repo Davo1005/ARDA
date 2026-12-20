@@ -41,7 +41,7 @@ def compare(browser, previous, current, output):
     return shots
 
 
-def run(browser, url, output, width, software=False, motion=False):
+def run(browser, url, output, width, software=False, motion=False, *, night=None):
     touch = width == 320
     mode = 'canvas' if software else 'webgl'
     prefix = f"{mode}-{width}-{'motion' if motion else 'still'}"
@@ -85,9 +85,13 @@ def run(browser, url, output, width, software=False, motion=False):
         rect = control('view').bounding_box()
         assert rect['height'] >= 120 and rect['width'] >= 260, rect
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        if stage == 'cargo':
+        labels = {'cargo': ('Left','Middle','Right'), 'signal': ('One','Two','Three'),
+                  'delivered': ('Replay','Again','Signal'), 'home': ('Replay','Signal','Again')}
+        if stage=='delivered' and not night and control('story-third').is_hidden():
+            pass  # Original release has two options here.
+        elif stage in labels:
             bounds = []
-            for ident, text in [('story','Left'),('story-other','Middle'),('story-third','Right')]:
+            for ident, text in zip(('story','story-other','story-third'),labels[stage],strict=True):
                 button = control(ident)
                 expect(button).to_have_text(text)
                 expect(button).to_be_in_viewport()
@@ -208,6 +212,8 @@ def run(browser, url, output, width, software=False, motion=False):
     state('screen',1)
     press('story','Sail')
     state('delivered',1)
+    if night:
+        night(page,report,output,control,press,snap,state,pick)
     restore()
     assert not errors, errors
     page.close()

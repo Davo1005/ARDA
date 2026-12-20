@@ -1,3 +1,4 @@
+import {homeward,moonrise,nightTimes} from "./homewake.js";
 import {box,mesh,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -335,36 +336,56 @@ function animate(m,p,{stage,slot=0},t){
   p.disk(gold,tip,reach,135,10,7);
 }
 
+function nightWatch(m,p,state,t){
+  const {stage}=state,home=stage==="home",caught=stage==="exposed";
+  const docking=home?ease((t-4.12)/.85):0;
+  const wave=(home?docking:stage==="answer"?1:0)*(.72+.26*Math.cos(13*t));
+  const cover=stage==="answer"?1-ease((t-1.23)/.9):home||caught?0:1;
+  hatch(p,cover,caught?ease((t-.51)/.56):0);
+  block(p,-240,18.2,-240,277);
+  welcome(p,526,wave,-1);
+  welcome(p,829,wave,1);
+  cargo(m,620,92,152,.51,0,2,0);
+  p.brace(ink,474,55,474,222,20,94);
+  p.brace(oak,474,219,620,242,16,103);
+  p.disk(gold,620,242,108,14,8);
+  p.brace(ink,620,239,620,213,7,132);
+  p.disk(gold,620,213,135,10,7);
+  homeward(m,p,world,state,t);
+}
+
 function faces(m){
   return m.faces.map(({material,indices})=>({color:material,points:indices.map(i=>m.vertices[i])}));
 }
 
 const cache=new WeakMap();
-const duration={cargo:0,wrong:360,loaded:2600,caught:1100,screen:1200,delivered:4500};
-let base;
+const duration={cargo:0,wrong:360,loaded:2600,caught:1100,screen:1200,delivered:4500,...nightTimes};
+const scenery=new Map();
 function model({canvas,player}){
   const {stage,slot,elapsed=0,still}=player.skiff;
   const end=duration[stage]??0,ms=still?end:Math.min(end,Math.round(Math.max(0,elapsed)/40)*40);
   const previous=cache.get(canvas);
   if(previous&&previous.stage===stage&&previous.slot===slot&&previous.ms===ms)return previous.result;
-  if(!base){
+  const night=Object.hasOwn(nightTimes,stage);
+  if(!scenery.has(night)){
     const m=mesh("skiff-harbour"),p=panel(m,world,-1);
     cabinet(m,p);
-    dawn(p);
+    if(night)moonrise(p);else dawn(p);
     lighthouse(m,p);
     shelter(m,p);
     crane(m,p);
-    base=faces(m);
+    scenery.set(night,faces(m));
   }
   const motion=mesh("skiff-motion");
-  animate(motion,panel(motion,world,-1),player.skiff,ms/1000);
-  const result=base.concat(faces(motion));
+  const play=night?nightWatch:animate;
+  play(motion,panel(motion,world,-1),player.skiff,ms/1000);
+  const result=scenery.get(night).concat(faces(motion));
   cache.set(canvas,{stage,slot,ms,result});
   return result;
 }
 
 export function withSkiff(scene){
-  return {...scene,skiffSites,viewFaces(camera,eye,context){
+  return {...scene,skiffSites,skiffLamp:[world([358,37,316])],viewFaces(camera,eye,context){
     const prior=scene.viewFaces?.(camera,eye,context);
     if(context.active||!context.player?.skiff)return prior;
     const sheet=model(context);

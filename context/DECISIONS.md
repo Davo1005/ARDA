@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Homewake · The clinic signals the skiff home
+
+Keep **Replay** and **Again** at the original clinic delivery. The new **Signal** choice leads to the same harbour after sunset. The clinic case’s two white bands determine the reply. Let the player darken the lamp with a direct tap, a number key or the named control. Taking the lit boat out draws the scanner. Retry returns to the signal reply and the successful crossing ends by the lighthouse. The scene is local to Explore. There is no audio clue, timer or persistent change to the match.
+
+[Two-way measurements](../game/verification/arda-worlds/homewake/edges/README.md) distinguish contact with cover, visibility and the actual recipient of damage. At +350 mm, A5 hides C5 from standing teammate A7. A7 can still hit C5. A5 takes C5’s returning shot. The 374 earlier and 190 reverse-only edge samples all stop at cover on both releases. Preserve the server rules and existing panels. A future corner detail must retain all 6,874 clear lines and all 34 C8 hits. Desktop samples leave human recognition and physical phone performance open.
+
 ### Underleaf · A hidden ninth bed in Rain Gardens
 
 The growers use the butterfly’s last three distinct flower visits as a combination under the cloth. Carry that order through **Tray → Lift cloth**. Keep the existing tray available at every visit count. Offer **Flowers** if the route is incomplete, or **Bed 9** when all three tags are present. Reset clears only the attempt. Replay preserves the route. Keep the moving shutters, water, flowers and butterfly local to Explore and show the settled state immediately with reduced motion.

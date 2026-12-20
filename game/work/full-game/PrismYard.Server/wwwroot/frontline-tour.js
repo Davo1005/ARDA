@@ -1870,11 +1870,21 @@ export function skiffStory(){
     stop("Wrong case","wrong",2,"Three stripes. Look for two white bands."),
     stop("Spotted","caught",1,"The scanner shut the gate. Block its view first."),
     stop("Clear water","screen",1,"The shutter covers the eye. Take the case to the clinic."),
-    stop("Clinic dock","delivered",1,"The medics have their supplies. Save a postcard of the crossing.")
+    stop("Clinic dock","delivered",1,"The medics have their supplies. Save a postcard or signal the skiff home."),
+    stop("Night watch","signal",null,"Match the white bands on the clinic case. Tap a switch or press 1–3."),
+    stop("No reply","missed",0,"One flash went unanswered. Count the white bands on the case."),
+    stop("Beacon reply","answer",1,"Two flashes! The scanner is awake. Tap the bow lamp to go dark."),
+    stop("No reply","missed",2,"Three flashes went unanswered. Count the white bands on the case."),
+    stop("Light caught","exposed",1,"The scanner followed the bow lamp. Turn it off before crossing."),
+    stop("Home port","home",1,"The skiff slipped past the scanner. Save a postcard of the homecoming.")
   ],choices:[
     [{label:"Left",step:1},{label:"Middle",step:2},{label:"Right",step:3}],
     [retry],[shutter,{label:"Sail",step:4}],[retry],
-    [shutter,{label:"Retry",step:2}],[sail,back],[{label:"Replay",step:6},back]
+    [shutter,{label:"Retry",step:2}],[sail,back],[{label:"Replay",step:6},back,{label:"Signal",step:7}],
+    [{label:"One",step:8},{label:"Two",step:9},{label:"Three",step:10}],
+    [{label:"Retry",step:7}],[{label:"Go dark",step:12},{label:"Sail",step:11}],
+    [{label:"Retry",step:7}],[{label:"Retry",step:9},{label:"Signal",step:7}],
+    [{label:"Replay",step:12},{label:"Signal",step:7},back]
   ]};
 }
 

@@ -27,6 +27,25 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Homewake checks
+
+Use the [two-build setup](#pinwheel-checks) with Underleaf (`2f12b0df`) at `$oldUrl` and Homewake at `$url`. Keep profiles separate. See [browser setup](#glint-checks) and add NumPy and Pillow with animated WebP support. From the repository root, the first four commands after the variables check archived photos and downloaded postcards without running either server.
+
+```powershell
+$qa = '.local-check/homewake-review'
+$proof = 'game/verification/arda-worlds/homewake'
+python -B -X utf8 game/qa/homewake_edges.py verify "$proof/edges"
+python -B -X utf8 game/qa/homewake_sight.py verify
+python -B -X utf8 game/qa/homewake_tour.py "$proof/story"
+python -B -X utf8 game/qa/homewake_viewer.py "$qa/viewer"
+python -B -X utf8 game/qa/homewake_film.py $oldUrl $url "$qa/film"
+python -B -X utf8 game/qa/homewake_tour.py "$qa/story" --url $url
+python -B -X utf8 game/qa/homewake_cost.py $url "$qa/film/cost.json"
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/underleaf/atlas.json "$qa/atlas" saffron-tideworks
+```
+
+Generate [both sets of room traces](../game/verification/arda-worlds/homewake/edges/README.md) before [the matching views](../game/verification/arda-worlds/homewake/sight/README.md). The offline viewer loads only the four selected offsets at aim 15, with two crew lists and two releases. Use the viewer test’s `--refresh` flag to regenerate `frames.js` after reviewing new photos. Run the [24-world checks](../game/verification/arda-worlds/homewake/checks/README.md) separately from animation timing and keep the GPU free for the match replay. Start the next release from [Homewake’s atlas](../game/verification/arda-worlds/homewake/atlas.json).
+
 ### Underleaf checks
 
 Follow the [two-build setup](#pinwheel-checks) with Drawell (`7401c404`) at `$oldUrl` and Underleaf at `$url`, using separate profiles. See [browser setup](#glint-checks) and include NumPy and Pillow with animated WebP support. From the repository root, the first four Python commands check archived files. The viewer uses Chrome directly from disk.

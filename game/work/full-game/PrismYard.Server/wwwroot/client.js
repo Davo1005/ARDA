@@ -653,7 +653,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(pose.x===detail.x && pose.z===detail.z){
           const scene=inspectionArena.scene;
           const sites=detail.moonwake==="shade" ? scene.moonwakeSites :
-            detail.paperMoth==="fold" ? scene.mothSites : detail.skiff==="cargo" ? scene.skiffSites :
+            detail.paperMoth==="fold" ? scene.mothSites : ["cargo","signal"].includes(detail.skiff) ? scene.skiffSites :
+            detail.skiff==="answer" ? scene.skiffLamp :
             detail.survey==="map" ? scene.wellSites : detail.survey==="packets" ? scene.seedPackets :
             detail.survey==="wheel" ? scene.orchardWheel : null;
           if(sites)choiceView={view,sites,stop:detail};
