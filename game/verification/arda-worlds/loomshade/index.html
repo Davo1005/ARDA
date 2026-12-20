@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ԱԲ-ի հայացքը · ARDA</title>
+  <link rel="stylesheet" href="loomshade.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <path d="M15 1 30 15 15 32 1 15Z" fill="#ed5743" stroke="#ffe8a8" stroke-width="2"/>
+    <path d="M15 2v29M1 15h29" stroke="#ffe8a8"/>
+    <circle cx="15" cy="15" r="8" fill="#133649" stroke="#ffcc62" stroke-width="2"/>
+    <circle cx="18" cy="16" r="4" fill="#ffcc62"/>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="signal">Ոսպնյակը</button>
+    <button data-page="play">Երթուղին</button>
+    <button data-page="edge">C3-ի դիրքը</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="cabinet">
+    <section class="settings">
+      <label>Կադր<select id="eye"></select></label>
+      <label>Էկրան<select id="mode"></select></label>
+      <label id="stage">Անցած ժամանակը <output id="ms"></output>
+        <input type="range" id="phase" min="0" max="6" value="6">
+      </label>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Օդապարիկը թարմացումից հետո"><img id="before" alt="Օդապարիկը թարմացումից առաջ"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="20" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 5×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small id="firstLabel"></small><strong id="markers"></strong></div>
+        <div><small id="secondLabel"></small><strong id="pixels"></strong></div>
+        <div><small id="thirdLabel"></small><strong id="pulse"></strong></div>
+      </div>
+    </section>
+  </article>
+  <section id="track" hidden>
+    <div class="settings">
+      <label>Պատկերում<select id="surface"></select></label>
+      <label>Դասավորություն<select id="seat"></select></label>
+      <label>Տեսախցիկ<select id="angle"><option value="7">−7/16 պք</option><option value="0">Սկզբնական</option></select></label>
+      <label>Խաղացողներ<select id="cast"><option value="0">Ամբողջ խումբը</option><option value="2">Առանց C8-ի</option></select></label>
+      <p id="summary"></p>
+    </div>
+    <div>
+      <div class="twins">
+        <figure><figcaption>Խաղում</figcaption><canvas id="left" width="32" height="24"></canvas><strong id="outA"></strong></figure>
+        <figure><figcaption>Բաց գույնի պատ</figcaption><canvas id="right" width="32" height="24"></canvas><strong id="outB"></strong></figure>
+      </div>
+      <label for="tick">Շարժման քայլ <output id="time"></output></label>
+      <input type="range" min="102" max="122" step="1" value="112" id="tick">
+      <div class="facts" aria-live="polite">
+        <div><small>Փոխված պիքսելներ</small><strong id="space"></strong></div>
+        <div><small>Գույնի տարբերություն</small><strong id="held"></strong></div>
+        <div><small>Սկզբնական կրակոց</small><strong id="lost"></strong></div>
+      </div>
+    </div>
+  </section>
+  <footer><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a href="http://127.0.0.1:5081/?world=opal-viaduct">Բացել Opal Viaduct-ը խաղում ↗</a></footer>
+</main>
+<script src="samples.js"></script>
+<script src="loomshade.js"></script>
+</body>
+</html>

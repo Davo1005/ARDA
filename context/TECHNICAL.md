@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Loomshade checks
+
+Run `python -B game/qa/loomshade_smoke.py` in this release with Python alone. Add `--url http://127.0.0.1:5081` to compare the running server. [Replay instructions](../game/verification/arda-worlds/loomshade/README.md) include the two publications and detailed checks. Only `assets/worlds/opal-viaduct/kitewire.js` changed in the game. Opal revision `9e06b4059aeb99192e3001b2380a887905df6d7c54c91d6580ac994bf7b76c80` leaves all static geometry and all 144 atlas pictures intact.
+
+The 24 Hz flight clock drives the iris on safe steps 1–17. Glints begin at 9, 14 and 19 and finish opening by 25. The held endpoint matches step 120. [Two full rooms](../game/verification/arda-worlds/loomshade/routes/README.md) kept the same 108 permanent survey faces on each live frame. All 484 active checks suppress the signal. The matched six-frame median difference was 0.00 ms at 800 × 450 and 360 × 204 WebGL and 640 × 360 Canvas. The narrow views were captured on a desktop.
+
+For C3, `routes/before-edge.json.gz` is the native 42-row shot series. The separately saved `edge/records.json.gz` holds camera crops and colour changes across the room, removals and wall test. Replays labelled −7/16 shift only the camera. The original shot still belongs to the recorded centre aim.
+
 ### Twinfoil checks
 
 Run `python -B game/qa/twinfoil_smoke.py` from the root with the standard library. Add `--url http://127.0.0.1:5081` to compare the served marker and all 24 map revisions. [Reproduction](../game/verification/arda-worlds/twinfoil/README.md) lists the browser checks. Published Opal revision `9e5b3c0448a77aa2037c21c767090c87b942ae79c8d09c9e17caf40319860fc4` changes just `assets/worlds/opal-viaduct/waypost.js`. Its decoration gains four faces and keeps its placement, materials and all occupied geometry.

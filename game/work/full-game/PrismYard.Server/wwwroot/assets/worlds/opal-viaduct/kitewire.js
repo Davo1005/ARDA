@@ -112,8 +112,32 @@ function flight(m,stage,clock){
     lens.rect(red,f*1.19,.45,2,.27,.127);
     lens.rect(navy,f*1.19,.72,2,.64+.41*Math.abs(Math.cos(10*t)),.055);
   }
-  for(const [i,mat] of [navy,blue,navy,red,peach,ivory].entries())
-    lens.disk(mat,i>2?.102:0,i>2?-.082:0,3+i,.754-i*.121,18);
+  // Once the crew confirms the star, the watch lens follows the sail
+  // instead of the path. The outer rim stays fixed to the drone.
+  const lock=stage==="safe"?ease(clock/.68):0;
+  const iris=(from,to)=>from.map((v,i)=>Math.round(v+(to[i]-v)*lock));
+  const glint=[navy,blue,navy,iris(red,gold),iris(peach,ivory),iris(ivory,navy)];
+  for(const [i,mat] of glint.entries()){
+    const pupil=i>2;
+    lens.disk(mat,pupil ? .102+.096*lock:0,pupil ? -.082-.053*lock:0,
+      3+i,.754-i*.121+(i===5 ? .054*lock:0),18);
+  }
+  if(stage==="safe"){
+    // Place the reflections in the air between the eye and the near spar.
+    // The two layers have different depths, so follow the actual endpoints.
+    const start=span(droneX,droneY,33),end=sail(-2.37,.38);
+    for(let i=0;i<3;i++){
+      const lit=ease((clock-.33-.21*i)/.28);
+      if(lit<.02)continue;
+      const k=.41+.204*i;
+      const point=start.map((v,j)=>v+(end[j]-v)*k);
+      const flash=panel(m,([u,v,d])=>[point[0]-.99549*u,point[1]+v,point[2]+.09486*u+d*.02],-1);
+      for(const [j,mat] of [navy,i===1?ivory:gold].entries()){
+        const r=(.204-j*.049)*lit;
+        flash.patch(mat,[[0,r,j],[r,0,j],[0,-r,j],[-r,0,j]]);
+      }
+    }
+  }
   // Unfurl along the lower walkway, one arch at a time.
   for(const [i,u] of [2.5,12].entries()){
     const hoist=stage==="safe"?ease((clock-i*.64)/1.2):0;

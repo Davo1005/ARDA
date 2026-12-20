@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Loomshade · show the diversion after the crew recognises the star
+
+The final Opal Viaduct clue says that the watch lens follows the kite. The original red eye looked the same on successful and failed pulls. Only the correct answer should turn the eye and light the space to the spar. Keep the kite, puzzle, pennants, camera, saved audio choices and reduced-motion behaviour intact. [Compare the seven moments](../game/verification/arda-worlds/loomshade/index.html).
+
+Do not brighten the far wall to resolve the [C3 crossing](../game/verification/arda-worlds/loomshade/edge/README.md). The immediately adjacent colour comes from C8. A lighter wall improved the empty control and left the occupied one-level difference intact. Keep the shot outcome, character sizes and smoothing choice. The [early braking study](../game/verification/arda-worlds/loomshade/brake/README.md) also remains a private test. Check consecutive delayed updates and measure the additional prediction cost before deciding whether any rule belongs in normal movement.
+
 ### Twinfoil · keep the two holes in the same place
 
 On Opal Viaduct, the crew's foil and the AI signal compete for attention. At the far approach the two strips can occupy fewer than three pixels in total. Extending a uniform gap through their middle cost four previously legible views. The [new shoulders](../game/verification/arda-worlds/twinfoil/posts/README.md) keep 78 mm through the punched row and open out to 124 mm at both ends. Preserve the split, the warm and cool identities and the untouched reverse of post 29. Count actual punch samples separately from edge contrast.
