@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Inkferry · the printer’s passage
+
+Keep the island arrow pointing left to the 3.07 m gap. A new print roller across the quay points right at the next turn. The shop repeats that mark. Four impressions on the clipped sheets show the route refused by the lock and redrawn by hand for a ferry carrying the nursery. [The comparison and replay](../game/verification/arda-worlds/inkferry/index.html) use the existing path and the two teams’ actual detours. The narrow gap still passes a shot and blocks players. The channel uses the earlier Icewire rule.
+
+The next [market survey](../game/verification/arda-worlds/inkferry/coil/README.md) finds a missing cue on the kitchen side of the lantern. Carry the courier’s seal into the umbrella yard. Preserve the older lane arrow, both entrances, bamboo and indigo repair.
+
 ### Kilnmark · the broken bowl and the printer’s turn
 
 [Glaze Circuit](../game/verification/arda-worlds/kilnmark/index.html) uses the blue diamond, gold seam and green leaves from the existing mended bowl. The rack points into the lane, three trials sit above the bowl and a potter repairs the rejected vessel on the wall facing the courtyard. Leave the collection sequence, reward, kiln stamp, room geometry and sound choices intact. At the [Resonance gate](../game/verification/arda-worlds/kilnmark/gate/README.md) draw the three opaque fields inside out. Preserve every other overlap. Both renderers retained every reference image.

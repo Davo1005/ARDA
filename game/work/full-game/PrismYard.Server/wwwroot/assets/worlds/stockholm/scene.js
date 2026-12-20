@@ -1,3 +1,5 @@
+import {printer} from "./printer.js";
+import {islandTurn} from "./island-turn.js";
 import {markChannel,icewireMaterials} from "./icewire.js";
 import {ferryBoom,boomMaterials} from "./boom.js";
 import {lockMeshes} from "./waiting-ferry.js";
@@ -305,7 +307,7 @@ strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x-.38,7.04,dialZ-.04],.072);
 strut(clock,"iron",[tower.x,6.78,dialZ-.04],[tower.x+.16,7.36,dialZ-.04],.055);
 
 const marketLayout={...layout,doors:layout.doors.filter(d=>d.id==="quay-door" || d.id==="stone-lane-door")};
-const meshes=[streets,water,channelMarks,bridges,houses,market,clock,...lockMeshes,marketArchitecture(marketLayout),makePilotHouse(layout),makeChartPavilion(layout),quayMarks,ferryOffice(layout),ferryBoom()];
+const meshes=[streets,water,channelMarks,bridges,houses,market,clock,...lockMeshes,marketArchitecture(marketLayout),makePilotHouse(layout),makeChartPavilion(layout),quayMarks,ferryOffice(layout),ferryBoom(),...islandTurn(),...printer()];
 const cityWithoutStreetDetail ={
   fitNursery,fitReceiver,
   viewFaces:nurseryLoad,

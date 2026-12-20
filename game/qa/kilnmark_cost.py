@@ -18,8 +18,9 @@ POSES = {
 }
 
 
-def run(pw, urls, world):
-    poses = POSES[world]
+def run(pw, urls, world, poses=None):
+    if poses is None:
+        poses = POSES[world]
     samples = []
     for order in (0, 1):
         with pw.chromium.launch(channel="chrome", args=["--mute-audio"]) as browser:

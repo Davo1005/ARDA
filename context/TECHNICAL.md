@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Inkferry checks
+
+[Release](../game/verification/arda-worlds/inkferry/release.json) follows Kilnmark `3ed128e5`. Rime Ferry `6dccfd2e` changes three modules and two current atlas images. All 1,126 served files match on both ports. [Reproduction](../game/verification/arda-worlds/inkferry/README.md) covers 46 paired cameras in two renderers. The original 42,691 triangles remain. Five decorative meshes add 934 triangles. A 2.5 mm offset between enamel layers keeps the distant sign clear. Rebuilding the original sunlight texture isolates the shadow on the right of the bench. The plates remain untouched. A local five-camera test at 800 × 450 measured 5.7 → 5.6 ms median and 8.8 ms p95 in both builds.
+
+[The route data](../game/verification/arda-worlds/inkferry/routes/README.md) include 16,078 player steps and two tick rates. The replay checks 842 samples against the compressed native traces. [Match checks](../game/verification/arda-worlds/inkferry/checks/README.md) preserve 213,640 shot outcomes and 2,400 local actor masks. At C7 → A8 tick 320 the 0.10 m channel footprint stops the line despite 1,378 visible WebGL pixels. Leave collision policy intact.
+
+For Glaze Circuit read `game/qa/BotNavigationChecks/GlazeReturn.cs` and the archived `studioTurns` in Kilnmark. The scripted walker stopped 0.25 m short, about 0.00000037 m inside the expanded jamb. The test recorded the first six retry points. A separate two-step 6 mm clearance control succeeded. Check production bot steering before changing it.
+
 ### Kilnmark checks
 
 [Release](../game/verification/arda-worlds/kilnmark/release.json) follows Fifthnote `4574ced4`. Only Glaze Circuit `d20b92ca` and Resonance `25e168cf` changed. Both ports matched 1,124 served files each and both guided walks replayed after a reload on keyboard and portrait touch emulation. All 144 atlas images match the [pose manifest](../game/verification/arda-worlds/kilnmark/atlas.json).

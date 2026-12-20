@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Սառույցների միջով · Rime Ferry · ARDA</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--sea:#f9fcfa;--ink:#e7f0f1;--paper:#12324a;--copper:#9a4228;--line:#acbec7;--mint:#14566b}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1320px;margin:auto;padding:19px clamp(13px,3vw,45px) 32px}
+header,footer,.row,nav,.options,.box,.bar,figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.bar,figcaption{justify-content:space-between}
+header{border-block:1px solid var(--line);padding:10px 0;font:600 14px/1.5 Consolas,monospace;letter-spacing:2px;color:var(--mint)}
+.mark{display:flex;align-items:center;gap:4px}
+.mark i{width:8px;height:8px;border-radius:50%;border:2px solid var(--mint)}
+.mark i:nth-child(2),.mark i:nth-child(4){width:24px;height:2px;border:0;background:var(--mint)}
+.mark i:nth-child(3){transform:rotate(45deg);background:var(--copper);border:2px solid var(--copper);border-radius:0;width:12px;height:12px}
+h1{font:600 clamp(29px,3.4vw,49px)/1.2 Georgia,serif;letter-spacing:-.9px;margin:17px 0}
+h2{font-size:23px;line-height:1.3;margin:5px 0 12px}
+.counter{font:700 22px/1.5 Consolas,monospace;color:var(--copper)}
+article{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(258px,1fr);gap:20px;align-items:start}
+figure{min-width:0;margin:0}
+.photo{position:relative;isolation:isolate;border-radius:5px;overflow:hidden;background:#13282b;aspect-ratio:16/9;--split:0%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#edge{position:absolute;top:0;bottom:0;left:var(--split);width:3px;background:#fff4cd;box-shadow:0 0 7px #0009}
+#edge[hidden]{display:none}
+figcaption{gap:7px;padding-top:12px}
+input{margin:0;flex:1;min-width:40px;accent-color:var(--copper);cursor:ew-resize;height:34px}
+aside{padding:20px 20px 18px;border-top:3px solid var(--copper);background:var(--sea);border-radius:5px}
+p{margin:0 0 14px}aside p{min-height:98px}
+.kicker,small{font-size:14px;color:var(--mint)}
+button{color:inherit;background:transparent;font:600 15px/1.35 "Segoe UI",Arial,sans-serif;border:1px solid var(--line);border-radius:5px;min-height:43px;cursor:pointer;padding:7px 12px}
+button:hover{border-color:var(--mint)}
+button[aria-pressed=true]{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.box{gap:5px;display:grid;grid-template-columns:1fr 1fr;width:100%}
+.options{gap:8px;padding-block:15px;border-top:1px solid var(--line)}
+.options button{padding-inline:3px;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:20px 0 16px}
+nav button{display:grid;grid-template-rows:auto 1fr;justify-items:stretch;text-align:left;padding:0;overflow:hidden;background:var(--sea)}
+nav button img{width:100%;aspect-ratio:16/9;display:block}
+nav button span{display:block;padding:9px 7px;font-size:14px;line-height:1.35}
+nav button[aria-pressed=true]{color:var(--ink);background:var(--copper);border-color:var(--copper)}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+a{color:var(--mint);text-underline-offset:4px;font-size:15px}
+@media(max-width:930px){
+article{grid-template-columns:1fr;gap:13px}aside{padding:14px 17px}aside p{min-height:0}.options{display:grid;grid-template-columns:repeat(3,1fr)}
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button span{font-size:14px}
+}
+@media(max-width:610px){
+main{padding:12px}.row{gap:4px}.counter{font-size:17px}header{font-size:12px}
+.options{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+h1{font-size:26px;margin:13px 0}h2{font-size:20px}.mark{display:none}button{padding:5px 9px}aside{padding:13px}
+}
+#passage{margin-top:30px;border-top:1px solid var(--line);padding-top:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,3.6vw,54px);align-items:center}
+.draft svg{display:block;width:100%;border-radius:5px}
+.playback{min-width:0}
+.playback h2{font-size:clamp(21px,2vw,28px);margin:7px 0 14px}
+.settings,.direction{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:15px}
+select{display:block;margin-top:7px;color:inherit;background:var(--sea);border:1px solid var(--line);border-radius:5px;width:100%;font:inherit;height:43px;padding:0 8px}
+label{font-size:14px}output{font:600 15px/1.5 Consolas,monospace}
+#play{background:var(--copper);color:white;min-width:103px}
+.playback small{display:block;margin-top:18px}
+#frames{width:100px}
+.jump{display:block;margin:10px 0 0}
+@media(max-width:870px){#passage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){h1{font-size:23px}.counter{font-size:15px}}
+@media(max-width:500px){.settings{grid-template-columns:minmax(0,1fr)}.direction button{font-size:14px}.playback .row{gap:8px}.playback small{margin-top:12px}#play{min-width:95px;font-size:14px}}
+</style>
+<main>
+<header><span>ARDA &nbsp;/&nbsp; RIME FERRY</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>22 &nbsp;/&nbsp; 24</span></header>
+<div class="row"><h1>Սառույցների միջով</h1><span class="counter" id="count"></span></div>
+<article>
+<figure>
+<div class="photo" id="photos">
+<img id="after" alt="Նոր տեսարանը"><img id="before" alt="Նախորդ տեսարանը"><div id="edge" hidden></div>
+</div>
+<figcaption>
+<button id="old">Առաջ</button><input id="compare" type="range" min="0" max="100" value="100" aria-label="Համեմատել հին և նոր տեսարանները"><button id="new">Հիմա</button>
+</figcaption>
+</figure>
+<aside>
+<div aria-live="polite"><span id="kicker" class="kicker"></span><h2 id="title"></h2><p id="copy"></p></div>
+<div class="options">
+<div class="box" role="group" aria-label="Դիրք"><button>Կանգնած</button><button>Կքանստած</button></div>
+<div class="box" role="group" aria-label="Խոշորացում"><button>1×</button><button>2×</button></div>
+<div class="box" role="group" aria-label="Պատկերում"><button>WebGL</button><button>Canvas</button></div>
+</div>
+<small>Սահեցրու գիծը՝ նույն տեղից հին ու նոր տեսարանները համեմատելու համար։</small>
+<a class="jump" href="#passage">Դիտել բոտի անցումը ↓</a>
+</aside>
+</article>
+<nav aria-label="Երթուղու տեսարանները"></nav>
+<section id="passage" aria-labelledby="passage-title">
+<div class="draft">
+<svg viewBox="0 0 740 560" role="img" aria-label="Բոտի ուղին սյան և արկղի մոտ՝ վերևից">
+<defs>
+<pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 50V0H50" fill="none" stroke="#34536a" stroke-width="1.5"/></pattern>
+<pattern id="deck" width="40" height="28" patternUnits="userSpaceOnUse"><path d="M0 1H40" stroke="#314961" stroke-width="2"/></pattern>
+</defs>
+<rect width="740" height="560" fill="#102d42"/>
+<rect width="740" height="560" fill="url(#grid)"/>
+<rect x="39" y="243" width="695" height="317" fill="#192f42"/>
+<rect x="39" y="243" width="695" height="317" fill="url(#deck)"/>
+<g fill="#adc5ca" font-size="20" font-family="Segoe UI,Arial,sans-serif">
+<text x="24" y="38" letter-spacing="3">ՆԱՎԱՄԱՏՈՒՅՑ</text>
+<text x="713" y="38" text-anchor="end">Դեպի տպարան →</text>
+</g>
+<g fill="#e7af69" stroke="#f8dca5" stroke-width="2">
+<rect x="40" y="226" width="34" height="34" rx="3"/>
+<rect x="381" y="229" width="28" height="28" rx="3"/>
+<rect x="483" y="224" width="168" height="72" rx="3"/>
+<rect x="633" y="307" width="94" height="268" rx="3"/>
+</g>
+<g fill="#362722" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="20">
+<text x="567" y="268">Արկղ</text>
+<text transform="translate(673 437)rotate(-90)">Քարտեզի սեղան</text>
+</g>
+<g stroke="#f99386" stroke-width="3" fill="none">
+<path d="M446 73V495" stroke-dasharray="8 9"/>
+<path d="M413 224V213H479V224" />
+</g>
+<g stroke="#8fb6c9" stroke-width="2" fill="none">
+<path d="M74 222V211H381V222"/>
+<path d="M396 266V289L378 306H363"/>
+<path d="M485 211L510 189H600"/>
+</g>
+<g font-size="22" font-family="Segoe UI,Arial,sans-serif">
+<text x="147" y="197" fill="#d5e6ed">3,07 մ</text>
+<text x="510" y="177" fill="#ffab9e">74 սմ</text>
+<text x="370" y="299" text-anchor="end" fill="#f6cca2">Սյուն</text>
+</g>
+<polyline id="route" stroke="#a8cddd" stroke-width="4" fill="none" stroke-dasharray="8 8"/>
+<polyline id="trail" stroke-width="5" fill="none" stroke-linejoin="round" />
+<g id="runner">
+<circle r="45" stroke-width="3" fill-opacity=".22"/>
+<path d="M21 0L-15 -14L-9 0L-15 14Z" fill="currentColor"/>
+</g>
+<g stroke="#99b6c4" stroke-width="3"><path d="M34 517v11h100v-11" fill="none"/></g>
+<text x="83" y="509" text-anchor="middle" font-size="19" fill="#b4ccd8">1 մ</text>
+</svg>
+</div>
+<div class="playback">
+<span class="kicker">Նավամատույց · Ուղին վերևից</span>
+<h2 id="passage-title">Ինչո՞ւ է բոտը շրջանցում սյունը</h2>
+<p>Կարմիր գծով կրակոցն անցնում է։ Խաղացողի լայնությունը 90 սմ է, իսկ սյան և արկղի արանքը՝ 74 սմ։ Երկու թիմի բոտերն էլ ինքնուրույն ընտրեցին լայն բացվածքը։</p>
+<div class="settings">
+<label>Թիմ<select id="side"><option value="cyan">Փիրուզագույն</option><option value="amber">Սաթագույն</option></select></label>
+<label>Քայլեր վայրկյանում<select id="rate"><option>60</option><option>20</option></select></label>
+</div>
+<div class="direction" role="group" aria-label="Ուղղություն"><button id="forward">Դեպի ափ</button><button id="back">Դեպի սեղան</button></div>
+<div class="row"><button id="play">Դիտել</button><input id="frames" type="range" min="0" max="187" value="0" aria-label="Ուղու դիրքը"><output id="elapsed" for="frames"></output></div>
+<small>Շրջանը ցույց է տալիս բոտի լայնությունը։ Տվյալները գրանցվել են խաղի սերվերում՝ յուրաքանչյուր թիմի առաջին բոտի համար։</small>
+</div>
+</section>
+<footer><a href="http://127.0.0.1:5081/?world=stockholm">Բացել խաղը ↗</a>
+<a href="README.md">Ստուգման արդյունքները</a><a href="routes/README.md">Երթուղին</a><a href="checks/README.md">24 աշխարհներ</a>
+<a href="../kilnmark/index.html">Բրուտի ոսկե կարը</a></footer>
+</main>
+<script src="traces.js"></script>
+<script src="review.js"></script>
+</html>
