@@ -937,6 +937,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
     ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
   const shutters=custom ? extra.map((block,i)=>{
     if(key==="reedline-conservatory" && i===1)return base.nurseryScreen(custom(key,{...block,w:1.75},i),block);
+    if(key==="salt-archive" && i===5)return base.foilmark(custom(key,block,i),block);
     if(key==="salt-archive" && i===6)return custom(key,block,i,base.threadwell);
     if(key==="salt-archive" && (i===1 || i===4))return base.bindCase(custom,key,block,i);
     if(key==="seoul" && i===3)return base.seedVault(custom(key,block,i),block);

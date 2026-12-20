@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Կորած գրառումը · ARDA</title>
+  <link rel="stylesheet" href="foilmark.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <path d="M1 7 17 1 33 7v18L17 35 1 25Z" fill="#243e46" stroke="#f0ba65"/>
+    <path d="M9 7H21L25 11V28H9Z" fill="#ffe8bb"/>
+    <path fill="#228f90" d="M11 16 17 11 23 16 17 22Z"/>
+    <path d="M7 21h9m3 0h8" stroke="#fa6a45" stroke-width="3"/>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="slip">Գրառումը</button>
+    <button data-page="tabs">Կողքերից</button>
+    <button data-page="salt">Բոտերի փորձը</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="cabinet">
+    <section class="settings">
+      <label>Դիտակետ<select id="eye"></select></label>
+      <label>Էկրան<select id="mode">
+        <option value="webgl">WebGL · 800 × 450</option>
+        <option value="narrow">WebGL · 360 × 204</option>
+        <option value="canvas">Canvas · 640 × 360</option>
+      </select></label>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Գրառումը պահարանին"><img id="before" alt="Համեմատական կադրը"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="40" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 3×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small>Փոխված պիքսելներ</small><strong id="pixels"></strong></div>
+        <div><small>Գունային մեծ տարբերություն</small><strong id="strong"></strong></div>
+        <div><small>Երկու թիմերի կրակոցներ</small><strong id="pulse">296-ից 296-ը նույնն են</strong></div>
+      </div>
+    </section>
+  </article>
+  <article id="aisle" hidden>
+    <div id="choices">
+      <label>Առաջին պլանավորողը<select id="order"><option>A1</option><option>A2</option></select></label>
+      <label>Քայլերի տևողությունը<select id="burst">
+        <option>60 Հց</option><option>1, 100, 1, 100 մվ</option><option selected>100, 1, 100, 1 մվ</option>
+        <option>3, 71, 36, 99, 5, 43, 2, 54 մվ</option><option>54, 2, 43, 5, 99, 36, 71, 3 մվ</option>
+      </select></label>
+      <button id="edge">2 251 մվ-ի դեպքը</button>
+    </div>
+    <div class="key"><span>Ամենափոքր հեռավորությունը կենտրոնների միջև</span><b>Խաղում</b><b>Փորձում</b></div>
+    <div id="graph"><svg id="plot" aria-label="Ամենափոքր հեռավորությունն ըստ A2-ի մեկնարկի պահի" role="img"></svg></div>
+    <label id="scrub">A2-ի մեկնարկը <output id="now"></output><input id="time" type="range" min="2100" max="2300" value="2251"></label>
+    <div class="facts" aria-live="polite">
+      <div><small>Ամենափոքր հեռավորությունը</small><strong id="gap"></strong></div>
+      <div><small>90 սմ-ից մոտ անցկացրած ժամանակը</small><strong id="duration"></strong></div>
+      <div><small>A1-ի շահած ժամանակը</small><strong id="gain"></strong></div>
+    </div>
+    <p id="notes"></p>
+  </article>
+  <footer><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a id="game" href="http://127.0.0.1:5081/?world=salt-archive">Բացել տեղական խաղը ↗</a></footer>
+</main>
+<script src="samples.js"></script>
+<script src="foilmark.js"></script>
+</body>
+</html>

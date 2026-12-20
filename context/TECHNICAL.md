@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Foilmark checks
+
+Use [foilmark_smoke.py](../game/qa/foilmark_smoke.py) after a [clean start](../game/verification/arda-worlds/foilmark/README.md#starting-elsewhere). The shared frontline-art.js call advances all 24 revisions. Only Salt Archive block 19 gains artwork. The [scene comparison](../game/verification/arda-worlds/foilmark/checks/README.md) matches every other assembled mesh, placement and material. Only 06-machine-now.webp changed in the atlas. [Spindle Quay controls](../game/qa/foilmark_controls.py) check each native recording against its own catalog and compare every remaining field to the historical trace.
+
+At [Parallax](../game/verification/arda-worlds/foilmark/parallax/README.md), block 7 has two end surfaces in the same plane at Z −3.6675. [The private fitting](../game/qa/foilmark_mirror.py) splits the steel around the rubber and adds a bevel in Sunletter. Keep this change local to the mirror rack. In Salt Archive the [between-frame builds](../game/verification/arda-worlds/foilmark/emitter/README.md) all originate in the shot effect’s tip lookup. The [close-pass test](../game/verification/arda-worlds/foilmark/salt/README.md) counts time and minimum separation separately.
+
 ### Latchmark checks
 
 [Start from a fresh checkout](../game/verification/arda-worlds/latchmark/README.md#starting-elsewhere) and compare the running icewire.js with latchmark_smoke.py. The Rime Ferry revision alone changes. The 60 decorative faces leave 10,020 target masks and 4,872 floor readings unchanged. [Opening times](../game/verification/arda-worlds/latchmark/routes/README.md) remain 321 while moving and 322 while waiting at 60 Hz. [Render times](../game/verification/arda-worlds/latchmark/README.md#local-rendering) include synchronous readback.

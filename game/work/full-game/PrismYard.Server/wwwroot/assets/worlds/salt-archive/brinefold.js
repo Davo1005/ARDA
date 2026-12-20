@@ -1,5 +1,5 @@
 import lines from "../../frontlines.json" with {type:"json"};
-import {instance,mesh} from "../../depot/geometry.js";
+import {face,instance,mesh} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
 // Each paper fox carries the same rust seam as the middle core.
@@ -182,6 +182,60 @@ function relief(p){
   for(let i=0;i<3;i++)p.rect("bfWine",1.901-i*.022,1.483-.065*i,16,.344-.043*i,.028);
 }
 
+// The porters hide a second copy on cabinet 19. Cut the rubber end and
+// both steel returns 6 mm deep. Keep the original edges, clips and outline.
+function pocket(m,material,match,project,bounds,corner=0){
+  const index=m.faces.findIndex(f=>f.material===material && f.indices.every(i=>match(...m.vertices[i])));
+  if(index<0)throw Error("Missing archive post face");
+  const outer=m.faces.splice(index,1)[0].indices.map(i=>m.vertices[i]);
+  // The back of a box starts at the lower right when seen from outside.
+  outer.push(...outer.splice(0,corner));
+  const inner=bounds.map(([x,y])=>project(x,y,-.006));
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4;
+    face(m,material,[outer[i],outer[j],inner[j],inner[i]]);
+  }
+  face(m,material,inner);
+  return (color,h,points)=>face(m,color,points.map(([x,y])=>project(x,y,(h-5)*.001)));
+}
+
+function foilmark(m,b){
+  const print=pocket(m,"flRubber",x=>x===-.5,
+    (u,y,t)=>[-.5-t/b.d,y/b.h,u/b.w],
+    [[-.261,.55],[.261,.55],[.261,1.364],[-.261,1.364]]);
+  const paper="bfSalt", ink="bfNight", stamp="bfMint", mask="bfFlare";
+  const strip=(color,h,x,y,w,d)=>print(color,h,[[x,y],[x+w,y],[x+w,y+d],[x,y+d]]);
+  strip("bfFold",0,-.213,.633,.435,.671);
+  print(paper,1,[[-.19,.662],[.19,.662],[.19,1.18],[.08,1.29],[-.19,1.29]]);
+  print("bfClay",2,[[.08,1.18],[.19,1.18],[.08,1.29]]);
+  strip(ink,2,-.16,1.19,.2,.041);
+  for(let i=0;i<6;i++)strip(ink,2,-.155+i*.055,.71,.024,.083);
+  for(let i=0;i<6;i++){
+    const p=(a,r)=>[r*Math.cos(a),1.008+r*Math.sin(a)], t=i*Math.PI/3;
+    print(i%2?stamp:"bfBlue",2,[p(t,0),p(t,.151),p(t+Math.PI/3,.151)]);
+  }
+  strip(mask,3,-.225,.86,.45,.047);
+  strip(ink,4,-.064,.86,.067,.047);
+  for(const x of [-.17,.14])strip("flAluminium",4,x,1.26,.042,.08);
+
+  // The broken scanner band wraps onto both returns. The clipped paper
+  // corner and alternating facets still identify the copy seen edge-on.
+  for(const s of [-1,1]){
+    const tab=pocket(m,"flSteel",(x,y,z)=>x<-.43 && z===s*.4905,
+      (u,y,t)=>[-.466+s*u/b.d,y/b.h,s*(.4905+t/b.w)],
+      [[-.116,.52],[.116,.52],[.116,1.354],[-.116,1.354]],s<0?3:0);
+    tab(ink,0,[[-.109,.651],[.109,.651],[.109,1.30],[-.109,1.30]]);
+    tab("bfFold",1,[[-.084,.69],[.084,.69],[.084,1.167],[.018,1.233],[-.084,1.233]]);
+    tab("bfClay",2,[[.018,1.167],[.084,1.167],[.018,1.233]]);
+    tab("bfBlue",2,[[0,.915],[.076,.994],[0,1.085],[-.076,.994]]);
+    tab(stamp,3,[[0,.915],[.076,.994],[0,1.085]]);
+    tab(mask,3,[[-.109,.86],[.109,.86],[.109,.907],[-.109,.907]]);
+    tab(ink,4,[[-.033,.86],[.005,.86],[.005,.907],[-.033,.907]]);
+    for(const x of [-.058,-.012,.034])tab(ink,2,[[x,.733],[x+.024,.733],[x+.024,.796],[x,.796]]);
+  }
+  return m;
+}
+
 export function withBrinefold(scene,layout){
   const m=mesh("brinefold-cues");
   m.decoration=true;
@@ -192,6 +246,6 @@ export function withBrinefold(scene,layout){
   crossing(m,walkSurfaces[1]);
   const b=layout.blocks.find(block=>block.id==="east-center");
   relief(plane(m,b.x+b.w/2,b.z,"x",1,.00136));
-  return {...scene,materials:{...scene.materials,...finishes},
+  return {...scene,foilmark,materials:{...scene.materials,...finishes},
     meshes:[...scene.meshes,m],instances:[...scene.instances,instance(m.id,0,0,0)]};
 }

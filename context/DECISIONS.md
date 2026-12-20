@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Foilmark · keep the porters’ copy visible at the turn
+
+Fit the [paper and both tags](../game/verification/arda-worlds/foilmark/views/README.md) inside cabinet 19. Only the tags reach the direct side views. The front, clips, neighbouring drawers and [occupied sight lines](../game/verification/arda-worlds/foilmark/routes/README.md) retain their profiles.
+
+Keep the [movement forecast](../game/verification/arda-worlds/foilmark/salt/README.md) private. A shorter encounter can still bring two bots closer. At [Parallax](../game/verification/arda-worlds/foilmark/mirror/README.md), three identical mirror symbols preserve the wax puzzle. Check this approach on moving cameras and both renderers before accepting it.
+
 ### Latchmark · a lock visible from the ramp
 
 Use two rail clamps at 2.52 m from centre. The outer trial hid a boot and the lower ones hid part of the shackle behind the rail. The [five positions](../game/verification/arda-worlds/latchmark/views/README.md) retain the original canal stripes. The lock shows the fixed boundary. It stays in place as the centre shot clears the corner.
