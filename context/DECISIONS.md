@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Haulback · Bring the Kestrel passenger home
+
+Keep both original choices at **Check car**. The [third choice](../game/verification/arda-worlds/haulback/index.html) carries the passenger’s short, long, short reply to the brake. A wrong beat leaves the car suspended. The driver closes the survey eye before engaging the drum. The moving cabin uses the original mesh and fittings. Switching back to the ordinary scene restores the complete parked relay. Keep the rescue silent and available only in Explore.
+
+The first landing at segment 4 pushed the rear sill about 16 cm into the old station roof. The [clearance check](../game/verification/arda-worlds/haulback/film/README.md) puts the new stop two segments farther up the line. Keep the old roof, walking surfaces and camera. The difference is visible from the crew’s lookout.
+
+Keep the existing fern trail in Cloudbell pending a two-way visual review. A [centred insert](../game/verification/arda-worlds/haulback/edge/README.md) kept the original tile triangles and restored every checked actor mask. It also opened two breaks in the eastern branch.
+
 ### Wayfern · A turn in the greenhouse and clinic stripes at the quay
 
 The growers painted a fern route on the glasshouse tiles and cabinet 19. The gold seed at (8, 3) marks where to turn between the arch and the centre. Keep steering manual. The direct diagonal still clips the cabinet with some eight-direction inputs. The [paired views](../game/verification/arda-worlds/wayfern/index.html) show both approaches. Keep the floor lookup on the original tile faces.

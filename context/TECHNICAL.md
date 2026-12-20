@@ -27,6 +27,22 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Haulback checks
+
+Use the [two-build setup](#pinwheel-checks) and the [browser dependencies](#glint-checks). Serve Wayfern (`e79c0cb2`) at `$oldUrl` and Haulback at `$url`. Use a fresh profile for each. The final package uses the landing at segment 6 of 48. The early segment 4 prototype clips the station roof. From the repository root run
+
+```powershell
+$qa = '.local-check/haulback-recheck'
+python -B -X utf8 game/qa/haulback_tour_check.py $url "$qa/controls"
+python -B -X utf8 game/qa/haulback_film.py $oldUrl $url "$qa/film"
+python -B -X utf8 game/qa/haulback_cost.py $url "$qa/cost.json"
+python -B -X utf8 game/qa/haulback_gallery.py "$qa/gallery"
+python -B game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/wayfern/atlas.json "$qa/atlas" kestrel-cableway
+python -B game/qa/haulback_edge.py --verify game/verification/arda-worlds/haulback/edge
+```
+
+Use the [regression commands](../game/verification/arda-worlds/haulback/checks/README.md) for both teams, movement, cover, legacy tours and performance. Run timing captures separately. The [film](../game/verification/arda-worlds/haulback/film/README.md) records the actual renderer. Keep the [comparison page](../game/verification/arda-worlds/haulback/index.html) next to its `film` directory. Opening the winch uses an alternate Explore scene and restores the parked car on exit. The temporary scene has no match colliders. The [Cloudbell test](../game/verification/arda-worlds/haulback/edge/README.md) only changes the test browser.
+
 ### Wayfern checks
 
 Use the [two-build setup](#pinwheel-checks) with Fernspring (`eb3f991b`) at `$oldUrl` and Wayfern at `$url`. Follow the [browser setup](#glint-checks). Include Pillow with WebP support and NumPy. Run these commands from the checkout root.

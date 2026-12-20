@@ -1363,7 +1363,29 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
     choices[cases]=[go("Check lens",lens),listen];
     choices[lens]=[go("Twin peaks",start),go("Blue eye",scanner)];
     choices[scanner]=[go("Find cases",cases),listen];
-    choices[sent]=[go("Send again",start),go("New watch",radio)];
+    // The driver has to recognize the passenger's three beats a second
+    // time at the winch. A wrong pulse trips the brake before the car moves.
+    const lookout={x:-5,y:0,z:-36,yaw:.594,detailHeight:5.96};
+    function winch(name,haulback,beacon,reply,text){
+      return stop({...lookout,name,haulback},beacon,text,reply);
+    }
+    const ready=winch("Winch","ready","send","","Tap the car to read its code. Repeat it to blind the AI eye.");
+    const first=winch("One pulse","ready","send","s","Short. Match the middle mark under the car window.");
+    const second=winch("Two pulses","ready","send","sl","Short, long. Send the last beat.");
+    const clear=winch("Eye closed","clear","reply",pattern,"The AI shutter is down. Tap the red winch or press Winch in.");
+    const alarm=winch("Brake set","alarm","miss",pattern,"Wrong beat. The eye caught the signal. Try short, long, short.");
+    const lamp=winch("Lamp code","ready","watch",pattern,"Two short flashes around a long one. Repeat them at the brake.");
+    const run=winch("Rescue line","travel","safe",pattern,"The line tightens. Watch the car slow at the striped platform.");
+    const home=winch("Safe landing","home","safe",pattern,"The passenger is safe. Both platform lights are green.");
+    choices[sent]=[go("Send again",start),go("New watch",radio),go("Bring home",ready)];
+    for(const [at,short,long] of [[ready,first,alarm],[first,alarm,second],[second,clear,alarm]]){
+      choices[at]=[go("Short",short),go("Long",long),go("Read lamp",lamp)];
+    }
+    choices[lamp]=[go("Back to brake",ready),go("New watch",radio)];
+    choices[alarm]=[go("Reset brake",ready),go("Read lamp",lamp)];
+    choices[clear]=[go("Winch in",run),go("Reset brake",ready)];
+    choices[run]=choices[home]=[go("Replay",run),go("Again",ready),go("New watch",radio)];
+    views[run].landing=home;
     return {start:"Signal car",views,choices};
   }
   if(world==="tideglass-works"){

@@ -75,6 +75,8 @@ function carriage(m,side,x,foot,z){
 
 export function withHighbeam(scene){
   function fitLantern(m,models,x,foot,z){
+    // The relay mesh is built in order, ending with the car and its fittings.
+    m.carStart=m.faces.length;
     scene.fitLantern(m,models,x,foot,z);
     const fixture=id=>models.find(model=>model.id===id);
     for(const side of [-1,1]){

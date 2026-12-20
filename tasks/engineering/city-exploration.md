@@ -1391,12 +1391,15 @@ PM 06 assigned the greenhouse pump to Environment art and Explore. PM 10 checked
 
 The greenhouse now leads visitors from the east arch past cabinet 19 to a gold seed at (8, 3). The [return walk and steering tests](../../game/verification/arda-worlds/wayfern/checks/README.md) retain the manual turn. At the harbour the two clinic stripes wrap the corners of lockers 19 and 20. [Compare the markings](../../game/verification/arda-worlds/wayfern/index.html) at 1× and 2×. Both places keep their cover, firing rules and routes. [Surface tests](../../game/verification/arda-worlds/wayfern/saffron/README.md) preserve the open shots and document the remaining geometric discrepancies.
 
+### KESTREL-RETURN and CLOUDBELL-EDGE · Haulback
+
+PM 06 assigned the rescue to Explore and Environment art. PM 10 checked both existing choices, the third choice, replay, reduced motion and return. The [brake and winch](../../game/verification/arda-worlds/haulback/README.md) use the stranded passenger’s reply. The CTO moved the berth from segment 4 to 6 after finding rear sill contact with the roof. The [final path](../../game/verification/arda-worlds/haulback/film/README.md) clears the roof and platform throughout the 1,221 samples. Gameplay QA retained the [previous paths and combat views](../../game/verification/arda-worlds/haulback/checks/README.md). The CO kept the current Cloudbell route pending a visual review of the [shorter fern](../../game/verification/arda-worlds/haulback/edge/README.md).
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| KESTREL-RETURN | Explore · Environment art | Continue **Signal car** after **Check car**. Let visitors use the three-flash reply to bring the stranded passenger back past the AI scanner. Show the cable taking tension and the car slowing at the platform. Preserve Send again, New watch, both zooms, the existing walk and reduced motion. |
-| CLOUDBELL-EDGE | Rendering · Gameplay QA | Use the recorded hall and cabinet tests to reproduce the 640-wide west-north approach at tick 58. Try matching the original triangle edges in that view. Check the turn from both directions and rerun all 21 changed actor masks before accepting a revision. |
+| CLOUDBELL-INLAY | Environment art · Navigation | Compare the centred shorter fern to Wayfern from both sides of the arch and from the centre. Keep the (8, 3) target and original tile triangles. Review 360 and 640 at both zooms and test 2,160 steering trials, all 17,712 actor controls, the pressure sequence and frame cost. Adopt only if the turn remains legible. |
 | REEDLINE-DEVICE | Rendering · QA | On a physical phone try Guide moth at both zooms. Check whether players can distinguish all three groups of dots, see the vault on alarm and tap the intended flower. Measure the lamp and flight cost in both smoothing settings. |
 | CINDER-DEVICE | Rendering · QA | Check the three roof lights and two stars on a real phone in both zooms. Repeat the three detail tiers at 360 × 204. Log temperature and recognition separately from pixel counts. |
 | SAFFRON-HANDSET | Rendering · QA | On a physical handset compare [Skiff and Library](../../game/verification/arda-worlds/skiff/README.md#performance) with smoothing off and on. Log device, heat, renderer and timing. Check recognition separately from colour changes. Keep the default off. |

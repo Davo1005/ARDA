@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Վերադարձ լեռներից</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--snow:#fffaeb;--amber:#ffbd5c;--ice:#79e3d6;--ink:#0d1c28;--border:#375160}
+body{margin:0;background:var(--ink);color:var(--snow);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1230px,100%);margin:auto;padding:clamp(.8rem,3vw,2.6rem)}
+header,footer,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header,footer{justify-content:space-between;color:#b7ccd2;font-size:.85rem;padding:0 0 .9rem;border-bottom:1px solid var(--border)}
+header strong{font:bold 15px monospace;letter-spacing:.1em;color:var(--amber);display:flex;gap:.7rem;align-items:center}
+svg{width:46px;height:28px}
+h1{font:500 clamp(1.7rem,4.3vw,3.8rem)/1.15 Georgia,serif;letter-spacing:-.035em;margin:.54em 0}
+nav{margin-bottom:1.25rem}
+button,select{font:inherit;color:inherit;background:#152c39;border:1px solid var(--border);border-radius:5px;padding:.44rem .74rem;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+button:hover,select:hover{border-color:var(--ice)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+section{display:grid;grid-template-columns:minmax(0,3.5fr) minmax(255px,1fr);gap:clamp(1rem,2vw,1.7rem)}
+figure{margin:0}
+#window{position:relative;overflow:hidden;aspect-ratio:16 / 9;background:#1d3847;--cut:0%}
+#window img{display:block;position:absolute;inset:0;width:100%;height:100%}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#rail{background:#fff4bc;position:absolute;top:0;bottom:0;left:var(--cut);width:2px;box-shadow:0 0 5px #0009}
+#rail:after{content:"↔";color:var(--ink);position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff4bc;border-radius:50%;width:36px;line-height:36px;text-align:center}
+#window input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#window:focus-within{outline:3px solid var(--ice)}
+#window label{background:#092030ee;position:absolute;bottom:8px;padding:.18em .68em;font-size:.78rem}
+#left{left:8px}#right{right:8px}
+[hidden]{display:none!important}
+figcaption{padding-top:.9rem;color:#b7ccd2;font-size:.88rem}
+aside{background:#132b38;border-top:3px solid var(--amber);padding:1.2rem;min-width:0}
+small{font:600 .86rem/1.4 monospace;color:var(--amber)}
+h2{font:500 1.55rem/1.25 Georgia,serif;margin:.6rem 0}
+p{color:#d5e3e5;margin:.8rem 0 1rem}
+aside label{color:#b7ccd2;font-size:.87rem}
+select{width:100%;display:block;margin:.4rem 0 .9rem}
+a{color:var(--ice)}footer{border:0;border-top:1px solid var(--border);margin-top:1.2rem;padding:1rem 0}
+@media(max-width:870px){section{grid-template-columns:100%}nav,.bar{gap:.35rem}button{font-size:.88rem;padding:.35rem .55rem}aside{padding:1rem}}
+</style>
+<main>
+<header><strong>
+<svg viewBox="0 0 60 32" fill="currentColor" aria-hidden="true">
+<path d="M0 26 14 6 27 26ZM33 26 46 6 60 26ZM30 0 33 8 41 11 33 14 30 23 27 14 19 11 27 8Z"/>
+<path d="M6 29h9v3H6zm14 0h20v3H20zm25 0h9v3h-9z" fill="#7fe8d0"/>
+</svg>ARDA / KESTREL</strong>Քեսթրելի ճոպանուղի &nbsp; · &nbsp; Haulback</header>
+<h1>Վերադարձ լեռներից</h1>
+<nav aria-label="Փրկության փուլեր">
+<button>▶ Դիտել</button><button>Խցիկը</button><button>Արգելակը</button><button>Փեղկերը</button><button>Ճանապարհին</button><button>Հարթակը</button>
+</nav>
+<section>
+<figure>
+<div id="window">
+<img id="picture" alt="Քեսթրելի ճոպանուղին">
+<img id="old" alt="Սկզբնական տեսարանը">
+<span id="rail" hidden></span>
+<label id="left" for="divider" hidden>Մինչև</label><label id="right" for="divider" hidden>Հետո</label>
+<input type="range" min="0" max="100" value="0" id="divider" aria-label="Նախորդ տեսարանի բաժինը">
+</div>
+<figcaption>
+<div class="bar" id="compare">
+<button data-cut="100">Մինչև</button><button data-cut="50">Երկուսը</button><button data-cut="0">Հետո</button>
+<span>Քաշիր բաժանարարը կամ սեղմիր ← →</span>
+</div>
+<div class="bar" id="movie" hidden><button id="again">↻ Նորից</button><button id="freeze">Դիտել կադրերը</button>960 × 540 · WebGL · 2×</div>
+</figcaption>
+</figure>
+<aside>
+<div aria-live="polite"><small id="count"></small><h2></h2><p id="story"></p></div>
+<div id="options"><label for="mode">Պատկերում և խոշորացում</label>
+<select id="mode">
+<option value="webgl-2x">WebGL · 2×</option><option value="webgl-1x">WebGL · 1×</option>
+<option value="canvas-2x">Canvas · 2×</option><option value="canvas-1x">Canvas · 1×</option>
+</select></div>
+<a href="http://127.0.0.1:5081/?world=kestrel-cableway">Բացել տեղական խաղը ↗</a>
+</aside>
+</section>
+<footer><span>Wayfern → Haulback &nbsp; · &nbsp; Խաղից նկարահանված կադրեր</span>
+<a href="README.md">Ինչպես խաղալ ↗</a><a href="../wayfern/index.html">Ջերմոցն ու նավամատույցը ↗</a></footer>
+</main>
+<script>
+const steps=[
+ ['film','Ուղևորի պատասխանը','ԱԲ-ի սկաները հսկում է ճոպանուղին։ Ուղևորը լամպով երեք ազդանշան է տալիս։ Դիտիր, թե ինչպես են փրկարարները ծածկում սկաների աչքն ու խցիկն իջեցնում հարթակ։'],
+ ['ready','Երեք ազդանշան','Signal car-ում պատասխանիր լամպի ազդանշանին։ Check car-ից հետո ընտրիր Bring home։ Կոդը կրկին տեսնելու համար սեղմիր խցիկի պատուհանին։'],
+ ['alarm','Սխալ ազդանշան','Երբ սկաները նկատում է սխալ ռիթմը, արգելակը պահում է խցիկը։ Սեղմիր Reset brake և սկսիր սկզբից։'],
+ ['clear','Սկաները փակվեց','Ընտրիր Short → Long → Short։ Աչքի առջև փակվում են երկու փեղկերը։ Ճոպանը ձգելու համար սեղմիր կարմիր ճախարակին կամ ընտրիր Winch in։'],
+ ['travel','Ձգված ճոպան','Խցիկն անցնում է փակ սկաների տակով։ Կախոցը մի փոքր թեքվում է արագություն հավաքելիս և հակառակ կողմ է ճոճվում արգելակելիս։'],
+ ['home','Ուղևորն ապահով է','Խցիկը դանդաղում է հարթակի մոտ։ Երկու լույսերը կանաչում են։ Replay-ը կրկնում է շարժումը, իսկ Return to start-ը վերադարձնում է սկզբնական դիտակետը։']
+];
+const get=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')];
+const slider=get('divider'),mode=get('mode');
+let selected=1;
+function compare(){
+ const cut=+slider.value;
+ get('window').style.setProperty('--cut',cut+'%');
+ get('rail').hidden=!selected||cut===0||cut===100;
+ get('left').hidden=!selected||cut<26;
+ get('right').hidden=!selected||cut>74;
+ slider.setAttribute('aria-valuetext','Նախորդ տեսքը՝ '+cut+'%');
+ document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cut===slider.value));
+}
+function draw(index){
+ selected=index;
+ const [file,title,caption]=steps[index];
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ get('count').textContent=index?'0'+index+' / 05':'KESTREL · 01';
+ document.querySelector('h2').textContent=title;
+ get('story').textContent=caption;
+ get('picture').alt=title;
+ get('movie').hidden=!!index;
+ for(const id of ['old','divider','compare','options'])get(id).hidden=!index;
+ const base='film/'+mode.value+'-';
+ if(index)get('old').src=base+'before.webp';
+ get('picture').src=index?base+file+'.webp':'film/haulback.webp';
+ compare();
+}
+buttons.forEach((b,i)=>b.onclick=()=>draw(i));
+get('freeze').onclick=()=>draw(1);
+get('again').onclick=()=>draw(0);
+for(const b of document.querySelectorAll('[data-cut]'))b.onclick=()=>{slider.value=b.dataset.cut;compare()};
+slider.oninput=compare;
+mode.onchange=()=>draw(selected);
+draw(1);
+</script>
+</html>

@@ -1,6 +1,7 @@
 import {windbreak} from "./windbreak.js";
 import {withLantern} from "./lantern.js";
 import {withHighbeam} from "./highbeam.js";
+import {haulbackView} from "./haulback.js";
 import {rescueLight} from "./rescue-light.js";
 import {instance} from "../../depot/geometry.js";
 import plan from "../../maps/kestrel-cableway.json" with {type:"json"};
@@ -13,7 +14,7 @@ import {withYardWaymarks} from "./yard-waymarks.js";
 
 const additions=[buildInspectionCarrier(plan),buildInspectionFittings()];
 const carrierYard={...hall,windbreak,
-  viewFaces:rescueLight,
+  viewFaces:rescueLight,haulbackView,
   materials:{...hall.materials,...inspectionCarrierMaterials,...inspectionFittingsMaterials},
   meshes:[...hall.meshes,...additions],
   instances:[...hall.instances,...additions.map(model=>instance(model.id,0,0,0))],

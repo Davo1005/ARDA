@@ -1,3 +1,16 @@
+export function showExhibit(view, scene) {
+  if (view.depot) {
+    try {
+      view.depot.setScene(scene, view.world);
+    } catch {
+      // ArenaView will draw the selected scene with its Canvas fallback.
+      view.depot = null;
+    }
+  }
+  view.scene = scene;
+  view.software = null;
+}
+
 // Each position is a complete scene. The switch keeps the current camera, zoom and render instant.
 export function connectExhibitSwitch(button, view, sceneAt, canOperate, describe, redraw) {
   if (typeof sceneAt !== "function") return null;
@@ -5,16 +18,7 @@ export function connectExhibitSwitch(button, view, sceneAt, canOperate, describe
   function select(number) {
     if (position === number) return;
     const scene = sceneAt(number);
-    if (view.depot) {
-      try {
-        view.depot.setScene(scene, view.world);
-      } catch {
-        // ArenaView will draw the selected scene with its Canvas fallback.
-        view.depot = null;
-      }
-    }
-    view.scene = scene;
-    view.software = null;
+    showExhibit(view, scene);
     position = number;
     describe(number);
     button.setAttribute("aria-pressed", String(number === 2));

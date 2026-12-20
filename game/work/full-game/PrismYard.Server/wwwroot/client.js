@@ -1,4 +1,4 @@
-import {connectExhibitSwitch} from "./exhibit-switch.js";
+import {connectExhibitSwitch,showExhibit} from "./exhibit-switch.js";
 import {connectPlateExposure} from "./plate-exposure.js";
 import {connectPinnedPostcards} from "./pinned-postcards.js";
 import { ArenaView } from "./arena.js";
@@ -335,6 +335,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   gridButton.setAttribute("aria-pressed","false");
   expandViewButton.hidden=true;
   clearMagnifier();
+  current.parkCar?.();
   current.exhibitSwitch?.close();
   previousCityButton.hidden=true;
   updateInspectionHeading();
@@ -489,7 +490,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else delete badge.dataset.stage;
       }
       const dial=progress?.departure?.destination;
-      inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows));
+      inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback));
       storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || (followingStory && ["cinder-library","reedline-conservatory","cloudbell-conservatory"].includes(world)));
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
@@ -537,7 +538,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const x=point.clientX-rect.left-rect.width/2,y=point.clientY-rect.top-rect.height/2;
       const {view,sites,radius=.16}=choiceView,s=Math.sin(view.yaw),c=Math.cos(view.yaw);
       let closest=Infinity,picked=-1;
-      for(const [slot,[u,v,w]] of sites.entries()){
+      for(const [index,[u,v,w,slot=index]] of sites.entries()){
         const dx=u-view.x,dz=w-view.z,depth=dx*s+dz*c;
         if(depth<=0)continue;
         const scale=focal/depth;
@@ -552,7 +553,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.pickDetail=choice=>{
       if(choiceView && current.ready && choiceView.stop===current.frontline?.departure?.destination){
         const slot=typeof choice==="number" ? choice : choiceSite(choice);
-        if(slot<0 || slot>=storyButtons.length)return false;
+        if(slot<0 || slot>=storyButtons.length || storyButtons[slot].hidden)return false;
         storyButtons[slot].click();
         return true;
       }
@@ -577,19 +578,41 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       arrival.hidden=false;
       return true;
     };
+    // Keep the rescue trolley out of the static scene only while the
+    // visitor uses the winch. The live arena has its own untouched scene.
+    let parked;
+    current.parkCar=()=>{
+      if(!parked)return;
+      showExhibit(inspectionArena,parked);
+      parked=null;
+    };
     function renderPose(pose,now) {
       flowerView=choiceView=null;
       current.exhibitSwitch?.update(pose);
       // Frame the overhead lettering or the low plates at 2× without changing
       // the visitor's footing, saved route camera or stance.
-      const detail=current.frontline?.departure?.destination;
+      let detail=current.frontline?.departure?.destination;
+      if(detail?.haulback){
+        if(!parked){
+          parked=inspectionArena.scene;
+          showExhibit(inspectionArena,parked.haulbackView());
+        }
+        const leg=current.frontline;
+        if(detail.landing!=null && (motionPreference.matches ||
+            now-leg.departure.started>=inspectionArena.scene.haulbackDuration)){
+          const step=detail.landing;
+          detail=story.views[step];
+          setTour({...leg,storyStep:step,departure:{...leg.departure,destination:detail}});
+          arrivalText.textContent=detail.arrivalClue;
+        }
+      }else current.parkCar();
       let view=pose;
       if(detail && inspectionArena.exploreMagnified && pose.x===detail.x && pose.z===detail.z && pose.y===0){
         if(detail.detailHeight)view={...pose,y:detail.detailHeight};
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
-      if((detail?.overview || detail?.bellows || detail?.moonwake || detail?.kite || detail?.irrigation || detail?.lantern) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
+      if((detail?.overview || detail?.haulback || detail?.bellows || detail?.moonwake || detail?.kite || detail?.irrigation || detail?.lantern) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
         view={...view,y:detail.detailHeight};
       if(detail?.kite || detail?.wick || detail?.gull || detail?.irrigation || detail?.lantern){
         const signal=detail.kite ? "kite" : detail.wick ? "wick" : detail.gull ? "gull" :
@@ -649,7 +672,16 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         const travel=detail.ferry==="safe" || motionPreference.matches ? 1 : Math.min(1,Math.max(0,elapsed/3600));
         view={...view,flaskTravel:detail.ferry==="load" ? 0 : travel};
       }
-      if(detail?.reply!=null){
+      if(detail?.haulback){
+        view={...view,haulback:{stage:detail.haulback,code:detail.reply,still:motionPreference.matches,
+          elapsed:Math.max(0,now-current.frontline.departure.started)}};
+        if(pose.x===detail.x && pose.z===detail.z){
+          // Select the passenger lamp to repeat the code or the drum to haul.
+          const sites=detail.haulback==="clear" ? [[3,8.66,-6.7,0]] :
+            detail.beacon==="send" ? [[22.12,7.69,-14.66,2]] : [];
+          choiceView={view,sites,radius:1.4,stop:detail};
+        }
+      }else if(detail?.reply!=null){
         const elapsed=Math.max(0,now-current.frontline.departure.started);
         view={...view,rescueLamp:{stage:detail.beacon,code:detail.reply,elapsed,still:motionPreference.matches}};
       }
@@ -702,7 +734,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           postcardPlace(pose)==="Wheelwright’s Yard",
         position=>{spokeButton.textContent=position===1 ? "Fit spoke" : "Remove spoke";},redrawExhibit) ??
       connectExhibitSwitch(dispatchButton,inspectionArena,inspectionArena.scene?.dispatchOfficeScene,
-        pose=>dispatchRoom && Math.abs(pose.x-dispatchRoom.x)<=2.32 &&
+        pose=>!parked && dispatchRoom && Math.abs(pose.x-dispatchRoom.x)<=2.32 &&
           pose.z>=dispatchRoom.z+.55 && pose.z<=dispatchRoom.z+2.15 && postcardPlace(pose)==="Cableway Dispatch Office",
         stop=>{dispatchButton.textContent=stop===1 ? "Send to summit" : "Return to valley";},redrawExhibit) ??
       connectExhibitSwitch(trayButton,inspectionArena,inspectionArena.scene?.hiddenTrayScene,
@@ -999,6 +1031,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       setExpandedView(false);
       expandViewButton.hidden=true;
       clearVisitPlaces();
+      current.parkCar?.();
       current.exhibitSwitch?.close();
       clearMagnifier();
       cancelAnimationFrame(current.frame);
