@@ -50,8 +50,12 @@ function timberDeck(m,s){
     }
     for(let i=0;i<=4;i++){
       const [x,y,z]=point(i/4,v);
-      box(m,iron,x,y+.47,z,.102,.94,.102);
-      box(m,brass,x,y+.91,z,.116,.05,.116);
+      // The two posts at the foot of the quay used to project into the
+      // open street. Cut them flush at the ramp start, keeping the uphill face.
+      const foot=s.id==="repair-loft-quay-ramp" && i===0;
+      const post=foot ? .051 : .102, cap=foot ? .058 : .116;
+      box(m,iron,x,y+.47,z+(.102-post)/2,.102,.94,post);
+      box(m,brass,x,y+.91,z+(.116-cap)/2,.116,.05,cap);
     }
   }
 }
@@ -364,6 +368,116 @@ function landingTurn(m,rail){
   for(let i=0;i<3;i++)p.rect(mint,.142+i*.087,0,1,.052,.016);
 }
 
+// Salvaged scanner shields now mark the water crew's protected approaches.
+// The quay windbreak rises more slowly than the deck so the last bay sits
+// below the old handrail. Both runs stay inside the original rail footprints.
+function tideGuard(m,first,last=first) {
+  const quay=first.d>first.w;
+  const length=quay?last.z-first.z+first.d:first.w;
+  const grade=quay ? .16 : 1/3, base=quay ? .72 : .74, height=quay ? .62 : .75;
+  const depth=(quay?first.w:first.d)/2;
+  const point=(u,v,n)=>{
+    const y=base+height/2+u*grade+v;
+    return quay?[first.x-n,y,first.z-first.d/2+u]:[first.x+first.w/2-u,y,first.z-n];
+  };
+  const rim=height/2,sheet=depth-.001;
+  for(const s of [-1,1]){
+    const v=s*rim,u=s<0?0:length;
+    const edge=[point(0,v,-sheet),point(0,v,sheet),point(length,v,sheet),point(length,v,-sheet)];
+    // The folded end must reach the inside corner. Oblique shots from
+    // the market street can clip just the last millimetre of that return.
+    const end=[point(u,-rim,-depth),point(u,rim,-depth),point(u,rim,depth),point(u,-rim,depth)];
+    face(m,s>0?gold:iron,s>0?edge:edge.reverse());
+    face(m,teal,s>0?end:end.reverse());
+    const p=panel(m,([x,y,d])=>point(x,y,s*(sheet+d*.00031)),1);
+    p.rect(navy,length/2,0,0,length,height);
+    for(const side of [-1,1]){
+      p.rect(side>0?gold:teal,length/2,side*(rim-.031),1,length,.053);
+    }
+    const bay=quay?first.d:length;
+    for(const mark of (quay?[.10,bay-.10,length-.10]:[.10,bay-.10])){
+      p.rect(blue,mark,0,1,.12,height-.18);
+      for(const y of [-.17,.17])p.disk(ivory,mark,y,2,.023,6);
+    }
+    for(const sign of [-1,1]){
+      for(const step of [.27,.39]){
+        const x=bay/2+sign*(bay/2-step);
+        p.brace(step===.27?gold:orange,x-.062,-.17,x+.062,.17,.063,1);
+      }
+    }
+    if(quay){
+      // The white overpaint cuts the scanner's eye.
+      const outline=[[0,.202],[.382,0],[0,-.202],[-.382,0]];
+      for(let i=0;i<4;i++){
+        const a=outline[i],b=outline[(i+1)%4];
+        const at=([x,y],r)=>[bay/2+x*r,y*r,1];
+        p.patch(red,[at(a,1),at(b,1),at(b,.71),at(a,.71)]);
+      }
+      p.disk(red,bay/2,0,1,.100,12);
+      p.brace(ivory,bay/2-.20,-.207,bay/2+.20,.207,.052,2);
+      paintedChannel(p,bay,length,first.x < -19);
+    }else{
+      twinSails(p,ivory,bay/2,0,1,.56);
+      p.rect(mint,bay/2+.073,.207,1,.133,.043);
+    }
+  }
+}
+
+// A pair of tide charts run up the outside and inside faces. The crew's
+// boat sails past a beacon on one bank and the water towers on the other.
+function paintedChannel(p,start,end,beacon){
+  const left=start+.13,right=end-.19;
+  const light=beacon?left+.52:right-.51;
+  const ship=beacon?right-.92:left+.96;
+  const direction=beacon?1:-1;
+  p.rect(teal,(left+right)/2,-.143,1,right-left,.184);
+  for(let i=0;i<8;i++){
+    const x=left+(i+.5)*(right-left)/8;
+    p.patch(i%2?blue:mint,[[x-.215,-.12,2],[x+.025,-.007,2],[x+.19,-.12,2]]);
+    p.rect(blue,x+.04,-.181,2,i%2 ? .27 : .15,.024);
+  }
+  twinSails(p,ivory,ship,.086,2,.36);
+  p.rect(orange,ship,-.054,3,.413,.035);
+  if(beacon){
+    p.patch(ivory,[[light-.088,-.05,1],[light+.088,-.05,1],[light+.05,.166,1],[light-.05,.166,1]]);
+    p.rect(orange,light,.07,2,.127,.065);
+    p.rect(red,light,.198,1,.14,.052);
+    p.patch(gold,[[light+.109,.193,1],[light+.86,.122,1],[light+.86,.217,1]]);
+  }else{
+    for(const offset of [-.166,.166]){
+      const x=light+offset;
+      p.rect(orange,x,.036,1,.036,.16);
+      p.rect(blue,x,.136,1,.237,.132);
+      p.rect(ivory,x,.143,2,.237,.033);
+      p.rect(mint,x,.212,1,.262,.02);
+    }
+  }
+  for(const offset of [1.09,1.52]){
+    const x=light+offset*direction;
+    p.brace(mint,x-.095,.167,x,.118,.021,1);
+    p.brace(mint,x,.118,x+.103,.19,.021,1);
+  }
+}
+
+// A tide scale caps one opening between the paired lane-side mullions.
+// Leave the view above the scale and the neighbouring bays clear.
+function tideGauge(m,wall) {
+  const z=wall.z+.975/2;
+  box(m,navy,wall.x,2.475,z,.144,.21,.886);
+  box(m,brass,wall.x,2.59,z,.16,.024,.902);
+  for(const side of [-1,1]){
+    const p=panel(m,([u,v,d])=>[wall.x-side*(.073+d*.001),2.48+v,z+u],1);
+    for(const sign of [-1,1]){
+      for(let i=0;i<5;i++){
+        const height=i%2===0 ? .084 : .043;
+        p.rect(i===4?gold:ivory,sign*(.142+i*.059),.089-height/2,0,.018,height);
+      }
+    }
+    p.patch(mint,[[0,.077,0],[.052,0,0],[.035,-.046,0],[-.035,-.046,0],[-.052,0,0]]);
+    p.rect(blue,0,-.068,0,.164,.011);
+  }
+}
+
 function sailExhibit(m,marks){
   // Bilinear sections narrow from foot to head. Camber and the catenary
   // at the foot carry through the stripes, seams and separate repair patch.
@@ -467,6 +581,15 @@ for(let i=0;i<4;i++){
 export function applyRepairLoft(city,layout){
   const m=mesh("cape-quay-sail-loft"),anchors=new Map(layout.blocks.map(b=>[b.id,b]));
   for(const s of layout.walkSurfaces.filter(s=>s.id?.startsWith("repair-loft-")))timberDeck(m,s);
+  const guards=mesh("quay-tide-guards");
+  for(const side of ["west","east"]){
+    const rail=n=>anchors.get("repair-loft-quay-"+side+"-"+n);
+    tideGuard(guards,rail(1),rail(3));
+  }
+  const market=anchors.get("repair-loft-market-north-3");
+  tideGuard(guards,market);
+  const gauge=mesh("quay-tide-gauge");
+  tideGauge(gauge,anchors.get("repair-loft-lane-wall"));
   const marks=mesh("quay-sailmakers"),bench=anchors.get("repair-loft-cutting-bench");
   marks.decoration=true;
   shell(m,anchors); paintedSign(m); quayDirections(m); sailExhibit(m,marks); cuttingBench(m,bench);
@@ -486,7 +609,8 @@ export function applyRepairLoft(city,layout){
   }
   const ink=Object.fromEntries(Object.entries(printColours).map(([key,color])=>[key,{color}]));
   return {...city,explorePlace:visit,materials:{...city.materials,...palette,...ink},
-    meshes:[...city.meshes,m,marks],instances:[...city.instances,instance(m.id,0,0,0),instance(marks.id,0,0,0)],
+    meshes:[...city.meshes,m,marks,guards,gauge],
+    instances:[...city.instances,...[m,marks,guards,gauge].map(part=>instance(part.id,0,0,0))],
     viewFaces:(camera,eye,context)=>(city.viewFaces?.(camera,eye,context)??[]).concat(
       Math.abs(camera.x+18)<16 && Math.abs(camera.z+14)<17?lightPatches:[])};
 }

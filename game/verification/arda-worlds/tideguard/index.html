@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Մինչև վերջին ալիքը · ARDA</title>
+<link rel="stylesheet" href="review.css">
+<header><div class="bar">
+  <span class="brand"><img alt="" src="../sailcloth/boat.svg" width="46" height="38"> ARDA <b>Spindle Quay</b></span>
+  <a class="game" href="http://127.0.0.1:5081/?world=cape-town">Բացել խաղը ↗</a>
+</div></header>
+<main>
+  <section class="lead">
+    <div><h1>Մինչև վերջին ալիքը</h1>
+    <p>Նավահանգստի վարպետները ներկել են ԱԲ-ի հին պաշտպանիչ թիթեղները։ Սահեցրու գիծը և հետևիր ջուր տեղափոխող փոքր նավին՝ փարոսից մինչև շուկա։</p></div>
+    <a class="print" href="#test">Տեսնել երկու կողմերից ↓</a>
+  </section>
+  <section class="spread">
+    <div class="pictures">
+      <div class="tools">
+        <div id="paths" role="group" aria-label="Մուտքը"><button>Նավամատույց</button><button>Շուկա</button></div>
+        <div id="modes" role="group" aria-label="Պատկերի մշակում"><button>WebGL</button><button>Canvas</button></div>
+      </div>
+      <div class="scene">
+        <img id="after" alt="Նոր տեսքը" width="960" height="540">
+        <img id="before" alt="Նախկին տեսքը" width="960" height="540">
+        <div class="divider"><span>‹ ›</span></div>
+        <input aria-label="Նախկին նկարի բաժինը" type="range" min="0" max="100" value="20" id="wipe">
+      </div>
+      <div class="tools legend"><button id="old">Նախկին</button><span>Սահեցրու գիծը</span><button id="new">Նոր</button></div>
+      <nav id="frames" aria-label="Ընտրել կադրը"></nav>
+    </div>
+    <aside>
+      <div class="tools"><button id="prev" aria-label="Նախորդ կադրը">←</button><span id="number"></span><button id="next" aria-label="Հաջորդ կադրը">→</button></div>
+      <div class="pair">
+        <figure><canvas id="left" width="320" height="300"></canvas><figcaption>Նախկին</figcaption></figure>
+        <figure><canvas id="right" width="320" height="300"></canvas><figcaption>Նոր</figcaption></figure>
+      </div>
+      <div class="copy" aria-live="polite"><h2 id="name"></h2><p id="story"></p></div>
+      <div class="meta"><span id="view"></span><a id="full" target="_blank" rel="noopener">Բացել կադրը ↗</a></div>
+    </aside>
+  </section>
+
+  <section id="test">
+    <h2>Հակառակորդի ո՞ր մասն է երևում</h2>
+    <p>Փոխիր դիրքն ու կեցվածքը։ Ամեն զույգում խաղացողները նույն կետերում են։ Փորձի ժամանակ բազրիքը կանգնեցրել է մարմնին ուղղված կրակոցը բոլոր ցուցադրված դիրքերում։ Երբեմն գլխի կամ ոտքերի մի մասը մնում է տեսանելի։</p>
+    <div id="choices">
+      <label>Վայրը<select id="where"><option value="quay">Նավամատույց</option><option value="market">Շուկա</option></select></label>
+      <label>Դիտակետը<select id="side"><option value="0">Փողոցից</option><option value="1">Թեքահարթակից</option></select></label>
+      <label>Դու<select id="you"><option value="S">Կանգնած</option><option value="C">Կքանստած</option></select></label>
+      <label>Հակառակորդը<select id="rival"><option value="S">Կանգնած</option><option value="C">Կքանստած</option></select></label>
+    </div>
+    <div class="rail">
+      <figure><img width="360" height="204" id="first" alt="Հակառակորդը հին բազրիքի մոտ"><figcaption>Նախկին</figcaption></figure>
+      <figure><img width="360" height="204" id="last" alt="Հակառակորդը վահանակի մոտ"><figcaption>Նոր</figcaption></figure>
+    </div>
+  </section>
+  <section class="cargo">
+    <a href="Spindle-Quay.svg"><img src="Spindle-Quay.svg" alt="Երկու երկար և մեկ կարճ վահանակ" width="1320" height="574"></a>
+    <div><h2>Արհեստանոցի երեք վահանակները</h2>
+    <p>Վերևում փարոսն է, մեջտեղում՝ ջրաշտարակները, ներքևում՝ երկառագաստ նավը։ Խաղում գտնելու համար ընտրիր <strong>Explore world → Harbour walk</strong>։</p>
+    <a class="print" href="Spindle-Quay.svg" download="Spindle-Quay.svg">Պահել տպելու համար · SVG ↓</a></div>
+  </section>
+  <footer><a href="README.md">Ստուգումների արդյունքներ ↗</a><a href="sight/README.md">Տեսանելիություն ↗</a><a href="routes/README.md">Երթուղիներ ↗</a></footer>
+</main>
+
+<script src="print.js"></script>
+<script src="review.js"></script>
+</html>

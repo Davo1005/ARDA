@@ -1,0 +1,14 @@
+@import url("../sailcloth/review.css");
+#test{border-top:1px solid var(--line);margin-top:32px;padding-top:26px}
+#test p{max-width:850px;color:#355362;margin:10px 0 20px}
+#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#choices label{font-size:14px;color:var(--sea);font-weight:650}
+select{display:block;margin-top:5px;width:100%;font:inherit;font-size:16px;color:var(--navy);background:#fffdf6;padding:10px 6px;border-radius:6px;border:1px solid #9caa9d}
+select:focus-visible{outline:3px solid #ed763c;outline-offset:2px}
+.rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rail figcaption{text-align:center}
+.cargo{grid-template-columns:1.5fr 1fr}
+.cargo img{border:1px solid var(--line)}
+@media(max-width:820px){#choices{grid-template-columns:1fr 1fr}.cargo{grid-template-columns:1fr}.rail{gap:8px}}
+@media(max-width:540px){#choices{gap:10px 6px}select{font-size:13px;padding:9px 0}#choices label{font-size:12px}.rail{grid-template-columns:1fr;gap:16px}}
+@media(max-width:370px){#choices{grid-template-columns:1fr}}

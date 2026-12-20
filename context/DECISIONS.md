@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Tideguard · showing cover at Spindle Quay
+
+An open-looking gap in a rail used to stop a shot. Mark the protected span with painted steel. The water crew painted over the scanner eye and left the route to the towers on the windbreak. At the top of the quay the picture slips below the handrail to keep the harbour visible. One low window gauge and the short market board account for the other tested gaps. Cut the two projecting foothold posts flush at the entrance. Keep the approved level layout, damage rules, bot steering, progress and audio settings.
+
+[Evidence](../game/verification/arda-worlds/tideguard/index.html#test) includes both directions and all four pairs of stances. A visible head can still sit above blocked torso cover. PM 06 and the CTO use the [native controls](../game/verification/arda-worlds/tideguard/routes/README.md) alongside screen comparisons. Keep the eastern turn investigation separate from the accepted western workshop.
+
 ### Sailcloth · the water crew at Spindle Quay
 
 The scanner mistakes the water carriers’ twin sails for a shipment of spare canvas. Connect the [original sacks](../game/work/full-game/PrismYard.Server/wwwroot/assets/sector-atlas/14-crew-now.webp) to their maker. Standing at the cutting bench puts the sail patch above the screen. From the market the display wall hides it entirely. Repeat the pattern on the machine and the unrolled fabric, then use the blank face of the wall to show the scanner, the decoy and the fresh water. Keep the sewing tools, stitch pattern, routes and existing stories.

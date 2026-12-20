@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Tideguard checks
+
+[Archive and commands](../game/verification/arda-worlds/tideguard/README.md) · baseline d2d25f53a38d · only Spindle Quay changed to 53e1a98c55bd. The single runtime change is `assets/worlds/cape-town/repair-loft.js`. The two windbreaks share a 0.16 rise per metre. The short market guard rises with the deck at 1 in 3. The outer returns meet both edges of each 120 mm rail footprint. The sill gauge uses one bay in the lane wall. Neither of the two new meshes is decoration culled by quality tier. They total 640 triangles. Sixteen packed corners on the original two entrance posts and collars end at Z −24. The other 30 meshes match.
+
+[Navigation](../game/verification/arda-worlds/tideguard/routes/README.md) confirms the 112 clear and 1,248 stopped segments. A finer grid includes 2,368 open lines, clearing the 200 earlier post overlaps. Eight of 120,456 stopped lines need the coplanar end test in double precision. All hit the packed geometry. [Visibility](../game/verification/arda-worlds/tideguard/sight/README.md) retains every approved room shot and every moving target mask. Some partial silhouettes changed. Use the signed `north-11-1-SC` angle in follow-up work.
+
+The [bot study](../game/verification/arda-worlds/tideguard/checks/README.md) holds 160 visits per release at five step rates. All 16 east visitors touch wall 20 and 13 subsequently touch 21 at every rate. Western visitors touch neither. Preserve the original travel plan when comparing steering trials.
+
 ### Sailcloth checks
 
 [Archive and commands](../game/verification/arda-worlds/sailcloth/README.md) · baseline 1b1f2c69a798 · only cape-town changed to e3fa6aabbc20. The only runtime edit is assets/worlds/cape-town/repair-loft.js. All original 30 mesh fingerprints remain. The new decoration mesh quay-sailmakers adds 173 faces and 555 triangles. The patch follows the existing 18 cloth triangles. All 20 perimeter stitches stay clear. The SVGs derive from the captured mesh in views/print.json.
