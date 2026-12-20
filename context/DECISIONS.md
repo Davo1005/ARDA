@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Keelturn · east loft steering
+
+The intended grid line leaves 10 mm beside the wall. On the turn, a full sideways request consumed most of the shared acceleration budget while the bot still carried velocity toward the wall. Keep the walls, spawn positions, planner and human movement intact. Slow the approach and limit the first sideways input where a short forward step would be blocked. A cell-count check excludes single-step turns. The rule needs no place names or wall indices.
+
+PM 06 and navigation accepted the additional 133–183 ms per east visit at 60 Hz. The [room photos](../game/verification/arda-worlds/keelturn/index.html) show the same clock tick, so the nearest measured clearance over the visit appears separately. Both teams reach the loft on the original plan. Keep the remaining irregular stair contacts and [other retained touches](../game/verification/arda-worlds/keelturn/checks/README.md) on the work list.
+
 ### Tideguard · showing cover at Spindle Quay
 
 An open-looking gap in a rail used to stop a shot. Mark the protected span with painted steel. The water crew painted over the scanner eye and left the route to the towers on the windbreak. At the top of the quay the picture slips below the handrail to keep the harbour visible. One low window gauge and the short market board account for the other tested gaps. Cut the two projecting foothold posts flush at the entrance. Keep the approved level layout, damage rules, bot steering, progress and audio settings.

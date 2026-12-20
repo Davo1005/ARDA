@@ -11,6 +11,8 @@ internal sealed class BotRoute
 
     private BotPoint? destination;
     private BotPoint? turnTarget;
+    private int brakeAt = -1;
+    private BotPoint? leavingTurn;
     private BotPoint? entryCorner;
     private bool reuseAnchor;
     private int firstRun;
@@ -24,6 +26,8 @@ internal sealed class BotRoute
     {
         Cells = mesh.Plan(position, goal, busy, avoid);
         entryCorner = null;
+        brakeAt = -1;
+        leavingTurn = null;
         if (Cells.Count == 0 && mesh.EdgeEntry(position, goal, busy, avoid, out var corner) is { } entry)
         {
             Cells = mesh.Plan(entry, goal, busy, avoid);
@@ -61,12 +65,48 @@ internal sealed class BotRoute
         return true;
     }
 
+    // Check the end of a combined run once. Only a perpendicular turn
+    // into another run can request sustained sideways acceleration here.
+    private bool NeedsTurnClearance(BotNavigationMesh mesh, int step)
+    {
+        if (Cursor + 2 >= Cells.Count) return false;
+        var nextStep = Cells[Cursor + 1] - Cells[Cursor];
+        if (Math.Abs(step) == Math.Abs(nextStep) || Cells[Cursor + 2] - Cells[Cursor + 1] != nextStep)
+            return false;
+
+        // Probe the incoming direction, preserving the actual cell and goal.
+        var corner = mesh.Point(Cells[Cursor]);
+        var margin = Math.CopySign(ArrivalRadius / 2, step);
+        var beyond = Math.Abs(step) == 1
+            ? corner with { X = corner.X + margin }
+            : corner with { Z = corner.Z + margin };
+        return !mesh.CanWalk(corner, beyond);
+    }
+
+    private double SteeringSpeed(BotPoint position, BotPoint waypoint)
+    {
+        var distance = position.Distance(waypoint);
+        var speed = Cursor == brakeAt
+            ? Math.Min(1, distance / 1.05)
+            : Math.Clamp(distance / .95, .15, 1);
+        if (leavingTurn is not { } corner) return speed;
+
+        // Both axes share one acceleration budget. Let the old velocity
+        // decay before asking for full speed along the wall.
+        var alongX = Math.Abs(Cells[Cursor] - Cells[Cursor - 1]) == 1;
+        var travel = alongX ? position.X - corner.X : position.Z - corner.Z;
+        if (Math.Abs(travel) < ArrivalRadius) return Math.Min(speed, .25);
+        leavingTurn = null;
+        return speed;
+    }
+
     internal void Steer(Player bot, BotNavigationMesh mesh, TimeSpan now, double? facing)
     {
         var position = BotPoint.At(bot);
         while (Cursor < Cells.Count && position.Distance(mesh.Point(Cells[Cursor])) < ArrivalRadius)
         {
             turnTarget = null;
+            leavingTurn = Cursor == brakeAt ? mesh.Point(Cells[Cursor]) : null;
             Cursor++;
             if (Cursor == Cells.Count) break;
             // A fresh destination can reuse the previous stop's anchor.
@@ -74,6 +114,7 @@ internal sealed class BotRoute
             var first = Cursor;
             var step = Cells[Cursor] - Cells[Cursor - 1];
             while (Cursor + 1 < Cells.Count && Cells[Cursor + 1] - Cells[Cursor] == step) Cursor++;
+            brakeAt = NeedsTurnClearance(mesh, step) ? Cursor : -1;
             if (!reuseAnchor || first != 1 || Cursor == first) continue;
             var end = mesh.Point(Cells[Cursor]);
             // The mesh links cardinal neighbours only. A row step is ±1.
@@ -139,7 +180,7 @@ internal sealed class BotRoute
         }
         var movementYaw = Math.Atan2(waypoint.X - bot.X, waypoint.Z - bot.Z);
         var yaw = facing ?? movementYaw;
-        var speed = Math.Clamp(position.Distance(waypoint) / .95, .15, 1);
+        var speed = SteeringSpeed(position, waypoint);
         bot.SetInput(speed * Math.Cos(movementYaw - yaw), speed * Math.Sin(movementYaw - yaw), yaw);
     }
 }

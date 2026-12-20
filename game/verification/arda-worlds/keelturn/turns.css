@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+:root{--navy:#102c37;--cream:#fbf7ec;--sea:#006a61;--mint:#78e6d6;--warm:#ffcc72;--border:#d7d3c4}
+body{margin:0;color:var(--navy);background:var(--cream);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+a,button,select{font:inherit;font-weight:600;color:inherit;text-underline-offset:4px}
+header,.chart{background:var(--navy);color:var(--cream)}
+.bar,main{width:min(1140px,94%);margin:auto}
+h1,h2,figure,p{margin:0}h1,h2{line-height:1.18;letter-spacing:-.04em}
+h1{font-size:clamp(27px,4vw,46px)}h2{font-size:clamp(20px,2.2vw,27px)}
+.bar,.brand,.intro,.toolbar,.group,.scale,.caption,figcaption,.measure,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{padding:13px 0}.brand{font-weight:800;font-size:21px;letter-spacing:.1em}.brand svg{width:38px}
+.brand span{font-size:15px;color:var(--mint);letter-spacing:.02em;border-left:1px solid #647882;padding-left:12px}
+header a{color:var(--warm);text-decoration:none;font-size:14px}
+.intro{padding:27px 0;gap:25px}.intro p{max-width:730px;margin-top:10px;color:#37525b}.score{flex-shrink:0;text-align:right;color:var(--sea)}.score b{font-size:40px;display:block;line-height:1.2}
+.toolbar{margin-bottom:12px;flex-wrap:wrap}.group{background:#eae6d9;border-radius:8px;gap:3px;padding:3px;max-width:100%}
+button,select{padding:7px 12px;cursor:pointer;background:transparent;border:0;border-radius:6px;font-size:15px}select{min-width:0}
+button:hover{background:#cdded7}button[aria-pressed=true]{color:white;background:var(--navy)}
+:focus-visible{outline:3px solid #dc7e38;outline-offset:2px}
+.photos,.chart{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+img{display:block;width:100%;height:auto;border-radius:9px}figure a{display:block}
+figcaption{padding:8px 0;font-size:15px;color:#835116}figure+figure figcaption{color:var(--sea)}strong{font-variant-numeric:tabular-nums}
+.caption{border-top:1px solid var(--border);padding:14px 0 20px;justify-content:flex-start;font-size:15px}
+#stamp{font-weight:750;color:var(--sea);flex-shrink:0}
+.chart{border-radius:12px;padding:26px;grid-template-columns:1fr 1.5fr;gap:35px;align-items:center}
+.explain p{color:#cfdfdc;margin:9px 0 14px;font-size:14px}
+.measure{justify-content:flex-start;gap:35px;font-size:14px}.measure div{color:var(--warm)}.measure div+div{color:var(--mint)}
+.measure b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.measure span:before{content:"";display:inline-block;width:23px;border-top:3px dashed;margin:0 6px 4px 0}
+.measure div+div span:before{border-top-style:solid}
+#reset{background:transparent;color:white;border:1px solid #719196;margin-top:12px;font-size:13px}
+#reset:hover{background:#214852}
+.curve{height:150px;position:relative;margin:9px 0 6px;overflow:visible;border-bottom:1px solid #a0c5c4}
+.curve svg,.curve input{width:100%;height:100%;position:absolute;margin:0;inset:0}
+.curve input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.curve:focus-within{outline:2px solid var(--warm);outline-offset:3px}
+.curve path{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}.brand path{vector-effect:none}
+.grid{stroke:#34515b;stroke-width:1}#traceOld{stroke:var(--warm);stroke-dasharray:6 5}#traceNew{stroke:var(--mint)}
+#cursor{stroke:white;stroke-width:2}
+.scale,#minimum{font-size:13px;color:#c3d9dc}#step{color:#fff;font-weight:700}
+#minimum{display:block;margin-top:10px;color:white}
+footer{color:var(--sea);font-size:14px;padding:25px 0;flex-wrap:wrap}
+@media(max-width:820px){.chart{grid-template-columns:1fr;gap:21px}.caption{align-items:flex-start;flex-direction:column;gap:4px}.intro{align-items:flex-start}.score b{font-size:29px}.score{font-size:13px}}
+@media(max-width:620px){.intro{display:block;padding:21px 0}.intro p,body{font-size:15px}.score{display:flex;align-items:center;gap:9px;margin-top:10px}.score b{font-size:23px}.photos{grid-template-columns:1fr;gap:6px}.brand span{display:none}.bar{gap:4px}.bar a{font-size:13px}.brand{font-size:17px;gap:7px}.brand svg{width:30px}.chart{padding:16px}.toolbar{gap:9px}.group:first-child{width:100%}button,select,figcaption{font-size:14px;padding:7px}.measure{gap:20px}.measure b{font-size:17px}.curve{height:115px}#reset{font-size:12px}.caption{font-size:14px}}

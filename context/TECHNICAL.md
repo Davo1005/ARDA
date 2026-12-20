@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Keelturn checks
+
+[Offline comparison and reproduction](../game/verification/arda-worlds/keelturn/README.md) · baseline 850fbfe3dd64 · server assembly 3b4d837ff3be on this Windows build. The browser package, all 24 world revisions, layout and navigation mesh match Tideguard. Map hashes cannot establish which steering code is running. Rebuild and restart the server after pulling. Run `python game/qa/keelturn_smoke.py` for a fresh publication and 162 checks without browser dependencies.
+
+[BotRoute.cs](../game/work/full-game/PrismYard.Server/BotRoute.cs) tests 37.5 mm ahead of an upcoming right-angle turn into at least two consecutive cells. When the step is blocked, steering eases over the last 1.05 m. The bot requests at most one quarter of normal speed within the first 75 mm along the next run. Replanning resets both markers. The path cells, aiming direction logic and player acceleration limit stay intact.
+
+[Fixed and irregular replay](../game/verification/arda-worlds/keelturn/traces/README.md) · the east visit takes 8–11 extra ticks at 60 Hz. The two targeted walls receive zero contacts at 20–60 Hz and in all four irregular schedules. The fourth schedule still produces 64 touches each at the stair divider and east wall. [Other changes](../game/verification/arda-worlds/keelturn/checks/README.md) include three street visits, one pursuit and three changed visibility samples at shared Rosevault ticks. The 3,072 opening races and 2,211,840 opening sight checks match.
+
 ### Tideguard checks
 
 [Archive and commands](../game/verification/arda-worlds/tideguard/README.md) · baseline d2d25f53a38d · only Spindle Quay changed to 53e1a98c55bd. The single runtime change is `assets/worlds/cape-town/repair-loft.js`. The two windbreaks share a 0.16 rise per metre. The short market guard rises with the deck at 1 in 3. The outer returns meet both edges of each 120 mm rail footprint. The sill gauge uses one bay in the lane wall. Neither of the two new meshes is decoration culled by quality tier. They total 640 triangles. Sixteen packed corners on the original two entrance posts and collars end at Z −24. The other 30 meshes match.

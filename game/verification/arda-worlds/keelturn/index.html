@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Երկու շրջադարձ · ARDA</title>
+<link rel="stylesheet" href="turns.css">
+<header><div class="bar">
+  <div class="brand"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M3 28 20 2v26zm22 0V11l15 17z" fill="#84eadf"/><path d="M1 32h41" stroke="#ffca64" stroke-width="4"/></svg>ARDA <span>Spindle Quay</span></div>
+  <a href="http://127.0.0.1:5081/?world=cape-town">Բացել խաղը ↗</a>
+</div></header>
+<main>
+  <section class="intro">
+    <div><h1>Երկու շրջադարձ</h1><p>Արևելյան տան աստիճանների մոտ բոտը հիմա մի փոքր շուտ է դանդաղում։ Նույն դիրքից նկարած զույգերում համեմատիր նրա քայլն ու հեռավորությունը պատից։</p></div>
+    <div class="score"><b>29 → 0</b><span>հպում երկու հարկում</span></div>
+  </section>
+  <div class="toolbar">
+    <div class="group"><button id="prev" aria-label="Հետ">←</button><select id="place" aria-label="Տեսարանը"></select><button id="next" aria-label="Առաջ">→</button></div>
+    <div class="group" id="modes"><button aria-pressed="true">WebGL</button><button aria-pressed="false">Canvas</button></div>
+  </div>
+  <section class="photos" aria-live="polite">
+    <figure><a id="old" target="_blank" rel="noopener"><img id="before" alt="Նախկին ընթացքը" width="640" height="360"></a><figcaption>Նախկին <strong id="gapOld"></strong></figcaption></figure>
+    <figure><a id="new" target="_blank" rel="noopener"><img id="after" alt="Նոր ընթացքը" width="640" height="360"></a><figcaption>Նոր <strong id="gapNew"></strong></figcaption></figure>
+  </section>
+  <div class="caption"><span id="stamp"></span><span id="text"></span></div>
+  <section class="chart">
+    <div class="explain"><h2>Պատից հեռավորությունը</h2>
+      <p>Սահեցրու գիծը։ Թվերը ցույց են տալիս, թե ընտրված պահին որքան տեղ է մնացել բոտի ու պատի միջև։ Վերևի նկարները ֆիքսված են նույն կադրի վրա։</p>
+      <div class="measure"><div><span>Նախկին</span><b id="oldValue"></b></div><div><span>Նոր</span><b id="newValue"></b></div></div>
+      <button id="reset">Վերադառնալ նկարի պահին</button>
+    </div>
+    <div class="plot">
+      <div class="scale"><span id="top"></span><output id="step" for="time"></output></div>
+      <div class="curve">
+        <svg viewBox="0 0 800 160" preserveAspectRatio="none" role="img" aria-label="Կետագիծը նախկին ընթացքն է, հոծ գիծը՝ նորը">
+          <path d="M0 40H800M0 80H800M0 120H800" class="grid"/>
+          <path id="traceNew"/><path id="traceOld"/><path id="cursor" d="M0 0V160"/>
+        </svg>
+        <input aria-label="Ընտրել կադրը" type="range" id="time" min="0" value="0" step="1">
+      </div>
+      <div class="scale bottom"><span>0 մմ · պատ</span><span>60 կադր/վ</span></div>
+      <span id="minimum"></span>
+    </div>
+  </section>
+  <footer><a href="README.md">Փորձերի ամփոփում ↗</a><a href="views/README.md">Տեսախցիկների դիրքեր ↗</a><a href="../tideguard/index.html">Նավամատույցի վահանակները ↗</a></footer>
+</main>
+<script src="measurements.js"></script>
+<script src="turns.js"></script>
+</html>
