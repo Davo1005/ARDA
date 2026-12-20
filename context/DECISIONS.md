@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Bluewire · the south tie and the two corners
+
+Ship the single enamel crosspiece on the south face of Cerulean Lift’s lamp. It joins the painted uprights and explains eight additional stops without closing a clear sightline. Keep the existing fan, star, lunar signal and light sequence. Preserve the atlas camera. Only its front photograph for this world needs replacing. The [north study](../game/verification/arda-worlds/bluewire/lamp/trial/README.md) leaves a broken line in the narrow software view. Test 4 mm in motion separately.
+
+Keep Rosevault’s collision, character poses and hit rules intact. The [two corner replays](../game/verification/arda-worlds/bluewire/oblique/README.md) show how a shot can pass the wall and touch the exposed edge of the target radius while the body remains behind masonry. Removing trim would leave that mismatch in place. Measure more poses and the remote movement cadence before considering any art change.
+
 ### Gillmark · the fish sellers’ key
 
 At the fish gate the server allowed thirty shots through a sliver of visible timber. The south post extended 1.5 mm past the wall. Bring its outside face to x 45.360 while leaving the yard face at 45.5415, both bases, caps, gate width and wall 99 intact. The [thirty measured lines](../game/verification/arda-worlds/gillmark/index.html) now clear the timber. All 78,320 stopped shots retain a visible obstacle. No changes to the simulation.

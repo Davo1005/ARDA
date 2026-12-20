@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Բրուտների նրբանցք · ARDA</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142833;--gold:#f9c775;--mint:#7ad9c0;--paper:#f7f1e5;--line:#c6c7be}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.58 "Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:var(--paper)}
+header>div,main{width:min(1160px,93%);margin:auto}
+header>div,.bar,.controls,nav,.row,.shortcut{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header>div{padding:16px 0}
+header strong{letter-spacing:3px;font-size:20px}
+header span{margin-left:16px;letter-spacing:normal;font-size:14px;color:var(--gold)}
+a{color:inherit;text-underline-offset:4px;font-weight:600}
+h1{font-size:clamp(25px,4vw,40px);margin:25px 0 4px;line-height:1.25}
+.lead{max-width:850px;margin:0 0 20px;color:#455860}
+button{background:none;color:inherit;cursor:pointer;font:inherit;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:7px 13px;min-height:42px}
+button[aria-pressed=true],.controls button{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+nav{gap:5px}
+button:disabled{opacity:.43}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ef7140;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:22px;margin-top:15px}
+#scene{width:100%;height:auto;display:block;border-radius:8px;image-rendering:pixelated}
+.controls{padding:13px 0 5px;display:grid;grid-template-columns:auto 1fr auto}
+.controls input{width:100%;height:38px;margin:0;accent-color:#037167;cursor:ew-resize}
+.controls button{min-width:44px}
+.shortcut button{flex:1;padding:6px;font-size:14px}
+.shortcut{gap:6px;align-items:stretch;margin-top:12px}
+aside{background:var(--ink);color:var(--paper);padding:20px 22px;border-radius:9px}
+.detail{overflow:hidden;border-radius:6px;background:#09181e;aspect-ratio:2.3;position:relative}
+.detail img{width:500%;height:auto;left:-192%;top:-254%;position:absolute;image-rendering:pixelated}
+h2{font-size:18px;color:var(--gold);margin:0 0 12px}
+.row{border-bottom:1px solid #36505a;padding:9px 0;font-size:14px;gap:3px}
+.row b{color:var(--mint);font-variant-numeric:tabular-nums}
+#explain{margin-bottom:0}
+.marker{display:flex;justify-content:space-between;font-size:14px;color:#43595f}
+footer{margin:24px 0 36px;padding-top:16px;border-top:1px solid var(--line);max-width:970px;color:#41565b}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.shortcut{flex-wrap:wrap}.bar{align-items:start}.shortcut button{min-width:88px}.detail{max-width:480px}.row{font-size:15px}}
+@media(max-width:430px){.bar button{padding:6px 9px;font-size:13px}header>div{font-size:13px}header span{margin-left:7px}.marker{font-size:12px}}
+</style>
+<header><div><strong>ARDA<span lang="en">Rosevault</span></strong><a href="../index.html">← Լապտերը</a></div></header>
+<main>
+  <h1>Ե՞րբ է երևում թիրախը</h1>
+  <p class="lead">Սկսիր պատի հետևից ու սահեցրու գիծը։ Խաղացողը կողք է շարժվում, իսկ դիմացինը կանգնած է մնում։ Փորձը ցույց է տալիս, թե ինչու թիրախի եզրին և կենտրոնին ուղղված կրակոցները տարբեր արդյունք են տալիս։</p>
+  <div class="bar">
+    <nav id="gate" aria-label="Անկյուն">
+      <button data-val="north" aria-pressed="true">Հյուսիսային մուտք</button>
+      <button data-val="fired" aria-pressed="false">Արհեստանոց</button>
+    </nav>
+    <nav id="engine" aria-label="Պատկերի մշակում">
+      <button data-val="webgl" aria-pressed="true">WebGL</button>
+      <button data-val="canvas" aria-pressed="false">Canvas</button>
+    </nav>
+  </div>
+  <div class="grid">
+    <section aria-label="Հաջորդական կադրերը">
+      <img id="scene" alt="Բրուտների նրբանցքը խաղացողի աչքերով" width="480" height="270">
+      <div class="controls">
+        <button id="prev" aria-label="Նախորդ կադրը">←</button>
+        <input type="range" min="0" max="12" value="0" step="1" id="tick" aria-label="Կադր">
+        <button id="next" aria-label="Հաջորդ կադրը">→</button>
+      </div>
+      <div class="marker"><span id="time"></span><span>12 կադր · 200 մվ</span></div>
+      <div class="shortcut">
+        <button id="closed">Սկիզբ</button>
+        <button id="peek">Առաջին հայացք</button>
+        <button id="direct">Կենտրոնը բաց է</button>
+      </div>
+    </section>
+    <aside>
+      <h2>Պատի եզրը խոշորացրած</h2>
+      <div class="detail"><img id="crop" alt="Անկյան հատվածը խոշորացրած" width="480" height="270"></div>
+      <div class="row">Կողային տեղաշարժ<b id="offset"></b></div>
+      <div class="row">Փոխված պիքսելներ<b id="pixels"></b></div>
+      <div class="row">Կրակոցը եզրին<b id="edge"></b></div>
+      <div class="row">Կրակոցը կենտրոնին<b id="middle"></b></div>
+      <p id="explain" aria-live="polite"></p>
+    </aside>
+  </div>
+  <footer>Սրանք գործող խաղի ստուգման կադրեր են։ Նույն տեսարանը նկարել ենք թիրախով ու առանց թիրախի և հաշվել տարբեր պիքսելները։ Մի քանի պիքսելը դեռ բավարար չէ կերպարը հստակ ճանաչելու համար։ Այս փորձի ընթացքում քարտեզը և խաղի կանոնները չեն փոխվել։ <a href="README.md">Չափումների մանրամասները</a></footer>
+</main>
+<script src="frames.js"></script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+let place="north", mode="webgl";
+const steps=()=>readings[place];
+function show(n){
+  const sample=steps()[n], pic=sample[mode];
+  el("scene").src=el("crop").src="frames/"+pic.file;
+  el("tick").value=n;
+  el("prev").disabled=n===0;
+  el("next").disabled=n===12;
+  el("time").textContent="Կադր "+n+" · "+Math.round(1000*n/60)+" մվ";
+  el("pixels").textContent=pic.changed;
+  el("offset").textContent=(sample.mm/10).toFixed(2).replace(".",",")+" սմ";
+  el("edge").textContent=sample.shot?"Դիպավ":"Փակ է";
+  el("middle").textContent=sample.centre?"Դիպավ":"Փակ է";
+  el("explain").textContent=!pic.changed
+    ?"Պատը ծածկում է կերպարը։ Կրակոցը հասնում է թիրախի շուրջ հաշվարկվող 45 սմ շառավղով գոտու եզրին։"
+    :sample.centre?"Կերպարն արդեն երևում է։ Երկու ուղղությամբ էլ հարված է գրանցվում։"
+    :"Կերպարի մի մասն արդեն երևում է, բայց պատը դեռ փակում է դեպի կենտրոն տանող գիծը։";
+}
+function bind(id,fn){
+  const list=Array.from(el(id).children);
+  for(const button of list)button.onclick=()=>{
+    fn(button.dataset.val);
+    list.forEach(other=>other.setAttribute("aria-pressed",String(other===button)));
+    show(Number(el("tick").value));
+  };
+}
+bind("gate",value=>place=value);
+bind("engine",value=>mode=value);
+el("tick").oninput=e=>show(+e.target.value);
+el("closed").onclick=()=>show(0);
+el("peek").onclick=()=>show(steps().findIndex(s=>s[mode].changed));
+el("direct").onclick=()=>show(steps().findIndex(s=>s.centre));
+el("prev").onclick=()=>show(+el("tick").value-1);
+el("next").onclick=()=>show(+el("tick").value+1);
+show(0);
+</script>
+</html>

@@ -22,7 +22,8 @@ foreach (var (name, test) in fixtures)
     var legacy = world.Blocks.Count - (world.Frontline?.Cover.Length ?? 0);
     var bearing = Math.Atan2(test.Target[0] - test.Observer[0], test.Target[1] - test.Observer[1]);
     foreach (var stance in new[] { "SS", "CS", "SC", "CC" })
-    foreach (int step in stance == "SS" && test.Walk ? new[] { 0, -16, -10, -5, 5, 10, 16 } : new[] { 0 })
+    foreach (int step in test.Steps ?? (stance == "SS" && test.Walk
+        ? new[] { 0, -16, -10, -5, 5, 10, 16 } : new[] { 0 }))
     {
         var room = new StationaryDamageRoom(world, _ => "wayfinder");
         var p = room[seat];
@@ -91,4 +92,4 @@ static extern ref double X(Player p);
 static extern ref double Z(Player p);
 [UnsafeAccessor(UnsafeAccessorKind.Field, Name="movement")]
 static extern ref MovementPhysics Motion(Player p);
-record Fixture(string World, string Team, double[] Observer, double[] Target, int[] Indices, bool Sample, bool Walk);
+record Fixture(string World, string Team, double[] Observer, double[] Target, int[] Indices, bool Sample, bool Walk, int[]? Steps = null);

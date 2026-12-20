@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Bluewire checks
+
+[Package and reproduction](../game/verification/arda-worlds/bluewire/README.md) · baseline 31adbfab9bf2 · only lisbon changes to 4f36591b3c25. The server and bot sources stay fixed. Rebuild from the Git checkout on a new machine. Both player ports matched all 24 revisions and 1,144 served assets each. Touch and keyboard completed Bakery walk, including resume and replay. The 144 atlas pictures keep their camera locations. Only 16-front-now.webp changed.
+
+The added 12 triangles explain 1,046 of 2,376 lamp stops in total. The closest new contact has about 0.107 mm clearance after Float32 conversion. Keep the 94,668 free segments, both A3 interception orders and all signal settings. None of 11,178 broad samples lost the entire rival. At 800 × 450, median finish time changed from 16.5 to 16.2 ms and p95 from 33.4 to 33.0 ms. Paired block median difference was −0.10 ms overall and northbound. The return view was +0.25 ms. Repeat in both orders on a phone when available.
+
+For Rosevault the optional Steps field lives in the QA fixture. Default runs still reproduce all 14,388 previous room outcomes. The [frame viewer](../game/verification/arda-worlds/bluewire/oblique/index.html) compares the first visible pixel with the first centre hit. It stores 52 standing views at 480 × 270. The [observations](../game/verification/arda-worlds/bluewire/oblique/comparison.json) include all four stance pairs and the 24 accepted hits with an empty silhouette.
+
 ### Gillmark checks
 
 Skythread `8647242f` → [Gillmark](../game/verification/arda-worlds/gillmark/README.md). Only Coil Market changes revision, `01633c603edf` → `59d0ea6d8757`. The fish post in `umbrella-yard.js` loses 1.5 mm on the street side only. The gate transform reverses local depth, so the centre shifts inward 0.75 mm. Keep both jambs and the 2.04 m opening. The 310 mm recess belongs to the counter. [The return traces](../game/verification/arda-worlds/gillmark/routes/comparison.json) distinguish sloping shots from the level player camera.
