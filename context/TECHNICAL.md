@@ -27,6 +27,19 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Moonwake checks
+
+Use the [two-build setup](#pinwheel-checks) and [Glint prerequisites](#glint-checks). Set `$oldUrl` to Bookcloth (`9726e327`), `$url` to Moonwake and `$game` to the Moonwake publish directory. Run these checks from the repository root. Use a separate output directory for each build.
+
+```powershell
+$qa = '.local-check/moonwake-recheck'
+python -B game/qa/moonwake_tour_check.py $oldUrl $url "$qa/story"
+python -B game/qa/moonwake_film.py $url "$qa/replay"
+python -B game/qa/moonwake_time.py $url "$qa/work" "$qa/cinder" --game $game
+```
+
+[Guide moth](../game/verification/arda-worlds/moonwake/README.md) uses transient faces. The base nursery must match at the same camera with the model disabled. Check both loom positions. The replay compares decoded RGB, the last moving frame and the reduced-motion still. Its alternating desktop timing passes need a quiet GPU. Compare [unchanged routes and combat](../game/verification/arda-worlds/moonwake/checks/README.md) separately. The [Cinder probe](../game/verification/arda-worlds/moonwake/cinder/README.md) validates the local server hash in both generated reports before comparing the rest with the pinned Bookcloth data. Omit `--game $game` to reuse the recorded poses only.
+
 ### Bookcloth checks
 
 Use the [two build setup](#pinwheel-checks) with Nightfold (`0f0d55e2`) as the baseline and Bookcloth as the candidate. From the repository root use the [Glint prerequisites](#glint-checks) and the two isolated servers. No production data is needed.

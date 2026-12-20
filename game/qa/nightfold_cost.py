@@ -7,7 +7,7 @@ from statistics import median
 from playwright.sync_api import sync_playwright
 from coalclay_motion_check import OPEN, write
 
-PROFILE = """({poses,enabled})=>{
+PROFILE = """({poses,enabled,effect,minFaces})=>{
   const screen=document.createElement('canvas');
   screen.width=360;screen.height=204;
   const ctx=screen.getContext('2d',{willReadFrequently:true});
@@ -18,14 +18,14 @@ PROFILE = """({poses,enabled})=>{
   // Read these settings after a warmup so allocating a larger surface stays out of the sample.
   for(let i=-5;i<poses.length;i++){
     const {actors,camera,timeMs}=poses[Math.max(i,0)];
-    const player=!enabled?{...camera,paperMoth:undefined}:camera;
+    const player=!enabled?{...camera,[effect]:undefined}:camera;
     renderer.lastView=null;renderer.stillReady=false;
     ctx.clearRect(0,0,360,204);
     const start=performance.now();
     const eye=boardingEyeHeight(player);
     const faces=view.scene.viewFaces?.(player,eye,{now:timeMs,player,players:actors,active:false,
                                                    canvas:screen,yaw:player.yaw}) ?? [];
-    if(enabled&&faces.length<600)throw Error('Missing moth model');
+    if(enabled&&faces.length<minFaces)throw Error('Missing model for '+effect);
     if(!renderer.draw(ctx,player,actors,player.yaw,timeMs,510,eye,faces,
                       view.floorAt.heightAt))throw Error('Render failed');
     const submitted=performance.now();
@@ -45,13 +45,13 @@ def summary(values):
     return dict(n=len(xs), median=round(median(xs),3), p95=round(xs[math.ceil(.95*len(xs))-1],3))
 
 
-def run(page, poses):
+def run(page, poses, effect='paperMoth', min_faces=600):
     tracks = []
     for i in range(4):
         pair = {}
         for enabled in ([False,True] if i%2==0 else [True,False]):
             pair['on' if enabled else 'off'] = page.evaluate(
-                PROFILE,dict(poses=poses,enabled=enabled))
+                PROFILE,dict(poses=poses,enabled=enabled,effect=effect,minFaces=min_faces))
         tracks.append(pair)
     totals = {k:dict(submit=summary(x[0] for r in tracks for x in r[k]),
                      finish=summary(x[1] for r in tracks for x in r[k])) for k in ('off','on')}

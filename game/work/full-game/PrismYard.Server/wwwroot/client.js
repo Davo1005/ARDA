@@ -89,7 +89,7 @@ let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
 import {eyeHeight} from "./movement-stance.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory,paperMothStory} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory,paperMothStory,moonwakeStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -446,6 +446,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const trail=world==="yerevan" ? waymarkStory() :
       world==="cape-town" ? breaklineStory() :
       world==="lisbon" ? wickglassStory() :
+      world==="reedline-conservatory" ? moonwakeStory() :
       world==="cinder-library" ? paperMothStory() :
       world==="saffron-tideworks" ? skiffStory() :
       world==="salt-archive" ? wellmarkStory() :
@@ -487,7 +488,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else delete badge.dataset.stage;
       }
       const dial=progress?.departure?.destination;
-      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || (world==="cinder-library" && followingStory));
+      inspectionView.toggleAttribute("data-moonwake",!!dial?.moonwake);
+      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || ((world==="cinder-library" || world==="reedline-conservatory") && followingStory));
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
         element("inspect-sun").querySelector(".sun-ray").setAttribute("transform","rotate("+degrees+" 32 31)");
@@ -586,7 +588,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
-      if((detail?.overview || detail?.kite || detail?.irrigation || detail?.lantern) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
+      if((detail?.overview || detail?.moonwake || detail?.kite || detail?.irrigation || detail?.lantern) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
         view={...view,y:detail.detailHeight};
       if(detail?.kite || detail?.wick || detail?.gull || detail?.irrigation || detail?.lantern){
         const signal=detail.kite ? "kite" : detail.wick ? "wick" : detail.gull ? "gull" :
@@ -594,15 +596,17 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         view={...view,[signal]:{stage:detail[signal],still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
       }
-      if(detail?.survey || detail?.skiff || detail?.paperMoth){
-        const key=detail.paperMoth ? "paperMoth" : detail.skiff ? "skiff" : "survey";
+      const key=detail?.moonwake ? "moonwake" : detail?.paperMoth ? "paperMoth" :
+        detail?.skiff ? "skiff" : detail?.survey ? "survey" : null;
+      if(key){
         view={...view,[key]:{stage:detail[key],slot:detail.slot,still:motionPreference.matches || !!detail.settled,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
-        const selecting=detail.survey==="map" || detail.skiff==="cargo" || detail.paperMoth==="fold";
-        if(selecting && pose.x===detail.x && pose.z===detail.z){
+        if(pose.x===detail.x && pose.z===detail.z){
           const scene=inspectionArena.scene;
-          const sites=detail.paperMoth ? scene.mothSites : detail.skiff ? scene.skiffSites : scene.wellSites;
-          choiceView={view,sites,stop:detail};
+          const sites=detail.moonwake==="shade" ? scene.moonwakeSites :
+            detail.paperMoth==="fold" ? scene.mothSites : detail.skiff==="cargo" ? scene.skiffSites :
+            detail.survey==="map" ? scene.wellSites : null;
+          if(sites)choiceView={view,sites,stop:detail};
         }
       }
       if(detail?.pollinate){

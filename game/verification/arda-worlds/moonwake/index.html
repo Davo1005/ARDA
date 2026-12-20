@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moonwake · Reedline Conservatory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#091c21;color:#eef4e7;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(968px,94%);margin:auto;padding:20px 0 36px}
+header,footer,.compare,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{flex-wrap:wrap}
+header{color:#9ae3ca;border-bottom:1px solid #35605c;padding-bottom:12px}
+small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+a{color:#9ae3ca;text-underline-offset:4px}
+h1{font-size:clamp(24px,4vw,43px);letter-spacing:-.035em;margin:14px 0 4px}
+p{margin:0 0 14px;color:#c8d9cf}
+figure{position:relative;margin:0;background:#162e31;aspect-ratio:16/9;overflow:hidden;border-radius:8px;isolation:isolate}
+img{display:block;width:100%;height:auto}
+#after{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,100%)) 0 0)}
+#rule{position:absolute;top:0;bottom:0;left:var(--split,100%);width:2px;background:#ffe089;box-shadow:0 0 5px #061318}
+.compare{margin:4px 0 10px;color:#a6c3ba}
+input{flex:1;width:0;min-width:25px;height:44px;margin:0;accent-color:#ffce68;cursor:ew-resize}
+button{border:1px solid #477573;color:#dff8ed;border-radius:6px;min-height:44px;padding:6px 11px;cursor:pointer;background:#102c31;font:inherit}
+button:hover{border-color:#ffd165}
+button[aria-pressed=true]{background:#ffce68;color:#122d33;border-color:#ffd87b}
+:focus-visible{outline:3px solid #90f9ea;outline-offset:3px}
+.compare button{border:0;background:none;color:#bde9d7;padding:0 3px;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+nav button{font-size:15px}
+footer{margin-top:19px;border-top:1px solid #35605c;padding-top:12px;font-size:14px}
+#note{margin-top:13px;color:#ffe7af}
+@media(max-width:670px){nav{grid-template-columns:repeat(3,1fr)}nav button{padding:4px;font-size:13px}main{padding-top:12px}body{font-size:15px}}
+</style>
+<main>
+<header><small lang="en">ARDA &nbsp; / &nbsp; Moonwake</small><small lang="en">Reedline Conservatory</small></header>
+<h1>Տնկարանի գիշերային հերթը</h1>
+<p>Այգեպանները պահել են սերմերը։ Օգնիր ոսկեգույն ցեցին գտնել իր ծաղիկը՝ առանց ԱԲ-ի տեսադաշտում հայտնվելու։</p>
+<figure>
+<img src="story/before-bed.webp" alt="Սածիլների արկղը՝ նոր փեղկերը տեղադրելուց առաջ">
+<img id="after" src="story/after-bloom.webp" alt="Ոսկեգույն ցեցը վայրէջք է կատարել աջ ծաղկին">
+<div id="rule" hidden></div>
+</figure>
+<div class="compare">
+<button id="old">Մինչև</button>
+<input type="range" min="0" max="100" value="100" aria-label="Նոր տեսարանի բաժինը տոկոսով">
+<button id="now">Հետո</button>
+</div>
+<nav aria-label="Պատմության դրվագները">
+<button data-shot="watch">Փեղկեր</button>
+<button data-shot="caught">Թռիչք</button>
+<button data-shot="glare">Վերև</button>
+<button data-shot="shade">Ներքև</button>
+<button data-shot="bloom" aria-pressed="true">Ծաղիկ</button>
+<button data-shot="flight">▶ Դիտել</button>
+</nav>
+<p id="note" role="status">Ցեցի թևերին երկու կապույտ կետ կա։ Երկու կետով ծաղիկն աջ կողմում է։</p>
+<footer>
+<a href="story/webgl-1120-motion-postcard.png">Բացել խաղի բացիկը</a>
+<a href="cinder/index.html">Cinder Library · Ութ խոցումների ստուգումը</a>
+</footer>
+</main>
+<script>
+const slider=document.querySelector("input"),frame=document.querySelector("figure");
+const picture=document.querySelector("#after"),divider=document.querySelector("#rule");
+const note=document.querySelector("#note"),buttons=document.querySelectorAll("nav button");
+const captions={
+  watch:"Կարմիր ճառագայթը հատում է ցեցի ճանապարհը։ Աջ վերին անկյունում սերմերի պահոցի սենսորն է։",
+  caught:"Առանց փեղկերը թեքելու՝ ցեցն ընկնում է սկաների ճառագայթի տակ։",
+  glare:"Փեղկերը վերև թեքելիս պահոցի ազդանշանը կարմրում է։",
+  shade:"Փեղկերն ուղղիր ներքև։ Ճառագայթը դիպչում է հողին, և երեք լամպերը վառվում են։",
+  bloom:note.textContent,
+  flight:"Խաղի տեսագրությունը կրկնվում է։ Կանգնեցնելու համար սեղմիր «Ավարտ»։"
+};
+function compare(amount){
+  slider.value=amount;
+  frame.style.setProperty("--split",slider.value+"%");
+  divider.hidden=slider.value==="0"||slider.value==="100";
+}
+slider.oninput=()=>compare(slider.value);
+document.querySelector("#old").onclick=()=>compare(0);
+document.querySelector("#now").onclick=()=>compare(100);
+function show(key){
+  for(const button of buttons){
+    button.setAttribute("aria-pressed",String(button.dataset.shot===key));
+    if(button.dataset.shot==="flight")button.textContent=key==="flight"?"■ Ավարտ":"▶ Դիտել";
+  }
+  picture.src=key==="flight"?"replay/flight.webp":"story/after-"+key+".webp";
+  picture.alt=note.textContent=captions[key];
+  compare(100);
+}
+for(const button of buttons)button.onclick=()=>{
+  const key=button.dataset.shot;
+  show(key==="flight" && button.getAttribute("aria-pressed")==="true"?"bloom":key);
+};
+show("bloom");
+</script>
+</html>

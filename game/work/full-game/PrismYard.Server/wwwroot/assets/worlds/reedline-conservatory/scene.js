@@ -1,3 +1,4 @@
+import {withMoonwake} from "./moonwake.js";
 import {withWildleaf} from "./wildleaf.js";
 import {withDewpoint} from "./dewpoint.js";
 import {withNurseryPower} from "./power.js";
@@ -67,4 +68,4 @@ const sedgeGarden={...originalGarden,
 
 const gallery=withDewpoint(withNurseryPower(sedgeGarden),plan);
 // Both positions of the loose strip need the nursery screen and the full gallery.
-export const worldScene=withWeavingShelter(withWildleaf(gallery,plan),plan);
+export const worldScene=withWeavingShelter(withMoonwake(withWildleaf(gallery,plan)),plan);

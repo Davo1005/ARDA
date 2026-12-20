@@ -449,6 +449,8 @@ dialog dd{margin:0;font-size:14px}
   background: #1a2825e8; border: 1px solid #a4b7ac; border-radius: 3px;
 }
 #inspect-expand { right: 6px; }
+/* The vault sensor occupies the upper right corner of the nursery. */
+#inspect-view[data-moonwake] ~ #inspect-expand { top: auto; bottom: 6px; }
 #inspect-grid { left: 6px; font-size: 14px; }
 #inspect-panel:not(.expanded-view) #inspect-grid, .framing-grid { display: none; }
 #inspect-grid[aria-pressed="true"] { background: var(--cyan); color: var(--bg); }

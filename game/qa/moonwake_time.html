@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder Library · The shelf at aim 14</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#111b22;color:#e4edea;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:24px 18px}
+h1{font:clamp(1.75rem,4vw,2.7rem)/1.15 Georgia,serif;margin:.25em 0}
+p{margin:.4rem 0;color:#c6d5d8}
+header{border-top:3px solid #deb476;padding:12px 0}
+strong,output{color:#edc082}
+small,.eyebrow{letter-spacing:.13em;color:#eac38d;font-size:.78rem;text-transform:uppercase;font-weight:700}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:.7rem 0}
+label{min-width:0;color:#c1d0d4;font-size:.88rem}
+select{display:block;font:inherit;background:#1d303b;color:#fff;border:1px solid #53646a;border-radius:4px;width:100%;padding:8px 2px}
+#frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+figure{margin:0;background:#20303a;padding:10px;border-radius:5px}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;margin:5px 0}
+h2{font-size:1.05rem;font-weight:600;margin:0}
+figcaption,aside{font-variant-numeric:tabular-nums;color:#c4d7d9;font-size:.87rem}
+aside{display:flex;align-items:center;gap:1rem;border:1px solid #405764;padding:12px;margin:16px 0;border-radius:6px}
+aside canvas{max-width:145px;width:35%}
+.choice{display:flex;gap:1.4em;flex-wrap:wrap;padding:.5rem 0}
+input{accent-color:#edc082}
+@media(max-width:700px){.controls,#frames{grid-template-columns:1fr 1fr}main{padding:14px 10px}figure{padding:7px}h2{font-size:.95rem}}
+@media(max-width:420px){.choice{gap:.2em 1em}aside{display:block}aside canvas{width:100%}}
+</style>
+<main>
+<header>
+<div class="eyebrow">Cinder Library · Aim 14</div>
+<h1>What changed in 50 milliseconds?</h1>
+<p>A7 hit C5 on both ticks in every stance. Replay the same instant with C5 at four positions along the walk. The first frame places C5 at the normal display delay.</p>
+</header>
+<div class="controls">
+<label>A7 / C5
+<select id="stance">
+<option value="SC">Stand / crouch</option>
+<option value="CC">Crouch / crouch</option>
+<option value="SS">Stand / stand</option>
+<option value="CS">Crouch / stand</option>
+</select></label>
+<label>Hit
+<select id="tick"><option value="12">Tick 12 · +50 mm</option><option value="11">Tick 11 · 0 mm</option></select></label>
+<label>Smoothing
+<select id="smooth"><option value="off">Off</option><option value="on">On</option></select></label>
+<label>Walk phase
+<select id="phase">
+<option value="0">At display time</option><option value="1">1 step earlier</option><option value="2">2 steps earlier</option><option value="3">3 steps earlier</option>
+<option value="-1">1 step later</option><option value="-2">2 steps later</option><option value="-3">3 steps later</option><option value="still">No stride</option>
+</select></label>
+</div>
+<div class="choice">
+<label><input type="radio" name="mode" value="0" checked> Game view</label>
+<label><input type="radio" name="mode" value="3"> Body mask</label>
+<label><input type="radio" name="mode" value="2"> Equipped mask</label>
+</div>
+<section id="frames" aria-live="polite"></section>
+<p>Counts show changed colour pixels when rendering C5 without the held item, then with it. The masks show depth-tested coverage. Each tile magnifies the same 24 × 24 area of a 360 × 204 desktop Chrome frame. Try the body mask to spot the first pixel.</p>
+<aside><canvas id="removed" width="24" height="24" aria-label="C5 with shelf removed"></canvas>
+<div><h2>Why the shelf matters</h2>
+<p>At the normal delay and original walk phase, hiding only shelf 19 exposes <output id="body"></output> body pixels in this frame. The shot still used C5’s current position. Its line passed 324 mm from the live centre and 474 mm from the displayed centre. The room uses a radius of 450 mm.</p>
+<p>This visual control leaves the room and hit result unchanged.</p></div></aside>
+<p>In the four tiles, A7, the other 14 players and the clock stay fixed. Each step shifts C5 by 50 mm. The walk phase control changes the stride across all four positions together. A single changed pixel may be hard to see in play.</p>
+</main>
+<script>
+const data=@@DATA@@, sheet=new Image(), $=id=>document.getElementById(id);
+function draw(canvas,row,mode){
+ const ctx=canvas.getContext('2d'), i=row[0];
+ if(!mode) {ctx.drawImage(sheet,i%16*24,Math.floor(i/16)*24,24,24,0,0,24,24);return}
+ ctx.fillStyle='#0b1418';ctx.fillRect(0,0,24,24);
+ for(const p of row[3]){ctx.fillStyle='rgba(255,220,140,'+(p[mode]/255)+')';ctx.fillRect(p[0],p[1],1,1)}
+}
+function render(){
+ const key=['smooth','stance','tick'].map(id=>$(id).value).join('/')+'/', mode=+document.querySelector('input:checked').value;
+ const holder=$('frames');holder.replaceChildren();
+ for(const d of [3,2,1,0]){
+  const row=data[key+d+'/'+$('phase').value], fig=document.createElement('figure');
+  const title=['Current position','16.7 ms behind','33.3 ms behind','50 ms behind'][d];
+  fig.innerHTML='<h2>'+title+'</h2><canvas width="24" height="24" aria-label="'+title+'"></canvas><figcaption><strong>'+row[1]+'</strong> body · <strong>'+row[2]+'</strong> equipped</figcaption>';
+  holder.append(fig);draw(fig.querySelector('canvas'),row,mode);
+ }
+ const removed=data[key+'3/lift']; $('body').textContent=removed[1]; draw($('removed'),removed,mode);
+}
+sheet.onload=()=>{render();document.addEventListener('change',render)};
+sheet.src='data:image/png;base64,@@ATLAS@@';
+</script>
+</html>

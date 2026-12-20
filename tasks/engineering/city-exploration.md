@@ -1379,13 +1379,18 @@ Level art marked the west bookcase with a gilt key and the clinic lockers with a
 
 The old exact silhouette test detects differences. Review the [per-pixel audit](../../game/verification/arda-worlds/bookcloth/README.md#visibility) and compare the first and last visible frames before changing any edge. No server dimensions or timing rules changed.
 
+### REEDLINE-LIGHT and CINDER-TIME · Moonwake
+
+PM 06 assigned the nursery to Environment art and Explore. PM 10 reviewed the route and phone layout. The CTO accepted the [shutters, moth and restored starting camera](../../game/verification/arda-worlds/moonwake/README.md) after six runs covering both renderers and 156 observed states. The CO kept the scanner and the vault visible by moving the expand button below them. Gameplay QA checked [C5 at four positions and seven walking phases](../../game/verification/arda-worlds/moonwake/cinder/README.md). Moving the feet alone recovered six of the eight bodies. The other two require further inspection. No change to live timing or collisions.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| CINDER-TIME | Rendering · Gameplay QA | At aim 14, replay C5 at each of the three simulation steps between the displayed and current position. Isolate gait from position. Explain the [eight damaging samples](../../game/verification/arda-worlds/nightfold/README.md#visibility) showing no body at the presentation delay. Keep network timing and damage rules. |
-| REEDLINE-LIGHT | Explore · Environment art | The growers saved the seeds in **Save a bloom**. Let the player angle the nursery’s shutters to guide a moth to a moonbell while keeping the AI scanner away from the vault. Use the actual reed bed and two-dot clue. Retain Replay, Vault, both zooms, the existing walk, keyboard, touch and reduced motion. |
 | BOOKCLOTH-INTERVALS | Level art · Gameplay QA | Inspect the [remaining intervals](../../game/verification/arda-worlds/bookcloth/intervals.json) around the western lip of case 20 and the eastern lip of case 19 at Saffron. Compare a recessed continuous edge with the current twin ties. Preserve the 6,416 open geometric probes across both maps, C8 and all original native hits. Check Cinder separately. |
+| CLOUDBELL-BELLOWS | Environment art · Explore | Continue **Free the vent** at the three-spoke wheel. Let visitors work the brass bellows and use the blue pressure dial to hold the vent open against the AI clamp. Make the fern fronds respond to the air. Keep Again, Vent, the rain chain and both magnifications. Support touch, keyboard and reduced motion. |
+| CINDER-STANDING | Gameplay QA · Rendering | Isolate the two [tick 11 standing targets](../../game/verification/arda-worlds/moonwake/cinder/README.md) still hidden at zero position lag. Compare the radius, torso and sleeve against the shelf in both settings. Preserve the 368 native results, existing delay and all gameplay rules. |
+| REEDLINE-DEVICE | Rendering · QA | On a physical phone try Guide moth at both zooms. Check whether players can distinguish all three groups of dots, see the vault on alarm and tap the intended flower. Measure the lamp and flight cost in both smoothing settings. |
 | CINDER-DEVICE | Rendering · QA | Check the three roof lights and two stars on a real phone in both zooms. Repeat the three detail tiers at 360 × 204. Log temperature and recognition separately from pixel counts. |
 | SAFFRON-HANDSET | Rendering · QA | On a physical handset compare [Skiff and Library](../../game/verification/arda-worlds/skiff/README.md#performance) with smoothing off and on. Log device, heat, renderer and timing. Check recognition separately from colour changes. Keep the default off. |
 | SALT-BRAKING | Gameplay QA | Compare [releasing A2 and holding its exact position](../../game/verification/arda-worlds/wellmark/README.md#movement) around tick 239. Check C7 before C5 at 310–314 with the full roster and held equipment in view. Keep room damage and routes unchanged. |

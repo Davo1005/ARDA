@@ -1765,6 +1765,28 @@ export function scallopStory(){
     choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
 }
 
+export function moonwakeStory(){
+  const bed={x:-20,y:0,z:-2.4,yaw:Math.PI,detailHeight:.9};
+  const stop=(name,moonwake,text,slot=null)=>({...bed,name,moonwake,slot,arrivalClue:name+" · "+text});
+  const up={label:"Up",step:1},down={label:"Down",step:3};
+  const retry={label:"Retry",step:3},again={label:"Again",step:0};
+  return {start:"Guide moth",views:[
+    stop("Night shift","watch","Tilt the shutters. Keep the AI beam off the moth and the vault above."),
+    stop("Vault alarm","glare","The beam hit the sensor. Tilt the shutters toward the soil."),
+    stop("Spotted","caught","The scanner saw the wings. Turn the beam away before the moth flies.",2),
+    stop("Safe passage","shade","Match the two blue spots on the wings. Tap a flower or press 1–3."),
+    stop("One spot","wrong","This flower has only one blue spot. Look for a pair.",0),
+    stop("Three spots","wrong","One too many. Count the spots in each flower.",1),
+    stop("First pollen","bloom","The moonbell opens. The growers can share its seeds beyond the nursery.",2)
+  ],choices:[
+    [up,down,{label:"Fly",step:2}],
+    [down,again],[up,down],
+    [{label:"Left",step:4},{label:"Middle",step:5},{label:"Right",step:6}],
+    [retry,again],[retry,again],
+    [{label:"Replay",step:6},again]
+  ]};
+}
+
 export function paperMothStory(){
   const book={x:16,y:0,z:4,yaw:0};
   const stop=(name,stage,slot,text,settled=false)=>({...book,name,paperMoth:stage,slot,settled,arrivalClue:name+" · "+text});

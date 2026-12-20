@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Moonwake · Keep the scanner out of the vault
+
+At Reedline the growers hide their pollinator under a light hood on the existing portable bed. The two blue marks on the gold wings match one moonbell. Keep the sensor visible at the top right on phones. Show the extra model only during [Guide moth](../game/verification/arda-worlds/moonwake/README.md). Both openings of the woven shelter need the same scene hook. Retain the original story's Replay and Vault, the two zooms and the reduced-motion endpoints.
+
+At Cinder the [three-step delay](../game/verification/arda-worlds/moonwake/cinder/README.md) accounts for six of the eight hidden bodies at aim 14. Moving the render all the way to the current position still leaves two hidden. Taking the shelf out of the diagnostic render recovers all eight at the delayed position. Leave the live shelf, packet timing, damage radius and walk phase alone. Check the two standing cases against the actual mesh before proposing a change.
+
 ### Bookcloth · Mark the limits of cover
 
 The original case ends stopped some shots short of the visible metal. Keep the server shape, body cylinder, movement and sound settings. The first solid strip on the Cinder shelf hid a previously visible player. At Saffron the broad clamp also hid C8’s view of A7. Use short ties and face decoration instead. [Before and after](../game/verification/arda-worlds/bookcloth/index.html) opens from a local checkout.
