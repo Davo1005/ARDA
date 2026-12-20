@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Eyelet · open the hidden backing of three market signs
+
+Keep the [Spindle Quay cutouts](../game/verification/arda-worlds/eyelet/README.md). The front sheet overlaps every opening by at least 34.648 mm. All 38 photo pairs, the 480 fixed masks and 2,310 moving target checks matched. The change removes 62.86% of the three backing layers by area and adds 54 triangles.
+
+The [boat comparison](../game/verification/arda-worlds/eyelet/cost/README.md) measured 4.5 ms median frame completion against 5.0 and 5.1 ms in two Runout controls. Both load orders favoured Eyelet there. Across six equally weighted views the median moved from 4.6 to 4.5 ms. Keep these results specific to the tested views and hardware.
+
 ### Runout · brake inside the last approach
 
 On the [Frostwheel return](../game/verification/arda-worlds/runout/README.md), two samples could straddle the full arrival circle. Retain the 75 mm sampled test. Release bot input only on a grounded final approach within two radii when normal slowing would overrun the far edge and braking projects a clear stop inside the circle. Use both velocity components and share the existing braking constant. Preserve the player's movement, the route plan and the accepted corner crossings.

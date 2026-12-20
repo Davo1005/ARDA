@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Շուկայի նշանները · Spindle Quay</title>
+<link rel="stylesheet" href="eyelet.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="23" fill="#07516a"/>
+      <circle cx="13" cy="12" r="5" fill="#ffc248"/>
+      <path d="M4 32H44L37 38H11Z" fill="#e58431"/>
+      <path d="M7 29L22 5V29ZM26 29V11L42 29Z" fill="#fff6d2"/>
+    </svg>
+    <strong>ARDA</strong><span>Spindle Quay</span>
+    <a href="http://127.0.0.1:5081/?world=cape-town">Բացել խաղը ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1>Շուկայի նշանները</h1>
+      <p>Մեքենան սկանավորում է նավի պատկերը և տեսնում պահեստի առագաստ։ Արհեստավորները հետևում են ոսկեգույն կարերին ու գտնում ջրի պաշարը։</p>
+    </div>
+    <a class="print" href="../sailcloth/Spindle-Quay.svg" download>Ներբեռնել երեք նշանները ↓</a>
+  </section>
+
+  <section class="desk">
+    <div class="tools">
+      <div class="strip" role="group" aria-label="Ընտրել նշանը">
+        <button data-sign="eye">Աչք</button>
+        <button data-sign="boat" aria-pressed="true">Նավակ</button>
+        <button data-sign="drop">Ջրի կաթիլ</button>
+      </div>
+      <button id="full" aria-pressed="false">Ամբողջ նշանը</button>
+    </div>
+    <div class="prints">
+      <figure><div class="board"><svg id="before" role="img" aria-label="Նախկին շերտերը" viewBox="-571 -472 1142 944"></svg></div>
+        <figcaption><b>Նախկինում</b><span>Հոծ շերտեր</span></figcaption></figure>
+      <figure><div class="board"><svg id="after" role="img" aria-label="Նոր շերտերը" viewBox="-571 -472 1142 944"></svg></div>
+        <figcaption><b>Հիմա</b><span>Բաց կենտրոն</span></figcaption></figure>
+    </div>
+    <div class="control">
+      <button id="prev" aria-label="Հանել վերին շերտը">−</button>
+      <label for="layer" id="name">3 / 5</label>
+      <input type="range" id="layer" min="1" max="5" step="1" value="3" aria-label="Տեսանելի շերտեր">
+      <button id="next" aria-label="Ավելացնել հաջորդ շերտը">+</button>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+  </section>
+  <section class="facts">
+    <div><strong>62,86%</strong>պակաս մակերես՝ հետևի երեք շերտերում</div>
+    <div><strong>34,65 մմ</strong>բացվածքը ծածկող ամենանեղ եզրը</div>
+    <div><strong>555 → 609</strong>եռանկյուն՝ ցուցանակների ամբողջ ցանցում</div>
+  </section>
+
+  <section class="album">
+    <div class="bar"><h2>Խաղի կադրերը</h2>
+      <div class="strip" role="group" aria-label="Նկարման եղանակ">
+        <button data-mode="webgl" aria-pressed="true">WebGL</button>
+        <button data-mode="canvas">Canvas</button>
+      </div>
+    </div>
+    <div class="picker">
+      <button id="back" aria-label="Նախորդ լուսանկարը">←</button>
+      <select id="photo" aria-label="Տեսարան"></select>
+      <button id="forward" aria-label="Հաջորդ լուսանկարը">→</button>
+    </div>
+    <figure>
+      <a id="original" target="_blank" rel="noopener"><img width="960" height="540" alt=""></a>
+      <figcaption><b id="counter"></b><span>Մինչև և հետո բոլոր պիքսելները համընկել են։</span></figcaption>
+    </figure>
+    <p>Նույն կադրը երկու անգամ պահելու փոխարեն ցուցադրում ենք մեկ օրինակ։ Ստուգել ենք 14 տեսարան և 5 կադր խաղացողներով՝ նկարման երկու եղանակով։ Սեղմիր լուսանկարի վրա՝ բնօրինակը բացելու համար։</p>
+  </section>
+  <section class="cost">
+    <h2>Նկարման ժամանակը</h2>
+    <p id="timing">Նավակի մոտ մեկ կադրի նկարման ժամանակի մեդիանը նախկին երկու պատճեններում 5,0 և 5,1 մվ էր, նոր տարբերակում՝ 4,5 մվ։ Չափել ենք Chrome-ում, 800 × 450 չափով։ Բեռնման երկու հերթականությամբ էլ նավակի տեսարանն արագացավ։ Շուկայի մուտքի մոտ էական տարբերություն չկար։</p>
+    <a href="cost/README.md">Բոլոր չափումները ↗</a>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="README.md">Ստուգումների արդյունքները</a>
+  <a href="../starboard/index.html">Տեսադաշտը բազրիքի մոտ ↗</a>
+  <a href="../runout/index.html">Frostwheel-ի երթուղին ↗</a>
+</footer>
+<script src="layers.js"></script>
+<script src="eyelet.js"></script>
+</body>
+</html>

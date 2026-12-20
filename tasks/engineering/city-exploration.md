@@ -1511,6 +1511,12 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Eyelet · Spindle Quay market signs
+
+Completed QUAY-PRINT-COST on December 20. Rendering removed the hidden centre from nine rear layers on three signs. [Inspect the layers and photographs](../../game/verification/arda-worlds/eyelet/index.html). [Measured boat completion](../../game/verification/arda-worlds/eyelet/cost/README.md) improved in 84 of 96 blocks against the control mean, with a 4.5 ms median versus 5.0 and 5.1 ms on this device.
+
+[QA](../../game/verification/arda-worlds/eyelet/checks/README.md) confirmed all 24 layouts, both loft approaches, 160 fixed bot visits, 2,310 moving target comparisons and saved audio settings. All 38 pairs in the [photo archive](../../game/verification/arda-worlds/eyelet/views/README.md) matched. The [C5 replay](../../game/verification/arda-worlds/eyelet/approach.json) sets the starting point for the next investigation.
+
 ## Runout · Frostwheel final approach
 
 Completed FROSTWHEEL-A2-94 on December 20. [Compare the frames](../../game/verification/arda-worlds/runout/index.html) and [replay the routes](../../game/verification/arda-worlds/runout/README.md). Releasing input before the last long step puts Amber 2 inside the 75 mm circle on the first pass. The 94/60 arrival improved from 11,244 to 10,993 ms, 206 ms ahead of Typebar. The 99/54 arrival remains 11,169 ms.
@@ -1696,8 +1702,7 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| QUAY-PRINT-COST | Rendering · QA | Isolate fill cost on the [middle print](../../game/verification/arda-worlds/sailcloth/timing.json). Compare current overlapping borders with an open border mesh and an identical-build control. Preserve outlines, waves, twilight colours, player masks and all 14 camera pairs in both renderers. |
-| QUAY-C5-APPROACH | Bot navigation · QA | Compare the first [C5 deviation](../../game/verification/arda-worlds/tiller/traces/comparison.json) at step 204 near block 40. Measure how much of the remaining 540 ms comes before the stairs. Keep the two clear wall passes, fixed visits, wider 25,600 clocks and measured CPU budget. |
+| QUAY-C5-APPROACH | Bot navigation · QA | Use the [C5 checkpoints](../../game/verification/arda-worlds/eyelet/approach.json) to isolate the first 0.38 mm divergence at step 204 near block 40. Compare matched crossings before the eastern stairs, where the first sample above 3.2 m is 481 ms later. Test a private improvement against the 21,184 ms reference, both clear wall passes, 25,600 clocks and steering CPU budget. |
 | FROSTWHEEL-A2-100 | Bot navigation · QA | Trace the [one remaining Typebar delay](../../game/verification/arda-worlds/runout/sweep/comparison.json) at 100/63, phase 5. Account for 10,982 ms against 10,977 ms before changing steering. Preserve all 25,344 visits, both control clocks, C2 and the 75 mm circle. |
 | LIFT-RETURN-COST | Rendering · QA | Repeat the [lamp measurements](../../game/verification/arda-worlds/northreed/timing.json) with an identical-build control and the three approach views in both load orders. Northbound moved by +0.175 and +0.550 ms and the return by +0.175 and +0.425 ms. Keep all 61 narrow samples and the same 82 contacts. Separate thermal and load effects from the twelve extra triangles before changing geometry. |
 | LIFT-GLASS-READ | Environment art · Gameplay QA | Group the [1,158 remaining unmarked segments](../../game/verification/arda-worlds/filigree/routes/README.md) by pane and first obstruction from each side. Test the most frequent gap with moving figures near C7/A2 at step 126. Preserve the already small target, all 224 nearby hits, the four existing markers and the signal before accepting more art. |

@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Eyelet checks
+
+The current Spindle Quay revision starts with `f4ffd444e6bc`. Ports 5081 and 5080 serve [Eyelet](../game/verification/arda-worlds/eyelet/release.json). Run `python -B game/qa/eyelet_smoke.py --url http://127.0.0.1:5081` to check the module hash, all world revisions and archived evidence. The [layer check](../game/verification/arda-worlds/eyelet/layers.json) compares directed boundaries and convexity, then reconstructs the illustrations from the served faces.
+
+The [paired benchmark](../game/verification/arda-worlds/eyelet/cost/README.md) compares two independently loaded Runout pages with one Eyelet page. The balanced total contains 1,728 draws per page. Repeating the boat at the end of each order brings the total to 2,016 per page. [Replay C5](../game/verification/arda-worlds/eyelet/README.md#next-route) with `python -B game/qa/eyelet_approach.py --build .local-check/eyelet-repeat` after a Release publish to that directory.
+
 ### Runout checks
 
 Use the [portable build steps](../game/verification/arda-worlds/runout/README.md#starting-elsewhere) for the 24-sector smoke test. The local Release on ports 5081 and 5080 is Runout. The [manifest](../game/verification/arda-worlds/runout/release.json) records server source and assembly hashes. All map revisions and web assets match Tiller. Comparing the sector list alone cannot identify this change.

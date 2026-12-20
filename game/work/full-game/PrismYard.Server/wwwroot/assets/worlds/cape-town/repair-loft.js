@@ -293,9 +293,22 @@ function marketPrints(m){
   const height=x=>1.405+(-14.2-x)/3;
   function cloth(x){
     const p=sign(x,height(x));
-    const cut=(color,w,h,c,d)=>p.patch(color,[
-      [-w+c,-h,d],[w-c,-h,d],[w,-h+c,d],[w,h-c,d],[w-c,h,d],[-w+c,h,d],[-w,h-c,d],[-w,-h+c,d]
-    ]);
+    function cut(color,w,h,c,d){
+      const rim=[
+        [-w+c,-h,d],[w-c,-h,d],[w,-h+c,d],[w,h-c,d],[w-c,h,d],[-w+c,h,d],[-w,h-c,d],[-w,-h+c,d]
+      ];
+      if(d===3){
+        p.patch(color,rim);
+        return;
+      }
+      // The top cloth covers a common window in the three lower layers.
+      // Retain a wide overlap for oblique views from either ramp.
+      const hole=[[-.417,-.315,d],[.417,-.315,d],[.417,.315,d],[-.417,.315,d]];
+      for(let i=0;i<4;i++){
+        const next=(i+1)%4;
+        p.patch(color,[rim[2*i],rim[2*i+1],rim[2*next],hole[next],hole[i]]);
+      }
+    }
     cut(navy,.529,.431,.087,0);
     cut(gold,.510,.412,.079,1);
     cut(teal,.497,.399,.072,2);
