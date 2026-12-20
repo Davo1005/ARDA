@@ -27,6 +27,45 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Skiff checks
+
+For normal play see the [player handoff](START-HERE.md). For comparison use [two builds](#pinwheel-checks), Wellmark (`341ebe0c`) at `.local-check/old` and Skiff at `.local-check/review`, with separate test databases. Use the [Glint prerequisites](#glint-checks), .NET 10 SDK, Node, Chrome, Python, Playwright, Pillow and NumPy. Run these PowerShell commands from the repository root.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$out = '.local-check/skiff-review'
+$proof = 'game/verification/arda-worlds/skiff'
+New-Item -ItemType Directory -Force $out | Out-Null
+python -B -X utf8 game/qa/skiff_tour_check.py $old $new "$out/story"
+python -B -X utf8 game/qa/skiff_film.py $new "$out/replay"
+python -B -X utf8 game/qa/tideprint_tour_check.py $new "$out/original"
+python -B -X utf8 game/qa/station_walk_check.py $new --world saffron-tideworks --channel chrome --evidence "$out/walk"
+python -B -X utf8 game/qa/saffron_vane_check.py $old $new "$out/fixtures" --retained
+python -B -X utf8 game/qa/frontline_cover_tour_check.py $new $old "$out/retained" --retained --renderer-only saffron-tideworks
+python -B -X utf8 game/qa/glint_atlas_check.py $new "$proof/atlas.json" "$out/atlas"
+foreach ($phase in 'before','after') {
+    $pub = if ($phase -eq 'before') { (Resolve-Path .local-check/old).Path } else { (Resolve-Path .local-check/review).Path }
+    $label = if ($phase -eq 'before') { 'Wellmark' } else { 'Skiff' }
+    $url = if ($phase -eq 'before') { $old } else { $new }
+    python -B -X utf8 game/qa/ParallaxArrivals/run.py $phase $pub $out $label --world saffron
+    dotnet build game/qa/skiff_arrivals.csproj -c Release --artifacts-path "$out/obj-$phase" -o "$out/bin-$phase" "-p:GameDir=$pub"
+    dotnet "$out/bin-$phase/BotNavigationChecks.dll" $pub "$out/$phase-native.json"
+    node game/qa/skiff_arrivals.mjs $pub $out $phase
+    python -B -X utf8 game/qa/tideprint_visibility.py $old $new .local-check/old .local-check/review "$out/sealed" "$out/motion" --stage $phase
+    $base = @()
+    if ($phase -eq 'after') { $base = @('--compare',"$out/colour/before") }
+    python -B -X utf8 game/qa/skiff_readability.py $url "$out/sealed/$phase-saffron-readability.json" "$out/colour/$phase" @base
+    python -B -X utf8 game/qa/skiff_readability.py $url "$out/sealed/$phase-saffron-readability.json" "$out/colour/$phase" @base --occlusion
+}
+python -B -X utf8 game/qa/skiff_arrivals.py $out
+python -B -X utf8 game/qa/skiff_profile.py $new "$out/sealed/after-saffron-readability.json" "$out/small.json"
+python -B -X utf8 game/qa/sidelight_timings.py $old $new "$out/inspection.json" --tideprint
+python -B -X utf8 game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$out/match" --world saffron-tideworks --output "$out/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape "$proof/saffron-tideworks.json.gz" --capture-proof game/verification/arda-worlds/brinefall/performance.json --focus-frame 62 --focus-frame 64 --focus-frame 66 --focus-frame 76 --focus-frame 77 --focus-frame 78
+```
+
+Run the last three commands after other captures finish. In the cover check, `--renderer-only` requires a new map revision and the exact prior image. The locker and kiln checks now also compare panel alignment in this mode. Keep [the small-screen measurements](../game/verification/arda-worlds/skiff/README.md#visibility) distinct from physical device tests. Use [Skiff](../game/verification/arda-worlds/skiff/atlas.json) as the next atlas baseline.
+
 ### Wellmark checks
 
 See the [player handoff](START-HERE.md) for play on a new computer. To repeat the comparison from the repo root follow [the two-build setup](#pinwheel-checks) with Sunshower (`173b4335`) in `.local-check/old` and Wellmark in `.local-check/review`. Use .NET 10 SDK, Node, Chrome and [the Glint prerequisites](#glint-checks) including Python, Playwright and Pillow. Give each loopback server its own test databases. Start them from the corresponding published folders. PowerShell commands follow.

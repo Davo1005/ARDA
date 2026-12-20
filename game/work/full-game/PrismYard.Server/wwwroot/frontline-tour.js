@@ -1765,6 +1765,26 @@ export function scallopStory(){
     choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
 }
 
+export function skiffStory(){
+  const coast={x:12,y:0,z:-12,yaw:0};
+  const stop=(name,stage,slot,text)=>({...coast,name,skiff:stage,slot,arrivalClue:name+" · "+text});
+  const back={label:"Again",step:0},retry={label:"Retry",step:0};
+  const shutter={label:"Shutter",step:5},sail={label:"Sail",step:6};
+  return {start:"Deliver case",views:[
+    stop("Clinic run","cargo",null,"Find the case with two white stripes. Tap it or press 1–3."),
+    stop("Wrong case","wrong",0,"One stripe. The clinic needs the case with two."),
+    stop("On board","loaded",1,"The AI watches the channel. What will hide the boat?"),
+    stop("Wrong case","wrong",2,"Three stripes. Look for two white bands."),
+    stop("Spotted","caught",1,"The scanner shut the gate. Block its view first."),
+    stop("Clear water","screen",1,"The shutter covers the eye. Take the case to the clinic."),
+    stop("Clinic dock","delivered",1,"The medics have their supplies. Save a postcard of the crossing.")
+  ],choices:[
+    [{label:"Left",step:1},{label:"Middle",step:2},{label:"Right",step:3}],
+    [retry],[shutter,{label:"Sail",step:4}],[retry],
+    [shutter,{label:"Retry",step:2}],[sail,back],[{label:"Replay",step:6},back]
+  ]};
+}
+
 // The paper survey can also be reached directly from the end of Find the well.
 export function wellmarkStory(){
   const sheet={x:6.6,y:0,z:19.25,yaw:0};

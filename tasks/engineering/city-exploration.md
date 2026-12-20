@@ -1362,12 +1362,20 @@ In the [moving test](../../game/verification/arda-worlds/sunshower/motion/sunsho
 
 [Tests](../../game/verification/arda-worlds/wellmark/README.md) cover direct selection, both mistakes, the old story, return, postcards and the five-stop walk. The archival desktop test reproduced the slower Brinefold p95. The new comparison separates inspection and swivel costs across three quality levels. Physical handset work continues under SALT-HANDSET.
 
+### SAFFRON-DELIVERY and SAFFRON-READABILITY desktop · Skiff
+
+In **Deliver case**, put the two-stripe case on the boat, close the shutter and sail to the clinic. [Watch the crossing](../../game/verification/arda-worlds/skiff/replay/crossing.webp). Both entry points, two wrong cases, scanner interception, replay, reduced motion, the original puzzle and Salt walk passed.
+
+The [paired tests](../../game/verification/arda-worlds/skiff/README.md) found the same 25 colour gains, 34 C8 controls, 44 blocked controls and ten misses on both releases. Only three of the 25 gains include body pixels. In motion A5 hides C5 in the five standing views at +350 mm. The locker and ramp comparison retains 34,248 paired visibility readings. Physical-device checks continue under SAFFRON-HANDSET.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SAFFRON-READABILITY | Rendering · Gameplay QA | Recheck the [ten remaining A7 → C5 misses](../../game/verification/arda-worlds/loomlight/colour-a7-c5.png). Preserve colour on the 25 recovered hits, all 34 C8 controls and the 44 blocked controls. Compare moving silhouettes and frame times on a physical handset in both Tideworks and Library before any change to the default. |
-| SAFFRON-DELIVERY | Environment art · Explore | After **Free the case**, let the medics reroute the two-stripe crate past the AI scanner and show it arriving at the clinic. Preserve the original puzzle and conveyor. Allow direct entry, replay, keyboard, touch and reduced motion. Check both ramps and the locker from the same cameras. |
+| CINDER-BODY | Rendering · Gameplay QA | Follow the [Cinder Library control](../../game/verification/arda-worlds/skiff/README.md#visibility) from A7 to C5. Sample both stances through the opening around aim 14. Compare native damage, held gear, body colour and displayed movement with smoothing off and on. Keep the library cases and the default setting. |
+| CINDER-SIGNAL | Explore · Environment art | After **Find book five**, let the binders send the schedule past the AI using the paper moth and the patched window. Keep the existing story and Key walk, both entrances, replay, touch, keyboard and reduced motion. Compare the same windows and shelves at both zooms. |
+| SAFFRON-ENDS | Level art · Gameplay QA | Inspect the [six blocked traces](../../game/verification/arda-worlds/skiff/native/after-saffron-readability-summary.json) at the edges of 19 and 20. Mark the relevant pieces of cover only if all 90 successful probes remain clear. Check A5 separately at +350 mm, both ramps, locker and the 44 blocked controls. Preserve all server dimensions. |
+| SAFFRON-HANDSET | Rendering · QA | On a physical handset compare [Skiff and Library](../../game/verification/arda-worlds/skiff/README.md#performance) with smoothing off and on. Log device, heat, renderer and timing. Check recognition separately from colour changes. Keep the default off. |
 | SALT-BRAKING | Gameplay QA | Compare [releasing A2 and holding its exact position](../../game/verification/arda-worlds/wellmark/README.md#movement) around tick 239. Check C7 before C5 at 310–314 with the full roster and held equipment in view. Keep room damage and routes unchanged. |
 | SALT-HANDSET | Rendering · QA | Repeat the [six Salt Archive cameras and drawer sweeps](../../game/verification/arda-worlds/wellmark/README.md#performance) on a physical handset. Record tier, device, heat and order. Verify that the three marks and the water are legible on the real screen. |
 | GARDENS-PEEK | Gameplay QA · Rendering | Reverse A7 and C6 around the [nursery corner](../../game/verification/arda-worlds/sunshower/README.md). Try the opposite step and the local weapon in view. Separate first damage from first body and first recognisable colour. Keep the 16-seat controls, motion blend and cover dimensions. |

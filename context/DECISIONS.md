@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Skiff · Clinic delivery at Saffron Tideworks
+
+**Deliver case** opens independently or after **Free the case**. The crane, cargo, AI eye, shutter, boat and clinic are a working model in Explore. The model is absent from live rounds. Keep the paper survey and flower controls available on their own maps. The narrow layout keeps all three cases together.
+
+Leave small-screen smoothing off by default. [The paired measurements](../game/verification/arda-worlds/skiff/README.md#visibility) distinguish ordinary colour, held equipment, visible body, remote interpolation and actual room damage. In 22 of the 25 recovered stationary samples only equipment appeared. The Cinder Library control also shows equipment alone. Test recognition on a physical handset before reconsidering the default. Use [this atlas](../game/verification/arda-worlds/skiff/atlas.json) as the next baseline.
+
 ### Wellmark · Put the well back on the survey
 
 The AI survey conceals the village well. In **Mark well** the player can follow the rust channel and restore it. Keep the sheet local to the Explore story. Its animated relief, water and input have no active-round geometry, sound or account dependencies. The original **Find the well** still ends at Core Gallery with both exit choices.

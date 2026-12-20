@@ -542,6 +542,17 @@ dialog dd{margin:0;font-size:14px}
     line-height: 1.15;
     padding-block: 4px;
   }
+  /* Fit all three case buttons in one row above the boat at phone widths. */
+  .inspect-toolbar:has(.story-actions[data-skiff]) { column-gap: 4px; }
+  .inspect-toolbar:has(.story-actions[data-skiff]) > :is(#inspect-scenic,#inspect-frontline) {
+    white-space: normal;
+    max-width: 22%;
+    line-height: 1.15;
+    padding: 3px;
+  }
+  .inspect-toolbar:has(.story-actions[data-skiff]) > :is(#inspect-postcard,#journal-toggle,#inspect-close) {
+    padding-inline: 2px;
+  }
   /* Keep paired clues together and preserve 44 px touch targets. */
   .story-actions:has(#inspect-story-other:not([hidden])) button { min-width: 44px; padding-inline: 5px; }
   /* Leave a full row for a follow-up invitation beside both choices. */

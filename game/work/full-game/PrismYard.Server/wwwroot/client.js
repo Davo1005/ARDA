@@ -89,7 +89,7 @@ let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
 import {eyeHeight} from "./movement-stance.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -446,6 +446,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const trail=world==="yerevan" ? waymarkStory() :
       world==="cape-town" ? breaklineStory() :
       world==="lisbon" ? wickglassStory() :
+      world==="saffron-tideworks" ? skiffStory() :
       world==="salt-archive" ? wellmarkStory() :
       world==="rain-gardens" ? afterrainStory() :
       world==="opal-viaduct" ? kitewireStory() : null;
@@ -485,6 +486,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else delete badge.dataset.stage;
       }
       const dial=progress?.departure?.destination;
+      storyButtons[0].parentElement.toggleAttribute("data-skiff",!!dial?.skiff);
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
         element("inspect-sun").querySelector(".sun-ray").setAttribute("transform","rotate("+degrees+" 32 31)");
@@ -524,14 +526,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       setMagnification(false);
     }
     const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
-    let flowerView=null,surveyView=null;
-    function surveySite(point){
+    let flowerView=null,choiceView=null;
+    function choiceSite(point){
       const rect=inspectionView.getBoundingClientRect();
       const focal=Math.min(rect.width*.77,rect.height*1.25)*(inspectionArena.exploreMagnified?2:1);
       const x=point.clientX-rect.left-rect.width/2,y=point.clientY-rect.top-rect.height/2;
-      const view=surveyView,s=Math.sin(view.yaw),c=Math.cos(view.yaw);
+      const {view,sites}=choiceView,s=Math.sin(view.yaw),c=Math.cos(view.yaw);
       let closest=Infinity,picked=-1;
-      for(const [slot,[u,v,w]] of inspectionArena.scene.wellSites.entries()){
+      for(const [slot,[u,v,w]] of sites.entries()){
         const dx=u-view.x,dz=w-view.z,depth=dx*s+dz*c;
         if(depth<=0)continue;
         const scale=focal/depth;
@@ -544,8 +546,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       return picked;
     }
     current.pickDetail=choice=>{
-      if(surveyView && current.ready && current.frontline?.departure?.destination?.survey==="map"){
-        const slot=typeof choice==="number" ? choice : surveySite(choice);
+      if(choiceView && current.ready && choiceView.stop===current.frontline?.departure?.destination){
+        const slot=typeof choice==="number" ? choice : choiceSite(choice);
         if(slot<0 || slot>=storyButtons.length)return false;
         storyButtons[slot].click();
         return true;
@@ -572,7 +574,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       return true;
     };
     function renderPose(pose,now) {
-      flowerView=surveyView=null;
+      flowerView=choiceView=null;
       current.exhibitSwitch?.update(pose);
       // Frame the overhead lettering or the low plates at 2× without changing
       // the visitor's footing, saved route camera or stance.
@@ -591,11 +593,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         view={...view,[signal]:{stage:detail[signal],still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
       }
-      if(detail?.survey){
-        view={...view,survey:{stage:detail.survey,slot:detail.slot,still:motionPreference.matches,
+      if(detail?.survey || detail?.skiff){
+        const key=detail.skiff ? "skiff" : "survey";
+        view={...view,[key]:{stage:detail[key],slot:detail.slot,still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
-        if(detail.survey==="map" && pose.x===detail.x && pose.z===detail.z)
-          surveyView=view;
+        if((detail.survey==="map" || detail.skiff==="cargo") && pose.x===detail.x && pose.z===detail.z){
+          const sites=detail.skiff ? inspectionArena.scene.skiffSites : inspectionArena.scene.wellSites;
+          choiceView={view,sites,stop:detail};
+        }
       }
       if(detail?.pollinate){
         const trip=current.frontline.departure;

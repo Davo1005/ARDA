@@ -119,8 +119,10 @@ def main():
                 if key != args.repainted:
                     assert old['jpeg'] == new['jpeg'], key
             if key in ('saffron-tideworks', 'kiln-arcade'):
-                if key == args.repainted:
-                    assert pages[0].evaluate(COVER) == current.evaluate(COVER)
+                # Both modes require a new revision. The check above already
+                # requires identical image bytes for renderer-only changes.
+                if key == args.repainted or key in shared:
+                    assert pages[0].evaluate(COVER) == current.evaluate(COVER), key
                     row['pictureChanged'] = old['jpeg'] != new['jpeg']
                 elif args.retained:
                     assert new['revision'] == old['revision'] and new['jpeg'] == old['jpeg']

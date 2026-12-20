@@ -1,0 +1,6243 @@
+{
+  "world": "saffron-tideworks",
+  "models": [
+    "fitter",
+    "signal",
+    "wayfinder"
+  ],
+  "method": "Focal fixture: fire once along the exact centre between cyan 7 and amber 6 in both directions, all nine shooter/target model pairings, all four stances, and fourteen standing fitters. Uniform fixture: three fully occupied 8v8 rosters (one per model), all 128 opposing seat directions, four shooter/target stance combinations, and 17 horizontal offsets per direction. Nonparticipants stand. Every aim fires an accepted default M4A4 shot at stationary spawn positions. The victim is the player whose health or armor fell.",
+  "offsetMetres": "Signed offset index times 0.054 metres; yaw is centre yaw plus atan2(offset, horizontal range). Focal yaw and elevation are in radians.",
+  "comparisonRule": "Reject any new damaging fixture/pose/offset/victim combination or any candidate centre shot that damages an occupant. Focal and uniform centre shots are independent fixtures.",
+  "limits": "Static starts and sampled aim angles. Uniform sweeps do not enumerate all mixed-model rosters or intervening stances.",
+  "before": {
+    "revision": "e04b329983b5ec3ebca06b4fc2b225734f0ae6cb69e11c3cdde259b3530d1750",
+    "serverSha256": "80b09dee7ba7241d43bdbd5a99b6fd4fc200199390fa11eb528a21d41e50a5c6",
+    "focalShots": 72,
+    "sweepShots": 26112,
+    "acceptedShots": 26184,
+    "damagingShots": 336,
+    "interceptions": 0,
+    "centreHitsByDirection": {
+      "c7": 0,
+      "a6": 0
+    },
+    "uniformSweep": [
+      {
+        "model": "fitter",
+        "shots": 8704,
+        "intendedHits": 112,
+        "interceptions": 0,
+        "centreHits": 0
+      },
+      {
+        "model": "signal",
+        "shots": 8704,
+        "intendedHits": 112,
+        "interceptions": 0,
+        "centreHits": 0
+      },
+      {
+        "model": "wayfinder",
+        "shots": 8704,
+        "intendedHits": 112,
+        "interceptions": 0,
+        "centreHits": 0
+      }
+    ],
+    "focal": [
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 17.828706892816275,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.243654335020924,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.009891262241531447,
+        "torsoVisible": false,
+        "solidMetres": 17.28844304757942,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.009608672399159982,
+        "torsoVisible": false,
+        "solidMetres": 17.303424367378014,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.212176028622657,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.011586766540506822,
+        "torsoVisible": false,
+        "solidMetres": 17.26003193973097,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.011869344376719057,
+        "torsoVisible": false,
+        "solidMetres": 17.27604310108508,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.62819148479439,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.67285090686635,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.68779073742806,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.011586766540506822,
+        "torsoVisible": false,
+        "solidMetres": 17.290527610707972,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.33532172368908,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.010456437141706958,
+        "torsoVisible": false,
+        "solidMetres": 17.350304715671523,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.009891262241531447,
+        "torsoVisible": false,
+        "solidMetres": 17.26241963045847,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.310282161781366,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.011021605361672576,
+        "torsoVisible": false,
+        "solidMetres": 17.326295373771917,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.67829501250885,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.722969017006644,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.737913582705488,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.011869344376719057,
+        "torsoVisible": false,
+        "solidMetres": 17.30609825134067,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.011021605361672576,
+        "torsoVisible": false,
+        "solidMetres": 17.350894019031806,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.3658775199118,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.009608672399159982,
+        "torsoVisible": false,
+        "solidMetres": 17.279105811301427,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.010456437141706958,
+        "torsoVisible": false,
+        "solidMetres": 17.326970370335502,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.342984206167603,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.694936753623974,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.73961544252752,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.754561527744062,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": -0.009891262241531447,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": -0.009608672399159982,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0.011586766540506822,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.011869344376719057,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": 0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": 0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": -0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.011586766540506822,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": -0.010456437141706958,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": 0.009891262241531447,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.011021605361672576,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": 0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": -0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": -0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.011869344376719057,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": -0.011021605361672576,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": 0.009608672399159982,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0.010456437141706958,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": -0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      }
+    ],
+    "damage": [
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      }
+    ]
+  },
+  "after": {
+    "revision": "22f5318a58d60e0eca0b61ef41633e50d54f26ef4c176efe0a448ba59383b2ed",
+    "serverSha256": "a10082d0bbd94b3f98fb4e14c62ed611679030e7be67d32d9a6961d9315ab394",
+    "focalShots": 72,
+    "sweepShots": 26112,
+    "acceptedShots": 26184,
+    "damagingShots": 336,
+    "interceptions": 0,
+    "centreHitsByDirection": {
+      "c7": 0,
+      "a6": 0
+    },
+    "uniformSweep": [
+      {
+        "model": "fitter",
+        "shots": 8704,
+        "intendedHits": 112,
+        "interceptions": 0,
+        "centreHits": 0
+      },
+      {
+        "model": "signal",
+        "shots": 8704,
+        "intendedHits": 112,
+        "interceptions": 0,
+        "centreHits": 0
+      },
+      {
+        "model": "wayfinder",
+        "shots": 8704,
+        "intendedHits": 112,
+        "interceptions": 0,
+        "centreHits": 0
+      }
+    ],
+    "focal": [
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 17.828706892816275,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.243654335020924,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.009891262241531447,
+        "torsoVisible": false,
+        "solidMetres": 17.28844304757942,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.009608672399159982,
+        "torsoVisible": false,
+        "solidMetres": 17.303424367378014,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.212176028622657,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.011586766540506822,
+        "torsoVisible": false,
+        "solidMetres": 17.26003193973097,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.011869344376719057,
+        "torsoVisible": false,
+        "solidMetres": 17.27604310108508,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.62819148479439,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.67285090686635,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.68779073742806,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.011586766540506822,
+        "torsoVisible": false,
+        "solidMetres": 17.290527610707972,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.33532172368908,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.010456437141706958,
+        "torsoVisible": false,
+        "solidMetres": 17.350304715671523,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.009891262241531447,
+        "torsoVisible": false,
+        "solidMetres": 17.26241963045847,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.310282161781366,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.011021605361672576,
+        "torsoVisible": false,
+        "solidMetres": 17.326295373771917,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.67829501250885,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.722969017006644,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.737913582705488,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 17.86191953230946,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.011869344376719057,
+        "torsoVisible": false,
+        "solidMetres": 17.30609825134067,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.011021605361672576,
+        "torsoVisible": false,
+        "solidMetres": 17.350894019031806,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.3658775199118,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.21,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.009608672399159982,
+        "torsoVisible": false,
+        "solidMetres": 17.279105811301427,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.24,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.010456437141706958,
+        "torsoVisible": false,
+        "solidMetres": 17.326970370335502,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.25,
+        "yaw": 0.8253768505207384,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 17.342984206167603,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.83,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.694936753623974,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.86,
+        "yaw": 0.8253768505207384,
+        "elevation": -0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.73961544252752,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "c7",
+          "target": "a6",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.87,
+        "yaw": 0.8253768505207384,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.754561527744062,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.21,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": -0.009891262241531447,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.21,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": -0.009608672399159982,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0.011586766540506822,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.83,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.011869344376719057,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": 0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "fitter",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.83,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": 0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": -0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.24,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.011586766540506822,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.24,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": -0.010456437141706958,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": 0.009891262241531447,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.86,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.011021605361672576,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.0008478499252574442,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "signal",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.86,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": 0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": -0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": -0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "shooterY": 1.25,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.011869344376719057,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": -0.011021605361672576,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "shooterY": 1.25,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": -0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.21,
+        "yaw": -2.316215803069055,
+        "elevation": 0.009608672399159982,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.24,
+        "yaw": -2.316215803069055,
+        "elevation": 0.010456437141706958,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "shooterY": 0.87,
+        "targetY": 1.25,
+        "yaw": -2.316215803069055,
+        "elevation": 0.010739022109274212,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.83,
+        "yaw": -2.316215803069055,
+        "elevation": -0.001130466356326795,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.86,
+        "yaw": -2.316215803069055,
+        "elevation": -0.00028261670194770484,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      },
+      {
+        "pose": {
+          "shooter": "a6",
+          "target": "c7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "shooterY": 0.87,
+        "targetY": 0.87,
+        "yaw": -2.316215803069055,
+        "elevation": 0,
+        "torsoVisible": false,
+        "solidMetres": 16.866188399016274,
+        "victim": null
+      }
+    ],
+    "damage": [
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a2",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a2",
+        "offsetIndices": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "c8",
+          "target": "a7",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "a7",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a1",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          3,
+          4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a2",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a3",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a5",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c5",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c5",
+        "offsetIndices": [
+          7,
+          8
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a7",
+          "target": "c8",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c8",
+        "offsetIndices": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "fitter",
+          "targetModel": "fitter",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "signal",
+          "targetModel": "signal",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": false,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": false
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      },
+      {
+        "fixture": "uniform",
+        "pose": {
+          "shooter": "a8",
+          "target": "c4",
+          "shooterModel": "wayfinder",
+          "targetModel": "wayfinder",
+          "shooterCrouched": true,
+          "targetCrouched": true
+        },
+        "victim": "c4",
+        "offsetIndices": [
+          6
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "passed": true,
+    "newlyDamagingSamples": 0,
+    "newDamage": [],
+    "damagingCentreSamples": 0,
+    "centreDamage": []
+  }
+}

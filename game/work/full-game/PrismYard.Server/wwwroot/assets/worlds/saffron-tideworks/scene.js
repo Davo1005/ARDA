@@ -1,3 +1,4 @@
+import {withSkiff} from "./skiff.js";
 import {withTideprint} from "./tideprint.js";
 import {withBrinefall} from "./brinefall.js";
 import {telltale} from "./telltale.js";
@@ -34,4 +35,4 @@ const saltPans={...originalScene,telltale,
     arrivalClue:"Cross the drying pans and look west from the deck for the sluice gates."}
 };
 const equipped=withHandHoist(addPanDial(withLandmark(addSaltGradingShed(saltPans,plan))));
-export const worldScene=withTideprint(withBrinefall(equipped,plan),plan);
+export const worldScene=withSkiff(withTideprint(withBrinefall(equipped,plan),plan));
