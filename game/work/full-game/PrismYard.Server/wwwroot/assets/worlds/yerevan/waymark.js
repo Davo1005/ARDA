@@ -1,3 +1,4 @@
+import {platformInlay} from "./platform-inlay.js";
 import {mesh,instance,box} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 import lines from "../../frontlines.json" with {type:"json"};
@@ -164,5 +165,7 @@ export function withWaymarks(scene){
   badge(m,platform,-1,p=>portrait(p,true));
   badge(m,luggage,1,p=>portrait(p,false));
   badge(m,points,-1,refuge);
-  return {...scene,meshes:[...scene.meshes,m],instances:[...scene.instances,instance(m.id,0,0,0)]};
+  const guide=platformInlay(points);
+  return {...scene,meshes:[...scene.meshes,m,guide],
+    instances:[...scene.instances,instance(m.id,0,0,0),instance(guide.id,0,0,0)]};
 }

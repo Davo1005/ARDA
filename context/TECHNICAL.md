@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Brassline checks
+
+[Rosevault platform](../game/verification/arda-worlds/brassline/README.md) adds one decorative mesh through `withWaymarks`. Compute the centreline from cover entry 8, 0.915 m west of the cabinet face. Lay the floor at y 0.002 and print the upper compass over the west panel. Both use ordered decal faces. Keep them out of the depth buffer and the foot surface lookup. Compare the [60 platform pairs](../game/verification/arda-worlds/brassline/checks/README.md) before changing either renderer.
+
+For the [manual turn](../game/verification/arda-worlds/brassline/routes/README.md) move from (−2, 12) via (−2.44, 13.2) and (−2.44, 15) to (−2, 17). The x −1.975 tangent passes. One millimetre farther east stops. Preserve the original 48 platform trials and check the new 7,456 offset samples separately. The [shot traces](../game/verification/arda-worlds/brassline/edges/README.md) include all sixteen seats. Recheck `relay/5/cyan` at the west jamb and cover 90 from both sides in Coil Market before moving trim.
+
 ### Claywing checks
 
 [Rosevault](../game/verification/arda-worlds/claywing/README.md) attaches three decorative meshes to the existing yard when the plinths, curb and gates are present. Inner ground sits below the old flags. The outer rise ends at z 92. A test base ending at z 129 changed the shadow footprint and all three current sector photos. The [final light and extent](../game/verification/arda-worlds/claywing/platform/survey.json) match the baseline exactly. Keep this check on future background work. All 144 atlas photos match. The new revision is in the [atlas ledger](../game/verification/arda-worlds/claywing/atlas.json).

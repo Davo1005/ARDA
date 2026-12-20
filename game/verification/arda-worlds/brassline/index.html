@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Կառամատույցի ոսկե գիծը · Rosevault · ARDA</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#0e201f;--sea:#18312f;--paper:#fff3d6;--mint:#a0d7c4;--copper:#f5bd72;--line:#395651}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1320px;margin:auto;padding:19px clamp(13px,3vw,45px) 32px}
+header,footer,.row,nav,.options,.box,.bar,figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.bar,figcaption{justify-content:space-between}
+header{border-block:1px solid var(--line);padding:10px 0;font:600 14px/1.5 Consolas,monospace;letter-spacing:2px;color:var(--mint)}
+.mark{display:flex;align-items:center;gap:8px;color:var(--copper)}
+.mark i{display:block;width:11px;height:3px;transform:skew(-36deg);background:currentColor}
+.mark i:nth-child(2),.mark i:nth-child(4){width:20px}
+.mark i:nth-child(3){width:22px;height:22px;transform:none;clip-path:polygon(50% 0,58% 33%,84% 16%,67% 42%,100% 50%,67% 58%,84% 84%,58% 67%,50% 100%,42% 67%,16% 84%,33% 58%,0% 50%,33% 42%,16% 16%,42% 33%)}
+.mark i:nth-child(n+4){transform:skew(36deg)}
+h1{font:600 clamp(29px,3.4vw,49px)/1.2 Georgia,serif;letter-spacing:-.9px;margin:17px 0}
+h2{font-size:23px;line-height:1.3;margin:5px 0 12px}
+.counter{font:700 22px/1.5 Consolas,monospace;color:var(--copper)}
+article{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(258px,1fr);gap:20px;align-items:start}
+figure{min-width:0;margin:0}
+.photo{position:relative;isolation:isolate;border-radius:5px;overflow:hidden;background:#13282b;aspect-ratio:16/9;--split:0%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#edge{position:absolute;top:0;bottom:0;left:var(--split);width:3px;background:#fff4cd;box-shadow:0 0 7px #0009}
+#edge[hidden]{display:none}
+figcaption{gap:7px;padding-top:12px}
+input{margin:0;flex:1;min-width:40px;accent-color:var(--copper);cursor:ew-resize;height:34px}
+aside{padding:20px 20px 18px;border-top:3px solid var(--copper);background:var(--sea);border-radius:5px}
+p{margin:0 0 14px}aside p{min-height:98px}
+.kicker,small{font-size:14px;color:var(--mint)}
+button{color:inherit;background:transparent;font:600 15px/1.35 "Segoe UI",Arial,sans-serif;border:1px solid var(--line);border-radius:5px;min-height:43px;cursor:pointer;padding:7px 12px}
+button:hover{border-color:var(--mint)}
+button[aria-pressed=true]{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.box{gap:5px;display:grid;grid-template-columns:1fr 1fr;width:100%}
+.options{gap:8px;padding-block:15px;border-top:1px solid var(--line)}
+.options button{padding-inline:3px;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:20px 0 16px}
+nav button{display:grid;grid-template-rows:auto 1fr;justify-items:stretch;text-align:left;padding:0;overflow:hidden;background:var(--sea)}
+nav button img{width:100%;aspect-ratio:16/9;display:block}
+nav button span{display:block;padding:9px 7px;font-size:14px;line-height:1.35}
+nav button[aria-pressed=true]{color:var(--ink);background:var(--copper);border-color:var(--copper)}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+a{color:var(--mint);text-underline-offset:4px;font-size:15px}
+@media(max-width:930px){
+article{grid-template-columns:1fr;gap:13px}aside{padding:14px 17px}aside p{min-height:0}.options{display:grid;grid-template-columns:repeat(3,1fr)}
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button span{font-size:14px}
+}
+@media(max-width:610px){
+main{padding:12px}.row{gap:4px}.counter{font-size:17px}header{font-size:12px}
+.options{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+h1{font-size:26px;margin:13px 0}h2{font-size:20px}.mark{display:none}button{padding:5px 9px}aside{padding:13px}
+}
+.guide{display:grid;grid-template-columns:minmax(240px,420px) minmax(0,1fr);gap:clamp(14px,3vw,42px);align-items:center;border-top:1px solid var(--line);padding-top:23px;margin-top:23px}
+#plan{width:100%;background:var(--sea);border-radius:5px}
+#steps{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#distance{font-size:20px;font-weight:600;display:block;color:var(--copper);margin-top:8px}
+#lane{width:100%;margin:8px 0}
+#plan text{fill:var(--paper);font-size:15px;text-anchor:middle}
+@media(max-width:810px){.guide{grid-template-columns:1fr}#plan{max-width:430px;margin:auto}}
+</style>
+<main>
+<header><span>ARDA &nbsp;/&nbsp; ROSEVAULT</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>24 &nbsp;/&nbsp; 24</span></header>
+<div class="row"><h1>Կառամատույցի ոսկե գիծը</h1><span class="counter" id="count"></span></div>
+<article>
+<figure>
+<div class="photo" id="photos">
+<img id="after" alt="Նոր տեսարանը"><img id="before" alt="Նախորդ տեսարանը"><div id="edge" hidden></div>
+</div>
+<figcaption>
+<button id="old">Առաջ</button><input id="compare" type="range" min="0" max="100" value="100" aria-label="Համեմատել հին և նոր տեսարանները"><button id="new">Հիմա</button>
+</figcaption>
+</figure>
+<aside>
+<div aria-live="polite"><span id="kicker" class="kicker"></span><h2 id="title"></h2><p id="copy"></p></div>
+<div class="options">
+<div class="box" role="group" aria-label="Դիրք"><button>Կանգնած</button><button>Կքանստած</button></div>
+<div class="box" role="group" aria-label="Խոշորացում"><button>1×</button><button>2×</button></div>
+<div class="box" role="group" aria-label="Պատկերում"><button>WebGL</button><button>Canvas</button></div>
+</div>
+<small>Սահեցրու գիծը՝ նույն տեղից հին ու նոր տեսարանները համեմատելու համար։</small>
+</aside>
+</article>
+<nav aria-label="Երթուղու տեսարանները"></nav>
+<section class="guide" aria-labelledby="pass">
+<svg id="plan" role="img" aria-label="Խաղացողի դիրքն ու պահարանի անկյունը վերևից" viewBox="0 0 420 208">
+<defs><pattern id="tiles" width="50" height="50" patternUnits="userSpaceOnUse"><path stroke="#32504d" d="M0 50V0H50" fill="none"/></pattern></defs>
+<rect width="420" height="208" fill="url(#tiles)"/>
+<path d="M130 0V208" stroke="#537467" stroke-width="43"/>
+<path d="M130 0V208" stroke="#eab977" stroke-width="35"/>
+<path d="M130 0V208" stroke="#28453c" stroke-width="30"/>
+<path d="M120 32l10 -14 10 14m-20 153 10 -14 10 14" stroke="#ffd387" stroke-width="3" fill="none"/>
+<rect x="221.5" y="71.5" width="225" height="65" fill="#813f33"/>
+<path d="M221.5 136.5v-65H420" stroke="#f4ab79" fill="none" stroke-width="2"/>
+<text x="337" y="110">Պահարան</text>
+<path d="M174 0V208" stroke="#b6ddce" stroke-dasharray="4 5"/>
+<g id="person"><circle r="45" fill="#8be0bb" fill-opacity=".4" stroke="#c7ffe0" stroke-width="2"/>
+<path d="M-11 10L0 -14 11 10 0 5Z" fill="#fff3d6"/></g>
+<path id="gap" stroke="#f5bd72" stroke-width="4"/>
+<path d="M305 175h50m-50 -4v8m50 -8v8" fill="none" stroke="#a0d7c4" stroke-width="2"/>
+<text x="330" y="199">50 սմ</text>
+</svg>
+<div class="directions">
+<small>ROSEVAULT &nbsp; / &nbsp; 24</small><h2 id="pass">Որքա՞ն տեղ է մնում կողքից</h2>
+<p>Շրջանը ցույց է տալիս խաղացողի զբաղեցրած տեղը։ Սահեցրու նրան դեպի պահարանը։ Ընդհատ գիծը մեկնակետից ուղիղ ճանապարհն է։ Ոսկեգույն շերտի կենտրոնը 44 սմ ձախ է։</p>
+<div id="steps"><button data-x="-2440">Ոսկե գիծ</button><button data-x="-2000">Ուղիղ</button><button data-x="-1975">Սահման</button><button data-x="-1974">Եվս 1 մմ</button></div>
+<input id="lane" type="range" min="-2905" max="-1890" value="-2440" aria-label="Խաղացողի դիրքը կողային ուղղությամբ">
+<output id="distance" for="lane"></output>
+</div></section>
+<footer><a href="http://127.0.0.1:5081/?world=yerevan">Բացել խաղը ↗</a>
+<a href="README.md">Ստուգման արդյունքները</a><a href="routes/README.md">Երթուղին</a><a href="checks/README.md">Բոլոր 24 աշխարհները</a>
+<a href="edges/README.md">Տեսանելիությունն անկյուններում</a></footer>
+</main>
+<script src="review.js"></script>
+</html>

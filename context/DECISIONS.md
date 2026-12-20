@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Brassline · a second way past the relay
+
+On the Rosevault platform the original walk passes the relay with 25 mm to spare. Keep it for recorded journeys. For manual movement, put the porters' compass on the pavement 440 mm west of that line and above the family portrait on the machine. The marker works in both directions when the guide is hidden. The [interactive diagram](../game/verification/arda-worlds/brassline/index.html) measures lateral clearance at the cabinet.
+
+Keep cover and weapons unchanged. A raised badge hid a few pixels at the relay edge in the first trial. Printing the pattern directly on the metal restored every tested silhouette. Elsewhere, the [room traces](../game/verification/arda-worlds/brassline/edges/README.md) distinguish the edge of a rival's target radius from the visible body, and identify the Coil Market counter that blocks a standing shot. Test the two visual corrections separately.
+
 ### Claywing · a message in fired clay
 
 The [station to yard guide](../game/verification/arda-worlds/claywing/index.html) pairs the clockmaker's bird with a human hand interrupting an AI scan. Leave the unfinished jar bare. Use a gold arrow on the shutter, paired arrows on the terrace and two feather marks in the paving. Keep the three original checkpoints, jar loop, scripted bird flight and both gates.
