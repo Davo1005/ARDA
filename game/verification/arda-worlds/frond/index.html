@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Ջերմոցի արահետը</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--snow:#fffaeb;--amber:#ffcf68;--ice:#79e3d6;--ink:#102421;--border:#3c6056}
+body{margin:0;background:var(--ink);color:var(--snow);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1230px,100%);margin:auto;padding:clamp(.8rem,3vw,2.6rem)}
+header,footer,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header,footer{justify-content:space-between;color:#b7ccd2;font-size:.85rem;padding:0 0 .9rem;border-bottom:1px solid var(--border)}
+header strong{font:bold 15px monospace;letter-spacing:.1em;color:var(--amber);display:flex;gap:.7rem;align-items:center}
+svg{width:46px;height:28px}
+h1{font:500 clamp(1.7rem,4.3vw,3.8rem)/1.15 Georgia,serif;letter-spacing:-.035em;margin:.54em 0}
+nav{margin-bottom:1.25rem}
+button,select{font:inherit;color:inherit;background:#193c35;border:1px solid var(--border);border-radius:5px;padding:.44rem .74rem;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+button:hover,select:hover{border-color:var(--ice)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+section{display:grid;grid-template-columns:minmax(0,3.35fr) minmax(255px,1fr);gap:clamp(1rem,2vw,1.7rem)}
+figure{margin:0}
+#window{position:relative;overflow:hidden;aspect-ratio:16 / 9;background:#1d3847;--cut:0%}
+#window img{display:block;position:absolute;inset:0;width:100%;height:100%}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#rail{background:#fff4bc;position:absolute;top:0;bottom:0;left:var(--cut);width:2px;box-shadow:0 0 5px #0009}
+#rail:after{content:"↔";color:var(--ink);position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff4bc;border-radius:50%;width:36px;line-height:36px;text-align:center}
+#window input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#window:focus-within{outline:3px solid var(--ice)}
+#window label{background:#092030ee;position:absolute;bottom:8px;padding:.18em .68em;font-size:.78rem}
+#left{left:8px}#right{right:8px}
+[hidden]{display:none!important}
+figcaption{padding-top:.9rem;color:#b7ccd2;font-size:.88rem}
+aside{background:#16322c;border-top:3px solid var(--amber);padding:1.2rem;min-width:0}
+small{font:600 .86rem/1.4 monospace;color:var(--amber)}
+h2{font:500 1.55rem/1.25 Georgia,serif;margin:.6rem 0}
+p{color:#d5e3e5;margin:.8rem 0 1rem}
+aside label{color:#b7ccd2;font-size:.87rem}
+select{width:100%;display:block;margin:.4rem 0 .9rem}
+a{color:var(--ice)}footer{border:0;border-top:1px solid var(--border);margin-top:1.2rem;padding:1rem 0}
+@media(max-width:870px){section{grid-template-columns:100%}nav,.bar{gap:.35rem}button{font-size:.88rem;padding:.35rem .55rem}aside{padding:1rem}}
+
+#walk{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:0 0 1rem}
+#walk select{width:auto;max-width:100%;flex:1;min-width:0;margin:0}
+#walk button{min-width:44px}
+#walk #position{width:5ch;min-width:5ch;color:var(--amber);font:600 14px monospace}
+.overlay{border:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}
+#previous{margin-bottom:.2rem}
+aside{padding:1rem 1.15rem}
+#story{margin:.6rem 0 1rem}
+aside small{letter-spacing:.06em}
+#zoom{display:flex;gap:.4rem}
+#zoom button{width:50%}
+.hint{border-top:1px solid var(--border);margin-top:.8rem;padding-top:.8rem;font-size:.9rem;color:#c5d4ce}
+@media(max-width:600px){#walk{gap:.32rem}#walk select{flex-basis:calc(100% - 112px)}#walk #position{display:none}#walk #overview{width:100%}#walk button{font-size:1rem}#walk select{font-size:.9rem;padding:.35rem}#window label{font-size:.66rem}.overlay{font-size:.8rem}#compare{gap:.3rem}}
+</style>
+<main>
+<header><strong>
+<svg viewBox="0 0 54 32" aria-hidden="true" fill="#7de7c3">
+<path d="M24 1h2v30h-2zM22 29 6 22 0 12 18 19zm6 0 16-7 6-10-18 7zM22 18 11 12 7 5l12 5zm6 0 11-6 4-7-12 5z"/>
+<path fill="#ffcf68" d="m25 0 5 5-5 6-5-6z"/></svg>
+ARDA / CLOUDBELL</strong>Ջերմոց &nbsp; · &nbsp; 8 դիտակետ &nbsp; · &nbsp; Frond</header>
+<h1>Պտերների հետքերով</h1>
+<nav id="walk" aria-label="Ջերմոցի դիտակետեր">
+<button id="prev" aria-label="Նախորդ դիտակետ">←</button>
+<span id="position"></span>
+<select id="stop" aria-label="Դիտակետ"></select>
+<button id="next" aria-label="Հաջորդ դիտակետ">→</button>
+<button id="overview">Վերևից</button>
+</nav>
+<section>
+<figure>
+<div id="window">
+<img id="picture" alt="Նոր արահետը">
+<img id="old" alt="Համեմատվող նկարը">
+<span id="rail" hidden></span>
+<label id="left" for="divider" hidden>Մինչև</label><label id="right" for="divider">Հետո</label>
+<input type="range" min="0" max="100" value="0" id="divider" aria-label="Համեմատվող տեսարանի բաժինը">
+</div>
+<figcaption>
+<div class="overlay">
+<div class="bar" id="compare"><button data-cut="100">Մինչև</button><button data-cut="50">Երկուսը</button><button data-cut="0">Հետո</button></div>
+<div id="zoom"><button data-zoom="1">1×</button><button data-zoom="2">2×</button></div>
+</div>
+<div class="hint">Քաշիր բաժանարարը նկարի վրայով։ Սլաքներով կարող ես անցնել կամարից դեպի կենտրոն ու հետ։</div>
+</figcaption>
+</figure>
+<aside>
+<div aria-live="polite"><small id="count"></small><h2></h2><p id="story"></p></div>
+<label for="previous">Համեմատել նոր նշանը</label>
+<select id="previous">
+<option value="before">Երկար պտերի հետ</option>
+<option value="short">Կարճ պտերի հետ</option>
+</select>
+<label for="mode">Պատկերում և չափ</label>
+<select id="mode">
+<option value="webgl-960">WebGL · 960 × 540</option>
+<option value="canvas-960">Canvas · 960 × 540</option>
+<option value="webgl-640">WebGL · 640 × 360</option>
+<option value="webgl-360">WebGL · 360 × 204</option>
+</select>
+<div id="limit" hidden>Փորձնական կադրերը հասանելի են 360 և 640 պիքսել լայնությամբ։</div>
+</aside>
+</section>
+<footer>
+<a href="http://127.0.0.1:5081/?world=cloudbell-conservatory">Բացել տեղական խաղը ↗</a>
+<a href="../fernspring/route.html">Տեսնել շրջադարձի չափումները ↗</a>
+<a href="README.md">Ստուգումներ ↗</a>
+</footer>
+</main>
+<script>
+const stops=[
+ ['far','Դրսի անցուղի','Արևելքից','Խոշորացրու պատկերը։ Շեմից ներս փոքր ոսկեգույն նշան կա։ Դրա հետևի պտերը ցույց է տալիս՝ որտեղ փոխել ուղղությունը։'],
+ ['arch','Կամարի դիմաց','Մուտքը','Ձախ կողմում ջերմոցի պահարանն է։ Նայիր տերևի ոսկեգույն ծայրին։ Այն ուղղված է դեպի հատակի մեծ շեղանկյունը։'],
+ ['inward','Շեմից ներս','Պահարանի կողքով','Մոտիկ տերևն արդեն ոտքերիդ տակ է։ Անցիր պահարանի եզրով մինչև ոսկեգույն շեղանկյունը։'],
+ ['bend','Շրջադարձ','Ոսկեգույն սերմը','Շեղանկյան վրա թեքվիր դեպի սրահի կենտրոնը։ Երկար պտերը տանում է կախովի զանգի տակ։'],
+ ['centre','Կենտրոն','Հետդարձի սկիզբը','Նայիր երկար պտերի երկայնքով։ Ոսկեգույն սերմի մոտ պետք է նորից թեքվել, որ չդիպչես պահարանին։'],
+ ['outward','Դեպի պահարան','Կողային նշանը','Համեմատիր պահարանի կողքի տերևը հատակի նշանի հետ։ Ոսկեգույն ծայրն օգնում է գտնել շրջադարձը։'],
+ ['return','Դեպի ելք','Շեմի նշանը','Շրջադարձից նայիր կամարին։ 1× դիտակետից երևում է ելքի մոտ դրված փոքրիկ սերմը։ Մոտիկ նշանները խոշորացնելիս կարող են դուրս գալ կադրից։'],
+ ['overhead','Վերևից','Երթուղու պատկերը','Աջ կողմում կամարն է, ձախում՝ սրահի կենտրոնը։ Հետևիր երկու պտերներին։ Այս տեսքը չափումների համար է։ Խաղում տեսախցիկը մնում է խաղացողի բարձրության վրա։']
+];
+const get=id=>document.getElementById(id);
+const stop=get('stop'),mode=get('mode'),previous=get('previous'),slider=get('divider');
+let zoom=1,eye=1;
+stops.forEach(([key,name])=>stop.add(new Option(name,key)));
+function compare(){
+ const v=Number(slider.value);
+ get('window').style.setProperty('--cut',v+'%');
+ get('rail').hidden=v===0||v===100;
+ get('left').hidden=v<24;get('right').hidden=v>76;
+ slider.setAttribute('aria-valuetext','Նախորդ պատկերը՝ '+v+'%');
+ document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cut===slider.value));
+}
+function draw(i=stop.selectedIndex){
+ stop.selectedIndex=(i+stops.length)%stops.length;
+ i=stop.selectedIndex;
+ const [key,name,title,caption]=stops[i],plan=key==='overhead',trial=previous.value==='short';
+ if(!plan)eye=i;
+ for(const option of mode.options)option.disabled=trial&&option.value.endsWith('960');
+ if(mode.selectedOptions[0].disabled)mode.value='webgl-640';
+ get('limit').hidden=!trial;
+ get('overview').textContent=plan?'Վերադառնալ':'Վերևից';
+ get('overview').setAttribute('aria-pressed',plan);
+ get('window').style.aspectRatio=mode.value.endsWith('360')?'360 / 204':'16 / 9';
+ get('position').textContent=(i+1)+' / 8';
+ get('count').textContent=plan?'PLAN':i<4?'01 / ԴԵՊԻ ԿԵՆՏՐՈՆ':'02 / ԴԵՊԻ ԵԼՔ';
+ document.querySelector('h2').textContent=title;
+ get('story').textContent=caption;
+ document.querySelectorAll('[data-zoom]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.zoom===zoom));
+ get('left').textContent=trial?'Փորձ':'Մինչև';
+ document.querySelector('[data-cut="100"]').textContent=get('left').textContent;
+ const file='/'+key+'-'+zoom+'x-'+mode.value+'.webp';
+ get('picture').src='photos/after'+file;
+ get('old').src='photos/'+previous.value+file;
+ get('picture').alt=name+' · Նոր տարբերակ';
+ get('old').alt=name+' · '+previous.selectedOptions[0].text;
+ compare();
+}
+get('prev').onclick=()=>draw(stop.selectedIndex-1);
+get('next').onclick=()=>draw(stop.selectedIndex+1);
+get('overview').onclick=()=>draw(stop.value==='overhead'?eye:7);
+for(const b of document.querySelectorAll('[data-cut]'))b.onclick=()=>{slider.value=b.dataset.cut;compare()};
+for(const b of document.querySelectorAll('[data-zoom]'))b.onclick=()=>{zoom=+b.dataset.zoom;draw()};
+slider.oninput=compare;
+mode.onchange=stop.onchange=()=>draw();
+previous.onchange=()=>{slider.value=50;draw()};
+draw(1);
+</script>
+</html>

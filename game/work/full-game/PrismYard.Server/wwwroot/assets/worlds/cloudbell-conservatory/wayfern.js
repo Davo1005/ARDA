@@ -1,6 +1,6 @@
 import {face} from "../../depot/geometry.js";
 
-// Stencil the existing surfaces, including the shadows across the pale tile.
+// Cut the cabinet paint into the case. Set the floor inlay under the original grout.
 // Clip convex ink shapes out of a face in order, preserving its winding and
 // plane. No transparent overlay, offset or additional depth at the cabinet.
 const ink="ptNight",jade="ptTurquoise",mint="ptMint",gold="ptGold",cream="ptIvory";
@@ -22,7 +22,7 @@ function split(poly,a,b){
   }
   return sides;
 }
-function paint(m,f,u,v,marks){
+function paint(m,f,u,v,marks,inlay=0){
   const original=f.indices.map(i=>m.vertices[i]);
   const plane=3-u-v;
   if(!original.every(p=>p[plane]===original[0][plane]))throw Error("Curved paint surface");
@@ -60,13 +60,13 @@ function paint(m,f,u,v,marks){
     });
     if(pts.length<3)return;
     face(m,colour,pts.map(([x,y])=>{
-      const p=original[0].slice();p[u]=x;p[v]=y;
+      const p=original[0].slice();p[u]=x;p[v]=y;p[plane]+=inlay;
       return p;
     }));
   };
-  m.faces.splice(m.faces.indexOf(f),1);
+  if(!inlay)m.faces.splice(m.faces.indexOf(f),1);
   for(const [colour,piece] of patches)put(colour,piece);
-  for(const piece of bare)put(f.material,piece);
+  if(!inlay)for(const piece of bare)put(f.material,piece);
 }
 
 function stencil(){
@@ -97,23 +97,35 @@ function tiles(models){
   for(const [colour,size] of [[cream,.17],[gold,.39],[ink,.54]]){
     stamp(colour,[8-size,3],[8,3+size*1.23],[8+size,3],[8,3-size*1.23]);
   }
-  // A bed label enlarged into a path. The two cut sprays grow out from
-  // the seed at (8,3), one towards the arch, the other towards the bell.
-  for(const side of [-1,1]){
-    const angle=side>0?0:Math.atan2(-3,-8);
-    const c=Math.cos(angle),s=Math.sin(angle);
-    const at=(u,v)=>[8+u*c-v*s,3+u*s+v*c];
-    const end=side>0?3.78:5.85;
-    sprig(.63,end-.78,.42,side>0?4:5,at);
+  // Both amber tips lead inwards, east arch to seed and seed to the bell.
+  // Leave open stone around the seed so the turn reads from either side.
+  const angle=Math.atan2(-3,-8),c=Math.cos(angle),s=Math.sin(angle);
+  const west=(u,v)=>[8+u*c-v*s,3+u*s+v*c];
+  const east=(u,v)=>[10.58-.435*u,3+.92*v];
+  for(const [at,end,pairs] of [[west,5.85,5],[east,3.78,4]]){
+    sprig(.63,end-.78,.42,pairs,at);
     for(const k of [-1,1]){
       stamp(gold,at(.77,k*.52),at(end-.5,k*.52),at(end-.42,k*.484),at(.79,k*.484));
     }
     stamp(ink,at(.21,0),at(.78,-.58),at(end-.41,-.58),at(end,0),at(end-.41,.58),at(.78,.58));
   }
 
-  for(const f of hall.faces.slice()){
-    if(f.material!=="seedTile"&&f.material!=="seedTileShade")continue;
-    paint(hall,f,0,2,marks);
+  // The nursery crew laid a separate brass seed husk on the threshold.
+  // Its open halves echo the paired leaves trailing back to the turn.
+  const arch=(u,v)=>[11.54+u,3+v];
+  stamp(cream,arch(-.22,0),arch(-.02,.091),arch(.16,0),arch(-.02,-.091));
+  for(const k of [-1,1]){
+    stamp(mint,arch(-.25,.041*k),arch(.025,.147*k),arch(.113,.362*k),arch(-.099,.252*k));
+    stamp(jade,arch(.094,.103*k),arch(.266,.053*k),arch(.249,.264*k),arch(.153,.313*k));
+    stamp(gold,arch(-.336,0),arch(.015,.474*k),arch(.087,.499*k),arch(-.238,0));
+  }
+  stamp(ink,arch(-.407,0),arch(.007,-.582),arch(.34,-.337),arch(.34,.337),arch(.007,.582));
+
+  // Splitting the 24 m tile changes interpolated depth at players' feet,
+  // even across the hall. Keep its triangles, grout and shadow faces intact.
+  // Colour sits midway in the existing 6 mm space, below the walking plane.
+  for(const f of base.faces){
+    if(f.material==="seedTile")paint(hall,f,0,2,marks,.003);
   }
 }
 

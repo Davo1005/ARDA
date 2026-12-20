@@ -27,6 +27,19 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Frond checks
+
+Use the [two-build setup](#pinwheel-checks) with Haulback (`726afc13`) at `$oldUrl` and Frond at `$url`. Use distinct profiles. See [browser dependencies](#glint-checks) and add NumPy and Pillow with WebP support. From the checkout root, check the archived photographs, run the offline viewer and capture the three current Cloudbell plates.
+
+```powershell
+$qa = '.local-check/frond-review'
+python -B -X utf8 game/qa/frond_views.py --verify
+python -B -X utf8 game/qa/frond_gallery.py "$qa/gallery"
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/haulback/atlas.json "$qa/atlas" cloudbell-conservatory
+```
+
+Use the [capture instructions](../game/verification/arda-worlds/frond/photos/README.md) for a new comparison. The short trial uses the Haulback package and its intercepted script. The [mask replay](../game/verification/arda-worlds/frond/masks/README.md) compares the new surface with Fernspring and Haulback. Run the [regression suite](../game/verification/arda-worlds/frond/checks/README.md) separately for timing. The [release notes](../game/verification/arda-worlds/frond/README.md) explain the six pressure runs and which photos are included. Keep the comparison page beside its `photos` directory.
+
 ### Haulback checks
 
 Use the [two-build setup](#pinwheel-checks) and the [browser dependencies](#glint-checks). Serve Wayfern (`e79c0cb2`) at `$oldUrl` and Haulback at `$url`. Use a fresh profile for each. The final package uses the landing at segment 6 of 48. The early segment 4 prototype clips the station roof. From the repository root run

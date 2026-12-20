@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Frond · The growers’ turn at Cloudbell
+
+Keep a small brass husk at the threshold and point both amber tips toward the pump. The first tip leads to the seed at (8, 3). The second leads from there to the bell. From the exit the cabinet carries the same pattern. The [matched views](../game/verification/arda-worlds/frond/index.html) show why the very short trial alone was easy to miss in shadow. The closest ground cue falls below the return camera at 2×.
+
+Keep the tile triangles, shadows and floor query intact. The first inlay with the longer tip restored the previous 21 actor edges but introduced nine more differences. Reducing its eastern extent by 36 cm left room for the separate threshold mark. The [silhouette checks](../game/verification/arda-worlds/frond/masks/README.md) cover equipment and movement. Leave the original steering, cabinet, bot paths, pressure controls and sound choices in place.
+
 ### Haulback · Bring the Kestrel passenger home
 
 Keep both original choices at **Check car**. The [third choice](../game/verification/arda-worlds/haulback/index.html) carries the passenger’s short, long, short reply to the brake. A wrong beat leaves the car suspended. The driver closes the survey eye before engaging the drum. The moving cabin uses the original mesh and fittings. Switching back to the ordinary scene restores the complete parked relay. Keep the rescue silent and available only in Explore.
