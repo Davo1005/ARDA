@@ -101,6 +101,15 @@ internal sealed class BotRoute
         return (corner, .5);
     }
 
+    // Allow for travel at the requested pace during the longest update.
+    // When slowing, include the extra distance covered before reaching it.
+    private static double ApproachDistance(Player bot, double forward, double target, double scale)
+    {
+        const double maxStepSeconds = .1;
+        var loss = Math.Max(0, forward - target);
+        return target * maxStepSeconds * bot.Loadout.MoveScale + loss * loss * scale;
+    }
+
     // A turn can be accepted just short of its grid point. The bot can
     // still carry enough speed to reach the wall on the far side.
     private bool NeedsTurnBrake(Player bot, BotNavigationMesh mesh, BotPoint position, BotPoint waypoint, ref double speed)
@@ -137,13 +146,21 @@ internal sealed class BotRoute
                 if (Cursor == brakeAt || BlockedAhead(mesh, position, step, stoppingDistance)) return true;
                 var inset = Math.CopySign(clearance, next);
                 var edge = alongX ? position with { Z = waypoint.Z - inset } : position with { X = waypoint.X - inset };
+                var parallelExit = Cursor + 2 < Cells.Count && Cells[Cursor + 2] - Cells[Cursor + 1] == step;
+                // A short offset leaves little room for the old velocity to
+                // settle. Slow before the stride can reach the inside wall.
+                if (parallelExit && remaining > 0 && remaining <= 2 * ArrivalRadius)
+                {
+                    var target = speed * MovementPhysics.WalkSpeed * bot.StanceSpeedScale;
+                    var approach = ApproachDistance(bot, forward, target, scale) + clearance;
+                    if (BlockedAhead(mesh, edge, step, approach)) speed *= .25;
+                }
                 if (!BlockedAhead(mesh, edge, step, stoppingDistance)) return false;
 
                 // A single sideways step can join two parallel runs. When the
                 // feet are already on the exit side, keep rolling slowly only
                 // if the projected drift stays clear of the inside edge.
-                if (remaining <= 0 || side * next >= 0 || Cursor + 2 >= Cells.Count ||
-                    Cells[Cursor + 2] - Cells[Cursor + 1] != step) return true;
+                if (!parallelExit || remaining <= 0 || side * next >= 0) return true;
                 var offset = alongX ? position.Z - waypoint.Z : position.X - waypoint.X;
                 var room = offset * Math.Sign(next);
                 if (room <= 2 * ArrivalRadius) return true;
@@ -156,16 +173,11 @@ internal sealed class BotRoute
             }
         }
 
-        // A bot can reach its requested pace before the longest game step
-        // ends. Include the distance at that pace when braking into a wall.
         if (Cursor == brakeAt && forward > 0 && remaining <= 4 * ArrivalRadius &&
             stoppingDistance <= remaining)
         {
-            const double maxStepSeconds = .1;
             var target = speed * MovementPhysics.WalkSpeed * bot.StanceSpeedScale;
-            var loss = forward - target;
-            var cruise = target * maxStepSeconds * bot.Loadout.MoveScale;
-            if (loss > 0 && cruise + loss * loss * scale + clearance > remaining)
+            if (forward > target && ApproachDistance(bot, forward, target, scale) + clearance > remaining)
                 speed *= .25;
         }
 

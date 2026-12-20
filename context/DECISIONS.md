@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Keelson · allow for a full stride at the rail
+
+Use [Keelson](../game/verification/arda-worlds/keelson/README.md) on a one-cell offset between parallel runs. A runner within 150 mm of the turn can reach the inside wall while still requesting movement. When the approach estimate reaches it, reduce the request to a quarter before the normal braking and drift checks. Keep the arrival circle, input physics and cell plan.
+
+[Comparisons](../game/verification/arda-worlds/keelson/sweep/README.md) cleared all 20 contacts in 8,640 probes and all 244 in the extended set. Both counts include shared visits. No new delay appeared. Keep the separate 124 older delays against Eyelet in the queue. CPU results varied by clock.
+
+For [Cerulean Lift](../game/verification/arda-worlds/keelson/glass.json), distinguish the first solid in each direction before proposing new glass details. In 64 of the 1,158 unmarked crossings, the reverse ray meets block 91 first. Preserve the marked line at C7/A2 step 126 as a control.
+
 ### Fallboard · turn toward a clear ledge exit while slowing
 
 Keep the [earlier approach](../game/verification/arda-worlds/fallboard/README.md) for a runner more than 150 mm off line on the open side of a marked ledge. Require a walkable diagonal and a projected stop within 37.5 mm along the running axis for the early turn. Keep the existing decision close to the exit, the 75 mm arrival radius and the normal movement rates.

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Շրջադարձը բազրիքի մոտ · ARDA</title>
+<link rel="stylesheet" href="keelson.css">
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="17" stroke="#87d3cd" fill="none" stroke-width="3"/>
+      <path d="M22 1V43M4 11L40 33M4 33L40 11" stroke="#e3f1eb" stroke-width="3"/>
+      <circle cx="22" cy="22" r="6" fill="#f4ba54"/>
+    </svg>
+    ARDA <span>Spindle Quay</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=cape-town">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <h1>Շրջադարձը բազրիքի մոտ</h1>
+    <p>C5-ը շուկայից բարձրանում է առագաստագործի արհեստանոց։ Հին տարբերակում երկար քայլի ժամանակ բոտը երբեմն դիպչում էր բազրիքին։ Հիմա այն ավելի շուտ է դանդաղում ու անցնում անկյունը նույն ճանապարհով։</p>
+    <div class="facts">
+      <span><b>1</b> Հպումները նախկինում<strong>20</strong></span>
+      <span><b>2</b> Հպումները հիմա<strong>0</strong></span>
+      <span><b>3</b> Փորձերի քանակը<strong>8 640</strong></span>
+    </div>
+  </div>
+  <nav aria-label="Լուսանկարներ">
+    <label for="route">Քայլ
+      <select id="route">
+        <optgroup label="Թեքահարթակից · 100 մվ">
+          <option>208 · Դանդաղում</option>
+          <option>209 · Ամենանեղ տեղը</option>
+          <option selected>210 · Նախկին հպումը</option>
+          <option>211 · Ելքը</option>
+        </optgroup>
+        <optgroup label="Շուկայից · 99 մվ">
+          <option>214 · Դանդաղում</option>
+          <option>215 · Նախկին հպումը</option>
+          <option>216 · Ամենանեղ տեղը</option>
+          <option>217 · Ելքը</option>
+        </optgroup>
+      </select>
+    </label>
+    <div class="buttons" role="group" aria-label="Նկարման եղանակը">
+      <button data-mode="webgl" aria-pressed="true">WebGL</button>
+      <button data-mode="canvas" aria-pressed="false">Canvas</button>
+    </div>
+  </nav>
+  <section class="pictures" aria-label="Նույն պահը խաղում">
+    <figure id="before"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նախկին երթուղին"></a>
+      <figcaption><b class="legend old">Նախկին</b><span class="stamp"></span></figcaption></figure>
+    <figure id="after"><a target="_blank" rel="noopener"><img width="640" height="360" alt="Նոր երթուղին"></a>
+      <figcaption><b class="legend new">Նոր</b><span class="stamp"></span></figcaption></figure>
+  </section>
+  <div class="framebar">
+    <div class="buttons">
+      <button id="prev" aria-label="Նախորդ զույգը">←</button>
+      <button id="next" aria-label="Հաջորդ զույգը">→</button>
+    </div>
+    <p id="stamp" aria-live="polite"></p>
+    <button id="zoom" aria-pressed="false">Խոշորացնել 2×</button>
+  </div>
+  <section class="diagram" id="turn">
+    <div class="planhead"><h2>Շարժումը վերևից</h2><strong id="coords"></strong></div>
+    <p>Գունավոր կետը բոտի կենտրոնն է։ Մոխրագույն եզրը ցույց է տալիս, թե ուր կարող է հասնել կենտրոնը մինչև հպումը։ Այն բազրիքի իրական եզրից 45 սմ հեռու է։ Բացվածքը չափվում է մինչև այդ սահմանը։</p>
+    <div class="maps"></div>
+    <div class="bar">
+      <button id="play">Դիտել դանդաղ</button>
+      <input type="range" id="frame" min="202" max="218" value="210" step="1" aria-label="Շարժման քայլ">
+      <button id="reset">Դեպի կադրը</button>
+    </div>
+    <p id="info" class="legend-note"></p>
+  </section>
+  <section class="results">
+    <h2>Նույն անկյունը երկու փորձերում</h2>
+    <p>Սեղմիր քայլի համարին՝ նախկին հպումը կամ նոր անցման ամենանեղ տեղը բացելու համար։ Բացվածքը հաշվված է քայլերի վերջում։</p>
+    <table>
+      <thead><tr><th>Քայլաշար</th><th>Հպում</th><th>Նոր նվազագույնը</th><th>Շահում</th></tr></thead>
+      <tbody>
+        <tr><th>100 մվ</th><td><button data-t="210">210</button></td><td><button data-t="209">209 · 42,7 մմ</button></td><td>345 մվ</td></tr>
+        <tr><th>99 մվ</th><td><button data-t="215">215</button></td><td><button data-t="216">216 · 18,1 մմ</button></td><td>0 մվ</td></tr>
+      </tbody>
+    </table>
+    <p>Առաջին փորձում 199-րդ քայլը տևում է 16 մվ, երկրորդում 207-րդը՝ 70 մվ։ Երկու փորձերում էլ վերացան հպումները։ Առաջին անցումը 21 144 մվ-ից դարձավ 20 799 մվ, երկրորդը մնաց 21 096 մվ։ Հիմնական երթուղին նույն 20 839 մվ-ում է ավարտվում։</p>
+    <p>Երբ թեքահարթակի մոտ ութ տարբեր քայլերի տևողությունը հերթով փոխեցինք 1-ից մինչև 100 մվ, 25 600 փորձերում հպումները 244-ից դարձան 0։ Սկզբի 8 640 փորձերը մասամբ կրկնվում են այս շարքում։</p>
+  </section>
+  <footer>
+    <a href="README.md">Ստուգումների արդյունքները</a>
+    <a href="../windlass/index.html">Արհեստանոցի աստիճանները ↗</a>
+    <a href="../fallboard/index.html">Շուկայի շրջադարձը ↗</a>
+  </footer>
+</main>
+<script src="traces/route.js"></script>
+<script src="views/frames.js"></script>
+<script src="keelson.js"></script>
+</body>
+</html>

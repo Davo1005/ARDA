@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Keelson checks
+
+Both local ports served [Keelson](../game/verification/arda-worlds/keelson/release.json). The 24 sector revisions stayed unchanged. Follow the [Release build instructions](../game/verification/arda-worlds/keelson/README.md#starting-elsewhere) and run `python -B game/qa/keelson_smoke.py --build .local-check/keelson-repeat --url http://127.0.0.1:5081` for all 1,457 C5 frames. With no arguments the script verifies the saved evidence offline.
+
+[The two clocks](../game/verification/arda-worlds/keelson/traces/comparison.json) replace step 199 with 16 ms on the 100 ms clock and step 207 with 70 ms on the 99 ms clock at phase 2. The latter is reference 209 minus phase 2. The original control remains 20,839 ms. Run `python -B game/qa/keelson_sweep.py verify` to restore the larger sets.
+
+Run `python -B game/qa/keelson_glass.py --build .local-check/keelson-repeat` for [2,376 archived lamp crossings](../game/verification/arda-worlds/keelson/glass.json). The visitor calls the server’s TracePulse from both sides. Some older blocks stop rays across their footprint even when the torso segment lies above the visible top. The replay uses recorded positions and checks the first blocking faces.
+
 ### Fallboard checks
 
 [Both local ports](../game/verification/arda-worlds/fallboard/release.json) served Fallboard with the same 24 sector revisions as Windlass. Use a fresh [Release build](../game/verification/arda-worlds/fallboard/README.md#starting-elsewhere), then run `python -B game/qa/fallboard_smoke.py --build .local-check/fallboard-repeat --url http://127.0.0.1:5081`. With no arguments the script checks archived evidence offline. Compare the actual movement records when checking the server version.
