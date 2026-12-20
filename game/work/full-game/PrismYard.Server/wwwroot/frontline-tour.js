@@ -1642,6 +1642,41 @@ export function waymarkStory(){
   return {start:"Follow thread",views,choices:keys.map(k=>choices[k])};
 }
 
+// Optional harbour rescue. Revisit a clue without changing the route of
+// the water crew, the state of a match or the original journal entries.
+export function breaklineStory(){
+  const quay={name:"West quay",x:-21.96,z:6,yaw:-Math.PI/2,detailHeight:.15};
+  const ring={name:"Life ring",x:11.5,z:-4.09,yaw:0,detailHeight:-.446};
+  const coil={name:"Cable reel",x:11.5,z:3.09,yaw:Math.PI,detailHeight:-.446};
+  const scenes=[
+    [quay,"The AI has the water tug in its sights. Check the radio or signal the pilot?","watch"],
+    [ring,"The crew hid the radio code on a life ring. Count the pale bands."],
+    [{...ring,z:-3.66},"One pale band at each compass point. Count them again."],
+    [coil,"Four bands unlock the reel. Which colour runs from the coil to the hook?"],
+    [{...coil,z:2.66},"The blue cable curves over the red latch. Follow it to the brass hook."],
+    [quay,"The beam caught the pilot. Try the reel or inspect the hook.","lock"],
+    [quay,"The blue line carries a false signal. Where should the AI look?","aim"],
+    [quay,"Watch the crew raise their flag. How many sails appear on it?","free"],
+    [quay,"One tall sail and one short sail. The pilot knows the crew saw her.","home"],
+    [quay,"The eye follows the buoy. Fresh water is on its way to the loft.","home"]
+  ];
+  const choices=[
+    [["Radio",1],["Signal",5]],
+    [["Three",2],["Four",3]],
+    [["Retry",1],["Four",3]],
+    [["Blue",6],["Red",5]],
+    [["Reel",3],["Blue",6]],
+    [["Reel",3],["Hook",4]],
+    [["Tug",5],["Buoy",7]],
+    [["One",8],["Two",9]],
+    [["Replay",7],["Two",9]],
+    [["Again",0],["Replay",7]]
+  ];
+  return {start:"Guide tug",
+    views:scenes.map(([pose,text,tug])=>({...pose,tug,arrivalClue:pose.name+" · "+text})),
+    choices:choices.map(row=>row.map(([label,step])=>({label,step})))};
+}
+
 export function storyOptions(story,progress){
   if(!story || (progress && progress.storyStep==null))return [];
   if(!progress)return [{label:story.start,step:0}];

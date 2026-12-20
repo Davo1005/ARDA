@@ -87,7 +87,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -431,7 +431,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const machine=machineLog(world,inspectionArena.scene);
     const outposts=[crew,machine].filter(stop=>stop?.alternate);
     const story=fieldStory(world,crew,cover,machine,platform[0]);
-    const trail=world==="yerevan" ? waymarkStory() : null;
+    const trail=world==="yerevan" ? waymarkStory() :
+      world==="cape-town" ? breaklineStory() : null;
     function nextPanel(progress){
       if(progress?.storyStep!=null)return null;
       const departure=progress?.departure;
@@ -512,6 +513,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(detail.detailHeight)view={...pose,y:detail.detailHeight};
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
+      }
+      if(detail?.tug){
+        view={...view,tug:{phase:detail.tug,still:motionPreference.matches,
+          elapsed:Math.max(0,now-current.frontline.departure.started)}};
       }
       if(detail?.scarf){
         view={...view,scarf:{still:motionPreference.matches || detail.scarf==="still",

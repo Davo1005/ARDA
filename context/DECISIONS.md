@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Breakline · A tug for the water crew
+
+Keep both entry points at Spindle Quay. The code on the life ring and blue cable belongs to the crew from Pass the scan. The three-dimensional tug, pennant, beam, patrol and buoy appear only during Guide tug beyond the sea wall. The port keeps its normal sounds and the visitor’s camera settings. Reduced motion shows the settled result. Remove the scene on exit.
+
+The [receiver sweep](../game/verification/arda-worlds/breakline/native/breakline-navigation.json) distinguishes two different measurements. The new steel skin meets all 2,455 previously missed segments on each run. The older rubber inset still catches two measured shots slightly behind the plane. Keep the tapered north corner and the sloping end panels to preserve crouched sightlines. Check the remaining hall surfaces at tick 97 separately. [Photographs and limits](../game/verification/arda-worlds/breakline/README.md).
+
 ### Waymark · The red thread
 
 The station has two entrances to the porters’ story. Keep Call train available and let a visitor go directly to Follow thread. The matching scarf belongs to the visitor’s view of the carriage. Each of the 38 poses shares the original coat, limbs and face. The folded wool follows the torso and settles as she points. Keep the match passenger and ordinary station window on their original clock. Reduced motion jumps to the cleared glass.

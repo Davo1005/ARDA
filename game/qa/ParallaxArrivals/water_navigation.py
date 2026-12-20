@@ -9,19 +9,25 @@ import subprocess
 import sys
 
 from coil_seed import write as seed_coil
-from run import ARCHIVES, certify, check, digest, horizontal_edge, read
+from run import ARCHIVES, certify, check, check_frames, digest, horizontal_edge, read
 from trim_navigation import QA, file_hash, room_summary, run
 
 
-def capture(builds, output, rebate=False):
+def capture(builds, output, rebate=False, breakline=False):
     sealed = output / "sealed"
     runner = output / "runner"
     checker = "BotNavigationChecks.dll"
     run("dotnet", "build", QA.parent / "BotNavigationChecks", "-c", "Release", "--artifacts-path",
         output / "check-artifacts", "-o", runner, "-v:q")
+    if breakline:
+        run("node", QA / "SpindleGuide.mjs", builds[1][2] / "wwwroot", output / "story.json")
     for phase, label, pub in builds:
         run(sys.executable, "-B", QA / "run.py", phase, pub, output, label, "--world", "spindle")
         run("dotnet", output / f"bin-{phase}" / checker, "--spindle-water", pub, sealed / f"{phase}-spindle-water.json")
+        if breakline:
+            test = output / f"bin-{phase}" / checker
+            run("dotnet", test, "--spindle-shoulder", pub, sealed / phase, label)
+            run("dotnet", test, "--spindle-story", pub, output / "story.json", sealed / f"{phase}-spindle-story.json")
         if not rebate:
             run("dotnet", output / f"bin-{phase}" / checker, pub, output / "coil-data" / phase, label, "coil")
         shutil.copyfile(pub / "PrismYard.Server.dll", runner / "PrismYard.Server.dll")
@@ -137,12 +143,14 @@ def guard_contacts(guard, frame):
         return [frame["tick"], near[2], far[2], round(near[1], 8), round(far[0], 8)]
 
 
-def shot_profiles(sealed, phase, pub, blocks, sweep=False):
+def shot_profiles(sealed, phase, pub, blocks, sweep=False, breakline=False):
     """Measure the side of the housing facing each shot, independently of pixel coverage."""
     path = sealed / f"{phase}-spindle-contact.json"
     command = ["node", QA / "spindle_slice.mjs", pub, path]
     if sweep:
         command.append("--sweep")
+    if breakline:
+        command.append("--breakline")
     cuts = json.loads(subprocess.check_output(command))
     rows = read(path)["assignments"]
     check(cuts["height"] == 1.21 and len(cuts["shutter"]) == 16, "north leaf, runners and brace")
@@ -216,7 +224,72 @@ def coil_reference(sealed):
     return result
 
 
-def summarize(builds, output, rebate=False, fender=False):
+
+def rescue_walk(output, phase, server, revision):
+    stops = read(output / "story.json")
+    walk = read(output / "sealed" / f"{phase}-spindle-story.json")
+    check(len(stops) == 26 and walk["guideSha256"] == file_hash(output / "story.json")
+          and walk["serverSha256"] == server and walk["mapRevision"] == revision, "rescue guide")
+    paths = walk["paths"]
+    starts = {(team, slot, crouch) for team in ("cyan", "amber") for slot in range(1, 9) for crouch in (False, True)}
+    check(len(paths) == 32 and {(r["team"], r["slot"], r["crouch"]) for r in paths} == starts, "rescue starts")
+    details = []
+    for i, (pose, group) in enumerate(zip(stops, zip(*(p["sequence"] for p in paths), strict=True), strict=True)):
+        receiver = 1 <= i <= 4
+        for point in group:
+            check((pose["name"], pose["x"], pose["z"], pose["yaw"]) ==
+                  (point["label"], point["at"]["x"], point["at"]["z"], point["yaw"])
+                  and abs(point["step"] - (1 if receiver else .2)) < .003, "story views")
+            if receiver:
+                check(point["torsoHit"] > 1, "receiver distance")
+            elif i < 10:
+                check(.73 < point["firstHit"] < .75, "original slipway edge")
+        if i < 10:
+            key = "torsoHit" if receiver else "firstHit"
+            details.append([pose["name"], pose["x"], pose["z"], round(min(p[key] for p in group), 4)])
+    error = max(p["returnError"] for p in paths)
+    check(error <= .002, "return to berth")
+    return dict(paths=len(paths), rescueSteps=len(paths)*10, earlierSteps=len(paths)*16,
+                method="All seats and stances replay list order. One metre at the receiver, 0.2 m at other stops. "
+                       "West quay records the slipway wall at eye level, not a target on the water.",
+                fields=["view", "x", "z", "minimumHitMetres"], views=details, maxErrorMetres=round(error, 6),
+                sha256=digest(paths))
+
+
+def shoulder_checks(sealed, phase, server, revision, tape, rows, sweep):
+    by_key = {(row["cyan"], row["amber"], row["cyanMark"]): row for row in rows}
+    hashes = {}
+    for held, name in ((False, "moving"), (True, "held")):
+        suffix = "-held" if held else ""
+        packet = read(sealed / f"{phase}-spindle-shoulder{suffix}.json")
+        check(packet["mapRevision"] == revision and packet["serverSha256"] == server, "shoulder publication")
+        assignments = packet["assignments"]
+        check(len(assignments) == 8, "both marks on four pairs")
+        hashes[name] = digest(assignments)
+        selected = {}
+        for assignment in assignments:
+            frames = assignment["samples"]
+            c, a = (frames[0][team]["seat"] for team in ("cyan", "amber"))
+            mark = assignment["cyanMark"]
+            row = by_key[c, a, mark]
+            check_frames(frames, row, tape["tracks"], held)
+            selected[f"C{c}/A{a} {mark}{row['amberMark']}"] = frames
+        patch = sweep[name]["shoulder"]
+        check(len(selected) == 8 and patch["raised"] == 66 and patch["top"] == 12, "elevated shoulder")
+        for mark in ("AB", "BA"):
+            key = "C2/A8 " + mark
+            check(patch["runs"][key] == [[399, 448], [537, 540]], "two level gaps")
+            check(all(selected[key][541][k]["pulseReaches"] for k in ("cyanToAmber", "amberToCyan")),
+                  "open at 541")
+        for key, tick, faces, start, end in patch["examples"]:
+            frame = selected[key][tick]
+            for direction, xyz in (("cyanToAmber", start), ("amberToCyan", end)):
+                hit = frame[direction]["pulseHit"]
+                check(hit and math.dist([hit[k] for k in "xyz"], xyz) < 1e-8, "native shoulder boundary")
+    return hashes
+
+
+def summarize(builds, output, rebate=False, fender=False, breakline=False):
     sealed = output / "sealed"
     reports = []
     profiles = []
@@ -245,12 +318,18 @@ def summarize(builds, output, rebate=False, fender=False):
         reports.append(dict(release=label, revision=revision, serverSha256=server, mapSha256=visits["mapSha256"],
                             sceneSha256=file_hash(scene / "scene.js"),
                             rooms=room_summary(read(sealed / rooms), pub, revision, server)))
+        if breakline:
+            reports[-1]["fenderSha256"] = file_hash(scene / "fender.js")
+            guide = rescue_walk(output, phase, server, revision)
+            if phase == "before":
+                before_guide = guide
+            check(guide == before_guide, "story and detour comparison")
         if phase == "after" or rebate or fender:
             reports[-1]["tidemarkSha256"] = file_hash(scene / "tidemark.js")
         if rebate or fender:
             reports[-1]["environmentSha256"] = file_hash(scene / "environment.js")
             blocks = read(assets / "maps" / f"{key}.json")["blocks"] + read(assets / "frontlines.json")[key]["cover"]
-            sweep, profile = shot_profiles(sealed, phase, pub, blocks, fender)
+            sweep, profile = shot_profiles(sealed, phase, pub, blocks, fender, breakline)
             profiles.append(profile)
             if fender:
                 for policy, stats in sweep.items():
@@ -258,11 +337,17 @@ def summarize(builds, output, rebate=False, fender=False):
                     check(all(stats[k] == v for k, v in expected.items()) and not stats["clearHits"],
                           policy + " clear pulse sweep")
                 reports[-1]["torsoSweep"] = sweep
+                if breakline:
+                    reports[-1]["shoulderTracks"] = shoulder_checks(sealed, phase, server, revision, tape, rows, sweep)
     check(reports[0]["mapSha256"] == reports[1]["mapSha256"], "Spindle solids")
     if fender:
         check(all(reports[0][k] == reports[1][k] for k in ("environmentSha256", "tidemarkSha256"))
               and reports[0]["sceneSha256"] != reports[1]["sceneSha256"], "guard publication")
         reports[1]["fenderSha256"] = file_hash(scene / "fender.js")
+        if breakline:
+            reports[1]["breaklineSha256"] = file_hash(scene / "breakline.js")
+            check(reports[0]["fenderSha256"] == reports[1]["fenderSha256"] and
+                  reports[0]["shoulderTracks"] == reports[1]["shoulderTracks"], "original fender and native traces")
     elif rebate:
         check(all(reports[0][k] == reports[1][k] for k in ("sceneSha256", "tidemarkSha256"))
               and reports[0]["environmentSha256"] != reports[1]["environmentSha256"], "shutter publication")
@@ -318,9 +403,27 @@ def summarize(builds, output, rebate=False, fender=False):
     if rebate or fender:
         before, after = profiles
         check(before["otherFacesAt97"] == after["otherFacesAt97"], "unmodified distant fittings")
-        for pair in ("C5/A5" if fender else "C1/A6", "C6/A3"):
+        stable = ("C5/A5", "C1/A6") if breakline else ("C5/A5" if fender else "C1/A6", "C6/A3")
+        for pair in stable:
             check(before["profiles"][pair] == after["profiles"][pair], pair + " unchanged profile")
-        if fender:
+        if breakline:
+            old, new = (p["profiles"]["C6/A3"] for p in profiles)
+            check(old["samples"][0][2] > 0 and all(row[1] == row[2] for row in new["samples"]),
+                  "east shoulder margin and reopening at 549")
+            after["beforeReceiver"] = old
+            for policy in ("moving", "held"):
+                prior, current = (r["torsoSweep"][policy] for r in reports)
+                prev, fixed = prior["shoulder"], current["shoulder"]
+                check(dict(prior, shoulder=fixed) == current and prior["unmatched"] == 2455 and
+                      prev["fixed"] == prev["clearHits"] == 0 and prev["missing"] == prior["unmatched"]
+                      and dict(prev, fixed=2455, missing=0) == fixed, "all shoulder entries and exits")
+            summary["story"] = guide
+            summary["sweepMethod"] = (
+                "Unmatched counts native blockers missed by the original housing and fender. Shoulder counts "
+                "how many of those match the new mesh at both ends within 1e-8 m, including raised lines. "
+                "Every new triangle is inside block 84. Clear lines miss that box. Runs cover all raised "
+                "contacts plus C2/A8. Examples list pair, tick, faces and endpoints along the Cyan ray.")
+        elif fender:
             old, new = (p["profiles"]["C1/A6"] for p in profiles)
             check(all(row[2] > 0 for row in old["samples"]) and "guardContacts" in new
                   and all(native == mesh for _, native, mesh, _ in new["samples"]), "guard flush at both edges")
@@ -345,7 +448,7 @@ def summarize(builds, output, rebate=False, fender=False):
                            "crossing the C5/A5 torso line at 97 are listed by mesh, face and Z in metres. "
                            "These are geometric cuts, independent of camera offsets and visible pixel counts.")
         summary["shotProfiles"] = after
-        path = sealed / ("fender-navigation.json" if fender else "rebate-navigation.json")
+        path = sealed / ("breakline-navigation.json" if breakline else "fender-navigation.json" if fender else "rebate-navigation.json")
     else:
         seed_coil(output, builds[1][2])
         path = sealed / "water-navigation.json"
@@ -360,13 +463,16 @@ if __name__ == "__main__":
     release = parser.add_mutually_exclusive_group()
     release.add_argument("--rebate", action="store_true", help="Compare Tidemark to Rebate using Node for mesh cuts.")
     release.add_argument("--fender", action="store_true", help="Compare Rebate to Fender and recheck Coil Market.")
+    release.add_argument("--breakline", action="store_true", help="Compare Waymark to Breakline with all shoulders.")
     parser.add_argument("output", type=Path)
     parser.add_argument("--summarize", action="store_true", help="Reuse existing captures.")
     args = parser.parse_args()
     labels = ("Tidemark", "Rebate") if args.rebate else ("Archlight", "Tidemark")
     if args.fender:
         labels = ("Rebate", "Fender")
+    if args.breakline:
+        labels = ("Waymark", "Breakline")
     builds = [("before", labels[0], args.before), ("after", labels[1], args.after)]
     if not args.summarize:
-        capture(builds, args.output, args.rebate)
-    summarize(builds, args.output, args.rebate, args.fender)
+        capture(builds, args.output, args.rebate or args.breakline, args.breakline)
+    summarize(builds, args.output, args.rebate, args.fender or args.breakline, args.breakline)

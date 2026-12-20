@@ -1,0 +1,223 @@
+{
+  "name": "spindle-breakline",
+  "cover": {
+    "x": 11.5,
+    "z": -0.5,
+    "w": 1.4,
+    "d": 3.1,
+    "h": 1.3
+  },
+  "vertices": 1585,
+  "faces": 451,
+  "materials": {
+    "capeArt-dustyIron": 68,
+    "capeArt-rail": 42,
+    "tmNight": 16,
+    "tmGold": 89,
+    "tmInk": 8,
+    "capeArt-saltPatina": 32,
+    "tmSea": 6,
+    "tmLight": 15,
+    "tmRust": 32,
+    "tmRed": 17,
+    "tmSun": 3,
+    "tmFoam": 1,
+    "tmReef": 60,
+    "tmBlue": 62
+  },
+  "bounds": [
+    [
+      10.8,
+      12.2
+    ],
+    [
+      0.596,
+      1.3
+    ],
+    [
+      -2.05,
+      1.05
+    ]
+  ],
+  "start": "Guide tug",
+  "stops": [
+    {
+      "name": "West quay",
+      "text": "West quay · The AI has the water tug in its sights. Check the radio or signal the pilot?",
+      "phase": "watch",
+      "links": [
+        {
+          "label": "Radio",
+          "step": 1
+        },
+        {
+          "label": "Signal",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "name": "Life ring",
+      "text": "Life ring · The crew hid the radio code on a life ring. Count the pale bands.",
+      "links": [
+        {
+          "label": "Three",
+          "step": 2
+        },
+        {
+          "label": "Four",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "name": "Life ring",
+      "text": "Life ring · One pale band at each compass point. Count them again.",
+      "links": [
+        {
+          "label": "Retry",
+          "step": 1
+        },
+        {
+          "label": "Four",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "name": "Cable reel",
+      "text": "Cable reel · Four bands unlock the reel. Which colour runs from the coil to the hook?",
+      "links": [
+        {
+          "label": "Blue",
+          "step": 6
+        },
+        {
+          "label": "Red",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "name": "Cable reel",
+      "text": "Cable reel · The blue cable curves over the red latch. Follow it to the brass hook.",
+      "links": [
+        {
+          "label": "Reel",
+          "step": 3
+        },
+        {
+          "label": "Blue",
+          "step": 6
+        }
+      ]
+    },
+    {
+      "name": "West quay",
+      "text": "West quay · The beam caught the pilot. Try the reel or inspect the hook.",
+      "phase": "lock",
+      "links": [
+        {
+          "label": "Reel",
+          "step": 3
+        },
+        {
+          "label": "Hook",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "name": "West quay",
+      "text": "West quay · The blue line carries a false signal. Where should the AI look?",
+      "phase": "aim",
+      "links": [
+        {
+          "label": "Tug",
+          "step": 5
+        },
+        {
+          "label": "Buoy",
+          "step": 7
+        }
+      ]
+    },
+    {
+      "name": "West quay",
+      "text": "West quay · Watch the crew raise their flag. How many sails appear on it?",
+      "phase": "free",
+      "links": [
+        {
+          "label": "One",
+          "step": 8
+        },
+        {
+          "label": "Two",
+          "step": 9
+        }
+      ]
+    },
+    {
+      "name": "West quay",
+      "text": "West quay · One tall sail and one short sail. The pilot knows the crew saw her.",
+      "phase": "home",
+      "links": [
+        {
+          "label": "Replay",
+          "step": 7
+        },
+        {
+          "label": "Two",
+          "step": 9
+        }
+      ]
+    },
+    {
+      "name": "West quay",
+      "text": "West quay · The eye follows the buoy. Fresh water is on its way to the loft.",
+      "phase": "home",
+      "links": [
+        {
+          "label": "Again",
+          "step": 0
+        },
+        {
+          "label": "Replay",
+          "step": 7
+        }
+      ]
+    }
+  ],
+  "sequences": {
+    "watch": {
+      "closestX": -35.66454503249934,
+      "frames": 121,
+      "minFaces": 1055,
+      "maxFaces": 1055
+    },
+    "lock": {
+      "closestX": -35.66454503249934,
+      "frames": 121,
+      "minFaces": 1067,
+      "maxFaces": 1067
+    },
+    "aim": {
+      "closestX": -35.66454503249934,
+      "frames": 121,
+      "minFaces": 1055,
+      "maxFaces": 1055
+    },
+    "free": {
+      "closestX": -35.66454503249934,
+      "frames": 121,
+      "minFaces": 1055,
+      "maxFaces": 1078
+    },
+    "home": {
+      "closestX": -35.66454503249934,
+      "frames": 121,
+      "minFaces": 1078,
+      "maxFaces": 1078
+    }
+  }
+}

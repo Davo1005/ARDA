@@ -14,6 +14,18 @@ if (args is ["--coil-couriers", var coilBuild, var coilPrefix, var coilRelease])
     return;
 }
 
+if (args is ["--spindle-shoulder", var quay, var prefix, var label])
+{
+    await OpeningRaces.ShoulderContacts(quay, prefix, label);
+    return;
+}
+
+if (args is ["--spindle-story", var quayMap, var guide, var walkOutput])
+{
+    await OpeningRaces.BreaklineWalk(quayMap, guide, walkOutput);
+    return;
+}
+
 if (args is ["--spindle-water", var quayBuild, var quayReport])
 {
     await OpeningRaces.DeliveryCircuits(quayBuild, quayReport);

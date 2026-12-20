@@ -27,6 +27,40 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Breakline checks
+
+Follow the [two-build setup](#pinwheel-checks) with Waymark (`ff6c1dda`) in `.local-check/old` and Breakline in `.local-check/review`. Run each server with a separate scratch profile. Use the repository root, .NET 10 SDK, Chrome, Playwright, Pillow, NumPy, Python 3.10+ and Node. Create a fresh report directory each time. New route feeds depend on both publications.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/breakline-review'
+$archive = 'game/verification/arda-worlds/breakline'
+New-Item -ItemType Directory $report | Out-Null
+python tools/run_local.py --check-drafts
+node game/qa/breakline_geometry.mjs .local-check/old .local-check/review "$report/geometry.json"
+node game/qa/bellflower_story.mjs .local-check/old .local-check/review "$report/tours.json" --retained
+node game/qa/waymark_story.mjs .local-check/old .local-check/review "$report/gestures.json"
+python -B -X utf8 game/qa/ParallaxArrivals/water_navigation.py .local-check/old .local-check/review "$report/native" --breakline
+python -B -X utf8 game/qa/breakline_check.py $old $new "$report/art" --nav "$report/native/sealed"
+python -B -X utf8 game/qa/breakline_visibility.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B -X utf8 game/qa/breakline_prop.py $old $new "$report/motion"
+python -B -X utf8 game/qa/breakline_rescue.py $new "$report/film"
+python -B -X utf8 game/qa/breakline_tour_check.py $new "$report/trail"
+python -B -X utf8 game/qa/tidemark_tour_check.py $new "$report/story"
+python -B -X utf8 game/qa/waymark_tour_check.py $new "$report/rosevault"
+python -B -X utf8 game/qa/bellflower_departures.py $new $archive "$report/departures.json"
+python -B -X utf8 game/qa/ferry_banks_check.py $new "$report/panels" --world cape-town
+python -B -X utf8 game/qa/station_walk_check.py $new --world cape-town --channel chrome --evidence "$report/walk"
+python -B -X utf8 game/qa/breakline_gallery_check.py $archive --output "$report/gallery.json"
+python -B -X utf8 game/qa/frontline_audio_check.py $new --waiting-room --output "$report/audio.json"
+python -B -X utf8 game/qa/sidelight_timings.py $old $new "$report/inspection.json" --fender
+python -B -X utf8 game/qa/sidelight_timings.py $new $old "$report/reverse-inspection.json" --fender
+python -B -X utf8 game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --compare-artwork --tier high --scratch "$report/compare" --world cape-town --output "$report/art-replay.json" --rounds 3 --block-frames 12 --check-load --tape "$archive/cape-town.json.gz" --capture-proof game/verification/arda-worlds/fender/art-replay.json
+```
+
+For the [receiver sweep](../game/verification/arda-worlds/breakline/native/breakline-navigation.json) read the `shoulder` section inside each movement policy. Its missing count follows the casing and corner-post checks. The west quay camera sits beside a solid slipway wall. The native walk test checks a short step towards the wall. The animation test checks geometry beyond it. The [archive](../game/verification/arda-worlds/breakline/README.md) records both cases.
+
 ### Waymark checks
 
 Use the [two-build setup](#pinwheel-checks) with Bellflower (`7859eb71`) in `.local-check/old` and Waymark in `.local-check/review`. Use distinct scratch profiles for the two servers and a fresh report directory. Run from the repository root with .NET 10 SDK, Node, Chrome, Python 3.10+, Playwright, Pillow and NumPy.

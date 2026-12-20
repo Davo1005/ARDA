@@ -1,3 +1,5 @@
+import {withBreakline} from "./breakline.js";
+import {tugFaces} from "./rescue-tug.js";
 import {withFender} from "./fender.js";
 import {withTidemark} from "./tidemark.js";
 import {withSelvedge} from "./selvedge.js";
@@ -252,7 +254,11 @@ const cityWithoutStreetDetail =applyRepairLoft(applySailmakerFurnishings(applyCa
   materials:{...materials,...iceHouseMaterials,...iceFittingsMaterials},meshes,instances:meshes.map(m=>instance(m.id,0,0,0))
 })),layout);
 const quay = withSelvedge(withCityStreetDetail(cityWithoutStreetDetail, "cape-town"));
-export const worldScene = withFender(withTidemark(quay,layout));
+const harbourFront = withBreakline(withFender(withTidemark(quay,layout)));
+export const worldScene = {...harbourFront,viewFaces(camera,eye,context){
+  const faces=harbourFront.viewFaces(camera,eye,context);
+  return context?.player?.tug && !context.active ? faces.concat(tugFaces(camera,context)) : faces;
+}};
 const exposure=createSceneLightLookup(worldScene);
 samplePanelLight(streets,exposure,4,{brick:.85,paving:.85});
 samplePanelLight(buildings,exposure,1.75);

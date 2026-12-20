@@ -1296,12 +1296,19 @@ The porters hide directions in a scarf. Follow thread starts at the station or a
 
 [Follow the thread](../../game/verification/arda-worlds/waymark/index.html) · [Compare the post](../../game/verification/arda-worlds/waymark/index.html#inspect) · [Tests and limits](../../game/verification/arda-worlds/waymark/README.md)
 
+### SPINDLE-SHOULDER · Breakline
+
+PM 06 and PM 10 reviewed the dock receiver and the west quay. The 451 new faces include a tapered metal rim, a life ring and a cable reel. The final reliefs sit on the slope of the old casing. The first upright versions hid 43 actors in the 640-pixel review. None of those losses remain. The complete sweep covers the 2,455 gaps per movement policy, including 66 elevated contacts, and preserves the 59,676 clear shots. Two shots at tick 398 still meet the old rubber 9.046 mm inside cover.
+
+Guide tug lets the visitor send the scanner towards the buoy and free the water crew. It opens directly or after Pass the scan. Both paths, all 20 choices, reduced motion, an interrupted crossing and return to the original camera passed. Physical handset performance remains open.
+
+[Play the story](../../game/verification/arda-worlds/breakline/index.html) · [View the approaches](../../game/verification/arda-worlds/breakline/index.html#inspect) · [Measurements and limits](../../game/verification/arda-worlds/breakline/README.md)
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| SPINDLE-SHOULDER | Environment · Navigation · QA | Inspect the 2,455 remaining [receiver mismatches](../../game/verification/arda-worlds/fender/fender-navigation.json) per movement policy. Begin with C2 → A and A8 → B at ticks 399–448 in the gap between the casing and the new post. Recheck both assignments, crouched and standing views, 59,676 clear shots and the five C1/A6 impacts before widening any visible surface. |
-| SPINDLE-CENTRE | Rendering · Environment · QA | Isolate the downpipe, south leaf and four painted stripes in [otherFacesAt97](../../game/verification/arda-worlds/rebate/rebate-navigation.json). The improved north shutter clears the actual torso ray, but the three other surfaces still cross it. Test against the complete visible model and the original shot mask. Keep the 12 body pixels at 97 and 16 at 98, both doors, mural and collision. |
+| SPINDLE-CENTRE | Rendering · Environment · QA | Isolate the downpipe, south leaf and four painted stripes in [otherFacesAt97](../../game/verification/arda-worlds/breakline/native/breakline-navigation.json). The improved north shutter clears the actual torso ray, but the three other surfaces still cross it. Test against the complete visible model and the original shot mask. Keep the 12 body pixels at 97 and 16 at 98, both doors, mural and collision. |
 | OPAL-DISTANCE | Rendering · QA | Verify the two gold punches at 37 m on physical hardware. Compare [A8 at ticks 42–44](../../game/verification/arda-worlds/waypost/index.html#sight) with the nearer single punch. Keep the post 29 correction and require unchanged character masks. |
 | SALT-FRAMES | Rendering · QA | In the six [Salt inspection views](../../game/verification/arda-worlds/brinefold/README.md#controls-and-performance), p95 rose 0.6–1.2 ms. Recheck on a physical handset and a quiet desktop, including the swivel past both drawer ends. Compare the renderer settings separately from the two map revisions. Keep the 746 corrected silhouettes and the deck clue visible. |
 | LIFT-LANTERN | Environment · QA | At [tick 28](../../game/verification/arda-worlds/handline/step.html#sight), compare the lamp’s 0.105 m shaft with its 0.44 m collision footprint on hardware. Test a visual cue at the base. Keep the post, the four interceptions, deck timings and stairs intact. |
