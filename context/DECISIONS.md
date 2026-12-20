@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Chalkline · keep the repair visible and the light clear
+
+The clinic now has chalk repair bands and two orange lock posts. Leave the silhouette alone. [Both views](../game/verification/arda-worlds/chalkline/lamp/README.md) keep the equipped target visible on the successful-shot controls. With only six strong pixels in the distant A1 view, the bands are scenery. The signal still carries the gameplay cue.
+
+Keep the [two Salt Archive trials](../game/verification/arda-worlds/chalkline/salt/README.md) out of the game. The lateral input sometimes skips a useful retry. Requiring a known disjoint plan removes the delays here, but two existing close passes still have extra samples below 90 cm. Test planning order and separation within each update.
+
 ### Fairlead · allow for sideways motion at the loft
 
 At Spindle Quay the bot has to shed two components of velocity together. Check the inside edge using the forward share of that drift. Allow coasting to a stop only inside the existing arrival radius with a clear walk to the stop. This keeps the mesh and player physics intact. [The sweep](../game/verification/arda-worlds/fairlead/sweep/README.md) removes 856 rail contacts at the same arrival times. The 72 older delays remain open.

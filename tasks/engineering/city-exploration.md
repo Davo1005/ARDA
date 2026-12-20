@@ -1511,6 +1511,11 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Chalkline · the porters’ chalk and the lock
+
+- LIFT-C6-BANDS shipped. Environment art and gameplay QA verified the [two approaches](../../game/verification/arda-worlds/chalkline/lamp/README.md), [224 nearby hits](../../game/verification/arda-worlds/chalkline/routes.json) and [active signal and routes](../../game/verification/arda-worlds/chalkline/checks/README.md). Only the lamp and its Signal relay atlas photo changed. Six strong pixels on the distant A1 frame still limit readability.
+- SALT-A1-TRAFFIC completed in [private trials](../../game/verification/arda-worlds/chalkline/salt/README.md). Navigation replayed 5,608 entry controls, 1,736 restored orders and 3,097 new pairs. CO retained the original steering. The follow-up disjoint-plan check avoided all 35 delays in 725 traffic pairs but increased the count of near samples twice.
+
 ## Fairlead · clearing the loft rail
 
 - QUAY-C5-97 shipped. [76,800 visits](../../game/verification/arda-worlds/fairlead/sweep/README.md) cleared 520 contacts at 97 ms and 336 at 95 and 96 ms. Plans, arrival times, the 20,839 ms control and 52 earlier recoveries hold. The 72 existing late visits relative to Eyelet remain.
@@ -1746,8 +1751,8 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| LIFT-C6-BANDS | Environment art · QA | Apply the [repair paint](../../game/verification/arda-worlds/fairlead/lift/paint/README.md) to the four existing clinic posts and chalk the crown and foot rails. Keep light and silhouette. Check moving C6/A1 at steps 329–349 on small WebGL and Canvas, C7/A2 four pixels at step 125, 224 shots, atlas views and performance before release. |
-| SALT-A1-TRAFFIC | Navigation · QA | Privately test [A1’s lateral input](../../game/verification/arda-worlds/fairlead/salt/README.md) in other aisles, both directions, with consecutive uneven updates and a moving blocker. Repeat 5,608 entry controls and 1,736 restored visits. Preserve fresh orders, aim and retry deadlines. |
+| RIME-A8-LOCK | Environment art · Gameplay QA | Recheck [the hidden shackle](../../game/verification/arda-worlds/icewire/README.md#from-both-sides) from A8. Test a small lock emblem on the existing rail. Keep the gold bands, both bank approaches, the two southern corners, the moving opening at step 321 and the waiting opening at 322. Compare C7/A8 on narrow WebGL and Canvas. |
+| SALT-A2-ORDER | Navigation · QA | Privately repeat [the two A2 passes](../../game/verification/arda-worlds/chalkline/salt/disjoint.json) to (16,5) at 2,100 and 2,200 ms in both planning orders. Measure substeps and elapsed time within 90 cm. Cover simultaneous departures and preserve the 725 traffic controls before considering any intervention. |
 | COIL-MURAL-COST | Rendering · QA | Repeat the [isolated repair wall timings](../../game/verification/arda-worlds/shutterfin/README.md) on target hardware in both orders. Keep the rain, courier, eye, patch and both seals in the player build. |
 | COIL-FISH-COST | Rendering · QA | Repeat the [return bearing](../../game/verification/arda-worlds/gillmark/timing.json) with the equipped courier, alternating which game loads first. At 800 × 450 the two loading orders gave −0.225 and +0.425 ms. Compare a private print-only toggle with an empty control. Retain the edge fit, the doorway samples, the umbrella and both sides of each print. |
 | COALCLAY-GATE-COST | Rendering · QA | Repeat the gate replay with both build orders on target hardware. Time the same static draws with each sign isolated. Keep actor masks, shot clearance and recognisability at 1×. Report physical phone results separately. |

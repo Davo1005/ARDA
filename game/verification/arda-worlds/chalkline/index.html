@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Կավճի հետքը · ARDA</title>
+<link rel="stylesheet" href="chalkline.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="README.md" aria-label="ARDA · Ստուգումների ամփոփում">
+    <svg width="32" height="35" viewBox="0 0 32 35" fill="none" aria-hidden="true">
+      <path stroke="#efdca1" stroke-width="2" d="M2 10 16 2l14 8-14 8Zm0 8 14 8 14-8M2 25l14 8 14-8"/>
+    </svg>ARDA
+  </a>
+  <nav aria-label="Բաժիններ">
+    <button data-section="street">Լապտեր</button>
+    <button data-section="cross">Թիրախներ</button>
+    <button data-section="salt">Աղի պահոց</button>
+  </nav>
+</header>
+<main>
+  <p id="eyebrow"></p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+  <section id="clinic" aria-label="Լուսանկարների համեմատություն">
+    <div class="row">
+      <label id="viewLabel">Դիտակետ <select id="pose"></select></label>
+      <label>Պատկերում <select id="mode">
+        <option value="webgl">WebGL</option>
+        <option value="narrow">WebGL · 360</option>
+        <option value="canvas">Canvas</option>
+      </select></label>
+      <div class="tools">
+        <button id="zoom" aria-pressed="false">4× խոշորացում</button>
+        <button id="mark" aria-pressed="false">Նշել փոփոխությունը</button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="pictures"><img id="after" alt="Նոր գույներ"><img id="before" alt="Նախորդ գույներ"><canvas id="marks" aria-hidden="true" hidden></canvas></div>
+      <div id="bar"></div>
+      <span id="left">Մինչև</span><span id="right">Հետո</span>
+      <input type="range" min="0" max="100" value="46" id="split" aria-label="Համեմատության սահման">
+    </div>
+    <div class="row leg">
+      <div class="buttons">
+        <button data-split="100">Մինչև</button>
+        <button data-split="50">Համեմատել</button>
+        <button data-split="0">Հետո</button>
+      </div>
+      <div class="buttons" id="steps" aria-label="Շարժման քայլեր"></div>
+    </div>
+    <div class="facts" aria-live="polite">
+      <div><span id="size"></span><strong id="changes"></strong></div>
+      <div><span id="detail"></span><strong id="measure"></strong></div>
+      <p id="hint"></p>
+    </div>
+    <p id="legend">Նկարի վրայով քաշիր գիծը։ Նշումը ցույց է տալիս այն պիքսելները, որոնց գույնի գոնե մեկ բաղադրիչը փոխվել է 32 կամ ավելի միավորով։</p>
+  </section>
+  <section id="traffic" aria-label="Երթուղիների փորձ" hidden>
+    <div id="plans">
+      <article><h2>Խաղի շարժումը</h2><canvas aria-label="Գործող երթուղին" id="original"></canvas><p id="originalInfo"></p></article>
+      <article><h2>Կողային քայլի փորձը</h2><canvas aria-label="Փորձնական երթուղին" id="side"></canvas><p id="sideInfo"></p></article>
+    </div>
+    <div class="row">
+      <label id="timeLabel">Քայլ <output id="step"></output><input type="range" id="time" min="0" value="169"></label>
+      <div id="events" class="buttons"></div>
+    </div>
+    <p id="note"></p>
+    <p class="note"><b>A1</b> շարժվում է դեպի դարակը։ <b>A6</b> նույն միջանցքով է անցնում։ Գծերը ցույց են տալիս նրանց անցած ճանապարհը։ Շրջանները նշում են խաղացողների չափերը։</p>
+  </section>
+  <footer><a id="evidence" href="README.md">Չափումների աղյուսակ ↗</a><a href="http://127.0.0.1:5081/?world=lisbon" id="play">Բացել տեղական խաղը ↗</a></footer>
+</main>
+<script src="lamp/frames.js"></script>
+<script src="records.js"></script>
+<script src="chalkline.js"></script>
+</body>
+</html>

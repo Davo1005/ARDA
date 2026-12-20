@@ -9,7 +9,7 @@ export function fanlight(x,z){
   const iron="hlSling",gold="hoistBrass",blue="hoistGlaze",red="hlLock";
   for(const i of [-1,1])for(const j of [-1,1]){
     const u=x+i*.21,v=z+j*.21;
-    box(frame,iron,u,1.76,v,.014,2.8,.014);
+    box(frame,i<0?"hlCut":red,u,1.76,v,.014,2.8,.014);
     box(frame,gold,u,.421,v,.019,.122,.019);
     box(frame,gold,u,3.116,v,.019,.105,.019);
     strut(frame,iron,[u,3.16,v],[x+i*.14,3.225,z+j*.14],.018);
@@ -18,7 +18,7 @@ export function fanlight(x,z){
     const at=(u,y,d)=>[x+a*u+b*d,y,z+b*u-a*d];
     const trim=panel(frame,([u,y,k])=>at(u,y,.211+k*.001),-1);
     const accent=b===1?red:gold;
-    for(const [y,h,mat] of [[.49,.036,blue],[1.8,.014,gold],[2.025,.025,iron],[3.14,.032,blue]]){
+    for(const [y,h,mat] of [[.49,.036,"hlCut"],[1.8,.014,gold],[2.025,.025,iron],[3.14,.032,"hlCut"]]){
       box(frame,mat,...at(0,y,.21),a?.408:.012,h,a?.012:.408);
     }
     for(const sign of [-1,1]){

@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Chalkline checks
+
+[Rebuild and verify](../game/verification/arda-worlds/chalkline/README.md#starting-elsewhere) the two updated assets in Cerulean Lift. Only its map revision changes. The [native comparison](../game/verification/arda-worlds/chalkline/routes.json) replays 27,519 positions and preserves 224 nearby hits. The [lamp check](../game/verification/arda-worlds/chalkline/lamp/README.md) compares 5,824 depth masks and the native four-pixel reverse view at step 125. The 20 Hz sample at the same step has three pixels. Across 11 signal instants in each renderer there is no overlap between the changed surface colours and the active light.
+
+Use chalkline_records.py after the lamp, street and Salt Archive captures. The viewer reads local measurements and 66 pairs. The [timing table](../game/verification/arda-worlds/chalkline/README.md#local-draw-cost) reports synchronous draws. The largest paired median difference is 0.05 ms in magnitude. Physical phone performance is open.
+
 ### Fairlead checks
 
 [Publish from a clean checkout](../game/verification/arda-worlds/fairlead/README.md#starting-elsewhere) and use fairlead_smoke.py with --build. The map catalog cannot distinguish the two assemblies. BotRoute.NeedsTurnBrake now accounts for lateral drift in the inside-edge test. The projected stop uses the braking rate and must pass CanWalk and the existing 75 mm arrival test.
