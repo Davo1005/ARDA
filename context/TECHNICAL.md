@@ -27,6 +27,43 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Scallop checks
+
+Use the [two-build setup](#pinwheel-checks) and [Glint prerequisites](#glint-checks). Publish Afterrain (`9b5ec2be`) at `.local-check/old` and Scallop at `.local-check/review`. Start them with separate scratch databases. Use .NET 10 SDK, Node with JSON imports, Chrome, Python and Playwright. The [latest ledger](../game/verification/arda-worlds/scallop/atlas.json) tracks Opal Viaduct revision `668a7022`. Its three current atlas photos match Afterrain byte for byte. See [the player handoff](START-HERE.md) for ordinary play.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$root = '.local-check/scallop-review'
+$edges = "$root/edges"
+New-Item -ItemType Directory -Force $edges | Out-Null
+python -B -X utf8 game/qa/scallop_tour_check.py $old $new "$root/story"
+python -B -X utf8 game/qa/kitewire_tour_check.py $new "$root/kite"
+python -B -X utf8 game/qa/waypost_tour_check.py $new "$root/post"
+python -B -X utf8 game/qa/glint_atlas_check.py $new game/verification/arda-worlds/scallop/atlas.json "$root/atlas"
+node game/qa/ParallaxArrivals/KitewireGuide.mjs .local-check/review/wwwroot "$root/guide.json"
+foreach ($phase in 'before','after') {
+    $pub = if ($phase -eq 'before') { (Resolve-Path .local-check/old).Path } else { (Resolve-Path .local-check/review).Path }
+    $url = if ($phase -eq 'before') { $old } else { $new }
+    $label = if ($phase -eq 'before') { 'Afterrain' } else { 'Scallop' }
+    $dir = "$root/$phase"
+    node game/qa/scallop_route/scallop.mjs $pub $dir
+    dotnet build game/qa/scallop_route -c Release --artifacts-path "$dir/build" -p:GameDir="$pub" -o "$dir/bin"
+    dotnet "$dir/bin/BotNavigationChecks.dll" $pub $dir
+    python -B -X utf8 game/qa/scallop_visibility.py $phase $url $dir "$root/motion"
+    dotnet build game/qa/ParallaxArrivals -c Release --artifacts-path "$dir/replay" -p:GameDir="$pub" -o "$dir/runner"
+    $exe = "$dir/runner/BotNavigationChecks.dll"
+    dotnet $exe $pub "$edges/$phase" $label opal
+    dotnet $exe --opal-guide $pub "$root/guide.json" "$edges/$phase-opal-story.json"
+    dotnet $exe --opal-edges $pub game/verification/arda-worlds/kitewire/native/opal-edges.json "$edges/$phase-opal-edges.json"
+}
+python -B -X utf8 -c "import sys;sys.path.insert(0,'game/qa/ParallaxArrivals');from kitewire import distribute,Path;[distribute(Path('$edges'),i) for i in ('before','after')]"
+python -B -X utf8 game/qa/rivetline_edges.py $old $new $edges "$root/wide"
+python -B -X utf8 game/qa/scallop_art.py $old "$root/before" "$root/motion/before" "$root/art"
+```
+
+The shared pose file identifies the original Glint heading source. Each room receipt identifies the tested map and server. Compare the 91 marks and the [2,436 moving views](../game/verification/arda-worlds/scallop/corners/rivetline-edges.json). The rejected trial is preserved separately in [trial.json](../game/verification/arda-worlds/scallop/trial.json). The mobile checks use Chrome touch emulation.
+
 ### Afterrain checks
 
 Use [the two test servers](#pinwheel-checks) and [Glint prerequisites](#glint-checks). Publish Rainfold (`f62d50b7`) to `.local-check/old` and Afterrain to `.local-check/review`. Keep the two scratch databases separate. Start these commands at the repository root. For an ordinary visit use [the player setup](START-HERE.md). The commands here are for reproducing the [comparison](../game/verification/arda-worlds/afterrain/README.md).
@@ -45,7 +82,7 @@ python -B -X utf8 game/qa/glint_atlas_check.py $new "$evidence/atlas.json" "$rep
 python -B -X utf8 game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --renderer-only rain-gardens
 ```
 
-The [latest atlas](../game/verification/arda-worlds/afterrain/atlas.json) records Rain Gardens revision `5427eea8`. Its three photographs remain byte-identical to Rainfold. Use this ledger as the input for the next sector refresh. For geometry, use .NET 10 SDK and Node.js. The reference damage files below contain the original headings. For a changed map, first regenerate its damage file with the [room harness](#dripline-checks).
+The [Afterrain atlas](../game/verification/arda-worlds/afterrain/atlas.json) records Rain Gardens revision `5427eea8`. Its three photographs remain byte-identical to Rainfold. Use the newest ledger from the current handoff for any subsequent refresh. For geometry, use .NET 10 SDK and Node.js. The reference damage files below contain the original headings. For a changed map, first regenerate its damage file with the [room harness](#dripline-checks).
 
 ```powershell
 foreach ($phase in 'old','review') {

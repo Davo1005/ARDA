@@ -1,3 +1,4 @@
+import {withScallop} from "./scallop.js";
 import {withRivetline} from "./rivetline.js";
 import {withKitewire} from "./kitewire.js";
 import {withWaypost} from "./waypost.js";
@@ -24,4 +25,4 @@ function withChamber(base) {
   };
   return withArcadeFinder(withLandmark(chamber));
 }
-export const worldScene=withRivetline(withKitewire(withWaypost(withTrestle(withTracingYard(withChamber(hall),plan)),plan)));
+export const worldScene=withScallop(withRivetline(withKitewire(withWaypost(withTrestle(withTracingYard(withChamber(hall),plan)),plan))));

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Scallop · Three lanterns below the railway
+
+A mechanical swallow runs along a sagging wire and opens three shutters in sequence. Show it only during **Light span** in Explore. Offer the route on entry and after the kite succeeds. Keep both old story choices, the return camera and the player’s reduced motion setting. At 320 px, let the invitation wrap within its button to leave room for the kite.
+
+The 22 [Glint rays](../game/verification/arda-worlds/glint/native/glint-rays.json) were equipment samples. A 3 mm brass contact at panel 27 covered two more blocked centre lines. It passed all 91 stationary checks, then changed 30 silhouette comparisons in the wider movement replay. Discard the contact. Retain the existing amber survey lines, including the three angles where the physical box stops a centre shot in front of a visible limb. Use the [movement comparison](../game/verification/arda-worlds/scallop/README.md) before reconsidering either corner. Gameplay QA takes the moving Fitter comparison next.
+
 ### Afterrain · The nursery pump
 
 The growers can bypass the AI cutoff in Explore. The existing amber cross identifies the sealed outlet. A right turn raises the dial and lights three blue windows. Water from two spouts opens five pink cosmos above the covered pocket. Use the player’s motion preference. Show the settled pose immediately when motion is reduced. Keep the old tray path available. Restore the initial view on return. No sound source, reward, match state or collision volume was added.

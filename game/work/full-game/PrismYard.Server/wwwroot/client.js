@@ -88,7 +88,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,afterrainStory} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -447,7 +447,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       world==="lisbon" ? wickglassStory() :
       world==="rain-gardens" ? afterrainStory() :
       world==="opal-viaduct" ? kitewireStory() : null;
-    const hall=world==="cape-town" ? gullwingStory() : null;
+    const hall=world==="cape-town" ? gullwingStory() : world==="opal-viaduct" ? scallopStory() : null;
     const currentStory=progress=>progress?.atHall ? hall : progress?.onTrail ? trail : story;
     function nextPanel(progress){
       if(progress?.storyStep!=null)return null;
@@ -494,7 +494,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       });
       const options=storyOptions(currentStory(progress),progress);
       threadVisit.hidden=!trail || !!progress && (progress.atHall || progress.onTrail || progress.storyStep!==story.views.length-1);
-      hallVisit.hidden=!hall || !progress?.onTrail || progress.storyStep!==trail.views.length-1;
+      const showHall=world==="opal-viaduct" && !progress || progress?.onTrail && progress.storyStep===trail.views.length-1;
+      hallVisit.hidden=!hall || !showHall;
       hallVisit.textContent=hall?.start??"";
       threadVisit.textContent=trail?.start??"";
       storyButtons.forEach((button,index)=>{
@@ -532,14 +533,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
-      if((detail?.overview || detail?.kite || detail?.irrigation) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
+      if((detail?.overview || detail?.kite || detail?.irrigation || detail?.lantern) && detail.detailHeight && pose.x===detail.x && pose.z===detail.z && pose.y===0)
         view={...view,y:detail.detailHeight};
-      if(detail?.irrigation){
-        view={...view,irrigation:{stage:detail.irrigation,still:motionPreference.matches,
-          elapsed:Math.max(0,now-current.frontline.departure.started)}};
-      }
-      if(detail?.kite || detail?.wick || detail?.gull){
-        const signal=detail.kite ? "kite" : detail.wick ? "wick" : "gull";
+      if(detail?.kite || detail?.wick || detail?.gull || detail?.irrigation || detail?.lantern){
+        const signal=detail.kite ? "kite" : detail.wick ? "wick" : detail.gull ? "gull" :
+          detail.irrigation ? "irrigation" : "lantern";
         view={...view,[signal]:{stage:detail[signal],still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
       }

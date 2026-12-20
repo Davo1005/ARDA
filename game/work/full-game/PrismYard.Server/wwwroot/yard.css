@@ -551,12 +551,18 @@ dialog dd{margin:0;font-size:14px}
   .inspect-toolbar:has(#inspect-thread:not([hidden]), #inspect-hall:not([hidden])):has(#inspect-story-other:not([hidden]))
     > :is(#inspect-postcard, #journal-toggle, #inspect-close) { padding-inline: 2px; }
   /* Keep room for the view when both landmarks and a sequel are visible. */
-  .inspect-toolbar:has(#inspect-side-place:not([hidden])):has(#inspect-thread:not([hidden])):has(#inspect-story-other:not([hidden]))
+  .inspect-toolbar:has(#inspect-side-place:not([hidden])):has(#inspect-thread:not([hidden]), #inspect-hall:not([hidden])):has(#inspect-story-other:not([hidden]))
     > :is(#inspect-scenic, #inspect-frontline) {
     white-space: normal;
     padding: 3px;
     line-height: 1.15;
     max-width: 20%;
+  }
+  .inspect-toolbar:has(#inspect-side-place:not([hidden])):has(#inspect-story-other:not([hidden])) #inspect-hall {
+    padding-inline: 2px;
+    white-space: normal;
+    max-width: 50px;
+    line-height: 1.15;
   }
   .inspect-destination { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; width: 100%; gap: 4px 8px; }
   #inspect-arrival { grid-column: 1 / -1; }

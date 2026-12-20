@@ -56,7 +56,8 @@ def check(browser,url,output,width):
     origin=page.evaluate("visit")
 
     def restored():
-        expect(hall).to_be_hidden()
+        expect(hall).to_have_text("Light span")
+        expect(hall).to_be_in_viewport()
         expect(buttons[0]).to_have_text("Find the kite")
         expect(buttons[1]).to_be_hidden()
         expect(thread).to_have_text("Fly signal")
@@ -89,7 +90,11 @@ def check(browser,url,output,width):
             expect(page.locator("#inspect-frontline")).to_have_text("Return to start")
             for name in ("district","cover","crew","machine","platform","reverse"):
                 expect(page.locator("#inspect-"+name)).to_be_hidden()
-            expect(hall).to_be_hidden()
+            if key == "safe":
+                expect(hall).to_have_text("Light span")
+                expect(hall).to_be_in_viewport()
+            else:
+                expect(hall).to_be_hidden()
             flight=key in STAGES
             page.wait_for_function("""([x,z,zoom,flight])=>visit.zoom===zoom&&!window.tug&&
                 Math.hypot(visit.x-x,visit.z-z)<1e-5&&(window.call?.stage??null)===flight""",arg=[x,z,zoom,STAGES.get(key)])

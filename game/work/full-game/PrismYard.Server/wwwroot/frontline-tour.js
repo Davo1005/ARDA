@@ -1746,6 +1746,25 @@ export function kitewireStory(){
     choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
 }
 
+export function scallopStory(){
+  const scan={name:"Rail survey",x:8,z:-7.6,yaw:Math.PI,detailHeight:-.17};
+  const crew={name:"Crew cabinet",x:8,z:-13.4,yaw:0,detailHeight:-.17};
+  const deck={name:"Lamp wire",x:6.6,z:-19,yaw:Math.PI,detailHeight:9,overview:true};
+  const nodes=[
+    [scan,"The AI shows a clear track. Check the other side of the cabinet.",null,"Turn",1,"Train",2],
+    [crew,"The crew scratched out the drone. What hangs under the broken rail?",null,"Cradle",3,"Train",2],
+    [scan,"The train never moved. Compare the rail on the back of this sign.",null,"Turn",1,"Restart",0],
+    [deck,"The crew wired the lower path. Which way do the gold arrows point?","idle","Left",4,"Right",5],
+    [deck,"The swallow hit the brake. Reverse the pull to carry the light.","catch","Retry",3,"Right",5],
+    [deck,"The swallow trips each switch in turn. How many lanterns light up below?","pass","Two",6,"Three",7],
+    [deck,"Count the lamps on the stone piers, including the one between the arches.","lit","Replay",5,"Three",7],
+    [deck,"Three lamps guide the passengers below the AI scanner.","lit","Again",0,"Replay",5]
+  ];
+  return {start:"Light span",
+    views:nodes.map(([pose,text,lantern])=>({...pose,y:0,lantern,arrivalClue:pose.name+" · "+text})),
+    choices:nodes.map(([,,,a,i,b,j])=>[{label:a,step:i},{label:b,step:j}])};
+}
+
 export function afterrainStory(){
   const lock={name:"Ninth outlet",x:-12,z:14.7,yaw:Math.PI,detailHeight:-.39};
   const pump={name:"Hand pump",x:-12,z:8.95,yaw:0,detailHeight:-.454,overview:true};

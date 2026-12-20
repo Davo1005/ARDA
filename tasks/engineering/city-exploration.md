@@ -1344,11 +1344,16 @@ Gameplay QA and Rendering reproduced all 92 A6 hits per roster. Removing A3 in t
 
 The web client and environment team connected the AI seal to the hand pump, the [flowering rail](../../game/verification/arda-worlds/afterrain/story/rail-after.webp) and the ninth tray. [All 18 choices](../../game/verification/arda-worlds/afterrain/story/tour.json) passed on keyboard and emulated touch. PM 06 and PM 10 retain both story entrances and the original return camera.
 
+### OPAL-SEAMS and OPAL-LANTERNS · Scallop
+
+At 13 starting views and seven lateral positions each, [all 91 room outcomes](../../game/verification/arda-worlds/scallop/native/after/room.json) match Afterrain. Gameplay QA kept the two visible controls and 11 blocked shots. Rendering discarded a trial at panel 27 after it altered 30 moving silhouette comparisons. Keep the survey lamps. [Archived views](../../game/verification/arda-worlds/scallop/art/index.html) separate equipment, bodies and shadows.
+
+The environment and web teams connected both cabinet faces to the [swallow on the wire](../../game/verification/arda-worlds/scallop/story/wire-after.webp). **Light span** is available directly and after **Fly signal**. Keep three shutters, 16 choices, retries, reduced motion and return at the original zoom. [Checks and remaining limits](../../game/verification/arda-worlds/scallop/README.md).
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| OPAL-SEAMS | Rendering · Gameplay QA | Inspect the [22 samples](../../game/verification/arda-worlds/glint/native/glint-rays.json) that clear opaque mesh inside simplified cover boxes. Recheck panels 27, 29 and 30 while strafing at multiple scales. Only adjust if the discrepancy affects play. Preserve the two visible controls and eleven blocked shots. |
 | GARDENS-FITTER | Gameplay QA · Rendering | Trace the [40 Fitter samples](../../game/verification/arda-worlds/afterrain/motion/afterrain-sight.json) at A7 while both sides move. Record the first visible body pixel and the first native hit for each stance and renderer. Compare the existing Wayfinder sidesteps. Keep the tray paths, damage rules and shelter dimensions. |
 | GARDENS-FRAMES | Rendering | Profile the [longer frames](../../game/verification/arda-worlds/afterrain/art-replay-repeat.json) in an isolated 16-seat match. Track static draw time separately from actor and load costs. Repeat the same camera times with and without the new plumbing. Keep all masks and silhouettes. |
 | OPAL-HANDSET | Rendering · QA | Test [the two markers](../../game/verification/arda-worlds/kitewire/index.html#controls) on a physical phone at 37 m, then approach the posts. Record colour identification separately from hole counting. Verify the portrait controls and reduced motion. |
