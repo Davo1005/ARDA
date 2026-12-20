@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Quillbend · the bookbinder’s turn
+
+[Fixed starts](../game/verification/arda-worlds/quillbend/routes/README.md) isolated two faces of one corner. The guide could point south with the player centre 11 cm inside the rail’s clearance boundary. Moving one intermediate point 15 cm east gives at least 4 cm of clearance when the cue changes. Keep the rail, collision radius, next point, checkpoint key and both tram routes. The unmodified real-time driver finished on both builds during this run. Its result depends on frame timing.
+
+The relay’s red eye sits behind a white or gold quill in the paving. Look toward the book exchange and then back toward the workroom in the [offline comparison](../game/verification/arda-worlds/quillbend/index.html). The 1× views show both ground markings. At 2× a standing player needs more distance. The upper trim occupies the existing solid beam. All three atlas photographs match their originals. The saved city draft keeps its original files and the manifest tracks the new release scene.
+
+[Actor masks](../game/verification/arda-worlds/quillbend/checks/README.md) locate a small visual change where soles meet the raised paint. Keep this separate from shot results. Check a flush treatment for both contact and flicker before changing the render path. [Measured steering allocations](../game/verification/arda-worlds/quillbend/routes/allocations.json) make the Coalclay sweep the next server task. This release keeps the Imprint server source.
+
 ### Imprint · Ink Junction hand press and the Coalclay departure
 
 The original broadcast still ends with the AI in control. A third action opens the courier’s press. The player can choose ink by a symbol, colour, number or tap, pull the handle and keep a postcard. The press uses camera-specific geometry in Explore. The two poster routes, cover, active-match image, current atlas and the saved house draft retain their original content. Only the draft manifest’s release reference follows the new scene file.

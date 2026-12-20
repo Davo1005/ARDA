@@ -27,6 +27,33 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Quillbend checks
+
+See the [walk and render results](../game/verification/arda-worlds/quillbend/README.md). Use the [two-package setup](#pinwheel-checks) with Imprint (`09414eb8`) at `$oldUrl` and Quillbend at `$url`, each with isolated storage. In the following commands `$previous` and `$current` are the two publication directories containing the server DLL and wwwroot. Run the offline checks first with Python 3.10+, [Playwright and Chrome](#glint-checks).
+
+```powershell
+$proof = 'game/verification/arda-worlds/quillbend'
+$review = '.local-check/quillbend-review'
+python -B -X utf8 tools/run_local.py --check-drafts
+python -B -X utf8 game/qa/quillbend_nav_verify.py "$proof/routes"
+python -B -X utf8 game/qa/quillbend_viewer.py "$review/gallery"
+```
+
+For paired replays follow the [navigation checks](../game/verification/arda-worlds/quillbend/routes/README.md#repeat) and the [world suite](../game/verification/arda-worlds/quillbend/checks/README.md#repeat). Use the .NET 10 SDK, PowerShell, Node, Pillow and NumPy. Keep the browser idle during the last comparison.
+
+```powershell
+node game/qa/quillbend_sweep.mjs "$previous/wwwroot" "$current/wwwroot" "$review/sweep.json"
+python -B -X utf8 game/qa/quillbend_views.py $oldUrl $url "$review/views"
+python -B -X utf8 game/qa/register_tour_check.py $oldUrl "$review/before"
+python -B -X utf8 game/qa/register_tour_check.py $url "$review/after"
+python -B -X utf8 game/qa/imprint_tour.py "$review/press" --url $url
+python -B -X utf8 game/qa/quillbend_story.py "$review/before" "$review/after" "$review/press" "$review/story.json"
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/imprint/atlas.json "$review/atlas" melbourne
+python -B -X utf8 game/qa/quillbend_cost.py $oldUrl $url "$review/cost.json"
+```
+
+The [release](../game/verification/arda-worlds/quillbend/release.json) lists hashes of the guide, the scene, the new painted mesh and the unchanged bot navigation source. The server binary embeds build information and can change on a rebuild. Look up the legacy map key `melbourne` when comparing the catalogue. The [viewer](../game/verification/arda-worlds/quillbend/index.html) reads local photos and a compact copy of the measured traces. The viewer check compares all 104 hashes and rebuilds that copy only with `--refresh`.
+
 ### Imprint checks
 
 Use the [two-package setup](#pinwheel-checks) with Clasp (`8df0033e`) at `$oldUrl` and Imprint at `$url`, using separate data directories. Use the .NET 10 SDK, Node, PowerShell, [Chrome](#glint-checks) and Python with Playwright, Pillow and NumPy. The first block works from a checkout without a server.

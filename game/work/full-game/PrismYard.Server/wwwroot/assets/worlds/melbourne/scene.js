@@ -1,5 +1,6 @@
 import {imprintFaces,imprintSites,imprintDuration} from "./imprint.js";
 import {withRegister} from "./register.js";
+import {quillBend} from "./quillbend.js";
 import {gateReader,streetPress} from "./newsprint.js";
 import {broadsheetPosters,clockBroadcast,fitPressEquipment,pressMaterials,radioStudio} from "./hand-press.js";
 import {withCityStreetDetail} from "../city-street-details.js";
@@ -138,7 +139,7 @@ for (let i=0;i<32;i++) {
 }
 const meshes=[paving,buildings,glasswingArcade(),oppositeStreet(),bookbinderHouse(layout),bookExchange(layout),gallery,paintedLane(),featherLetterpress(layout),
   buildColourWorks(layout),buildInkBench(),tramCar(block("south-tram")),signalBeacon(block("signal-house")),
-  clockBroadcast(block("signal-house")),broadsheetPosters(),radioStudio(),horizon];
+  clockBroadcast(block("signal-house")),broadsheetPosters(),radioStudio(),horizon,quillBend()];
 
 const cityWithoutStreetDetail = {
   explorePlace:{name:"Feather Press",x:20.9,z:20.05,yaw:Math.atan2(19.45-20.9,12-20.05)},

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Փետուրի հետքով · Ink Junction · ARDA</title>
+<style>
+:root{--paper:#fff8e9;--ink:#1c2940;--sea:#087366;--gold:#f8bd4b;--brick:#ac3925}
+*{box-sizing:border-box}
+body{margin:0;background:#efe7d6;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1240px;margin:auto;padding:18px 3vw 28px}
+header,footer,.line,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:14px}
+header{border-block:4px solid var(--ink);border-bottom-width:1px;padding:10px 0;font:bold 13px/1.4 Consolas,monospace;letter-spacing:2px}
+h1{font:bold clamp(31px,4vw,56px)/1.22 Georgia,serif;letter-spacing:-1px;margin:19px 0 5px}
+p{margin:0 0 14px}
+h2{font-size:18px;margin:0}
+a{color:var(--sea);font-weight:650;text-underline-offset:4px}
+button,select{line-height:1.3;font-family:inherit;font-size:14px;font-weight:bold;color:inherit;background:none;border:1px solid #bdb9ad;border-radius:5px;padding:8px 12px;min-height:43px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d75524;outline-offset:2px}
+select{max-width:100%;min-width:0;flex:1;background:var(--paper)}
+.spread{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(320px,1fr);gap:18px;align-items:start}
+article{background:var(--paper);padding:16px;border:1px solid #d9d0bc;border-radius:8px}
+figure{margin:14px 0 0}
+#stage{position:relative;isolation:isolate;aspect-ratio:16/9;background:var(--ink);overflow:hidden;border-radius:5px}
+#stage img{display:block;width:100%;height:100%;position:absolute;inset:0}
+#new{clip-path:inset(0 0 0 var(--clip))}
+#seam{position:absolute;left:var(--clip);top:0;bottom:0;width:2px;background:var(--paper)}
+#seam::before{content:'↔';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);font:bold 20px/34px Arial;width:34px;text-align:center;background:var(--paper);border-radius:50%}
+#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#stage:focus-within{outline:4px solid var(--gold)}
+#stage[data-edge=true] #seam{display:none}
+.tools{margin:10px 0;gap:6px}
+.tools button{flex:1;padding:6px 8px}
+.tools i{border-right:1px solid #b3aea4;height:23px;margin:0 4px}
+#caption{font-size:15px;min-height:45px;margin-bottom:8px}
+#count,.code,time{font:600 14px/1.4 Consolas,monospace;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+nav button{min-width:0;padding:0;border-radius:4px;border:2px solid transparent;overflow:hidden;position:relative;min-height:0}
+nav img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+nav button[aria-pressed=true]{border-color:var(--sea);outline:1px solid var(--sea)}
+nav span{position:absolute;left:3px;bottom:3px;padding:1px 5px;background:var(--ink);color:white;border-radius:3px;font-size:12px}
+.route{color:#fdf3d9;background:#182941;border-color:#182941}
+.route .line{justify-content:space-between}
+.route button,.route select{color:var(--paper);background:#182941;border-color:#728092}
+.route select{flex:none}
+.route button{background:var(--gold);color:#19253a;border-color:var(--gold);min-width:87px}
+.route button:hover{background:var(--paper)}
+.route svg{display:block;width:100%;max-height:356px;margin:4px 0}
+#clock{flex:1;min-width:48px;width:0;accent-color:var(--gold);margin:0;height:42px}
+.route p{margin:12px 0 3px;font-size:14px}
+#stats{padding:14px 0 4px;margin-top:12px;border-top:1px solid #48566f}
+.measure{margin:7px 0;display:flex;gap:9px;align-items:center;font-size:14px}
+.measure span{width:53px}
+.measure i{display:grid;grid-template-columns:repeat(55,1fr);gap:1px;flex:1;height:16px}
+.measure b{background:#76e0c6}
+.measure b.fail{background:#ff815e;height:60%;align-self:end}
+.measure strong{font:600 14px Consolas,monospace}
+footer{margin-top:18px;border-top:1px solid #918a7d;padding-top:13px}
+@media(max-width:830px){.spread{grid-template-columns:minmax(0,1fr)}main{max-width:750px}nav{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:490px){body{font-size:15px}main{padding:12px}article{padding:10px}.tools i{display:none}.tools{display:grid;grid-template-columns:repeat(6,1fr)}.tools button{grid-column:span 2}.tools button:nth-last-child(-n+2){grid-column:span 3}.line{gap:6px}header{font-size:12px;letter-spacing:1px}#count{display:none}.line button{padding-inline:9px}.route svg{max-height:315px}#caption{min-height:auto}nav{grid-template-columns:repeat(4,1fr)}}
+</style>
+<main>
+<header><span>ARDA &nbsp; / &nbsp; INK JUNCTION</span><span>BOOK WALK &nbsp; 02</span></header>
+<h1>Փետուրի հետքով</h1>
+<p>Տպարանի աշխատողները փետուր են նկարել ԱԲ-ի կարմիր աչքի վրա։ Սպիտակ ծայրը տանում է դեպի գրքերը, ոսկեգույնը՝ հետ դեպի արհեստանոց։</p>
+<div class="spread">
+<article>
+<div class="line"><span id="count"></span><select id="view" aria-label="Տեսակետ"></select>
+<button id="prev" aria-label="Նախորդ պատկերը">←</button><button id="next" aria-label="Հաջորդ պատկերը">→</button></div>
+<figure>
+<div id="stage">
+<img id="old" alt="Տեսարանն առաջ"><img id="new" alt="Տեսարանը հիմա">
+<div id="seam"></div><input type="range" id="split" value="0" aria-label="Տեղաշարժիր բաժանարար գիծը">
+</div>
+<div class="tools"><button id="past">Առաջ</button><button id="both">Համադրել</button><button id="now">Հիմա</button><i></i>
+<button id="stance">Կքանստած</button><button id="lens">2×</button></div>
+<figcaption id="caption" aria-live="polite"></figcaption>
+</figure>
+<nav id="strip" aria-label="Ընտրիր տեսարանը"></nav>
+</article>
+<article class="route">
+<div class="line"><h2>Շրջադարձը</h2><select id="rate" aria-label="Հաճախականություն"><option value="60">60 Հց</option><option value="30">30 Հց</option></select></div>
+<svg viewBox="0 0 326 325" role="img" aria-label="Վերևից դիտելիս հին ուղին կանգ է առնում բազրիքի անկյունում, նորը շրջանցում է այն։">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#2b4056" stroke-width="1.4"/></pattern></defs>
+<rect width="326" height="325" fill="url(#grid)"/>
+<g fill="#b8c6ce" font-size="13">
+<path d="M0 100H139.2V220H43.2" fill="none" stroke="#768ba1" stroke-width="6"/>
+<path d="M0 75.52H163.68V244.48H43" stroke="#a2b1c0" stroke-dasharray="4 5" fill="none"/>
+<text x="10" y="136">Բազրիք</text>
+<text x="10" y="158">2,5 մ</text>
+<text x="9" y="24">Արհեստանոց →</text>
+<text x="9" y="287">← Դեպի գրքերը</text>
+<path d="M261 294h48m-48-4v8m48-8v8" stroke="#b8c6ce"/>
+<text x="285" y="314" text-anchor="middle">1 մ</text>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline id="pathBefore" stroke="#ff815e" stroke-width="5"/>
+<polyline id="pathAfter" stroke="#76e0c6" stroke-width="4"/>
+<circle id="hit" r="6" fill="#ff815e" stroke="#182941" stroke-width="2"/>
+<circle id="clear" r="6" fill="#76e0c6" stroke="#182941" stroke-width="2"/>
+</g>
+<g font-size="13" font-weight="bold"><text fill="#ff997e" x="206" y="82">Առաջ</text>
+<text fill="#76e0c6" x="206" y="268">Հիմա</text></g>
+</svg>
+<div class="line"><button id="play">Դիտել</button><input type="range" id="clock" aria-label="Քայլի պահը"><time id="t"></time></div>
+<p>Դիտիր 4 անգամ դանդաղեցված քայլքը։ Նույն մեկնարկից հին սլաքը շուտ էր շրջում դեպի հարավ։ Ուղենիշը 15 սմ դեպի արևելք տանելուց հետո խաղացողը հասցնում է անցնել բազրիքի ծայրը։</p>
+<div id="stats"><strong>Հաջող անցումներ</strong>
+<div class="measure"><span>Առաջ</span><i id="barBefore" aria-hidden="true"></i><strong id="scoreBefore"></strong></div>
+<div class="measure"><span>Հիմա</span><i id="barAfter" aria-hidden="true"></i><strong id="scoreAfter"></strong></div>
+<p>Ամեն գիծը մեկ մեկնարկ է։ Կարճ գծերը ցույց են տալիս, թե որտեղից սկսելիս էր խաղացողը կանգ առնում։ Դիրքերն իրարից 1 սմ հեռու են։</p></div>
+</article>
+</div>
+<footer><a href="routes/README.md">Քայլքի ստուգումը</a><a href="views/README.md">Կադրերը</a><a href="checks/README.md">24 քարտեզների ստուգումը</a><a href="http://127.0.0.1:5081/?world=melbourne">Բացել տեղական խաղը ↗</a></footer>
+</main>
+<script src="trace.js"></script>
+<script src="review.js"></script>
+</html>

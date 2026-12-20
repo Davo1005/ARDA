@@ -17,7 +17,7 @@ export const bookWalk = {
     {
       name: "Tram Lane Book Exchange", clue: "Return through the kitchen and step outside the house.",
       via: [
-        {x: -19.15, z: 20.2}, {x: -13.55, z: 20.2, clue: "Turn right into the lane, then right again around the end of the block."},
+        {x: -19.15, z: 20.2}, {x: -13.40, z: 20.2, clue: "Turn right into the lane, then right again around the end of the block."},
         {x: -13.55, z: 14.85}, {x: -19.3, z: 14.85, clue: "Follow the tram lane south to the covered book exchange."},
         {x: -19.3, z: 3.35, clue: "Turn right and step under the roof to see the illustrated covers."}
       ],
