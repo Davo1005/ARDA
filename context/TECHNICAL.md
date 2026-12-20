@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Glasswing checks
+
+[Glasswing](../game/verification/arda-worlds/glasswing/README.md#starting-elsewhere) changes the clinic lamp module and one atlas image. The existing sector key `lisbon` now resolves to `74997de1`. Both player ports matched the [release manifest](../game/verification/arda-worlds/glasswing/release.json). Use `python -B game/qa/glasswing_smoke.py` for the archive. Append `--url http://127.0.0.1:5081` to check the running game at this revision. All other sector versions and both server navigation files match Keelson.
+
+Review [the six alternatives](../game/verification/arda-worlds/glasswing/lamp/README.md#six-private-trials) alongside [the native crossings](../game/verification/arda-worlds/glasswing/routes/README.md) and [the 24-world checks](../game/verification/arda-worlds/glasswing/checks/README.md). The viewer reads its images from disk. For camera replays use distinct URLs for the earlier and current builds. Both public ports here serve Glasswing.
+
 ### Keelson checks
 
 Both local ports served [Keelson](../game/verification/arda-worlds/keelson/release.json). The 24 sector revisions stayed unchanged. Follow the [Release build instructions](../game/verification/arda-worlds/keelson/README.md#starting-elsewhere) and run `python -B game/qa/keelson_smoke.py --build .local-check/keelson-repeat --url http://127.0.0.1:5081` for all 1,457 C5 frames. With no arguments the script verifies the saved evidence offline.

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Բուժարանի լապտերը · ARDA</title>
+  <link rel="stylesheet" href="glasswing.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg aria-hidden="true" width="40" height="44" viewBox="0 0 40 44">
+    <path d="M13 9V7a7 6 0 1 1 14 0v2M7 10h26l-3 29H10Z" fill="none" stroke="#ffc563" stroke-width="2"/>
+    <path d="M12 14v20m16-20v20M5 39h30M6 10h28" stroke="#82dadc" stroke-width="3"/>
+    <path d="m20 16 5 9-5 8-5-8Z" fill="#ffce71"/>
+  </svg>ARDA<span lang="en">Cerulean Lift</span></div>
+  <a href="http://127.0.0.1:5081/?world=lisbon">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <h1>Բուժարանի լապտերը</h1>
+  <p class="intro">Աստիճանների մոտ բեռնակիրները ապակու աջ եզրին կապույտ ձող են ամրացրել։ Նշումն օգնում է նկատել այն հատվածը, որտեղ կրակոցն արդեն կանգնում էր։</p>
+  <nav id="tabs" aria-label="Համեմատության տեսակը">
+    <button data-tab="lamp">Լապտերը</button><button data-tab="actors">Խաղացողները</button><button data-tab="walk">Քայլելիս</button>
+  </nav>
+  <section class="board" aria-label="Նախկին և նոր կադրերը">
+    <div class="controls">
+      <label id="label" for="scene">Դիտակետ</label><select id="scene"></select>
+      <div id="modes"><button data-mode="webgl">WebGL</button><button data-mode="canvas">Canvas</button></div>
+    </div>
+    <div id="shots" class="shots">
+      <figure><figcaption><b>Նախկինում</b><span id="oldInfo"></span></figcaption>
+        <canvas id="old" width="640" height="360" aria-label="Նախկին պատկերը"></canvas></figure>
+      <figure><figcaption><b>Հիմա</b><span id="newInfo"></span></figcaption>
+        <canvas id="fresh" width="640" height="360" aria-label="Նոր պատկերը"></canvas></figure>
+    </div>
+    <div id="walkBar" hidden>
+      <div id="levels" aria-hidden="true"></div>
+      <input type="range" min="0" max="60" value="30" id="frame" aria-label="Քայլքի կադրը">
+      <div class="group"><button id="play">Դիտել</button><button id="weak">Ամենաթույլը</button><span id="number"></span></div>
+    </div>
+    <div class="bar">
+      <button id="prev" aria-label="Նախորդ դիտակետը">←</button>
+      <strong id="count"></strong>
+      <button id="next" aria-label="Հաջորդ դիտակետը">→</button>
+      <button id="zoom">Ամբողջ կադրը</button>
+      <button id="reverse" hidden>Մյուս կողմից</button>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+  </section>
+  <section class="note">
+    <div>
+      <h2>Ինչու ընտրեցինք 16 մմ</h2>
+      <p>14 մմ ձողը պատի երկայնքով անցնելիս մի կադրում չէր երևում։ 16 մմ տարբերակը երևում է բոլոր 488 կադրերում։ 18 մմ ձողը որոշ դիրքերում ավելի շատ էր ծածկում հակառակորդին։</p>
+      <button id="compare">Տեսնել ամենաթույլ կադրը →</button>
+    </div>
+    <div>
+      <h2>Ինչ փոխվեց խաղում</h2>
+      <p>Լապտերը նախկինում էլ կանգնեցնում էր 2 376 ստուգված գծերով արձակված կրակոցները։ Այժմ շրջանակը հատում է դրանցից 1 226-ը՝ ութով ավելի։ Մնացած 1 150 գծերի վրա դեռ բաց ապակի է երևում։</p>
+      <p>Կողքով անցած 224 դիպուկ կրակոցներն էլ հասան նույն խաղացողներին։ Լուսային ազդանշանի բոլոր 22 կադրերը մնացին նույնը։</p>
+    </div>
+  </section>
+  <footer><a href="README.md">Ստուգումների արդյունքները</a><a href="lamp/README.md">Կերպարների տեսանելիությունը</a><a href="routes/README.md">Երթուղիներն ու կրակոցները</a></footer>
+</main>
+<script src="lamp/frames.js"></script>
+<script src="motion/frames.js"></script>
+<script src="glasswing.js"></script>
+</body>
+</html>

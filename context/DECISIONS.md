@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Glasswing · leave the north glass open
+
+Keep the [16 mm right upright](../game/verification/arda-worlds/glasswing/README.md) on the south side of the clinic lamp. At step 130 both players can see why the shot stops. The 14 mm alternative disappears on the Canvas wall approach. A wider bar would obscure more moving figures. The three northern trials shrink small targets on either C6/A1 or C7/A2. Recheck both crossings before marking the opposite pane. Keep the enclosure, four earlier marks, signal timing and hit recipients intact.
+
+The [next experiment](../game/verification/arda-worlds/leafpress/routes/README.md#why-a-clear-sweep-still-fails) stays in the private Salt Archive replay. Predict the second turn using both velocity components. Leave A1's live entry, deadlines and turn physics alone.
+
 ### Keelson · allow for a full stride at the rail
 
 Use [Keelson](../game/verification/arda-worlds/keelson/README.md) on a one-cell offset between parallel runs. A runner within 150 mm of the turn can reach the inside wall while still requesting movement. When the approach estimate reaches it, reduce the request to a quarter before the normal braking and drift checks. Keep the arrival circle, input physics and cell plan.
