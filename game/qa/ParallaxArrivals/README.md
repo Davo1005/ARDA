@@ -488,3 +488,15 @@ The extra checks replay all 135 [Kitewire corner crossings](../../verification/a
 In `sealed/rivetline-navigation.json`, compare the moving and held counts for each cover. The static sweep includes painted trim. All 135 original blocked segments still miss the opaque scene. A second index checks the translucent `surveyLights` quads alone. Each of those 135 lines must cross a light on the same cover. Neither the trim nor the lights may cross an open shot. The compact `rivetline-edges.json` preserves the physical entry and exit points and the first light contact from each end. A positive inset measures travel along the torso line after entering the original collision volume. Camera tests measure visible pixels separately.
 
 Append `--summarize` to reuse the native captures and reload the published triangles. Run from the checkout root so the reference file is available.
+
+### Opal Viaduct · Prismline
+
+```powershell
+python -B -X utf8 game/qa/ParallaxArrivals/kitewire.py .local-check/rivetline .local-check/prismline .local-check/prismline-nav --prismline
+```
+
+This runs the same native, room and projection checks on both publications. Only `sealed/prismline-navigation.json` is needed for the new report. It links the [previous full receipts](../../verification/arda-worlds/rivetline/native/rivetline-navigation.json) by digest. Append `--summarize` to repeat the checks after capture.
+
+To isolate the C6/A7 opening at 640 × 360, `prismline.mjs` reads the [archived cameras and rivals](../../verification/arda-worlds/rivetline/motion/edge-poses.json.gz). The two assignments give identical views at ticks 388–390. Rays through the transformed world and actor triangles give an independent per-sample mask for each eye, tick and equipment state. The checker compares every mask entry against the actual software depth buffers in Node before presentation. At this size Rivetline uses one centre sample per pixel. Prismline also samples at x offsets of −⅓ and +⅓ inside the central 90 × 90 pixels. The extra samples have independent depths. Shadows, first-person equipment and translucent lighting require separate colour checks.
+
+At 389 the gap from C6 spans x = 319.5243 to 320.2669 at y = 180.5. Both pixel centres hit metal. Two off-centre samples can see through the gap. The two original screens alone suffice to hide every centre ray through the rival. The pulse still hits cover at 388 and 390 even where the rival is partly visible.

@@ -66,9 +66,9 @@ def capture(browser, current, prior, out, only, both_sides=False, original=False
     keys = page.evaluate("async()=>Object.keys((await import('/assets/sector-profiles.js')).approaches)")
     assert len(keys) == 24
     shared = set(renderer_only or ())
-    if shared and (not changed or shared.intersection(changed)):
+    if shared.intersection(changed or ()):
         raise ValueError('Renderer-only sectors require a separate list of changed sectors')
-    revisions = set(changed or keys) | shared
+    revisions = set(changed or ()) | shared if changed or shared else set(keys)
     if not revisions.issubset(keys):
         raise ValueError(f'Unknown changed sectors: {revisions.difference(keys)}')
     records = []

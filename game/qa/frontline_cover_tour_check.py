@@ -85,9 +85,9 @@ def main():
     parser.add_argument('--renderer-only', nargs='+', help='Require new revisions with identical cover views')
     args = parser.parse_args()
     shared = set(args.renderer_only or ())
-    if shared and (not args.repainted or args.repainted in shared):
+    if args.repainted in shared:
         parser.error('Supply a separate repaint for renderer-only checks')
-    if args.repainted and not args.retained:
+    if (args.repainted or shared) and not args.retained:
         parser.error('Screen repaint checks require --retained')
     args.output.mkdir(exist_ok=True, parents=True)
     rows = []
@@ -113,7 +113,7 @@ def main():
             row['before'] = old['revision']
             row['after'] = new['revision']
             row['comparison'] = f'cover-{n:02}.jpg'
-            if args.repainted:
+            if args.repainted or shared:
                 assert (old['revision'] != new['revision']) == (key == args.repainted or key in shared), key
                 assert row['stop'] == pages[0].evaluate(VISIT, key)['stop'], key
                 if key != args.repainted:

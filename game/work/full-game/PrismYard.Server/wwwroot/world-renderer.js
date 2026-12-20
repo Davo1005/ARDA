@@ -635,33 +635,43 @@ export class SoftwareWorld {
         a=b;
       }
       if(right<=left)continue;
-      const begin=Math.max(0,Math.ceil(left-.5)),stop=Math.min(this.w,Math.ceil(right-.5));
-      if(begin>=stop)continue;
+      // Keep the centre ray across the frame. Sample both sides as well in
+      // the aiming area, where thin vertical gaps can fall between centres.
+      const focus=this.focus, row=y*this.w;
+      const extra=y>=focus.top && y<focus.bottom && right>focus.left && left<focus.right;
       const slope=(dr-dl)/(right-left);
-      let depth=dl+(begin+.5-left)*slope;
-      if(material){
-        const du=(ur-ul)/(right-left),dv=(vr-vl)/(right-left);
-        this.materialSpan(begin,stop,y,depth,slope,ul+(begin+.5-left)*du,du,vl+(begin+.5-left)*dv,dv,color,material);
-        continue;
-      }
-      for(let x=begin,idx=y*this.w+begin;x<stop;x++,idx++,depth+=slope){
-        if(depth<=this.depth[idx])continue;
-        if(opacity===1){
-          this.depth[idx]=depth;
-          this.pixels[idx]=color;
-        }else{
-          const dest=this.image.data, offset=idx*4;
-          const background=(1-opacity)*dest[offset+3]/255, alpha=opacity+background;
-          dest[offset]=(opacity*(color&255)+background*dest[offset])/alpha;
-          dest[offset+1]=(opacity*((color>>>8)&255)+background*dest[offset+1])/alpha;
-          dest[offset+2]=(opacity*((color>>>16)&255)+background*dest[offset+2])/alpha;
-          dest[offset+3]=alpha*255;
+      for(let sample=0;sample<=(extra?2:0);sample++){
+        const shift=sample===0?0:sample===1?-1/3:1/3;
+        const begin=Math.max(sample?focus.left:0,Math.ceil(left-.5-shift));
+        const stop=Math.min(sample?focus.right:this.w,Math.ceil(right-.5-shift));
+        if(begin>=stop)continue;
+        const base=sample?focus.first+(y-focus.top)*focus.stride+(sample-1)*focus.width-focus.left:row;
+        const step=begin+.5+shift-left;
+        let depth=dl+step*slope;
+        if(material){
+          const du=(ur-ul)/(right-left),dv=(vr-vl)/(right-left);
+          this.materialSpan(begin,stop,y,depth,slope,ul+step*du,du,vl+step*dv,dv,color,material,base,shift);
+          continue;
+        }
+        for(let x=begin,idx=base+begin;x<stop;x++,idx++,depth+=slope){
+          if(depth<=this.depth[idx])continue;
+          if(opacity===1){
+            this.depth[idx]=depth;
+            this.pixels[idx]=color;
+          }else{
+            const dest=this.colours, offset=idx*4;
+            const background=(1-opacity)*dest[offset+3]/255, alpha=opacity+background;
+            dest[offset]=(opacity*(color&255)+background*dest[offset])/alpha;
+            dest[offset+1]=(opacity*((color>>>8)&255)+background*dest[offset+1])/alpha;
+            dest[offset+2]=(opacity*((color>>>16)&255)+background*dest[offset+2])/alpha;
+            dest[offset+3]=alpha*255;
+          }
         }
       }
     }
   }
 
-  materialSpan(begin,end,y,depth,dd,u,du,v,dv,color,material) {
+  materialSpan(begin,end,y,depth,dd,u,du,v,dv,color,material,base,shift) {
     const {tile,finish,normal,reflection}=material;
     const r=color&255,g=(color>>>8)&255,b=(color>>>16)&255;
     const vy=(y+.5-this.h*.5)/this.f;
@@ -669,7 +679,7 @@ export class SoftwareWorld {
       // Preserve the original eight-pixel sampling grid and step depth and
       // texture coordinates identically when nearer geometry hides a span.
       const stop=Math.min(end,start+8);
-      const index=y*this.w+start;
+      const index=base+start;
       if(depth<=this.depth[index]){
         let z=depth,x=start;
         while(x<stop && z<=this.depth[index+x-start]){z+=dd;x++;}
@@ -681,7 +691,7 @@ export class SoftwareWorld {
       }
       let sheen=0;
       if(!finish.inferred || finish.specular>.15){
-        const vx=(this.w*.5-start-.5)/this.f, norm=1/Math.hypot(vx,vy,1);
+        const vx=(this.w*.5-start-.5-shift)/this.f, norm=1/Math.hypot(vx,vy,1);
         const grazing=1-Math.min(1,Math.abs((normal[0]*vx+normal[1]*vy-normal[2])*norm));
         const highlight=Math.max(0,(reflection[0]*vx+reflection[1]*vy-reflection[2])*norm);
         sheen=255*finish.specular*(.36*Math.pow(highlight,68-63*finish.roughness)+.15*grazing*grazing);
@@ -690,7 +700,7 @@ export class SoftwareWorld {
       const vertical=1/(Math.max(.0001,depth)*this.f*finish.metres);
       const level=Math.min(tile.length-1,Math.max(0,Math.round(Math.log2(tile[0].size*Math.max(footprint,vertical)))));
       const {size,values}=tile[level], mask=size-1;
-      for(let x=start,index=y*this.w+x;x<stop;x++,index++,depth+=dd,u+=du,v+=dv){
+      for(let x=start,index=base+x;x<stop;x++,index++,depth+=dd,u+=du,v+=dv){
         if(depth<=this.depth[index])continue;
         const tx=Math.floor(u/depth*size)&mask,ty=Math.floor(v/depth*size)&mask;
         const light=1+finish.strength*(values[ty*size+tx]/128-1);
@@ -700,14 +710,41 @@ export class SoftwareWorld {
     }
   }
 
+  resolveFocus() {
+    // Resolve after all actors and effects. Uncovered rays retain sky alpha.
+    const {top,bottom,left,width,first}=this.focus, rgba=this.colours, pixels=this.pixels;
+    let edge=first;
+    // Fade the two outer rays over the border to avoid a hard seam when panning.
+    const feather=Math.max(1,width>>4);
+    for(let y=top;y<bottom;y++,edge+=2*width){
+      for(let x=0,mid=y*this.w+left;x<width;x++,mid++){
+        const i=edge+x,j=i+width;
+        if(pixels[mid]===pixels[i] && pixels[mid]===pixels[j])continue;
+        const a=mid*4,b=i*4,c=j*4,
+          weight=Math.min(feather,x+1,width-x,y-top+1,bottom-y)/feather,
+          ta=rgba[a+3]*(3-2*weight),tb=rgba[b+3]*weight,tc=rgba[c+3]*weight,total=ta+tb+tc;
+        if(!total)continue;
+        for(let k=0;k<3;k++)rgba[a+k]=(rgba[a+k]*ta+rgba[b+k]*tb+rgba[c+k]*tc)/total;
+        rgba[a+3]=total/3;
+      }
+    }
+  }
+
   draw(ctx,player,players,yaw,now,focal,eye,effectFaces=[],heightAt) {
     const w=Math.min(640,ctx.canvas.width),h=Math.max(1,Math.round(ctx.canvas.height*w/ctx.canvas.width));
     if(this.w!==w||this.h!==h){
       this.surface.width=this.w=w;this.surface.height=this.h=h;
-      this.image=this.ctx.createImageData(w,h);
-      this.pixels=new Uint32Array(this.image.data.buffer);
-      this.depth=new Float32Array(w*h);
-      this.staticDepth=new Float32Array(w*h);this.staticPixels=new Uint32Array(w*h);
+      // Pack the two extra planes after the colour and depth of the main
+      // image. Their screen footprint scales with the shorter viewport axis.
+      const size=Math.max(1,Math.round(Math.min(w,h)/4));
+      const left=(w-size)>>1,top=(h-size)>>1;
+      this.focus={left,top,right:left+size,bottom:top+size,width:size,stride:size*2,first:w*h};
+      const count=w*h+size*size*2;
+      this.pixels=new Uint32Array(count);
+      this.colours=new Uint8ClampedArray(this.pixels.buffer);
+      this.image=new ImageData(this.colours.subarray(0,w*h*4),w,h);
+      this.depth=new Float32Array(count);
+      this.staticDepth=new Float32Array(count);this.staticPixels=new Uint32Array(count);
       this.cameraKey=null;
     }
     this.f=focal*w/ctx.canvas.width;this.eye=eye;this.sin=Math.sin(yaw);this.cos=Math.cos(yaw);
@@ -793,6 +830,7 @@ export class SoftwareWorld {
     for(const face of shadows.concat(effectFaces)){
       if (face.opacity<1) this.polygon(face.points.map(point=>this.cameraPoint(...point)),opaqueColor(...face.color),face.opacity);
     }
+    this.resolveFocus();
     this.ctx.putImageData(this.image,0,0);
     ctx.drawImage(this.surface,0,0,ctx.canvas.width,ctx.canvas.height);
   }

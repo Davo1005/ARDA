@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Prismline · Between the screens
+
+[Two clear views](../game/verification/arda-worlds/prismline/index.html) disappear in Canvas when the opening falls between pixel centres. Sample to either side of each centre in a square around the reticle. Each sample must clear its own depth test through cover, equipment and the rival. Retain the central depth, the original scene and all server shot results. Keep the peripheral view at the original cost per pixel. Future optimisations must retain the [per-eye reference](../game/verification/arda-worlds/prismline/art/support.json.gz).
+
+The [blocked controls](../game/verification/arda-worlds/prismline/native/prismline-navigation.json) measure a shot to the torso. A few edge pixels of a limb may still be visible. Preserve that distinction in later cover work. Compare both renderer hashes on future builds. Thirteen archived map identities intentionally retain the historical shared renderer input.
+
 ### Rivetline · Read the crossing
 
 Use projected light to mark the ends of cover 23, 25, 26, 27, 28 and 30 in [Opal Viaduct](../game/verification/arda-worlds/rivetline/index.html). The 20 mm offline experiment intercepted the corner samples, but opaque plates in the rendered trial obscured part of the rival during the one-tick opening. Keep the etched signs against metal. Give the current and returning players the same translucent markers. Keep the geometry, the field survey route and the bare east face of 29.

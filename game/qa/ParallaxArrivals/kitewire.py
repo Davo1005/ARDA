@@ -118,13 +118,13 @@ def story(output, phase, server, revision):
                            output / "sealed", phase, data["shots"])
 
 
-def static_segments(output, phase, pub, rivetline=False):
-    candidate = rivetline and phase == "after"
+def static_segments(output, phase, pub, rivetline=False, prismline=False):
+    projected = prismline or (rivetline and phase == "after")
     command = ["node", QA / "kitewire_segments.mjs", pub, output / "sealed" / f"{phase}-opal"]
-    if candidate:
+    if projected:
         command.extend(["--rivetline", REFERENCE])
     data = json.loads(subprocess.check_output(command))
-    check(bool(data["station"]) == (phase == "after" or rivetline), "station display")
+    check(bool(data["station"]) == (phase == "after" or rivetline or prismline), "station display")
     if data["station"]:
         check(data["station"]["decoration"], "station is decoration")
     for name in ("moving", "held"):
@@ -132,7 +132,7 @@ def static_segments(output, phase, pub, rivetline=False):
         check(table["segments"] == 141594 and table["clear"] == 86116 and table["staticStops"] == 55478,
               name + " native windows")
         check(not table["reportedStaticOnClear"] and not table["issues"], name + " static triangles")
-        if candidate:
+        if projected:
             audit = table["rivetline"]
             check(audit["stopsWithLightOnly"] == 135 and not any(audit[k] for k in (
                 "clearPainted", "clearProjected", "stopsWithNeither")), name + " projected survey")
@@ -145,7 +145,7 @@ def static_segments(output, phase, pub, rivetline=False):
     return data
 
 
-def summarize(builds, output, rivetline=False):
+def summarize(builds, output, rivetline=False, prismline=False):
     sealed = output / "sealed"
     run("node", QA / "KitewireGuide.mjs", builds[1][2] / "wwwroot", output / "current.json")
     check(file_hash(output / "current.json") == file_hash(output / "story.json"), "published guide")
@@ -158,7 +158,7 @@ def summarize(builds, output, rivetline=False):
         rooms = "before-opal-rooms.json" if phase == "before" else "opal-rooms.json"
         observations = room_summary(read(sealed / rooms), pub, revision, server)
         routes, shots = story(output, phase, server, revision)
-        geometry = static_segments(output, phase, pub, rivetline)
+        geometry = static_segments(output, phase, pub, rivetline, prismline)
         if rivetline:
             geometry["edgeShots"] = verify_edges(sealed, phase, server, revision)
         reports.append(dict(release=label, revision=revision, serverSha256=server,
@@ -175,6 +175,9 @@ def summarize(builds, output, rivetline=False):
               "retained post bounds")
     if rivetline:
         old_edges = sealed / "rivetline-edges.json"
+        if prismline:
+            old_edges = output / "signed-edges.json"
+            check(before["geometry"] == after["geometry"], "both static and projected sweeps unchanged")
         check(before["geometry"]["edgeShots"] == after["geometry"]["edgeShots"], "identical room probes")
         coverage(before["geometry"], after["geometry"], old_edges)
     else:
@@ -238,6 +241,10 @@ def summarize(builds, output, rivetline=False):
         result["projectedContacts"] = result.pop("missingSurfaces")
         result["projectedContactsSha256"] = result.pop("missingSurfacesSha256")
     destination = sealed / ("rivetline-navigation.json" if rivetline else "kitewire-navigation.json")
+    if prismline:
+        from prismline import compact
+        compact(result, builds)
+        destination = sealed / "prismline-navigation.json"
     destination.write_bytes((json.dumps(result, indent=2, ensure_ascii=False) + "\n").encode())
     print("PASS", destination, old_edges)
 
@@ -247,12 +254,17 @@ if __name__ == "__main__":
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--rivetline", action="store_true", help="Compare Kitewire to Rivetline on the 135 corners.")
+    comparisons = parser.add_mutually_exclusive_group()
+    comparisons.add_argument("--prismline", action="store_true", help="Compare Rivetline and Prismline camera rays.")
+    comparisons.add_argument("--rivetline", action="store_true", help="Compare Kitewire to Rivetline on the 135 corners.")
     parser.add_argument("--summarize", action="store_true", help="Recheck completed captures and geometry.")
     args = parser.parse_args()
     editions = [("before", "Wickglass", args.before), ("after", "Kitewire", args.after)]
     if args.rivetline:
         editions = [("before", "Kitewire", args.before), ("after", "Rivetline", args.after)]
+    if args.prismline:
+        editions = [("before", "Rivetline", args.before), ("after", "Prismline", args.after)]
+    with_edges = args.rivetline or args.prismline
     if not args.summarize:
-        capture(editions, args.output, args.rivetline)
-    summarize(editions, args.output, args.rivetline)
+        capture(editions, args.output, with_edges)
+    summarize(editions, args.output, with_edges, args.prismline)

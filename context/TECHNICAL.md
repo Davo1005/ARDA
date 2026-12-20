@@ -27,6 +27,31 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Prismline checks
+
+For a quick check with Node alone, run `node game/qa/prismline_coverage.mjs` from the repository root. It exercises a synthetic opening across landscape and portrait sizes, opaque and translucent surfaces, sky alpha, resize and cache reuse.
+
+Use the [two-build setup](#pinwheel-checks) with Rivetline (`5b0a55d5`) in `.local-check/old` and Prismline in `.local-check/review`. Run each with its own scratch databases. Use .NET 10 SDK, a Node runtime supporting JSON imports, Python 3.10+, Playwright, Chrome, Pillow and NumPy. The [navigation comparison](../game/qa/ParallaxArrivals/README.md) and browser tests use Rivetline’s archived camera poses. Run from the repository root with a fresh output folder.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/prismline-review'
+New-Item -ItemType Directory $report | Out-Null
+python -B -X utf8 game/qa/ParallaxArrivals/kitewire.py .local-check/old .local-check/review "$report/native" --prismline
+python -B -X utf8 game/qa/prismline_art.py $old $new "$report/art"
+python -B -X utf8 game/qa/prismline_visibility.py $old $new "$report/visibility" --workers 3
+python -B -X utf8 game/qa/prismline_gallery_check.py game/verification/arda-worlds/prismline
+$shared = 'yerevan','gyumri','tokyo','rio-de-janeiro','lisbon','cape-town','stockholm','montreal','seoul','melbourne','marrakesh'
+python -B game/qa/frontline_cover_tour_check.py $new $old "$report/retained" --retained --renderer-only $shared
+python -B game/qa/frontline_crossings_check.py $new $old $report --phase frames --both-sides --renderer-only $shared --include-unchanged
+python -B -X utf8 game/qa/prismline_timings.py $old $new "$report/canvas.json" --rounds 8
+```
+
+The [renderer](../game/work/full-game/PrismYard.Server/wwwroot/world-renderer.js) stores the centre plane at the beginning of each colour and depth array. Extra rays follow it in pairs of rows within the focus square. Its side is a quarter of the shorter software axis, rounded to a whole pixel. At 640 × 360 the extra planes cost 16,200 samples and 259,200 bytes for working and cached colour and depth. The cached static colours are copied before the final blend. The timing check hashes the original depth plane, all pixels outside the square, and warm versus cold renders. Keep comparisons on unchanged poses and identical audio settings.
+
+Use the [release report](../game/verification/arda-worlds/prismline/README.md) for the measurements. Only eleven map hashes change. In particular, the Opal hash alone cannot identify this release. Check the SHA-256 of the served `world-renderer.js` against the candidate in [the paired capture](../game/verification/arda-worlds/prismline/motion/prismline-sight.json).
+
 ### Rivetline checks
 
 Follow the [two-build setup](#pinwheel-checks) with Kitewire (`97732891`) in `.local-check/old` and Rivetline in `.local-check/review`. Give each server separate scratch databases. Use .NET 10 SDK, Node with JSON imports, Python 3.10+, Playwright, Chrome, Pillow and NumPy. From the repository root, choose a fresh directory. The native step writes the camera feeds. Run the visibility and edge steps before the active lighting check.
