@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Gillmark · the fish sellers’ key
+
+At the fish gate the server allowed thirty shots through a sliver of visible timber. The south post extended 1.5 mm past the wall. Bring its outside face to x 45.360 while leaving the yard face at 45.5415, both bases, caps, gate width and wall 99 intact. The [thirty measured lines](../game/verification/arda-worlds/gillmark/index.html) now clear the timber. All 78,320 stopped shots retain a visible obstacle. No changes to the simulation.
+
+Fish sellers have stitched a key and a severed machine eye on either side of the old umbrella. Keep the sign readable both ways and the aisle beneath it clear. The [gallery](../game/verification/arda-worlds/gillmark/README.md) records player views and raised detail shots separately.
+
+For Cerulean Lift, [one band](../game/verification/arda-worlds/gillmark/lamp/README.md) across the south uprights marked eight blocked samples. The north addition marked no further samples and cost three pixels on A3 at low resolution. Carry the single band into a separate build for validation.
+
 ### Skythread · mail across the valley
 
 At the station clock, a slow turn exposed the underpaint through a narrow vertical join. A dark and a light underpaint produced different pixels at two of twenty bearings on Intel and all twenty on NVIDIA. The [same test without the illustration](../game/verification/arda-worlds/skythread/edges/README.md) isolates the repair. Copy the finished panorama edges once and draw through the wrap in a single strip. Extend the top fill by one pixel in portrait.

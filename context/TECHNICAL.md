@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Gillmark checks
+
+Skythread `8647242f` → [Gillmark](../game/verification/arda-worlds/gillmark/README.md). Only Coil Market changes revision, `01633c603edf` → `59d0ea6d8757`. The fish post in `umbrella-yard.js` loses 1.5 mm on the street side only. The gate transform reverses local depth, so the centre shifts inward 0.75 mm. Keep both jambs and the 2.04 m opening. The 310 mm recess belongs to the counter. [The return traces](../game/verification/arda-worlds/gillmark/routes/comparison.json) distinguish sloping shots from the level player camera.
+
+The two prints in `gillmark.js` add 440 triangles to a decorative mesh over the fish entrance. Both faces start 2.30 m above the floor. Store the eight dyes as material objects with a `color` field. The view capture checks the frame bounds and both renderers. The offline gallery test checks all 30 top views against the saved world rays at two window widths. The atlas, collision map, camera path, sound settings and bot code stay fixed.
+
+[Timing at 800 × 450](../game/verification/arda-worlds/gillmark/timing.json) gave 14.1 → 14.2 ms median and 17.7 → 18 ms p95 over 1,728 completed frames per version. Median paired block delta was +0.100 ms. The clean startup used 1,318 indexed paths. Both player ports match the release for 1,236 packaged web files on disk and 1,144 served assets over HTTP.
+
 ### Skythread checks
 
 Reedtip `de0b8f22` → [Skythread](../game/verification/arda-worlds/skythread/README.md). Only the Rosevault world revision changes to `cf378b75b106`. One atlas image changes, `24-front-now.webp`. The release contains 1,235 web files. At both loopback ports, 1,143 HTTP assets agree with the package. A clean startup using 1,317 indexed paths passed all 24 arena revisions on this PC.

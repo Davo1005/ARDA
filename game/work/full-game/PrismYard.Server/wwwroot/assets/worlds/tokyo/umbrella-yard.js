@@ -1,5 +1,6 @@
 import {serviceRail} from "./shutterfin.js";
 import {shelter} from "./shelter.js";
+import {fishGatePrint, gillMaterials} from "./gillmark.js";
 import {lanternSeal} from "./lantern-seal.js";
 import {buildUmbrellaSpecimens, umbrellaSpecimenMaterials} from "./umbrella-specimens.js";
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
@@ -33,7 +34,10 @@ function yardGate(m,door) {
   const part=(mat,u,y,v,w,h,d)=>box(m,mat,...at(u,y,v),d,h,w);
   for(const sign of [-1,1]) {
     const u=sign*(door.width/2+.041);
-    part("kasaTimber",u,1.36,0,.082,2.72,.183);
+    // At the south fish post the outside edge meets the wall at x 45.36.
+    // Shorten only that face. The yard face and the opening stay put.
+    const inset=sign<0 && direction<0 ? .0015 : 0;
+    part("kasaTimber",u,1.36,-inset/2,.082,2.72,.183-inset);
     part("kasaBase",u,.095,0,.12,.19,.20);
     part("kasaCut",u,2.38,0,.14,.135,.228);
   }
@@ -115,11 +119,11 @@ export function withUmbrellaYard(scene,plan) {
       || walls.some(w=>!w) || doors.some(d=>!d))return scene;
   const shell=buildUmbrellaYardShell(walls,doors,block("market-fish-hall-south-right"),block("lantern-court-east-south"));
   const exhibits=buildUmbrellaSpecimens();
-  const signs=[...lanternSeal(),...shelter()];
+  const signs=[...lanternSeal(),...shelter(),fishGatePrint(doors[0])];
   const counter=block("lantern-court-counter");
   if(counter)signs.push(serviceRail(counter));
   const decorate=base=>({...base,
-    materials:{...base.materials,...umbrellaYardMaterials,...umbrellaSpecimenMaterials},
+    materials:{...base.materials,...umbrellaYardMaterials,...umbrellaSpecimenMaterials,...gillMaterials},
     meshes:[...base.meshes,shell,exhibits,...signs],
     instances:[...base.instances,instance(shell.id,0,0,0),instance(exhibits.id,0,0,0),...signs.map(m=>instance(m.id,0,0,0))]
   });
