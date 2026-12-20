@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Skythread · mail across the valley
+
+At the station clock, a slow turn exposed the underpaint through a narrow vertical join. A dark and a light underpaint produced different pixels at two of twenty bearings on Intel and all twenty on NVIDIA. The [same test without the illustration](../game/verification/arda-worlds/skythread/edges/README.md) isolates the repair. Copy the finished panorama edges once and draw through the wrap in a single strip. Extend the top fill by one pixel in portrait.
+
+The porters fly their letters past the machine checkpoint. Crouching under the platform canopy reveals the whole kite. The cable tower and arches live in the distant painted layer. Preserve the original platform, ridges on decode failure, clockwork bird, field journal and both exit routes. Keep the [fish gate trial](../game/verification/arda-worlds/skythread/routes/return.html) separate until verified in a full game build.
+
 ### Reedtip · the night cooks’ mark
 
 The kitchen corner hid a crouched runner in two accepted views. The outer tip of the cloak was behind the cedar. The tile also hid the upper part from standing height. Environment cut a slope above the old stone footprint and added the cooks’ reed through a disabled red eye. The unbound slope made 655 stopped directions look clear. Narrow brass tabs left 238. Use the full-width bands. They cover all 655 while [both observers see part of the cloak](../game/verification/arda-worlds/reedtip/index.html).

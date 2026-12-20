@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Skythread checks
+
+Reedtip `de0b8f22` → [Skythread](../game/verification/arda-worlds/skythread/README.md). Only the Rosevault world revision changes to `cf378b75b106`. One atlas image changes, `24-front-now.webp`. The release contains 1,235 web files. At both loopback ports, 1,143 HTTP assets agree with the package. A clean startup using 1,317 indexed paths passed all 24 arena revisions on this PC.
+
+In `station-panorama.js`, paint the valley onto the 1,911 × 724 ring before duplicating the outer 32 pixels at either side. The resulting 1,975 px texture keeps the 1,911 px period and 1,086 px optical centre. Use a single sample across the wrap with an eight-pixel maximum destination strip. The top fill extends one pixel into the image in portrait. Keep the async bitmap cache and both canvas alternatives. [Adapter checks](../game/verification/arda-worlds/skythread/edges/README.md) include a draw without the kite or tower.
+
+[Paired timings](../game/verification/arda-worlds/skythread/timing.json) cover 1,728 frames per version. Median completed frames took 5.5 → 5.6 ms, p95 12.8 → 12.4 ms, median paired block difference −0.1 ms. The [two-team test](../game/verification/arda-worlds/skythread/checks/README.md) retains 96 visible oblique hits of 120. Investigate the other 24 separately. The fish post trial remains offline.
+
 ### Reedtip checks
 
 Coil Market’s kitchen is assembled in `assets/worlds/tokyo/lantern-court.js`. The end of the cedar and its cap are sloped above the original shoe. Both pairs of brass straps reach the old square edge. Keep the 450 mm native target radius, existing mantle, shop sign and 310 mm counter recess. The [38 doorway views](../game/verification/arda-worlds/reedtip/checks/README.md) measure visible body coverage. The [directional replay](../game/verification/arda-worlds/reedtip/routes/README.md) tests finite shot lines. Neither measure implies the other.

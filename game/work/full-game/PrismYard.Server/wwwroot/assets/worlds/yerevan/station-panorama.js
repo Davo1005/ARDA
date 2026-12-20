@@ -1,8 +1,11 @@
+import {paintValley} from "./valley-signals.js";
+
 // The station faces +Z. The central plateau in the original photograph sits
 // straight ahead at yaw 0, with the warmer foothills to the player's right.
 const horizonRow = 688 / 724;
 const verticalSlope = .74;
 const stripWidth = 8;
+const gutter = 32;
 const turn = 2 * Math.PI;
 
 function makeRing(image) {
@@ -27,7 +30,18 @@ function makeRing(image) {
   edge.fillStyle = fade;
   edge.fillRect(0, 0, overlap, ring.height);
   paint.drawImage(blend, 0, 0);
-  return ring;
+  paintValley(paint, ring.width, ring.height, verticalSlope);
+
+  // Continue both edges from the opposite side. Splitting a strip across
+  // two fractional destination rectangles let the underlying sky show.
+  const padded = document.createElement("canvas");
+  padded.width = ring.width + gutter * 2;
+  padded.height = ring.height;
+  const wrap = padded.getContext("2d");
+  wrap.drawImage(ring, gutter, 0);
+  wrap.drawImage(ring, gutter - ring.width, 0);
+  wrap.drawImage(ring, gutter + ring.width, 0);
+  return padded;
 }
 
 // Each strip samples the same finished image. Once the destination canvas
@@ -55,26 +69,22 @@ export async function loadStationPanorama(url) {
   }
   const ring = await prepareRing(image);
   const centre = image.naturalWidth / 2;
+  const period = ring.width - gutter * 2;
 
   return function drawStationPanorama(ctx, width, horizon, focal, yaw) {
-    for (let x = 0; x < width; x += stripWidth) {
-      const right = Math.min(width, x + stripWidth);
+    // Keep narrow previews inside the padded source too.
+    const step = Math.max(1, Math.min(stripWidth, Math.floor(focal * turn * gutter / period)));
+    for (let x = 0; x < width; x += step) {
+      const right = Math.min(width, x + step);
       const leftAngle = Math.atan((x - width / 2) / focal);
       const rightAngle = Math.atan((right - width / 2) / focal);
-      const start = centre + (yaw + leftAngle) * ring.width / turn;
-      const u = (start % ring.width + ring.width) % ring.width;
-      const span = (rightAngle - leftAngle) * ring.width / turn;
+      const start = centre + (yaw + leftAngle) * period / turn;
+      const u = (start % period + period) % period + gutter;
+      const span = (rightAngle - leftAngle) * period / turn;
       const imageHeight = verticalSlope * focal / Math.cos((rightAngle + leftAngle) / 2);
       const top = horizon - horizonRow * imageHeight;
-      const first = Math.min(span, ring.width - u);
-      const split = x + (right - x) * first / span;
-      drawStrip(u, first, x, split - x);
-      if (first < span) drawStrip(0, span - first, split, right - split);
-
-      function drawStrip(sourceX, sourceWidth, left, screenWidth) {
-        if (top > 0) ctx.drawImage(ring, sourceX, 0, sourceWidth, 1, left, 0, screenWidth, top);
-        ctx.drawImage(ring, sourceX, 0, sourceWidth, ring.height, left, top, screenWidth, imageHeight);
-      }
+      if (top > 0) ctx.drawImage(ring, u, 0, span, 1, x, 0, right - x, top + 1);
+      ctx.drawImage(ring, u, 0, span, ring.height, x, top, right - x, imageHeight);
     }
   };
 }

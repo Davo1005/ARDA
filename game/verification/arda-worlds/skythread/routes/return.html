@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Վերադարձ հովանոցների բակ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1400px;padding:clamp(12px,3vw,44px);font:16px/1.55 system-ui,sans-serif;color:#f7eee2;background:#142323}
+h1{font-size:clamp(23px,4vw,39px);line-height:1.2;margin:.25em 0}p{max-width:840px}small{color:#a7c9c5}
+.controls,nav{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}
+button,select{font:inherit;cursor:pointer;min-height:44px;background:#243635;color:inherit;border:1px solid #70847e;padding:.45em .85em;border-radius:5px}
+button[aria-pressed=true]{background:#f1c774;color:#132321;border-color:#f1c774}
+label{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}nav{margin-top:1em}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1em}figure{min-width:0;margin:0}
+figcaption{padding:.45em 0;color:#e9c47c;font-weight:bold}img{width:100%;display:block;aspect-ratio:16/9}
+output{display:block;color:#a9ead6;font-weight:bold;margin:.7em 0}
+.crop{margin-top:.5em;aspect-ratio:4/1;overflow:hidden;position:relative}.crop img{width:600%;image-rendering:pixelated;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%)}a{color:#ecce89}
+@media(max-width:720px){main{grid-template-columns:1fr}.crop{aspect-ratio:5/1}figcaption{font-size:.93em}}
+</style>
+<header><small>Coil Market · Փորձնական ստուգում</small>
+<h1>Վերադարձ հովանոցների բակ</h1>
+<p>Նայիր աջ կողմի փայտե սյան եզրին։ Թիրախը կարելի է տեսնել նաև ծածկի հետևում։ Կադրերն արված են վայրկյանի մեկ վաթսուներորդի տարբերությամբ։</p></header>
+<div class="controls">
+<label>Դիրք<select id="stance"><option value="ss">Կանգնած</option><option value="cc">Կքանստած</option></select></label>
+<label>Պատկեր<select id="renderer"><option value="webgl">WebGL</option><option value="canvas">Canvas</option></select></label>
+</div>
+<nav aria-label="Կադրեր"><button>Նախորդ</button><button>Եզրին</button><button>Հաջորդ</button></nav>
+<output id="status" aria-live="polite"></output>
+<main>
+<figure><figcaption>Խաղում</figcaption><a><img alt="Սյան դիրքը խաղում" width="640"></a><div class="crop"><img alt=""></div></figure>
+<figure><figcaption>Փորձարկում · եզրը 1,5 մմ ներս</figcaption><a><img alt="Նույն կադրը փորձնական տարբերակում" width="640"></a><div class="crop"><img alt=""></div></figure>
+</main>
+<p>Խոշորացումը ցույց է տալիս կադրի կենտրոնը։ Միջին կադրում կրակոցն անցնում է պատի կողքով, բայց պատկերում սյունը 1,5 մմ դուրս է գալիս պատի սահմանից։ Փոփոխությունն առայժմ փորձնական է։</p>
+<small>640 × 360 · <a href="README.md">Տեխնիկական ստուգում</a></small>
+<script>
+const stance=document.querySelector('#stance'), renderer=document.querySelector('#renderer');
+const buttons=[...document.querySelectorAll('button')];
+let selected=1;
+function refresh(){
+  const low=stance.value==='cc', start=low?29:22, frame=start+selected;
+  buttons.forEach((b,i)=>{b.textContent='Կադր '+(start+i);b.setAttribute('aria-pressed',String(i===selected))});
+  document.querySelector('#status').textContent=[
+    'Երկու դեպքում էլ կրակոցը հասնում է թիրախին։',
+    'Կրակոցը հասնում է թիրախին։ Խաղում այն դիպչում է նաև սյան պատկերված եզրին։',
+    'Երկու դեպքում էլ պատը կանգնեցնում է կրակոցը։'
+  ][selected];
+  document.querySelectorAll('figure').forEach((panel,i)=>{
+    const file=(i?'fit/':'base/')+stance.value+'-'+frame+'-'+renderer.value+'.webp';
+    panel.querySelector('a').href=file;
+    panel.querySelectorAll('img').forEach(img=>img.src=file);
+  });
+}
+buttons.forEach((b,i)=>b.onclick=()=>{selected=i;refresh()});
+stance.onchange=renderer.onchange=refresh;
+refresh();
+</script>
+</html>
