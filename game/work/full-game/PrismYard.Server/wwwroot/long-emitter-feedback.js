@@ -1,4 +1,5 @@
 import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
+import { drawLongHit } from "./long-emitter-view.js";
 
 const at = (a, b, t) => a.map((n, i) => n + (b[i] - n) * t);
 const pearl = [243, 255, 230];
@@ -107,6 +108,7 @@ export class LongEmitterFeedback {
     this.selfId = null;
     this.players = new Map();
     this.shots = [];
+    this.localHitAt = -Infinity;
   }
 
   update(state, selfId, audio, now) {
@@ -126,6 +128,13 @@ export class LongEmitterFeedback {
       const pulse = player.pulseSequence;
       const empty = ammo?.emptySequence ?? 0;
       const reload = ammo?.reloadCompletedSequence ?? 0;
+      // Keep a single clock for the local HUD. A new pulse supersedes the
+      // previous hit even if the next snapshot contains a miss or a stale use.
+      if (player.id === selfId && (state.phase !== "playing" || !sameSpawn ||
+          previous.slot !== player.activeSlot || previous.pulse !== pulse ||
+          empty > previous.empty || player.lastLongUse?.outcome !== "hit")) {
+        this.localHitAt = -Infinity;
+      }
       if (sameSpawn) {
         const cue = (name, sequence, position = player) => {
           const effectId = [state.roundId, player.id, player.spawnSequence, name, sequence].join("/");
@@ -133,16 +142,29 @@ export class LongEmitterFeedback {
         };
         if (pulse > previous.pulse && isAcceptedLongUse(player)) {
           this.acceptShot(player, now, cue);
+          const use = player.lastLongUse;
+          if (player.id === selfId && state.phase === "playing" && previous.slot === player.activeSlot &&
+              use.slot === player.activeSlot && use.outcome === "hit" && use.targetId && use.targetId !== selfId) {
+            this.localHitAt = now;
+          }
         }
         if (empty > previous.empty) cue("long-empty", empty);
         if (reload > previous.reload) cue("long-reload-complete", reload);
       }
-      next.set(player.id, {spawn: player.spawnSequence,
+      next.set(player.id, {spawn: player.spawnSequence, slot: player.activeSlot,
         pulse: sameSpawn ? Math.max(pulse, previous.pulse) : pulse,
         empty: sameSpawn ? Math.max(empty, previous.empty) : empty,
         reload: sameSpawn ? Math.max(reload, previous.reload) : reload});
     }
     this.players = next;
+  }
+
+  drawHit(ctx, now, player) {
+    if (this.localHitAt === -Infinity || player.id !== this.selfId) return;
+    const self = this.players.get(this.selfId);
+    if (!self || self.spawn !== player.spawnSequence || self.slot !== player.activeSlot ||
+        self.pulse !== player.pulseSequence) return;
+    drawLongHit(ctx, now - this.localHitAt);
   }
 
   acceptShot(player, now, cue) {

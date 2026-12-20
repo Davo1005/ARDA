@@ -65,23 +65,25 @@ export function drawLongCell(ctx, ammo, sinceSnapshot, sinceEmpty, reducedMotion
   ctx.restore();
 }
 
+// Keep the aiming dot and the scope axes clear. The four notches stay fixed
+// through recoil, including when the player requests reduced motion.
 export function drawLongHit(ctx, elapsedMs) {
-  if (elapsedMs < 0 || elapsedMs >= 190) return;
-  const fade = 1 - elapsedMs / 190;
+  if (elapsedMs < 0 || elapsedMs >= 175) return;
   ctx.save();
   ctx.translate(ctx.canvas.width / 2, ctx.canvas.height / 2);
-  ctx.rotate(Math.PI / 4);
-  ctx.globalAlpha *= fade;
-  ctx.strokeStyle = '#a6fbff';
-  ctx.lineWidth = 2.5;
+  ctx.globalAlpha *= Math.min(1, (175 - elapsedMs) / 60);
   ctx.lineCap = 'round';
+  ctx.beginPath();
   for (let i = 0; i < 4; i++) {
-    const radius = 8 + 3 * (1 - fade);
-    ctx.beginPath();
-    ctx.moveTo(radius, 0);
-    ctx.lineTo(radius + 5, 0);
-    ctx.stroke();
+    ctx.moveTo(8, 8);
+    ctx.lineTo(14, 14);
     ctx.rotate(Math.PI / 2);
   }
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#181825';
+  ctx.stroke();
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#fff4b8';
+  ctx.stroke();
   ctx.restore();
 }

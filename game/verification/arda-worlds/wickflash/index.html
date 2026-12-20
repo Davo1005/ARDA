@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Հարվածի նշանը · ARDA</title>
+<style>
+:root{color-scheme:dark;--deep:#10191d;--soft:#1c2c31;--line:#40565c;--light:#eef5ef;--mint:#8dd7cd;--gold:#fff0a9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--light);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{width:min(1360px,100%);margin:auto;padding:18px clamp(14px,3vw,38px) 36px}
+header,footer,.title,.row,.group,figcaption,.tag,.timing,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.title,footer,figcaption,.controls{justify-content:space-between}
+header,footer{border-block:1px solid var(--line);padding:12px 0}
+header{font:600 14px/1.5 Consolas,monospace;letter-spacing:1.7px;color:var(--mint)}
+.tag img{width:42px;height:42px;object-fit:cover;object-view-box:inset(25%);margin:-5px}
+h1{font:600 clamp(28px,3vw,45px)/1.23 Georgia,serif;letter-spacing:-.8px;margin:19px 0}
+h2{font:600 clamp(19px,2vw,27px)/1.32 Georgia,serif;margin:0 0 10px}
+p{margin:0;max-width:78ch}
+#result{font-weight:600;color:var(--gold);background:#353629;padding:6px 15px;border-radius:3px}
+#result[data-miss]{color:var(--light);background:var(--soft)}
+button{font:600 15px/1.5 "Segoe UI",Arial,sans-serif;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--light);padding:9px 14px;cursor:pointer;min-height:43px}
+button:hover{border-color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button[aria-pressed=true]{background:var(--mint);color:#132428;border-color:var(--mint)}
+nav.group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft);padding:6px 10px 6px 6px;font-size:16px}
+nav img{width:84px;aspect-ratio:16/9;border-radius:2px}
+nav button[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+nav small{display:block;color:inherit;font:600 12px/1.5 Consolas,monospace;letter-spacing:1px}
+.controls{padding:18px 0;gap:12px}
+.group{gap:4px}
+.controls .group button{font-size:14px;padding:8px 11px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;border-radius:3px;aspect-ratio:16/9}
+figcaption{padding-bottom:7px;color:var(--mint);font-size:15px}
+figcaption b{font-size:18px;color:var(--light)}
+.detail{display:block;width:100%;aspect-ratio:5/1;image-rendering:pixelated;border-radius:3px}
+.crop{border-top:3px solid var(--deep);position:relative}
+.crop span{position:absolute;background:#10191dd9;color:var(--gold);top:6px;left:6px;font:600 13px/1.5 Consolas,monospace;padding:1px 6px;border-radius:3px}
+#story{margin:16px 0 18px;max-width:100%;border-left:3px solid var(--gold);padding-left:14px}
+section{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.timing{justify-content:center;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px}
+.timing img{display:block;width:100px;height:100px;border-radius:50%;background:var(--deep);image-rendering:pixelated}
+.timing small{color:var(--mint);font-size:14px}
+#delay{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 0}
+#delay button{min-width:48px;padding:6px}
+footer{gap:14px}
+a{font-size:15px;color:var(--mint);text-underline-offset:4px}
+@media(max-width:940px){.controls{display:grid;grid-template-columns:auto auto}.group button{flex:1}nav button{display:grid;gap:5px;padding:7px}nav img{width:100%}section{grid-template-columns:1fr}.timing img{width:84px;height:84px}}
+@media(max-width:705px){.pair,.controls{grid-template-columns:1fr}.controls{gap:8px;padding-block:13px}nav{gap:6px}nav button{font-size:13px;padding:5px;align-content:start}nav small{font-size:10px}.title{gap:0;margin-bottom:11px}h1{margin:11px 0}header{font-size:11px;letter-spacing:.6px}.group button{padding:8px 5px;font-size:13px}.timing{padding:9px}figcaption{font-size:13px}.crop span{font-size:11px}.timing img{width:70px;height:70px}}
+.cross{border-top:1px solid var(--line);margin:0 0 12px;padding-top:10px;gap:9px;font-size:14px;color:var(--mint)}
+.cross[hidden]{display:none}
+.cross button{font-size:14px;min-height:38px;padding:7px 12px}
+@media(max-width:650px){.cross span{width:100%}.cross button{flex:auto;padding-inline:6px}}
+</style>
+<main>
+<header><span class="tag"><img src="signal/105.png" alt="">ARDA &nbsp; / &nbsp; WICKFLASH</span><span>105 ՄՎ</span></header>
+<div class="title"><h1>Հարվածի նշանը</h1><span id="result" aria-live="polite"></span></div>
+<nav class="group" aria-label="Անկյուն">
+<button><img src="edges/photos/after/salt-walk-hit-1x-webgl.webp" alt=""><span><small>01 · SALT ARCHIVE</small>Պահոց</span></button>
+<button><img src="edges/photos/after/north-walk-hit-1x-webgl.webp" alt=""><span><small>02 · ROSEVAULT</small>Դարպաս</span></button>
+<button><img src="edges/photos/after/shelf-walk-hit-1x-webgl.webp" alt=""><span><small>03 · ROSEVAULT</small>Դարակ</span></button>
+</nav>
+<div class="controls">
+<div class="group" role="group" aria-label="Կրակոց"><button>Վրիպում</button><button>Հարված</button><button>Քիչ անց</button></div>
+<div class="group" role="group" aria-label="Զենք"><button>1× · M4A4</button><button>3× · AWP</button></div>
+<div class="group" role="group" aria-label="Դիրք"><button>Անշարժ</button><button>Շարժման մեջ</button></div>
+<div class="group" role="group" aria-label="Պատկերում"><button>WebGL</button><button>Canvas</button></div>
+</div>
+<div class="cross row"><span>Մոտիկ խաղացողի տեղաշարժը</span>
+<div class="group" role="group" aria-label="Տեղաշարժը պահոցի մոտ"><button>0 սմ</button><button>15 սմ արևմուտք</button><button>15 սմ արևելք</button></div></div>
+<div class="pair">
+<figure><figcaption><b>Առաջ</b><span id="old"></span></figcaption>
+<img id="before" alt="Կրակոցը հին տարբերակում">
+<div class="crop"><canvas width="240" height="48" class="detail" aria-label="Հին նշանոցի կենտրոնը"></canvas><span>240 × 48</span></div>
+</figure>
+<figure><figcaption><b>Հիմա</b><span id="new"></span></figcaption>
+<img id="after" alt="Կրակոցը նոր տարբերակում">
+<div class="crop"><canvas width="240" height="48" class="detail" aria-label="Նոր նշանոցի կենտրոնը"></canvas><span>240 × 48</span></div>
+</figure>
+</div>
+<p id="story" aria-live="polite"></p>
+<section>
+<div><h2>Ինչքա՞ն է երևում նշանը</h2><p>Սերվերի հաստատումից հետո չորս գծիկները 115 միլիվայրկյան մնում են նույն պայծառությամբ։ Հաջորդ 60 միլիվայրկյանում դրանք մարում են։ Կենտրոնն ազատ է մնում։ Ընտրիր պահը՝ նշանն առանձին տեսնելու համար։</p></div>
+<div class="timing">
+<img id="sample" src="signal/105.png" alt="Նշանը հաստատումից հետո"><div>
+<small>Անցած ժամանակը՝ մվ</small>
+<div id="delay" class="group" role="group" aria-label="Հաստատումից հետո անցած ժամանակը"><button>0</button><button>105</button><button>145</button><button>175</button></div></div>
+</div>
+</section>
+<footer><a id="play" href="http://127.0.0.1:5081/?world=salt-archive">Բացել խաղը ↗</a>
+<a href="README.md">Թողարկումը</a><a href="edges/README.md">Կրակոցները</a><a href="routes/README.md">Բոտերի շարժումը</a><a href="checks/README.md">24 աշխարհները</a></footer>
+</main>
+<script src="review.js"></script>
+</html>

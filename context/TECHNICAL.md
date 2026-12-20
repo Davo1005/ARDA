@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Wickflash checks
+
+[Larkstamp at bab92048](../game/verification/arda-worlds/wickflash/../larkstamp/release.json) is the prior publication. Changes to [four client files](../game/verification/arda-worlds/wickflash/release.json) move the confirmation out of HeldDeviceView. LongEmitterFeedback uses the local player's pulse sequence, current round, spawn, firearm slot and accepted result. Its existing audio and world trace calls remain in place. ArenaView draws once after the scope or held weapon. The high-contrast strokes hold for 115 ms and fade over 60 ms. A duplicate snapshot cannot restart the clock.
+
+[Signal checks](../game/verification/arda-worlds/wickflash/signal/signal.json) cover 34 event sequences. [Native checks](../game/verification/arda-worlds/wickflash/routes/comparison.json) repeat 2,400 shots including 494 misses with an earlier impact in the room snapshot. Use the current shot receipt. The historical impact list is insufficient to identify a new hit. [Both zooms](../game/verification/arda-worlds/wickflash/edges/README.md) use the real 1× rifle and 3× scope. The marker is identical even when the recipient moves behind cover.
+
+[All 144 atlas images](../game/verification/arda-worlds/wickflash/atlas.json) retain their digests. ArenaVersion substitutes the historical arena.js input on 13 archived maps. The other 11 revisions follow the current arena.js. Compare [controls and global checks](../game/verification/arda-worlds/wickflash/checks/README.md) and [both local player walks](../game/verification/arda-worlds/wickflash/live.json) before attributing a revision change to an environment edit.
+
 ### Larkstamp checks
 
 Use [Threadwell at 7f30d4c1](../game/verification/arda-worlds/larkstamp/../threadwell/release.json) for the baseline. The two files under `assets/worlds/yerevan/` are [listed by digest](../game/verification/arda-worlds/larkstamp/release.json). The placement uses the solid part of the workshop and the east pillar of the north gate. The matching post begins 4.5 mm behind each narrow end. Keep the end recess at 3.6 mm so that the original post cannot obscure the print. Broad panels use 14 mm. Blocks 70 and 72 still define cover.
@@ -35,7 +43,7 @@ Use [Threadwell at 7f30d4c1](../game/verification/arda-worlds/larkstamp/../threa
 
 [Clean launch](../game/verification/arda-worlds/larkstamp/portable.json) used 1,311 tracked runtime files, including the launcher, city manifest and shop data. It started a separate data directory and checked health, all 24 world revisions, the Rosevault arena and both asset digests. For play on another computer follow START-HERE. Gallery and test instructions are in [the release notes](../game/verification/arda-worlds/larkstamp/README.md).
 
-For SALT-FIRST-FEEDBACK start with `deviceStatus` and `lastPulse` in [client.js](../game/work/full-game/PrismYard.Server/wwwroot/client.js). The HUD label has a 180 ms window, and reload status takes priority. [LongEmitterFeedback](../game/work/full-game/PrismYard.Server/wwwroot/long-emitter-feedback.js) draws a world-space ring and already routes a sound event. Capture these together on a hit and a miss before testing a silent HUD overlay. Include first join, a repeated snapshot, respawn, an equipment change and reload so that a stale event cannot light the cue.
+For the pre-Wickflash HUD see `deviceStatus` and `lastPulse` in [client.js](../game/work/full-game/PrismYard.Server/wwwroot/client.js). The HUD label has a 180 ms window, and reload status takes priority. [LongEmitterFeedback](../game/work/full-game/PrismYard.Server/wwwroot/long-emitter-feedback.js) draws a world-space ring and already routes a sound event.
 
 ### Threadwell checks
 

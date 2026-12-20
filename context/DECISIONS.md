@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Wickflash · confirmation at a covered corner
+
+A rifle hit can be accepted before the target's visible shoulder clears a wall. In the [three opening tests](../game/verification/arda-worlds/wickflash/index.html) the wall or another actor also hid the impact ring. The old marker was painted with the weapon, and scoping removed that layer. Draw the local confirmation once after the scope or held item, using the accepted snapshot and the same design for every recipient. Keep the aiming dot and scope axes open. A miss clears the cue.
+
+Preserve the existing impact trace, damage, sound choices, movement rules and human landmarks. [Late changes of order](../game/verification/arda-worlds/wickflash/routes/README.md) still delay the Salt Archive A1 bot in isolated experiments. None of those controllers enters the release.
+
 ### Larkstamp · the potters’ kiln
 
 Rosevault’s clockmaker gives the clay workshops a messenger. The red-scarfed lark flies under a crossed-out machine eye and carries a seed between two rooftops. The cut fruit next to the rack marks where it lands. Both approaches have the same potter’s stamp. Keep the existing jar signs, pottery and route. [See the eight views](../game/verification/arda-worlds/larkstamp/index.html).

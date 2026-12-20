@@ -6,7 +6,7 @@ import { colorRamp, emitterSurfaceLight, heldTexture, quantizeEmitterExposure, t
 import { expansionHandPose, projectHeldPoint } from './expansion-action-view.js';
 import { hasHeldEmitterArt, heldEmitterSprite, prepareHeldEmitterArt } from './held-emitter-art.js';
 import { studyPoseOverlay } from './held-study-pose.js';
-import { acceptedLongUse, drawLongCell, drawLongHit, longUseOffset } from './long-emitter-view.js';
+import { acceptedLongUse, drawLongCell, longUseOffset } from './long-emitter-view.js';
 
 const sprites = new Map();
 
@@ -146,7 +146,6 @@ export class HeldDeviceView {
   #walkStart = 0;
   #movedAt = -Infinity;
   #pulsedAt = -Infinity;
-  #longOutcome = null;
   #pendingLaunch = null;
   #emptyAt = -Infinity;
   #ammoSampleAt = 0;
@@ -166,7 +165,6 @@ export class HeldDeviceView {
     const authoritativeLong = isFirearm(player.activeSlot) && 'lastLongUse' in player;
     if (!last || last.id !== player.id || last.spawnSequence !== player.spawnSequence) {
       this.#movedAt = this.#pulsedAt = -Infinity;
-      this.#longOutcome = null;
       this.#emptyAt = -Infinity;
       this.#ammoSampleAt = now;
     } else {
@@ -178,14 +176,12 @@ export class HeldDeviceView {
       if (player.activeSlot !== last.activeSlot && (player.activeSlot === 1 || last.activeSlot === 1 ||
           player.activeSlot >= 15 || last.activeSlot >= 15)) {
         this.#pulsedAt = -Infinity;
-        this.#longOutcome = null;
         this.#emptyAt = -Infinity;
       }
       if (authoritativeLong) {
         const use = acceptedLongUse(player, last);
         if (use) {
           this.#pendingLaunch = use;
-          this.#longOutcome = use.outcome;
           this.#pulsedAt = now;
         }
       } else if (player.pulseSequence > last.pulseSequence) this.#pulsedAt = now;
@@ -273,9 +269,7 @@ export class HeldDeviceView {
       }
     }
     if (hand) ctx.restore();
-    if (authoritativeLong) {
-      if (this.#longOutcome === 'hit') drawLongHit(ctx, now - this.#pulsedAt);
-    } else if (age < 1) {
+    if (!authoritativeLong && age < 1) {
       ctx.save();
       ctx.globalAlpha = .52*(1-age);
       ctx.strokeStyle = player.pulseColor;

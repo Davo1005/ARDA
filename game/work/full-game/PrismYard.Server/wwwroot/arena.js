@@ -359,6 +359,8 @@ export class ArenaView {
         }
         else this.drawEmitter(width,height,player.team,now);
       }
+      // A scope replaces the weapon sprite, but both views need the same confirmation.
+      this.longEmitterFeedback.drawHit(ctx,now,player);
       if(held.echoTarget)drawEchoTarget(ctx,width,height);
       if(effects?.localLunarMs>0)drawLunarTarget(ctx,width,height,effects.localLunarMs);
       if(effects?.localShieldMs>0 || effects?.localGleamMs>0)drawLocalEffects(ctx,width,height,effects);
