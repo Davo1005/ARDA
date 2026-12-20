@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Threadwell checks
+
+[Springseal](../game/verification/arda-worlds/springseal/release.json) at `0095819b` is the reference. [Threadwell](../game/verification/arda-worlds/threadwell/release.json) changes four HTTP assets. The optional east post in `assets/frontline-art.js` is selected for Salt Archive only, at extra index 6, cover index 8, collision index 20. The shared file participates in all 24 revisions. Distinguish the revision list from the single art change. [All 98 persisted walk states](../game/verification/arda-worlds/threadwell/checks/README.md) were restored across builds.
+
+The Salt post occupies x ≤ 22.325 m. The steel side prints and rubber end panel use 6 mm recesses in the same boxes. [Scene checks](../game/verification/arda-worlds/threadwell/views/comparison.json) compare the light, shadow extent, original bounds and every triangle outside this group. [The receipt](../game/verification/arda-worlds/threadwell/edges/receipt.json) separates body, equipment and boot shadows from the recipient. Tick indices start at zero at 60 Hz. Use [the repeat commands](../game/verification/arda-worlds/threadwell/README.md#repeat) and keep scratch changes outside the published build.
+
+For bot navigation, start with the `settled` run in [the steering comparison](../game/verification/arda-worlds/threadwell/routes/tangent.json). The first trial changed 17 visits and three pursuits. Constraining the correction to a tangent eliminated the visit changes. Suppressing that correction on replacement plans with a different destination also eliminated the pursuit changes. Recheck moving targets, frequent replans, avoided cells and CPU cost.
+
 ### Springseal checks
 
 Use Gatefoil `9c316579` as the baseline. [The release record](../game/verification/arda-worlds/springseal/release.json) identifies the shipped assets, server and 24 revisions. [Repeat instructions](../game/verification/arda-worlds/springseal/README.md) include the timing order, routes, room replays, WebGL and Canvas photos and cold room capture. For the same poses load [the 16-seat ledger](../game/verification/arda-worlds/springseal/routes/poses.json.gz). All tick numbers start at zero and use 60 Hz.

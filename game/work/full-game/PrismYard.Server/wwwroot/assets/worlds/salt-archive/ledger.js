@@ -1,3 +1,4 @@
+import {threadwell} from "./threadwell.js";
 import {watermarkFinishes,foldedCopy,scanningDie} from "./watermark.js";
 import {box,instance,mesh,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
@@ -170,5 +171,5 @@ export function withLedger(scene){
     meshes.push(m);
     instances.push(instance(m.id,...placement));
   }
-  return {...scene,bindCase,meshes,instances,materials:{...scene.materials,...finishes}};
+  return {...scene,bindCase,threadwell,meshes,instances,materials:{...scene.materials,...finishes}};
 }

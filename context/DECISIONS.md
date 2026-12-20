@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Threadwell · the keeper’s lantern
+
+At the east end of Salt Archive shelf 20, the keeper takes a light across the pass beneath a machine search beam. Three knots mark the crossing. A matching lamp on each face guides players around the end. The illustrated panels sit in the original steel and rubber surfaces. The [paired views](../game/verification/arda-worlds/threadwell/index.html) let players follow the light from either direction.
+
+The [first hit on C2](../game/verification/arda-worlds/threadwell/edges/README.md) follows the 450 mm target radius. The centre and all body pixels can remain hidden while the edge of that target is exposed. Keep the established selection, radius, poses and collision intact. Use a separate test for feedback at first contact.
+
+Keep both the [steering change](../game/verification/arda-worlds/threadwell/routes/README.md) and the [market shutter experiment](../game/verification/arda-worlds/threadwell/README.md#coil-market) in QA. The first steering attempt changed other matches. The revised trial preserves the recorded global controls. It needs fresh pursuit, timing and target-switch tests before deployment.
+
 ### Springseal · the people put the well back
 
 At the Paper drawer, a folded fox carries the rescued record from the existing seal onto the binding of shelf 18. The villagers draw their well above the water and strike through the machine eye. The arrow points north on the east face. Both approaches repeat the signs. Keep the older seal, the open drawer and the outside rim in their original positions. The art stays inside the cover and uses the existing materials.

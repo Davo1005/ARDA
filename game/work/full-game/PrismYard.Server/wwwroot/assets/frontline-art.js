@@ -684,7 +684,7 @@ function recoveredScreen(key,block,index) {
 
 // The old kilns and the records stacks both provided heavy armour. The long
 // axis is local X, so adjust circular fittings for each block's aspect ratio.
-function salvageWall(key,block,index){
+function salvageWall(key,block,index,eastPost){
   const m=mesh("frontline-screen-"+index);
   const width=Math.max(block.w,block.d), aspect=block.h/width;
   const kiln=key==="seoul";
@@ -694,8 +694,11 @@ function salvageWall(key,block,index){
   box(m,dark,0,.936,0,.998,.128,.961);
   box(m,body,0,.951,0,.976,.078,.982);
   for(const k of [-1,1]){
-    box(m,rim,k*.466,.501,0,.063,.75,.981);
-    box(m,ink,k*.484,.538,0,.032,.531,.76);
+    if(k===1 && eastPost)eastPost(m,block);
+    else{
+      box(m,rim,k*.466,.501,0,.063,.75,.981);
+      box(m,ink,k*.484,.538,0,.032,.531,.76);
+    }
     for(const y of [.246,.764])box(m,trim,k*.488,y,0,.024,.048,.965);
     for(const y of [.174,.858])drum(m,ink,k*.465,y,0,.011*aspect,.011,.992,6);
   }
@@ -934,6 +937,7 @@ export function dressSector(base,arena,floorAt=()=>0) {
     ["rain-gardens","kiln-arcade","marrakesh"].includes(key) ? canopyScreen : null;
   const shutters=custom ? extra.map((block,i)=>{
     if(key==="reedline-conservatory" && i===1)return base.nurseryScreen(custom(key,{...block,w:1.75},i),block);
+    if(key==="salt-archive" && i===6)return custom(key,block,i,base.threadwell);
     if(key==="salt-archive" && (i===1 || i===4))return base.bindCase(custom,key,block,i);
     if(key==="seoul" && i===3)return base.seedVault(custom(key,block,i),block);
     if(key==="seoul" && i===4)return base.paperShuttle(custom(key,block,i),block);
