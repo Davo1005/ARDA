@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Inkflight · the letter in the drying room
+
+Give the printed sheets above the press a story that can be read from either door. The numbered marks lead from the automatic inspection eye to the envelope arriving on the far bank. Opposite the press the kingfisher follows a pilot's signal across the beam. Keep the two exits, the open street, the clamps, the press and the checkpoint sequence. This is an optional stop for people who leave the marked walk.
+
+Keep the existing counter and all opening geometry. On the available Intel GPU, omitting seven buried faces did no better than the identical control. Trial extensions changed routes before solving moving exposure. The next check follows the 38 pre-existing accepted doorway angles over time. Keep gameplay unchanged. [Gallery](../game/verification/arda-worlds/inkflight/index.html) · [Comparisons](../game/verification/arda-worlds/inkflight/README.md)
+
 ### Leafpress · keep the scene, reduce repeat work
 
 Keep Rosevault's horizon framing, wrap seam, photograph, geometry and fallback. The station prepares the joined panorama once and can draw from its pixel snapshot after repeated reads. Keep the original canvas if the browser cannot supply the snapshot. No global readback flag or change to the scope is justified. The station clock, gate and potters' lane remain the visual checks.

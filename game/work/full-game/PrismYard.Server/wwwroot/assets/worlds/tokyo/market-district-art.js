@@ -1,3 +1,4 @@
+import {dryingProof, riverPrint} from "./inkflight.js";
 import map from "../../maps/tokyo.json" with {type: "json"};
 import {box, face, instance, mesh, strut} from "../../depot/geometry.js";
 import {applyMarketSkyline} from "./market-skyline.js";
@@ -120,10 +121,9 @@ function printInterior(model, shop, bench) {
     const front=sheetZ-.13-(i%2)*.05;
     face(model,id("paper"),[[cx-.33,2.43,sheetZ],[cx+.33,2.43,sheetZ],
       [cx+.33,low,front],[cx-.33,low+.045,front]]);
-    const color = i%2 ? "red" : "ink";
-    face(model,id(color),[[cx-.22,low+.19,front-.005],[cx-.07,low+.51,front+.018],
-      [cx+.17,low+.31,front+.001],[cx+.23,low+.15,front-.012]]);
+    dryingProof(model,i,cx,low,front,sheetZ);
   }
+  riverPrint(model,shop);
   paperClock(model,shop);
 }
 

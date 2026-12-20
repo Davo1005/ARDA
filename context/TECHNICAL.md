@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Inkflight checks
+
+Only the print workshop in Coil Market changes. `assets/worlds/tokyo/market-district-art.js` calls `inkflight.js` at the original press and wall anchors. Five old marks become individually registered illustrations. The long print projects less than 14 mm from the plaster below the south sill. All other static geometry, 200 retained workshop faces and the packed sun shadow match Leafpress. The 31 cm service gap remains.
+
+Use [the room checks](../game/verification/arda-worlds/inkflight/checks/README.md) and [the paired timings](../game/verification/arda-worlds/inkflight/README.md) before changing the workshop. The 38 offset hits at `lane/0` and `return/0` precede the prints and lie outside the workshop. [The opening trial](../game/verification/arda-worlds/inkflight/routes/README.md) separates a missing grid connection from its neighbouring cell penalty.
+
 ### Leafpress checks
 
 Rosevault keeps the same ring dimensions, 1,911 × 724, and projection in 8 px strips. Prepare an ImageBitmap once from the joined RGBA data to avoid sampling the source canvas for every strip on a read-heavy destination. The temporary buffer is about 5.28 MiB. Retain the existing canvas for missing bitmap support, read access errors or a rejected bitmap. A failed image decode still selects the mesh fallback.

@@ -1511,6 +1511,12 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Inkflight · Coil Market
+
+[Follow the five proofs and the river](../../game/verification/arda-worlds/inkflight/index.html) in the printing shop opposite the indigo curtains. Both teams can cross the workshop from either door and return past the press. The west-to-east route, crouched clearance, sightlines and street exits remain intact. The comparison includes the desktop and narrow galleries, the two renderers, both heights and both magnifications.
+
+[Results](../../game/verification/arda-worlds/inkflight/README.md) close COIL-FRAME-DEVICE on the available Intel UHD 770 and COIL-OPENING-TURNS in the isolated harness. Keep the published counter and opening layout. A second device remains untested. Investigate the old doorway discrepancy before any gameplay proposal.
+
 ## Leafpress · Rosevault and Salt Archive
 
 [Turn through 24 directions at the station clock](../../game/verification/arda-worlds/leafpress/index.html) and revisit the route to the workshop. Both heights, the actor masks and the station views agree. The panorama now has a single prepared source for repeated drawing. At the archive the two pinned prints cover the backing sheets early in the draw. No physical path, audio setting or objective changed.
@@ -1569,8 +1575,8 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-FRAME-DEVICE | Rendering · Environment art | Repeat the [seven-face omission](../../game/verification/arda-worlds/threadwell/counter.json) on target hardware with a no-op control. Check shadow stability, both prints, 31 cm clearance and the five partial figures through camera motion before adopting it. |
-| COIL-OPENING-TURNS | Navigation · Balance | Start with [the 349 mm plate at 108](../../game/verification/arda-worlds/gatefoil/routes/plates.json). Test combined placements including the first steering change and costs of missing neighbouring cells at 111. Check all headings, moving and return shots and 48 path hashes. Keep trials isolated. |
+| COIL-DOOR-MOTION | Rendering · QA | Revisit [38 accepted doorway offsets](../../game/verification/arda-worlds/inkflight/checks/README.md) at lane/0 and return/0. Locate the first visible frame during sidesteps and a return from both sides. Compare body, hand and gear masks with the native target entry on both renderers. Retain 400 straight and 108 east-gap hits and the 31 cm opening. |
+| COIL-OPENING-DEPTH | Navigation · Balance | In [the private planner replay](../../game/verification/arda-worlds/inkflight/routes/README.md) hold the east end at 108 to 349 mm and west end at 111 to 25 mm. Sweep depth and Z, checking C8 at 400 ms, both directions, moving shots, respawn and all 48 traces. Keep changes isolated. |
 | ROSE-SEAM | Rendering · QA | [Check the sky in isolation](../../game/verification/arda-worlds/leafpress/turn/ring.json) with a permanent software surface, odd widths and a moving camera. Inspect boundary pixels after repeated direct reads and compare the final room output on a second GPU. Keep the joined horizon, the failed-decode path and the ordinary frame timings. |
 | SALT-A1-RESTORE | Navigation · QA | [At update 103](../../game/verification/arda-worlds/leafpress/routes/README.md) predict whether lateral velocity will break clearance on the restored segment before update 114. Try it in the private replay only. Check both rates, all 640 schedules, first arrival and contacts. Keep the released entry cell. |
 | COIL-MURAL-COST | Rendering · QA | Repeat the [isolated repair wall timings](../../game/verification/arda-worlds/shutterfin/README.md) on target hardware in both orders. Keep the rain, courier, eye, patch and both seals in the player build. |

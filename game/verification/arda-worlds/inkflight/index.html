@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Կապույտ սուրհանդակը · ARDA</title>
+<style>
+:root{--ink:#101f25;--cream:#f8edcf;--ivory:#fdf7e8;--line:#405056;--gold:#ffc95e;--red:#c74328;--aqua:#8ae3d2;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--ivory);font:16px/1.6 system-ui,sans-serif;margin:0}
+main,header,footer{width:min(1140px,93vw);margin:auto}
+header,footer,.row,.group,.label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row,.label{justify-content:space-between}
+header{padding:21px 0 16px;border-bottom:1px solid var(--line);letter-spacing:2px}
+header,.label,small,output{font:700 13px/1.55 monospace;color:var(--aqua)}
+header b{color:var(--cream);letter-spacing:4px}header span{margin-left:auto}
+h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,"Sylfaen",serif;line-height:1.18}
+h1{font-size:clamp(28px,4.3vw,60px);margin:20px 0}
+h2{font-size:clamp(23px,2.7vw,36px)}
+a{color:var(--aqua);text-underline-offset:4px}a:hover{color:var(--gold)}
+button{font:600 15px/1.4 system-ui;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;min-height:40px;padding:8px 12px;border-radius:4px}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+img{width:100%;display:block}
+#spread{position:relative;overflow:hidden;background:#061217;border:1px solid var(--line);aspect-ratio:3.6}
+#spread img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 53%}
+#spread .now{clip-path:inset(0 var(--hidden,0%) 0 0)}
+#rule{position:absolute;top:0;bottom:0;width:2px;left:calc(100% - var(--hidden));background:var(--gold)}
+figcaption{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:12px}
+input{margin:0;width:100%;min-width:0;accent-color:var(--gold);cursor:ew-resize}
+.note{font-size:14px;color:#becacc}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,1fr);gap:30px;align-items:center;padding:28px 0}
+#proofs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#proofs button{padding:4px 4px 0;background:var(--cream);color:var(--ink);border:2px solid transparent;border-radius:1px;min-width:0;position:relative}
+#proofs button[aria-pressed=true],#proofs button:hover{background:var(--gold);border-color:var(--gold)}
+#proofs button[aria-pressed=true]:after{content:"";position:absolute;left:40%;right:40%;bottom:-9px;height:4px;background:var(--gold)}
+.crop{display:block;aspect-ratio:1;position:relative;overflow:hidden}
+.crop img{position:absolute;width:600%;left:-250%;top:-29%}
+#proofs b{display:block;font:700 13px/1.9 monospace;letter-spacing:1px}
+#story{display:grid;gap:7px}
+#story p{font-size:16px;color:#ebdfc9}
+#story h2{font-size:26px}
+.label{letter-spacing:1px}
+#scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(266px,31%);gap:24px;border-top:1px solid var(--line);padding:28px 0 14px}
+#view{aspect-ratio:16/9}
+#panel{display:flex;flex-direction:column;gap:15px;align-items:flex-start}
+#panel p{color:#ebdfc9}#panel .group:first-of-type{margin-top:auto}
+.group{gap:7px}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+nav button{padding:0;overflow:hidden;text-align:left;font-size:14px;min-width:0}
+nav img{aspect-ratio:16/9}nav span{display:block;padding:6px}
+footer{border-top:1px solid var(--line);margin:28px auto;padding:14px 0 20px;gap:18px;font-size:14px}
+footer a:last-child{margin-left:auto}
+.title{display:flex;align-items:center;gap:16px}
+svg{width:clamp(42px,6vw,72px);flex:none}
+@media(max-width:920px){.intro,#scene{grid-template-columns:1fr;gap:20px}nav{grid-template-columns:repeat(4,1fr)}#panel{gap:10px}#proofs{width:min(620px,100%)}.title{gap:10px}}
+@media(max-width:635px){#spread{aspect-ratio:2.4}#spread img{object-position:50% 52%}header{font-size:11px;letter-spacing:.3px}header b{letter-spacing:1px}#proofs{gap:4px}#proofs button{padding:1px}#story p,#panel p{font-size:15px}.group button{font-size:14px;padding:7px 8px}footer a:last-child{margin:0}nav{grid-template-columns:repeat(2,1fr)}h1{margin:18px 0}#scene{padding-top:20px}svg{width:38px}.intro{padding-top:20px}}
+</style>
+<header><b>ARDA</b><span>COIL MARKET</span> / 23</header>
+<main>
+<div class="title">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" fill="#bf432b" rx="4"/>
+<path d="M11 14 36 30 43 24 56 33 42 34 30 47 18 41 9 46 17 35Z" fill="#ffefc8"/>
+<path d="m11 14 6 21 21-3-16-4Zm9 23 15 2 4-5Z" fill="#17303a"/><circle cx="44" cy="29.5" r="1.8" fill="#17303a"/></svg>
+<h1>Կապույտ սուրհանդակը</h1>
+</div>
+<figure>
+<div id="spread">
+<img src="plates/before/river.webp" alt="Տպարանի հարավային պատը">
+<img class="now" src="plates/after/river.webp" alt="Նավավարը լույսով ճանապարհ է ցույց տալիս թռչունին, որը նամակը տանում է մեքենայի աչքի տակով">
+<div id="rule" hidden></div>
+</div>
+<figcaption><button id="old">Առաջ</button><input id="reveal" type="range" value="100" min="0" max="100" aria-label="Համեմատել գետապատկերը"><button id="new">Հիմա</button></figcaption>
+</figure>
+<section class="intro">
+<div id="proofs" role="group" aria-label="Տպարանի հինգ թերթերը"></div>
+<div id="story" aria-live="polite">
+<output id="number"></output>
+<h2 id="storyName"></h2>
+<p id="storyText"></p>
+</div>
+</section>
+<section id="scene">
+<img id="view" src="views/after/webgl/table.webp" alt="Մամլիչի վերևի հինգ թերթերը">
+<div id="panel">
+<div class="label" id="stop"></div><h2 id="place"></h2><p id="hint"></p>
+<div class="group" id="edition"><button>Առաջ</button><button>Հիմա</button></div>
+<div class="group" id="posture"><button>Կանգնած</button><button>Կքանստած</button></div>
+<div class="group" id="zoom"><button>1×</button><button>2×</button></div>
+<div class="group" id="renderer"><button>WebGL</button><button>Canvas</button></div>
+</div>
+</section>
+<nav aria-label="Դիտակետեր"></nav>
+</main>
+<footer><a href="README.md">Թողարկում</a><a href="routes/README.md">Երկու մուտքերը</a><a href="checks/README.md">24 աշխարհները</a><a href="edges/README.md">Վաճառասեղանը</a><a href="http://127.0.0.1:5081/?world=tokyo">Բացել խաղը ↗</a></footer>
+<script src="review.js"></script>
+</html>
