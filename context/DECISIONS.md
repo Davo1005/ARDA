@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Latchmark · a lock visible from the ramp
+
+Use two rail clamps at 2.52 m from centre. The outer trial hid a boot and the lower ones hid part of the shackle behind the rail. The [five positions](../game/verification/arda-worlds/latchmark/views/README.md) retain the original canal stripes. The lock shows the fixed boundary. It stays in place as the centre shot clears the corner.
+
+Keep [both Salt Archive studies](../game/verification/arda-worlds/latchmark/README.md#private-studies) private. A disjoint plan still prolongs seven close passes. The temporary paper copy stands proud of the cabinet face and needs a flush treatment and occupied checks before release.
+
 ### Chalkline · keep the repair visible and the light clear
 
 The clinic now has chalk repair bands and two orange lock posts. Leave the silhouette alone. [Both views](../game/verification/arda-worlds/chalkline/lamp/README.md) keep the equipped target visible on the successful-shot controls. With only six strong pixels in the distant A1 view, the bands are scenery. The signal still carries the gameplay cue.

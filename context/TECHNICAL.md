@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Latchmark checks
+
+[Start from a fresh checkout](../game/verification/arda-worlds/latchmark/README.md#starting-elsewhere) and compare the running icewire.js with latchmark_smoke.py. The Rime Ferry revision alone changes. The 60 decorative faces leave 10,020 target masks and 4,872 floor readings unchanged. [Opening times](../game/verification/arda-worlds/latchmark/routes/README.md) remain 321 while moving and 322 while waiting at 60 Hz. [Render times](../game/verification/arda-worlds/latchmark/README.md#local-rendering) include synchronous readback.
+
+For the [cabinet study](../game/verification/arda-worlds/latchmark/slip/README.md), block 19 is cover index 7 at (22, 2.25) with the end at Z 4.35. The existing rubber reaches the collision box. Isolate its instance before replacing the face. In the [traffic recording](../game/verification/arda-worlds/latchmark/salt/README.md), count elapsed time below 90 cm. Step counts alone missed five of the seven longer passes.
+
 ### Chalkline checks
 
 [Rebuild and verify](../game/verification/arda-worlds/chalkline/README.md#starting-elsewhere) the two updated assets in Cerulean Lift. Only its map revision changes. The [native comparison](../game/verification/arda-worlds/chalkline/routes.json) replays 27,519 positions and preserves 224 nearby hits. The [lamp check](../game/verification/arda-worlds/chalkline/lamp/README.md) compares 5,824 depth masks and the native four-pixel reverse view at step 125. The 20 Hz sample at the same step has three pixels. Across 11 signal instants in each renderer there is no overlap between the changed surface colours and the active light.

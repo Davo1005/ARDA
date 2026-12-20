@@ -1,4 +1,4 @@
-import {face} from "../../depot/geometry.js";
+import {face,box} from "../../depot/geometry.js";
 
 export const icewireMaterials={
   iwIron:{color:"#192834"}, iwSeal:{color:"#ff4a25"},
@@ -81,5 +81,17 @@ export function markChannel(model,channel) {
   for(let i=-3;i<=3;i++){
     stripe("iwCore",i-.127,i-.035,.003);
     stripe("iwCore",i+.035,i+.127,.003);
+  }
+
+  // The lock on the coping turns edge-on along the ramp. Near the end
+  // of each stripe a clamp repeats the same seal facing up the approach.
+  for(const side of [-1,1]){
+    const x=side*2.52, y=.842;
+    box(model,"iwIron",x,.677,z,.118,.147,.119);
+    box(model,"iwCore",x,.677,z,.055,.154,.124);
+    box(model,"iwIron",x,y,z,.059,.223,.223);
+    for(const k of [-1,1]){
+      lock((a,b,h)=>[x+k*(.032+h*.002),y+b*.223,z-k*a*.212]);
+    }
   }
 }

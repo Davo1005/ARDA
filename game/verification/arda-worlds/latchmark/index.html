@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Փակ ջրանցքը · ARDA</title>
+  <link rel="stylesheet" href="latchmark.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <path d="M1 7 17 1 33 7v18L17 35 1 25Z" fill="#243e46" stroke="#f0ba65"/>
+    <path d="M12 16V9h10v7" stroke="#fff2ce" stroke-width="3" fill="none"/>
+    <path fill="#ff6c42" d="M8 15h18v11H8z"/><path d="M17 18v5" stroke="#162931" stroke-width="3"/>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="pass">Անցում</button><button data-page="banks">Ափեր</button>
+    <button data-page="trials">Նշանի դիրքը</button><button data-page="salt">Աղի պահոց</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="canal">
+    <section class="settings">
+      <label>Դիտակետ<select id="eye"></select></label>
+      <label id="pathLabel">Գործողություն<select id="path">
+        <option value="aim">Երկուսն էլ շարժվում են</option><option value="parked">C7-ը սպասում է</option>
+      </select></label>
+      <label id="assignmentLabel">Նպատակատեղեր<select id="assignment">
+        <option value="ab">C7 → A · A8 → B</option><option value="ba">C7 → B · A8 → A</option>
+      </select></label>
+      <label id="modelLabel">Փորձ<select id="model">
+        <option value="after">Ընտրված · 2,52 մ</option>
+        <option value="pilot">Եզրին · 3,74 մ</option>
+        <option value="under">Տակից · 3,55 մ</option>
+        <option value="underb">Տակից · 3,36 մ</option>
+        <option value="bridgeb">Կենտրոնին մոտ · 1,56 մ</option>
+      </select></label>
+      <label>Էկրան<select id="mode">
+        <option value="webgl">WebGL · 800 × 450</option>
+        <option value="narrow">WebGL · 360 × 204</option>
+        <option value="canvas">Canvas · 640 × 360</option>
+      </select></label>
+      <div id="clock"><span>Քայլ</span><div id="ticks" class="group"></div></div>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Նշանով բազրիք"><img id="before" alt="Սկզբնական բազրիք"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="40" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 3×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small>Կողպեքի աղեղը</small><strong id="arch"></strong></div>
+        <div><small id="bodyLabel"></small><strong id="bodyCount"></strong></div>
+        <div><small id="pulseLabel"></small><strong id="pulse"></strong></div>
+      </div>
+    </section>
+  </article>
+  <article id="aisle" hidden>
+    <div id="choices"><span>A2-ի մեկնարկը</span><div class="group"><button data-case="0">2 100 մվ</button><button data-case="1">2 200 մվ</button></div></div>
+    <div class="key"><span>Հեռավորությունը կենտրոնների միջև</span><b>Խաղում</b><b>Փորձում</b></div>
+    <div id="graph"><svg id="plot" aria-label="A1-ի և A2-ի միջև հեռավորությունն ըստ ժամանակի" role="img"></svg></div>
+    <label id="scrub">Ժամանակ <output id="now"></output><input id="time" type="range" min="0" value="0"></label>
+    <div class="facts">
+      <div><small>Հեռավորություն այս պահին</small><strong id="gap"></strong></div>
+      <div><small>Ամենամոտ անցումը</small><strong id="minimum"></strong></div>
+      <div><small>90 սմ-ից մոտ անցած ժամանակը</small><strong id="duration"></strong></div>
+    </div>
+    <p id="notes"></p>
+    <section class="slip">
+      <h2>Կորած գրառման պատճենը</h2>
+      <p>Այս նույն անցման մոտ փորձել ենք պահարանի ծայրին ամրացնել արխիվի աշխատակիցների պահած պատճենը։ Միայն փորձնական տեսարանում է։</p>
+      <label>Դիտակետ
+        <select id="slip">
+          <option value="front">Դիմացից</option>
+          <option value="west">Արևմուտքից</option>
+          <option value="near">Անկյունից</option>
+          <option value="south">Մոտիկից</option>
+          <option value="east">Արևելքից</option>
+        </select>
+      </label>
+      <div class="proof">
+        <figure><img id="current" alt="Պահարանի ծայրը"><figcaption>Խաղում</figcaption></figure>
+        <figure><img id="trial" alt="Թղթե պատճենը"><figcaption>Փորձում</figcaption></figure>
+      </div>
+    </section>
+  </article>
+  <footer><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a id="game" href="http://127.0.0.1:5081/?world=stockholm">Բացել տեղական խաղը ↗</a></footer>
+</main>
+<script src="routes/frames.js"></script>
+<script src="ledger.js"></script>
+<script src="latchmark.js"></script>
+</body>
+</html>
