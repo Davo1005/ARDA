@@ -46,6 +46,8 @@ python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-wo
 
 Generate [both sets of room traces](../game/verification/arda-worlds/homewake/edges/README.md) before [the matching views](../game/verification/arda-worlds/homewake/sight/README.md). The offline viewer loads only the four selected offsets at aim 15, with two crew lists and two releases. Use the viewer test’s `--refresh` flag to regenerate `frames.js` after reviewing new photos. Run the [24-world checks](../game/verification/arda-worlds/homewake/checks/README.md) separately from animation timing and keep the GPU free for the match replay. Start the next release from [Homewake’s atlas](../game/verification/arda-worlds/homewake/atlas.json).
 
+For the separate Salt Archive comparison, see [SALT-TAIL](../game/verification/arda-worlds/homewake/timing/README.md). Use the original Frond and Drawell packages. The recorded 16-seat match excludes Explore. Verify all 4,512 timed draws offline with `python -B -X utf8 game/qa/homewake_tail.py game/verification/arda-worlds/homewake/timing` or append `--viewer .local-check/salt-charts` for the two Chrome layouts.
+
 ### Underleaf checks
 
 Follow the [two-build setup](#pinwheel-checks) with Drawell (`7401c404`) at `$oldUrl` and Underleaf at `$url`, using separate profiles. See [browser setup](#glint-checks) and include NumPy and Pillow with animated WebP support. From the repository root, the first four Python commands check archived files. The viewer uses Chrome directly from disk.

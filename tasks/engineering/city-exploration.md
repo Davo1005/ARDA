@@ -1419,13 +1419,17 @@ Rendering repeated the [static pass and replay](../../game/verification/arda-wor
 * [Room trials](../../game/verification/arda-worlds/homewake/edges/README.md) retained 44,040 moving commands and 113 controls per build. All 374 original and 190 additional reverse samples stopped at cover. [The image trials](../../game/verification/arda-worlds/homewake/sight/README.md) separate A5’s obstruction at +350 mm from the 0 mm case where removing A5 does not reveal the target.
 * [The full checks](../../game/verification/arda-worlds/homewake/checks/README.md) retained 24 stories, 22 walks, 2,368 bot visits, 30,438 approach samples, 92,160 sight tests, 26,184 stationary shots and all 16 image checkpoints on the 143-frame match replay. Sound choices remain independent.
 
+### SALT-TAIL · Longer Salt Archive replays
+
+[Inspect 94 warmed-up frames and all six repetitions](../../game/verification/arda-worlds/homewake/timing/index.html). Drawell's matched p95 was 0.10 and 0.11 ms higher than Frond's in the two comparison orders. The pooled p95 was lower in both. All 106 actor sets and 16 image checkpoints agreed. The [two same-build controls](../../game/verification/arda-worlds/homewake/timing/README.md) give context for the noise. No change to the renderer or orchard is warranted by these runs alone.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
 | ROSEVAULT-CLOCK | Environment art · Explore | At the station clockmaker’s bench, restore a mechanical bird that the AI silenced. Carry the star from the family shelter to the clock, wind the brass train and let the bird point towards the four blue pottery tiles. Include the changing reflection, reduced motion, replay and a return to the existing walk. Keep the station quiet until the player enables sound. |
 | ROSEVAULT-TILES | Level design · QA | Check how early the jug on the four glazed tiles is visible on the station → clockmaker → potters’ lane route. Compare the reverse walk, both teams, standing and crouched, both zooms, day and shadow. Check the threshold and any changed furniture against previous cover, bot paths and arrival photos. |
-| SALT-TAIL | Rendering · QA | Repeat the [Salt match comparison](../../game/verification/arda-worlds/drawell/timing/README.md) in longer sessions, alternating package order and including duplicate packages. Drawell’s frame p95 was 0.34 ms and 0.15 ms above Frond’s. Separate match timing from the optional orchard and check the 106 actor sets and 16 sampled frames again. |
+| SALT-SPIKES | Rendering · QA | The [longer comparison](../../game/verification/arda-worlds/homewake/timing/README.md) puts 58, 78 and 83 in the top three in all eight series. Compare those exact timestamps with their neighbours. Separate static work, actors, uploads and browser delays before changing the renderer. Keep the 106 actor sets and 16 checkpoints. |
 | CLOUDBELL-DEVICE | Environment art · QA | Walk from the east arch toward the bell and back on a physical phone. Check whether the threshold and the tip communicate the turn at 1× and from a distance at 2×. Record the change when nearby floor leaves the zoomed view. Compare with the [matched photos](../../game/verification/arda-worlds/frond/index.html). |
 | REEDLINE-DEVICE | Rendering · QA | On a physical phone try Guide moth at both zooms. Check whether players can distinguish all three groups of dots, see the vault on alarm and tap the intended flower. Measure the lamp and flight cost in both smoothing settings. |
 | CINDER-DEVICE | Rendering · QA | Check the three roof lights and two stars on a real phone in both zooms. Repeat the three detail tiers at 360 × 204. Log temperature and recognition separately from pixel counts. |

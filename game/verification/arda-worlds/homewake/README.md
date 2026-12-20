@@ -27,6 +27,10 @@ At 1× without smoothing, A5 hides C5 from standing teammate A7. Removing A5 rev
 
 At the two lockers, 374 forward and 190 reverse shots meet gameplay cover where the sampled line misses the visible surface. The server blocked all 564 in both builds. [Room and geometry results](edges/README.md) show the affected intervals, 6,874 open lines and the 34 C8 controls.
 
+## Separate Salt Archive comparison
+
+[Compare six repetitions at each timestamp](timing/index.html) for Frond and Drawell. The [table and raw samples](timing/README.md) include both same-build controls and the reversed order.
+
 ## Release checks
 
 * [Both teams, bots, visibility, camera routes and audio](checks/README.md) cover 24 worlds, 22 walks and a 143-frame match replay. The 16 image checkpoints match. Inspection p95 moved from 9.0 to 8.8 ms and replay p95 from 1.7 to 1.5 ms.
