@@ -754,6 +754,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         view={...view,bellCord:{stage:detail.tram,pulls:detail.pulls,
           elapsed:Math.max(0,now-current.frontline.departure.started),still:motionPreference.matches}};
       }
+      if(detail?.signal==="water" && inspectionArena.world==="harbor")view={...view,tugWater:true};
       if(detail?.mirror!=null){
         const {started,turning}=current.frontline.departure;
         view={...view,mirrorSignal:{stage:detail.sun,hour:detail.mirror,turning,

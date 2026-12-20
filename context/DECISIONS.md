@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Tuglight · confirm the delivery on the tug
+
+The wheelhouse now answers the crew's raised flag. The [drop and two waves](../game/verification/arda-worlds/tuglight/water/README.md) share the timer and fish's sightline without covering either clue. They survive the postcard, then disappear when the visitor lowers the flag or enters a match. All 24 static scenes, movement and sound preferences stay intact.
+
+The [next seal trial](../game/verification/arda-worlds/tuglight/seal/README.md) is limited to the browser. Wait for Check seals because docking can complete before the player acts. Keep the [Salt Archive prediction](../game/verification/arda-worlds/tuglight/salt/README.md) out of the player build. Both planning orders still produce 34 closer passes with the veto.
+
 ### Goldtrace · repeat the trail and keep the seal as the clue
 
 The [two ends](../game/verification/arda-worlds/goldtrace/views/README.md) repeat the same three mirror symbols. The end sign carries the route through the turn without disclosing the answer. [All twelve dial positions](../game/verification/arda-worlds/goldtrace/tour/README.md) still work. The closer view of the crates keeps the original focus on the red seal.

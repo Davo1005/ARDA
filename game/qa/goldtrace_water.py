@@ -90,7 +90,7 @@ COMPARE=r"""software=>{
 }"""
 
 
-def capture(browser,url,out,width,height):
+def capture(browser,url,out,width,height,*,study=True):
     touch=width==360
     page=browser.new_page(viewport={'width':width,'height':height},
                           is_mobile=touch,has_touch=touch,device_scale_factor=1)
@@ -98,8 +98,15 @@ def capture(browser,url,out,width,height):
     session=page.context.new_cdp_session(page)
     errors,frames,controls,hashes=[],[],[],{}
     page.on('pageerror',lambda e:errors.append(str(e)))
-    for name in ('client.js','assets/worlds/harbor/scene.js'):
-        page.route('**/'+name+'*',lambda route:patch(route,hashes))
+    if study:
+        for name in ('client.js','assets/worlds/harbor/scene.js'):
+            page.route('**/'+name+'*',lambda route:patch(route,hashes))
+    else:
+        # Exercise the unmodified build and keep the three response digests.
+        for name in ('client.js','assets/worlds/harbor/scene.js','assets/worlds/harbor/sounding.js'):
+            response=page.request.get(url+'/'+name)
+            assert response.ok
+            hashes[name]=sha256(response.body()).hexdigest()
     page.goto(url+'/?world='+WORLD,wait_until='domcontentloaded')
 
     def press(name):
@@ -148,7 +155,7 @@ def capture(browser,url,out,width,height):
                 target=screen.pop('target')
                 assert camera['zoom']==(zoom==2) and target['index']==459
                 info=dict(stage=stage,zoom=zoom,reducedMotion=zoom==1,camera=camera,screen=screen)
-                if stage!='reset' and width!=1920:
+                if stage!='reset' and (width!=1920 if study else water):
                     shot=session.send('Page.captureScreenshot',{'format':'webp','quality':94,'fromSurface':True})
                     raw=b64decode(shot['data'])
                     filename=f'{width}-{stage}-{zoom}x.webp'
@@ -186,15 +193,19 @@ def paint_hash():
     return sha256(PAINT.read_text(encoding='utf8').encode()).hexdigest()
 
 
-def verify(data,out):
+def verify(data,out,*,release=None):
     baseline=json.loads((OUT.parent/'tug/photos.json').read_bytes())
-    assert data['paintSha256']==paint_hash()
+    if release is None:
+        assert data['paintSha256']==paint_hash()
     refs={r['width']:r for r in baseline['runs']}
     for (w,h),run in zip(SIZES,data['runs'],strict=True):
         assert (run['width'],run['height'])==(w,h)
-        assert run['revision']==refs[360]['revision'] and run['target']==baseline['target']
+        assert run['revision']==(release['version'] if release else refs[360]['revision']) and run['target']==baseline['target']
         assert run['reset'] and run['origin']==refs[360]['origin']
-        assert run['sources']==data['runs'][0]['sources'] and set(run['sources'])==set(ROUTING)
+        if release:
+            assert run['sources']==release['changed']
+        else:
+            assert run['sources']==data['runs'][0]['sources'] and set(run['sources'])==set(ROUTING)
         assert [c['phase'] for c in run['controls']]==['choose','fish','ready','water','clear','choose','fish']
         assert all(c['mark']==(c['phase']=='water') for c in run['controls'])
         assert len(run['frames'])==6
@@ -205,7 +216,7 @@ def verify(data,out):
             assert frame['camera']==refs[360]['frames'][i%2]['camera']
             screen=frame['screen']
             original=run['frames'][i%2]['screen']
-            if stage!='reset' and w!=1920:
+            if (stage=='water' if release else stage!='reset' and w!=1920):
                 path=out/frame['file']
                 assert sha256(path.read_bytes()).hexdigest()==frame['sha256']
                 with Image.open(path) as photo:
@@ -224,7 +235,7 @@ def verify(data,out):
                 diff=screen['difference']
                 assert diff['changed']==diff['inPane']==frame['webgl']['changes']
                 assert screen['windowRgba']!=original['windowRgba']
-    print('Passed 12 paired renders, 6 postcards, 6 resets and 8 screenshots.')
+    print('Passed 12 paired renders, 6 postcards, 6 resets and',6 if release else 8,'screenshots.')
 
 
 def main():

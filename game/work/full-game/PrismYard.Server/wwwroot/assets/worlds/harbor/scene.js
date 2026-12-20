@@ -1,3 +1,4 @@
+import {tugSignal} from "./sounding.js";
 import {keelPaint,paintLoft} from "./keel.js";
 import {dockFender,fenderMaterials,netWatch,paintCrossing} from "./fenders.js";
 import plan from "../../maps/harbor.json" with {type:"json"};
@@ -344,4 +345,4 @@ function withPilotLanding(scene){
     arrivalClue:scene.explorePlace.arrivalClue+" Outside the south door, follow the quay south to the PILOT rails."};
   return landing;
 }
-export const worldScene=withDrawdown(withPilotLanding(withMendingShed(harbor)));
+export const worldScene={...withDrawdown(withPilotLanding(withMendingShed(harbor))),viewFaces:tugSignal};

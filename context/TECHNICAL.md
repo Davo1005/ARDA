@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Tuglight checks
+
+Run [the clean-checkout test](../game/verification/arda-worlds/tuglight/README.md#starting-elsewhere). The Breakwater scene adds a viewFaces callback for the copied Explore pose. The paint is lazy, restricted to the front of pane 459 and absent whenever active is true. Compare at identical time and size. Rain moves at 1× and some screens reflow after Raise flag. [The live transition](../game/verification/arda-worlds/tuglight/routes/README.md) exited straight from the delivered view and recorded 294 active frames without the tag. The cabinet interception at tick 5 predates this change.
+
+For [Tideglass Works](../game/verification/arda-worlds/tuglight/ferry/README.md), flaskTravel reaches 1 both during tow and at safe. Reduced motion also sets it to 1 immediately. Use the explicit story step when testing the centre seal. Preserve the static net. [Salt Archive](../game/verification/arda-worlds/tuglight/salt/residual.json) has one trace per order at 2,533 ms for testing A2's change in direction on the same update.
+
 ### Goldtrace checks
 
 [Start from a clean checkout](../game/verification/arda-worlds/goldtrace/README.md#starting-elsewhere) and run goldtrace_smoke.py. Only the Parallax revision changed. Sunletter fits both ends of block 7. The old steel and rubber surfaces overlapped. The [area and winding checks](../game/qa/goldtrace_views.py) retain 598 faces on the rack and seven snow markers. The [sweep](../game/qa/goldtrace_sweep.py) isolates the wax and the three markers in separate passes because the tinted channels have different thresholds. The [native comparison](../game/verification/arda-worlds/goldtrace/routes/README.md) keeps the original openings and 3,696 masks.
