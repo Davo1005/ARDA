@@ -27,6 +27,55 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sunshower checks
+
+Follow the [two-build setup](#pinwheel-checks) with Scallop (`4ee6c2dd`) at `.local-check/old` and Sunshower at `.local-check/review`. Use isolated test databases and start each release from its own published folder. The [player guide](START-HERE.md) only needs the game. For the tests use the [Glint prerequisites](#glint-checks), .NET 10 SDK, Node, Chrome, Python, Playwright and Pillow. Run from the repository root. The first two commands below need the servers at ports 6101 and 6103.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$root = '.local-check/sunshower-review'
+$proof = 'game/verification/arda-worlds/sunshower'
+python -B -X utf8 game/qa/sunshower_tour_check.py $old $new "$root/story"
+python -B -X utf8 game/qa/glint_atlas_check.py $new "$proof/atlas.json" "$root/atlas"
+foreach ($phase in 'before','after') {
+    $pub = if ($phase -eq 'before') { (Resolve-Path .local-check/old).Path } else { (Resolve-Path .local-check/review).Path }
+    $dir = "$root/$phase"
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    dotnet build game/qa/sunshower_route -c Release --artifacts-path "$dir/build" -p:GameDir="$pub" -o "$dir/bin"
+    dotnet "$dir/bin/BotNavigationChecks.dll" $pub $dir
+    node game/qa/sunshower_route/poses.mjs $pub $dir
+}
+python -B -X utf8 game/qa/sunshower_visibility.py $old "$root/before/poses.json" "$root/base"
+python -B -X utf8 game/qa/sunshower_visibility.py $new "$root/after/poses.json" "$root/current" --compare "$root/base/sealed"
+python -B -X utf8 game/qa/sunshower_art.py $old "$root/before/poses.json" "$root/base" "$root/gallery"
+```
+
+Check both comparison flags in `current/sealed/sunshower-sight.json`. The album uses the original poses. Exact screen coverage can depend on the GPU. Keep the same browser, resolution and machine for comparisons. The [album](../game/verification/arda-worlds/sunshower/art/index.html) opens locally without running a server. To repeat the paired timings, make a disposable copy of the old package. The destination must be new. Only that copy omits the two copper risers.
+
+```powershell
+$control = "$root/no-risers"
+if (Test-Path $control) { throw 'Choose a fresh scratch folder' }
+Copy-Item -Recurse .local-check/old $control
+@'
+const fs = require('node:fs'), z = require('node:zlib')
+const file = process.argv[2] + '/wwwroot/assets/worlds/rain-gardens/dripline.js'
+const source = fs.readFileSync(file,'utf8')
+if (source.split('risers(front);').length !== 2) throw Error('Unexpected rain scene')
+const copy = Buffer.from(source.replace('risers(front);','// Test scene without the copper connections.'))
+fs.writeFileSync(file, copy)
+fs.writeFileSync(file+'.gz', z.gzipSync(copy))
+fs.writeFileSync(file+'.br', z.brotliCompressSync(copy))
+'@ | node - $control
+if ($LASTEXITCODE) { throw 'Failed to prepare control' }
+$replay = @('--compare-artwork','--tier','high','--world','rain-gardens','--block-frames','12','--check-load',
+    '--tape',"$proof/rain-gardens.json.gz",'--capture-proof','game/verification/arda-worlds/dripline/performance.json')
+python -B game/qa/frontline_replay_check.py $control --candidate .local-check/old --scratch "$root/paired" --output "$root/isolated.json" --rounds 4 @replay
+python -B game/qa/frontline_replay_check.py .local-check/old --candidate .local-check/review --scratch "$root/release" --output "$root/release.json" --rounds 3 @replay
+```
+
+See the [results](../game/verification/arda-worlds/sunshower/README.md#performance) for the paired controls. Use [Sunshower](../game/verification/arda-worlds/sunshower/atlas.json) as the new atlas baseline. The three Rain Gardens atlas pictures did not change.
+
 ### Scallop checks
 
 Use the [two-build setup](#pinwheel-checks) and [Glint prerequisites](#glint-checks). Publish Afterrain (`9b5ec2be`) at `.local-check/old` and Scallop at `.local-check/review`. Start them with separate scratch databases. Use .NET 10 SDK, Node with JSON imports, Chrome, Python and Playwright. The [latest ledger](../game/verification/arda-worlds/scallop/atlas.json) tracks Opal Viaduct revision `668a7022`. Its three current atlas photos match Afterrain byte for byte. See [the player handoff](START-HERE.md) for ordinary play.

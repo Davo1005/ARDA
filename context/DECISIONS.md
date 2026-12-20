@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Sunshower · Three flowers on the nursery rail
+
+The nursery is optional in Explore. **Pink** enables flower picking only at the rail. **Tray** and **Replay** stay available and the visit order is local to that stop. A reduced-motion visit lands immediately. No match geometry, sound, inventory or account state is added.
+
+Keep the [Rain Gardens measurements](../game/verification/arda-worlds/sunshower/README.md) split by native damage, first body pixel and the position actually presented for remote movement. At aim 101 a 50 ms blend leaves the moving target 15 cm behind at 3 m/s. All ten sampled headings agree that a hit can land before Fitter appears at exact positions. The same gap exists in Scallop. Preserve the damage model and cover for the reverse trial. Use [this atlas](../game/verification/arda-worlds/sunshower/atlas.json) as the next baseline.
+
 ### Scallop · Three lanterns below the railway
 
 A mechanical swallow runs along a sagging wire and opens three shutters in sequence. Show it only during **Light span** in Explore. Offer the route on entry and after the kite succeeds. Keep both old story choices, the return camera and the player’s reduced motion setting. At 320 px, let the invitation wrap within its button to leave room for the kite.

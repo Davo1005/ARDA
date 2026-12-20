@@ -1777,7 +1777,7 @@ export function afterrainStory(){
     [pump,"Three blue lights. The line is full. Send rainwater to the nursery.","fill","Water",5,"Reset",2],
     [bed,"The pipe is running. Which colour is opening above the cloth?","water","Pink",7,"Blue",6],
     [bed,"Blue is the mark on the cloth. Look at the petals above it.","bloom","Pink",7,"Replay",5],
-    [bed,"The cosmos survived. Check the tray under the blue drop.","bloom","Tray",8,"Replay",5],
+    [{...bed,pollinate:true},"Tap 3 flowers or press 1–5 to guide the butterfly. 0/3","bloom","Tray",8,"Replay",5],
     [{name:"Seed pocket",x:-5.5,z:15.2,yaw:Math.PI,detailHeight:-.778},
       "Lift the cloth. The AI still counts eight beds. The growers have nine.",null,"Again",0,"Replay",5]
   ];

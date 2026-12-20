@@ -206,7 +206,7 @@ const explorePace=element("inspect-pace");
 const exploreTouch=connectExploreTouch(element("inspect-touch"),explorePace);
 const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
   if(inspection?.ready)inspection.camera.turn(inspectionArena.exploreMagnified ? delta/2 : delta);
-},on=>inspection?.magnify?.(on));
+},on=>inspection?.magnify?.(on),point=>inspection?.visitFlower?.(point));
 const lobbyInspect=element("inspect-lobby");
 const frontlineVisit=element("inspect-frontline");
 const districtVisit=element("inspect-district");
@@ -522,7 +522,31 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       setMagnification(false);
     }
     const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+    let flowerView=null;
+    current.visitFlower=choice=>{
+      const trip=current.frontline?.departure;
+      if(!current.ready || !trip?.pollen || !flowerView)return false;
+      const slot=typeof choice==="number" ? choice :
+        inspectionArena.scene.flowerAt(flowerView,inspectionArena.exploreMagnified,inspectionView,choice);
+      if(slot<0 || slot>4)return false;
+      const visits=trip.pollen;
+      if(visits.length===3)return true;
+      if(visits.some(mark=>mark.slot===slot)){
+        arrivalText.textContent="Already visited. Pick another flower. "+visits.length+"/3";
+      }else{
+        // Queue rapid taps. Each flight starts at the preceding flower.
+        const seconds=(performance.now()-trip.started)/1000;
+        const at=Math.max(seconds,(visits.at(-1)?.at??-1)+.75);
+        trip.pollen=[...visits,{slot,at}];
+        arrivalText.textContent=trip.pollen.length===3 ?
+          "Three flowers pollinated. Lift the cloth under the blue drop." :
+          "Flower "+(slot+1)+" visited. Guide the butterfly to another. "+trip.pollen.length+"/3";
+      }
+      arrival.hidden=false;
+      return true;
+    };
     function renderPose(pose,now) {
+      flowerView=null;
       current.exhibitSwitch?.update(pose);
       // Frame the overhead lettering or the low plates at 2× without changing
       // the visitor's footing, saved route camera or stance.
@@ -540,6 +564,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           detail.irrigation ? "irrigation" : "lantern";
         view={...view,[signal]:{stage:detail[signal],still:motionPreference.matches,
           elapsed:Math.max(0,now-current.frontline.departure.started)}};
+      }
+      if(detail?.pollinate){
+        const trip=current.frontline.departure;
+        trip.pollen??=[];
+        view.irrigation.pollen=trip.pollen;
+        if(pose.x===detail.x && pose.z===detail.z && Math.cos(pose.yaw-detail.yaw)>.8)
+          flowerView=view;
       }
       if(detail?.tug){
         view={...view,tug:{phase:detail.tug,still:motionPreference.matches,
@@ -937,6 +968,11 @@ inspectionPanel.addEventListener("keydown",event=>{
 
 inspectionView.addEventListener("keydown",event=>{
   if(event.altKey||event.metaKey)return;
+  if(!event.ctrlKey && !event.repeat && /^(Digit|Numpad)[1-5]$/.test(event.code) &&
+     inspection?.visitFlower?.(Number(event.code.at(-1))-1)){
+    event.preventDefault();
+    return;
+  }
   if(event.code==="KeyN" && !event.ctrlKey && inspection?.ready){
     event.preventDefault();
     if(!event.repeat)inspection.faceNorth();

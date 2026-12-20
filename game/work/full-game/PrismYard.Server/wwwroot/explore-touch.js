@@ -38,7 +38,8 @@ export function connectExploreTouch(group, pace) {
   };
 }
 
-export function connectExploreDragLook(view, turn, magnify) {
+export function connectExploreDragLook(view, turn, magnify, tap) {
+  let origin;
   let pointerId = null;
   let previousX;
   let pinchDistance = null;
@@ -92,17 +93,23 @@ export function connectExploreDragLook(view, turn, magnify) {
     view.setPointerCapture(event.pointerId);
     pointerId = event.pointerId;
     previousX = event.clientX;
+    origin = {x: event.clientX, y: event.clientY};
     view.dataset.dragging = "";
   });
   view.addEventListener("pointermove", event => {
     if (event.pointerId !== pointerId) return;
+    if (origin && Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 7) origin = null;
     const dx = event.clientX - previousX;
     previousX = event.clientX;
     if (dx && view.clientWidth) turn(Math.PI * dx / view.clientWidth);
   });
   for (const signal of ["pointerup", "pointercancel", "lostpointercapture"]) {
     view.addEventListener(signal, event => {
-      if (event.pointerId === pointerId) releaseDrag();
+      if (event.pointerId !== pointerId) return;
+      const hit = signal === "pointerup" && origin &&
+        Math.hypot(event.clientX - origin.x, event.clientY - origin.y) <= 7;
+      releaseDrag();
+      if (hit) tap?.(event);
     });
   }
   return () => {

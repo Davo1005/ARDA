@@ -1,3 +1,4 @@
+import {flowerHead,flowerAt,pollinationFaces} from "./sunshower.js";
 import {box,face,mesh,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -106,9 +107,8 @@ function nursery(m,t,stage){
     }
   }
   for(let i=-2;i<=2;i++){
-    const sway=Math.sin(clock*3+i*1.37);
-    const h=(.168+growth*(.316-.081*Math.abs(i)))+.024*sway;
-    flower(p,i*.416,h,(.042+.144*growth)*(1-Math.abs(i)*.083),.033*i+.027*sway,i*.21);
+    const [x,y]=flowerHead(i,clock,growth);
+    flower(p,i*.416,y-1.98,(.042+.144*growth)*(1-Math.abs(i)*.083),x-i*.416,i*.21);
   }
 }
 
@@ -128,10 +128,12 @@ function irrigate({player,canvas}){
 }
 
 export function withAfterrain(scene){
-  return {...scene,viewFaces(camera,eye,context){
+  return {...scene,flowerAt,viewFaces(camera,eye,context){
     const prior=scene.viewFaces?.(camera,eye,context);
     if(context.active || !context.player?.irrigation)return prior;
-    const faces=irrigate(context);
+    const garden=irrigate(context);
+    const {irrigation}=context.player;
+    const faces=irrigation.pollen ? garden.concat(pollinationFaces(context.canvas,irrigation)) : garden;
     return prior?.length?prior.concat(faces):faces;
   }};
 }
