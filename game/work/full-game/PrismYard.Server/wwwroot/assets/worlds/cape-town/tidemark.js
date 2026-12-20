@@ -207,7 +207,13 @@ export function withTidemark(scene,layout){
   m.decoration=true;
   const shop=layout.blocks.find(b=>b.id==="market-east-lower");
   const house=layout.blocks.find(b=>b.id==="slope-house-sunflower");
-  pour(paint(m,shop.x+shop.w/2+.002,2.05,-4.15,1,0));
+  // The three rows of waves do not overlap. Lay them at the same depth
+  // and reserve wider spacing for the broad frame and backing at distance.
+  pour(panel(m,([u,v,d])=>{
+    const backing=Math.min(5,d+1)*.0012;
+    const relief=Math.max(0,d-6)*.00050;
+    return [shop.x+shop.w/2+backing+relief,2.05+v,-4.15+u];
+  },-1));
   m.groups={pour:m.faces.length};
   skiff(paint(m,house.x,2.51,house.z-house.d/2-.002,0,-1));
   m.groups.skiff=m.faces.length;

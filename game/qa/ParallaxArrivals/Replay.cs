@@ -14,9 +14,9 @@ if (args is ["--coil-couriers", var coilBuild, var coilPrefix, var coilRelease])
     return;
 }
 
-if (args is ["--spindle-shoulder", var quay, var prefix, var label])
+if (args is ["--spindle-shoulder" or "--spindle-doors", var quay, var prefix, var label])
 {
-    await OpeningRaces.ShoulderContacts(quay, prefix, label);
+    await OpeningRaces.ShoulderContacts(quay, prefix, label, args[0] == "--spindle-doors");
     return;
 }
 

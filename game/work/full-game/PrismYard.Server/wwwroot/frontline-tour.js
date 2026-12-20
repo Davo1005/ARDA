@@ -1677,6 +1677,27 @@ export function breaklineStory(){
     choices:choices.map(row=>row.map(([label,step])=>({label,step})))};
 }
 
+// The water crew left their signal on the shutters above the quay.
+export function gullwingStory(){
+  const hall={name:"Gull Hall",x:14.05,z:3,overview:true,detailHeight:1.20};
+  const seal={name:"Seal",x:10.34,z:-.03,detailHeight:1.215};
+  const jug={name:"Water jug",x:10.34,z:6.03,detailHeight:1.215};
+  const crest={name:"Gull gate",x:13.17,z:3,detailHeight:2.644};
+  const scenes=[
+    [hall,"Which sign carries the two sails from the tug?",0,"Eye",1,"Jug",2],
+    [seal,"The AI marked this door. Look for the crew’s flag on the jug.",0,"Back",0,"Jug",2],
+    [jug,"You found both sails. How many drops fall from the spout?",0,"Two",3,"Three",4],
+    [jug,"Start by the spout and count down to the ripples.",0,"Retry",2,"Three",4],
+    [crest,"Three drops, three pairs of lamps. Turn the tap once for each drop.",0,"Turn",5,"Jug",2],
+    [crest,"One pair lit. Water is flowing under the hall.",1,"Turn",6,"Undo",4],
+    [crest,"Two pairs lit. The last tap feeds the loft.",2,"Turn",7,"Undo",5],
+    [crest,"All six lamps are lit. The crew can fill the loft tanks again.",3,"Again",0,"Replay",4]
+  ];
+  return {start:"To hall",
+    views:scenes.map(([pose,text,gull])=>({...pose,yaw:-Math.PI/2,gull,arrivalClue:pose.name+" · "+text})),
+    choices:scenes.map(([,,,left,a,right,b])=>[{label:left,step:a},{label:right,step:b}])};
+}
+
 export function storyOptions(story,progress){
   if(!story || (progress && progress.storyStep==null))return [];
   if(!progress)return [{label:story.start,step:0}];

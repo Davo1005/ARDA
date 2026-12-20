@@ -87,7 +87,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
-import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory} from "./frontline-tour.js";
+import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
 const cityCountries = new Map(Object.entries(cityCatalog).map(([key, city]) => [key, city.country]));
 const archiveButton=element("world-archive");
@@ -212,6 +212,7 @@ const districtVisit=element("inspect-district");
 const coverVisit=element("inspect-cover");
 const platformVisit=element("inspect-platform");
 const threadVisit=element("inspect-thread");
+const hallVisit=element("inspect-hall");
 const storyButtons=[element("inspect-story"),element("inspect-story-other")];
 const crewVisit=element("inspect-crew");
 const machineVisit=element("inspect-machine");
@@ -309,7 +310,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
-  for(const button of [visitPlace,sideVisit,frontlineVisit,...storyButtons,threadVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
+  for(const button of [visitPlace,sideVisit,frontlineVisit,...storyButtons,threadVisit,hallVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
     button.hidden=true;
     button.onclick=null;
   }
@@ -433,6 +434,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const story=fieldStory(world,crew,cover,machine,platform[0]);
     const trail=world==="yerevan" ? waymarkStory() :
       world==="cape-town" ? breaklineStory() : null;
+    const hall=world==="cape-town" ? gullwingStory() : null;
+    const currentStory=progress=>progress?.atHall ? hall : progress?.onTrail ? trail : story;
     function nextPanel(progress){
       if(progress?.storyStep!=null)return null;
       const departure=progress?.departure;
@@ -476,8 +479,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(notes?.[i])mark.dataset.beat=notes[i];
         else delete mark.dataset.beat;
       });
-      const options=storyOptions(progress?.onTrail ? trail : story,progress);
-      threadVisit.hidden=!trail || !!progress && (progress.onTrail || progress.storyStep!==story.views.length-1);
+      const options=storyOptions(currentStory(progress),progress);
+      threadVisit.hidden=!trail || !!progress && (progress.atHall || progress.onTrail || progress.storyStep!==story.views.length-1);
+      hallVisit.hidden=!hall || !progress?.onTrail || progress.storyStep!==trail.views.length-1;
+      hallVisit.textContent=hall?.start??"";
       threadVisit.textContent=trail?.start??"";
       storyButtons.forEach((button,index)=>{
         button.hidden=!options[index];
@@ -513,6 +518,12 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(detail.detailHeight)view={...pose,y:detail.detailHeight};
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
+      }
+      if(detail?.gull!=null){
+        if(detail.overview && pose.x===detail.x && pose.z===detail.z && pose.y===0)
+          view={...view,y:detail.detailHeight};
+        if(detail.gull)view={...view,gull:{stage:detail.gull,still:motionPreference.matches,
+          elapsed:Math.max(0,now-current.frontline.departure.started)}};
       }
       if(detail?.tug){
         view={...view,tug:{phase:detail.tug,still:motionPreference.matches,
@@ -691,15 +702,16 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         const resumeZoom=destination.overview ? closeUp : undefined;
         const turning=destination.sun==="aim" && progress?.departure?.destination?.mirror!=null;
         visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,
-          onTrail:sequence===trail,resumeZoom,departure:{destination,started:performance.now(),turning}});
+          onTrail:sequence===trail,atHall:sequence===hall,resumeZoom,departure:{destination,started:performance.now(),turning}});
         setMagnification(destination.overview ? false : closeUp);
         focusInspectionAfterTravel();
       }
       if(trail)threadVisit.onclick=()=>followStory(trail,storyOptions(trail,null)[0]);
+      if(hall)hallVisit.onclick=()=>followStory(hall,storyOptions(hall,null)[0]);
       if(story)storyButtons.forEach((button,index)=>{
         button.onclick=()=>{
           const progress=current.frontline;
-          const sequence=progress?.onTrail ? trail : story;
+          const sequence=currentStory(progress);
           followStory(sequence,storyOptions(sequence,progress)[index]);
         };
       });

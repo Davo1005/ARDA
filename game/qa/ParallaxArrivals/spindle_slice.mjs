@@ -1,4 +1,5 @@
 // Use the published scene so the cut follows the actual fittings and rotation.
+import {centreCheck} from "./spindle_centre.mjs";
 import {gunzipSync} from "node:zlib";
 import {readFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
@@ -198,6 +199,10 @@ if(compare){
   const prefix=process.argv[3].replace(/-contact\.json$/,"");
   const {tracks}=JSON.parse(gunzipSync(readFileSync(prefix+"-tracks.json.gz")));
   const {contacts}=JSON.parse(readFileSync(prefix+"-openings.json","utf8"));
+  if(process.argv.includes("--gullwing")){
+    const parked=JSON.parse(readFileSync(prefix+"-parked.json","utf8"));
+    result.centre=centreCheck(scene,triangle,tracks,contacts,contact,parked);
+  }
   result.sweep={moving:sweep(false,tracks,contacts),held:sweep(true,tracks,contacts)};
 }
 console.log(JSON.stringify(result));

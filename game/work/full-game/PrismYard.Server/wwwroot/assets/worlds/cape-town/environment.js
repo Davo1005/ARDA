@@ -359,14 +359,14 @@ function shedDoor(m) {
     for(const dx of [-.42,0,.42])box(m,"dustyIron",x+dx,2.77,-8.369,.034,.67,.02);
     strut(m,"rail",[x-.84,.23,-8.353],[x+.84,1.57,-8.353],.072,.040);
     box(m,"copper",x-sign*.77,1.04,-8.391,.042,.27,.055);
-    // Recess the north shutter into the wall at x=7.25 so its brace
-    // clears the market sightline. Keep the opening and south leaf intact.
-    const depth=sign>0 ? .40 : 1, zz=3+sign*3.03;
-    const right=7.25+.041*depth, rail=right+.05*depth, brace=right+.06*depth;
-    box(m,"oak",right,1.75,zz,.073*depth,3.44,1.98);
-    for(const dz of [-.88,.88])box(m,"cedar",rail,1.74,zz+dz,.045*depth,3.41,.095);
-    for(const y of [.20,1.84,3.30])box(m,"cedar",rail,y,zz,.05*depth,.095,1.89);
-    strut(m,"cedar",[brace,.30,zz-.84],[brace,1.76,zz+.84],.07*depth,.07);
+    // The oblique lane passes close to both shutters. Set the oak, rails
+    // and brace in separate rebates so the grain remains visible.
+    const north=sign>0, zz=3+sign*3.03;
+    const plank=north?7.2525:7.2582, rail=north?7.255:7.2682, brace=north?7.256:7.2702;
+    box(m,"oak",plank,1.75,zz,north?.003:.0146,3.44,1.98);
+    for(const dz of [-.88,.88])box(m,"cedar",rail,1.74,zz+dz,north?.004:.009,3.41,.095);
+    for(const y of [.20,1.84,3.30])box(m,"cedar",rail,y,zz,north?.004:.01,.095,1.89);
+    strut(m,"cedar",[brace,.30,zz-.84],[brace,1.76,zz+.84],north?.006:.014,.07);
   }
   box(m,"rail",0,3.55,-8.335,8.45,.087,.09);
   box(m,"rail",7.336,3.56,3,.09,.088,8.46);

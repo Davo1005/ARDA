@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Gullwing · Six lights for Gull Hall
+
+Keep the hall collision, doors and receiver fixed. A server-clear shot skimmed timber, paint and a drainpipe at head-on viewing angles. Move the fittings back towards the wall and test the complete rendered scene from both assignments. Checking only C5 and A5 missed the longer C7/A8 approach and the C8/A7 opening. The [sweep](../game/verification/arda-worlds/gullwing/native/gullwing-navigation.json) now covers open and stopped lines.
+
+Keep the [new story](../game/verification/arda-worlds/gullwing/index.html) optional after a successful rescue. The two sails link the jug to the crew. Three drops give the count. The lamps are local to Explore and settle immediately with reduced motion. The hall introduces no sound or progress requirement. [Checks](TECHNICAL.md#gullwing-checks).
+
 ### Breakline · A tug for the water crew
 
 Keep both entry points at Spindle Quay. The code on the life ring and blue cable belongs to the crew from Pass the scan. The three-dimensional tug, pennant, beam, patrol and buoy appear only during Guide tug beyond the sea wall. The port keeps its normal sounds and the visitor’s camera settings. Reduced motion shows the settled result. Remove the scene on exit.

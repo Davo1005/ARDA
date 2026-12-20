@@ -3,7 +3,7 @@ using PrismYard.Server;
 
 internal static partial class OpeningRaces
 {
-    internal static async Task ShoulderContacts(string pub, string prefix, string release)
+    internal static async Task ShoulderContacts(string pub, string prefix, string release, bool doors)
     {
         var serverSha256 = Hash(typeof(Player).Assembly.Location);
         if (serverSha256 != Hash(Path.Combine(pub, "PrismYard.Server.dll")))
@@ -13,8 +13,9 @@ internal static partial class OpeningRaces
         var deck = world.Frontline!.WalkSurfaces.Single(s => s.StartY > 0 && s.StartY == s.EndY);
         var moving = new List<object>();
         var held = new List<object>();
+        var pairs = doors ? new[] { (8, 7), (7, 8), (5, 5) } : new[] { (2, 8), (1, 7), (2, 7), (5, 7) };
         foreach (bool first in new[] { true, false })
-        foreach (var (c, a) in new[] { (2, 8), (1, 7), (2, 7), (5, 7) })
+        foreach (var (c, a) in pairs)
         {
             var left = new Course(world, deck, "cyan", c, first);
             var right = new Course(world, deck, "amber", a, !first);
@@ -48,7 +49,8 @@ internal static partial class OpeningRaces
             moving.Add(Pair(both, live));
             held.Add(Pair(stopped, parked));
         }
-        foreach (var (name, assignments) in new[] { ("shoulder", moving), ("shoulder-held", held) })
+        var stem = doors ? "doors" : "shoulder";
+        foreach (var (name, assignments) in new[] { (stem, moving), (stem + "-held", held) })
             File.WriteAllText($"{prefix}-spindle-{name}.json", JsonSerializer.Serialize(new {
                 release, world = world.Key, world.MapRevision, serverSha256, tickRate = Rate, assignments }, Format));
     }
@@ -94,6 +96,21 @@ internal static partial class OpeningRaces
                     torsoHit = torso?.Distance;
                     if (face is null || torso is null || Math.Abs(face.Value - torso.Value.Distance) > .001)
                         throw new InvalidDataException($"No receiver at {label}.");
+                }
+                else if (stops.Length == 30 && i is >= 10 and < 14)
+                {
+                    if (Math.Abs(actor.Y) > .001)
+                        throw new InvalidDataException($"Doorway view above street level at {label}.");
+                    torsoHit = world.TracePulse(actor.X, actor.TorsoY, actor.Z, dx, dz, 0, 16)?.Distance;
+                    if (Math.Abs(at.Z - 3) < .001)
+                    {
+                        if (torsoHit is not null || hit is not null)
+                            throw new InvalidDataException($"Expected an open doorway at {label}.");
+                    }
+                    else if (torsoHit is null || hit is null ||
+                             Math.Abs(torsoHit.Value - (actor.X - 7.25)) > .001 ||
+                             Math.Abs(torsoHit.Value - hit.Value.Distance) > .001)
+                        throw new InvalidDataException($"Missing doorway side at {label}.");
                 }
                 walker.Walk(new(reached.X + distance*dx, reached.Z + distance*dz));
                 var step = reached.Distance(BotPoint.At(actor));

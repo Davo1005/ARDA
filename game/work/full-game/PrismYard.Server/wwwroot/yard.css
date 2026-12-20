@@ -544,11 +544,11 @@ dialog dd{margin:0;font-size:14px}
   }
   /* Keep paired clues together and preserve 44 px touch targets. */
   .story-actions:has(#inspect-story-other:not([hidden])) button { min-width: 44px; padding-inline: 5px; }
-  /* Leave a full row for the porters' invitation after the last train. */
-  .inspect-toolbar:has(#inspect-thread:not([hidden])):has(#inspect-story-other:not([hidden])) {
+  /* Leave a full row for a follow-up invitation beside both choices. */
+  .inspect-toolbar:has(#inspect-thread:not([hidden]), #inspect-hall:not([hidden])):has(#inspect-story-other:not([hidden])) {
     column-gap: 4px;
   }
-  .inspect-toolbar:has(#inspect-thread:not([hidden])):has(#inspect-story-other:not([hidden]))
+  .inspect-toolbar:has(#inspect-thread:not([hidden]), #inspect-hall:not([hidden])):has(#inspect-story-other:not([hidden]))
     > :is(#inspect-postcard, #journal-toggle, #inspect-close) { padding-inline: 2px; }
   .inspect-destination { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; width: 100%; gap: 4px 8px; }
   #inspect-arrival { grid-column: 1 / -1; }

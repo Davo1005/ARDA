@@ -1,3 +1,4 @@
+import {hallLights,withGullwing} from "./gullwing.js";
 import {withBreakline} from "./breakline.js";
 import {tugFaces} from "./rescue-tug.js";
 import {withFender} from "./fender.js";
@@ -201,10 +202,14 @@ for(const side of [-1,1]) {
     [0,ridge-.15,8.4],[x,eave-.15,8.4],[x,eave,8.4],[0,ridge,8.4]]);
   // Catch runoff at both sides of UX05's folded roof, clear of the east exit.
   box(buildings,"capeArt-roofEdge",x,eave-.09,0,.15,.13,16.85);
-  const drainX=side*7.29, drainZ=6.7;
-  strut(buildings,"capeArt-dustyIron",[x,eave-.12,drainZ],[drainX,4.02,drainZ],.105);
-  box(buildings,"capeArt-dustyIron",drainX,2.13,drainZ,.105,3.82,.105);
-  for(const y of [.80,2.16,3.52]) box(buildings,"capeArt-roofEdge",drainX,y,drainZ,.122,.055,.126);
+  // The eastern rainwater channel runs in the masonry beside the open
+  // shutter. Its folded wall and clips must stay inside the sightline.
+  const street=side>0, drainX=street ? 7.215 : -7.29, drainZ=street ? 7.40 : 6.70;
+  const width=street ? .080 : .105;
+  strut(buildings,"capeArt-dustyIron",[x,eave-.12,drainZ],[drainX,4.02,drainZ],width);
+  box(buildings,"capeArt-dustyIron",drainX,2.13,drainZ,width,3.82,.105);
+  for(const y of [.80,2.16,3.52])
+    box(buildings,"capeArt-roofEdge",drainX,y,drainZ,street ? .081 : .122,.055,.126);
 }
 for(const z of [-7.7,-2,3.7,7.7]) {
   strut(buildings,"timber",[-7,4.32,z],[0,6.48,z],.13);
@@ -254,9 +259,10 @@ const cityWithoutStreetDetail =applyRepairLoft(applySailmakerFurnishings(applyCa
   materials:{...materials,...iceHouseMaterials,...iceFittingsMaterials},meshes,instances:meshes.map(m=>instance(m.id,0,0,0))
 })),layout);
 const quay = withSelvedge(withCityStreetDetail(cityWithoutStreetDetail, "cape-town"));
-const harbourFront = withBreakline(withFender(withTidemark(quay,layout)));
+const harbourFront = withGullwing(withBreakline(withFender(withTidemark(quay,layout))));
 export const worldScene = {...harbourFront,viewFaces(camera,eye,context){
   const faces=harbourFront.viewFaces(camera,eye,context);
+  if(context?.player?.gull && !context.active)return faces.concat(hallLights(context.player.gull));
   return context?.player?.tug && !context.active ? faces.concat(tugFaces(camera,context)) : faces;
 }};
 const exposure=createSceneLightLookup(worldScene);
