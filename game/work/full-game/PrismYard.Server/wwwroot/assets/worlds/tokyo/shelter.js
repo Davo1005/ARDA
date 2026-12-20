@@ -39,15 +39,22 @@ function wings({disk,line,shape},x,y,s){
   for(const k of [-1,1])line(shade,8,.225*s,[x,y-.26*s],[x+k*.56*s,y+.26*s]);
 }
 
-function envelope({shape,rect,disk,line},x,y,w){
+function envelope({shape,rect},x,y,w){
   rect(ink,x,y-.8,15,w+1.6,w*.62+1.6);
   rect("postFlap",x,y,16,w,w*.62);
   shape(moon,17,[x-w*.5,y-w*.31],[x,y+.1*w],[x+w*.5,y-w*.31]);
   shape(shade,17,[x-w*.5,y+w*.31],[x+w*.5,y+w*.31],[x,y-.122*w]);
   shape(cream,18,[x-.49*w,y+.31*w],[x+w*.49,y+.31*w],[x,y-.055*w]);
-  disk(bronze,x,y-.022*w,19,w*.167,14);
-  disk(gold,x,y,20,w*.146,14);
-  for(const k of [-1,1])line(shade,21,w*.041,[x,y-.046*w],[x+k*.088*w,y+.042*w]);
+  // Repeat the winged sign on the courier's letter. The flattened wax
+  // leaves the folds exposed and the broad shoulders keep the V legible
+  // from the gate, where each half can span as little as two pixels.
+  const oval=(mat,d,rx,ry,cy)=>shape(mat,d,...Array.from({length:14},(_,i)=>[
+    x+w*rx*Math.cos(i*Math.PI/7),cy+w*ry*Math.sin(i*Math.PI/7)]));
+  oval(bronze,19,.327,.241,y-.022*w);
+  oval(gold,20,.305,.219,y);
+  for(const k of [-1,1])shape(night,21,[x,y-.073*w],
+    [x+k*.19*w,y+.135*w],[x+k*.26*w,y+.092*w],
+    [x+k*.26*w,y-.02*w],[x,y-.186*w]);
 }
 
 function courier({shape,disk,line,rect}){

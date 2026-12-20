@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Sealcut checks
+
+Run `python -B game/qa/sealcut_smoke.py` from a clean checkout. Add `--url http://127.0.0.1:5081` after startup to verify all map revisions and the Coil Market module. The [release guide](../game/verification/arda-worlds/sealcut/README.md) lists capture and replay commands. [The viewer](../game/verification/arda-worlds/sealcut/index.html) works from disk. Its second tab distinguishes the fixed gate bearing from the camera turning toward the wall at the same starting position. Select step 475 to reproduce the smoothed exception.
+
+The [paired rooms](../game/verification/arda-worlds/sealcut/checks/rooms.md) held the clock fixed in 47 schedules across four server and artwork combinations. The two-user Classic sample reproduced with 15 impacts. The 13-hit live result remains unconfirmed. The [movement controls](../game/verification/arda-worlds/sealcut/routes/README.md) compare actual recipients separately from projected silhouettes. Canvas still takes 24.8 ms at the median on the recording desktop.
+
 ### Reedwax checks
 
 For the [Coalclay release](../game/verification/arda-worlds/reedwax/README.md) run `python -B game/qa/reedwax_smoke.py` from the checkout. Add `--url http://127.0.0.1:5081` after starting the game. The standard-library test verifies the catalog, published script, pictures, actor checks, camera stops, controls and release evidence. Open [the comparison](../game/verification/arda-worlds/reedwax/index.html) from disk. The toolbar changes the in-game stance and zoom. The 5× control enlarges the saved raster.
