@@ -12,6 +12,8 @@ internal sealed class BotRoute
     private BotPoint? destination;
     private BotPoint? turnTarget;
     private bool reuseAnchor;
+    private int firstRun;
+    private BotPoint? checkedFrom;
     private BotPoint progressPosition;
     private TimeSpan progressAt;
     private TimeSpan retryAfter;
@@ -22,12 +24,34 @@ internal sealed class BotRoute
         Cells = mesh.Plan(position, goal, busy, avoid);
         destination = Cells.Count == 0 ? null : goal;
         turnTarget = null;
+        firstRun = 0;
+        checkedFrom = null;
         Cursor = 0;
         reuseAnchor = Cells.Count > 2 && position.Distance(mesh.Point(Cells[0])) < ArrivalRadius;
         progressAt = now;
         progressPosition = position;
         retryAfter = now + TimeSpan.FromMilliseconds(400);
         avoid = -1;
+    }
+
+    // A small amount of lateral speed carried into a turn can change the
+    // line beside a deck. Reuse only the part still ahead on the same line.
+    private bool ClearAlongEdge(BotNavigationMesh mesh, BotPoint position, BotPoint parallel, BotPoint end, bool alongX)
+    {
+        if (checkedFrom is { } start)
+        {
+            var sameLine = alongX ? position.Z == start.Z : position.X == start.X;
+            var between = alongX
+                ? (position.X - start.X) * (position.X - end.X) <= 0
+                : (position.Z - start.Z) * (position.Z - end.Z) <= 0;
+            if (sameLine && between) return true;
+        }
+
+        checkedFrom = null;
+        if (!mesh.CanWalk(position, parallel) || !mesh.CanWalk(parallel, end) ||
+            !mesh.CanWalk(parallel, mesh.Point(Cells[Cursor + 1]))) return false;
+        checkedFrom = position;
+        return true;
     }
 
     internal void Steer(Player bot, BotNavigationMesh mesh, TimeSpan now, double? facing)
@@ -48,12 +72,20 @@ internal sealed class BotRoute
             // The mesh links cardinal neighbours only. A row step is ±1.
             var alongX = Math.Abs(step) == 1;
             var offset = alongX ? end.Z - position.Z : end.X - position.X;
+            if (Cursor + 1 < Cells.Count) firstRun = Cursor;
             if (offset == 0 || mesh.CanWalk(position, end)) continue;
+
+            var next = mesh.Point(Cells[first]);
+            if (firstRun != 0 && !mesh.CanWalk(position, next))
+            {
+                var parallel = alongX ? end with { Z = position.Z } : end with { X = position.X };
+                if (ClearAlongEdge(mesh, position, parallel, end, alongX)) continue;
+            }
+            firstRun = 0;
 
             // Take the first step on the clear side, still inside that cell's
             // arrival tolerance. Leave both the grid and the final goal intact.
             Cursor = first;
-            var next = mesh.Point(Cells[first]);
             var margin = Math.CopySign(ArrivalRadius / 2, offset);
             var safe = alongX ? next with { Z = next.Z + margin } : next with { X = next.X + margin };
             if (mesh.CanWalk(position, safe) && mesh.CanWalk(safe, end))
@@ -79,6 +111,19 @@ internal sealed class BotRoute
             return;
         }
         var waypoint = turnTarget ?? mesh.Point(Cells[Cursor]);
+        if (firstRun != 0 && Cursor == firstRun)
+        {
+            // A diagonal sweep can start beyond the lip. Check the transverse
+            // step at the actual feet before steering back to the grid line.
+            var alongX = Math.Abs(Cells[Cursor] - Cells[Cursor - 1]) == 1;
+            var inward = alongX ? position with { Z = waypoint.Z } : position with { X = waypoint.X };
+            if (position != inward && !mesh.CanWalk(position, inward))
+            {
+                var parallel = alongX ? waypoint with { Z = position.Z } : waypoint with { X = position.X };
+                if (ClearAlongEdge(mesh, position, parallel, waypoint, alongX)) waypoint = parallel;
+            }
+            else checkedFrom = null;
+        }
         var movementYaw = Math.Atan2(waypoint.X - bot.X, waypoint.Z - bot.Z);
         var yaw = facing ?? movementYaw;
         var speed = Math.Clamp(position.Distance(waypoint) / .95, .15, 1);

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Wheeltrack · departure from a raised edge
+
+Keep the authored route and speed. Let the bot follow its existing line beside a deck when the first inward step would clip the lip. Use only a clear parallel segment with a verified turn and onward connection. A lateral push invalidates the old line. This resolved every measured departure from the east stop for both teams without changing the 24 maps or any client assets.
+
+Keep the [new-goal experiment](../game/verification/arda-worlds/wheeltrack/routes/README.md) in QA. Accepting the first available replacement still bumped the wall twice in eight cases. Waiting for an open transverse step fixed those cases in the driver. A match also needs bounded planning cost and a way to reject a stale path.
+
 ### Ferrule · the corners of the repair aisle
 
 The [three adjacent shot pairs](../game/verification/arda-worlds/ferrule/index.html) show why the stand needs narrow end rails and the bench needs two tool holders. Both additions remain within the existing furniture. They close the 1,001 previously identified angular gaps. Keep 100 tangent misses separate in comparisons. The same 12,892 shots still reach their targets.

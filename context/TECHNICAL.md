@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Wheeltrack checks
+
+[Wheeltrack](../game/verification/arda-worlds/wheeltrack/README.md) changes only server steering. On a reused first anchor with a turn ahead, BotRoute checks the transverse step from the current position and follows a verified parallel segment while blocked. The cached segment expires on a new plan. Any lateral drift or motion outside the checked interval needs another sweep. Goal selection, cell plans, collision and the 75 mm arrival radius remain unchanged.
+
+[Paired checks](../game/verification/arda-worlds/wheeltrack/checks/README.md) compare complete trajectories at 60 Hz and sight at 10 Hz plus arrival. The [route archive](../game/verification/arda-worlds/wheeltrack/routes/README.md) includes both server digests, transposed trials, movement perturbations, eleven Coalclay ledgers and two timing windows. Pinned departure steering rose from about 69 to 200 ns per call. Other legs differed by less than 2 ns in matched pairs. Unrestricted samples varied substantially.
+
+Use the [publication record](../game/verification/arda-worlds/wheeltrack/release.json) for the server digest. All world revisions still match Ferrule. A new checkout builds the game from source using the startup instructions in [START-HERE](START-HERE.md). The 5080 and 5081 checks are local to the machine that produced this record.
+
 ### Ferrule checks
 
 [The two changed game files](../game/verification/arda-worlds/ferrule/release.json) add a workshop mesh in Frostwheel. Spokeguard `ed95fa5f` is the comparison. Use the [same prerequisites](#goldspoke-checks). The first four commands use the repository archive. The last two need separate baseline and candidate URLs as described in [the publication instructions](#pinwheel-checks).
