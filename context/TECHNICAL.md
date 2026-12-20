@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Starboard checks
+
+[Release and reproduction](../game/verification/arda-worlds/starboard/README.md) · [Market ramp](../game/verification/arda-worlds/starboard/index.html#motion) · [All worlds](../game/verification/arda-worlds/starboard/checks/README.md)
+
+Use `python -B game/qa/starboard_smoke.py` offline, or append `--url http://127.0.0.1:5081` to check the 24 revisions and the served market module. The old and new Spindle Quay prefixes are `8cc41466af44` and `11178f71309a`. Only the market vertices of `quay-tide-guards` moved, on Y. The 566 triangles, palette, other 32 meshes and three current atlas pictures match.
+
+`starboard_routes.py verify` covers the finite segments and 24 trial sizes. `starboard_sight.py verify` replays the evidence for 1,360 poses, 368 moving views and a 17-position approach at two zooms. `starboard_cadence.py verify` recomputes the 360 × 204 callback report. Keep those uninstrumented sweeps separate from the WebGL completion and rain tests. For exact timing and limitations see the release report.
+
 ### Filigree checks
 
 Use `python -B game/qa/filigree_smoke.py` with Python 3.10+ for the [saved evidence](../game/verification/arda-worlds/filigree/README.md). Add `--url http://127.0.0.1:5081` for a running Filigree player. The [viewer](../game/verification/arda-worlds/filigree/index.html) runs from the checkout. Its four 61-frame paths use the same 160 × 112 crop in each renderer. The water-side views share identical frames.

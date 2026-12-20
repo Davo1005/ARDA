@@ -374,7 +374,10 @@ function landingTurn(m,rail){
 function tideGuard(m,first,last=first) {
   const quay=first.d>first.w;
   const length=quay?last.z-first.z+first.d:first.w;
-  const grade=quay ? .16 : 1/3, base=quay ? .72 : .74, height=quay ? .62 : .75;
+  // The high standing pair clips the market return at 691.52 mm
+  // above the sloping base. Keep a small lip over that line while
+  // clearing the crouched silhouette above the gold trim.
+  const grade=quay ? .16 : 1/3, base=quay ? .72 : .74, height=quay ? .62 : .695;
   const depth=(quay?first.w:first.d)/2;
   const point=(u,v,n)=>{
     const y=base+height/2+u*grade+v;

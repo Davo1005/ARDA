@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Starboard · sight over the market panel
+
+Keep the bottom edge and grade of the twin sails on Spindle Quay. Lower the top by 55 mm. The standing pair with the highest sampled shot needs 691.702 mm at the inset sheet. A 695 mm panel keeps 3.298 mm above that line. Raising the lower edge gave [the same visible area](../game/verification/arda-worlds/starboard/trial.json) at equal top heights. The two prints keep their dimensions. No other geometry, collision or player rule changes.
+
+At both zooms every clear target stays visible. In the 1× WebGL test, 14 of the 36 previously reduced silhouettes gain area. [Eight blocked reverse views](../game/verification/arda-worlds/starboard/sight/README.md#blocked-views) gain a small part of the head and cap at the top of the screen. The server still stops those shots. Keep the visible cover edge and the actual hit test under separate checks.
+
+[Small Canvas replay](../game/verification/arda-worlds/starboard/README.md#small-canvas-playback) produced no 200 ms gap. Keep the renderer intact. A future long callback needs a record of time inside and outside rendering before changing the draw loop.
+
 ### Filigree · the clinic lamp’s south upright
 
 Use the [14 mm enamel upright](../game/verification/arda-worlds/filigree/README.md#why-14-mm) between the brass and blue rails. It marks 44 more blocked lines and leaves over 2 mm of margin from either direction. The 12 mm trial vanished for one frame beside the wall on small Canvas. The next wider option grazed two more lines within 0.002 mm of an edge. Keep the glass, gold arrows, three ties, AI markings, flashing signal and current collision box. At every successful shot in the two nearby replays the target remained visible. Eight equipped readings lost one pixel. Leave the 1,158 remaining unmarked lines for separate review.
