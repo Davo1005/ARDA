@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Freewheel checks
+
+[Release](../game/verification/arda-worlds/freewheel/README.md) · [Armenian viewer](../game/verification/arda-worlds/freewheel/index.html) · [CPU and turn traces](../game/verification/arda-worlds/freewheel/traces/README.md) · [World checks](../game/verification/arda-worlds/freewheel/checks/README.md)
+
+Run `python -B game/qa/freewheel_smoke.py` from the project root with Python 3.10+ and the .NET 10 SDK. Optionally pass a published server directory. The test compares 4,736 Frostwheel visits and 2,992 variations of the opposing-spawn routes against Typebar. It checks original plans, footing, contact, arrival and the two phase-zero times. Run `python -B game/qa/freewheel_trace.py verify` to recompute the archived report offline. Restart the server when updating this change. Its web assets and all map revisions match Typebar.
+
+At a ledge, check both legs of a step in player movement order. The target, the turn and the next cell must be reachable on the same floor. A diagonal to the far end can cross the rise on the reverse approach. Keep the parallel segment. At fixed rates all 640 Frostwheel trajectories matched. At varying intervals 34 of 4,736 main arrivals were earlier and none later. The separate interval sweep has 32 delays of up to 102 ms.
+
 ### Typebar checks
 
 [Release](../game/verification/arda-worlds/typebar/README.md) · [Photographs and foot positions](../game/verification/arda-worlds/typebar/index.html) · [Native movement](../game/verification/arda-worlds/typebar/traces/README.md) · [Gameplay](../game/verification/arda-worlds/typebar/checks/README.md). Drydock `8e211587829f` and Typebar share the same 24 map revisions. The server assembly changed from `c8159a61bdad` to `1ee78278ad56` in the tested Windows publications.

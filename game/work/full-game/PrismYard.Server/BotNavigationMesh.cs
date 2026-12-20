@@ -126,7 +126,7 @@ internal sealed class BotNavigationMesh
 
     // A run can pass lengthwise beside a raised floor but be too close to
     // correct sideways. Check the centre and leave space to turn at both ends.
-    internal bool FollowsLedge(int first, int last, double margin)
+    internal bool FollowsLedge(int first, int last, double margin, int incoming, out bool towardsRise)
     {
         var from = Point(first);
         var to = Point(last);
@@ -135,13 +135,10 @@ internal sealed class BotNavigationMesh
         var axis = acrossX ? from.X : from.Z;
         var across = acrossX ? middle.Z : middle.X;
         var floor = world.GroundHeight(middle.X, middle.Z);
-        if (world.SweepGround(axis, axis + margin, across, acrossX, floor, out _) != axis &&
-            world.SweepGround(axis, axis - margin, across, acrossX, floor, out _) != axis)
-        {
-            return false;
-        }
-
-        return CanTurn(from) && CanTurn(to);
+        var positive = world.SweepGround(axis, axis + margin, across, acrossX, floor, out _) == axis;
+        var negative = world.SweepGround(axis, axis - margin, across, acrossX, floor, out _) == axis;
+        towardsRise = incoming > 0 ? positive : negative;
+        return (positive || negative) && CanTurn(from) && CanTurn(to);
 
         bool CanTurn(BotPoint point)
         {
@@ -150,6 +147,17 @@ internal sealed class BotNavigationMesh
             return world.SweepGround(axis, axis + margin, at, acrossX, height, out _) == axis + margin &&
                    world.SweepGround(axis, axis - margin, at, acrossX, height, out _) == axis - margin;
         }
+    }
+
+    // Movement resolves X before Z. Keep both legs of the actual stride
+    // and the turn on one floor, including the elbow between samples.
+    internal bool ClearLevelTurn(BotPoint from, BotPoint to, BotPoint corner, BotPoint next)
+    {
+        var floor = world.GroundHeight(from.X, from.Z);
+        bool Level(BotPoint p) => Math.Abs(world.GroundHeight(p.X, p.Z) - floor) < LimitTolerance;
+        var elbow = new BotPoint(to.X, from.Z);
+        return from.Distance(to) <= Cell && Level(elbow) && Level(to) && Level(corner) && Level(next) &&
+               CanWalk(from, elbow) && CanWalk(elbow, to) && CanWalk(to, corner) && CanWalk(to, next);
     }
 
     // A valid grid line may lie exactly on the boundary of cover. Only

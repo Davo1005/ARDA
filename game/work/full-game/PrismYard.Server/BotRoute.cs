@@ -9,12 +9,14 @@ internal sealed class BotRoute
     internal bool NeedsPlan(TimeSpan now, BotPoint goal) =>
         now >= retryAfter && (destination is null || destination.Value.Distance(goal) > 1);
 
+    private BotPoint previous;
     private BotPoint? destination;
     private BotPoint? turnTarget;
     private int brakeAt = -1;
     private (BotPoint Corner, double Limit)? leavingTurn;
     private BotPoint? entryCorner;
     private bool reuseAnchor;
+    private bool towardsRise;
     private int ledgeRun = -1;
     private int firstRun;
     private BotPoint? checkedFrom;
@@ -26,6 +28,7 @@ internal sealed class BotRoute
     internal void Plan(BotNavigationMesh mesh, BotPoint position, BotPoint goal, IReadOnlySet<int> busy, TimeSpan now)
     {
         Cells = mesh.Plan(position, goal, busy, avoid);
+        previous = position;
         entryCorner = null;
         brakeAt = -1;
         leavingTurn = null;
@@ -115,13 +118,48 @@ internal sealed class BotRoute
         return speed;
     }
 
+    // Both samples can fall outside the arrival radius even though the
+    // intervening stride went through the turn. Check the incoming leg
+    // only. A later reversal or a new plan cannot complete the corner.
+    private bool CrossedLedgeTurn(BotNavigationMesh mesh, BotPoint position)
+    {
+        if (Math.Abs(position.X - previous.X) < 2 * ArrivalRadius &&
+            Math.Abs(position.Z - previous.Z) < 2 * ArrivalRadius) return false;
+        if (Cursor < 2 || Cursor + 1 >= Cells.Count || Cursor == brakeAt || turnTarget.HasValue) return false;
+        var corner = mesh.Point(Cells[Cursor]);
+        var step = Cells[Cursor] - Cells[Cursor - 1];
+        var alongX = Math.Abs(step) == 1;
+        var beyond = alongX ? position.X - corner.X : position.Z - corner.Z;
+        if (step * beyond <= 0 || Math.Abs(beyond) >= 2 * ArrivalRadius) return false;
+        var before = alongX ? corner.X - previous.X : corner.Z - previous.Z;
+        if (before * step <= 0 || Math.Abs(before + beyond) < 2 * ArrivalRadius) return false;
+        if (Cells[Cursor - 1] - Cells[Cursor - 2] != step) return false;
+
+        var across = alongX ? previous.Z - corner.Z : position.X - corner.X;
+        if (Math.Abs(across) >= ArrivalRadius || position.Distance(corner) < ArrivalRadius) return false;
+
+        var next = Cells[Cursor + 1] - Cells[Cursor];
+        if (Math.Abs(next) == Math.Abs(step)) return false;
+        if (Cursor != ledgeRun)
+        {
+            var exit = Cursor + 1;
+            while (exit + 1 < Cells.Count && Cells[exit + 1] - Cells[exit] == next) exit++;
+            if (exit == Cursor + 1 ||
+                !mesh.FollowsLedge(Cells[Cursor], Cells[exit], ArrivalRadius, step, out _)) return false;
+        }
+        return mesh.ClearLevelTurn(previous, position, corner, mesh.Point(Cells[Cursor + 1]));
+    }
+
     internal void Steer(Player bot, BotNavigationMesh mesh, TimeSpan now, double? facing)
     {
         var position = BotPoint.At(bot);
-        while (Cursor < Cells.Count && position.Distance(mesh.Point(Cells[Cursor])) < ArrivalRadius)
+        var crossed = bot.Grounded && CrossedLedgeTurn(mesh, position);
+        previous = position;
+        while (Cursor < Cells.Count && (crossed || position.Distance(mesh.Point(Cells[Cursor])) < ArrivalRadius))
         {
             turnTarget = null;
-            leavingTurn = TurnExit(mesh, position);
+            leavingTurn = crossed ? (mesh.Point(Cells[Cursor]), .25) : TurnExit(mesh, position);
+            crossed = false;
             Cursor++;
             if (Cursor == Cells.Count) break;
             // A fresh destination can reuse the previous stop's anchor.
@@ -131,7 +169,8 @@ internal sealed class BotRoute
             while (Cursor + 1 < Cells.Count && Cells[Cursor + 1] - Cells[Cursor] == step) Cursor++;
             brakeAt = TurnsIntoRun(step) && BlockedAhead(mesh, mesh.Point(Cells[Cursor]), step, ArrivalRadius / 2)
                 ? Cursor : -1;
-            if (first > 1 && Cursor > first && mesh.FollowsLedge(Cells[first - 1], Cells[Cursor], ArrivalRadius))
+            if (first > 1 && Cursor > first && mesh.FollowsLedge(Cells[first - 1], Cells[Cursor],
+                ArrivalRadius, Cells[first - 1] - Cells[first - 2], out towardsRise))
             {
                 // Settle the incoming velocity before entering the narrow side of the run.
                 ledgeRun = Cursor;
@@ -214,7 +253,16 @@ internal sealed class BotRoute
             var remaining = alongX ? waypoint.X - position.X : waypoint.Z - position.Z;
             if (Math.Abs(remaining) > ArrivalRadius)
             {
-                waypoint = alongX ? waypoint with { Z = position.Z } : waypoint with { X = position.X };
+                var offset = alongX ? position.Z - waypoint.Z : position.X - waypoint.X;
+                // If the incoming stride ran towards the rise, aim just
+                // ahead on the centre line while there is room to recover.
+                // From the open side, keep the safe offset until the exit.
+                if (towardsRise && Math.Abs(offset) >= ArrivalRadius)
+                {
+                    var distance = Math.CopySign(Math.Min(Math.Abs(remaining), 2 * ArrivalRadius), remaining);
+                    waypoint = alongX ? waypoint with { X = position.X + distance } : waypoint with { Z = position.Z + distance };
+                }
+                else waypoint = alongX ? waypoint with { Z = position.Z } : waypoint with { X = position.X };
             }
         }
         var movementYaw = Math.Atan2(waypoint.X - bot.X, waypoint.Z - bot.Z);

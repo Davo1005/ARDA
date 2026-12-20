@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Շրջադարձը մեկ քայլում · ARDA</title>
+<link rel="stylesheet" href="bend.css">
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="19" cy="20" r="14" fill="none" stroke="#a1dbf5" stroke-width="3"/>
+      <path d="M2 21h20l13-11m-9-1h10v10" stroke="#ffe28c" stroke-width="4" fill="none"/>
+    </svg>
+    ARDA <span>Frostwheel</span>
+  </div>
+  <a href="http://127.0.0.1:5081/?world=montreal">Բացել խաղը ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <h1>Շրջադարձը մեկ քայլում</h1>
+    <p>Հին տարբերակում C2-ը 56 մվ տևող մեկ քայլով անցնում էր շրջադարձի գոտու միջով։ Քայլի երկու ծայրերն էլ գոտուց դուրս էին, ուստի բոտը հետ էր դառնում։ Նոր տարբերակը հաշվի է առնում նաև քայլի ընթացքում գոտու հատումը։</p>
+  </div>
+  <nav aria-label="Տեսարանի ընտրություն">
+    <label for="route">Տեսարան
+      <select id="route">
+        <optgroup label="C2 · Թեքահարթակի սկիզբ">
+          <option value="ledge">Գոտու հատում · 151</option>
+          <option value="ledge-turn">Նոր ուղղությունը · 152</option>
+          <option value="ledge-exit">Ելք թեքահարթակի մոտ · 153</option>
+        </optgroup>
+        <optgroup label="C2 · Շուկայի անկյուն">
+          <option value="approach">Մոտեցում · 214</option>
+          <option value="south">Գոտու հատում հին ուղում · 215</option>
+          <option value="face" selected>Դիրքը կողքից · 217</option>
+          <option value="south-exit">Ելք · 219</option>
+          <option value="align-south">Շուկա · Քայլը հատումից հետո</option>
+        </optgroup>
+        <optgroup label="C2 · Հյուսիսային անկյուն">
+          <option value="entry">Մոտեցում · 246</option>
+          <option value="north">Գոտու հատում հին ուղում · 247</option>
+          <option value="north-exit">Դիրքը կողքից · 249</option>
+          <option value="align">Հյուսիս · Քայլը հատումից հետո</option>
+        </optgroup>
+        <optgroup label="A2 · Հակառակ ուղղություն">
+          <option value="return">Հակառակ կողմից · 95</option>
+          <option value="return-turn">Նոր ուղղությունը · 96</option>
+          <option value="return-exit">Հանդիպակաց դիրք · 97</option>
+        </optgroup>
+      </select>
+    </label>
+    <div class="buttons" role="group" aria-label="Պատկերման եղանակը">
+      <button data-choice="webgl" aria-pressed="true">WebGL</button>
+      <button data-choice="canvas" aria-pressed="false">Canvas</button>
+    </div>
+  </nav>
+  <section class="pictures" aria-live="polite" aria-label="Ուղիների լուսանկարներ">
+    <figure id="before"><a target="_blank" rel="noopener"><img width="640" height="360" alt=""></a>
+      <figcaption><b class="legend old">Նախկին</b><span class="stamp"></span></figcaption></figure>
+    <figure id="after"><a target="_blank" rel="noopener"><img width="640" height="360" alt=""></a>
+      <figcaption><b class="legend new">Նոր</b><span class="stamp"></span></figcaption></figure>
+  </section>
+  <div class="framebar"><p id="stamp"></p><button id="pair">Համեմատել</button><button id="zoom" aria-pressed="false">Մոտեցնել 3×</button></div>
+  <section class="diagram">
+    <div class="planhead">
+      <h2>Շրջադարձի գոտին վերևից</h2>
+      <span id="coords"></span>
+    </div>
+    <p>Դեղին գոտու շառավիղը 75 մմ է։ Կետագիծը նախորդ ուղին է։ Սպիտակ կետը քայլի սկիզբն է, գունավորը՝ վերջը։ Սլաքը ցույց է տալիս բոտի հայացքի ուղղությունը։ Թվերը հեռավորություններն են կենտրոնից՝ միլիմետրերով։</p>
+    <div class="maps">
+      <article class="old">
+        <div class="row"><b>Նախկին</b><span class="step"></span></div>
+        <svg viewBox="0 0 400 228" aria-label="Նախկին ուղին վերևից" role="img">
+          <path d="M0 114H400 M200 0V228" stroke="#cbdae3" stroke-width="1.5"/>
+          <circle cx="200" cy="114" class="ring" stroke="#886100" stroke-dasharray="6 3" stroke-width="1.75" fill="#ffdd82" fill-opacity=".6"/>
+          <path d="M195 114h10 M200 109v10" stroke="#86610a" stroke-width="2"/>
+          <path class="trail" stroke="currentColor" opacity=".66" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <path class="stepLine" stroke="currentColor" stroke-width="4"/>
+          <circle class="origin" r="5.5" fill="white" stroke="currentColor" stroke-width="3"/>
+          <g class="direction" stroke="white" stroke-width="1.6" fill="currentColor">
+            <path d="M0 -21 8 -6 0 -9 -8 -6 Z"/><circle r="6.5"/>
+          </g>
+        </svg>
+        <div class="values"><span>Սկիզբ<b class="d0"></b></span><span>Մոտակետ<b class="d1"></b></span><span>Վերջ<b class="d2"></b></span></div>
+        <div class="phase"></div>
+      </article>
+      <article class="new">
+        <div class="row"><b>Նոր</b><span class="step"></span></div>
+        <svg viewBox="0 0 400 228" aria-label="Նոր ուղին վերևից" role="img">
+          <path d="M0 114H400 M200 0V228" stroke="#cbdae3" stroke-width="1.5"/>
+          <circle cx="200" cy="114" class="ring" stroke="#886100" stroke-dasharray="6 3" stroke-width="1.75" fill="#ffdd82" fill-opacity=".6"/>
+          <path d="M195 114h10 M200 109v10" stroke="#86610a" stroke-width="2"/>
+          <path class="trail" stroke="currentColor" opacity=".66" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <path class="stepLine" stroke="currentColor" stroke-width="4"/>
+          <circle class="origin" r="5.5" fill="white" stroke="currentColor" stroke-width="3"/>
+          <g class="direction" stroke="white" stroke-width="1.6" fill="currentColor">
+            <path d="M0 -21 8 -6 0 -9 -8 -6 Z"/><circle r="6.5"/>
+          </g>
+        </svg>
+        <div class="values"><span>Սկիզբ<b class="d0"></b></span><span>Մոտակետ<b class="d1"></b></span><span>Վերջ<b class="d2"></b></span></div>
+        <div class="phase"></div>
+      </article>
+    </div>
+    <div class="bar">
+      <button id="play" aria-pressed="false">Դիտել</button>
+      <input id="frame" type="range" min="0" aria-label="Քայլը գծապատկերում">
+      <button id="reset">Դեպի լուսանկարի պահը</button>
+    </div>
+    <p class="legend-note">Սահեցրու գծապատկերները համեմատելու համար։ Երկուսն էլ նույն մասշտաբով են և խոշորանում են գոտուն մոտենալիս։ Լուսանկարները մնում են ընտրված պահին։</p>
+    <div class="times"><span id="exit"></span><span id="arrival"></span></div>
+  </section>
+  <footer><a href="views/README.md">Չափման եղանակը</a><a href="../icebound/index.html">Frostwheel · Թեքահարթակ ↗</a></footer>
+</main>
+<script src="route.js"></script>
+<script src="bend.js"></script>
+</body>
+</html>
