@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Springseal · the people put the well back
+
+At the Paper drawer, a folded fox carries the rescued record from the existing seal onto the binding of shelf 18. The villagers draw their well above the water and strike through the machine eye. The arrow points north on the east face. Both approaches repeat the signs. Keep the older seal, the open drawer and the outside rim in their original positions. The art stays inside the cover and uses the existing materials.
+
+The [matched views and shots](../game/verification/arda-worlds/springseal/index.html) separate seeing a rival from being able to hit them. C7 takes a shot over the shelf while more of C5 is visible lower down. An earlier shot toward C5 reaches an unseen C2 at shelf 20. Preserve the recorded opening, equipment, radius and movement while examining that separate case.
+
 ### Gatefoil · a second life for the sealed letter
 
 The [paper boat](../game/verification/arda-worlds/gatefoil/index.html) carries the carp's letter under the scanner. Repeat the folded boat on the gate sign. Recess the side slats, counter cap and sign against the existing surfaces. The room still accepts the same shots. The [two published scenes](../game/verification/arda-worlds/gatefoil/checks/README.md) now show zero early trim crossings among 508 sampled hits, down from 46. Preserve the existing gap and both shutter pictures.

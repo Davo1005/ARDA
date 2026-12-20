@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Աղվեսի ջրհորը · Salt Archive · ARDA</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#1a1a24;--sea:#2d2932;--paper:#fff3d6;--mint:#88ded6;--copper:#ffc671;--line:#6e5e58}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1320px;margin:auto;padding:19px clamp(13px,3vw,45px) 32px}
+header,footer,.row,nav,.options,.box,.bar,figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.bar,figcaption{justify-content:space-between}
+header{border-block:1px solid var(--line);padding:10px 0;font:600 14px/1.5 Consolas,monospace;letter-spacing:2px;color:var(--mint)}
+.mark{display:flex;align-items:center;gap:8px;color:var(--copper)}
+.mark i{display:block;width:11px;height:3px;transform:skew(-36deg);background:currentColor}
+.mark i:nth-child(2),.mark i:nth-child(4){width:20px}
+.mark i:nth-child(3){width:38px;height:24px;transform:none;clip-path:polygon(0 5%,36% 29%,64% 29%,100% 5%,88% 59%,50% 100%,12% 59%);background:linear-gradient(115deg,#fff5d0 45%,currentColor 45% 64%,#cb773d 64%)}
+.mark i:nth-child(n+4){transform:skew(36deg)}
+h1{font:600 clamp(29px,3.4vw,49px)/1.2 Georgia,serif;letter-spacing:-.9px;margin:17px 0}
+h2{font-size:23px;line-height:1.3;margin:5px 0 12px}
+.counter{font:700 22px/1.5 Consolas,monospace;color:var(--copper)}
+article{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(258px,1fr);gap:20px;align-items:start}
+figure{min-width:0;margin:0}
+.photo{position:relative;isolation:isolate;border-radius:5px;overflow:hidden;background:#13282b;aspect-ratio:16/9;--split:0%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#edge{position:absolute;top:0;bottom:0;left:var(--split);width:3px;background:#fff4cd;box-shadow:0 0 7px #0009}
+#edge[hidden]{display:none}
+figcaption{gap:7px;padding-top:12px}
+input{margin:0;flex:1;min-width:40px;accent-color:var(--copper);cursor:ew-resize;height:34px}
+aside{padding:20px 20px 18px;border-top:3px solid var(--copper);background:var(--sea);border-radius:5px}
+p{margin:0 0 14px}aside p{min-height:98px}
+.kicker,small{font-size:14px;color:var(--mint)}
+button{color:inherit;background:transparent;font:600 15px/1.35 "Segoe UI",Arial,sans-serif;border:1px solid var(--line);border-radius:5px;min-height:43px;cursor:pointer;padding:7px 12px}
+button:hover{border-color:var(--mint)}
+button[aria-pressed=true]{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.box{gap:5px;display:grid;grid-template-columns:1fr 1fr;width:100%}
+.options{gap:8px;padding-block:15px;border-top:1px solid var(--line)}
+.options button{padding-inline:3px;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:20px 0 16px}
+nav button{display:grid;grid-template-rows:auto 1fr;justify-items:stretch;text-align:left;padding:0;overflow:hidden;background:var(--sea)}
+nav button img{width:100%;aspect-ratio:16/9;display:block}
+nav button span{display:block;padding:9px 7px;font-size:14px;line-height:1.35}
+nav button[aria-pressed=true]{color:var(--ink);background:var(--copper);border-color:var(--copper)}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+a{color:var(--mint);text-underline-offset:4px;font-size:15px}
+@media(max-width:930px){
+article{grid-template-columns:1fr;gap:13px}aside{padding:14px 17px}aside p{min-height:0}.options{display:grid;grid-template-columns:repeat(3,1fr)}
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button span{font-size:14px}
+}
+@media(max-width:610px){
+main{padding:12px}.row{gap:4px}.counter{font-size:17px}header{font-size:12px}
+.options{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+h1{font-size:26px;margin:13px 0}h2{font-size:20px}.mark{display:none}button{padding:5px 9px}aside{padding:13px}
+}
+.study{border-top:1px solid var(--line);margin:26px 0 0;padding-top:22px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:17px 0}
+.pair img{width:100%;display:block;border-radius:5px;aspect-ratio:16/9;margin-top:6px}
+.pair span{font-size:14px;color:var(--mint)}
+.controls{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+label{display:grid;gap:5px;font-size:14px;color:var(--mint)}
+select{background:var(--sea);border:1px solid var(--line);border-radius:5px;color:var(--paper);font:inherit;min-height:44px;padding:8px 15px}
+.pair canvas{width:100%;aspect-ratio:4/1;margin-top:6px;display:block;border-radius:4px;image-rendering:pixelated}
+.controls label{min-width:0}select:focus-visible{outline:3px solid var(--copper)}
+.study h2{margin:7px 0 10px;font-size:clamp(22px,2.2vw,31px)}
+.study p{max-width:86ch}#notice{color:var(--copper)}#distance{margin:15px 0 8px;font-size:15px;color:var(--mint)}
+@media(max-width:660px){.pair{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.controls label:nth-child(2){grid-column:1/-1;grid-row:2}select{min-width:0;max-width:100%;padding:4px}}
+</style>
+<main>
+<header><span>ARDA &nbsp;/&nbsp; SALT ARCHIVE</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>06 &nbsp;/&nbsp; 24</span></header>
+<div class="row"><h1>Աղվեսի ջրհորը</h1><span class="counter" id="count"></span></div>
+<article>
+<figure>
+<div class="photo" id="photos">
+<img id="after" alt="Նոր տեսարանը"><img id="before" alt="Նախորդ տեսարանը"><div id="edge" hidden></div>
+</div>
+<figcaption>
+<button id="old">Առաջ</button><input id="compare" type="range" min="0" max="100" value="100" aria-label="Համեմատել հին և նոր տեսարանները"><button id="new">Հիմա</button>
+</figcaption>
+</figure>
+<aside>
+<div aria-live="polite"><span id="kicker" class="kicker"></span><h2 id="title"></h2><p id="copy"></p></div>
+<div class="options">
+<div class="box" role="group" aria-label="Դիրք"><button>Կանգնած</button><button>Կքանստած</button></div>
+<div class="box" role="group" aria-label="Խոշորացում"><button>1×</button><button>2×</button></div>
+<div class="box" role="group" aria-label="Պատկերում"><button>WebGL</button><button>Canvas</button></div>
+</div>
+<small>Սահեցրու գիծը՝ նույն տեղից հին ու նոր տեսարանները համեմատելու համար։</small>
+</aside>
+</article>
+<nav aria-label="Երթուղու տեսարանները"></nav>
+<section class="study" aria-labelledby="tests">
+<small>SALT ARCHIVE &nbsp; / &nbsp; 02</small>
+<h2 id="tests">Ո՞ւմ է դիպչում կրակոցը</h2>
+<p>Դիտիր պահարանի մոտով անցնող խաղացողներին։ Առաջին կադրում A2-ը տեսնում է և՛ C5-ին, և՛ C7-ին։ Համեմատիր 312-րդ ու 313-րդ քայլերը։ Նույն ցանկից կարող ես ստուգել նաև հակառակ կողմի տեսադաշտը։</p>
+<div class="controls">
+<label>Դիտորդ, շարժում և քայլ<select id="line">
+<option value="release-a2-312">A2 · Արգելակում · 312</option>
+<option value="release-a2-313">A2 · Արգելակում · 313</option>
+<option value="release-c5-312">C5 · Արգելակում · 312</option>
+<option value="release-c5-313">C5 · Արգելակում · 313</option>
+<option value="contact-a2-267">A2 · Առաջընթաց · 267</option>
+<option value="contact-a2-268">A2 · Առաջընթաց · 268</option>
+<option value="contact-c5-267">C5 · Առաջընթաց · 267</option>
+<option value="contact-c5-268">C5 · Առաջընթաց · 268</option>
+<option value="parked-a2-313">A2 · Սպասում · 313</option>
+<option value="parked-a2-314">A2 · Սպասում · 314</option>
+<option value="parked-c5-313">C5 · Սպասում · 313</option>
+<option value="parked-c5-314">C5 · Սպասում · 314</option>
+</select></label>
+<label>Խոշորացված հատված<select id="strip">
+<option value="top">Վերին</option><option value="middle">Միջին</option><option value="bottom">Ստորին</option>
+</select></label>
+<label>Պատկերում<select id="engine"><option value="webgl">WebGL</option><option value="canvas">Canvas</option></select></label>
+</div>
+<p id="distance" aria-live="polite"></p>
+<div class="pair">
+<figure><span id="label-before"></span><img id="test-before" alt=""><canvas id="detail-before" width="160" height="40" aria-label="Նույն հատվածը խոշորացված"></canvas></figure>
+<figure><span id="label-after"></span><img id="test-after" alt=""><canvas id="detail-after" width="160" height="40" aria-label="Նույն հատվածը խոշորացված"></canvas></figure>
+</div>
+<p id="notice">Թվերը ցույց են տալիս յուրաքանչյուր խաղացողի մարմնի տեսանելի պիքսելները։ A2-ի արգելակման փորձի երկու տարբերակներում էլ 312-րդ քայլին հարվածը ստանում է C7-ը, իսկ հաջորդին՝ C5-ը։</p>
+</section>
+<footer><a href="http://127.0.0.1:5081/?world=salt-archive">Բացել խաղը ↗</a>
+<a href="README.md">Թողարկումը</a><a href="routes/README.md">Երթուղին և մեկնարկը</a><a href="checks/README.md">Բոլոր 24 աշխարհները</a>
+<a href="edges/README.md">Տեսանելիության փորձերը</a></footer>
+</main>
+<script src="review.js"></script>
+</html>

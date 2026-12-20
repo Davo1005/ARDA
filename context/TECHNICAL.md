@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Springseal checks
+
+Use Gatefoil `9c316579` as the baseline. [The release record](../game/verification/arda-worlds/springseal/release.json) identifies the shipped assets, server and 24 revisions. [Repeat instructions](../game/verification/arda-worlds/springseal/README.md) include the timing order, routes, room replays, WebGL and Canvas photos and cold room capture. For the same poses load [the 16-seat ledger](../game/verification/arda-worlds/springseal/routes/poses.json.gz). All tick numbers start at zero and use 60 Hz.
+
+Match shelf 18 by its collision index. It is cover entry 6 and `frontline-screen-4` in the artwork. Its east end is x 32.287 m. The inset is 7 mm and each raised layer uses 0.59 mm. Only the binding changes. The previous 26,963 faces outside the edited group, sun and shadow projection match. Archive drawers and Missing record were the only two affected station backgrounds at 1×. Only `06-machine-now.webp` changes in the 144-file atlas. Its historical comparison still uses the original atlas baseline.
+
+To investigate C2 read [the opening](../game/verification/arda-worlds/springseal/routes/approach.json) alongside [the paired actor measurements](../game/verification/arda-worlds/springseal/edges/README.md). For A1 use the tick 47 contact and tick 121 retry in [the shelf traversal](../game/verification/arda-worlds/springseal/routes/shelf.json).
+
 ### Gatefoil checks
 
 [Gatefoil](../game/verification/arda-worlds/gatefoil/README.md) compares Coil Market `53aa8efc` with Nutfall `f6909a14`. Only `lantern-court.js` and `lantern-seal.js` changed in the game. [Paired scenes](../game/verification/arda-worlds/gatefoil/views/comparison.json) retain the light transform and all 110,955 prepared triangles outside the court, gate sign and new boat. Reproduce the [508 angle controls](../game/verification/arda-worlds/gatefoil/checks/README.md) using fixed Nutfall rays and the same first opaque triangle calculation on both scenes.

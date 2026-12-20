@@ -1,3 +1,4 @@
+import {springEdges,springSeal} from "./springseal.js";
 import {box,face} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
@@ -60,9 +61,19 @@ export function bindCase(build,key,block,index){
   keepWidth(m,ratio);
   box(m,"lgRed",ratio/2,.5,0,1-ratio,1,1);
   m.faces.splice(-3,1);
+  if(index===4){
+    // Replace only the two broad sides of this binding with inset prints.
+    m.faces.splice(-5,2);
+    springEdges(m,block,ratio);
+  }
   let y=0;
   for(const [top,mat] of [[.134,"lgInk"],[.19,"lgLatch"],[.61,"lgRed"],[.66,"lgSalt"],
                          [.71,"lgRed"],[.76,"lgSalt"],[.89,"lgRed"],[.92,"lgLatch"],[1,"lgInk"]]){
+    if(index===4 && top>.61 && top<=.89){
+      if(top===.89)springSeal(m,block,.61,top);
+      y=top;
+      continue;
+    }
     // Recess the fox print behind the rolled lip. Keep the full outside
     // rectangle on the original plane so a grazing shot sees the same edge.
     if(mat==="lgRed" && top===.61){
