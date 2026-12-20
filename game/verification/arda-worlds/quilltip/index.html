@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Կնիքի սուր ծայրը · ARDA</title>
+  <link rel="stylesheet" href="quilltip.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <path d="M2 8h30v21H2Z" fill="#f9dc99" stroke="#ecd7ab" stroke-width="2"/>
+    <path d="m2 8 15 13L32 8M2 29l12-11m6 0 12 11" stroke="#8c473e" stroke-width="2" fill="none"/>
+    <ellipse cx="17" cy="19" rx="10" ry="7" stroke="#854226" stroke-width="2" fill="#ffbd4a"/>
+    <path d="m10 17 7 5 7-5" fill="none" stroke="#14273d" stroke-width="3"/>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="signal">Որմնանկարը</button>
+    <button data-page="play">Երթուղին</button>
+    <button data-page="mail">Նամակը</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="cabinet">
+    <section class="settings">
+      <label>Կադր<select id="eye"></select></label>
+      <label>Էկրան<select id="mode"></select></label>
+      <label id="height">Դիրք և խոշորացում<select id="stance"></select></label>
+      <div id="steps" hidden>
+        <label for="phase">Կադր <output id="tick"></output></label>
+        <input type="range" id="phase" min="0" max="44" value="1" step="1">
+        <div class="steppers"><button id="back" aria-label="Նախորդ կադրը">←</button><button id="miss">Դեպի պատը · 475</button><button id="next" aria-label="Հաջորդ կադրը">→</button></div>
+        <div class="steppers"><button id="later">Քայլ 477</button><button id="homeward">Հետդարձ · 83</button></div>
+      </div>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Տեսարանը թարմացումից հետո"><img id="before" alt="Տեսարանը թարմացումից առաջ"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="20" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 5×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small id="firstLabel"></small><strong id="markers"></strong></div>
+        <div><small id="secondLabel"></small><strong id="pixels"></strong></div>
+        <div><small id="thirdLabel"></small><strong id="pulse"></strong></div>
+      </div>
+      <div id="masks" hidden>
+        <div><canvas id="oldMask" width="170" height="100"></canvas><span id="oldTip"></span></div>
+        <div><canvas id="newMask" width="170" height="100"></canvas><span id="newTip"></span></div>
+      </div>
+    </section>
+  </article>
+  <footer><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a href="http://127.0.0.1:5081/?world=tokyo">Բացել Coil Market-ը խաղում ↗</a></footer>
+</main>
+<script src="samples.js"></script>
+<script src="quilltip.js"></script>
+</body>
+</html>

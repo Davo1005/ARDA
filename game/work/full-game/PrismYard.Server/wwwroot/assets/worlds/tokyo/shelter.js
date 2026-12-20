@@ -54,7 +54,7 @@ function envelope({shape,rect},x,y,w){
   oval(gold,20,.305,.219,y);
   for(const k of [-1,1])shape(night,21,[x,y-.073*w],
     [x+k*.19*w,y+.135*w],[x+k*.26*w,y+.092*w],
-    [x+k*.26*w,y-.02*w],[x,y-.186*w]);
+    [x+k*.26*w,y+.014*w],[x+k*.034*w,y-.181*w],[x,y-.206*w]);
 }
 
 function courier({shape,disk,line,rect}){

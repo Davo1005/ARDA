@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Quilltip checks
+
+From the checkout run `python -B game/qa/quilltip_smoke.py`. After starting the game, append `--url http://127.0.0.1:5081` to check the running catalog and the delivered wall art. The [release guide](../game/verification/arda-worlds/quilltip/README.md) covers the clean launch and the [local viewer](../game/verification/arda-worlds/quilltip/index.html). Its second tab compares 34 gate angles and 180 walking views. Each diagram uses pixels that change by at least 32 channel levels when the ink is removed. Its before and after grids share a bounding box.
+
+The [visibility check](../game/verification/arda-worlds/quilltip/routes/README.md) covers both directions, equipment on and off and four rendering settings. All 4,448 projected footprints match. Twenty-two smoothed readings differ by one contrasting pixel. [Classic replay](../game/verification/arda-worlds/quilltip/checks/rooms.md) holds the clock fixed for 188 server and web combinations. Live room hit counts varied. The [frame measurements](../game/verification/arda-worlds/quilltip/timing.json) give a median paired change of 0.00 ms for both WebGL sizes and −0.05 ms for Canvas. The Canvas median remains 24.7 ms on this desktop. The [bot timing experiments](../game/verification/arda-worlds/quilltip/salt/README.md) only exercise isolated copies.
+
 ### Sealcut checks
 
 Run `python -B game/qa/sealcut_smoke.py` from a clean checkout. Add `--url http://127.0.0.1:5081` after startup to verify all map revisions and the Coil Market module. The [release guide](../game/verification/arda-worlds/sealcut/README.md) lists capture and replay commands. [The viewer](../game/verification/arda-worlds/sealcut/index.html) works from disk. Its second tab distinguishes the fixed gate bearing from the camera turning toward the wall at the same starting position. Select step 475 to reproduce the smoothed exception.

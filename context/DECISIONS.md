@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Quilltip · both trips past the courier
+
+Keep the wax the same width and height. A small bevel on each lower edge gives the ink a broader base before it meets at a deeper tip. At 360 × 204, [outbound step 475 and return step 83](../game/verification/arda-worlds/quilltip/cut/README.md) retain two arms and a distinct low point. Step 475 has one fewer strong pixel. Measure the shape as well as the count. The wall, winged marks, scanner, routes and camera positions stay fixed. Keep separate results for [nearby turns](../game/verification/arda-worlds/quilltip/tip/README.md) and for physical phone tests.
+
+The [Salt Archive replay](../game/verification/arda-worlds/quilltip/salt/README.md) separates late releases from late starts. Delaying a private release clears the 1,700 ms reference case. Under consecutive long updates the closest approach can occur before release. The projected start still leaves eight misses in 222 stressed visits per order and changes the lead actor's arrival on 26. Keep both trials out of the game.
+
 ### Sealcut · a readable mark on the courier's letter
 
 Keep both winged wall seals, the original folds, the scanner and the umbrella repair. Broaden the shoulders and lower the point inside the small gold oval. The [gate comparison](../game/verification/arda-worlds/sealcut/cut/README.md) now resolves both arms and a distinct point at all 34 bearings. The old cut passed none. The smoothed walking camera loses the point at 475. A [deeper trial](../game/verification/arda-worlds/sealcut/tip/README.md) gains eight readings across nearby angles but misses that same bearing and loses others. Keep that trial private.
