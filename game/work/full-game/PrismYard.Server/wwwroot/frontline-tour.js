@@ -1914,8 +1914,12 @@ export function afterrainStory(){
     [bed,"The pipe is running. Which colour is opening above the cloth?","water","Pink",7,"Blue",6],
     [bed,"Blue is the mark on the cloth. Look at the petals above it.","bloom","Pink",7,"Replay",5],
     [{...bed,pollinate:true},"Tap 3 flowers or press 1–5 to guide the butterfly. 0/3","bloom","Tray",8,"Replay",5],
-    [{name:"Seed pocket",x:-5.5,z:15.2,yaw:Math.PI,detailHeight:-.778},
-      "Lift the cloth. The AI still counts eight beds. The growers have nine.",null,"Again",0,"Replay",5]
+    [{name:"Seed pocket",seedPocket:true,x:-5.5,z:15.2,yaw:Math.PI,detailHeight:-.778},
+      "Lift the cloth. The AI still counts eight beds. The growers have nine.",null,"Again",0,"Replay",5],
+    [{name:"Pollen lock",underleaf:"lock",x:-5.5,z:15.2,yaw:Math.PI},
+      "Repeat the three tags from left to right. Tap the matching keys or press 1–5.",null,"Reset",9,"Flowers",7],
+    [{name:"Ninth bed",underleaf:"open",x:-5.5,z:15.2,yaw:Math.PI},
+      "The AI still sees eight lights. Your three flowers shelter two more. Save a postcard.",null,"Replay",10,"Flowers",7]
   ];
   return {start:"Divert rain",
     views:nodes.map(([pose,text,irrigation])=>({...pose,y:0,irrigation,arrivalClue:pose.name+" · "+text})),
@@ -1926,6 +1930,9 @@ export function storyOptions(story,progress){
   if(!story || (progress && progress.storyStep==null))return [];
   if(!progress)return [{label:story.start,step:0}];
   const choices=story.choices?.[progress.storyStep];
+  const leg=progress.departure;
+  if(leg?.destination?.seedPocket && leg.lifted)
+    return [...choices,leg.order?.length===3?{label:"Bed 9",step:9}:{label:"Flowers",step:7}];
   if(choices)return choices;
   const step=progress.storyStep+1;
   return story.views[step] ? [{label:story.views[step].name,step}] : [];

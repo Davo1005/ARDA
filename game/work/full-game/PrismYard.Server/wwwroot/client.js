@@ -492,7 +492,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const dial=progress?.departure?.destination;
       inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback));
       const seedChoices=dial?.survey && ["water","packets","harvest"].includes(dial.survey);
-      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!seedChoices ||
+      storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!seedChoices || !!dial?.seedPocket ||
         (followingStory && ["cinder-library","reedline-conservatory","cloudbell-conservatory"].includes(world)));
       if(dial?.sun){
         const degrees=30*(dial.mirror??1);
@@ -555,6 +555,21 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.pickDetail=choice=>{
       if(choiceView && current.ready && choiceView.stop===current.frontline?.departure?.destination){
         const slot=typeof choice==="number" ? choice : choiceSite(choice);
+        if(choiceView.stop.underleaf==="lock"){
+          if(slot<0 || slot>=5)return false;
+          const leg=current.frontline.departure;
+          const correct=slot===leg.order[leg.count];
+          leg.count=correct?leg.count+1:0;
+          leg.error=correct?null:slot;
+          leg.started=performance.now();
+          if(leg.count===3)current.openBed();
+          else{
+            arrivalText.textContent=(correct?"Pin "+leg.count+" of 3. ":"Wrong pin. Start again. ")+
+              "Follow "+leg.order.map(i=>i+1).join(" → ")+".";
+            arrival.hidden=false;
+          }
+          return true;
+        }
         if(slot<0 || slot>=storyButtons.length || storyButtons[slot].hidden)return false;
         storyButtons[slot].click();
         return true;
@@ -643,6 +658,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
             detail.survey==="wheel" ? scene.orchardWheel : null;
           if(sites)choiceView={view,sites,stop:detail};
         }
+      }
+      if(detail?.underleaf){
+        const {order,count,error,started}=current.frontline.departure;
+        view={...view,underleaf:{stage:detail.underleaf,order,count,error,
+          elapsed:Math.max(0,now-started),still:motionPreference.matches}};
+        if(detail.underleaf==="lock" && pose.x===detail.x && pose.z===detail.z)
+          choiceView={view,sites:inspectionArena.scene.seedSites,stop:detail,radius:.187};
       }
       if(detail?.pollinate){
         const trip=current.frontline.departure;
@@ -741,8 +763,19 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           pose.z>=dispatchRoom.z+.55 && pose.z<=dispatchRoom.z+2.15 && postcardPlace(pose)==="Cableway Dispatch Office",
         stop=>{dispatchButton.textContent=stop===1 ? "Send to summit" : "Return to valley";},redrawExhibit) ??
       connectExhibitSwitch(trayButton,inspectionArena,inspectionArena.scene?.hiddenTrayScene,
-        pose=>!current.frontline?.departure?.destination?.irrigation && inspectionArena.scene.facingTray(pose),
-        position=>{trayButton.textContent=position===1 ? "Lift cloth" : "Lower cloth";},redrawExhibit) ??
+        pose=>{
+          const stop=current.frontline?.departure?.destination;
+          return !stop?.irrigation && !stop?.underleaf && inspectionArena.scene.facingTray(pose);
+        },
+        position=>{
+          trayButton.textContent=position===1 ? "Lift cloth" : "Lower cloth";
+          const leg=current.frontline?.departure;
+          if(!leg?.destination?.seedPocket)return;
+          leg.lifted=position===2;
+          setTour(current.frontline);
+          arrivalText.textContent=!leg.lifted?leg.destination.arrivalClue:leg.order.length===3?
+            "The pollen tags fit the lock. Choose Bed 9.":"Pick three different flowers to unlock Bed 9.";
+        },redrawExhibit) ??
       connectExhibitSwitch(weaveButton,inspectionArena,inspectionArena.scene?.weaveShelterScene,
         pose=>shelter && pose.x>=shelter.x-2.45 && pose.x<=shelter.x-.20 &&
           pose.z>=shelter.z+.42 && pose.z<=shelter.z+2.00 && postcardPlace(pose)==="Rush Weaver’s Shelter",
@@ -841,6 +874,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         const resumeZoom=destination.overview ? closeUp : undefined;
         const turning=destination.sun==="aim" && progress?.departure?.destination?.mirror!=null;
         const departure={destination,started:performance.now(),turning};
+        if(destination.seedPocket)
+          departure.order=(progress.departure.pollen??[]).map(visit=>visit.slot);
+        if(destination.underleaf){
+          departure.order=progress.departure.order;
+          departure.count=destination.underleaf==="open"?3:0;
+          departure.error=null;
+        }
         if(destination.bellows){
           // A rapid second stroke starts where the first needle is, even mid-swing.
           const prior=progress?.departure;
@@ -854,6 +894,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         setMagnification(destination.overview ? false : closeUp);
         focusInspectionAfterTravel();
       }
+      if(world==="rain-gardens")current.openBed=()=>followStory(trail,{step:10});
       if(trail)threadVisit.onclick=()=>followStory(trail,storyOptions(trail,null)[0]);
       if(hall)hallVisit.onclick=()=>followStory(hall,storyOptions(hall,null)[0]);
       if(story)storyButtons.forEach((button,index)=>{

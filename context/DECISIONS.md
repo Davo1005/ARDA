@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Underleaf · A hidden ninth bed in Rain Gardens
+
+The growers use the butterfly’s last three distinct flower visits as a combination under the cloth. Carry that order through **Tray → Lift cloth**. Keep the existing tray available at every visit count. Offer **Flowers** if the route is incomplete, or **Bed 9** when all three tags are present. Reset clears only the attempt. Replay preserves the route. Keep the moving shutters, water, flowers and butterfly local to Explore and show the settled state immediately with reduced motion.
+
+[Compare both releases](../game/verification/arda-worlds/underleaf/README.md). Only Rain Gardens changed revision. At the nursery corner, use separate measurements for accepted damage, any colour change, visible body and high contrast. A boot shadow can account for a one-pixel signal by itself. The mirrored C6 shot and A7’s original shot cross different points on the corner. Both releases give the same result. Preserve cover, simulation and interpolation. Phone performance and human recognition remain open.
+
 ### Drawell · A cherry orchard in Salt Archive
 
 The restored well now feeds a village orchard. The fox has a brass key with two pins. The cherry packet has the same two marks. Keep the number cues, fruit silhouettes and text buttons so a player can solve the vault without relying on colour. The wheel, blossoms and harvest belong to the [Explore relief](../game/verification/arda-worlds/drawell/index.html). The survey still offers Replay and Again. Return closes the relief and restores the previous camera.

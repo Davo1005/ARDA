@@ -27,6 +27,26 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Underleaf checks
+
+Follow the [two-build setup](#pinwheel-checks) with Drawell (`7401c404`) at `$oldUrl` and Underleaf at `$url`, using separate profiles. See [browser setup](#glint-checks) and include NumPy and Pillow with animated WebP support. From the repository root, the first four Python commands check archived files. The viewer uses Chrome directly from disk.
+
+```powershell
+$qa = '.local-check/underleaf-review'
+$proof = 'game/verification/arda-worlds/underleaf'
+python -B -X utf8 game/qa/underleaf_rooms.py verify "$proof/rooms"
+python -B -X utf8 game/qa/underleaf_sight.py verify
+python -B -X utf8 game/qa/underleaf_tour.py "$proof/story"
+python -B -X utf8 game/qa/underleaf_viewer.py "$qa/viewer"
+python -B -X utf8 game/qa/underleaf_film.py $oldUrl $url "$qa/film"
+python -B -X utf8 game/qa/underleaf_tour.py "$qa/story" --url $url
+python -B -X utf8 game/qa/afterrain_tour_check.py $oldUrl $url "$qa/pump"
+python -B -X utf8 game/qa/underleaf_cost.py $url "$qa/film/cost.json"
+python -B -X utf8 game/qa/refresh_sector_atlas.py $url game/verification/arda-worlds/drawell/atlas.json "$qa/atlas" rain-gardens
+```
+
+For a new baseline, capture the [room trials](../game/verification/arda-worlds/underleaf/rooms/README.md) before the [images](../game/verification/arda-worlds/underleaf/sight/README.md). The viewer reads the archived 360 × 204 images. Use its `--refresh` flag only after reviewing the new pairs to rebuild `frames.js`. The [paired regressions and replay](../game/verification/arda-worlds/underleaf/checks/README.md) need separate running builds. Measure optional animation and match replay separately with the GPU free. Use [Underleaf’s atlas](../game/verification/arda-worlds/underleaf/atlas.json) as the next baseline.
+
 ### Drawell checks
 
 Use the [two-build setup](#pinwheel-checks) with Frond (`c9e40b1b`) at `$oldUrl` and Drawell at `$url`. Use separate profiles and the [browser setup](#glint-checks) with NumPy and Pillow including animated WebP support. Start in the repository root.

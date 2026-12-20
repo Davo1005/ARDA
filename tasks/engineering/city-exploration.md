@@ -1407,12 +1407,18 @@ Gameplay QA reproduced the [30 cm braking difference](../../game/verification/ar
 
 Rendering repeated the [static pass and replay](../../game/verification/arda-worlds/drawell/timing/README.md) in reverse and with identical packages. The earlier 0.41 ms increase in static GPU p95 did not recur in reverse order. Keep the tile and actor masks intact.
 
+### GARDENS-PEEK and GARDENS-NINTH · Underleaf
+
+* [The ninth bed](../../game/verification/arda-worlds/underleaf/README.md) opens in all 60 possible flower orders. Six playthroughs exercise key entry, touch emulation, mistakes, repicking, replay and camera restoration. Five runs keep the earlier 18 choices. The optional opening took 12.7 ms at p95 on desktop Chrome, High at 800 × 450 and 2×.
+* [Both directions](../../game/verification/arda-worlds/underleaf/rooms/README.md) preserve all 12,456 room samples per build. In the [360 × 204 view](../../game/verification/arda-worlds/underleaf/sight/README.md) with smoothing, first damage is possible at tick 11 from A7 or tick 13 with mirrored aim from C6. The first body pixels appear at 15 in both cases. Drawing the local weapon leaves these results unchanged. A strong patch appears at 17. Recognition remains unmeasured.
+* [Regression](../../game/verification/arda-worlds/underleaf/checks/README.md) retained 24 stories, 22 walks, 2,368 bot visits, 38,094 movement samples and 116,412 stationary shots. The 16-seat replay matched all 143 actor sets and 16 image samples. The opening sound preferences still persist independently.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| GARDENS-PEEK | Gameplay QA · Rendering | Reverse A7 and C6 around the [nursery corner](../../game/verification/arda-worlds/sunshower/README.md). Try the opposite step and the local weapon in view. Separate first damage from first body and first recognisable colour. Keep the 16-seat controls, motion blend and cover dimensions. |
-| GARDENS-NINTH | Explore · Environment art | Follow the butterfly’s three visits to the seed pocket. Let the player use the pollinated flowers to reveal the growers’ ninth bed beneath the AI count of eight. Keep Tray and Lift cloth available without prior visits. Verify both lenses, replay, reduced motion, keyboard, touch, saved pictures and the unchanged match. |
+| SAFFRON-EDGE | Gameplay QA · Rendering | Revisit the six [Saffron Tideworks shots](../../game/verification/arda-worlds/skiff/native/after-saffron-readability-summary.json) stopped by cover 19 or 20. Trace the contact and visible surface at the same pose. Isolate A5 occlusion, compare both teams and the step back, then check both zooms before proposing a change. Keep cover and routes intact. |
+| SAFFRON-BEACON | Explore · Environment art | After [Deliver case](../../game/verification/arda-worlds/skiff/README.md), let the medics signal the skiff home under the AI scanner using the case’s two white bands. Keep Replay, Again, quiet defaults and all earlier choices. Check touch, keys, motion settings, postcard, return and live match isolation. |
 | SALT-TAIL | Rendering · QA | Repeat the [Salt match comparison](../../game/verification/arda-worlds/drawell/timing/README.md) in longer sessions, alternating package order and including duplicate packages. Drawell’s frame p95 was 0.34 ms and 0.15 ms above Frond’s. Separate match timing from the optional orchard and check the 106 actor sets and 16 sampled frames again. |
 | CLOUDBELL-DEVICE | Environment art · QA | Walk from the east arch toward the bell and back on a physical phone. Check whether the threshold and the tip communicate the turn at 1× and from a distance at 2×. Record the change when nearby floor leaves the zoomed view. Compare with the [matched photos](../../game/verification/arda-worlds/frond/index.html). |
 | REEDLINE-DEVICE | Rendering · QA | On a physical phone try Guide moth at both zooms. Check whether players can distinguish all three groups of dots, see the vault on alarm and tap the intended flower. Measure the lamp and flight cost in both smoothing settings. |

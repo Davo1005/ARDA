@@ -1,3 +1,4 @@
+import {seedSites,underleafFaces} from "./underleaf.js";
 import {flowerHead,flowerAt,pollinationFaces} from "./sunshower.js";
 import {box,face,mesh,strut} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
@@ -128,9 +129,14 @@ function irrigate({player,canvas}){
 }
 
 export function withAfterrain(scene){
-  return {...scene,flowerAt,viewFaces(camera,eye,context){
+  return {...scene,flowerAt,seedSites,viewFaces(camera,eye,context){
     const prior=scene.viewFaces?.(camera,eye,context);
-    if(context.active || !context.player?.irrigation)return prior;
+    if(context.active)return prior;
+    if(context.player?.underleaf){
+      const bed=underleafFaces(context);
+      return prior?.length?prior.concat(bed):bed;
+    }
+    if(!context.player?.irrigation)return prior;
     const garden=irrigate(context);
     const {irrigation}=context.player;
     const faces=irrigation.pollen ? garden.concat(pollinationFaces(context.canvas,irrigation)) : garden;

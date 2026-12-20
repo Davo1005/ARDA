@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Իններորդ մարգը</title>
+<style>
+:root{color-scheme:dark;--ink:#edfaf5;--gold:#ffce6e;--pink:#ff95aa;--water:#53e3d2;--muted:#b0caca;--line:#385758;--base:#091e26;--box:#102d34}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:clamp(12px,3.8vw,55px)}
+header,footer,.row,nav,.labels{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.labels{justify-content:space-between}
+header,footer{font-size:.9rem;gap:16px}
+header{border-bottom:1px solid var(--line);padding-bottom:17px}
+.brand{display:flex;gap:12px;align-items:center;font:700 15px monospace;letter-spacing:.065em;color:var(--gold)}
+.brand svg{width:44px;height:44px}
+button,input,a{color:inherit;font:inherit}
+a{color:var(--water);text-underline-offset:5px}
+button{cursor:pointer;border:1px solid #638081;background:var(--box);border-radius:6px;padding:9px 13px;min-height:44px}
+button:hover{border-color:var(--gold)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button[aria-pressed=true],button.primary{background:var(--gold);border-color:var(--gold);color:var(--base)}
+h1,h2{font-family:Georgia,Sylfaen,serif;line-height:1.13;font-weight:500;margin:.48em 0}
+h1{font-size:clamp(1.86rem,4.9vw,4.15rem)}
+h2{font-size:clamp(1.4rem,2.7vw,2.25rem)}
+p{margin:.7em 0}
+.grid{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(298px,1fr);gap:clamp(16px,2vw,30px);margin-top:20px}
+article{background:var(--box);padding:clamp(16px,1.75vw,26px);border-radius:9px;min-width:0}
+.media{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071721;border-radius:7px}
+#sceneSteps{margin:16px 0}
+#sceneSteps button{padding:8px 7px;flex:1}
+.note{color:var(--muted);font-size:.9rem}
+.tag{color:var(--water);font:700 .87rem monospace;letter-spacing:.06em}
+#keys{margin:20px 0 8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#keys button{border-color:var(--gold);border-radius:50%;font:700 1.25rem monospace;padding:0;aspect-ratio:1;min-height:0;background:#0b1d24}
+#keys button.ok{background:var(--water);color:var(--base)}
+#keys button.bad{color:var(--base);background:var(--pink)}
+#answer{min-height:3em;display:block;color:var(--gold)}
+#film{width:100%;margin:10px 0}
+#restart{width:100%;background:transparent}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+summary{color:var(--water);cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:16px 0}
+#options{display:flex;flex-wrap:wrap;gap:15px;margin:16px 0}
+#options nav{gap:3px}
+#options button,#mask button{font-size:.88rem}
+#lab article{align-self:start;padding:16px}
+figure{margin:0;position:relative}
+#frame{image-rendering:pixelated;aspect-ratio:360/204}
+#crop{position:absolute;pointer-events:none;border:1px solid var(--gold);box-shadow:0 0 0 1px #051917;left:45.55%;width:8.9%;top:43.14%;height:13.73%}
+#zoom{display:block;width:100%;image-rendering:pixelated;margin:10px 0 14px}
+#mask{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#mask button{padding:5px 2px}
+#time{width:100%;margin:12px 0;height:26px;accent-color:var(--gold);cursor:pointer}
+#ruler{display:grid;grid-template-columns:repeat(23,1fr);gap:2px}
+#ruler button{min-width:0;border:0;border-radius:0;background:transparent;color:var(--muted);padding:0;font:12px monospace;display:grid;gap:4px;align-items:center}
+#ruler button[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+#ruler i{height:9px;background:#213941;display:block}
+#ruler i.hit{background:var(--pink)}
+#ruler i.body{background:var(--water)}
+#ruler i.patch{background:var(--gold)}
+#legend{margin:14px 0;display:flex;gap:12px;flex-wrap:wrap;font-size:.83rem}
+#legend span:nth-child(1){color:var(--pink)}
+#legend span:nth-child(2){color:var(--water)}
+#legend span:nth-child(3){color:var(--gold)}
+#numbers{font-size:1.06rem;color:var(--water);font-variant-numeric:tabular-nums}
+#headline{margin:.6em 0;font-size:1.14rem}
+.labels{margin-top:12px}
+#clock{font:700 1rem monospace;color:var(--gold)}
+@media(max-width:910px){.grid{grid-template-columns:1fr}#keys{max-width:310px}#lab article{display:grid;grid-template-columns:1fr 1fr;gap:15px}}
+@media(max-width:600px){header{gap:12px}.brand{font-size:13px;gap:7px}.brand svg{width:35px;height:34px}header nav{order:3;width:100%}button{padding:7px 9px;font-size:.91rem}nav button{flex:1}#sceneSteps{display:grid;grid-template-columns:1fr 1fr}#options{gap:7px}#options nav{width:100%}#lab article{display:block}#ruler button{font-size:10px}#ruler{gap:1px}#legend{gap:8px}footer{gap:12px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true">
+<g fill="#ff6588"><ellipse cx="24" cy="24" rx="8" ry="23"/><ellipse cx="24" cy="24" rx="23" ry="8"/></g>
+<g transform="rotate(45 24 24)" fill="#ffafbc"><ellipse cx="24" cy="24" rx="8" ry="23"/><ellipse cx="24" cy="24" rx="23" ry="8"/></g>
+<circle cx="24" cy="24" r="10" fill="#8c2153"/><circle cx="24" cy="24" r="7" fill="#ffd578"/>
+</svg>ARDA / UNDERLEAF</div>
+<nav id="tabs"><button data-id="garden">Իններորդ մարգը</button><button data-id="lab">Անկյան փորձը</button></nav>
+<a href="http://127.0.0.1:5081/?world=rain-gardens">Խաղալ ↗</a>
+</header>
+<section id="garden">
+<h1>Իններորդ մարգը</h1>
+<div class="grid">
+<div>
+<img class="media" id="scene" src="film/bed.webp" alt="Բացված մարգն ու թիթեռը">
+<nav id="sceneSteps"><button data-id="before-pocket">Մինչև</button><button data-id="lock0">Կողպեք</button><button data-id="shutters">Փեղկեր</button><button data-id="bed">Մարգ</button></nav>
+<p class="note" id="caption"></p>
+<details><summary>Ինչպես հասնել մարգին խաղում</summary>
+<p>Բացիր <b>Explore world → Divert rain → Cross → Right → Water → Pink</b>։ Ընտրիր երեք տարբեր ծաղիկ։ Հետո բացիր <b>Tray → Lift cloth → Bed 9</b>։ Կրկնիր թիթեռի անցած հերթականությունը՝ սեղմելով կոճակները կամ ստեղնաշարի 1–5 թվերը։</p>
+<p>Եթե սկզբում բացել ես կտորը, սեղմիր <b>Flowers</b>։ Ծաղիկների ընտրությունից հետո վերադարձիր մարգի մոտ։</p></details>
+</div>
+<article>
+<span class="tag">ԱՆՁՐԵՎԻ ԱՅԳԻՆԵՐ</span>
+<h2>Թիթեռի հետքով</h2>
+<p>ԱԲ-ն հաշվում է ութ լույս։ Այգեպանները թաքցրել են իններորդ մարգը։ Այս օրինակում թիթեռն այցելել է 3-րդ, 1-ին, հետո 5-րդ ծաղկին։ Նույն հերթով բացիր կողպեքը։</p>
+<nav id="keys" aria-label="Կողպեքի կոճակներ"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></nav>
+<output id="answer" aria-live="polite">3 → 1 → 5</output>
+<button id="film" class="primary">▶ Դիտել բացումը · 4,6 վ</button><button id="restart">Սկզբից</button>
+</article>
+</div>
+</section>
+<section id="lab" hidden>
+<h1>Անկյան մյուս կողմից</h1>
+<p>Համեմատիր հարվածի գրանցման պահն ու կերպարի առաջին տեսանելի կադրը։ Ընտրիր խաղացողին ու քայլը։ Յուրաքանչյուր քայլը վայրկյանի 1/60 մասն է։</p>
+<div id="options">
+<nav id="seat"><button data-id="a7">A7 → C6</button><button data-id="c6">C6 → A7</button></nav>
+<nav id="step"><button data-id="forward">Առաջ</button><button data-id="back">Հետ</button></nav>
+<nav id="policy"><button data-id="blend">20 Հց հարթեցում</button><button data-id="native">Ճշգրիտ դիրք</button></nav>
+<nav id="era"><button data-id="before">Մինչև</button><button data-id="after">Հետո</button></nav>
+</div>
+<div class="grid">
+<div>
+<figure><img id="frame" class="media" alt="Անկյունը խաղացողի տեսադաշտում"><div id="crop"></div></figure>
+<div class="labels"><button id="prev" aria-label="Նախորդ քայլ">←</button><output id="clock"></output><button id="next" aria-label="Հաջորդ քայլ">→</button></div>
+<input type="range" min="0" max="22" value="15" id="time" aria-label="Փորձի քայլ">
+<div id="ruler"></div>
+<div id="legend"><span>1 · Հարված</span><span>2 · Մարմին</span><span>3 · Հստակ 2×2 հատված</span></div>
+<div id="headline" aria-live="polite"></div>
+<p class="note" id="sequence"></p>
+</div>
+<article><div>
+<div class="tag">ԿԵՆՏՐՈՆԻ 32 × 28 ՀԱՏՎԱԾԸ</div>
+<canvas id="zoom" width="320" height="280" aria-label="Խոշորացված դիտակետ"></canvas>
+<nav id="mask"><button data-id="off">Բնօրինակ</button><button data-id="body">Մարմին</button><button data-id="full">Զենքով</button><button data-id="strong">Կոնտրաստ</button></nav>
+</div><div>
+<p id="numbers"></p><p class="note" id="finding"></p>
+<p class="note">Սրանք 360 × 204 չափով կադրեր են։ 2 × 2 նշումը նշանակում է, որ չորս հարակից պիքսելներում գույնի առնվազն մեկ բաղադրիչ փոխվել է 32 կամ ավելի միավորով։ Դա դեռ չի պարզում, թե մարդը երբ կճանաչի կերպարը։</p>
+</div></article></div>
+</section>
+<footer><a href="story/motion/webgl-1120-motion-ninth.png">Բացել բացիկը</a><a href="sight/detail.webp">Ութ հատվածները</a><a href="README.md">Ստուգումներ</a></footer>
+</main>
+<script src="frames.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const state={tabs:'garden',sceneSteps:'bed',seat:'a7',step:'forward',policy:'blend',era:'after',mask:'body'};
+const names={
+ 'before-pocket':'Նախկին տեսքը։ Կապույտ կաթիլի տակ այգեպանները սերմեր էին պահում։',
+ lock0:'Թվերն ընթերցիր ձախից աջ։ Կանաչը ցույց է տալիս ճիշտ ընտրությունը։',
+ lock1:'Առաջին կոճակը տեղում է։ Գտիր երկրորդ թիվը։',
+ lock2:'Մնաց մի կոճակ։',
+ wrong:'Այս փորձի համար սկսիր 3-ից։',
+ shutters:'Երկու փեղկերը բացվում են, ու ջուրը հոսում է երկու կողմից։',
+ bed:'Երեք վարդագույն ծաղիկները նշված են թիթեռի այցելած համարներով։ Երկու կապույտ ծաղիկները բացվում են վերջինը։',
+ underleaf:'Սա խաղի 116 կադրերի ձայնազուրկ ցուցադրությունն է։ Ընտրիր որևէ նկար՝ շարժումը կանգնեցնելու համար։'
+};
+const digits=[3,1,5];
+let count=0;
+function pressed(group){
+ for(const b of $(group).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.id===state[group]);
+}
+function scene(name){
+ state.sceneSteps=name;pressed('sceneSteps');
+ $('scene').src='film/'+name+'.webp';$('scene').alt=names[name];$('caption').textContent=names[name];
+}
+function reset(){
+ count=0;$('answer').textContent='3 → 1 → 5';
+ for(const b of $('keys').children)b.className='';
+}
+function choose(b){
+ if(!b || b.tagName!=='BUTTON')return;
+ if(count===3)reset();
+ for(const key of $('keys').children)key.classList.remove('bad');
+ if(Number(b.textContent)!==digits[count]){
+   reset();b.className='bad';$('answer').textContent='Նորից փորձիր · 3 → 1 → 5';scene('wrong');return;
+ }
+ count++;b.className='ok';
+ $('answer').textContent=count===3?'Մարգը բաց է։':count+' / 3 · հաջորդը '+digits[count];
+ scene(count<3?'lock'+count:matchMedia('(prefers-reduced-motion: reduce)').matches?'bed':'underleaf');
+}
+$('keys').onclick=e=>choose(e.target);
+$('restart').onclick=()=>{reset();scene('lock0')};
+$('film').onclick=()=>{reset();scene('underleaf')};
+document.addEventListener('keydown',e=>{
+ if(state.tabs==='garden' && /^(Digit|Numpad)[1-5]$/.test(e.code) && !e.shiftKey && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey)
+   choose($('keys').children[Number(e.code.at(-1))-1]);
+});
+const dots=['hit','body','patch'];
+for(let tick=0;tick<=22;tick++){
+ const b=document.createElement('button');
+ b.append(String(tick));
+ for(const key of dots)b.append(document.createElement('i'));
+ b.onclick=()=>seek(tick);
+ $('ruler').append(b);
+}
+function seek(tick){$('time').value=tick;frame()}
+$('time').oninput=()=>frame();
+$('prev').onclick=()=>seek(Number($('time').value)-1);
+$('next').onclick=()=>seek(Number($('time').value)+1);
+let version=0;
+async function frame(){
+ const v=++version,track=[state.seat,state.step,state.policy].join('-');
+ const tick=Number($('time').value),k=track+'-'+tick,row=samples[k],img=$('frame'),mode=state.mask;
+ const trackRows=Array.from({length:23},(_,i)=>samples[track+'-'+i]);
+ img.src='sight/'+state.era+'/'+k+'.webp';
+ try{await img.decode()}catch(e){if(v!==version)return;throw e}
+ if(v!==version)return;
+ for(const [i,b] of [...$('ruler').children].entries()){
+   const sample=trackRows[i];
+   b.setAttribute('aria-pressed',i===tick);
+   b.setAttribute('aria-label','Քայլ '+i+(sample.hit?' · հարված':'')+(sample.body?' · երևում է':''));
+   dots.forEach((name,j)=>b.children[j].className=sample[name]?name:'');
+ }
+ const g=$('zoom').getContext('2d');g.imageSmoothingEnabled=false;
+ g.drawImage(img,164,88,32,28,0,0,320,280);
+ if(mode!=='off'){
+   g.fillStyle=mode==='strong'?'#ffce6e':mode==='full'?'#ff95aa':'#53e3d2';
+   for(const i of row[mode+'Mask'])g.fillRect((i%360-164)*10,(Math.floor(i/360)-88)*10,10,10);
+ }
+ $('clock').textContent='Քայլ '+tick+' / 22';
+ const label=state.step==='forward'?'Առաջին քայլը':'Վերջին քայլը';
+ const edge=key=>state.step==='forward'?trackRows.findIndex(r=>r[key]):trackRows.findLastIndex(r=>r[key]);
+ $('headline').textContent=(row.hit?'Հարվածը գրանցվեց։ ':'Հարված չգրանցվեց։ ')+(row.body?'Մարմնի մի մասը երևում է։':row.shadow?'Փոխվել է միայն ստվերը։':'Մարմինը չի երևում։');
+ $('sequence').textContent=label+' յուրաքանչյուր չափման համար՝ հարված '+edge('hit')+', գույն '+edge('rgb')+', մարմին '+edge('body')+', 2 × 2 հատված '+edge('patch')+'։';
+ $('numbers').textContent='Մարմին՝ '+row.body+' պիքսել · զենքով՝ '+row.full;
+ $('finding').textContent=row.shadow?'Կոշիկի ստվերն անջատելիս այս մեկ պիքսելի փոփոխությունն անհետանում է։':(state.policy==='blend'?'Հարթեցման դեպքում հեռավոր կերպարը շարժման ուղղությամբ '+row.lag+' սմ հետ է մնում։':'Ցուցադրված են սերվերի տվյալ քայլի դիրքերը։')+
+   (state.seat==='c6'?' C6-ը կքանստած է։ Այստեղ նշանառությունը հայելային է։':' A7-ը կանգնած է։ C6-ը կքանստած է։');
+ $('zoom').dataset.ready=[k,state.era,mode].join('-');
+}
+for(const group of Object.keys(state)){
+ pressed(group);
+ $(group).onclick=e=>{
+   const id=e.target.dataset.id;if(!id)return;
+   state[group]=id;pressed(group);
+   $('garden').hidden=state.tabs!=='garden';$('lab').hidden=state.tabs!=='lab';
+   if(state.tabs==='lab'){
+     if(state.sceneSteps==='underleaf')scene('bed');
+     frame();
+   }else if(group==='sceneSteps'){reset();scene(id)}
+ };
+}
+scene('bed');
+</script>
+</html>

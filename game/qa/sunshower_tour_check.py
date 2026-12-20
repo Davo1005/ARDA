@@ -10,7 +10,7 @@ from frontline_render_check import write
 from platform_tour_check import OBSERVE
 
 
-def nursery(browser, url, output, width, software=False, motion=False, baseline=False):
+def nursery(browser, url, output, width, software=False, motion=False, baseline=False, underleaf=False):
     touch = width == 320
     mode = 'canvas' if software else 'webgl'
     page = browser.new_page(viewport=dict(width=width, height=568 if touch else 790),
@@ -27,7 +27,10 @@ def nursery(browser, url, output, width, software=False, motion=False, baseline=
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     page.goto(url.rstrip('/')+'/?world=rain-gardens', wait_until='domcontentloaded')
     page.locator('#arda-intro-skip').click()
-    page.evaluate(OBSERVE.replace('window.arena =', 'window.viewer=this;window.flow=p.irrigation??null;window.arena ='))
+    if underleaf:
+        from world_scenic_check import observe
+        observe(page)
+    page.evaluate(OBSERVE.replace('window.arena =', 'window.viewer=this;window.bed=p.underleaf??null;window.flow=p.irrigation??null;window.arena ='))
 
     def control(name):
         return page.locator('#inspect-'+name)
@@ -138,6 +141,9 @@ def nursery(browser, url, output, width, software=False, motion=False, baseline=
         page.wait_for_function('!flow')
         choose('tray', 'Lift cloth')
         expect(control('tray')).to_have_text('Lower cloth')
+        if underleaf:
+            from underleaf_tour import check_bed
+            report['bed'] = check_bed(page, output, report, control, choose, pick, count)
     choose('frontline', 'Return to start')
     page.wait_for_function('p=>!flow && Object.keys(p).every(k=>visit[k]===p[k])', arg=start)
     page.close()

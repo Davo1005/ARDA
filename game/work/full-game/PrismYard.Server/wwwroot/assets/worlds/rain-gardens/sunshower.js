@@ -58,7 +58,7 @@ function label(p,index,lit){
 const fore=[[.012,.013],[.039,.106],[.087,.188],[.152,.226],[.186,.21],[.202,.148],[.155,.083],[.082,.031]];
 const hind=[[.012,.016],[.063,.114],[.03,.157],[-.025,.18],[-.077,.174],[-.103,.139],[-.155,.149],[-.094,.097],[-.084,.058]];
 
-function butterfly(m,place,t,flying){
+export function butterfly(m,place,t,flying){
   // Two hinged pairs of wings. Each membrane folds along a raised vein.
   const beat=.48+(flying?.85:.45)*Math.sin(t*(flying?37:14));
   for(const side of [-1,1]){
