@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Հինգերորդ նոտան · Resonance · ARDA</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sea:#0b242b;--ink:#04191e;--paper:#fff5d7;--copper:#f6b756;--line:#386064;--mint:#8de1ce}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1320px;margin:auto;padding:19px clamp(13px,3vw,45px) 32px}
+header,footer,.row,nav,.options,.box,.bar,figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.bar,figcaption{justify-content:space-between}
+header{border-block:1px solid var(--line);padding:10px 0;font:600 14px/1.5 Consolas,monospace;letter-spacing:2px;color:var(--mint)}
+.mark{display:inline-flex;gap:5px;height:22px;align-items:end}
+.mark i{display:block;background:currentColor;width:5px;height:12px}
+.mark i:last-child{height:21px;transform:skew(-15deg);background:var(--copper);margin-left:4px}
+h1{font:600 clamp(29px,3.4vw,49px)/1.2 Georgia,serif;letter-spacing:-.9px;margin:17px 0}
+h2{font-size:23px;line-height:1.3;margin:5px 0 12px}
+.counter{font:700 22px/1.5 Consolas,monospace;color:var(--copper)}
+article{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(258px,1fr);gap:20px;align-items:start}
+figure{min-width:0;margin:0}
+.photo{position:relative;isolation:isolate;border-radius:5px;overflow:hidden;background:#13282b;aspect-ratio:16/9;--split:100%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#before{clip-path:inset(0 0 0 var(--split))}
+#edge{position:absolute;top:0;bottom:0;left:var(--split);width:3px;background:#fff4cd;box-shadow:0 0 7px #0009}
+#edge[hidden]{display:none}
+figcaption{gap:7px;padding-top:12px}
+input{margin:0;flex:1;min-width:40px;accent-color:var(--copper);cursor:ew-resize;height:34px}
+aside{padding:20px 20px 18px;border-top:3px solid var(--copper);background:var(--sea);border-radius:5px}
+p{margin:0 0 14px}aside p{min-height:98px}
+.kicker,small{font-size:14px;color:var(--mint)}
+button{color:inherit;background:transparent;font:600 15px/1.35 "Segoe UI",Arial,sans-serif;border:1px solid var(--line);border-radius:5px;min-height:43px;cursor:pointer;padding:7px 12px}
+button:hover{border-color:var(--mint)}
+button[aria-pressed=true]{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.box{gap:5px;display:grid;grid-template-columns:1fr 1fr;width:100%}
+.options{gap:8px;padding-block:15px;border-top:1px solid var(--line)}
+.options button{padding-inline:3px;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0 16px}
+nav button{display:grid;grid-template-rows:auto 1fr;justify-items:stretch;text-align:left;padding:0;overflow:hidden;background:var(--sea)}
+nav button img{width:100%;aspect-ratio:16/9;display:block}
+nav button span{display:block;padding:9px 10px;line-height:1.35}
+nav button[aria-pressed=true]{color:var(--ink);background:var(--copper);border-color:var(--copper)}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+a{color:var(--mint);text-underline-offset:4px;font-size:15px}
+@media(max-width:930px){
+article{grid-template-columns:1fr;gap:13px}aside{padding:14px 17px}aside p{min-height:0}.options{display:grid;grid-template-columns:repeat(3,1fr)}
+nav{grid-template-columns:repeat(3,1fr)}nav button span{font-size:14px}
+}
+@media(max-width:610px){
+main{padding:12px}.row{gap:4px}.counter{font-size:17px}header{font-size:12px}
+.options{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+h1{font-size:26px;margin:13px 0}h2{font-size:20px}.mark{display:none}button{padding:5px 9px}aside{padding:13px}
+}
+</style>
+<main>
+<header><span>ARDA &nbsp;/&nbsp; RESONANCE</span><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>20 &nbsp;/&nbsp; 24</span></header>
+<div class="row"><h1>Հինգերորդ նոտան</h1><span class="counter" id="count"></span></div>
+<article>
+<figure>
+<div class="photo" id="photos">
+<img id="after" alt="Նոր տեսարանը"><img id="before" alt="Նախորդ տեսարանը"><div id="edge" hidden></div>
+</div>
+<figcaption>
+<button id="old">Առաջ</button><input id="compare" type="range" min="0" max="100" value="100" aria-label="Համեմատել հին և նոր տեսարանները"><button id="new">Հիմա</button>
+</figcaption>
+</figure>
+<aside>
+<div aria-live="polite"><span id="kicker" class="kicker"></span><h2 id="title"></h2><p id="copy"></p></div>
+<div class="options">
+<div class="box" role="group" aria-label="Դիրք"><button>Կանգնած</button><button>Կքանստած</button></div>
+<div class="box" role="group" aria-label="Խոշորացում"><button>1×</button><button>2×</button></div>
+<div class="box" role="group" aria-label="Պատկերում"><button>WebGL</button><button>Canvas</button></div>
+</div>
+<small>Սահեցրու գիծը՝ նույն տեղից հին ու նոր տեսարանները համեմատելու համար։</small>
+</aside>
+</article>
+<nav aria-label="Երթուղու տեսարանները"></nav>
+<footer><a href="http://127.0.0.1:5081/?world=rio-de-janeiro">Բացել խաղը ↗</a>
+<a href="README.md">Ստուգման արդյունքները</a><a href="routes/README.md">Երթուղին</a><a href="checks/README.md">24 աշխարհներ</a>
+<a href="../rimshift/index.html">Բոտի շրջադարձը</a></footer>
+</main>
+<script src="review.js"></script>
+</html>

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Fifthnote · the score, the maker and the west gate
+
+In Resonance the four identical relay lights give way to the musician’s fifth beat. The instrument maker winds a pickup and connects it to a radio. The sailboat and instrument stencils point out the return path in both directions. Retain the original music stand, workshop fixtures, legacy key, silent defaults, doors, three guide stops and all shot rules. The signs are visual cues.
+
+[The route](../game/verification/arda-worlds/fifthnote/README.md) works for both teams. The closest gate view took longer on this machine. Investigate the cost in isolation before changing any art. The [next survey](../game/verification/arda-worlds/fifthnote/glaze/README.md) follows the existing Kiln walk at Glaze Circuit.
+
 ### Rimshift · changing goals beside a ramp
 
 When the usual route is empty, look for a clear entry along the edge toward the latest goal. Check the known floor, the connected grid cells, reservations and the earliest possible turn before accepting it. Restrict the approach to six metres. This works even if the old plan is gone. It avoids probing the pathfinder every frame and keeps the existing retry cadence.

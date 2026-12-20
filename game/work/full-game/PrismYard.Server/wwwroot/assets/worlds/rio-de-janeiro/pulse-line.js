@@ -1,3 +1,5 @@
+import {restExit} from "./rest-exit.js";
+import {restRight} from "./rest-right.js";
 import {drumPaint,fitBarrel,fitComb,speakerComb} from "./downbeat.js";
 import {box,mesh,instance,strut,face} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
@@ -208,7 +210,7 @@ function broadcastBoat(){
 export function withPulseLine(city){
   // Keep the shore fixtures together before the distant trawler.
   const reader=tapeReader();
-  const fixtures=[mast(),reader,speakerComb(),...fitBackbeat(reader,notes),broadcastBoat()];
+  const fixtures=[mast(),reader,speakerComb(),...fitBackbeat(reader,notes),broadcastBoat(),restRight(),restExit()];
   const pigments=Object.fromEntries(Object.entries(colors).map(([name,color])=>[name,{color}]));
   return {...city,fitFieldRadio,fitReceiver,materials:{...city.materials,...pigments},
     meshes:[...city.meshes,...fixtures],instances:[...city.instances,...fixtures.map(f=>instance(f.id,0,0,0))]};

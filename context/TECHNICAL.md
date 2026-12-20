@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Fifthnote checks
+
+[Five scene modules](../game/verification/arda-worlds/fifthnote/release.json) add three decorative meshes to Resonance. The studio and street use the same local scene construction in both lighting paths. All earlier triangles, 24 gameplay layouts and the three atlas photographs for the changed sector matched their references. Use the [Fifthnote atlas](../game/verification/arda-worlds/fifthnote/atlas.json) for the next refresh.
+
+The [comparison](../game/verification/arda-worlds/fifthnote/README.md) includes 128 photos and two interleaved timing runs. Use the four camera groups individually. The gate has the largest increase. The [separate bench test](../game/verification/arda-worlds/fifthnote/bench/occlusion.json) found an opaque wall between the two benches. From the rehearsal side the existing footprint rule caps the reported impact at 0.84 m. At both endpoints the other player was fully hidden in both renderers, while the same-room controls remained visible. No collision or damage rules changed.
+
 ### Rimshift checks
 
 [BotNavigationMesh.EdgeEntry](../game/work/full-game/PrismYard.Server/BotNavigationMesh.cs) is consulted by BotRoute only after an empty plan. It checks a one-way obstruction across the nearest line and walks at most 15 links along the dominant goal axis. The entry requires clear parallel and lateral sweeps plus an early transverse and diagonal sweep at the 75 mm turn margin. The transverse check prevents early contact when the axes are exchanged. Planning resumes at the candidate cell. Steering walks to the corner first and resets it on each plan. The room still samples allied reservations at decision time.

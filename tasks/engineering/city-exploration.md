@@ -1487,13 +1487,18 @@ The [repair aisle](../../game/verification/arda-worlds/ferrule/index.html) now s
 
 Navigation and Simulation recovered the eight retargets on each route object with a bounded approach to the latest target. [Paired traces](../../game/verification/arda-worlds/rimshift/README.md) show all 288 arrivals, unchanged motion in the 272 prior successes, 72 additional legal arrivals and 72 refusals. The old approach, normal departures, 384 ordinary pursuits, eleven Coalclay ledgers and all 24 worlds passed. The next environment work begins at the music stand.
 
+### REST-RIGHT · REST-BENCH · REST-EXIT · Fifthnote
+
+Environment art, Navigation and QA completed the route from the score to the west gate. [Six paired views](../../game/verification/arda-worlds/fifthnote/index.html) show the new musician, pickup, radio and return markers. [Verification](../../game/verification/arda-worlds/fifthnote/README.md) retains the original 104 circuits, all 736 bot goals across both test routes, 792 local visibility masks and the 24-world suite. The legacy low-bench impact is unchanged. The rival behind the separating wall was hidden in every paired test.
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| REST-RIGHT | Environment art · Explore | From the [side gate](../../game/verification/arda-worlds/ferrule/resonance/gate.webp) show a fifth note that breaks the AI’s four-pulse signal and points right. Preserve the score, gate, lobby sightlines and passage to the instrument maker. Recheck walking and crouching from the third stop. |
-| REST-BENCH | Environment art · QA | On the [backboard](../../game/verification/arda-worlds/ferrule/resonance/bench.webp) show how the crew makes a shortwave pickup. Keep the braces, strings, hanging tools, camera close-ups and usable aisle clear. |
-| REST-EXIT | City art · Navigation | Repeat the fifth note at the [second exit](../../game/verification/arda-worlds/ferrule/resonance/exit.webp) to lead back toward the yard. Verify both approaches, the original rehearsal tour and both teams’ routes. |
+| REST-GATE-COST | Rendering · Environment art | At [the side gate](../../game/verification/arda-worlds/fifthnote/README.md) isolate overlapping paint layers from the rest of the scene. Compare both build orders and keep the musician, five beats and arrow legible at both magnifications. Preserve the 792 masks, controls and old geometry. |
+| GLAZE-CORNER | Environment art · Explore | From the [paper hall corner](../../game/verification/arda-worlds/fifthnote/glaze/corner.webp) put a potter’s repair mark on the lane side of the drying rack. Lead into the existing doorway. Check both teams and the rack from inside. |
+| GLAZE-SAMPLES | Environment art · QA | Connect the [shelf](../../game/verification/arda-worlds/fifthnote/glaze/shelf.webp) to the blue diamond on the repaired bowl. Keep the white jar silhouette, samples and both collection orders intact. |
+| GLAZE-COURT | Environment art · Navigation | From the [curtains](../../game/verification/arda-worlds/fifthnote/glaze/yard.webp) tell the rescue story on the south wall. Keep the kiln stamp, return path, both patrols, cover and first-hit results. |
 | COALCLAY-GATE-COST | Rendering · QA | Repeat the gate replay with both build orders on target hardware. Time the same static draws with each sign isolated. Keep actor masks, shot clearance and recognisability at 1×. Report physical phone results separately. |
 | SALT-LIVE | Rendering · QA | Capture a cold room at full frame rate through the first loadout changes. Label the first visible frame separately from the equipment switch. Compare it with the [sampled Salt replay](../../game/verification/arda-worlds/detent/README.md) and check later attempts in the same room. Keep physical phone results separate. |
 | CLOUDBELL-DEVICE | Environment art · QA | Walk from the east arch toward the bell and back on a physical phone. Check whether the threshold and the tip communicate the turn at 1× and from a distance at 2×. Record the change when nearby floor leaves the zoomed view. Compare with the [matched photos](../../game/verification/arda-worlds/frond/index.html). |

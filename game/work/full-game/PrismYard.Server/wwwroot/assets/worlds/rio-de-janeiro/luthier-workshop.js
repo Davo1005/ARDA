@@ -1,3 +1,4 @@
+import {restBench} from "./rest-bench.js";
 import {box, face, mesh, instance} from "../../depot/geometry.js";
 import {buildInstruments,instrumentMaterials} from "./cavaquinhos.js";
 
@@ -136,9 +137,8 @@ export function furnishLuthierWorkshop(scene,map) {
   const beco=map.doors.find(d=>d.id==="luthier-beco-gate"),street=map.doors.find(d=>d.id==="luthier-cross-street");
   const party=map.blocks.find(b=>b.id==="choro-back"),laneWall=map.blocks.find(b=>b.id==="choro-lane-north");
   if(!room||!beco||!street||!party||!laneWall||walls.some(wall=>!wall))return scene;
-  const shell=buildWorkshop(walls,beco,street,party),instruments=buildInstruments(bench);
+  const shell=buildWorkshop(walls,beco,street,party),instruments=buildInstruments(bench),pickup=restBench(bench);
   for(const side of [-1,1])directionTile(shell,laneWall,side);
   return {...scene,materials:{...scene.materials,...finishes,...instrumentMaterials},
-    meshes:[...scene.meshes,shell,instruments],instances:[...scene.instances,instance(shell.id,0,0,0),instance(instruments.id,0,0,0)]};
+    meshes:[...scene.meshes,shell,instruments,pickup],instances:[...scene.instances,instance(shell.id,0,0,0),instance(instruments.id,0,0,0),instance(pickup.id,0,0,0)]};
 }
-
