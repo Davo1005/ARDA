@@ -1324,11 +1324,14 @@ Environment and QA used [translucent markers](../../game/verification/arda-world
 
 Rendering and gameplay QA restored both clear views in the [Opal comparison](../../game/verification/arda-worlds/prismline/index.html). At 640 × 360 the C6 view has 24 rival pixels at tick 389 and the A6 view has 34 at tick 235. Both mark assignments now pass all 160 clear edge controls. The shots at 388 and 390 remain blocked. All 24 worlds retain both routes and the WebGL captures match byte for byte before compression. See the [performance and sight checks](../../game/verification/arda-worlds/prismline/README.md).
 
+### OPAL-COST · Crossgrain Canvas replay
+
+Rendering and QA moved static camera triangles and projected corners into reusable buffers. The [eight-pose replay and 52 pairs](../../game/verification/arda-worlds/crossgrain/index.html) compare moving and parked cameras in both test orders. All 1,648 full-frame pairs preserve the colour and depth buffers, including the 24- and 34-pixel views. Rechecked both approaches on all 24 maps and all 3,456 opening races. [Measurements and limits](../../game/verification/arda-worlds/crossgrain/README.md).
+
 ## Next in line
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| OPAL-COST | Rendering · Performance QA | Reduce the moving Canvas cost in [the eight-pose replay](../../game/verification/arda-worlds/prismline/canvas.json). Time projection, shading, extra depth and resolve separately. Compare alternating builds in isolation at both sizes. Keep the 24 and 34 recovered pixels, the original centre depths, all peripheral pixels and the 90 × 90 focus at 640. Recheck cached cameras and all 48 crossings. |
 | OPAL-BLOCKED | Gameplay QA · Rendering | Isolate the one WebGL-only pixel from C4 opposite A4 at BA tick 342 and the ten older blocked controls in [the sight report](../../game/verification/arda-worlds/prismline/motion/prismline-sight.json). Compare body, equipment, light and shadow separately before any adjustment. Keep every original blocked shot. |
 | OPAL-HANDSET | Rendering · QA | Test [the two markers](../../game/verification/arda-worlds/kitewire/index.html#controls) on a physical phone at 37 m, then approach the posts. Record colour identification separately from hole counting. Verify the portrait controls and reduced motion. |
 | LIFT-LANTERN-DEVICE | Rendering · QA | On a physical handset, check whether the new stripes communicate the 44 cm footprint. Use [ticks 28 and 36–39](../../game/verification/arda-worlds/wickglass/README.md) and test the 1,799 outer contacts separately from A3. Keep all four interceptions and revisit the reverse clinic timing. |

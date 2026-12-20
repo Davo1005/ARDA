@@ -44,4 +44,24 @@ for(const [width,height] of [[640,360],[360,204],[319,567],[1,1],[640,360]]){
   render();
   assert.ok(sw.depth.every(v=>!v) && sw.pixels.every(v=>!v));
 }
-console.log("PASS independent depths, wall order, sky alpha, transparent faces, peripheral rays, resize and cache");
+// A large projected effect can outgrow a small triangle buffer. The next face
+// must only read its own vertices, even when the near plane clips an edge.
+Object.assign(ctx.canvas,{width:64,height:64});
+const ring=Array.from({length:20},(_,i)=>{
+  const theta=i*Math.PI/10;
+  return [20*Math.cos(theta),20*Math.sin(theta),2];
+});
+const face={points:ring,color:[7,91,125],opacity:1};
+const clipped={points:[[-1,-1,.02],[1,-1,1],[0,2,1]],color:[48,127,32],opacity:1};
+const snapshot=JSON.stringify([face,clipped]);
+render([clipped]);
+const expected=sw.depth.slice(),colours=sw.pixels.slice();
+assert.ok(expected.some(z=>z>0) && expected.every(z=>z<=1/.06+1e-5));
+render([face]);
+assert.deepEqual(bytes(32,32),[7,91,125,255]);
+assert.deepEqual(bytes(0,0),[0,0,0,0]);
+render([clipped]);
+assert.deepEqual(sw.depth,expected);
+assert.deepEqual(sw.pixels,colours);
+assert.equal(JSON.stringify([face,clipped]),snapshot);
+console.log("PASS independent depths, wall order, sky alpha, translucent faces, peripheral rays, resize, cache, clipping and large face reuse");

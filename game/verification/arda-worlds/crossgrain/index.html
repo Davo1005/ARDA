@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holding the sightline · ARDA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f0e6;color:#10343a;font:16px/1.5 system-ui,sans-serif;--ink:#102f34;--amber:#ffbd61;--mint:#88e8cf}
+header,footer{background:var(--ink);color:#fffaf0}
+.wrap{width:min(1050px,92%);margin:auto}
+a{color:inherit;text-underline-offset:4px}
+nav,footer .wrap,.row,.spread,.tabs,.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+nav,.spread,.controls{justify-content:space-between}
+nav{padding:16px 0;border-bottom:1px solid #487070;font-size:14px}
+nav b,small,label,output,.code{font:700 13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.055em}
+nav b,small{color:var(--mint)}
+nav strong{color:var(--amber);letter-spacing:.15em}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{line-height:1.01;letter-spacing:-.05em}
+h1{font-size:clamp(42px,6vw,74px);margin:12px 0 20px}
+h2{font-size:clamp(32px,4.8vw,50px);margin:10px 0 16px}
+p{max-width:62ch;margin:9px 0}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:5%;padding:38px 0}
+.panel{min-width:0;background:#173f45;border:1px solid #396166;border-radius:9px;padding:20px}
+select,button{min-height:44px;padding:7px 12px;font:inherit;font-weight:650;border-radius:5px;color:inherit;background:transparent;border:1px solid #789896;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:currentColor}
+select{background:#fffaf0;color:var(--ink)}
+:focus-visible{outline:3px solid #c75b28;outline-offset:3px}
+.tabs{gap:6px}button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.panel .spread{font-size:14px}
+.meter{height:13px;background:#102f34;margin-top:6px;border-radius:3px}
+.meter i{display:block;height:100%;border-radius:3px;background:var(--amber)}
+#bars > div:last-child .meter i{background:var(--mint)}
+.value{font:700 20px/1.2 ui-monospace,monospace}
+#bars{margin:17px 0;display:grid;gap:13px}
+.panel p,.sub{font-size:14px;color:#d2e5e3}
+main{padding:32px 0}
+label{color:#90532c}
+.controls{gap:10px;margin:18px 0 14px}
+.sel{display:flex;min-width:0;gap:7px;flex:1}
+.sel select{min-width:0;flex:1}
+.controls button{min-width:44px}
+#swap{background:var(--ink);color:#fff}
+img{display:block;width:100%;height:auto}
+figcaption{margin-top:10px;min-height:2.5em;font-size:15px}
+#detail{border-top:1px solid #a7b4a6;margin:26px 0 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border-bottom:1px solid #a7b4a6;padding:8px 4px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+footer .wrap{padding:19px 0;gap:18px;font-size:14px}
+@media(max-width:735px){.grid{grid-template-columns:1fr;gap:18px;padding:23px 0}.wrap{width:calc(100% - 28px)}nav,select,button{font-size:14px}.panel{padding:14px}.controls{display:grid;grid-template-columns:1fr auto}.sel{grid-column:1 / 3}.controls a{text-align:right}#bars{margin:14px 0}.value{font-size:17px}table{font-size:13px}.tabs{gap:4px}button,select{padding:7px 9px}}
+</style>
+<header>
+<div class="wrap">
+<nav><b><strong>ARDA</strong> / Crossgrain</b><div class="row"><a href="#atlas">Crossings</a><a href="#detail">Rendering</a><a href="README.md">Notes</a></div></nav>
+<div class="grid">
+<div>
+<small>Opal Viaduct / Canvas</small>
+<h1>Holding the sightline</h1>
+<p>Two screens leave less than a pixel of daylight. The rival still shows through the gap. As you turn, the renderer now reuses the same memory to draw thousands of triangles.</p>
+<p class="sub">Compare eight moving views with the same camera parked at the gap. The bars show time per frame. Shorter is faster.</p>
+</div>
+<div class="panel">
+<div class="spread"><div class="tabs"><button id="moving">Moving</button><button id="parked">Parked</button></div>
+<select id="resolution" aria-label="Resolution"><option>640 × 360</option><option>360 × 204</option></select></div>
+<div id="bars" aria-live="polite"></div>
+<div class="spread"><div class="tabs"><button id="median">Median</button><button id="p95">95th pct.</button></div><select id="order" aria-label="First build timed"><option>Old first</option><option>New first</option></select></div>
+<p id="reading"></p>
+</div>
+</div></div>
+</header>
+<main class="wrap">
+<section id="atlas">
+<label for="location">Field photographs / 52 pairs</label>
+<h2>Both sides of cover</h2>
+<p>Choose a sightline and swap ends. In each pair the left frame is Prismline and the right is Crossgrain. Every captured pixel matched before compression.</p>
+<div class="controls">
+<div class="sel"><button id="prev" aria-label="Previous view">←</button><select id="location"></select><button id="next" aria-label="Next view">→</button></div>
+<button id="swap">Swap ends</button><a id="large" target="_blank" rel="noopener">Open image</a>
+</div>
+<figure><img id="capture" alt=""><figcaption id="caption" aria-live="polite"></figcaption></figure>
+</section>
+<section class="grid" id="detail">
+<div><label id="size">At 640 × 360</label>
+<h2>Inside a turn</h2>
+<p>Watch the first row as you change resolution. It estimates the work of projecting the scene onto the screen. The renderer still tests three horizontal rays at each pixel around the reticle.</p>
+<p>These estimates use separate diagnostic runs. Small differences vary with load. The bars above use the published game without instrumentation.</p>
+</div>
+<table aria-label="Estimated milliseconds per frame"><thead><tr><th>Work</th><th>Old · ms</th><th>New · ms</th></tr></thead><tbody id="phases"></tbody></table>
+</section>
+</main>
+<footer><div class="wrap"><a href="canvas.json">Old first</a><a href="reverse.json">New first</a><a href="crossgrain-profile.json">Profile</a><a href="art/crossgrain.json">Frame data</a><a href="../prismline/index.html">Earlier visibility fix</a></div></footer>
+<script>
+const data={"pairs":[{"name":"Opal C6/A7 · 389","ends":[{"photo":"canvas-ab-c6a7-c6-aim-389-held.jpg","end":"From C6","support":24,"clue":"Both builds have the same open shot."},{"photo":"canvas-ab-c6a7-a7-aim-389-held.jpg","end":"From A7","support":42,"clue":"Both builds have the same open shot."}]},{"name":"Opal A6/C3 · 235","ends":[{"photo":"canvas-ab-c3a6-a6-aim-235-held.jpg","end":"From A6","support":34,"clue":"Both builds have the same open shot."},{"photo":"canvas-ab-c3a6-c3-aim-235-held.jpg","end":"From C3","support":73,"clue":"Both builds have the same open shot."}]},{"name":"Switchyard","ends":[{"photo":"canvas-sweep-depot-out.jpg","support":783,"clue":"Walk straight over the 0.8 m deck. Keep the red carriage on your left. The signal box is straight ahead.","end":"Outbound"},{"photo":"canvas-sweep-depot-back.jpg","support":923,"clue":"Walk straight over the 0.8 m deck. The tram crew taped over the scanner on your right. Follow the ramp to the signal box.","end":"Return"}]},{"name":"Parallax","ends":[{"photo":"canvas-sweep-observatory-out.jpg","support":728,"clue":"Walk straight over the 0.8 m deck. The patched aerial stands beyond the blue shelter. Keep the dish on your right.","end":"Outbound"},{"photo":"canvas-sweep-observatory-back.jpg","support":822,"clue":"Walk straight over the 0.8 m deck. Follow the snow fence toward the split in the ridge.","end":"Return"}]},{"name":"Breakwater","ends":[{"photo":"canvas-sweep-harbor-out.jpg","support":634,"clue":"Walk straight over the 0.8 m deck. The tug feeds the tank past the mooring posts. Look for the hose over the water.","end":"Outbound"},{"photo":"canvas-sweep-harbor-back.jpg","support":634,"clue":"Walk straight over the 0.8 m deck. The striped lighthouse marks the far side of the pilot landing.","end":"Return"}]},{"name":"Kiln Arcade","ends":[{"photo":"canvas-sweep-kiln-arcade-out.jpg","support":232,"clue":"Walk straight over the 1.15 m deck. Head toward the tall brick stack. The rescue screens are beside the red paving.","end":"Outbound"},{"photo":"canvas-sweep-kiln-arcade-back.jpg","support":232,"clue":"Walk straight over the 1.15 m deck. Keep the casting shed on your left and follow the red paving back.","end":"Return"}]},{"name":"Rain Gardens","ends":[{"photo":"canvas-sweep-rain-gardens-out.jpg","support":285,"clue":"Walk straight over the 1 m deck. Look for the three seed cases beside the nursery. The collector is above them.","end":"Outbound"},{"photo":"canvas-sweep-rain-gardens-back.jpg","support":274,"clue":"Walk straight over the 1 m deck. The row of pruned trees marks the outside of the wet garden.","end":"Return"}]},{"name":"Salt Archive","ends":[{"photo":"canvas-sweep-salt-archive-out.jpg","support":116,"clue":"Walk straight over the 1.25 m deck. Follow the sloping conveyor to the three salt bins. Watch the level strips.","end":"Outbound"},{"photo":"canvas-sweep-salt-archive-back.jpg","support":116,"clue":"Walk straight over the 1.25 m deck. The middle collector has lost half its panels. The crew salvaged them for the radio.","end":"Return"}]},{"name":"Tideglass Works","ends":[{"photo":"canvas-sweep-tideglass-works-out.jpg","support":20,"clue":"Walk straight over the 1.4 m deck. Look for the flag over the two sluice gates. One gate is jammed halfway up.","end":"Outbound"},{"photo":"canvas-sweep-tideglass-works-back.jpg","support":20,"clue":"Walk straight over the 1.4 m deck. Follow the rusted plates back past the pump shed.","end":"Return"}]},{"name":"Reedline Conservatory","ends":[{"photo":"canvas-sweep-reedline-conservatory-out.jpg","support":187,"clue":"Walk straight over the 1.15 m deck. Keep the low growing shed on your right. The nursery carts are across the yard.","end":"Outbound"},{"photo":"canvas-sweep-reedline-conservatory-back.jpg","support":187,"clue":"Walk straight over the 1.15 m deck. Three glass fans mark the seed house beyond the reeds.","end":"Return"}]},{"name":"Opal Viaduct","ends":[{"photo":"canvas-sweep-opal-viaduct-out.jpg","support":302,"clue":"Walk straight over the 1 m deck. Find the stranded rail car above the arches. A cable hangs from the broken span.","end":"Outbound"},{"photo":"canvas-sweep-opal-viaduct-back.jpg","support":302,"clue":"Walk straight over the 1 m deck. Use the tunnel mouth below the suspension cables to line up the return.","end":"Return"}]},{"name":"Cinder Library","ends":[{"photo":"canvas-sweep-cinder-library-out.jpg","support":119,"clue":"Walk straight over the 1.25 m deck. The patched mast leans over the copper dome of the manuscript vault.","end":"Outbound"},{"photo":"canvas-sweep-cinder-library-back.jpg","support":119,"clue":"Walk straight over the 1.25 m deck. The wheel over the bindery door marks the other end of the court.","end":"Return"}]},{"name":"Saffron Tideworks","ends":[{"photo":"canvas-sweep-saffron-tideworks-out.jpg","support":32,"clue":"Walk straight over the 1.4 m deck. Aim for the gap between the loading cranes. A cabin still hangs from the line.","end":"Outbound"},{"photo":"canvas-sweep-saffron-tideworks-back.jpg","support":32,"clue":"Walk straight over the 1.4 m deck. The brine wheel stands beside the clinic. The old channel still feeds it.","end":"Return"}]},{"name":"Cloudbell Conservatory","ends":[{"photo":"canvas-sweep-cloudbell-conservatory-out.jpg","support":184,"clue":"Walk straight over the 1.15 m deck. Look above the ridge. One of the three wind turbines is missing a blade.","end":"Outbound"},{"photo":"canvas-sweep-cloudbell-conservatory-back.jpg","support":184,"clue":"Walk straight over the 1.15 m deck. Keep the long greenhouse on your right and head back toward the garden.","end":"Return"}]},{"name":"Kestrel Cableway","ends":[{"photo":"canvas-sweep-kestrel-cableway-out.jpg","support":354,"clue":"Walk straight over the 1 m deck. Follow the overhead cable toward the station and its dark gate.","end":"Outbound"},{"photo":"canvas-sweep-kestrel-cableway-back.jpg","support":395,"clue":"Walk straight over the 1 m deck. The cable rises between the pines to the old rock face.","end":"Return"}]},{"name":"Spindle Quay","ends":[{"photo":"canvas-sweep-cape-town-out.jpg","support":125,"clue":"Walk straight over the 1.25 m deck. The timber ramp faces the sail loft. The water crew left the passage open.","end":"Outbound"},{"photo":"canvas-sweep-cape-town-back.jpg","support":125,"clue":"Walk straight over the 1.25 m deck. The patrol hull is still in its repair cradle. Look for the red light on the mast.","end":"Return"}]},{"name":"Coalclay","ends":[{"photo":"canvas-sweep-gyumri-out.jpg","support":44,"clue":"Walk straight over the 1.4 m deck. From the east ramp, follow the gold bowl above the twin windows. The potters left a flame in the glaze.","end":"Outbound"},{"photo":"canvas-sweep-gyumri-back.jpg","support":36,"clue":"Walk straight over the 1.4 m deck. Face the three shuttered kilns. The blue lines break above the middle door where the AI took the power.","end":"Return"}]},{"name":"Cerulean Lift","ends":[{"photo":"canvas-sweep-lisbon-out.jpg","support":302,"clue":"Walk straight over the 1.15 m deck. The tiled edge of the market leads out toward the water.","end":"Outbound"},{"photo":"canvas-sweep-lisbon-back.jpg","support":292,"clue":"Walk straight over the 1.15 m deck. Follow the diamond pattern into the lane beneath the clock tower.","end":"Return"}]},{"name":"Dyer’s Cut","ends":[{"photo":"canvas-sweep-marrakesh-out.jpg","support":667,"clue":"Walk straight over the 1 m deck. The heron marks the dyers’ hidden water supply.","end":"Outbound"},{"photo":"canvas-sweep-marrakesh-back.jpg","support":832,"clue":"Walk straight over the 1 m deck. The water meter faces the old pottery. Machines control both tanks.","end":"Return"}]},{"name":"Ink Junction","ends":[{"photo":"canvas-sweep-melbourne-out.jpg","support":114,"clue":"Walk straight over the 1.25 m deck. Follow the brick cutting to the two amber chevrons.","end":"Outbound"},{"photo":"canvas-sweep-melbourne-back.jpg","support":114,"clue":"Walk straight over the 1.25 m deck. The clock above the brick wall marks the return to the tram stop.","end":"Return"}]},{"name":"Frostwheel","ends":[{"photo":"canvas-sweep-montreal-out.jpg","support":50,"clue":"Walk straight over the 1.4 m deck. Keep the high brick wall on your left. The loading shed closes off the far end.","end":"Outbound"},{"photo":"canvas-sweep-montreal-back.jpg","support":54,"clue":"Walk straight over the 1.4 m deck. The covered market and its wheel mark the end of the brick lane.","end":"Return"}]},{"name":"Resonance","ends":[{"photo":"canvas-sweep-rio-de-janeiro-out.jpg","support":463,"clue":"Walk straight over the 1.1 m deck. The charge bank stands between the palm trees. The clinic is beyond it.","end":"Outbound"},{"photo":"canvas-sweep-rio-de-janeiro-back.jpg","support":521,"clue":"Walk straight over the 1.1 m deck. Follow the railing past the benches toward the machine tower.","end":"Return"}]},{"name":"Glaze Circuit","ends":[{"photo":"canvas-sweep-seoul-out.jpg","support":452,"clue":"Walk straight over the 1 m deck. Look for the three tiers of glowing kiln windows beyond the end of the wall.","end":"Outbound"},{"photo":"canvas-sweep-seoul-back.jpg","support":452,"clue":"Walk straight over the 1 m deck. Head back along the cream wall, with the dark hillside ahead.","end":"Return"}]},{"name":"Rime Ferry","ends":[{"photo":"canvas-sweep-stockholm-out.jpg","support":368,"clue":"Walk straight over the 1.1 m deck. Walk toward the striped post. The timber landing follows the water.","end":"Outbound"},{"photo":"canvas-sweep-stockholm-back.jpg","support":368,"clue":"Walk straight over the 1.1 m deck. Look for the gap between the two waterfront storehouses.","end":"Return"}]},{"name":"Coil Market","ends":[{"photo":"canvas-sweep-tokyo-out.jpg","support":364,"clue":"Walk straight over the 1.1 m deck. The vending machine stands beside the support for the overhead rail.","end":"Outbound"},{"photo":"canvas-sweep-tokyo-back.jpg","support":358,"clue":"Walk straight over the 1.1 m deck. Follow the underside of the track toward the two machines beside the market.","end":"Return"}]},{"name":"Rosevault","ends":[{"photo":"canvas-sweep-yerevan-out.jpg","support":274,"clue":"Walk straight over the 1.15 m deck. Walk under the clock. The luggage is stacked by the arches beside the ramp.","end":"Outbound"},{"photo":"canvas-sweep-yerevan-back.jpg","support":287,"clue":"Walk straight over the 1.15 m deck. The porter’s cart is beside the entrance. Keep the arches on your right.","end":"Return"}]}],"runs":[[{"before":{"moving":{"median":72.25,"p95":116.5,"frames":192},"parked":{"median":5.2,"p95":9.1,"frames":192}},"after":{"moving":{"median":44.4,"p95":97.3,"frames":192},"parked":{"median":4.75,"p95":7.4,"frames":192}}},{"before":{"moving":{"median":28.85,"p95":66.6,"frames":192},"parked":{"median":1.5,"p95":2,"frames":192}},"after":{"moving":{"median":18.45,"p95":53.8,"frames":192},"parked":{"median":1.3,"p95":2,"frames":192}}}],[{"before":{"moving":{"median":58.05,"p95":116.5,"frames":192},"parked":{"median":4.7,"p95":9.6,"frames":192}},"after":{"moving":{"median":40.6,"p95":96,"frames":192},"parked":{"median":1.75,"p95":6.9,"frames":192}}},{"before":{"moving":{"median":49.4,"p95":76.3,"frames":192},"parked":{"median":2.55,"p95":6.9,"frames":192}},"after":{"moving":{"median":20.75,"p95":51.9,"frames":192},"parked":{"median":2.9,"p95":5.8,"frames":192}}}]],"profiles":[{"before":{"polygonProjection":4.131,"scanEdges":4.481,"centreDepth":6.95,"extraDepth":1.406,"materialShading":7.594,"resolve":0.1188},"after":{"polygonProjection":0.969,"scanEdges":3.275,"centreDepth":6.888,"extraDepth":1.119,"materialShading":7.225,"resolve":0.1031}},{"before":{"polygonProjection":4.55,"scanEdges":2.181,"centreDepth":3.388,"extraDepth":0.737,"materialShading":2.45,"resolve":0.0375},"after":{"polygonProjection":1.05,"scanEdges":1.762,"centreDepth":2.988,"extraDepth":0.6,"materialShading":2.662,"resolve":0.0531}}]};
+const $=id=>document.getElementById(id);
+let motion='moving',stat='median',side=0;
+function draw(){
+ const ix=$('resolution').selectedIndex,r=data.runs[$('order').selectedIndex][ix],a=r.before[motion],b=r.after[motion],p=data.profiles[ix];
+ for(const k of ['moving','parked','median','p95'])$(k).setAttribute('aria-pressed',k===motion||k===stat);
+ const val=[a[stat],b[stat]],high=Math.max(...val);
+ $('bars').replaceChildren();
+ val.forEach((v,i)=>{
+   const row=document.createElement('div');
+   row.innerHTML='<div class="spread"><span>'+(i?'Crossgrain':'Prismline')+'</span><span class="value">'+v.toFixed(2)+' ms</span></div><div class="meter"><i style="width:'+(100*v/high)+'%"></i></div>';
+   $('bars').append(row);
+ });
+ const diff=val[1]-val[0];
+ const result=diff===0?'Same time':Math.abs(diff).toFixed(2)+' ms '+(diff<0?'less':'more')+' per frame';
+ $('reading').textContent=result+' · '+a.frames+' frames per build, alternating order.';
+ $('size').textContent='At '+$('resolution').value;
+ $('phases').replaceChildren();
+ for(const [k,title] of Object.entries({polygonProjection:'Project faces',scanEdges:'Find edges',centreDepth:'Centre depth',extraDepth:'Extra rays',materialShading:'Surface shading',resolve:'Blend samples'})){
+  const tr=document.createElement('tr');
+  for(const txt of [title,p.before[k].toFixed(3),p.after[k].toFixed(3)]){
+    const td=document.createElement('td');td.textContent=txt;tr.append(td);
+  }
+  $('phases').append(tr);
+ }
+}
+function picture(){
+ const place=data.pairs[$('location').selectedIndex],shot=place.ends[side];
+ const img=$('capture');
+ img.alt=place.name+' · '+shot.end+' · old and new frames';
+ $('large').href=img.src='art/'+shot.photo;
+ $('caption').textContent=place.name+' · '+shot.end+' · '+shot.support+' rival pixels in each frame. '+shot.clue;
+}
+for(const k of ['moving','parked'])$(k).onclick=()=>{motion=k;draw()};
+for(const k of ['median','p95'])$(k).onclick=()=>{stat=k;draw()};
+$('resolution').onchange=$('order').onchange=draw;
+for(const p of data.pairs)$('location').add(new Option(p.name));
+$('location').onchange=picture;
+$('swap').onclick=()=>{side=1-side;picture()};
+for(const [id,n] of [['prev',-1],['next',1]])$(id).onclick=()=>{
+ const s=$('location');s.selectedIndex=(s.selectedIndex+n+s.length)%s.length;picture();
+};
+draw();picture();
+</script>
+</html>

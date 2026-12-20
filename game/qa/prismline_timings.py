@@ -30,7 +30,7 @@ PREPARE = """({width,height,poses})=>{
   return {width,height,focus:sw.focus||null,depthSamples:sw.depth.length};
 }"""
 
-AUDIT = """async ({poses,focus})=>{
+AUDIT = """async ({poses,focus,sameFocus})=>{
   // Compare the central rays before and after, then verify every colour channel
   // outside the extra sampling area. Repeat each render with a warm static cache.
   const sw=view.software;
@@ -50,7 +50,14 @@ AUDIT = """async ({poses,focus})=>{
     const n=sw.w*sw.h;
     const outside=sw.pixels.slice(0,n);
     for(let y=focus.top;y<focus.bottom;y++)outside.fill(0,y*sw.w+focus.left,y*sw.w+focus.right);
-    checks.push({centreDepth:await hash(sw.depth.subarray(0,n)),outside:await hash(outside)});
+    const row={centreDepth:await hash(sw.depth.subarray(0,n)),outside:await hash(outside)};
+    if(sameFocus){
+      row.fullDepth=await hash(sw.depth);
+      row.fullColour=cold;
+      row.staticDepth=await hash(sw.staticDepth);
+      row.staticColour=await hash(sw.staticPixels);
+    }
+    checks.push(row);
   }
   return checks;
 }"""
@@ -62,7 +69,7 @@ def profile(samples):
                 ms=[round(t, 3) for t in samples])
 
 
-def measure(browser, urls, poses, size, rounds):
+def measure(browser, urls, poses, size, rounds, same_focus=False, reverse=False):
     pages = {}
     reports = {}
     keys = ('before', 'after')
@@ -76,13 +83,18 @@ def measure(browser, urls, poses, size, rounds):
     a, b = reports.values()
     assert a['revision'] == b['revision'] and a['sha256'] != b['sha256']
     focus = b['focus']
-    assert not a['focus'] and b['depthSamples'] == a['depthSamples'] + 2 * focus['width']**2
-    checks = [page.evaluate(AUDIT, dict(poses=poses, focus=focus)) for page in pages.values()]
-    assert checks[0] == checks[1], 'Original depth or peripheral colour changed'
+    if same_focus:
+        assert a['focus'] == focus and focus['width'] == round(min(size)/4)
+        assert a['depthSamples'] == b['depthSamples'] == size[0]*size[1] + 2*focus['width']**2
+    else:
+        assert not a['focus'] and b['depthSamples'] == a['depthSamples'] + 2 * focus['width']**2
+    checks = [page.evaluate(AUDIT, dict(poses=poses, focus=focus, sameFocus=same_focus))
+              for page in pages.values()]
+    assert checks[0] == checks[1], 'Colour or depth changed on a controlled ray'
     for mode, parked in [('moving', False), ('parked', True)]:
         times = {name: [] for name in keys}
         for i in range(rounds):
-            for name in (keys if i % 2 == 0 else keys[::-1]):
+            for name in (keys if i % 2 == int(reverse) else keys[::-1]):
                 page = pages[name]
                 page.bring_to_front()
                 page.evaluate('parked=>bench(4,parked)', parked)
@@ -101,6 +113,9 @@ def main():
     parser.add_argument("after")
     parser.add_argument("output", type=Path)
     parser.add_argument("--rounds", type=int, default=6)
+    parser.add_argument("--same-focus", action="store_true",
+                        help="Require identical coverage, all depth samples and all software colour buffers.")
+    parser.add_argument("--reverse", action="store_true", help="Time the new build first in odd rounds.")
     args = parser.parse_args()
     assert args.rounds >= 2 and args.rounds % 2 == 0
     poses = controls()['poses']
@@ -110,7 +125,9 @@ def main():
     with sync_playwright() as pw, pw.chromium.launch(channel="chrome", args=["--mute-audio"]) as browser:
         report = dict(browser=browser.version, keys=keys, parked=keys[1], rounds=args.rounds,
                       units="ms of synchronous ArenaView.render, excludes display presentation",
-                      sizes=[measure(browser, urls, [poses[k] for k in keys], size, args.rounds)
+                      sameFocus=args.same_focus, first="after" if args.reverse else "before",
+                      sizes=[measure(browser, urls, [poses[k] for k in keys], size, args.rounds,
+                                     args.same_focus, args.reverse)
                              for size in ((640, 360), (360, 204))])
     args.output.write_text(json.dumps(report, indent=2) + '\n', encoding="utf-8")
 

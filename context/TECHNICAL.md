@@ -27,6 +27,37 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Crossgrain checks
+
+Use the [two-build setup](#pinwheel-checks) with Prismline (`7baf421d`) in `.local-check/old` and Crossgrain in `.local-check/review`, with separate scratch databases. Follow the [Prismline prerequisites](#prismline-checks). Start each publication on the appropriate local port. Use a fresh output folder.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/crossgrain-review'
+New-Item -ItemType Directory $report | Out-Null
+node game/qa/prismline_coverage.mjs
+python -B -X utf8 game/qa/crossgrain_art.py $old $new "$report/art"
+python -B -X utf8 game/qa/crossgrain_visibility.py $old $new "$report/visibility"
+python -B -X utf8 game/qa/crossgrain_profile.py $old $new "$report/crossgrain-profile.json" --rounds 4
+python -B -X utf8 game/qa/crossgrain_gallery_check.py game/verification/arda-worlds/crossgrain
+```
+
+For the independent ray check, run the following command for each publication with `3` samples. The older Prismline comparison expected one ray on its earlier baseline. Both of these builds use three.
+
+```powershell
+node game/qa/ParallaxArrivals/prismline.mjs .local-check/review game/verification/arda-worlds/rivetline/motion/edge-poses.json.gz 3
+```
+
+Once other game checks finish, run both comparisons sequentially. The order alternates in each run. The second starts with Crossgrain. The same-focus option requires all software colours and depths, including both side samples and the cached static scene, to match. Benchmark a fresh publication for each build. Check the [recorded renderer digests](../game/verification/arda-worlds/crossgrain/canvas.json) because Opal retains its archived map identity.
+
+```powershell
+python -B -X utf8 game/qa/prismline_timings.py $old $new "$report/canvas.json" --rounds 8 --same-focus
+python -B -X utf8 game/qa/prismline_timings.py $old $new "$report/reverse.json" --rounds 8 --same-focus --reverse
+```
+
+The [gallery](../game/verification/arda-worlds/crossgrain/index.html) switches between the two timings, both resolutions, moving and parked cameras, and the median and 95th percentile. The [report](../game/verification/arda-worlds/crossgrain/README.md) distinguishes screen comparisons, software depth and the separate single-sample WebGL depth replay.
+
 ### Prismline checks
 
 For a quick check with Node alone, run `node game/qa/prismline_coverage.mjs` from the repository root. It exercises a synthetic opening across landscape and portrait sizes, opaque and translucent surfaces, sky alpha, resize and cache reuse.

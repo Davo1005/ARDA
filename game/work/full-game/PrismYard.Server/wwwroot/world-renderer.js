@@ -553,6 +553,10 @@ export class SoftwareWorld {
     this.exposure=geometry.exposure;
     this.finishes=new Map();
     for(const batch of geometry.batches)if(batch.finish)this.finishes.set(batch,batch.finish.tile);
+    // Projection is synchronous. Reuse one camera triangle and one flat
+    // buffer for the projected corners of each convex face.
+    this.triangle=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
+    this.projected=new Float64Array(5*8);
     this.faceMaterials=[];
     this.orientations=[];
     // Test a run of nearby faces against the frustum before projecting its vertices.
@@ -597,8 +601,10 @@ export class SoftwareWorld {
 
   polygon(points,color,opacity=1,material=null) {
     const near=.06;
-    if(points.every(p=>p[2]<near))return;
-    if(points.some(p=>p[2]<near)){
+    let behind=0;
+    for(let i=0;i<points.length;i++)if(points[i][2]<near)behind++;
+    if(behind===points.length)return;
+    if(behind){
       const clipped=[];
       let a=points[points.length-1];
       for(const b of points){
@@ -614,21 +620,28 @@ export class SoftwareWorld {
       points=clipped;
     }
     let ymin=Infinity,ymax=-Infinity,xmin=Infinity,xmax=-Infinity;
-    const screen=points.map(([x,y,z,u,v])=>{
-      const d=1/z,px=this.w*.5+x*this.f*d,py=this.h*.5-y*this.f*d;
+    // Keep double precision for intersections that fall on sample boundaries.
+    const length=points.length*5;
+    if(this.projected.length<length)this.projected=new Float64Array(length);
+    const screen=this.projected;
+    for(let n=0,i=0;n<points.length;n++,i+=5){
+      const point=points[n],d=1/point[2],px=this.w*.5+point[0]*this.f*d,py=this.h*.5-point[1]*this.f*d;
       ymin=Math.min(ymin,py);ymax=Math.max(ymax,py);xmin=Math.min(xmin,px);xmax=Math.max(xmax,px);
-      return material ? [px,py,d,u*d,v*d] : [px,py,d];
-    });
+      screen[i]=px;screen[i+1]=py;screen[i+2]=d;
+      if(material){screen[i+3]=point[3]*d;screen[i+4]=point[4]*d;}
+    }
     if(xmax<=0||xmin>=this.w)return;
     const end=Math.min(this.h,Math.ceil(ymax-.5));
     for(let y=Math.max(0,Math.ceil(ymin-.5));y<end;y++){
       const line=y+.5;
       let left=Infinity,right=-Infinity,dl=0,dr=0,ul=0,ur=0,vl=0,vr=0;
-      let a=screen[screen.length-1];
-      for(const b of screen){
-        if((a[1]<=line)!==(b[1]<=line)){
-          const t=(line-a[1])/(b[1]-a[1]),x=a[0]+t*(b[0]-a[0]),d=a[2]+t*(b[2]-a[2]);
-          const u=material?a[3]+t*(b[3]-a[3]):0, v=material?a[4]+t*(b[4]-a[4]):0;
+      let a=length-5;
+      for(let b=0;b<length;b+=5){
+        if((screen[a+1]<=line)!==(screen[b+1]<=line)){
+          const t=(line-screen[a+1])/(screen[b+1]-screen[a+1]);
+          const x=screen[a]+t*(screen[b]-screen[a]),d=screen[a+2]+t*(screen[b+2]-screen[a+2]);
+          const u=material?screen[a+3]+t*(screen[b+3]-screen[a+3]):0;
+          const v=material?screen[a+4]+t*(screen[b+4]-screen[a+4]):0;
           if(x<left){left=x;dl=d;ul=u;vl=v;}
           if(x>right){right=x;dr=d;ur=u;vr=v;}
         }
@@ -783,10 +796,16 @@ export class SoftwareWorld {
           const ya=data[i+1]-eye,yb=data[i+9]-eye,yc=data[i+17]-eye;
           if((ya>za*tanY && yb>zb*tanY && yc>zc*tanY) ||
             (ya<-za*tanY && yb<-zb*tanY && yc<-zc*tanY))continue;
-          const points=[[xa,ya,za],[xb,yb,zb],[xc,yc,zc]];
-          if(!finish){this.polygon(points,this.colors[i/24]);continue;}
-          for(let j=0;j<3;j++)points[j].push(data[i+j*8+6],data[i+j*8+7]);
-          this.polygon(points,this.colors[i/24],1,this.faceMaterials[i/24]);
+          const points=this.triangle,a=points[0],b=points[1],c=points[2];
+          a[0]=xa;a[1]=ya;a[2]=za;
+          b[0]=xb;b[1]=yb;b[2]=zb;
+          c[0]=xc;c[1]=yc;c[2]=zc;
+          if(finish){
+            a[3]=data[i+6];a[4]=data[i+7];
+            b[3]=data[i+14];b[4]=data[i+15];
+            c[3]=data[i+22];c[4]=data[i+23];
+          }
+          this.polygon(points,this.colors[i/24],1,finish?this.faceMaterials[i/24]:null);
         }
       }
       this.staticDepth.set(this.depth);this.staticPixels.set(this.pixels);this.cameraKey=cameraKey;

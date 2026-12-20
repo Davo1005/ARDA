@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Crossgrain · Projecting the same view
+
+Reuse the static camera triangle and a double-precision projection buffer per software renderer. Clip near faces before projecting. Use the current vertex count when reading the buffer, even after a larger face. Preserve all three samples around the reticle, material interpolation, actor masks and WebGL output. [Compare the camera timings](../game/verification/arda-worlds/crossgrain/index.html) at each resolution, including cached views. The secondary profiler estimates where time goes. Use the uninstrumented game for frame times.
+
+For the [remaining blocked views](../game/verification/arda-worlds/prismline/motion/prismline-sight.json), first distinguish visible geometry from equipment, shadow, translucent light and pixel coverage. Preserve the signed shot results. Only adjust a surface if a confirmed geometry or presentation issue warrants a change.
+
 ### Prismline · Between the screens
 
 [Two clear views](../game/verification/arda-worlds/prismline/index.html) disappear in Canvas when the opening falls between pixel centres. Sample to either side of each centre in a square around the reticle. Each sample must clear its own depth test through cover, equipment and the rival. Retain the central depth, the original scene and all server shot results. Keep the peripheral view at the original cost per pixel. Future optimisations must retain the [per-eye reference](../game/verification/arda-worlds/prismline/art/support.json.gz).
