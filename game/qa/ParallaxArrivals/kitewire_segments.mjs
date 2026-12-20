@@ -55,10 +55,20 @@ function clipped(p,q,box){
   return [near,far].map(t=>p.map((v,i)=>+(v+t*(q[i]-v)).toFixed(9)));
 }
 
+let projection,edgeAudit;
+if(process.argv[4]==="--rivetline"){
+  const survey=await import("./rivetline_segments.mjs");
+  const {surveyLights}=await import(new URL("worlds/opal-viaduct/rivetline.js",root));
+  projection=survey.projectionIndex(surveyLights);
+  projection.sha256=digest(surveyLights);
+  edgeAudit=survey.edgeAudit;
+}
+
 function sweep(held){
   const torso=([x,,z,,y])=>[x,y,z];
   const stats={segments:0,clear:0,reportedStaticOnClear:0,clearMeshes:{},clearOnCues:0,clearOnStation:0,
     staticStops:0,emptyStops:0,stampContacts:0,stationContacts:0};
+  if(projection)stats.rivetline={painted:0,projected:0,clearPainted:0,clearProjected:0,stopsWithLightOnly:0,stopsWithNeither:0,controls:[]};
   const onClear=createHash("sha256");
   const issues=[],outer=[],byBlock={};
   const inspected=[];
@@ -70,6 +80,26 @@ function sweep(held){
       const p=torso(c[held?Math.min(t,row.cyanDeckTick):t]),q=torso(a[held?Math.min(t,row.amberDeckTick):t]);
       const hits=cast(p,q),ids=new Set(hits.map(h=>h[0]));
       const clear=windows.some(([a,b])=>a<=t&&t<=b);
+      if(projection){
+        const s=stats.rivetline;
+        const metal=ids.has("rivetline-trim");
+        const crossed=projection.cast(p,q),light=crossed.length>0;
+        if(row.cyan===6&&row.amber===7&&t>=388&&t<=390){
+          const projected=[...new Set(crossed.map(([,i])=>projection.model.faces[i].rivet))];
+          s.controls.push({label,t,clear,staticMeshes:[...ids],projected});
+        }
+        if(metal)s.painted++;
+        if(light)s.projected++;
+        if(clear&&metal)s.clearPainted++;
+        if(clear&&light){
+          s.clearProjected++;
+          if(issues.length<12)issues.push([label,t,"light"]);
+        }
+        if(!clear&&!ids.size){
+          if(light)s.stopsWithLightOnly++;
+          else s.stopsWithNeither++;
+        }
+      }
       stats.segments++;
       if(ids.has(stamp))stats.stampContacts++;
       if(ids.has(art))stats.stationContacts++;
@@ -111,4 +141,9 @@ const station=scene.meshes.find(m=>m.id===art);
 const summary={triangles:count,posts:[28,29,30].map(post),station:station?
   {faces:station.faces.length,decoration:!!station.decoration,sha256:digest(station)}:null,
   moving:sweep(false),held:sweep(true)};
+if(projection){
+  const archive=JSON.parse(readFileSync(process.argv[5],"utf8"));
+  summary.survey=edgeAudit(scene,solids,cast,tracks,contacts,archive,projection);
+  summary.survey.projectedSha256=projection.sha256;
+}
 console.log(JSON.stringify(summary));

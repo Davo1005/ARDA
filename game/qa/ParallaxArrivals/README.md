@@ -474,3 +474,17 @@ python -B -X utf8 game/qa/ParallaxArrivals/kitewire.py .local-check/wickglass-fi
 The command replays all 128 assignments twice to check moving and held sight lines, loads the new guide on both builds and checks four local rooms on each. Add `--summarize` to reuse completed captures and repeat the geometry checks. The output directory’s `sealed` folder includes the navigation summary and `opal-edges.json`, the entry and exit points of blocked lines with no static triangle contact.
 
 Each guide state includes a 0.2 m forward step. The room controls replay C8/A8, C8/A3 and C6/A7 from signed input, checking the actual damage recipient on both marks. Each probe is repeated in a duel, a full room and a room with one parked bystander absent. The contact and recipient files distinguish where a runner was aiming from which body actually took the hit. Renderer timing, antialiasing and visible pixels need separate camera tests.
+
+### Opal Viaduct · Rivetline
+
+Use the same tools and the two publications for this comparison.
+
+```powershell
+python -B -X utf8 game/qa/ParallaxArrivals/kitewire.py .local-check/kitewire-final .local-check/rivetline .local-check/rivetline-nav --rivetline
+```
+
+The extra checks replay all 135 [Kitewire corner crossings](../../verification/arda-worlds/kitewire/native/opal-edges.json), including the tick before and after each, in a duel and a full room. The two shot directions supply 1,196 additional probes at 299 distinct assignment and tick combinations. Neighboring windows can share a tick. The existing guide and its 828 shots also run on both builds.
+
+In `sealed/rivetline-navigation.json`, compare the moving and held counts for each cover. The static sweep includes painted trim. All 135 original blocked segments still miss the opaque scene. A second index checks the translucent `surveyLights` quads alone. Each of those 135 lines must cross a light on the same cover. Neither the trim nor the lights may cross an open shot. The compact `rivetline-edges.json` preserves the physical entry and exit points and the first light contact from each end. A positive inset measures travel along the torso line after entering the original collision volume. Camera tests measure visible pixels separately.
+
+Append `--summarize` to reuse the native captures and reload the published triangles. Run from the checkout root so the reference file is available.

@@ -2,6 +2,12 @@ using System.IO.Compression;
 using System.Text.Json;
 using PrismYard.Server;
 
+if (args is ["--opal-edges", var edgeBuild, var reference, var edgeFile])
+{
+    await OpeningRaces.OpalEdges(edgeBuild, reference, edgeFile);
+    return;
+}
+
 if (args is ["--opal-guide", var opal, var guideFile, var opalReport])
 {
     await OpeningRaces.GateWalk(opal, guideFile, opalReport);

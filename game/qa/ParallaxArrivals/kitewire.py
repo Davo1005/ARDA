@@ -8,9 +8,10 @@ import sys
 
 from run import certify, check, digest, read
 from trim_navigation import QA, file_hash, room_summary, run
+from rivetline import REFERENCE, coverage, verify_edges
 
 
-def capture(builds, output):
+def capture(builds, output, rivetline=False):
     sealed = output / "sealed"
     runner = output / "runner"
     checker = "BotNavigationChecks.dll"
@@ -22,6 +23,9 @@ def capture(builds, output):
         run(sys.executable, "-B", QA / "run.py", phase, pub, output, label, "--world", "opal")
         run("dotnet", output / f"bin-{phase}" / checker, "--opal-guide", pub,
             output / "story.json", sealed / f"{phase}-opal-story.json")
+        if rivetline:
+            run("dotnet", output / f"bin-{phase}" / checker, "--opal-edges", pub, REFERENCE,
+                sealed / f"{phase}-opal-edges.json")
         shutil.copyfile(pub / "PrismYard.Server.dll", runner / "PrismYard.Server.dll")
         name = "before-opal-rooms.json" if phase == "before" else "opal-rooms.json"
         run("dotnet", runner / checker, "--opal-encounters", pub, sealed / name)
@@ -114,10 +118,13 @@ def story(output, phase, server, revision):
                            output / "sealed", phase, data["shots"])
 
 
-def static_segments(output, phase, pub):
-    data = json.loads(subprocess.check_output(["node", QA / "kitewire_segments.mjs",
-                                               pub, output / "sealed" / f"{phase}-opal"]))
-    check(bool(data["station"]) == (phase == "after"), "station display")
+def static_segments(output, phase, pub, rivetline=False):
+    candidate = rivetline and phase == "after"
+    command = ["node", QA / "kitewire_segments.mjs", pub, output / "sealed" / f"{phase}-opal"]
+    if candidate:
+        command.extend(["--rivetline", REFERENCE])
+    data = json.loads(subprocess.check_output(command))
+    check(bool(data["station"]) == (phase == "after" or rivetline), "station display")
     if data["station"]:
         check(data["station"]["decoration"], "station is decoration")
     for name in ("moving", "held"):
@@ -125,12 +132,20 @@ def static_segments(output, phase, pub):
         check(table["segments"] == 141594 and table["clear"] == 86116 and table["staticStops"] == 55478,
               name + " native windows")
         check(not table["reportedStaticOnClear"] and not table["issues"], name + " static triangles")
+        if candidate:
+            audit = table["rivetline"]
+            check(audit["stopsWithLightOnly"] == 135 and not any(audit[k] for k in (
+                "clearPainted", "clearProjected", "stopsWithNeither")), name + " projected survey")
+            check(len(audit["controls"]) == 6 and all(
+                (r["clear"], r["staticMeshes"], r["projected"]) == {
+                    388: (False, [], [26]), 389: (True, [], []), 390: (False, ["frontline-screen-5"], [30])
+                }[r["t"]] for r in audit["controls"]), name + " one-tick opening")
         check(table["emptyStops"] == 135 and table["byBlock"] ==
               {"23": 40, "25": 16, "26": 2, "27": 69, "28": 2, "30": 6}, name + " unchanged corners")
     return data
 
 
-def summarize(builds, output):
+def summarize(builds, output, rivetline=False):
     sealed = output / "sealed"
     run("node", QA / "KitewireGuide.mjs", builds[1][2] / "wwwroot", output / "current.json")
     check(file_hash(output / "current.json") == file_hash(output / "story.json"), "published guide")
@@ -143,7 +158,9 @@ def summarize(builds, output):
         rooms = "before-opal-rooms.json" if phase == "before" else "opal-rooms.json"
         observations = room_summary(read(sealed / rooms), pub, revision, server)
         routes, shots = story(output, phase, server, revision)
-        geometry = static_segments(output, phase, pub)
+        geometry = static_segments(output, phase, pub, rivetline)
+        if rivetline:
+            geometry["edgeShots"] = verify_edges(sealed, phase, server, revision)
         reports.append(dict(release=label, revision=revision, serverSha256=server,
                             layoutSha256=visits["layoutSha256"], rooms=observations, geometry=geometry))
         if phase == "before":
@@ -156,17 +173,22 @@ def summarize(builds, output):
     for old, new in allocations:
         check(old["index"] == new["index"] and all(abs(old[k] - new[k]) < 1e-9 for k in ("westX", "eastX")),
               "retained post bounds")
-    residuals = dict(
-        fields=["pair and marks", "tick", "block crossings"],
-        method="Entries and exits of the original collision boxes in XYZ along the Cyan line, in metres. "
-               "A row has no intersection with a transformed static scene triangle despite a blocked torso "
-               "probe. Each sample is unchanged on the new build. The surface itself remains a solid.")
-    for policy in ("moving", "held"):
-        old, new = (r["geometry"][policy] for r in reports)
-        residuals[policy] = old.pop("outer")
-        check(residuals[policy] == new.pop("outer"), "same missing surfaces")
-    old_edges = sealed / "opal-edges.json"
-    old_edges.write_bytes((json.dumps(residuals, separators=(",", ":")) + "\n").encode())
+    if rivetline:
+        old_edges = sealed / "rivetline-edges.json"
+        check(before["geometry"]["edgeShots"] == after["geometry"]["edgeShots"], "identical room probes")
+        coverage(before["geometry"], after["geometry"], old_edges)
+    else:
+        residuals = dict(
+            fields=["pair and marks", "tick", "block crossings"],
+            method="Entries and exits of the original collision boxes in XYZ along the Cyan line, in metres. "
+                   "A row has no intersection with a transformed static scene triangle despite a blocked torso "
+                   "probe. Each sample is unchanged on the new build. The surface itself remains a solid.")
+        for policy in ("moving", "held"):
+            old, new = (r["geometry"][policy] for r in reports)
+            residuals[policy] = old.pop("outer")
+            check(residuals[policy] == new.pop("outer"), "same missing surfaces")
+        old_edges = sealed / "opal-edges.json"
+        old_edges.write_bytes((json.dumps(residuals, separators=(",", ":")) + "\n").encode())
     sight = read(sealed / "sight.json")
     check(sight["key"] == "opal-viaduct" and sight["samples"] == 92160
           and sight["priorRevision"] == before["revision"] and sight["revision"] == after["revision"]
@@ -207,7 +229,15 @@ def summarize(builds, output):
                       returnErrorMaxM=max(d["returnError"] for t in starts for d in t["doors"])),
         movingSight={k: sight[k] for k in ("samples", "unchangedVisible", "screened", "exposed",
                                             "positionChanges", "relocatedSamples")})
-    destination = sealed / "kitewire-navigation.json"
+    if rivetline:
+        result["projectionMethod"] = (
+            "Test the static scene first. Each of the 135 original blocked segments with no opaque triangle "
+            "still has none. A second index contains only published translucent survey lights. "
+            "The two indices count each segment independently, including overlapping contacts. "
+            "Neither the painted markers nor the light quads change the native collision volumes.")
+        result["projectedContacts"] = result.pop("missingSurfaces")
+        result["projectedContactsSha256"] = result.pop("missingSurfacesSha256")
+    destination = sealed / ("rivetline-navigation.json" if rivetline else "kitewire-navigation.json")
     destination.write_bytes((json.dumps(result, indent=2, ensure_ascii=False) + "\n").encode())
     print("PASS", destination, old_edges)
 
@@ -217,9 +247,12 @@ if __name__ == "__main__":
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--rivetline", action="store_true", help="Compare Kitewire to Rivetline on the 135 corners.")
     parser.add_argument("--summarize", action="store_true", help="Recheck completed captures and geometry.")
     args = parser.parse_args()
     editions = [("before", "Wickglass", args.before), ("after", "Kitewire", args.after)]
+    if args.rivetline:
+        editions = [("before", "Kitewire", args.before), ("after", "Rivetline", args.after)]
     if not args.summarize:
-        capture(editions, args.output)
-    summarize(editions, args.output)
+        capture(editions, args.output, args.rivetline)
+    summarize(editions, args.output, args.rivetline)

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Rivetline · Read the crossing
+
+Use projected light to mark the ends of cover 23, 25, 26, 27, 28 and 30 in [Opal Viaduct](../game/verification/arda-worlds/rivetline/index.html). The 20 mm offline experiment intercepted the corner samples, but opaque plates in the rendered trial obscured part of the rival during the one-tick opening. Keep the etched signs against metal. Give the current and returning players the same translucent markers. Keep the geometry, the field survey route and the bare east face of 29.
+
+Classify the [135 crossings with light only](../game/verification/arda-worlds/rivetline/native/rivetline-edges.json) separately from actual opaque hits. A light can tint a character. Verify depth, masks and colour contribution independently. At C6/A7 tick 389, Canvas still produces zero rival pixels from C6 on both the old and new packages. The next test should isolate the renderer before any change to the route.
+
 ### Kitewire · A kite over the cut
 
 Use colour and shape together at [Opal Viaduct](../game/verification/arda-worlds/kitewire/index.html). A single teal ring leads to the train. Two gold bars identify the footpath. At 37 m, a 360-pixel view gives the far plate fewer than three pixels. Keep the close inspection stops and the bare east end of post 29. The [resolution comparisons](../game/verification/arda-worlds/kitewire/index.html#controls) use desktop renders.

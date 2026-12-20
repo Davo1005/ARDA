@@ -27,6 +27,30 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Rivetline checks
+
+Follow the [two-build setup](#pinwheel-checks) with Kitewire (`97732891`) in `.local-check/old` and Rivetline in `.local-check/review`. Give each server separate scratch databases. Use .NET 10 SDK, Node with JSON imports, Python 3.10+, Playwright, Chrome, Pillow and NumPy. From the repository root, choose a fresh directory. The native step writes the camera feeds. Run the visibility and edge steps before the active lighting check.
+
+```powershell
+$old = 'http://127.0.0.1:6101'
+$new = 'http://127.0.0.1:6103'
+$report = '.local-check/rivetline-review'
+$archive = 'game/verification/arda-worlds/rivetline'
+New-Item -ItemType Directory $report | Out-Null
+python -B -X utf8 game/qa/ParallaxArrivals/kitewire.py .local-check/old .local-check/review "$report/native" --rivetline
+python -B -X utf8 game/qa/rivetline_art.py $old $new "$report/art" --nav "$report/native/sealed"
+python -B -X utf8 game/qa/rivetline_views.py $old $new .local-check/old .local-check/review "$report/native/sealed" "$report/motion"
+python -B -X utf8 game/qa/rivetline_edges.py $old $new "$report/native/sealed" "$report/motion"
+python -B -X utf8 game/qa/rivetline_lights.py $old $new "$report/motion"
+python -B -X utf8 game/qa/rivetline_gallery_check.py $archive --output "$report/gallery.json"
+python -B -X utf8 game/qa/kitewire_tour_check.py $new "$report/sky"
+python -B -X utf8 game/qa/waypost_tour_check.py $new "$report/story"
+python -B -X utf8 game/qa/sidelight_timings.py $old $new "$report/inspection.json" --rivetline
+python -B -X utf8 game/qa/sidelight_timings.py $new $old "$report/reverse.json" --rivetline
+```
+
+See the [results and limitations](../game/verification/arda-worlds/rivetline/README.md). Compare `priorCanvas.contribution` with `modes.canvas.results` in the [live lighting checks](../game/verification/arda-worlds/rivetline/motion/rivetline-lights.json). The paired camera inputs are in [edge-poses.json.gz](../game/verification/arda-worlds/rivetline/motion/edge-poses.json.gz). Check both C6/A7 assignments. Use ticks 388 and 390 as blocked controls and the 640-wide WebGL sample as a visual reference.
+
 ### Kitewire checks
 
 Follow the [two-build setup](#pinwheel-checks) with Wickglass (`bbe806ff`) in `.local-check/old` and Kitewire in `.local-check/review`. Use separate scratch profiles. Run the commands from the repository root with the .NET 10 SDK, Node with JSON imports, Python 3.10+, Playwright, Chrome, Pillow and NumPy. Use a fresh report directory. The movement run creates the input files for the three camera checks.
