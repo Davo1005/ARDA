@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Icebound · following the raised floor edge
+
+Frostwheel’s 26 contact events were floor corrections. In 16 of the Amber room trips the rejected movement continued for 115 consecutive steps each. The wall test allowed the movement. Keep the shared movement integrator and the original cells intact. On a straight run after a turn, test for an exposed rise beside the midpoint and check for transverse room at both ends. Settle the initial turn at quarter speed, travel parallel to the raised side and correct the offset at the exit.
+
+The [4,736 trials](../game/verification/arda-worlds/icebound/traces/README.md) retained their plans and had no clipped step. At 60 Hz the affected trips took one to three additional ticks and [first exposure](../game/verification/arda-worlds/icebound/checks/README.md) shifted by at most two. Keep C2’s two overshoots on the burst schedule open. Any future change to arrival detection must also protect the existing stair and deck routes.
+
 ### Breakwater · turning after passing the corner
 
 Keep the same planned cells, player physics and aiming rules. At the stair divider, a bot could arrive inside the 75 mm tolerance on the far side of its waypoint. Its old velocity still pointed toward the wall. Asking for full forward input along the new run spent much of its available acceleration on the other axis. The original approach test could miss the wall from the centre of the waypoint.

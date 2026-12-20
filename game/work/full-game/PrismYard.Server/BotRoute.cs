@@ -15,6 +15,7 @@ internal sealed class BotRoute
     private (BotPoint Corner, double Limit)? leavingTurn;
     private BotPoint? entryCorner;
     private bool reuseAnchor;
+    private int ledgeRun = -1;
     private int firstRun;
     private BotPoint? checkedFrom;
     private BotPoint progressPosition;
@@ -36,6 +37,7 @@ internal sealed class BotRoute
         destination = Cells.Count == 0 ? null : goal;
         turnTarget = null;
         firstRun = 0;
+        ledgeRun = -1;
         checkedFrom = null;
         Cursor = 0;
         reuseAnchor = Cells.Count > 2 && position.Distance(mesh.Point(Cells[0])) < ArrivalRadius;
@@ -129,6 +131,12 @@ internal sealed class BotRoute
             while (Cursor + 1 < Cells.Count && Cells[Cursor + 1] - Cells[Cursor] == step) Cursor++;
             brakeAt = TurnsIntoRun(step) && BlockedAhead(mesh, mesh.Point(Cells[Cursor]), step, ArrivalRadius / 2)
                 ? Cursor : -1;
+            if (first > 1 && Cursor > first && mesh.FollowsLedge(Cells[first - 1], Cells[Cursor], ArrivalRadius))
+            {
+                // Settle the incoming velocity before entering the narrow side of the run.
+                ledgeRun = Cursor;
+                leavingTurn ??= (mesh.Point(Cells[first - 1]), .25);
+            }
             if (!reuseAnchor || first != 1 || Cursor == first) continue;
             var end = mesh.Point(Cells[Cursor]);
             // The mesh links cardinal neighbours only. A row step is ±1.
@@ -191,6 +199,17 @@ internal sealed class BotRoute
                 if (ClearAlongEdge(mesh, position, parallel, waypoint, alongX)) waypoint = parallel;
             }
             else checkedFrom = null;
+        }
+        if (Cursor == ledgeRun)
+        {
+            // Carry the current offset past the lip. Rejoin the planned
+            // line at the exit, where there is room to move sideways again.
+            var alongX = Math.Abs(Cells[Cursor] - Cells[Cursor - 1]) == 1;
+            var remaining = alongX ? waypoint.X - position.X : waypoint.Z - position.Z;
+            if (Math.Abs(remaining) > ArrivalRadius)
+            {
+                waypoint = alongX ? waypoint with { Z = position.Z } : waypoint with { X = position.X };
+            }
         }
         var movementYaw = Math.Atan2(waypoint.X - bot.X, waypoint.Z - bot.Z);
         var yaw = facing ?? movementYaw;

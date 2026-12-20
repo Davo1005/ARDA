@@ -124,6 +124,34 @@ internal sealed class BotNavigationMesh
         return (Index(p.X-rx), Index(p.X+rx), Index(p.Z-rz), Index(p.Z+rz));
     }
 
+    // A run can pass lengthwise beside a raised floor but be too close to
+    // correct sideways. Check the centre and leave space to turn at both ends.
+    internal bool FollowsLedge(int first, int last, double margin)
+    {
+        var from = Point(first);
+        var to = Point(last);
+        var acrossX = from.X == to.X;
+        var middle = new BotPoint((from.X + to.X) / 2, (from.Z + to.Z) / 2);
+        var axis = acrossX ? from.X : from.Z;
+        var across = acrossX ? middle.Z : middle.X;
+        var floor = world.GroundHeight(middle.X, middle.Z);
+        if (world.SweepGround(axis, axis + margin, across, acrossX, floor, out _) != axis &&
+            world.SweepGround(axis, axis - margin, across, acrossX, floor, out _) != axis)
+        {
+            return false;
+        }
+
+        return CanTurn(from) && CanTurn(to);
+
+        bool CanTurn(BotPoint point)
+        {
+            var at = acrossX ? point.Z : point.X;
+            var height = world.GroundHeight(point.X, point.Z);
+            return world.SweepGround(axis, axis + margin, at, acrossX, height, out _) == axis + margin &&
+                   world.SweepGround(axis, axis - margin, at, acrossX, height, out _) == axis - margin;
+        }
+    }
+
     internal bool CanWalk(BotPoint a, BotPoint b)
     {
         var count = Math.Max(1, (int)Math.Ceiling(a.Distance(b) / .23));

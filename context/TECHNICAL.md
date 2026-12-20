@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Icebound checks
+
+[Before and after](../game/verification/arda-worlds/icebound/index.html) · [Motion](../game/verification/arda-worlds/icebound/traces/README.md) · [Gameplay](../game/verification/arda-worlds/icebound/checks/README.md). Compare Breakwater `5bbc04256244` to Icebound. The Windows assembly changed from `7f4cccae1902` to `d3159d06cced` with the same 24 map revisions and 3,094 client files. Restart the game after pulling. The new `python game/qa/icebound_smoke.py` builds a visitor against a fresh publication or a directory passed on the command line.
+
+[BotNavigationMesh.FollowsLedge](../game/work/full-game/PrismYard.Server/BotNavigationMesh.cs) checks a transverse floor sweep at the midpoint and open ends. [BotRoute](../game/work/full-game/PrismYard.Server/BotRoute.cs) remembers the combined run until the cursor changes or the bot replans. It reuses the quarter-speed exit limit and maintains the transverse position until the remaining distance along the run is at most 75 mm. The first run and the shared player physics are unchanged.
+
+The motion harness checks the wall and floor sweeps separately. Its 4,736 visits replay all 16 starts to three rooms and the opposing spawn, with two headings, five fixed rates and 32 phase/schedule combinations. All 2,697,232 steps kept valid footing. Across all 24 maps, 26 of 2,368 fixed visits changed. One contact remains in Ink Junction, with six earlier pursuit contacts also retained. The story patrol took two extra ticks on its first leg. The 2,048 irregular Spindle Quay visits retained their original plans and times.
+
 ### Breakwater checks
 
 [Replay and photographs](../game/verification/arda-worlds/breakwater/index.html) · [Native traces](../game/verification/arda-worlds/breakwater/traces/README.md) · [Cross-world comparison](../game/verification/arda-worlds/breakwater/checks/README.md). Baseline Bluewake `368a0e10b573`, Windows server DLL `f7249a8c98bb` → `7f4cccae1902`. All 3,094 published client files match. Revision strings alone cannot identify this steering change. Rebuild and restart the server after pulling.
