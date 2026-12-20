@@ -1,3 +1,4 @@
+import {hangFrieze} from "./quillfire.js";
 import {markedKiln,stampRack} from "./rekindle.js";
 import {box,face,mesh,strut} from "../../depot/geometry.js";
 
@@ -221,6 +222,7 @@ export function dryingYard(limit){
     rowHouse(-30,-32,0,8.17,4.08,stone),
     dryingHouse(),
     markedKiln(),
+    hangFrieze(),
     rowHouse(-37,-22,Math.PI/2,8.5,5.7,rose),
     rowHouse(-37,-14,Math.PI/2,7.38,3.47,coal),
     rowHouse(-40,-4.6,Math.PI/2,11,5.65,stone),

@@ -1,7 +1,9 @@
+import {glazes} from "./quillfire.js";
 import {mesh} from "../../depot/geometry.js";
 import {panel} from "../../depot/panel.js";
 
 export const rekindlePaint={
+  ...glazes,
   rkFeather:{color:"#f2a158"},rkNick:{color:"#ffdc99"},rkEye:{color:"#ffcd72"},
   rkPatina:{color:"#345352"},rkCable:{color:"#ee8d52"},rkJaw:{color:"#88cccc"},
   rkCut:{color:"#241e25"}
@@ -63,11 +65,33 @@ export function stampRack(m){
   kilnKey(panel(m,([u,v,z])=>[-.94+u*.78,.865+v*.74,-.387+z*.008],1));
 }
 
+// The kiln is read from the ramp across the street. A broad ivory rib
+// stays between the two copper folds even at the return camera's 1× scale.
+// The finer jar die, rack and van retain the original engraving.
+function kilnBadge(p){
+  p.disk("qfBrass",-.025,.04,0,.623,16);
+  p.disk("qfNight",-.025,.04,.098,.571,16);
+  for(const [dx,dy] of [[-.43,.54],[-.035,.72],[.42,.59]]){
+    const length=Math.hypot(dx,dy);
+    const at=(t,w,z)=>[-.025+dx*t-dy*w/length,-.22+dy*t+dx*w/length,z];
+    p.patch("rkPatina",[at(0,0,.202),at(.52,.14,.202),at(.84,.14,.202),
+      at(1.14,0,.202),at(.83,-.114,.202),at(.48,-.115,.202)]);
+    p.patch("rkFeather",[at(.08,0,.31),at(.51,.115,.31),at(.81,.119,.31),
+      at(1.09,0,.31),at(.8,-.092,.31),at(.52,-.089,.31)]);
+    p.patch("rkNick",[at(.15,-.026,.424),at(.21,.035,.424),
+      at(1.013,.033,.424),at(.99,-.032,.424)]);
+    p.patch("qfNight",[at(.56,-.097,.537),at(.72,-.026,.537),at(.64,-.112,.537)]);
+  }
+  p.brace("rkFeather",-.026,-.21,-.075,-.39,.082,.55);
+  p.disk("rkEye",-.075,-.34,.66,.113,10);
+  p.disk("rkCut",-.075,-.34,.77,.053,8);
+}
+
 export function markedKiln(){
   const m=mesh("rekindle-firebox");
   // East-facing tour: model x=-12 is the screen-right kiln. The mark sits
   // on its shoulder, clear of the two existing vents, shutters and roof.
-  kilnKey(panel(m,([u,v,z])=>[-10.22+u*1.52,3.98+v*1.12,.111+z*.008],1));
+  kilnBadge(panel(m,([u,v,z])=>[-10.04+u*1.42,3.905+v*1.14,.209+z*.09],1));
   m.vertices=m.vertices.map(([u,y,z])=>[43-.88*z,.88*y,-21+.88*u]);
   return m;
 }

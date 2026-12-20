@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Quillfire checks
+
+Coalclay loads the nine `quillfire-inlays` panels from `drying-yard.js` and their glaze palette through `rekindle.js`. Their coordinates use the east-facing basis and 0.88 scale of `winterKilns`. Keep each panel within its recess. The broad ivory rib is local to `kilnBadge`. Keep the existing jar, rack and van die. Use the [raster checks](../game/verification/arda-worlds/quillfire/edges/README.md) at the original return yaw and the [deck lines](../game/verification/arda-worlds/quillfire/routes/README.md) before editing the mark.
+
+[Reproduction](../game/verification/arda-worlds/quillfire/README.md) includes a Node export of nine tiles, the sheet and the local download data. Verify both SVG downloads in Chrome. Only Coalclay’s revision changes. A clean Git startup and both local ports were checked. The median GPU cost increased by 0.1 ms in the paired run.
+
 ### Pinwing checks
 
 Coil Market supplies `marketMantle` as `scene.crewOutfit` on both the initial scene and the scene returned by `prepareBackground()`. WebGL and Canvas receive the same function from `worldTriangles`. The renderer caches each outfit separately by function identity. The market clones the torso mesh before loading the vest. Base rigs and the pulse calculation share their original joints. Check a market → Switchyard → market round trip in one tab with the same team, model, skin and slot. A rig probe outside the draw loop must pass the prepared scene’s outfit to `rigFor` when measuring these sleeves.

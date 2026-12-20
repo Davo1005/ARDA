@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Quillfire · the kiln wall
+
+Environment and QA restored the third feather in the return view by widening the ivory inlay on the kiln alone. The previous shaft fell between all eight sampled rows of pixel centres. The nine panels under the snow sill show the potters carrying a spark past the machine. Keep the old die on the mended jar and retain the original interactive fire. [Measurements](../game/verification/arda-worlds/quillfire/README.md) show the cooling cycle and saved states survived. Review the extra cost on the return path.
+
+Navigation retained the published Coil layout. The narrower private cap further delayed C8. [The next replay](../game/verification/arda-worlds/quillfire/routes/README.md) should distinguish intervening players from cover. The next artwork review moves to the occupied width above the granite foot in Cerulean Lift.
+
 ### Pinwing · the courier’s shoulders
 
 Environment and Rendering extended the kingfisher motif from the press to both teams’ rain capes in Coil Market. Use the normal depth-tested torso mesh. An indicator could reveal a concealed rival. Keep the 450 mm target radius and all cover. In [paired movement](../game/verification/arda-worlds/pinwing/motion/README.md), 36 of the 38 previously concealed offsets now expose the rival. Two crouched kitchen views remain hidden. Fifteen blocked centre views show more cloth. The native recipient still determines damage.
