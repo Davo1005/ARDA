@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Windlass checks
+
+Both local player ports serve [Windlass](../game/verification/arda-worlds/windlass/release.json). The server changed while all 24 sector revisions stayed fixed. Run `python -B game/qa/windlass_smoke.py --build .local-check/windlass-repeat --url http://127.0.0.1:5081` after the [Release publish](../game/verification/arda-worlds/windlass/README.md#starting-elsewhere). All 483 C5 frames must match. The archive also verifies offline without arguments.
+
+[Crossing times](../game/verification/arda-worlds/windlass/traces/comparison.json) use linear interpolation between observed samples. Exact arrival is 20,839 ms on 3, 100, 36, 100, 5, 43, 2, 56 ms. Recheck both the 25,600 complete clocks and 8,640 single changes with [windlass_sweep.py](../game/qa/windlass_sweep.py). The latter exposes contacts absent from the full clocks.
+
 ### Eyelet checks
 
 The current Spindle Quay revision starts with `f4ffd444e6bc`. Ports 5081 and 5080 serve [Eyelet](../game/verification/arda-worlds/eyelet/release.json). Run `python -B game/qa/eyelet_smoke.py --url http://127.0.0.1:5081` to check the module hash, all world revisions and archived evidence. The [layer check](../game/verification/arda-worlds/eyelet/layers.json) compares directed boundaries and convexity, then reconstructs the illustrations from the served faces.

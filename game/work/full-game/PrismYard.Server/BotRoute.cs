@@ -137,8 +137,36 @@ internal sealed class BotRoute
                 if (Cursor == brakeAt || BlockedAhead(mesh, position, step, stoppingDistance)) return true;
                 var inset = Math.CopySign(clearance, next);
                 var edge = alongX ? position with { Z = waypoint.Z - inset } : position with { X = waypoint.X - inset };
-                return BlockedAhead(mesh, edge, step, stoppingDistance);
+                if (!BlockedAhead(mesh, edge, step, stoppingDistance)) return false;
+
+                // A single sideways step can join two parallel runs. When the
+                // feet are already on the exit side, keep rolling slowly only
+                // if the projected drift stays clear of the inside edge.
+                if (remaining <= 0 || side * next >= 0 || Cursor + 2 >= Cells.Count ||
+                    Cells[Cursor + 2] - Cells[Cursor + 1] != step) return true;
+                var offset = alongX ? position.Z - waypoint.Z : position.X - waypoint.X;
+                var room = offset * Math.Sign(next);
+                if (room <= 2 * ArrivalRadius) return true;
+                var coast = double.Hypot(vx, vz) * scale;
+                if (Math.Abs(side) * coast + clearance >= room) return true;
+                var stop = new BotPoint(position.X + vx * coast, position.Z + vz * coast);
+                if (!mesh.CanWalk(position, stop)) return true;
+                speed = Math.Min(speed, .25);
+                return false;
             }
+        }
+
+        // A bot can reach its requested pace before the longest game step
+        // ends. Include the distance at that pace when braking into a wall.
+        if (Cursor == brakeAt && forward > 0 && remaining <= 4 * ArrivalRadius &&
+            stoppingDistance <= remaining)
+        {
+            const double maxStepSeconds = .1;
+            var target = speed * MovementPhysics.WalkSpeed * bot.StanceSpeedScale;
+            var loss = forward - target;
+            var cruise = target * maxStepSeconds * bot.Loadout.MoveScale;
+            if (loss > 0 && cruise + loss * loss * scale + clearance > remaining)
+                speed *= .25;
         }
 
         // On a straight exit both axes share the acceleration budget. A

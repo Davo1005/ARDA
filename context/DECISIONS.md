@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Windlass · keep the clear turn and protect the stair entry
+
+Use the [Windlass steering change](../game/verification/arda-worlds/windlass/README.md) for an offset between parallel runs. When the current path and projected stop are clear on the exit side, cap the request at quarter pace. For tight marked turns include cruise travel over the longest game step before deciding how much to slow. Relaxing the first brake alone caused new contacts in the single-step tests.
+
+C5 arrived 345 ms earlier on the reference clock. [QA](../game/verification/arda-worlds/windlass/sweep/README.md) found no delay or wall contact in 25,600 eastern visits. Of 8,640 additional cases, 5,460 improved and 124 took one cycle longer. Contacts fell from 96 to 20 with none added. Retain the exception list and the small extra CPU cost in comparisons. Leave the 75 mm arrival test and all player movement rates unchanged.
+
 ### Eyelet · open the hidden backing of three market signs
 
 Keep the [Spindle Quay cutouts](../game/verification/arda-worlds/eyelet/README.md). The front sheet overlaps every opening by at least 34.648 mm. All 38 photo pairs, the 480 fixed masks and 2,310 moving target checks matched. The change removes 62.86% of the three backing layers by area and adds 54 triangles.
