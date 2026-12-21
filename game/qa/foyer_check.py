@@ -211,7 +211,7 @@ def check_rejoin(player, name):
             assert a['rMs']>=1000 and not a['late']
 
 
-def regressions(player):
+def regressions(player, *, verified_views=None):
     pins = read('release')['changedFiles']
     client = pins['loadout-view.js']
     for key in ('motion','actions'):
@@ -230,6 +230,11 @@ def regressions(player):
         assert read(k) == previous(k)
     effects = previous('ordinary')
     effects['matches'] = {k:[v[1],v[1]] for k,v in effects['matches'].items()}
+    if verified_views is not None:
+        # An art revision may supply the separately verified before/after
+        # render digests. All sound and room observations must still match.
+        assert effects['matches']['views'][1]==verified_views[0]
+        effects['matches']['views']=verified_views
     assert read('ordinary') == effects
     weapons = read('weapons')
     assert weapons['room']['profiles'] == 17 and weapons['room']['paired'] == 34

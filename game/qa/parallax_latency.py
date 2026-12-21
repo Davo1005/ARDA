@@ -102,11 +102,14 @@ SETUP = """async () => {
 CASES = [(width,slot,painted) for width in (1280,640) for painted in (False,True) for slot in (19,33)]
 
 
-def open_page(browser, url, reduced):
+def open_page(browser, url, reduced, main_thread=False):
     page = browser.new_page(viewport=dict(width=1280, height=720),
                             reduced_motion='reduce' if reduced else 'no-preference')
     page.goto(url+'/health')
     page.evaluate(SETUP)
+    if main_thread:
+        # Trigger the real fallback before any weapon is selected.
+        page.evaluate("window.Worker=undefined")
     return page
 
 
@@ -124,8 +127,8 @@ def timed(page, cdp, phase):
     return data
 
 
-def run_trial(browser, url, cases, reduced, capture):
-    page = open_page(browser,url,reduced)
+def run_trial(browser, url, cases, reduced, capture, main_thread=False):
+    page = open_page(browser,url,reduced,main_thread)
     cdp = page.context.new_cdp_session(page)
     cdp.send('Performance.enable')
     trial = []
@@ -144,8 +147,8 @@ def run_trial(browser, url, cases, reduced, capture):
     return trial
 
 
-def verify_pixels(browser, url, trial, reduced):
-    page = open_page(browser,url,reduced)
+def verify_pixels(browser, url, trial, reduced, main_thread=False):
+    page = open_page(browser,url,reduced,main_thread)
     for case,row in zip(CASES,trial,strict=True):
         page.evaluate('s=>measure.select(s)',case)
         immediate = page.evaluate('measure.poses()')
@@ -170,13 +173,15 @@ def rollup(trials):
     return result
 
 
-def run(game, out, compare, trials):
+def run(game, out, compare, trials, main_thread=False):
     out.mkdir(parents=True,exist_ok=False)
     web = game/'wwwroot'
     report = dict(server=package.sha((game/package.DLL).read_bytes()),
                   client=package.sha((web/'loadout-view.js').read_bytes()),
                   firearm=package.sha((web/'assets/arda/devices/held-firearm.js').read_bytes()),
                   waitMs=1000,reference=not compare)
+    if main_thread:
+        report['mainThread']=True
     with TemporaryDirectory() as temp:
         work = Path(temp)
         with package.local_game(work,game,package.environment(work)) as server:
@@ -186,12 +191,12 @@ def run(game, out, compare, trials):
                 report['trials'] = []
                 for i in range(trials):
                     ordered = CASES if i%2==0 else CASES[::-1]
-                    trial = run_trial(browser,url,ordered,False,i==0)
+                    trial = run_trial(browser,url,ordered,False,i==0,main_thread)
                     report['trials'].append(trial)
                     print('Finished timing trial',i+1,flush=True)
-                report['reduced'] = run_trial(browser,url,CASES,True,True)
-                verify_pixels(browser,url,report['trials'][0],False)
-                verify_pixels(browser,url,report['reduced'],True)
+                report['reduced'] = run_trial(browser,url,CASES,True,True,main_thread)
+                verify_pixels(browser,url,report['trials'][0],False,main_thread)
+                verify_pixels(browser,url,report['reduced'],True,main_thread)
     report['median'] = rollup(report['trials'])
     for a,b in zip(report['trials'][0],report['reduced'],strict=True):
         assert a['pixels']['ready']==b['pixels']['ready']
@@ -219,8 +224,11 @@ if __name__=='__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('game',type=Path)
     parser.add_argument('out',type=Path)
-    parser.add_argument('--compare',type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--compare',type=Path)
+    mode.add_argument('--main-thread',action='store_true',
+                      help='Create reference images with the current art and workers unavailable')
     parser.add_argument('--trials',type=int,default=3)
     args = parser.parse_args()
     package.require(__debug__ and 1<=args.trials<=10,'Enable assertions and use 1 to 10 timing trials')
-    run(args.game.resolve(),args.out.resolve(),args.compare,args.trials)
+    run(args.game.resolve(),args.out.resolve(),args.compare,args.trials,args.main_thread)

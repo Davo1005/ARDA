@@ -15,6 +15,8 @@ Estimates below are engineering hours, excluding waits for external access. Rech
 
 ## Checkpoints and outstanding work
 
+* [Sidestep](../../game/verification/arda-worlds/sidestep/README.md) · [80b61a2702a2](https://github.com/Davo1005/ARDA/commit/80b61a2702a2e4ee2bcdad918332dfd06085a8a7). Both rifle meshes and 20 painted variants verified. Four touch movement matches, eight scoped landscape views, eight trigger cases, 24 rapid changes and 96 layouts passed in Chrome. Both teams passed all 24 maps. Physical phones, production hosting and distribution rights remain open.
+
 * [Eyepiece](../../game/verification/arda-worlds/eyepiece/README.md) · [349c090e930c](https://github.com/Davo1005/ARDA/commit/349c090e930c190c775b8ee3a4553929a71559b4). Revised AWP model and 3× optics. All 12 touch drags replicated on both teams. Recoil interrupted 20 of 24 rapid changes previously and zero now. Both teams passed all 24 maps. Remaining checks include landscape score placement, physical devices and public delivery.
 
 * [Deckview](../../game/verification/arda-worlds/deckview/README.md) · [eef320bff482](https://github.com/Davo1005/ARDA/commit/eef320bff482b0d9a44955dfa6b36cf011a81148). All 96 compact layouts passed in five modes, including Ranked 5v5 with live scoring. Both teams selected all 21 weapons. All 24 rotations held the controls on screen, including eight active reloads. Both teams passed all 24 maps. Check the AWP prompt and touch aiming next. Public delivery and physical phone checks remain open.

@@ -104,8 +104,8 @@ RUN = """async ({mode,reference})=>{
 }"""
 
 
-def run(game, output):
-    reference = Path(__file__).resolve().parents[1]/'verification/arda-worlds/breech/finishes.json'
+def run(game, output, reference=None):
+    reference = reference or Path(__file__).resolve().parents[1]/'verification/arda-worlds/breech/finishes.json'
     expected = json.loads(reference.read_bytes())['no-preference']
     data = {'server': package.sha((game/package.DLL).read_bytes())}
     with TemporaryDirectory() as tmp:
@@ -128,6 +128,7 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('game', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--finishes',type=Path,help='Breech finish report for the selected artwork')
     args = parser.parse_args()
     package.require(__debug__ and not args.output.exists(), 'Enable assertions and use a new output file')
-    run(args.game.resolve(), args.output.resolve())
+    run(args.game.resolve(), args.output.resolve(), args.finishes)
