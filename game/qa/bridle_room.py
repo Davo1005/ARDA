@@ -88,7 +88,8 @@ WATCH="""async travel=>{
     const sample=[Math.round(start-q.start),pct,n,offset(1),offset(2),composed.us,drawUs];
     q.samples[m.reloadStartedSequence-1].push(sample);
     if(travel&&m.reloadStartedSequence===2&&pct>=21&&pct<=36){
-      const distance=n===3?Math.abs(sample[4]-460):Math.abs(pct-28);
+      // The long gun's projected offset is not a valid target for a cropped pistol layer.
+      const distance=n===3&&!f.sprite.reloadLayout?.top?Math.abs(sample[4]-460):Math.abs(pct-28);
       if(distance<q.early){
         const c=q.travelImage??=document.createElement('canvas');
         c.width=ctx.canvas.width;c.height=ctx.canvas.height;
@@ -111,9 +112,9 @@ REPORT="""()=>{const {received,wire,draws,cues,errors,frames,samples,mid,travel}
   return {received,wire,draws,cues,errors,frames,samples,mid,travel}}"""
 
 
-def expected(slot):
-    _,cap,_=GUNS[slot]
-    pulse=1 if slot==24 else 3
+def expected(slot,*,guns=GUNS):
+    _,cap,_=guns[slot]
+    pulse=1+2*list(guns).index(slot)
     return [[slot,pulse-1,cap,2*cap,False,0,0],
             [slot,pulse,cap-1,2*cap,False,0,0],
             [slot,pulse,cap-1,2*cap,True,1,0],
@@ -124,7 +125,7 @@ def expected(slot):
             [slot,pulse+1,cap-1,2*cap-1,False,2,1]]
 
 
-def verify(data,root=None):
+def verify(data,root=None,*,guns=GUNS):
     """Check the report offline. Pass its directory to verify the masked images too."""
     if not __debug__:
         raise AssertionError('Enable assertions')
@@ -132,15 +133,16 @@ def verify(data,root=None):
     assert data['fields']==FIELDS and data['motion']=='no-preference'
     assert type(data['reference']) is bool
     layers=1 if data['reference'] else 3
-    assert [(r['team'],r['slot']) for r in data['rows']]==[(t,s) for t in ('cyan','amber') for s in GUNS]
+    assert [(r['team'],r['slot']) for r in data['rows']]==[(t,s) for t in ('cyan','amber') for s in guns]
     for row in data['rows']:
         team,slot=row['team'],row['slot']
-        key,capacity,duration=GUNS[slot]
+        key,capacity,duration=guns[slot]
         assert row['weapon']==key and row['capacity']==capacity and row['reloadMs']==duration
         actor,peer=row['actor'],row['observer']
         assert not actor['errors'] and not peer['errors']
-        assert actor['draws']==actor['wire']==peer['wire']==expected(slot)
-        n=1 if slot==24 else 3
+        states=expected(slot,guns=guns)
+        assert actor['draws']==actor['wire']==peer['wire']==states
+        n=states[1][1]
         cues=[['pulse',team,slot,n],['swap',team,35,n],['swap',team,slot,n],
               ['long-reload-complete',team,slot,n],['pulse',team,slot,n+1]]
         assert actor['cues']==peer['cues']==cues,(actor['cues'],peer['cues'])
@@ -180,13 +182,16 @@ def verify(data,root=None):
                 assert digest(Path(root)/row['earlyImage'])==row['earlySha256']
     assert not re.search(r'https?://|wss?://|@|returnProof|profileId|127[.]0[.]0[.]1|password|localhost|cookie|token',
                          json.dumps(data),re.I)
-    return dict(teams=2,weapons=2,shots=8,canceled=4,recovered=4,images=8 if data.get('travel') else 4,layers=layers)
+    count=len(data['rows'])
+    return dict(teams=2,weapons=len(guns),shots=2*count,canceled=count,recovered=count,
+                images=2*count if data.get('travel') else count,layers=layers)
 
 
-def cycle(actor,peer,slot,out,travel):
+def cycle(actor,peer,slot,out,travel,*,guns=GUNS):
     from playwright.sync_api import expect
     team=actor.evaluate('audit.me.team')
-    name,capacity,duration=GUNS[slot]
+    name,capacity,duration=guns[slot]
+    states=expected(slot,guns=guns)
     print('Exercising',team,name,flush=True)
 
     def select():
@@ -199,7 +204,7 @@ def cycle(actor,peer,slot,out,travel):
         actor.wait_for_timeout(215)
 
     def check(index):
-        value=expected(slot)[index]
+        value=states[index]
         actor.wait_for_function("s=>JSON.stringify(bridle.draws.at(-1))===JSON.stringify(s)",arg=value)
         peer.wait_for_function("s=>JSON.stringify(bridle.wire.at(-1))===JSON.stringify(s)",arg=value)
         if value[2] is not None and not value[4]:
@@ -252,7 +257,7 @@ def cycle(actor,peer,slot,out,travel):
     return row
 
 
-def run(game,out,receipt,reference,travel=False,*,probe=None):
+def run(game,out,receipt,reference,travel=False,*,probe=None,guns=GUNS):
     from playwright.sync_api import sync_playwright
     from verify_web_package import environment,local_game
     assert digest(game/'SHA256SUMS')==receipt['inventorySha256']
@@ -279,8 +284,8 @@ def run(game,out,receipt,reference,travel=False,*,probe=None):
                 assert not p.evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches")
             rows=[]
             for i in (0,1):
-                for slot in GUNS:
-                    row=cycle(tabs[i],tabs[1-i],slot,out,travel)
+                for slot in guns:
+                    row=cycle(tabs[i],tabs[1-i],slot,out,travel,guns=guns)
                     if probe:
                         row['trace']=probe[1](tabs[i])
                     rows.append(row)

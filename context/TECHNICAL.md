@@ -29,13 +29,17 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Escapement](../game/verification/arda-worlds/escapement/README.md) is the current verified pair at `26e9bd996542`. Use `--checkpoint escapement` and `python -I -B game/qa/escapement_check.py --port 5081`. Both archives are under `../ARDA-Verified-26e9bd9/` on the build machine. Ports 5080 and 5081 serve `.local-check/escapement-final/live`. Retain the profile. Follow START-HERE on another computer.
+[Pendulum](../game/verification/arda-worlds/pendulum/README.md) is the current verified pair at `abfeb47bd2e5`. Use `--checkpoint pendulum` and `python -I -B game/qa/pendulum_check.py --port 5081`. Both archives are under `../ARDA-Verified-abfeb47/` on the build machine. Ports 5080 and 5081 serve `.local-check/pendulum-final/live`. Retain the profile. Follow START-HERE on another computer.
+
+[Compare the two new movements](../game/verification/arda-worlds/pendulum/index.html). Slots 19, 24, 25, 26, 30 and 33 have separate reload layers. Slot 25 keeps its short camera, with an independent origin for the magazine. For the six-slot checks use `--pendulum` on breech_views.py and bridle_worker.py. The sprint sweep caught a cropped Tec-9 cuff in 48 old samples. All 1,560 current moving samples pass. The cropped geometry matches the full-canvas masks. Studio grain uses the local pixel coordinates, so check color continuity at both ends of the movement.
+
+[Escapement](../game/verification/arda-worlds/escapement/README.md) was the preceding game build at `26e9bd996542`.
 
 The first five equip jobs keep their priority. The worker now also queues slots 24, 26, 30 and 25. Use `--expanded` on quickdraw_cache.py and prepared quickdraw_matrix.py runs. [First-draw timings](../game/verification/arda-worlds/escapement/index.html) exclude the background wait. Heavy parallel testing reproduced long frame gaps in all three builds. None of the eight gaps over 50 ms intersected a reported long task. The cause remains open.
 
 [Bridle](../game/verification/arda-worlds/bridle/README.md) was the preceding game build at `9f188f0a080e`.
 
-The two compact models now move the magazine separately with the support hand. Compare [eight poses on each team](../game/verification/arda-worlds/bridle/index.html). Only four slots use split reloads. If a worker import fails, the foreground renderer draws the same poses. The server still owns the transfer.
+The two compact models now move the magazine separately with the support hand. Compare [eight poses on each team](../game/verification/arda-worlds/bridle/index.html). At that checkpoint four slots used split reloads. If a worker import fails, the foreground renderer draws the same poses. The server still owns the transfer.
 
 ### Earlier checks · 21–22 December 2026
 

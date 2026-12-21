@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Galil AR և Tec-9</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#0c1419;color:#eff4f6;font:16px/1.5 system-ui,sans-serif}
+body{max-width:1144px;margin:auto;padding:0 clamp(14px,3.6vw,42px) 44px}
+header,nav,.group,figcaption,.controls,.under,.heading{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,nav,figcaption,.under,.heading{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid #344149;font-size:14px}
+strong{font:800 22px/1 system-ui;letter-spacing:.14em}
+strong:before{content:'◆';color:#fba869;font-size:17px;margin-right:10px}
+a{color:#86e8db;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd699;outline-offset:3px}
+h1{font-size:clamp(24px,3.3vw,36px);line-height:1.23;margin:24px 0 6px;letter-spacing:-.025em}
+h2{font-size:clamp(20px,2.5vw,25px);margin:0}
+p{margin:7px 0;color:#c6d5db}
+nav{margin:19px 0 15px}
+button{background:#192830;border:1px solid #40545e;border-radius:7px;min-height:43px;padding:9px 16px;font:600 15px/1.4 system-ui;color:#ecf4f5;cursor:pointer}
+button:hover{border-color:#b5d0d2}
+button[aria-pressed=true],#toggle{color:#062221;background:#70dfca;border-color:transparent}
+button[data-team=amber][aria-pressed=true]{background:#ffc589;color:#251808}
+.group{gap:7px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0;min-width:0}
+figcaption{font-weight:650;margin:0 1px 7px}
+small,.under{color:#a9c1c9;font-size:14px;font-weight:450}
+.crop{border-radius:10px;overflow:hidden;aspect-ratio:510/360;background:radial-gradient(ellipse at 65% 42%,#bac3bf,#879a9f 72%,#667982);position:relative}
+.crop img{position:absolute;max-width:none;width:900%;height:800%;left:0;top:0}
+.crop img[data-idle]{width:412.371134%;height:467.153285%}
+#frames[data-busy] img{visibility:hidden}
+.panel{background:#152229;border:1px solid #2b3c44;border-radius:10px;margin-top:12px;padding:14px 16px}
+.controls{flex-wrap:nowrap}
+#toggle{min-width:125px}
+#speed{min-width:76px}
+input{accent-color:#70dfca;flex:1;min-width:40px;cursor:pointer;height:32px}
+output{font:600 14px/1.35 ui-monospace,monospace;color:#e6eeef;min-width:134px;text-align:right}
+.under{margin:10px 0 0}
+#message{color:#d4e8e7}
+.heading{margin:25px 0 10px}
+#game{width:100%;display:block;border-radius:10px}
+#match{display:block}
+#description{margin-top:12px}
+@media(max-width:700px){
+  button{padding:8px 12px}.pair{gap:8px}small{font-size:12px}
+  .controls{flex-wrap:wrap;gap:7px}
+  #seek{order:4;width:100%;flex:auto}
+  #toggle{min-width:108px}#speed{min-width:64px}
+  output{margin-left:auto;min-width:0;font-size:13px}
+  .panel{padding:10px}
+  .under{margin-top:4px}
+  figcaption{font-size:14px;gap:4px}
+}
+@media(max-width:520px){
+  header .group{font-size:13px}
+  #frames{grid-template-columns:1fr}
+  .crop{aspect-ratio:510/300}
+  .crop img{height:960%;margin-top:-11.764706%}
+  .crop img[data-idle]{height:560.583942%}
+  #description{font-size:14px}
+}
+</style>
+<header><strong>ARDA</strong><div class="group"><a href="http://127.0.0.1:5081/">Խաղալ</a> · <a id="turn" href="../remainder/index.html#25">3D մոդել</a> · <a href="README.md">Ստուգումներ</a></div></header>
+<main>
+<h1>Ինչպես է փոխվում պահունակը</h1>
+<p>Համեմատիր ձեռքի ու պահունակի շարժումը նույն պահին։ Սահիչով կարող ես կանգ առնել ցանկացած կադրի վրա։</p>
+<nav>
+<div class="group" role="group" aria-label="Զենք">
+<button data-slot="25">Tec-9</button><button data-slot="30">Galil AR</button>
+</div>
+<div class="group" role="group" aria-label="Թիմ">
+<button data-team="cyan">◆ Cyan</button><button data-team="amber">▲ Amber</button>
+</div>
+<button id="reduce" aria-pressed="false">Կրճատված շարժում</button>
+</nav>
+<div id="frames" class="pair" data-busy>
+<figure><figcaption>Մինչև <small>26e9bd9</small></figcaption><div class="crop"><img alt=""></div></figure>
+<figure><figcaption>Հիմա <small>abfeb47</small></figcaption><div class="crop"><img alt=""></div></figure>
+</div>
+<div class="panel">
+<div class="controls">
+<button id="toggle">▶ Դիտել</button><button id="speed" aria-label="Փոխել արագությունը">1×</button>
+<input id="seek" type="range" min="0" max="64" value="28" step="1" aria-label="Ընտրել պահը">
+<output id="clock" for="seek"></output>
+</div>
+<div class="under"><span id="message" role="status"></span><a href="../escapement/index.html">Զենքի ընտրությունը ↗</a></div>
+</div>
+<div class="heading"><h2>Խաղի ընթացքում</h2><small id="label"></small></div>
+<a id="match"><img id="game" alt="" width="1176" style="height:auto"></a>
+<p id="description"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const samples=[0.0,1.5625,3.125,4.6875,6.25,7.8125,9.375,10.9375,12.5,14.0625,15.625,17.1875,18,20.3125,21.875,23.4375,25.0,26.5625,28.125,29.6875,31,32.8125,34.375,35.9375,37.5,39.0625,40.625,42.1875,44,45.3125,46.875,48.4375,50.0,51.5625,53.125,54.6875,56.25,57.8125,59.375,60.9375,62,64.0625,65.625,67.1875,68.75,70.3125,71.875,73.4375,75.0,76.5625,78,79.6875,81.25,82.8125,84.375,85.9375,87.5,89.0625,90.625,92.1875,93.75,95.3125,96.875,98.4375,100.0];
+const images=Array.from(document.querySelectorAll('.crop img'));
+const slider=$('seek'),stage=$('frames'),play=$('toggle');
+const url=new URL(location.href);
+let slot=url.hash==='#30'?30:25,team='cyan',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let preview=true,frame=slot===25?28:20,speed=1,epoch=0,playing=false,request=0,version=0;
+const duration=()=>slot===25?1030:1350;
+const timeAt=i=>Math.round(samples[i]*duration()/100);
+function draw(i){
+  frame=i;slider.value=i;
+  const t=timeAt(i);
+  $('clock').textContent=t+' / '+duration()+' մվ';
+  slider.setAttribute('aria-valuetext',t+' միլիվայրկյան');
+  for(const img of images){
+    if(reduced){
+      img.style.transform='translate('+(-100*6/1600)+'%,'+(-100*(slot===25?676:36)/1280)+'%)';
+    }else{
+      img.style.transform='translate('+(-(i%9)*100/9)+'%,'+(-Math.floor(i/9)*12.5)+'%)';
+    }
+  }
+}
+function stop(){
+  cancelAnimationFrame(request);playing=false;
+  play.textContent='▶ Դիտել';
+}
+function tick(now){
+  const t=(now-epoch)*speed;
+  let i=frame;
+  while(i<64&&timeAt(i+1)<=t)i++;
+  draw(i);
+  if(i===64)stop();else request=requestAnimationFrame(tick);
+}
+function start(){
+  if(preview||frame===64)draw(0);
+  preview=false;
+  playing=true;play.textContent='Ⅱ Դադար';
+  epoch=performance.now()-timeAt(frame)/speed;
+  request=requestAnimationFrame(tick);
+}
+play.onclick=()=>playing?stop():start();
+slider.oninput=()=>{preview=false;stop();draw(+slider.value)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+$('speed').onclick=()=>{
+  speed=speed===1 ? .25 : 1;
+  $('speed').textContent=speed+'×';
+  if(playing)epoch=performance.now()-timeAt(frame)/speed;
+};
+async function refresh(){
+  stop();
+  preview=true;
+  const current=++version;
+  stage.setAttribute('data-busy','');play.disabled=true;
+  const key=slot===25?'tec-9':'galil-ar',name=slot===25?'Tec-9':'Galil AR';
+  document.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.slot===slot)));
+  document.querySelectorAll('[data-team]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.team===team)));
+  $('reduce').setAttribute('aria-pressed',String(reduced));
+  $('label').textContent='Switchyard · '+name+' · '+team;
+  $('description').textContent=slot===25
+    ?'Ձախ ձեռքը պահունակը տանում է ներքև ու ձախ։ Աջ ձեռքը շարունակում է պահել զենքը։'
+    :'Ձախ ձեռքը հասնում է պահունակին ու իջեցնում այն մինչև կադրից դուրս գալը։ Այստեղ երևում է հանելու պահը։';
+  $('turn').href='../remainder/index.html#'+slot;
+  const photo='room-after/'+team+'-'+key+(slot===30?'-travel':'')+'.webp';
+  $('match').href=photo;
+  $('game').src=photo;$('game').alt=name+' · '+team+' · Switchyard';
+  $('message').textContent='Բեռնվում է…';
+  images.forEach((img,i)=>{
+    const side=i?'after':'before';
+    img.toggleAttribute('data-idle',reduced);
+    img.src=reduced?'pose-'+side+'/'+team+'-reduced.webp':'film-'+side+'/'+team+'-'+slot+'.webp';
+    img.alt=name+' · '+team+(i?' · հիմա':' · մինչև');
+  });
+  draw(frame);
+  try{
+    await Promise.all([...images,$('game')].map(img=>img.decode()));
+    if(current!==version)return;
+    stage.removeAttribute('data-busy');play.disabled=false;
+    $('message').textContent=reduced?'Կրճատված շարժման դեպքում զենքի դիրքը չի փոխվում։':'65 կադր · '+name+' · '+team;
+  }catch{
+    if(current===version)$('message').textContent='Պատկերները չբացվեցին։ Ստուգիր, որ բոլոր պանակները տեղում են։';
+  }
+}
+document.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{team=b.dataset.team;refresh()});
+document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{
+  slot=+b.dataset.slot;frame=slot===25?28:20;
+  location.hash=slot;refresh();
+});
+addEventListener('hashchange',()=>{
+  const next=location.hash==='#30'?30:25;
+  if(next!==slot){slot=next;frame=slot===25?28:20;refresh()}
+});
+$('reduce').onclick=()=>{reduced=!reduced;refresh()};
+refresh();
+</script>
+</html>

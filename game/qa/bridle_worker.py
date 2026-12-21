@@ -51,16 +51,22 @@ DRAW="""async ()=>{
 }"""
 
 
+def order_for(slot):
+    if slot in (25,30):
+        return [slot,19,24,26,33,55-slot]
+    return [slot,19,33,50-slot]
+
+
 def trial(browser,url,slot,blocked):
     page=browser.new_page()
     errors=[]
     page.on("pageerror",lambda _:errors.append('page'))
     page.goto(url+'/health')
-    order=[slot,19,33,50-slot]
+    order=order_for(slot)
     page.evaluate(SETUP,order)
     failed=[]
     if blocked:
-        key='mp5-sd' if slot==24 else 'ump-45'
+        key={24:'mp5-sd',26:'ump-45',25:'tec-9',30:'galil-ar'}[slot]
         def unavailable(route):
             failed.append(True)
             route.abort()
@@ -73,21 +79,22 @@ def trial(browser,url,slot,blocked):
     return dict(report,unavailable=len(failed),slot=slot,blocked=blocked)
 
 
-def verify(report):
-    for slot,group in zip((24,26),report['groups'],strict=True):
+def verify(report,*,pendulum=False):
+    for slot,group in zip((25,30) if pendulum else (24,26),report['groups'],strict=True):
+        order=order_for(slot)
         normal,offline=group
         assert normal['slot']==offline['slot']==slot
         assert not normal['blocked'] and not normal['unavailable']
-        assert normal['writes']==[slot,50-slot] and normal['replies']==[True,True] and not normal['stops']
+        assert normal['writes']==[slot,order[-1]] and normal['replies']==[True,True] and not normal['stops']
         assert offline['blocked'] and offline['unavailable']==1
         assert offline['writes']==[slot] and offline['replies']==[False] and offline['stops']==1
         assert normal['digests']==offline['digests']
-        assert len(normal['digests'])==4
+        assert len(normal['digests'])==len(order)
         assert all(len(row)==3 and all(len(h)==64 for h in row) for row in normal['digests'])
-        assert len({row[0] for row in normal['digests']})==len({row[2] for row in normal['digests']})==4
+        assert len({row[0] for row in normal['digests']})==len({row[2] for row in normal['digests']})==len(order)
 
 
-def run(game,receipt):
+def run(game,receipt,*,pendulum=False):
     from playwright.sync_api import sync_playwright
     manifest=game/'SHA256SUMS'
     assert sha256(manifest.read_bytes()).hexdigest()==receipt['inventorySha256']
@@ -98,7 +105,7 @@ def run(game,receipt):
         work=Path(temp)
         with local_game(work,game,environment(work)) as server,pw.chromium.launch(channel='chrome') as browser:
             url=f'http://127.0.0.1:{server.port}'
-            groups=[[trial(browser,url,slot,blocked) for blocked in (False,True)] for slot in (24,26)]
+            groups=[[trial(browser,url,slot,blocked) for blocked in (False,True)] for slot in ((25,30) if pendulum else (24,26))]
             return dict(commit=receipt['commit'],archiveSha256=receipt['sha256'],chrome=browser.version,groups=groups)
 
 
@@ -107,11 +114,12 @@ if __name__=='__main__':
     parser.add_argument('game',type=Path)
     parser.add_argument('out',type=Path)
     parser.add_argument('--receipt',required=True,type=Path)
+    parser.add_argument('--pendulum',action='store_true',help='Exercise both new imports and all six reloads')
     args=parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Use assertions and a fresh file outside the game.')
-    report=run(args.game.resolve(),json.loads(args.receipt.read_bytes()))
-    verify(report)
+    report=run(args.game.resolve(),json.loads(args.receipt.read_bytes()),pendulum=args.pendulum)
+    verify(report,pendulum=args.pendulum)
     args.out.parent.mkdir(exist_ok=True,parents=True)
     with args.out.open('x',encoding='utf8',newline='\n') as stream:
         json.dump(report,stream,indent=2)
