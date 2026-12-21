@@ -127,25 +127,30 @@ def transitions(player):
     print('Verified 12 resets, 87 shots, four reloads and eight empty cues per build.')
 
 
-def expected_art(key):
+def expected_art(key, *, slots=SLOTS, baseline=previous, clearance_slot=None):
     # Only accept new hip and idle render digests for the models in this pair. The rest of
-    # the pose, clipping, room, feedback and timing checks still use Sidestep.
-    old=previous(key)
+    # the pose, clipping, room, feedback and timing checks still use the previous release.
+    old=baseline(key)
     if key not in ('actions','edges','weapons'):
         return old
     now=shared.read(key)
     if key=='actions':
-        for slot in map(str,SLOTS):
+        for slot in map(str,slots):
             assert old['rest'][slot]!=now['rest'][slot]
             old['rest'][slot]=now['rest'][slot]
     elif key=='edges':
         changed=set()
         for orig,current in zip(old['rows'],now['rows'],strict=True):
-            if orig['slot'] in SLOTS:
+            if orig['slot'] in slots:
                 assert current['hip']!=orig['hip']
                 changed.add(orig['slot'])
                 orig['hip']=current['hip']
-        assert changed==set(SLOTS)
+                if orig['slot']==clearance_slot:
+                    # At every tested size the revised frame leaves more space
+                    # between the reticle and the nearest edge of the pistol.
+                    assert 0<current['clear']-orig['clear']<1 and current['clear']>=12
+                    orig['clear']=current['clear']
+        assert changed==set(slots)
     else:
         for mode in ('normal','reduced'):
             assert old[mode]['rest']!=now[mode]['rest']
@@ -153,19 +158,25 @@ def expected_art(key):
     return old
 
 
-def verify_models():
-    old=previous('release')['changedFiles']
+def verify_models(*, models=((22,'AUG',1374),(29,'FAMAS',1391)), baseline=previous):
+    old=baseline('release')['changedFiles']
     pins=shared.read('release')['changedFiles']
     assert old.keys()==pins.keys()
     assert sorted(k for k in pins if old[k]!=pins[k])==sorted(shared.read('media')['recheck']['changedWebFiles'])
     art=shared.read('after/rifles')['art']
     before=shared.read('before/rifles')['art']
-    assert set(art)==set(before)=={f'{kind}-{slot}' for kind in ('base','painted') for slot in SLOTS}
-    for slot,name,faces in [(22,'AUG',1374),(29,'FAMAS',1391)]:
+    assert set(art)==set(before)=={f'{kind}-{slot}' for kind in ('base','painted') for slot,_,_ in models}
+    for slot,name,faces in models:
         base,painted=f'base-{slot}',f'painted-{slot}'
         assert art[base]['name']==art[painted]['name']==name
         assert art[base]['faces']==faces
-        assert art[painted]['faces']-faces==before[painted]['faces']-before[base]['faces']
+        if name=='Desert Eagle':
+            # The overlay is triangulated against the slide and changes with it.
+            assert before[base]['faces']==807
+            assert (before[painted]['faces'],art[painted]['faces'])==(1841,2343)
+            assert (before[painted]['vertices'],art[painted]['vertices'])==(7521,9571)
+        else:
+            assert art[painted]['faces']-faces==before[painted]['faces']-before[base]['faces']
     ref,worker=shared.read('still'),shared.read('latency')
     assert ref['mainThread'] and ref['reference'] and len(ref['trials'])==1
     for field in ('server','client','firearm','chrome','waitMs'):

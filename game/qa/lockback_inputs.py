@@ -72,10 +72,11 @@ def run(browser,source):
 if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('game',type=Path)
+    parser.add_argument('--checkpoint',choices=('lockback','sable'),default='lockback')
     args=parser.parse_args()
     if not __debug__:
         parser.error('Run with assertions enabled.')
-    release=Path(__file__).resolve().parents[1]/'verification/arda-worlds/lockback/release.json'
+    release=Path(__file__).resolve().parents[1]/'verification/arda-worlds'/args.checkpoint/'release.json'
     source=(args.game/'wwwroot/movement-stance.js').read_bytes()
     assert sha256(source).hexdigest()==json.loads(release.read_bytes())['changedFiles']['movement-stance.js']
     with sync_playwright() as pw,pw.chromium.launch(channel='chrome') as browser:

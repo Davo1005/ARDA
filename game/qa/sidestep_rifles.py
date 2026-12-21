@@ -94,9 +94,13 @@ if __name__=='__main__':
     parser.add_argument('old',type=Path)
     parser.add_argument('game',type=Path)
     parser.add_argument('out',type=Path)
-    parser.add_argument('--checkpoint',choices=('sidestep','lockback'),default='sidestep')
+    parser.add_argument('--checkpoint',choices=('sidestep','lockback','sable'),default='sidestep')
     args=parser.parse_args()
-    previous,slots=('sidestep',(22,29)) if args.checkpoint=='lockback' else ('eyepiece',(33,19))
+    previous,slots={
+        'sidestep':('eyepiece',(33,19)),
+        'lockback':('sidestep',(22,29)),
+        'sable':('lockback',(24,23)),
+    }[args.checkpoint]
     proofs=Path(__file__).resolve().parents[1]/'verification/arda-worlds'
     package.require(__debug__ and not args.out.exists(),'Use assertions and fresh outputs')
     with sync_playwright() as pw,pw.chromium.launch(channel='chrome',args=['--mute-audio']) as browser:
@@ -108,6 +112,12 @@ if __name__=='__main__':
             assert model['name']==original['name'] and model['tip']==original['tip']
             if key.startswith('painted'):
                 base=key.replace('painted','base')
-                assert model['faces']-new['art'][base]['faces']==original['faces']-old['art'][base]['faces']
+                if args.checkpoint=='sable' and key=='painted-23':
+                    # The Desert Eagle finish clips its artwork against the triangles
+                    # of the new compound slide. Pin the complete meshes on both sides.
+                    assert (original['faces'],model['faces'])==(1841,2343)
+                    assert (original['vertices'],model['vertices'])==(7521,9571)
+                else:
+                    assert model['faces']-new['art'][base]['faces']==original['faces']-old['art'][base]['faces']
         assert all(digest!=old['images'][name] for name,digest in new['images'].items())
         print('Verified', *(new['art'][f'base-{i}']['name'] for i in slots), 'base and painted, in both player packages.')

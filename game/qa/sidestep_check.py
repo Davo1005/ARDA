@@ -254,7 +254,8 @@ def effect_views():
 
 
 
-def release(port, *, predecessor='551e2f973db1e499022ab6807a1cd25fa2410e3f', models=('ak-47','m4a4')):
+def release(port, *, predecessor='551e2f973db1e499022ab6807a1cd25fa2410e3f', models=('ak-47','m4a4'),
+            controls=('client.js','movement-stance.js','yard.css')):
     player,server=read('player'),read('internal-server')
     release=read('release')
     assert release['previousCommit']==predecessor
@@ -277,7 +278,7 @@ def release(port, *, predecessor='551e2f973db1e499022ab6807a1cd25fa2410e3f', mod
     assert server['lobbySha256']=='d83d2f840a076942fcc5ec444b9b40c9a3a55a36d86663dfd4c559f393870ea4'
     assert media['recheck']['sha256']==server['sha256']
     bases=[f'assets/arda/devices/bases/{name}.js' for name in models]
-    assert sorted(media['recheck']['changedWebFiles'])==sorted(bases+icons+['client.js','movement-stance.js','yard.css'])
+    assert sorted(media['recheck']['changedWebFiles'])==sorted(bases+icons+list(controls))
     pins=release['changedFiles']
     assert len(pins)==62
     def get(path):
