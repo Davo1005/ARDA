@@ -45,6 +45,8 @@ The paired median was unchanged on this computer. Canvas p95 rose by 0.10 ms. To
 
 ## Private tests
 
+* [Visit outpost](outpost/README.md) fits the desktop keyboard hint in four private layouts. Other worlds share this button. Check their ordinary visits before applying the style.
+
 * [Kiln Arcade](kiln/README.md) retains its screen. The shallow return postpones C7’s first reply from 79 to 340 mm. All 13 versions preserved the route clocks.
 * [Breakwater](walk/README.md) now has a separate camera trial in which a second finger can change zoom during a walk. Check interruptions and real touch hardware before moving any camera code into the game.
 
