@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Kilnrest · reserve space for the movement hint
+
+One remaining story choice can wrap as easily as two. Let the desktop picture yield space for that row during a story. Keep normal entry and expanded views separate. Give the bowl and journal separate panes on a short touch screen. On the narrowest views the Expand button would cover the rim, so place it between the movement and turn buttons. All 32 [Glaze postcards](../game/verification/arda-worlds/kilnrest/story/README.md) reproduce the current view. Four have a shorter picture.
+
+Request a fresh area before the modal opens. During a silent lobby visit skip audio setup until a match or audio gesture needs it. Activate immediately if either saved environment channel is enabled. Keep the waiting room and match gestures. The [timing record](../game/verification/arda-worlds/kilnrest/README.md#entry-timing) still contains long gaps outside drawing, including one after the scene was ready.
+
 ### Wakebend · keep Breakwater's crossing times
 
 A6 turned more than 45° five times in four metres. The released server limits the visible turn of an unengaged walking bot on Breakwater to one revolution per second. Aim takes over immediately. The controller, collision body, route and clock keep their original values.

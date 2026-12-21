@@ -151,9 +151,15 @@ function applyAccountProfile(profileId,modelId,displayName){
   refreshPreview();
 }
 const panorama=mountPanorama({readJson,mute,volume,applyAccountProfile});
-for(const control of [element("join"),canvas,mute,volume,element("inspect-lobby"),element("inspect-waiting")]){
-  control.addEventListener("click",event=>void audio.activate(event));
-  control.addEventListener("keydown",event=>{if(!event.repeat)void audio.activate(event);});
+const lobbyInspect=element("inspect-lobby");
+for(const control of [element("join"),canvas,mute,volume,lobbyInspect,element("inspect-waiting")]){
+  function activateAudio(event){
+    // A silent solo visit needs neither an audio context nor combat cues.
+    if(control===lobbyInspect && !audio.environment.bed && !audio.environment.steps)return;
+    if(!event.repeat)void audio.activate(event);
+  }
+  control.addEventListener("click",activateAudio);
+  control.addEventListener("keydown",activateAudio);
 }
 const remotePlayers=new RemotePlayers();
 const deviceImpacts=new DeviceImpacts();
@@ -210,7 +216,6 @@ const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
   inspection.beginTurn();
   inspection.camera.turn(inspectionArena.exploreMagnified ? delta/2 : delta);
 },on=>inspection?.magnify?.(on),point=>inspection?.pickDetail?.(point));
-const lobbyInspect=element("inspect-lobby");
 const frontlineVisit=element("inspect-frontline");
 const districtVisit=element("inspect-district");
 const coverVisit=element("inspect-cover");
@@ -321,6 +326,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
+  inspectionPanel.removeAttribute("data-single-choice");
   for(const button of [visitPlace,sideVisit,frontlineVisit,...storyButtons,threadVisit,hallVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
     button.hidden=true;
     button.onclick=null;
@@ -402,6 +408,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   previousCityButton.disabled=returning;
   if(previousVisit)previousCityButton.textContent="Back to "+inspectionWorldName(previousVisit.world);
   const destinations=opener===lobbyInspect && !socket ? new Map(worldChoices.map(choice=>[choice.key,choice.name])) : null;
+  // Overlap the fresh area request with building the journal and laying out the dialog.
+  const area=Promise.all([import("./solo-camera.js"),readJson("/api/arena?world="+encodeURIComponent(world))]);
   journal.begin(world,current.name,destinations);
   // A reused canvas must not display the previous world while the next layout is loading.
   if(inspectionArena)inspectionView.getContext("2d").reset();
@@ -411,7 +419,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
   inspectionPanel.showModal();
   inspectionView.focus({preventScroll:true});
   try{
-    const [{SoloCamera,walkSurfaceHeight},layout]=await Promise.all([import("./solo-camera.js"),readJson("/api/arena?world="+encodeURIComponent(world))]);
+    const [{SoloCamera,walkSurfaceHeight},layout]=await area;
     if(request!==inspectionRequest)return;
     const landmark=opener===lobbyInspect ? lobbyLandmarkPose(layout.mapId) : null;
     inspectionArena??=new ArenaView(inspectionView);
@@ -501,6 +509,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       inspectionPanel.toggleAttribute("data-jar-frame",world==="marrakesh" && followingStory && dial?.name==="Jar carving");
       const seedChoices=dial?.survey && ["water","packets","harvest"].includes(dial.survey);
       const options=storyOptions(currentStory(progress),progress);
+      inspectionPanel.toggleAttribute("data-single-choice",followingStory && !!options[0] && !options[1] && !options[2]);
       storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!dial?.glaze ||
         (world==="melbourne" && options.length===3) || dial?.kiln==="fired" && !dial.overview || progress?.onTrail && world==="yerevan" && progress.storyStep>=9 || !!seedChoices || !!dial?.seedPocket ||
         (followingStory && ["cinder-library","reedline-conservatory","cloudbell-conservatory"].includes(world)));

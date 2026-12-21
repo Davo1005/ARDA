@@ -874,9 +874,10 @@ dialog dd{margin:0;font-size:14px}
   #inspect-touch span { display: none; }
 }
 
-/* Reserve room for the jar controls and journal. Only the picture yields height. */
+/* A single choice can wrap onto a new row just like two choices. */
 @media (pointer: fine) {
-  #inspect-panel[open][data-jar-frame]:not(.expanded-view):has(#station-walk[hidden]) {
+  #inspect-panel[open][data-jar-frame]:not(.expanded-view):has(#station-walk[hidden]),
+  #inspect-panel[open][data-single-choice]:not(.expanded-view) {
     display: flex;
     flex-direction: column;
     & > :not(.inspection-frame) { flex: none; }
@@ -884,10 +885,19 @@ dialog dd{margin:0;font-size:14px}
   }
 }
 
+/* On short desktop windows the journal can scroll independently of the picture. */
+@media (pointer: fine) and (max-height: 540px) {
+  #inspect-panel[open]:not(.expanded-view):has(#inspect-repair[data-stage]) {
+    & > #field-journal:not([hidden]) { flex: 0 1 auto; min-height: 60px; padding: 5px; margin-bottom: 4px; }
+    & .journal-header label { order: -1; }
+    & #inspect-hint { line-height: 1.2; margin-top: 4px; }
+  }
+}
+
 /* A postcard should be as easy to tap as the adjacent zoom button. */
 @media (pointer: coarse) {
-  #inspect-panel[open][data-jar-frame].expanded-view #inspect-postcard,
-  #inspect-panel[open][data-jar-frame] #journal-filter { min-height: 44px; }
+  #inspect-panel[open]:is([data-jar-frame],:where(:has(#inspect-repair[data-stage]))).expanded-view #inspect-postcard,
+  #inspect-panel[open]:is([data-jar-frame],:where(:has(#inspect-repair[data-stage]))) #journal-filter { min-height: 44px; }
 }
 
 /* Scroll the walks independently so returning from a postcard preview
@@ -901,10 +911,10 @@ dialog dd{margin:0;font-size:14px}
   }
 }
 
-/* Give the carving and its journal separate panes on short phones. The
+/* Give the carving or bowl and the journal separate panes on short phones. The
    journal can scroll independently of the image and movement controls. */
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 400px) and (width < 700px) and (max-height: 440px) {
-  #inspect-panel[open][data-jar-frame]:not(.expanded-view):has(#station-walk[hidden]) {
+  #inspect-panel[open]:is([data-jar-frame],:where(:has(#inspect-repair[data-stage]))):not(.expanded-view):has(#station-walk[hidden]) {
     width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
     margin: 0; border-radius: 0;
     padding: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right))
@@ -957,6 +967,31 @@ dialog dd{margin:0;font-size:14px}
     & #inspect-touch { margin-top: 4px; }
     & #inspect-hint { margin-top: 2px; line-height: 1.2; }
     & :is(#journal-status,#postcard-status):not(:empty) { margin: 0; line-height: 1.2; }
+    @media (width < 568px) {
+      &:has(#inspect-repair[data-stage]) {
+        & #inspect-repair { width: clamp(24px, 40vw - 136px, 32px); }
+        & #inspect-arrival-text { font-size: 12px; line-height: 1.1; }
+        & #inspect-arrival { padding-left: 2px; gap: 2px; }
+        & #inspect-title { font-size: 13px; flex-basis: 17%; }
+        & #inspect-heading {
+          font-size: 12px; white-space: normal; min-width: 57px;
+          padding-inline: 1px; line-height: 1.1; flex-basis: 57px;
+        }
+        & .inspect-destination { gap: 3px; }
+        & .inspect-toolbar { gap: 2px; margin-bottom: 2px; }
+        & .inspect-toolbar > button, & .story-actions button { font-size: 11px; }
+        & #inspect-expand { right: 2px; }
+        & #inspect-touch { margin-top: 2px; }
+        & #inspect-touch > div { gap: 3px; }
+        & #inspect-hint { font-size: 11px; margin-top: 0; line-height: 1; }
+        /* The journal leaves too little picture width for an overlay.
+           Place Expand beside the two 44px turn buttons and their 3px gaps. */
+        &:has(#field-journal:not([hidden])) {
+          & #inspect-expand { top: auto; bottom: -46px; right: 94px; }
+          & #inspect-touch span { display: none; }
+        }
+      }
+    }
     /* With two 44px cutouts the panes share only 310px. Keep the
        compass on two lines and the expand button clear of the carving. */
     @media (width < 470px) {

@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Kilnrest checks · 21 December 2026
+
+The current local package is `.local-check/kilnrest-release`. [Start on another machine](START-HERE.md) from tracked sources. The smoke check verifies both changed assets over HTTP, all 24 revision IDs and local server hashes. Preserve the fresh fetch and the stale response guards in `openInspection`. Test silent keyboard and touch gestures followed by a join, and each saved combination on its own.
+
+[Release evidence](../game/verification/arda-worlds/kilnrest/README.md) includes 112 opening traces and a second 112 under concurrent load. A Glaze single-choice desktop image can be shorter. Verify each downloaded PNG against the rendered frame of that visit. The tray geometry, lighting, mesh lifetime and fixed poses match Claylight.
+
 ### Wakebend checks · 21 December 2026
 
-The current local package is `.local-check/wakebend-live`. [Start on another machine](START-HERE.md) with a fresh server build. The client, atlas and map revisions all match Claylight. The [portable check](../game/qa/wakebend_smoke.py) checks local server source and recorded assemblies. Its optional HTTP check verifies health, maps and client samples. The HTTP results alone cannot identify the running binary.
+The Wakebend package was `.local-check/wakebend-live`. [Start on another machine](START-HERE.md) with a fresh server build. The client, atlas and map revisions all match Claylight. The [portable check](../game/qa/wakebend_smoke.py) checks local server source and recorded assemblies. Its optional HTTP check verifies health, maps and client samples. The HTTP results alone cannot identify the running binary.
 
 `PrepareBotMovement` stores the latest walk heading per life. `TurnOnFoot` takes the short arc with elapsed time clamped to 100 ms. `SnapshotHeading` falls back to actual yaw on a missing or old controller, during aim or rest, outside play and outside Breakwater. It never advances on a read. [Actual room snapshots](../game/verification/arda-worlds/wakebend/checks/README.md) stayed within 19.8° on schedules up to 55 ms. The [60 Hz replay](../game/verification/arda-worlds/wakebend/turns/README.md) capped the same type of turn at 6°. Neither figure bounds the interval between packets received by a remote client.
 
