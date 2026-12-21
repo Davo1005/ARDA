@@ -1658,47 +1658,159 @@ dialog dd{margin:0;font-size:14px}
     }
     & #reload-device { flex: 1; max-width: 360px; }
     & #team-beacon { max-width: 110px; }
-    & .hud { inset: 6px 7px auto; gap: 5px; align-items: start; }
-    & .hud-room { font-size: 10px; gap: 3px 6px; padding: 4px 7px; flex-wrap: wrap; }
-    & #room-settings-display { font-size: 10px; }
-    & .scoreboard { gap: 9px; padding: 4px 8px; font-size: 12px; }
-    & .scoreboard b, & #clock { font-size: 16px; }
-    & .scoreboard .overline { display: none; }
-    & #leave { padding: 4px 9px; min-height: 40px; }
+    & .hud {
+      inset: 6px 7px auto;
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto minmax(84px,1fr);
+      gap: 6px;
+      align-items: start;
+    }
+    & .hud-room {
+      display: grid;
+      grid-template-columns: minmax(0,1fr);
+      justify-self: start;
+      max-width: 100%;
+      gap: 1px;
+      padding: 3px 6px;
+      font: 10px/12px var(--mono);
+    }
+    & .hud-room .overline, & .scoreboard .overline { display: none; }
+    & .hud-room > :not(.overline) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    & #room-settings-display { font: inherit; }
+    & .scoreboard {
+      position: relative;
+      inset: auto;
+      transform: none;
+      align-self: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 3px 7px;
+      font-size: 11px;
+      min-height: 34px;
+    }
+    & .scoreboard b, & #clock { font-size: 15px; line-height: 1; }
+    & .scoreboard .timer { gap: 1px; font-size: 9px; }
+    & #round-start {
+      position: static;
+      transform: none;
+      background: none;
+      border: 0;
+      border-left: 1px solid var(--orange);
+      color: #ffc893;
+      white-space: normal;
+      width: 53px;
+      padding: 0 0 0 6px;
+      font-size: 10px;
+    }
+    & #leave { justify-self: end; padding: 4px 8px; min-height: 42px; }
+    & .series-score {
+      top: 53px;
+      bottom: auto;
+      padding: 3px 7px;
+      font: 11px/14px var(--mono);
+      gap: 4px 10px;
+    }
+    & .series-score b { font-size: 13px; }
+    & .series-score .overline { font-size: 10px; }
     & .player-tag, & .pulse-status { bottom: 6px; padding: 4px 6px; font-size: 10px; }
     & .player-tag { left: 7px; gap: 6px; max-width: 65%; }
     & .pulse-status { right: 7px; }
-    & #loadout { left: 7px; --loadout-bottom: 36px; }
-    & #loadout[data-open="true"] { z-index: 3; }
-    & #loadout[data-open="false"] { width: min(275px, 42%); }
+    & #stage { --rack-top: 54px; }
+    & #stage:has(#series-score:not([hidden])) { --rack-top: 82px; }
+    & #zone-hud {
+      top: var(--rack-top);
+      right: 7px;
+      width: min(207px, 37%);
+      padding: 4px 6px;
+      font-size: 11px;
+    }
+    & #zone-hud .zone-heading, & #zone-hud [data-zone-status] { font-size: 12px; }
+    & #zone-hud .zone-direction { font-size: 11px; }
+    & #zone-hud table { margin: 3px 0 0; }
+    & #loadout {
+      left: 7px;
+      --loadout-bottom: 35px;
+      gap: 3px;
+      width: min(432px,calc(100% - 14px));
+    }
+    & #loadout[data-open="false"] { width: min(275px,calc(50% - 22px)); }
+    & #loadout[data-open="true"] {
+      z-index: 3;
+      max-height: calc(100% - var(--rack-top) - var(--loadout-bottom));
+      background: #131821ee;
+      border-radius: 3px;
+    }
+    & #stage:has(#zone-hud:not([hidden])) #loadout[data-open="true"] {
+      width: min(432px,calc(63% - 21px));
+    }
+    & #loadout-options {
+      grid-template-columns: minmax(0,4fr) minmax(0,1fr);
+      scrollbar-width: thin;
+      gap: 5px;
+    }
+    & #loadout-options .device-family-slots { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    & #loadout-options .device-family:last-child .device-family-slots { grid-template-columns: minmax(0,1fr); }
+    & #loadout-options .device-family-slots button { min-height: 42px; padding-inline: 2px; }
+    & #loadout-options .slot-number:empty { display: none; }
+    & #loadout-options .slot-number:empty + img { grid-column: 1 / -1; }
+    & #loadout-options .device-family:last-child img {
+      background: radial-gradient(ellipse at 50% 35%, #c1cacf, #7d8993);
+      border-radius: 2px;
+    }
     & .loadout-current { overflow-wrap: anywhere; }
-    & .loadout-toggle { min-height: 36px; }
-    & .series-score { bottom: auto; top: 58px; font-size: 11px; gap: 4px; padding: 2px 6px; }
+    & .loadout-toggle { min-height: 36px; padding-inline: 6px; }
+    & .loadout-detail { font-size: 11px; padding-block: 2px; }
+    & .loadout-vitals { padding-block: 3px; }
     & #released { max-height: 76%; padding: 10px 14px; overflow: auto; z-index: 4; }
   }
 }
 @media (max-width: 650px) {
   #match:has(#round-actions:not([hidden])) {
-    & .hud-room { max-width: calc(100% - 94px); }
-    & .scoreboard { top: calc(100% + 5px); }
-    & #round-start { font-size: 11px; padding-block: 3px; }
-    & #loadout[data-open="false"] { width: min(275px, calc(100% - 14px)); }
-    & #loadout[data-open="true"] { max-height: calc(100% - 136px); }
-    & #loadout .loadout-toggle { padding-inline: 5px; }
-    & .series-score { top: 103px; }
     & #team-beacon { max-width: 82px; }
     & #team-beacon::before { display: none; }
     & #round-actions button { padding: 3px 5px; font-size: 11px; }
+    & .scoreboard { gap: 5px; padding-inline: 5px; }
+    & .scoreboard .team-symbol { display: none; }
   }
 }
-@media (max-width: 650px) and (min-height: 560px) {
-  /* Put the closed rack above the sight, clear of the weapon at the hip. */
-  #match:has(#round-actions:not([hidden])) #loadout[data-open="false"] {
-    top: 146px;
-    bottom: auto;
+@media (max-width: 499px) {
+  #match:has(#round-actions:not([hidden])) {
+    & .hud { grid-template-columns: minmax(0,1fr) auto; gap: 4px; }
+    & .hud-room {
+      width: 100%;
+      grid-template-columns: auto minmax(0,1fr);
+      align-content: center;
+      min-height: 42px;
+      column-gap: 7px;
+    }
+    & #room-display { max-width: 95px; }
+    & #match-game-mode { grid-column: 1 / -1; }
+    & .scoreboard { grid-area: 2 / 1 / 3 / 3; }
+    & .series-score { top: 91px; }
+    & #stage { --rack-top: 91px; }
+    & #stage:has(#series-score:not([hidden])) { --rack-top: 119px; }
+    & #zone-hud { width: calc(100% - 14px); }
+    & #zone-hud > div:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(130px,44%);
+      gap: 0 6px;
+    }
+    & #zone-hud table { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+    & #loadout[data-open="false"] { width: min(275px,calc(100% - 14px)); top: var(--rack-top); bottom: auto; }
+    & #stage:has(#zone-hud:not([hidden])) #loadout[data-open] {
+      width: calc(100% - 14px);
+      top: calc(var(--rack-top) + 105px);
+      bottom: auto;
+      max-height: calc(100% - var(--rack-top) - 105px - var(--loadout-bottom));
+    }
+    & #stage:has(#zone-hud:not([hidden])) #loadout[data-open="false"] {
+      top: max(calc(50% + 20px),calc(var(--rack-top) + 105px));
+      width: min(275px,calc(100% - 14px));
+    }
   }
-  #match:has(#zone-hud:not([hidden])) #loadout[data-open="false"] {
-    top: auto;
-    bottom: var(--loadout-bottom);
+}
+@media (max-width: 499px) and (min-height: 730px) {
+  #match:has(#round-actions:not([hidden])) #stage:has(#zone-hud:not([hidden])) #loadout[data-open="false"] {
+    top: calc(var(--rack-top) + 105px);
   }
 }

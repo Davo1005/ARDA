@@ -2225,6 +2225,21 @@ function updateMatchClock(state,player) {
   }
 }
 
+// The lobby and the match have different header heights after a phone
+// rotates. Keep the action bar in reach without taking over a scrolled page.
+const compactMatch = matchMedia("(max-width: 899px), (max-height: 600px)");
+function alignCompactMatch() {
+  if (!compactMatch.matches || manual.open || postRoundShop.open ||
+      element("round-history")?.contains(document.activeElement)) return;
+  element("match").scrollIntoView({block:"start",behavior:"instant"});
+}
+matchMedia("(orientation: landscape)").addEventListener("change",()=>{
+  if (snapshot?.phase!=="playing" || canvas.getBoundingClientRect().bottom<=0) return;
+  requestAnimationFrame(()=>{
+    if (snapshot?.phase==="playing") alignCompactMatch();
+  });
+});
+
 function updatePhase(state,previousPhase) {
   replayKeysDown.clear();
   const card=element("phase-card"),restart=element("restart");
@@ -2249,11 +2264,7 @@ function updatePhase(state,previousPhase) {
     if(!postRoundShop.open && !manual.open && !readingHistory && (sharing||previousPhase==="finished"||card.contains(document.activeElement)||document.activeElement===document.body))canvas.focus({preventScroll:true});
     card.hidden=true;
     restart.hidden=true;
-    // Returning from a scrolled lobby must not leave the scoreboard above
-    // the viewport. Do this once on entry, never while reading history.
-    if (!manual.open && !readingHistory && matchMedia("(max-width: 899px), (max-height: 600px)").matches) {
-      element("match").scrollIntoView({block:"start",behavior:"instant"});
-    }
+    alignCompactMatch();
     return;
   }
   card.hidden=false;
