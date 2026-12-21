@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Կրակոցը մյուս խաղացողի տեսանկյունից</title>
+<style>
+:root{color-scheme:dark;--text:#f3f1e9;--aqua:#85e7df;--gold:#ffbe7b;--line:#344349}
+*{box-sizing:border-box}body{margin:0;background:#101719;color:var(--text);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+main{width:min(1240px,92vw);margin:auto}header,footer,.nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:22px 0;font-weight:650;color:#bdcbd1;font-size:14px}header{border-bottom:1px solid var(--line)}
+strong{color:var(--aqua);font-size:20px;letter-spacing:.12em}
+h1,h2{margin:0;line-height:1.25;text-wrap:balance}h1{font-size:clamp(1.85rem,4.5vw,3.45rem)}h2{font-size:clamp(1.45rem,3.1vw,2.3rem)}
+p{max-width:76ch;color:#c3d1d3}a{color:var(--aqua);text-underline-offset:4px}section{padding:34px 0 42px;border-bottom:1px solid var(--line)}
+video,img{display:block;width:100%;height:auto;background:#172124}video{aspect-ratio:1295/602}
+figcaption{margin-top:10px;font-size:.91rem;color:#b4c8ce}figure{margin:0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:19px 0 16px}
+button{cursor:pointer;border:1px solid var(--line);background:#192427;color:var(--text);padding:9px 14px;border-radius:4px;font:inherit;font-weight:600;font-size:14px}
+button[aria-pressed=true]{background:var(--aqua);color:#0f1b1c}button:hover{border-color:var(--aqua)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pair{display:grid;gap:12px;grid-template-columns:1fr 1fr}.pair img{aspect-ratio:16/9}
+.pair figcaption{font-weight:700;color:var(--gold);margin:0 0 6px}.pair figure+figure figcaption{color:var(--aqua)}
+code{font-size:13px}small{color:var(--gold);font-weight:700;letter-spacing:.1em;display:block;margin-bottom:12px}
+@media(max-width:770px){nav{display:grid;grid-template-columns:1fr 1fr;width:100%}.controls{align-items:stretch;flex-direction:column}.pair{grid-template-columns:1fr}section{padding:26px 0}nav{gap:5px}button{padding:7px 10px}p{font-size:15px}}
+
+button[aria-pressed=true]{box-shadow:inset 0 -3px 0 #46b3ae}
+.frame{display:block;overflow:hidden;position:relative;aspect-ratio:16/9;background:#202b2e}
+.zoom .frame img{transform:scale(2.25);transform-origin:52% 49%}
+.pair figure{min-width:0}.pair output{font-size:14px;color:#f4f4ef}
+.controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+nav{margin:0}label{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px}
+input{accent-color:var(--aqua);height:18px;width:18px}
+aside{display:flex;gap:16px;flex-wrap:wrap;padding:18px 0;color:#c8dadf}
+aside b{color:var(--aqua);margin-right:5px;font-weight:700}
+details{margin:22px 0 0}summary{cursor:pointer;color:var(--aqua);font-weight:600}
+</style>
+<main>
+<header><strong>ARDA</strong><span>21.12.2026 &nbsp; / &nbsp; f7f74ce</span><a href="../sightline/index.html">Առաջին դեմքից</a></header>
+<section>
+<small>01 &nbsp; / &nbsp; ROSEVAULT</small>
+<h1>Կրակոցը մյուս խաղացողի աչքերով</h1>
+<p>Երբ հակառակորդը վազելիս կրակում էր, կրակոցի հետքը կարող էր սկսվել զենքից հեռու։ Հիմա այն սկսվում է տեսանելի փողի ծայրից։ Համեմատիր նույն պահը հին ու նոր տարբերակներում։</p>
+<div class="controls">
+<nav id="weapons" aria-label="Ընտրել զենքը և շարժումը"></nav>
+<label><input type="checkbox" id="zoom" checked> Մոտիկից</label>
+</div>
+<div class="pair zoom" id="pair">
+<figure>
+<figcaption>Առաջ <output id="gap" aria-live="polite"></output></figcaption>
+<a class="frame" href="before/webgl-27-open-sprint-8.webp"><img alt="Անջատված կրակահետք" src="before/webgl-27-open-sprint-8.webp"></a>
+</figure>
+<figure>
+<figcaption>Հիմա <output>0 պիքսել</output></figcaption>
+<a class="frame" href="after/webgl-27-open-sprint-8.webp"><img alt="Կրակահետքը սկսվում է զենքի փողից" src="after/webgl-27-open-sprint-8.webp"></a>
+</figure>
+</div>
+<p>Թվերը ցույց են տալիս փողի ծայրի ու կրակահետքի սկզբի հեռավորությունը 1120 × 630 կադրում։ Երկու պատկերում էլ անցել է նույն 8 միլիվայրկյանը։ Խոցման կետն ու վնասը նույնն են մնացել։</p>
+<aside><span><b>17</b> հրազեն</span><span><b>612</b> կրակոց</span><span><b>64</b> զույգ կադր</span></aside>
+<details><summary>Ինչպես ենք համեմատել</summary>
+<p>Խաղի սերվերից վերցրել ենք կրակող խաղացողի դիրքն ու խոցման կետը։ Կողքից դիտելու համար տեսախցիկը դրել ենք նույն տեղում։ Փոխել ենք միայն նախորդ դիրքը՝ քայլքի, վազքի, ցատկի ու շրջադարձի ընթացքում եղած շեղումը չափելու համար։ Ստուգել ենք WebGL և Canvas տարբերակները։</p>
+</details>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; HARBOR</small>
+<h2>Երկու խաղացող՝ նույն սենյակում</h2>
+<p>Առանձին խաղում դիտորդի ստացած տվյալները կանխամտածված ուշացրել ենք 150 միլիվայրկյանով։ Հին տարբերակում կրակահետքն ու փողի ծայրը մոտ 18 սմ հեռու էին իրարից։ Նոր տարբերակում համընկան։</p>
+<a href="room-new/comparison.jpg"><img src="room-new/comparison.jpg" alt="Վազքից մինչև կքանիստ ու զենքի փոխարինում։ Նույն խաղացողը վեց տարբեր դիրքերում։" loading="lazy"></a>
+<p>Դանակը հանելիս վերալիցքավորումը դադարեց։ Հրացանին վերադառնալիս մնացել էր 11 փամփուշտ։ Միայն հաջորդ ամբողջական վերալիցքավորումից հետո թիվը դարձավ 12։</p>
+<div class="nav"><a href="room-old/shot.jpg">Հին կրակոցը</a><a href="room-new/shot.jpg">Նոր կրակոցը</a><a href="repeat/summary.json">Ուշացման չորս փորձերը</a></div>
+</section>
+<footer><span>Տեղական ստուգում · 24 քարտեզ · 5 ռեժիմ</span><a href="README.md">Տեխնիկական արդյունքները</a></footer>
+</main>
+<script>
+const pair=document.querySelector('#pair'),zoom=document.querySelector('#zoom'),nav=document.querySelector('nav');
+const update=()=>pair.classList.toggle('zoom',zoom.checked);
+zoom.onchange=update;
+update();
+for (const [slot,action,pixels] of [[27,'sprint',68.4],[19,'sprint',68.5],[27,'turn',113.9],[19,'turn',111.2]]) {
+  const button=document.createElement('button');
+  button.textContent=(slot===27?'AWP':'M4A4')+' · '+(action==='sprint'?'վազք':'շրջադարձ');
+  button.onclick=()=>{
+    for (const b of nav.children) b.setAttribute('aria-pressed',String(b===button));
+    const file='webgl-'+slot+'-open-'+action+'-8.webp';
+    pair.querySelectorAll('a').forEach((a,i)=>{
+      a.href=(i?'after/':'before/')+file;
+      a.querySelector('img').src=a.href;
+    });
+    document.querySelector('#gap').textContent=pixels+' պիքսել';
+  };
+  nav.append(button);
+}
+nav.firstChild.click();
+</script>
+</html>

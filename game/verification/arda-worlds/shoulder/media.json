@@ -1,0 +1,139 @@
+{
+  "scope": "Frontdoor inventory with verified Shoulder media digests under recheck. Public distribution approval remains open.",
+  "commit": "710417af70436207ff861a99e417a807d7df3d49",
+  "archive": "ARDA-internal-server-710417af7043.zip",
+  "sha256": "b7b50e16461e2302fc96b3620dda7b4550d39292a5d81e4327ee6bcb03b9f05f",
+  "inventorySha256": "a1c197669c35c3560129b6e0269670ec94131dfe39ace97509cddf89a92b0d4a",
+  "package": {
+    "files": 3129,
+    "manifestHashesMatched": 3128,
+    "brGzipPairs": 940,
+    "sourceWeb": 1249,
+    "packagedWebOriginals": 1244,
+    "gitBlobMatches": 1243,
+    "rewritten": "index.html",
+    "excluded": [
+      "assets/arda/trailer.css",
+      "assets/arda/trailer.js",
+      "assets/arda/trailer/arda-intro-v2.mp4",
+      "assets/arda/trailer/arda-last-hope.mp4",
+      "assets/arda/trailer/arda-yerevan-opening-v1.mp4"
+    ],
+    "webByExtension": {
+      "css": 17,
+      "html": 6,
+      "jpg": 8,
+      "js": 853,
+      "json": 35,
+      "png": 68,
+      "svg": 16,
+      "wav": 13,
+      "webp": 228
+    }
+  },
+  "art": {
+    "images": 320,
+    "distinct": 320,
+    "byAssetsSubfolder": {
+      "arda": 3,
+      "depot": 2,
+      "devices": 30,
+      "economy": 3,
+      "field-journal": 46,
+      "loadout": 42,
+      "lobby": 1,
+      "sector-atlas": 144,
+      "worlds": 49
+    },
+    "imageManifestSha256": "b88fe8b33c1aff1c780bac4a56fb4463db787bbc4c44759e7f9940b2ba100669",
+    "sceneModules": 24,
+    "worldsJS": 396,
+    "depotJS": 14,
+    "firearmBases": 17,
+    "knifeBases": 4,
+    "authoredFinishIds": 210,
+    "finishModulesIncludingHelpers": 242,
+    "rendering": "Stock PNGs ship with the package. device-tiles.js builds finished icons from devicePortrait on canvas.",
+    "gunmetalAssetsJsonMatches": 46,
+    "matchedVisualCardsUnderTasksEngineeringUxFullGame": [
+      "rio/guanabara-horizon/source.md",
+      "yerevan/station-horizon/source.md",
+      "tokyo/east-shop-masonry/source.md",
+      "kestrel-cableway/artist-record.md",
+      "lobby-look/handoff.md"
+    ]
+  },
+  "audio": {
+    "wav": 13,
+    "indexRows": 9,
+    "distinctCueHashesMatched": 8,
+    "activationCueCount": 6,
+    "indexedOutsideActivation": [
+      "footstep",
+      "landing"
+    ],
+    "worldWavSha256": {
+      "assets/worlds/rio-de-janeiro/ambience.wav": "f2e68744216a2912fd6b991cb5e55794dbec2b42da864cfce366fb289a9fcbd1",
+      "assets/worlds/tokyo/station-street.wav": "0370c2fb7e6387816e247c2dbc2a669fa00f1863ad67de7cddad93adfab51264",
+      "assets/worlds/tokyo/tokyo-radio-performance.wav": "321d06c7f06db24f0f459dca39a02a8c6e28583adfdfa2d41c7cf01033f31a80",
+      "assets/worlds/yerevan/platform-wind.wav": "f90fcba01df1516c6988a62c6fa89c6be625b32b0d3b4856957ce2ead6e2dae4",
+      "assets/worlds/yerevan/three-knocks.wav": "2d8c334f19edae2d5649f0ed41756c98b2eea684a44b74442b90c473bd81abe9"
+    },
+    "wavManifestSha256": "a2a82916cf1ee10676278e990b5566c58eaa9281f67984452fc7c6e4196cee61",
+    "runtimeExpansionScores": [
+      "gleam-knife",
+      "tint-orb",
+      "aegis-orb",
+      "team-beacon"
+    ],
+    "sectorAudio": "Web Audio synthesizes weather, motor, radio static and material footsteps. Static presence does not prove playback."
+  },
+  "tokyoVoice": {
+    "path": "assets/worlds/tokyo/tokyo-radio-performance.wav",
+    "evidenceDirectory": "tasks/commercial/evidence/ARDA-TRAILER-NEW/yerevan-full-v1/",
+    "evidence": "Matches Studio WAV and mix-events.json. sound-edit.cjs lines 65-69 use tokyo-dry.wav, matching the kristin entry in spoken-takes.json. See voice-sources.json for the Piper model record. scene.js line 26 exports the URL. Review game distribution separately from the film."
+  },
+  "fontsAndFilm": {
+    "bundledFonts": 0,
+    "films": 0,
+    "scan": "No standard font loaders, common font extensions, inline media data URLs or trailer references found in packaged web text. yard.css names system fallback stacks. Baked lettering needs separate review."
+  },
+  "evidence": {
+    "missingReferencedBasenamesAtCommit": [
+      "arda-finish-source-inventory.md",
+      "guanabara-afternoon.png",
+      "yerevan-foothills.png",
+      "mineral-render.png",
+      "bake-materials.cjs",
+      "render-kiln-cues.mjs",
+      "render-long-emitter-cues.mjs",
+      "station-sound.py",
+      "station-street.mjs",
+      "ambience-source.mjs"
+    ],
+    "records": [
+      "tasks/company/GAME-LEGAL-03.md",
+      "tasks/company/GAME-LEGAL-05.md",
+      "tasks/engineering/arda-worlds-new.md",
+      "tasks/engineering/arda-city-rio.md",
+      "tasks/engineering/arda-city-tokyo.md",
+      "game/verification/arda-worlds/roundtrip/distribution/permissions.md"
+    ],
+    "open": "Match title, artwork, names, voices, sound, contributor grants and notices to the final public package. Internal checks and hash matches establish identity only."
+  },
+  "digestMethod": "SHA-256 over UTF-8 lines sorted by path relative to wwwroot, lowercase SHA-256 + two spaces + path + LF. Exclude .br and .gz.",
+  "recheck": {
+    "commit": "f7f74ce3f851f3a39a9f05f4d31210e6a8e83d87",
+    "archive": "ARDA-internal-server-f7f74ce3f851.zip",
+    "sha256": "9594d0cc1d0db701cd0ad08ba55817d4957fdf1773986eecf62f62c748f8714b",
+    "manifestEntries": 3128,
+    "changedWebFiles": [
+      "client.js",
+      "long-emitter-feedback.js",
+      "long-hand-pose.js",
+      "movement-view.js"
+    ],
+    "imageManifestSha256": "b88fe8b33c1aff1c780bac4a56fb4463db787bbc4c44759e7f9940b2ba100669",
+    "wavManifestSha256": "a2a82916cf1ee10676278e990b5566c58eaa9281f67984452fc7c6e4196cee61"
+  }
+}

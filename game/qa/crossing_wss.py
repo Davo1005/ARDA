@@ -124,6 +124,15 @@ def play(url,tls,accounts,world,revision):
             received[i]=None
 
         def wait(label,predicate,indices=(0,1)):
+            # Keep the failed step even when the test runner truncates the
+            # traceback. Never write connection credentials or player records.
+            try:
+                receive(label,predicate,indices)
+            except Exception:
+                print(f'WSS failed in {world} at {label}, seats {indices}, frames {counts}',flush=True)
+                raise
+
+        def receive(label,predicate,indices):
             limit=monotonic()+8
             for i in indices:
                 while monotonic()<limit:
