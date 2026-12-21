@@ -105,10 +105,12 @@ def combat(player):
 def loadout(player):
     server=player['serverSha256']
     studio=read('release')['changedFiles']['assets/arda/devices/studio.js']
-    for key in ('entry','motion','cover'):
+    client=read('release')['changedFiles']['loadout-view.js']
+    assert read('motion')==dict(previous('motion'),server=server,client=client)
+    for key in ('entry','cover'):
         assert read(key)==dict(previous(key),server=server),key
     skins=read('skins')
-    assert skins==dict(previous('skins'),server=server,studio=studio)
+    assert skins==dict(previous('skins'),server=server,studio=studio,client=client)
     assert len(skins['finishes'])==210
     palette.verify(read('palette'),skins)
     for key in ('matrix','preload'):

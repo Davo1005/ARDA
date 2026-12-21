@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 import verify_web_package as package
 
 
-PROBE = """async ({mode,expanded})=>{
+PROBE = """async ({mode,expanded,allFirearms})=>{
   const {HeldDeviceView}=await import('/loadout-view.js');
   const {deviceTiles}=await import('/assets/loadout/ui/device-tiles.js');
   const {finishFamily}=await import('/assets/arda/devices/finishes/registry.js');
@@ -50,7 +50,8 @@ PROBE = """async ({mode,expanded})=>{
     return worker;
   };
   const slots=[19,35,18,33,27];
-  if(expanded)slots.push(24,26,30,25);
+  if(expanded||allFirearms)slots.push(24,26,30,25);
+  if(allFirearms)slots.push(20,21,22,23,28,29,31,32,34);
   function person(slot,team='amber'){
     const tile=deviceTiles[slot-1];
     const equippedSkinIdsBySlot=Object.fromEntries(slots.map(s=>{
@@ -61,13 +62,24 @@ PROBE = """async ({mode,expanded})=>{
       spawnSequence:1,pulseSequence:0,x:0,y:0,z:0,grounded:true,lastLongUse:null,
       equippedSkinIdsBySlot,activeSkinId:equippedSkinIdsBySlot[slot]};
   }
-  const draw=slot=>{
-    const p=person(slot);
+  const draw=(slot,team)=>{
+    const p=person(slot,team);
     view.observe(null,0);
     const kick=view.observe(p,500);
     return view.frame(ctx,p,500,1,kick).sprite;
   };
-  if(mode==='late'){
+  if(mode==='partial'){
+    // Leave the desired starter as the oldest entry in a nearly full cache.
+    // Reusing it must survive loading the remaining amber loadout.
+    const starter=draw(19);
+    for(const slot of slots)draw(slot,'cyan');
+    const oldWrites=writes;
+    view.prepareLoadout(person(19),canvas,true);
+    await wait(()=>closed===1);
+    check(draw(19)===starter,'active starter evicted');
+    check(oldWrites===slots.length+1,'initial population');
+    writes-=oldWrites-1;
+  }else if(mode==='late'){
     view.prepareLoadout(person(35,'cyan'),canvas,false);
     await wait(()=>held.length);
     view.prepareLoadout(null);
@@ -102,15 +114,18 @@ PROBE = """async ({mode,expanded})=>{
 }"""
 
 
-def run(game, output, expanded=False):
+def run(game, output, expanded=False, all_firearms=False):
     data = {'server': package.sha((game/package.DLL).read_bytes())}
     with TemporaryDirectory() as tmp, sync_playwright() as pw:
         work = Path(tmp)
         with package.local_game(work, game, package.environment(work)) as server, pw.chromium.launch(channel='chrome') as browser:
-            for mode in ('baseline', 'late', 'racing', 'blocked', 'missing'):
+            modes = ['baseline', 'late', 'racing', 'blocked', 'missing']
+            if all_firearms:
+                modes.append('partial')
+            for mode in modes:
                 page = browser.new_page()
                 page.goto(f'http://127.0.0.1:{server.port}/health')
-                data[mode] = page.evaluate(PROBE, dict(mode=mode,expanded=expanded))
+                data[mode] = page.evaluate(PROBE, dict(mode=mode,expanded=expanded,allFirearms=all_firearms))
                 assert data[mode]['hashes'] == data['baseline']['hashes']
                 page.close()
                 print(mode, data[mode]['calls'])
@@ -124,6 +139,7 @@ if __name__ == '__main__':
     parser.add_argument('game', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--expanded',action='store_true',help='Test the nine-slot Escapement queue')
+    parser.add_argument('--all-firearms',action='store_true',help='Check all 17 firearms and the primary knife')
     args = parser.parse_args()
     package.require(__debug__ and not args.output.exists(), 'Enable assertions and use a new output file')
-    run(args.game.resolve(), args.output.resolve(), args.expanded)
+    run(args.game.resolve(), args.output.resolve(), args.expanded, args.all_firearms)

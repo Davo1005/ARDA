@@ -29,7 +29,7 @@ PROBE = """async ({width,team,painted,prepared,priority})=>{
   const n=(team==='amber'?6:0)+(painted?12:0)+(scale===512?2:0);
   players.push(...players.splice(0,n));
   const frame=()=>new Promise(accept=>requestAnimationFrame(()=>accept(performance.now())));
-  const surfaces=new Set(), preload={};
+  const surfaces=new Set(), preload={}, requests=[];
   if(prepared){
     // Follow the real worker's transferred arrays into the exact surfaces
     // used by the first swap. Remove both probes before measuring draws.
@@ -37,9 +37,14 @@ PROBE = """async ({width,team,painted,prepared,priority})=>{
     const put=proto.putImageData, buffers=new WeakSet();
     let start,completed;
     window.Worker=class extends Original {
+      postMessage(data,...args){
+        if(this.equip)requests.push(data.slot);
+        return super.postMessage(data,...args);
+      }
       constructor(...args){
         super(...args);
-        if(new URL(args[0],location.href).pathname.endsWith('/equip-worker.js'))
+        this.equip=new URL(args[0],location.href).pathname.endsWith('/equip-worker.js');
+        if(this.equip)
           this.addEventListener('message',({data})=>{
             if(data?.image?.pixels)buffers.add(data.image.pixels.buffer);
           });
@@ -62,6 +67,11 @@ PROBE = """async ({width,team,painted,prepared,priority})=>{
       while(surfaces.size<priority.length&&performance.now()-start<10000)await frame();
       check(surfaces.size===priority.length,'missing equip images '+surfaces.size);
       preload.completedMs=+(completed-start).toFixed(2);
+      if(priority.length===18){
+        check(requests.join(',')===priority.join(','),'equip request order');
+        preload.requests=requests;
+        preload.rgbaBytes=[...surfaces].reduce((n,s)=>n+s.width*s.height*4,0);
+      }
     }finally{
       proto.putImageData=put;
       window.Worker=Original;
@@ -186,8 +196,10 @@ def finishes(browser,url,report,out,compare):
             assert a==b,(b['id'],[k for k in b if a[k]!=b[k]])
 
 
-def run(game, out, compare, all_finishes, prepared, expanded=False):
-    priority=[19,35,18,33,27]+([24,26,30,25] if expanded else [])
+def run(game, out, compare, all_finishes, prepared, expanded=False, all_firearms=False):
+    priority=[19,35,18,33,27]+([24,26,30,25] if expanded or all_firearms else [])
+    if all_firearms:
+        priority.extend(s for s in range(18,35) if s not in priority)
     out.mkdir(exist_ok=False,parents=True)
     web = game/'wwwroot'
     report = dict(server=package.sha((game/package.DLL).read_bytes()), reference=not compare,
@@ -244,7 +256,8 @@ if __name__=='__main__':
     mode.add_argument('--finishes',action='store_true',help='Compare 210 painted portraits and 840 full hand buffers')
     mode.add_argument('--prepared',action='store_true',help='Complete the waiting-room preload before measuring')
     parser.add_argument('--expanded',action='store_true',help='Expect the four extra Escapement slots')
+    parser.add_argument('--all-firearms',action='store_true',help='Check all 17 firearms and the primary knife')
     args = parser.parse_args()
     package.require(__debug__,'Use Python assertions')
     package.require(not args.prepared or args.compare,'Compare prepared draws against an unprepared reference')
-    run(args.game.resolve(),args.out.resolve(),args.compare,args.finishes,args.prepared,args.expanded)
+    run(args.game.resolve(),args.out.resolve(),args.compare,args.finishes,args.prepared,args.expanded,args.all_firearms)

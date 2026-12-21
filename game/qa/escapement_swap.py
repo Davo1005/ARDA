@@ -12,6 +12,8 @@ from roundtrip_series import TEAMS, digest, focus, join, save, setup
 
 GUNS={24:('mp5-sd',18),26:('ump-45',16),30:('galil-ar',16),25:('tec-9',15)}
 
+REMAINING={20: ('r8-revolver', 6), 21: ('xm1014', 7), 22: ('aug', 14), 23: ('desert-eagle', 8), 28: ('mp7', 18), 29: ('famas', 15), 31: ('p250', 11), 32: ('p90', 22), 34: ('mac-10', 17)}
+
 # Follow the actual transferred image into the 2D surface. A synchronous
 # install counts only when made from inside the foreground frame call.
 INIT="""()=>{
@@ -88,18 +90,18 @@ READ="""async slot=>{
 }"""
 
 
-def verify(data,root=None):
+def verify(data,root=None,guns=GUNS):
     if not __debug__:
         raise AssertionError('Enable assertions')
     assert data['loopbackOnly'] and data['world']=='depot' and data['sound']==DEFAULT
     assert type(data['reference']) is bool
     rows=data['rows']
-    assert [(r['team'],r['slot']) for r in rows]==[(t,s) for t in TEAMS for s in GUNS]
+    assert [(r['team'],r['slot']) for r in rows]==[(t,s) for t in TEAMS for s in guns]
     cues=[]
     for r in rows:
         team,slot=r['team'],r['slot']
-        key,cap=GUNS[slot]
-        n=list(GUNS).index(slot)
+        key,cap=guns[slot]
+        n=list(guns).index(slot)
         assert r['scale'] in (512,720) and r['skin']==key+'-base'
         assert r['origin']==('sync' if data['reference'] else [team,slot,r['scale'],key]),r['origin']
         assert all(type(r[k]) is int and r[k]>=0 for k in ('prepareUs','drawUs'))
@@ -113,13 +115,13 @@ def verify(data,root=None):
     assert len(data['seats'])==2
     for seat in data['seats']:
         assert not seat['errors'] and seat['cues']==cues,seat
-        assert seat['commands']==[c for s in GUNS for c in (['equip',s],['pulse',None])],seat
+        assert seat['commands']==[c for s in guns for c in (['equip',s],['pulse',None])],seat
     return dict(swaps=len(rows),shots=len(rows),worker=0 if data['reference'] else len(rows),
                 prepareUs=[r['prepareUs'] for r in rows])
 
 
-def compare(before,after):
-    old,new=verify(before),verify(after)
+def compare(before,after,guns=GUNS):
+    old,new=verify(before,guns=guns),verify(after,guns=guns)
     assert before['reference'] and not after['reference']
     assert before['worldRevision']==after['worldRevision']
     for a,b in zip(before['rows'],after['rows']):
@@ -127,9 +129,9 @@ def compare(before,after):
     return dict(before=old,after=new,identicalSurfaces=len(after['rows']))
 
 
-def cycle(actor,peer,slot,out):
+def cycle(actor,peer,slot,out,guns=GUNS):
     team=actor.evaluate('audit.me.team')
-    name=GUNS[slot][0]
+    name=guns[slot][0]
     focus(actor)
     actor.locator('#loadout-toggle').click()
     actor.locator(f'#loadout-options [data-slot="{slot}"]').click()
@@ -141,7 +143,7 @@ def cycle(actor,peer,slot,out):
         for p,states in zip((actor,peer),poses):
             p.wait_for_function("""([team,s,n])=>audit.state.players.some(p=>
                 p.team===team&&p.activeSlot===s&&p.weaponReady&&p.pulseSequence===n)""",
-                arg=[team,slot,list(GUNS).index(slot)+shot])
+                arg=[team,slot,list(guns).index(slot)+shot])
             states.append(p.evaluate("t=>swapTest.pose(audit.state.players.find(p=>p.team===t))",team))
         actor.wait_for_function('v=>JSON.stringify(swapTest.last)===JSON.stringify(v)',arg=poses[0][-1])
         if not shot:
@@ -155,7 +157,7 @@ def cycle(actor,peer,slot,out):
     return dict(**row,actor=poses[0],observer=poses[1],image=image.name,imageSha256=digest(image))
 
 
-def run(game,out,receipt,reference):
+def run(game,out,receipt,reference,guns=GUNS):
     from frontline_load_check import register
     from playwright.sync_api import sync_playwright
     from verify_web_package import environment,local_game
@@ -177,15 +179,15 @@ def run(game,out,receipt,reference):
             tabs=setup(browser,f'http://127.0.0.1:{server.port}',errors,prepare)
             for p in tabs:
                 p.emulate_media(reduced_motion='no-preference')
-                p.evaluate(WATCH,list(GUNS))
+                p.evaluate(WATCH,list(guns))
             join(tabs,'casual','ES-'+token_hex(4).upper())
             revision=receipt['worlds']['depot']
             for p in tabs:
                 assert p.evaluate('audit.state.mapRevision')==revision
                 p.wait_for_function("""slots=>slots.every(s=>swapTest.ready.some(([team,slot])=>
-                    team===audit.me.team&&slot===s))""",arg=[35,18,33,27]+([] if reference else list(GUNS)))
+                    team===audit.me.team&&slot===s))""",arg=[35,18,33,27]+(list(GUNS) if guns is REMAINING else [])+([] if reference else list(guns)))
                 p.evaluate('swapTest.cues=[]')
-            rows=[cycle(tabs[i],tabs[1-i],slot,out) for i in (0,1) for slot in GUNS]
+            rows=[cycle(tabs[i],tabs[1-i],slot,out,guns) for i in (0,1) for slot in guns]
             seats=[]
             for p in tabs:
                 assert p.evaluate(SETTINGS)==DEFAULT
@@ -204,10 +206,12 @@ if __name__=='__main__':
     parser.add_argument('out',type=Path)
     parser.add_argument('--receipt',type=Path,required=True)
     parser.add_argument('--reference',action='store_true')
+    parser.add_argument('--remaining',action='store_true',help='Compare the nine remaining firearm slots')
     args=parser.parse_args()
+    guns=REMAINING if args.remaining else GUNS
     if not __debug__ or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and choose a separate output folder')
     args.out.mkdir(parents=True,exist_ok=True)
-    report=run(args.game.resolve(),args.out.resolve(),json.loads(args.receipt.read_bytes()),args.reference)
-    print('Verified',verify(report,args.out))
+    report=run(args.game.resolve(),args.out.resolve(),json.loads(args.receipt.read_bytes()),args.reference,guns)
+    print('Verified',verify(report,args.out,guns))
     save(args.out/'summary.json',report)

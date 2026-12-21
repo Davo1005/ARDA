@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Lens Return](../game/verification/arda-worlds/lensreturn/README.md) is the current verified pair at `d4ffac68db1a`. Use `--checkpoint lensreturn` and `python -I -B game/qa/lensreturn_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-d4ffac6/` on the build machine. Ports 5080 and 5081 serve `.local-check/lensreturn/live`. Keep the profile. Follow START-HERE on a new computer.
+[Cold Frame](../game/verification/arda-worlds/coldframe/README.md) is the current verified pair at `57f172e74750`. Use `--checkpoint coldframe` and `python -I -B game/qa/coldframe_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-57f172e/` on the build machine. Ports 5080 and 5081 serve `.local-check/coldframe/live`. Keep the profile. Follow START-HERE on a new computer.
+
+[Compare all 17 guns](../game/verification/arda-worlds/coldframe/index.html). The ordinary queue retains the first nine choices, then sends remaining firearms in catalogue order to the existing worker, one at a time. Gun Game uses the server's three slots. Matching surfaces move to the end of the bounded cache before requests start. An early draw still renders synchronously and wins over late responses. Background completion took about a second at the larger size in this run. Check direct entry under CPU and memory pressure next.
+
+[Lens Return](../game/verification/arda-worlds/lensreturn/README.md) was the previous verified pair at `d4ffac68db1a`.
 
 [Compare AWP motion](../game/verification/arda-worlds/lensreturn/index.html). In `client.js`, `turnView` divides horizontal input by three only while the scope is active. The old touch calculation already scaled its input. Pointer lock and arrow keys now use the same rule. The renderer participates in map versioning. All 24 revisions stayed fixed by keeping the adjustment in the input handler.
 

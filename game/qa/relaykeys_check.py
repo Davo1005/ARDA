@@ -67,7 +67,8 @@ def shots(player):
     assert launch['server']==player['serverSha256'] and launch['mapRevision']==player['worlds']['gyumri']
     print('origins',combat.origin.verify(launch,ROOT/'launch'))
     old=previous('launch/summary')
-    assert all(launch[key]==old[key] for key in ('modes','images','modules','mapRevision'))
+    assert all(launch[key]==old[key] for key in ('modes','images','mapRevision'))
+    assert launch['modules']=={**old['modules'],'loadout-view.js':read('release')['changedFiles']['loadout-view.js']}
     for name in ('immediate','lag'):
         data=read(name+'/summary')
         shared.proof(data,player)
