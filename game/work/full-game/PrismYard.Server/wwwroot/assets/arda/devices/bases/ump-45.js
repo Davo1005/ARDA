@@ -1,10 +1,14 @@
+import { face } from "../../../depot/geometry.js";
 import { exterior, grip, shape } from "./exterior.js";
 import { aperture, bevel, fingerLoop, heel, mark, pin, rail, sleeve, steel, stroke, top } from "./service-detail.js";
 
 const art=exterior("ump-45",{
-  ...steel, polymer:"#222629", graphite:"#1a1f23", inset:"#393f45",
-  skinPanel:"#41494d", skinFront:"#25292b", skinTrim:"#495259",
-  polymerShade:"#1b2025", polymerHighlight:"#454d51", indicator:"#b8503a"
+  ...steel, polymer:"#2d3235", graphite:"#1c2125", inset:"#363d42",
+  skinPanel:"#464f54", skinFront:"#2c3439", skinTrim:"#586369",
+  polymerShade:"#1e2327", polymerHighlight:"#535c60", indicator:"#df6441",
+  pad:"#34393d", padEdge:"#666f72", padInset:"#23282c", nickel:"#9ea7a8",
+  blued:"#303941", oxide:"#47515a", darkSteel:"#24292d", steelLip:"#6e797f",
+  gripRubber:"#282d30", rubberLip:"#515558"
 });
 
 // Broad, slightly raked folding frame. The heavy cheek rest arcs into
@@ -14,17 +18,17 @@ bevel(art,[[-32.11,-1.23,10.28,1.91,.59],[-31.77,-1.62,10.93,2.18,.54],
 heel(art,-32.15,-.86,10.01,1.17);
 shape(art,[[-30.74,-1.47],[-29.02,-1.33],[-27.77,.5],[-27.52,4.21],
   [-26.38,8.94],[-27.36,10.75],[-30.85,10.76]],4.54,"polymer","inset");
-bevel(art,[[-30.88,7.48,10.88,2.29,.48],[-28.63,7.8,11.15,2.47,.59],
-  [-15.44,7.81,11.25,2.48,.63],[-12.51,6.6,11.27,2.52,.49]],"polymer","inset");
-shape(art,[[-30.04,-1.52],[-27.42,-1.26],[-11.82,5.47],[-12.55,8.12],
-  [-15.62,7.92],[-28.16,1.51]],3.8,"polymer","inset");
+bevel(art,[[-30.88,7.48,10.88,2.29,.48],[-28.63,7.8,11.19,2.47,.59],
+  [-15.44,7.81,11.29,2.48,.63],[-12.51,6.6,11.27,2.52,.49]],"polymer","graphite");
+shape(art,[[-30.04,-1.52],[-27.42,-1.26],[-16.16,3.44],[-11.82,5.47],[-12.55,8.12],
+  [-15.62,7.92],[-26.11,2.53],[-28.16,1.51]],3.8,"polymer","inset");
 stroke(art,1.93,"polymerHighlight",.19,[[-27.74,-.34],[-15.2,5.37]]);
 stroke(art,2.51,"metal",.13,[[-28.48,8.58],[-16.8,8.6],[-14.51,8.39]]);
 mark(art,2.33,"seam",[[-29.97,3.21],[-28.86,3.4],[-28.17,7.11],[-29.84,7.34]]);
 pin(art,2.36,-29.57,.77,.51);
 for (const y of [4.07,6.7,9.32]) {
   bevel(art,[[-13.74,y,y+2.37,2.79,.51],[-11.46,y,y+2.37,2.76,.54]],
-    y===6.7?"metal":"inset","graphite");
+    y===6.7?"oxide":"inset","graphite");
 }
 top(art,11.74,"bevel",[[-13.2,-.31],[-12.54,-.68],[-11.97,-.28],
   [-11.99,.32],[-12.57,.68],[-13.21,.31]]);
@@ -46,7 +50,7 @@ stroke(art,3.32,"graphite",.23,[[1.88,8.72],[8.39,8.72]]);
 for (const [z,y,r] of [[-10.16,7.47,.46],[-7.69,4.57,.49],[-3.5,5.22,.73],
   [2.22,4.93,.41],[10.61,5.28,.43],[21.41,6.22,.41]]) pin(art,3.4,z,y,r);
 for (const side of [-1,1]) {
-  shape(art,[[-3.54,4.79],[-3.66,5.54],[-6.29,6.24],[-6.78,5.39]],
+  shape(art,[[-3.54,4.79],[-3.66,5.54],[-6.29,6.24],[-6.59,5.31]],
     .37,"graphite","metal",3.42*side);
 }
 for (const z of [-3.28,-2.76,-2.24]) stroke(art,3.4,"indicator",.23,[[z,6.08],[z+.22,6.39]]);
@@ -87,10 +91,10 @@ for(let i=0;i<5;i++) {
   stroke(art,3.26,"bevel",.12,[[z,8.84],[z+1.19,8.84]]);
 }
 rail(art,-6.71,14.4,13.37,14);
-for(const [z,r] of [[-8.51,1.36],[21.29,1.81]]) {
+for(const [z,r] of [[-8.51,1.56],[21.29,1.87]]) {
   bevel(art,[[z-1.53,12.41,13.41,2.25,.43],[z-1.11,12.57,14.56,2.11,.42],
     [z+.88,12.56,14.53,2.08,.44],[z+1.54,12.41,13.39,2.25,.4]],"graphite","metal");
-  aperture(art,z,15.47,r,z>0?.42:.63,1.57,z>0);
+  aperture(art,z,15.47,r,z>0?.43:.56,1.57,z>0);
   pin(art,2.16,z,13.81,.35);
 }
 shape(art,[[13.46,11.02],[14.11,12.34],[15.33,12.84],[16.47,12.19],[16.46,11.13]],
@@ -100,4 +104,94 @@ sleeve(art,8.85,[[22.59,1.92],[24.48,1.92,"bevel"],[24.81,1.28],
 for (const z of [25.36,26.27,28.48]) {
   sleeve(art,8.85,[[z,1.65],[z+.44,1.65]],"metal","graphite",10);
 }
+
+// A soft moulded cheek pad wraps over the straight upper beam. Taper
+// the lip before the hinge so the open triangular brace stays distinct.
+bevel(art,[[-30.44,10.38,10.99,2.03,.21],[-28.07,10.27,11.78,2.54,.48],
+  [-18.61,10.31,11.78,2.57,.49],[-17.03,10.35,11.51,2.48,.36],
+  [-15.17,10.52,11.29,2.15,.22]],"polymer","pad");
+for(const s of [-1,1]){
+  top(art,11.809,"padInset",[[-27.86,s*1.86],[-18.76,s*1.86],
+    [-18.86,s*1.36],[-27.73,s*1.38]]);
+  top(art,11.83,"padEdge",[[-27.79,s*1.91],[-18.85,s*1.94],
+    [-19.41,s*2.06],[-27.19,s*2.02]]);
+  top(art,11.838,"gripRubber",[[-27.55,s*.78],[-18.79,s*.78],
+    [-19.22,s*.51],[-27.24,s*.51]]);
+}
+for(let i=0;i<7;i++){
+  const z=-27.42+1.29*i;
+  top(art,11.856,"gripRubber",[[z,-1.31],[z+.53,-1.31],[z+.32,1.32],[z-.18,1.31]]);
+  top(art,11.877,"polymerHighlight",[[z+.54,-1.29],[z+.66,-1.3],[z+.43,1.31],[z+.33,1.31]]);
+}
+stroke(art,2.585,"padInset",.2,[[-28.09,10.54],[-18.97,10.54],[-17.33,10.61]]);
+stroke(art,2.591,"polymerHighlight",.108,[[-27.41,10.72],[-20.33,10.72],[-18.11,10.78]]);
+stroke(art,2.538,"polymerShade",.39,[[-27.1,9.67],[-17.87,9.64],[-15.71,9.23]]);
+stroke(art,2.548,"polymerHighlight",.121,[[-27.04,9.43],[-17.89,9.38],[-15.93,9.01]]);
+stroke(art,1.962,"graphite",.47,[[-27.62,.62],[-25.78,1.31],[-15.41,6.31]]);
+stroke(art,1.971,"polymerHighlight",.135,[[-27.31,.96],[-25.84,1.56],[-15.16,6.77]]);
+pin(art,2.532,-27.93,9.41,.68);
+mark(art,2.336,"gripRubber",[[-29.68,3.72],[-29.14,3.86],[-28.47,6.75],[-29.61,6.86]]);
+stroke(art,2.346,"rubberLip",.14,[[-29.98,3.13],[-28.78,3.27],[-28.02,7.03]]);
+for(let i=0;i<7;i++){
+  const y=-.73+i*1.44;
+  stroke(art,2.389,"rubberLip",.18,[[-31.71,y],[-30.59,y+.15]]);
+}
+// Beaded steel pin between the blocky knuckles of the folding frame.
+for(const [r,y,material] of [[.92,11.769,"graphite"],[.74,11.799,"steelLip"],
+  [.56,11.823,"oxide"],[.31,11.845,"darkSteel"]]){
+  top(art,y,material,Array.from({length:10},(_,i)=>[-12.57+r*Math.cos(i*Math.PI/5),r*Math.sin(i*Math.PI/5)]));
+}
+for(const y of [4.07,6.7,9.32]){
+  stroke(art,2.824,"metal",.16,[[-13.51,y+1.69],[-11.68,y+1.69]]);
+  stroke(art,2.826,"graphite",.25,[[-13.51,y+.63],[-11.68,y+.63]]);
+}
+pin(art,2.84,-12.6,7.9,.51);
+// Open circular sight with a contrasting inner lip. Retain the existing
+// line of sight and interrupt the polished rim at its lower edge.
+const arc=(i,r)=>[r*Math.cos((i+.5)*Math.PI/8),15.47+r*Math.sin((i+.5)*Math.PI/8)];
+for(let i=0;i<16;i++){
+  for(const [r1,r2,material] of [[1.56,1.4,i<7?"nickel":"oxide"],[1.17,1,i<7?"graphite":"bevel"]]){
+    const points=[arc(i,r1),arc(i,r2),arc(i+1,r2),arc(i+1,r1)];
+    face(art.mesh,material,points.map(([x,y])=>[x*.008,y*.008,-9.33*.008]));
+  }
+}
+for(const side of [-1,1]){
+  const x=side*1.53;
+  for(const [r,z,material] of [[.355,-10.065,"darkSteel"],[.26,-10.077,"brushed"],[.14,-10.09,"seam"]]){
+    face(art.mesh,material,Array.from({length:8},(_,i)=>[
+      (x+r*Math.cos(i*Math.PI/4))*.008,(13.31+r*Math.sin(i*Math.PI/4))*.008,z*.008]));
+  }
+}
+for(let i=0;i<14;i++){
+  const z=-6.71+(14.4+6.71)/14*i;
+  top(art,13.955,i%3===1?"steelLip":"metal",[[z+.54,-1.74],[z+.71,-1.73],[z+.77,1.72],[z+.61,1.74]]);
+}
+stroke(art,3.269,"nickel",.093,[[-7.91,12.23],[-3.71,12.24],[3.42,12.26]]);
+stroke(art,3.289,"graphite",.31,[[-9.31,11.43],[-7.83,11.74],[11.83,11.69]]);
+stroke(art,3.294,"oxide",.23,[[-8.94,7.69],[-2.43,7.51],[10.32,7.51]]);
+stroke(art,3.298,"steelLip",.11,[[-8.41,7.52],[-2.56,7.36],[9.49,7.36]]);
+stroke(art,3.312,"steelLip",.128,[[.27,8.22],[1.64,8.09],[9.87,8.06],[10.57,8.57]]);
+stroke(art,3.328,"nickel",.115,[[1.44,10.08],[6.16,10.11]]);
+for(const z of [6.43,6.93,7.43,7.93])
+  stroke(art,3.337,"blued",.19,[[z,8.92],[z+.11,9.71]]);
+for(const z of [-6.34,-5.8,-5.33,-4.87])
+  stroke(art,3.649,"steelLip",.149,[[z,5.55],[z+.12,5.94-(z+6.34)*.19]]);
+for(const [z,w] of [[-8.24,.24],[-7.77,.41],[-7.13,.17],[-6.74,.33],[-6.2,.16],[-5.83,.37],[-5.12,.21]])
+  mark(art,3.302,"steelLip",[[z,8.75],[z+w,8.75],[z+w,9.2],[z,9.2]]);
+stroke(art,3.455,"polymerHighlight",.13,[[-8.69,6.34],[-2.63,6.29],[1.83,6.37]]);
+// Thin edges along the fore-end, witness apertures and the magazine shoe.
+for(let i=0;i<5;i++){
+  const z=13.72+i*1.67;
+  stroke(art,3.506,"polymerHighlight",.126,[[z+.47,4.33],[z+.57,7.03]]);
+  stroke(art,3.282,"oxide",.21,[[z+.24,10.28],[z+1.22,10.27]]);
+  const y=-2.77-2.37*i,u=9.58+.2*i;
+  stroke(art,2.186,"steelLip",.113,[[u-.12,y-.43],[u+.53,y-.43]]);
+}
+stroke(art,2.18,"gripRubber",.42,[[7.8,-.84],[8.93,-14.43]]);
+stroke(art,2.189,"polymerHighlight",.133,[[8.07,-1.08],[9.21,-14.32]]);
+stroke(art,2.421,"padEdge",.14,[[7.77,-14.96],[13.07,-14.61]]);
+stroke(art,3.13,"padInset",.28,[[6.27,.59],[11.23,.81],[11.97,1.32]]);
+stroke(art,3.281,"steelLip",.091,[[1.13,10.72],[3.25,10.79],[6.49,10.69]]);
+stroke(art,3.452,"polymerShade",.24,[[6.07,4.27],[8.83,4.22]]);
+
 export default art;

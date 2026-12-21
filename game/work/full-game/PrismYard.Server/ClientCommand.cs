@@ -10,6 +10,7 @@ internal sealed record ClientCommand(string? Type, double? Forward, double? Stra
     public long? SeenTimeMs { get; init; }
     public int? SeenSpawn { get; init; }
     public int? SeenSlot { get; init; }
+    public int? SeenEquip { get; init; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraFields { get; init; }

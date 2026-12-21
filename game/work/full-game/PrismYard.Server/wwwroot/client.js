@@ -1811,7 +1811,8 @@ function send(packet) {
   const observed=seenTimeMs!==undefined || weaponAction || packet.type==="equip" || packet.type==="ping"
     ? snapshot?.players.find(p=>p.id===identity?.id) : undefined;
   const seenSlot=weaponAction ? observed?.activeSlot : undefined;
-  socket.send(JSON.stringify({...packet,sequence,seenTimeMs,seenSpawn:observed?.spawnSequence,seenSlot}));
+  const seenEquip=weaponAction ? observed?.equipSequence : undefined;
+  socket.send(JSON.stringify({...packet,sequence,seenTimeMs,seenSpawn:observed?.spawnSequence,seenSlot,seenEquip}));
 }
 function clearTouch() {
   cancelTouches();
@@ -2364,7 +2365,8 @@ function applyState(state) {
   const previousPlayer=old?.players.find(peer=>peer.id===player.id);
   const respawned=player.spawnSequence!=null?player.spawnSequence!==previousPlayer?.spawnSequence:
     state.scores[rivalTeam]>(old?.scores[rivalTeam]??0);
-  if(changed || respawned || previousPlayer?.activeSlot!==player.activeSlot){
+  if(changed || respawned || previousPlayer?.activeSlot!==player.activeSlot ||
+     previousPlayer?.equipSequence!==player.equipSequence){
     // Also catch authoritative weapon changes such as Gun Game progression.
     weaponActions.cancelTouches();
     trigger.release();
@@ -2959,7 +2961,7 @@ element("loadout-toggle").addEventListener("mousedown",event=>{
 weaponActions.bindTouchAction(touchScope,()=>{
   if(touchScope.hidden || pauseStaleInput(performance.now()))return;
   activateHudAction(()=>setScope(!arena.scoped));
-});
+}, {tapFallback:true});
 const touchTrigger=element("use-device");
 touchTrigger.addEventListener("contextmenu",event=>{
   if(touchFire!==null)event.preventDefault();
@@ -2982,7 +2984,7 @@ for(const type of ["pointerup","pointercancel","lostpointercapture"]){
 touchTrigger.addEventListener("click",event=>{
   if(event.pointerType!=="touch" && !event.sourceCapabilities?.firesTouchEvents)activateHudAction(useDevice);
 });
-weaponActions.bindTouchAction(reloadButton,()=>activateHudAction(reloadLongCell));
+weaponActions.bindTouchAction(reloadButton,()=>activateHudAction(reloadLongCell),{tapFallback:true});
 bindTouchAction(element("team-beacon"),()=>activateHudAction(placeTeamBeacon));
 function jumpIfGrounded(){
   if(snapshot.players.find(player=>player.id===identity.id)?.grounded)send({type:"jump"});

@@ -119,13 +119,16 @@ export function createTouchActions() {
     button.addEventListener("pointerup",event=>{
       const press=presses.get(event.pointerId);
       if(event.pointerType!=="touch" || press?.button!==button)return;
-      if(!button.contains(document.elementFromPoint(event.clientX,event.clientY))){
+      // Touch capture can leave the finger over the same tile even after
+      // a scroll gesture. Reject drags for either finger before activating.
+      const dragged=tapFallback && (press.drag || Math.hypot(event.clientX-press.x,event.clientY-press.y)>10);
+      if(dragged || !button.contains(document.elementFromPoint(event.clientX,event.clientY))){
         presses.delete(event.pointerId);
       }else if(!event.isPrimary){
         // A second finger does not generate a compatibility click in mobile Chrome.
         presses.delete(event.pointerId);
         action(event);
-      }else if(tapFallback && !press.drag && event.timeStamp-press.at<500){
+      }else if(tapFallback && event.timeStamp-press.at<500){
         // After an aim swipe Chrome can deliver down and up without a click.
         // Give the native click priority. A cancel, reset or another press
         // invalidates this exact gesture, including reused pointer IDs.

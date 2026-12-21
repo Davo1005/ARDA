@@ -194,10 +194,13 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
                     sample > nowMs || sample < nowMs - InputLifetimeMs)
                     return null;
             }
-            // Automatic progression can equip a different weapon while the
-            // shooter is still seeing the previous slot on the same spawn.
-            if (command.Type is "pulse" or "reload" && command.SeenSlot is int slot &&
-                slot != player.Loadout.ActiveSlot) return null;
+            // A client may still see the original weapon after a promotion
+            // or a fast switch away and back. Older clients echo only the slot.
+            if (command.Type is "pulse" or "reload")
+            {
+                if (command.SeenSlot is int slot && slot != player.Loadout.ActiveSlot) return null;
+                if (command.SeenEquip is int equip && equip != player.Loadout.EquipSequence) return null;
+            }
             if (GameMode == GunGameMode && command.Type == "equip") return null;
             if (TryApplyDeviceCommand(player, command))
             {
@@ -473,6 +476,7 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
             equippedSkinId = player.EquippedSkinId,
             equippedSkinIdsBySlot = player.EquippedSkinIdsBySlot,
             activeSlot = player.Loadout.ActiveSlot,
+            equipSequence = player.Loadout.EquipSequence,
             deviceKey = player.Loadout.DeviceKey,
             weaponId = DeviceCatalog.Get(player.Loadout.ActiveSlot).WeaponId,
             activeSkinId = player.ActiveSkinId,

@@ -17,6 +17,9 @@ internal sealed class Loadout
     private readonly Dictionary<int, WeaponMagazine> magazines = [];
     public int ActiveSlot { get; private set; } = DeviceCatalog.DefaultMatchSlot;
 
+    // Distinguish a second visit to the same slot while the first is still on screen.
+    public int EquipSequence { get; private set; }
+
     public WeaponMagazine? ActiveMagazine
     {
         get
@@ -54,6 +57,7 @@ internal sealed class Loadout
         {
             ActiveMagazine?.CancelReload();
             ActiveSlot = slot;
+            EquipSequence++;
         }
     }
 
@@ -133,6 +137,7 @@ internal sealed class Loadout
     public void RestoreOnSpawn()
     {
         magazines.Clear();
+        EquipSequence = 0;
         ActiveSlot = DeviceCatalog.DefaultMatchSlot;
         Hp = FullHealth;
         Armor = FullArmor;
