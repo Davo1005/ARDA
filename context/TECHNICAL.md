@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Daypost checks
+
+Use `python -B game/qa/daypost_smoke.py --url http://127.0.0.1:5081` for [Daypost](../game/verification/arda-worlds/daypost/README.md). All arena revisions match Crestmail. Check the served hash of `frontline-tour.js` to identify the camera update. [The two overview stops](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) share the regular crew coordinates. The client saves the current magnification on entering an overview, updates it on manual zoom and restores it at the next ordinary stop. The same choice survives consecutive overviews.
+
+[The original mirror driver](../game/qa/sunletter_tour_check.py) expects the wide radio in its CLI. Use `--close-radio` with earlier binaries. Imported historical tests keep their original default. [Daypost](../game/qa/daypost_tour.py) explicitly requests the new framing for live replays. Six of 112 visits changed lens and stance. The two control runs retain their walk, turn, retry and receipt results. [Screen bounds](../game/verification/arda-worlds/daypost/frames.json) include the actual canvas and expand button. [Desktop timing](../game/verification/arda-worlds/daypost/timing.json) shows a 0.10 ms higher paired median on narrow WebGL and a 2.00 ms higher p95 on Canvas. Physical device testing remains open.
+
 ### Crestmail checks
 
 Run `python -B game/qa/crestmail_smoke.py --url http://127.0.0.1:5081` from the [Crestmail checkout](../game/verification/arda-worlds/crestmail/README.md). Omit the URL to check the archive alone. Parallax uses the key `observatory`. Its revision begins `3591fa4f0d3a`. Only [aperture.js](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/observatory/aperture.js) and the Listening dish still changed in the player package. The two badges add 124 faces to `frontline-salvage` with 23.7 mm of clearance to either strap.

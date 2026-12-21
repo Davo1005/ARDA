@@ -1310,7 +1310,9 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
       views.push({...view,sun,mirror,arrivalClue:view.name+" · "+text});
       return step;
     }
-    const dish=stop(crew,"letter","The hill crew must get a message past the AI sweep. Note the gap on the radio dial.");
+    // Keep the dial and its one o'clock gap in view. The next stop restores the chosen zoom.
+    const radio={...crew,overview:true};
+    const dish=stop(radio,"letter","The hill crew must get a message past the AI sweep. Note the gap on the radio dial.");
     const lane=stop(crew.alternate,"lane","Follow the gold triangles through the snow to three salvaged mirrors.");
     const crates=stop(cover,"wax","The message has a wax seal. Which mirror carries it?");
     const loose=stop(cover,"loose","The outside mirrors only have alignment marks. Find the sealed letter.");
@@ -1319,7 +1321,7 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
     const chart=stop(dial,"chart","Two ivory pins mark the opening at one o’clock. Set the mirror between them.");
     const mount={...dial,name:"Sun mirror",yaw:Math.atan2(5.5-dial.x,-3.86-dial.z)};
     const sent=stop(mount,"sent","The beam clears the rim. A green seal confirms the far station received your message.",1);
-    const safe=stop(crew,"clear","The pass is open. The hill crew can bring the medicine through before dark.");
+    const safe=stop(radio,"clear","The pass is open. The hill crew can bring the medicine through before dark.");
     const hours=Array.from({length:12},(_,i)=>i+1);
     const aim=hours.map(h=>stop(mount,"aim","Mirror at "+h+" o’clock. Aim the gold beam through the gap, then send.",h));
     const miss=hours.map(h=>h===1?sent:stop(mount,"blocked","The rim caught the beam at "+h+" o’clock. Turn towards the ivory pins.",h));

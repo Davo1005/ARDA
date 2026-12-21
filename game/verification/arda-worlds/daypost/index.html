@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Լեռնային փոստ · Parallax · ARDA</title>
+  <link rel="stylesheet" href="daypost.css">
+  <script src="daypost.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="line">
+    <div class="brand">
+      <svg width="46" height="42" viewBox="0 0 46 42" aria-hidden="true">
+        <circle cx="31" cy="8" r="6" fill="#ffc554"/>
+        <path d="M3 24 17 3 26 15 33 11 43 24Z" fill="#88d8da"/>
+        <path d="M10 14 17 3 24 13 17 11 14 15Z" fill="white"/>
+        <path d="M3 22H43V32L23 41 3 32Z" fill="#ffdd9c"/>
+        <path d="M3 22H43L23 31Z" fill="#ce9145"/>
+        <circle cx="23" cy="30" r="4.5" fill="#d84b31"/>
+      </svg>
+      <strong>ARDA</strong><span>PARALLAX</span>
+    </div>
+    <a href="http://127.0.0.1:5081/?world=observatory">Բացել խաղը ↗</a>
+  </div>
+</header>
+<main>
+  <p class="kicker">ԴԻՏԱՐԱՆ <span>·</span> 02</p>
+  <h1>Լեռնային փոստ</h1>
+  <p class="lead">ԱԲ-ի երկու ստուգումների միջև լեռնային խումբը հասցնում է լույսի շողով նամակ ուղարկել։ Նայիր ծրարի վերևի արևին ու գտիր նույն ուղղությունը թվատախտակի վրա։</p>
+  <div class="controls">
+    <div class="stops">
+      <button id="previous" aria-label="Նախորդ կադրը">←</button>
+      <select id="step" aria-label="Երթուղու կադրը"></select>
+      <button id="next" aria-label="Հաջորդ կադրը">→</button>
+    </div>
+    <div class="options" role="group" aria-label="Էկրանի լայնությունը">
+      <button id="desktop">Լայն · 1120</button>
+      <button id="touch">Նեղ · 320</button>
+    </div>
+  </div>
+  <div class="reading" aria-live="polite">
+    <span id="number"></span><p id="hint"></p>
+  </div>
+  <section id="photos" aria-label="Խաղի երկու տարբերակները">
+    <figure>
+      <figcaption>Մինչև<span id="oldZoom"></span></figcaption>
+      <a id="old" href="photos/before-sunletter-1120-letter.jpg"><img id="prior" alt="Նախկին տեսքը"></a>
+    </figure>
+    <figure>
+      <figcaption>Հետո<span id="newZoom"></span></figcaption>
+      <a id="now" href="photos/after-sunletter-1120-letter.jpg"><img id="current" alt="Նոր տեսքը"></a>
+    </figure>
+  </section>
+  <footer>
+    <span>Սեղմիր նկարին՝ սկզբնական չափով դիտելու համար։</span>
+    <a href="README.md">Ստուգման արդյունքները ↗</a>
+  </footer>
+</main>
+</body>
+</html>

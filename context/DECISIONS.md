@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Daypost · the crew can read its own signal
+
+At the start and end of [the letter](../game/verification/arda-worlds/daypost/index.html), show the embroidered sun and the opening between the brass ends in one frame. Use the tour's overview setting on those two stops. The next ordinary stop restores the chosen zoom. Keep manual magnification, regular station cameras and combat optics independent. The [small landscape view](../game/verification/arda-worlds/daypost/frames.json) still deserves a readability test.
+
+Keep the [blue corner guards](../game/verification/arda-worlds/daypost/edges/README.md) in QA. A finer sweep revealed two more slots and some obstructed opponents lost their last visible fragment. Keep the [earlier warning](../game/verification/arda-worlds/daypost/salt/README.md) in QA too. The long wait costs A6 time even on some crossings that were already clear.
+
 ### Crestmail · the return address on the radio
 
 The people at [Parallax](../game/verification/arda-worlds/crestmail/index.html) have stitched their mountain into a sealed envelope on both sides of the field case. Its rising sun repeats the one o’clock opening in the AI survey. Keep the dial itself, the two straps, the mirror controls and the receipt. This sign belongs to the hill crew.
