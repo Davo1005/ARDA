@@ -455,6 +455,6 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
             sprinting = player.Sprinting,
             landingSequence = player.LandingSequence,
             wallContactSequence = player.WallContactSequence,
-            yaw = player.Yaw
+            yaw = SnapshotHeading(player)
         }).ToArray();
 }

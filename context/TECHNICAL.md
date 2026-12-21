@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Wakebend checks · 21 December 2026
+
+The current local package is `.local-check/wakebend-live`. [Start on another machine](START-HERE.md) with a fresh server build. The client, atlas and map revisions all match Claylight. The [portable check](../game/qa/wakebend_smoke.py) checks local server source and recorded assemblies. Its optional HTTP check verifies health, maps and client samples. The HTTP results alone cannot identify the running binary.
+
+`PrepareBotMovement` stores the latest walk heading per life. `TurnOnFoot` takes the short arc with elapsed time clamped to 100 ms. `SnapshotHeading` falls back to actual yaw on a missing or old controller, during aim or rest, outside play and outside Breakwater. It never advances on a read. [Actual room snapshots](../game/verification/arda-worlds/wakebend/checks/README.md) stayed within 19.8° on schedules up to 55 ms. The [60 Hz replay](../game/verification/arda-worlds/wakebend/turns/README.md) capped the same type of turn at 6°. Neither figure bounds the interval between packets received by a remote client.
+
 ### Claylight checks · 21 December 2026
 
-The current local package is `.local-check/claylight-live`. [Start on another machine](START-HERE.md) from the tracked source. All 24 map revisions changed with the shared renderer. [Layout and movement checks](../game/verification/arda-worlds/claylight/checks/README.md) matched Goldrim. Validate the [four changed asset hashes](../game/verification/arda-worlds/claylight/release.json) and every revision.
+The Claylight package was `.local-check/claylight-live`. [Start on another machine](START-HERE.md) from the tracked source. All 24 map revisions changed with the shared renderer. [Layout and movement checks](../game/verification/arda-worlds/claylight/checks/README.md) matched Goldrim. Validate the [four changed asset hashes](../game/verification/arda-worlds/claylight/release.json) and every revision.
 
 Glaze inspection makes 65,066 lighting queries instead of 97,980. The bitset is now 8,136 bytes. ArenaView releases its WeakMap at tray close. Surface, depth, frame and lens data belong to the current canvas. [Image and resource tests](../game/verification/arda-worlds/claylight/glaze/README.md) include context recovery and weak-reference checks. [Timing](../game/verification/arda-worlds/claylight/README.md#glaze-circuit-timing) distinguishes first openings, first draws, reopens and sowing. Keep the 708 ms opening in the data and retest the delay outside rendering. The direction of Canvas reopen changes differed between runs.
 

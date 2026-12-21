@@ -7,6 +7,7 @@ internal sealed partial class GameRoom
         internal int Spawn { get; } = spawn;
         internal BotRoute Route { get; } = new();
         internal int PatrolIndex { get; set; }
+        internal double? WalkHeading { get; set; }
         internal TimeSpan NextDecision { get; set; }
         internal TimeSpan NextAction { get; set; }
         internal Player? Opponent { get; set; }
@@ -19,6 +20,22 @@ internal sealed partial class GameRoom
     private static readonly ClientCommand botPulse = new("pulse", null, null, null);
     private static readonly ClientCommand botReload = new("reload", null, null, null);
     private readonly HashSet<int> busyBotCells = [];
+
+    // Follow the shorter arc around a corner. Only the idle weapon pose and
+    // body seen by other players turn gradually. The controller retains its
+    // exact input, and acquiring a target immediately restores the aim angle.
+    internal static double TurnOnFoot(double previous, double heading, double seconds)
+    {
+        var delta = Math.IEEERemainder(heading - previous, Math.Tau);
+        var limit = Math.Tau * seconds;
+        if (Math.Abs(delta) <= limit) return heading;
+        return Math.IEEERemainder(previous + Math.CopySign(limit, delta), Math.Tau);
+    }
+
+    private double SnapshotHeading(Player player) =>
+        world.Key == "harbor" && phase == "playing" && player.IsMoving &&
+        botMinds.TryGetValue(player, out var mind) && mind.Spawn == player.SpawnSequence &&
+        mind.Opponent is null && mind.WalkHeading is { } heading ? heading : player.Yaw;
 
     private void PrepareBotMovement(TimeSpan now)
     {
@@ -54,6 +71,12 @@ internal sealed partial class GameRoom
             }
             var yaw = mind.LastSeen is { } target ? Math.Atan2(target.X - bot.X, target.Z - bot.Z) : (double?)null;
             mind.Route.Steer(bot, mesh, now, yaw);
+            // The open apron at Breakwater has several short, alternating
+            // grid runs. Keep their timing without snapping at each bend.
+            if (world.Key == "harbor")
+                mind.WalkHeading = yaw is null && bot.IsMoving && mind.WalkHeading is { } previous
+                    ? TurnOnFoot(previous, bot.Yaw, Math.Clamp((now - lastMove).TotalSeconds, 0, .1))
+                    : bot.Yaw;
         }
     }
 

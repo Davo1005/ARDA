@@ -1510,6 +1510,12 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Wakebend · 21 December 2026
+
+- **BREAKWATER-SIX** tested the A6 shortcut and kept the existing route. The [384 races](../../game/verification/arda-worlds/wakebend/control/README.md) and 249,920 timed shots agree in the release. The 67-tick A6 deficit on metres 4–8 remains. The visible change removes five sharp turns there at 60 Hz. See the [matched views](../../game/verification/arda-worlds/wakebend/turns/README.md).
+- **BREAKWATER-COVER** confirmed the [A3 and A8 sightlines](../../game/verification/arda-worlds/wakebend/cover/README.md) and actual victims from both sides. The C2 standing centre shot closes at step 15. The crouching walk remains open through step 19.
+- [Release checks](../../game/verification/arda-worlds/wakebend/README.md) include both modes, 24 sectors, saved audio, both renderers, the tug route, a clean launch and an offline comparison. Human play and physical device review remain open.
+
 ## Claylight · 21 December 2026
 
 - GLAZE-CANVAS reduced first-click and sowing medians in [alternating Chrome sessions](../../game/verification/arda-worlds/claylight/README.md#glaze-circuit-timing). Reopens were mixed. Both orders, all 32 postcards and [278 image checks](../../game/verification/arda-worlds/claylight/glaze/README.md) passed. [Compare screenshots and switch renderers](../../game/verification/arda-worlds/claylight/index.html).
@@ -2000,10 +2006,9 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| BREAKWATER-SIX | Navigation · QA | Trace the [4–8 m segment](../../game/verification/arda-worlds/claylight/control/README.md) where A6 loses 67 ticks relative to C6. Trial smoother steering within the same corridor. Preserve signs, cover and arrivals on other routes. Compare all five-second occupancy windows and rule out new or transferred damage. |
-| BREAKWATER-COVER | Combat · QA | Recheck [A3 and A8](../../game/verification/arda-worlds/claylight/angles/README.md) behind existing cover and C2’s first forward steps. Test both stances, displaced aim and actual damage recipients before changing anything in play. |
 | GLAZE-ENTRY | Rendering · QA | Trace the time outside the first draw in the [708 ms sample](../../game/verification/arda-worlds/claylight/README.md#glaze-circuit-timing). Separate network, scheduling and rendering. Preserve exact cards and mesh release. Check Canvas reopens on hardware when available. |
 | GLAZE-FOOTER | Exploration · QA | Check the [single-choice footer trial](../../game/verification/arda-worlds/seedrise/story/README.md#desktop-footer-trial) across the other story panels. Retain the entire rim, both zooms, expanded views and immediate downloads. |
+| BREAKWATER-DELIVERY | Network · QA | Replay [the pier turn](../../game/verification/arda-worlds/wakebend/turns/README.md) through the actual client under delayed and uneven snapshot delivery. Measure displayed angular steps against server samples. Confirm immediate aiming, fresh respawns and both renderers before adjusting interpolation. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
 | BREAKWATER-TUG-DEVICE | Exploration · QA | Extend the [private interruption trial](../../game/verification/arda-worlds/rivetmark/walk/README.md) to another direction key, rotation and app switching. Repeat on real hardware when available. Retain 272 choices, lens reversals, manual heading and movement. |
 | SALT-RADIO-FRAME | Exploration · QA | Try an eye near 1.06 m only in the magnified story frame. Check all three bands, the two stamped crystals, the patch, all three needles, the first step and zoom transitions across the screen sizes. Keep [the signed atlas views](../../game/verification/arda-worlds/copperband/plates.json) and survey controls fixed. |

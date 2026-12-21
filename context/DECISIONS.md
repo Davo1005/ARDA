@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Wakebend · keep Breakwater's crossing times
+
+A6 turned more than 45° five times in four metres. The released server limits the visible turn of an unengaged walking bot on Breakwater to one revolution per second. Aim takes over immediately. The controller, collision body, route and clock keep their original values.
+
+The [shortcut](../game/verification/arda-worlds/wakebend/control/README.md) saved A6 1.6 seconds but reversed two finishes and changed the recipient of 2,305 timed shots across five aim points. The 476 centre transfers are part of that total. Keep the original route. Retain the [barricades](../game/verification/arda-worlds/wakebend/cover/README.md) too. A larger visible silhouette can accompany a blocked centre shot.
+
 ### Claylight · light the repaired bowl once
 
 Reuse two shared corners within each Glaze tray face. Keep every emitted vertex, leaf shadow receiver and presentation order. Cache the [Canvas preparation](../game/verification/arda-worlds/claylight/glaze/README.md) per geometry for one inspection only. Discard the inactive image and depth buffers. Keep the compact lighting mask across visits to the same layout. Preserve instant postcards, both ingredient orders and the plants in normal combat.
