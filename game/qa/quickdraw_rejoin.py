@@ -66,7 +66,11 @@ INIT = """()=>{
     for(const fn of qa.pending.splice(0))fn();
   };
   addEventListener('keydown',e=>{
-    if(e.code==='KeyR'&&qa.firstAt&&!qa.rMs)qa.rMs=Math.round(performance.now()-qa.firstAt);
+    if(e.code==='KeyR'&&qa.firstAt&&qa.rMs===undefined){
+      qa.rMs=Math.round(performance.now()-qa.firstAt);
+      const m=qa.me.longAmmo;
+      qa.ammoAtPress=[m.loaded,m.reserve,m.reloadCompletedSequence];
+    }
   },true);
 }"""
 
@@ -232,13 +236,21 @@ def trial(actor,peer,slot,immediate,out,revision):
     skip(actor)
     wait(peer,'qa.state.heldCount===1&&qa.state.activeCount===1')
     actor.evaluate(TRACK)
+    # Bring the tab forward before timing starts. Avoid several Playwright
+    # round trips between the first frame and the trusted keydown. The
+    # capture listener records the magazine at that exact keydown.
+    actor.bring_to_front()
     actor.locator('#reconnect-game').click()
-    wait(actor,PAIR+'&&qa.shown')
-    focus(actor)
+    wait(actor,PAIR+'''&&qa.shown&&(()=>{
+        if(document.querySelector('#resume').getClientRects().length)return false;
+        const canvas=document.querySelector('#arena-view');
+        canvas.focus();
+        return document.activeElement===canvas;
+    })()''')
     if not immediate:
         actor.wait_for_timeout(1000)
-    current=ammo(actor)
     actor.keyboard.press('r')
+    current=actor.evaluate('qa.ammoAtPress')
     wait(actor,'qa.photos.reload')
     print(label,'reloading',actor.evaluate('[qa.rMs,qa.firstSplitMs,qa.work,qa.pending.length]'),flush=True)
     wait(peer,'qa.peer.longAmmo.reloading')

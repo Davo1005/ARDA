@@ -133,17 +133,26 @@ def verify_focus(report):
                 assert r['scoped'] and r['transitions']==[True]
 
 
+def verify_session(side,build):
+    for key,verify,count in [('return',verify_return,16),('focus',verify_focus,12),('audio',verify_audio,4)]:
+        path=side+'/'+key
+        data=shared.read(path+'/summary')
+        shared.proof(data,build)
+        assert data['sound']==[65,False,False,False] and data['reference']==(side=='before')
+        assert data['world']=={'return':'depot','audio':'yerevan','focus':'harbor'}[key]
+        verify(data)
+        sable.images(data,path,count)
+
+
+
 def trials(player):
-    for side,build in [('before',previous('player')),('after',player)]:
-        for key,verify,count in [('return',verify_return,16),('focus',verify_focus,12),('audio',verify_audio,4)]:
-            path=side+'/'+key
-            data=shared.read(path+'/summary')
-            shared.proof(data,build)
-            assert data['sound']==[65,False,False,False] and data['reference']==(side=='before')
-            assert data['world']=={'return':'depot','audio':'yerevan','focus':'harbor'}[key]
-            verify(data)
-            sable.images(data,path,count)
+    verify_session('before',previous('player'))
     assert shared.read('after/return/summary')['beforeCommit']==previous('player')['commit']
+    regression_inputs(player)
+
+
+def regression_inputs(player):
+    verify_session('after',player)
     for name,verify,count in [('rack',sable.verify_rack,4),('round',controls.verify_round,8),
                               ('mag',controls.verify_magazines,8),('reset',hinge.verify_reset,12),
                               ('ladder',hinge.verify_ladder,12),('hinge',hinge.verify_taps,2),
@@ -169,12 +178,16 @@ def run(port):
     assert shared.read('room')==dict(previous('room'),server=player['serverSha256'])
     controls.verify_models(models=((32,'P90',1341),(21,'XM1014',1369)),baseline=previous,extra_pins=AUDIO_FILES)
     shared.art(player,slots=SLOTS,race_changes=())
-    deck.ROOT=ROOT
+    regression_build(player,server,expected_art)
+
+
+def regression_build(player,server,expected):
+    deck.ROOT=shared.ROOT
     deck.modes('after',player)
     deck.turns('after',player)
     deck.equipment(player)
     shared.movement(player,compare=False)
-    checks.ROOT,checks.REV,checks.previous=ROOT,REV,expected_art
+    checks.ROOT,checks.REV,checks.previous=shared.ROOT,shared.REV,expected
     checks.check_scope(player,server)
     checks.check_reload(player)
     checks.check_rejoin(player,'rejoin')

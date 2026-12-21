@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ARDA · Զենքերի հավաքածու</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#121b21;--honey:#f2ba6b;--edge:#3b484d;--muted:#b3bfc2}
+body{margin:0;background:#10171b;color:#f1f4f6;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header{width:min(1220px,94%);margin:auto}
+header,.tools,.heading,.group,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--edge)}
+.logo{letter-spacing:.16em;font:900 23px/1 system-ui;display:flex;align-items:center;gap:10px}
+a{color:var(--honey);text-underline-offset:4px}
+header a{font-weight:600}
+h1{font-weight:600;font-size:clamp(21px,2.6vw,32px);margin:0}
+.heading{margin:22px 0 14px}
+.heading span,small{color:var(--muted);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(284px,31%);border-radius:10px;overflow:hidden;background:#202b30;border:1px solid var(--edge)}
+.stage{display:grid;place-items:center;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#e7e5dd,#b5b9b9 87%);overflow:hidden;min-height:280px}
+.stage:before{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#16202d2e .75px,transparent 1px);background-size:18px 18px}
+.atlas{display:block;aspect-ratio:704/360;overflow:hidden;width:100%}
+.atlas img{display:block;width:300%;height:auto;transform:translate(var(--col,0),var(--row,0))}
+#profile{max-width:810px;filter:drop-shadow(1px 8px 6px #13222f40)}
+#fps{width:100%;height:100%;object-fit:contain;background:#151d21;position:absolute;inset:0}
+#fps[hidden]{display:none}
+.info{padding:clamp(14px,2.2vw,30px);display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
+#model{font:800 clamp(28px,3vw,42px)/1.2 system-ui;margin:3px 0;letter-spacing:-.03em;overflow-wrap:anywhere}
+#position{font:600 14px monospace;color:var(--honey)}
+button,select{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1px solid #56666d;background:#172025;border-radius:6px}
+button:hover,select:hover{border-color:var(--honey)}
+:focus-visible{outline:3px solid #e8b872;outline-offset:3px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mode button[aria-pressed=true]{color:var(--ink);background:var(--honey);border-color:transparent;font-weight:650}
+.pager{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}
+.pager button{font-size:22px}
+.pager select{width:100%;padding:0 6px}
+label{font-size:14px;color:#ced6d9;display:block;margin-bottom:7px}
+#shortcut{margin:0;color:var(--muted);font-size:14px}
+.tools{margin:24px 0 14px}
+h2{font-size:18px;margin:0}
+.group{gap:6px}
+.group button{padding:0 13px;border-color:transparent;color:#cbd2d5}
+.group button[aria-pressed=true]{background:#344349;color:white;border-color:#73858c}
+#list{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#list button{padding:0;overflow:hidden;text-align:left;border:2px solid #39464c}
+#list button[aria-pressed=true],#list button:hover{border-color:var(--honey)}
+#list button[aria-pressed=true] .caption{background:var(--honey);color:var(--ink)}
+#list .atlas{background:linear-gradient(140deg,#d3d4d0,#a3a9a9)}
+.caption{padding:7px 10px;font-weight:650;display:flex;gap:6px;align-items:center;justify-content:space-between}
+kbd{font:13px monospace;border:1px solid currentColor;border-radius:4px;min-width:20px;text-align:center}
+footer{padding:32px 0;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:930px){#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:740px){
+ .hero{grid-template-columns:1fr}
+ .stage{min-height:0;aspect-ratio:1.94}
+ .info{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+ .mode{grid-column:1/-1}
+ #shortcut{grid-column:1/-1}
+ #list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ header a{font-size:13px}
+}
+@media(max-width:540px){
+ .info{display:flex;align-items:stretch;gap:10px}
+ #position{float:right;margin-top:11px}
+ #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .heading{gap:3px;margin:12px 0}
+ header{padding:12px 0}
+ .logo{font-size:18px}
+ .tools{margin:16px 0 10px}
+ .group button{font-size:14px;padding:0 9px}
+ .caption{font-size:14px;padding:6px}
+}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true"><path fill="#f2ba6b" d="M0 23 13 1l4 7-9 15zm12 0 10-17 10 17h-7l-3-6-3 6z"/></svg>ARDA</div><a href="compare.html">Մինչև և հետո ↗</a></header>
+<main>
+<div class="heading"><h1>Զենքերի հավաքածու</h1><span>17 մոդել · 170 գունավորում</span></div>
+<section class="hero" aria-label="Ընտրված զենք">
+ <div class="stage">
+  <div id="profile" class="atlas"><img alt=""></div>
+  <img id="fps" alt="" hidden>
+ </div>
+ <div class="info">
+  <div aria-live="polite"><span id="position"></span><h2 id="model"></h2></div>
+  <div id="colors"><label for="paint">Գունավորում</label>
+   <div class="pager"><button id="back" aria-label="Նախորդ գունավորումը">‹</button><select id="paint"></select><button id="forward" aria-label="Հաջորդ գունավորումը">›</button></div>
+  </div>
+  <div class="mode"><button id="side">Կողքից</button><button id="game">Խաղում</button></div>
+  <p id="shortcut"></p>
+ </div>
+</section>
+<div class="tools"><h2>Ընտրիր զենքը</h2><div class="group" role="group" aria-label="Զենքի տեսակ"></div></div>
+<div id="list"></div>
+<footer><small>ARDA　/　4eaf3a9</small><a href="README.md">Ստուգումների արդյունքները</a></footer>
+</main>
+<script src="catalog/catalog.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const models=new Map(catalog.models.map(m=>[m.slot,m]));
+const groups=[
+ ['Բոլորը',[28,34,33,19,27,32,24,26,22,29,30,21,23,18,31,25,20]],
+ ['Ատրճանակներ',[18,20,23,25,31]],
+ ['Ավտոմատներ',[28,34,24,26,32]],
+ ['Հրացաններ',[33,19,22,29,30,27,21]]
+];
+let current,live=false,filter=0;
+function show(){
+ const index=el('paint').selectedIndex;
+ const profile=el('profile');
+ profile.style.setProperty('--col',-(index%3)*100/3+'%');
+ profile.style.setProperty('--row',-Math.floor(index/3)*25+'%');
+ profile.firstElementChild.alt=current.name+' · '+current.labels[index];
+ profile.style.visibility=live?'hidden':'visible';
+ profile.setAttribute('aria-hidden',String(live));
+ el('game').setAttribute('aria-pressed',String(live));
+ el('side').setAttribute('aria-pressed',String(!live));
+ el('fps').hidden=!live;
+ el('fps').alt=current.name+' խաղում';
+ if(live)el('fps').src='after/'+current.slot+'.webp';
+ el('shortcut').textContent=live?'Խաղացողի տեսքը հիմնական գույնով։':current.shortcut?
+  'Ընտրիր '+current.shortcut+' ստեղնով կամ զենքերի ցանկից։':'Ընտրիր խաղի զենքերի ցանկից։';
+}
+function select(slot){
+ current=models.get(slot);
+ el('position').textContent=String(groups[0][1].indexOf(slot)+1).padStart(2,'0')+' / 17';
+ el('model').textContent=current.name;
+ el('paint').replaceChildren(...current.labels.map(label=>new Option(label,label)));
+ el('profile').firstElementChild.src='catalog/'+slot+'.webp';
+ for(const btn of el('list').children)btn.setAttribute('aria-pressed',String(+btn.value===slot));
+ show();
+}
+function draw(){
+ const list=el('list');
+ list.replaceChildren();
+ for(const [i,b] of [...document.querySelectorAll('.group button')].entries())b.setAttribute('aria-pressed',String(i===filter));
+ for(const slot of groups[filter][1]){
+  const m=models.get(slot),btn=document.createElement('button');
+  btn.value=slot;
+  btn.innerHTML='<span class="atlas"><img alt=""></span><span class="caption"></span>';
+  btn.querySelector('img').src='catalog/'+slot+'.webp';
+  const text=btn.lastElementChild;
+  text.textContent=m.name;
+  if(m.shortcut)text.appendChild(document.createElement('kbd')).textContent=m.shortcut;
+  btn.addEventListener('click',()=>{
+   select(slot);
+   if(document.querySelector('.stage').getBoundingClientRect().top<0)document.querySelector('.hero').scrollIntoView({block:'start'});
+  });
+  list.append(btn);
+ }
+ select(groups[filter][1].includes(current?.slot)?current.slot:groups[filter][1][0]);
+}
+groups.forEach(([label],i)=>{
+ const btn=document.createElement('button');
+ btn.textContent=label;
+ btn.addEventListener('click',()=>{filter=i;draw()});
+ document.querySelector('.group').append(btn);
+});
+el('game').onclick=()=>{live=true;show()};
+el('side').onclick=()=>{live=false;show()};
+el('paint').onchange=()=>{live=false;show()};
+function advance(n){
+ const menu=el('paint');
+ menu.selectedIndex=(menu.selectedIndex+n+menu.length)%menu.length;
+ live=false;show();
+}
+el('forward').onclick=()=>advance(1);
+el('back').onclick=()=>advance(-1);
+draw();
+</script>
+</body>
+</html>

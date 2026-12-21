@@ -94,7 +94,7 @@ if __name__=='__main__':
     parser.add_argument('old',type=Path)
     parser.add_argument('game',type=Path)
     parser.add_argument('out',type=Path)
-    parser.add_argument('--checkpoint',choices=('sidestep','lockback','sable','hinge','keyslot','tumbler'),default='sidestep')
+    parser.add_argument('--checkpoint',choices=('sidestep','lockback','sable','hinge','keyslot','tumbler','ratchet'),default='sidestep')
     args=parser.parse_args()
     previous,slots={
         'sidestep':('eyepiece',(33,19)),
@@ -103,6 +103,7 @@ if __name__=='__main__':
         'hinge':('sable',(18,31)),
         'keyslot':('hinge',(25,26)),
         'tumbler':('keyslot',(32,21)),
+        'ratchet':('tumbler',(28,34)),
     }[args.checkpoint]
     proofs=Path(__file__).resolve().parents[1]/'verification/arda-worlds'
     package.require(__debug__ and not args.out.exists(),'Use assertions and fresh outputs')
