@@ -1,0 +1,95 @@
+{
+  "sector": "Coalclay",
+  "commit": "710417af70436207ff861a99e417a807d7df3d49",
+  "serverSha256": "c25b05fc3142dbc75f7e663b6322675d03ce6e3040f780704c3ede295d2c4957",
+  "mapRevision": "fff2aac37a2c6ca47b87cb36c94db80d4d8ab14dc43174d815ce9be1115892bd",
+  "baselineArchive": "ARDA-local-web-b485f705bfde.zip",
+  "frontdoorAndBaselineFirstEntries": {
+    "cyan": 49,
+    "amber": 78,
+    "tied": 1
+  },
+  "finding": "Longer routes account for the median cyan delay before reaching the west ramp. In the paired 60 Hz walks cyan has the fastest individual first entry on either mark. Amber leads ranks 3 through 6 under every tested clock and target.",
+  "scope": "Ranks order independent walks. The 128 comparisons reuse 32 routes, with no damage or teammate traffic. They cannot estimate a match win probability.",
+  "native": {
+    "hz": 60,
+    "pairedTrials": 64,
+    "exposedSpawnSeats": 0,
+    "stoppedTicks": 0,
+    "wallContacts": 0,
+    "replans": 0,
+    "canonicalSamples": 25213,
+    "medianWalkSeconds": {
+      "cyan": 13.442,
+      "amber": 12.742
+    },
+    "cyanFirstBySeat": [6, 4, 16, 2, 14, 1, 2, 4],
+    "markOrder": "Cyan A vs amber B, then cyan B vs amber A",
+    "results": [
+      [20, 44, 0],
+      [29, 34, 1]
+    ],
+    "orderedEntryGapsCyanMinusAmberSeconds": [
+      [-0.1, 0.0667, 1.2167, 1.1833, 1.65, 1.8667, 0.5333, 0.7],
+      [-0.3167, -0.7333, 0.6167, 0.15, 0.5333, 1.3, -0.2333, -0.8833]
+    ]
+  },
+  "cyanMinusAmber": {
+    "method": "Replay the same controls straight, with turns, then on terrain and with blockers. Median budget uses time ranks 8 and 9 of 16 for each side. Mean includes every walk.",
+    "median": {
+      "metres": 4.6822,
+      "seconds": 0.7,
+      "toWestRampSeconds": 1.0,
+      "remainingSeconds": -0.3,
+      "secondsByCause": {
+        "distanceS": 0.7804,
+        "startS": 0,
+        "throttleS": -0.0191,
+        "steeringS": -0.0613,
+        "terrainS": 0,
+        "collisionS": 0
+      }
+    },
+    "mean": {
+      "metres": 3.0886,
+      "seconds": 0.4719,
+      "secondsByCause": {
+        "distanceS": 0.5148,
+        "startS": 0,
+        "throttleS": -0.0079,
+        "steeringS": -0.035,
+        "terrainS": 0,
+        "collisionS": 0
+      }
+    }
+  },
+  "sensitivity": {
+    "columns": ["Hz", "cyanFirst", "amberFirst", "ties", "medianCyanMinusAmberSeconds"],
+    "independentWalks": 320,
+    "wallContacts": 0,
+    "opposingQuarter": [
+      [20, 45, 83, 0, 0.875],
+      [30, 50, 78, 0, 0.7167],
+      [60, 49, 78, 1, 0.7],
+      [120, 51, 77, 0, 0.6333]
+    ],
+    "opposingEighth": [
+      [20, 49, 76, 3, 1.2],
+      [30, 53, 74, 1, 1.0833],
+      [60, 54, 74, 0, 1.0833],
+      [120, 55, 73, 0, 1.0375]
+    ],
+    "sharedCentre": [
+      [20, 22, 41, 1, 0.875],
+      [30, 26, 37, 1, 0.7],
+      [60, 27, 37, 0, 0.725],
+      [120, 27, 37, 0, 0.675]
+    ]
+  },
+  "roomCheck": {
+    "method": "Two 90 s gun-game and two classic rooms. Two amber bots face a cyan bot and a stationary cyan host. Asymmetric activity makes the score unsuitable for balance decisions.",
+    "impacts": 8,
+    "peakScoresEach": [0, 2]
+  },
+  "decision": "Keep release geometry. Test mirrored, fully active 5v5 and 8v8 openings with identical seat assignments and side swaps at 20 and 60 Hz. Track first, third and fifth deck arrival and first damage. If amber consistently gets earlier reinforcements and damage advantage, trial a shorter cyan ground approach for seats 4, 6 and 7. Preserve zero spawn exposure, cyan 3 and 5 timings and physical returns."
+}

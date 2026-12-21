@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Կրակոցը պատի մոտ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111818;color:#f5f1e6;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1360px;margin:auto;padding:24px clamp(16px,3vw,40px)}
+header,nav,figcaption,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid #45534f}
+b{font-size:22px;letter-spacing:.11em}
+a,strong{color:#ffc37f}
+h1{margin:26px 0 8px;font-size:clamp(24px,3.6vw,43px);line-height:1.24}
+p{max-width:78ch;color:#c6d6d1;margin:8px 0 20px}
+button{min-height:44px;font:inherit;color:inherit;border:1px solid #586c66;border-radius:5px;background:transparent;padding:7px 15px;cursor:pointer}
+button[aria-pressed=true]{background:#ffc37f;color:#162123;font-weight:bold;border-color:#ffc37f}
+button:focus-visible,a:focus-visible{outline:3px solid #63dac8;outline-offset:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+figure{margin:0}figcaption{margin-bottom:8px;font-weight:600}
+span{font-weight:400;font-size:14px;color:#cadbd6}
+figure a{display:block;overflow:hidden;border-radius:5px;background:#000}
+img{width:100%;height:auto;display:block;transform-origin:50% 83%}
+.zoom img{transform:scale(2.5)}
+footer{border-top:1px solid #45534f;padding-top:16px;font-size:14px}
+@media(max-width:750px){.pair{grid-template-columns:1fr}nav{align-items:flex-start}main{padding-top:14px}}
+</style>
+<main>
+<header><b>◆ ARDA</b><a href="../gunmetal/index.html">Բոլոր 17 զենքերը</a></header>
+<h1>Կրակոցը պատի մոտ</h1>
+<p>Երևան, կայարանի սպասասրահ։ Խաղացողը պատից 46 սմ հեռու է։ Կրակոցից 105 մվ անց «Հիմա» կադրում երևում է, թե գնդակը որտեղ է դիպել պատին։</p>
+<nav aria-label="Դիտում">
+<div><button id="webgl" aria-pressed="true">WebGL</button> <button id="canvas" aria-pressed="false">Canvas</button></div>
+<button id="detail" aria-pressed="false">Մոտեցնել կադրը</button>
+</nav>
+<div class="pair">
+<figure><figcaption>Առաջ <span>Հետքը պատի հետևում է</span></figcaption><a href="before/webgl-1x.jpg"><img width="640" height="360" src="before/webgl-1x.jpg" alt="Պատի մակերեսին հարվածը չի երևում"></a></figure>
+<figure><figcaption>Հիմա <span>Երևում է հարվածի տեղը</span></figcaption><a href="after/webgl-1x.jpg"><img width="640" height="360" src="after/webgl-1x.jpg" alt="Զենքի ձախ կողմի պատին երևում է փոքր նարնջագույն կայծը"></a></figure>
+</div>
+<p><strong>24 քարտեզ, երկու թիմ։</strong> Առանց խոշորացույցի 252 փորձից նախկինում հարվածի տեղը երևում էր 32-ում, հիմա՝ բոլոր 252-ում։ Պատին կրակելը հակառակորդին խոցելու նշան չի տալիս։</p>
+<footer><span>Chrome · 640 × 360 · M4A4</span><a href="README.md">Ստուգման տվյալները</a></footer>
+</main>
+<script>
+const choices=[document.querySelector("#webgl"),document.querySelector("#canvas")];
+for(const button of choices)button.onclick=()=>{
+  for(const b of choices)b.setAttribute("aria-pressed",String(b===button));
+  document.querySelectorAll("figure a").forEach((a,i)=>{
+    a.href=(i?"after/":"before/")+button.id+"-1x.jpg";
+    a.firstChild.src=a.href;
+  });
+};
+const detail=document.querySelector("#detail");
+detail.onclick=()=>{
+  const zoom=document.querySelector(".pair").classList.toggle("zoom");
+  detail.setAttribute("aria-pressed",String(zoom));
+  detail.textContent=zoom?"Ամբողջ կադրը":"Մոտեցնել կադրը";
+};
+</script>
+</html>

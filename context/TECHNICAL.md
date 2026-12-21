@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Shots against close cover · 21 December 2026
+
+[Threshold](../game/verification/arda-worlds/threshold/README.md) is the current local player and internal server pair from `971f76aab44f`. Pass `--checkpoint threshold` to both package builders. Run `python -I -B game/qa/threshold_check.py --port 5081` or omit the port for local source verification. Earlier checks refer to their own packages.
+
+Only `wwwroot/long-emitter-feedback.js` changed in the game since Frontdoor. The local shooter keeps a visible muzzle alignment for unscoped near misses. Adjusting the depth of the effect preserves the camera projection over facade trim. Keep the server endpoint, remote cues, scoped shots and hit marker independent. The [media comparison](../game/verification/arda-worlds/threshold/media.json) confirms the internal package still includes the Tokyo radio performance even with the intro files excluded.
+
 ### Lobby and match entry · 21 December 2026
 
-[Frontdoor](../game/verification/arda-worlds/frontdoor/README.md) is the current Windows pair from `710417af7043`. Use `--checkpoint frontdoor` for both package builders. Run `python -I -B game/qa/frontdoor_check.py --port 5081` for the running game or omit the port to check source files. `gunmetal_check.py` still covers 46 art assets. Run the historical `safestop_smoke.py` on `b485f705bfde` for its matching client digest.
+[Frontdoor](../game/verification/arda-worlds/frontdoor/README.md) records the previous Windows pair from `710417af7043`. Use `--checkpoint frontdoor` for both package builders. Run `python -I -B game/qa/frontdoor_check.py --port 5081` for the running game or omit the port to check source files. `gunmetal_check.py` still covers 46 art assets. Run the historical `safestop_smoke.py` on `b485f705bfde` for its matching client digest.
 
 Keep preferred world, mode, size, access and archive state separate from temporary host and mode overrides when saving the account draft. Look up the room again on return. A 401 wallet response is normal for a confirmed guest. The lobby then shows the base finish. The new client and menu stylesheet are the only runtime changes since the firearm build.
 
