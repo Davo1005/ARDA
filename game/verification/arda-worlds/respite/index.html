@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Վերադարձի 30 վայրկյանը</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--light:#f9f5ec;--soft:#b7c4cb;--line:#354852;--panel:#16232b;--orange:#ffb580;--blue:#82e1dd}
+body{margin:0;background:#0b1319;color:var(--light);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:24px clamp(13px,3vw,38px) 48px}
+header,footer,nav,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,footer{font-size:14px;color:var(--soft);padding:0 0 17px;border-bottom:1px solid var(--line)}
+header b{color:var(--blue);letter-spacing:.2em;font-size:21px}
+main>section{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:clamp(18px,3vw,36px);margin:26px 0}
+h1{font-size:clamp(27px,3.8vw,48px);line-height:1.13;letter-spacing:-.035em;margin:12px 0}
+h2{font-size:clamp(19px,2vw,26px);line-height:1.22;margin:0 0 12px}
+p{color:var(--soft);margin:9px 0 18px;max-width:65ch}
+strong{color:var(--light)}
+label,small,figcaption,aside{color:var(--soft);font-size:14px}
+nav{justify-content:flex-start;gap:6px;margin:9px 0 13px}
+button{font:inherit;font-size:14px;color:var(--light);padding:8px 13px;cursor:pointer;background:transparent;border:1px solid #47606d;border-radius:7px;min-height:42px}
+button:hover{border-color:var(--blue)}
+button[aria-pressed="true"]{background:var(--blue);color:#06191d;border-color:var(--blue);font-weight:700}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a{color:var(--blue);text-underline-offset:4px}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+figure{margin:0}
+#pair figure,.timeline,aside{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:clamp(12px,1.6vw,21px)}
+#pair figcaption{margin:0 0 12px}
+#pair b{color:var(--orange);margin-right:7px}
+#pair figure+figure b{color:var(--blue)}
+#pair a{display:block}
+#pair img{display:block;width:100%;max-width:342px;margin:8px auto 0}
+small{display:block;margin:11px 0 20px}
+.timeline{margin-top:18px}
+.time{font-variant-numeric:tabular-nums;color:var(--orange);font-weight:700;white-space:nowrap}
+#gap{height:9px;position:relative;background:#405561;border-radius:6px;overflow:hidden}
+#gap span{display:block;background:var(--blue);height:100%}
+#gap b{height:100%;background:var(--orange);top:0;position:absolute}
+#marks{display:flex;justify-content:space-between;margin:7px 0 13px;color:var(--soft);font-size:12px}
+#marks span:nth-child(2){color:var(--blue)}
+#marks span:last-child{color:var(--orange)}
+#result{margin-bottom:0}
+aside{align-self:start;min-width:0}
+aside nav button{font-size:13px;padding:6px 9px;flex:auto}
+#photo{display:block;text-align:center;background:#0d171e;border-radius:8px;overflow:hidden}
+#screen{display:block;margin:auto;max-width:100%;max-height:514px}
+aside h2{font-size:19px}
+aside p{margin-bottom:3px}
+footer{border-bottom:0;border-top:1px solid var(--line);padding:18px 0}
+@media(max-width:885px){main>section{grid-template-columns:1fr}aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}aside p{grid-column:1/-1}}
+@media(max-width:590px){#pair,aside{display:block}#pair figure+figure{margin-top:10px}body{font-size:15px}main>section{margin:16px 0}header,footer{font-size:13px}}
+#optics{padding:20px 0;border-top:1px solid var(--line)}
+#weapon{width:100%;display:block;border-radius:8px}
+#legend{max-width:82ch}
+</style>
+<main>
+<header><b>ARDA</b><span>Տեղական խաղ · 22 դեկտեմբերի 2026</span></header>
+<section>
+<div>
+<h1>Վերադարձի 30 վայրկյանը</h1>
+<p>Կապի ընդհատումից հետո սերվերը պահում է տեղդ 30 վայրկյան։ Եթե հաշվի ստուգումը երկարում է, սեղմիր <strong>Cancel return</strong> և նորից փորձիր <strong>Return to game</strong>։ Սպասումը չեղարկելիս ժամանակը չի երկարում։</p>
+<nav id="teams" aria-label="Թիմ և էկրանի լայնություն">
+<button>Cyan · 320 px</button><button>Amber · 1360 px</button>
+</nav>
+<div id="pair">
+<figure><figcaption><b>Մինչև</b> c35b855</figcaption><a><img alt="Նախկին վերադարձի կոճակ"></a></figure>
+<figure><figcaption><b>Հետո</b> 8ba28d5</figcaption><a><img alt="Վերադարձի կոճակ"></a><a><img alt="Սպասումը չեղարկելու կոճակ"></a></figure>
+</div>
+<small id="effect" aria-live="polite"></small>
+<div class="timeline">
+<h2>Երբ պատասխանը ուշանում է</h2>
+<p>Առանձին փորձով սպասեցինք, մինչև ամրագրման ժամկետը լրանա։</p>
+<nav id="scenario" aria-label="Տեղի վիճակ"><button>Ազատ տեղ</button><button>Զբաղված տեղ</button></nav>
+<div class="row"><label>Հարցումն ուղարկվեց</label><span class="time" id="sent"></span></div>
+<div class="row"><label>Ամրագրումն ավարտվեց</label><span class="time" id="ended"></span></div>
+<div class="row"><label>Պատասխանը ստացվեց</label><span class="time" id="received"></span></div>
+<div id="marks"><span>25 վ</span><span>Ամրագրում</span><span>Ուշացում</span></div>
+<div id="gap" aria-hidden="true"><span></span><b></b></div>
+<p id="result" aria-live="polite"></p>
+</div>
+</div>
+<aside>
+<div>
+<h2>Մուտք փոքր էկրանով</h2>
+<div>Chrome · 320 × 700 px</div>
+<nav id="storage" aria-label="Բրաուզերի պահոց"><button>Պահոցով</button><button>Առանց պահոցի</button></nav>
+<nav id="scene" aria-label="Փորձի փուլ"><button>Մուտք</button><button>Խաղ</button></nav>
+</div>
+<a id="photo"><img id="screen" alt=""></a>
+<p id="tip" aria-live="polite"></p>
+</aside>
+</section>
+<article id="optics">
+<h2>AWP-ի նշանոցն ու վազքը խաղ վերադառնալուց հետո</h2>
+<div class="row">
+<nav id="side" aria-label="Խաղացողի թիմ"><button>Cyan</button><button>Amber</button></nav>
+<nav id="pose" aria-label="Զենքի կադր">
+<button>Մինչև ընդհատումը</button><button>Վերադարձ</button><button>3× նշանոց</button><button>Դանակ</button>
+</nav>
+</div>
+<a><img id="weapon" alt=""></a>
+<p id="legend" aria-live="polite"></p>
+</article>
+<footer><a href="README.md">Ստուգման մանրամասներ</a><a href="../changeover/index.html">Մուտք և վերալիցքավորում</a><a href="../coldframe/index.html">17 հրազեն</a></footer>
+</main>
+<script>
+const expiry=[[26042, 30044, 31534], [26048, 30041, 31519]];
+const el=id=>document.getElementById(id);
+function wire(id,start,fn){
+ const buttons=Array.from(el(id).children);
+ function activate(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));fn(i)}
+ buttons.forEach((b,i)=>b.onclick=()=>activate(i));
+ activate(start);
+}
+function bind(img,url){img.parentElement.href=url;img.src=url}
+wire('teams',0,i=>{
+ const team=i?'amber':'cyan';
+ const urls=['cancel-start/'+team+'-return.png','cancel-end/'+team+'-return.png','cancel-end/'+team+'-cancel.png'];
+ document.querySelectorAll('#pair img').forEach((img,j)=>bind(img,urls[j]));
+ el('effect').textContent=(i?'Ուշացած 401 սխալը չընդհատեց խաղը։':'Ուշացած դրական պատասխանը երկրորդ կապ չբացեց։')+' Նույն տեղը, նույն ռաունդը, 11 փամփուշտ պահունակում և 24 պահեստում։';
+});
+wire('scenario',0,i=>{
+ const row=expiry[i];
+ ['sent','ended','received'].forEach((k,j)=>el(k).textContent=(row[j]/1000).toFixed(3).replace('.',',')+' վ');
+ const pc=v=>100*(v-25000)/(row[2]-25000)+'%';
+ const wait=el('gap').firstElementChild;
+ wait.style.marginLeft=pc(row[0]);wait.style.width=pc(25000+row[1]-row[0]);
+ const late=el('gap').lastElementChild;late.style.left=pc(row[1]);late.style.right='0';
+ el('result').textContent=i?'Մինչ պատասխանը հասավ, մեկ ուրիշը զբաղեցրեց տեղը։ Խաղացողը տեսավ, որ ազատ տեղ չկա։ Տեղն ազատվելուց հետո Play կոճակով նորից միացավ։':'Խաղացողը նույն թիմում նոր տեղ ստացավ։ Նոր ռաունդը սկսվեց M4A4-ով և լիքը պահունակով։';
+});
+let storage=0,scene=1;
+function screenShot(){
+ const img=el('screen');
+ img.alt=(scene?'Նոր խաղ · M4A4':'Մուտքի դատարկ ձև')+(storage?' · առանց պահոցի':' · պահոցով');
+ bind(img,'narrow-end/'+(storage?'blocked':'normal')+'-'+(scene?'rejoined':'signin')+'.webp');
+ el('tip').textContent=storage?'Փակ պահոցի դեպքում նույն էջում վերադարձը գործեց։ Հաշիվ նորից մտնելուց հետո խաղացողը վերադարձավ նախասրահ, բաց թողեց տեսանյութը և նորից գրեց սենյակի կոդը։':'Մուտքից հետո նախասրահը բացվեց ավտոմատ։ Սենյակի կոդը պահպանվել էր։';
+}
+wire('storage',0,i=>{storage=i;screenShot()});
+wire('scene',1,i=>{scene=i;screenShot()});
+let side=0,pose=1;
+function frame(){
+ const img=el('weapon');
+ const texts=['Կապը կորցնելիս խաղացողը կքանստած էր և նայում էր 3× նշանոցով։','Խաղացողը վերադարձավ նույն տեղը։ Կքանստելն ու նշանառությունն անջատվել էին։ AWP-ի հինգ փամփուշտներն էլ պահունակում էին։','Խաղացողը նորից միացրեց 3× նշանոցը։ Մեկ կրակոցից հետո երկու խաղացողներն էլ տեսան պահունակի մնացած չորս փամփուշտը։','Խաղացողը K-ով ընտրեց դանակն ու Shift + W-ով սկսեց վազել։ Երկրորդ խաղացողը տեսավ վազքի սկիզբն ու ավարտը։'];
+ const team=side?'amber':'cyan';
+ img.alt=team+' · '+texts[pose];
+ bind(img,'aim-return/'+team+'-'+['held','back','aim','knife'][pose]+'.jpg');
+ el('legend').textContent=texts[pose];
+}
+wire('pose',1,i=>{pose=i;frame()});
+wire('side',0,i=>{side=i;frame()});
+</script>
+</html>
