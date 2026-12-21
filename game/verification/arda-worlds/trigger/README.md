@@ -9,6 +9,8 @@ The readout shows the fire mode and accuracy state. Standing still gives a cente
 | ![Rifle before](room/before-automatic.jpg) | ![Automatic rifle](room/after-automatic.jpg) |
 | ![Sidearm before](room/before-single.jpg) | ![Single shot sidearm](room/after-single.jpg) |
 
+[Windows preview, launcher and rollback](distribution/README.md)
+
 ## Results
 
 * [Native combat](combat/README.md) exercises ten automatic and seven single-shot firearms, four knives, 441 cooldown pairs, 666 depletion shots and damage at four distances. The same code handles opponents, cover, bot shots and misses.
