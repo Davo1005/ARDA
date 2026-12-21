@@ -1,4 +1,4 @@
-import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
+import { deviceTiles, finishNameForTile, isFirearm } from "./assets/loadout/ui/device-tiles.js";
 import { drawLongHit } from "./long-emitter-view.js";
 
 const at = (a, b, t) => a.map((n, i) => n + (b[i] - n) * t);
@@ -83,8 +83,18 @@ function appendTrace(faces, shot, age, view, selfId) {
 
 export function isAcceptedLongUse(player) {
   const use = player.lastLongUse;
-  if (!use || !isFirearm(player.activeSlot) || use.sourceId !== player.id || use.pulseSequence !== player.pulseSequence) return false;
-  return use.outcome === "hit" || use.outcome === "miss";
+  if (!use || use.sourceId !== player.id || use.pulseSequence !== player.pulseSequence ||
+      !Number.isSafeInteger(use.pulseSequence) || use.pulseSequence <= 0 ||
+      (use.outcome !== "hit" && use.outcome !== "miss")) return false;
+  // A kill can advance Gun Game in the very snapshot that confirms the shot.
+  // Only a complete firearm receipt may override the currently held item.
+  const slot = use.slot ?? player.activeSlot;
+  if (!isFirearm(slot)) return false;
+  const tile = deviceTiles[slot - 1];
+  const switched = slot !== player.activeSlot;
+  if ((switched || use.weaponId != null) && use.weaponId !== tile.key) return false;
+  return (!switched && use.skinId == null) || use.skinId === tile.key + "-base" ||
+    !!finishNameForTile(tile, use.skinId);
 }
 
 function coordinates(point) {
@@ -146,7 +156,7 @@ export class LongEmitterFeedback {
           audio.play(name, {...player, ...position, effectId}, listener);
         };
         if (pulse > previous.pulse && isAcceptedLongUse(player)) {
-          this.acceptShot(player, now, cue);
+          this.acceptShot(player, state.roomConfig?.mode === "gun-game" ? null : previous, now, cue);
           const use = player.lastLongUse;
           if (player.id === selfId && state.phase === "playing" && previous.slot === player.activeSlot &&
               use.slot === player.activeSlot && use.outcome === "hit" && use.targetId && use.targetId !== selfId) {
@@ -156,7 +166,7 @@ export class LongEmitterFeedback {
         if (sameMagazine && empty > previous.empty) cue("long-empty", empty);
         if (sameMagazine && reload > previous.reload) cue("long-reload-complete", reload);
       }
-      next.set(player.id, {spawn: player.spawnSequence, slot: player.activeSlot,
+      next.set(player.id, {spawn: player.spawnSequence, slot: player.activeSlot, yaw: player.yaw,
         pulse: sameSpawn ? Math.max(pulse, previous.pulse) : pulse,
         empty: sameMagazine ? Math.max(empty, previous.empty) : empty,
         reload: sameMagazine ? Math.max(reload, previous.reload) : reload});
@@ -172,16 +182,20 @@ export class LongEmitterFeedback {
     drawLongHit(ctx, now - this.localHitAt);
   }
 
-  acceptShot(player, now, cue) {
+  acceptShot(player, previous, now, cue) {
     const use = player.lastLongUse;
-    cue("pulse", use.pulseSequence);
-    if (use.outcome === "hit") cue("long-hit", use.pulseSequence, {x: use.x, y: use.y, z: use.z});
+    const slot = use.slot ?? player.activeSlot;
+    const switched = slot !== player.activeSlot;
+    // A turn after drawing the knife must not rotate the discarded gun.
+    // Gun Game advances on the shot itself, so keep its current aim.
+    const source = {...player, activeSlot: slot, activeSkinId: use.skinId ?? player.activeSkinId,
+      deviceKey: use.weaponId ?? player.deviceKey, weaponId: use.weaponId ?? player.weaponId,
+      yaw: switched && previous?.slot === slot && Number.isFinite(previous.yaw) ? previous.yaw : player.yaw,
+      longAmmo: switched ? null : player.longAmmo};
+    cue("pulse", use.pulseSequence, source);
+    if (use.outcome === "hit") cue("long-hit", use.pulseSequence, {...source, x: use.x, y: use.y, z: use.z});
     const to = coordinates(use);
     if (!to) return;
-    // An equip packet can still carry the previous gun's accepted shot.
-    const slot = isFirearm(use.slot) ? use.slot : player.activeSlot;
-    const source = slot === player.activeSlot ? player : {...player, activeSlot:slot,
-      activeSkinId:use.skinId, deviceKey:use.weaponId, weaponId:use.weaponId, longAmmo:null};
     const shot = {sourceId: player.id, pulseSequence: use.pulseSequence, targetId: use.targetId, to, born: now,
       slot, spawn:player.spawnSequence, pendingPeer:player.id !== this.selfId && slot === player.activeSlot,
       hit: use.outcome === "hit", color: colors[player.team] ?? pearl, carrierAnchored: false};
