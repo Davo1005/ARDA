@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Occupied Coalclay and local WSS · 21 December 2026
 
-[Turnstile](../game/verification/arda-worlds/turnstile/README.md) is the current verified pair at `d51b5e2229e5`. Use `--checkpoint turnstile` and `python -I -B game/qa/turnstile_check.py --port 5081`. Both local ports served the complete 1,253-file web inventory from this revision. The existing process in `.local-check/parallax/live` retains the earlier server binary, the same server source and profile. The two model modules, compressed variants and four portraits were updated there. For a clean start use the unmodified player ZIP under `../ARDA-Verified-d51b5e2/`.
+[Foyer](../game/verification/arda-worlds/foyer/README.md) is the current verified pair at `e4ff7d940d72`. Use `--checkpoint foyer` and `python -I -B game/qa/foyer_check.py --port 5081`. Both local ports served 1,253 matching web files after refreshing five scripts and their compressed copies in `.local-check/parallax/live`. This preserves the running profile and prior server binary built from the same server source. The clean pair lives in `../ARDA-Verified-e4ff7d9/`. Use the player ZIP for local play. The server ZIP is internal.
+
+The lobby prepares the return slot, finish and size from a tab-local hint or starts with the default rifle for both teams. The reconnect request strips this hint. Only an exact match on team, slot, finish and size skips drawing the weapon from scratch. See the [first frame comparison](../game/verification/arda-worlds/foyer/index.html).
+
+[Turnstile](../game/verification/arda-worlds/turnstile/README.md) was checked at `d51b5e2229e5`. Use `--checkpoint turnstile` and `python -I -B game/qa/turnstile_check.py --port 5081`. Both local ports served the complete 1,253-file web inventory from this revision. The existing process in `.local-check/parallax/live` retains the earlier server binary, the same server source and profile. The two model modules, compressed variants and four portraits were updated there. For a clean start use the unmodified player ZIP under `../ARDA-Verified-d51b5e2/`.
 
 Run `node game/qa/firearm_portraits.mjs` after any model or studio edit. Use its `--write` option to refresh the HUD, then inspect the diff and rerun without that flag. [Galil AR and R8](../game/verification/arda-worlds/turnstile/index.html) keep the same projected muzzle locations in Gyumri. The next performance pass should preserve all 210 painted portraits and four sets of foreground pixels.
 

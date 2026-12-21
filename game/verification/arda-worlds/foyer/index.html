@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Առաջին խաղային կադրը</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1519;color:#f3efe5;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1512px;margin:auto;padding:clamp(12px,3vw,42px)}
+header,footer,nav,.title,figcaption{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #314149;color:#c8d3d4;font-size:14px}
+header strong{letter-spacing:.24em;color:#fac987;font-size:22px}
+a{color:#9bddd7;text-underline-offset:4px}
+h1{line-height:1.2;margin:0;font-size:clamp(22px,2.4vw,35px)}
+.title{margin:22px 0}
+button{border:1px solid #3d505d;cursor:pointer;padding:9px 14px;
+  font:inherit;font-size:14px;color:#dfe8e9;background:#1a262e;border-radius:7px}
+button:hover{border-color:#92d4d2}
+button:focus-visible,a:focus-visible{outline:3px solid #ffce88;outline-offset:2px}
+button[aria-pressed=true]{background:#96ded0;color:#102521;border-color:#96ded0;font-weight:bold}
+nav{gap:6px;justify-content:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 8px}
+figure{margin:0;min-width:0}
+figcaption{color:#d9e6ea;margin-bottom:6px}
+figcaption b{font-size:18px;color:#98dace}figure:first-child b{color:#ffce88}
+img{width:100%;display:block;height:auto;border-radius:7px;background:#0b0f12}
+p{color:#ccdadc;font-size:15px;margin:8px 0;max-width:85ch}
+details{padding:14px 0;border-top:1px solid #2b3d47;margin-top:22px}
+summary{font-weight:600;cursor:pointer;color:#fac987}
+table{width:100%;max-width:680px;text-align:left;border-collapse:collapse;margin:12px 0}
+th,td{padding:7px 12px 7px 0;border-bottom:1px solid #2b3d47}
+footer{margin-top:8px;padding:16px 0;border-top:1px solid #2b3d47;font-size:14px}
+@media(max-width:840px){
+ .pair{grid-template-columns:1fr;gap:9px}
+ header,.title{gap:6px;margin-top:4px}
+ button{padding:7px 10px;font-size:13px}
+ p,table{font-size:14px}
+}
+</style>
+
+
+<main>
+<header><strong>ARDA</strong><span>Breakwater · 1×1 · 21.12.2026</span><a href="../turnstile/index.html">Galil AR և R8 · նոր տեսքը</a></header>
+<div class="title"><h1>Առաջին կադրը խաղ վերադառնալիս</h1><span>8 վերադարձի մեդիանը՝ 153 → 64 մվ</span></div>
+<p>Ընտրիր զենքն ու թիմը։ Ժամանակը չափել ենք Chrome-ում՝ սերվերից խաղի առաջին վիճակը ստանալուց մինչև կադրի նկարումն ավարտելը։ Ցանցի սպասումը չափման մեջ չի մտնում։</p>
+<nav style="margin-top:18px" aria-label="Զենքն ու թիմը"></nav>
+<div class="pair" aria-live="polite">
+<figure><figcaption>Մինչև փոփոխությունը <b></b></figcaption><a><img alt=""></a></figure>
+<figure><figcaption>Փոփոխությունից հետո <b></b></figcaption><a><img alt=""></a></figure>
+</div>
+<p id="weapon" aria-live="polite"></p>
+<p>Երկու տարբերակում զենքի պատկերն ըստ պիքսելների նույնն է։ Նոր տարբերակում խաղը նախապես պատրաստում է պատկերը։ Բացիր նկարը՝ խոշոր տեսնելու համար։</p>
+<footer><a href="after/comparison.webp">Բոլոր չափումները</a><a href="after/rejoin.webp">Վերալիցքավորումը</a><a href="after/aim.webp">AWP · 3×</a><a href="../breech/index.html">17 հրազենները</a></footer>
+</main>
+<script>
+const trials=[
+  {
+    "label": "amber-19-join",
+    "beforeMs": 118.8,
+    "afterMs": 0.4,
+    "beforeTotalMs": 204.9,
+    "afterTotalMs": 107.3
+  },
+  {
+    "label": "cyan-19-return",
+    "beforeMs": 82.3,
+    "afterMs": 0.1,
+    "beforeTotalMs": 161.1,
+    "afterTotalMs": 61.1
+  },
+  {
+    "label": "amber-19-return",
+    "beforeMs": 124.2,
+    "afterMs": 0.2,
+    "beforeTotalMs": 207.7,
+    "afterTotalMs": 64.7
+  },
+  {
+    "label": "cyan-33-return",
+    "beforeMs": 101.9,
+    "afterMs": 0.1,
+    "beforeTotalMs": 197.1,
+    "afterTotalMs": 65.6
+  },
+  {
+    "label": "amber-33-return",
+    "beforeMs": 104.3,
+    "afterMs": 0.2,
+    "beforeTotalMs": 163.6,
+    "afterTotalMs": 53.3
+  },
+  {
+    "label": "cyan-30-return",
+    "beforeMs": 71.7,
+    "afterMs": 0,
+    "beforeTotalMs": 135.7,
+    "afterTotalMs": 100.8
+  },
+  {
+    "label": "amber-30-return",
+    "beforeMs": 61.4,
+    "afterMs": 0.1,
+    "beforeTotalMs": 114.2,
+    "afterTotalMs": 69.3
+  },
+  {
+    "label": "cyan-20-return",
+    "beforeMs": 45.3,
+    "afterMs": 0,
+    "beforeTotalMs": 133.3,
+    "afterTotalMs": 61.4
+  },
+  {
+    "label": "amber-20-return",
+    "beforeMs": 57.8,
+    "afterMs": 0,
+    "beforeTotalMs": 145,
+    "afterTotalMs": 62.5
+  }
+];
+const names={19:'M4A4',33:'AK-47',20:'R8',30:'Galil AR'};
+const nav=document.querySelector('nav');
+const duration=n=>n<0.1?'&lt;0.1 մվ':n.toFixed(1)+' մվ';
+for(const trial of trials){
+  const [team,slot,mode]=trial.label.split('-');
+  const button=document.createElement('button');
+  button.textContent=names[slot]+' · '+(mode==='join'?'մուտք':team==='cyan'?'կապույտ':'սաթագույն');
+  nav.append(button);
+  button.onclick=()=>{
+    for(const other of nav.children)other.setAttribute('aria-pressed',String(other===button));
+    for(const [i,side] of ['before','after'].entries()){
+      const figure=document.querySelectorAll('figure')[i];
+      figure.querySelector('b').textContent=trial[side+'TotalMs'].toFixed(1)+' մվ';
+      const link=figure.querySelector('a');
+      link.href=side+'/'+trial.label+'.webp';
+      const image=link.firstElementChild;
+      image.src=link.href;
+      image.alt=button.textContent+' · '+figure.querySelector('figcaption').textContent;
+    }
+    document.querySelector('#weapon').innerHTML='Կադրի ընթացքում զենքը նկարելու համար պատրաստելը՝ '+duration(trial.beforeMs)+' → '+duration(trial.afterMs);
+  };
+}
+nav.children[1].click();
+</script>

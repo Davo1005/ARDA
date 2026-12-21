@@ -1,0 +1,408 @@
+{
+  "command": "Run stride_movement.py and roundtrip_chase.py as in README.md.",
+  "baseline": "Cached pre-Stride Foldsignal movement references. Fresh native chase comparison to Safestop. Fresh movement and chase candidate.",
+  "archive": "ARDA-local-web-e4ff7d940d72.zip",
+  "extractedFilesMatched": 3153,
+  "worlds": 24,
+  "teams": [
+    "cyan",
+    "amber"
+  ],
+  "seatsPerTeam": 8,
+  "nativeHz": 60,
+  "spawnSeatsExposed": 0,
+  "paceUnits": "metres travelled in first second from rest",
+  "movingSight": {
+    "positions": 276480,
+    "samples": 2211840,
+    "visible": 596772
+  },
+  "wallContactsOnFixedVisits": 0,
+  "pursuitContacts": 6,
+  "deckRays": 96,
+  "coverChecks": 22,
+  "medianFirstSightSecondsRange": [
+    1.208,
+    10.917
+  ],
+  "medianFirstDeckSecondsRange": [
+    3.733,
+    16.733
+  ],
+  "firstDeckEntries": {
+    "cyan": 1486,
+    "amber": 1578,
+    "ties": 8
+  },
+  "maxRoomContactSeconds": 0.45,
+  "schedules": [
+    "10",
+    "20",
+    "30",
+    "45",
+    "60",
+    "90",
+    "120",
+    "144",
+    "240",
+    "mixed"
+  ],
+  "result": {
+    "archive": "8bd6d4800ea8072c65d5c15db169455d57895bc57b5cf27f07834af22dc1587a",
+    "server": "5f028b5a2af2bc3ea7e8f7560f15409c3185ca7b790cd83c31e4128c2138102c",
+    "movement": "b58882b8f38789f9685516ea28076f84ea28367825769e44c7b0fc5074e8eda9",
+    "pursuits": "a94bb06457f4087245c5daa3fd51cc4c8aa76d9cfd4ffec58cd8e2c34e377060",
+    "starts": 384,
+    "spawnJumps": 3840,
+    "ramps": 1920,
+    "races": 3072,
+    "botVisits": 2368,
+    "cover": 150,
+    "routes": 286,
+    "sampledFrames": 196788,
+    "paces": {
+      "walk": 5.399999999999989,
+      "sprint": 7.223999999999982,
+      "crouch": 2.849999999999994,
+      "knifeSprint": 8.524319999999976
+    },
+    "saved": 98,
+    "walks": 22,
+    "rooms": 30,
+    "botPursuits": 384,
+    "contacts": [
+      {
+        "world": "observatory",
+        "seat": "A3",
+        "progress": 3,
+        "hz": 20
+      },
+      {
+        "world": "stockholm",
+        "seat": "C2",
+        "progress": 9,
+        "hz": 20
+      },
+      {
+        "world": "montreal",
+        "seat": "A1",
+        "progress": 3,
+        "hz": 20
+      },
+      {
+        "world": "montreal",
+        "seat": "A1",
+        "progress": 2,
+        "hz": 20
+      }
+    ],
+    "commit": "e4ff7d940d72e3a00e24073738e7c9f315f2f809",
+    "runtimeSeconds": {
+      "movement": 137.951,
+      "bots": 24.359,
+      "total": 137.953
+    }
+  },
+  "columns": [
+    "world",
+    "sector",
+    "medianFirstSightSeconds",
+    "medianFirstDeckSeconds",
+    "cyanFirst",
+    "amberFirst",
+    "ties",
+    "cover",
+    "visits",
+    "meshBuildMs"
+  ],
+  "perWorld": [
+    [
+      "depot",
+      "Switchyard",
+      2.283,
+      3.983,
+      64,
+      64,
+      0,
+      12,
+      32,
+      10.6
+    ],
+    [
+      "observatory",
+      "Parallax",
+      4.867,
+      4.917,
+      63,
+      65,
+      0,
+      6,
+      48,
+      3
+    ],
+    [
+      "harbor",
+      "Breakwater",
+      2.15,
+      5.017,
+      63,
+      63,
+      2,
+      12,
+      64,
+      8.5
+    ],
+    [
+      "kiln-arcade",
+      "Kiln Arcade",
+      6.425,
+      10.7,
+      62,
+      66,
+      0,
+      6,
+      96,
+      10
+    ],
+    [
+      "rain-gardens",
+      "Rain Gardens",
+      4.075,
+      12.067,
+      64,
+      64,
+      0,
+      6,
+      80,
+      16.5
+    ],
+    [
+      "salt-archive",
+      "Salt Archive",
+      2.275,
+      6.867,
+      59,
+      68,
+      1,
+      9,
+      80,
+      17.4
+    ],
+    [
+      "tideglass-works",
+      "Tideglass Works",
+      3.225,
+      12.6,
+      56,
+      72,
+      0,
+      4,
+      80,
+      11.1
+    ],
+    [
+      "reedline-conservatory",
+      "Reedline Conservatory",
+      3.1,
+      11.4,
+      62,
+      66,
+      0,
+      4,
+      112,
+      11.5
+    ],
+    [
+      "opal-viaduct",
+      "Opal Viaduct",
+      4.767,
+      13.783,
+      64,
+      64,
+      0,
+      8,
+      144,
+      47.4
+    ],
+    [
+      "cinder-library",
+      "Cinder Library",
+      1.808,
+      6.2,
+      65,
+      62,
+      1,
+      5,
+      112,
+      15.6
+    ],
+    [
+      "saffron-tideworks",
+      "Saffron Tideworks",
+      2.15,
+      8.05,
+      60,
+      68,
+      0,
+      6,
+      96,
+      13.3
+    ],
+    [
+      "cloudbell-conservatory",
+      "Cloudbell Conservatory",
+      6.975,
+      16.733,
+      63,
+      65,
+      0,
+      4,
+      80,
+      10
+    ],
+    [
+      "kestrel-cableway",
+      "Kestrel Cableway",
+      2.2,
+      7.483,
+      56,
+      72,
+      0,
+      9,
+      80,
+      14.9
+    ],
+    [
+      "cape-town",
+      "Spindle Quay",
+      5.192,
+      12.067,
+      64,
+      64,
+      0,
+      2,
+      128,
+      24.6
+    ],
+    [
+      "gyumri",
+      "Coalclay",
+      8.642,
+      12.033,
+      49,
+      78,
+      1,
+      2,
+      80,
+      4.3
+    ],
+    [
+      "lisbon",
+      "Cerulean Lift",
+      2.558,
+      13.15,
+      63,
+      65,
+      0,
+      2,
+      144,
+      43.5
+    ],
+    [
+      "marrakesh",
+      "Dyer’s Cut",
+      10.917,
+      13.367,
+      63,
+      65,
+      0,
+      4,
+      128,
+      11.5
+    ],
+    [
+      "melbourne",
+      "Ink Junction",
+      5.15,
+      7.067,
+      63,
+      65,
+      0,
+      7,
+      144,
+      9
+    ],
+    [
+      "montreal",
+      "Frostwheel",
+      5.192,
+      6.483,
+      62,
+      66,
+      0,
+      2,
+      112,
+      11.1
+    ],
+    [
+      "rio-de-janeiro",
+      "Resonance",
+      2.283,
+      7.267,
+      63,
+      65,
+      0,
+      8,
+      112,
+      120.4
+    ],
+    [
+      "seoul",
+      "Glaze Circuit",
+      1.208,
+      14.633,
+      66,
+      59,
+      3,
+      11,
+      96,
+      14.3
+    ],
+    [
+      "stockholm",
+      "Rime Ferry",
+      3.4,
+      3.733,
+      64,
+      64,
+      0,
+      2,
+      80,
+      17.5
+    ],
+    [
+      "tokyo",
+      "Coil Market",
+      2.758,
+      7.683,
+      64,
+      64,
+      0,
+      9,
+      160,
+      48.8
+    ],
+    [
+      "yerevan",
+      "Rosevault",
+      2.025,
+      5.783,
+      64,
+      64,
+      0,
+      10,
+      80,
+      55.5
+    ]
+  ]
+}

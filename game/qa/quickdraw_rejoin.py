@@ -22,7 +22,7 @@ SEAT = """()=>[qa.state.roundId,qa.state.matchId,qa.me.id,qa.me.team,
 # WATCH defers the original, ordered inbound messages. On the immediate path
 # hold actual rifle worker responses until the knife is in the player's hand.
 INIT = """()=>{
-  Object.assign(qa,{cues:[],pending:[],work:[],responses:0,invalid:0,split:0,
+  Object.assign(qa,{cues:[],pending:[],work:[],responses:0,invalid:0,split:0,changes:[],
     hold:sessionStorage.getItem('qa.late')==='1',late:[],traces:[],draws:[],surfaceRefs:[]});
   addEventListener('prism:audio-cue',({detail:e})=>{
     if(e.cue==='pulse'||e.cue==='long-reload-complete')
@@ -112,7 +112,13 @@ TRACK = """async()=>{
       }else if(sources.length!==1)qa.invalid++;
       painted={slot,ids};
       const last=qa.draws.at(-1);
-      if(!last||last.slot!==slot||String(last.ids)!==String(ids))qa.draws.push(painted);
+      if(!last||last.slot!==slot||String(last.ids)!==String(ids)){
+        qa.draws.push(painted);
+        const ammo=player.longAmmo;
+        qa.changes.push({slot,ids,at:Math.round(t),
+          frame:qa.frames,packets:qa.received,reloading:!!ammo?.reloading,
+          remaining:ammo?.reloadRemainingMs,loaded:ammo?.loaded});
+      }
     }
   };
   ArenaView.prototype.render=function(me,all,yaw,now,active,...rest){
@@ -270,7 +276,12 @@ def trial(actor,peer,slot,immediate,out,revision):
     assert report['minLag']>=DELAY-2
     assert (report['rMs']<1000)==immediate
     expected=[(slot,[0]),(slot,[1,2,3]),(35,[4]),(slot,[0]),(slot,[1,2,3]),(slot,[0])]
-    assert [(d['slot'],d['ids']) for d in report['draws']]==expected
+    if [(d['slot'],d['ids']) for d in report['draws']]!=expected:
+        # Capture only render diagnostics. Never persist room or seat credentials.
+        transitions=actor.evaluate('qa.changes')
+        details=dict(label=label,delayMs=DELAY,transitions=transitions,expected=expected)
+        (out/(label+'-mismatch.json')).write_text(json.dumps(details,indent=2)+'\n',encoding='utf8')
+        raise AssertionError((label,transitions))
     assert len(report['hashes'])==len(set(report['hashes']))==5
     assert actor.evaluate(SETTINGS)==DEFAULT
     raw=actor.evaluate("""Object.entries(qa.photos).map(
