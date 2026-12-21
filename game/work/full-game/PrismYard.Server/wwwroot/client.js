@@ -2763,6 +2763,10 @@ async function openRoom(selection,signal){
     roomAccountId=playProfileId;
     commandSequence=0;
     commandNumbers=new WeakMap();
+    connection.addEventListener("open",()=>{
+      // The server may have seated us before the welcome reaches this tab.
+      if(socket===connection)element("leave-loading").hidden=false;
+    });
     connection.addEventListener("message",receive);
     connection.addEventListener("close",async event=>{
       if(socket!==connection)return;
@@ -2788,7 +2792,13 @@ async function openRoom(selection,signal){
         scheduleAccessLookup();
       }
     });
-    connectionTimer=setTimeout(()=>{if(socket===connection)failConnection(null,"The server took too long to open the room. Try joining again.")},10000);
+    connectionTimer=setTimeout(()=>{
+      if(socket!==connection || identity)return;
+      // Before the upgrade, an earlier reservation can still be reclaimed.
+      // After it, an empty close could reserve a seat whose new proof never arrived.
+      if(connection.readyState===WebSocket.OPEN)releaseRoom();
+      failConnection(null,"The server took too long to open the room. Try joining again.");
+    },10000);
   }catch{failConnection(null,"Could not open the room connection. Check the server connection and try again.");}
 }
 function failConnection(failure,message,focus=element("join")){
@@ -2807,9 +2817,13 @@ function failConnection(failure,message,focus=element("join")){
   checkHealth();
   if(!banClose)checkAdminAccess();
 }
-function exitRoom(){
-  reconnect.leave();
+function releaseRoom(){
+  // A different room may still be saved while a new Join awaits its first welcome.
+  if(identity || joinSelection?.resumeProof)reconnect.leave();
   if(socket?.readyState===WebSocket.OPEN)socket.close(1000,"Left room.");
+}
+function exitRoom(){
+  releaseRoom();
   leaveRoom();
 }
 nameField.addEventListener("input",()=>nameField.setCustomValidity(""));

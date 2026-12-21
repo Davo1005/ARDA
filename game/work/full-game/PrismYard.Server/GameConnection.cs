@@ -168,13 +168,23 @@ internal static class GameConnection
         }
         finally
         {
-            // Page hide can arrive as an empty close frame. The Leave button supplies an explicit normal-close intent.
-            var pageClosed = socket.CloseStatus is null or WebSocketCloseStatus.Empty or WebSocketCloseStatus.EndpointUnavailable ||
-                (socket.CloseStatus == WebSocketCloseStatus.NormalClosure && string.IsNullOrEmpty(socket.CloseStatusDescription));
-            var unexpected = close.Category is "send_ended" or "receive_ended" or "outbox_full" ||
-                (close.Category == "peer_close" && pageClosed);
-            directory.Leave(game.Code, game, player, playSession, unexpected && !moderationClose.Task.IsCompleted && !lifetime.ApplicationStopping.IsCancellationRequested);
+            var holdSeat = ShouldHoldSeat(close.Category, socket.CloseStatus, socket.CloseStatusDescription)
+                && !moderationClose.Task.IsCompleted && !lifetime.ApplicationStopping.IsCancellationRequested;
+            directory.Leave(game.Code, game, player, playSession, holdSeat);
         }
+    }
+
+    internal static bool ShouldHoldSeat(string category, WebSocketCloseStatus? status, string? description)
+    {
+        // The sender can finish first after it observes CloseReceived. Honor a
+        // deliberate Leave even when that race classified the end as a send failure.
+        if (status == WebSocketCloseStatus.NormalClosure && description == "Left room.") return false;
+        if (category is "send_ended" or "receive_ended" or "outbox_full") return true;
+        if (category != "peer_close") return false;
+
+        // A page hide or reload may send an empty close frame.
+        return status is null or WebSocketCloseStatus.Empty or WebSocketCloseStatus.EndpointUnavailable ||
+            (status == WebSocketCloseStatus.NormalClosure && string.IsNullOrEmpty(description));
     }
 
     private static Task RejectChoiceAsync(HttpContext context, string reason)
