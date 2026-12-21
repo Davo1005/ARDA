@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · AUG և FAMAS</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#35434a;--accent:#ffbe80;--bar:50%}
+body{background:#0c1318;color:#f9f8f4;margin:0;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1140px,94%);margin:22px auto 40px}
+header,nav,.labels,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+header b{letter-spacing:.18em;font-size:20px}
+header small{font:13px monospace;color:#8edacf}
+h1{font-size:clamp(23px,3.5vw,37px);margin:16px 0 0;line-height:1.24}
+p{max-width:86ch;color:#bdd0d7;margin:8px 0 15px}
+nav{justify-content:start;gap:6px;margin-bottom:12px}
+a{color:#94e3d8;text-underline-offset:4px}
+button{border:1px solid #46565f;background:#18232b;color:inherit;border-radius:6px;padding:9px 13px;font:600 14px/1.4 system-ui;min-height:42px;cursor:pointer}
+button[aria-pressed=true]{color:#171a1c;background:var(--accent);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid #82e2dd;outline-offset:2px}
+#frame{isolation:isolate;position:relative;overflow:hidden;border-radius:8px;background:#16212a}
+#frame img{display:block;width:100%;max-height:62vh;object-fit:contain;pointer-events:none}
+#frame #first{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--bar)) 0 0);background:#16212a}
+#handle{position:absolute;top:0;bottom:0;left:var(--bar);width:2px;background:var(--accent);pointer-events:none}
+#handle::before{content:"‹  ›";font-weight:bold;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#142128;font-size:20px}
+#drag{position:absolute;inset:0;cursor:ew-resize;touch-action:pan-y}
+.labels{font-size:14px;line-height:1.3;padding:6px 0;color:#c0d2d9;flex-wrap:nowrap}
+input{width:50%;min-width:60px;flex:1;accent-color:var(--accent);height:36px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:14px 0;font-size:14px}
+#hint{font-size:15px;margin-bottom:12px}
+@media(max-width:680px){button{font-size:13px;padding:7px 9px}p{font-size:14px}.labels{font-size:12px}}
+</style>
+<main>
+<header><b>ARDA</b><small>21.12.2026　/　07e8d23</small></header>
+<h1>AUG և FAMAS</h1>
+<p>Ընտրիր կադրը։ Քաշիր բաժանարար գիծը դեպի ձախ՝ նոր տարբերակն ամբողջությամբ տեսնելու համար։</p>
+<nav aria-label="Ընտրել կադրը"></nav>
+<div id="frame">
+<img id="last" alt="Նոր տարբերակը">
+<img id="first" alt="Նախորդ տարբերակը">
+<div id="handle"></div><div id="drag"></div>
+</div>
+<div class="labels">
+<a id="old">Մինչև</a>
+<input type="range" step="1" value="50" min="0" max="100" aria-label="Նախորդ տարբերակի տեսանելի բաժինը">
+<a id="now">Հետո</a>
+</div>
+<p id="hint" aria-live="polite"></p>
+<footer><a href="after/reload.webp">Վերալիցքավորման փորձարկումը</a><a href="after/scope.webp">Նշանոցը երկու թիմով</a><a href="README.md">Ստուգումների արդյունքները</a></footer>
+</main>
+<script>
+const frames=[
+ ["Երկու հրացանները","base-sheet.webp","Վերևում խաղացողի տեսարանն է Գյումրիում, ներքևում՝ զենքերի կողային տեսքը։"],
+ ["AUG","base-22.webp","Նայիր օպտիկայի ապակուն ու մետաղական օղակներին։ Ձիթագույն պատյանի վրա ավելի հստակ են երևում միացման գծերն ու հյուսվածքը։"],
+ ["FAMAS","base-29.webp","Լույսն ընդգծում է բռնակի եզրերը, օդանցքներն ու մետաղական ամրակները։"],
+ ["Գունավորում","painted-sheet.webp","Նույն գունավորումները երկու տարբերակներում։ Ստուգվել են 21 զենքի բոլոր 210 գունավորումները։"],
+ ["Դատարկ պահունակ","amber-29-empty.png","Նարնջագույն եզրագիծը ցույց է տալիս, որ պահունակը դատարկ է։ Եթե փամփուշտներ են մնացել, հպիր Reload կամ Fire կոճակին։"],
+ ["Վերալիցքավորում","cyan-22-manual.png","Փիրուզագույն գիծը ցույց է տալիս, թե վերալիցքավորման ժամանակի որ մասն է անցել։ Կրակելու համար ավարտից հետո նորից հպիր Fire կոճակին։"],
+ ["Նոր փուլ","amber-crouch-secondary-released.png","Մինչև փուլի փոփոխությունը սեղմած Crouch կոճակը բաց թողնելիս խաղացողն այլևս չի կռանում նոր փուլում։"]
+];
+const el=id=>document.getElementById(id);
+const range=document.querySelector("input");
+function position(v){
+ range.value=Math.max(0,Math.min(100,v));
+ document.documentElement.style.setProperty("--bar",range.value+"%");
+}
+const tabs=frames.map(([title,file,desc],i)=>{
+ const button=document.createElement('button');
+ button.textContent=title;
+ button.addEventListener('click',()=>{
+  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  el('old').href=el('first').src="before/"+file;
+  el('now').href=el('last').src="after/"+file;
+  el('hint').textContent=desc;
+  position(50);
+ });
+ document.querySelector("nav").append(button);
+ return button;
+});
+const drag=el("drag");
+function slide(e){
+ const box=drag.getBoundingClientRect();
+ position((e.clientX-box.left)/box.width*100);
+}
+drag.addEventListener("pointerdown",e=>{drag.setPointerCapture(e.pointerId);slide(e)});
+drag.addEventListener("pointermove",e=>{if(drag.hasPointerCapture(e.pointerId))slide(e)});
+range.addEventListener("input",()=>position(range.value));
+tabs[0].click();
+</script>
+</html>

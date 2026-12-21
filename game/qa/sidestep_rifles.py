@@ -12,7 +12,7 @@ from frontline_render_check import OPEN
 from prismline_art import LOAD
 import verify_web_package as package
 
-JS="""async ({world,painted})=>{
+JS="""async ({world,painted,slots})=>{
  const {HeldDeviceView}=await import('/loadout-view.js');
  const {playableTiles}=await import('/assets/loadout/ui/device-tiles.js');
  const {finishFamily}=await import('/assets/arda/devices/finishes/registry.js');
@@ -30,7 +30,7 @@ JS="""async ({world,painted})=>{
     view.canvas.style.cssText='width:1440px;height:810px;display:block';
     view.render(viewer,[],viewer.yaw,1000,false,[],[],[],null);
  }
- for(const [i,slot] of [33,19].entries()){
+ for(const [i,slot] of slots.entries()){
    const tile=playableTiles.find(t=>t.slot===slot),key=tile.key,id=painted?finishFamily(key).finishes[0].id:key+'-base';
    const p={...viewer,activeSlot:slot,activeSkinId:id,deviceKey:key};
    v.observe(null,0);
@@ -54,7 +54,7 @@ JS="""async ({world,painted})=>{
  return results;
 }"""
 
-def capture(browser, game, out, proof):
+def capture(browser, game, out, proof, slots=(33,19)):
     receipt = json.loads(proof.read_bytes())
     for line in (game/'SHA256SUMS').read_text('utf8').splitlines():
         expected, name = line.split('  ',1)
@@ -72,14 +72,14 @@ def capture(browser, game, out, proof):
                 page.goto(f'http://127.0.0.1:{server.port}/health')
                 page.evaluate(OPEN)
                 assert page.evaluate(LOAD,'gyumri')==data['revision']
-                result=page.evaluate(JS, dict(world=True,painted=label=='painted'))
-                for slot in ('19','33'):
+                result=page.evaluate(JS, dict(world=True,painted=label=='painted',slots=slots))
+                for slot in map(str, slots):
                     model=result.pop(slot+'Info')
                     if label=='base':
                         assert model['faces']<=1400
                     data['art'][label+'-'+slot]=model
                 for name,image in result.items():
-                    assert name in ('sheet','19','33') and image.startswith('data:image/webp;base64,')
+                    assert name in ('sheet',*map(str, slots)) and image.startswith('data:image/webp;base64,')
                     path=out/(label+'-'+name+'.webp')
                     raw=base64.b64decode(image.split(',')[1],validate=True)
                     path.write_bytes(raw)
@@ -94,12 +94,14 @@ if __name__=='__main__':
     parser.add_argument('old',type=Path)
     parser.add_argument('game',type=Path)
     parser.add_argument('out',type=Path)
+    parser.add_argument('--checkpoint',choices=('sidestep','lockback'),default='sidestep')
     args=parser.parse_args()
+    previous,slots=('sidestep',(22,29)) if args.checkpoint=='lockback' else ('eyepiece',(33,19))
     proofs=Path(__file__).resolve().parents[1]/'verification/arda-worlds'
     package.require(__debug__ and not args.out.exists(),'Use assertions and fresh outputs')
     with sync_playwright() as pw,pw.chromium.launch(channel='chrome',args=['--mute-audio']) as browser:
-        old=capture(browser,args.old.resolve(),args.out/'before',proofs/'eyepiece/player.json')
-        new=capture(browser,args.game.resolve(),args.out/'after',proofs/'sidestep/player.json')
+        old=capture(browser,args.old.resolve(),args.out/'before',proofs/previous/'player.json',slots)
+        new=capture(browser,args.game.resolve(),args.out/'after',proofs/args.checkpoint/'player.json',slots)
         assert old['revision']==new['revision']
         for key,model in new['art'].items():
             original=old['art'][key]
@@ -108,4 +110,4 @@ if __name__=='__main__':
                 base=key.replace('painted','base')
                 assert model['faces']-new['art'][base]['faces']==original['faces']-old['art'][base]['faces']
         assert all(digest!=old['images'][name] for name,digest in new['images'].items())
-        print('Verified AK-47 and M4A4, base and painted, in both player packages.')
+        print('Verified', *(new['art'][f'base-{i}']['name'] for i in slots), 'base and painted, in both player packages.')

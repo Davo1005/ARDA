@@ -32,8 +32,11 @@ def proof(data, build):
     assert data.get('archiveSha256',data.get('archive'))==build['sha256']
 
 
-def movement(player):
-    for folder,build in [('before',previous('player')),('after',player)]:
+def movement(player, *, compare=True):
+    runs=[('after',player)]
+    if compare:
+        runs.insert(0,('before',previous('player')))
+    for folder,build in runs:
         old=folder=='before'
         motion=read(folder+'/motion')
         fire=read(folder+'/fire')
@@ -87,7 +90,8 @@ def movement(player):
                 assert r['loadedAfter']==r['loaded']-count
             else:
                 assert r['phase']=='waiting' and r['action']=='exit'
-    picture('after','movement.webp',motion['comparison'])
+    if compare:
+        picture('after','movement.webp',motion['comparison'])
     rapid=read('rapid')
     proof(rapid,player)
     assert rapid['totals']==dict(attempts=24,automatic=18,failed=0,lostFocus=0,duplicates=0,taps=72)
@@ -122,7 +126,7 @@ def movement(player):
 
 
 
-def art(player):
+def art(player, *, slots=(19,33), race_changes=(0,3)):
     old,new=read('before/rifles'),read('after/rifles')
     for folder,report,build in [('before',old,previous('player')),('after',new,player)]:
         proof(report,build)
@@ -131,7 +135,7 @@ def art(player):
         for name,digest in report['images'].items():
             picture(folder,name,digest)
         evidence=previous if folder=='before' else read
-        for slot in ['19','33']:
+        for slot in map(str,slots):
             picture(folder,slot+'.webp',evidence('weapons')['pictures'][slot])
         for name,digest in evidence('cover')['pictures'].items():
             picture(folder,name,digest)
@@ -147,7 +151,7 @@ def art(player):
         if key=='race':
             for mode in ('baseline','racing','late','blocked','missing'):
                 assert a[mode]['hashes']==a['baseline']['hashes']
-                assert [i for i,(x,y) in enumerate(zip(a[mode]['hashes'],b[mode]['hashes'],strict=True)) if x!=y]==[0,3]
+                assert [i for i,(x,y) in enumerate(zip(a[mode]['hashes'],b[mode]['hashes'],strict=True)) if x!=y]==list(race_changes)
                 b[mode]['hashes']=a[mode]['hashes']
             assert a==b
             continue
@@ -156,7 +160,7 @@ def art(player):
             for left,right in zip(a['finishes'],b['finishes'],strict=True):
                 assert left['slot']==right['slot'] and left['id']==right['id']
                 for field in ('portrait','cyan720','amber720','cyan512','amber512'):
-                    assert (left[field]!=right[field])==(left['slot'] in (19,33))
+                    assert (left[field]!=right[field])==(left['slot'] in slots)
             continue
         assert len(a['cases'])==8
         for c,d in zip(a['cases'],b['cases'],strict=True):
@@ -166,8 +170,8 @@ def art(player):
             for left,right in zip(c[rows],d[rows],strict=True):
                 assert left['slot']==right['slot'] and left['id']==right['id']
                 for field in (['digest'] if key=='entry' else ['draw','idle']):
-                    assert (left[field]!=right[field])==(left['slot'] in (19,33))
-    print('Verified 210 finishes with rifle changes limited to slots 19 and 33.')
+                    assert (left[field]!=right[field])==(left['slot'] in slots)
+    print('Verified 210 finishes with rifle changes limited to slots', *slots)
 
 
 def expected_art(key):
@@ -250,10 +254,10 @@ def effect_views():
 
 
 
-def release(port):
+def release(port, *, predecessor='551e2f973db1e499022ab6807a1cd25fa2410e3f', models=('ak-47','m4a4')):
     player,server=read('player'),read('internal-server')
     release=read('release')
-    assert release['previousCommit']=='551e2f973db1e499022ab6807a1cd25fa2410e3f'
+    assert release['previousCommit']==predecessor
     assert player['commit']==server['commit']==REV
     assert player['serverSha256']==server['serverSha256']
     assert release['worlds']==player['worlds']==server['worlds']==previous('release')['worlds']
@@ -264,7 +268,7 @@ def release(port):
     old=previous('media')
     assert media['audio']==old['audio']
     art=media['art']
-    icons=['assets/loadout/ui/ak-47.png','assets/loadout/ui/m4a4.png']
+    icons=[f'assets/loadout/ui/{name}.png' for name in models]
     assert art['previousImageManifestSha256']==old['art']['imageManifestSha256']
     assert art['updatedHudIcons']=={icon:release['changedFiles'][icon] for icon in icons}
     assert art['imageManifestSha256']==media['recheck']['imageManifestSha256']
@@ -272,7 +276,8 @@ def release(port):
     assert server['sourceLobby']==release['changedFiles']['index.html']
     assert server['lobbySha256']=='d83d2f840a076942fcc5ec444b9b40c9a3a55a36d86663dfd4c559f393870ea4'
     assert media['recheck']['sha256']==server['sha256']
-    assert sorted(media['recheck']['changedWebFiles'])==['assets/arda/devices/bases/ak-47.js', 'assets/arda/devices/bases/m4a4.js', 'assets/loadout/ui/ak-47.png', 'assets/loadout/ui/m4a4.png', 'client.js', 'movement-stance.js', 'yard.css']
+    bases=[f'assets/arda/devices/bases/{name}.js' for name in models]
+    assert sorted(media['recheck']['changedWebFiles'])==sorted(bases+icons+['client.js','movement-stance.js','yard.css'])
     pins=release['changedFiles']
     assert len(pins)==62
     def get(path):
