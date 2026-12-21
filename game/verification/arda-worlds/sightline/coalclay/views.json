@@ -1,0 +1,227 @@
+{
+  "commit": "971f76aab44f37335836fc719cd7b9c1b4366502",
+  "archive": "ARDA-internal-server-971f76aab44f.zip",
+  "sha256": "5a9b41662f9ebaac740a62f3387bff9ab46127de2ccbf5b94567345d1db0266f",
+  "serverSha256": "3e55cde975dd28fb129609a43a7c7b4b06a40d0a8b7e0ed21a0238e513ccfca1",
+  "mapRevision": "fff2aac37a2c6ca47b87cb36c94db80d4d8ab14dc43174d815ce9be1115892bd",
+  "matchedCrossingRooms": 4,
+  "scope": "Scripted equal-cadence push, Cyan A and first command order. Replays use recorded positions and yaw, static poses and no hit effects. No network timing or human balance inference.",
+  "observation": "At 60 Hz both centre lines are blocked at tick 265 and clear at 266. Each moving second shot shifts left by 0.00594 radians. The Cyan ray reaches a wall, while Amber removes 50 armor. Reflected spread is a geometric check only.",
+  "control": "At 20 Hz both sides damage on tick 84. A3 hits C5. C5 aims at A3 but hits A1.",
+  "native": {
+    "5v5": {
+      "tick266": {
+        "C5": {
+          "target": "A1",
+          "victim": null,
+          "centreClear": true,
+          "reflectedSpreadClear": true,
+          "shotClear": false,
+          "blockIndex": 25,
+          "wallDistanceM": 18.69773,
+          "publicEndpoint": [
+            15.06028,
+            1.21,
+            -4.18
+          ]
+        },
+        "A1": {
+          "target": "C5",
+          "victim": "C5",
+          "centreClear": true,
+          "reflectedSpreadClear": true,
+          "shotClear": true,
+          "blockIndex": -1,
+          "wallDistanceM": null,
+          "publicEndpoint": [
+            -2.82332,
+            1.21,
+            -9.63727
+          ]
+        }
+      },
+      "blockedCyanShotsThrough267": 4,
+      "firstCyanDamageTick": 282,
+      "sameTickHitsOnA1": [
+        "C2",
+        "C4"
+      ]
+    },
+    "8v8": {
+      "tick266": {
+        "C8": {
+          "target": "A1",
+          "victim": null,
+          "centreClear": true,
+          "reflectedSpreadClear": true,
+          "shotClear": false,
+          "blockIndex": 27,
+          "wallDistanceM": 16.98569,
+          "publicEndpoint": [
+            14.85283,
+            1.21,
+            -4.18
+          ]
+        },
+        "A1": {
+          "target": "C8",
+          "victim": "C8",
+          "centreClear": true,
+          "reflectedSpreadClear": true,
+          "shotClear": true,
+          "blockIndex": -1,
+          "wallDistanceM": null,
+          "publicEndpoint": [
+            -1.59863,
+            1.21,
+            -8.40645
+          ]
+        }
+      },
+      "blockedCyanShotsThrough267": 7,
+      "firstCyanDamageTick": 281,
+      "sameTickHitsOnA1": [
+        "C7",
+        "C8"
+      ]
+    }
+  },
+  "chrome": "159.0.8154.110",
+  "checkedViews": 32,
+  "method": "Toggle only the opponent and check exact frame restoration. At tick 266 both views show the opponent at screen centre and on the central torso ray. Only Amber sees the opponent at the spread column on that row.",
+  "columns": [
+    "width",
+    "torsoRow",
+    "spreadX",
+    "firstCyanViewTargetX",
+    "firstAmberViewTargetX"
+  ],
+  "visibility": {
+    "5v5-webgl": [
+      [
+        640,
+        182,
+        317.327,
+        318,
+        311
+      ],
+      [
+        800,
+        228,
+        396.659,
+        397,
+        389
+      ],
+      [
+        1280,
+        365,
+        634.654,
+        636,
+        623
+      ],
+      [
+        1440,
+        411,
+        713.986,
+        715,
+        700
+      ]
+    ],
+    "5v5-canvas": [
+      [
+        640,
+        182,
+        317.327,
+        318,
+        311
+      ],
+      [
+        800,
+        228,
+        396.659,
+        397,
+        388
+      ],
+      [
+        1280,
+        365,
+        634.654,
+        635,
+        621
+      ],
+      [
+        1440,
+        411,
+        713.986,
+        714,
+        699
+      ]
+    ],
+    "8v8-webgl": [
+      [
+        640,
+        182,
+        317.327,
+        319,
+        311
+      ],
+      [
+        800,
+        228,
+        396.659,
+        399,
+        388
+      ],
+      [
+        1280,
+        365,
+        634.654,
+        639,
+        621
+      ],
+      [
+        1440,
+        411,
+        713.986,
+        718,
+        699
+      ]
+    ],
+    "8v8-canvas": [
+      [
+        640,
+        182,
+        317.327,
+        319,
+        311
+      ],
+      [
+        800,
+        228,
+        396.659,
+        398,
+        387
+      ],
+      [
+        1280,
+        365,
+        634.654,
+        637,
+        619
+      ],
+      [
+        1440,
+        411,
+        713.986,
+        717,
+        696
+      ]
+    ]
+  },
+  "images": {
+    "5v5.jpg": "b76ac913b5a326f5ffbce1fc80c120a1cab8168f697273bff1ecd7de75ac0f7a",
+    "8v8.jpg": "496a4e7fc536f212d9b4dc1c20846eac8b113245df65c7a0cc97f48ae3046e6c",
+    "edge.jpg": "e3040886ab8ad533ddb96913246d16e49679076e73f3578476bb99f2f08ad5a2",
+    "reply.jpg": "f025acf8b82462c39be1a6a37c69024c3bad6708823474c712289c75ec2dc1be"
+  }
+}

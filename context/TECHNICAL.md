@@ -29,13 +29,17 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Occupied Coalclay and local WSS · 21 December 2026
 
-[Crossing](../game/verification/arda-worlds/crossing/README.md) verifies the existing Threshold packages. The package builder still takes `--checkpoint threshold`. Run `python -I -B game/qa/crossing_check.py --port 5081` for this evidence. The local test server now takes an optional TLS context. It still uses HTTP by default. The TLS runner generates one temporary loopback certificate per start and uses isolated in-memory mail. Both live HTTP ports matched all 1,249 player assets.
+[Sightline](../game/verification/arda-worlds/sightline/README.md) is the current local pair from `5ca5b6c84df3`. Use `--checkpoint sightline` for both builds and `python -I -B game/qa/sightline_check.py --port 5081` to check the records and current client. Omit the port for offline use. The only runtime change is in `loadout-view.js`. It samples carry from server stance and ground transitions. The hand pivot controls both the local draw and the projected shot origin. Keep rotation and projection together. The new client served on 5080 and 5081 uses the existing local server process. Both newly packaged servers were tested separately.
+
+[First contact](../game/verification/arda-worlds/sightline/coalclay/summary.json) matched across 560 physical pairs when switching team labels. In the scripted push, the second moving shot caught a pottery corner. Changing the trigger timing changed the lead. Leave the collision and spawn data intact. Recheck distant hands and interrupted equipment transitions under network delay before freeze.
+
+[Crossing](../game/verification/arda-worlds/crossing/README.md) verified the previous Threshold packages. At `e96066493`, run `python -I -B game/qa/crossing_check.py --port 5081` for this evidence. The local test server now takes an optional TLS context. It still uses HTTP by default. The TLS runner generates one temporary loopback certificate per start and uses isolated in-memory mail. Both live HTTP ports matched all 1,249 player assets.
 
 The scripted Coalclay tests retain missed ranks as unobserved. Use the delayed 17-second control for third and fifth arrivals. Keep normal and rotated spawn results separate. The 32 rotated cases only modify the test fixture in memory.
 
 ### Shots against close cover · 21 December 2026
 
-[Threshold](../game/verification/arda-worlds/threshold/README.md) is the current local player and internal server pair from `971f76aab44f`. Pass `--checkpoint threshold` to both package builders. Run `python -I -B game/qa/threshold_check.py --port 5081` or omit the port for local source verification. Earlier checks refer to their own packages.
+[Threshold](../game/verification/arda-worlds/threshold/README.md) records the previous local pair from `971f76aab44f`. For that revision pass `--checkpoint threshold` to both package builders. Run `python -I -B game/qa/threshold_check.py --port 5081` or omit the port for local source verification. Earlier checks refer to their own packages.
 
 Only `wwwroot/long-emitter-feedback.js` changed in the game since Frontdoor. The local shooter keeps a visible muzzle alignment for unscoped near misses. Adjusting the depth of the effect preserves the camera projection over facade trim. Keep the server endpoint, remote cues, scoped shots and hit marker independent. The [media comparison](../game/verification/arda-worlds/threshold/media.json) confirms the internal package still includes the Tokyo radio performance even with the intro files excluded.
 

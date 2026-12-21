@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Զենքը շարժման մեջ</title>
+<style>
+:root{color-scheme:dark;--text:#f3f1e9;--aqua:#85e7df;--gold:#ffbe7b;--line:#344349}
+*{box-sizing:border-box}body{margin:0;background:#101719;color:var(--text);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+main{width:min(1240px,92vw);margin:auto}header,footer,.nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:22px 0;font-weight:650;color:#bdcbd1;font-size:14px}header{border-bottom:1px solid var(--line)}
+strong{color:var(--aqua);font-size:20px;letter-spacing:.12em}
+h1,h2{margin:0;line-height:1.25;text-wrap:balance}h1{font-size:clamp(1.85rem,4.5vw,3.45rem)}h2{font-size:clamp(1.45rem,3.1vw,2.3rem)}
+p{max-width:76ch;color:#c3d1d3}a{color:var(--aqua);text-underline-offset:4px}section{padding:34px 0 42px;border-bottom:1px solid var(--line)}
+video,img{display:block;width:100%;height:auto;background:#172124}video{aspect-ratio:1295/602}
+figcaption{margin-top:10px;font-size:.91rem;color:#b4c8ce}figure{margin:0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:19px 0 16px}
+button{cursor:pointer;border:1px solid var(--line);background:#192427;color:var(--text);padding:9px 14px;border-radius:4px;font:inherit;font-weight:600;font-size:14px}
+button[aria-pressed=true]{background:var(--aqua);color:#0f1b1c}button:hover{border-color:var(--aqua)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pair{display:grid;gap:12px;grid-template-columns:1fr 1fr}.pair img{aspect-ratio:16/9}
+.pair figcaption{font-weight:700;color:var(--gold);margin:0 0 6px}.pair figure+figure figcaption{color:var(--aqua)}
+code{font-size:13px}small{color:var(--gold);font-weight:700;letter-spacing:.1em;display:block;margin-bottom:12px}
+@media(max-width:770px){.pair{grid-template-columns:1fr}section{padding:26px 0}nav{gap:5px}button{padding:7px 10px}p{font-size:15px}}
+</style>
+<main>
+<header><strong>ARDA</strong><span>Coalclay &nbsp; / &nbsp; 21.12.2026</span><a href="README.md">Ստուգումների տվյալները</a></header>
+<section>
+<small>01 &nbsp; / &nbsp; 1v1</small>
+<h1>Զենքը շարժման մեջ</h1>
+<p>Վազելիս փողն իջնում է, կքանստելիս զենքը մոտենում է մարմնին, իսկ ցատկից հետո ձեռքերը մեղմ իջնում ու վերադառնում են տեղը։</p>
+<figure>
+<video controls muted playsinline preload="metadata" poster="after/19-run.webp" aria-label="Վազք, կքանիստ, ցատկ, կրակոց, վերալիցքավորում և վազք դանակով" src="room.webm"></video>
+<figcaption><span>Երկու խաղացողի տեղական փորձարկում · 6.5 վրկ · առանց ձայնի</span><a href="room.webm">Բացել տեսանյութը</a></figcaption>
+</figure>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; 17 + 4</small>
+<h2>Համեմատիր նույն դիրքից</h2>
+<p>Այստեղ տեսախցիկն անշարժ է, որ երևա միայն ձեռքերի ու զենքի շարժումը։ Փորձարկել ենք բոլոր 17 հրազենն ու 4 դանակը։ Եթե սարքում շարժման նվազեցումը միացված է, զենքի այս շարժումներն անջատվում են։</p>
+<nav aria-label="Ընտրել շարժումը" id="moves"></nav>
+<div class="pair">
+<figure><figcaption>Առաջ <code>971f76a</code></figcaption><img src="before/19-run.webp" alt="M4A4 վազելիս" id="before"></figure>
+<figure><figcaption>Հիմա <code>5ca5b6c</code></figcaption><img src="after/19-run.webp" alt="M4A4 վազելիս" id="after"></figure>
+</div>
+<p role="status" id="description"></p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; 5v5 + 8v8</small>
+<h2>Ո՞վ առաջինը խոցեց հակառակորդին</h2>
+<p>Կավագործի արհեստանոցի մոտ երկուսն էլ իրար տեսան նույն պահին։ Երկրորդ կրակոցի շեղման պատճառով կապույտի գնդակը դիպավ պատի եզրին։ Նարնջագույնի դիմաց պատ չկար։ Թիմերի գույները փոխելուց հետո արդյունքը նույնն էր։</p>
+<a href="coalclay/edge.jpg"><img loading="lazy" src="coalclay/edge.jpg" alt="Նշանառության կենտրոնն ու երկրորդ կրակոցի շեղումը երկու տեսանկյունից"></a>
+<p>Երբ խաղացողները կրակելուց առաջ սպասեցին 0.1 վայրկյան, 32 փորձից 26-ում երկու կողմն էլ նույն պահին վնաս հասցրին։ Այս փորձերը մարդկանց մասնակցությամբ խաղերի արդյունքը չեն կանխատեսում։</p>
+<div class="nav"><a href="coalclay/5v5.jpg">5v5</a><a href="coalclay/8v8.jpg">8v8</a><a href="coalclay/reply.jpg">Պատասխան կրակոցը</a><a href="coalclay/summary.json">1 120 փորձի արդյունքները</a></div>
+</section>
+<footer><span>Տեղական փորձարկում · 24 քարտեզ · 5 ռեժիմ</span><a href="../gunmetal/index.html">Տեսնել բոլոր զենքերը</a></footer>
+</main>
+<script>
+const options=[
+  ['19-run','M4A4 · վազք','Փողն իջնում է, իսկ էկրանի կենտրոնն ազատ է մնում։'],
+  ['19-low','Կքանիստ','Ձեռքերը փոքր-ինչ բարձրանում են, քայլքի տատանումը թուլանում է։'],
+  ['19-air','Ցատկ','Գետնից պոկվելիս ձեռքերն ուշացումով հետևում են մարմնին։'],
+  ['19-land','Վայրէջք','Ոտքերը գետնին դնելուց 72 միլիվայրկյան անց զենքն ամենացածր դիրքում է։'],
+  ['19-settled','Հանգիստ','Վայրէջքից 275 միլիվայրկյան անց նույն կադրն ենք ստանում։'],
+  ['33-run','AK-47','Վազք փայտե կոթով հրացանով։'],
+  ['27-run','AWP','Վազք դիպուկահար հրացանով՝ առանց խոշորացման։'],
+  ['35-run','Դանակ','Դանակով վազելիս ձեռքի թեքությունն ավելի փոքր է։']
+];
+const nav=document.querySelector('#moves');
+for (const [id,label,note] of options) {
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.onclick=()=>{
+    for (const b of nav.children) b.setAttribute('aria-pressed',String(b===button));
+    for (const side of ['before','after']) {
+      const img=document.getElementById(side);
+      img.alt=label;
+      img.src=side+'/'+id+'.webp';
+    }
+    document.querySelector('#description').textContent=note;
+  };
+  nav.append(button);
+}
+nav.firstChild.click();
+</script>
+</html>
