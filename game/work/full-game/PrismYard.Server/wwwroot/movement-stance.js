@@ -96,31 +96,45 @@ export function connectMatchTouch(stage, {ready, resume, changed, jump, bindTouc
 // secondary releases and primary compatibility clicks from the previous state.
 export function createTouchActions() {
   const presses=new Map();
-  function bindTouchAction(button, action) {
+  function bindTouchAction(button, action, {tapFallback=false}={}) {
     let primary=null;
     button.addEventListener("pointerdown",event=>{
       if(event.pointerType!=="touch")return;
       if(event.isPrimary){
         // A long press can end without a click.
-        if(presses.get(primary)===button)presses.delete(primary);
+        if(presses.get(primary)?.button===button)presses.delete(primary);
         primary=event.pointerId;
       }
-      presses.set(event.pointerId,button);
+      presses.set(event.pointerId,{button,x:event.clientX,y:event.clientY,at:event.timeStamp});
+    });
+    if(tapFallback)button.addEventListener("pointermove",event=>{
+      const press=presses.get(event.pointerId);
+      if(press?.button===button && Math.hypot(event.clientX-press.x,event.clientY-press.y)>10)press.drag=true;
     });
     button.addEventListener("pointercancel",event=>presses.delete(event.pointerId));
     button.addEventListener("pointerup",event=>{
-      if(event.pointerType!=="touch" || presses.get(event.pointerId)!==button)return;
+      const press=presses.get(event.pointerId);
+      if(event.pointerType!=="touch" || press?.button!==button)return;
       if(!button.contains(document.elementFromPoint(event.clientX,event.clientY))){
         presses.delete(event.pointerId);
       }else if(!event.isPrimary){
         // A second finger does not generate a compatibility click in mobile Chrome.
         presses.delete(event.pointerId);
         action(event);
+      }else if(tapFallback && !press.drag && event.timeStamp-press.at<500){
+        // After an aim swipe Chrome can deliver down and up without a click.
+        // Give the native click priority. A cancel, reset or another press
+        // invalidates this exact gesture, including reused pointer IDs.
+        setTimeout(()=>{
+          if(presses.get(event.pointerId)!==press)return;
+          presses.delete(event.pointerId);
+          if(button.contains(document.elementFromPoint(event.clientX,event.clientY)))action(event);
+        },80);
       }
     });
     button.addEventListener("click",event=>{
       if(event.pointerType==="touch" || event.sourceCapabilities?.firesTouchEvents){
-        if(presses.get(primary)!==button || (event.pointerId>0 && event.pointerId!==primary))return;
+        if(presses.get(primary)?.button!==button || (event.pointerId>0 && event.pointerId!==primary))return;
         presses.delete(primary);
       }
       action(event);

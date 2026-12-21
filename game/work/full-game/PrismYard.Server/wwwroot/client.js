@@ -1807,9 +1807,11 @@ function send(packet) {
   }
   const seenTimeMs=packet.type==="input"||packet.type==="jump"||packet.type==="pulse"
     ? snapshot?.inputTimeMs : undefined;
-  const seenSpawn=seenTimeMs!==undefined || packet.type==="reload" || packet.type==="equip" || packet.type==="ping"
-    ? snapshot?.players.find(p=>p.id===identity?.id)?.spawnSequence : undefined;
-  socket.send(JSON.stringify({...packet,sequence,seenTimeMs,seenSpawn}));
+  const weaponAction=packet.type==="pulse" || packet.type==="reload";
+  const observed=seenTimeMs!==undefined || weaponAction || packet.type==="equip" || packet.type==="ping"
+    ? snapshot?.players.find(p=>p.id===identity?.id) : undefined;
+  const seenSlot=weaponAction ? observed?.activeSlot : undefined;
+  socket.send(JSON.stringify({...packet,sequence,seenTimeMs,seenSpawn:observed?.spawnSequence,seenSlot}));
 }
 function clearTouch() {
   cancelTouches();

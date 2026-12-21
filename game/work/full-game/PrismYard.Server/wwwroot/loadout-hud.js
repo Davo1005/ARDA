@@ -134,7 +134,7 @@ export function connectLoadout(canvas, equip, resume, bindTouchAction) {
     const list = group.getBoundingClientRect();
     if (item.top < list.top) group.scrollTop += item.top - list.top;
     else if (item.bottom > list.bottom) group.scrollTop += item.bottom - list.bottom;
-  });
+  }, {tapFallback:true});
   panel.addEventListener('keydown', event => {
     if (playing && expanded && event.key === 'Escape') {
       event.preventDefault();
@@ -153,7 +153,7 @@ export function connectLoadout(canvas, equip, resume, bindTouchAction) {
     bindTouchAction(button, () => {
       select(Number(button.dataset.slot));
       if (playing) closeAndResume();
-    });
+    }, {tapFallback:true});
   }
   function shortcut(event) {
     if (!playing || fixedWeapon || event.altKey || event.ctrlKey || event.metaKey || !/^(Digit|Numpad)[1-9]$/.test(event.code)) return;

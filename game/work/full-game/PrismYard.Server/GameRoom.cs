@@ -194,6 +194,10 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
                     sample > nowMs || sample < nowMs - InputLifetimeMs)
                     return null;
             }
+            // Automatic progression can equip a different weapon while the
+            // shooter is still seeing the previous slot on the same spawn.
+            if (command.Type is "pulse" or "reload" && command.SeenSlot is int slot &&
+                slot != player.Loadout.ActiveSlot) return null;
             if (GameMode == GunGameMode && command.Type == "equip") return null;
             if (TryApplyDeviceCommand(player, command))
             {
