@@ -874,9 +874,9 @@ dialog dd{margin:0;font-size:14px}
   #inspect-touch span { display: none; }
 }
 
-/* The single-answer jar toolbar can wrap too. Keep the full street width at 1×. */
+/* The single-answer jar toolbar can wrap too. Keep the full street width at both zooms. */
 @media (pointer: fine) {
-  #inspect-panel[open][data-jar-frame]:not(.expanded-view):has(#inspect-magnify[aria-pressed="false"]):has(#field-journal[hidden]):has(#station-walk[hidden]) {
+  #inspect-panel[open][data-jar-frame]:not(.expanded-view):has(#field-journal[hidden]):has(#station-walk[hidden]) {
     display: flex;
     flex-direction: column;
     & > :not(.inspection-frame) { flex: none; }

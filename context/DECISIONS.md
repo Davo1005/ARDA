@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Pinroll · the musicians’ code
+
+The musicians in [Resonance](../game/verification/arda-worlds/pinroll/story/README.md) share a melody that players can read in silence. The height of each ivory mark carries the note. Keep all five heights on both sides, the four level machine pulses, the empty socket and the retry order. Seat the marks in dark collars and move the rear handle above the sign so the fifth note stays distinct. The [offline exercise](../game/verification/arda-worlds/pinroll/heads/index.html) uses the measured sequence.
+
+In [Dyer’s Cut](../game/verification/arda-worlds/pinroll/jar/README.md), reserve room for the controls after **See original** at 2× with the journal closed. Keep the current camera, ring, street and both answers. The open journal and [Glaze Circuit sprouts](../game/verification/arda-worlds/pinroll/bowl/README.md) remain browser experiments.
+
 ### Waystitch · the rescuers’ signal
 
 In [Frostwheel](../game/verification/arda-worlds/waystitch/story/README.md) the workers respond to the machine's surveillance with a directional mark. Let the player find the white arrow even in grayscale. The retry names the colour on the patch. Both approaches keep the same solution and return. The rear view alone can miss the leading worker, so the hint sends the player back to the mural.

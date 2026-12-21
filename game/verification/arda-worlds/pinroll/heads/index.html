@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Հինգ նոտա · Resonance</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#fff2ce;background:#172428;color-scheme:dark}
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+main{max-width:980px;margin:auto;padding:clamp(14px,3.6vw,38px)}
+nav,footer,.group,.actions,.switches,header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav,footer,header{justify-content:space-between}
+nav{border-bottom:2px solid #b27741;padding-bottom:14px}
+a{color:#93e4db;text-underline-offset:4px}
+small{font-weight:750;letter-spacing:.13em;font-size:13px}
+h1{font-size:clamp(25px,4.3vw,42px);line-height:1.2}
+header{margin:20px 0 10px}
+p{max-width:770px;color:#f4e7cd}
+.switches{margin:18px 0 12px}
+button,select{background:#253639;color:inherit;min-height:44px;border:1px solid #788584;padding:7px 11px;font:inherit;font-weight:600;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:#faba58}
+:focus-visible{outline:3px solid #8ee5dd;outline-offset:3px}
+button[aria-pressed=true]{background:#ffe2a8;color:#142225;border-color:#ffe2a8}
+button:disabled{opacity:.46;cursor:default}
+figure{position:relative;border:3px solid #584328;border-radius:12px;overflow:hidden;background:#0b1719;box-shadow:0 8px 25px #07111444}
+img{display:block;width:100%}
+#cursor{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;border:2px solid #54fae4;box-shadow:0 0 0 2px #101d20,inset 0 0 0 1px #101d20;min-width:15px;pointer-events:none}
+#cursor.miss{border-color:#ff8052}
+#track{display:flex;align-items:center;gap:7px;background:#0c1819;padding:10px 14px;border-radius:6px}
+#track i{width:22px;height:9px;background:#354749;border:1px solid #5c7777}
+#track i.on{background:#76e1d4;border-color:#87f9eb;box-shadow:0 0 8px #76e1d462}
+#track i.active{background:#ffbf68;border-color:#ffd398}
+#track i.miss{background:#ff8052;border-color:#ff8052}
+#hint{min-height:61px;display:flex;align-items:center;padding:10px 0;font-weight:600;color:#f9db99}
+.actions{margin-bottom:20px}
+.actions button{flex:1}
+#up,#down{color:#10252a;background:#94e6da;font-weight:800;min-height:50px}
+#again{flex:.5}
+footer{border-top:1px solid #41555b;padding-top:14px}
+@media(max-width:560px){select{width:100%}.actions button{padding-inline:7px;font-size:15px}#again{flex:1 0 100%}.switches{gap:6px}.switches button{font-size:14px;padding-inline:9px}.group{gap:5px}#hint{font-size:15px}#track i{width:15px}}
+</style>
+<main>
+<nav><a href="../index.html">← ARDA</a><small>RESONANCE / 20</small></nav>
+<header>
+<h1>Հինգ նոտա</h1>
+<div id="track" role="img"><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+<p>Երաժիշտների կանչը պետք է անցնի ԱԲ-ի չորս կրկնվող ազդակների միջով։ Ձախից աջ կարդա բաց գույնի հինգ նշանները։ Ամեն նոտան նախորդից բա՞րձր է, թե՞ ցածր։</p>
+<div class="switches">
+<select id="size" aria-label="Էկրան">
+<option value="webgl-800">800 × 450 · WebGL</option>
+<option value="smooth-288">288 × 136 · WebGL</option>
+<option value="smooth-360">360 × 204 · WebGL</option>
+<option value="canvas-640">640 × 360 · Canvas</option>
+</select>
+<div class="group" role="group" aria-label="Ռադիոյի կողմը"><button data-side="front">Դիմացից</button><button data-side="back">Հետևից</button></div>
+<div class="group" role="group" aria-label="Խոշորացում"><button data-z="1">1×</button><button data-z="2">2×</button></div>
+<button id="past">Մինչև</button>
+</div>
+<figure><img id="frame" alt="Ռադիոյի գլանը՝ հինգ նշանով և կարմիր բռնակով"><span id="cursor"></span></figure>
+<output aria-live="polite" id="hint"></output>
+<div class="actions"><button id="up">↑ Բարձր</button><button id="down">↓ Ցածր</button><button id="again">Սկզբից</button></div>
+<footer><a href="README.md">Ինչպես ենք չափել</a><a href="http://127.0.0.1:5081/?world=rio-de-janeiro">Բացել խաղը ↗</a></footer>
+</main>
+<script src="notes.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const group=name=>[...document.querySelectorAll(name)];
+const select=(button,on)=>button.setAttribute('aria-pressed',on);
+let side='front',zoom=2,past=false,note=1,wrong=false;
+const key=()=>el('size').value+'-'+side+'-'+zoom;
+const row=()=>images[key()][past?'before':'after'];
+function draw(){
+  const done=note===5, target=done?4:note;
+  const [w,h]=images[key()].size;
+  const file=(past?'before':'after')+'-'+key()+'.webp';
+  const pic=el('frame'),marker=el('cursor');
+  if(pic.getAttribute('src')!==file)pic.src=file;
+  pic.style.aspectRatio=w+'/'+h;
+  const [x,y,x1,y1]=row().boxes[target];
+  marker.style.left=50*(x+x1)/w+'%';
+  marker.style.top=50*(y+y1)/h+'%';
+  marker.style.width=(Math.hypot(x1-x,y1-y)+4)*100/w+'%';
+  marker.hidden=done;
+  marker.classList.toggle('miss',wrong);
+  group('[data-z]').forEach(b=>select(b,+b.dataset.z===zoom));
+  group('[data-side]').forEach(b=>select(b,b.dataset.side===side));
+  select(el('past'),past);
+  el('track').setAttribute('aria-label',note+' նոտա հինգից');
+  group('#track i').forEach((light,i)=>light.className=i<note?'on':i===note?(wrong?'miss':'active'):'');
+  el('up').disabled=el('down').disabled=done;
+  el('hint').textContent=done?'Հինգերորդ նոտան հասավ հրապարակ։ Բոլոր լույսերը վառվում են։':
+    wrong?'ԱԲ-ն որսաց ազդակը։ Համեմատիր օղակի մեջ եղած նշանը ձախ հարևանի հետ և նորից փորձիր։':
+    'Նոտա '+(note+1)+' / 5 · Օղակի մեջ եղած նշանը ձախ հարևանից բա՞րձր է, թե՞ ցածր։';
+}
+function answer(up){
+  if(note>=5)return;
+  const points=row().centres;
+  wrong=up!==(points[note][1]<points[note-1][1]);
+  if(!wrong)note++;
+  draw();
+}
+el('up').onclick=()=>answer(true);
+el('down').onclick=()=>answer(false);
+el('again').onclick=()=>{note=1;wrong=false;draw()};
+el('size').onchange=draw;
+el('past').onclick=()=>{past=!past;draw()};
+group('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;draw()});
+group('[data-z]').forEach(b=>b.onclick=()=>{zoom=+b.dataset.z;draw()});
+draw();
+</script>
+</html>

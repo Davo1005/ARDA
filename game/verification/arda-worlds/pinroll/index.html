@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Հինգ նոտա · ARDA</title>
+  <link rel="stylesheet" href="../quilltip/quilltip.css">
+  <link rel="stylesheet" href="pinroll.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <path d="M3 28V19M10 28V10M17 28V16M24 28V6M31 28V19" fill="none" stroke="#f78547" stroke-width="3"/>
+    <g fill="#ffe1a1"><circle cx="3" cy="19" r="3"/><circle cx="10" cy="10" r="3"/><circle cx="17" cy="16" r="3"/><circle cx="24" cy="6" r="3"/><circle cx="31" cy="19" r="3"/></g>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="signal">Ռադիոն</button>
+    <button data-page="play">Կուժը</button>
+    <button data-page="mail">Ուղին</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="cabinet">
+    <section class="settings">
+      <label>Կադր<select id="eye"></select></label>
+      <label>Էկրան<select id="mode"></select></label>
+      <label id="height">Դիրք և խոշորացում<select id="stance"></select></label>
+      <div id="quick" class="steppers">
+        <button data-pick="drum">Դիմացից</button>
+        <button data-pick="reverse">Հետևից</button>
+      </div>
+      <button id="mono" type="button" aria-pressed="false">Մոխրագույն</button>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Տեսարանը թարմացումից հետո"><img id="before" alt="Տեսարանը թարմացումից առաջ"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="0" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 3×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small id="firstLabel"></small><strong id="markers"></strong></div>
+        <div><small id="secondLabel"></small><strong id="pixels"></strong></div>
+        <div><small id="thirdLabel"></small><strong id="pulse"></strong></div>
+      </div>
+    </section>
+  </article>
+  <footer><a href="heads/index.html">Փորձել մեղեդին ↗</a><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a href="http://127.0.0.1:5081/?world=rio-de-janeiro">Բացել Resonance-ը խաղում ↗</a></footer>
+</main>
+<script src="samples.js"></script>
+<script src="pinroll.js"></script>
+</body>
+</html>

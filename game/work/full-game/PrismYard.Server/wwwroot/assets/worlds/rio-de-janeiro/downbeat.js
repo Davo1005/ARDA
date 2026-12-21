@@ -8,13 +8,23 @@ export const drumPaint={
 
 // Axle, hoops and a shallow faceted barrel bed fit entirely against the host
 // case. Peg heads follow the recording heights; the far end carries the crank.
-function barrel(p,notes){
+function barrel(p,notes,reverse){
   p.rect("beatOcean",0,-.007,.03,.92,.617);
   for(const s of [-1,1]){
     p.rect("flRubber",s*.387,-.003,.10,.15,.664);
     p.rect("dbLip",s*.39,.012,.24,.105,.597);
     p.rect("dbWood",s*.392,-.265,.33,.168,.052);
     p.disk("flSteel",s*.392,-.266,.41,.016,6);
+  }
+  // Two edge rails hold the barrel between the existing side plates.
+  for(const sign of [-1,1]){
+    p.rect("flRubber",0,sign*.271,.132,.692,.048);
+    p.rect("dbWood",0,sign*.271,.16,.675,.031);
+    p.rect("dbLip",0,sign*.278,.194,.641,.008);
+    for(const x of [-.291,.291]){
+      p.disk("flRubber",x,sign*.27,.217,.018,8);
+      p.disk("flAluminium",x,sign*.268,.243,.009,6);
+    }
   }
   const rim=[[-.235,.32],[-.137,.64],[.092,.68],[.222,.46],[.247,.29]];
   const mats=["dbWood","beatHull","dbWood","dbLip"];
@@ -32,18 +42,31 @@ function barrel(p,notes){
   }
   for(let i=0;i<4;i++){
     const x=-.343+i*.154;
+    p.brace("flRubber",x-.007,-.15,x+.107,.171,.021,.698);
     p.brace("dbLip",x,-.15,x+.114,.171,.012,.71);
   }
   notes.forEach((n,i)=>{
     const x=(i-2)*.136,base=-.167+.417*(n-.43);
     p.rect("flRubber",x,base,.735,.078,.091);
     p.rect("dbLip",x+.009,base+.022,.78,.065,.096);
-    p.disk("dbPeg",x,base+.048,.86,.037,8);
+    // Dark sockets separate the five heads from the brass windings.
+    // Keep the centre of each inlay on its original recorded pitch.
+    const y=base+.048;
+    p.disk("flRubber",x,y,.812,.065,12);
+    p.disk("dbPeg",x,y,.86,.049,12);
+    p.brace("beatIvory",x-.023,y+.018,x-.005,y+.032,.011,.89);
   });
-  p.disk("dbLip",.391,.019,.72,.073,10);
-  p.brace("dbCrank",.39,.018,.483,-.121,.045,.81);
-  p.disk("dbCrank",.482,-.13,.90,.059,10);
-  p.disk("flAluminium",.39,.019,.82,.024,8);
+  // The second crank parks upright so its grip clears the raised station plaque.
+  const pivot=reverse ? .356 : .39,tip=reverse ? .321 : .482,end=reverse ? .178 : -.13;
+  p.disk("dbLip",pivot,.019,.72,.073,12);
+  p.disk("flRubber",pivot,.019,.754,.058,12);
+  p.brace("flRubber",pivot,.019,tip,end,.074,.785);
+  p.brace("dbCrank",pivot,.019,tip,end,.045,.81);
+  p.disk("flRubber",tip,end,.846,.073,12);
+  p.disk("dbCrank",tip,end,.90,.059,12);
+  p.brace("beatAmber",tip-.031,end+.002,tip-.01,end+.031,.011,.94);
+  p.disk("flAluminium",pivot,.019,.82,.024,8);
+  p.brace("flRubber",pivot-.009,.013,pivot+.009,.025,.008,.845);
 }
 
 function comb(p){
@@ -64,7 +87,7 @@ function comb(p){
 
 export function fitBarrel(m,notes){
   for(const s of [-1,1]){
-    const fit=(x,y,z,w,h)=>barrel(panel(m,([u,v,r])=>[x-s*u*w,y+v*h,s*(z+.00024+r*.0017)],s),notes);
+    const fit=(x,y,z,w,h)=>barrel(panel(m,([u,v,r])=>[x-s*u*w,y+v*h,s*(z+.00024+r*.0017)],s),notes,s>0);
     fit(.368,.397,.451,.136,.267);
   }
 }
