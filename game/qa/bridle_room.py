@@ -252,7 +252,7 @@ def cycle(actor,peer,slot,out,travel):
     return row
 
 
-def run(game,out,receipt,reference,travel=False):
+def run(game,out,receipt,reference,travel=False,*,probe=None):
     from playwright.sync_api import sync_playwright
     from verify_web_package import environment,local_game
     assert digest(game/'SHA256SUMS')==receipt['inventorySha256']
@@ -270,12 +270,20 @@ def run(game,out,receipt,reference,travel=False):
             for p in tabs:
                 p.emulate_media(reduced_motion='no-preference')
                 p.evaluate(WATCH,travel)
+                if probe:
+                    p.evaluate(probe[0])
             join(tabs,'casual','BR-'+token_hex(4).upper())
             revision=receipt['worlds']['depot']
             for p in tabs:
                 assert p.evaluate("audit.state.mapRevision")==revision
                 assert not p.evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches")
-            rows=[cycle(tabs[i],tabs[1-i],slot,out,travel) for i in (0,1) for slot in GUNS]
+            rows=[]
+            for i in (0,1):
+                for slot in GUNS:
+                    row=cycle(tabs[i],tabs[1-i],slot,out,travel)
+                    if probe:
+                        row['trace']=probe[1](tabs[i])
+                    rows.append(row)
             assert not errors
             return dict(commit=receipt['commit'],archiveSha256=receipt['sha256'],serverSha256=receipt['serverSha256'],
                         chrome=browser.version,world='depot',worldRevision=revision,loopbackOnly=True,reference=reference,

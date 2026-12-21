@@ -39,9 +39,9 @@ def read(name):
     return beacon.read(name,ROOT)
 
 
-def check_rooms(server):
+def check_rooms(server,*,checkpoint='bridle'):
     samples=read('rooms')
-    assert samples['checkpoint']=='bridle'
+    assert samples['checkpoint']==checkpoint
     totals=rooms.verify(samples)
     assert totals['shots']==1332 and totals['partialReloads']==34
     result=read('handoff')

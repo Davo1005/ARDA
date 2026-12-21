@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 import verify_web_package as package
 
 
-PROBE = """async ({width,team,painted,prepared})=>{
+PROBE = """async ({width,team,painted,prepared,priority})=>{
   const {HeldDeviceView}=await import('/loadout-view.js');
   const {playableTiles}=await import('/assets/loadout/ui/device-tiles.js');
   const {finishFamily}=await import('/assets/arda/devices/finishes/registry.js');
@@ -29,7 +29,7 @@ PROBE = """async ({width,team,painted,prepared})=>{
   const n=(team==='amber'?6:0)+(painted?12:0)+(scale===512?2:0);
   players.push(...players.splice(0,n));
   const frame=()=>new Promise(accept=>requestAnimationFrame(()=>accept(performance.now())));
-  const priority=[19,35,18,33,27], surfaces=new Set(), preload={};
+  const surfaces=new Set(), preload={};
   if(prepared){
     // Follow the real worker's transferred arrays into the exact surfaces
     // used by the first swap. Remove both probes before measuring draws.
@@ -186,7 +186,8 @@ def finishes(browser,url,report,out,compare):
             assert a==b,(b['id'],[k for k in b if a[k]!=b[k]])
 
 
-def run(game, out, compare, all_finishes, prepared):
+def run(game, out, compare, all_finishes, prepared, expanded=False):
+    priority=[19,35,18,33,27]+([24,26,30,25] if expanded else [])
     out.mkdir(exist_ok=False,parents=True)
     web = game/'wwwroot'
     report = dict(server=package.sha((game/package.DLL).read_bytes()), reference=not compare,
@@ -204,7 +205,7 @@ def run(game, out, compare, all_finishes, prepared):
                         for width in (1280,640):
                             page = browser.new_page(viewport=dict(width=width,height=width*9//16))
                             page.goto(f'http://127.0.0.1:{server.port}/health')
-                            case = page.evaluate(PROBE,dict(width=width,team=team,painted=painted,prepared=prepared))
+                            case = page.evaluate(PROBE,dict(width=width,team=team,painted=painted,prepared=prepared,priority=priority))
                             page.close()
                             rows = case['rows']
                             assert sorted(r['slot'] for r in rows)==list(range(18,39))
@@ -213,7 +214,7 @@ def run(game, out, compare, all_finishes, prepared):
                                   median(r['first']['totalMs'] for r in rows),flush=True)
     report['median'] = summary(report['cases'])
     if prepared:
-        report['preloaded'] = summary(report['cases'],{19,35,18,33,27})
+        report['preloaded'] = summary(report['cases'],set(priority))
         print('Preloaded',report['preloaded'])
     for width in (640,1280):
         for team in ('cyan','amber'):
@@ -242,7 +243,8 @@ if __name__=='__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--finishes',action='store_true',help='Compare 210 painted portraits and 840 full hand buffers')
     mode.add_argument('--prepared',action='store_true',help='Complete the waiting-room preload before measuring')
+    parser.add_argument('--expanded',action='store_true',help='Expect the four extra Escapement slots')
     args = parser.parse_args()
     package.require(__debug__,'Use Python assertions')
     package.require(not args.prepared or args.compare,'Compare prepared draws against an unprepared reference')
-    run(args.game.resolve(),args.out.resolve(),args.compare,args.finishes,args.prepared)
+    run(args.game.resolve(),args.out.resolve(),args.compare,args.finishes,args.prepared,args.expanded)

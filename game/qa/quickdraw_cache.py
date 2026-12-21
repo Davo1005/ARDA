@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 import verify_web_package as package
 
 
-PROBE = """async mode=>{
+PROBE = """async ({mode,expanded})=>{
   const {HeldDeviceView}=await import('/loadout-view.js');
   const {deviceTiles}=await import('/assets/loadout/ui/device-tiles.js');
   const {finishFamily}=await import('/assets/arda/devices/finishes/registry.js');
@@ -50,6 +50,7 @@ PROBE = """async mode=>{
     return worker;
   };
   const slots=[19,35,18,33,27];
+  if(expanded)slots.push(24,26,30,25);
   function person(slot,team='amber'){
     const tile=deviceTiles[slot-1];
     const equippedSkinIdsBySlot=Object.fromEntries(slots.map(s=>{
@@ -73,7 +74,7 @@ PROBE = """async mode=>{
     view.prepareLoadout(person(35),canvas,true);
     held[0]();
     await wait(()=>closed===2);
-    check(writes===4 && calls.length===5,'stale pixels');
+    check(writes===slots.length-1 && calls.length===slots.length,'stale pixels');
   }else if(mode!=='baseline'){
     view.prepareLoadout(person(19),canvas,false);
     if(mode==='racing'){
@@ -81,7 +82,7 @@ PROBE = """async mode=>{
       const early=draw(19);
       held[0]();
       await wait(()=>closed===1);
-      check(draw(19)===early && writes===5,'first draw replaced');
+      check(draw(19)===early && writes===slots.length,'first draw replaced');
     }else if(mode==='missing'){
       await wait(()=>closed===1);
       check(failures===1,'worker failure');
@@ -94,14 +95,14 @@ PROBE = """async mode=>{
     const digest=await crypto.subtle.digest('SHA-256',pixels);
     hashes.push(Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join(''));
   }
-  check(writes===5,'expected one surface per slot');
+  check(writes===slots.length,'expected one surface per slot');
   view.prepareLoadout(person(35),canvas,false);
   check(created===(mode==='late'?2:mode==='baseline'?0:1),'redundant preparation');
   return {created,closed,failures,calls,prepared,writes,hashes};
 }"""
 
 
-def run(game, output):
+def run(game, output, expanded=False):
     data = {'server': package.sha((game/package.DLL).read_bytes())}
     with TemporaryDirectory() as tmp, sync_playwright() as pw:
         work = Path(tmp)
@@ -109,7 +110,7 @@ def run(game, output):
             for mode in ('baseline', 'late', 'racing', 'blocked', 'missing'):
                 page = browser.new_page()
                 page.goto(f'http://127.0.0.1:{server.port}/health')
-                data[mode] = page.evaluate(PROBE, mode)
+                data[mode] = page.evaluate(PROBE, dict(mode=mode,expanded=expanded))
                 assert data[mode]['hashes'] == data['baseline']['hashes']
                 page.close()
                 print(mode, data[mode]['calls'])
@@ -122,6 +123,7 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('game', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--expanded',action='store_true',help='Test the nine-slot Escapement queue')
     args = parser.parse_args()
     package.require(__debug__ and not args.output.exists(), 'Enable assertions and use a new output file')
-    run(args.game.resolve(), args.output.resolve())
+    run(args.game.resolve(), args.output.resolve(), args.expanded)

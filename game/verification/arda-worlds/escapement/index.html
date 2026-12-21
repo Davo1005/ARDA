@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Զենքի առաջին ընտրությունը</title>
+<style>
+*{box-sizing:border-box}
+html{background:#101619;color:#eaf0ef;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+body{max-width:1140px;margin:auto;padding:0 clamp(14px,4vw,38px) 40px}
+header,nav,.pick,.row,.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.row,.top{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #364548}
+strong{letter-spacing:.16em;font-size:20px}
+strong:before{content:'◆';color:#f7ac71;font-size:16px;margin-right:10px}
+a{color:#87e4d4;text-underline-offset:4px}
+h1{font-size:clamp(1.5rem,4vw,2.32rem);margin:24px 0 5px;line-height:1.25}
+p{color:#c7d7da;margin:8px 0}
+.pick{gap:6px}
+button{padding:10px 14px;border-radius:6px;border:1px solid #3f5156;background:#19272d;color:#f2f7f7;cursor:pointer;font:600 15px/1.5 system-ui}
+button[aria-pressed=true]{background:#86e7d5;color:#0f2524;border-color:transparent}
+button:hover{border-color:white}
+nav{justify-content:space-between;margin:20px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;min-width:0;border:1px solid #37474b;border-radius:10px;background:#172126;overflow:hidden}
+.image{display:block;aspect-ratio:1.73;overflow:hidden;background:#1c2c32}
+img{width:100%;height:100%;object-fit:cover;object-position:100% 100%;display:block}
+figcaption{padding:13px 16px 17px}
+.top{font-size:14px;font-weight:bold;margin-bottom:10px}
+b{font-variant-numeric:tabular-nums;font-size:22px}
+.track{background:#2e4044;height:9px;border-radius:10px;overflow:hidden}
+i{display:block;height:100%;background:#f7ac71}
+figure+figure i{background:#86e7d5}
+.muted{font-size:14px;color:#a8bbc1}
+.note{padding:14px 18px;margin-top:14px;border-left:3px solid #86e7d5;background:#172126}
+@media(max-width:690px){.grid{grid-template-columns:1fr}header{font-size:14px}.pick button{padding:9px 10px}.image{aspect-ratio:2.1}figcaption{padding:10px 12px}b{font-size:18px}}
+</style>
+<header><strong>ARDA</strong><div class="pick"><a href="../bridle/index.html">Վերալիցքավորում</a> · <a href="README.md">Ստուգումներ</a></div></header>
+<main>
+<h1>Զենքի առաջին ընտրությունը</h1>
+<p>Չորս զենքի պատկերը հիմա պատրաստվում է նախապես։ Ընտրիր զենքն ու թիմը՝ խաղից վերցված նույն դիրքն ու չափումները համեմատելու համար։</p>
+<nav>
+<div class="pick" role="group" aria-label="Զենք"><button data-slot="24">MP5-SD</button><button data-slot="26">UMP-45</button><button data-slot="30">Galil AR</button><button data-slot="25">Tec-9</button></div>
+<div class="pick" role="group" aria-label="Թիմ"><button data-team="cyan">◆ Cyan</button><button data-team="amber">▲ Amber</button></div>
+</nav>
+<div class="grid" aria-live="polite">
+<figure><a class="image"><img alt=""></a><figcaption><div class="top">Մինչև · 9f188f0<b></b></div><div class="track"><i></i></div></figcaption></figure>
+<figure><a class="image"><img alt=""></a><figcaption><div class="top">Հիմա · 26e9bd9<b></b></div><div class="track"><i></i></div></figcaption></figure>
+</div>
+<p class="muted">Սեղմիր պատկերը՝ ամբողջ կադրը բացելու համար։ Երկու գծերի սանդղակը 0–45 մվ է։</p>
+<div class="note"><div class="row"><span id="detail"></span><a id="model">Պտտել 3D մոդելը ↗</a></div>
+<p>Չափել ենք առաջին կադրի համար զենքի պատկերը պատրաստելու ժամանակը, երբ խաղն արդեն ավարտել է ֆոնային աշխատանքը։ Կոճակը սեղմելուց մինչև էկրանին երևալը լրացուցիչ ժամանակ է անցնում։</p>
+<p class="muted">Երկու թիմ, ութ ընտրություն։ Բոլոր ութ դեպքերում զենքի պատկերը պիքսել առ պիքսել համընկել է։ Նախապատրաստումն ավելի երկար է տևում։ Եթե այն դեռ չի ավարտվել, խաղն անմիջապես նկարում է ընտրված զենքը։</p></div>
+</main>
+<script>
+const cases=[{"slot":24,"team":"cyan","image":"cyan-mp5-sd.webp","us":[40500,100]},{"slot":26,"team":"cyan","image":"cyan-ump-45.webp","us":[34900,100]},{"slot":30,"team":"cyan","image":"cyan-galil-ar.webp","us":[25500,0]},{"slot":25,"team":"cyan","image":"cyan-tec-9.webp","us":[12700,0]},{"slot":24,"team":"amber","image":"amber-mp5-sd.webp","us":[39400,0]},{"slot":26,"team":"amber","image":"amber-ump-45.webp","us":[31100,0]},{"slot":30,"team":"amber","image":"amber-galil-ar.webp","us":[31400,0]},{"slot":25,"team":"amber","image":"amber-tec-9.webp","us":[12600,0]}];
+let slot=24,team='cyan';
+function show(){
+  const current=cases.find(c=>c.slot===slot&&c.team===team);
+  const weapon=document.querySelector('[data-slot="'+slot+'"]').textContent;
+  for(const button of document.querySelectorAll('button')){
+    button.setAttribute('aria-pressed',String(button.dataset.team===team||Number(button.dataset.slot)===slot));
+  }
+  document.querySelectorAll('figure').forEach((card,i)=>{
+    const us=current.us[i],side=i?'after':'before',src='swap-'+side+'/'+current.image;
+    card.querySelector('a').href=src;
+    const img=card.querySelector('img');
+    img.src=src;img.alt=weapon+' · '+team+(i?' · հիմա':' · մինչև');
+    card.querySelector('b').textContent=(us?(us/1000).toFixed(1):'< 0.1')+' մվ';
+    card.querySelector('i').style.width=us/450+'%';
+  });
+  document.getElementById('detail').textContent=weapon+' · '+team+' · Switchyard';
+  document.getElementById('model').href='../remainder/index.html#'+slot;
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{
+  if(b.dataset.slot)slot=Number(b.dataset.slot);else team=b.dataset.team;
+  show();
+};
+show();
+</script></html>
