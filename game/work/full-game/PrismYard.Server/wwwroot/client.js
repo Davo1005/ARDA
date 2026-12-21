@@ -2863,6 +2863,11 @@ manual.addEventListener("close",()=>{
   }
   manualOpener=null;
 });
+// Losing the tab moves focus to Resume while Fire can still be held.
+// A repeated Space or Enter must not activate the newly focused button.
+element("resume").addEventListener("keydown",event=>{
+  if(event.repeat && (event.key===" " || event.key==="Enter"))event.preventDefault();
+});
 element("resume").addEventListener("click",resumeControls);
 window.addEventListener("blur",()=>{
   replayKeysDown.clear();
