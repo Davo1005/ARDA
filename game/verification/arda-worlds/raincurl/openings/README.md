@@ -28,6 +28,22 @@ These separate fixtures resolve actual room shots across both stances. They samp
 * [Breakwater](../../../../qa/BotNavigationChecks/BreakwaterRoomDamage.cs) had 2,040 damaging shots in 120,336 attempts including mixed crews and isolated pairs. All came from off-centre angles. A3 absorbed 672 and A8 absorbed 336.
 * [Rime Ferry](../../../../qa/inkferry_checks.cs) had zero hits in 167,424 spawn trials.
 
+## Testing an eastward move
+
+Keep the original start for now. A [private trial](offsets.json) moved Amber 3 east from (−1.5, 12) in disposable rooms. The first tested offset that cleared every centre hit was 398 mm. It introduced 216 new or transferred damage outcomes. For instance, Cyan 1 aiming at Amber 7 at the two leftmost regular offsets hit Amber 7. This fails the protection rule even with fewer total hits.
+
+| East, mm | Uniform centre hits | Focal hits | All damaging samples | New or transferred |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 24 | 432 | 1,176 | 0 |
+| 390 | 24 | 432 | 1,008 | 216 |
+| 397 | 12 | 216 | 780 | 216 |
+| 398 | 0 | 0 | 552 | 216 |
+| 450 | 0 | 0 | 480 | 216 |
+
+The [driver](../../../../qa/raincurl_offsets.py) makes a temporary copy of the room checker. Each of the 13 settings repeats 32,256 uniform and 720 focal samples. It verifies the actor is grounded at the requested coordinates. The absent case still removes Amber 3. The one-metre control still ends at (−0.5, 12). Each outcome compares the pose, sampled offset and actual victim with the zero-shift room. These are stationary rooms. The experiment does not measure movement after a spawn change. See also the [existing clearance constraint](../../bobbin/after-grounded-shielding.json) before changing cover.
+
+Run `python -I -B game/qa/raincurl_offsets.py .local-check/raincurl-live` with the Raincurl publication and the .NET 10 SDK. No running service is required.
+
 ## Repeat
 
 From the checkout root with the [release check dependencies](../checks/README.md#repeat), use fresh scratch storage. The Rosevault command returns 1 for the existing 456 centre hits across both sets of trials. The summary verifies the failure, rejects transferred damage and checks all paired outcomes.
