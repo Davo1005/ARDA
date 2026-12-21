@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Storyglass · 21 December 2026
+
+Keep the story choices, crew clues and movement controls visible together on short phones. Opening the journal gives the collection its own space. Each answer and lens still uses the authored camera. Keep the same indoor starting positions at Salt Archive and Reedline Conservatory and face the open door. Escape restores an expanded view first, including repeated visits. Leave native controls and nested dialogs in charge of their own keys.
+
+[The Armenian album](../game/verification/arda-worlds/storyglass/index.html) pairs all 35 opening stories and their 66 first answers, with separate sections for journals and entrances. [Testing](../game/verification/arda-worlds/storyglass/README.md) includes the third screen at the default lens. Rotation with the journal open on those later decisions is still due.
+
 ### Gatefold · 21 December 2026
 
 The CO accepted ENTRY-ROTATION and FROSTWHEEL-ENTRY with the CTO after exploration, art and QA checked the actual start positions. Shift only the two cameras that intersected collision bounds. The Frostwheel aid station and the Rime Ferry canal stay in place. Preserve the other 22 entry poses, scripted paths and team starts. On short touch screens, reuse each sector’s existing crew sign beside the entrance image. The [walking guide](../game/verification/arda-worlds/gatefold/index.html) traces three optional footpaths per sector using the game camera.

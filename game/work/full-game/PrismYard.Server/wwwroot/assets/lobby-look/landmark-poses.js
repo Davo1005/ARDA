@@ -9,6 +9,9 @@ const poses = new Map([
   ["prism-yard-stockholm", { x: 6.5, z: -4, yaw: 3.13 }],
   ["prism-yard-seoul", { x: -3.5, z: -23, yaw: 0 }],
   ["prism-yard-marrakesh", { x: -7.8, z: -25.6, yaw: 0.0634 }],
+  // From the existing indoor starts, face through the doorway into the yard.
+  ["prism-yard-salt-archive", { x: 0, z: -5, yaw: Math.PI / 2 }],
+  ["prism-yard-reedline-conservatory", { x: 0, z: -5, yaw: Math.atan2(-10, -4) }],
   ["prism-yard-rain-gardens", { x: -20, z: -3, yaw: Math.PI / 2 }],
   ["prism-yard-tideglass-works", { x: -6, z: -16, yaw: 0 }],
   ["prism-yard-kestrel-cableway", { x: -3, z: -23, yaw: 0 }],

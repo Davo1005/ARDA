@@ -330,6 +330,7 @@ function clearVisitPlaces() {
   inspectionPanel.removeAttribute("data-entrance");
   inspectionPanel.removeAttribute("data-atlas-arrival");
   inspectionPanel.removeAttribute("data-story-opening");
+  inspectionPanel.removeAttribute("data-story");
   inspectionPanel.removeAttribute("data-tug");
   inspectionPanel.removeAttribute("data-single-choice");
   for(const button of [visitPlace,sideVisit,frontlineVisit,...storyButtons,threadVisit,hallVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
@@ -520,6 +521,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       }
       const dial=progress?.departure?.destination;
       const opening=progress?.storyStep===0 && !progress.onTrail;
+      inspectionPanel.toggleAttribute("data-story",followingStory);
       inspectionPanel.toggleAttribute("data-story-opening",opening);
       inspectionPanel.toggleAttribute("data-tug",opening && world==="harbor");
       inspectionPanel.toggleAttribute("data-skiff",!!dial?.skiff);
@@ -1211,13 +1213,24 @@ for(const id of ["inspect-lobby","inspect-waiting"]){
   element(id).addEventListener("click",event=>openInspection(event.currentTarget));
 }
 element("inspect-close").addEventListener("click",()=>closeInspection());
+function dismissInspectionLayer() {
+  if(!inspectionPanel.classList.contains("expanded-view"))return journal.escape()||walkGuide.escape();
+  expandViewButton.click();
+  return true;
+}
 inspectionPanel.addEventListener("cancel",event=>{
   event.preventDefault();
-  if(inspectionPanel.classList.contains("expanded-view"))expandViewButton.click();
-  else if(!journal.escape()&&!walkGuide.escape())closeInspection();
+  if(!dismissInspectionLayer())closeInspection();
 });
 inspectionPanel.addEventListener("close",()=>{if(!inspectionPanel.open&&inspection)closeInspection()});
 inspectionPanel.addEventListener("keydown",event=>{
+  // Repeated native dialog cancellations can become non-cancelable.
+  // Leave nested dialogs, search fields and selects to their own Escape handling.
+  if(event.key==="Escape" && !event.defaultPrevented && !event.isComposing &&
+     event.target.closest("dialog")===inspectionPanel && !event.target.matches("input, select, textarea")){
+    if(event.repeat || dismissInspectionLayer())event.preventDefault();
+    return;
+  }
   if(event.code!=="KeyF" || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey ||
      !inspection?.ready || !event.target.matches("button, canvas"))return;
   event.preventDefault();

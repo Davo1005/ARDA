@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Մարդիկ և մեքենաները</title>
+<link rel="stylesheet" href="storyglass.css">
+<header>
+  <strong>ARDA <i>/</i> STORYGLASS</strong>
+  <nav aria-label="Բաժիններ">
+    <button data-set="0">Պատմություն</button>
+    <button data-set="1">Մատյան</button>
+    <button data-set="2">Մուտքեր</button>
+  </nav>
+</header>
+<main>
+  <aside>
+    <div class="meta"><span id="series"></span><output id="number"></output></div>
+    <h1 id="title"></h1>
+    <div class="strip">
+      <button id="prev" aria-label="Նախորդ տեսարանը">←</button>
+      <select aria-label="Ընտրել տեսարանը" id="frames"></select>
+      <button id="next" aria-label="Հաջորդ տեսարանը">→</button>
+    </div>
+    <div id="sectors" role="group" aria-label="Ընտրիր վայրի նշանը"></div>
+    <div class="measure">
+      <small>Հերթապահների հաղորդումը</small>
+      <p id="note"></p>
+    </div>
+  </aside>
+  <section id="story" aria-label="Պատմության ընտրություններ">
+    <div class="strip" id="branch-row">
+      <select id="branch" aria-label="Պատմություն"></select>
+      <button id="swap" aria-pressed="false">Մինչև</button>
+    </div>
+    <figure id="frame">
+      <img id="panel" width="568" height="320" alt="">
+      <figcaption id="launch"></figcaption>
+    </figure>
+    <div class="meta">
+      <span id="chapter"></span>
+      <output id="count"></output>
+    </div>
+    <p id="clue" aria-live="polite"></p>
+    <div id="actions" role="group" aria-labelledby="clue"></div>
+  </section>
+  <section id="doors" aria-label="Մուտքից դեպի դուռը" hidden>
+    <div id="buildings"></div>
+    <img id="door" alt="" width="960" height="540">
+    <div id="steps"></div>
+    <p id="direction" aria-live="polite"></p>
+  </section>
+  <section id="comparison" aria-label="Նախկին ու նոր տեսարանները" hidden>
+    <div id="controls">
+      <button data-mode="before">Մինչև</button>
+      <button data-mode="both">Երկուսը</button>
+      <button data-mode="after">Հետո</button>
+    </div>
+    <div id="pictures">
+      <figure><figcaption>01　 Մինչև</figcaption><img id="before" alt=""></figure>
+      <figure><figcaption>02　 Հետո</figcaption><img id="after" alt=""></figure>
+    </div>
+  </section>
+</main>
+<footer>ARDA &nbsp; / &nbsp; 35 պատմություն · 66 ընտրություն · 24 մատյան <a href="README.md">Ստուգման արդյունքները ↗</a></footer>
+<script src="scenes.js"></script>
+<script src="storyglass.js"></script>
+</html>

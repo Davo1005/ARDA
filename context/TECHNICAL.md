@@ -27,9 +27,17 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Storyglass checks · 21 December 2026
+
+The current local package is `.local-check/storyglass-r3`. Follow [START-HERE](START-HERE.md) on a fresh machine. From the repository root run `python -I -B game/qa/storyglass_smoke.py` with Python 3.10+ and repeat with `--url http://127.0.0.1:5081` after startup. [Release checks](../game/verification/arda-worlds/storyglass/README.md) separate the album, open-journal fixes and the final Escape handler. The clean start used 1,321 files from the index. Both local ports served 1,147 verified assets.
+
+The only runtime edits are `client.js`, `yard.css` and `assets/lobby-look/landmark-poses.js`. Clear `data-story` with the other visit flags. Preserve the dedicated layouts for the tug, skiff, imprint, jar and repair actions. On the third expanded visit Chrome sent a non-cancelable dialog event. The [keyboard replay](../game/qa/storyglass_escape.py) checks focus, clue, pose, held Escape and six answer cycles per story on two renderers. The [124 next decisions](../game/verification/arda-worlds/storyglass/checks/depth.json) produced identical records in Canvas and WebGL.
+
+All 24 map revisions and 144 atlas pictures stayed fixed. The two new bearings kept the original 72 path traces and all 22 guided walks. [Play checks](../game/verification/arda-worlds/storyglass/checks/README.md) include both teams, 384 starts, 150 cover positions, 2,368 fixed bot visits, 2,211,840 sight samples and all four saved sound combinations. Local median simulation time changed from 1,844.17 to 1,847.93 ms. Touch results use Chrome emulation.
+
 ### Gatefold checks · 21 December 2026
 
-The current local package is `.local-check/gatefold-r2`. On another machine use the [fresh checkout instructions](START-HERE.md). Run `python -I -B game/qa/gatefold_smoke.py` from the repository root, then repeat with `--url http://127.0.0.1:5081` after startup. These checks need only the Python standard library. [Detailed evidence](../game/verification/arda-worlds/gatefold/README.md) includes the offline guide, the 48 paired views and the local replays on 5080 and 5081.
+The Gatefold package was `.local-check/gatefold-r2`. On another machine use the [fresh checkout instructions](START-HERE.md). Run `python -I -B game/qa/gatefold_smoke.py` from the repository root, then repeat with `--url http://127.0.0.1:5081` after startup. These checks need only the Python standard library. [Detailed evidence](../game/verification/arda-worlds/gatefold/README.md) includes the offline guide, the 48 paired views and the local replays on 5080 and 5081.
 
 Only `yard.css` and `assets/lobby-look/landmark-poses.js` changed in the client. Enter through the lobby Explore button to use the new poses. The lobby illustration and tour poses still use their own cameras. No map revisions changed. The two standing positions now clear the aid station and canal by 825 mm and 1,475 mm after expanding each collision bound by 450 mm. The [path replay](../game/qa/gatefold_paths.mjs) covers 112,957 steps, separate from the 22 guided walks. Four pairs of local simulations took 1,848.08 and 1,870.73 ms at the median. The Chrome touch checks use emulation.
 
