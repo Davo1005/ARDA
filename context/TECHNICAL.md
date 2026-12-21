@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Firearm art · 21 December 2026
+
+[Gunmetal](../game/verification/arda-worlds/gunmetal/README.md) records player and internal server builds from `b485f705bfde`. The local ZIP retains the intro. The internal server omits it. Earlier distribution evidence remains pinned to the builds it tested. The 24 world revisions still match Safestop.
+
+The 17 firearm meshes live under `wwwroot/assets/arda/devices/bases`. Keep their slot, hand contact and finish IDs stable. `studio.js` shades the shared artwork for the shop, HUD and cached gloved view. `held-firearm.js` projects the muzzle together with the model. `loadout-view.js` applies motion and stores up to 20 views across the two display resolutions. After art changes, run `node game/qa/firearm_portraits.mjs --write`, then repeat without `--write` to verify the icons. [Compare the 17 shots](../game/verification/arda-worlds/gunmetal/index.html) offline. Run the browser test against a fresh extraction using the linked instructions.
+
 ### Carryover · 21 December 2026
 
 [Completed-match recovery and scope](../game/verification/arda-worlds/carryover/README.md) passed on isolated data. Run `python -I -B game/qa/carryover_verify.py` to verify the saved results. The game did not change. The shared QA launcher creates a fresh profile by default. Its explicit reuse option opens the complete copy inside the test work directory. The Ranked setup callback now supports either disposable registration or a fresh sign-in. Both paths ran in Chrome.

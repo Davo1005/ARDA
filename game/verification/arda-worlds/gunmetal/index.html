@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Զինանոց</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171c21;--warm:#f19852;--slate:#2b333a}
+body{margin:0;background:#14181c;color:#eff1ef;font:15px "Segoe UI",Arial,sans-serif}
+button,a{color:inherit;font:inherit}
+button{background:transparent;cursor:pointer;border:0}
+a{display:block;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:-3px}
+header{display:flex;align-items:center;gap:18px;border-bottom:1px solid #363c41;padding:16px 4vw}
+header b{font:900 24px Arial;letter-spacing:1px}
+header b:before{content:"";display:inline-block;background:var(--warm);transform:rotate(30deg);width:17px;height:18px;margin-right:12px}
+header span{font-weight:600;border-left:1px solid #555d62;padding-left:18px}
+small{font:600 13px Consolas,monospace;color:#aab1b7}
+header small{margin-left:auto}
+main{display:grid;grid-template-columns:232px minmax(0,1fr);gap:3vw;width:min(92vw,1500px);margin:26px auto}
+nav{overflow-y:auto;max-height:calc(100dvh - 123px);scrollbar-width:thin;scrollbar-color:#606871 transparent}
+nav button{display:flex;align-items:center;gap:14px;width:100%;padding:9px 12px;text-align:left;font-weight:600;border-left:3px solid transparent;border-bottom:1px solid #30353a}
+nav img{width:76px;height:41px;object-fit:contain;padding:1px 3px;border-radius:3px;background:#a5abaa}
+nav button[aria-pressed=true] img{background:transparent}
+nav button:hover{background:var(--slate)}
+nav button[aria-pressed=true]{color:#151b1e;background:#d1d4d1;border-left-color:var(--warm)}
+h1,h2{margin:0}
+h1{font:700 clamp(24px,3vw,41px) Arial;letter-spacing:-1px}
+h2{font-size:17px;font-weight:600}
+.title,.title div{display:flex;align-items:center;gap:14px}
+.title{justify-content:space-between;margin-bottom:15px}
+.title button{background:#272e34;border:1px solid #424a50;border-radius:4px;font:24px Arial;width:44px;height:38px}
+.title button:hover{color:var(--warm)}
+.hero{position:relative;background:radial-gradient(ellipse at 50% 30%,#e4e5e3,#a6afb1);border-radius:6px;overflow:hidden}
+.hero span{position:absolute;top:15px;left:18px;font:600 12px Consolas,monospace;letter-spacing:2px;color:#374148}
+.hero img{display:block;width:94%;height:clamp(240px,37vh,435px);object-fit:contain;margin:18px auto;filter:drop-shadow(2px 9px 5px #29323e47)}
+.label{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}
+#zoom{font-size:13px;background:#273035;border:1px solid #424d53;border-radius:4px;padding:7px 15px}
+#zoom[aria-pressed=true]{color:#ffc699}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair a{position:relative;overflow:hidden;aspect-ratio:1310/600;border-radius:5px}
+.pair img{width:100%;display:block}
+.pair strong{position:absolute;left:12px;top:12px;font-size:13px;background:#11161bea;padding:5px 12px;border-radius:3px}
+.pair a:last-child strong{color:#171c21;background:#ffb779}
+.pair.close a{aspect-ratio:1.94}
+.pair.close img{position:absolute;width:178%;right:0;bottom:0}
+@media(max-width:820px){
+ main{display:flex;flex-direction:column;gap:14px;margin:12px auto 24px}
+ nav{display:flex;overflow-x:auto;max-height:none}
+ nav button{flex:0 0 106px;flex-direction:column;font-size:12px;gap:4px;padding:6px 2px}
+ .hero span,header small{display:none}
+ .hero img{height:min(34vw,250px)}
+ .pair{grid-template-columns:1fr}
+ .label h2{font-size:14px}
+ .title{margin-bottom:10px}
+}
+</style>
+<header><b>ARDA</b><span>Զինանոց</span><small>21 DEC 2026</small></header>
+<main>
+<nav aria-label="Ընտրել զենքը"></nav>
+<section>
+<div class="title"><h1 aria-live="polite"></h1><div><small id="count"></small>
+<button id="prev" aria-label="Նախորդ զենքը">←</button><button id="next" aria-label="Հաջորդ զենքը">→</button></div></div>
+<a class="hero" href=""><img alt=""><span>ARDA / 01</span></a>
+<div class="label"><h2>Խաղացողի տեսանկյունից</h2><button id="zoom" aria-pressed="true">Ամբողջ կադրը</button></div>
+<div class="pair close">
+<a href=""><img alt=""><strong>Առաջ</strong></a>
+<a href=""><img alt=""><strong>Հիմա</strong></a>
+</div>
+</section>
+</main>
+<script>
+const arms=[[33,"AK-47"],[19,"M4A4"],[27,"AWP"],[22,"AUG"],[29,"FAMAS"],[30,"Galil AR"],[21,"XM1014"],
+  [24,"MP5-SD"],[32,"P90"],[28,"MP7"],[26,"UMP-45"],[34,"MAC-10"],[25,"Tec-9"],[18,"Five-SeveN"],
+  [23,"Desert Eagle"],[31,"P250"],[20,"R8 Revolver"]];
+const $=s=>document.querySelector(s);
+let index=0;
+const options=arms.map(([id,name],i)=>{
+  const button=document.createElement("button"),thumb=new Image();
+  thumb.src="models/"+id+".webp";thumb.alt="";
+  button.append(thumb,name);
+  button.onclick=()=>select(i);
+  $("nav").append(button);
+  return button;
+});
+function select(i) {
+  index=(i+arms.length)%arms.length;
+  const [id,name]=arms[index], number=String(index+1).padStart(2,"0");
+  $("h1").textContent=name;
+  $("#count").textContent=number+" / "+arms.length;
+  $(".hero span").textContent="ARDA / "+number;
+  options.forEach((button,j)=>button.setAttribute("aria-pressed",j===index));
+  options[index].scrollIntoView({block:"nearest",inline:"nearest"});
+  document.querySelectorAll("section a").forEach((link,j)=>{
+    link.href=["models","old","new"][j]+"/"+id+".webp";
+    const img=link.querySelector("img");
+    img.src=link.href;
+    img.alt=name+" · "+["Կողքից","Առաջ","Հիմա"][j];
+  });
+}
+$("#prev").onclick=()=>select(index-1);
+$("#next").onclick=()=>select(index+1);
+$("#zoom").onclick=function(){
+  const close=$(".pair").classList.toggle("close");
+  this.setAttribute("aria-pressed",close);
+  this.textContent=close?"Ամբողջ կադրը":"Խոշորացնել";
+};
+addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
+    e.preventDefault();select(index+(e.key==="ArrowRight"?1:-1));
+  }
+});
+select(0);
+</script>
+</html>
