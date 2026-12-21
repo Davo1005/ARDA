@@ -73,8 +73,9 @@ def join(browser,url,room,name,errors,size):
     skip(page)
     expect(page.locator('#world')).to_have_value(WORLD)
     page.locator('#player-name').fill(name)
-    page.locator('#room-code').fill(room)
+    # Lookup of an existing room hides the guest's size control.
     page.locator('#team-size').select_option('1')
+    page.locator('#room-code').fill(room)
     page.locator('#join').tap()
     if name=='Cloud':
         expect(page.locator('#inspect-waiting')).to_be_visible()

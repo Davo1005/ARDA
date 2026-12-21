@@ -170,11 +170,11 @@ def verify_pistol_mesh(name,old_base,old_finish,new_base,new_finish):
     assert tuple((part['faces'],part['vertices']) for part in parts)==expected[name]
 
 
-def verify_models(*, models=((22,'AUG',1374),(29,'FAMAS',1391)), baseline=previous):
+def verify_models(*, models=((22,'AUG',1374),(29,'FAMAS',1391)), baseline=previous, extra_pins=()):
     old=baseline('release')['changedFiles']
     pins=shared.read('release')['changedFiles']
-    assert old.keys()==pins.keys()
-    assert sorted(k for k in pins if old[k]!=pins[k])==sorted(shared.read('media')['recheck']['changedWebFiles'])
+    assert old.keys() | set(extra_pins)==pins.keys()
+    assert sorted(k for k in pins if old.get(k)!=pins[k])==sorted(shared.read('media')['recheck']['changedWebFiles'])
     art=shared.read('after/rifles')['art']
     before=shared.read('before/rifles')['art']
     assert set(art)==set(before)=={f'{kind}-{slot}' for kind in ('base','painted') for slot,_,_ in models}

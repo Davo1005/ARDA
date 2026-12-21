@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Occupied Coalclay and local WSS · 21 December 2026
 
-[Keyslot](../game/verification/arda-worlds/keyslot/README.md) is the current verified pair at `a4dd1a9ae992`. Use `--checkpoint keyslot` and `python -I -B game/qa/keyslot_check.py --port 5081`. Local archives are in `../ARDA-Verified-a4dd1a9/`. Ports 5080 and 5081 run the player build from `.local-check/detent-final/live`. Keep the current local profile. On a fresh machine use START-HERE.
+[Tumbler](../game/verification/arda-worlds/tumbler/README.md) is the current verified pair at `6f1d3865e62c`. Use `--checkpoint tumbler` and `python -I -B game/qa/tumbler_check.py --port 5081`. The local archives are in `../ARDA-Verified-6f1d386/`. Ports 5080 and 5081 run the extracted player build from `.local-check/tumbler-final/live`. Keep the local profile. Follow START-HERE for a new machine.
+
+The two P90 and XM1014 portraits use the updated mesh geometry. Switching focus invalidates the pending 80 ms touch fallback. Audio preference writes propagate through browser storage to other tabs on the same origin. Check the gain, active sources and both settings panels after a mute toggle. Seat returns suppress the start badge only on the first restored playing state. The tests include simultaneous reloads and delayed equipment changes.
+
+The previous [Keyslot pair](../game/verification/arda-worlds/keyslot/README.md) at `a4dd1a9ae992` supplies the comparison. Its extracted player directory on this machine is `.local-check/detent-final/player`.
 
 The server increments `equipSequence` only when the active slot changes and starts at zero on respawn. The client echoes `seenEquip` on Fire and Reload alongside slot and spawn. This distinguishes an old press when the same weapon is selected twice. Old clients can omit the counter and retain their earlier checks. Refresh them to get the new protection. The 3× and Reload buttons now share the short tap fallback. Check both the pointer events and actual state when testing on phones. A native click can be absent. Dragging either finger beyond 10 pixels cancels a selection.
 

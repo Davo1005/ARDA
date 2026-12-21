@@ -52,6 +52,7 @@ INIT = """()=>{
           e.stopImmediatePropagation();
           const start=performance.now();
           const copy=new MessageEvent('message',{data:e.data});
+          qa.lastHeldAt=start;
           qa.pending.push(()=>{
             qa.late.push({slot:qa.me.activeSlot,ms:Math.round(performance.now()-start)});
             this.dispatchEvent(copy);
@@ -250,7 +251,9 @@ def trial(actor,peer,slot,immediate,out,revision):
     wait(actor,'qa.photos.blade')
     wait(peer,'qa.peer.activeSlot===35')
     if immediate:
-        wait(actor,'qa.pending.length>0')
+        # The renderer might finish late under load. Measure the required
+        # half-second hold from the actual reply, independently of switching.
+        wait(actor,'qa.pending.length>0 && performance.now()-qa.lastHeldAt>=500')
         actor.evaluate('qa.deliver()')
         wait(actor,'qa.photos.lateBlade')
     actor.wait_for_timeout(350)
@@ -275,7 +278,10 @@ def trial(actor,peer,slot,immediate,out,revision):
     assert actor.evaluate('qa.me.pulseSequence')==peer.evaluate('qa.peer.pulseSequence')==seq
     assert report['firstEquipMs']>=0 and report['firstSplitMs']>=0
     assert report['minLag']>=DELAY-2
-    assert (report['rMs']<1000)==immediate
+    if immediate:
+        assert report['rMs']<DELAY and all(r['ms']>=500 for r in report['late'])
+    else:
+        assert report['rMs']>=1000
     expected=[(slot,[0]),(slot,[1,2,3]),(35,[4]),(slot,[0]),(slot,[1,2,3]),(slot,[0])]
     if [(d['slot'],d['ids']) for d in report['draws']]!=expected:
         # Capture only render diagnostics. Never persist room or seat credentials.

@@ -255,7 +255,7 @@ def effect_views():
 
 
 def release(port, *, predecessor='551e2f973db1e499022ab6807a1cd25fa2410e3f', models=('ak-47','m4a4'),
-            controls=('client.js','movement-stance.js','yard.css')):
+            controls=('client.js','movement-stance.js','yard.css'), expected_pins=62):
     player,server=read('player'),read('internal-server')
     release=read('release')
     assert release['previousCommit']==predecessor
@@ -280,7 +280,7 @@ def release(port, *, predecessor='551e2f973db1e499022ab6807a1cd25fa2410e3f', mod
     bases=[f'assets/arda/devices/bases/{name}.js' for name in models]
     assert sorted(media['recheck']['changedWebFiles'])==sorted(bases+icons+list(controls))
     pins=release['changedFiles']
-    assert len(pins)==62
+    assert len(pins)==expected_pins
     def get(path):
         with urlopen(f'http://127.0.0.1:{port}/'+path,timeout=10) as response:
             return response.read()
@@ -293,7 +293,7 @@ def release(port, *, predecessor='551e2f973db1e499022ab6807a1cd25fa2410e3f', mod
         assert sha256((checks.WEB/name).read_bytes()).hexdigest()==digest,name
         if port:
             assert sha256(get(name)).hexdigest()==digest,name
-    print('Verified both receipts, 24 map revisions and 62 pinned files.')
+    print(f'Verified both receipts, 24 map revisions and {expected_pins} pinned files.')
     return player,server
 
 
