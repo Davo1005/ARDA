@@ -1628,6 +1628,34 @@ dialog dd{margin:0;font-size:14px}
   }
 }
 
+#match:has(#round-actions:not([hidden])) #arena-view { touch-action: pan-y pinch-zoom; }
+#touch-scope {
+  min-width: 48px;
+  min-height: 44px;
+  touch-action: manipulation;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  color: #bfe9e5;
+  border-color: #608c92;
+}
+#touch-scope::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  vertical-align: -3px;
+  margin-right: 4px;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,
+              linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat;
+}
+#touch-scope[aria-pressed="true"] {
+  background: #8cddd4;
+  color: #102329;
+  border-color: #caf6ef;
+}
+
 /* Keep the whole canvas and the action row together on small screens.
    The player can still scroll down for help, chat and match history. */
 @media (max-width: 899px), (max-height: 600px) {
@@ -1714,7 +1742,7 @@ dialog dd{margin:0;font-size:14px}
     & .series-score .overline { font-size: 10px; }
     & .player-tag, & .pulse-status { bottom: 6px; padding: 4px 6px; font-size: 10px; }
     & .player-tag { left: 7px; gap: 6px; max-width: 65%; }
-    & .pulse-status { right: 7px; }
+    & .pulse-status { right: 7px; max-width: calc(35% - 20px); text-align: center; }
     & #stage { --rack-top: 54px; }
     & #stage:has(#series-score:not([hidden])) { --rack-top: 82px; }
     & #zone-hud {
@@ -1767,6 +1795,11 @@ dialog dd{margin:0;font-size:14px}
 @media (max-width: 650px) {
   #match:has(#round-actions:not([hidden])) {
     & #team-beacon { max-width: 82px; }
+    & #round-actions:has(#touch-scope:not([hidden])) {
+      & #team-beacon { max-width: 58px; }
+      & #use-device { min-width: 52px; }
+      & #reload-device { min-width: 0; font-size: 10px; }
+    }
     & #team-beacon::before { display: none; }
     & #round-actions button { padding: 3px 5px; font-size: 11px; }
     & .scoreboard { gap: 5px; padding-inline: 5px; }
@@ -1812,5 +1845,26 @@ dialog dd{margin:0;font-size:14px}
 @media (max-width: 499px) and (min-height: 730px) {
   #match:has(#round-actions:not([hidden])) #stage:has(#zone-hud:not([hidden])) #loadout[data-open="false"] {
     top: calc(var(--rack-top) + 105px);
+  }
+}
+
+/* Keep the closed rack out of the lens while leaving health and ammo in view. */
+@media (min-width: 500px) and (max-height: 600px), (min-width: 500px) and (max-width: 899px) {
+  #match #stage[data-scoped] #loadout[data-open="false"] {
+    width: clamp(144px, calc(50% - 50dvh + 16px), 260px);
+    & .loadout-current img { display: none; }
+    & .loadout-summary { gap: 3px; }
+    & .loadout-vitals div { flex-direction: column; align-items: center; padding: 0 2px; }
+  }
+}
+@media (max-width: 499px) {
+  #match #stage[data-scoped] #loadout[data-open="false"] {
+    top: auto;
+    bottom: var(--loadout-bottom);
+    grid-template-columns: auto minmax(0, 1fr);
+    & .loadout-current { display: none; }
+    & .loadout-summary { padding: 2px; }
+    & .loadout-vitals div { flex-direction: column; align-items: center; padding: 0 2px; }
+    & #practice-target-vitals { grid-column: 1 / -1; }
   }
 }

@@ -185,8 +185,12 @@ export function connectLoadout(canvas, equip, resume) {
     if (changedMode || wasPlaying !== playing || !lastPlayer || lastPlayer.id !== player?.id ||
         lastPlayer.spawnSequence !== player?.spawnSequence) {
       showOptions(!playing && !fixedWeapon);
-    } else if (playing && expanded && Math.hypot(player.x-lastPlayer.x,player.z-lastPlayer.z) > .001) {
-      closeAndResume();
+    } else if (playing && expanded) {
+      // Recoil can outlast the fire cooldown. Even the frame where
+      // feedback reaches zero still includes the last bit of push.
+      const recoil = player.feedback > 0 || lastPlayer.feedback > 0 ||
+        player.pulseSequence !== lastPlayer.pulseSequence;
+      if (!recoil && Math.hypot(player.x-lastPlayer.x, player.z-lastPlayer.z) > .001) closeAndResume();
     }
     lastPlayer = player;
     if (!device) {

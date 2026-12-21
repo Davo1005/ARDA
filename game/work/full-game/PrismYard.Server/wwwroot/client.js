@@ -32,6 +32,9 @@ import {stanceKeys, crouchHeld, sprintHeld} from "./movement-stance.js";
 
 const element=id=>document.getElementById(id);
 const canvas=element("arena-view"), manual=element("manual");
+const touchScope=element("touch-scope");
+const hasTouch=navigator.maxTouchPoints>0;
+let touchLook=null;
 const manualReturn=element("manual-return");
 let manualOpener=null;
 const form=element("join-form"), nameField=element("player-name"), roomField=element("room-code");
@@ -1793,6 +1796,7 @@ function send(packet) {
   socket.send(JSON.stringify({...packet,sequence,seenTimeMs}));
 }
 function clearControls() {
+  touchLook=null;
   trigger.release();
   keys.clear();
   if(identity&&snapshot?.phase==="playing")sendInput(true);
@@ -1908,6 +1912,7 @@ function updateReleasedHint(target) {
 }
 function setScope(active) {
   arena.scoped=active;
+  touchScope.setAttribute("aria-pressed",String(active));
   element("stage").toggleAttribute("data-scoped",active);
 }
 function releaseControls(moveFocus=true) {
@@ -2864,9 +2869,10 @@ reloadButton.id="reload-device";
 reloadButton.className=element("use-device").className;
 reloadButton.setAttribute("aria-keyshortcuts","R");
 reloadButton.hidden=true;
-element("use-device").after(reloadButton);
+touchScope.after(reloadButton);
 function updateReloadControl(player,phase){
   const ammo=player.longAmmo;
+  touchScope.hidden=!hasTouch || phase!=="playing" || player.activeSlot!==scopeSlot;
   reloadButton.hidden=phase!=="playing"||!isFirearm(player.activeSlot)||!ammo;
   const fire=element("use-device");
   const action=isFirearm(player.activeSlot)?"Fire":"Strike";
@@ -2891,6 +2897,20 @@ function activateHudAction(action) {
   action();
   resumeControls();
 }
+// Tapping an action must not blur the arena and drop an active scope
+// between pointerdown and click. Keyboard focus still releases controls.
+element("round-actions").addEventListener("mousedown",event=>{
+  if(event.button===0 && document.activeElement===canvas && !touchScope.hidden)event.preventDefault();
+});
+// The compact rack sits beside the lens. Finish the click before its
+// focus change restores the regular layout, otherwise the button moves.
+element("loadout-toggle").addEventListener("mousedown",event=>{
+  if(event.button===0 && arena.scoped)event.preventDefault();
+});
+touchScope.addEventListener("click",()=>{
+  if(touchScope.hidden || pauseStaleInput(performance.now()))return;
+  activateHudAction(()=>setScope(!arena.scoped));
+});
 element("use-device").addEventListener("click",()=>activateHudAction(useDevice));
 reloadButton.addEventListener("click",()=>activateHudAction(reloadLongCell));
 element("team-beacon").addEventListener("click",()=>activateHudAction(placeTeamBeacon));
@@ -2939,7 +2959,27 @@ function beginScope(event) {
 // Pointer down/up only bracket the first and last buttons. Mouse events
 // report each transition, so aiming and firing can end in either order.
 canvas.addEventListener("pointerdown",event=>{
-  if(event.pointerType!=="mouse")beginScope(event);
+  if(event.pointerType!=="touch"){
+    if(event.pointerType!=="mouse")beginScope(event);
+    return;
+  }
+  if(!event.isPrimary || snapshot?.phase!=="playing" || manual.open || postRoundShop.open ||
+     pauseStaleInput(performance.now()))return;
+  resumeControls();
+  canvas.setPointerCapture(event.pointerId);
+  touchLook={id:event.pointerId,x:event.clientX};
+});
+canvas.addEventListener("pointermove",event=>{
+  if(event.pointerId!==touchLook?.id || snapshot?.phase!=="playing" || pauseStaleInput(performance.now()))return;
+  const dx=event.clientX-touchLook.x;
+  touchLook.x=event.clientX;
+  // Match the horizontal projection so a short drag moves the same
+  // distance across the glass at either magnification.
+  const focal=Math.min(canvas.clientWidth*.77,canvas.clientHeight*1.25);
+  if(focal>0)yaw=wrapYaw(yaw+dx/(focal*(arena.scoped?3:1)));
+});
+canvas.addEventListener("lostpointercapture",event=>{
+  if(event.pointerId===touchLook?.id)touchLook=null;
 });
 window.addEventListener("pointerup",event=>{
   if(event.pointerType!=="mouse"&&event.button===2)setScope(false);
@@ -2958,7 +2998,7 @@ canvas.addEventListener("contextmenu",event=>{
   if(snapshot?.phase==="playing" && snapshot.players.find(player=>player.id===identity?.id)?.activeSlot===scopeSlot)event.preventDefault();
 });
 canvas.addEventListener("click",async event=>{
-  if(event.button!==0)return;
+  if(event.button!==0 || event.pointerType==="touch" || event.sourceCapabilities?.firesTouchEvents)return;
   if(snapshot?.phase!=="playing")return;
   if(document.pointerLockElement===canvas)return;
   resumeControls();
@@ -2987,8 +3027,10 @@ function deviceStatus(player, justUsed) {
     const ammo=player.longAmmo;
     if (ammo?.reloading) return "Reloading";
     if (justUsed) return player.lastLongUse?.outcome==="hit" ? "Hit" : "Fired";
-    if (ammo?.loaded===0) return ammo.reserve ? "Empty · R to reload" : "Empty";
-    return player.activeSlot===scopeSlot ? "AWP · Hold right mouse to scope" : "Ready";
+    if (ammo?.loaded===0) return ammo.reserve ? (hasTouch?"Tap reload":"Empty · R to reload") : "Empty";
+    if (player.activeSlot!==scopeSlot) return "Ready";
+    if (arena.scoped) return hasTouch?"3× · Drag":"AWP · 3×";
+    return hasTouch?"Tap 3×":"AWP · Hold right mouse to scope";
   }
   return justUsed ? "Strike" : "Knife ready";
 }

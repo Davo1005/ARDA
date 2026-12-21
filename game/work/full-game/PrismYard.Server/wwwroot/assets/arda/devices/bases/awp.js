@@ -2,9 +2,10 @@ import { grip, shape } from "./exterior.js";
 import { satin, shell, cylinder, blued, matte, rail, guard, paint, pin } from "./rifle-detail.js";
 
 const art=satin("awp",{
-  skinPanel:"#565e40", skinTrim:"#798064", skinFront:"#454936",
-  moss:"#414933", sage:"#8a9073", under:"#323828", lens:"#1c414e",
-  glass:"#123340", reflection:"#397686", glint:"#b7e5eb"
+  skinPanel:"#616947", skinTrim:"#878c6b", skinFront:"#464d39",
+  moss:"#414933", sage:"#94997d", under:"#303526", lens:"#195367",
+  glass:"#102937", reflection:"#488a96", glint:"#c7eff1",
+  steel:"#858e92", enamel:"#c9c7ae", twilight:"#365c78"
 });
 
 // The descending spine, isolated cheek rest and lower return form the stock's
@@ -47,8 +48,8 @@ for (const z of [16.9,18.91,20.92]) paint(art,2.8,[[z,5.5],[z+.58,5.5],[z+.82,6.
 // A short folded rest creates a second thin contour under the fore-end.
 shape(art,[[23.18,4.42],[26.2,4.36],[27,2.22],[25.3,1.59],[23.18,2.55]],4.3,"polymer");
 for(const x of [-1.4,1.4]) {
-  cylinder(art,1.97,[[24,.95],[27,.95],[27.3,.64],[39.34,.64],[39.7,.91],[41.26,.91]],blued,"seam",10,x);
-  cylinder(art,.52,[[25.63,.5],[35.5,.5],[35.89,.82],[37.4,.82]],matte,"seam",10,x);
+  cylinder(art,1.97,[[24,.95],[27,.95],[27.3,.64],[39.34,.64],[39.7,.91],[41.26,.91]],blued,"seam",8,x);
+  cylinder(art,.52,[[25.63,.5],[35.5,.5],[35.89,.82],[37.4,.82]],matte,"seam",8,x);
 }
 pin(art,25.5,2.3,.72,2.46);
 
@@ -77,24 +78,52 @@ cylinder(art,h,[[-18.95,3.13],[-18.32,3.44],[-13.63,3.44],[-11,2.06],[6.23,2.06]
   [11.7,4.02],[15.84,4.02],[16.21,3.74]],blued,"oxide",14);
 for(const [z,r,len] of [[-18.84,3.57,1.18],[-15.94,3.59,1.47],[-10.48,2.7,1.99],
   [-4.95,2.62,4.31],[3.17,2.7,2.04],[14.45,4.19,1.67]]) {
-  cylinder(art,h,[[z,r],[z+len,r]],matte,"graphite",12);
+  cylinder(art,h,[[z,r],[z+len,r]],matte,"graphite",z<0?16:12);
 }
 for(const z of [-17.21,-14.3,13.7])
   cylinder(art,h,[[z,z<0?3.5:4.13],[z+.24,z<0?3.5:4.13]],"bevel","oxide",12);
-shape(art,[[-4.71,23.15],[-4.39,25.98],[-.79,25.98],[-.51,23.15]],4.37,"graphite","metal");
-for(const y of [24.12,25.26])paint(art,2.24,[[-4.38,y],[-.82,y],[-.82,y+.23],[-4.38,y+.23]],"seam");
+// Split the cap into a recessed base, a fluted edge and a satin crown.
+// The near facets pick up alternating sky and shadow as the rifle tilts.
+const rings=[[23.25,1.93],[24.4,1.93],[24.69,2.38],[26,2.38],[26.29,2.09]];
+const {mesh}=art;
+const cap=rings.map(([y,r])=>Array.from({length:12},(_,i)=>{
+  const a=(i+.5)*Math.PI/6;
+  return mesh.vertices.push([r*Math.cos(a)*.008,y*.008,(-2.6+r*Math.sin(a))*.008])-1;
+}));
+for(let i=0;i<12;i++){
+  const j=(i+1)%12;
+  const bands=["inset","seam",i%2?"metal":"polymer","bevel"];
+  bands.forEach((material,k)=>mesh.faces.push({
+    material,indices:[cap[k][i],cap[k+1][i],cap[k+1][j],cap[k][j]]
+  }));
+}
+mesh.faces.push({material:"graphite",indices:[...cap.at(-1)].reverse()});
+for(const [z,y] of [[-9.46,17.5],[4.2,17.5]]){
+  paint(art,1.96,[[z-.59,y],[z+.59,y],[z+.59,y+.3],[z-.59,y+.3]],"steel");
+}
+for(let i=0;i<5;i++){
+  const z=-3.86+i*.61;
+  paint(art,2.03,[[z,23.41],[z+.19,23.41],[z+.19,i===2?24.27:23.91],[z,i===2?24.27:23.91]],"enamel",[-1]);
+}
 pin(art,-2.6,h,1.99,2.76);
 for(const [z,r,d] of [[-18.94,2.83,-1],[16.2,3.44,1]]) {
   for(const [i,[s,m]] of [[1,"seam"],[.88,"bevel"],[.8,"recess"],[.71,"lens"],[.56,"glass"]].entries()) {
     const edge=z+i*d*.052;
-    cylinder(art,h,[[edge-.026,r*s],[edge+.026,r*s]],"oxide",m,12);
+    cylinder(art,h,[[edge-.026,r*s],[edge+.026,r*s]],"oxide",m,d<0?14:10);
   }
   const spec=z+.28*d;
-  cylinder(art,h+.65,[[spec-.04,.41],[spec+.04,.41]],"reflection","reflection",8,-.83);
-  cylinder(art,h+.88,[[spec-.1,.229],[spec+.1,.229]],"glint","glint",8,-.73);
+  // Reflected sky across the coated glass. A dark lower crescent remains
+  // visible even when the lens is only a few pixels across in first person.
+  function reflection(material,depth,points) {
+    const indices=points.map(([x,y])=>mesh.vertices.push([x*r*.008,(h+y*r)*.008,(spec+d*depth)*.008])-1);
+    mesh.faces.push({material,indices:d<0?indices.reverse():indices});
+  }
+  reflection("twilight",.01,[[-.55,.01],[.45,-.29],[.54,.07],[.39,.36],[-.47,.23]]);
+  reflection("reflection",.02,[[-.53,.16],[.39,.09],[.34,.37],[.09,.51],[-.24,.47]]);
+  reflection("glint",.03,[[-.4,.29],[-.28,.26],[.04,.44],[-.21,.42]]);
 }
 // A reflected point on the objective and the stepped rear cap catch the sky.
-cylinder(art,h-.76,[[-19.31,.11],[-19.19,.11]],"glint","glint",8,.86);
+cylinder(art,h-.76,[[-19.31,.11],[-19.19,.11]],"glint","glint",6,.86);
 cylinder(art,11.65,[[-17.19,2.21],[-16.85,2.21]],"metal","bevel",12);
 cylinder(art,11.65,[[-17.29,1.91],[-17.14,1.91]],"graphite","inset",12);
 cylinder(art,11.65,[[-17.39,.91],[-17.25,.91]],"seam","metal",10);
