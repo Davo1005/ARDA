@@ -147,9 +147,12 @@ function finish(buffer,scale,side) {
   for(let y=0;y<height;y++) finishRow(y,buffer,data,near,mid,far,probes,side);
 }
 
-function finishRow(y,buffer,data,near,mid,far,probes,side) {
-  const {width,field,pixels,kinds,radius,margin}=buffer;
-  for(let x=0,i=y*width; x<width;x++,i++){
+function finishRow(row,buffer,data,near,mid,far,probes,side) {
+  const {width,field,pixels,kinds,radius,margin,originX,originY}=buffer;
+  // A cropped reload layer keeps the same material coordinates as the
+  // assembled weapon. Only the depth and color indices are local.
+  const y=row+originY, end=(row+1)*width;
+  for(let i=row*width,x=originX; i<end; i++,x++){
     if(!pixels[i]) continue;
     const at=i+margin;
     const d=field[at], kind=kinds[i], grain=noise(x,y);
@@ -195,7 +198,7 @@ function finishRow(y,buffer,data,near,mid,far,probes,side) {
   }
 }
 
-export function photograph(parts,project,width,height,scale,side=false) {
+export function photograph(parts,project,width,height,scale,side=false,originX=0,originY=0) {
   // Pad the depth field once. Out-of-range shadow and glint probes used
   // to return undefined. NaN preserves their comparisons at the boundary.
   const radius=Math.max(2,Math.round(.006*scale)), margin=width*radius*3;
@@ -204,7 +207,7 @@ export function photograph(parts,project,width,height,scale,side=false) {
   field.fill(NaN,margin+width*height);
   const depth=field.subarray(margin,margin+width*height).fill(Infinity);
   const buffer={width,height,pixels:new Uint32Array(width*height),
-    depth,field,margin,radius,kinds:new Uint8Array(width*height)};
+    depth,field,margin,radius,originX,originY,kinds:new Uint8Array(width*height)};
   for (const part of parts) raster(part.mesh,part.materials,project,side,buffer);
   finish(buffer,scale,side);
   return {width,height,pixels:new Uint8ClampedArray(buffer.pixels.buffer)};

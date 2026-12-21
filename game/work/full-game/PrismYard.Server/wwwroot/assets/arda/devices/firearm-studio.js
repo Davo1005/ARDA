@@ -22,7 +22,7 @@ export function firearmCamera(long,splitReload,scale) {
     return photograph(parts,p=>{
       const [x,y,d]=project(p);
       return [x-offsetX,y-offsetY,d];
-    },w,h,scale);
+    },w,h,scale,false,offsetX,offsetY);
   }
   return {left,top,width,height,project,render,layers};
 }
