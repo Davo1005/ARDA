@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · AWP · 3×</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#2e3a40;--card:#161e24;--blue:#83eff0;--old:#ffc081}
+body{margin:0;background:#0c1115;color:#f1f6fa;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1190px;padding:clamp(14px,3vw,44px);margin:auto}
+header,.row,footer,figcaption,.controls,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{font-size:14px;color:#afbbc6}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+header b{font:900 21px/1.2 monospace;letter-spacing:.15em;color:var(--blue)}
+header small{font:14px monospace}
+h1,h2{line-height:1.2;letter-spacing:-.025em;margin:26px 0 9px}
+h1{font-size:clamp(28px,3.8vw,44px)}
+h2{font-size:clamp(21px,2.5vw,29px)}
+p{margin:0 0 20px;max-width:84ch;color:#bdcbd2}
+a{color:var(--blue);text-underline-offset:4px}
+button,select{border:1px solid #44535d;border-radius:6px;padding:10px 14px;color:inherit;background:#1a252c;cursor:pointer;font:15px/1.4 system-ui;max-width:100%}
+button:hover,select:hover{background:#263c46}
+button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:#142a30}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.row{margin-bottom:14px}
+.controls,.actions{gap:8px;justify-content:flex-start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0;overflow:hidden;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+figcaption{padding:14px 18px;gap:6px}
+figcaption b{color:var(--blue);font-size:17px}
+figcaption span{font-size:15px;font-variant-numeric:tabular-nums}
+#old b{color:var(--old)}
+img{display:block;width:100%;height:auto}
+.pair img{aspect-ratio:1.43;object-fit:cover}
+main[data-state=resumed] .pair img{aspect-ratio:auto}
+figure a{display:block;background:#090b0d}
+.note{margin:14px 0;color:#a8b9c2;font-size:15px}
+section{border-top:1px solid var(--line);margin-top:30px}
+#swap{margin-top:14px}
+#swap figcaption{justify-content:flex-start;gap:14px}
+#swap img{max-height:65vh;object-fit:contain}
+footer{border-top:1px solid var(--line);padding-top:20px;margin-top:32px}
+@media(max-width:640px){
+ header small{font-size:11px}
+ .pair{gap:8px}
+ figcaption{padding:10px}
+ figcaption b{font-size:15px}
+ figcaption span,.note{font-size:13px}
+ .pair img{aspect-ratio:1.04}
+ main[data-state=resumed] .pair{grid-template-columns:1fr}
+ button,select{font-size:14px;padding:9px}
+ .row{align-items:flex-start}
+ #swap figcaption{gap:4px}
+}
+</style>
+<main>
+<header><b>ARDA</b><small>AWP　 /　 SWITCHYARD　 /　 22.12.2026</small></header>
+<h1>Նշանառություն 3× խոշորացմամբ</h1>
+<p>Մկնիկը 60 պիքսել աջ շարժելիս տեսադաշտն այժմ երեք անգամ ավելի փոքր անկյունով է շրջվում։ Առանց խոշորացման մկնիկի ու սլաքների արագությունը մնացել է նույնը։</p>
+<div class="row">
+<div class="controls">
+<select id="side" aria-label="Թիմ"><option value="cyan">Երկնագույն</option><option value="amber">Սաթագույն</option></select>
+<select id="delay" aria-label="Հավելյալ ուշացում"><option value="0">Տեղական</option><option value="160">+160 մվ</option></select>
+</div>
+<div class="actions" id="moments" role="group" aria-label="Համեմատվող պահը">
+<button value="fresh">Կենտրոն</button>
+<button value="turn">60 px աջ</button>
+<button value="resumed">Վերադարձ</button>
+</div>
+</div>
+<div class="pair">
+<figure id="old"><figcaption><b>Մինչև</b><span></span></figcaption><a><img alt=""></a></figure>
+<figure id="new"><figcaption><b>Հետո</b><span></span></figcaption><a><img alt=""></a></figure>
+</div>
+<p class="note" id="hint" aria-live="polite"></p>
+<section>
+<h2>Զենք փոխելիս</h2>
+<p>Խաղացողը վերալիցքավորման ժամանակ անցնում է դանակին, ընտրում է UMP-45-ը, ապա անիվով վերադառնում է AWP-ին։ Նշանոցը բացվում է միայն աջ կոճակը նորից սեղմելիս։</p>
+<div class="actions" id="steps" role="group" aria-label="Զենքի փոփոխություն">
+<button value="zoom">Նշանառություն</button>
+<button value="reload">Վերալիցքավորում</button>
+<button value="knife">Դանակ</button>
+<button value="back">Կրկին AWP</button>
+<button value="fresh">Նորից նշանառել</button>
+</div>
+<figure id="swap">
+<a><img alt=""></a>
+<figcaption aria-live="polite"><b></b><span></span></figcaption>
+</figure>
+<p class="note">Կադրերը վերցված են երկու խաղացողով տեղական փորձարկումից։ Սեղմիր նկարի վրա ամբողջ կադրը տեսնելու համար։</p>
+</section>
+<footer><a href="README.md">Ստուգումների ամփոփում</a><a href="../relaykeys/index.html">17 հրազեն և 4 դանակ</a><span>ARDA　/　d4ffac6</span></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const state={moments:'turn',steps:'back'};
+const notes={
+  turn:'Մկնիկի նույն շարժումը երկու տարբերակում։ Համեմատիր պատկերի դիրքը կենտրոնական խաչի նկատմամբ։',
+  fresh:'Մկնիկը վերադարձել է ելակետին։ Երկու նշանոցն էլ պահպանում են նույն կենտրոնը։',
+  resumed:'Այլ ներդիրից խաղին վերադառնալիս 3× խոշորացումն անջատված է։'
+};
+const steps={
+  zoom:'AWP · 3× · 5 / 10',
+  reload:'AWP · 3× · 4 / 10',
+  knife:'Chroma Crescent · 1×',
+  back:'1× · 4 / 10',
+  fresh:'AWP · 3× · 4 / 10'
+};
+function show(id,path,caption,description){
+  const area=byId(id),pic=area.querySelector('img');
+  if(pic.getAttribute('src')!==path){
+    area.querySelector('a').href=pic.src=path;
+  }
+  pic.alt=description;
+  area.querySelector('span').textContent=caption;
+}
+function update(){
+  const team=byId('side').value,lag=byId('delay').value;
+  const key=team+'-'+lag+'-';
+  const mode=state.moments;
+  document.querySelector('main').dataset.state=mode;
+  for(const id in state){
+    for(const b of byId(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.value===state[id]));
+  }
+  const still=mode==='fresh'?'3× · 0 ռադ':'1× · AWP';
+  show('old','blur-start/'+key+mode+'.webp',mode==='turn'?'3× · 0.144 ռադ':still,'Նախորդ տարբերակ։ '+notes[mode]);
+  show('new','blur-end/'+key+mode+'.webp',mode==='turn'?'3× · 0.048 ռադ':still,'Թարմացված տարբերակ։ '+notes[mode]);
+  byId('hint').textContent=notes[mode];
+  const stance=(team==='cyan')!==(lag==='160')?'Արագ վազք':'Կքանստած';
+  const label=byId('steps').querySelector('[aria-pressed=true]').textContent;
+  byId('swap').querySelector('b').textContent=label;
+  show('swap','aim-end/'+key+state.steps+'.webp',steps[state.steps]+(['reload','knife','back'].includes(state.steps)?'　·　'+stance:''),label+' · '+steps[state.steps]);
+}
+for(const id in state){
+  for(const button of byId(id).querySelectorAll('button'))button.onclick=()=>{state[id]=button.value;update()};
+}
+document.addEventListener('change',update);
+update();
+</script>
+</html>

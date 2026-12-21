@@ -19,6 +19,7 @@ OBSERVE = """() => {
                 const packet=JSON.parse(event.data);
                 if(packet.type==='welcome') window.seat=packet.id;
                 if(packet.type!=='state'||packet.phase!=='playing') return;
+                window.teamSize=packet.roomConfig.teamSize;
                 window.me=packet.players.find(p=>p.id===window.seat);
                 window.other=packet.players.find(p=>p.id!==window.seat);
                 if(window.me) track.push([me.grounded,me.landingSequence,me.y]);
@@ -45,14 +46,19 @@ def run(browser,url,folder):
             page.locator('#arda-intro-skip').click()
         expect(page.locator('#world')).to_have_value('tokyo')
         page.locator('#player-name').fill(alias)
+        # The invitation hides the guest's setup controls after the room lookup.
+        if page==pages[0]:
+            page.locator('#team-size').select_option("1")
         page.locator('#room-code').fill(room)
-        page.locator('#team-size').select_option("1")
+        if page==pages[1]:
+            expect(page.locator('#arda-room-settings')).to_be_hidden()
         page.locator('#join').click()
         if page==pages[0]:
             expect(page.locator('#inspect-waiting')).to_be_visible()
     peer,page=pages
     wait(page,'me.activeSlot===19 && me.team!==other.team')
     wait(peer,'me.id!==other.id')
+    assert all(tab.evaluate('teamSize===1') for tab in pages)
     page.bring_to_front()
     canvas=page.locator('#arena-view')
     expect(canvas).to_be_visible()

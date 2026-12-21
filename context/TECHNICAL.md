@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Relay Keys](../game/verification/arda-worlds/relaykeys/README.md) is the current verified pair at `3472ff8c5161`. Use `--checkpoint relaykeys` and `python -I -B game/qa/relaykeys_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-3472ff8/` on the build machine. Ports 5080 and 5081 serve `.local-check/relaykeys/live`. Keep the profile. Follow START-HERE on a new computer.
+[Lens Return](../game/verification/arda-worlds/lensreturn/README.md) is the current verified pair at `d4ffac68db1a`. Use `--checkpoint lensreturn` and `python -I -B game/qa/lensreturn_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-d4ffac6/` on the build machine. Ports 5080 and 5081 serve `.local-check/lensreturn/live`. Keep the profile. Follow START-HERE on a new computer.
+
+[Compare AWP motion](../game/verification/arda-worlds/lensreturn/index.html). In `client.js`, `turnView` divides horizontal input by three only while the scope is active. The old touch calculation already scaled its input. Pointer lock and arrow keys now use the same rule. The renderer participates in map versioning. All 24 revisions stayed fixed by keeping the adjustment in the input handler.
+
+[Relay Keys](../game/verification/arda-worlds/relaykeys/README.md) was the previous verified pair at `3472ff8c5161`.
 
 [Compare the first-person views and input results](../game/verification/arda-worlds/relaykeys/index.html). Choosing with a number or with the wheel over the arena returns keyboard focus when the loadout owns it. Wheel events over the arena while controls are released no longer equip an item. Tab, Escape inside the picker, touch actions and the 180 ms wheel interval keep their prior behavior.
 
