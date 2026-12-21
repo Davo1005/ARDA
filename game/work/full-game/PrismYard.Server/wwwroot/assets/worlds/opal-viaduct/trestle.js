@@ -72,16 +72,38 @@ function splicePanels(m){
   }
 }
 
+// The survey crew pressed two pairs of washers into each torn plate.
+// The shaded lower lip and worn upper flats leave the original hex holes open.
+function vanPlate(m,position){
+  spliceFace(m,position,false);
+  const side=Math.sign(position([0,0])[2]);
+  const ring=panel(m,point=>{
+    const [x,y,z]=position(point);
+    return [x,y,z+side*.0006];
+  },side);
+  for(const hand of [-1,1])for(const centre of [.2765,.385]){
+    const x=hand*centre;
+    const edge=(w,h,t)=>[[x-w,.165-t],[x,.165-h],[x+w,.165-t],
+      [x+w,.165+t],[x,.165+h],[x-w,.165+t]];
+    const bore=edge(.031,.054,.031),lip=edge(.045,.066,.038);
+    const facets=[glass,black,glass,pin,chalk,"spBoot"];
+    for(let i=0;i<6;i++){
+      const next=(i+1)%6;
+      ring.patch(facets[i],[lip[i],lip[next],bore[next],bore[i]]);
+    }
+  }
+}
+
 function crew(m){
   for(const side of [-1,1]){
     const p=panel(m,([u,y,d])=>[.182-side*u,y,side*d],side);
     // The top marking follows the actual rake of the survey van glazing.
-    spliceFace(m,([u,v])=>{
+    vanPlate(m,([u,v])=>{
       const y=.715+v*.206;
       return [.214-side*u*.184,y,side*(.424-.033*(y-.55)/.291+.00040)];
-    },false);
+    });
     // The low copy remains visible when the guide crouches beside the door badge.
-    spliceFace(m,([u,v])=>[.025-side*u*.174,.435+v*.115,side*.43385],false);
+    vanPlate(m,([u,v])=>[.025-side*u*.174,.435+v*.115,side*.43385]);
     // Repeat the chart between the handle and the survey insignia.
     p.rect(black,0,.521,.446,.211,.087);
     for(const [x,y,u,v] of [[-.089,.538,-.063,.508],[-.063,.508,-.014,.508],

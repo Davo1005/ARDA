@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Rivetmark · two accounts of the crossing
+
+The AI projects a continuous blue joint. The crew's survey van shows two torn plates and a walking route. Keep [all sixteen holes](../game/verification/arda-worlds/rivetmark/README.md) open. Edge only the van copies and preserve the bootprints, pointer, scanner, tickets and arch path.
+
+Use the [desktop outpost rule](../game/verification/arda-worlds/rivetmark/layout/README.md) across the 24 worlds. Let the image take the space below the controls. Expanded mode and touch sizing retain their existing behaviour. Try the narrow and landscape studies separately across other stops before adopting either. Keep the Kiln screen in place. The private return removes every tested Cyan 7 reply at the earlier opening. The Water tug camera and Cinder ribbon remain private.
+
 ### Potsherd · the gardeners’ labels
 
 The AI marked the pollinating moth as a pest. Leave the existing blue dots, pollen trail and middle lamp legible. [Clay tags](../game/verification/arda-worlds/potsherd/README.md) give the three discarded reed pots a common seed stamp on both faces. They remain a false lead. In the Reeds story only, put Expand below the tags. The [comparison](../game/verification/arda-worlds/potsherd/layout/README.md) explains why moving the button for ordinary visits too would hide it on desktop.
