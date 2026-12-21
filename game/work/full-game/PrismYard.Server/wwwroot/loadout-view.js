@@ -257,8 +257,17 @@ export class HeldDeviceView {
   resizeLoadout(player,canvas,gunGameSlots) {
     if (canvas.width<=1 || canvas.height<=1) return;
     const scale=handScale(Math.min(canvas.width*.48,canvas.height*.76));
-    // While scoped, even the current weapon may have no visible sprite yet.
-    if (scale!==this.#loadoutScale) this.prepareLoadout(player,canvas,false,gunGameSlots);
+    if (scale===this.#loadoutScale) return;
+    // A scoped view skips frame(), but the old hand must still be available
+    // when zoom is released after rotating back.
+    this.#retainPreviousHand(player);
+    this.prepareLoadout(player,canvas,false,gunGameSlots);
+  }
+
+  #retainPreviousHand(player) {
+    if (this.#loadoutScale) {
+      retainHand(handKey(this.#loadoutScale,player.team,player.activeSlot,skinForPlayerDevice(player)));
+    }
   }
 
   prioritizeEquip(slot) {
@@ -443,9 +452,7 @@ export class HeldDeviceView {
     const unit = Math.min(width*.48,height*.76);
     // Protect the previous size before this draw can evict it. A quick
     // rotation back can reuse both the hand and its split reload layers.
-    if (this.#loadoutScale && handScale(unit)!==this.#loadoutScale) {
-      retainHand(handKey(this.#loadoutScale,player.team,player.activeSlot,skinForPlayerDevice(player)));
-    }
+    if (handScale(unit)!==this.#loadoutScale) this.#retainPreviousHand(player);
     const sprite = heldSprite(player, pose, directLight, unit);
     if (!sprite) return;
     const {surface,scale,left,top} = sprite;
