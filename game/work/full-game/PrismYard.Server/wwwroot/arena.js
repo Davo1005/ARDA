@@ -1,7 +1,7 @@
 import {dressSector,gradeSky,airborne,machineSignal} from "./assets/frontline-art.js";
 import { isFirearm, scopeSlot } from "./assets/loadout/ui/device-tiles.js";
 import {worldArt, SoftwareWorld, floorMaterialLookup, worldEffectFaces, longEmitterTip, catalogReleaseFaces} from "./world-renderer.js";
-import {DepotRenderer,worldTriangles} from "./depot-renderer.js";
+import {DepotRenderer,worldTriangles,trayInspection} from "./depot-renderer.js";
 import {HeldDeviceView} from "./loadout-view.js";
 import {hasHeldEmitterArt} from "./held-emitter-art.js";
 import {CatalogEffectView} from "./gear-look/mosaic-lunar/view.js";
@@ -202,11 +202,23 @@ export class ArenaView {
       this.canvas.dispatchEvent(new CustomEvent("prism:movement",{detail,bubbles:true}));
     });
   }
-  setArena(arena) {
+  releaseTray(){
+    if(!this.inspectTray)return;
+    this.inspectTray=false;
+    this.tray=null;
+    if(this.depot)this.depot.tray=null;
+    this.software=null;
+    this.ready=null;
+  }
+  setArena(arena,inspection=false) {
     const world=arena.world ?? "depot";
     const art=worldArt[world];
     if(!art)throw Error("Unknown arena world: "+world);
-    if(this.world===world && this.layout?.mapRevision===arena.mapRevision && this.ready)return this.ready;
+    const inspectTray=inspection && world==="seoul";
+    if(this.world===world && this.layout?.mapRevision===arena.mapRevision && this.ready &&
+        this.inspectTray===inspectTray)return this.ready;
+    this.releaseTray();
+    this.inspectTray=inspectTray;
     this.layout=arena;
     this.movement.reset();
     this.world=world;
@@ -226,14 +238,20 @@ export class ArenaView {
       // Sample paving before equipment and debris can mask the original ground.
       this.floorAt=floorMaterialLookup(scene,arena.walkSurfaces);
       scene=dressSector(scene,arena,this.floorAt.heightAt);
+      if(this.inspectTray && scene.joinedTrayScene)this.tray=trayInspection(scene,world);
       this.scene=scene;
       this.lightAt=createSceneLightLookup(scene);
       try{
-        if(this.depot)this.depot.setScene(scene,world);
-        else this.depot=new DepotRenderer(scene,world);
+        if(this.depot){
+          this.depot.tray=this.tray;
+          this.depot.setScene(scene,world);
+        }else this.depot=new DepotRenderer(scene,world,this.tray);
       }catch(error){this.depot=null;console.warn("Using software world renderer.",error);}
     }).catch(error=>{
-      if(this.layout===arena)this.ready=null;
+      if(this.layout===arena){
+        this.releaseTray();
+        this.ready=null;
+      }
       throw error;
     });
     return this.ready;
@@ -332,7 +350,7 @@ export class ArenaView {
       this.depot.smoothSmallScreens=this.smoothSmallScreens;
     }
     if(!this.depot?.draw(ctx,camera,visiblePlayers,yaw,now,focal,eye,faces,heightAt)){
-      this.software??=new SoftwareWorld(worldTriangles(this.scene,this.world));
+      this.software??=new SoftwareWorld(this.tray ? this.tray(this.scene) : worldTriangles(this.scene,this.world));
       this.software.draw(ctx,camera,visiblePlayers,yaw,now,focal,eye,faces,heightAt);
     }
     if(this.scene.frontline){

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Quaymark · the ferry crew’s marks
+
+Give the nursery crew a code they can still read with a tray on the hook. Bolt the [one- and two-line seals](../game/verification/arda-worlds/quaymark/marks/README.md) outside the guides. Repeat the pattern on the moving wood. Keep the three lamps, damped swing, empty and occupied retries, two loading orders and returns.
+
+Scope the [bowl geometry](../game/verification/arda-worlds/quaymark/glaze/README.md) to the current inspection. Leave the finished planter in combat. Release the buffers on close and measure the additional cost of reopening. The [receipt trial](../game/verification/arda-worlds/quaymark/receipt/README.md) remains separate.
+
 ### Seedrise · letting the player plant the bowl
 
 At [Glaze Circuit](../game/verification/arda-worlds/seedrise/story/README.md) the sorter discards a bowl that the growers reclaim. Keep the two jade inlays and the older foliage visible while the repair is complete. Reveal the five new leaves when the visitor sows the seeds. Combat and the ordinary museum views retain the finished planter. The game still changes viewpoints after sowing. The [offline comparison](../game/verification/arda-worlds/seedrise/index.html) lets visitors hold the viewpoint still.

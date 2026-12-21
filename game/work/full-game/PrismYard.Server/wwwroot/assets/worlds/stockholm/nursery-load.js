@@ -65,7 +65,9 @@ export function nurseryLoad(camera,eye,{active,player}){
     face([89,56,42],[[x-.46,y+.244,-41.46],[x+.46,y+.244,-41.46],
       [x+.46,y+.244,-41.69],[x-.46,y+.244,-41.69]]);
     for(const d of [-1,1])plate(rim,x+d*.315,y+.122,-41.43,.037,.192);
-    for(const u of flower?[0]:[-.077,.077])plate(foam,x+u,y+.104,-41.425,.068,.09);
+    // Repeat the frame code on a dark enamel strip between the tray straps.
+    plate(ink,x,y+.113,-41.427,.578,.193);
+    for(const u of flower?[0]:[-.207,.207])plate(foam,x+u,y+.113,-41.421,flower?.145:.13,.154);
     if(flower){
       sunflower(x-.194,y+.227,.461,.82);
       sunflower(x+.139,y+.227,.57,1.08);

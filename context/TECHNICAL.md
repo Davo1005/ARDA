@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Quaymark checks · 21 December 2026
+
+The current local package is `.local-check/quaymark-ready`. Use [START-HERE](START-HERE.md) on another computer. Shared renderer changes updated all 24 [revision identifiers](../game/verification/arda-worlds/quaymark/release.json). The one altered combat mesh is `rime-ferry`, from 892 to 918 faces. All 144 [atlas files](../game/verification/arda-worlds/quaymark/atlas.json) stayed fixed. The clean launch checked 1,319 inputs and 1,237 packaged web files. Both player ports matched the final preview across 1,145 HTTP assets.
+
+[The bowl](../game/verification/arda-worlds/quaymark/glaze/README.md) marks shoot faces by identity, omits their triangles from each material and updates the lighting of exposed vertices. Keep vertex order, normals, batch metadata, GPU recovery, software rendering and release on every exit. WebGL 800 median transition time fell from 194.4 to 17.5 ms. Reopening deliberately starts fresh. All 32 bowl cards and 198 trolley visits matched the [earlier controls](../game/verification/arda-worlds/quaymark/returns.json).
+
 ### Seedrise checks · 21 December 2026
 
-The current local package is `.local-check/sprout-live`. Use [START-HERE](START-HERE.md) on another computer. The [release](../game/verification/arda-worlds/seedrise/release.json) changes only `seed-trays.js`, `client.js` and `yard.css`. Glaze Circuit is `a2014da659bd`. All 144 [atlas pictures](../game/verification/arda-worlds/seedrise/atlas.json) stayed fixed. The clean launch used 1,319 inputs and matched 1,237 web files. Both game ports and the preview matched the server assembly, all 24 arena revisions and 1,145 HTTP assets.
+The Seedrise package was `.local-check/sprout-live`. Use [START-HERE](START-HERE.md) on another computer. The [release](../game/verification/arda-worlds/seedrise/release.json) changes only `seed-trays.js`, `client.js` and `yard.css`. Glaze Circuit is `a2014da659bd`. All 144 [atlas pictures](../game/verification/arda-worlds/seedrise/atlas.json) stayed fixed. The clean launch used 1,319 inputs and matched 1,237 web files. Both game ports and the preview matched the server assembly, all 24 arena revisions and 1,145 HTTP assets.
 
 The inspection client restores the ordinary scene on leaving the joined step, closing or failure. Exercise both the [bowl](../game/verification/arda-worlds/seedrise/views/README.md) and the [rescue trolley](../game/verification/arda-worlds/seedrise/cableway/README.md) after changing scene selection. All 814 combat meshes stayed fixed. The first callback interval at a bowl transition reached 195–199 ms median. [Preparing both geometries](../game/verification/arda-worlds/seedrise/README.md#drawing-times) before measurement brought it to 18.6 ms WebGL and 40.05 ms Canvas. The trial retained 16 MB of typed arrays and excluded preparation. The regular build still prepares the geometry at the transition.
 

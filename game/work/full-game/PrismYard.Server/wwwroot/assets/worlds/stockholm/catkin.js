@@ -71,7 +71,13 @@ export function loadingFrames(m,cx){
     const logo=panel(m,([u,v,d])=>[x-u*.758,1.876+v*.758,z+.107+d],1);
     sprout(logo);
     const p=panel(m,([u,y,d])=>[x-u,y,z+d],1);
-    ticks(p,s===1?1:2,0,2.301,.12,.152);
+    // Bolt the brass tag to the outside guide. Its inner edge stays
+    // beyond the swinging tray even when the sling takes up the load.
+    const tag=-s*.95;
+    part(iron,s*.735,2.301,-.053,.405,.174,.238);
+    part(brass,s*.95,2.301,.089,.716,.448,.086);
+    p.rect(ink,tag,2.301,.135,.66,.394);
+    for(const d of s===1?[0]:[-.19,.19])p.rect(snow,tag+d,2.301,.14,.16,.282);
     part(iron,0,1.136,.189,1.084,.114,.51);
     part(brass,0,1.136,.45,1.028,.055,.027);
     for(const u of [-.406,.406])part(wax,u,1.208,.44,.118,.172,.086);

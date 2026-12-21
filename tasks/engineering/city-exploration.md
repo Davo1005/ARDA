@@ -1511,6 +1511,12 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Quaymark · 21 December 2026
+
+**RIME-NOTCHES** and **GLAZE-SWITCH**. Both frame codes are visible through all [132 crane comparisons](../../game/verification/arda-worlds/quaymark/marks/README.md). The [public tour](../../game/verification/arda-worlds/quaymark/story/README.md) passed both orders, 32 retries and 24 immediate postcards. Its first clue names the marks beside the frames. [Load the ferry offline](../../game/verification/arda-worlds/quaymark/index.html).
+
+The [24-world checks](../../game/verification/arda-worlds/quaymark/checks/README.md) matched on 56 ferry routes, 76 patrol legs, both teams’ sight and 213,640 shot outcomes. The [bowl transition](../../game/verification/arda-worlds/quaymark/glaze/README.md) uses one geometry build for the inspection and a smaller copy for the repair. After restoration and close all six observed visits released both sets of data. Reopening still costs about 200–230 ms.
+
 ## Seedrise · 21 December 2026
 
 **GLAZE-SPROUT** and **DYER-JAR-JOURNAL**. At the [kiln](../../game/verification/arda-worlds/seedrise/story/README.md), the five new leaves now follow the sowing action in either collection order. The comparison covers 108 public visits and [36 fixed perspectives](../../game/verification/arda-worlds/seedrise/views/README.md). All 16 planted postcards matched. The [jar](../../game/verification/arda-worlds/seedrise/jar/README.md) now fits the open journal in 22 previously scrolling desktop cases. All 152 closed-journal views stayed fixed. [Compare 88 pairs](../../game/verification/arda-worlds/seedrise/index.html).
@@ -1970,8 +1976,8 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| RIME-NOTCHES | Environment art · Exploration · QA | Move the [frame marks](../../game/verification/arda-worlds/seedrise/ferry/README.md) clear of both trays. Test mounting points, moving cargo, two retries, unloading, signals and returns. Verify 1× and 2× contrast, both inputs, motion settings, combat and atlas. |
-| GLAZE-SWITCH | Rendering · QA | Reduce the [first frame delay](../../game/verification/arda-worlds/seedrise/README.md#drawing-times) when entering and leaving the repaired bowl. Measure cold loads, memory release on close, WebGL restoration and Canvas. Preserve all 36 pictures, same-click saves and the trolley. |
+| COIL-HOOKS | Environment art · Exploration · QA | Strengthen the [three umbrella handles](../../game/verification/arda-worlds/quaymark/receipt/README.md) on the receipt. Keep each curve connected at 288 × 136 in Canvas 1×, the three red canopies, wax V, folds, notch, feed and camera. Check both delivery routes, retry, two exits and atlas. |
+| GLAZE-REOPEN | Rendering · QA | Measure and reduce [repeat entry time](../../game/verification/arda-worlds/quaymark/glaze/README.md#opening-closing-and-recovery). Keep buffers collectible after close. Check world travel, failed loads, WebGL recovery, bare and grown shadows, first postcards and trolley returns. |
 | DYER-JAR-TOUCH | Exploration · QA | Recover [14 cropped views](../../game/verification/arda-worlds/seedrise/jar/README.md#touch-trial) at 1× with the journal open. Retain 2×, desktop, closed journal, movement, camera returns and filter state. |
 | GLAZE-FOOTER | Exploration · QA | Check the [single-choice footer trial](../../game/verification/arda-worlds/seedrise/story/README.md#desktop-footer-trial) across the other story panels. Retain the entire rim, both zooms, expanded views and immediate downloads. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |

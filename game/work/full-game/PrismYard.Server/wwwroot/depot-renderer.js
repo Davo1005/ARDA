@@ -12,7 +12,7 @@ const surfaces = [
 ];
 
 // Geometry is supplied in metres by the depot scene. Bake its static transforms once.
-export function worldTriangles(scene,world) {
+export function worldTriangles(scene,world,shoots) {
   const meshes = new Map(scene.meshes.map(mesh => [mesh.id, mesh]));
   const flatGroup = surfaces.length;
   const groups = Array.from({length: flatGroup+1}, () => []);
@@ -40,6 +40,7 @@ export function worldTriangles(scene,world) {
   const decalGroup=groups.length;
   const exposure=createSceneLightLookup(scene);
   const light = scene.lighting.direction;
+  const underShoots=shoots && shootShadow(scene,meshes,light);
   const channelValues=hex=>[1,3,5].map(start=>parseInt(hex.slice(start,start+2),16)/255);
   const sun=channelValues(scene.lighting.color);
   const ambient=channelValues(scene.lighting.ambient);
@@ -51,7 +52,9 @@ export function worldTriangles(scene,world) {
     const points = mesh.vertices.map(([x, y, z]) => [
       tx + c*x*sx + s*z*sz, ty + y*sy, tz - s*x*sx + c*z*sz
     ]);
-    for (const {indices, material, decal} of mesh.faces) {
+    const leaves=shoots && mesh.shootFaces;
+    for (const face of mesh.faces) {
+      const {indices, material, decal}=face;
       const a=points[indices[0]], b=points[indices[1]], d=points[indices[2]];
       const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2];
       const vx=d[0]-a[0], vy=d[1]-a[1], vz=d[2]-a[2];
@@ -66,6 +69,10 @@ export function worldTriangles(scene,world) {
       // Tiny fasteners and lettering keep their painted colour. Their physical
       // footprint cannot resolve an architectural grain repeat at walking scale.
       const group=finishes[assigned]?.inferred && normalLength<.12 ? flatGroup : assigned;
+      if(leaves?.has(face)){
+        const spans=shoots[group]??=[];
+        spans.push([groups[group].length/8,3*(indices.length-2)]);
+      }
       const color=[rgb>>16,(rgb>>8)&255,rgb&255].map((channel,i) =>
         channel*(group===glowGroup?1:world==="depot"?shade:.12+.65*ambient[i]+.36*diffuse*sun[i])/255);
       const finish=finishes[group];
@@ -80,7 +87,11 @@ export function worldTriangles(scene,world) {
           const u=horizontal || !side ? x : z;
           const v=horizontal ? z : -y;
           if(finish && !finish.inferred){
-            const visibility=.58+.42*exposure(x+normal[0]*.06,z+normal[2]*.06,y+normal[1]*.06);
+            const px=x+normal[0]*.06,pz=z+normal[2]*.06,py=y+normal[1]*.06;
+            const visibility=.58+.42*exposure(px,pz,py);
+            if(visibility<1 && underShoots?.(px,pz,py)){
+              (shoots.receivers[group]??=[]).push({at:groups[group].length/8,px,pz,py,color});
+            }
             groups[group].push(x,y,z,color[0]*visibility,color[1]*visibility,color[2]*visibility,u/metres,v/metres);
           }else groups[group].push(x,y,z,color[0],color[1],color[2],u/metres,v/metres);
           normals[group].push(normal[0],normal[1],normal[2]);
@@ -105,6 +116,70 @@ export function worldTriangles(scene,world) {
       radiusX:(right-left)/2,radiusZ:(far-near)/2};
   });
   return {data,batches,normalData,light,exposure,crewOutfit:scene.crewOutfit};
+}
+
+// Project the young leaves along the same rays as createSceneLightLookup. Only
+// shaded vertices under this patch can gain light when the shoots disappear.
+function shootShadow(scene,meshes,[dx,dy,dz]){
+  let left=Infinity,right=-Infinity,near=Infinity,far=-Infinity;
+  for(const {mesh,position:[x,y,z],scale:[sx,sy,sz],rotationY} of scene.instances){
+    const model=meshes.get(mesh);
+    if(!model.shootFaces)continue;
+    const c=Math.cos(rotationY),s=Math.sin(rotationY);
+    for(const face of model.shootFaces)for(const i of face.indices){
+      const [a,b,d]=model.vertices[i],h=y+sy*b;
+      const u=x+c*a*sx+s*d*sz-h*dx/dy,v=z-s*a*sx+c*d*sz-h*dz/dy;
+      left=Math.min(left,u);right=Math.max(right,u);
+      near=Math.min(near,v);far=Math.max(far,v);
+    }
+  }
+  return (x,z,h)=>{
+    const u=x-h*dx/dy,v=z-h*dz/dy;
+    return u>=left && u<=right && v>=near && v<=far;
+  };
+}
+
+// An inspection owns one baked world. For the repaired bowl, omit just the leaf
+// spans from each material and leave every other vertex in the original order.
+export function trayInspection(scene,world){
+  const shoots=[];
+  shoots.receivers=[];
+  let ordinary,joined,bare;
+  return current=>{
+    if(!ordinary)ordinary=worldTriangles(scene,world,shoots);
+    if(current===scene)return ordinary;
+    joined??=scene.joinedTrayScene();
+    if(current!==joined)return worldTriangles(current,world);
+    if(bare)return bare;
+    const omitted=shoots.flat().reduce((n,[,count])=>n+count,0);
+    if(!omitted)return bare=worldTriangles(joined,world);
+    const data=new Float32Array(ordinary.data.length-8*omitted);
+    const normalData=new Float32Array(ordinary.normalData.length-3*omitted);
+    const exposure=createSceneLightLookup(joined);
+    let cursor=0;
+    const batches=ordinary.batches.map((batch,index)=>{
+      const first=cursor;
+      let source=batch.first;
+      function copy(end){
+        data.set(ordinary.data.subarray(8*source,8*end),8*cursor);
+        normalData.set(ordinary.normalData.subarray(3*source,3*end),3*cursor);
+        cursor+=end-source;
+      }
+      for(const [start,count] of shoots[index]??[]){
+        copy(batch.first+start);
+        source=batch.first+start+count;
+      }
+      copy(batch.first+batch.count);
+      for(const {at,px,pz,py,color} of shoots.receivers[index]??[]){
+        let vertex=first+at;
+        for(const [start,count] of shoots[index]??[])if(start<at)vertex-=count;
+        const visibility=.58+.42*exposure(px,pz,py);
+        for(let k=0;k<3;k++)data[8*vertex+3+k]=color[k]*visibility;
+      }
+      return {...batch,first,count:cursor-first};
+    });
+    return bare={...ordinary,data,normalData,batches,exposure};
+  };
 }
 
 // Preserve triangle order for coplanar decals. Large materials can span several
@@ -308,7 +383,8 @@ function compositeGeometry(ctx,surface){
 }
 
 export class DepotRenderer {
-  constructor(scene,world) {
+  constructor(scene,world,tray) {
+    this.tray=tray;
     this.surface = document.createElement("canvas");
     const gl = this.surface.getContext("webgl", {alpha:true, antialias:true, premultipliedAlpha:true});
     if (!gl) throw Error("WebGL unavailable for depot geometry");
@@ -368,7 +444,7 @@ export class DepotRenderer {
     if(gl.isContextLost())return;
     for(const texture of this.worldTiles.values())gl.deleteTexture(texture);
     this.worldTiles.clear();
-    const geometry=worldTriangles(scene,world);
+    const geometry=this.tray ? this.tray(scene) : worldTriangles(scene,world);
     this.mechanics.exposure=geometry.exposure;
     this.mechanics.crewOutfit=geometry.crewOutfit;
     this.count=geometry.data.length/8;

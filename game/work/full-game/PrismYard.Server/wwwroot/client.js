@@ -340,6 +340,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   expandViewButton.hidden=true;
   clearMagnifier();
   current.restoreStoryScene?.();
+  inspectionArena?.releaseTray();
   current.exhibitSwitch?.close();
   previousCityButton.hidden=true;
   updateInspectionHeading();
@@ -415,7 +416,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const landmark=opener===lobbyInspect ? lobbyLandmarkPose(layout.mapId) : null;
     inspectionArena??=new ArenaView(inspectionView);
     configureScene(inspectionArena);
-    await inspectionArena.setArena(layout);
+    await inspectionArena.setArena(layout,true);
     if(request!==inspectionRequest)return;
     const displayPose=inspectionArena.scene?.exploreDisplayPose ?? {x:0,z:-8,yaw:0};
     const own=snapshot?.players.find(p=>p.id===identity?.id) ?? {
@@ -1159,6 +1160,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       expandViewButton.hidden=true;
       clearVisitPlaces();
       current.restoreStoryScene?.();
+      inspectionArena?.releaseTray();
       current.exhibitSwitch?.close();
       clearMagnifier();
       cancelAnimationFrame(current.frame);

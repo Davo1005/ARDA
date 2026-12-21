@@ -73,9 +73,15 @@ function shoots(p){
 
 function fitSeedTray(m,planted=true){
   vessel(m,3.25,1.45,.68,.878,true);
+  // The rack uses these colours too. Identify only the new leaves by face identity.
+  if(planted)Object.defineProperty(m,"shootFaces",{value:new Set()});
   for(const side of [-1,1]){
     const p=panel(m,([x,y,z])=>[x/3.25,y/1.45,side*z/1.2],side);
-    if(planted)shoots(p);
+    if(planted){
+      const first=m.faces.length;
+      shoots(p);
+      for(let i=first;i<m.faces.length;i++)m.shootFaces.add(m.faces[i]);
+    }
     for(const x of [.275,1.085]){
       p.rect("bronze",x,1.004,.497,.067,.247);
       for(const y of [.918,1.091])p.disk("ochre",x,y,.503,.016,6);
