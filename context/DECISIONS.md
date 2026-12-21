@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Presswell · the printers’ colour order
+
+[Ink Junction](../game/verification/arda-worlds/presswell/README.md) repeats the leaf, eye and sun in reading order on both sides of the van. Keep them consistent with the playable press. The new case and wheel detail sit inside existing cover. Keep the human print and AI mark visible together. The gold answer, retry, pull and proof sequence remain unchanged.
+
+For [small screens](../game/verification/arda-worlds/presswell/ink/README.md) give the three tins enough canvas width to separate real taps. Preserve the full canvas for the postcard even when the visible frame clips its sides. Let [the jar](../game/verification/arda-worlds/presswell/jar/README.md) gain height by regrouping its controls. Keep the close-up, exit state and saved audio choices. Test the wider 1× crop separately.
+
+The [Frostwheel colour study](../game/verification/arda-worlds/presswell/coats/README.md) only replaced coat colours inside the test browser. Try a shape clue next. The production mural still uses the original colours.
+
 ### Giltbarb · the dyers’ mark
 
 The [genuine jar](../game/verification/arda-worlds/giltbarb/story/README.md) has copper veins opposite two gold bands that meet the missing vane. Keep the gap open down to the stem. The AI copy remains smooth, the cart seal stays in place and both answers retain their exits. The [off-game comparison](../game/verification/arda-worlds/giltbarb/notch/README.md) fills a single vane in a browser test.

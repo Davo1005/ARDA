@@ -2,13 +2,14 @@ import lines from "../../frontlines.json" with {type:"json"};
 import {panel} from "../../depot/panel.js";
 import {box,mesh,strut} from "../../depot/geometry.js";
 
+const mint="pressMint";
 const iron="flIron", steel="flSteel", rim="flAluminium", wood="flTimber", soot="flRubber",
   teal="flGlazedDark", lamp="flGlow", ivory="flPlaster", copper="flCopper",
   paper="pressPaper", red="pressRed", gold="pressGold", spoke="pressBronze",
   ink="pressInk", alert="flLamp", bell="pressBell", throat="pressThroat";
 
 export const pressMaterials=Object.fromEntries(Object.entries({
-  [paper]:"#ffedbd",[red]:"#d54323",[gold]:"#ffbd38",[spoke]:"#c78b42",
+  [mint]:"#73f8d0",[paper]:"#ffedbd",[red]:"#d54323",[gold]:"#ffbd38",[spoke]:"#c78b42",
   bsQuill:"#eab044",bsBarb:"#ffebbf",bsSample:"#b4f8ec",bsPulse:"#f39a57",
   [ink]:"#172e37",[bell]:"#ce954e",[throat]:"#503426"
 }).map(([key,color])=>[key,{color}]));
@@ -52,13 +53,13 @@ export function broadsheetPosters(){
 
 // The hand-fed impression carries the diamond and wings from the three
 // shutters on the approach. The lower corner curls away from the platen.
-function impression(p,x){
+function impression(p,x,facing){
   const {patch,rect}=p;
   const card=(mat,z,...pairs)=>patch(mat,pairs.map(([u,v])=>[x+u,1.278+v,z]));
   card(paper,.556,[-.138,-.149],[.09,-.149],[.138,-.102],[.138,.171],[-.138,.171]);
   rect(gold,x-.125,1.286,.56,.025,.314);
-  rect(ink,x+.009,1.392,.56,.209,.023);
-  quill(p,x+.009,1.391,.5603,.195,.020);
+  rect(ink,x+.009,1.402,.56,.211,.052);
+  quill(p,x+.009,1.4,.562,.191,.061);
   for(const sign of [-1,1]){
     card(ink,.564,[0,.006],[.06*sign,.042],[.115*sign,.092],[.01*sign,.065]);
     card(teal,.566,[.008*sign,-.039],[.068*sign,-.009],[.1*sign,.038],[.008*sign,-.006]);
@@ -66,13 +67,71 @@ function impression(p,x){
   card(paper,.568,[0,.08],[.053,.028],[0,-.023],[-.053,.028]);
   card(red,.572,[0,.069],[.041,.028],[0,-.013],[-.041,.028]);
   card(ivory,.574,[.09,-.149],[.138,-.102],[.085,-.096]);
-  for(let i=0;i<2;i++)rect(ink,x-.003-.022*i,1.206-.027*i,.56,.189-.044*i,.012);
+  for(let i=0;i<2;i++)rect(ink,x-.019-.018*i,1.206-.027*i,.56,.149-.036*i,.012);
+  p.disk(lamp,x,1.306,.574,.021,10);
+  for(const [i,colour] of [mint,alert,lamp].entries()){
+    rect(colour,x-.03+(i-1)*facing*.048,1.15,.565,.036,.015);
+  }
 }
 
-function handPress(p){
+// Printed swatches on the van follow the same leaf, eye and sunrise order
+// as the courier's portable press, read from either side of the street.
+const keyX=.731,keyY=.727;
+function colourKey(p,facing){
+  const {rect,disk,brace,patch}=p;
+  const mid=keyX,y=keyY;
+  for(const s of [-1,1]){
+    rect(spoke,mid,y+s*.108,.558,.604,.012);
+    rect(steel,mid+s*.289,y,.56,.026,.224);
+    for(const v of [-.079,.079])disk(rim,mid+s*.289,y+v,.563,.008,6);
+  }
+  for(let i=0;i<3;i++){
+    const x=mid+(i-1)*facing*.177;
+    disk(soot,x,y-.006,.561,.087,12);
+    disk(spoke,x,y,.564,.083,12);
+    disk([mint,alert,lamp][i],x,y,.567,.075,12);
+    if(i===0){
+      const pt=(u,v)=>[x+u*facing,y+v,.571];
+      patch(ink,[pt(-.047,-.046),pt(-.041,.014),pt(.047,.048),pt(.029,-.022)]);
+      brace(mint,x-.047*facing,y-.046,x+.022*facing,y+.022,.011,.574);
+    }else if(i===1){
+      patch(ink,[[x-.069,y,.571],[x,y+.048,.571],[x+.069,y,.571],[x,y-.048,.571]]);
+      disk("flSignal",x,y,.574,.03,10);
+      disk(ink,x,y,.577,.018,8);
+    }else{
+      for(let j=0;j<10;j++){
+        const a=j*Math.PI/5,u=Math.cos(a),v=Math.sin(a);
+        brace(ink,x+.041*u,y+.041*v,x+.064*u,y+.064*v,.013,.571);
+      }
+      disk(ink,x,y,.571,.03,12);
+    }
+  }
+}
+
+// Polished facets on the flywheel catch the light from the arcade roof.
+function machineBrass(p,x,y){
+  for(let i=0;i<18;i++){
+    const angle=i*Math.PI/9;
+    const point=(r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a),.558];
+    const end=angle+Math.PI/9;
+    const finish=i>=3 && i<=7 ? "flSignal" : i>=12 && i<=14 ? gold : spoke;
+    p.patch(finish,[point(.194,angle),point(.206,angle),point(.206,end),point(.194,end)]);
+  }
+  for(let i=0;i<6;i++){
+    const a=i*Math.PI/3+.31,u=Math.cos(a),v=Math.sin(a);
+    p.brace(gold,x+.065*u,y+.065*v,x+.183*u,y+.183*v,.008,.546);
+    p.disk(i===3?lamp:gold,x+.202*u,y+.202*v,.56,.009,6);
+  }
+  p.disk(lamp,x,y,.565,.031,6);
+  p.disk(ink,x,y,.569,.018,6);
+  p.disk("flSignal",x-.156,y-.05,.577,.011,8);
+}
+
+function handPress(p,facing){
+  colourKey(p,facing);
   const {rect,brace,band,disk}=p;
   rect(ink,-.534,1.362,.506,1.194,.588);
-  quill(p,-.819,1.603,.5063,.47,.108);
+  quill(p,-.819,1.603,.508,.47,.108);
   for(const x of [-1.086,-.562,.024]){
     rect(wood,x,1.36,.516,.049,.583);
     rect(copper,x,1.539,.52,.05,.085);
@@ -92,6 +151,7 @@ function handPress(p){
   disk(soot,x,y,.563,.023,6);
   disk(gold,x-.156,y-.05,.565,.026);
   disk(wood,x-.156,y-.05,.576,.017);
+  machineBrass(p,x,y);
   for(const u of [-.455,-.09]){
     rect(steel,u,1.342,.535,.029,.47);
     rect(spoke,u,1.502,.539,.052,.13);
@@ -103,7 +163,7 @@ function handPress(p){
   for(let i=0;i<4;i++)rect(iron,-.27,1.514+.021*i,.55,.056,.011);
   brace(spoke,-.439,1.567,-.108,1.63,.016,.553);
   for(const u of [-.439,-.108])disk(wood,u,u<-.27?1.567:1.63,.557,.021,8);
-  impression(p,-.267);
+  impression(p,-.267,facing);
   rect(wood,-.529,1.078,.544,1.21,.074);
   quill(p,-.55,1.071,.5443,.74,.074);
   rect(copper,-.529,1.104,.554,1.21,.017);
@@ -138,7 +198,9 @@ function hijackedRelay(p){
 
 export function fitPressEquipment(truck,receiver){
   for(const s of [-1,1]){
-    handPress(panel(truck,([x,y,d])=>[x/2.75,y/1.85,s*d/1.2],s));
+    // Seat the case against the door between its latch and the side light.
+    box(truck,ink,keyX/2.75,keyY/1.85,s*.548/1.2,.606/2.75,.23/1.85,.014/1.2);
+    handPress(panel(truck,([x,y,d])=>[x/2.75,y/1.85,s*d/1.2],s),-s);
     hijackedRelay(panel(receiver,([x,y,d])=>[x/3.1,y/1.3,s*d/1.2],s));
   }
 }

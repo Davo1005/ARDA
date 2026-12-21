@@ -27,9 +27,17 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Presswell checks · 21 December 2026
+
+The current local package is `.local-check/presswell-live`. Use [START-HERE](START-HERE.md) on another computer. The [release record](../game/verification/arda-worlds/presswell/release.json) covers four production files and both local ports. Only the existing van mesh contributes to the Ink Junction revision `c3cab534b890`. Use [this atlas](../game/verification/arda-worlds/presswell/atlas.json) as the next baseline. The new Last edition WebP replaces one image. The clean build used 1,319 tracked inputs, matched 1,237 packaged assets and verified 1,145 HTTP files per port.
+
+The [QA guide](../game/verification/arda-worlds/presswell/README.md) covers 284 image pairs, the two entrance sequences and both releases. Paired local finish times changed by +0.05 ms on WebGL 800, 0.00 ms on narrow WebGL and +0.10 ms on Canvas. Three blended edge samples differed with unchanged silhouettes. The independent room clocks varied. The 64 matched schedules agreed. See [room and sight checks](../game/verification/arda-worlds/presswell/checks/README.md).
+
+The toolbar follows the current inspection state. Preserve the ink canvas minimum while keeping the handle clear of Expand. The 320 px print postcard captures the full 334 × 205 canvas. Compact jar controls apply only to the ordinary portrait touch view, 1×, up to 420 × 660 with the journal closed. Verify retry, restore, reopen and the 2× and expanded controls after any change.
+
 ### Giltbarb checks
 
-The current local package is `.local-check/giltbarb-inset-live`. Rebuild elsewhere from [START-HERE](START-HERE.md) and run the [portable check](../game/verification/arda-worlds/giltbarb/README.md#starting-elsewhere). Of the two [changed files](../game/verification/arda-worlds/giltbarb/release.json), only `assets/worlds/marrakesh/quill.js` contributes to the world revision. Dyer’s Cut moved to `97e4633fbb86`. Use the [Giltbarb atlas](../game/verification/arda-worlds/giltbarb/atlas.json) as the next baseline. All 144 pictures match Slingpost. Clean startup used 1,319 staged inputs and matched 1,237 packaged files. Each port served all 1,145 checked HTTP assets.
+The Giltbarb package was `.local-check/giltbarb-inset-live`. Rebuild elsewhere from [START-HERE](START-HERE.md) and run the [portable check](../game/verification/arda-worlds/giltbarb/README.md#starting-elsewhere). Of the two [changed files](../game/verification/arda-worlds/giltbarb/release.json), only `assets/worlds/marrakesh/quill.js` contributes to the world revision. Dyer’s Cut moved to `97e4633fbb86`. Use the [Giltbarb atlas](../game/verification/arda-worlds/giltbarb/atlas.json) as the next baseline. All 144 pictures match Slingpost. Clean startup used 1,319 staged inputs and matched 1,237 packaged files. Each port served all 1,145 checked HTTP assets.
 
 The [jar fit](../game/verification/arda-worlds/giltbarb/checks/README.md) covers all 253 vertices, including the mounting plate. Retain both slope breaks, the 1.8271 mm minimum lateral clearance and the open notch. Paired median changes were zero on this computer, with Canvas p95 at 20.8 ms. The final CSS adjustment at 416–421 px content width affects the skiff only. The game assembly matched the first package. Layout tests and both player routes ran on the final package. Touch was emulated in Chrome.
 

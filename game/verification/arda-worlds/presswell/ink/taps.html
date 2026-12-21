@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ներկի փորձ · Ink Junction</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdf7e9;color:#112d30;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:clamp(14px,4vw,46px)}
+a{color:#176456;font-weight:700}
+h1{font-size:clamp(26px,4vw,42px);margin:14px 0 0}
+p{max-width:810px;margin:10px 0 20px}
+fieldset,section,nav,header{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+fieldset{border:0;padding:0;margin:0}
+section{gap:18px}
+nav,header{justify-content:space-between}
+select,button{font:inherit;font-weight:bold;border:1px solid #235152;border-radius:8px;min-height:44px;padding:6px 12px;background:transparent;color:#14393b;cursor:pointer}
+button[aria-pressed=true]{background:#15504b;color:white}
+button:hover{outline:2px solid #bf7700}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+article{background:#113238;color:white;border-radius:14px;padding:14px;min-width:0}
+h2{margin:0;font-size:20px}
+output{color:#ffdc98;font-weight:700}
+figure{max-width:100%;margin:14px auto 0;position:relative}
+img{width:100%;display:block}
+i{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 2px #0009,inset 0 0 0 1px #000a;border-radius:50%;display:grid;place-items:center}
+i::after{content:"";width:4px;height:4px;background:white;box-shadow:0 0 0 1px #111;border-radius:50%}
+@media(max-width:720px){#pair{grid-template-columns:1fr}section{gap:10px}button,select{padding:6px 9px}}
+</style>
+<main>
+<nav><a href="../index.html">← ARDA · Ink Junction</a><a href="README.md">96 հպում ↗</a></nav>
+<h1>Կարմի՞ր, թե՞ ոսկեգույն</h1>
+<p>Հպման կետը տեղափոխիր կարմիր ներկի կենտրոնից 21 պիքսել աջ կամ ձախ։ Սպիտակ օղակը ցույց է տալիս նույն հպումը երկու տարբերակներում։ Համեմատիր՝ որ ներկն է ընտրել խաղը։</p>
+<section>
+<select id="size" aria-label="Էկրան"><option value="568">568 × 320</option><option value="320">320 × 568</option><option value="720">720 × 360</option><option value="390">390 × 844</option></select>
+<select id="view" aria-label="Դիտում"><option value="tray">Վահանակ</option><option value="full">Մեծ պատուհան</option></select>
+<select id="scale" aria-label="Խոշորացում"><option value="1">1×</option><option value="2">2×</option></select>
+<fieldset aria-label="Հպման կետ"><button value="-21">← 21</button><button value="0">Կենտրոն</button><button value="21">21 →</button></fieldset>
+</section>
+<div id="pair" aria-live="polite"></div>
+<p>Սրանք հարավային մուտքով խաղի ժամանակ Chrome-ում գրանցված հպումներն են։ Թիվը ներկերի կենտրոնների միջև հեռավորությունն է էկրանի սկզբնական չափով։</p>
+</main>
+<script>
+const shots={"568-tray-1":{"before":{"x":284,"y":283.351,"w":568,"h":320,"pitch":13.624,"inks":{"0":"red","21":"ready","-21":"mint"}},"after":{"x":395.5,"y":159.165,"w":568,"h":320,"pitch":44.059,"inks":{"0":"red","21":"red","-21":"red"}}},"568-tray-2":{"before":{"x":284,"y":291.906,"w":568,"h":320,"pitch":27.248,"inks":{"0":"red","21":"ready","-21":"mint"}},"after":{"x":395.5,"y":186.83,"w":568,"h":320,"pitch":88.118,"inks":{"0":"red","21":"red","-21":"red"}}},"568-full-1":{"before":{"x":284,"y":186.535,"w":568,"h":320,"pitch":43.851,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":284,"y":188.238,"w":568,"h":320,"pitch":45.767,"inks":{"0":"red","21":"red","-21":"red"}}},"568-full-2":{"before":{"x":284,"y":214.069,"w":568,"h":320,"pitch":87.703,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":284,"y":216.975,"w":568,"h":320,"pitch":91.535,"inks":{"0":"red","21":"red","-21":"red"}}},"320-tray-1":{"before":{"x":160,"y":395.018,"w":320,"h":568,"pitch":38.027,"inks":{"0":"red","21":"ready","-21":"mint"}},"after":{"x":160,"y":398.806,"w":320,"h":568,"pitch":44.059,"inks":{"0":"red","21":"red","-21":"red"}}},"320-tray-2":{"before":{"x":160,"y":418.896,"w":320,"h":568,"pitch":76.055,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":160,"y":426.471,"w":320,"h":568,"pitch":88.118,"inks":{"0":"red","21":"red","-21":"red"}}},"320-full-1":{"before":{"x":160,"y":308.36,"w":320,"h":568,"pitch":40.388,"inks":{"0":"red","21":"ready","-21":"mint"}},"after":{"x":160,"y":310.665,"w":320,"h":568,"pitch":44.059,"inks":{"0":"red","21":"red","-21":"red"}}},"320-full-2":{"before":{"x":160,"y":333.719,"w":320,"h":568,"pitch":80.775,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":160,"y":338.33,"w":320,"h":568,"pitch":88.118,"inks":{"0":"red","21":"red","-21":"red"}}},"720-tray-1":{"before":{"x":360,"y":234.248,"w":720,"h":360,"pitch":19.903,"inks":{"0":"red","21":"ready","-21":"mint"}},"after":{"x":520.5,"y":174.28,"w":720,"h":360,"pitch":45.237,"inks":{"0":"red","21":"red","-21":"red"}}},"720-tray-2":{"before":{"x":360,"y":246.745,"w":720,"h":360,"pitch":39.807,"inks":{"0":"red","21":"ready","-21":"mint"}},"after":{"x":520.5,"y":202.685,"w":720,"h":360,"pitch":90.475,"inks":{"0":"red","21":"red","-21":"red"}}},"720-full-1":{"before":{"x":360,"y":211.881,"w":720,"h":360,"pitch":52.366,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":360,"y":211.881,"w":720,"h":360,"pitch":52.366,"inks":{"0":"red","21":"red","-21":"red"}}},"720-full-2":{"before":{"x":360,"y":244.762,"w":720,"h":360,"pitch":104.733,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":360,"y":244.762,"w":720,"h":360,"pitch":104.733,"inks":{"0":"red","21":"red","-21":"red"}}},"390-tray-1":{"before":{"x":195,"y":536.891,"w":390,"h":844,"pitch":47.206,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":195,"y":536.891,"w":390,"h":844,"pitch":47.206,"inks":{"0":"red","21":"red","-21":"red"}}},"390-tray-2":{"before":{"x":195,"y":566.532,"w":390,"h":844,"pitch":94.413,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":195,"y":566.532,"w":390,"h":844,"pitch":94.413,"inks":{"0":"red","21":"red","-21":"red"}}},"390-full-1":{"before":{"x":195,"y":452.123,"w":390,"h":844,"pitch":49.567,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":195,"y":452.123,"w":390,"h":844,"pitch":49.567,"inks":{"0":"red","21":"red","-21":"red"}}},"390-full-2":{"before":{"x":195,"y":483.246,"w":390,"h":844,"pitch":99.133,"inks":{"0":"red","21":"red","-21":"red"}},"after":{"x":195,"y":483.246,"w":390,"h":844,"pitch":99.133,"inks":{"0":"red","21":"red","-21":"red"}}}};
+const buttons=document.querySelectorAll('button');
+const menus=document.querySelectorAll('select');
+const names={red:'Կարմիր',ready:'Ոսկեգույն',mint:'Կանաչ'};
+let dx='21';
+function show(){
+  const key=Array.from(menus,m=>m.value).join('-');
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.value===dx));
+  document.getElementById('pair').innerHTML=Object.entries(shots[key]).map(([side,v])=>{
+    const name=side==='before'?'Մինչև':'Հետո';
+    return '<article><header><h2>'+name+'</h2><output>'+names[v.inks[dx]]+'</output><span>'+v.pitch.toFixed(2)+' px</span></header>'+
+      '<figure style="width:'+v.w+'px"><img width="'+v.w+'" src="'+side+'-'+key+'.jpg" alt="'+name+' · '+names[v.inks[dx]]+'">'+
+      '<i style="left:'+(v.x+Number(dx))*100/v.w+'%;top:'+v.y*100/v.h+'%"></i></figure></article>';
+  }).join('');
+}
+menus.forEach(m=>m.onchange=show);
+buttons.forEach(b=>b.onclick=()=>{dx=b.value;show()});
+show();
+</script>
+</html>

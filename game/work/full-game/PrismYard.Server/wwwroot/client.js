@@ -335,6 +335,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   audio.environment.stop();
   setExpandedView(false);
   inspectionPanel.removeAttribute("data-skiff");
+  inspectionPanel.removeAttribute("data-imprint");
   gridButton.setAttribute("aria-pressed","false");
   expandViewButton.hidden=true;
   clearMagnifier();
@@ -494,7 +495,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       }
       const dial=progress?.departure?.destination;
       inspectionPanel.toggleAttribute("data-skiff",!!dial?.skiff);
+      inspectionPanel.toggleAttribute("data-imprint",!!dial?.imprint);
       inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback || (world==="reedline-conservatory" && followingStory && crew && dial?.name===crew.name)));
+      inspectionPanel.toggleAttribute("data-jar-frame",world==="marrakesh" && followingStory && dial?.name==="Jar carving");
       const seedChoices=dial?.survey && ["water","packets","harvest"].includes(dial.survey);
       const options=storyOptions(currentStory(progress),progress);
       storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!dial?.glaze ||

@@ -706,12 +706,12 @@ dialog dd{margin:0;font-size:14px}
   }
 }
 
-/* Deliver case. The middle case and signal need a 291 × 179 canvas for
-   44px spacing. Measure after safe-area padding and leave room for both
+/* Deliver case and Hand press share a side toolbar. The middle case
+   and signal need a 291 × 179 canvas for 44px spacing. Leave room for both
    status lines, movement controls and hint. Keep the full-width stack
    when the movement controls no longer fit beside the toolbar. */
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 512px) {
-  #inspect-panel[open][data-skiff].expanded-view {
+  #inspect-panel[open]:is([data-skiff],[data-imprint]).expanded-view {
     & #inspect-postcard { min-height: 44px; }
     &:has(#postcard-status:not(:empty)) {
       & .inspect-toolbar { margin-bottom: 2px; }
@@ -719,7 +719,7 @@ dialog dd{margin:0;font-size:14px}
       & #inspect-touch { margin-top: 3px; }
     }
   }
-  #inspect-panel[open][data-skiff]:not(.expanded-view):has(#field-journal[hidden]):has(#station-walk[hidden]) {
+  #inspect-panel[open]:is([data-skiff],[data-imprint]):not(.expanded-view):has(#field-journal[hidden]):has(#station-walk[hidden]) {
     container: skiff / size;
     @media (max-width: 520px) {
       width: calc(100% - 32px);
@@ -815,7 +815,7 @@ dialog dd{margin:0;font-size:14px}
       /* Clip the edges of the stand but preserve the aim points and spacing
          at both zooms. Leave 73px below centre for the magnified cases. */
       & .inspection-frame { overflow: hidden; }
-      & #inspect-view {
+      &:where([data-skiff]) #inspect-view {
         min-width: 291px;
         min-height: 179px;
         left: 50%;
@@ -840,7 +840,7 @@ dialog dd{margin:0;font-size:14px}
 
 /* Keep the postcard notice beside the toolbar on the shortest skiff views. */
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 512px) and (max-height: 340px) {
-  #inspect-panel[open][data-skiff].expanded-view {
+  #inspect-panel[open]:is([data-skiff],[data-imprint]).expanded-view {
     & .inspect-toolbar { margin-bottom: 2px; }
     & #inspect-touch { margin-top: 3px; }
     &:has(#postcard-status:not(:empty)) {
@@ -874,6 +874,29 @@ dialog dd{margin:0;font-size:14px}
   #inspect-touch span { display: none; }
 }
 
+/* A fourth toolbar row clips the bottom of the carved jar at 1x on short phones. */
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 420px) and (max-height: 660px) {
+  #inspect-panel[data-jar-frame]:not(.expanded-view):has(#inspect-magnify[aria-pressed="false"]):has(#field-journal[hidden]):has(#station-walk[hidden]) {
+    & .inspect-toolbar {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0,1fr));
+      gap: 3px 2px;
+      margin-bottom: 3px;
+      padding-bottom: 3px;
+    }
+    & .inspect-destination { grid-column: 1 / -1; }
+    & .inspect-toolbar > button { grid-column: span 4; }
+    & .inspect-toolbar button { white-space: normal; line-height: 1.15; padding: 2px; }
+    & :is(#inspect-scenic,#inspect-frontline,#inspect-magnify) { grid-column: span 3; }
+    & .story-actions { grid-column: span 6; gap: 2px; }
+    & .story-actions button { flex: 1; }
+    & #inspect-place { grid-column: span 5; }
+    & #journal-toggle { flex-wrap: wrap; gap: 2px; justify-content: center; }
+    & #inspect-touch { margin-top: 3px; }
+    & .inspect-toolbar:has(#journal-city-return:not([hidden])) > :is(#inspect-postcard,#journal-toggle,#journal-city-return,#inspect-close) { grid-column: span 3; }
+  }
+}
+
 @media (pointer: coarse) and (max-width: 420px) {
   .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage],#inspect-seed[data-stage]) {
     display:grid;
@@ -898,4 +921,26 @@ dialog dd{margin:0;font-size:14px}
      cap here shrinks the button a second time inside that grid area. */
   .inspect-toolbar:has(#inspect-kiln[data-stage]) > :is(#inspect-scenic,#inspect-frontline) { max-width:none; }
   .inspect-toolbar:has(#inspect-haul[data-stage],#inspect-signal[data-stage],#inspect-kiln[data-stage],#inspect-ferry[data-stage],#inspect-beacon[data-stage],#inspect-sun[data-stage],#inspect-tram[data-stage],#inspect-seed[data-stage]) > #inspect-magnify { grid-column:span 1; }
+}
+
+/* Ink Junction's wells are 516 mm apart. Keep a 44px pitch and the
+   brass handle in view on the smallest touch displays. */
+@media (pointer: coarse) {
+  #inspect-panel[open][data-imprint]:has(#field-journal[hidden]):has(#station-walk[hidden]) {
+    & .inspection-frame { overflow: hidden; }
+    & #inspect-view {
+      min-width: 336px;
+      min-height: 207px;
+      left: clamp(44%,100% - 142px,50%);
+      top: clamp(45%,100% - 78px,50%);
+      transform: translate(-50%,-50%);
+    }
+    /* Allow the magnified canvas to fit behind the controls when a
+       cutout or notice leaves under 263px wide or 163px high. */
+    &:has(#inspect-magnify[aria-pressed="true"]) #inspect-view {
+      min-width: min(336px,128%);
+      min-height: min(207px,127%);
+    }
+    &:not(.expanded-view) #inspect-expand { left: 6px; right: auto; }
+  }
 }
