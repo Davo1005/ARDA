@@ -2249,6 +2249,11 @@ function updatePhase(state,previousPhase) {
     if(!postRoundShop.open && !manual.open && !readingHistory && (sharing||previousPhase==="finished"||card.contains(document.activeElement)||document.activeElement===document.body))canvas.focus({preventScroll:true});
     card.hidden=true;
     restart.hidden=true;
+    // Returning from a scrolled lobby must not leave the scoreboard above
+    // the viewport. Do this once on entry, never while reading history.
+    if (!manual.open && !readingHistory && matchMedia("(max-width: 899px), (max-height: 600px)").matches) {
+      element("match").scrollIntoView({block:"start",behavior:"instant"});
+    }
     return;
   }
   card.hidden=false;

@@ -1627,3 +1627,78 @@ dialog dd{margin:0;font-size:14px}
     }
   }
 }
+
+/* Keep the whole canvas and the action row together on small screens.
+   The player can still scroll down for help, chat and match history. */
+@media (max-width: 899px), (max-height: 600px) {
+  #match:has(#round-actions:not([hidden])) {
+    padding-inline: 0;
+
+    & #stage { height: max(225px, calc(100dvh - 62px - env(safe-area-inset-bottom))); }
+    & .match-strip { padding: 6px 8px; flex-wrap: wrap; gap: 12px; }
+    & #round-actions {
+      display: flex;
+      order: -1;
+      flex: 1 0 100%;
+      gap: 5px;
+      justify-content: center;
+    }
+    & #round-actions button {
+      min-height: 48px;
+      padding: 4px 8px;
+      line-height: 1.2;
+      touch-action: manipulation;
+    }
+    & #use-device {
+      min-width: 64px;
+      color: #201814;
+      background: var(--orange);
+      border-color: #ffbb91;
+      font-weight: bold;
+    }
+    & #reload-device { flex: 1; max-width: 360px; }
+    & #team-beacon { max-width: 110px; }
+    & .hud { inset: 6px 7px auto; gap: 5px; align-items: start; }
+    & .hud-room { font-size: 10px; gap: 3px 6px; padding: 4px 7px; flex-wrap: wrap; }
+    & #room-settings-display { font-size: 10px; }
+    & .scoreboard { gap: 9px; padding: 4px 8px; font-size: 12px; }
+    & .scoreboard b, & #clock { font-size: 16px; }
+    & .scoreboard .overline { display: none; }
+    & #leave { padding: 4px 9px; min-height: 40px; }
+    & .player-tag, & .pulse-status { bottom: 6px; padding: 4px 6px; font-size: 10px; }
+    & .player-tag { left: 7px; gap: 6px; max-width: 65%; }
+    & .pulse-status { right: 7px; }
+    & #loadout { left: 7px; --loadout-bottom: 36px; }
+    & #loadout[data-open="true"] { z-index: 3; }
+    & #loadout[data-open="false"] { width: min(275px, 42%); }
+    & .loadout-current { overflow-wrap: anywhere; }
+    & .loadout-toggle { min-height: 36px; }
+    & .series-score { bottom: auto; top: 58px; font-size: 11px; gap: 4px; padding: 2px 6px; }
+    & #released { max-height: 76%; padding: 10px 14px; overflow: auto; z-index: 4; }
+  }
+}
+@media (max-width: 650px) {
+  #match:has(#round-actions:not([hidden])) {
+    & .hud-room { max-width: calc(100% - 94px); }
+    & .scoreboard { top: calc(100% + 5px); }
+    & #round-start { font-size: 11px; padding-block: 3px; }
+    & #loadout[data-open="false"] { width: min(275px, calc(100% - 14px)); }
+    & #loadout[data-open="true"] { max-height: calc(100% - 136px); }
+    & #loadout .loadout-toggle { padding-inline: 5px; }
+    & .series-score { top: 103px; }
+    & #team-beacon { max-width: 82px; }
+    & #team-beacon::before { display: none; }
+    & #round-actions button { padding: 3px 5px; font-size: 11px; }
+  }
+}
+@media (max-width: 650px) and (min-height: 560px) {
+  /* Put the closed rack above the sight, clear of the weapon at the hip. */
+  #match:has(#round-actions:not([hidden])) #loadout[data-open="false"] {
+    top: 146px;
+    bottom: auto;
+  }
+  #match:has(#zone-hud:not([hidden])) #loadout[data-open="false"] {
+    top: auto;
+    bottom: var(--loadout-bottom);
+  }
+}

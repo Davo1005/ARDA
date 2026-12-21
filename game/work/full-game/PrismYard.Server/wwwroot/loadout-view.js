@@ -226,6 +226,7 @@ export class HeldDeviceView {
   #pendingLaunch = null;
   #emptyAt = -Infinity;
   #ammoSampleAt = 0;
+  #poseRemaining = Infinity;
   #reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   constructor() {
@@ -326,6 +327,11 @@ export class HeldDeviceView {
     const authoritativeLong = isFirearm(player.activeSlot) && 'lastLongUse' in player;
     const reset = !last || last.id !== player.id || last.spawnSequence !== player.spawnSequence;
     this.#carry.observe(player,reset ? null : last,now);
+    const ammo = player.longAmmo, previousAmmo = last?.longAmmo;
+    const sameReload = !reset && ammo?.reloading && previousAmmo?.reloading &&
+      player.activeSlot === last.activeSlot && ammo.reloadStartedSequence === previousAmmo.reloadStartedSequence &&
+      ammo.reloadDurationMs === previousAmmo.reloadDurationMs;
+    if (!sameReload) this.#poseRemaining = Infinity;
     if (reset) {
       this.#movedAt = this.#pulsedAt = -Infinity;
       this.#emptyAt = this.#drawAt = -Infinity;
@@ -356,10 +362,8 @@ export class HeldDeviceView {
         this.#pulsedAt = now;
         this.#drawAt = -Infinity;
       }
-      const ammo = player.longAmmo, previousAmmo = last.longAmmo;
       this.#pulseSequence = Math.max(this.#pulseSequence, player.pulseSequence ?? 0);
-      if (ammo && (player.activeSlot !== last.activeSlot || ammo.reloadRemainingMs !== previousAmmo?.reloadRemainingMs ||
-          ammo.reloadStartedSequence !== previousAmmo?.reloadStartedSequence)) this.#ammoSampleAt = now;
+      if (ammo && (!sameReload || ammo.reloadRemainingMs !== previousAmmo.reloadRemainingMs)) this.#ammoSampleAt = now;
       if (player.activeSlot !== last.activeSlot) this.#emptySequence = ammo?.emptySequence ?? 0;
       if (isFirearm(player.activeSlot) && ammo?.emptySequence > this.#emptySequence) {
         this.#emptySequence = ammo.emptySequence;
@@ -369,6 +373,16 @@ export class HeldDeviceView {
     }
     this.#last = player;
     return authoritativeLong && !this.#reducedMotion.matches ? longUseOffset(now - this.#pulsedAt, player.activeSlot) : 0;
+  }
+
+  // Between packets the hand moves on the local clock. A delayed update for
+  // this reload may trail the last drawn pose. Hold there until it catches
+  // up, without advancing the magazine, the shot timer or any audio cue.
+  #poseElapsed(ammo,now) {
+    const elapsed = now-this.#ammoSampleAt;
+    if (!ammo?.reloading || !Number.isFinite(ammo.reloadRemainingMs)) return elapsed;
+    this.#poseRemaining = Math.min(this.#poseRemaining, Math.max(0, ammo.reloadRemainingMs-elapsed));
+    return ammo.reloadRemainingMs-this.#poseRemaining;
   }
 
   frame(ctx,player,now,directLight,longMotion) {
@@ -443,7 +457,7 @@ export class HeldDeviceView {
     const {surface,scale} = sprite, {width,height} = ctx.canvas;
     // An accepted shot retains the carry angle but cancels the equip pose.
     const hand = motion && (authoritativeLong
-      ? age > 0 && firearmHandPose(player.activeSlot, player.longAmmo, now-this.#ammoSampleAt,
+      ? age > 0 && firearmHandPose(player.activeSlot, player.longAmmo, this.#poseElapsed(player.longAmmo,now),
           now-this.#drawAt, now-this.#emptyAt)
       : expansionHandPose(player.deviceKey, player.expansionActionProgress));
     if (hand || frame.carryAngle) {
