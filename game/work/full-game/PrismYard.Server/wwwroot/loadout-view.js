@@ -286,6 +286,7 @@ export class HeldDeviceView {
     const sprite = heldSprite(player, pose, directLight, unit);
     if (!sprite) return;
     const {surface,scale,left,top} = sprite;
+    if (!this.#reducedMotion.matches) sprite.prepareReload?.();
     const age = Math.max(0,(now-this.#pulsedAt)/350);
     const kick = authoritativeLong ? longMotion :
       age < 1 ? Math.sin(age*Math.PI)*(1-age) : 0;

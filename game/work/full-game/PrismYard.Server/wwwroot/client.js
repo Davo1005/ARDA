@@ -2903,21 +2903,31 @@ function mouseRejected() {
   if(snapshot?.phase!=="playing")return;
   mouseUnavailable=true;updateControlHint();
 }
-canvas.addEventListener("pointerdown",event=>{
+function beginScope(event) {
   if(event.button!==2 || snapshot?.phase!=="playing" || manual.open || !element("released").hidden || pauseStaleInput(performance.now()))return;
   if(snapshot.players.find(player=>player.id===identity?.id)?.activeSlot!==scopeSlot)return;
   event.preventDefault();
   canvas.focus({preventScroll:true});
   setScope(true);
+}
+// Pointer down/up only bracket the first and last buttons. Mouse events
+// report each transition, so aiming and firing can end in either order.
+canvas.addEventListener("pointerdown",event=>{
+  if(event.pointerType!=="mouse")beginScope(event);
 });
-window.addEventListener("pointerup",event=>{if(event.button===2)setScope(false)});
+window.addEventListener("pointerup",event=>{
+  if(event.pointerType!=="mouse"&&event.button===2)setScope(false);
+});
 window.addEventListener("pointercancel",()=>{trigger.release("mouse");setScope(false)});
-// Mouse events also report a primary press while the scope button is held.
 canvas.addEventListener("mousedown",event=>{
+  if(event.button===2)beginScope(event);
   if(event.button===0&&document.pointerLockElement===canvas&&document.activeElement===canvas&&
     element("released").hidden)useDevice("mouse");
 });
-window.addEventListener("mouseup",event=>{if(event.button===0)trigger.release("mouse")});
+window.addEventListener("mouseup",event=>{
+  if(event.button===0)trigger.release("mouse");
+  if(event.button===2)setScope(false);
+});
 canvas.addEventListener("contextmenu",event=>{
   if(snapshot?.phase==="playing" && snapshot.players.find(player=>player.id===identity?.id)?.activeSlot===scopeSlot)event.preventDefault();
 });
