@@ -456,8 +456,16 @@ export class HeldDeviceView {
     const sprite = heldSprite(player, pose, directLight, unit);
     if (!sprite) return;
     const {surface,scale,left,top} = sprite;
-    if (sprite.prepareReload && !this.#reducedMotion.matches) sprite.prepareReload();
-    else clearQueuedReload();
+    if (sprite.prepareReload && !this.#reducedMotion.matches) {
+      sprite.prepareReload();
+      // A reload already in motion needs all three layers on its first
+      // rotated frame. Warm only an existing, matching hand at the other
+      // resolution. Avoid the extra canvases on low-memory devices.
+      if (player.longAmmo?.reloading && (globalThis.navigator?.deviceMemory ?? Infinity)>2) {
+        const key=handKey(scale===720 ? 512 : 720,player.team,player.activeSlot,skinForPlayerDevice(player));
+        handSprites.get(key)?.prepareReloadIfIdle?.();
+      }
+    } else clearQueuedReload();
     const age = Math.max(0,(now-this.#pulsedAt)/350);
     const kick = authoritativeLong ? longMotion :
       age < 1 ? Math.sin(age*Math.PI)*(1-age) : 0;

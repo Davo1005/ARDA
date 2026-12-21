@@ -18,6 +18,15 @@ function mapArtwork(key, ground) {
   };
 }
 
+// Assigning either canvas dimension resets its backing store, even when
+// unchanged. Shrink first so a portrait-to-landscape turn never allocates
+// a temporary buffer with the larger width AND the larger height.
+export function resizeSurface(canvas,width,height) {
+  if (canvas.height>height) canvas.height=height;
+  if (canvas.width!==width) canvas.width=width;
+  if (canvas.height<height) canvas.height=height;
+}
+
 export const worldArt={
   ...Object.fromEntries(Object.entries(cityCatalog).map(([key, city]) => [key, mapArtwork(key, city.ground)])),
   "kestrel-cableway": mapArtwork("kestrel-cableway", ["#b5aa95", "#978a75", "#716757"]),
@@ -806,7 +815,8 @@ export class SoftwareWorld {
   draw(ctx,player,players,yaw,now,focal,eye,effectFaces=[],heightAt) {
     const w=Math.min(640,ctx.canvas.width),h=Math.max(1,Math.round(ctx.canvas.height*w/ctx.canvas.width));
     if(this.w!==w||this.h!==h){
-      this.surface.width=this.w=w;this.surface.height=this.h=h;
+      resizeSurface(this.surface,w,h);
+      this.w=w;this.h=h;
       // Pack the two extra planes after the colour and depth of the main
       // image. Their screen footprint scales with the shorter viewport axis.
       const size=Math.max(1,Math.round(Math.min(w,h)/4));

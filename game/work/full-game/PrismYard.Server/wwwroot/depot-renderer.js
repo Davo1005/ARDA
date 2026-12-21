@@ -1,4 +1,4 @@
-import {actorInView,MechanicRenderer} from "./world-renderer.js";
+import {actorInView,MechanicRenderer,resizeSurface} from "./world-renderer.js";
 import {emitterGrainAxes} from "./remote-emitter.js";
 import {sceneSurfaces,createSceneLightLookup} from "./world-surfaces.js";
 import {WorldSunlight, sampleSunlight, shaderProgram} from "./world-sunlight.js";
@@ -632,8 +632,7 @@ export class DepotRenderer {
       ctx.drawImage(this.stillCanvas,0,0);
       return true;
     }
-    if(this.surface.width!==rasterWidth)this.surface.width=rasterWidth;
-    if(this.surface.height!==rasterHeight)this.surface.height=rasterHeight;
+    resizeSurface(this.surface,rasterWidth,rasterHeight);
     gl.viewport(0,0,rasterWidth,rasterHeight);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(this.uniforms.camera,player.x,eye,player.z);
@@ -723,8 +722,7 @@ export class DepotRenderer {
     this.stillReady=false;
     if(steady){
       this.stillCanvas??=document.createElement("canvas");
-      if(this.stillCanvas.width!==width)this.stillCanvas.width=width;
-      if(this.stillCanvas.height!==height)this.stillCanvas.height=height;
+      resizeSurface(this.stillCanvas,width,height);
       const layer=this.stillCanvas.getContext("2d");
       layer.globalCompositeOperation="copy";
       compositeGeometry(layer,this.surface);

@@ -93,6 +93,10 @@ export function heldFirearm(tool,slot,team,scale=720,prepared) {
       }
     };
     sprite.prepareReload=()=>prepare(job);
+    // Speculative work may use an idle worker, never the pending swap slot.
+    sprite.prepareReloadIfIdle=()=>{
+      if (worker && !active && !layers) prepare(job);
+    };
     sprite.retireReload=()=>retire(job);
     // An immediate reload or a missing worker still draws the correct
     // pose in this frame. A later worker reply cannot overwrite it.

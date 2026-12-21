@@ -1,6 +1,6 @@
 import {dressSector,gradeSky,airborne,machineSignal} from "./assets/frontline-art.js";
 import { isFirearm, scopeSlot } from "./assets/loadout/ui/device-tiles.js";
-import {worldArt, SoftwareWorld, floorMaterialLookup, worldEffectFaces, longEmitterTip, catalogReleaseFaces} from "./world-renderer.js";
+import {worldArt, resizeSurface, SoftwareWorld, floorMaterialLookup, worldEffectFaces, longEmitterTip, catalogReleaseFaces} from "./world-renderer.js";
 import {DepotRenderer,worldTriangles,trayInspection} from "./depot-renderer.js";
 import {HeldDeviceView} from "./loadout-view.js";
 import {hasHeldEmitterArt} from "./held-emitter-art.js";
@@ -272,7 +272,7 @@ export class ArenaView {
     // Bound the software projection cost on high-density monitors.
     const width=Math.min(1440,Math.max(1,Math.round(canvas.clientWidth)));
     const height=Math.max(1,Math.round(width*canvas.clientHeight/Math.max(1,canvas.clientWidth)));
-    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    resizeSurface(canvas,width,height);
     const scoped=active && this.scoped && player.activeSlot===scopeSlot;
     const horizon=height/2, baseFocal=Math.min(width*.77,height*1.25)*(scoped ? 3 : 1);
     const eye=eyeHeight(camera)-(!active && !this.exploreMagnified ? player.exploreEyeDrop??0 : 0);
