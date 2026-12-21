@@ -65,6 +65,9 @@ app.MapGet("/api/arena", (string? world, WorldCatalog catalog) =>
             zone = ZoneCatalog.ForWorld(layout.Key), relay = RelayCatalog.ForWorld(layout.Key)
         });
 });
-app.MapGet("/ws/{room}", GameConnection.HandleAsync);
-app.MapGet("/ws/queue/join", GameConnection.HandleQueueAsync);
+// Browsers use extended CONNECT when the secure connection negotiates HTTP/2.
+// Both transports enter the same WebSocket, origin and verified-session checks.
+string[] socketMethods = [HttpMethods.Get, HttpMethods.Connect];
+app.MapMethods("/ws/{room}", socketMethods, GameConnection.HandleAsync);
+app.MapMethods("/ws/queue/join", socketMethods, GameConnection.HandleQueueAsync);
 app.Run();
