@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Հինգերորդ գիրքը · ARDA</title>
+  <link rel="stylesheet" href="../quilltip/quilltip.css">
+  <link rel="stylesheet" href="hemline.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="README.md"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+    <path d="M1 5Q10 2 17 7Q24 2 33 5V30Q25 27 17 32Q9 27 1 30Z" fill="#ffda95"/>
+    <path d="M17 7Q24 2 33 5V30Q25 27 17 32Z" fill="#fff2ce"/>
+    <path d="M21 5L28 3V23L24 19L21 23Z" fill="#a93b44"/>
+    <path d="M24 6V17" stroke="#fff2ce" stroke-width="1.2" stroke-dasharray="2 1.2"/>
+  </svg>ARDA</a>
+  <nav aria-label="Բաժիններ">
+    <button data-page="signal">Էջանիշը</button>
+    <button data-page="play">Կապը</button>
+    <button data-page="mail">Որոնումը</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <p id="kicker"></p>
+  <h1 id="heading"></h1>
+  <p id="caption"></p>
+  <article id="cabinet">
+    <section class="settings">
+      <label>Կադր<select id="eye"></select></label>
+      <label>Էկրան<select id="mode"></select></label>
+      <label id="height">Դիրք և խոշորացում<select id="stance"></select></label>
+      <div id="quick" class="steppers">
+        <button data-pick="seam">Մոտիկից</button>
+        <button data-pick="stamp">Կնիքը</button>
+      </div>
+      <p id="context"></p>
+    </section>
+    <section class="photos">
+      <div id="photo">
+        <div id="window"><img id="after" alt="Տեսարանը թարմացումից հետո"><img id="before" alt="Տեսարանը թարմացումից առաջ"></div>
+        <span id="apron">Մինչև</span><span id="newLabel">Հետո</span><i id="boundary"></i>
+        <input id="divider" type="range" min="0" max="100" value="0" aria-label="Նկարների բաժանարար">
+      </div>
+      <div id="actions">
+        <div class="group"><button data-position="100">Մինչև</button><button data-position="50">Երկուսը</button><button data-position="0">Հետո</button></div>
+        <button id="zoom" aria-pressed="false">Մոտեցնել 3×</button>
+      </div>
+      <div class="facts" aria-live="polite">
+        <div><small id="firstLabel"></small><strong id="markers"></strong></div>
+        <div><small id="secondLabel"></small><strong id="pixels"></strong></div>
+        <div><small id="thirdLabel"></small><strong id="pulse"></strong></div>
+      </div>
+    </section>
+  </article>
+  <footer><a id="evidence" href="README.md">Բացել արդյունքները ↗</a><a href="http://127.0.0.1:5081/?world=cinder-library">Բացել Cinder Library-ն խաղում ↗</a></footer>
+</main>
+<script src="samples.js"></script>
+<script src="hemline.js"></script>
+</body>
+</html>

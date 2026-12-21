@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Hemline · a mark the index missed
+
+The binders marked the fifth volume with a stitched bookmark to help people find the transmission schedule. Keep the two faces of the field case legible from opposing approaches, with the fork and radio settings intact. The [1× visit](../game/verification/arda-worlds/hemline/story/README.md) shows all nine stitches. [The private Send view](../game/verification/arda-worlds/hemline/bearing/README.md) recovered them at 2× on five screens but also turned the normal view. Preserve the original survey, walking direction and manual turns while testing a narrower change.
+
+Ship the short touch layout at signs. The [landscape list](../game/verification/arda-worlds/hemline/landscape/README.md) scrolls independently. At the two [portrait detours](../game/verification/arda-worlds/hemline/pocket/README.md) the destinations keep their names and 44 px targets. The full story and cover controls have different space requirements. Test them separately.
+
 ### Rivetmark · two accounts of the crossing
 
 The AI projects a continuous blue joint. The crew's survey van shows two torn plates and a walking route. Keep [all sixteen holes](../game/verification/arda-worlds/rivetmark/README.md) open. Edge only the van copies and preserve the bootprints, pointer, scanner, tickets and arch path.

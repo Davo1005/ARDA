@@ -37,6 +37,17 @@ function schedule(p,x,y,z,r){
 function fieldCase(p){
   p.rect(ink,-.739,1.348,.52,1.107,.836);
   schedule(p,-.739,1.339,.537,.918);
+  // The binders folded the side of the ribbon back and sewed it in place.
+  const ribbon=(u,v,d)=>[-.739+u*.918,1.339+v*.918,.537+d];
+  const fold=(mat,d,pts)=>p.patch(mat,pts.map(([u,v])=>ribbon(u,v,d)));
+  fold("clOchre",.010,[[.246,-.359],[.284,-.359],[.284,.361],[.246,.354]]);
+  fold(wine,.011,[[.250,-.354],[.277,-.354],[.277,.355],[.250,.349]]);
+  for(let i=0;i<9;i++){
+    const v=i*.079-.327;
+    fold(paper,.012,[[.256,v],[.268,v+.005],[.272,v+.043],[.260,v+.038]]);
+  }
+  fold(paper,.010,[[.346,-.312],[.355,-.334],[.355,.368],[.346,.362]]);
+
   for(const u of [-1.21,-.268]){
     p.rect("flRubber",u,1.632,.535,.087,.298);
     p.disk(brass,u,1.541,.538,.027,8);
