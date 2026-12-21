@@ -31,10 +31,23 @@ function readout(p,pitch,step,d,fraction=.74){
   }
 }
 
+// Inset into the octagonal drum caps on the field radio, clear of the copy.
+function tuneRadio(m,side){
+  for(const [x,angle] of [[.045,-.86],[.12,.24],[.27,1.16]]){
+    const p=panel(m,([u,v,d])=>[x+u*.021,.632+v*.033,side*d],side);
+    p.disk("flCopper",0,0,.3996,.89,8);
+    p.patch(brass,[[-.89,0,.4004],[-.629,.629,.4004],[0,.89,.4004],[.629,.629,.4004],[.89,0,.4004]]);
+    p.disk(ink,0,0,.4012,.65,8);
+    p.brace(sand,0,0,.73*Math.sin(angle),.73*Math.cos(angle),.24,.4021);
+    p.disk(brass,0,0,.403,.18,8);
+  }
+}
+
 function peaks(m){
   // A cloth patch between the radio straps. The red register rests in a
   // cut between the salt heaps, with a ribbon hanging out of its pages.
   for(const side of [-1,1]){
+    tuneRadio(m,side);
     // At the signed close view the front strap is out of frame. A smaller
     // label sits to the right of the three tuning bands on that side.
     const copyAt=(x,y,z,w,h)=>foldedCopy(m,([u,v,d])=>

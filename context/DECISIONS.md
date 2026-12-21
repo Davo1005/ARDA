@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Copperband · the receiver
+
+At [Salt Archive](../game/verification/arda-worlds/copperband/README.md), use the existing radio on the crew’s cabinet. Keep all six copper surrounds inside the octagonal faces. The three ivory marks suggest that the crew tuned the receiver. The six-point crystal still leads to the wall. Retain the original poses, answers, survey, material list, collision and player sound settings. At 320 pixels the 1× image needs the wider marks to show all three clearly in the recorded tests. Use 1× or expanded portrait 2× for the full register.
+
+Keep [the short screen](../game/verification/arda-worlds/copperband/kiln/README.md) and [the lower tug camera](../game/verification/arda-worlds/copperband/walk/README.md) in QA. The first still allows grazing shots and delays first sight in eight races. The second stacks the viewing offset on a crouch and shifts the eye on zoom.
+
 ### Dewlace · the rainwater planter
 
 On the [growers’ cart](../game/verification/arda-worlds/dewlace/README.md) split each of the 13 leaves along its original plane. A pale central vein branches toward the edges. The six blue water marks, cart flowers, hidden tray and AI survey remain the original clues. Both tray states and both approaches use the same foliage. Keep the 2× story view and its expansion control.
