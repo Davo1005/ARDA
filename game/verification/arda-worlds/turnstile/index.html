@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Galil AR · R8 Revolver</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1519;color:#f3efe5;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1512px;margin:auto;padding:clamp(12px,3vw,42px)}
+header,footer,nav,.title,figcaption{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #314149;color:#c8d3d4;font-size:14px}
+header strong{letter-spacing:.24em;color:#fac987;font-size:22px}
+a{color:#9bddd7;text-underline-offset:4px}
+h1{line-height:1.2;margin:0;font-size:clamp(22px,2.4vw,35px)}
+.title{margin:22px 0}
+button{border:1px solid #3d505d;cursor:pointer;padding:9px 14px;
+  font:inherit;font-size:14px;color:#dfe8e9;background:#1a262e;border-radius:7px}
+button:hover{border-color:#92d4d2}
+button:focus-visible,a:focus-visible{outline:3px solid #ffce88;outline-offset:2px}
+button[aria-pressed=true]{background:#96ded0;color:#102521;border-color:#96ded0;font-weight:bold}
+nav{gap:6px;justify-content:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 8px}
+figure{margin:0;min-width:0}
+figcaption{color:#d9e6ea;margin-bottom:6px}
+figcaption b{font-size:18px;color:#98dace}figure:first-child b{color:#ffce88}
+img{width:100%;display:block;height:auto;border-radius:7px;background:#0b0f12}
+p{color:#ccdadc;font-size:15px;margin:8px 0;max-width:85ch}
+details{padding:14px 0;border-top:1px solid #2b3d47;margin-top:22px}
+summary{font-weight:600;cursor:pointer;color:#fac987}
+table{width:100%;max-width:680px;text-align:left;border-collapse:collapse;margin:12px 0}
+th,td{padding:7px 12px 7px 0;border-bottom:1px solid #2b3d47}
+footer{margin-top:8px;padding:16px 0;border-top:1px solid #2b3d47;font-size:14px}
+@media(max-width:840px){
+ .pair{grid-template-columns:1fr;gap:9px}
+ header,.title{gap:6px;margin-top:4px}
+ button{padding:7px 10px;font-size:13px}
+ p,table{font-size:14px}
+}
+
+.pair{gap:8px;margin-top:20px}
+.pair a{display:block;overflow:hidden}
+.pair img{width:201.112%;max-width:none}
+.pair figure+figure img{margin-left:-101.112%}
+p{max-width:82ch;color:#c5d5db}
+#icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+#icons figcaption{justify-content:center;font-weight:bold}
+#icons img{max-width:288px;margin:auto;background:#a8a8a3}
+#icons a{display:block;text-align:center;text-decoration:none;padding:6px 0}
+#icons a:first-of-type{color:#ffce88}
+@media(max-width:840px){#icons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<header><strong>ARDA</strong><span>Գյումրի · Առաջին դեմքից</span><a href="../quickdraw/index.html">Լիցքավորումը խաղում</a></header>
+<div class="title"><h1>Galil AR և R8 Revolver</h1><span>6dead67 → d51b5e2</span></div>
+<nav aria-label="Զենքն ու ձևավորումը"></nav>
+<div class="pair" aria-live="polite">
+<figure><figcaption><b>Առաջ</b></figcaption><a><img alt=""></a></figure>
+<figure><figcaption><b>Հիմա</b></figcaption><a><img alt=""></a></figure>
+</div>
+<p id="note"></p>
+<details open>
+<summary>Զենքի ընտրության պատկերակները</summary>
+<p>Չորս պատկերակն էլ խաղի մոդելներից են։ M4A4-ի և AK-47-ի նախկին պատկերակները ցույց էին տալիս այս զենքերի ավելի հին տարբերակները։</p>
+<div id="icons"></div>
+</details>
+<footer><a href="after/paired.webp">Կրակոց և շարժում</a><a href="after/aim.webp">AWP · 3× նշանոց</a><a href="after/rejoin.webp">Վերադարձ սենյակ</a><a href="README.md">Ստուգումներ</a></footer>
+</main>
+<script>
+const gallery=[
+  ['galil-ar-base','Galil AR','Նոր ձիթագույն հատվածները, օպտիկայի մետաղական օղակներն ու կապույտ ապակու արտացոլանքը երևում են նաև խաղացողի դիրքից։'],
+  ['galil-ar-rain-tapir','Galil AR · Rain Tapir','Նույն զենքն իր գունավոր ձևավորմամբ։ Կրակոցի սկզբնակետն ու նշանառության կենտրոնը պահպանվել են։'],
+  ['r8-revolver-base','R8 Revolver','Թմբուկն ու իրանը տարբեր մետաղական երանգներ ունեն։ Կողքից երևում են ընկուզենու փայտի նախշերը, իսկ խաղացողի դիրքից՝ նշանոցի երկու լուսավոր կետերը։'],
+  ['r8-revolver-orrery-dial','R8 · Orrery Dial','Թմբուկի նոր եզրերը երևում են նաև գունավոր տարբերակում։ Երկու մոդելների բոլոր 20 ձևավորումներն էլ ստուգվել են երկու թիմով։']
+];
+function show(n){
+  const [key,title,note]=gallery[n];
+  document.querySelectorAll('nav button').forEach((item,i)=>item.setAttribute('aria-pressed',String(n===i)));
+  document.querySelectorAll('.pair img').forEach((image,i)=>{
+    image.alt=title+' · '+(i?'հիմա':'առաջ');
+    image.parentElement.href=image.src='gallery/'+key+'.webp';
+  });
+  document.querySelector('#note').textContent=note;
+}
+gallery.forEach(([,name],index)=>{
+  const button=document.createElement('button');
+  button.textContent=name;
+  button.onclick=()=>show(index);
+  document.querySelector('nav').append(button);
+});
+show(0);
+for(const [name,key] of [['M4A4','m4a4'],['AK-47','ak-47'],['Galil AR','galil-ar'],['R8 Revolver','r8-revolver']]){
+  const figure=document.createElement('figure');
+  const title=document.createElement('figcaption');
+  title.textContent=name;
+  figure.append(title);
+  for(const side of ['before','after']){
+    const a=document.createElement('a'),image=new Image();
+    const label=side==='before'?'Առաջ':'Հիմա';
+    a.href=image.src='gallery/'+key+'-'+side+'.png';
+    image.alt=name+' · '+label;
+    a.append(label,image);figure.append(a);
+  }
+  document.querySelector('#icons').append(figure);
+}
+</script>
