@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Occupied Coalclay and local WSS · 21 December 2026
 
-[Ratchet](../game/verification/arda-worlds/ratchet/README.md) is the current verified pair at `4eaf3a94bb38`. Use `--checkpoint ratchet` and `python -I -B game/qa/ratchet_check.py --port 5081`. Local archives are in `../ARDA-Verified-4eaf3a9/`. Ports 5080 and 5081 serve the extracted player from `.local-check/ratchet-final/live`. Keep the local profile. Follow START-HERE for another computer.
+[Anchor](../game/verification/arda-worlds/anchor/README.md) is the current verified pair at `ec8e059ea8d0`. Use `--checkpoint anchor` and `python -I -B game/qa/anchor_check.py --port 5081`. Archives are in `../ARDA-Verified-ec8e059/`. Ports 5080 and 5081 serve the player from `.local-check/anchor-final/live`. Keep the local profile. Follow START-HERE on another computer.
+
+Only client.js changed in the game. Resume ignores repeated Space and Enter keydowns. Review [native tab changes](../game/verification/arda-worlds/anchor/index.html), [private reload timing](../game/verification/arda-worlds/anchor/https.json), [synthetic stall](../game/verification/arda-worlds/anchor/stall.json) and [isolated backup recovery](../game/verification/arda-worlds/anchor/recovery.json) separately. A full room timed out waiting for a common state under concurrent load. The five further Chrome trials passed. Keep the timeout open and collect the new anonymous volley counters on recurrence.
+
+The [Ratchet build](../game/verification/arda-worlds/ratchet/README.md) at `4eaf3a94bb38` is the previous player in `.local-check/ratchet-final/player`.
 
 The [catalog](../game/verification/arda-worlds/ratchet/index.html) is an offline QA page. It uses the extracted package's renderer for all 187 side views and the live browser captures for the 17 base models. The trigger survives selecting the same slot. A real change cancels pending taps and fire. Hidden pages still consume audio events. Gain and active voices are silenced until visibility returns. Both background tests use disposable Chrome profiles. Check rapid tab changes and visible reload progress at freeze.
 

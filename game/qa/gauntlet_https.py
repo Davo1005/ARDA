@@ -13,14 +13,43 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 import crossing_wss as w
+from anchor_transitions import verify_transitions
 from lastseat_browser import DEFAULT, SETTINGS
 from roundtrip_series import focus
 
 WORLD = 'yerevan'
-# Observe the exact messages passed to the client. Never send, close or alter a
-# WebSocket from the harness. Only aggregate facts are retained in the report.
+# Read the game's traffic without changing it. Only observe input after the
+# arena opens. Keep account fields, message bodies and identifiers out of traces.
 OBSERVE = """()=>{
   window.qa={welcome:null,pulses:0,completions:0,errors:0,sockets:0,frames:0};
+  let trace,role,last,lastFrame;
+  const now=()=>Math.round(performance.now());
+  function sample(){
+    if(!trace||!qa.state)return;
+    const atMs=now(),serverMs=qa.state.inputTimeMs,p=qa[role],m=p?.longAmmo;
+    trace.maxGapMs=Math.max(trace.maxGapMs,atMs-lastFrame);
+    lastFrame=atMs;
+    const pose=p?[p.crouching,m.reloading,p.pulseSequence,m.loaded,m.reserve,m.reloadCompletedSequence]:null;
+    const signature=JSON.stringify(pose);
+    if(signature!==last)trace.states.push({atMs,serverMs,pose});
+    last=signature;
+  }
+  qa.arm=what=>{
+    role=what;last=undefined;lastFrame=now();
+    trace={maxGapMs:0,states:[],events:[]};
+    sample();
+  };
+  qa.read=()=>({...trace,atMs:now(),serverMs:qa.state?.inputTimeMs,errors:qa.errors,
+    frames:qa.frames,reloading:qa[role]?.longAmmo.reloading,crouching:qa[role]?.crouching,
+    reloadMs:qa[role]?.longAmmo.reloadDurationMs});
+  function mark(event,seenMs=null){
+    if(trace&&role==='mine')trace.events.push({event,atMs:now(),seenMs});
+  }
+  for(const type of ['keydown','keyup'])addEventListener(type,e=>{
+    if(e.isTrusted && ['KeyC','Space','KeyR'].includes(e.code))mark(type+'-'+e.code);
+  },true);
+  addEventListener('blur',()=>mark('blur'));
+  document.addEventListener('visibilitychange',()=>mark(document.hidden?'hidden':'visible'));
   addEventListener('prism:audio-cue',({detail:d})=>{
     if(d.cue==='pulse')qa.pulses++;
     if(d.cue==='long-reload-complete')qa.completions++;
@@ -42,7 +71,16 @@ OBSERVE = """()=>{
         qa.mine=f.players.find(p=>p.id===qa.welcome?.id);
         qa.peer=f.players.find(p=>p.id!==qa.welcome?.id);
         if(f.mapRevision!==qa.welcome?.mapRevision||f.players.some(p=>p.isBot))qa.errors++;
+        sample();
       });
+    }
+    send(data){
+      if(trace&&role==='mine'){
+        const m=JSON.parse(data);
+        if(m.type==='input')mark(m.crouch?'crouch':'neutral',m.seenTimeMs);
+        if(m.type==='pulse'||m.type==='reload')mark(m.type,m.seenTimeMs);
+      }
+      super.send(data);
     }
   };
 }"""
@@ -139,7 +177,7 @@ def sign_in(browser, origin, sink, name, mode, errors):
     return p, profile
 
 
-def play(host, guest, revision):
+def play(host, guest, revision, diagnostics):
     step('create casual room')
     host.locator('#world').select_option(WORLD)
     pick = host.locator('[name="gameMode"][value="casual"]')
@@ -170,13 +208,14 @@ def play(host, guest, revision):
     assert a[0] and a[1] and {a[3],b[3]}=={'cyan','amber'} and a[-1]!=b[-1]
     step('two WSS seats confirmed')
     presence = [host.evaluate('[qa.state.activeCount,qa.state.heldCount]')]
-    second, returned = return_to_game(guest,host,b,a,False,paired,presence)
-    first, _ = return_to_game(host,guest,a,returned,True,paired,presence)
+    second, returned = return_to_game(guest,host,b,a,False,paired,presence,diagnostics)
+    first, _ = return_to_game(host,guest,a,returned,True,paired,presence,diagnostics)
     assert presence==[[2,0],[1,1],[2,0],[1,1],[2,0]]
     return dict(world=WORLD,mode='casual',worldRevision=revision,activeAndHeld=presence,
         sameRound=True,sameSeats=True,rotatedReturnProofs=2,teams=[a[3],b[3]],wssConnections=4,
         acceptedShots=2,ammoFields=['loaded','reserve','completedReloads'],returns=[second,first],
-        duplicateCues=0,soundDefaultsPreserved=True,staleCrouch=False)
+        duplicateCues=0,soundDefaultsPreserved=True,staleCrouch=False,
+        poseFields=['crouching','reloading','shots','loaded','reserve','completedReloads'])
 
 
 def ammo(p,role):
@@ -188,13 +227,7 @@ def ammo(p,role):
     }""",role)
 
 
-def return_to_game(actor,observer,previous,other,observer_returned,paired,presence):
-    step('shot and reload on '+previous[3])
-    before = actor.evaluate('qa.pulses')
-    observed = observer.evaluate('qa.pulses')
-    old_completions = observer.evaluate('qa.completions')
-    focus(actor)
-    actor.wait_for_function('qa.mine.weaponReady && qa.mine.longAmmo.loaded===12')
+def interrupt(actor,observer,team,before,observed,timing):
     actor.keyboard.down('c')
     observer.wait_for_function('qa.peer.crouching')
     actor.keyboard.press('Space')
@@ -205,14 +238,43 @@ def return_to_game(actor,observer,previous,other,observer_returned,paired,presen
     actor.keyboard.press('r')
     observer.wait_for_function('qa.peer.longAmmo.reloading')
     expect(actor.locator('#reload-device')).to_contain_text('Reloading')
-    assert actor.evaluate('qa.mine.longAmmo.reloading && qa.mine.crouching && !qa.errors')
-    duration, messages = actor.evaluate('[qa.mine.longAmmo.reloadDurationMs,qa.frames]')
-    assert duration>0 and messages>0
+    for label,page in [('actor',actor),('observer',observer)]:
+        read=timing[label]=page.evaluate('qa.read()')
+        step(f"{team} {label} reloading={read['reloading']} crouching={read['crouching']} "
+             f"errors={read['errors']} maxGapMs={read['maxGapMs']}")
+        assert not read['errors']
+        assert read['reloading']
+        assert read['crouching']
+        assert read['frames']>0 and read['reloadMs']>0
+    assert timing['actor']['reloadMs']==timing['observer']['reloadMs']
+
+
+def return_to_game(actor,observer,previous,other,observer_returned,paired,presence,diagnostics):
+    step('shot and reload on '+previous[3])
+    before = actor.evaluate('qa.pulses')
+    observed = observer.evaluate('qa.pulses')
+    old_completions = observer.evaluate('qa.completions')
+    focus(actor)
+    actor.wait_for_function('qa.mine.weaponReady && qa.mine.longAmmo.loaded===12')
+    observer.evaluate("qa.arm('peer')")
+    actor.evaluate("qa.arm('mine')")
+    timing={}
+    diagnostics.append(dict(team=previous[3],timing=timing))
+    try:
+        interrupt(actor,observer,previous[3],before,observed,timing)
+    except Exception:
+        # Retain the exact failing sample. A subsequent state could mask it.
+        for label,page in [('actor',actor),('observer',observer)]:
+            if label not in timing and not page.is_closed():
+                timing[label]=page.evaluate('qa.read()')
+        raise
+    duration = timing['actor']['reloadMs']
     actor.reload(wait_until='domcontentloaded')
     actor.keyboard.up('c')
     observer.wait_for_function('qa.state.activeCount===1 && qa.state.heldCount===1 && !qa.peer')
     presence.append(observer.evaluate('[qa.state.activeCount,qa.state.heldCount]'))
     step('held seat, return via lobby')
+    actor.evaluate("qa.arm('mine')")
     actor.locator('#reconnect-game').click()
     returned = paired(actor,True)
     assert paired(observer,observer_returned)==other
@@ -240,11 +302,15 @@ def return_to_game(actor,observer,previous,other,observer_returned,paired,presen
                              [observed,old_completions])
     assert actor.evaluate('qa.pulses===0 && qa.completions===1 && !qa.errors')
     assert actor.evaluate(SNAPSHOT)==returned and observer.evaluate(SNAPSHOT)==other
-    return dict(team=previous[3],reloadMs=duration,interrupted=interrupted,completed=completed,
-                framesBefore=messages,framesAfter=actor.evaluate('qa.frames')),returned
+    timing['returned']=actor.evaluate('qa.read()')
+    timing['peer']=observer.evaluate('qa.read()')
+    row=dict(team=previous[3],reloadMs=duration,interrupted=interrupted,completed=completed,
+             framesBefore=timing['actor']['frames'],framesAfter=timing['returned']['frames'],timing=timing)
+    verify_transitions(row)
+    return row,returned
 
 
-def run(source, checkpoint):
+def run(source, checkpoint, diagnostics):
     assert re.fullmatch(r'[a-z0-9-]+',checkpoint)
     record = json.loads((w.ROOT/checkpoint/'internal-server.json').read_bytes())
     assert record['internalOnly'] and json.loads((source/'verification.json').read_bytes())==record
@@ -267,7 +333,7 @@ def run(source, checkpoint):
                 host, first = sign_in(browser,origin,sink,'Copper','link',errors)
                 guest, second = sign_in(browser,origin,sink,'Willow','code',errors)
                 assert first!=second and sink.messages.empty()
-                match = play(host,guest,record['worlds'][WORLD])
+                match = play(host,guest,record['worlds'][WORLD],diagnostics)
                 assert not errors and sink.messages.empty()
                 result = dict(commit=record['commit'],sha256=record['sha256'],chrome=browser.version,
                     loopbackOnly=True,https='h2',localSmtp=2,codeVerified=True,linkVerified=True,
@@ -283,13 +349,19 @@ if __name__=='__main__':
     parser.add_argument('--checkpoint',default='handback')
     args = parser.parse_args()
     w.package.require(__debug__ and not args.out.exists(),'Use assertions and a fresh output file')
+    diagnostics=[]
     try:
-        result = run(args.source.resolve(), args.checkpoint)
+        result = run(args.source.resolve(), args.checkpoint, diagnostics)
     except Exception as e:
         # Browser exception strings can include account URLs and form values.
         import traceback
         line = traceback.extract_tb(e.__traceback__)
         here = [f.lineno for f in line if f.filename==__file__]
+        if diagnostics:
+            args.out.parent.mkdir(parents=True,exist_ok=True)
+            with args.out.with_suffix('.failed.json').open('x',encoding='utf8',newline='\n') as output:
+                json.dump(dict(lines=here,returns=diagnostics),output,indent=2)
+                output.write('\n')
         raise RuntimeError(f'Private rehearsal failed at {here} ({type(e).__name__})') from None
     args.out.parent.mkdir(parents=True,exist_ok=True)
     with args.out.open('x',encoding='utf8',newline='\n') as output:

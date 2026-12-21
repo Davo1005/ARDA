@@ -144,6 +144,10 @@ def art(player, *, slots=(19,33), race_changes=(0,3)):
         assert old['art'][key]['tip']==model['tip']
         if key.startswith('base'):
             assert model['faces']<=1400
+    finish_views(player,slots=slots,race_changes=race_changes)
+
+
+def finish_views(player, *, slots, race_changes):
     for key in ('matrix','preload','skins','entry','race'):
         a,b=read(key),previous(key)
         b['server']=player['serverSha256']
@@ -171,7 +175,10 @@ def art(player, *, slots=(19,33), race_changes=(0,3)):
                 assert left['slot']==right['slot'] and left['id']==right['id']
                 for field in (['digest'] if key=='entry' else ['draw','idle']):
                     assert (left[field]!=right[field])==(left['slot'] in slots)
-    print('Verified 210 finishes with rifle changes limited to slots', *slots)
+    if slots:
+        print('Verified 210 finishes with rifle changes limited to slots', *slots)
+    else:
+        print('Verified all 210 finishes match the previous build.')
 
 
 def expected_art(key):

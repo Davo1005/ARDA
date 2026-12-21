@@ -237,8 +237,11 @@ async def full_room(url,tls,cookies,size,revision,*,exercise=None):
         async def common(volley,loaded=None):
             end=monotonic()+12
             first=None
-            for peer in peers:
+            for index,peer in enumerate(peers):
+                observed=0
+                state=None
                 while monotonic()<end:
+                    observed+=1
                     state=json.loads(await asyncio.wait_for(peer.recv(),8))
                     assert state['type']=='state' and state['mapRevision']==revision
                     if state['phase']!='playing':
@@ -258,7 +261,17 @@ async def full_room(url,tls,cookies,size,revision,*,exercise=None):
                     assert state==first
                     break
                 else:
-                    raise AssertionError('Timed out waiting for a common snapshot')
+                    # Under load distinguish a stalled reader from a missed
+                    # volley. Keep only game counters, never connection data.
+                    histogram={}
+                    for player in (state or {}).get('players',[]):
+                        ammo=player.get('longAmmo') or {}
+                        key=(player.get('pulseSequence'),ammo.get('loaded'),
+                             ammo.get('reloading'),player.get('weaponReady'))
+                        histogram[key]=histogram.get(key,0)+1
+                    phase=state.get('phase') if state else None
+                    raise AssertionError(f'Timed out waiting for a common snapshot '
+                                         f'{volley=} {loaded=} {index=} {observed=} {phase=} {histogram=}')
             return first
 
         ready=await common(0)
