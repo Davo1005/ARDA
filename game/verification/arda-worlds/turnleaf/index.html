@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Հերթապահների մատյանը</title>
+<link rel="stylesheet" href="turnleaf.css">
+<header>
+  <strong>ARDA <span>/</span> TURNLEAF</strong>
+  <a href="README.md">Ստուգումներ ↗</a>
+</header>
+<main>
+  <section id="chooser">
+    <p class="tag">Հերթապահների մատյանը</p>
+    <div class="row">
+      <button id="back" aria-label="Նախորդ վայրը">←</button>
+      <select id="place" aria-label="Վայր"></select>
+      <button id="forward" aria-label="Հաջորդ վայրը">→</button>
+    </div>
+    <div id="grid"></div>
+    <div class="count"><span id="issue"></span> <span id="role"></span></div>
+    <h1 id="name"></h1>
+    <p id="note"></p>
+  </section>
+  <section class="viewer">
+    <nav aria-label="Ընտրիր տեսքը">
+      <button data-tab="0">Ընթացք</button><button data-tab="1">Մատյան</button><button data-tab="2">Էկրան</button>
+    </nav>
+    <div id="play">
+      <div class="photo"><img id="shot" alt=""></div>
+      <p id="caption"></p>
+      <div class="row">
+        <select id="route" aria-label="Պատմության սկիզբ"></select>
+        <button id="reset">Նորից</button>
+      </div>
+      <ol id="steps"></ol>
+      <div id="options"></div>
+      <div id="result" aria-live="polite"></div>
+    </div>
+    <div id="album" hidden>
+      <figure><figcaption>Մատյանի վերջին ընտրությունները</figcaption><img id="log" alt=""></figure>
+    </div>
+    <div id="comparison" hidden>
+      <div class="row" id="modes">
+        <button data-mode="before">Մինչև</button>
+        <button data-mode="both">Երկուսը</button>
+        <button data-mode="after">Հետո</button>
+      </div>
+      <figure id="left"><figcaption>Մինչև</figcaption><img id="before" alt=""></figure>
+      <figure id="right"><figcaption>Հետո</figcaption><img id="after" alt=""></figure>
+    </div>
+  </section>
+</main>
+<footer>24 վայր · 35 պատմություն · 256 փորձարկված ընտրություն</footer>
+<script src="book.js"></script>
+<script src="turnleaf.js"></script>
+</html>

@@ -27,9 +27,17 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Turnleaf checks · 21 December 2026
+
+The current local package is `.local-check/turnleaf-r3`. Follow [START-HERE](START-HERE.md) to launch a clean copy and run `python -I -B game/qa/turnleaf_smoke.py --url http://127.0.0.1:5081`. The standard-library check can run offline without the URL. [The fresh build](../game/verification/arda-worlds/turnleaf/portable.json) used 1,322 staged files. Ports 5080 and 5081 each served 1,148 verified assets.
+
+The only runtime files are `client.js`, `crew-log.js` and `yard.css`. The log stores a bounded list on the active tour and draws each local print when the journal is visible. Both filters and atlas navigation use existing visit state. [Story evidence](../game/verification/arda-worlds/turnleaf/story/README.md) covers all 256 fourth actions in two renderers. [Touch evidence](../game/verification/arda-worlds/turnleaf/touch/README.md) covers the 124 third screens and R3 retests. The [dock test](../game/qa/turnleaf_dock.py) samples every width from 511 through 560 px at 320 px high. The skiff camera intentionally crops the outer edge of its canvas.
+
+All 24 map revisions and 144 atlas photos stayed fixed. [Regression results](../game/verification/arda-worlds/turnleaf/checks/README.md) cover both teams, 384 starts, 150 cover positions, bot paths, 2,211,840 sight samples, 22 guided walks, sound settings and performance. The paired simulation medians were 1,814.25 and 1,785.70 ms locally. Rosevault matched within each pair but recorded different submission totals between runs. Phone testing used Chrome emulation.
+
 ### Storyglass checks · 21 December 2026
 
-The current local package is `.local-check/storyglass-r3`. Follow [START-HERE](START-HERE.md) on a fresh machine. From the repository root run `python -I -B game/qa/storyglass_smoke.py` with Python 3.10+ and repeat with `--url http://127.0.0.1:5081` after startup. [Release checks](../game/verification/arda-worlds/storyglass/README.md) separate the album, open-journal fixes and the final Escape handler. The clean start used 1,321 files from the index. Both local ports served 1,147 verified assets.
+The Storyglass package was `.local-check/storyglass-r3`. Follow [START-HERE](START-HERE.md) on a fresh machine. From the repository root run `python -I -B game/qa/storyglass_smoke.py` with Python 3.10+ and repeat with `--url http://127.0.0.1:5081` after startup. [Release checks](../game/verification/arda-worlds/storyglass/README.md) separate the album, open-journal fixes and the final Escape handler. The clean start used 1,321 files from the index. Both local ports served 1,147 verified assets.
 
 The only runtime edits are `client.js`, `yard.css` and `assets/lobby-look/landmark-poses.js`. Clear `data-story` with the other visit flags. Preserve the dedicated layouts for the tug, skiff, imprint, jar and repair actions. On the third expanded visit Chrome sent a non-cancelable dialog event. The [keyboard replay](../game/qa/storyglass_escape.py) checks focus, clue, pose, held Escape and six answer cycles per story on two renderers. The [124 next decisions](../game/verification/arda-worlds/storyglass/checks/depth.json) produced identical records in Canvas and WebGL.
 

@@ -1294,6 +1294,26 @@ dialog dd{margin:0;font-size:14px}
 }
 
 
+/* On narrow story screens let both rows share space across the toolbar.
+   A fixed five-column grid can push Exit and the movement controls off screen. */
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 480px) and (width < 512px) and (max-height: 440px) {
+  #inspect-panel[open][data-story]:not(.expanded-view):has(#station-walk[hidden]) {
+    & .inspect-toolbar { margin-bottom: 2px; }
+    & .inspect-toolbar > button, & .story-actions button {
+      flex: 1 1 44px; min-width: 44px; max-width: none;
+      font-size: 12px; line-height: 1.12; overflow-wrap: anywhere;
+    }
+    & #inspect-place, & #inspect-side-place { flex-grow: 1.6; }
+    & #inspect-magnify { flex-grow: 0; }
+    &:has(#field-journal[hidden]) {
+      & .inspect-toolbar { display: flex; }
+      & .inspect-toolbar > button { flex-basis: 66px; }
+      & .story-actions { gap: 3px; }
+      & .story-actions button { flex-basis: 62px; min-width: 60px; }
+    }
+  }
+}
+
 /* At a crossing reserve the first row for the five route controls.
    With the journal open, Scenic view moves beside the place shortcuts. */
 @media (pointer: coarse) and (orientation: portrait) and (min-width: 320px) and (max-width: 520px) {
@@ -1408,6 +1428,8 @@ dialog dd{margin:0;font-size:14px}
     }
     /* Keep badge, question and answer buttons together beside the picture. */
     &[data-story] {
+      /* The tray switch leaves the field journal label three lines. */
+      &:has(#inspect-tray:not([hidden])) #journal-toggle { line-height: 1.05; }
       & #inspect-scenic, & #inspect-frontline { grid-column: span 6; }
       & .story-actions { grid-column: 1 / -1; gap: 3px; }
       & .story-actions button {
@@ -1505,6 +1527,76 @@ dialog dd{margin:0;font-size:14px}
         & .journal-header { margin-bottom: 2px; }
         & #journal-latest { row-gap: 2px; }
       }
+    }
+  }
+}
+
+/* Ink and paper from each crew. The journal owns the scrolling, including narrow phones. */
+#crew-log:not([hidden]) {
+  color: var(--paper);
+  overflow-wrap: anywhere;
+  text-align: left;
+  margin: 0 0 8px;
+  & > div {
+    display: grid; grid-template-columns: clamp(78px, 38%, 140px) minmax(0, 1fr);
+    align-items: center; gap: 10px; padding: 5px;
+    border-block: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+    background: linear-gradient(115deg, color-mix(in srgb, var(--ink) 14%, #101a22), #111923);
+  }
+  & svg { display: block; width: 100%; border-radius: 2px; }
+  & small { display: block; font: bold 11px/1.3 var(--mono); text-transform: uppercase; color: var(--ink); }
+  & strong { display: block; margin-top: 3px; font: 18px/1.15 var(--display); }
+  & p { margin: 7px 0; color: var(--paper); font-size: 14px; line-height: 1.35; }
+  & h3 { margin: 10px 0 5px; font: bold 11px/1.4 var(--mono); color: var(--ink); letter-spacing: .08em; text-transform: uppercase; }
+  & ol { margin: 0 0 8px; padding-left: 29px; font-size: 13px; }
+  & li { padding-block: 4px; line-height: 1.3; border-top: 1px solid var(--rule); }
+  & li::marker { color: var(--ink); font-family: var(--mono); }
+  & li span { color: var(--muted); }
+  & li span::before { content: " → "; color: var(--ink); }
+  & #journal-instruction { padding-top: 8px; border-top: 1px solid var(--rule); }
+  @media (min-width: 740px) and (min-height: 500px) {
+    display: grid;
+    grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 24px;
+    & > div { grid-area: 1 / 1; }
+    & > p:first-of-type { grid-area: 2 / 1; }
+    & > section { grid-area: 1 / 2 / 4; }
+    & #journal-instruction { grid-area: 4 / 1 / 5 / -1; margin-block: 0; }
+    & h3 { margin-top: 1px; }
+    & li { padding-block: 6px; font-size: 14px; }
+  }
+  @media (max-height: 440px), (max-width: 520px) {
+    & > div { padding: 3px; gap: 7px; }
+    & strong { font-size: 15px; }
+    & p { font-size: 13px; }
+  }
+}
+
+/* Keep the last two skiff controls inside the narrow toolbar at Clinic dock. */
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 512px) and (width < 560px) and (max-height: 332px) {
+  #inspect-panel[open][data-skiff]:not(.expanded-view):has(#station-walk[hidden]):has(#field-journal[hidden]) .inspect-toolbar {
+    row-gap: 1px;
+  }
+}
+
+/* Share the last two rows on short Water tug visits. */
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 512px) and (width < 560px) and (max-height: 340px) {
+  #inspect-panel[open][data-tug]:not(.expanded-view):has(#station-walk[hidden]):has(#field-journal[hidden]) {
+    & #inspect-place, & #station-walk-toggle, & #inspect-postcard, & #journal-toggle, & #inspect-close { flex-basis: 30%; }
+    & #inspect-magnify { flex: 0 0 44px; }
+  }
+}
+
+/* Inset displays can leave less than 190px for the two journal controls. */
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 480px) and (width < 512px) and (max-height: 440px) {
+  #inspect-panel[open][data-story] #field-journal {
+    container: ledger / inline-size;
+    @container ledger (width < 190px) {
+      & .journal-header { gap: 3px; }
+      & .journal-header label { flex: 1; }
+      & #journal-filter { min-width: 0; width: 100%; }
+      & #journal-atlas-open { flex: 0 0 60px; padding: 1px; white-space: normal; }
     }
   }
 }

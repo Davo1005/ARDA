@@ -89,6 +89,7 @@ let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
 import {showSectorBrief} from "./sector-brief.js";
+import {connectCrewLog, nextLog} from "./crew-log.js";
 import {eyeHeight} from "./movement-stance.js";
 import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory,paperMothStory,moonwakeStory,bellowsStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
@@ -272,6 +273,7 @@ const journal=connectFieldJournal({
   landmarkSearch:element("journal-landmark-search"), walkSearch:element("journal-walk-search"),
   photoViewer, travel:travelFromJournal, describeWalk:world=>walkGuide.describe(world)
 });
+const showCrewLog=connectCrewLog(element("field-journal"),element("journal-filter"),element("journal-toggle"));
 const walkGuide=connectCityWalk({
   button:element("station-walk-toggle"), panel:element("station-walk"), stop:element("station-walk-stop"),
   clue:element("station-walk-clue"), bearing:element("station-walk-bearing"), arrow:element("station-walk-arrow"),
@@ -327,6 +329,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
+  showCrewLog(null,null);
   inspectionPanel.removeAttribute("data-entrance");
   inspectionPanel.removeAttribute("data-atlas-arrival");
   inspectionPanel.removeAttribute("data-story-opening");
@@ -498,6 +501,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const reverseStop=returnCrossing(world,inspectionArena.scene);
     function setTour(progress){
       current.frontline=progress;
+      showCrewLog(world,progress);
       inspectionPanel.removeAttribute("data-atlas-arrival");
       inspectionPanel.toggleAttribute("data-entrance",!progress);
       reverseVisit.hidden=!reverseStop || progress?.index!==1 || !!progress.departure;
@@ -989,7 +993,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
               from:prior.pressure,still:motionPreference.matches,elapsed:departure.started-prior.started}) : 0;
         }
         visitTourStop(destination,{origin:progress?.origin??tourOrigin(),storyStep:choice.step,
-          onTrail:sequence===trail,atHall:sequence===hall,resumeZoom,departure});
+          log:nextLog(progress,choice,destination),onTrail:sequence===trail,atHall:sequence===hall,resumeZoom,departure});
         setMagnification(destination.overview ? false : closeUp);
         focusInspectionAfterTravel();
       }

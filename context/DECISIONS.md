@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Turnleaf · 21 December 2026
+
+Each of the 24 local crews has a distinct print and a short account of life under machine control. During a story, Field journal → All places keeps the latest six actions and destinations in reverse order. This helps players follow retries without revealing unused choices. Keep that history with the current camera visit. Clear it on exit or revision change and restore it after a matching atlas return. Keep the existing stamp list, filters, photographs, game rules and sound preferences.
+
+The [Armenian guide](../game/verification/arda-worlds/turnleaf/index.html) covers 35 stories and 256 fourth decisions. The [release record](../game/verification/arda-worlds/turnleaf/README.md) distinguishes repeated choices from endings. The next tasks cover fifth decisions and rendering measurements.
+
 ### Storyglass · 21 December 2026
 
 Keep the story choices, crew clues and movement controls visible together on short phones. Opening the journal gives the collection its own space. Each answer and lens still uses the authored camera. Keep the same indoor starting positions at Salt Archive and Reedline Conservatory and face the open door. Escape restores an expanded view first, including repeated visits. Leave native controls and nested dialogs in charge of their own keys.
