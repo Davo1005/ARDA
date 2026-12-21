@@ -32,7 +32,9 @@ function ease(t) {
 const reloadPaths = new Map([
   [19,{gripX:.105, gripY:.215, travelX:-.18, travelY:.43}],
   [24,{gripX:.104, gripY:.183, travelX:-.161, travelY:.42}],
+  [25,{gripX:-.058, gripY:-.043, travelX:-.178, travelY:.182, lift:.157}],
   [26,{gripX:.079, gripY:.146, travelX:-.132, travelY:.398}],
+  [30,{gripX:.104, gripY:.165, travelX:-.154, travelY:.417}],
   [33,{gripX:.105, gripY:.172, travelX:-.18, travelY:.43}]
 ]);
 
@@ -50,7 +52,7 @@ export function firearmHandPose(slot, ammo, sinceSnapshot, sinceDraw, sinceEmpty
     if (path) {
       const reach=ease((progress-.03)/.19)-ease((progress-.68)/.23);
       const drop=ease((progress-.22)/.21)-ease((progress-.44)/.18);
-      const lift=handling.get(slot)===compact ? .095 : .057;
+      const lift=path.lift ?? (handling.get(slot)===compact ? .095 : .057);
       return {x:.035*turn, y:-lift*turn-.027*seat+.013*dry, angle:-tilt*turn+.048*seat,
         reach,drop,path};
     }

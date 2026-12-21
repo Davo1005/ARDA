@@ -473,13 +473,14 @@ export class HeldDeviceView {
       const {receiver,magazine,support}=sprite.reloadLayers();
       const {travelX,travelY,gripX,gripY}=hand.path;
       const dx=travelX*hand.drop, dy=travelY*hand.drop;
+      const {left,top,magazineTop}=sprite.reloadLayout;
       const paint=(layer,u,v)=>ctx.drawImage(layer,x+u*unit,y+v*unit,
         layer.width*unit/scale,layer.height*unit/scale);
-      paint(magazine,.375+dx,.375+dy);
-      paint(receiver,0,0);
-      // The glove sweeps out from the handguard and follows the magazine.
+      paint(magazine,.375+dx,magazineTop+dy);
+      paint(receiver,left,top);
+      // The support glove leaves its original grip and follows the magazine.
       const reach=hand.reach;
-      paint(support,gripX*reach*reach+dx,gripY*reach+dy);
+      paint(support,left+gripX*reach*reach+dx,top+gripY*reach+dy);
     } else {
       ctx.drawImage(surface,x,y,surface.width*unit/scale,surface.height*unit/scale);
     }

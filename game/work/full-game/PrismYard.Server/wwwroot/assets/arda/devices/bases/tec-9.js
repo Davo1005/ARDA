@@ -50,15 +50,30 @@ for(let n=0;n<9;n++){
   paint(art,2.59,[[z,y],[z+3.78,y],[z+3.98,y+.45],[z+.16,y+.45]],"graphite");
 }
 guard(art,-.57,3.71,6.16);
+// All three groups of faces move together, leaving the well on the frame.
+const magazineStart=art.mesh.faces.length;
 shape(art,[[4.92,5.69],[10.02,5.51],[12.58,-18.74],[7.67,-18.28]],
   3.92,"graphite","inset");
 shape(art,[[7.21,-17.86],[13,-18.32],[12.94,-19.68],[7.18,-19.33]],4.55,"oxide","metal");
+// A brushed border and shadow follow the sloping top. The housing hides
+// these surfaces until the hand lowers the magazine into view.
+function rim(material,offset,outline) {
+  face(art.mesh,material,outline.map(([z,x])=>
+    [x*.008,(5.69-(z-4.92)*.0353+offset)*.008,z*.008]));
+}
+rim("satin",.025,[[5.06,-1.89],[9.87,-1.89],[9.87,1.89],[5.06,1.89]]);
+rim("recess",.05,[[5.4,-1.5],[9.54,-1.5],[9.54,1.5],[5.4,1.5]]);
+rim("steelBlue",.075,[[5.71,-1.26],[9.26,-1.26],[9.26,-.52],[5.71,-.52]]);
+rim("bright",.1,[[5.14,-1.56],[5.29,-1.56],[5.29,.83],[5.14,.83]]);
+for (const face of art.mesh.faces.slice(magazineStart)) face.magazine=true;
 shape(art,[[4.19,.24],[11.16,-.32],[10.96,6.16],[4.05,6.31]],5.22,"polymer","oxide");
 shape(art,[[3.98,-.38],[11.63,-.73],[11.52,.48],[3.96,.92]],5.59,"inset","graphite");
+const magazineDetails=art.mesh.faces.length;
 for(const z of [5.74,8.8]){
   paint(art,2.01,[[z,-1.13],[z+.42,-1.13],[z+2.22,-17.86],[z+1.8,-17.86]],"metal");
 }
 for(let i=0;i<6;i++)pin(art,8.07+i*.28,-2.17-i*2.57,.39,2.04);
+for (const face of art.mesh.faces.slice(magazineDetails)) face.magazine=true;
 
 // The elliptical windows have a dark return behind each opening. The inner
 // silhouette is visible through them when the artwork turns in the player's view.
@@ -165,9 +180,11 @@ stroke(art,2.686,"polymerEdge",.12,[[5.3,.98],[5.63,3.72],[9.36,3.87],[9.92,.76]
 for(const y of [1.38,2.15,2.92])
   stroke(art,2.71,"gripShade",.31,[[5.9,y],[9.16,y+.09]]);
 stroke(art,2.834,"satin",.12,[[4.26,.1],[10.98,-.31]]);
+const magazineEdges=art.mesh.faces.length;
 stroke(art,2.058,"slate",.19,[[6.46,-1.13],[8.21,-17.71]]);
 stroke(art,2.063,"brushed",.09,[[6.28,-1.41],[8.06,-17.52]]);
 stroke(art,2.327,"steelBlue",.19,[[7.61,-18.97],[12.69,-19.26]]);
+for (const face of art.mesh.faces.slice(magazineEdges)) face.magazine=true;
 stroke(art,2.617,"gripLip",.16,[[-8.32,-11.78],[-5.11,-1.63],[-.91,-1.63],[-3.71,-11.91]]);
 for(let i=0;i<9;i++){
   const z=-7.98+.31*i,y=-11.11+1.05*i;

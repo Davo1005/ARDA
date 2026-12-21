@@ -62,11 +62,12 @@ export function heldFirearm(tool,slot,team,scale=720,prepared) {
   if (!prepared && !handCache.has(key)) handCache.set(key,gloveRig(support,team));
   const long=Boolean(support);
   const splitReload=tool.mesh.faces.some(f=>f.magazine);
-  const {left,top,project,render}=firearmCamera(long,splitReload,scale);
+  const {left,top,project,render,layers:layout}=firearmCamera(long,splitReload,scale);
   const surface=surfaceFor(prepared ?? render([tool,handCache.get(key)]));
   const [mx,my]=project(frontFaceCenter(tool.mesh.vertices));
   const sprite={surface,scale,left,top,longTip:[mx,my],gun:true,anchor:long ? .712 : .666};
   if (splitReload) {
+    sprite.reloadLayout=layout;
     let layers;
     const inputs={slot,skinId:tool.mesh.id,scale,team,support};
     const job={

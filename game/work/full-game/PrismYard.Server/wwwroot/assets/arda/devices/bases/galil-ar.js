@@ -83,8 +83,16 @@ for (let i=0;i<5;i++) {
   stroke(art,2.27,"polymerHighlight",.17,[[z,y-.26],[z+2.9,y+.12]]);
 }
 fingerLoop(art);
+// Keep the ribbed shell, folded trim and foot together when the hand moves.
+const magazineStart=art.mesh.faces.length;
 crescent(art,[[5.99,4.04,6.74,0],[7.29,-4.34,6.49,1.68],
   [10.26,-11.49,5.84,3.31],[12.52,-14.63,5.31,3.91]]);
+// The recessed top and polished edges only appear as the glove draws it out.
+top(art,4.06,"brushed",[[6.06,-2.21],[12.61,-2.21],[12.61,2.21],[6.06,2.21]]);
+top(art,4.08,"recess",[[6.41,-1.87],[12.27,-1.87],[12.27,1.87],[6.41,1.87]]);
+top(art,4.09,"metal",[[6.71,-1.54],[11.99,-1.54],[11.99,-.64],[6.71,-.64]]);
+top(art,4.1,"worn",[[6.19,-1.81],[6.39,-1.81],[6.39,.73],[6.19,.73]]);
+for(const face of art.mesh.faces.slice(magazineStart))face.magazine=true;
 
 // Low daylight optic on a stepped rail. Leave the lens visible at eye height.
 bevel(art,[[-13.15,12.16,13.01,1.79,.3],[11.02,12.16,13.01,1.79,.3]],"seam","metal");
