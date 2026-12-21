@@ -239,6 +239,13 @@ function rack(m,x,z,width,northRack){
   }
 }
 
+// A flush inlay only needs its decorated face. The timber or the clasp
+// immediately behind it already supplies depth, sides and the reverse.
+function inlay(m,colour,x,y,z,side,w,h){
+  const l=x-side*w/2,r=x+side*w/2,b=y-h/2,t=y+h/2;
+  face(m,colour,[[l,b,z],[r,b,z],[r,t,z],[l,t,z]]);
+}
+
 // The binders hang a strip of book cloth over the joint. Five diamond
 // stitches echo the five volumes. Keep the folds behind both curled leaves.
 function linenJoin(m,x,z){
@@ -264,7 +271,7 @@ function linenJoin(m,x,z){
     }
     for(const y of [.797,1.935]){
       box(m,"bindBronze",x,y,z+side*.023,.176,.038,.012);
-      for(const u of [-.062,.062])box(m,"bindRubbedOak",x+u,y,z+side*.032,.016,.016,.007);
+      for(const u of [-.062,.062])inlay(m,"bindRubbedOak",x+u,y,z+side*.03,side,.016,.016);
     }
   }
 }
@@ -279,20 +286,72 @@ function oakEnds(m,x,z,width){
     for(const side of [-1,1]){
       const u=edge-s*.082;
       box(m,"bindHeartwood",u,1.059,z+side*.093,.102,1.858,.116);
-      box(m,"bindOakRay",u,1.059,z+side*.155,.071,1.846,.009);
+      inlay(m,"bindOakRay",u,1.059,z+side*.152,side,.071,1.846);
       for(const y of [.765,1.924]){
         box(m,"bindBronze",u,y,z+side*.162,.116,.083,.012);
-        box(m,"bindRubbedOak",u,y,z+side*.172,.04,.04,.008);
+        inlay(m,"bindRubbedOak",u,y,z+side*.169,side,.04,.04);
       }
       for(const offset of [.164,.246,.328]){
         const v=edge-s*offset;
-        box(m,"bindOakLate",v,1.329,z+side*.033,.039,1.003,.006);
-        box(m,"bindOakRay",v+s*.024,1.33,z+side*.034,.011,.995,.007);
+        inlay(m,"bindOakLate",v,1.329,z+side*.033,side,.039,1.003);
+        inlay(m,"bindOakRay",v+s*.025,1.33,z+side*.033,side,.011,.995);
       }
       for(const y of [.78,1.881])
-        box(m,"bindHeartwood",edge-s*.261,y,z+side*.036,.276,.048,.018);
+        inlay(m,"bindHeartwood",edge-s*.261,y,z+side*.034,side,.276,.048);
     }
   }
+}
+
+// The two prints come from one bath. The binders stitch the halves back
+// together and put one star on each end, matching the moth's pair of wings.
+function stitchWest(m,x,z,width,depth){
+  box(m,"bindCloth",x,1.357,z,.178,1.33,.026);
+  for(const side of [-1,1]){
+    // A repeated herringbone seam on both faces of the green tape.
+    for(const s of [-1,1]){
+      inlay(m,"veJade",x+s*.054,1.36,z+side*.014,side,.012,1.30);
+      for(let i=0;i<9;i++){
+        const y=.766+i*.137;
+        const point=(u,h)=>[x+u*s*side,y+h,z+side*.015];
+        const stitch=[point(0,0),point(.048,.049),point(.048,.071),point(0,.022)];
+        face(m,i===4?"veRed":"veGold",s>0?stitch:stitch.reverse());
+      }
+    }
+    for(const y of [.73,1.937])
+      inlay(m,"bindBronze",x,y,z+side*.016,side,.176,.045);
+  }
+  for(const s of [-1,1]){
+    const edge=x+s*width/2,centre=edge-s*.279;
+    box(m,"bindOakLate",edge-s*.015,1.058,z,.03,1.856,depth);
+    box(m,"bindHeartwood",edge-s*.069,1.058,z,.082,1.856,depth-.006);
+    box(m,"bindOak",centre,1.302,z,.366,1.184,.052);
+    for(const side of [-1,1]){
+      inlay(m,"bindOakRay",edge-s*.069,1.059,z+side*(depth/2-.001),side,.061,1.82);
+      inlay(m,"veInk",centre,1.304,z+side*.027,side,.288,1.07);
+      for(const y of [.806,1.8])
+        inlay(m,"veGold",centre,y,z+side*.028,side,.234,.012);
+      mothPanel(m,centre,z,side);
+    }
+  }
+}
+
+function mothPanel(m,x,z,side){
+  // The folded corners leave a dark crease between the upper and lower wings.
+  for(const s of [-1,1]){
+    function fold(colour,layer,...points){
+      const wing=points.map(([u,y])=>[x+side*s*u,y,z+side*(.028+layer*.001)]);
+      face(m,colour,s>0?wing:wing.reverse());
+    }
+    fold("veJade",0,[0,1.246],[.078,1.043],[.121,1.231],[.083,1.31]);
+    fold("veCream",1,[.011,1.266],[.078,1.117],[.09,1.203]);
+    fold("veRed",0,[0,1.275],[.108,1.36],[.133,1.535],[.02,1.437]);
+    fold("veGold",1,[0,1.293],[.094,1.382],[.133,1.535],[.047,1.415]);
+    fold("veCream",2,[.042,1.42],[.078,1.385],[.133,1.535]);
+    fold("veGold",0,[0,1.568],[.023,1.633],[.023,1.68],[0,1.749]);
+    fold("veGold",0,[.023,1.633],[.081,1.657],[.023,1.68]);
+  }
+  inlay(m,"veGold",x,1.292,z+side*.032,side,.021,.265);
+  inlay(m,"veRed",x,.92,z+side*.029,side,.039,.039);
 }
 
 export function buildMarbling(){
@@ -303,5 +362,6 @@ export function buildMarbling(){
   rack(m,4.1,26.6,3.50,true);
   linenJoin(m,4.1,26.6);
   oakEnds(m,4.1,26.6,3.50);
+  stitchWest(m,-.6,24.8,3.60,.38);
   return m;
 }

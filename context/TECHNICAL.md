@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Stitchrail checks
+
+Start with `python -B game/qa/stitchrail_smoke.py` at the repository root. Add `--url http://127.0.0.1:5081` once the local server is ready. The [release guide](../game/verification/arda-worlds/stitchrail/README.md) covers the separate geometry, route, performance and story comparisons. The [Armenian viewer](../game/verification/arda-worlds/stitchrail/index.html) needs the shared stylesheet in the neighbouring Quilltip folder.
+
+[Marbling](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/cinder-library/marbling.js) retains the vat, paper, pegs and north stamp in the first 15,822 faces. Inlays sit over the north timber. The west rack adds 166 faces. The [fit check](../game/qa/stitchrail_fit.mjs) recreates the inlay-only source, checks the previous mesh prefix and samples 15,680 millimetre bins per build at two torso heights. The [room test](../game/verification/arda-worlds/stitchrail/routes/README.md) compares 216 distinct west shots with 216 north trials covering 208 distinct shots. Reuse the original 10 mm inset only for the old west rack. The new boards reach both z boundaries of the 380 mm frame.
+
+Use [paired timing blocks](../game/verification/arda-worlds/stitchrail/README.md#frame-times) for comparisons. With both changes Canvas saved 0.25 ms in the north group and took 0.65 ms more in the west group. The largest increase was 0.825 ms beside the west panel. Keep this camera for future profiling. A phone-sized desktop canvas does not measure physical handset speed or recognition. Keep the [selective Salt Archive experiment](../game/verification/arda-worlds/stitchrail/salt/README.md) under QA.
+
 ### Boundleaf checks
 
 Run `python -B game/qa/boundleaf_smoke.py` from the checkout. Add `--url http://127.0.0.1:5081` after starting the server. The [guide](../game/verification/arda-worlds/boundleaf/README.md) describes the clean launch, isolated captures and comparison with Airwave. The [Armenian viewer](../game/verification/arda-worlds/boundleaf/index.html) reads 192 court comparisons and 32 paired story pictures locally. Keep the adjacent Quilltip stylesheet.

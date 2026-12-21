@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Stitchrail · two stars on the western prints
+
+The [west rack](../game/verification/arda-worlds/stitchrail/index.html) carries a paper moth beneath each star. Players can count the stars before folding the moth. The single red stitch on the green binding marks the fifth book. Keep the original paper curls, split marbling pattern and the radio mark on the farther rack. The north rack uses flat inlays over solid timber. [The model test](../game/verification/arda-worlds/stitchrail/fit.json) checks both outlines and the earlier print geometry.
+
+Accept the narrower view around the new wood at the western ends. On the closest tested open line the target keeps 56.72% of its previous visible area. Every open shot still has a visible target in each renderer. The [occupied-room test](../game/verification/arda-worlds/stitchrail/routes/README.md) confirms the original 432 shot outcomes across both racks. All 5,120 passing masks are intact. [One atlas view](../game/verification/arda-worlds/stitchrail/plates.json) now shows the end of the west rack in the distance.
+
+The [private steering comparison](../game/verification/arda-worlds/stitchrail/salt/README.md) separates braking too late from starting again too soon. Matching the earlier release step avoids two overlaps in the steady replay. With uneven time steps, three historical visits per planning order still have overlap after braking. Keep the live bot controller unchanged.
+
 ### Boundleaf · visible cover between two sheets
 
 Keep the [five diamonds and oak ends](../game/verification/arda-worlds/boundleaf/index.html) inside the existing north rack. The diamonds repeat the fifth-book clue. The added shapes explain why a shot stops even when part of the opposing player remains visible. [Separate trials](../game/verification/arda-worlds/boundleaf/fit.json) attribute eight previously empty lines to the centre and 64 to the ends. No change to shot handling, collision or navigation.
