@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Dispatchcheck · 21 December 2026
+
+[Internal archive checks](../game/verification/arda-worlds/dispatchcheck/README.md) use two pinned Git inputs with unchanged gameplay. Run `python -I -B game/qa/dispatch_checks.py` and `python -I -B game/qa/dispatch_verify.py` to check failure cases and saved evidence. The publish helper writes the Git time into generated HTTP modification dates before recording the inventory. The new player manifest differs from the original in ZIP length, digest and inventory digest. Keep earlier evidence bound to the original ZIP.
+
+The internal export requires the reviewed opening inventory and stripped lobby digest. It excludes the three films, two companion files and both local launchers. A disposable local SMTP double covered failed delivery and both verification paths. External delivery, public permissions and live host tests remain open. [Per-room costs](../game/verification/arda-worlds/dispatchcheck/state/README.md) and [per-frame costs](../game/verification/arda-worlds/dispatchcheck/frames/README.md) use the private Safestop assembly. Keep private frames uncompressed. Measure session turnover next.
+
 ### Relaybench checks · 21 December 2026
 
 Use [the archive checks](../game/verification/arda-worlds/relaybench/README.md#reproduce) after the input-freshness changes. The original ZIP was tested with 32 disposable players in pairs of simultaneous 8v8 matches. Development and archive assemblies have different digests. Both ran the 24-sector checks. RelayCounters is a QA-only .NET startup hook passed to one disposable child process. Do not include it in the launcher. Keep the current compression and queue limits while profiling the shared state serialization and per-socket sends. Use real WSS and independent devices to assess host capacity.

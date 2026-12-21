@@ -11,6 +11,7 @@ result subdirectory. The local ZIP is not a production hosting configuration.
 """
 import argparse
 from contextlib import contextmanager
+from email.utils import formatdate
 import gzip
 import hashlib
 import http.client
@@ -196,12 +197,30 @@ def environment(work):
     return env
 
 
+def stamp_asset_headers(manifest, timestamp):
+    """Keep generated HTTP metadata stable when exporting the same revision twice."""
+    document = json.loads(manifest.read_bytes())
+    require(document.get('ManifestType') == 'Publish' and document.get('Endpoints'),
+            'Check the published asset manifest format')
+    value = formatdate(timestamp, usegmt=True)
+    for endpoint in document['Endpoints']:
+        headers = [h for h in endpoint['ResponseHeaders'] if h['Name'].lower() == 'last-modified']
+        require(len(headers) == 1, 'Check the number of asset modification headers')
+        headers[0]['Value'] = value
+    manifest.write_bytes(json.dumps(document, ensure_ascii=True, separators=(',', ':')).encode('ascii'))
+
+
 def compile_project(cwd, output, config, env, revision):
     subprocess.run(['dotnet', 'publish', '-c', 'Release', '--nologo', '--disable-build-servers',
                     '--self-contained', 'false', '-o', str(output), '-p:UseAppHost=false',
                     '-p:DebugType=None', '-p:DebugSymbols=false', '-p:IsTransformWebConfigDisabled=true',
                     '-p:SourceRevisionId=' + revision, '-p:RestoreConfigFile=' + str(config)],
                    cwd=cwd, env=env, check=True)
+    if (cwd / (APP + '.csproj')).is_file():
+        # The SDK stamps originals and its generated Brotli/gzip siblings at different
+        # moments. Archive the Git time for both, retaining ETags and integrity values.
+        timestamp = int(git('show', '-s', '--format=%ct', revision).strip())
+        stamp_asset_headers(output / (APP + '.staticwebassets.endpoints.json'), timestamp)
 
 
 def decoder(work, config, env, commit):
@@ -234,6 +253,11 @@ def package_zip(package, archive, commit):
     (package/'Start-ARDA.cmd').write_bytes(WINDOWS.replace('\n','\r\n').encode('ascii'))
     (package/'Start-ARDA.py').write_bytes(LINUX.encode('utf-8'))
     (package/'README.txt').write_bytes(NOTES.format(commit=commit).encode('utf-8'))
+    return zip_tree(package, archive)
+
+
+def zip_tree(package, archive):
+    """Add the file inventory and archive the already prepared publication."""
     listing = hashes(package)
     entries = ''.join(f'{h}  {name}\n' for name,h in listing.items())
     (package/'SHA256SUMS').write_bytes(entries.encode())
@@ -267,13 +291,17 @@ def unpack(archive, target, expected):
 
 
 @contextmanager
-def local_game(working, package, env):
+def local_game(working, package, env, *, local_smtp_port=None):
     """Launch the extracted DLL using a fresh local profile and an OS-selected port."""
     data = working/'profile'
     data.mkdir()
     test = dict(env, Identity__Mail__Mode='Loopback', ASPNETCORE_ENVIRONMENT='Production',
                 ECONOMY_DB_PATH=str(data/'economy.sqlite3'), SOCIAL_DB_PATH=str(data/'social.json'),
                 Ranked__StorePath=str(data/'ranked.sqlite3'), Moderation__StorePath=str(data/'moderation.sqlite3'))
+    if local_smtp_port is not None:
+        require(type(local_smtp_port) is int and 0 < local_smtp_port <= 65535, 'Invalid test mail port')
+        test.update(Identity__Mail__Mode='LocalSmtp', Identity__Mail__Host='127.0.0.1',
+                    Identity__Mail__Port=str(local_smtp_port), Identity__Mail__From='game@arda.invalid')
     if sys.platform.startswith('linux'):
         import ctypes
         import ctypes.util

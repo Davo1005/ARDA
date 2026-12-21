@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Երևանի փորձնական խաղը</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f5ee;--sand:#ffba7b;--text:#b8c5cc;--line:#31434d;--teal:#78ddce}
+*{box-sizing:border-box}
+body{margin:0;background:#10171e;color:var(--ink);font:16px/1.62 "Segoe UI",Arial,sans-serif}
+main{width:min(1180px,92vw);margin:1rem auto 4rem}
+header,footer,nav,.meta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header,footer{padding:1rem 0;color:var(--text);font-size:.86rem;border-bottom:1px solid var(--line)}
+header b{color:var(--sand);font-size:20px;letter-spacing:.14em}
+h1,h2,h3{line-height:1.24;margin:1em 0 .38em}
+h1{font-size:clamp(1.85rem,4vw,2.8rem)}
+h2{font-size:clamp(1.3rem,2.7vw,1.72rem)}
+p{margin:0 0 1.4em;max-width:880px;color:var(--text)}
+nav{justify-content:start;margin:1.6em 0 1.1em}
+button{color:inherit;cursor:pointer;background:transparent;font:inherit;font-size:.91rem;padding:.45em 1em;border:1px solid #617480;border-radius:6px}
+button:hover{border-color:var(--sand)}
+button[aria-pressed=true]{background:var(--sand);border-color:var(--sand);color:#251b14;font-weight:600}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:9px}
+figure{margin:0}
+figcaption{margin:.4rem 0;color:var(--teal);font-weight:600}
+#scene{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:26px;align-items:start}
+aside{padding:18px 22px;border-top:3px solid var(--sand);background:#17232b;border-radius:4px}
+aside h2{margin-top:0}
+dl{margin-bottom:0}
+dl div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding:11px 0}
+dt{font-size:.9rem;color:var(--text)}
+dd{font-size:1.06rem;color:var(--teal);margin:0;text-align:right;font-weight:600}
+#lobbies{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:0 0 1.6rem}
+#lobbies.narrow{max-width:820px;margin:0 auto 1.6rem}
+.meta{margin-top:2.5rem}
+.meta nav{margin:0}
+a{color:var(--teal);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+footer{border-top:1px solid var(--line);border-bottom:none}
+@media(max-width:800px){#scene,#lobbies{grid-template-columns:1fr}#lobbies.narrow{max-width:390px}button{padding:.4em .68em}nav{gap:.4rem}.meta nav{margin:0 0 .7rem}aside{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>ARDA</b><span>21.12.2026 · Ներքին փորձարկում</span></header>
+<h1>Երևանի քարտեզը երկու խաղացողով</h1>
+<p>Փորձնական սերվերում երկու հաշիվ հաստատեցինք տեղական փոստով՝ մեկը կոդով, մյուսը հղումով։ Երրորդ գրանցման նամակը մերժվեց, և հաշիվը մնաց չհաստատված։ Հետո երկու խաղացողները միացան Rosevault քարտեզին։</p>
+<nav aria-label="Խաղային պահը"><button data-action="ready" aria-pressed="false">Սկիզբ</button><button data-action="reload" aria-pressed="true">Վերալիցքավորում</button><button data-action="sprint" aria-pressed="false">Վազք</button></nav>
+<section id="scene">
+<figure><a href="package/reload.jpg"><img alt="Խաղի կադրը Երևանի կայարանում" width="1280" height="800" src="package/reload.jpg"></a></figure>
+<aside aria-live="polite"><h2 id="action"></h2><p id="summary"></p>
+<dl><div><dt>Խաղացողներ</dt><dd>2 / 2</dd></div><div><dt>Քարտեզներ</dt><dd>24 / 24</dd></div><div><dt>Բոտերի հետապնդումներ</dt><dd>384 / 384</dd></div><div><dt>Պահպանված վիճակներ</dt><dd>98 / 98</dd></div></dl></aside>
+</section>
+<div class="meta"><h2>Խաղի մուտքի երկու տարբերակները</h2>
+<nav aria-label="Էկրանի լայնությունը"><button data-width="1440" aria-pressed="true">1440 px</button><button data-width="390" aria-pressed="false">390 px</button></nav></div>
+<p>Առաջին նկարում տեղական խաղն է բացման տեսանյութը բաց թողնելուց հետո։ Ներքին սերվերի տարբերակը բացվում է անմիջապես։ Նկարները մեծացնելու համար սեղմիր դրանց վրա։</p>
+<section id="lobbies">
+<figure><figcaption>Խաղացողի ZIP · տեսանյութը պահպանված է</figcaption><a href="package/portable-1440.jpg"><img src="package/portable-1440.jpg" alt="Տեղական տարբերակի մուտքը և կրկին դիտելու կոճակը"></a></figure>
+<figure><figcaption>Սերվերի ZIP · անմիջապես խաղի մուտք</figcaption><a href="package/server-1440.jpg"><img src="package/server-1440.jpg" alt="Սերվերի մուտքն առանց բացման տեսանյութի"></a></figure>
+</section>
+<h2>Ինչն է ստուգված</h2>
+<p>Յուրաքանչյուր տարբերակը երկու անգամ հավաքել ենք առանձին պանակներում։ Նույն տարբերակի երկու ֆայլերը բայթ առ բայթ համընկել են։ Սերվերի փաթեթից հեռացված նյութերի բոլոր 20 հասցեները վերադարձրել են HTTP 404։ Նյութերի հրապարակման իրավունքներն ու հոսթինգի կարգավորումները դեռ պետք է հաստատել։</p>
+<footer><a href="package/repeat.json">Փաթեթների ստուգիչ գումարներ</a><a href="package/routes.json">Քարտեզների թվեր</a><a href="state/report.json">Սերվերի բեռը</a><a href="../relaybench/index.html">Երկու 8×8 սենյակ</a></footer>
+</main>
+<script>
+const scenes={
+ ready:['Սկզբնական դիրքը','Երկու խաղացողներն էլ հայտնվեցին նույն սենյակում։ Լիցքատուփում 12 փամփուշտ էր, պահեստում՝ 24։'],
+ reload:['Կրակոցից հետո','Խաղացողը կքանստեց, կրակեց մեկ անգամ և սկսեց վերալիցքավորել։ Մյուս խաղացողը տեսավ նույն գործողությունները։ Վերջում լիցքատուփում 12 փամփուշտ էր, պահեստում՝ 23։'],
+ sprint:['Դանակով վազք','Խաղացողը K-ով վերցրեց դանակը և Shift + W-ով վազեց։ Մյուս խաղացողի տվյալներում վազքը սկսվեց և ավարտվեց կոճակների սեղմման ու բացթողման հետ։']
+};
+function change(figure,path){
+ figure.querySelector('a').href=path;
+ figure.querySelector('img').src=path;
+}
+function bind(key,fn){
+ const buttons=document.querySelectorAll('[data-'+key+']');
+ function select(target){
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===target)));
+  fn(target.dataset[key]);
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>select(b)));
+ select([...buttons].find(b=>b.getAttribute('aria-pressed')==='true'));
+}
+bind('action',key=>{
+ change(document.querySelector('#scene figure'),'package/'+key+'.jpg');
+ document.querySelector('#action').textContent=scenes[key][0];
+ document.querySelector('#summary').textContent=scenes[key][1];
+});
+bind('width',w=>{
+ document.querySelector('#lobbies').classList.toggle('narrow',w==='390');
+ document.querySelectorAll('#lobbies figure').forEach((fig,i)=>change(fig,'package/'+['portable','server'][i]+'-'+w+'.jpg'));
+});
+</script></body></html>

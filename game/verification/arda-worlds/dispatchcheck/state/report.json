@@ -1,0 +1,243 @@
+{
+  "assembly": "fbda5cf4cc826dcee759941ebc96b9902af6fd074fc5ab199a73c639f645e435",
+  "runtime": "10.0.14",
+  "repetitions": 7,
+  "iterations": 192,
+  "batch": 32,
+  "rooms": [
+    {
+      "teamSize": 1,
+      "split": false,
+      "rawRosterBytes": 1741,
+      "perRoom": {
+        "prepare": {
+          "medianUs": 0.658,
+          "minUs": 0.39,
+          "maxUs": 0.951,
+          "medianBytes": 1328
+        },
+        "encode": {
+          "medianUs": 6.798,
+          "minUs": 6.183,
+          "maxUs": 8.643,
+          "medianBytes": 3312
+        },
+        "fullBroadcast": {
+          "medianUs": 8.344,
+          "minUs": 7.136,
+          "maxUs": 15.491,
+          "medianBytes": 5288
+        },
+        "envelopesOnly": {
+          "medianUs": 2.336,
+          "minUs": 2.011,
+          "maxUs": 2.799,
+          "medianBytes": 1576
+        },
+        "singleRoster": {
+          "medianUs": 4.984,
+          "minUs": 4.337,
+          "maxUs": 6.216,
+          "medianBytes": 2080
+        }
+      },
+      "socketSamples": [
+        {
+          "audience": "both",
+          "payload": 2484,
+          "messageFlags": "EndOfMessage, DisableCompression",
+          "perFrame": {
+            "medianUs": 0.475,
+            "minUs": 0.403,
+            "maxUs": 0.525,
+            "medianBytes": 516.25
+          }
+        }
+      ]
+    },
+    {
+      "teamSize": 1,
+      "split": true,
+      "rawRosterBytes": 1741,
+      "perRoom": {
+        "prepare": {
+          "medianUs": 0.613,
+          "minUs": 0.588,
+          "maxUs": 0.635,
+          "medianBytes": 2080
+        },
+        "encode": {
+          "medianUs": 13.546,
+          "minUs": 13.068,
+          "maxUs": 14.891,
+          "medianBytes": 6752
+        },
+        "fullBroadcast": {
+          "medianUs": 14.941,
+          "minUs": 14.264,
+          "maxUs": 15.754,
+          "medianBytes": 9560
+        },
+        "envelopesOnly": {
+          "medianUs": 4.489,
+          "minUs": 4.46,
+          "maxUs": 11.004,
+          "medianBytes": 3280
+        },
+        "singleRoster": {
+          "medianUs": 4.477,
+          "minUs": 4.272,
+          "maxUs": 4.934,
+          "medianBytes": 2080
+        },
+        "sharedRosterTrial": {
+          "medianUs": 9.921,
+          "minUs": 9.776,
+          "maxUs": 11.74,
+          "medianBytes": 7376
+        }
+      },
+      "socketSamples": [
+        {
+          "audience": "cyan",
+          "payload": 2612,
+          "messageFlags": "EndOfMessage, DisableCompression",
+          "perFrame": {
+            "medianUs": 0.472,
+            "minUs": 0.469,
+            "maxUs": 0.5,
+            "medianBytes": 516.25
+          }
+        },
+        {
+          "audience": "amber",
+          "payload": 2484,
+          "messageFlags": "EndOfMessage, DisableCompression",
+          "perFrame": {
+            "medianUs": 0.4,
+            "minUs": 0.397,
+            "maxUs": 0.406,
+            "medianBytes": 516.25
+          }
+        }
+      ]
+    },
+    {
+      "teamSize": 8,
+      "split": false,
+      "rawRosterBytes": 13906,
+      "perRoom": {
+        "prepare": {
+          "medianUs": 1.292,
+          "minUs": 1.222,
+          "maxUs": 1.331,
+          "medianBytes": 5472
+        },
+        "encode": {
+          "medianUs": 36.393,
+          "minUs": 35.419,
+          "maxUs": 37.094,
+          "medianBytes": 15480
+        },
+        "fullBroadcast": {
+          "medianUs": 39.981,
+          "minUs": 38.71,
+          "maxUs": 40.789,
+          "medianBytes": 22232
+        },
+        "envelopesOnly": {
+          "medianUs": 2.031,
+          "minUs": 1.995,
+          "maxUs": 2.094,
+          "medianBytes": 1576
+        },
+        "singleRoster": {
+          "medianUs": 33.374,
+          "minUs": 32.752,
+          "maxUs": 34.394,
+          "medianBytes": 14248
+        }
+      },
+      "socketSamples": [
+        {
+          "audience": "both",
+          "payload": 14650,
+          "messageFlags": "EndOfMessage",
+          "perFrame": {
+            "medianUs": 0.738,
+            "minUs": 0.731,
+            "maxUs": 0.75,
+            "medianBytes": 516.25
+          }
+        }
+      ]
+    },
+    {
+      "teamSize": 8,
+      "split": true,
+      "rawRosterBytes": 13906,
+      "perRoom": {
+        "prepare": {
+          "medianUs": 1.539,
+          "minUs": 1.471,
+          "maxUs": 2.078,
+          "medianBytes": 6224
+        },
+        "encode": {
+          "medianUs": 73.892,
+          "minUs": 71.785,
+          "maxUs": 78.836,
+          "medianBytes": 31088
+        },
+        "fullBroadcast": {
+          "medianUs": 77.403,
+          "minUs": 76.101,
+          "maxUs": 78.957,
+          "medianBytes": 38744
+        },
+        "envelopesOnly": {
+          "medianUs": 4.565,
+          "minUs": 4.465,
+          "maxUs": 4.897,
+          "medianBytes": 3280
+        },
+        "singleRoster": {
+          "medianUs": 33.996,
+          "minUs": 32.973,
+          "maxUs": 34.828,
+          "medianBytes": 14248
+        },
+        "sharedRosterTrial": {
+          "medianUs": 43.391,
+          "minUs": 42.913,
+          "maxUs": 44.995,
+          "medianBytes": 36080
+        }
+      },
+      "socketSamples": [
+        {
+          "audience": "cyan",
+          "payload": 14778,
+          "messageFlags": "EndOfMessage, DisableCompression",
+          "perFrame": {
+            "medianUs": 1.497,
+            "minUs": 1.488,
+            "maxUs": 1.503,
+            "medianBytes": 516.25
+          }
+        },
+        {
+          "audience": "amber",
+          "payload": 14650,
+          "messageFlags": "EndOfMessage",
+          "perFrame": {
+            "medianUs": 0.722,
+            "minUs": 0.719,
+            "maxUs": 0.728,
+            "medianBytes": 516.25
+          }
+        }
+      ]
+    }
+  ]
+}
