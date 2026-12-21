@@ -2615,10 +2615,13 @@ document.addEventListener("visibilitychange",()=>{
   if(!document.hidden)void checkRoomSession(socket,roomAccountId);
 });
 function openPlayAccount(){
+  // A returning player already has an account. The sign-in link also
+  // restores the lobby draft after authentication.
+  const destination=joinSelection?.resumeProof ? element("play-account") : lobbyAccount;
   saveAccountDraft(true);
   reconnect.leave();
   leaveRoom();
-  location.assign(lobbyAccount.href);
+  location.assign(destination.href);
 }
 async function openRoom(selection,signal){
   if(joinSelection||connecting||socket)throw new Error("A room connection is already active.");
@@ -2667,7 +2670,10 @@ async function openRoom(selection,signal){
   let playProfileId;
   try{playProfileId=await readPlayProfile();}
   catch{
-    if(attempt===joinVersion)leaveRoom("Could not check your account. Select Play to try again.");
+    if(attempt!==joinVersion||signal?.aborted)return;
+    // Returning can fail before a socket exists. Release the pending
+    // attempt while keeping the seat proof available for another click.
+    failConnection(null,"Could not check your account. Select Play to try again.");
     return;
   }
   if(attempt!==joinVersion||signal?.aborted)return;
