@@ -1,7 +1,7 @@
 import {connectExhibitSwitch,showExhibit} from "./exhibit-switch.js";
 import {connectPlateExposure} from "./plate-exposure.js";
 import {connectPinnedPostcards} from "./pinned-postcards.js";
-import { ArenaView } from "./arena.js";
+import { ArenaView, scopeMagnification } from "./arena.js";
 import { drawScopeGlass } from "./long-emitter-feedback.js";
 import { connectExploreTouch, connectExploreDragLook } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
@@ -3037,6 +3037,11 @@ function mouseRejected() {
   if(snapshot?.phase!=="playing")return;
   mouseUnavailable=true;updateControlHint();
 }
+function turnView(radians) {
+  // Match the narrower projection so small adjustments travel the same
+  // distance across the reticle with a mouse, arrow keys or a drag.
+  yaw=wrapYaw(yaw+radians/(arena.scoped?scopeMagnification:1));
+}
 function beginScope(event) {
   if(event.button!==2 || snapshot?.phase!=="playing" || manual.open || !element("released").hidden || pauseStaleInput(performance.now()))return;
   if(snapshot.players.find(player=>player.id===identity?.id)?.activeSlot!==scopeSlot)return;
@@ -3061,10 +3066,8 @@ canvas.addEventListener("pointermove",event=>{
   if(event.pointerId!==touchLook?.id || snapshot?.phase!=="playing" || pauseStaleInput(performance.now()))return;
   const dx=event.clientX-touchLook.x;
   touchLook.x=event.clientX;
-  // Match the horizontal projection so a short drag moves the same
-  // distance across the glass at either magnification.
   const focal=Math.min(canvas.clientWidth*.77,canvas.clientHeight*1.25);
-  if(focal>0)yaw=wrapYaw(yaw+dx/(focal*(arena.scoped?3:1)));
+  if(focal>0)turnView(dx/focal);
 });
 canvas.addEventListener("lostpointercapture",event=>{
   if(event.pointerId===touchLook?.id)touchLook=null;
@@ -3111,7 +3114,7 @@ document.addEventListener("pointerlockchange",()=>{
 });
 document.addEventListener("mousemove",event=>{
   if(document.pointerLockElement===canvas&&document.activeElement===canvas&&element("released").hidden&&snapshot?.phase==="playing"){
-    yaw=wrapYaw(yaw+event.movementX*.0024);
+    turnView(event.movementX*.0024);
   }
 });
 function wrapYaw(angle){return Math.atan2(Math.sin(angle),Math.cos(angle))}
@@ -3136,7 +3139,7 @@ function frame(now) {
   if(active && !pauseStaleInput(performance.now())){
     const elapsed=lastFrame?Math.min((now-lastFrame)/1000,.08):0;
     const turn=Number(keys.has("ArrowRight"))-Number(keys.has("ArrowLeft"));
-    if(turn)yaw=wrapYaw(yaw+turn*elapsed*2.3);
+    if(turn)turnView(turn*elapsed*2.3);
     if(now-lastSent>=40)sendInput();
     if(document.activeElement!==canvas||manual.open||postRoundShop.open||document.hidden||!element("released").hidden)trigger.release();
     else if(trigger.repeat(player,performance.now(),document.pointerLockElement===canvas))useDevice();

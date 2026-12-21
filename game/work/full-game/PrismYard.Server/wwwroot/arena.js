@@ -15,6 +15,8 @@ import {LongEmitterFeedback} from "./long-emitter-feedback.js";
 
 import {eyeHeight} from "./movement-stance.js";
 
+export const scopeMagnification = 3;
+
 const teams = {
   cyan: ["#c3fff0","#65f1db","#3abdc2","#248a9f","#254b6c"],
   amber: ["#fff0be","#ffbb69","#f09357","#be5f4b","#834663"]
@@ -274,7 +276,7 @@ export class ArenaView {
     const height=Math.max(1,Math.round(width*canvas.clientHeight/Math.max(1,canvas.clientWidth)));
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
     const scoped=active && this.scoped && player.activeSlot===scopeSlot;
-    const horizon=height/2, baseFocal=Math.min(width*.77,height*1.25)*(scoped ? 3 : 1);
+    const horizon=height/2, baseFocal=Math.min(width*.77,height*1.25)*(scoped ? scopeMagnification : 1);
     const eye=eyeHeight(camera)-(!active && !this.exploreMagnified ? player.exploreEyeDrop??0 : 0);
     const longMotion=this.heldDevice.observe(active && this.scene ? player : null,now);
     if(longMotion){
