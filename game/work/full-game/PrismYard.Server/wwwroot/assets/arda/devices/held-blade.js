@@ -91,7 +91,7 @@ function closeup(tool,slot,profile) {
   return art;
 }
 
-export function heldBlade(tool,slot,team,scale) {
+export function bladeImage(tool,slot,team,scale) {
   const profile=profiles[slot];
   const c=Math.cos(profile.lean), s=Math.sin(profile.lean);
   const tilt=([x,y,z])=>[x,(y+.04)*c-z*s-.04,(y+.04)*s+z*c];
@@ -107,9 +107,14 @@ export function heldBlade(tool,slot,team,scale) {
     return [(u-left)*scale,(top-v)*scale,d];
   };
   const {pixels}=photograph([blade,glove],project,width,height,scale);
+  return {left,top,grip:project([0,-.04,0]).slice(0,2),width,height,pixels};
+}
+
+export function heldBlade(tool,slot,team,scale,prepared) {
+  const {left,top,grip,width,height,pixels}=prepared ?? bladeImage(tool,slot,team,scale);
   const surface=document.createElement("canvas");
   surface.width=width;
   surface.height=height;
   surface.getContext("2d").putImageData(new ImageData(pixels,width,height),0,0);
-  return {surface,scale,left,top,blade:true,grip:project([0,-.04,0]).slice(0,2)};
+  return {surface,scale,left,top,blade:true,grip};
 }

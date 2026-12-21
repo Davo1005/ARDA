@@ -47,18 +47,22 @@ function prepare(job) {
   }
 }
 
-export function heldFirearm(tool,slot,team,scale=720) {
+export function supportForGrip(slot) {
   const contact=supportHandForSlot(slot);
   // Set the base of the palm behind each contact, leaving room for the thumb.
   const upright=slot===22 || slot===28;
-  const support=slot===27 ? [0,.05,.177] : contact &&
+  return slot===27 ? [0,.05,.177] : contact &&
     [0,contact[1]+(upright ? .022 : 0),contact[2]-(upright ? .04 : .022)];
+}
+
+export function heldFirearm(tool,slot,team,scale=720,prepared) {
+  const support=supportForGrip(slot);
   const key=(support ? slot : "compact")+"-"+team;
-  if (!handCache.has(key)) handCache.set(key,gloveRig(support,team));
+  if (!prepared && !handCache.has(key)) handCache.set(key,gloveRig(support,team));
   const long=Boolean(support);
   const splitReload=tool.mesh.faces.some(f=>f.magazine);
   const {left,top,project,render}=firearmCamera(long,splitReload,scale);
-  const surface=surfaceFor(render([tool,handCache.get(key)]));
+  const surface=surfaceFor(prepared ?? render([tool,handCache.get(key)]));
   const [mx,my]=project(frontFaceCenter(tool.mesh.vertices));
   const sprite={surface,scale,left,top,longTip:[mx,my],gun:true,anchor:long ? .712 : .666};
   if (splitReload) {

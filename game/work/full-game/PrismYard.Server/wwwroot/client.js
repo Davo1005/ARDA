@@ -2150,6 +2150,7 @@ function leaveRoom(reason="",focusTarget=element("join")) {
   roomAccountId=null;
   if(previous&&previous.readyState<WebSocket.CLOSING)previous.close();
   cancelAnimationFrame(frameId);frameId=0;
+  arena.heldDevice.prepareLoadout(null);
   identity=null;snapshot=null;lastFrame=0;lastInput="";lastPulse=-Infinity;
   lastStateAt=0;awaitingState=false;
   lastRoomService="";
@@ -2333,7 +2334,11 @@ function applyState(state) {
   const badge=element("score-feedback"),zoneRound=roomConfig.mode==="zone-control";
   const owner=state.zone?.status==="controlled"?state.zone.owner:null;
   if(zoneRound&&!badge.hidden&&badge.dataset.team!==owner)hideFeedback();
-  if(changed)updatePhase(state,old?.phase);
+  if(changed){
+    updatePhase(state,old?.phase);
+    const prepare=state.phase==="waiting" || state.phase==="playing";
+    arena.heldDevice.prepareLoadout(prepare ? player : null,canvas,state.phase==="playing");
+  }
   else if(state.phase==="finished" && (old.heldCount!==state.heldCount || old.activeCount!==state.activeCount)){
     element("announcer").textContent=updateRestartAction(state);
   }

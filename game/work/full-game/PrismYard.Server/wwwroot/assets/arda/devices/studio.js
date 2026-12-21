@@ -55,6 +55,21 @@ function gloveLighting(mesh) {
   });
 }
 
+// A large, thin triangle may cover only a few pixels of each scanline.
+// Intersect the three barycentric half planes before testing the pixels.
+// Round outward so boundary coverage still comes from the original test.
+function span(u,v,du,dv,width) {
+  let lo=0,hi=width;
+  if (du>0) lo=Math.max(lo,(-1e-6-u)/du);
+  else if (du<0) hi=Math.min(hi,(-1e-6-u)/du);
+  if (dv>0) lo=Math.max(lo,(-1e-6-v)/dv);
+  else if (dv<0) hi=Math.min(hi,(-1e-6-v)/dv);
+  const slope=du+dv;
+  if (slope<0) lo=Math.max(lo,(1.000001-u-v)/slope);
+  else if (slope>0) hi=Math.min(hi,(1.000001-u-v)/slope);
+  return [Math.max(0,Math.floor(lo)-1),Math.min(width,Math.ceil(hi)+2)];
+}
+
 // Scan conversion in pixel centers handles both the mesh caps and curved strips.
 function raster(mesh,materials,project,side,buffer) {
   const {width,height,depth,pixels,kinds}=buffer;
@@ -85,16 +100,24 @@ function raster(mesh,materials,project,side,buffer) {
       const bottom=Math.min(height,Math.ceil(Math.max(a[1],p[1],q[1])-.5));
       const left=Math.max(0,Math.ceil(Math.min(a[0],p[0],q[0])-.5));
       const right=Math.min(width,Math.ceil(Math.max(a[0],p[0],q[0])-.5));
+      if (left>=right || top>=bottom) continue;
       const du=y2/det,dv=-y1/det;
+      const z=a[2], dzU=p[2]-z, dzV=q[2]-z;
       const base=smooth ? smooth[indices[0]] : 0;
       const deltaU=smooth ? smooth[indices[j-1]]-base : 0;
       const deltaV=smooth ? smooth[indices[j]]-base : 0;
       for(let y=top;y<bottom;y++){
         const dy=y+.5-a[1], dx=left+.5-a[0];
         let u=dx*du-dy*x2/det, v=dx*dv+dy*x1/det;
-        for(let x=left, i=y*width+x; x<right; x++,i++,u+=du,v+=dv){
+        let start=left,end=right;
+        if (right-left>48) {
+          const [skip,stop]=span(u,v,du,dv,right-left);
+          start+=skip; end=left+stop;
+          u+=du*skip; v+=dv*skip;
+        }
+        for(let x=start, i=y*width+x; x<end; x++,i++,u+=du,v+=dv){
           if(u< -1e-6 || v< -1e-6 || u+v>1.000001) continue;
-          const d=a[2]+u*(p[2]-a[2])+v*(q[2]-a[2]);
+          const d=z+u*dzU+v*dzV;
           if(d>depth[i]+.000001) continue;
           depth[i]=d;
           if(smooth) {
@@ -111,23 +134,24 @@ function raster(mesh,materials,project,side,buffer) {
 // Contact shadows at three radii, glints on proud edges and grain in the local
 // projection. Only evaluated on a cache miss, never for a walking or recoil frame.
 function finish(buffer,scale,side) {
-  const {width,height,depth,pixels,kinds}=buffer;
+  const {width,height,field,pixels,kinds,radius,margin}=buffer;
   const data=new Uint8ClampedArray(pixels.buffer);
-  const radius=Math.max(2, Math.round(.006*scale));
   const near = 1.75/scale;
+  const mid=near*radius, far=mid*2.6;
   const probes=[-1,1,-width,width];
   for(let y=0;y<height;y++){
     for(let x=0,i=y*width; x<width;x++,i++){
       if(!pixels[i]) continue;
-      const d=depth[i], kind=kinds[i], grain=noise(x,y);
+      const at=i+margin;
+      const d=field[at], kind=kinds[i], grain=noise(x,y);
       const stripe=side ? y+x*.035 : y-x*.57;
       let occlusion=0, glint=0;
       for(let j=0; j<4; j++){
-        const offset=probes[j], gap=depth[i+offset]-d;
+        const offset=probes[j], gap=field[at+offset]-d;
         if(gap>near) glint+=j===2 ? 16 : j===0 ? 9 : 3;
         if(gap< -near) occlusion+=.10;
-        if(depth[i+offset*radius]<d-near*radius) occlusion+=.061;
-        if(depth[i+offset*radius*3]<d-near*radius*2.6) occlusion+=.048;
+        if(field[at+offset*radius]<d-mid) occlusion+=.061;
+        if(field[at+offset*radius*3]<d-far) occlusion+=.048;
       }
       let sheen=grain*7;
       let tone=1-occlusion;
@@ -164,8 +188,15 @@ function finish(buffer,scale,side) {
 }
 
 export function photograph(parts,project,width,height,scale,side=false) {
+  // Pad the depth field once. Out-of-range shadow and glint probes used
+  // to return undefined. NaN preserves their comparisons at the boundary.
+  const radius=Math.max(2,Math.round(.006*scale)), margin=width*radius*3;
+  const field=new Float32Array(width*height+2*margin);
+  field.fill(NaN,0,margin);
+  field.fill(NaN,margin+width*height);
+  const depth=field.subarray(margin,margin+width*height).fill(Infinity);
   const buffer={width,height,pixels:new Uint32Array(width*height),
-    depth:new Float32Array(width*height).fill(Infinity),kinds:new Uint8Array(width*height)};
+    depth,field,margin,radius,kinds:new Uint8Array(width*height)};
   for (const part of parts) raster(part.mesh,part.materials,project,side,buffer);
   finish(buffer,scale,side);
   return {width,height,pixels:new Uint8ClampedArray(buffer.pixels.buffer)};

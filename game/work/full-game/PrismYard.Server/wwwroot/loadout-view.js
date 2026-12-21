@@ -1,7 +1,7 @@
 import { supportHandForSlot } from "./long-hand-pose.js";
 import { heldBlade } from "./assets/arda/devices/held-blade.js";
 import { isAcceptedLongUse } from "./long-emitter-feedback.js";
-import { heldFirearm } from "./assets/arda/devices/held-firearm.js";
+import { heldFirearm, supportForGrip } from "./assets/arda/devices/held-firearm.js";
 import { isFirearm, knifeSlot, playableTiles } from "./assets/loadout/ui/device-tiles.js";
 import { getAvatarModel } from './avatar-model.js';
 import { devicePoseForPlayer, selectedProp, skinForPlayerDevice } from './loadout-model.js';
@@ -61,6 +61,14 @@ function drawHeldFaces(ctx, polygons, left, top, scale) {
   ctx.putImageData(image, 0, 0);
 }
 
+const handScale=unit=>unit<400 ? 512 : 720;
+const handKey=(scale,team,slot,skin)=>[scale,team,slot,skin].join("/");
+
+function cacheHand(key,sprite) {
+  if (handSprites.size>=playableTiles.length) handSprites.delete(handSprites.keys().next().value);
+  handSprites.set(key,sprite);
+}
+
 function heldSprite(player, pose, directLight, unit) {
   const skinId = skinForPlayerDevice(player);
   const isEmitter = hasHeldEmitterArt(player.activeSlot);
@@ -73,9 +81,11 @@ function heldSprite(player, pose, directLight, unit) {
   const blade = player.activeSlot >= knifeSlot;
   // Small canvases can reuse a lighter image. Keep the large hand views
   // separate so cosmetic changes cannot evict the other equipment.
-  const resolution = unit < 400 ? 512 : 720;
+  const resolution = handScale(unit);
   const cache = gun || blade ? handSprites : sprites;
-  const key = [gun || blade ? resolution : player.modelId,player.team,player.activeSlot,skinId,pose,exposure].join('/');
+  // The foreground weapon meshes are static. All motion is applied at draw time.
+  const key = gun || blade ? handKey(resolution,player.team,player.activeSlot,skinId)
+    : [player.modelId,player.team,player.activeSlot,skinId,pose,exposure].join('/');
   if (cache.has(key)) return cache.get(key);
   const tool = selectedProp(player.activeSlot,skinId,pose);
   if (!tool) return null;
@@ -83,8 +93,7 @@ function heldSprite(player, pose, directLight, unit) {
     const render = blade ? heldBlade : heldFirearm;
     const sprite = render(tool, player.activeSlot, player.team, resolution);
     // A full rotation through all equipped items should fit in one pass.
-    if (cache.size >= playableTiles.length) cache.delete(cache.keys().next().value);
-    cache.set(key,sprite);
+    cacheHand(key,sprite);
     return sprite;
   }
   const model = getAvatarModel(player.modelId, player.team);
@@ -221,6 +230,57 @@ export class HeldDeviceView {
 
   constructor() {
     prepareHeldEmitterArt();
+  }
+
+  #preparation;
+
+  // Prioritize the common switches without delaying room entry or drawing
+  // a placeholder. A synchronous first draw always wins a race with a reply.
+  prepareLoadout(player,canvas,playing) {
+    this.#preparation?.terminate();
+    this.#preparation=null;
+    if (!player || !canvas.clientWidth || !canvas.clientHeight || typeof Worker==="undefined") return;
+    const width=Math.min(1440,canvas.clientWidth);
+    const height=Math.round(width*canvas.clientHeight/canvas.clientWidth);
+    const scale=handScale(Math.min(width*.48,height*.76));
+    const team=player.team;
+    const queue=[];
+    for (const slot of [19,35,18,33,27]) {
+      if (playing && slot===player.activeSlot) continue;
+      const skin=skinForPlayerDevice(player,slot);
+      const key=handKey(scale,team,slot,skin);
+      if (!handSprites.has(key)) queue.push({slot,skin,key});
+    }
+    if (!queue.length) return;
+    let worker;
+    const stop=()=>{
+      worker?.terminate();
+      if (worker===this.#preparation) this.#preparation=null;
+    };
+    const sendNext=()=>{
+      while (queue.length && handSprites.has(queue[0].key)) queue.shift();
+      if (!queue.length) return stop();
+      const {slot,skin}=queue[0];
+      worker.postMessage({slot,skin,team,scale,support:supportForGrip(slot)});
+    };
+    try {
+      worker=new Worker(new URL("./assets/arda/devices/equip-worker.js",import.meta.url),{type:"module"});
+      this.#preparation=worker;
+      worker.onerror=worker.onmessageerror=stop;
+      worker.onmessage=({data})=>{
+        if (worker!==this.#preparation) return;
+        const {slot,skin,key}=queue.shift();
+        if (data && !handSprites.has(key)) {
+          const tool=selectedProp(slot,skin,0);
+          const render=slot===knifeSlot ? heldBlade : heldFirearm;
+          if (tool?.mesh.id===data.id) cacheHand(key,render(tool,slot,team,scale,data.image));
+        }
+        sendNext();
+      };
+      sendNext();
+    } catch {
+      stop();
+    }
   }
 
   observe(player,now) {
