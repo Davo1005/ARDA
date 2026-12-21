@@ -104,6 +104,10 @@ export function createTouchActions() {
         // A long press can end without a click.
         if(presses.get(primary)?.button===button)presses.delete(primary);
         primary=event.pointerId;
+      }else{
+        // A multi-touch gesture deliberately suppresses the primary click.
+        // When the second finger selects an action, never replay the first.
+        for(const held of presses.values())held.multiple=true;
       }
       presses.set(event.pointerId,{button,x:event.clientX,y:event.clientY,at:event.timeStamp});
     });
@@ -126,7 +130,7 @@ export function createTouchActions() {
         // Give the native click priority. A cancel, reset or another press
         // invalidates this exact gesture, including reused pointer IDs.
         setTimeout(()=>{
-          if(presses.get(event.pointerId)!==press)return;
+          if(presses.get(event.pointerId)!==press || press.multiple)return;
           presses.delete(event.pointerId);
           if(button.contains(document.elementFromPoint(event.clientX,event.clientY)))action(event);
         },80);
