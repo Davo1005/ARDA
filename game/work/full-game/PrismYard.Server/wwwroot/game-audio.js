@@ -44,6 +44,9 @@ export class GameAudio {
         this.seenTeamPings = new Set();
         this.context = null;
         this.environment = new SectorAudio(this);
+        // Keep receiving match events in the background, but never replay
+        // an old shot or restore gain from a storage event until visible.
+        globalThis.document?.addEventListener('visibilitychange', () => this.applyGain());
     }
 
     async activate(event) {
@@ -56,7 +59,7 @@ export class GameAudio {
                 if (!Audio) return false;
                 this.context = new Audio();
                 this.master = this.context.createGain();
-                this.master.gain.value = this.muted ? 0 : this.volume;
+                this.applyGain();
                 this.master.connect(this.context.destination);
                 this.mix = this.context.createDynamicsCompressor();
                 this.mix.threshold.value = -10;
@@ -105,8 +108,12 @@ export class GameAudio {
     }
 
     applyGain() {
-        if (this.master) this.master.gain.value = this.muted ? 0 : this.volume;
-        if (this.muted || this.volume === 0) this.environment.stop();
+        const silent = this.muted || this.volume === 0 || globalThis.document?.hidden;
+        if (this.master) this.master.gain.value = silent ? 0 : this.volume;
+        if (silent) {
+            this.environment.stop();
+            this.stopVoices();
+        }
     }
 
     saveSettings() {
@@ -117,7 +124,7 @@ export class GameAudio {
 
     play(cue, emitter, listener, rate = 1) {
         const buffer = this.cues?.[cue] ?? this.expansionCues?.[cue] ?? this.longEmitterCues?.[cue];
-        if (!buffer || this.context?.state !== 'running' || this.muted || this.volume <= 0) return;
+        if (!buffer || this.context?.state !== 'running' || this.muted || this.volume <= 0 || globalThis.document?.hidden) return;
         const dx = emitter.x - listener.x, dz = emitter.z - listener.z;
         const distance = Math.hypot(dx, (emitter.y ?? 0) - (listener.y ?? 0), dz);
         const source = this.context.createBufferSource();
@@ -255,9 +262,13 @@ export class GameAudio {
         if (finalSnapshot) this.players.clear();
     }
 
-    reset() {
+    stopVoices() {
         for (const source of this.voices) source.stop();
         this.voices.clear();
+    }
+
+    reset() {
+        this.stopVoices();
         this.players.clear();
         this.seenTeamPings.clear();
         this.selfId = null;

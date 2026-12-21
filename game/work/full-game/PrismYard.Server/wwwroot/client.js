@@ -1800,11 +1800,11 @@ element("retry-worlds").addEventListener("click",requestWorldChoices);
 requestWorldChoices();
 
 function send(packet) {
-  if(packet.type==="equip"){
+  if(packet.type==="equip" && packet.slot!==snapshot?.players.find(p=>p.id===identity?.id)?.activeSlot){
+    // A real switch cancels held fire and pending taps before the reply.
+    // Re-selecting the current weapon leaves those inputs intact.
     trigger.release();
-    // A pending reload or scope belongs to the weapon visible at touch-down.
-    // Invalidate it before the server replies, without dropping the movement pad.
-    if(packet.slot!==snapshot?.players.find(p=>p.id===identity?.id)?.activeSlot)weaponActions.cancelTouches();
+    weaponActions.cancelTouches();
   }
   if(socket?.readyState!==WebSocket.OPEN)return;
   let sequence=commandNumbers.get(packet);
