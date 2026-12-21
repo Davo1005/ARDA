@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · AWP-ի նշանոցը</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0b141b;color:#f6f7ef;margin:0;font:16px/1.6 system-ui,sans-serif}
+main{width:min(1150px,94%);margin:4vh auto}
+small, a{color:#89d9ce}
+h1{font-size:clamp(22px,4vw,44px);margin:10px 0;line-height:1.23}
+p{max-width:78ch;color:#c1cfd4}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+button{padding:9px 14px;border-radius:6px;font:inherit;border:1px solid #455964;background:#162630;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#99e5d8;color:#07191c}
+button:focus-visible{outline:3px solid #ffc084}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;max-height:64vh;object-fit:contain;background:#070e12;border-radius:6px}
+figcaption{margin:0 0 8px;color:#ffd2a0}
+footer{padding:20px 0;border-top:1px solid #39515a;margin-top:24px}
+@media(max-width:700px){.pair{grid-template-columns:1fr}button{font-size:14px;padding-inline:10px}}
+</style>
+<main>
+<small>ARDA　 /　 21.12.2026　 /　 349c090</small>
+<h1>AWP-ի նշանոցը</h1>
+<p>Հպիր 3× կոճակին ու մատով շարժիր տեսադաշտը։ Նույն շարժումը խոշորացման ժամանակ երեք անգամ ավելի փոքր անկյունով է շրջում տեսախցիկը։ Մկնիկով խաղալիս պահիր աջ կոճակը։</p>
+<nav aria-label="Ընտրել կադրերը"></nav>
+<div class="pair" aria-live="polite">
+<figure><figcaption></figcaption><a><img alt=""></a></figure>
+<figure><figcaption></figcaption><a><img alt=""></a></figure>
+</div>
+<p id="note"></p>
+<footer><a href="after/scope.webp">Համեմատել երկու թիմերը</a>　·　<a href="README.md">Ստուգումներ</a>　·　<a href="../deckview/index.html">Նախորդ 21 զենքերը</a></footer>
+</main>
+<script>
+const views=[
+ ["3× նշանոց","after/cyan-lens-320.png","after/amber-lens-568.png","Ուղղահայաց · Cyan","Հորիզոնական · Amber","Հորիզոնական դիրքում հաշվի վահանակը մասամբ ծածկում է ոսպնյակի վերին եզրը։ Կենտրոնը բաց է։"],
+ ["Հրացան","before/27.webp","after/27.webp","Մինչև","Հետո","Փոխվել են ձիթապտղագույն մակերեսը, կարգավորման պտուտակն ու ոսպնյակի արտացոլանքը։"],
+ ["Վազք","before/27-run.webp","after/27-run.webp","Մինչև","Հետո","Կադրերը խաղից են։ Սեղմիր պատկերը՝ ամբողջ չափով տեսնելու համար։"],
+ ["Հուշում","before/amber-ready-320.png","after/amber-ready-320.png","Մինչև","Հետո","320 փիքսել լայնությամբ էկրանին հուշումն այլևս չի ծածկում խաղացողի անունը։"],
+ ["Կրակոց","after/amber-fired.png","after/cyan-fired.png","Amber","Cyan","Կրակելիս և վերալիցքավորելիս նշանոցը մնում է բաց։"]
+];
+const buttons=views.map(([label],i)=>{
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>show(i);
+ document.querySelector("nav").append(b);
+ return b;
+});
+function show(i){
+ const row=views[i];
+ buttons.forEach((b,n)=>b.setAttribute("aria-pressed",String(n===i)));
+ document.querySelectorAll("figure").forEach((el,n)=>{
+  el.querySelector("figcaption").textContent=row[n+3];
+  el.querySelector("a").href=el.querySelector("img").src=row[n+1];
+  el.querySelector("img").alt=row[0]+" · "+row[n+3];
+ });
+ document.querySelector("#note").textContent=row[5];
+}
+show(0);
+</script>
+</html>

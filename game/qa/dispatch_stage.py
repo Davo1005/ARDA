@@ -17,16 +17,34 @@ PRIOR = HERE.parent/'verification/arda-worlds'/CHECKPOINT/'distribution/no-film.
 PREFIX = 'ARDA-internal-server-'
 
 
+def reviewed_lobby(source_digest):
+    # Eyepiece adds only the touch scope button and its manual text to
+    # the reviewed film-free page. Keep the original for prior rebuilds.
+    lobby = json.loads(PRIOR.read_bytes())['lobbySha256']
+    if source_digest == '10247fd1ca1c0bdc635616568e3638dcb13f2c89212b4cfbc94fb80ac340fe8a':
+        lobby = 'd83d2f840a076942fcc5ec444b9b40c9a3a55a36d86663dfd4c559f393870ea4'
+    return lobby
+
+
+def internal_release(release, record):
+    # Player builds retain the opening films. Check the corresponding
+    # reviewed lobby when exercising the internal server and its replays.
+    files = release['changedFiles']
+    if 'index.html' not in files:
+        return release
+    source = files['index.html']
+    require(source == record['sourceLobby'], 'Unrecognized source lobby')
+    digest = reviewed_lobby(source)
+    require(digest == record['lobbySha256'], 'Unrecognized server lobby')
+    return dict(release, changedFiles={**files, 'index.html': digest})
+
+
 def check_inputs(original, filtered, excluded):
     reviewed = json.loads(PRIOR.read_bytes())
     require(excluded==reviewed['excluded'], 'Review the new opening inventory before building')
     require(set(original)-set(excluded)==set(filtered), 'Unexpected difference in web inventory')
     require([k for k in filtered if filtered[k]!=original[k]]==['index.html'], 'Unexpected asset edits')
-    # Eyepiece adds only the touch scope button and its manual text to
-    # the reviewed film-free page. Keep the original for prior rebuilds.
-    lobby = reviewed['lobbySha256']
-    if original['index.html'] == '10247fd1ca1c0bdc635616568e3638dcb13f2c89212b4cfbc94fb80ac340fe8a':
-        lobby = 'd83d2f840a076942fcc5ec444b9b40c9a3a55a36d86663dfd4c559f393870ea4'
+    lobby = reviewed_lobby(original['index.html'])
     require(filtered['index.html']==lobby, 'Review the revised stripped lobby')
 
 
@@ -127,7 +145,7 @@ def exercise(work, record, web, captures, checkpoint=CHECKPOINT):
                              ':game/verification/arda-worlds/'+checkpoint+'/release.json'))
     with mailbox() as sink, package.local_game(
             work,folder,package.environment(work),local_smtp_port=sink.server_address[1]) as game:
-        result=package.smoke(game,web,release)
+        result=package.smoke(game,web,internal_release(release,record))
         result['missing404']=missing(game,record['excluded'])
         result['browser']=play('http://127.0.0.1:'+str(game.port),sink,captures)
     require(hashes(folder)==initial,'Game wrote files in the server installation')

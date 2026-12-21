@@ -15,6 +15,8 @@ Estimates below are engineering hours, excluding waits for external access. Rech
 
 ## Checkpoints and outstanding work
 
+* [Eyepiece](../../game/verification/arda-worlds/eyepiece/README.md) · [349c090e930c](https://github.com/Davo1005/ARDA/commit/349c090e930c190c775b8ee3a4553929a71559b4). Revised AWP model and 3× optics. All 12 touch drags replicated on both teams. Recoil interrupted 20 of 24 rapid changes previously and zero now. Both teams passed all 24 maps. Remaining checks include landscape score placement, physical devices and public delivery.
+
 * [Deckview](../../game/verification/arda-worlds/deckview/README.md) · [eef320bff482](https://github.com/Davo1005/ARDA/commit/eef320bff482b0d9a44955dfa6b36cf011a81148). All 96 compact layouts passed in five modes, including Ranked 5v5 with live scoring. Both teams selected all 21 weapons. All 24 rotations held the controls on screen, including eight active reloads. Both teams passed all 24 maps. Check the AWP prompt and touch aiming next. Public delivery and physical phone checks remain open.
 
 * [Steadydraw](../../game/verification/arda-worlds/steadydraw/README.md) · [b85355b59d15](https://github.com/Davo1005/ARDA/commit/b85355b59d151242d0f97f91dfe5db9f034dd105). Reproduced the reload rewind in four real two-player trials by increasing inbound delay mid-reload. Fixed all four with unchanged ammo and sound. Fixed six clipped phone returns. All 16 touch replays passed on the corrected package across five viewport sizes. Both teams passed all 24 maps, full rooms, 128 browser returns and 16 interrupted reloads. Next cover small-screen objectives and overlays in every mode. Physical phone and external site checks remain open.

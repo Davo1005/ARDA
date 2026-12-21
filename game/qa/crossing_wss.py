@@ -308,7 +308,7 @@ def rehearse(source,checkpoint):
                 print('WSS matched',world,flush=True)
                 if not restart:
                     result['tls']=negotiated
-                    checks=package.smoke(game,web,release)
+                    checks=package.smoke(game,web,dispatch_stage.internal_release(release,record))
                     assert checks['worlds']==expected['worlds']
                     assert checks['servedAssets']==expected['servedAssets']
                     result['servedAssets']=checks['servedAssets']
