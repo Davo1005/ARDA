@@ -1,0 +1,983 @@
+{
+  "commit": "f6df8255d09dcadfe6282450fd0cd2fec12305d9",
+  "archiveSha256": "4d65b7603c8b3ba0607002da59f9d2aba5e2310eef04767a1b6b921ff3af003a",
+  "chrome": "159.0.8154.110",
+  "rows": [
+    {
+      "label": "cyan-delayed",
+      "requestedDelayMs": 445,
+      "states": {
+        "start": {
+          "team": "cyan",
+          "slot": 19,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 2,
+          "stage": "1/3",
+          "weapon": "M4A4",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +24 · Auto · braced"
+        },
+        "promoted": {
+          "team": "cyan",
+          "slot": 18,
+          "ammo": [
+            9,
+            20,
+            4
+          ],
+          "reloading": true,
+          "started": 1,
+          "completed": 0,
+          "spawn": 2,
+          "stage": "2/3",
+          "weapon": "Five-SeveN",
+          "hint": "Reloading",
+          "reload": "Reloading · 9/10 +20 · Single · braced"
+        },
+        "ready": {
+          "team": "cyan",
+          "slot": 18,
+          "ammo": [
+            10,
+            19,
+            4
+          ],
+          "reloading": false,
+          "started": 1,
+          "completed": 1,
+          "spawn": 2,
+          "stage": "2/3",
+          "weapon": "Five-SeveN",
+          "hint": "Ready",
+          "reload": "Reload · 10/10 +19 · Single · braced"
+        },
+        "rifle": {
+          "team": "cyan",
+          "slot": 33,
+          "ammo": [
+            12,
+            24,
+            8
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 2,
+          "stage": "3/3",
+          "weapon": "AK-47",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +24 · Auto · braced"
+        },
+        "fresh": {
+          "team": "cyan",
+          "slot": 33,
+          "ammo": [
+            12,
+            23,
+            9
+          ],
+          "reloading": false,
+          "started": 1,
+          "completed": 1,
+          "spawn": 2,
+          "stage": "3/3",
+          "weapon": "AK-47",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +23 · Auto · braced"
+        }
+      },
+      "images": {
+        "cyan-delayed-start.png": "a9f401e0fff561a0eef36602f2fa28e994923e0544a0ede8c73cdc3d9ed5c0d9",
+        "cyan-delayed-promoted.png": "be629ae9f1021ab4d9721c9c098bd6770d96078dbd0b644e1101e04edaa49ddf",
+        "cyan-delayed-rifle.png": "a684eaea552fec318db3f08ecedac2789982ccbe3d145a5b0a7053575d94e5f1"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 336
+          },
+          {
+            "type": "reload",
+            "authoritative": 18,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 337
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 2814
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 3156
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 3513
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 3858
+          },
+          {
+            "type": "pulse",
+            "authoritative": 33,
+            "visible": "3/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 4593
+          },
+          {
+            "type": "reload",
+            "authoritative": 33,
+            "visible": "3/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 4854
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            19,
+            1
+          ],
+          [
+            "pulse",
+            19,
+            2
+          ],
+          [
+            "pulse",
+            19,
+            3
+          ],
+          [
+            "pulse",
+            18,
+            4
+          ],
+          [
+            "long-reload-complete",
+            18,
+            4
+          ],
+          [
+            "pulse",
+            18,
+            5
+          ],
+          [
+            "pulse",
+            18,
+            6
+          ],
+          [
+            "pulse",
+            18,
+            7
+          ],
+          [
+            "pulse",
+            18,
+            8
+          ],
+          [
+            "pulse",
+            33,
+            9
+          ],
+          [
+            "long-reload-complete",
+            33,
+            9
+          ]
+        ],
+        "delayMs": 450,
+        "delayedPackets": 12,
+        "scores": {
+          "cyan": 2,
+          "amber": 0
+        }
+      },
+      "wrongShot": 1,
+      "wrongReload": 1,
+      "respawns": 2,
+      "sameCues": true
+    },
+    {
+      "label": "amber-delayed",
+      "requestedDelayMs": 445,
+      "states": {
+        "start": {
+          "team": "amber",
+          "slot": 19,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 1,
+          "stage": "1/3",
+          "weapon": "M4A4",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +24 · Auto · braced"
+        },
+        "promoted": {
+          "team": "amber",
+          "slot": 18,
+          "ammo": [
+            9,
+            20,
+            4
+          ],
+          "reloading": true,
+          "started": 1,
+          "completed": 0,
+          "spawn": 1,
+          "stage": "2/3",
+          "weapon": "Five-SeveN",
+          "hint": "Reloading",
+          "reload": "Reloading · 9/10 +20 · Single · braced"
+        },
+        "ready": {
+          "team": "amber",
+          "slot": 18,
+          "ammo": [
+            10,
+            19,
+            4
+          ],
+          "reloading": false,
+          "started": 1,
+          "completed": 1,
+          "spawn": 1,
+          "stage": "2/3",
+          "weapon": "Five-SeveN",
+          "hint": "Ready",
+          "reload": "Reload · 10/10 +19 · Single · braced"
+        },
+        "rifle": {
+          "team": "amber",
+          "slot": 33,
+          "ammo": [
+            12,
+            24,
+            8
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 1,
+          "stage": "3/3",
+          "weapon": "AK-47",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +24 · Auto · braced"
+        },
+        "fresh": {
+          "team": "amber",
+          "slot": 33,
+          "ammo": [
+            12,
+            23,
+            9
+          ],
+          "reloading": false,
+          "started": 1,
+          "completed": 1,
+          "spawn": 1,
+          "stage": "3/3",
+          "weapon": "AK-47",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +23 · Auto · braced"
+        }
+      },
+      "images": {
+        "amber-delayed-start.png": "f01a753ff3770bdedbf82842b5c008379abab2beb15a34e7bb4c93ee8043a09c",
+        "amber-delayed-promoted.png": "f40e67cdfafa2c59338c2cb43f21fe5ff02928db0b5300241bab3495a3069195",
+        "amber-delayed-rifle.png": "25424db7e6e215aafdcb063f7fd519b40c629cb9a01774338149c4dd14128620"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 340
+          },
+          {
+            "type": "reload",
+            "authoritative": 18,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 342
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 2792
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 3141
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 3492
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 3836
+          },
+          {
+            "type": "pulse",
+            "authoritative": 33,
+            "visible": "3/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 4542
+          },
+          {
+            "type": "reload",
+            "authoritative": 33,
+            "visible": "3/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 4847
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            19,
+            1
+          ],
+          [
+            "pulse",
+            19,
+            2
+          ],
+          [
+            "pulse",
+            19,
+            3
+          ],
+          [
+            "pulse",
+            18,
+            4
+          ],
+          [
+            "long-reload-complete",
+            18,
+            4
+          ],
+          [
+            "pulse",
+            18,
+            5
+          ],
+          [
+            "pulse",
+            18,
+            6
+          ],
+          [
+            "pulse",
+            18,
+            7
+          ],
+          [
+            "pulse",
+            18,
+            8
+          ],
+          [
+            "pulse",
+            33,
+            9
+          ],
+          [
+            "long-reload-complete",
+            33,
+            9
+          ]
+        ],
+        "delayMs": 450,
+        "delayedPackets": 12,
+        "scores": {
+          "cyan": 0,
+          "amber": 2
+        }
+      },
+      "wrongShot": 1,
+      "wrongReload": 1,
+      "respawns": 2,
+      "sameCues": true
+    },
+    {
+      "label": "cyan-live",
+      "requestedDelayMs": 0,
+      "states": {
+        "start": {
+          "team": "cyan",
+          "slot": 19,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 2,
+          "stage": "1/3",
+          "weapon": "M4A4",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +24 · Auto · braced"
+        },
+        "promoted": {
+          "team": "cyan",
+          "slot": 18,
+          "ammo": [
+            10,
+            20,
+            3
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 2,
+          "stage": "2/3",
+          "weapon": "Five-SeveN",
+          "hint": "Ready",
+          "reload": "Reload · 10/10 +20 · Single · braced"
+        },
+        "ready": {
+          "team": "cyan",
+          "slot": 18,
+          "ammo": [
+            10,
+            20,
+            3
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 2,
+          "stage": "2/3",
+          "weapon": "Five-SeveN",
+          "hint": "Ready",
+          "reload": "Reload · 10/10 +20 · Single · braced"
+        },
+        "rifle": {
+          "team": "cyan",
+          "slot": 33,
+          "ammo": [
+            12,
+            24,
+            7
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 2,
+          "stage": "3/3",
+          "weapon": "AK-47",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +24 · Auto · braced"
+        },
+        "fresh": {
+          "team": "cyan",
+          "slot": 33,
+          "ammo": [
+            12,
+            23,
+            8
+          ],
+          "reloading": false,
+          "started": 1,
+          "completed": 1,
+          "spawn": 2,
+          "stage": "3/3",
+          "weapon": "AK-47",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +23 · Auto · braced"
+        }
+      },
+      "images": {
+        "cyan-live-start.png": "df73e1b3c9d857dd75863cc0ca5aa5ac9aef95c4fb21eaabe6364fb23d82a437",
+        "cyan-live-promoted.png": "5625c66669e51c4f9461353ec5cef41d403aea9412b4a6560d73266fdbc30d5f",
+        "cyan-live-rifle.png": "4c802f367cf4bbb2d1b4b4d2e8d8e999da15fc0e855b7bcf7a2063fff12991ed"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 33,
+            "visible": "3/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          },
+          {
+            "type": "reload",
+            "authoritative": 33,
+            "visible": "3/3",
+            "seenSlot": null,
+            "seenSpawn": 2,
+            "ageMs": 0
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            19,
+            1
+          ],
+          [
+            "pulse",
+            19,
+            2
+          ],
+          [
+            "pulse",
+            19,
+            3
+          ],
+          [
+            "pulse",
+            18,
+            4
+          ],
+          [
+            "pulse",
+            18,
+            5
+          ],
+          [
+            "pulse",
+            18,
+            6
+          ],
+          [
+            "pulse",
+            18,
+            7
+          ],
+          [
+            "pulse",
+            33,
+            8
+          ],
+          [
+            "long-reload-complete",
+            33,
+            8
+          ]
+        ],
+        "delayMs": 0,
+        "delayedPackets": 0,
+        "scores": {
+          "cyan": 2,
+          "amber": 0
+        }
+      },
+      "wrongShot": 0,
+      "wrongReload": 0,
+      "respawns": 2,
+      "sameCues": true
+    },
+    {
+      "label": "amber-live",
+      "requestedDelayMs": 0,
+      "states": {
+        "start": {
+          "team": "amber",
+          "slot": 19,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 1,
+          "stage": "1/3",
+          "weapon": "M4A4",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +24 · Auto · braced"
+        },
+        "promoted": {
+          "team": "amber",
+          "slot": 18,
+          "ammo": [
+            10,
+            20,
+            3
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 1,
+          "stage": "2/3",
+          "weapon": "Five-SeveN",
+          "hint": "Ready",
+          "reload": "Reload · 10/10 +20 · Single · braced"
+        },
+        "ready": {
+          "team": "amber",
+          "slot": 18,
+          "ammo": [
+            10,
+            20,
+            3
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 1,
+          "stage": "2/3",
+          "weapon": "Five-SeveN",
+          "hint": "Ready",
+          "reload": "Reload · 10/10 +20 · Single · braced"
+        },
+        "rifle": {
+          "team": "amber",
+          "slot": 33,
+          "ammo": [
+            12,
+            24,
+            7
+          ],
+          "reloading": false,
+          "started": 0,
+          "completed": 0,
+          "spawn": 1,
+          "stage": "3/3",
+          "weapon": "AK-47",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +24 · Auto · braced"
+        },
+        "fresh": {
+          "team": "amber",
+          "slot": 33,
+          "ammo": [
+            12,
+            23,
+            8
+          ],
+          "reloading": false,
+          "started": 1,
+          "completed": 1,
+          "spawn": 1,
+          "stage": "3/3",
+          "weapon": "AK-47",
+          "hint": "Ready",
+          "reload": "Reload · 12/12 +23 · Auto · braced"
+        }
+      },
+      "images": {
+        "amber-live-start.png": "15f1fe10c6bca7e97df7d3c764cee72f38869f229e207369e47889f62cb5384e",
+        "amber-live-promoted.png": "43d8d3c5212c075044593e56c98b04167cf6c307bc4c932a8b343eea70f6857d",
+        "amber-live-rifle.png": "89133b21e29703287728bf30335255d7e4cdb0253665a51dfdb3d79429a32b0b"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 19,
+            "visible": "1/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 18,
+            "visible": "2/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "pulse",
+            "authoritative": 33,
+            "visible": "3/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          },
+          {
+            "type": "reload",
+            "authoritative": 33,
+            "visible": "3/3",
+            "seenSlot": null,
+            "seenSpawn": 1,
+            "ageMs": 0
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            19,
+            1
+          ],
+          [
+            "pulse",
+            19,
+            2
+          ],
+          [
+            "pulse",
+            19,
+            3
+          ],
+          [
+            "pulse",
+            18,
+            4
+          ],
+          [
+            "pulse",
+            18,
+            5
+          ],
+          [
+            "pulse",
+            18,
+            6
+          ],
+          [
+            "pulse",
+            18,
+            7
+          ],
+          [
+            "pulse",
+            33,
+            8
+          ],
+          [
+            "long-reload-complete",
+            33,
+            8
+          ]
+        ],
+        "delayMs": 0,
+        "delayedPackets": 0,
+        "scores": {
+          "cyan": 0,
+          "amber": 2
+        }
+      },
+      "wrongShot": 0,
+      "wrongReload": 0,
+      "respawns": 2,
+      "sameCues": true
+    }
+  ],
+  "reference": true,
+  "world": "depot",
+  "sound": [
+    65,
+    false,
+    false,
+    false
+  ]
+}

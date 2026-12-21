@@ -84,8 +84,10 @@ def join(browser,url,room,alias,errors,size):
     skip(page)
     expect(page.locator('#world')).to_have_value(WORLD)
     page.locator('#player-name').fill(alias)
-    page.locator('#room-code').fill(room)
+    # Once the guest's room lookup completes, the host owns the size
+    # and this field disappears. Pick the size before entering the code.
     page.locator('#team-size').select_option('1')
+    page.locator('#room-code').fill(room)
     page.locator('#join').tap()
     if alias=='Cloud':
         expect(page.locator('#inspect-waiting')).to_be_visible()

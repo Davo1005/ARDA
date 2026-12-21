@@ -12,12 +12,12 @@ BOOT="""async () => {
     window.resetControls=cancelTouches;
     window.hits=[];
     for(const el of document.querySelectorAll('button')){
-        bindTouchAction(el,()=>hits.push(el.id));
+        bindTouchAction(el,()=>hits.push(el.id),{tapFallback:true});
     }
 }"""
 
 
-def run(browser,source):
+def run(browser,source,*,fallback=False):
     page=browser.new_page(has_touch=True,viewport={'width':320,'height':568})
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -59,6 +59,7 @@ def run(browser,source):
             page.evaluate('resetControls()')
         touch('End',a)
         touch('End')
+        if fallback:page.wait_for_timeout(130)
         assert page.evaluate('hits.splice(0)')==([] if reset else ['right'])
     # A reset between pointerup and the primary native click must also win.
     left.evaluate("e=>e.addEventListener('pointerup',resetControls,{once:true})")
@@ -66,13 +67,31 @@ def run(browser,source):
     assert page.evaluate('hits.splice(0)')==[]
     right.tap()
     assert page.evaluate('hits.splice(0)')==['right'] and not errors
+    if fallback:
+        # A delayed action should never be replayed after controls reset.
+        page.wait_for_timeout(115)
+        assert page.evaluate('hits.splice(0)')==[]
+        page.evaluate('''()=>document.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})''')
+        left.evaluate("e=>e.addEventListener('pointerup',resetControls,{once:true})")
+        left.tap()
+        page.wait_for_timeout(140)
+        assert page.evaluate('hits.splice(0)')==[]
+        touch('Start',a)
+        touch('Move',b)
+        touch('Move',a)
+        touch('End')
+        page.wait_for_timeout(130)
+        assert page.evaluate('hits.splice(0)')==[]
+        right.tap()
+        page.wait_for_timeout(130)
+        assert page.evaluate('hits.splice(0)')==['right'] and not errors
     page.context.close()
 
 
 if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('game',type=Path)
-    parser.add_argument('--checkpoint',choices=('lockback','sable'),default='lockback')
+    parser.add_argument('--checkpoint',choices=('lockback','sable','hinge'),default='lockback')
     args=parser.parse_args()
     if not __debug__:
         parser.error('Run with assertions enabled.')
@@ -80,5 +99,5 @@ if __name__=='__main__':
     source=(args.game/'wwwroot/movement-stance.js').read_bytes()
     assert sha256(source).hexdigest()==json.loads(release.read_bytes())['changedFiles']['movement-stance.js']
     with sync_playwright() as pw,pw.chromium.launch(channel='chrome') as browser:
-        run(browser,source)
+        run(browser,source,fallback=args.checkpoint=="hinge")
         print('Passed',browser.version,'tap, click, keyboard, cancellation, drag and reset during release.')

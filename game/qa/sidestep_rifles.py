@@ -94,12 +94,13 @@ if __name__=='__main__':
     parser.add_argument('old',type=Path)
     parser.add_argument('game',type=Path)
     parser.add_argument('out',type=Path)
-    parser.add_argument('--checkpoint',choices=('sidestep','lockback','sable'),default='sidestep')
+    parser.add_argument('--checkpoint',choices=('sidestep','lockback','sable','hinge'),default='sidestep')
     args=parser.parse_args()
     previous,slots={
         'sidestep':('eyepiece',(33,19)),
         'lockback':('sidestep',(22,29)),
         'sable':('lockback',(24,23)),
+        'hinge':('sable',(18,31)),
     }[args.checkpoint]
     proofs=Path(__file__).resolve().parents[1]/'verification/arda-worlds'
     package.require(__debug__ and not args.out.exists(),'Use assertions and fresh outputs')
@@ -112,7 +113,10 @@ if __name__=='__main__':
             assert model['name']==original['name'] and model['tip']==original['tip']
             if key.startswith('painted'):
                 base=key.replace('painted','base')
-                if args.checkpoint=='sable' and key=='painted-23':
+                if args.checkpoint=='hinge':
+                    from lockback_check import verify_pistol_mesh
+                    verify_pistol_mesh(model['name'],old['art'][base],original,new['art'][base],model)
+                elif args.checkpoint=='sable' and key=='painted-23':
                     # The Desert Eagle finish clips its artwork against the triangles
                     # of the new compound slide. Pin the complete meshes on both sides.
                     assert (original['faces'],model['faces'])==(1841,2343)

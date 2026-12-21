@@ -158,6 +158,18 @@ def expected_art(key, *, slots=SLOTS, baseline=previous, clearance_slot=None):
     return old
 
 
+def verify_pistol_mesh(name,old_base,old_finish,new_base,new_finish):
+    # Artwork follows the new slide contours, so the painted layer also
+    # changes topology. Compare both meshes against the reviewed renders.
+    expected={
+        'Five-SeveN':((695,2770),(1406,5730),(1296,5252),(2025,8308)),
+        'P250':((672,2740),(1172,4742),(1324,5385),(1841,7468)),
+    }
+    parts=(old_base,old_finish,new_base,new_finish)
+    assert all(part['name']==name for part in parts)
+    assert tuple((part['faces'],part['vertices']) for part in parts)==expected[name]
+
+
 def verify_models(*, models=((22,'AUG',1374),(29,'FAMAS',1391)), baseline=previous):
     old=baseline('release')['changedFiles']
     pins=shared.read('release')['changedFiles']
@@ -170,7 +182,9 @@ def verify_models(*, models=((22,'AUG',1374),(29,'FAMAS',1391)), baseline=previo
         base,painted=f'base-{slot}',f'painted-{slot}'
         assert art[base]['name']==art[painted]['name']==name
         assert art[base]['faces']==faces
-        if name=='Desert Eagle':
+        if name in ('Five-SeveN','P250'):
+            verify_pistol_mesh(name,before[base],before[painted],art[base],art[painted])
+        elif name=='Desert Eagle':
             # The overlay is triangulated against the slide and changes with it.
             assert before[base]['faces']==807
             assert (before[painted]['faces'],art[painted]['faces'])==(1841,2343)
