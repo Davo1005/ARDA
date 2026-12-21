@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Towline · room for the first clue
+
+Give each of the 24 story openings a compact toolbar on narrow portrait touch screens. Keep the original labels and the camera. In landscape, Water tug puts controls beside the scene. Both timers fit the 2× view. The whole pressure gauge fits the 1× view.
+
+Use a separate `walkYaw` flag only when the server displays a current Breakwater bot's walking heading. Between consecutive walking poses, allow extra time for turns beyond 54° in one tick. The [32 approaches](../game/verification/arda-worlds/towline/burst/README.md) traded up to 8.93 ms of extra blending for a lower peak angular step. Keep the existing immediate aim, respawn, walking speed and first step out of rest. Review that first step separately.
+
 ### Waypane · tell each crew’s story at the entrance
 
 Use a line from the crew and an illustrated sign at each of the 24 entrances. Keep the location heading and existing links. On a fine pointer at 850 × 600 or larger the picture shares space with the sign and the movement guide. Leave the whole picture available during a story, in the expanded view and on compact touch screens. The camera returns at its saved zoom before a visitor can save a postcard.

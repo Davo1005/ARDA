@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Ափի ազդանշանը</title>
+<link rel="stylesheet" href="towline.css">
+<header>
+  <strong>ARDA <i>/</i> TOWLINE</strong>
+  <nav aria-label="Շարքեր">
+    <button data-set="0">Պատմություններ</button>
+    <button data-set="1">Քարշակ</button>
+    <button data-set="2">Բոտեր</button>
+  </nav>
+</header>
+<main>
+  <aside>
+    <div class="meta"><span id="series"></span><output id="number"></output></div>
+    <h1 id="title"></h1>
+    <div class="strip">
+      <button id="prev" aria-label="Նախորդ տեսարանը">←</button>
+      <select aria-label="Ընտրել տեսարանը" id="frames"></select>
+      <button id="next" aria-label="Հաջորդ տեսարանը">→</button>
+    </div>
+    <p id="note" aria-live="polite"></p>
+    <div id="sectors" role="group" aria-label="Ընտրիր վայրի նշանը"></div>
+    <div class="measure"><small id="measure"></small><b id="result"></b><p id="caption"></p></div>
+  </aside>
+  <section aria-label="Նախկին ու նոր տեսարանները">
+    <div id="controls">
+      <button data-mode="before">Մինչև</button>
+      <button data-mode="both">Երկուսը</button>
+      <button data-mode="after">Հետո</button>
+    </div>
+    <div id="pictures">
+      <figure><figcaption>01　 Մինչև</figcaption><img id="before" alt=""></figure>
+      <figure><figcaption>02　 Հետո</figcaption><img id="after" alt=""></figure>
+    </div>
+  </section>
+</main>
+<footer>ARDA &nbsp; / &nbsp; 40 զույգ պատկեր <a href="README.md">Ստուգման արդյունքները ↗</a></footer>
+<script src="scenes.js"></script>
+<script src="towline.js"></script>
+</html>

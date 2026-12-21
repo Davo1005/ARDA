@@ -36,10 +36,6 @@ internal sealed partial class GameRoom
         world.Key == "harbor" && phase == "playing" && IsConsoleBot(player) &&
         botMinds.TryGetValue(player, out var mind) && mind.Spawn == player.SpawnSequence ? mind : null;
 
-    private double SnapshotHeading(Player player) =>
-        player.IsMoving && HarborBot(player) is { Opponent: null, WalkHeading: double heading }
-            ? heading : player.Yaw;
-
     private void PrepareBotMovement(TimeSpan now)
     {
         if (consoleBots.Count == 0) return;

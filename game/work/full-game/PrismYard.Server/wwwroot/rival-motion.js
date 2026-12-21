@@ -7,6 +7,7 @@ const tickMs = 50;
 const distanceAtFullSpeed = 6 * tickMs / 1000;
 const strideLength = 2.4;
 const fullTurn = 2 * Math.PI;
+const walkTurnPerMs = 3 * fullTurn / 1000;
 
 // Team rooms can contain several remote players, each with an independent spawn.
 export class RemotePlayers {
@@ -64,6 +65,7 @@ export class RivalMotion {
   #distance;
   #startYaw;
   #turnTime;
+  #turnDuration = tickMs;
   #turn;
 
   observe(rival, now) {
@@ -101,6 +103,14 @@ export class RivalMotion {
         this.#turn = Math.atan2(Math.sin(turn), Math.cos(turn));
       }
     }
+    // Queued packets can arrive only milliseconds apart. Extend the blend
+    // for a large turn between walking poses without delaying the feet.
+    if (!sameSpawn || previous.isBot !== true || rival.isBot !== true ||
+        previous.walkYaw !== true || rival.walkYaw !== true) {
+      this.#turnDuration = tickMs;
+    } else if (turned) {
+      this.#turnDuration = Math.max(tickMs, Math.abs(this.#turn) / walkTurnPerMs);
+    }
     // An aiming bot can acquire a target while still blending to this same
     // heading. Finish just the turn, including on a repeated yaw sample.
     if (rival.isBot === true && rival.snapYaw === true) this.#turnTime = -Infinity;
@@ -116,7 +126,7 @@ export class RivalMotion {
     const blend = Math.min(1, ticks);
     const stride = Math.min(1, this.#distance / distanceAtFullSpeed);
     const fade = Math.min(1, Math.max(0, 2 - ticks));
-    const turnBlend = Math.min(1, Math.max(0, now - this.#turnTime) / tickMs);
+    const turnBlend = Math.min(1, Math.max(0, now - this.#turnTime) / this.#turnDuration);
     const yaw = this.#startYaw + this.#turn * turnBlend;
     return {
       ...target,

@@ -419,7 +419,13 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
     }
 
     private object[] SnapshotPlayers(TimeSpan roomElapsed) =>
-        players.Select(player => new
+        players.Select(player => SnapshotPlayer(player, roomElapsed)).ToArray();
+
+    private object SnapshotPlayer(Player player, TimeSpan roomElapsed)
+    {
+        var mind = HarborBot(player);
+        var walkingYaw = player.IsMoving && mind is { Opponent: null } ? mind.WalkHeading : null;
+        return new
         {
             id = player.Id,
             isBot = IsConsoleBot(player),
@@ -455,7 +461,9 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
             sprinting = player.Sprinting,
             landingSequence = player.LandingSequence,
             wallContactSequence = player.WallContactSequence,
-            snapYaw = HarborBot(player)?.Opponent is not null,
-            yaw = SnapshotHeading(player)
-        }).ToArray();
+            snapYaw = mind?.Opponent is not null,
+            walkYaw = walkingYaw.HasValue,
+            yaw = walkingYaw ?? player.Yaw
+        };
+    }
 }

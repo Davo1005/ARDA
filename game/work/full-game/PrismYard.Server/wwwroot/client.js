@@ -328,6 +328,8 @@ function focusInspectionAfterTravel() {
 
 function clearVisitPlaces() {
   inspectionPanel.removeAttribute("data-entrance");
+  inspectionPanel.removeAttribute("data-story-opening");
+  inspectionPanel.removeAttribute("data-tug");
   inspectionPanel.removeAttribute("data-single-choice");
   for(const button of [visitPlace,sideVisit,frontlineVisit,...storyButtons,threadVisit,hallVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
     button.hidden=true;
@@ -506,6 +508,9 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else delete badge.dataset.stage;
       }
       const dial=progress?.departure?.destination;
+      const opening=progress?.storyStep===0 && !progress.onTrail;
+      inspectionPanel.toggleAttribute("data-story-opening",opening);
+      inspectionPanel.toggleAttribute("data-tug",opening && world==="harbor");
       inspectionPanel.toggleAttribute("data-skiff",!!dial?.skiff);
       inspectionPanel.toggleAttribute("data-imprint",!!dial?.imprint);
       inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback || (world==="reedline-conservatory" && followingStory && crew && dial?.name===crew.name)));

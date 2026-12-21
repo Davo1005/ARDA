@@ -27,9 +27,17 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Towline checks · 21 December 2026
+
+The current local package is `.local-check/towline-live`. [Start on another machine](START-HERE.md) and use the [Towline smoke check](../game/verification/arda-worlds/towline/README.md#starting-elsewhere). Rebuild the server and reload the page. Verify the three client files over HTTP. Server hashes refer to local inputs and the tested package.
+
+`GameRoom.SnapshotPlayer` computes the public heading and `walkYaw` from the same current controller. The 36 previous fields matched in 53,260 player records. In `rival-motion.js` the 1,080°/s limit applies to the shortest displayed turn during continuous walking. A missing flag falls back to the old blend. Test 30, 60 and 120 Hz with queued and orderly arrivals. Keep `snapYaw` immediate even when two packets have the same heading.
+
+`client.js` marks the main story opening and Water tug. `yard.css` arranges controls at 320–420 px in portrait and borrows the side toolbar for the tug in landscape. [Width tests](../game/verification/arda-worlds/towline/widths.json) compare the next choice, return and camera at five widths. [Keyboard records](../game/verification/arda-worlds/towline/keyboard.json) agree with Waypane. Four older Brineglass scene heights differ in both current builds. Use the immediate predecessor when comparing desktop layout.
+
 ### Waypane checks · 21 December 2026
 
-The current local package is `.local-check/waypane-live`. [Start on another machine](START-HERE.md) with the tracked launcher and the [Waypane checks](../game/verification/arda-worlds/waypane/README.md#starting-elsewhere). Rebuild the server and reload the client together. HTTP checks cover the five changed web files and the 24 revisions. The smoke test checks the server sources locally. It cannot authenticate the running binary over HTTP.
+The Waypane package was `.local-check/waypane-live`. [Start on another machine](START-HERE.md) with the tracked launcher and the [Waypane checks](../game/verification/arda-worlds/waypane/README.md#starting-elsewhere). Rebuild the server and reload the client together. HTTP checks cover the five changed web files and the 24 revisions. The smoke test checks the server sources locally. It cannot authenticate the running binary over HTTP.
 
 The entrance sign is defined in `sector-brief.js`. Keep `client.js`, `index.html` and `yard.css` in sync when adjusting the dialog. Measure after fonts and two animation frames, and test immediate saves separately. [First-frame measurements](../game/verification/arda-worlds/waypane/panels/README.md) caught a transient Cinder Library height difference on Canvas. Both releases settled at 288 × 147.
 
