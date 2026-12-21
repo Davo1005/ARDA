@@ -1294,6 +1294,7 @@ let socket=null, identity=null, snapshot=null, connecting=false;
 let joinVersion=0, joinSelection=null;
 const returnButton=element("reconnect-game");
 const reconnect=initGameReconnect({button:returnButton,status:element("reconnect-status"),join:openRoom});
+arena.heldDevice.prepareEntry(reconnect.handHint);
 let yaw=0,lastFrame=0,lastInput="",lastSent=0,lastPulse=-Infinity,frameId=0;
 const refreshMovementMs=160, pauseInputMs=500;
 let lastStateAt=0, awaitingState=false;
@@ -1667,6 +1668,9 @@ async function loadPreviewFinishes() {
   }
   if(version!==previewInventoryVersion)return;
   previewInventoryReady=ready;
+  if (!socket && !reconnect.handHint && (finishes[defaultWeaponSlot]??null)!==(previewFinishes[defaultWeaponSlot]??null)) {
+    arena.heldDevice.prepareEntry(null,finishes[defaultWeaponSlot]);
+  }
   previewFinishes=finishes;
   renderLobbyWeaponIcons(element("preview-weapon-icons"),previewFinishes);
   refreshPreview();
@@ -2115,6 +2119,7 @@ function leaveRoom(reason="",focusTarget=element("join")) {
   ++joinVersion;
   joinSelection=null;
   const previousPlayer=snapshot?.players.find(player=>player.id===identity?.id);
+  if(previousPlayer)reconnect.rememberHand(arena.heldDevice.handHint(previousPlayer,canvas));
   const equippedPreview=previewDevices.find(device=>device.slot===previousPlayer?.activeSlot);
   if(equippedPreview)previewPicker.value=equippedPreview.key;
   audio.environment.stop();

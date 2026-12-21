@@ -2,7 +2,7 @@ import { supportHandForSlot } from "./long-hand-pose.js";
 import { heldBlade } from "./assets/arda/devices/held-blade.js";
 import { isAcceptedLongUse } from "./long-emitter-feedback.js";
 import { heldFirearm, supportForGrip } from "./assets/arda/devices/held-firearm.js";
-import { isFirearm, knifeSlot, playableTiles } from "./assets/loadout/ui/device-tiles.js";
+import { defaultWeaponSlot, isFirearm, knifeSlot, playableTiles } from "./assets/loadout/ui/device-tiles.js";
 import { getAvatarModel } from './avatar-model.js';
 import { devicePoseForPlayer, selectedProp, skinForPlayerDevice } from './loadout-model.js';
 import { colorRamp, emitterSurfaceLight, heldTexture, quantizeEmitterExposure, textureSize } from './loadout-material.js';
@@ -234,12 +234,38 @@ export class HeldDeviceView {
 
   #preparation;
 
+  handHint(player,canvas) {
+    return {slot:player.activeSlot,skin:skinForPlayerDevice(player),
+      scale:handScale(Math.min(canvas.width*.48,canvas.height*.76))};
+  }
+
+  // A return may already have its first snapshot by the time the map is
+  // visible. Start in the lobby and trust only a matching key on first draw.
+  prepareEntry(hint,starterSkin) {
+    const queue=[];
+    if (hint && playableTiles.some(tile=>tile.slot===hint.slot) &&
+        (hint.team==="cyan" || hint.team==="amber") && (hint.scale===512 || hint.scale===720)) {
+      const {slot,team,scale}=hint;
+      const skin=skinForPlayerDevice({activeSlot:slot,activeSkinId:hint.skin});
+      queue.push({slot,team,scale,skin});
+    } else {
+      const slot=defaultWeaponSlot;
+      const skin=skinForPlayerDevice({activeSlot:slot,activeSkinId:starterSkin});
+      // The match canvas is hidden in the lobby. Cover both teams, and
+      // only prepare the larger surface when the viewport can fit it.
+      const scales=handScale(Math.min(innerWidth*.48,innerHeight*.76))===512 ? [512] :
+        innerHeight<735 || innerWidth<900 ? [512,720] : [720,512];
+      for (const scale of scales) {
+        for (const team of ["amber","cyan"]) queue.push({slot,team,scale,skin});
+      }
+    }
+    this.#prepare(queue);
+  }
+
   // Prioritize the common switches without delaying room entry or drawing
   // a placeholder. A synchronous first draw always wins a race with a reply.
   prepareLoadout(player,canvas,playing) {
-    this.#preparation?.terminate();
-    this.#preparation=null;
-    if (!player || !canvas.clientWidth || !canvas.clientHeight || typeof Worker==="undefined") return;
+    if (!player || !canvas.clientWidth || !canvas.clientHeight) return this.#prepare([]);
     const width=Math.min(1440,canvas.clientWidth);
     const height=Math.round(width*canvas.clientHeight/canvas.clientWidth);
     const scale=handScale(Math.min(width*.48,height*.76));
@@ -248,10 +274,17 @@ export class HeldDeviceView {
     for (const slot of [19,35,18,33,27]) {
       if (playing && slot===player.activeSlot) continue;
       const skin=skinForPlayerDevice(player,slot);
-      const key=handKey(scale,team,slot,skin);
-      if (!handSprites.has(key)) queue.push({slot,skin,key});
+      queue.push({slot,team,scale,skin});
     }
-    if (!queue.length) return;
+    this.#prepare(queue);
+  }
+
+  #prepare(queue) {
+    this.#preparation?.terminate();
+    this.#preparation=null;
+    if (!queue.length || typeof Worker==="undefined") return;
+    for (const item of queue) item.key=handKey(item.scale,item.team,item.slot,item.skin);
+    if (queue.every(item=>handSprites.has(item.key))) return;
     let worker;
     const stop=()=>{
       worker?.terminate();
@@ -260,7 +293,7 @@ export class HeldDeviceView {
     const sendNext=()=>{
       while (queue.length && handSprites.has(queue[0].key)) queue.shift();
       if (!queue.length) return stop();
-      const {slot,skin}=queue[0];
+      const {slot,skin,team,scale}=queue[0];
       worker.postMessage({slot,skin,team,scale,support:supportForGrip(slot)});
     };
     try {
@@ -269,10 +302,10 @@ export class HeldDeviceView {
       worker.onerror=worker.onmessageerror=stop;
       worker.onmessage=({data})=>{
         if (worker!==this.#preparation) return;
-        const {slot,skin,key}=queue.shift();
+        const {slot,skin,team,scale,key}=queue.shift();
         if (data && !handSprites.has(key)) {
           const tool=selectedProp(slot,skin,0);
-          const render=slot===knifeSlot ? heldBlade : heldFirearm;
+          const render=slot>=knifeSlot ? heldBlade : heldFirearm;
           if (tool?.mesh.id===data.id) cacheHand(key,render(tool,slot,team,scale,data.image));
         }
         sendNext();

@@ -70,9 +70,51 @@ function span(u,v,du,dv,width) {
   return [Math.max(0,Math.floor(lo)-1),Math.min(width,Math.ceil(hi)+2)];
 }
 
+// Separate the hot scan converter from the once-per-face material work.
+function drawFace(points,indices,smooth,sun,highlight,r,g,b,kind,color,buffer) {
+  const {width,height,depth,pixels,kinds}=buffer;
+  const a = points[indices[0]];
+  for(let j=2; j<indices.length; j++){
+    const p=points[indices[j-1]], q=points[indices[j]];
+    const x1=p[0]-a[0], y1=p[1]-a[1], x2=q[0]-a[0], y2=q[1]-a[1];
+    const det=x1*y2-x2*y1;
+    if (Math.abs(det)<1e-6) continue;
+    const top=Math.max(0,Math.ceil(Math.min(a[1],p[1],q[1])-.5));
+    const bottom=Math.min(height,Math.ceil(Math.max(a[1],p[1],q[1])-.5));
+    const left=Math.max(0,Math.ceil(Math.min(a[0],p[0],q[0])-.5));
+    const right=Math.min(width,Math.ceil(Math.max(a[0],p[0],q[0])-.5));
+    if (left>=right || top>=bottom) continue;
+    const du=y2/det,dv=-y1/det;
+    const z=a[2], dzU=p[2]-z, dzV=q[2]-z;
+    const base=smooth ? smooth[indices[0]] : 0;
+    const deltaU=smooth ? smooth[indices[j-1]]-base : 0;
+    const deltaV=smooth ? smooth[indices[j]]-base : 0;
+    for(let y=top;y<bottom;y++){
+      const dy=y+.5-a[1], dx=left+.5-a[0];
+      let u=dx*du-dy*x2/det, v=dx*dv+dy*x1/det;
+      let start=left,end=right;
+      if (right-left>48) {
+        const [skip,stop]=span(u,v,du,dv,right-left);
+        start+=skip; end=left+stop;
+        u+=du*skip; v+=dv*skip;
+      }
+      for(let x=start, i=y*width+x; x<end; x++,i++,u+=du,v+=dv){
+        if(u< -1e-6 || v< -1e-6 || u+v>1.000001) continue;
+        const d=z+u*dzU+v*dzV;
+        if(d>depth[i]+.000001) continue;
+        depth[i]=d;
+        if(smooth) {
+          const light=(base+u*deltaU+v*deltaV)*.88+sun*.12;
+          pixels[i]=0xff000000 | (r*light+highlight) | (g*light+highlight+2)<<8 | (b*light+highlight+4)<<16;
+        } else pixels[i]=color | 0xff000000;
+        kinds[i]=kind;
+      }
+    }
+  }
+}
+
 // Scan conversion in pixel centers handles both the mesh caps and curved strips.
 function raster(mesh,materials,project,side,buffer) {
-  const {width,height,depth,pixels,kinds}=buffer;
   const points=mesh.vertices.map(project);
   const smooth=mesh.id==="operator-gloves" ? gloveLighting(mesh) : null;
   const colors=new Map();
@@ -90,100 +132,66 @@ function raster(mesh,materials,project,side,buffer) {
     const cold = kind===wood || kind===paint ? 0 : sky*6;
     const color=Math.min(255, r*k+highlight*.91) |
       Math.min(255,g*k+highlight+cold*.5)<<8 | Math.min(255,b*k+highlight*1.1+cold)<<16;
-    const a = points[indices[0]];
-    for(let j=2; j<indices.length; j++){
-      const p=points[indices[j-1]], q=points[indices[j]];
-      const x1=p[0]-a[0], y1=p[1]-a[1], x2=q[0]-a[0], y2=q[1]-a[1];
-      const det=x1*y2-x2*y1;
-      if (Math.abs(det)<1e-6) continue;
-      const top=Math.max(0,Math.ceil(Math.min(a[1],p[1],q[1])-.5));
-      const bottom=Math.min(height,Math.ceil(Math.max(a[1],p[1],q[1])-.5));
-      const left=Math.max(0,Math.ceil(Math.min(a[0],p[0],q[0])-.5));
-      const right=Math.min(width,Math.ceil(Math.max(a[0],p[0],q[0])-.5));
-      if (left>=right || top>=bottom) continue;
-      const du=y2/det,dv=-y1/det;
-      const z=a[2], dzU=p[2]-z, dzV=q[2]-z;
-      const base=smooth ? smooth[indices[0]] : 0;
-      const deltaU=smooth ? smooth[indices[j-1]]-base : 0;
-      const deltaV=smooth ? smooth[indices[j]]-base : 0;
-      for(let y=top;y<bottom;y++){
-        const dy=y+.5-a[1], dx=left+.5-a[0];
-        let u=dx*du-dy*x2/det, v=dx*dv+dy*x1/det;
-        let start=left,end=right;
-        if (right-left>48) {
-          const [skip,stop]=span(u,v,du,dv,right-left);
-          start+=skip; end=left+stop;
-          u+=du*skip; v+=dv*skip;
-        }
-        for(let x=start, i=y*width+x; x<end; x++,i++,u+=du,v+=dv){
-          if(u< -1e-6 || v< -1e-6 || u+v>1.000001) continue;
-          const d=z+u*dzU+v*dzV;
-          if(d>depth[i]+.000001) continue;
-          depth[i]=d;
-          if(smooth) {
-            const light=(base+u*deltaU+v*deltaV)*.88+sun*.12;
-            pixels[i]=0xff000000 | (r*light+highlight) | (g*light+highlight+2)<<8 | (b*light+highlight+4)<<16;
-          } else pixels[i]=color | 0xff000000;
-          kinds[i]=kind;
-        }
-      }
-    }
+    drawFace(points,indices,smooth,sun,highlight,r,g,b,kind,color,buffer);
   }
 }
 
 // Contact shadows at three radii, glints on proud edges and grain in the local
 // projection. Only evaluated on a cache miss, never for a walking or recoil frame.
 function finish(buffer,scale,side) {
-  const {width,height,field,pixels,kinds,radius,margin}=buffer;
+  const {width,height,pixels,radius}=buffer;
   const data=new Uint8ClampedArray(pixels.buffer);
   const near = 1.75/scale;
   const mid=near*radius, far=mid*2.6;
   const probes=[-1,1,-width,width];
-  for(let y=0;y<height;y++){
-    for(let x=0,i=y*width; x<width;x++,i++){
-      if(!pixels[i]) continue;
-      const at=i+margin;
-      const d=field[at], kind=kinds[i], grain=noise(x,y);
-      const stripe=side ? y+x*.035 : y-x*.57;
-      let occlusion=0, glint=0;
-      for(let j=0; j<4; j++){
-        const offset=probes[j], gap=field[at+offset]-d;
-        if(gap>near) glint+=j===2 ? 16 : j===0 ? 9 : 3;
-        if(gap< -near) occlusion+=.10;
-        if(field[at+offset*radius]<d-mid) occlusion+=.061;
-        if(field[at+offset*radius*3]<d-far) occlusion+=.048;
-      }
-      let sheen=grain*7;
-      let tone=1-occlusion;
-      if(kind===steel) {
-        const brush=noise(x>>4,Math.floor(stripe));
-        sheen+=glint*(.95+grain)+brush*6;
-        sheen+=7*Math.sin(x*.016+stripe*.027)+3*Math.sin(x*.062+stripe*.009);
-        if(brush>.484 && grain>-.16) sheen+=21;
-      } else if (kind===wood) {
-        const curl=stripe+.044*x+Math.sin(x*.039)*3+Math.sin(x*.12+y*.051)*1.35;
-        const streak=Math.sin(curl*1.9+noise(x>>4,y>>3)*1.4);
-        tone*=1+.06*streak+.085*Math.sin(curl*.41)+.15*noise(x>>4,Math.floor(curl));
-        sheen+=glint*.59;
-      } else if (kind===glass){
-        const f=.5+.5*Math.sin(.07*x+.14*y);
-        const n=i*4;
-        data[n]=10+17*f+glint;
-        data[n+1]=20+62*f*f+glint;
-        data[n+2]=33+69*f*f+glint;
-        continue;
-      } else if (kind===leather || kind===fabric){
-        sheen+=grain*10+glint*.45;
-        if(kind===fabric) sheen+=((x+y*2)&3)===1 ? 5 : -2;
-        else sheen+=3*noise(x>>1,y>>1);
-      } else {
-        sheen+=glint*.55;
-      }
-      const n=i*4;
-      data[n]=data[n]*tone+sheen;
-      data[n+1]=data[n+1]*tone+sheen;
-      data[n+2]=data[n+2]*tone+sheen;
+  for(let y=0;y<height;y++) finishRow(y,buffer,data,near,mid,far,probes,side);
+}
+
+function finishRow(y,buffer,data,near,mid,far,probes,side) {
+  const {width,field,pixels,kinds,radius,margin}=buffer;
+  for(let x=0,i=y*width; x<width;x++,i++){
+    if(!pixels[i]) continue;
+    const at=i+margin;
+    const d=field[at], kind=kinds[i], grain=noise(x,y);
+    const stripe=side ? y+x*.035 : y-x*.57;
+    let occlusion=0, glint=0;
+    for(let j=0; j<4; j++){
+      const offset=probes[j], gap=field[at+offset]-d;
+      if(gap>near) glint+=j===2 ? 16 : j===0 ? 9 : 3;
+      if(gap< -near) occlusion+=.10;
+      if(field[at+offset*radius]<d-mid) occlusion+=.061;
+      if(field[at+offset*radius*3]<d-far) occlusion+=.048;
     }
+    let sheen=grain*7;
+    let tone=1-occlusion;
+    if(kind===steel) {
+      const brush=noise(x>>4,Math.floor(stripe));
+      sheen+=glint*(.95+grain)+brush*6;
+      sheen+=7*Math.sin(x*.016+stripe*.027)+3*Math.sin(x*.062+stripe*.009);
+      if(brush>.484 && grain>-.16) sheen+=21;
+    } else if (kind===wood) {
+      const curl=stripe+.044*x+Math.sin(x*.039)*3+Math.sin(x*.12+y*.051)*1.35;
+      const streak=Math.sin(curl*1.9+noise(x>>4,y>>3)*1.4);
+      tone*=1+.06*streak+.085*Math.sin(curl*.41)+.15*noise(x>>4,Math.floor(curl));
+      sheen+=glint*.59;
+    } else if (kind===glass){
+      const f=.5+.5*Math.sin(.07*x+.14*y);
+      const n=i*4;
+      data[n]=10+17*f+glint;
+      data[n+1]=20+62*f*f+glint;
+      data[n+2]=33+69*f*f+glint;
+      continue;
+    } else if (kind===leather || kind===fabric){
+      sheen+=grain*10+glint*.45;
+      if(kind===fabric) sheen+=((x+y*2)&3)===1 ? 5 : -2;
+      else sheen+=3*noise(x>>1,y>>1);
+    } else {
+      sheen+=glint*.55;
+    }
+    const n=i*4;
+    data[n]=data[n]*tone+sheen;
+    data[n+1]=data[n+1]*tone+sheen;
+    data[n+2]=data[n+2]*tone+sheen;
   }
 }
 

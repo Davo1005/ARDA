@@ -111,7 +111,8 @@ export function initGameReconnect({button, status, join, storage}) {
     pending = attempt;
     render("Returning to " + saved.room + "…");
     try {
-      await join({...saved}, attempt.signal);
+      const { hand, ...selection } = saved;
+      await join(selection, attempt.signal);
     } catch (failure) {
       if (pending === attempt) disconnected(failure);
     }
@@ -119,6 +120,15 @@ export function initGameReconnect({button, status, join, storage}) {
   render(saved ? "Return to " + saved.room + " to request your team seat." : "");
 
   return {
+    // This optional, tab-local hint is for drawing only. Keep it separate
+    // from connection parameters and clear it with the existing seat.
+    rememberHand(hand) {
+      if (saved && hand) store({ ...saved, hand });
+    },
+    get handHint() {
+      const hand = saved?.hand;
+      return hand && { team: saved.team, slot: hand.slot, skin: hand.skin, scale: hand.scale };
+    },
     joined(welcome, selection) {
       const session = {
         room: welcome.room,
