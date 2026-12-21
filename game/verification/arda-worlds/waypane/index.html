@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Քաղաքների նշանները</title>
+<link rel="stylesheet" href="waypane.css">
+<header>
+  <div class="mark"><svg width="44" height="44" viewBox="0 0 44 44" id="crest" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2">
+    <rect x="1" y="1" width="42" height="42" rx="11" fill="#142027"/>
+    <path stroke="#fff3d4"/><path/>
+  </svg>ARDA <span> / </span> 24</div>
+  <nav aria-label="Շարքեր">
+    <button data-set="0">Վայրեր</button>
+    <button data-set="1">Բացիկներ</button>
+    <button data-set="2">Բոտեր</button>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div><small id="location"></small><h1 id="title"></h1></div>
+    <p id="lead"></p>
+  </div>
+  <div id="sectors" role="group" aria-label="Ընտրիր քաղաքի նշանը"></div>
+  <div class="strip">
+    <button id="prev" aria-label="Նախորդ կադրը">←</button>
+    <select aria-label="Ընտրել տեսարանը" id="frames"></select>
+    <button id="next" aria-label="Հաջորդ կադրը">→</button>
+    <output id="number"></output>
+  </div>
+  <section aria-label="Համեմատել երկու պատկերները">
+    <div class="window" id="frame">
+      <img id="after" alt="">
+      <img id="before" alt="">
+      <span class="edge"></span>
+      <input type="range" min="0" max="100" value="51" aria-label="Նախկին պատկերի բաժինը" id="split">
+    </div>
+    <div class="actions">
+      <button id="old">Մինչև</button>
+      <button id="half">Համեմատել</button>
+      <button id="now">Հետո</button>
+      <button id="focus">Խոշորացնել</button>
+    </div>
+  </section>
+  <p id="caption" aria-live="polite"></p>
+  <footer><span>WAYPANE · 42</span><a href="README.md">Ստուգումների նկարագրությունը ↗</a></footer>
+</main>
+<script src="badges.js"></script>
+<script src="waypane.js"></script>
+</html>

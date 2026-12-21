@@ -1510,6 +1510,11 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Waypane · 21 December 2026
+
+- GLAZE-LOBBY accepted. [All 24 entrances](../../game/verification/arda-worlds/waypane/panels/README.md) now carry individual crew signs on desktop. Clipped movement guides fell from 686 to zero in 1,248 comparisons. All [48 immediate return saves](../../game/verification/arda-worlds/waypane/cards/README.md) matched the visible camera per release. The first story frames kept their previous sizes.
+- BREAKWATER-DELIVERY accepted for targeting. [Fifty acquisitions](../../game/verification/arda-worlds/waypane/delivery/README.md) on each of three schedules faced the latest received direction immediately. The separate walking trial remains offline. [Both teams](../../game/verification/arda-worlds/waypane/checks/README.md) kept their starts, cover, visibility and paths. No map revision changed.
+
 ## Kilnrest · 21 December 2026
 
 - **GLAZE-ENTRY** moved the request ahead of dialog layout and skipped combat audio setup on silent lobby visits. [Opening traces](../../game/verification/arda-worlds/kilnrest/README.md#entry-timing) separate transfer, handler time, scene setup, rendering and callback intervals. A late response after closing cannot replace the next scene. Canvas reopening performance remains variable.
@@ -2012,8 +2017,8 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| GLAZE-LOBBY | Exploration · QA | Keep the [entry hint](../../game/verification/arda-worlds/kilnrest/checks/README.md) visible at 900 and 1120 px before a story and after returning. Check all 24 entrances, both camera scales, journal filters, first movement, saved photos and keyboard focus. Preserve the story framing. |
-| BREAKWATER-DELIVERY | Network · QA | Replay [the pier turn](../../game/verification/arda-worlds/wakebend/turns/README.md) through the actual client under delayed and uneven snapshot delivery. Measure displayed angular steps against server samples. Confirm immediate aiming, fresh respawns and both renderers before adjusting interpolation. |
+| BREAKWATER-BURST | Network · QA | Replay the [172 ms gap](../../game/verification/arda-worlds/waypane/delivery/README.md) at 30, 60 and 120 Hz on the pier and additional approaches. Compare the unmodified walk with a time-based 1,080°/s trial. Check peak steps, lag, respawns, immediate aiming and human movement in both renderers. |
+| TUG-COMPACT | Exploration · QA | Recover space for [Water tug](../../game/verification/arda-worlds/waypane/panels/README.md) at 320 × 568. The image currently measures 288 × 69. Keep the hourglass, movement guide and controls visible. Recheck touch, rotation, both zooms, postcards and the other 23 entrances. |
 | GLAZE-CALLBACK | Rendering · QA | Record main-thread work between scene readiness and drawing in the [long Canvas visits](../../game/verification/arda-worlds/kilnrest/README.md#entry-timing). Compare visibility, lobby animation and foreground scheduling. Avoid caching stale layouts. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
 | BREAKWATER-TUG-DEVICE | Exploration · QA | Extend the [private interruption trial](../../game/verification/arda-worlds/rivetmark/walk/README.md) to another direction key, rotation and app switching. Repeat on real hardware when available. Retain 272 choices, lens reversals, manual heading and movement. |

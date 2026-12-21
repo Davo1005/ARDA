@@ -32,10 +32,13 @@ internal sealed partial class GameRoom
         return Math.IEEERemainder(previous + Math.CopySign(limit, delta), Math.Tau);
     }
 
+    private BotMind? HarborBot(Player player) =>
+        world.Key == "harbor" && phase == "playing" && IsConsoleBot(player) &&
+        botMinds.TryGetValue(player, out var mind) && mind.Spawn == player.SpawnSequence ? mind : null;
+
     private double SnapshotHeading(Player player) =>
-        world.Key == "harbor" && phase == "playing" && player.IsMoving &&
-        botMinds.TryGetValue(player, out var mind) && mind.Spawn == player.SpawnSequence &&
-        mind.Opponent is null && mind.WalkHeading is { } heading ? heading : player.Yaw;
+        player.IsMoving && HarborBot(player) is { Opponent: null, WalkHeading: double heading }
+            ? heading : player.Yaw;
 
     private void PrepareBotMovement(TimeSpan now)
     {

@@ -88,6 +88,7 @@ const zoneWorlds=new Set(["opal-viaduct","cinder-library"]);
 let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
+import {showSectorBrief} from "./sector-brief.js";
 import {eyeHeight} from "./movement-stance.js";
 import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory,paperMothStory,moonwakeStory,bellowsStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
@@ -326,6 +327,7 @@ function focusInspectionAfterTravel() {
 }
 
 function clearVisitPlaces() {
+  inspectionPanel.removeAttribute("data-entrance");
   inspectionPanel.removeAttribute("data-single-choice");
   for(const button of [visitPlace,sideVisit,frontlineVisit,...storyButtons,threadVisit,hallVisit,districtVisit,reverseVisit,coverVisit,platformVisit,crewVisit,machineVisit]){
     button.hidden=true;
@@ -483,6 +485,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const reverseStop=returnCrossing(world,inspectionArena.scene);
     function setTour(progress){
       current.frontline=progress;
+      inspectionPanel.toggleAttribute("data-entrance",!progress);
       reverseVisit.hidden=!reverseStop || progress?.index!==1 || !!progress.departure;
       coverVisit.hidden=!cover || progress?.index!==1 || !!progress.departure;
       coverVisit.title=cover?.name??"";
@@ -856,6 +859,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     const sidePlace=inspectionArena.scene?.exploreSidePlace;
     const offeredSide=sidePlace && layout.rooms?.some(room=>room.id===sidePlace.room) ? sidePlace : null;
     if(stops.length){
+      showSectorBrief(world);
       setTour(savedCamera ? previousVisit.frontline : null);
       if(reverseStop)reverseVisit.onclick=()=>{
         const progress=current.frontline;

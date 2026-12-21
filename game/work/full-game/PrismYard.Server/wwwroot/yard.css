@@ -874,8 +874,26 @@ dialog dd{margin:0;font-size:14px}
   #inspect-touch span { display: none; }
 }
 
-/* A single choice can wrap onto a new row just like two choices. */
+#inspect-brief { display: none; }
+/* Keep the crew sign outside the canvas. The photo and expanded view
+   show the scene alone. Leave the top row to clues during a walk. */
+@media (pointer: fine) and (min-width: 850px) and (min-height: 600px) {
+  #inspect-panel[open][data-entrance]:not(.expanded-view):has(#station-walk[hidden]):has(#inspect-arrival[hidden]) {
+    & .inspect-toolbar { justify-content: flex-start; gap: 7px; margin-bottom: 8px; }
+    & .inspect-destination { flex: 1 0 100%; gap: 12px; flex-wrap: nowrap; padding-bottom: 7px; border-bottom: 1px solid var(--rule); }
+    & #inspect-title { font: 600 15px/1.2 var(--body, "DM Sans", sans-serif); max-width: 28%; }
+    & #inspect-brief { display: flex; align-items: center; gap: 12px; margin-right: auto; color: var(--signal); }
+    & #inspect-brief svg { flex: none; }
+    & #inspect-brief strong { display: block; font: 20px/1.2 var(--display); }
+    & #inspect-brief span { display: block; color: var(--paper); font-size: 14px; line-height: 1.3; }
+    & .inspect-toolbar button { padding-inline: 10px; }
+    & #inspect-close { margin-left: auto; }
+  }
+}
+
+/* Fit the hint under the picture on entry, return and single-choice stops. */
 @media (pointer: fine) {
+  #inspect-panel[open][data-entrance]:not(.expanded-view),
   #inspect-panel[open][data-jar-frame]:not(.expanded-view):has(#station-walk[hidden]),
   #inspect-panel[open][data-single-choice]:not(.expanded-view) {
     display: flex;

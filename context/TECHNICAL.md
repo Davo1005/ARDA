@@ -27,9 +27,17 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Waypane checks · 21 December 2026
+
+The current local package is `.local-check/waypane-live`. [Start on another machine](START-HERE.md) with the tracked launcher and the [Waypane checks](../game/verification/arda-worlds/waypane/README.md#starting-elsewhere). Rebuild the server and reload the client together. HTTP checks cover the five changed web files and the 24 revisions. The smoke test checks the server sources locally. It cannot authenticate the running binary over HTTP.
+
+The entrance sign is defined in `sector-brief.js`. Keep `client.js`, `index.html` and `yard.css` in sync when adjusting the dialog. Measure after fonts and two animation frames, and test immediate saves separately. [First-frame measurements](../game/verification/arda-worlds/waypane/panels/README.md) caught a transient Cinder Library height difference on Canvas. Both releases settled at 288 × 147.
+
+`GameRoom.Bots.cs` and `GameRoom.cs` supply `snapYaw` for fresh Breakwater bot targets. `rival-motion.js` uses it on receipt. A missing flag retains the prior behavior. [48 room comparisons](../game/verification/arda-worlds/waypane/checks/README.md) matched the previous 35 player fields. Browser delivery schedules and touch input were simulated. Repeat on a real network and phone when available.
+
 ### Kilnrest checks · 21 December 2026
 
-The current local package is `.local-check/kilnrest-release`. [Start on another machine](START-HERE.md) from tracked sources. The smoke check verifies both changed assets over HTTP, all 24 revision IDs and local server hashes. Preserve the fresh fetch and the stale response guards in `openInspection`. Test silent keyboard and touch gestures followed by a join, and each saved combination on its own.
+The Kilnrest package was `.local-check/kilnrest-release`. [Start on another machine](START-HERE.md) from tracked sources. The smoke check verifies both changed assets over HTTP, all 24 revision IDs and local server hashes. Preserve the fresh fetch and the stale response guards in `openInspection`. Test silent keyboard and touch gestures followed by a join, and each saved combination on its own.
 
 [Release evidence](../game/verification/arda-worlds/kilnrest/README.md) includes 112 opening traces and a second 112 under concurrent load. A Glaze single-choice desktop image can be shorter. Verify each downloaded PNG against the rendered frame of that visit. The tray geometry, lighting, mesh lifetime and fixed poses match Claylight.
 

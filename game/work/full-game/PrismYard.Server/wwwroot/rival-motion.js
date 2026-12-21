@@ -101,6 +101,9 @@ export class RivalMotion {
         this.#turn = Math.atan2(Math.sin(turn), Math.cos(turn));
       }
     }
+    // An aiming bot can acquire a target while still blending to this same
+    // heading. Finish just the turn, including on a repeated yaw sample.
+    if (rival.isBot === true && rival.snapYaw === true) this.#turnTime = -Infinity;
     this.#target = rival;
   }
 
