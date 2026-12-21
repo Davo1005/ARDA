@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ներկարարի ստորագրությունը · ARDA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#11223c;color:#fff4dc;font:16px/1.48 system-ui,sans-serif}
+main{width:min(94%,810px);margin:auto;padding:3vh 0 1rem}
+header,footer,.controls,.levels{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+header,footer,.levels{font-size:14px}
+header{color:#8ce2c9;letter-spacing:.1em;font-weight:750}
+a{color:#ffd18e;text-underline-offset:4px;letter-spacing:normal}
+h1{font-size:clamp(23px,4vw,38px);line-height:1.25;margin:22px 0 6px}
+p{margin:0 0 18px;color:#cedbe6}
+.levels{padding-block:8px 12px;color:#94d9ca}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,20px)}
+button{font:inherit;color:inherit;background:#19385b;border:2px solid #536e89;border-radius:14px;min-height:46px;padding:7px 16px;font-weight:700;cursor:pointer}
+.jar{overflow:hidden;padding:0;min-width:0}
+.shot{display:block;overflow:hidden;position:relative;aspect-ratio:1.3;background:#081320}
+img{display:block;width:255%;height:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.name{display:block;padding:11px 3px}
+button:hover,button:focus-visible,a:focus-visible{outline:3px solid #ffc67b;outline-offset:2px}
+[data-correct="yes"]{background:#175c50;border-color:#83eec7}
+[data-correct="no"]{background:#913f32;border-color:#ffb37e}
+[data-hint="on"] .shot:after{content:"";position:absolute;top:47%;left:45%;width:24%;aspect-ratio:1;border:2px dashed #fffadc;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 700px #091a3285}
+#reply{min-height:3em;margin:16px 0 12px;color:#fff3d8}
+#advance{background:#ffcd82;border-color:#ffcd82;color:#132137}
+#advance:disabled{opacity:.43;cursor:default}
+footer{margin-top:24px;border-top:1px solid #ffffff30;padding-top:16px}
+@media(max-width:570px){
+  body{font-size:14px}header,footer{font-size:12px}
+  .shot{aspect-ratio:.76}img{width:365%}
+  [data-hint="on"] .shot:after{width:32%;left:42%}
+  .controls button{padding-inline:9px}
+  .levels{font-size:12px}
+}
+</style>
+<main>
+  <header><span>ARDA / DYER’S CUT</span><a href="../index.html">Մինչև և հետո ↗</a></header>
+  <h1>Ո՞րն է կեղծված կնիքը</h1>
+  <p>Ներկարարի փետուրի ձախ կողմում խազ կա։ ԱԲ-ն լրացրել է այն։ Ընտրիր անխազ փետուրով կուժը։</p>
+  <div class="levels"><span id="step"></span><span id="score"></span></div>
+  <section class="choices" aria-label="Ներկարարի երկու կուժերը">
+    <button class="jar"><span class="shot"><img alt=""></span><span class="name">Ձախը</span></button>
+    <button class="jar"><span class="shot"><img alt=""></span><span class="name">Աջը</span></button>
+  </section>
+  <p id="reply" role="status"></p>
+  <div class="controls">
+    <button id="hint" aria-pressed="false">Ցույց տալ տեղը</button>
+    <button id="advance" disabled>Հաջորդը →</button>
+  </div>
+  <footer><a href="../story/after-copy-320.jpg">Խաղի ԱԲ-ի դրոշմը ↗</a><a href="README.md">Փորձի մասին ↗</a><a href="http://127.0.0.1:5081/?world=marrakesh">Բացել խաղը ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const choices=document.querySelector('.choices');
+const jars=[...document.querySelectorAll('.jar')];
+const rounds=[['webgl-800','800 × 450'],['canvas-640','640 × 360'],['smooth-288','288 × 137']];
+const labels=['Ձախը','Աջը'];
+let round=0,firstTry=0,mistake,done,copy;
+function showHint(enabled){
+  choices.dataset.hint=enabled?'on':'off';
+  $('hint').setAttribute('aria-pressed',String(enabled));
+  $('hint').textContent=enabled?'Թաքցնել օղակը':'Ցույց տալ տեղը';
+}
+function score(){
+  $('score').textContent='Առաջին փորձից՝ '+firstTry+' / '+rounds.length;
+}
+function next(){
+  const [key,size]=rounds[round];
+  done=mistake=false;
+  copy=Math.random()<.5?0:1;
+  $('step').textContent=(round+1)+' / '+rounds.length+'  ·  '+size;
+  for(const [i,b] of jars.entries()){
+    b.querySelector('img').src=(i===copy?'filled':'cut')+'-original-'+key+'-2.webp';
+    b.querySelector('.name').textContent=labels[i];
+    delete b.dataset.correct;
+    b.removeAttribute('aria-disabled');
+  }
+  showHint(false);
+  $('reply').textContent='Համեմատիր երկու ոսկեգույն գծերի միջև ընկած հատվածը։';
+  $('advance').disabled=true;
+  $('advance').textContent=round===rounds.length-1?'Նորից խաղալ':'Հաջորդը →';
+  score();
+}
+for(const [i,b] of jars.entries())b.onclick=()=>{
+  if(done)return;
+  if(i!==copy){
+    b.dataset.correct='no';
+    mistake=true;
+    $('reply').textContent='Սա իսկական կնիքն է։ Տես՝ խազը հասնում է մինչև փետուրի ցողունը։ Փորձիր մյուսը։';
+    return;
+  }
+  done=true;
+  if(!mistake)firstTry++;
+  score();
+  b.dataset.correct='yes';
+  for(const [j,button] of jars.entries()){
+    button.setAttribute('aria-disabled','true');
+    button.querySelector('.name').textContent=j===copy?'Կեղծված':'Բնօրինակ';
+  }
+  $('reply').textContent=round===rounds.length-1?
+    'Գտար բոլոր երեք կեղծիքները։ Խաղում նույն խազը փնտրիր ջրի սայլի ու կուժի վրա։':
+    'Ճիշտ է։ ԱԲ-ն փետուրի բացվածքը լրացրել է։ Փորձիր տարբերել այն ավելի փոքր կադրում։';
+  $('advance').disabled=false;
+};
+$('hint').onclick=()=>showHint(choices.dataset.hint!=='on');
+$('advance').onclick=()=>{
+  round=(round+1)%rounds.length;
+  if(!round)firstTry=0;
+  next();
+  jars[0].focus({preventScroll:true});
+};
+next();
+</script>
+</html>

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Giltbarb · the dyers’ mark
+
+The [genuine jar](../game/verification/arda-worlds/giltbarb/story/README.md) has copper veins opposite two gold bands that meet the missing vane. Keep the gap open down to the stem. The AI copy remains smooth, the cart seal stays in place and both answers retain their exits. The [off-game comparison](../game/verification/arda-worlds/giltbarb/notch/README.md) fills a single vane in a browser test.
+
+In [Saffron Tideworks](../game/verification/arda-worlds/giltbarb/skiff/README.md), keep the three case targets reachable on short landscape screens. At the narrowest sizes a smaller gutter leaves 222 px of the stand visible and preserves the 44 px tap area around each centre. Expand reveals the sides. On the [Ink Junction press](../game/verification/arda-worlds/giltbarb/ink/README.md) we found a separate spacing problem. Preserve the labelled buttons, both cabinet entrances and the brass handle while testing it.
+
 ### Slingpost · the clinic line
 
 In [Cerulean Lift](../game/verification/arda-worlds/slingpost/README.md), keep the locked car and the parcel carved above the door. The separate parcel hangs from the clinic pulley during **Carry supplies** alone. Both directions must follow the line continuously on interrupted pulls. Reduced motion goes straight to the selected stop. The hook remains after handover until the player leaves that scene. Retain the original camera, signal route, stops, audio settings and combat silhouettes.

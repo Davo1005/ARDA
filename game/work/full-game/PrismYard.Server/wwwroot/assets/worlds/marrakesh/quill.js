@@ -5,6 +5,26 @@ export const quillFinishes={
   qlCopy:{color:"#82ffe5"},qlComb:{color:"#dda4df"},qlEdge:{color:"#675049"}
 };
 
+// The dyers used two metals on the jar. Broader bands flank the notch
+// and stop at its lip, leaving the blue ground open down to the stem.
+function inlayBarb(p,sign,index,a,b,c,e){
+  if(sign===1 && (index===2 || index===4)){
+    const [u,v]=index===2 ? b : a;
+    const [x,y]=index===2 ? c : e;
+    const d=index===2 ? -1 : 1;
+    p.patch("flSignal",[[u,v,.87],[u+d*.046,v+d*.006,.87],
+                        [x+d*.062,y,.82],[x,y,.82]]);
+  }else if(sign===-1){
+    const [u,v]=a,[x,y]=e;
+    p.patch("flLamp",[[u,v,.86],[u+.028,v+.004,.86],
+                      [x+.018,y,.79],[x,y,.79]]);
+  }else if(index<2 || index===6){
+    const [u,v]=a,[x,y]=e;
+    p.patch("flSignal",[[u,v,.84],[u+.014,v+.002,.84],
+                        [x+.015,y,.8],[x,y,.8]]);
+  }
+}
+
 // Each vane is cut separately from one tapered strip. On the archivist's
 // token a missing upper vane exposes the mount all the way to the rib.
 function feather(m,project,side,counterfeit=false,jug=false){
@@ -12,8 +32,9 @@ function feather(m,project,side,counterfeit=false,jug=false){
   const bright=counterfeit?"qlCopy":"qlBarb",body=counterfeit?"qlComb":"qlQuill";
   if(jug){
     p.patch("dcFold",[[-.49,-.17,.08],[.22,-.24,.08],[.43,-.12,.08],
-                      [.45,.21,.08],[-.26,.24,.08],[-.49,.13,.08]]);
-    for(const y of [-.103,.082])p.rect("qlQuill",-.409,y,.17,.093,.021);
+                      [.45,.21,.08],[-.26,.198,.08],[-.49,.13,.08]]);
+    // The two copper ties stop short of the eye in the carved binding.
+    for(const y of [-.133,.073])p.rect("flLamp",-.409,y,.39,.087,.022);
   }
   const spine=x=>.17*x+.14*x*x;
   const width=[.056,.117,.175,.209,.189,.144,.081,0];
@@ -30,17 +51,25 @@ function feather(m,project,side,counterfeit=false,jug=false){
         const inset=[x+tilt+.022,e[1]+sign*.009,.52];
         p.patch(sign===1?bright:body,[a,b,c,inset]);
         p.patch(sign===1?body:"qlEdge",[a,inset,e]);
+        if(jug)inlayBarb(p,sign,i,a,b,c,e);
       }
     }
   }
-  p.brace(bright,-.486,-.071,-.176,spine(-.176),.026,.71);
-  p.brace(bright,-.181,spine(-.181),.379,spine(.379),.02,.72);
+  if(jug){
+    p.brace("flSignal",-.45,-.069,-.17,spine(-.17),.029,.96);
+    p.brace("flSignal",-.176,spine(-.176),.366,spine(.366),.023,.96);
+    p.disk("flSignal",-.442,-.065,1.02,.045,10);
+    p.disk("dcInk",-.442,-.065,1.21,.022,10);
+  }else{
+    p.brace(bright,-.486,-.071,-.176,spine(-.176),.026,.71);
+    p.brace(bright,-.181,spine(-.181),.379,spine(.379),.02,.72);
+  }
   if(counterfeit){
     for(const sign of [-1,1]){
       p.rect("qlComb",sign*.459,.017,.52,.046,.338);
       for(const y of [-.105,0,.105])p.rect("qlCopy",sign*.404,y+.017,.56,.10,.032);
     }
-  }else{
+  }else if(!jug){
     p.disk(body,-.442,-.065,.42,.042,8);
     p.disk("dcInk",-.442,-.065,.75,.019,8);
   }
@@ -69,7 +98,7 @@ export function fitQuills(cart,screen,meter,line,[x,y,z]){
   const area=panel(screen,([u,v,r])=>{
     const h=.326+u*.419;
     const radius=h<.326?.197+(h-.116)*.083/.21:h<.442?.28+(h-.326)*.012/.116:.292;
-    return [(.833+v*.238)/3.5,(.278+h*.871)/1.85,(radius*.9659258263+.00055+r*.0015)/.72];
+    return [(.833+v*.292)/3.5,(.278+h*.871)/1.85,(radius*.9659258263+.00055+r*.0015)/.72];
   },1);
   // Fold the facing at both changes of slope. Connecting the token ends
   // with a single flat polygon would bury the quill in the rounded belly.

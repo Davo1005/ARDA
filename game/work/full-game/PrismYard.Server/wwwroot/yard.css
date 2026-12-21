@@ -710,7 +710,7 @@ dialog dd{margin:0;font-size:14px}
    44px spacing. Measure after safe-area padding and leave room for both
    status lines, movement controls and hint. Keep the full-width stack
    when the movement controls no longer fit beside the toolbar. */
-@media (pointer: coarse) and (orientation: landscape) and (min-width: 521px) {
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 512px) {
   #inspect-panel[open][data-skiff].expanded-view {
     & #inspect-postcard { min-height: 44px; }
     &:has(#postcard-status:not(:empty)) {
@@ -721,11 +721,16 @@ dialog dd{margin:0;font-size:14px}
   }
   #inspect-panel[open][data-skiff]:not(.expanded-view):has(#field-journal[hidden]):has(#station-walk[hidden]) {
     container: skiff / size;
+    @media (max-width: 520px) {
+      width: calc(100% - 32px);
+      max-width: calc(100% - 32px);
+    }
     display: grid;
-    /* Keep 291px for the picture plus an 8px gap until the toolbar reaches 244px. */
-    grid-template-columns: clamp(244px,100% - 299px,min(47%,320px)) minmax(0,1fr);
+    /* Keep 291px for the picture plus an 8px gap until the toolbar reaches 192px. */
+    grid-template-columns: clamp(192px,100% - 299px,min(47%,320px)) minmax(0,1fr);
     grid-template-rows: auto auto auto minmax(64px,1fr) auto auto;
-    column-gap: 8px;
+    /* Keep 222px visible even with both 47px side insets. */
+    column-gap: clamp(2px,100% - 414px,8px);
     padding:
       max(7px, env(safe-area-inset-top, 0px) - 12px)
       max(7px, env(safe-area-inset-right, 0px) - 16px)
@@ -740,7 +745,7 @@ dialog dd{margin:0;font-size:14px}
     & :is(#journal-status,#postcard-status):not(:empty) { margin-bottom: 0; line-height: 1.25; }
     & > * { grid-column: 1 / -1; }
     & .inspection-frame { height: 100%; }
-    @container skiff (min-width: 420px) {
+    @container skiff (min-width: 416px) {
       & .inspect-toolbar {
         grid-area: 1 / 1 / -1 / 2;
         display: grid;
@@ -777,7 +782,7 @@ dialog dd{margin:0;font-size:14px}
       & #inspect-hint { grid-area: 6 / 2; line-height: 1.25; }
     }
     /* Reserve three lines for the city and postcard notices on shorter phones. */
-    @container skiff (min-width: 420px) and (height < 312px) {
+    @container skiff (min-width: 416px) and (height < 312px) {
       & .inspect-toolbar { row-gap: 3px; }
       & .inspect-destination { row-gap: 2px; }
       & #inspect-arrival-text { font-size: 13px; }
@@ -785,12 +790,12 @@ dialog dd{margin:0;font-size:14px}
       & #inspect-touch, & #inspect-hint { margin-top: 1px; }
       & #inspect-hint { line-height: 1; }
     }
-    @container skiff (min-width: 420px) and (height < 278px) {
+    @container skiff (min-width: 416px) and (height < 278px) {
       & :is(#journal-status,#postcard-status):not(:empty) { line-height: 1; }
       & .inspect-toolbar { row-gap: 1px; }
       & #inspect-arrival-text { font-size: 12px; line-height: 1.1; }
     }
-    @container skiff (min-width: 420px) and (width < 590px) {
+    @container skiff (min-width: 416px) and (width < 590px) {
       & #inspect-title { font-size: 15px; }
       & #inspect-heading { font-size: 12px; padding-inline: 2px; }
       & #inspect-touch > div { gap: 3px; }
@@ -801,15 +806,40 @@ dialog dd{margin:0;font-size:14px}
       & .inspect-toolbar > button { font-size: 11px; }
       & #inspect-close { letter-spacing: -.2px; }
     }
-    @container skiff (min-width: 420px) and (width < 543px) {
+    @container skiff (min-width: 416px) and (width < 543px) {
       & #inspect-touch span { display: none; }
-      & #inspect-hint { font-size: 12px; }
+      & #inspect-expand { left: 6px; right: auto; }
+      & #inspect-magnify { grid-column: span 3; font-size: 14px; }
+      & #inspect-place { grid-column: span 5; }
+      & #inspect-title { font-size: 13px; line-height: 1.1; }
+      /* Clip the edges of the stand but preserve the aim points and spacing
+         at both zooms. Leave 73px below centre for the magnified cases. */
+      & .inspection-frame { overflow: hidden; }
+      & #inspect-view {
+        min-width: 291px;
+        min-height: 179px;
+        left: 50%;
+        top: min(50%,100% - 73px);
+        transform: translate(-50%,-50%);
+      }
+      & #inspect-touch { gap: 2px; }
+      & #inspect-hint { font-size: 11px; }
+      & #inspect-heading { font-size: 11px; }
+      & .inspect-destination { gap: 2px; }
+      & .inspect-toolbar { grid-template-columns: repeat(9,minmax(0,1fr)) repeat(3,minmax(16.66px,1fr)); }
+      & .inspect-toolbar > button { padding-inline: 1px; max-width: none; }
+      & .inspect-toolbar:has(#journal-city-return:not([hidden])) :is(#inspect-postcard,#inspect-close) {
+        font-size: 10px;
+        letter-spacing: -.3px;
+      }
+      & #journal-toggle { row-gap: 0; }
+      & .story-actions { gap: 3px; }
     }
   }
 }
 
 /* Keep the postcard notice beside the toolbar on the shortest skiff views. */
-@media (pointer: coarse) and (orientation: landscape) and (min-width: 521px) and (max-height: 340px) {
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 512px) and (max-height: 340px) {
   #inspect-panel[open][data-skiff].expanded-view {
     & .inspect-toolbar { margin-bottom: 2px; }
     & #inspect-touch { margin-top: 3px; }
