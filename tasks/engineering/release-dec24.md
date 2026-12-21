@@ -15,6 +15,8 @@ Estimates below are engineering hours, excluding waits for external access. Rech
 
 ## Checkpoints and outstanding work
 
+* [Coalclay openings and local WSS](../../game/verification/arda-worlds/crossing/README.md) · Threshold `971f76aab44f` unchanged. QA repeated 128 occupied openings and 32 rotation controls, plus native movement and bot checks across 24 worlds. CO retained geometry and spawn order because the 5v5 score changed with seat selection. Gameplay will isolate amber's first-contact advantage. Ops verified two local TLS runs with restart, sign-in, interrupted reload recovery and full 5v5 and 8v8 rooms. External network tests, live mail, hosting access and public rights remain open.
+
 * [Shots beside cover](../../game/verification/arda-worlds/threshold/README.md) · [971f76aab44f](https://github.com/Davo1005/ARDA/commit/971f76aab44f37335836fc719cd7b9c1b4366502). CO accepted both local builds. Rendering corrected a hidden wall contact. At 46 cm QA measured 32 visible impact rings before and 252 after in 252 unscoped views. The scope, ordinary combat cases, 34 paired weapon states, saved audio and all five live modes passed. No public release. Keep real devices and freeze checks open.
 * [Media inventory](../../game/verification/arda-worlds/threshold/media.json) · CO and Legal still need public distribution evidence. The internal ZIP carries 320 images and 13 WAVs. The Tokyo radio performance matches the studio copy even after excluding film assets. Review the recording separately. QA and Gameplay will compare active side-swapped Coalclay openings before considering geometry changes.
 

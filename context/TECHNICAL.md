@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Occupied Coalclay and local WSS · 21 December 2026
+
+[Crossing](../game/verification/arda-worlds/crossing/README.md) verifies the existing Threshold packages. The package builder still takes `--checkpoint threshold`. Run `python -I -B game/qa/crossing_check.py --port 5081` for this evidence. The local test server now takes an optional TLS context. It still uses HTTP by default. The TLS runner generates one temporary loopback certificate per start and uses isolated in-memory mail. Both live HTTP ports matched all 1,249 player assets.
+
+The scripted Coalclay tests retain missed ranks as unobserved. Use the delayed 17-second control for third and fifth arrivals. Keep normal and rotated spawn results separate. The 32 rotated cases only modify the test fixture in memory.
+
 ### Shots against close cover · 21 December 2026
 
 [Threshold](../game/verification/arda-worlds/threshold/README.md) is the current local player and internal server pair from `971f76aab44f`. Pass `--checkpoint threshold` to both package builders. Run `python -I -B game/qa/threshold_check.py --port 5081` or omit the port for local source verification. Earlier checks refer to their own packages.

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Coalclay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e161e;color:#e7edf0;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main{max-width:1420px;margin:auto;padding:22px clamp(14px,3vw,44px)}
+header,footer,nav,.choose{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{color:#a9bdcc;font-size:14px;border-bottom:1px solid #394650;padding-bottom:16px}
+header b{color:#f0f6fa;letter-spacing:2px;font-size:18px}a{color:#ffbb69}footer{border-top:1px solid #394650;border-bottom:none;padding-top:16px}
+h1{margin:24px 0 8px;font-size:clamp(27px,3.15vw,44px);line-height:1.24}
+h2{font-size:22px;margin:0}
+p{margin:8px 0 21px;color:#bdccd7;max-width:90ch}
+nav{justify-content:flex-start;gap:6px}
+button,select{background:#162430;border:1px solid #506271;color:#e9f1fa;font:inherit;min-height:43px;padding:6px 12px;border-radius:5px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#ffc37e;color:#12212c;border-color:#ffc37e}
+button:hover,select:hover{border-color:#ffc37e}
+:focus-visible{outline:3px solid #5edddd;outline-offset:2px}
+section{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(370px,1fr);gap:clamp(12px,2vw,35px);margin:18px 0}
+figure{margin:0}img{display:block;width:100%;height:auto}figure a{display:block;border:1px solid #364655}
+figcaption,.fine{color:#a9bdcc;font-size:14px;margin:9px 0 14px}
+aside{padding-top:7px}aside p{font-size:15px;margin:10px 0 15px}
+#rule{width:100%;margin-top:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:8px 3px;text-align:right;border-bottom:1px solid #33434f}
+thead{font-size:13px;color:#c1cbd4}th:first-child{text-align:left;font-weight:500}td{font-weight:650}
+tr>:nth-child(2),.cyan{color:#62dce7}tr>:nth-child(3),.amber{color:#ffbb69}
+.note{border-left:3px solid #ffc37e;padding:4px 0 4px 14px}
+@media(max-width:940px){section{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:450px){main{padding:14px 10px}button{font-size:14px;padding:6px 9px}table,thead{font-size:12px}h2{font-size:18px}th:first-child{max-width:94px}#rule{font-size:14px}}
+</style>
+<main>
+<header><b>◆ ARDA &nbsp; / &nbsp; COALCLAY</b><a href="../threshold/index.html">Կրակոցը պատի մոտ</a></header>
+<h1>Ո՞վ է առաջինը հասնում հարթակին</h1>
+<p>Այս 8v8 փորձի ժամանակ <b class="amber">A1</b>-ն առաջինը հասավ թեքահարթակին։ <b class="cyan">C3</b>-ն ավելի արագ բարձրացավ և 0,18 վայրկյան շուտ հասավ վերև։ Հետո նարնջագույն թիմից ևս երկու խաղացող հասան հարթակին։</p>
+<nav aria-label="Փորձի կադրերը">
+<button data-picture="overview" aria-pressed="true">Ընդհանուր տեսք</button>
+<button data-picture="approach">Մոտեցում</button>
+<button data-picture="arrival">Առաջին երկուսը</button>
+<button data-picture="later">Հաջորդները</button>
+<button data-picture="fourth">Չորրորդը</button>
+<button data-picture="fifth">Առանձին փորձ</button>
+</nav>
+<section>
+<figure>
+<a href="views/overview.jpg"><img src="views/overview.jpg" alt="Հարթակին մոտեցող երկու թիմերը"></a>
+<figcaption id="caption" aria-live="polite"></figcaption>
+</figure>
+<aside>
+<div class="choose"><h2>Փորձերի արդյունքները</h2><select id="size" aria-label="Թիմերի չափ"><option value="8">8v8</option><option value="5">5v5</option></select></div>
+<select id="rule" aria-label="Կրակելու պայման">
+<option value="guard">Հարթակ հասնելուց հետո</option>
+<option value="push">Հակառակորդին տեսնելուն պես</option>
+<option value="wave">Թիմի հինգերորդ մուտքից հետո</option>
+<option value="rally">17-րդ վայրկյանից</option>
+</select>
+<p id="hint"></p>
+<table aria-label="Տասնվեց խաղի համեմատություն">
+<thead><tr><th>16 խաղ</th><th>Կապույտ</th><th>Նարնջ.</th><th>Հավասար</th><th>Չկա*</th></tr></thead>
+<tbody aria-live="polite"></tbody>
+</table>
+<p class="fine">* Առնվազն մի թիմ չգրանցեց այդքան մուտք մինչև փուլի ավարտը։ Հաշվում ենք միայն առաջին կյանքով մուտքերը։</p>
+<p class="note">Սրանք ծրագրավորված խաղեր են։ Յուրաքանչյուր պայմանով անցկացրել ենք 16 խաղ՝ փոխելով նպատակակետերը, հրամանների հերթը, կրակելու տեմպը և սերվերի թարմացման հաճախությունը։</p>
+<p class="fine">Ընտրացանկերը փոխում են աղյուսակը։ Խաղի կադրերը ցույց են տալիս առանձին 8v8 փորձեր։ Նկարն ամբողջ չափով տեսնելու համար սեղմիր դրա վրա։</p>
+</aside>
+</section>
+<footer>128 խաղ · յուրաքանչյուր խաղը վերստուգված է · 20 և 60 Հց <a href="README.md">Մեթոդն ու տվյալները</a></footer>
+</main>
+<script>
+const groups=[{"tactic":"push","size":5,"rooms":16,"firstDamage":{"amber":8,"tie":8},"firstScore":{"amber":11,"cyan":5},"win":{"amber":16},"deck":[{"censored":16},{"censored":16},{"censored":16}]},{"tactic":"push","size":8,"rooms":16,"firstDamage":{"amber":12,"tie":4},"firstScore":{"cyan":8,"amber":4,"tie":4},"win":{"cyan":10,"amber":6},"deck":[{"censored":16},{"censored":16},{"censored":16}]},{"tactic":"guard","size":5,"rooms":16,"firstDamage":{"cyan":12,"tie":4},"firstScore":{"amber":7,"cyan":9},"win":{"amber":7,"cyan":9},"deck":[{"cyan":12,"tie":4},{"censored":15,"amber":1},{"censored":16}]},{"tactic":"guard","size":8,"rooms":16,"firstDamage":{"cyan":12,"tie":4},"firstScore":{"amber":7,"cyan":9},"win":{"amber":8,"cyan":8},"deck":[{"cyan":12,"tie":4},{"censored":16},{"censored":16}]},{"tactic":"wave","size":5,"rooms":16,"firstDamage":{"amber":16},"firstScore":{"amber":16},"win":{"amber":16},"deck":[{"cyan":12,"tie":4},{"censored":7,"amber":9},{"censored":16}]},{"tactic":"wave","size":8,"rooms":16,"firstDamage":{"amber":16},"firstScore":{"amber":16},"win":{"amber":16},"deck":[{"cyan":12,"tie":4},{"censored":12,"amber":4},{"censored":16}]},{"tactic":"rally","size":5,"rooms":16,"firstDamage":{"tie":16},"firstScore":{"tie":16},"win":{"cyan":9,"amber":7},"deck":[{"cyan":12,"tie":4},{"amber":16},{"amber":16}]},{"tactic":"rally","size":8,"rooms":16,"firstDamage":{"tie":16},"firstScore":{"tie":16},"win":{"cyan":6,"amber":10},"deck":[{"cyan":12,"tie":4},{"amber":16},{"amber":16}]}];
+const labels=["Առաջին մուտք","Երրորդ մուտք","Հինգերորդ մուտք","Առաջին վնաս","Առաջին միավոր","Հաղթանակ"];
+const notes={
+ guard:"Խաղացողը նշան է բռնում հարթակ հասնելուց հետո։",
+ push:"Խաղացողը կրակում է տեսանելի հակառակորդի վրա դեռ ճանապարհին։ Այս փորձերում փուլն ավարտվեց մինչև հարթակ հասնելը։",
+ wave:"Յուրաքանչյուր թիմ սկսում է նշանառու կրակը հինգերորդ խաղացողի մուտքից հետո։ Պայմանն առավելություն է տալիս շուտ հավաքվող թիմին։",
+ rally:"Երկու թիմերն էլ սպասում են 17 վայրկյան։ Այսպես կարող ենք չափել հարթակ հասնելու ժամանակը՝ առանց ճանապարհին խաղացող կորցնելու։"
+};
+const size=document.querySelector("#size"),rule=document.querySelector("#rule");
+function display(){
+ const group=groups.find(g=>g.size===Number(size.value)&&g.tactic===rule.value);
+ document.querySelector("#hint").textContent=notes[group.tactic];
+ const rows=[...group.deck,group.firstDamage,group.firstScore,group.win];
+ document.querySelector("tbody").replaceChildren(...rows.map((item,index)=>{
+   const row=document.createElement("tr"),label=document.createElement("th");
+   label.scope="row";label.textContent=labels[index];row.append(label);
+   for(const key of ["cyan","amber","tie","censored"]){row.insertCell().textContent=item[key]||0}
+   return row;
+ }));
+}
+size.onchange=rule.onchange=display;
+display();
+const buttons=document.querySelectorAll("[data-picture]");
+function show(button){
+ for(const b of buttons)b.setAttribute("aria-pressed",String(b===button));
+ const key=button.dataset.picture,link=document.querySelector("figure a"),image=link.firstChild;
+ link.href="views/"+key+".jpg";image.src=link.href;image.alt=button.textContent+" · Coalclay 8v8";
+ document.querySelector("#caption").textContent=key==="fifth"?
+ "Առանձին փորձ։ A5-ը հարթակ հասավ 12,27 վայրկյանում։ Մի քանի խաղացողներ շատ մոտ են կանգնած, ուստի թվերը ցույց են տալիս մուտքերի քանակը։":
+ "Նույն 8v8 փորձի գրանցված դիրքերն ու հայացքի ուղղությունները։ Կադրերը վերականգնվել են խաղի շարժիչով՝ առանց կրակոցի էֆեկտների։";
+}
+for(const button of buttons)button.onclick=()=>show(button);
+show(buttons[0]);
+</script>
+</html>

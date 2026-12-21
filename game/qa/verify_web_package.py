@@ -291,7 +291,7 @@ def unpack(archive, target, expected):
 
 
 @contextmanager
-def local_game(working, package, env, *, local_smtp_port=None, reuse_profile=False):
+def local_game(working, package, env, *, local_smtp_port=None, reuse_profile=False, tls_context=None):
     """Start an isolated game. Reopening a prior test profile requires explicit opt-in."""
     data = working/'profile'
     if reuse_profile:
@@ -321,23 +321,27 @@ def local_game(working, package, env, *, local_smtp_port=None, reuse_profile=Fal
         else:
             library_link.symlink_to(libpath)
         test['LD_LIBRARY_PATH'] = str(data)
+    scheme = 'https' if tls_context is not None else 'http'
     log = working/'startup.log'
     with log.open('wb') as stream:
-        process = subprocess.Popen(['dotnet', DLL, '--urls', 'http://127.0.0.1:0'], cwd=package, env=test,
+        process = subprocess.Popen(['dotnet', DLL, '--urls', scheme+'://127.0.0.1:0'], cwd=package, env=test,
                                    stdout=stream, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         try:
             deadline = time.monotonic()+60
             while process.poll() is None and time.monotonic()<deadline:
                 addresses = re.findall(rb'Now listening on: ([^\s]+)', log.read_bytes())
                 if addresses:
-                    require(len(addresses)==1 and re.fullmatch(rb'http://127\.0\.0\.1:[1-9]\d*',addresses[0]),
+                    require(len(addresses)==1 and re.fullmatch(scheme.encode()+rb'://127\.0\.0\.1:[1-9]\d*',addresses[0]),
                             'Expected one loopback-only listener')
                     port = int(addresses[0].rsplit(b':',1)[1])
                     break
                 time.sleep(.15)
             else:
                 raise RuntimeError(f'Extracted game failed to start, exit code {process.poll()}')
-            connection = http.client.HTTPConnection('127.0.0.1',port,timeout=20)
+            if tls_context is not None:
+                connection = http.client.HTTPSConnection('127.0.0.1',port,timeout=20,context=tls_context)
+            else:
+                connection = http.client.HTTPConnection('127.0.0.1',port,timeout=20)
             try:
                 yield connection
                 require(process.poll() is None, 'Game stopped unexpectedly')
