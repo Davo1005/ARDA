@@ -146,17 +146,20 @@ export function connectLoadout(canvas, equip, resume, bindTouchAction) {
     if (playing && expanded) showOptions(false);
   });
 
-  function select(next) {
-    if (playing && !fixedWeapon) equip({ type: 'equip', slot: next });
+  function select(next, returnToGame = panel.contains(document.activeElement)) {
+    if (!playing || fixedWeapon) return;
+    equip({ type: 'equip', slot: next });
+    // A shortcut or canvas wheel can select while a tile still has focus.
+    // Return movement to the arena without taking focus from other controls.
+    if (returnToGame) closeAndResume();
   }
   for (const button of buttons) {
-    bindTouchAction(button, () => {
-      select(Number(button.dataset.slot));
-      if (playing) closeAndResume();
-    }, {tapFallback:true});
+    // A touch activation may finish without ever focusing the button.
+    bindTouchAction(button, () => select(Number(button.dataset.slot), true), {tapFallback:true});
   }
   function shortcut(event) {
-    if (!playing || fixedWeapon || event.altKey || event.ctrlKey || event.metaKey || !/^(Digit|Numpad)[1-9]$/.test(event.code)) return;
+    if (!playing || fixedWeapon || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!/^(Digit|Numpad)[1-9]$/.test(event.code)) return;
     const next = quickSlots[Number(event.code.slice(-1)) - 1];
     if (!deviceForSlot(next)) return;
     event.preventDefault();
