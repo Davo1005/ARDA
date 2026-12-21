@@ -55,7 +55,8 @@ function strippedCable(p){
 
 export function fitRekindle(truck,bank){
   for(const s of [-1,1]){
-    kilnKey(panel(truck,([u,v,z])=>[-.269+s*u*.163,.411+v*.235,s*(.4516+z*.0018)],s));
+    // Stamp both rear panels below the rivet. The jar placard covers the wheel arch.
+    kilnKey(panel(truck,([u,v,z])=>[-.426+s*u*.104,.356+v*.16,s*(.4516+z*.0018)],s));
     strippedCable(panel(bank,([u,v,z])=>[.238+s*u*.176,.385+v*.091,s*(.4751+z*.0016)],s));
   }
 }

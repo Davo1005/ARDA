@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Quillmark checks
+
+The current local package is `.local-check/quillmark-touch-live`. Use [START-HERE](START-HERE.md) and [the Quillmark smoke test](../game/verification/arda-worlds/quillmark/README.md#starting-elsewhere) elsewhere. A clean launch used 1,319 staged inputs, matched 1,237 packaged web assets and checked 1,145 HTTP assets per port. [Four source files](../game/verification/arda-worlds/quillmark/release.json) changed. Only Coalclay changed revision to `cee78a617c3c`. Start the next [atlas](../game/verification/arda-worlds/quillmark/atlas.json) refresh from this ledger.
+
+[Paired checks](../game/verification/arda-worlds/quillmark/checks/README.md) cover 24 layouts, 3,987 compiled methods, 384 starts, 150 cover locations, 2,368 route visits and 22 guided walks. All 64 fixed-clock tapes matched. The first footsteps-only toggle timed out and passed when repeated alone. The initial low-return colour difference cleared in four fresh runs. [GPU evidence](../game/verification/arda-worlds/quillmark/colour/README.md) keeps the 2,176 Kestrel hashes and 3,264 mask pairs. On NVIDIA the additional difference at frame 73 is one colour level in a single pixel. Keep the hardware and readback order with each comparison.
+
 ### Bowline checks
 
-The current local package is `.local-check/bowline-loft-live`. Rebuild using [START-HERE](START-HERE.md) and run the [Bowline smoke test](../game/verification/arda-worlds/bowline/README.md#starting-elsewhere). The clean build covered 1,319 staged inputs, 1,237 packaged web files and 1,145 HTTP assets per port. Compare [all five source hashes](../game/verification/arda-worlds/bowline/release.json), including the shared client, CSS and tour module. Spindle alone changed revision to `bb2f4f2829c9`. Use [this atlas ledger](../game/verification/arda-worlds/bowline/atlas.json) for the next capture.
+The Bowline package was `.local-check/bowline-loft-live`. Rebuild using [START-HERE](START-HERE.md) and run the [Bowline smoke test](../game/verification/arda-worlds/bowline/README.md#starting-elsewhere). The clean build covered 1,319 staged inputs, 1,237 packaged web files and 1,145 HTTP assets per port. Compare [all five source hashes](../game/verification/arda-worlds/bowline/release.json), including the shared client, CSS and tour module. Spindle alone changed revision to `bb2f4f2829c9`. Use [this atlas ledger](../game/verification/arda-worlds/bowline/atlas.json) for the next capture.
 
 The [paired checks](../game/verification/arda-worlds/bowline/checks/README.md) preserve all 24 layouts, 3,987 compiled bodies, 384 starts, 2,368 route visits and 22 walks. All 28 fixed silhouette pairs match in both engines. Two partial WebGL edge colours differed. Narrow WebGL p95 rose from 2.70 to 2.90 ms. Canvas median measured 24.80 ms. The [live route replay](../game/verification/arda-worlds/bowline/live.json) includes 61 scanner visits and 42 tug visits per input.
 

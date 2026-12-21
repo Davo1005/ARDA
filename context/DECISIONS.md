@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Quillmark · a potter’s stamp beside the jar
+
+Keep the placard and stamped jar on the evacuation van. Put the [three copper feathers](../game/verification/arda-worlds/quillmark/README.md) below the rivet, clear of the wheel. This connects the rescued pair to the potters’ key and the one working kiln while preserving the original clue, camera, collision body and doors.
+
+For the kiln, let the existing phone grid size its two navigation controls. For [Deliver case](../game/verification/arda-worlds/quillmark/skiff/README.md), use the measured inner area after safe insets and keep the postcard message beside the controls on very short expanded views. Preserve the stacked fallback and check its smaller limits separately. [Kestrel](../game/verification/arda-worlds/quillmark/colour/README.md) confirms that comparing the same hardware and capture order matters. Retain the original masks and renderer.
+
 ### Bowline · water passes as cloth
 
 The sailmakers need the same two triangles on all three sacks as on the cargo. Keep the diagonal steel load bearers. [Fold the painted canvas over them](../game/verification/arda-worlds/bowline/README.md) on both faces. Raise just the automatic 2× eye at Twin sails, including the first question of Pass the scan. The preview lost four of the six projected tips on four screens. Keep the original stop, heading, walking controls and manual crouch.
