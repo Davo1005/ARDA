@@ -39,9 +39,9 @@ def private_build(package,folder):
                     os.environ[key]=value
 
 
-def roster(browser,url,errors):
+def roster(browser,url,errors,prepare=register):
     from roundtrip_series import setup
-    tabs=setup(browser,url,errors)
+    tabs=setup(browser,url,errors,prepare=prepare)
     for index,p in enumerate(tabs):
         p.locator('#room-code').fill('DEMO-RANK')
         if not index:
@@ -53,7 +53,7 @@ def roster(browser,url,errors):
         p=browser.new_page()
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.add_init_script('('+TAP+')()')
-        register(p,url)
+        prepare(p,url)
         p.evaluate("""async i=>{
             const {ensurePlayerProfile}=await import('./player-profile.js');
             await ensurePlayerProfile();

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Նշանոց և խաղի առաջընթաց</title>
+<style>
+:root{color-scheme:dark;--ink:#0c131a;--ink2:#16222d;--cream:#f6f1e5;--pale:#c7d0d7;--border:#394853;--aqua:#8de7d3;--orange:#ffb47a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.62 "Segoe UI",Arial,sans-serif}
+main{width:min(1220px,93%);margin:auto;padding:24px 0 48px}
+header,footer,.toolbar,.toggle{display:flex;align-items:center;gap:.54em;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:.9rem;color:var(--pale)}
+header{border-bottom:1px solid var(--border);padding-bottom:16px}
+header strong{font:800 26px/1.25 Arial;letter-spacing:.18em;color:var(--orange)}
+h1{font-size:clamp(1.75rem,4.2vw,3rem);line-height:1.25;margin:.85em 0 .3em}
+h2{font-size:clamp(1.25rem,2.7vw,2rem);margin:1.35em 0 .25em}
+p{color:var(--pale);max-width:86ch;margin:.6em 0 1em}
+.toolbar{gap:.85em 1.5em;margin:18px 0}
+button{font:600 .93rem/1.45 "Segoe UI",Arial,sans-serif;background:var(--ink2);color:var(--cream);padding:.6em .93em;border:1px solid var(--border);border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:var(--aqua);color:#0d251f;border-color:var(--aqua)}
+button:hover{border-color:var(--orange)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0}
+figcaption{padding:0 0 10px;font-weight:600}
+img{display:block;max-width:100%;width:100%;height:auto;border:1px solid var(--border);border-radius:7px}
+a{color:var(--aqua);text-underline-offset:4px}
+figure a{display:block}
+aside{margin-top:18px;padding:16px 20px;border-left:3px solid var(--orange);background:var(--ink2)}
+aside b{color:var(--orange)}
+footer{border-top:1px solid var(--border);padding-top:16px;margin-top:28px}
+@media(max-width:790px){.grid{grid-template-columns:1fr}body{font-size:15px}button{padding:.53em .68em;font-size:14px}footer{gap:.9em}}
+</style></head>
+<body>
+<main><header><strong>ARDA</strong><span>21.12.2026 · Ներքին փորձարկում</span></header>
+<h1>3× նշանոցը Երևանի կայարանում</h1>
+<p>Սեղմած պահիր մկնիկի աջ կոճակը՝ դիպուկահարի նշանոցը բացելու համար։ Նույն կետին ուղղված տեսադաշտը խոշորանում է երեք անգամ։ Նշանոցը փակվեց նաև զենքը փոխելիս և կապի ընդհատումից վերադառնալիս։</p>
+<div class="toolbar">
+<div class="toggle" role="group" aria-label="Նկարման եղանակ"><button data-render="gl" aria-pressed="true">WebGL</button><button data-render="cpu" aria-pressed="false">Ծրագրային</button></div>
+<div class="toggle" role="group" aria-label="Շարժման կարգավորում"><button data-mode="normal" aria-pressed="true">Սովորական</button><button data-mode="reduced" aria-pressed="false">Նվազեցված շարժում</button></div>
+<div class="toggle" role="group" aria-label="Զենքի գործողություն"><button data-phase="aim" aria-pressed="true">Նշանառություն</button><button data-phase="fire" aria-pressed="false">Կրակոց և փոխարկում</button></div>
+</div>
+<section class="grid" id="scope">
+<figure><figcaption>Մինչև նշանառությունը</figcaption><a href="scope/normal-open.jpg"><img src="scope/normal-open.jpg" alt="Սկզբնական տեսադաշտը"></a></figure>
+<figure><figcaption>3× խոշորացում</figcaption><a href="scope/normal-aim.jpg"><img src="scope/normal-aim.jpg" alt="Նշանոցի կենտրոնը"></a></figure>
+</section>
+<aside id="reading" aria-live="polite"></aside>
+<h2>Ranked 5×5 · Երկու պահուստային պատճեն</h2>
+<p>Նույն տասը խաղացողներով անցկացրինք երկու խաղ։ Յուրաքանչյուրից հետո կանգնեցրինք փորձնական սերվերը և առանձին պահեցինք հաշիվներն ու արդյունքները։ Պատճենները բացեցինք նոր պանակներում և ամեն անգամ բոլոր հաշիվներով նորից մուտք գործեցինք։</p>
+<div class="toolbar" role="group" aria-label="Պահուստային պատճեն"><button data-save="1" aria-pressed="true">Առաջին խաղից հետո</button><button data-save="2" aria-pressed="false">Երկրորդ խաղից հետո</button></div>
+<section class="grid" id="score">
+<figure><figcaption>Խաղի արդյունքը</figcaption><a href="progress/server/series-1.jpg"><img src="progress/server/series-1.jpg" alt="Վերջնական հաշիվը"></a></figure>
+<figure><figcaption>Վարկանիշը վերականգնումից հետո</figcaption><a href="progress/server/restore-1.jpg"><img src="progress/server/restore-1.jpg" alt="Նույն հաշվի վարկանիշը"></a></figure>
+</section>
+<aside id="result" aria-live="polite"></aside>
+<h2>Ինչը դեռ բաց է</h2>
+<p>Փորձերը տեղական են։ Խաղացողների վարկանիշները, ավարտված խաղերի արդյունքներն ու XP-ն պահպանվել են։ Ընթացիկ ռաունդի վերականգնում չենք ստուգել։ Մինչև հրապարակումը դեռ պետք են հոսթինգի և արտաքին կապի փորձ, իրական նամակների առաքում ու նյութերի իրավունքների հաստատում։</p>
+<footer><a href="progress/server/results.json">Սերվերի ZIP</a><a href="progress/player/results.json">Խաղացողի ZIP</a><a href="native/results.json">Ընդհատված գրանցումներ</a><a href="scope/result.json">Նշանոցի չափումները</a><a href="../lastseat/index.html">32 խաղացող</a></footer>
+</main>
+<script>
+const selected={render:'gl',mode:'normal',phase:'aim',save:'1'};
+function swap(id,files,titles){
+ document.querySelectorAll('#'+id+' figure').forEach((fig,i)=>{
+  const link=fig.querySelector('a'), img=fig.querySelector('img'), file=files[i]+'.jpg';
+  link.href=file;
+  if(img.getAttribute('src')!==file)img.src=file;
+  img.alt=titles[i];
+  fig.querySelector('figcaption').textContent=titles[i];
+ });
+}
+function drawScope(){
+ const {render,mode,phase}=selected;
+ const stem='scope/'+(render==='gl'?'':'software/')+mode+'-';
+ const aim=phase==='aim';
+ swap('scope',(aim?['open','aim']:['shot','switched']).map(s=>stem+s),
+  aim?['Մինչև նշանառությունը','3× խոշորացում']:['Կրակոցի պահին','Հրացանին անցնելիս']);
+ document.querySelector('#reading').textContent=aim?
+ 'Տեսախցիկի կիզակետային հեռավորությունը 630-ից դարձավ 1,890 պիքսել։ Նշանոցի կենտրոնը մնաց նույն կետում՝ (588, 252)։':
+ (mode==='normal'?'Կրակոցի և փոխարկման շարժումը տեսանելի է։':'Կրակոցի ու զենքի փոխարկման լրացուցիչ շարժումն անջատված է։')+' Երկու խաղացողն էլ տեսան, որ կրակոցը մեկ փամփուշտ ծախսեց։';
+}
+function drawScore(){
+ const n=selected.save;
+ swap('score',['series','restore'].map(k=>'progress/server/'+k+'-'+n),
+ ['Խաղի ավարտը · '+(n==='1'?'2–1':'0–2'),'Վարկանիշը վերականգնումից հետո · '+(n==='1'?'1020':'1000')]);
+ document.querySelector('#result').textContent=n==='1'?
+ 'Առաջին խաղը հաղթեց կապույտ թիմը։ Վերականգնվեցին 1020 և 980 վարկանիշները, մեկ խաղի արդյունքն ու յուրաքանչյուրին հասնող 25 XP-ն։':
+ 'Երկրորդ խաղը հաղթեց նարնջագույն թիմը։ Երկու թիմերն էլ վերադարձան 1000 վարկանիշի։ Պահպանվեցին երկու խաղերի արդյունքներն ու յուրաքանչյուր խաղացողի 50 XP-ն։';
+}
+for(const key of Object.keys(selected)){
+ const buttons=document.querySelectorAll('[data-'+key+']');
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  selected[key]=button.dataset[key];
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  if(key==='save')drawScore();else drawScope();
+ }));
+}
+drawScope();drawScore();
+</script></body></html>

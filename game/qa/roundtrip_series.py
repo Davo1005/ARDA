@@ -81,8 +81,9 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def setup(browser,url,errors):
-    from frontline_load_check import register
+def setup(browser,url,errors,prepare=None):
+    if prepare is None:
+        from frontline_load_check import register as prepare
     from playwright.sync_api import expect
     tabs=[]
     for alias in ('Copper','Willow'):
@@ -90,7 +91,7 @@ def setup(browser,url,errors):
         p.set_default_timeout(10000)
         p.on('pageerror',lambda err:errors.append(str(err)))
         p.add_init_script('('+TAP+')()')
-        register(p,url)
+        prepare(p,url)
         p.goto(url+'/?world=depot',wait_until='domcontentloaded')
         if p.locator('#arda-intro-skip').is_visible():
             p.locator('#arda-intro-skip').click()

@@ -291,10 +291,15 @@ def unpack(archive, target, expected):
 
 
 @contextmanager
-def local_game(working, package, env, *, local_smtp_port=None):
-    """Launch the extracted DLL using a fresh local profile and an OS-selected port."""
+def local_game(working, package, env, *, local_smtp_port=None, reuse_profile=False):
+    """Start an isolated game. Reopening a prior test profile requires explicit opt-in."""
     data = working/'profile'
-    data.mkdir()
+    if reuse_profile:
+        require(data.resolve().parent == working.resolve() and
+                all((data/name).is_file() for name in ('economy.sqlite3', 'ranked.sqlite3')),
+                'Restore the complete offline test profile before starting the server')
+    else:
+        data.mkdir()
     test = dict(env, Identity__Mail__Mode='Loopback', ASPNETCORE_ENVIRONMENT='Production',
                 ECONOMY_DB_PATH=str(data/'economy.sqlite3'), SOCIAL_DB_PATH=str(data/'social.json'),
                 Ranked__StorePath=str(data/'ranked.sqlite3'), Moderation__StorePath=str(data/'moderation.sqlite3'))
@@ -310,7 +315,11 @@ def local_game(working, package, env, *, local_smtp_port=None):
         handle = ctypes.CDLL(library)
         libpath = next(line.split(maxsplit=5)[5] for line in Path('/proc/self/maps').read_text().splitlines()
                        if '/libsqlite3.so' in line)
-        (data/'winsqlite3.dll').symlink_to(libpath)
+        library_link = data/'winsqlite3.dll'
+        if reuse_profile and library_link.is_symlink():
+            require(library_link.resolve() == Path(libpath).resolve(), 'Unexpected test SQLite library')
+        else:
+            library_link.symlink_to(libpath)
         test['LD_LIBRARY_PATH'] = str(data)
     log = working/'startup.log'
     with log.open('wb') as stream:

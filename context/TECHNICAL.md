@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Carryover · 21 December 2026
+
+[Completed-match recovery and scope](../game/verification/arda-worlds/carryover/README.md) passed on isolated data. Run `python -I -B game/qa/carryover_verify.py` to verify the saved results. The game did not change. The shared QA launcher creates a fresh profile by default. Its explicit reuse option opens the complete copy inside the test work directory. The Ranked setup callback now supports either disposable registration or a fresh sign-in. Both paths ran in Chrome.
+
+Restore a consistent set of stores with the process stopped. A separate [service rehearsal](../game/verification/arda-worlds/carryover/native/README.md) verified replay following interrupted writes. Last results, rating history and Pass XP persisted. Active sockets, in-flight rounds, real provider recovery and host-specific storage were outside this test. Keep the two Dispatchcheck archive hashes as the December 21 preview references.
+
 ### Lastseat · 21 December 2026
 
 [Server and player checks](../game/verification/arda-worlds/lastseat/README.md) use the Dispatchcheck ZIP digests. Run `python -I -B game/qa/lastseat_verify.py` offline. With each archive two concurrent 8v8 rooms exercised four groups of lost connections, plain and compressed peers, explicit departures, new arrivals and late returns after 30 seconds. Every observed ping belonged to a current member of the recipient's team. The original client test helper now skips the film only when its button exists. The game and release inputs are unchanged.
