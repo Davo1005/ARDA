@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Seedrise · letting the player plant the bowl
+
+At [Glaze Circuit](../game/verification/arda-worlds/seedrise/story/README.md) the sorter discards a bowl that the growers reclaim. Keep the two jade inlays and the older foliage visible while the repair is complete. Reveal the five new leaves when the visitor sows the seeds. Combat and the ordinary museum views retain the finished planter. The game still changes viewpoints after sowing. The [offline comparison](../game/verification/arda-worlds/seedrise/index.html) lets visitors hold the viewpoint still.
+
+Reserve room for the [open jar journal](../game/verification/arda-worlds/seedrise/jar/README.md) on desktop. Evaluate the touch framing and the Glaze footer separately. The [geometry trial](../game/verification/arda-worlds/seedrise/preparation.json) retains two prepared scenes during the visit. Confirm loading costs and cleanup before adopting it.
+
 ### Pinroll · the musicians’ code
 
 The musicians in [Resonance](../game/verification/arda-worlds/pinroll/story/README.md) share a melody that players can read in silence. The height of each ivory mark carries the note. Keep all five heights on both sides, the four level machine pulses, the empty socket and the retry order. Seat the marks in dark collars and move the rear handle above the sign so the fifth note stays distinct. The [offline exercise](../game/verification/arda-worlds/pinroll/heads/index.html) uses the measured sequence.

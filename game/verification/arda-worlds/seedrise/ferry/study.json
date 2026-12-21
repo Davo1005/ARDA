@@ -1,0 +1,2395 @@
+{
+  "tours": [
+    {
+      "width": 320,
+      "revision": "ae42f48975f6a93c5e9089ea3ed743dadb596db291dabe3b0c0384433f345327",
+      "visits": [
+        {
+          "step": "nursery",
+          "label": "Load ferry",
+          "text": "Winter ferry · The AI sealed the canal. Get the nursery’s last sunflowers and spruces onto the ferry.",
+          "cargo": null
+        },
+        {
+          "step": "banks",
+          "label": "Read seals",
+          "text": "Both banks · One notch for sunflowers, two for spruces. Follow the green leaves to the brick bank.",
+          "cargo": null
+        },
+        {
+          "step": "call",
+          "label": "Find call",
+          "text": "Ferry receiver · Three amber bars. The ferry is waiting beyond the locked shutters.",
+          "cargo": null
+        },
+        {
+          "step": "lock",
+          "label": "Trace call",
+          "text": "Sluice lock · The AI bolted both shutters. Find the brass lever to reach the loading crane.",
+          "cargo": null
+        },
+        {
+          "step": "lever",
+          "label": "Find lever",
+          "text": "Hand release · The green tag frees the crane. Match the trays to the white notches on the ferry.",
+          "cargo": null
+        },
+        {
+          "step": "deck",
+          "label": "Check ferry",
+          "text": "Waiting ferry · One notch on the left and two on the right. Choose the first tray to lift.",
+          "cargo": null
+        },
+        {
+          "step": "first",
+          "label": "Use crane",
+          "text": "Bow crane · Watch the white marks above the frames. Which tray goes aboard first?",
+          "cargo": {
+            "stage": "first",
+            "elapsed": 1.199999988079071,
+            "still": true
+          }
+        },
+        {
+          "step": "sunPick",
+          "label": "Sunflowers",
+          "text": "Bow crane · One notch on the sunflower tray. Choose the matching frame.",
+          "cargo": {
+            "held": "sun",
+            "stage": "sunPick",
+            "elapsed": 1.4000000059604645,
+            "still": true
+          }
+        },
+        {
+          "step": "sunMiss",
+          "label": "Right frame",
+          "text": "Bow crane · The notches don’t match. The crane held the tray. Try the other side.",
+          "cargo": {
+            "held": "sun",
+            "miss": true,
+            "stage": "sunMiss",
+            "elapsed": 1.199999988079071,
+            "still": true
+          }
+        },
+        {
+          "step": "sunSet",
+          "label": "Left frame",
+          "text": "Bow crane · Sunflowers secured. Bring the other tray across.",
+          "cargo": {
+            "sun": true,
+            "lower": "sun",
+            "stage": "sunSet",
+            "elapsed": 1.0999999940395355,
+            "still": true
+          }
+        },
+        {
+          "step": "firLast",
+          "label": "Spruces",
+          "text": "Bow crane · Two notches on the spruce tray. Choose the matching frame.",
+          "cargo": {
+            "sun": true,
+            "held": "fir",
+            "stage": "firLast",
+            "elapsed": 1.2000000178813934,
+            "still": true
+          }
+        },
+        {
+          "step": "firFull",
+          "label": "Left frame",
+          "text": "Bow crane · That frame is full. The first tray is safe. Try the empty side.",
+          "cargo": {
+            "sun": true,
+            "held": "fir",
+            "miss": true,
+            "stage": "firFull",
+            "elapsed": 1.199999988079071,
+            "still": true
+          }
+        },
+        {
+          "step": "firBoth",
+          "label": "Right frame",
+          "text": "Bow crane · Both trays are aboard. Return the ferry’s three lights.",
+          "cargo": {
+            "sun": true,
+            "fir": true,
+            "lower": "fir",
+            "stage": "firBoth",
+            "elapsed": 1.2000000178813934,
+            "still": true
+          }
+        },
+        {
+          "step": "first",
+          "label": "Unload",
+          "text": "Bow crane · Watch the white marks above the frames. Which tray goes aboard first?",
+          "cargo": {
+            "stage": "first",
+            "elapsed": 1.0999999940395355,
+            "still": true
+          }
+        },
+        {
+          "step": "firPick",
+          "label": "Spruces",
+          "text": "Bow crane · Two notches on the spruce tray. Choose the matching frame.",
+          "cargo": {
+            "held": "fir",
+            "stage": "firPick",
+            "elapsed": 1.0999999940395355,
+            "still": true
+          }
+        },
+        {
+          "step": "firMiss",
+          "label": "Left frame",
+          "text": "Bow crane · The notches don’t match. The crane held the tray. Try the other side.",
+          "cargo": {
+            "held": "fir",
+            "miss": true,
+            "stage": "firMiss",
+            "elapsed": 1.0999999940395355,
+            "still": true
+          }
+        },
+        {
+          "step": "firSet",
+          "label": "Right frame",
+          "text": "Bow crane · Spruces secured. Bring the other tray across.",
+          "cargo": {
+            "fir": true,
+            "lower": "fir",
+            "stage": "firSet",
+            "elapsed": 1.2000000178813934,
+            "still": true
+          }
+        },
+        {
+          "step": "sunLast",
+          "label": "Sunflowers",
+          "text": "Bow crane · One notch on the sunflower tray. Choose the matching frame.",
+          "cargo": {
+            "fir": true,
+            "held": "sun",
+            "stage": "sunLast",
+            "elapsed": 1.5,
+            "still": true
+          }
+        },
+        {
+          "step": "sunFull",
+          "label": "Right frame",
+          "text": "Bow crane · That frame is full. The first tray is safe. Try the empty side.",
+          "cargo": {
+            "fir": true,
+            "held": "sun",
+            "miss": true,
+            "stage": "sunFull",
+            "elapsed": 1.800000011920929,
+            "still": true
+          }
+        },
+        {
+          "step": "sunBoth",
+          "label": "Left frame",
+          "text": "Bow crane · Both trays are aboard. Return the ferry’s three lights.",
+          "cargo": {
+            "fir": true,
+            "sun": true,
+            "lower": "sun",
+            "stage": "sunBoth",
+            "elapsed": 1.0999999940395355,
+            "still": true
+          }
+        },
+        {
+          "step": "done",
+          "label": "Signal crew",
+          "text": "Bow crane · Three green lamps. Both trays are secure. Send word to the nursery.",
+          "cargo": {
+            "sun": true,
+            "fir": true,
+            "reply": true,
+            "stage": "done",
+            "elapsed": 1.0999999940395355,
+            "still": true
+          }
+        },
+        {
+          "step": "home",
+          "label": "See nursery",
+          "text": "Winter ferry · The ferry crew took both trays. The hill nursery will have seedlings for spring.",
+          "cargo": null
+        }
+      ],
+      "shots": {
+        "first": {
+          "2": {
+            "pose": {
+              "x": 0,
+              "y": 0.4,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": true
+            },
+            "load": {
+              "stage": "first",
+              "elapsed": 1.199999988079071,
+              "still": true
+            },
+            "w": 288,
+            "h": 141
+          },
+          "1": {
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": false
+            },
+            "load": {
+              "stage": "first",
+              "elapsed": 122.79999998807898,
+              "still": true
+            },
+            "w": 288,
+            "h": 141
+          }
+        },
+        "sunPick": {
+          "2": {
+            "pose": {
+              "x": 0,
+              "y": 0.4,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": true
+            },
+            "load": {
+              "held": "sun",
+              "stage": "sunPick",
+              "elapsed": 1.4000000059604645,
+              "still": true
+            },
+            "w": 288,
+            "h": 141
+          },
+          "1": {
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": false
+            },
+            "load": {
+              "held": "sun",
+              "stage": "sunPick",
+              "elapsed": 102.89999998211852,
+              "still": true
+            },
+            "w": 288,
+            "h": 141
+          }
+        },
+        "firPick": {
+          "2": {
+            "pose": {
+              "x": 0,
+              "y": 0.4,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": true
+            },
+            "load": {
+              "held": "fir",
+              "stage": "firPick",
+              "elapsed": 1.0999999940395355,
+              "still": true
+            },
+            "w": 288,
+            "h": 141
+          },
+          "1": {
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": false
+            },
+            "load": {
+              "held": "fir",
+              "stage": "firPick",
+              "elapsed": 123.89999999403972,
+              "still": true
+            },
+            "w": 288,
+            "h": 141
+          }
+        }
+      },
+      "photos": {
+        "320-first.jpg": "b166cea3c2dfe96318a5a6daa6c30c2fd4dc76761d3e06d85e161a25d70bc280",
+        "320-sunPick.jpg": "dc1f9c2cb58583fb36fd46e321211caf09639c7d0fb1499a1f5379d9f2ce637e",
+        "320-firPick.jpg": "b4c64ca9eddeb5249ab5ad17dadf80fa96e251e3e82755ab24b8238e82f4b8f5"
+      },
+      "errors": [],
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": -5,
+        "yaw": 3.141592653589793,
+        "crouch": false,
+        "zoom": false
+      },
+      "restored": {
+        "x": 0,
+        "y": 0,
+        "z": -5,
+        "yaw": 3.141592653589793,
+        "crouch": false,
+        "zoom": false
+      }
+    },
+    {
+      "width": 1120,
+      "revision": "ae42f48975f6a93c5e9089ea3ed743dadb596db291dabe3b0c0384433f345327",
+      "visits": [
+        {
+          "step": "nursery",
+          "label": "Load ferry",
+          "text": "Winter ferry · The AI sealed the canal. Get the nursery’s last sunflowers and spruces onto the ferry.",
+          "cargo": null
+        },
+        {
+          "step": "banks",
+          "label": "Read seals",
+          "text": "Both banks · One notch for sunflowers, two for spruces. Follow the green leaves to the brick bank.",
+          "cargo": null
+        },
+        {
+          "step": "call",
+          "label": "Find call",
+          "text": "Ferry receiver · Three amber bars. The ferry is waiting beyond the locked shutters.",
+          "cargo": null
+        },
+        {
+          "step": "lock",
+          "label": "Trace call",
+          "text": "Sluice lock · The AI bolted both shutters. Find the brass lever to reach the loading crane.",
+          "cargo": null
+        },
+        {
+          "step": "lever",
+          "label": "Find lever",
+          "text": "Hand release · The green tag frees the crane. Match the trays to the white notches on the ferry.",
+          "cargo": null
+        },
+        {
+          "step": "deck",
+          "label": "Check ferry",
+          "text": "Waiting ferry · One notch on the left and two on the right. Choose the first tray to lift.",
+          "cargo": null
+        },
+        {
+          "step": "first",
+          "label": "Use crane",
+          "text": "Bow crane · Watch the white marks above the frames. Which tray goes aboard first?",
+          "cargo": {
+            "stage": "first",
+            "elapsed": 3.1999999940395583,
+            "still": true
+          }
+        },
+        {
+          "step": "sunPick",
+          "label": "Sunflowers",
+          "text": "Bow crane · One notch on the sunflower tray. Choose the matching frame.",
+          "cargo": {
+            "held": "sun",
+            "stage": "sunPick",
+            "elapsed": 2.0000000119209744,
+            "still": true
+          }
+        },
+        {
+          "step": "sunMiss",
+          "label": "Right frame",
+          "text": "Bow crane · The notches don’t match. The crane held the tray. Try the other side.",
+          "cargo": {
+            "held": "sun",
+            "miss": true,
+            "stage": "sunMiss",
+            "elapsed": 5.3999999880791165,
+            "still": true
+          }
+        },
+        {
+          "step": "sunSet",
+          "label": "Left frame",
+          "text": "Bow crane · Sunflowers secured. Bring the other tray across.",
+          "cargo": {
+            "sun": true,
+            "lower": "sun",
+            "stage": "sunSet",
+            "elapsed": 1.2999999821186066,
+            "still": true
+          }
+        },
+        {
+          "step": "firLast",
+          "label": "Spruces",
+          "text": "Bow crane · Two notches on the spruce tray. Choose the matching frame.",
+          "cargo": {
+            "sun": true,
+            "held": "fir",
+            "stage": "firLast",
+            "elapsed": 1.0999999940395355,
+            "still": true
+          }
+        },
+        {
+          "step": "firFull",
+          "label": "Left frame",
+          "text": "Bow crane · That frame is full. The first tray is safe. Try the empty side.",
+          "cargo": {
+            "sun": true,
+            "held": "fir",
+            "miss": true,
+            "stage": "firFull",
+            "elapsed": 1.3999999880791165,
+            "still": true
+          }
+        },
+        {
+          "step": "firBoth",
+          "label": "Right frame",
+          "text": "Bow crane · Both trays are aboard. Return the ferry’s three lights.",
+          "cargo": {
+            "sun": true,
+            "fir": true,
+            "lower": "fir",
+            "stage": "firBoth",
+            "elapsed": 1.399999976158142,
+            "still": true
+          }
+        },
+        {
+          "step": "first",
+          "label": "Unload",
+          "text": "Bow crane · Watch the white marks above the frames. Which tray goes aboard first?",
+          "cargo": {
+            "stage": "first",
+            "elapsed": 1.2000000178813934,
+            "still": true
+          }
+        },
+        {
+          "step": "firPick",
+          "label": "Spruces",
+          "text": "Bow crane · Two notches on the spruce tray. Choose the matching frame.",
+          "cargo": {
+            "held": "fir",
+            "stage": "firPick",
+            "elapsed": 3.7999999999999545,
+            "still": true
+          }
+        },
+        {
+          "step": "firMiss",
+          "label": "Left frame",
+          "text": "Bow crane · The notches don’t match. The crane held the tray. Try the other side.",
+          "cargo": {
+            "held": "fir",
+            "miss": true,
+            "stage": "firMiss",
+            "elapsed": 0.3999999880791165,
+            "still": true
+          }
+        },
+        {
+          "step": "firSet",
+          "label": "Right frame",
+          "text": "Bow crane · Spruces secured. Bring the other tray across.",
+          "cargo": {
+            "fir": true,
+            "lower": "fir",
+            "stage": "firSet",
+            "elapsed": 6.2000000000000455,
+            "still": true
+          }
+        },
+        {
+          "step": "sunLast",
+          "label": "Sunflowers",
+          "text": "Bow crane · One notch on the sunflower tray. Choose the matching frame.",
+          "cargo": {
+            "fir": true,
+            "held": "sun",
+            "stage": "sunLast",
+            "elapsed": 1.2000000178813934,
+            "still": true
+          }
+        },
+        {
+          "step": "sunFull",
+          "label": "Right frame",
+          "text": "Bow crane · That frame is full. The first tray is safe. Try the empty side.",
+          "cargo": {
+            "fir": true,
+            "held": "sun",
+            "miss": true,
+            "stage": "sunFull",
+            "elapsed": 1.300000011920929,
+            "still": true
+          }
+        },
+        {
+          "step": "sunBoth",
+          "label": "Left frame",
+          "text": "Bow crane · Both trays are aboard. Return the ferry’s three lights.",
+          "cargo": {
+            "fir": true,
+            "sun": true,
+            "lower": "sun",
+            "stage": "sunBoth",
+            "elapsed": 3.0999999940395355,
+            "still": true
+          }
+        },
+        {
+          "step": "done",
+          "label": "Signal crew",
+          "text": "Bow crane · Three green lamps. Both trays are secure. Send word to the nursery.",
+          "cargo": {
+            "sun": true,
+            "fir": true,
+            "reply": true,
+            "stage": "done",
+            "elapsed": 1.199999988079071,
+            "still": true
+          }
+        },
+        {
+          "step": "home",
+          "label": "See nursery",
+          "text": "Winter ferry · The ferry crew took both trays. The hill nursery will have seedlings for spring.",
+          "cargo": null
+        }
+      ],
+      "shots": {
+        "first": {
+          "2": {
+            "pose": {
+              "x": 0,
+              "y": 0.4,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": true
+            },
+            "load": {
+              "stage": "first",
+              "elapsed": 3.1999999940395583,
+              "still": true
+            },
+            "w": 1044,
+            "h": 552
+          },
+          "1": {
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": false
+            },
+            "load": {
+              "stage": "first",
+              "elapsed": 55.89999999403949,
+              "still": true
+            },
+            "w": 1044,
+            "h": 552
+          }
+        },
+        "sunPick": {
+          "2": {
+            "pose": {
+              "x": 0,
+              "y": 0.4,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": true
+            },
+            "load": {
+              "held": "sun",
+              "stage": "sunPick",
+              "elapsed": 2.0000000119209744,
+              "still": true
+            },
+            "w": 1044,
+            "h": 552
+          },
+          "1": {
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": false
+            },
+            "load": {
+              "held": "sun",
+              "stage": "sunPick",
+              "elapsed": 54.40000001192084,
+              "still": true
+            },
+            "w": 1044,
+            "h": 552
+          }
+        },
+        "firPick": {
+          "2": {
+            "pose": {
+              "x": 0,
+              "y": 0.4,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": true
+            },
+            "load": {
+              "held": "fir",
+              "stage": "firPick",
+              "elapsed": 3.7999999999999545,
+              "still": true
+            },
+            "w": 1044,
+            "h": 552
+          },
+          "1": {
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": -22.25,
+              "yaw": -3.1237282959196,
+              "crouch": false,
+              "zoom": false
+            },
+            "load": {
+              "held": "fir",
+              "stage": "firPick",
+              "elapsed": 57.200000000000045,
+              "still": true
+            },
+            "w": 1044,
+            "h": 552
+          }
+        }
+      },
+      "photos": {
+        "1120-first.jpg": "da772b802d3877ba917c542eaef9ceabdcb09078d140d128ff8ab2ced925b049",
+        "1120-sunPick.jpg": "6e2a5d637a90993e4ddb8c84d13b88ad60d8ac0ed90372b4ab423b8e7430fe0f",
+        "1120-firPick.jpg": "a0b42177d30f6a382288de9c57e026071ff929dab6802cf8274e8f4b3890b230"
+      },
+      "errors": [],
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": -5,
+        "yaw": 3.141592653589793,
+        "crouch": false,
+        "zoom": false
+      },
+      "restored": {
+        "x": 0,
+        "y": 0,
+        "z": -5,
+        "yaw": 3.141592653589793,
+        "crouch": false,
+        "zoom": false
+      }
+    }
+  ],
+  "photos": {
+    "original-spruces.webp": "e18d7b196639f68615b2a96da846623c9a30287b69786fe443423426576a352e",
+    "trial-spruces.webp": "fe891b810372f39b0a8c64ac2bedc5565e8375eeb4c4e25290ede3b5fb0bf486"
+  },
+  "sources": {
+    "catkin.js": "ccc96f89930ff17dd4838992e9b9786522e1bc660bc702a0ca2aa0eef49b1924",
+    "nursery-load.js": "3def0a095a4bde045baf2393384c6454e2ee21975f2563ac595eeb9cc1f7894d"
+  },
+  "measurements": {
+    "320-webgl-first-1": {
+      "frame": [
+        {
+          "strong": 1,
+          "columns": [
+            133
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 2,
+          "columns": [
+            154,
+            155
+          ],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 7,
+          "columns": [
+            123,
+            124,
+            125
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 11,
+          "columns": [
+            161,
+            162,
+            164,
+            165
+          ],
+          "gap": 1
+        }
+      ]
+    },
+    "320-canvas-first-1": {
+      "frame": [
+        {
+          "strong": 1,
+          "columns": [
+            133
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 2,
+          "columns": [
+            154,
+            155
+          ],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 3,
+          "columns": [
+            124
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 9,
+          "columns": [
+            161,
+            164,
+            165
+          ],
+          "gap": 2
+        }
+      ]
+    },
+    "320-webgl-first-2": {
+      "frame": [
+        {
+          "strong": 5,
+          "columns": [
+            122,
+            123
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 10,
+          "columns": [
+            164,
+            165,
+            166,
+            167
+          ],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 21,
+          "columns": [
+            103,
+            104,
+            105,
+            106
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 43,
+          "columns": [
+            177,
+            178,
+            179,
+            180,
+            184,
+            185,
+            186,
+            187
+          ],
+          "gap": 3
+        }
+      ]
+    },
+    "320-canvas-first-2": {
+      "frame": [
+        {
+          "strong": 3,
+          "columns": [
+            122
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 6,
+          "columns": [
+            164,
+            166
+          ],
+          "gap": 1
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 15,
+          "columns": [
+            104,
+            105,
+            106
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 30,
+          "columns": [
+            178,
+            179,
+            180,
+            185,
+            186,
+            187
+          ],
+          "gap": 4
+        }
+      ]
+    },
+    "320-webgl-sunPick-1": {
+      "frame": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 2,
+          "columns": [
+            154,
+            155
+          ],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 7,
+          "columns": [
+            123,
+            124,
+            125
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 11,
+          "columns": [
+            161,
+            162,
+            164,
+            165
+          ],
+          "gap": 1
+        }
+      ]
+    },
+    "320-canvas-sunPick-1": {
+      "frame": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 2,
+          "columns": [
+            154,
+            155
+          ],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 2,
+          "columns": [
+            132,
+            133
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 3,
+          "columns": [
+            124
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 9,
+          "columns": [
+            161,
+            164,
+            165
+          ],
+          "gap": 2
+        }
+      ]
+    },
+    "320-webgl-sunPick-2": {
+      "frame": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 10,
+          "columns": [
+            164,
+            165,
+            166,
+            167
+          ],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 3,
+          "columns": [
+            121,
+            122
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 21,
+          "columns": [
+            103,
+            104,
+            105,
+            106
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 43,
+          "columns": [
+            177,
+            178,
+            179,
+            180,
+            184,
+            185,
+            186,
+            187
+          ],
+          "gap": 3
+        }
+      ]
+    },
+    "320-canvas-sunPick-2": {
+      "frame": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 6,
+          "columns": [
+            164,
+            166
+          ],
+          "gap": 1
+        }
+      ],
+      "tray": [
+        {
+          "strong": 1,
+          "columns": [
+            122
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 15,
+          "columns": [
+            104,
+            105,
+            106
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 30,
+          "columns": [
+            178,
+            179,
+            180,
+            185,
+            186,
+            187
+          ],
+          "gap": 4
+        }
+      ]
+    },
+    "320-webgl-firPick-1": {
+      "frame": [
+        {
+          "strong": 1,
+          "columns": [
+            133
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 2,
+          "columns": [
+            154,
+            155
+          ],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 7,
+          "columns": [
+            123,
+            124,
+            125
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 11,
+          "columns": [
+            161,
+            162,
+            164,
+            165
+          ],
+          "gap": 1
+        }
+      ]
+    },
+    "320-canvas-firPick-1": {
+      "frame": [
+        {
+          "strong": 1,
+          "columns": [
+            133
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 2,
+          "columns": [
+            154,
+            155
+          ],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 3,
+          "columns": [
+            124
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 9,
+          "columns": [
+            161,
+            164,
+            165
+          ],
+          "gap": 2
+        }
+      ]
+    },
+    "320-webgl-firPick-2": {
+      "frame": [
+        {
+          "strong": 5,
+          "columns": [
+            122,
+            123
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 8,
+          "columns": [
+            164,
+            165,
+            166,
+            167
+          ],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 21,
+          "columns": [
+            103,
+            104,
+            105,
+            106
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 43,
+          "columns": [
+            177,
+            178,
+            179,
+            180,
+            184,
+            185,
+            186,
+            187
+          ],
+          "gap": 3
+        }
+      ]
+    },
+    "320-canvas-firPick-2": {
+      "frame": [
+        {
+          "strong": 3,
+          "columns": [
+            122
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 2,
+          "columns": [
+            164,
+            167
+          ],
+          "gap": 2
+        }
+      ],
+      "blank": [
+        {
+          "strong": 15,
+          "columns": [
+            104,
+            105,
+            106
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 30,
+          "columns": [
+            178,
+            179,
+            180,
+            185,
+            186,
+            187
+          ],
+          "gap": 4
+        }
+      ]
+    },
+    "1120-webgl-first-1": {
+      "frame": [
+        {
+          "strong": 15,
+          "columns": [
+            478,
+            479,
+            480
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 30,
+          "columns": [
+            560,
+            561,
+            562,
+            565,
+            566,
+            567
+          ],
+          "gap": 2
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 66,
+          "columns": [
+            443,
+            444,
+            445,
+            446,
+            447,
+            448
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 140,
+          "columns": [
+            588,
+            589,
+            590,
+            591,
+            592,
+            593,
+            601,
+            602,
+            603,
+            604,
+            605,
+            606,
+            607
+          ],
+          "gap": 7
+        }
+      ]
+    },
+    "1120-canvas-first-1": {
+      "frame": [
+        {
+          "strong": 26,
+          "columns": [
+            478,
+            479,
+            480,
+            481
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 53,
+          "columns": [
+            560,
+            561,
+            562,
+            563,
+            564,
+            565,
+            566,
+            567
+          ],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 63,
+          "columns": [
+            443,
+            444,
+            445,
+            446,
+            447,
+            448
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 125,
+          "columns": [
+            588,
+            589,
+            590,
+            591,
+            592,
+            593,
+            601,
+            602,
+            603,
+            604,
+            605,
+            606
+          ],
+          "gap": 7
+        }
+      ]
+    },
+    "1120-webgl-first-2": {
+      "frame": [
+        {
+          "strong": 66,
+          "columns": [
+            435,
+            436,
+            437,
+            438,
+            439,
+            440
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 132,
+          "columns": [
+            599,
+            600,
+            601,
+            602,
+            603,
+            604,
+            608,
+            609,
+            610,
+            611,
+            612,
+            613
+          ],
+          "gap": 3
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 252,
+          "columns": [
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 504,
+          "columns": [
+            654,
+            655,
+            656,
+            657,
+            658,
+            659,
+            660,
+            661,
+            662,
+            663,
+            664,
+            665,
+            681,
+            682,
+            683,
+            684,
+            685,
+            686,
+            687,
+            688,
+            689,
+            690,
+            691,
+            692
+          ],
+          "gap": 15
+        }
+      ]
+    },
+    "1120-canvas-first-2": {
+      "frame": [
+        {
+          "strong": 60,
+          "columns": [
+            435,
+            436,
+            437,
+            438,
+            439,
+            440
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 162,
+          "columns": [
+            598,
+            599,
+            600,
+            601,
+            602,
+            603,
+            604,
+            605,
+            608,
+            609,
+            610,
+            611,
+            612,
+            613
+          ],
+          "gap": 2
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 258,
+          "columns": [
+            363,
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 497,
+          "columns": [
+            654,
+            655,
+            656,
+            657,
+            658,
+            659,
+            660,
+            661,
+            662,
+            663,
+            664,
+            665,
+            681,
+            682,
+            683,
+            684,
+            685,
+            686,
+            687,
+            688,
+            689,
+            690,
+            691,
+            692,
+            693
+          ],
+          "gap": 15
+        }
+      ]
+    },
+    "1120-webgl-sunPick-1": {
+      "frame": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 30,
+          "columns": [
+            560,
+            561,
+            562,
+            565,
+            566,
+            567
+          ],
+          "gap": 2
+        }
+      ],
+      "tray": [
+        {
+          "strong": 12,
+          "columns": [
+            478,
+            479,
+            480
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 66,
+          "columns": [
+            443,
+            444,
+            445,
+            446,
+            447,
+            448
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 140,
+          "columns": [
+            588,
+            589,
+            590,
+            591,
+            592,
+            593,
+            601,
+            602,
+            603,
+            604,
+            605,
+            606,
+            607
+          ],
+          "gap": 7
+        }
+      ]
+    },
+    "1120-canvas-sunPick-1": {
+      "frame": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 53,
+          "columns": [
+            560,
+            561,
+            562,
+            563,
+            564,
+            565,
+            566,
+            567
+          ],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 16,
+          "columns": [
+            477,
+            478,
+            479,
+            480,
+            481
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 63,
+          "columns": [
+            443,
+            444,
+            445,
+            446,
+            447,
+            448
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 125,
+          "columns": [
+            588,
+            589,
+            590,
+            591,
+            592,
+            593,
+            601,
+            602,
+            603,
+            604,
+            605,
+            606
+          ],
+          "gap": 7
+        }
+      ]
+    },
+    "1120-webgl-sunPick-2": {
+      "frame": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 132,
+          "columns": [
+            599,
+            600,
+            601,
+            602,
+            603,
+            604,
+            608,
+            609,
+            610,
+            611,
+            612,
+            613
+          ],
+          "gap": 3
+        }
+      ],
+      "tray": [
+        {
+          "strong": 41,
+          "columns": [
+            434,
+            435,
+            436,
+            437,
+            438,
+            439
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 252,
+          "columns": [
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 504,
+          "columns": [
+            654,
+            655,
+            656,
+            657,
+            658,
+            659,
+            660,
+            661,
+            662,
+            663,
+            664,
+            665,
+            681,
+            682,
+            683,
+            684,
+            685,
+            686,
+            687,
+            688,
+            689,
+            690,
+            691,
+            692
+          ],
+          "gap": 15
+        }
+      ]
+    },
+    "1120-canvas-sunPick-2": {
+      "frame": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 162,
+          "columns": [
+            598,
+            599,
+            600,
+            601,
+            602,
+            603,
+            604,
+            605,
+            608,
+            609,
+            610,
+            611,
+            612,
+            613
+          ],
+          "gap": 2
+        }
+      ],
+      "tray": [
+        {
+          "strong": 46,
+          "columns": [
+            433,
+            434,
+            435,
+            436,
+            437,
+            438
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "blank": [
+        {
+          "strong": 258,
+          "columns": [
+            363,
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 497,
+          "columns": [
+            654,
+            655,
+            656,
+            657,
+            658,
+            659,
+            660,
+            661,
+            662,
+            663,
+            664,
+            665,
+            681,
+            682,
+            683,
+            684,
+            685,
+            686,
+            687,
+            688,
+            689,
+            690,
+            691,
+            692,
+            693
+          ],
+          "gap": 15
+        }
+      ]
+    },
+    "1120-webgl-firPick-1": {
+      "frame": [
+        {
+          "strong": 15,
+          "columns": [
+            478,
+            479,
+            480
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 23,
+          "columns": [
+            561,
+            562,
+            563,
+            566,
+            567,
+            568
+          ],
+          "gap": 2
+        }
+      ],
+      "blank": [
+        {
+          "strong": 66,
+          "columns": [
+            443,
+            444,
+            445,
+            446,
+            447,
+            448
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 140,
+          "columns": [
+            588,
+            589,
+            590,
+            591,
+            592,
+            593,
+            601,
+            602,
+            603,
+            604,
+            605,
+            606,
+            607
+          ],
+          "gap": 7
+        }
+      ]
+    },
+    "1120-canvas-firPick-1": {
+      "frame": [
+        {
+          "strong": 26,
+          "columns": [
+            478,
+            479,
+            480,
+            481
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 25,
+          "columns": [
+            561,
+            562,
+            563,
+            566,
+            567,
+            568,
+            569
+          ],
+          "gap": 2
+        }
+      ],
+      "blank": [
+        {
+          "strong": 63,
+          "columns": [
+            443,
+            444,
+            445,
+            446,
+            447,
+            448
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 125,
+          "columns": [
+            588,
+            589,
+            590,
+            591,
+            592,
+            593,
+            601,
+            602,
+            603,
+            604,
+            605,
+            606
+          ],
+          "gap": 7
+        }
+      ]
+    },
+    "1120-webgl-firPick-2": {
+      "frame": [
+        {
+          "strong": 66,
+          "columns": [
+            435,
+            436,
+            437,
+            438,
+            439,
+            440
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 70,
+          "columns": [
+            600,
+            601,
+            602,
+            603,
+            604,
+            611,
+            612,
+            613,
+            614,
+            615
+          ],
+          "gap": 6
+        }
+      ],
+      "blank": [
+        {
+          "strong": 252,
+          "columns": [
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 504,
+          "columns": [
+            654,
+            655,
+            656,
+            657,
+            658,
+            659,
+            660,
+            661,
+            662,
+            663,
+            664,
+            665,
+            681,
+            682,
+            683,
+            684,
+            685,
+            686,
+            687,
+            688,
+            689,
+            690,
+            691,
+            692
+          ],
+          "gap": 15
+        }
+      ]
+    },
+    "1120-canvas-firPick-2": {
+      "frame": [
+        {
+          "strong": 60,
+          "columns": [
+            435,
+            436,
+            437,
+            438,
+            439,
+            440
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        }
+      ],
+      "tray": [
+        {
+          "strong": 0,
+          "columns": [],
+          "gap": 0
+        },
+        {
+          "strong": 90,
+          "columns": [
+            600,
+            601,
+            602,
+            603,
+            604,
+            605,
+            611,
+            612,
+            613,
+            614,
+            615,
+            616
+          ],
+          "gap": 5
+        }
+      ],
+      "blank": [
+        {
+          "strong": 258,
+          "columns": [
+            363,
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375
+          ],
+          "gap": 0
+        },
+        {
+          "strong": 497,
+          "columns": [
+            654,
+            655,
+            656,
+            657,
+            658,
+            659,
+            660,
+            661,
+            662,
+            663,
+            664,
+            665,
+            681,
+            682,
+            683,
+            684,
+            685,
+            686,
+            687,
+            688,
+            689,
+            690,
+            691,
+            692,
+            693
+          ],
+          "gap": 15
+        }
+      ]
+    }
+  },
+  "maskDigest": "7e1da247a27bbd4cd8694e16a5c9e9b3a6f185e841776aac0c1ff74cf67a56b7"
+}

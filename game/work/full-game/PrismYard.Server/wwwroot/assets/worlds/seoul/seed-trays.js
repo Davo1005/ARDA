@@ -58,20 +58,24 @@ function vessel(m,width,height,centre,base,growing){
   }
 }
 
-function fitSeedTray(m){
+function shoots(p){
+  // A fan of young leaves above the inset pocket, inside the old silhouette.
+  for(const [dx,dy,w] of [[-.235,.139,.046],[.243,.119,.044],[-.109,.214,.054],[.132,.188,.051],[.022,.231,.041]]){
+    const root=[.68,1.095,.509],tip=[.68+dx,1.095+dy,.552];
+    const ridge=[.68+dx*.53,1.114+dy*.51,.568];
+    for(const k of [-1,1]){
+      const outer=[ridge[0]+w*k,ridge[1]-.013-(dx*k*.13),.54];
+      p.patch(k>0?leaf:vein,[root,outer,ridge]);
+      p.patch(k>0?leaf:vein,[ridge,outer,tip]);
+    }
+  }
+}
+
+function fitSeedTray(m,planted=true){
   vessel(m,3.25,1.45,.68,.878,true);
   for(const side of [-1,1]){
     const p=panel(m,([x,y,z])=>[x/3.25,y/1.45,side*z/1.2],side);
-    // A fan of young leaves above the inset pocket, inside the old silhouette.
-    for(const [dx,dy,w] of [[-.235,.139,.046],[.243,.119,.044],[-.109,.214,.054],[.132,.188,.051],[.022,.231,.041]]){
-      const root=[.68,1.095,.509],tip=[.68+dx,1.095+dy,.552];
-      const ridge=[.68+dx*.53,1.114+dy*.51,.568];
-      for(const k of [-1,1]){
-        const outer=[ridge[0]+w*k,ridge[1]-.013-(dx*k*.13),.54];
-        p.patch(k>0?leaf:vein,[root,outer,ridge]);
-        p.patch(k>0?leaf:vein,[ridge,outer,tip]);
-      }
-    }
+    if(planted)shoots(p);
     for(const x of [.275,1.085]){
       p.rect("bronze",x,1.004,.497,.067,.247);
       for(const y of [.918,1.091])p.disk("ochre",x,y,.503,.016,6);
@@ -178,7 +182,13 @@ function trayMaterials(materials){
 
 export function withSeedTrays(city){
   const shed=nursery(),reject=kilnStory(false),grow=kilnStory(true),stamp=firingStamp();
+  let joined;
   return {...city,fitSeedTray,fitSorter,materials:trayMaterials(city.materials),
+    // Only the repaired bowl awaits seeds. Keep the older plants in the rack.
+    // dressSector caches this variant separately from the ordinary combat scene.
+    joinedTrayScene(){
+      return joined??={...this,fitSeedTray:m=>fitSeedTray(m,false)};
+    },
     meshes:[...city.meshes,shed,reject,grow,stamp],
     instances:[...city.instances,instance(shed.id,-12.8,0,-19),
       instance(reject.id,1,0,-6.5),instance(grow.id,.5,0,-11.5),instance(stamp.id,-6.5,0,-18.5,Math.PI/2)]};

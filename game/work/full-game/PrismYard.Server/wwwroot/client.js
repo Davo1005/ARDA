@@ -339,7 +339,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   gridButton.setAttribute("aria-pressed","false");
   expandViewButton.hidden=true;
   clearMagnifier();
-  current.parkCar?.();
+  current.restoreStoryScene?.();
   current.exhibitSwitch?.close();
   previousCityButton.hidden=true;
   updateInspectionHeading();
@@ -604,13 +604,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       arrival.hidden=false;
       return true;
     };
-    // Keep the rescue trolley out of the static scene only while the
-    // visitor uses the winch. The live arena has its own untouched scene.
-    let parked;
-    current.parkCar=()=>{
-      if(!parked)return;
-      showExhibit(inspectionArena,parked);
-      parked=null;
+    // Swap the inspection scene once on arrival. The winch and the bowl
+    // each have a temporary state that must also be cleared on exit.
+    let ordinaryScene;
+    current.restoreStoryScene=()=>{
+      if(!ordinaryScene)return;
+      showExhibit(inspectionArena,ordinaryScene);
+      ordinaryScene=null;
     };
     function renderPose(pose,now) {
       flowerView=choiceView=null;
@@ -618,11 +618,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       // Frame the overhead lettering or the low plates at 2× without changing
       // the visitor's footing, saved route camera or stance.
       let detail=current.frontline?.departure?.destination;
-      if(detail?.haulback){
-        if(!parked){
-          parked=inspectionArena.scene;
-          showExhibit(inspectionArena,parked.haulbackView());
+      const awaitingSeeds=detail?.repair==="joined" && inspectionArena.scene.joinedTrayScene;
+      if(detail?.haulback || awaitingSeeds){
+        if(!ordinaryScene){
+          ordinaryScene=inspectionArena.scene;
+          showExhibit(inspectionArena,awaitingSeeds ? ordinaryScene.joinedTrayScene() : ordinaryScene.haulbackView());
         }
+      }else current.restoreStoryScene();
+      if(detail?.haulback){
         const leg=current.frontline;
         if(detail.landing!=null && (motionPreference.matches ||
             now-leg.departure.started>=inspectionArena.scene.haulbackDuration)){
@@ -631,7 +634,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           setTour({...leg,storyStep:step,departure:{...leg.departure,destination:detail}});
           arrivalText.textContent=detail.arrivalClue;
         }
-      }else current.parkCar();
+      }
       let view=pose;
       if(detail && inspectionArena.exploreMagnified && pose.x===detail.x && pose.z===detail.z && pose.y===0){
         if(detail.detailYaw!=null && !current.frontline.departure.freeLook)view={...pose,yaw:detail.detailYaw};
@@ -813,7 +816,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           postcardPlace(pose)==="Wheelwright’s Yard",
         position=>{spokeButton.textContent=position===1 ? "Fit spoke" : "Remove spoke";},redrawExhibit) ??
       connectExhibitSwitch(dispatchButton,inspectionArena,inspectionArena.scene?.dispatchOfficeScene,
-        pose=>!parked && dispatchRoom && Math.abs(pose.x-dispatchRoom.x)<=2.32 &&
+        pose=>!ordinaryScene && dispatchRoom && Math.abs(pose.x-dispatchRoom.x)<=2.32 &&
           pose.z>=dispatchRoom.z+.55 && pose.z<=dispatchRoom.z+2.15 && postcardPlace(pose)==="Cableway Dispatch Office",
         stop=>{dispatchButton.textContent=stop===1 ? "Send to summit" : "Return to valley";},redrawExhibit) ??
       connectExhibitSwitch(trayButton,inspectionArena,inspectionArena.scene?.hiddenTrayScene,
@@ -1155,7 +1158,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       setExpandedView(false);
       expandViewButton.hidden=true;
       clearVisitPlaces();
-      current.parkCar?.();
+      current.restoreStoryScene?.();
       current.exhibitSwitch?.close();
       clearMagnifier();
       cancelAnimationFrame(current.frame);
