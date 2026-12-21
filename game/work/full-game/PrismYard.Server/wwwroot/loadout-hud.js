@@ -61,7 +61,7 @@ function updatePracticeTarget(field, player, phase, players) {
   if (field.textContent !== text) field.textContent = text;
 }
 
-export function connectLoadout(canvas, equip, resume) {
+export function connectLoadout(canvas, equip, resume, bindTouchAction) {
   const panel = document.getElementById('loadout');
   const group = panel.querySelector('.loadout-slots');
   const buttons = createDeviceButtons(group);
@@ -100,9 +100,11 @@ export function connectLoadout(canvas, equip, resume) {
   let fixedWeapon = false;
   let lastWheel = -Infinity;
   let expanded = false;
+  let touchSelection = false;
   let lastPlayer;
 
-  function showOptions(open) {
+  function showOptions(open, byTouch = false) {
+    touchSelection = open && byTouch;
     expanded = open;
     panel.dataset.open = String(open);
     summary.hidden = !playing && !fixedWeapon;
@@ -122,9 +124,9 @@ export function connectLoadout(canvas, equip, resume) {
     showOptions(false);
   }
 
-  toggle.addEventListener('click', () => {
+  bindTouchAction(toggle, event => {
     if (expanded) return closeToToggle();
-    showOptions(true);
+    showOptions(true, event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents);
     const selected = buttons.find(button => Number(button.dataset.slot) === slot);
     if (!selected) return;
     selected.focus({preventScroll: true});
@@ -148,7 +150,7 @@ export function connectLoadout(canvas, equip, resume) {
     if (playing && !fixedWeapon) equip({ type: 'equip', slot: next });
   }
   for (const button of buttons) {
-    button.addEventListener('click', () => {
+    bindTouchAction(button, () => {
       select(Number(button.dataset.slot));
       if (playing) closeAndResume();
     });
@@ -185,7 +187,10 @@ export function connectLoadout(canvas, equip, resume) {
     if (changedMode || wasPlaying !== playing || !lastPlayer || lastPlayer.id !== player?.id ||
         lastPlayer.spawnSequence !== player?.spawnSequence) {
       showOptions(!playing && !fixedWeapon);
-    } else if (playing && expanded) {
+    } else if (playing && expanded && !touchSelection) {
+      // Focusing a touch-opened rack releases the pad. Let the player finish
+      // selecting even if sprint momentum moves them in the next snapshots.
+      // Refocusing the canvas still closes the rack immediately.
       // Recoil can outlast the fire cooldown. Even the frame where
       // feedback reaches zero still includes the last bit of push.
       const recoil = player.feedback > 0 || lastPlayer.feedback > 0 ||

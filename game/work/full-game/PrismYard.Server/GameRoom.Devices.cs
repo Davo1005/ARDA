@@ -154,7 +154,7 @@ internal sealed partial class GameRoom
             if (!CanAwardGameplay()) return;
             source.Loadout.AwardDefeat();
             var defeatedSlot = target.Loadout.ActiveSlot;
-            target.Respawn(world);
+            target.Respawn(world, (long)clock.Elapsed.TotalMilliseconds);
             if (GameMode == GunGameMode) target.Loadout.Equip(defeatedSlot);
             ScoreDeviceDefeat(source);
         }

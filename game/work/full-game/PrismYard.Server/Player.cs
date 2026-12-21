@@ -34,6 +34,7 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     public int Slot { get; } = slot is >= 0 and < 8 ? slot
         : throw new ArgumentOutOfRangeException(nameof(slot), slot, "Joining a team requires a seat from 0 through 7.");
     public int SpawnSequence { get; private set; }
+    internal long SpawnInputFloorMs { get; private set; }
     public Loadout Loadout { get; } = new();
     public double X { get; private set; }
     public double Z { get; private set; }
@@ -58,8 +59,9 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     public void Complete() => messages.Complete();
     internal void ReopenOutbox() => messages = new(OutboxCapacity);
 
-    public void Respawn(WorldDefinition world)
+    public void Respawn(WorldDefinition world, long inputFloorMs = 0)
     {
+        SpawnInputFloorMs = inputFloorMs;
         Loadout.RestoreOnSpawn();
         var spawn = world.Spawn(Team, Slot);
         X = spawn.X;

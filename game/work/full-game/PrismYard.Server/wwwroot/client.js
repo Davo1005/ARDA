@@ -174,11 +174,12 @@ const remotePlayers=new RemotePlayers();
 arena.movement.onPeers=(peers,now)=>arena.longEmitterFeedback.presentPeers(peers,now);
 const deviceImpacts=new DeviceImpacts();
 const trigger=new HeldTrigger();
-const updateLoadout=connectLoadout(canvas,send,resumeControls);
+const {bindTouchAction,cancelTouches}=createTouchActions();
+const weaponActions=createTouchActions();
+const updateLoadout=connectLoadout(canvas,send,resumeControls,bindTouchAction);
 const updateZoneHud=connectObjectiveHud(element("zone-hud"),arena);
 const equipmentShortcuts=new Map([["KeyK",knifeSlot]]);
 const keys=new Set();
-const {bindTouchAction, cancelTouches}=createTouchActions();
 const pad=hasTouch ? connectMatchTouch(element("stage"),{
   bindTouchAction,
   ready:()=>snapshot?.phase==="playing" && !manual.open && !postRoundShop.open && !pauseStaleInput(performance.now()),
@@ -1792,7 +1793,12 @@ element("retry-worlds").addEventListener("click",requestWorldChoices);
 requestWorldChoices();
 
 function send(packet) {
-  if(packet.type==="equip")trigger.release();
+  if(packet.type==="equip"){
+    trigger.release();
+    // A pending reload or scope belongs to the weapon visible at touch-down.
+    // Invalidate it before the server replies, without dropping the movement pad.
+    if(packet.slot!==snapshot?.players.find(p=>p.id===identity?.id)?.activeSlot)weaponActions.cancelTouches();
+  }
   if(socket?.readyState!==WebSocket.OPEN)return;
   let sequence=commandNumbers.get(packet);
   if(sequence===undefined){
@@ -1801,10 +1807,13 @@ function send(packet) {
   }
   const seenTimeMs=packet.type==="input"||packet.type==="jump"||packet.type==="pulse"
     ? snapshot?.inputTimeMs : undefined;
-  socket.send(JSON.stringify({...packet,sequence,seenTimeMs}));
+  const seenSpawn=seenTimeMs!==undefined || packet.type==="reload" || packet.type==="equip" || packet.type==="ping"
+    ? snapshot?.players.find(p=>p.id===identity?.id)?.spawnSequence : undefined;
+  socket.send(JSON.stringify({...packet,sequence,seenTimeMs,seenSpawn}));
 }
 function clearTouch() {
   cancelTouches();
+  weaponActions.cancelTouches();
   touchLook=null;
   touchFire=null;
   trigger.release("touch");
@@ -2354,6 +2363,8 @@ function applyState(state) {
   const respawned=player.spawnSequence!=null?player.spawnSequence!==previousPlayer?.spawnSequence:
     state.scores[rivalTeam]>(old?.scores[rivalTeam]??0);
   if(changed || respawned || previousPlayer?.activeSlot!==player.activeSlot){
+    // Also catch authoritative weapon changes such as Gun Game progression.
+    weaponActions.cancelTouches();
     trigger.release();
     setScope(false);
     lastPulse=-Infinity;
@@ -2941,9 +2952,9 @@ element("round-actions").addEventListener("mousedown",event=>{
 // The compact rack sits beside the lens. Finish the click before its
 // focus change restores the regular layout, otherwise the button moves.
 element("loadout-toggle").addEventListener("mousedown",event=>{
-  if(event.button===0 && arena.scoped)event.preventDefault();
+  if(event.button===0 && (arena.scoped || (hasTouch && document.activeElement===canvas)))event.preventDefault();
 });
-bindTouchAction(touchScope,()=>{
+weaponActions.bindTouchAction(touchScope,()=>{
   if(touchScope.hidden || pauseStaleInput(performance.now()))return;
   activateHudAction(()=>setScope(!arena.scoped));
 });
@@ -2969,7 +2980,7 @@ for(const type of ["pointerup","pointercancel","lostpointercapture"]){
 touchTrigger.addEventListener("click",event=>{
   if(event.pointerType!=="touch" && !event.sourceCapabilities?.firesTouchEvents)activateHudAction(useDevice);
 });
-bindTouchAction(reloadButton,()=>activateHudAction(reloadLongCell));
+weaponActions.bindTouchAction(reloadButton,()=>activateHudAction(reloadLongCell));
 bindTouchAction(element("team-beacon"),()=>activateHudAction(placeTeamBeacon));
 function jumpIfGrounded(){
   if(snapshot.players.find(player=>player.id===identity.id)?.grounded)send({type:"jump"});

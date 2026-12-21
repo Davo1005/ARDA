@@ -8,6 +8,7 @@ internal sealed record ClientCommand(string? Type, double? Forward, double? Stra
 {
     // Echoed from the last room snapshot. Older clients omit this field.
     public long? SeenTimeMs { get; init; }
+    public int? SeenSpawn { get; init; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraFields { get; init; }

@@ -115,7 +115,7 @@ export function createTouchActions() {
       }else if(!event.isPrimary){
         // A second finger does not generate a compatibility click in mobile Chrome.
         presses.delete(event.pointerId);
-        action();
+        action(event);
       }
     });
     button.addEventListener("click",event=>{
@@ -123,7 +123,7 @@ export function createTouchActions() {
         if(presses.get(primary)!==button || (event.pointerId>0 && event.pointerId!==primary))return;
         presses.delete(primary);
       }
-      action();
+      action(event);
     });
   }
   return {bindTouchAction,cancelTouches:()=>presses.clear()};

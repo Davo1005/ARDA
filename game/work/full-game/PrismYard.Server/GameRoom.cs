@@ -181,10 +181,17 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
 
             AdvanceGame();
             if (!players.Contains(player)) return null;
+            // A defeat can occur during AdvanceGame or while the last snapshot
+            // is in transit. Compare the sender's life only. Older clients echo
+            // a millisecond timestamp, which can coincide with a respawn.
+            if (command.SeenSpawn is int seenSpawn && seenSpawn != player.SpawnSequence &&
+                command.Type is "input" or "pulse" or "jump" or "reload" or "equip" or "ping")
+                return null;
             if (command.SeenTimeMs is long sample && command.Type is "input" or "pulse" or "jump")
             {
                 var nowMs = (long)clock.Elapsed.TotalMilliseconds;
-                if (sample < roundStartedMs || sample > nowMs || sample < nowMs - InputLifetimeMs)
+                if (sample < roundStartedMs || sample < player.SpawnInputFloorMs ||
+                    sample > nowMs || sample < nowMs - InputLifetimeMs)
                     return null;
             }
             if (GameMode == GunGameMode && command.Type == "equip") return null;
