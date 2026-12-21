@@ -2,6 +2,7 @@ import {connectExhibitSwitch,showExhibit} from "./exhibit-switch.js";
 import {connectPlateExposure} from "./plate-exposure.js";
 import {connectPinnedPostcards} from "./pinned-postcards.js";
 import { ArenaView } from "./arena.js";
+import { drawScopeGlass } from "./long-emitter-feedback.js";
 import { connectExploreTouch, connectExploreDragLook } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
 import {connectCityWalk} from "./city-walk-guide.js";
@@ -3054,6 +3055,7 @@ function frame(now) {
   arena.environmentAudio=active && !inspection ? audio.environment : null;
   applyEdgeSetting(arena);
   arena.render(player,remotePlayers.sample(snapshot.players,now),yaw,now,active,snapshot.echoMarks,snapshot.deviceEffects,snapshot.teamPings,snapshot.zone);
+  if(active && arena.scoped && player.activeSlot===scopeSlot)drawScopeGlass(arena.ctx);
   lastFrame=now;
   frameId=requestAnimationFrame(frame);
 }

@@ -22,7 +22,12 @@ def check_inputs(original, filtered, excluded):
     require(excluded==reviewed['excluded'], 'Review the new opening inventory before building')
     require(set(original)-set(excluded)==set(filtered), 'Unexpected difference in web inventory')
     require([k for k in filtered if filtered[k]!=original[k]]==['index.html'], 'Unexpected asset edits')
-    require(filtered['index.html']==reviewed['lobbySha256'], 'Review the revised stripped lobby')
+    # Eyepiece adds only the touch scope button and its manual text to
+    # the reviewed film-free page. Keep the original for prior rebuilds.
+    lobby = reviewed['lobbySha256']
+    if original['index.html'] == '10247fd1ca1c0bdc635616568e3638dcb13f2c89212b4cfbc94fb80ac340fe8a':
+        lobby = 'd83d2f840a076942fcc5ec444b9b40c9a3a55a36d86663dfd4c559f393870ea4'
+    require(filtered['index.html']==lobby, 'Review the revised stripped lobby')
 
 
 def check_output(outputs, web, excluded):

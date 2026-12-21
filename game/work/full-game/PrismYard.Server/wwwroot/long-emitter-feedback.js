@@ -257,3 +257,65 @@ export class LongEmitterFeedback {
     return faces;
   }
 }
+
+// The arena owns the magnified projection, mask and fine crosshair.
+// This cosmetic layer leaves the central sight and hit confirmation clear.
+export function drawScopeGlass(ctx) {
+  const {width,height} = ctx.canvas;
+  const radius = Math.min(width, height) * .47;
+  const x = width / 2, y = height / 2;
+  ctx.save();
+  // A clear optical axis, a shaded edge and two narrow retaining rings.
+  // The outer mask stays opaque so it never leaks peripheral information.
+  const lens = ctx.createRadialGradient(x, y, 0, x, y, radius * 1.06);
+  lens.addColorStop(0, "rgba(7,21,27,0)");
+  lens.addColorStop(.64, "rgba(7,21,27,0)");
+  lens.addColorStop(.84, "rgba(7,21,27,.16)");
+  lens.addColorStop(.917, "rgba(8,17,22,.50)");
+  lens.addColorStop(.939, "rgba(9,19,23,.82)");
+  lens.addColorStop(.943, "rgba(5,10,12,1)");
+  lens.addColorStop(.953, "#090d10");
+  lens.addColorStop(.957, "#41494b");
+  lens.addColorStop(.961, "#1b2226");
+  lens.addColorStop(.977, "#090b0d");
+  lens.addColorStop(.981, "#2a3134");
+  lens.addColorStop(.985, "#111619");
+  lens.addColorStop(1, "#07090b");
+  ctx.fillStyle = lens;
+  ctx.fillRect(0, 0, width, height);
+  const edge = ctx.createLinearGradient(x - radius, y - radius, x + radius, y + radius);
+  edge.addColorStop(0, "#9bccce");
+  edge.addColorStop(.38, "#25343b");
+  edge.addColorStop(.68, "#0d1318");
+  edge.addColorStop(1, "#9b7853");
+  ctx.beginPath();
+  ctx.arc(x, y, radius * .996, 0, Math.PI * 2);
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = Math.max(1, radius * .007);
+  ctx.stroke();
+
+  // Tapered outer posts frame a fine, uninterrupted central cross.
+  // Keep the markings outside the center so a distant target stays visible.
+  const step = radius / 12;
+  ctx.save();
+  ctx.translate(x,y);
+  for (let i=0; i<4; i++) {
+    ctx.fillStyle = "#101316";
+    const half = Math.max(1.6, step * .17);
+    ctx.beginPath();
+    ctx.moveTo(6 * step,0);
+    ctx.lineTo(6.8 * step,-half);
+    ctx.lineTo(radius,-half);
+    ctx.lineTo(radius,half);
+    ctx.lineTo(6.8 * step,half);
+    ctx.closePath();
+    ctx.fill();
+    for (let j=1; j<=5; j++) {
+      const length = Math.max(2,step * (j%2 ? .19 : .35));
+      ctx.fillRect(j * step - .65,-length,1.3,2 * length);
+    }
+    ctx.rotate(Math.PI/2);
+  }
+  ctx.restore();
+  ctx.restore();
+}
