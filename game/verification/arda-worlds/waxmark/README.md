@@ -16,7 +16,7 @@ python -B game/qa/waxmark_smoke.py
 python tools/run_local.py --port 5081
 ```
 
-In a second terminal run `python -B game/qa/waxmark_smoke.py --url http://127.0.0.1:5081`. The first check uses the Python standard library. The second checks all 24 map revisions and the three delivered assets. See [clean startup](portable.json), [release](release.json) and the [two live playthroughs](live.json).
+In a second terminal run `python -B game/qa/waxmark_smoke.py --url http://127.0.0.1:5081`. The first check uses the Python standard library. The second checks all 24 map revisions and the three art assets plus the [updated desktop stylesheet](fit/README.md). See [clean startup](portable.json), [release](release.json) and the [two live playthroughs](live.json).
 
 1. Open [Tideglass Works](http://127.0.0.1:5081/?world=tideglass-works) and choose **Explore Tideglass Works → Send water**. On a phone [expand the 2× view](story/after-expanded-320.jpg) to see all three glints.
 2. Choose **Find loop → Read gauge**. Look for the cord on the middle flask and the three drops over the gate. [Follow the delivery](story/README.md), try both wrong answers, then check the seals on the far bank.
@@ -43,7 +43,7 @@ These changes are within the variation measured in the controls. Touch checks us
 
 ## Separate studies
 
-* [Sealed flasks](layout/README.md) extends 16.16 px below the 1120 × 790 viewport in both art builds. Expanding the view fits it. A scoped CSS trial fitted the normal view and keyboard hint on three desktops while preserving portrait and expanded layouts.
+* [The desktop fix](fit/README.md) shipped after the art comparison. The viewer retains the earlier captures so both art versions use identical dimensions. The final layout includes the full keyboard hint and picture at both opening stops.
 * [Kiln Arcade](kiln/README.md) preserved 128 deck clocks and 160 visits. The trial took away C7’s reply at all 26 previously mutual positions. Keep the existing screen.
 * [Breakwater](walk/README.md) kept 272 choices, 32 ordinary controls and 12 postcards. A new stance trial raises the crouching eye from 610 to 950 mm and holds the requested bearing. A second touch while walking did not toggle zoom in either copy. Keep the camera private.
 

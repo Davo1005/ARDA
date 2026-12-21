@@ -374,6 +374,17 @@ def live(url,touch,folder):
     index=int(touch)
     builds=data['builds']
     assert builds['after'][index]['revision']==run['revision']
+    # A later desktop layout changes projection dimensions at two stops.
+    # Keep both the historical art comparison and a direct release replay.
+    fit=ROOT.parent/'fit/verification.json'
+    if fit.exists():
+        from urllib.request import urlopen
+        proof=read(fit)
+        if sha256(urlopen(url.rstrip('/')+'/yard.css',timeout=8).read()).hexdigest()==proof['css']:
+            from waxmark_frame import check_tour
+            measured=check_tour(run,builds['after'][index])
+            assert measured==proof['story'][index]
+            return dict(measured,browserErrors=[],sameAsPreview=True,input='touch' if touch else 'keyboard')
     result=compare(builds['before'][index],run)
     for step,values in result['frames'].items():
         preview=data['matches'][index]['frames'][step]

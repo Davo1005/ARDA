@@ -27,6 +27,10 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Waxmark desktop follow-up
+
+The current package is `.local-check/waxmark-fit-live`. [The desktop check](../game/verification/arda-worlds/waxmark/fit/README.md) covers the final `yard.css` change after the artwork below. Use `python -B game/qa/waxmark_frame.py verify` for the five layouts. The same smoke command checks the final stylesheet as well as the three art assets. The game and map revisions remain unchanged by the style fix.
+
 ### Waxmark checks
 
 For the [Waxmark checkout](../game/verification/arda-worlds/waxmark/README.md) use `python -B game/qa/waxmark_smoke.py --url http://127.0.0.1:5081`. Local package `.local-check/waxmark-live` follows `.local-check/copperband-final-live`. Only Tideglass Works changed revision, to prefix `f022f607eb2f`. The public source changes are [flask.js](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/tideglass-works/flask.js), `07-front-now.webp` and `07-crew-now.webp`. [The mesh](../game/verification/arda-worlds/waxmark/fit.json) gained 54 faces and 108 triangles. Paired median changes in WebGL and Canvas stayed within 0.025 ms. [Team checks](../game/verification/arda-worlds/waxmark/checks/README.md) matched 720 actor masks, 720 depth controls and all 3,987 compiled methods. Physical phone testing remains open.

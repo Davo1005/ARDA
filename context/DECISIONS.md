@@ -194,7 +194,7 @@ Keep the bolt holes cut through the split rail plate. Coplanar rings flickered i
 
 [Press the wax](../game/verification/arda-worlds/waxmark/README.md) inside the original copper rectangles. Keep the golden drops, pale loop on the middle flask, lid gaps and the checked seal at the far bank intact. The AI gripper, routes and water puzzle remain unchanged. Prefer the expanded 2× view for small screens.
 
-Retain the existing Kiln screen because the [lateral test](../game/verification/arda-worlds/waxmark/kiln/README.md) eliminated every C7 reply. The [tug trial](../game/verification/arda-worlds/waxmark/walk/README.md) keeps the requested heading and normal crouch height. Check simultaneous touch controls before adopting it. Review the [desktop layout](../game/verification/arda-worlds/waxmark/layout/README.md) independently.
+Retain the existing Kiln screen because the [lateral test](../game/verification/arda-worlds/waxmark/kiln/README.md) eliminated every C7 reply. The [tug trial](../game/verification/arda-worlds/waxmark/walk/README.md) keeps the requested heading and normal crouch height. Check simultaneous touch controls before adopting it. Use the [tested desktop layout](../game/verification/arda-worlds/waxmark/fit/README.md) at the two single-choice ferry stops. Keep the full expanded canvas and existing touch sizing.
 
 ### Copperband · the receiver
 

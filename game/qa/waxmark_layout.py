@@ -33,11 +33,20 @@ def run(browser,url,folder,size,trial):
     def style(route):
         response=route.fetch()
         old=response.body()
+        if NEW.encode() in old:
+            assert old.count(NEW.encode())==3
+            old=old.replace(NEW.encode(),OLD.encode())
         assert old.count(OLD.encode())==3
         data=old.replace(OLD.encode(),NEW.encode()) if trial else old
         scripts.append(sha256(data).hexdigest())
         route.fulfill(response=response,body=data)
-    page.route('**/yard.css*',style)
+    if trial is None:
+        def observe(response):
+            if response.url.split('?')[0].endswith('/yard.css'):
+                scripts.append(sha256(response.body()).hexdigest())
+        page.on('response',observe)
+    else:
+        page.route('**/yard.css*',style)
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url.rstrip('/')+'/?world=tideglass-works',wait_until='domcontentloaded')
     def press(name):
@@ -50,7 +59,7 @@ def run(browser,url,folder,size,trial):
         row=page.evaluate(READ)
         row['step']=step
         if step=='rope' and w in (1120,320):
-            name=('trial' if trial else 'shipped')+f'-{w}.jpg'
+            name=('live' if trial is None else 'trial' if trial else 'shipped')+f'-{w}.jpg'
             row['photo']=name
             row['sha256']=sha256(page.screenshot(path=folder/name,quality=93)).hexdigest()
         rows.append(row)

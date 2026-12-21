@@ -22,7 +22,7 @@ Ten changed pixels have centres just beyond the projected rectangles, all in exp
 
 At Half gate, all pale slit centres retain their earlier colour. At the more distant Sealed flasks view, four of the 48 total slit samples change. All four are on 320 at 1×, the three regular samples and the expanded middle sample. Fine features blend together here. On the 320 close-up the new highlight clears the bright threshold on the right seal alone at normal size. Expanded 2× gives two bright pixels on each seal. The threshold is R ≥ 158, G ≥ 145, B > 109 and an increase in red over 30. The count measures contrast. Physical phone readability remains untested.
 
-In both builds at 1120 × 790, the regular Sealed flasks canvas extends 16.16 CSS pixels below the viewport. The complete sample region and choice buttons remain visible. Expanding fits the canvas. All measured portrait layouts fit.
+The [desktop follow-up](../fit/README.md) fixes the original clip. In both archived art builds at 1120 × 790, the regular Sealed flasks canvas extends 16.16 CSS pixels below the viewport. The complete sample region and choice buttons remain visible. Expanding fits the canvas. All measured portrait layouts fit.
 
 ## Story and ordinary route
 
@@ -39,7 +39,7 @@ python -B game/qa/waxmark_tour.py verify
 python -B game/qa/waxmark_tour.py live .local-check/waxmark-story/live-touch --url http://127.0.0.1:7270 --touch
 ```
 
-To regenerate, use Copperband and Waxmark publications respectively. Only the last command replaces the archive.
+To regenerate, use Copperband and the initial Waxmark art publication at commit 415a509d0 respectively. Only the last command replaces the archive.
 
 ```sh
 python -B game/qa/waxmark_tour.py http://127.0.0.1:5081 .local-check/waxmark-story/story-before

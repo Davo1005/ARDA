@@ -20,7 +20,7 @@ The expanded-view exclusion preserves the full picture when the toolbar is hidde
 
 [Measurements](report.json) use CSS pixels. Negative insets indicate clipping. All five trial layouts fit without internal scrolling. Each pair covers Half gate, Sealed flasks at normal 2×, expanded 2× and 1×, normal 1×, Read gauge and Check loop. The clue and controls retain their positions. The desktop hint moves up with the shorter canvas. The driver also checks non-overlapping controls, visible canvas bounds, 44 px touch targets and return to the start. Expanded layouts, both emulated touch layouts and the two-choice gauge retain their previous bounds. The 320 px screenshots match byte-for-byte.
 
-Before adoption, remeasure wax and splice visibility in the shorter desktop canvas. The camera pose is unchanged but the image scale can change. This test covers these stops in Chrome with reduced motion. It does not establish behaviour on physical devices or with the journal open.
+[The published layout](../fit/README.md) now includes the desktop adjustment and a fresh wax and splice comparison. The camera pose is unchanged but the image scale can change. This test covers these stops in Chrome with reduced motion. It does not establish behaviour on physical devices or with the journal open.
 
 Run the first command offline from the repository root. To repeat the experiment with Playwright and Chrome, point the second command to an unmodified Waxmark publication. Only the last command replaces this evidence.
 

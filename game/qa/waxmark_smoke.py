@@ -155,11 +155,26 @@ def verify():
     for tag,screens in layout['runs'].items():
         for screen in screens:
             assert len(screen['rows'])==7 and not screen['errors']
-            if tag=='shipped':
+            if tag=='trial':
                 assert screen['stylesheet']==digest(WEB/'yard.css')
             for r in screen['rows']:
                 if 'photo' in r:
                     assert digest(ROOT/'layout'/r['photo'])==r['sha256']
+    fit=read('fit/verification')
+    assert fit['css']==digest(WEB/'yard.css')==read('fit/portable')['changed']['yard.css']
+    assert fit['archive']==digest(ROOT/'fit/runs.json.gz')
+    assert fit['screens']==[v['size'] for v in layout['results']]
+    assert fit['ports']==[5080,5081] and [r['width']for r in fit['story']]==[1120,320]
+    for measured,design in zip(layout['runs']['shipped'],layout['runs']['trial'],strict=True):
+        assert measured['stylesheet']!=design['stylesheet']
+        for row in design['rows']:
+            if 'photo'in row:
+                assert digest(ROOT/'fit'/row['photo'].replace('trial-','live-'))==row['sha256']
+    for record in fit['story']:
+        assert record['visits']==28 and record['choices']==record['survey']==16
+        assert record['revision']==atlas[KEY]['after'] and len(record['frames'])==8
+        assert sum(r['resized']for r in record['frames'].values())==(4 if record['width']==1120 else 0)
+    release['changedFiles']['yard.css']=fit['css']
     pictures(atlas)
     print('Verified 24 worlds, 144 atlas images, 224 photo pairs, 88 routes and 129,056 shots.')
     return release
@@ -172,7 +187,7 @@ def live(url,release):
     assert {w['key']:w['mapRevision'] for w in json.loads(fetch('api/worlds'))['worlds']}==release['worlds']
     for name,expected in release['changedFiles'].items():
         assert sha256(fetch(name)).hexdigest()==expected,name
-    print('Running catalog and Tideglass Works flasks match',url)
+    print('Running catalog, Tideglass Works flasks and desktop stylesheet match',url)
 
 
 if __name__=='__main__':

@@ -1513,6 +1513,8 @@ Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SI
 
 ## Waxmark · Tideglass Works
 
+**TIDEGLASS-FLASK-FRAME** shipped. The [final panel](../../game/verification/arda-worlds/waxmark/fit/README.md) fits the picture and keyboard hints in all three desktop layouts. UI and QA checked 35 states on five screen sizes and replayed the delivery on both player ports. The far 1× frame still blends the small glints. Use 2× for the wax detail.
+
 **TIDEGLASS-FLASK-SEALS** shipped. All six [wax impressions](../../game/verification/arda-worlds/waxmark/index.html) stay 4.5 mm inside the original tabs at the tightest point. [The ferry](../../game/verification/arda-worlds/waxmark/story/README.md) passed all 16 choices on keyboard and emulated touch. [Both teams](../../game/verification/arda-worlds/waxmark/checks/README.md) kept 88 routes, 82 bot legs, 96 door returns and 128 deck outcomes. Existing angled hits on Amber 6 and the 1.625 s median deck gap remain.
 
 **KILN-C7-STRAFE** found [26 lost replies](../../game/verification/arda-worlds/waxmark/kiln/README.md) in 81 lateral positions. **BREAKWATER-TUG-STANCE** restored a [950 mm crouch](../../game/verification/arda-worlds/waxmark/walk/README.md), held the requested bearing and removed the first redraw jump. Holding two touches together still failed to switch zoom in the emulator. Keep these two experiments out of play.
@@ -1884,7 +1886,6 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| TIDEGLASS-FLASK-FRAME | UI · QA | Verify the [layout trial](../../game/verification/arda-worlds/waxmark/layout/README.md) on a real publication. Keep the two clues, keyboard hint and normal canvas fully visible. Retain manual zoom, expanded views, touch controls, delivery and seal readability. |
 | REEDLINE-CLAY-LABELS | Environment art · QA | At [Reed cuttings](../../game/work/full-game/PrismYard.Server/wwwroot/assets/sector-atlas/08-crew-now.webp) try a hand-pressed clay label on each nursery pot. Keep the bright middle lamp, all leaf silhouettes and every choice. Test both sides, bot routes, sight, actor masks, 1× and 2× and rendering cost. |
 | KILN-C7-REPLY | Level design · QA | Keep the [shallow return](../../game/verification/arda-worlds/waxmark/kiln/README.md) private. Scan C7 travel from +200 to +400 mm. Compare shorter returns to the original screen for two-way exposure, the delayed C7/A4 contact, 128 races and 160 arrivals. |
 | BREAKWATER-TUG-TOUCH | Exploration · QA | Continue the [private camera trial](../../game/verification/arda-worlds/waxmark/walk/README.md). Try independent release and cancellation, pinch, slow frames, repeated zoom reversal and actual touch hardware. Preserve the manual heading, physics and the 272 choices. |
