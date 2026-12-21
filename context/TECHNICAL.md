@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Wayfinder checks · 21 December 2026
+
+The current local package is `.local-check/wayfinder-r2`. Both ports 5081 and 5080 use the same publisher output. A fresh checkout only needs the [startup steps](START-HERE.md) and `python -I -B game/qa/wayfinder_smoke.py`. Pass `--url http://127.0.0.1:5081` after starting the game. The smoke test compares the saved records, server sources, album, game images and client hashes. A fresh publish can have a different binary hash because the build embeds Git metadata.
+
+[Wayfinder](../game/verification/arda-worlds/wayfinder/README.md) changed the tour CSS and journal filter handler. At 568 × 320 the target was visible at 72/72 stops, up from 3/72. Map revisions, bot routes, cover checks, 22 walks and all 144 atlas images stayed stable. Emulated phone tests found a 1 px text overhang at Frostwheel with a pinned card at 512 × 320. The entrance trial in `game/qa/wayfinder_entrance.py` runs on a test page only. Preserve the original entrance shots before changing that rule.
+
 ### Bridgeview checks · 21 December 2026
 
-The current local package is `.local-check/bridgeview-live`. [Start on another computer](START-HERE.md) and run the [smoke check](../game/qa/bridgeview_smoke.py). Only yard.css changed in the game. The visible reverse button identifies a crossing. The district button also covers neighboring tour stops on desktop. The keyboard layout keeps the movement hint inside the panel. Touch users get separate journal and picture panes on short landscape screens.
+The Bridgeview package was `.local-check/bridgeview-live`. [Start on another computer](START-HERE.md) and run the [smoke check](../game/qa/bridgeview_smoke.py). Only yard.css changed in the game. The visible reverse button identifies a crossing. The district button also covers neighboring tour stops on desktop. The keyboard layout keeps the movement hint inside the panel. Touch users get separate journal and picture panes on short landscape screens.
 
 The [guide](../game/verification/arda-worlds/bridgeview/README.md) uses seven WebGL views sampled along each of 48 walks. Heights are checked against the server walk surfaces. Both local addresses served 1,147 matching assets and passed Breakwater checks. The [next survey](../game/verification/arda-worlds/bridgeview/neighbours/survey.json) records the neighboring stops at 320 × 568 and 568 × 320.
 

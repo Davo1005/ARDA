@@ -1510,6 +1510,12 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Wayfinder · 21 December 2026
+
+OUTPOST-ROTATION and COVER-ROTATION passed on the local release. [Near and far views](../../game/verification/arda-worlds/wayfinder/posts/README.md) preserve the route, clue and heading through both detours. [Shelter checks](../../game/verification/arda-worlds/wayfinder/cover/README.md) cover both sides of every crossing, platform loops, saved frames and a second visit to Water run. At 568 × 320 the tour places movement controls below a 303 × 243 scene with the journal closed. All 72 stops showed the selected object and hint at 1×. [QA](../../game/verification/arda-worlds/wayfinder/checks/README.md) checked both teams, bots, sight, light, sound and local timings. The [guide](../../game/verification/arda-worlds/wayfinder/index.html) includes a question for each shelter.
+
+The entrance is a separate state. A 24-sector test exposed hidden hints on entry and return. An isolated trial restored them. Opal Viaduct needs a full row for story choices. Frostwheel has an obstructed first view and a small journal issue. The CTO took the next checks below.
+
 ## Bridgeview · 21 December 2026
 
 - CROSSING-HINT accepted. The [keyboard guide](../../game/verification/arda-worlds/bridgeview/keys/README.md) stayed visible in all 1,152 crossing checks, 432 neighboring stops and 96 returns, including 40 from platform signs.
@@ -2039,8 +2045,8 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| OUTPOST-ROTATION | Exploration · QA | At 568 × 320, fit the first and far stops on every tour. Reproduce the [48 overflowing views](../../game/verification/arda-worlds/bridgeview/README.md#next-stops), rotate, open the journal and use Crew mark or Machine log. Preserve the heading, route and story. |
-| COVER-ROTATION | Art · Exploration · QA | Give the [24 shelter stops](../../game/verification/arda-worlds/bridgeview/neighbours/survey.json) enough space for the controls and a clear 1× picture. Compare closed and open journals, long names, both zooms, postcard exports and a full loop from Water run back to the crossing. |
+| ENTRY-ROTATION | Exploration · QA | Finish the [entrance layout](../../game/verification/arda-worlds/wayfinder/README.md#entrance-follow-up) across 24 sectors. Verify fresh entry and both returns, the three Opal Viaduct story actions, rotation, safe areas, opened journals and pinned cards. Keep every button reachable. |
+| FROSTWHEEL-ENTRY | Art · Rendering · QA | Diagnose the [obstructed opening](../../game/verification/arda-worlds/wayfinder/entrance/frostwheel-trial.jpg) at varying widths in both renderers. Keep team spawns, cover and walking routes intact. Also check the [1 px confirmation overhang](../../game/verification/arda-worlds/wayfinder/posts/examples/pinned-frostwheel-far-512.jpg) at 512 × 320. |
 | GLAZE-CALLBACK | Rendering · QA | Record main-thread work between scene readiness and drawing in the [long Canvas visits](../../game/verification/arda-worlds/kilnrest/README.md#entry-timing). Compare visibility, lobby animation and foreground scheduling. Avoid caching stale layouts. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
 | BREAKWATER-TUG-DEVICE | Exploration · QA | Extend the [private interruption trial](../../game/verification/arda-worlds/rivetmark/walk/README.md) to another direction key, rotation and app switching. Repeat on real hardware when available. Retain 272 choices, lens reversals, manual heading and movement. |

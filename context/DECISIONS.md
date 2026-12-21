@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Wayfinder · 21 December 2026
+
+The CO accepted the three tour stops after the exploration, art and QA checks. The [matched pictures](../game/verification/arda-worlds/wayfinder/index.html) show the camera beside the controls. Changing filters now starts at the top. This keeps a removed photo from pushing the next list out of reach. Preserve the original framing coordinates, routes and direction of travel. The 24 shelter questions belong to the offline guide and use the existing human and machine stories.
+
+The CTO owns the [entrance follow-up](../game/verification/arda-worlds/wayfinder/README.md#entrance-follow-up) with exploration and art. The browser trial fits the controls. Check the Frostwheel obstruction and verify all journal and story actions with QA before adopting it. The entrance work remains open.
+
 ### Bridgeview · 21 December 2026
 
 Keep the crossing camera, route and zoom intact. Give the deck more space in portrait by grouping route buttons above the place shortcuts. On desktop, let the image shrink so the movement hint stays visible. Check the approach, cover, return and far stop as well as the crossing. Keep 1× and Cover view available for side details. The [visibility report](../game/verification/arda-worlds/bridgeview/checks/README.md) quantifies the effect of the new frame on the bridge and on lateral cover.
