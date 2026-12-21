@@ -238,6 +238,27 @@ export class HeldDeviceView {
   }
 
   #preparation;
+  #loadoutScale;
+
+  // A resize can change the backing resolution without a new server phase.
+  // Compare the rendered dimensions so small layout changes keep their queue.
+  resizeLoadout(player,canvas,gunGameSlots) {
+    if (canvas.width<=1 || canvas.height<=1) return;
+    const scale=handScale(Math.min(canvas.width*.48,canvas.height*.76));
+    // While scoped, even the current weapon may have no visible sprite yet.
+    if (scale!==this.#loadoutScale) this.prepareLoadout(player,canvas,false,gunGameSlots);
+  }
+
+  prioritizeEquip(slot) {
+    const queue=this.#preparation?.queue;
+    if (!queue) return;
+    const index=queue.findIndex(item=>item.slot===slot);
+    // Index zero belongs to the outstanding reply. Never change its identity.
+    if (index>1) {
+      const [next]=queue.splice(index,1);
+      queue.splice(1,0,next);
+    }
+  }
 
   handHint(player,canvas) {
     return {slot:player.activeSlot,skin:skinForPlayerDevice(player),
@@ -269,11 +290,15 @@ export class HeldDeviceView {
 
   // Prioritize the common switches without delaying room entry or drawing
   // a placeholder. A synchronous first draw always wins a race with a reply.
-  prepareLoadout(player,canvas,playing,gunGameSlots) {
-    if (!player || !canvas.clientWidth || !canvas.clientHeight) return this.#prepare([]);
+  prepareLoadout(player,canvas,skipActive,gunGameSlots) {
+    if (!player || !canvas.clientWidth || !canvas.clientHeight) {
+      this.#loadoutScale=null;
+      return this.#prepare([]);
+    }
     const width=Math.min(1440,canvas.clientWidth);
     const height=Math.round(width*canvas.clientHeight/canvas.clientWidth);
     const scale=handScale(Math.min(width*.48,height*.76));
+    this.#loadoutScale=scale;
     const team=player.team;
     const queue=[];
     // Gun Game only allows the server's promotion sequence.
@@ -289,14 +314,14 @@ export class HeldDeviceView {
         handSprites.set(key,sprite);
         continue;
       }
-      if (playing && slot===player.activeSlot) continue;
+      if (skipActive && slot===player.activeSlot) continue;
       queue.push({slot,team,scale,skin});
     }
     this.#prepare(queue);
   }
 
   #prepare(queue) {
-    this.#preparation?.terminate();
+    this.#preparation?.worker.terminate();
     this.#preparation=null;
     if (!queue.length || typeof Worker==="undefined") return;
     for (const item of queue) item.key=handKey(item.scale,item.team,item.slot,item.skin);
@@ -304,7 +329,7 @@ export class HeldDeviceView {
     let worker;
     const stop=()=>{
       worker?.terminate();
-      if (worker===this.#preparation) this.#preparation=null;
+      if (worker===this.#preparation?.worker) this.#preparation=null;
     };
     const sendNext=()=>{
       while (queue.length && handSprites.has(queue[0].key)) queue.shift();
@@ -314,10 +339,10 @@ export class HeldDeviceView {
     };
     try {
       worker=new Worker(new URL("./assets/arda/devices/equip-worker.js",import.meta.url),{type:"module"});
-      this.#preparation=worker;
+      this.#preparation={worker,queue};
       worker.onerror=worker.onmessageerror=stop;
       worker.onmessage=({data})=>{
-        if (worker!==this.#preparation) return;
+        if (worker!==this.#preparation?.worker) return;
         const {slot,skin,team,scale,key}=queue.shift();
         if (data && !handSprites.has(key)) {
           const tool=selectedProp(slot,skin,0);

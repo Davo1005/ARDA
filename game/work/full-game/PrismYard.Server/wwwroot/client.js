@@ -1820,6 +1820,8 @@ function send(packet) {
   const seenSlot=weaponAction ? observed?.activeSlot : undefined;
   const seenEquip=weaponAction ? observed?.equipSequence : undefined;
   socket.send(JSON.stringify({...packet,sequence,seenTimeMs,seenSpawn:observed?.spawnSequence,seenSlot,seenEquip}));
+  // Prepare the requested art while the server decides which slot to equip.
+  if(packet.type==="equip")arena.heldDevice.prioritizeEquip(packet.slot);
 }
 function clearTouch() {
   cancelTouches();
@@ -3151,6 +3153,7 @@ function frame(now) {
   arena.environmentAudio=active && !inspection ? audio.environment : null;
   applyEdgeSetting(arena);
   arena.render(player,remotePlayers.sample(snapshot.players,now),yaw,now,active,snapshot.echoMarks,snapshot.deviceEffects,snapshot.teamPings,snapshot.zone);
+  if(active || snapshot.phase==="waiting")arena.heldDevice.resizeLoadout(player,canvas,snapshot.gunGame?.slots);
   if(active && arena.scoped && player.activeSlot===scopeSlot)drawScopeGlass(arena.ctx);
   lastFrame=now;
   frameId=requestAnimationFrame(frame);
