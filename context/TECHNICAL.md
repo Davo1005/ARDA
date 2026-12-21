@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Brineglass checks
+
+From [this release](../game/verification/arda-worlds/brineglass/README.md) run `python -B game/qa/brineglass_smoke.py --url http://127.0.0.1:5081`. Breakwater has key `harbor` and revision prefix `e85d85b0c7cf`. Only [drawdown.js](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/harbor/drawdown.js) and two plate images changed in the player source. The gauge adds 54 faces and 132 triangles to `frontline-salvage`. [The model test](../game/qa/brineglass_fit.mjs) removes each new face and recovers the previous mesh. Both water views change in the atlas. Only the ordinary crew view changes in the separate 144 station backgrounds.
+
+[Occupied tests](../game/verification/arda-worlds/brineglass/checks/README.md) preserve 120 routes, 120,336 shots and all 92,160 moving sight samples. Three WebGL pixels at the actor edge changed at Water point. The target mask matched. [Desktop timing](../game/verification/arda-worlds/brineglass/timing.json) gives paired medians of 0.00 ms for WebGL 800 and +0.05 ms for both WebGL 360 and Canvas. The Canvas pass was repeated in isolation. [The tour](../game/qa/brineglass_tour.py) checks the two Signal tug entry points, wrong flags and timers, successful delivery, replay and zoom restoration. The optional camera trial only intercepts the tour script within its test page.
+
 ### Daypost checks
 
 Use `python -B game/qa/daypost_smoke.py --url http://127.0.0.1:5081` for [Daypost](../game/verification/arda-worlds/daypost/README.md). All arena revisions match Crestmail. Check the served hash of `frontline-tour.js` to identify the camera update. [The two overview stops](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) share the regular crew coordinates. The client saves the current magnification on entering an overview, updates it on manual zoom and restores it at the next ordinary stop. The same choice survives consecutive overviews.

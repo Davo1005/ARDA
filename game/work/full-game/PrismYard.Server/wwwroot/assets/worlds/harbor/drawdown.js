@@ -115,6 +115,21 @@ function covers(models,side){
     const u=Math.sin(i*.91),v=Math.cos(i*.91);
     p.brace(ink,x+u*.147,y+v*.147,x+u*.199,y+v*.199,.019,.459);
   }
+  // A salvaged enamel drop echoes the clean-water hose below the dial.
+  // The two blue arcs stop short of the hub and the five original graduations.
+  for(const sign of [-1,1]){
+    const at=(a,r)=>[x+sign*Math.sin(a)*r,y+Math.cos(a)*r];
+    for(let i=0;i<6;i++){
+      const a=.13+i*.244,b=a+.214;
+      p.patch(ink,[[a,.101],[a,.134],[b,.134],[b,.101]].map(([u,r])=>[...at(u,r),.458]));
+      p.patch("dockWater",[[a+.018,.108],[a+.018,.127],[b-.018,.127],[b-.018,.108]].map(([u,r])=>[...at(u,r),.459]));
+    }
+  }
+  const drop=[[0,.062],[.03,.014],[.039,-.009],[.031,-.034],[.017,-.046],
+    [0,-.049],[-.017,-.046],[-.031,-.034],[-.039,-.009],[-.03,.014]];
+  for(const [colour,s,z] of [[ink,1,.458],["dockWater",.75,.459]])
+    p.patch(colour,drop.map(([u,v])=>[x+u*s,y-.116+v*s,z]));
+  p.brace(ivory,x-.014,y-.125,x-.011,y-.138,.007,.460);
   p.brace(needle,x-.166,y-.045,x+.045,y+.009,.041,.462);
   p.disk(ink,x,y,.464,.039,8);
   for(const u of [.056,.228,.394])level(p,2.1*u,1.222,.369,.344);
