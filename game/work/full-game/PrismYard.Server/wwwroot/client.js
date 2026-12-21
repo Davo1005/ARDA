@@ -29,7 +29,7 @@ import { DeviceImpacts } from "./device-impacts.js";
 import { updateRosterReport } from "./roster-report.js";
 import { initGameReconnect, isConfirmedBanClose } from "./game-reconnect.js";
 
-import {stanceKeys, crouchHeld, sprintHeld, connectMatchTouch, bindTouchAction} from "./movement-stance.js";
+import {stanceKeys, crouchHeld, sprintHeld, connectMatchTouch, createTouchActions} from "./movement-stance.js";
 
 const element=id=>document.getElementById(id);
 const canvas=element("arena-view"), manual=element("manual");
@@ -178,7 +178,9 @@ const updateLoadout=connectLoadout(canvas,send,resumeControls);
 const updateZoneHud=connectObjectiveHud(element("zone-hud"),arena);
 const equipmentShortcuts=new Map([["KeyK",knifeSlot]]);
 const keys=new Set();
+const {bindTouchAction, cancelTouches}=createTouchActions();
 const pad=hasTouch ? connectMatchTouch(element("stage"),{
+  bindTouchAction,
   ready:()=>snapshot?.phase==="playing" && !manual.open && !postRoundShop.open && !pauseStaleInput(performance.now()),
   resume:resumeControls, changed:()=>sendInput(), jump:jumpIfGrounded
 }) : null;
@@ -1802,6 +1804,7 @@ function send(packet) {
   socket.send(JSON.stringify({...packet,sequence,seenTimeMs}));
 }
 function clearTouch() {
+  cancelTouches();
   touchLook=null;
   touchFire=null;
   trigger.release("touch");
@@ -2880,7 +2883,10 @@ function sendInput(force=false) {
 }
 function useDevice(source) {
   if(snapshot?.phase!=="playing"||manual.open||postRoundShop.open||pauseStaleInput(performance.now()))return;
-  if(source&&!trigger.press(source,snapshot.players.find(p=>p.id===identity.id),performance.now()))return;
+  const player=snapshot.players.find(p=>p.id===identity.id);
+  // Empty taps still request a reload or play the server's dry-fire cue.
+  if(isFirearm(player?.activeSlot) && player.longAmmo?.reloading)return;
+  if(source&&!trigger.press(source,player,performance.now()))return;
   sendInput();
   send({type:"pulse"});
 }
@@ -2901,6 +2907,12 @@ function updateReloadControl(player,phase){
   const fire=element("use-device");
   const action=isFirearm(player.activeSlot)?"Fire":"Strike";
   if(fire.textContent!==action)fire.textContent=action;
+  const loading=!reloadButton.hidden && ammo.reloading && ammo.reloadDurationMs>0;
+  reloadButton.toggleAttribute("data-empty",!reloadButton.hidden && !ammo.reloading && ammo.loaded===0);
+  if(loading){
+    const progress=Math.max(0,Math.min(1,1-ammo.reloadRemainingMs/ammo.reloadDurationMs));
+    reloadButton.style.setProperty("--reload-progress",progress*100+"%");
+  }else reloadButton.style.removeProperty("--reload-progress");
   if(reloadButton.hidden)return;
   const actionLabel=ammo.reloading?"Reloading":"Reload";
   const mode=ammo.automatic===true?"Auto":"Single";

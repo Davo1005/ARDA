@@ -1656,6 +1656,26 @@ dialog dd{margin:0;font-size:14px}
   border-color: #caf6ef;
 }
 
+/* Magazine feedback follows server snapshots, including interrupted reloads. */
+#reload-device {
+  position: relative;
+  overflow: hidden;
+}
+#reload-device::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 0 0;
+  width: var(--reload-progress, 0%);
+  height: 3px;
+  background: #8cddd4;
+  pointer-events: none;
+}
+#reload-device[data-empty] {
+  color: #ffcd98;
+  border-color: #e8a466;
+  background: #33251f;
+}
+
 /* Keep the whole canvas and the action row together on small screens.
    The player can still scroll down for help, chat and match history. */
 @media (max-width: 899px), (max-height: 600px) {

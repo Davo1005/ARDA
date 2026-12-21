@@ -7,7 +7,7 @@ export const eyeHeight = player => (player.y ?? 0) + 1.33 - crouchDrop * (player
 
 // The pad is a second input source. Keep keyboard state independent so
 // releasing one hand never drops a key still held with the other.
-export function connectMatchTouch(stage, {ready, resume, changed, jump}) {
+export function connectMatchTouch(stage, {ready, resume, changed, jump, bindTouchAction}) {
   const panel=document.createElement("div");
   panel.id="touch-drive";
   panel.setAttribute("role","group");
@@ -92,12 +92,39 @@ export function connectMatchTouch(stage, {ready, resume, changed, jump}) {
   return state;
 }
 
-// A second finger does not generate a compatibility click in mobile Chrome.
-// A primary tap, keyboard activation or mouse click still follows the normal path.
-export function bindTouchAction(button, action) {
-  button.addEventListener("pointerup",event=>{
-    if(event.pointerType==="touch" && !event.isPrimary &&
-       button.contains(document.elementFromPoint(event.clientX,event.clientY)))action();
-  });
-  button.addEventListener("click",action);
+// A tap can finish after a round change, respawn or rotation. Discard both
+// secondary releases and primary compatibility clicks from the previous state.
+export function createTouchActions() {
+  const presses=new Map();
+  function bindTouchAction(button, action) {
+    let primary=null;
+    button.addEventListener("pointerdown",event=>{
+      if(event.pointerType!=="touch")return;
+      if(event.isPrimary){
+        // A long press can end without a click.
+        if(presses.get(primary)===button)presses.delete(primary);
+        primary=event.pointerId;
+      }
+      presses.set(event.pointerId,button);
+    });
+    button.addEventListener("pointercancel",event=>presses.delete(event.pointerId));
+    button.addEventListener("pointerup",event=>{
+      if(event.pointerType!=="touch" || presses.get(event.pointerId)!==button)return;
+      if(!button.contains(document.elementFromPoint(event.clientX,event.clientY))){
+        presses.delete(event.pointerId);
+      }else if(!event.isPrimary){
+        // A second finger does not generate a compatibility click in mobile Chrome.
+        presses.delete(event.pointerId);
+        action();
+      }
+    });
+    button.addEventListener("click",event=>{
+      if(event.pointerType==="touch" || event.sourceCapabilities?.firesTouchEvents){
+        if(presses.get(primary)!==button || (event.pointerId>0 && event.pointerId!==primary))return;
+        presses.delete(primary);
+      }
+      action();
+    });
+  }
+  return {bindTouchAction,cancelTouches:()=>presses.clear()};
 }
