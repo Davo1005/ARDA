@@ -280,10 +280,11 @@ internal sealed partial class GameRoom
         }
     }
 
-    private Player? FindDeviceTarget(Player source, bool ally)
+    private Player? FindDeviceTarget(Player source, bool ally, double? shotYaw = null)
     {
-        var (directionX, directionZ) = Math.SinCos(source.Yaw);
-        return players.Where(player => player != source && (player.Team == source.Team) == ally && world.PulseReaches(source, player))
+        var yaw = shotYaw ?? source.Yaw;
+        var (directionX, directionZ) = Math.SinCos(yaw);
+        return players.Where(player => player != source && (player.Team == source.Team) == ally && world.PulseReaches(source, player, yaw))
             .MinBy(player => (player.X - source.X) * directionX + (player.Z - source.Z) * directionZ);
     }
 }

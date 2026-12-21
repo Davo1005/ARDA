@@ -1,0 +1,289 @@
+{
+  "browser": "159.0.8154.110",
+  "unit": {
+    "checks": [
+      "initial press",
+      "second source cannot double fire",
+      "cooldown",
+      "server still cooling",
+      "new packet without acceptance",
+      "no receipt",
+      "invalid sourceId",
+      "invalid slot",
+      "invalid pulseSequence",
+      "invalid outcome",
+      "late frame one pulse",
+      "no backlog",
+      "already used",
+      "older state",
+      "next acceptance",
+      "matching release",
+      "start during cooldown",
+      "cancel spawn",
+      "cancel swap",
+      "cancel actor",
+      "cancel reload",
+      "cancel empty",
+      "cancel unlocked",
+      "one tap single",
+      "one tap knife",
+      "one tap legacy",
+      "one tap zero",
+      "one tap invalid",
+      "one tap empty",
+      "one tap reloading",
+      "clock 30",
+      "clock 60",
+      "clock 144"
+    ],
+    "clocks": {
+      "30": [
+        0,
+        233.333,
+        466.667,
+        700,
+        933.333,
+        1166.667,
+        1400,
+        1633.333,
+        1866.667
+      ],
+      "60": [
+        0,
+        233.333,
+        466.667,
+        700,
+        933.333,
+        1166.667,
+        1400,
+        1633.333,
+        1866.667
+      ],
+      "144": [
+        0,
+        222.222,
+        444.444,
+        666.667,
+        888.889,
+        1111.111,
+        1333.333,
+        1555.556,
+        1777.778,
+        2000
+      ]
+    }
+  },
+  "room": {
+    "actions": {
+      "space": {
+        "accepted": 3,
+        "slot": 19,
+        "intervalsMs": [
+          275.3,
+          246.4
+        ]
+      },
+      "tap": {
+        "accepted": 1,
+        "slot": 19,
+        "intervalsMs": []
+      },
+      "mouse": {
+        "accepted": 3,
+        "slot": 19,
+        "intervalsMs": [
+          256.2,
+          263.7
+        ]
+      },
+      "click": {
+        "accepted": 1,
+        "slot": 19,
+        "intervalsMs": []
+      },
+      "unlock": {
+        "accepted": 1,
+        "slot": 19,
+        "intervalsMs": []
+      },
+      "reload": {
+        "accepted": 1,
+        "slot": 19,
+        "intervalsMs": []
+      },
+      "equip": {
+        "accepted": 1,
+        "slot": 19,
+        "intervalsMs": []
+      },
+      "single": {
+        "accepted": 1,
+        "slot": 18,
+        "intervalsMs": []
+      },
+      "knife": {
+        "slot": 35,
+        "sent": 1,
+        "accepted": 0,
+        "intervalsMs": []
+      },
+      "manual": {
+        "accepted": 1,
+        "slot": 19,
+        "intervalsMs": []
+      },
+      "escape": {
+        "accepted": 1,
+        "slot": 19,
+        "intervalsMs": []
+      },
+      "blur": {
+        "accepted": 1,
+        "slot": 19,
+        "intervalsMs": []
+      },
+      "braced": {
+        "accepted": 2,
+        "slot": 19,
+        "intervalsMs": [
+          237.5
+        ]
+      },
+      "sprinting": {
+        "accepted": 2,
+        "slot": 19,
+        "intervalsMs": [
+          252.2
+        ]
+      },
+      "emptyStop": {
+        "accepted": 4,
+        "slot": 19,
+        "intervalsMs": [
+          237.1,
+          261.2,
+          261.1
+        ]
+      }
+    },
+    "automatic": {
+      "capacity": 12,
+      "loaded": 12,
+      "reserve": 24,
+      "reloading": false,
+      "automatic": true,
+      "cadenceMs": 220,
+      "accuracy": "steady",
+      "reloadDurationMs": 1200,
+      "reloadRemainingMs": 0,
+      "emptySequence": 0,
+      "reloadStartedSequence": 0,
+      "reloadCompletedSequence": 0
+    },
+    "single": {
+      "capacity": 10,
+      "loaded": 10,
+      "reserve": 20,
+      "reloading": false,
+      "automatic": false,
+      "cadenceMs": 310,
+      "accuracy": "steady",
+      "reloadDurationMs": 950,
+      "reloadRemainingMs": 0,
+      "emptySequence": 0,
+      "reloadStartedSequence": 0,
+      "reloadCompletedSequence": 0
+    },
+    "labels": {
+      "steady": "Reload \u00b7 4/12 +14 \u00b7 Auto \u00b7 steady",
+      "braced": "Reload \u00b7 8/12 +14 \u00b7 Auto \u00b7 braced",
+      "sprinting": "Reload \u00b7 6/12 +14 \u00b7 Auto \u00b7 sprinting",
+      "moving": "Reload \u00b7 4/12 +14 \u00b7 Auto \u00b7 moving",
+      "airborne": "Reload \u00b7 4/12 +14 \u00b7 Auto \u00b7 airborne"
+    },
+    "remaining": 14,
+    "emptyPressReloadsOnly": true,
+    "hud": {
+      "auto-320": {
+        "left": 12,
+        "right": 268,
+        "height": 36,
+        "hintRight": 308,
+        "overflow": 0,
+        "strip": 0
+      },
+      "auto-360": {
+        "left": 70,
+        "right": 327,
+        "height": 36,
+        "hintRight": 348,
+        "overflow": 0,
+        "strip": 0
+      },
+      "auto-568": {
+        "left": 70,
+        "right": 327,
+        "height": 36,
+        "hintRight": 556,
+        "overflow": 0,
+        "strip": 0
+      },
+      "auto-700": {
+        "left": 191,
+        "right": 268,
+        "height": 106,
+        "hintRight": 179,
+        "overflow": 0,
+        "strip": 0
+      },
+      "auto-1120": {
+        "left": 467,
+        "right": 661,
+        "height": 50,
+        "hintRight": 455,
+        "overflow": 0,
+        "strip": 0
+      },
+      "single-320": {
+        "left": 12,
+        "right": 282,
+        "height": 36,
+        "hintRight": 308,
+        "overflow": 0,
+        "strip": 0
+      },
+      "single-360": {
+        "left": 70,
+        "right": 340,
+        "height": 36,
+        "hintRight": 348,
+        "overflow": 0,
+        "strip": 0
+      },
+      "single-568": {
+        "left": 70,
+        "right": 340,
+        "height": 36,
+        "hintRight": 556,
+        "overflow": 0,
+        "strip": 0
+      },
+      "single-700": {
+        "left": 188,
+        "right": 268,
+        "height": 106,
+        "hintRight": 176,
+        "overflow": 0,
+        "strip": 0
+      },
+      "single-1120": {
+        "left": 459,
+        "right": 661,
+        "height": 50,
+        "hintRight": 447,
+        "overflow": 0,
+        "strip": 0
+      }
+    }
+  }
+}

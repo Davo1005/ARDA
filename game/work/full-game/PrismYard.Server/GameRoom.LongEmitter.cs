@@ -10,7 +10,7 @@ internal sealed partial class GameRoom
             slot = Slot, weaponId = WeaponId, skinId = SkinId, outcome = TargetId is null ? "miss" : "hit", targetId = TargetId, x = X, y = Y, z = Z };
     }
 
-    private void RecordLongUse(Player source, Player? opponent)
+    private void RecordLongUse(Player source, Player? opponent, double yaw)
     {
         if (opponent is not null)
         {
@@ -19,7 +19,7 @@ internal sealed partial class GameRoom
                 opponent.X, opponent.Y + TorsoHeight(opponent), opponent.Z);
             return;
         }
-        var (dx, dz) = Math.SinCos(source.Yaw);
+        var (dx, dz) = Math.SinCos(yaw);
         var distance = Math.Min(DistanceToEdge(source.X, dx), DistanceToEdge(source.Z, dz));
         var height = source.TorsoY;
         var hit = world.TracePulse(source.X, height, source.Z, dx, dz, 0, distance);

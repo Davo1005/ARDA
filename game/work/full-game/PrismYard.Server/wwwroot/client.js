@@ -17,6 +17,7 @@ import { mountRankedRating } from "./assets/arda/ranked/rating.js";
 import { mountArdaPass } from "./assets/arda/pass/pass.js";
 import { RemotePlayers } from "./rival-motion.js";
 import { connectLoadout } from "./loadout-hud.js";
+import { HeldTrigger } from "./held-trigger.js";
 import { zoneResultReason } from "./zone-hud.js";
 import { connectObjectiveHud } from "./objective-renderer.js";
 import { deviceSkin } from "./device-ui.js";
@@ -166,6 +167,7 @@ for(const control of [element("join"),canvas,mute,volume,lobbyInspect,element("i
 }
 const remotePlayers=new RemotePlayers();
 const deviceImpacts=new DeviceImpacts();
+const trigger=new HeldTrigger();
 const updateLoadout=connectLoadout(canvas,send,resumeControls);
 const updateZoneHud=connectObjectiveHud(element("zone-hud"),arena);
 const equipmentShortcuts=new Map([["KeyK",knifeSlot]]);
@@ -1761,6 +1763,7 @@ element("retry-worlds").addEventListener("click",requestWorldChoices);
 requestWorldChoices();
 
 function send(packet) {
+  if(packet.type==="equip")trigger.release();
   if(socket?.readyState!==WebSocket.OPEN)return;
   let sequence=commandNumbers.get(packet);
   if(sequence===undefined){
@@ -1770,6 +1773,7 @@ function send(packet) {
   socket.send(JSON.stringify({...packet,sequence}));
 }
 function clearControls() {
+  trigger.release();
   keys.clear();
   if(identity&&snapshot?.phase==="playing")sendInput(true);
 }
@@ -1890,9 +1894,16 @@ function resumeControls() {
   canvas.focus({preventScroll:true});
 }
 function updateControlHint() {
+  const player=snapshot?.players.find(p=>p.id===identity?.id);
+  const automatic=player?.longAmmo?.automatic===true;
   let hint=defaultHint;
-  if(document.pointerLockElement===canvas)hint="Shift sprint / Ctrl or C crouch / J jump · Mouse to turn · 1–9 weapons · K knife · Click or Space to use · P Team Beacon · Esc release controls";
-  else if(mouseUnavailable)hint="Shift sprint / Ctrl or C crouch / J jump · ← → turn · 1–9 weapons · K knife · Space to use · P Team Beacon · Esc release controls";
+  if(document.pointerLockElement===canvas){
+    hint=hint.replace("← → turn","Mouse to turn").replace("Click for mouse look · ","")
+      .replace("Space to use",automatic?"Hold left mouse or Space to fire":"Click or Space to use");
+  }else{
+    if(automatic)hint=hint.replace("Space to use","Hold Space to fire");
+    if(mouseUnavailable)hint=hint.replace("Click for mouse look · ","");
+  }
   element("control-hint").textContent=hint;
 }
 function hideFeedback() {
@@ -2178,7 +2189,7 @@ function updatePhase(state,previousPhase) {
 }
 function applyState(state) {
   const player=state.players.find(p=>p.id===identity?.id);
-  if(!player)return;
+  if(!player){trigger.release();return}
   if(state.roomConfig?.mode==="ranked" && state.phase==="waiting")rankedRating.show(element("ranked-match"));
   else if(state.ranked?.status==="finished" && state.ranked.matchId)rankedRating.show(element("ranked-match"),state.ranked.matchId);
   else rankedRating.hide();
@@ -2202,6 +2213,7 @@ function applyState(state) {
   const respawned=player.spawnSequence!=null?player.spawnSequence!==previousPlayer?.spawnSequence:
     state.scores[rivalTeam]>(old?.scores[rivalTeam]??0);
   if(changed || respawned || previousPlayer?.activeSlot!==player.activeSlot){
+    trigger.release();
     setScope(false);
     lastPulse=-Infinity;
   }else if(state.phase==="playing" && player.pulseSequence>previousPlayer.pulseSequence &&
@@ -2214,6 +2226,8 @@ function applyState(state) {
     yaw=player.yaw;keys.clear();lastInput="";
   }
   snapshot=state;
+  if(player.longAmmo?.reloading || !player.longAmmo?.loaded)trigger.release();
+  if(changed || player.longAmmo?.automatic!==previousPlayer?.longAmmo?.automatic)updateControlHint();
   audio.update(state,player.id,acceptedDeviceImpacts);
   arena.longEmitterFeedback.update(state,player.id,audio,now);
   updateLoadout(player,state.phase,state.players);
@@ -2712,8 +2726,9 @@ function sendInput(force=false) {
     send({type:"input",forward,strafe,yaw:heading,crouch,sprint});lastInput=signature;lastSent=performance.now();
   }
 }
-function useDevice() {
-  if(snapshot?.phase!=="playing"||manual.open)return;
+function useDevice(source) {
+  if(snapshot?.phase!=="playing"||manual.open||postRoundShop.open)return;
+  if(source&&!trigger.press(source,snapshot.players.find(p=>p.id===identity.id),performance.now()))return;
   sendInput();
   send({type:"pulse"});
 }
@@ -2734,11 +2749,18 @@ function updateReloadControl(player,phase){
   const action=isFirearm(player.activeSlot)?"Fire":"Strike";
   if(fire.textContent!==action)fire.textContent=action;
   if(reloadButton.hidden)return;
-  const label=(ammo.reloading?"Reloading":"Reload")+" · "+ammo.loaded+"/"+ammo.capacity+" loaded · "+ammo.reserve+" reserve";
-  if(reloadButton.textContent!==label)reloadButton.textContent=label;
+  const actionLabel=ammo.reloading?"Reloading":"Reload";
+  const mode=ammo.automatic===true?"Auto":"Single";
+  const accuracy=ammo.accuracy?" · "+ammo.accuracy:"";
+  const label=actionLabel+" · "+ammo.loaded+"/"+ammo.capacity+" +"+ammo.reserve+" · "+mode+accuracy;
+  if(reloadButton.textContent!==label){
+    reloadButton.textContent=label;
+    reloadButton.setAttribute("aria-label",actionLabel+" · "+ammo.loaded+"/"+ammo.capacity+" loaded · "+ammo.reserve+" reserve · "+mode+accuracy);
+  }
   reloadButton.setAttribute("aria-disabled",String(ammo.reloading||ammo.loaded>=ammo.capacity||ammo.reserve<=0));
 }
 function reloadLongCell(){
+  trigger.release();
   if(!reloadButton.hidden && reloadButton.getAttribute("aria-disabled")==="false")send({type:"reload"});
 }
 function activateHudAction(action) {
@@ -2772,10 +2794,11 @@ canvas.addEventListener("keydown",event=>{
   if(!controls.has(event.code))return;
   event.preventDefault();
   if(event.repeat)return;
-  if(event.code==="Space"){useDevice();return}
+  if(event.code==="Space"){useDevice("space");return}
   keys.add(event.code);sendInput();
 });
 window.addEventListener("keyup",event=>{
+  if(event.code==="Space")trigger.release("space");
   if(keys.delete(event.code)&&snapshot?.phase==="playing")sendInput();
 });
 function mouseRejected() {
@@ -2790,14 +2813,20 @@ canvas.addEventListener("pointerdown",event=>{
   setScope(true);
 });
 window.addEventListener("pointerup",event=>{if(event.button===2)setScope(false)});
-window.addEventListener("pointercancel",()=>setScope(false));
+window.addEventListener("pointercancel",()=>{trigger.release("mouse");setScope(false)});
+// Mouse events also report a primary press while the scope button is held.
+canvas.addEventListener("mousedown",event=>{
+  if(event.button===0&&document.pointerLockElement===canvas&&document.activeElement===canvas&&
+    element("released").hidden)useDevice("mouse");
+});
+window.addEventListener("mouseup",event=>{if(event.button===0)trigger.release("mouse")});
 canvas.addEventListener("contextmenu",event=>{
   if(snapshot?.phase==="playing" && snapshot.players.find(player=>player.id===identity?.id)?.activeSlot===scopeSlot)event.preventDefault();
 });
 canvas.addEventListener("click",async event=>{
   if(event.button!==0)return;
   if(snapshot?.phase!=="playing")return;
-  if(document.pointerLockElement===canvas){useDevice();return}
+  if(document.pointerLockElement===canvas)return;
   resumeControls();
   if(!canvas.requestPointerLock){mouseRejected();return}
   try{await canvas.requestPointerLock()}catch{mouseRejected()}
@@ -2805,6 +2834,7 @@ canvas.addEventListener("click",async event=>{
 document.addEventListener("pointerlockerror",mouseRejected);
 document.addEventListener("pointerlockchange",()=>{
   const captured=document.pointerLockElement===canvas;
+  if(!captured)trigger.release();
   if(captured&&(document.activeElement!==canvas||snapshot?.phase!=="playing")){
     releaseMouse();return;
   }
@@ -2839,6 +2869,8 @@ function frame(now) {
     const turn=Number(keys.has("ArrowRight"))-Number(keys.has("ArrowLeft"));
     if(turn)yaw=wrapYaw(yaw+turn*elapsed*2.3);
     if(now-lastSent>=40)sendInput();
+    if(document.activeElement!==canvas||manual.open||postRoundShop.open||document.hidden||!element("released").hidden)trigger.release();
+    else if(trigger.repeat(player,performance.now(),document.pointerLockElement===canvas))useDevice();
     const label=deviceStatus(player,now-lastPulse<180);
     if(element("pulse-status").textContent!==label)element("pulse-status").textContent=label;
   }

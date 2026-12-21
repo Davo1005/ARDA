@@ -190,6 +190,10 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Trigger · 21 December 2026
+
+The CO accepted a local gameplay preview with 17 distinct fictional firearm profiles. Ten repeat when held and seven fire once per press. Keep a new press mandatory after changing equipment, emptying a magazine or reconnecting. The server gates every pulse. Prefer a slower rate when confirmations arrive late over speculative repeat shots. Check full-room costs and impact readability before release. The founder will provide public hosting details later.
+
 ### Stride · 21 December 2026
 
 The founder confirmed ARDA as the title and requested a public site on hosting they will supply. The [release plan](../tasks/engineering/release-dec24.md) records that dependency. The CO authorized staged local trials and Git checkpoints. Keep the original inventory, maps, faction story, saved settings and audio defaults. Treat the six known pursuit contacts as open. Only the public infrastructure and credentials wait on the hosting handoff.

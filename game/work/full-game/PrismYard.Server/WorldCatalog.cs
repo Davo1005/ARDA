@@ -124,9 +124,11 @@ internal sealed partial class WorldDefinition
     public bool CanOccupy(double x, double z) => Arena.CanOccupy(x, z, HalfSize, Blocks,
         WalkSurfaces.Count == 0 ? double.NegativeInfinity : GroundHeight(x, z));
 
-    public bool PulseReaches(Player source, Player target)
+    public bool PulseReaches(Player source, Player target) => PulseReaches(source, target, source.Yaw);
+
+    internal bool PulseReaches(Player source, Player target, double yaw)
     {
-        var (dx, dz) = Math.SinCos(source.Yaw);
+        var (dx, dz) = Math.SinCos(yaw);
         if (!Arena.TryTargetDistance(source, target, dx, dz, out var distance, out var center)) return false;
         var slope = center > 1e-8 ? (target.TorsoY - source.TorsoY) / center : 0;
         return TracePulse(source.X, source.TorsoY, source.Z, dx, dz, slope, distance) == null;

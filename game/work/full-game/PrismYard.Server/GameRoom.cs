@@ -276,8 +276,16 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
     private void ApplyPulse(Player source)
     {
         var strength = source.Loadout.EmitPulse(source.Yaw);
-        var opponent = FindDeviceTarget(source, ally: false);
-        RecordLongUse(source, opponent);
+        var yaw = source.Yaw;
+        var slot = source.Loadout.ActiveSlot;
+        var profile = DeviceCatalog.IsFirearm(slot) ? FirearmProfile.For(slot) : null;
+        if (profile is not null) yaw = profile.ShotYaw(source);
+        var opponent = FindDeviceTarget(source, ally: false, shotYaw: yaw);
+        if (profile is not null && opponent is not null)
+        {
+            strength = profile.Damage(double.Hypot(opponent.X - source.X, opponent.Z - source.Z));
+        }
+        RecordLongUse(source, opponent, yaw);
         ResolveDeviceHit(source, opponent, strength, "hit");
     }
 
@@ -444,7 +452,7 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
             armor = player.Loadout.Armor,
             xp = player.Loadout.Xp,
             pulseSequence = player.Loadout.PulseSequence,
-            longAmmo = player.Loadout.ActiveMagazine?.Snapshot(roomElapsed, phase == "playing"),
+            longAmmo = player.Loadout.ActiveMagazine?.Snapshot(roomElapsed, phase == "playing", player),
             lastLongUse = lastLongUses.GetValueOrDefault(player)?.Snapshot(),
             utilityReady = player.Loadout.UtilityReady,
             weaponReady = player.Loadout.WeaponCadence.IsReady(roomElapsed),

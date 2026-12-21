@@ -27,9 +27,13 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Trigger checks · 21 December 2026
+
+The current local package is `.local-check/trigger-r1`. [Reproduce the session](../game/verification/arda-worlds/trigger/README.md#reproduce). Each firearm has a [server profile](../game/work/full-game/PrismYard.Server/FirearmProfile.cs). The shooter sees the accepted magazine state, fire mode, accuracy and cooldown. The chosen item at the time of firing determines the next legal shot time. A held trigger needs a new receipt or recovery from initial cooldown. Firing stops on empty, reload, equipment change and loss of controls. Player and bot hit tests share the shot direction and falloff. Do not infer current gun balance from older fixed-capacity reports.
+
 ### Stride checks · 21 December 2026
 
-The current local package is `.local-check/stride-r1`. [QA recipes](../game/verification/arda-worlds/stride/README.md) use isolated accounts. The simulation keeps the ground acceleration shared with bots. Air braking and steering use 2.4 and 9 game units per second squared. The launch multiplier lasts until landing. The server samples air at most 1/120 s apart and splits the landing interval. [Verification](../game/qa/verify_web_package.py) builds from committed files with separate local data. The local ZIP needs ASP.NET Core Runtime 10. Keep local mail out of production.
+Stride used `.local-check/stride-r1`. [QA recipes](../game/verification/arda-worlds/stride/README.md) use isolated accounts. The simulation keeps the ground acceleration shared with bots. Air braking and steering use 2.4 and 9 game units per second squared. The launch multiplier lasts until landing. The server samples air at most 1/120 s apart and splits the landing interval. [Verification](../game/qa/verify_web_package.py) builds from committed files with separate local data. The local ZIP needs ASP.NET Core Runtime 10. Keep local mail out of production.
 
 ### Foldsignal checks · 21 December 2026
 

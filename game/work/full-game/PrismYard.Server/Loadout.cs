@@ -23,7 +23,7 @@ internal sealed class Loadout
         {
             if (!DeviceCatalog.IsFirearm(ActiveSlot)) return null;
             if (!magazines.TryGetValue(ActiveSlot, out var magazine))
-                magazines.Add(ActiveSlot, magazine = new WeaponMagazine());
+                magazines.Add(ActiveSlot, magazine = new WeaponMagazine(FirearmProfile.For(ActiveSlot)));
             return magazine;
         }
     }
