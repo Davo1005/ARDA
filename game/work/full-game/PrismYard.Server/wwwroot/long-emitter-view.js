@@ -2,14 +2,16 @@ import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
 
 // Presentation only. Durations are milliseconds. The room owns cadence and ammo.
 const rifle = {kick: .9, settle: 220, draw: 200, tilt: .19};
-const sidearm = {kick: .73, settle: 175, draw: 145, tilt: .29};
+// Keep the sleeve below the frame when sprint and reload rotations overlap.
+const sidearm = {kick: .73, settle: 175, draw: 145, tilt: .245};
+const tec9 = {...sidearm, tilt: .29};
 const heavy = {kick: .97, settle: 215, draw: 175, tilt: .24};
 const compact = {kick: .62, settle: 160, draw: 160, tilt: .22};
 const scatter = {kick: 1, settle: 235, draw: 225, tilt: .16};
 const scoped = {kick: .84, settle: 240, draw: 240, tilt: .13};
 const handling = new Map([
   [18,sidearm], [19,rifle], [20,heavy], [21,scatter], [22,rifle], [23,heavy],
-  [24,compact], [25,sidearm], [26,compact], [27,scoped], [28,compact], [29,rifle],
+  [24,compact], [25,tec9], [26,compact], [27,scoped], [28,compact], [29,rifle],
   [30,rifle], [31,sidearm], [32,compact], [33,rifle], [34,compact]
 ]);
 
