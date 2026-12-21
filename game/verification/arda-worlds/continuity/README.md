@@ -15,6 +15,10 @@ A player lost their connection between rounds. Previously, pressing Enter could 
 
 Across 24 sectors we checked both teams' 384 starts, 3,840 jumps, 1,920 ramp crossings, 150 cover positions, 3,072 opening races, 2,368 bot visits, 384 pursuits and 2,211,840 moving visibility samples. All 22 walks kept their 76 stops and 98 saved states. In 30 room simulations the same four brief contacts cleared. Details of the prior trials are linked above.
 
+## Windows preview
+
+[Archive, account rollback and replay tests](distribution/README.md) refer to the private December 21 build. Check the original archive from the updated checkout with `python -I -B game/qa/continuity_smoke.py --archive PATH/ARDA-local-web-140e57604df5.zip`.
+
 ## Reproduce
 
 From the repository root run the first three checks offline with Python 3.10 or newer. To compare live versions start the game using `python tools/run_local.py --port 5081` in another terminal. See [the clean checkout record](portable.json), [assembly, map and evidence hashes](release.json) and the individual reports for full browser requirements.
