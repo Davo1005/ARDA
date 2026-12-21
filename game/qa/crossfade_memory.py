@@ -199,7 +199,7 @@ FINISH = dict(zip(PAINTED, ('m4a4-cable-crossing', 'tec-9-glass-dragonfly',
 RESIZES = ('narrow', 'return', 'rotate', 'restore')
 
 
-def verify(data, folder):
+def verify(data, folder, *, retain_active=False):
     """Replay cache inserts and FIFO eviction using only the exported measurements."""
     if not __debug__:
         raise RuntimeError('Enable Python assertions')
@@ -237,6 +237,11 @@ def verify(data, folder):
         start = index
         assert row['name'] == name
         assert row['resident'] == [s for s in SLOTS if keys[s] in cache]
+        if retain_active and name in RESIZES:
+            # The visible starter is still cached at the old size before
+            # the first new-size frame, including its equipped finish.
+            prior = ('512' if scale == 720 else '720') + keys[19][3:]
+            cache[prior] = cache.pop(prior)
         ahead = [insert(keys[19])] if resize else []
         queue = []
         if not resize or (data['resizeHook'] and name != 'repeat'):
@@ -274,7 +279,7 @@ def verify(data, folder):
     assert index == len(catalog) and peak == data['peak']
 
 
-def capture(game, receipt, out):
+def capture(game, receipt, out, *, retain_active=False):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from playwright.sync_api import sync_playwright
     from filament_edges import PROFILES
@@ -299,7 +304,7 @@ def capture(game, receipt, out):
             assert not errors, errors
             report.update(commit=record['commit'], archiveSha256=record['sha256'],
                           serverSha256=record['serverSha256'], chrome=browser.version)
-    verify(report, out)
+    verify(report, out, retain_active=retain_active)
     changed = [r for r in report['rows'] if r['name'] in RESIZES]
     hits = sum(len(r['hits']) for r in changed)
     print(f"{hits}/72 resize hits, {len(report['catalog'])-report['limit']} evictions, "
@@ -312,7 +317,8 @@ if __name__ == '__main__':
     parser.add_argument('game', type=Path)
     parser.add_argument('out', type=Path)
     parser.add_argument('--receipt', required=True, type=Path)
+    parser.add_argument('--retain-active', action='store_true', help='Expect reuse of the equipped hand on rotation back')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Enable Python assertions')
-    capture(args.game, args.receipt, args.out)
+    capture(args.game, args.receipt, args.out, retain_active=args.retain_active)

@@ -68,7 +68,10 @@ def shots(player):
     print('origins',combat.origin.verify(launch,ROOT/'launch'))
     old=previous('launch/summary')
     assert all(launch[key]==old[key] for key in ('modes','images','mapRevision'))
-    assert launch['modules']=={**old['modules'],'loadout-view.js':read('release')['changedFiles']['loadout-view.js']}
+    modules=old['modules'].copy()
+    for name in ('loadout-view.js','assets/arda/devices/held-firearm.js'):
+        modules[name]=read('release')['changedFiles'][name]
+    assert launch['modules']==modules
     for name in ('immediate','lag'):
         data=read(name+'/summary')
         shared.proof(data,player)

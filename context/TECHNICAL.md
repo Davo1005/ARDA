@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Crossfade](../game/verification/arda-worlds/crossfade/README.md) is the current verified pair at `dbd8768a3e7d`. Use `--checkpoint crossfade` and `python -I -B game/qa/crossfade_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-dbd8768/` on the build machine. Ports 5080 and 5081 serve `.local-check/crossfade/live`. Keep the profile. Follow START-HERE on a new computer.
+[Pivot](../game/verification/arda-worlds/pivot/README.md) is the current verified pair at `f020edaab717`. Use `--checkpoint pivot` and `python -I -B game/qa/pivot_check.py --port 5081`. The build machine keeps both archives at `../ARDA-Verified-f020eda/`. The two loopback ports 5080 and 5081 serve `.local-check/pivot-final/live`. Preserve the existing profile and follow START-HERE on another computer.
+
+[Reload and scope comparisons](../game/verification/arda-worlds/pivot/index.html). On a 512 ↔ 720 change the renderer retains the active team, slot and finish at the previous size before the next insertion. Scoped frames skip the hand, so the resize handler does this too. The 21-entry cache can still evict it under pressure. Dropping a queued reload leaves an in-flight job paired with its reply. An evicted job discards its reply without allocating layer canvases. Neither readiness nor the weapon's timing depends on these canvases.
+
+[Crossfade](../game/verification/arda-worlds/crossfade/README.md) was the previous verified pair at `dbd8768a3e7d`.
 
 [Compare switches](../game/verification/arda-worlds/crossfade/index.html). The client checks the rendered canvas after each waiting or playing frame. Only a change between the two surface sizes restarts preparation. While a request is in flight, the latest equip moves to the next available position. Index zero stays paired with the current worker response. The server still determines the active weapon and readiness. Check the first frame after rotation and rapid repeated orientation changes under pressure. The cache holds at most 21 surfaces.
 

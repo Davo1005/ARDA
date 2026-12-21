@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Էկրանի շրջում և վերալիցքավորում</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#303f49;--dim:#b7c6cf;--text:#f3f7fa;--a:#ffbe83;--b:#82e2d5;--box:#14212a}
+body{margin:0;background:#0a1116;color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:clamp(14px,3vw,42px)}
+header,footer,.tools,nav,figcaption,.details{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+header,footer{color:var(--dim);font-size:.9rem;border-bottom:1px solid var(--line);padding:0 0 12px}
+header b{font-size:1.28rem;color:var(--b);letter-spacing:.2em}
+footer{margin-top:32px;border-top:1px solid var(--line);border-bottom:none;padding-top:14px}
+a{color:var(--b)}a:hover{text-decoration:none}
+h1{font-size:clamp(1.65rem,3vw,2.55rem);line-height:1.28;margin:26px 0 10px}
+p{color:var(--dim);margin:8px 0;max-width:92ch}
+.metrics,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 26px}
+.metrics div,figure{margin:0;padding:14px 16px;background:var(--box);border:1px solid var(--line);border-radius:12px}
+.metrics div{display:flex;flex-direction:column;justify-content:space-between;color:var(--dim);font-size:.91rem}
+.metrics b{font:600 clamp(1.2rem,2vw,1.65rem)/1.4 system-ui;font-variant-numeric:tabular-nums;color:var(--b)}
+.metrics span,figcaption b{color:var(--a)}
+nav{gap:5px;justify-content:flex-start}
+button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--b)}
+button[aria-pressed=true]{color:#06241f;background:var(--b);border-color:var(--b)}
+#teams button:last-child[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#271504}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+#steps{margin-top:16px}
+#steps button{font-size:.9rem;min-height:38px}
+#steps button[aria-pressed=true]{background:#283d4a;color:white;border-color:#7394a7}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+figure{padding:0;overflow:hidden;display:flex;flex-direction:column}
+figcaption,.details{padding:11px 16px}
+figure+figure b{color:var(--b)}
+figcaption span,.details small{color:var(--dim)}
+figure a{display:flex;flex-grow:1;justify-content:center;align-items:center;background:#070c10;cursor:zoom-in}
+figure a:focus-visible{outline-offset:-4px}
+img{width:100%;height:auto;display:block;object-fit:contain;max-height:50vh}
+.details{font-variant-numeric:tabular-nums;gap:6px}
+#note{font-size:.94rem;min-height:3em}
+summary{cursor:pointer;padding:12px 0;color:var(--b)}
+details{margin-top:18px;border-top:1px solid var(--line)}
+@media(max-width:760px){.pair,.metrics{grid-template-columns:1fr;gap:9px}.metrics div{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.metrics b{white-space:nowrap;font-size:1.1rem}button{font-size:.91rem;padding:7px 10px}img{max-height:49vh}.details,figcaption{padding:10px 12px}.metrics{margin:14px 0 18px}}
+.tools{margin:20px 0 14px}
+#steps button{padding:7px 13px}
+#steps button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#082426}
+#stamp{font-size:.91rem;color:var(--b)}
+.metrics{margin-bottom:8px}
+@media(max-width:600px){h1{font-size:1.5rem;margin:18px 0 8px}.metrics{margin-top:14px}.metrics div{padding:8px 10px}.tools{margin:12px 0}#steps button{padding:6px 9px}}
+</style>
+<main>
+<header><b>ARDA</b><span>Տեղական խաղ · 22 դեկտեմբերի 2026</span></header>
+<h1>Էկրանի շրջում և վերալիցքավորում</h1>
+<p>Էկրանը նախկին դիրքին վերադարձնելիս խաղը կրկին օգտագործում է զենքի, պահունակի ու ձեռքի պատրաստի պատկերները։ Ընտրիր զենքը, թիմն ու կադրը՝ երկու տարբերակները համեմատելու համար։</p>
+<div class="metrics">
+<div>Վերստեղծված պատկերների խմբեր<b><span>6</span> → 0</b></div>
+<div>Վերալիցքավորման պատկերների հարցումներ<b><span>8</span> → 2</b></div>
+<div>Ավելորդ հարցումներ<b><span>5</span> → 0</b></div>
+</div>
+<div class="tools">
+<nav id="guns" aria-label="Զենք"><button>M4A4</button><button>AWP · 3×</button></nav>
+<nav id="modes" aria-label="Չափի փոփոխություն"><button>Շրջում</button><button>Առանց շրջելու</button></nav>
+<nav id="teams" aria-label="Թիմ"><button>Cyan</button><button>Amber</button></nav>
+</div>
+<nav id="steps" aria-label="Կադր"></nav>
+<div id="shots" class="pair" aria-live="polite">
+<figure><figcaption><b>Առաջ · dbd8768</b><span></span></figcaption><a><img></a><div class="details"><strong></strong><small></small></div></figure>
+<figure><figcaption><b>Հիմա · f020eda</b><span></span></figcaption><a><img></a><div class="details"><strong></strong><small></small></div></figure>
+</div>
+<p id="stamp"></p>
+<p id="note"></p>
+<details><summary>Փորձարկման պայմանները</summary>
+<p>Առաջին երկու ցուցանիշները վերաբերում են M4A4-ին։ Երկու խաղացող վերալիցքավորման ընթացքում չորսական անգամ շրջել են էկրանը։ Վերջին ցուցանիշն առանձին ստուգումից է՝ զենքը փոխելիս և հերթում մնացած աշխատանքը չեղարկելիս։</p>
+<p>Նոր չափով առաջին կադրը դեռ կարող է դանդաղել։ Թվերը ցույց են տալիս միայն զենքի պատկերի պատրաստման և գծագրման ծախսը։ Մեկ կադրից հնարավոր չէ որոշել ամբողջ խաղի արագությունը։ Փորձերն անցկացվել են համակարգչի Chrome-ում։</p>
+</details>
+<footer><a href="README.md">Փորձարկումների արդյունքներ</a><a href="../crossfade/index.html">Վերամիացում</a><a href="../coldframe/index.html">Բոլոր 17 հրազենները</a></footer>
+</main>
+<script>
+const data=[[[[["reload-start/turn-cyan-0.webp", "M4A4", "< 0,1 մվ", "830 × 1376"], ["reload-end/turn-cyan-0.webp", "M4A4", "< 0,1 մվ", "830 × 1376"]], [["reload-start/turn-cyan-1.webp", "M4A4", "55,7 մվ", "12% · 1323 × 550"], ["reload-end/turn-cyan-1.webp", "M4A4", "85,0 մվ", "11% · 1323 × 550"]], [["reload-start/turn-cyan-2.webp", "M4A4", "55,7 մվ", "32% · 830 × 1376"], ["reload-end/turn-cyan-2.webp", "M4A4", "0,1 մվ", "32% · 830 × 1376"]], [["reload-start/turn-cyan-3.webp", "M4A4", "85,8 մվ", "49% · 1323 × 550"], ["reload-end/turn-cyan-3.webp", "M4A4", "0,1 մվ", "52% · 1323 × 550"]], [["reload-start/turn-cyan-4.webp", "M4A4", "57,2 մվ", "70% · 830 × 1376"], ["reload-end/turn-cyan-4.webp", "M4A4", "0,2 մվ", "69% · 830 × 1376"]], [["reload-start/turn-cyan-5.webp", "M4A4", "< 0,1 մվ", "830 × 1376"], ["reload-end/turn-cyan-5.webp", "M4A4", "0,1 մվ", "830 × 1376"]]], [[["reload-start/turn-amber-0.webp", "M4A4", "< 0,1 մվ", "1323 × 550"], ["reload-end/turn-amber-0.webp", "M4A4", "0,1 մվ", "1323 × 550"]], [["reload-start/turn-amber-1.webp", "M4A4", "51,1 մվ", "10% · 830 × 1376"], ["reload-end/turn-amber-1.webp", "M4A4", "70,4 մվ", "10% · 830 × 1376"]], [["reload-start/turn-amber-2.webp", "M4A4", "80,2 մվ", "31% · 1323 × 550"], ["reload-end/turn-amber-2.webp", "M4A4", "0,1 մվ", "36% · 1323 × 550"]], [["reload-start/turn-amber-3.webp", "M4A4", "57,8 մվ", "51% · 830 × 1376"], ["reload-end/turn-amber-3.webp", "M4A4", "0,1 մվ", "52% · 830 × 1376"]], [["reload-start/turn-amber-4.webp", "M4A4", "95,0 մվ", "68% · 1323 × 550"], ["reload-end/turn-amber-4.webp", "M4A4", "< 0,1 մվ", "69% · 1323 × 550"]], [["reload-start/turn-amber-5.webp", "M4A4", "< 0,1 մվ", "1323 × 550"], ["reload-end/turn-amber-5.webp", "M4A4", "0,1 մվ", "1323 × 550"]]], [[["reload-start/steady-cyan-0.webp", "M4A4", "0,1 մվ", "830 × 1376"], ["reload-end/steady-cyan-0.webp", "M4A4", "0,1 մվ", "830 × 1376"]], [["reload-start/steady-cyan-1.webp", "M4A4", "0,1 մվ", "12% · 824 × 1376"], ["reload-end/steady-cyan-1.webp", "M4A4", "0,1 մվ", "10% · 824 × 1376"]], [["reload-start/steady-cyan-2.webp", "M4A4", "0,1 մվ", "33% · 830 × 1376"], ["reload-end/steady-cyan-2.webp", "M4A4", "0,1 մվ", "37% · 830 × 1376"]], [["reload-start/steady-cyan-3.webp", "M4A4", "0,1 մվ", "49% · 824 × 1376"], ["reload-end/steady-cyan-3.webp", "M4A4", "0,1 մվ", "52% · 824 × 1376"]], [["reload-start/steady-cyan-4.webp", "M4A4", "< 0,1 մվ", "69% · 830 × 1376"], ["reload-end/steady-cyan-4.webp", "M4A4", "< 0,1 մվ", "74% · 830 × 1376"]], [["reload-start/steady-cyan-5.webp", "M4A4", "< 0,1 մվ", "830 × 1376"], ["reload-end/steady-cyan-5.webp", "M4A4", "< 0,1 մվ", "830 × 1376"]]], [[["reload-start/steady-amber-0.webp", "M4A4", "< 0,1 մվ", "1323 × 550"], ["reload-end/steady-amber-0.webp", "M4A4", "< 0,1 մվ", "1323 × 550"]], [["reload-start/steady-amber-1.webp", "M4A4", "0,1 մվ", "12% · 1317 × 550"], ["reload-end/steady-amber-1.webp", "M4A4", "0,1 մվ", "16% · 1317 × 550"]], [["reload-start/steady-amber-2.webp", "M4A4", "0,1 մվ", "29% · 1323 × 550"], ["reload-end/steady-amber-2.webp", "M4A4", "0,1 մվ", "29% · 1323 × 550"]], [["reload-start/steady-amber-3.webp", "M4A4", "0,2 մվ", "50% · 1317 × 550"], ["reload-end/steady-amber-3.webp", "M4A4", "0,1 մվ", "49% · 1317 × 550"]], [["reload-start/steady-amber-4.webp", "M4A4", "< 0,1 մվ", "67% · 1323 × 550"], ["reload-end/steady-amber-4.webp", "M4A4", "< 0,1 մվ", "74% · 1323 × 550"]], [["reload-start/steady-amber-5.webp", "M4A4", "< 0,1 մվ", "1323 × 550"], ["reload-end/steady-amber-5.webp", "M4A4", "0,1 մվ", "1323 × 550"]]]], [[[["scope-start/cyan-rotate-initial.webp", "AWP", "0,3 մվ", "5/10 · 1249 × 550"], ["scope-end/cyan-rotate-initial.webp", "AWP", "0,1 մվ", "5/10 · 1249 × 550"]], [["scope-start/cyan-rotate-reloading.webp", "AWP", "3×", "4/10 · 830 × 1296"], ["scope-end/cyan-rotate-reloading.webp", "AWP", "3×", "4/10 · 830 × 1296"]], [["scope-start/cyan-rotate-released.webp", "AWP", "0,2 մվ", "4/10 · 830 × 1296"], ["scope-end/cyan-rotate-released.webp", "AWP", "0,1 մվ", "4/10 · 830 × 1296"]], [["scope-start/cyan-rotate-fresh.webp", "AWP", "19,4 մվ", "5/9 · 830 × 1296"], ["scope-end/cyan-rotate-fresh.webp", "AWP", "< 0,1 մվ", "5/9 · 830 × 1296"]]], [[["scope-start/amber-rotate-initial.webp", "AWP", "0,1 մվ", "5/10 · 1249 × 550"], ["scope-end/amber-rotate-initial.webp", "AWP", "0,3 մվ", "5/10 · 1249 × 550"]], [["scope-start/amber-rotate-reloading.webp", "AWP", "3×", "4/10 · 830 × 1296"], ["scope-end/amber-rotate-reloading.webp", "AWP", "3×", "4/10 · 830 × 1296"]], [["scope-start/amber-rotate-released.webp", "AWP", "0,1 մվ", "4/10 · 830 × 1296"], ["scope-end/amber-rotate-released.webp", "AWP", "0,1 մվ", "4/10 · 830 × 1296"]], [["scope-start/amber-rotate-fresh.webp", "AWP", "28,3 մվ", "5/9 · 830 × 1296"], ["scope-end/amber-rotate-fresh.webp", "AWP", "< 0,1 մվ", "5/9 · 830 × 1296"]]], [[["scope-start/cyan-control-initial.webp", "AWP", "0,1 մվ", "5/10 · 1249 × 550"], ["scope-end/cyan-control-initial.webp", "AWP", "0,2 մվ", "5/10 · 1249 × 550"]], [["scope-start/cyan-control-reloading.webp", "AWP", "3×", "4/10 · 1249 × 550"], ["scope-end/cyan-control-reloading.webp", "AWP", "3×", "4/10 · 1249 × 550"]], [["scope-start/cyan-control-released.webp", "AWP", "< 0,1 մվ", "4/10 · 1249 × 550"], ["scope-end/cyan-control-released.webp", "AWP", "0,1 մվ", "4/10 · 1249 × 550"]], [["scope-start/cyan-control-fresh.webp", "AWP", "0,1 մվ", "5/9 · 1249 × 550"], ["scope-end/cyan-control-fresh.webp", "AWP", "0,1 մվ", "5/9 · 1249 × 550"]]], [[["scope-start/amber-control-initial.webp", "AWP", "< 0,1 մվ", "5/10 · 1249 × 550"], ["scope-end/amber-control-initial.webp", "AWP", "0,2 մվ", "5/10 · 1249 × 550"]], [["scope-start/amber-control-reloading.webp", "AWP", "3×", "4/10 · 1249 × 550"], ["scope-end/amber-control-reloading.webp", "AWP", "3×", "4/10 · 1249 × 550"]], [["scope-start/amber-control-released.webp", "AWP", "0,2 մվ", "4/10 · 1249 × 550"], ["scope-end/amber-control-released.webp", "AWP", "0,1 մվ", "4/10 · 1249 × 550"]], [["scope-start/amber-control-fresh.webp", "AWP", "0,2 մվ", "5/9 · 1249 × 550"], ["scope-end/amber-control-fresh.webp", "AWP", "< 0,1 մվ", "5/9 · 1249 × 550"]]]]];
+const names=[['Սկիզբ','1','2','3','4','Կրակոց'],['Սկիզբ','3× նշանոց','Փակում','Նոր կրակոցից առաջ']];
+let team=1,gun=0,mode=0,step=2;
+const get=id=>document.getElementById(id);
+function pressed(id,index){
+ Array.from(get(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+}
+function show(){
+ pressed('guns',gun);pressed('teams',team);pressed('steps',step);pressed('modes',mode);
+ const shots=data[gun][mode*2+team][step];
+ document.querySelectorAll('figure').forEach((figure,i)=>{
+  const [path,gunName,time,label]=shots[i];
+  const img=figure.querySelector('img');
+  figure.querySelector('span').textContent=gunName;
+  figure.querySelector('strong').textContent=time;
+  figure.querySelector('small').textContent=label;
+  img.alt=(i?'Հիմա':'Առաջ')+' · '+gunName+' · '+names[gun][step]+' · '+(team?'Amber':'Cyan');
+  img.src=path;
+  figure.querySelector('a').href=path;
+ });
+ get('stamp').textContent=gun?'Առաջին կրակոցից հետո՝ 4/10, վերալիցքավորումից հետո՝ 5/9, հաջորդ կրակոցից հետո՝ 4/9։':'Երկու կրակոցից հետո՝ 10/24, վերալիցքավորումից հետո՝ 12/22, հաջորդ կրակոցից հետո՝ 11/22։';
+ get('note').textContent=gun?(mode?'Այս փորձի ընթացքում էկրանի չափը մնացել է նույնը։':'Էկրանը շրջել ենք նաև բաց նշանոցով։ 3× տեսքում զենքն ու ձեռքը թաքնված են։'):(mode?'Փոխվել է պատուհանի լայնությունը միայն 6 պիքսելով։':'1-ին կադրը նոր չափով առաջին պատկերն է։ 2–4 կադրերում խաղացողը վերադարձել է արդեն օգտագործված չափի։ Տարբեր խաղերում պահունակի դիրքը կարող է մի փոքր տարբերվել։');
+}
+function select(i){
+ gun=i;step=2;
+ get('steps').replaceChildren(...names[i].map((name,j)=>{
+  const b=document.createElement('button');b.textContent=name;b.onclick=()=>{step=j;show()};return b;
+ }));
+ show();
+}
+Array.from(get('teams').children).forEach((b,i)=>b.onclick=()=>{team=i;show()});
+Array.from(get('modes').children).forEach((b,i)=>b.onclick=()=>{mode=i;show()});
+Array.from(get('guns').children).forEach((b,i)=>b.onclick=()=>select(i));
+select(0);
+</script>
+</html>
