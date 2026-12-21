@@ -187,10 +187,10 @@ export function connectLoadout(canvas, equip, resume, bindTouchAction) {
     if (changedMode || wasPlaying !== playing || !lastPlayer || lastPlayer.id !== player?.id ||
         lastPlayer.spawnSequence !== player?.spawnSequence) {
       showOptions(!playing && !fixedWeapon);
-    } else if (playing && expanded && !touchSelection) {
-      // Focusing a touch-opened rack releases the pad. Let the player finish
-      // selecting even if sprint momentum moves them in the next snapshots.
-      // Refocusing the canvas still closes the rack immediately.
+    } else if (playing && expanded && !touchSelection && !group.contains(document.activeElement)) {
+      // The rack takes focus and releases movement before the player stops.
+      // Keep the focused choices open through leftover sprint snapshots.
+      // Returning focus to the canvas still closes the rack immediately.
       // Recoil can outlast the fire cooldown. Even the frame where
       // feedback reaches zero still includes the last bit of push.
       const recoil = player.feedback > 0 || lastPlayer.feedback > 0 ||
