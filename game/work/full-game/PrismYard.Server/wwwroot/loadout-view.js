@@ -1,7 +1,7 @@
 import { supportHandForSlot } from "./long-hand-pose.js";
 import { heldBlade } from "./assets/arda/devices/held-blade.js";
 import { isAcceptedLongUse } from "./long-emitter-feedback.js";
-import { heldFirearm, supportForGrip } from "./assets/arda/devices/held-firearm.js";
+import { clearQueuedReload, heldFirearm, supportForGrip } from "./assets/arda/devices/held-firearm.js";
 import { defaultWeaponSlot, isFirearm, knifeSlot, playableTiles } from "./assets/loadout/ui/device-tiles.js";
 import { getAvatarModel } from './avatar-model.js';
 import { devicePoseForPlayer, selectedProp, skinForPlayerDevice } from './loadout-model.js';
@@ -68,8 +68,20 @@ function drawHeldFaces(ctx, polygons, left, top, scale) {
 const handScale=unit=>unit<400 ? 512 : 720;
 const handKey=(scale,team,slot,skin)=>[scale,team,slot,skin].join("/");
 
+function retainHand(key) {
+  const sprite=handSprites.get(key);
+  if (!sprite) return false;
+  handSprites.delete(key);
+  handSprites.set(key,sprite);
+  return true;
+}
+
 function cacheHand(key,sprite) {
-  if (handSprites.size>=playableTiles.length) handSprites.delete(handSprites.keys().next().value);
+  if (handSprites.size>=playableTiles.length) {
+    const oldest=handSprites.keys().next().value;
+    handSprites.get(oldest).retireReload?.();
+    handSprites.delete(oldest);
+  }
   handSprites.set(key,sprite);
 }
 
@@ -293,6 +305,7 @@ export class HeldDeviceView {
   prepareLoadout(player,canvas,skipActive,gunGameSlots) {
     if (!player || !canvas.clientWidth || !canvas.clientHeight) {
       this.#loadoutScale=null;
+      clearQueuedReload();
       return this.#prepare([]);
     }
     const width=Math.min(1440,canvas.clientWidth);
@@ -308,12 +321,7 @@ export class HeldDeviceView {
       // Protect matching surfaces from FIFO eviction when teams or scales
       // change and the worker fills the rest of this loadout.
       const key=handKey(scale,team,slot,skin);
-      if (handSprites.has(key)) {
-        const sprite=handSprites.get(key);
-        handSprites.delete(key);
-        handSprites.set(key,sprite);
-        continue;
-      }
+      if (retainHand(key)) continue;
       if (skipActive && slot===player.activeSlot) continue;
       queue.push({slot,team,scale,skin});
     }
@@ -360,12 +368,15 @@ export class HeldDeviceView {
   observe(player,now) {
     this.#pendingLaunch = null;
     if (!player) {
+      if (this.#last) clearQueuedReload();
       this.#last = null;
       return 0;
     }
     const last = this.#last;
     const authoritativeLong = isFirearm(player.activeSlot) && 'lastLongUse' in player;
     const reset = !last || last.id !== player.id || last.spawnSequence !== player.spawnSequence;
+    // A scoped weapon can skip the foreground draw entirely.
+    if (reset || last.activeSlot!==player.activeSlot) clearQueuedReload();
     this.#carry.observe(player,reset ? null : last,now);
     const ammo = player.longAmmo, previousAmmo = last?.longAmmo;
     const sameReload = !reset && ammo?.reloading && previousAmmo?.reloading &&
@@ -430,10 +441,16 @@ export class HeldDeviceView {
     const pose = devicePoseForPlayer(player, this.#reducedMotion.matches ? 0 : Date.now());
     const {width,height} = ctx.canvas;
     const unit = Math.min(width*.48,height*.76);
+    // Protect the previous size before this draw can evict it. A quick
+    // rotation back can reuse both the hand and its split reload layers.
+    if (this.#loadoutScale && handScale(unit)!==this.#loadoutScale) {
+      retainHand(handKey(this.#loadoutScale,player.team,player.activeSlot,skinForPlayerDevice(player)));
+    }
     const sprite = heldSprite(player, pose, directLight, unit);
     if (!sprite) return;
     const {surface,scale,left,top} = sprite;
-    if (!this.#reducedMotion.matches) sprite.prepareReload?.();
+    if (sprite.prepareReload && !this.#reducedMotion.matches) sprite.prepareReload();
+    else clearQueuedReload();
     const age = Math.max(0,(now-this.#pulsedAt)/350);
     const kick = authoritativeLong ? longMotion :
       age < 1 ? Math.sin(age*Math.PI)*(1-age) : 0;

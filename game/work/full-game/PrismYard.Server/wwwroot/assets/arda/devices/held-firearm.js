@@ -15,6 +15,18 @@ function surfaceFor({width,height,pixels}) {
 // Only the current weapon and the latest swap need work. A late reply
 // belongs to the sprite that requested it, never to the current hand.
 let worker, active, next, disabled=false;
+// Keep the in-flight position occupied until the worker replies, without
+// retaining an evicted sprite or allocating canvases for its reply.
+const discarded={accept() {}};
+
+export function clearQueuedReload() {
+  next=null;
+}
+
+function retire(job) {
+  if (active===job) active=discarded;
+  if (next===job) next=null;
+}
 function stopWorker() {
   worker?.terminate();
   worker=active=next=null;
@@ -22,7 +34,8 @@ function stopWorker() {
 }
 
 function prepare(job) {
-  if (disabled || job.ready()) return;
+  if (disabled) return;
+  if (job.ready()) return clearQueuedReload();
   if (active) {
     next=active===job ? null : job;
     return;
@@ -80,6 +93,7 @@ export function heldFirearm(tool,slot,team,scale=720,prepared) {
       }
     };
     sprite.prepareReload=()=>prepare(job);
+    sprite.retireReload=()=>retire(job);
     // An immediate reload or a missing worker still draws the correct
     // pose in this frame. A later worker reply cannot overwrite it.
     sprite.reloadLayers=()=>layers ?? job.accept(reloadImages(tool,inputs));
