@@ -1510,6 +1510,15 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Echofoil · 21 December 2026
+
+| Ticket | Result |
+|---|---|
+| SKY-SURVEY | [24 before and after pairs](../../game/verification/arda-worlds/echofoil/index.html) show individually drawn machines from existing stops. Kept all 72 atlas poses. Refreshed 22 current plates. |
+| STORY-FIFTH | [528 fifth choices](../../game/verification/arda-worlds/echofoil/story/outcomes.json) from all 256 fourth paths. Of the fifth panels, 286 were new on that route and 28 repeated the immediately preceding clue and choices. Marks identify 251 recent actions on 231 panels. Nine wrapped labels needed more room. |
+| ROSEVAULT-DRAWS | [Matched submissions](../../game/verification/arda-worlds/echofoil/render/rosevault.json) after waiting for eight materials. A controlled load order reproduced the 16-call difference. The old loading order was never recorded. |
+| GLAZE-CALLBACK | [Hidden preview](../../game/verification/arda-worlds/echofoil/render/glaze.json) moved out of the open Explore panel's first draw. The preview can still take time after closing. |
+
 ## Turnleaf · 21 December 2026
 
 **DEPTH-ROTATION** passed [3,596 paired checks](../../game/verification/arda-worlds/turnleaf/touch/README.md) across the 124 third panels. At 480 and 511 px, 496 closed and 496 open views now fit. R3 repeated those screens and separated the atlas from movement controls under simulated cutouts. Water tug and Clinic dock also passed the [narrow display checks](../../game/verification/arda-worlds/turnleaf/README.md#narrow-controls).
@@ -2065,9 +2074,9 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| STORY-FIFTH | Exploration · Scenario · QA | Start with Cloudbell's zero-pressure repeats. Use the [fourth decisions](../../game/verification/arda-worlds/turnleaf/story/outcomes.json) to check 528 fifth actions, including 312 from new panels. Compare log numbering, object state, focus and returns after retries on touch and keyboard. |
-| ROSEVAULT-DRAWS | Rendering · QA | Investigate the [641 and 657 draw counts](../../game/verification/arda-worlds/turnleaf/checks/README.md) in paired runs with matching pictures. Record camera and visible submissions in repeated foreground visits, separating scene changes from scheduling. |
-| GLAZE-CALLBACK | Rendering · QA | Record main-thread work between scene readiness and drawing in the [long Canvas visits](../../game/verification/arda-worlds/kilnrest/README.md#entry-timing). Compare visibility, lobby animation and foreground scheduling. Avoid caching stale layouts. |
+| COIL-OVERPASS | Environment · Gameplay | At the [Coil Market rail bridge](../../game/verification/arda-worlds/echofoil/sky/23-after.webp), help people read the courier route under the parcel scanner. Use the existing bridge face and the couriers’ folded-paper language. Check the narrow strip of sky on short screens, near and far silhouettes, moving players from both sides, and the train sightline. Keep all existing cover and gameplay. |
+| GLAZE-RETURN | Rendering · QA | Profile the first [lobby draw after closing](../../game/verification/arda-worlds/echofoil/render/glaze.json) in Glaze Circuit. Check an immediate reopen, resizing and changing worlds. Reduce its cost without reusing a stale view or reintroducing a hidden draw. |
+| STORY-RETRIES | Exploration · Scenario | From the [fifth decisions](../../game/verification/arda-worlds/echofoil/story/outcomes.json) follow the 28 immediate repeats and all 19 replay endings through the six-entry history boundary. Verify marks expire by step, branch and destination. Check changes of pressure, the two timed arrivals and controls at 559 and 560 CSS pixels. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
 | BREAKWATER-TUG-DEVICE | Exploration · QA | Extend the [private interruption trial](../../game/verification/arda-worlds/rivetmark/walk/README.md) to another direction key, rotation and app switching. Repeat on real hardware when available. Retain 272 choices, lens reversals, manual heading and movement. |
 | SALT-RADIO-FRAME | Exploration · QA | Try an eye near 1.06 m only in the magnified story frame. Check all three bands, the two stamped crystals, the patch, all three needles, the first step and zoom transitions across the screen sizes. Keep [the signed atlas views](../../game/verification/arda-worlds/copperband/plates.json) and survey controls fixed. |

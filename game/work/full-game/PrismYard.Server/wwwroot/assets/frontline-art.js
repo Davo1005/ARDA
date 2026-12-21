@@ -1,3 +1,4 @@
+import {surveyCraft} from "./survey-craft.js";
 import {instrumentFaces} from "./machine-panels.js";
 import {enamelPlate} from "./crew-marks.js";
 import {kilnTrolley} from "./kiln-trolley.js";
@@ -1042,25 +1043,7 @@ export function gradeSky(ctx,width,horizon,profile,yaw,focal) {
   wash.addColorStop(1,profile.hazeColor+"5a");
   ctx.fillStyle=wash;
   ctx.fillRect(0,0,width,horizon);
-  // High, silent survey craft. Never draw aircraft over a character or sightline.
-  const dir=profile.frequency*.14-yaw;
-  if(Math.cos(dir)<.63)return;
-  const x=width*.5+Math.tan(dir)*focal,y=horizon*.27;
-  ctx.save();
-  ctx.translate(x,y);
-  const size=focal/530;
-  ctx.scale(size,size);
-  ctx.globalAlpha=.68;
-  ctx.fillStyle="#3b4a57";
-  for(const [dx,dy,r] of [[0,0,1],[-69,17,.37],[73,-6,.54]]){
-    ctx.beginPath();
-    for(const [a,b] of [[-32,-3],[-9,1],[0,-2],[9,1],[29,-4],[22,1],[0,5],[-24,1]])
-      ctx.lineTo(dx+a*r,dy+b*r);
-    ctx.fill();
-    ctx.fillStyle=profile.glow;ctx.fillRect(dx-3*r,dy+2*r,6*r,1.5*r);
-    ctx.fillStyle="#3b4a57";
-  }
-  ctx.restore();
+  surveyCraft(ctx,width,horizon,profile,yaw,focal);
 }
 
 // The service hologram goes through the normal depth buffer. Keep it below

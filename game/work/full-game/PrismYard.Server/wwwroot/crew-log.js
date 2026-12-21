@@ -177,6 +177,32 @@ function illustration(world) {
   return svg;
 }
 
+// Use the source step and branch, never the caption alone. Two readings can
+// have the same label but move the needle to different levels.
+function decisionAt(progress) {
+  if (progress?.storyStep == null) return null;
+  const branch = progress.atHall ? "hall" : progress.onTrail ? "trail" : "story";
+  return branch + "/" + progress.storyStep;
+}
+
+export function markRecentChoice(button, progress, choice) {
+  const here = decisionAt(progress);
+  const entries = progress?.log;
+  const last = here && choice && entries?.findLast(entry =>
+    entry.from === here && entry.action === choice.label && entry.to === choice.step);
+  if (!last) {
+    delete button.dataset.tried;
+    button.removeAttribute("title");
+    button.removeAttribute("aria-description");
+    return;
+  }
+  const stop = last === entries.at(-1) ? progress.departure.destination.name : last.title;
+  const note = "Tried here on choice " + last.number + " → " + stop;
+  button.dataset.tried = last.number;
+  button.title = note;
+  button.setAttribute("aria-description", note);
+}
+
 // The route belongs to this visit, like the camera. Keep six decisions, even on long retries.
 export function nextLog(progress, choice, destination) {
   const entries = progress?.log ?? [];
@@ -185,6 +211,8 @@ export function nextLog(progress, choice, destination) {
   if (recent.length) recent[recent.length - 1] = {...recent.at(-1), title: progress.departure.destination.name};
   return [...recent, {
     number: (entries.at(-1)?.number ?? 0) + 1,
+    from: decisionAt(progress),
+    to: choice.step,
     action: choice.label ?? destination.name,
     title: destination.name
   }];

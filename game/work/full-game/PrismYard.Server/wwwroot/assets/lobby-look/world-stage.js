@@ -39,6 +39,21 @@ if (stage && explore && dock) {
   let previewRequest;
   let arena;
   let renderFrame;
+  // Collapse resize, outfit and first-paint requests behind Explore. A new
+  // selection clears the pending frame even if its layout is still loading.
+  const panel = document.getElementById("inspect-panel");
+  let queued = false;
+  panel?.addEventListener("close", () => {
+    if (!panel.open && queued) renderFrame?.();
+  });
+
+  function previewFailed() {
+    renderFrame = null;
+    queued = false;
+    thumbnail.hidden = true;
+    status.textContent = "World preview unavailable.";
+  }
+
   const defaultPose = { x: 0, z: -5, yaw: Math.PI };
 
   async function showPreview() {
@@ -53,6 +68,7 @@ if (stage && explore && dock) {
     if (worldKey === selectedKey) return;
     selectedKey = worldKey;
     previewRequest?.abort();
+    queued = false;
     renderFrame = null;
     thumbnail.hidden = true;
     status.textContent = "";
@@ -74,15 +90,21 @@ if (stage && explore && dock) {
       const pose = (arena.scene?.frontline && approaches[worldKey]) ?? lobbyLandmarkPose(layout.mapId) ?? arena.scene?.scenicView ?? defaultPose;
       const camera = { id: "lobby-camera", ...pose, y: walkSurfaceHeight(layout.walkSurfaces, pose.x, pose.z) ?? 0 };
       renderFrame = () => {
-        arena.render(camera, [], camera.yaw, performance.now(), false);
+        if (panel?.open) {
+          queued = true;
+          return;
+        }
+        queued = false;
+        thumbnail.hidden = false;
+        try {
+          arena.render(camera, [], camera.yaw, performance.now(), false);
+        } catch {
+          previewFailed();
+        }
       };
-      thumbnail.hidden = false;
       renderFrame();
     } catch {
-      if (!request.signal.aborted) {
-        thumbnail.hidden = true;
-        status.textContent = "World preview unavailable.";
-      }
+      if (!request.signal.aborted) previewFailed();
     }
   }
   new MutationObserver(showPreview).observe(explore, {

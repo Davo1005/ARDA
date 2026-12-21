@@ -1,0 +1,115 @@
+[
+  {
+    "id": "068-0-0",
+    "source": "068-0",
+    "index": 0,
+    "world": "cloudbell-conservatory",
+    "name": "Cloudbell Conservatory",
+    "slug": "cloudbell-conservatory",
+    "branch": "thread",
+    "launch": "Pump air",
+    "answers": [
+      "Pump",
+      "Pump",
+      "Pump",
+      "Pump"
+    ],
+    "sequence": [
+      "Pump air",
+      "Pump",
+      "Pump",
+      "Pump",
+      "Pump"
+    ],
+    "stage": 5,
+    "clue": "Pressure 4/5 · Above the mark. Bleed air to lower it.",
+    "choices": [
+      "Pump",
+      "Lock",
+      "Bleed"
+    ],
+    "matches": [],
+    "outcome": "new",
+    "ending": false,
+    "before": "before-pump.jpg",
+    "after": "after-pump.jpg"
+  },
+  {
+    "id": "074-1-1",
+    "source": "074-1",
+    "index": 1,
+    "world": "cloudbell-conservatory",
+    "name": "Cloudbell Conservatory",
+    "slug": "cloudbell-conservatory",
+    "branch": "thread",
+    "launch": "Pump air",
+    "answers": [
+      "Lock",
+      "Lock",
+      "Lock",
+      "Lock"
+    ],
+    "sequence": [
+      "Pump air",
+      "Lock",
+      "Lock",
+      "Lock",
+      "Lock"
+    ],
+    "stage": 5,
+    "clue": "Loose catch · The AI clamp snapped shut. Give the bellows more air.",
+    "choices": [
+      "Pump",
+      "Lock",
+      "Bleed"
+    ],
+    "matches": [
+      2,
+      3,
+      4
+    ],
+    "outcome": "repeat",
+    "ending": false,
+    "before": "before-lock.jpg",
+    "after": "after-lock.jpg"
+  },
+  {
+    "id": "078-2-2",
+    "source": "078-2",
+    "index": 2,
+    "world": "cloudbell-conservatory",
+    "name": "Cloudbell Conservatory",
+    "slug": "cloudbell-conservatory",
+    "branch": "thread",
+    "launch": "Pump air",
+    "answers": [
+      "Bleed",
+      "Bleed",
+      "Bleed",
+      "Bleed"
+    ],
+    "sequence": [
+      "Pump air",
+      "Bleed",
+      "Bleed",
+      "Bleed",
+      "Bleed"
+    ],
+    "stage": 5,
+    "clue": "Pressure 0/5 · Below the mark. Pump to raise the needle.",
+    "choices": [
+      "Pump",
+      "Lock",
+      "Bleed"
+    ],
+    "matches": [
+      2,
+      3,
+      4
+    ],
+    "outcome": "repeat",
+    "ending": false,
+    "before": "before-bleed.jpg",
+    "after": "after-bleed.jpg"
+  }
+]

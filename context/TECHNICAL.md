@@ -27,9 +27,19 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Echofoil checks · 21 December 2026
+
+The current local package is `.local-check/echofoil-r3`. Follow [START-HERE](START-HERE.md) on a different computer. The new checkout needs no local publication folder. Use [the offline and live checks](../game/verification/arda-worlds/echofoil/README.md#starting-elsewhere).
+
+The comparison starts at Turnleaf `b92f578`. All 24 visuals have new revisions. [The atlas](../game/verification/arda-worlds/echofoil/atlas.json) keeps the original historical photographs and records Turnleaf and Echofoil revisions in each sector. The old `then` images predate Turnleaf. Use the new [sky pairs](../game/verification/arda-worlds/echofoil/sky/sightings.json) to isolate this release. The shared sky pass paints the craft before buildings and players. Paths are constructed on demand and reused.
+
+Keep both browser tabs at the same material readiness before comparing draw counts. A decoded duplicate image can precede the renderer's onload callback. The Rosevault test records that callback. In the controlled Canvas trial the median interval from activation to the callback after the first draw fell from 389.35 to 219.75 ms. The deferred preview took 180.65 ms on return. Ordinary repeat visits went from 81.55 to 94.20 ms. Measure first entry, scene draw and return separately. [Results](../game/verification/arda-worlds/echofoil/render/README.md) cover foreground Chrome on this computer.
+
+The second and third Echofoil packages share the same server assembly, map revisions and JavaScript. Only the stylesheet, compressed copies and static endpoint manifest differ. Narrow touch controls with a tried mark use the corner below 560 CSS pixels. [The game checks](../game/verification/arda-worlds/echofoil/checks/README.md) and [story cases](../game/verification/arda-worlds/echofoil/story/README.md) detail the repeated runs.
+
 ### Turnleaf checks · 21 December 2026
 
-The current local package is `.local-check/turnleaf-r3`. Follow [START-HERE](START-HERE.md) to launch a clean copy and run `python -I -B game/qa/turnleaf_smoke.py --url http://127.0.0.1:5081`. The standard-library check can run offline without the URL. [The fresh build](../game/verification/arda-worlds/turnleaf/portable.json) used 1,322 staged files. Ports 5080 and 5081 each served 1,148 verified assets.
+The Turnleaf package was `.local-check/turnleaf-r3`. Follow [START-HERE](START-HERE.md) to launch a clean copy and run `python -I -B game/qa/turnleaf_smoke.py --url http://127.0.0.1:5081`. The standard-library check can run offline without the URL. [The fresh build](../game/verification/arda-worlds/turnleaf/portable.json) used 1,322 staged files. Ports 5080 and 5081 each served 1,148 verified assets.
 
 The only runtime files are `client.js`, `crew-log.js` and `yard.css`. The log stores a bounded list on the active tour and draws each local print when the journal is visible. Both filters and atlas navigation use existing visit state. [Story evidence](../game/verification/arda-worlds/turnleaf/story/README.md) covers all 256 fourth actions in two renderers. [Touch evidence](../game/verification/arda-worlds/turnleaf/touch/README.md) covers the 124 third screens and R3 retests. The [dock test](../game/qa/turnleaf_dock.py) samples every width from 511 through 560 px at 320 px high. The skiff camera intentionally crops the outer edge of its canvas.
 

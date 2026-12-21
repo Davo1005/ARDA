@@ -237,6 +237,33 @@ dialog dd{margin:0;font-size:14px}
 .story-actions { display: flex; gap: 6px; }
 .story-actions:not(:has(button:not([hidden]))) { display: none; }
 .story-actions button { border-color: var(--cyan); color: var(--cyan); }
+/* A small tick below the label keeps the original hit area and line breaks. */
+.story-actions button[data-tried] {
+  position: relative;
+  border-color: #ffc681;
+  color: #ffd296;
+  background: #352b29;
+}
+.story-actions button[data-tried]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 8px;
+  height: 4px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateX(-50%) rotate(-45deg);
+  pointer-events: none;
+}
+/* Two-line touch labels like “Check loop” need the centre of the last line. */
+@media (pointer: coarse) and (max-width: 559px) {
+  .story-actions button[data-tried]::after {
+    left: auto;
+    right: 4px;
+    transform: rotate(-45deg);
+  }
+}
 .story-actions button:is(:focus-visible,:active) { color: var(--bg); background: var(--cyan); }
 .inspect-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .inspect-destination { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; min-width: 0; margin-right: auto; }

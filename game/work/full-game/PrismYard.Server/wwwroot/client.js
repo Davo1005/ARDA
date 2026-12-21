@@ -89,7 +89,7 @@ let modeChoices=[];
 const modeName=mode=>modeChoices.find(choice=>choice.key===mode)?.name??(mode==="classic"?"Classic":mode);
 import {sectors} from "./assets/sector-profiles.js";
 import {showSectorBrief} from "./sector-brief.js";
-import {connectCrewLog, nextLog} from "./crew-log.js";
+import {connectCrewLog, markRecentChoice, nextLog} from "./crew-log.js";
 import {eyeHeight} from "./movement-stance.js";
 import {coverView,crewView,districtView,frontlineStops,machineLog,platformViews,returnCrossing,fieldStory,storyOptions,waymarkStory,breaklineStory,gullwingStory,wickglassStory,kitewireStory,scallopStory,afterrainStory,wellmarkStory,skiffStory,paperMothStory,moonwakeStory,bellowsStory} from "./frontline-tour.js";
 import cityCatalog from "./assets/cities.json" with {type:"json"};
@@ -330,6 +330,7 @@ function focusInspectionAfterTravel() {
 
 function clearVisitPlaces() {
   showCrewLog(null,null);
+  for(const button of storyButtons)markRecentChoice(button, null);
   inspectionPanel.removeAttribute("data-entrance");
   inspectionPanel.removeAttribute("data-atlas-arrival");
   inspectionPanel.removeAttribute("data-story-opening");
@@ -555,6 +556,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       storyButtons.forEach((button,index)=>{
         button.hidden=!options[index];
         button.textContent=options[index]?.label??"";
+        markRecentChoice(button, progress, options[index]);
       });
       districtVisit.hidden=!district || !progress || followingStory;
       districtVisit.textContent=progress?.departure ? "Back to route" : "District view";

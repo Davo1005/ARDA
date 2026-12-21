@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Երկնքի դիտակետեր</title>
+<link rel="stylesheet" href="echofoil.css">
+<header>
+  <strong>ARDA <span>/</span> ECHOFOIL</strong>
+  <a href="README.md">Ստուգումներ ↗</a>
+</header>
+<main>
+  <section id="chooser">
+    <p class="tag">Երկնքի դիտակետեր</p>
+    <div class="row">
+      <button id="back" aria-label="Նախորդ վայրը">←</button>
+      <select id="place" aria-label="Վայր"></select>
+      <button id="forward" aria-label="Հաջորդ վայրը">→</button>
+    </div>
+    <div id="grid"></div>
+    <div class="count"><span id="issue"></span> <span id="role"></span></div>
+    <h1 id="name"></h1>
+    <p id="note"></p>
+  </section>
+  <section class="viewer">
+    <nav aria-label="Ընտրիր տեսքը">
+      <button data-tab="1">Երկինք</button><button data-tab="0">Պատմություն</button><button data-tab="2">Փորձեր</button>
+    </nav>
+    <div id="play" hidden>
+      <div class="photo"><img id="shot" alt=""></div>
+      <p id="caption"></p>
+      <div class="row">
+        <select id="route" aria-label="Պատմության սկիզբ"></select>
+        <button id="reset">Նորից</button>
+      </div>
+      <ol id="steps"></ol>
+      <div id="options"></div>
+      <div id="result" aria-live="polite"></div>
+    </div>
+    <div id="album">
+      <div class="row legend">
+        <b id="craft" lang="en"></b><a id="launch">Խաղալ ↗</a>
+      </div>
+      <div id="lens">
+        <img id="new" alt="">
+        <img id="old" alt="">
+        <span id="line"></span>
+      </div>
+      <div class="row" id="lens-controls">
+        <button id="prior">Մինչև</button>
+        <input type="range" min="0" max="100" value="0" id="range" aria-label="Հին տեսքի բաժինը">
+        <button id="now">Հետո</button>
+      </div>
+      <div id="direction"><b id="site" lang="en"></b><p id="directions" lang="en"></p></div>
+      <p class="hint">Շարժիր սահիչը՝ նույն դիտակետից հին ու նոր տեսքերը համեմատելու համար։ Խաղի հղումն աշխատում է տեղական սերվերը միացնելուց հետո։</p>
+    </div>
+    <div id="comparison" hidden>
+      <select id="example" aria-label="Լուսանկարված փորձ"></select>
+      <div class="row" id="modes">
+        <button data-mode="before">Մինչև</button>
+        <button data-mode="both">Երկուսը</button>
+        <button data-mode="after">Հետո</button>
+      </div>
+      <figure id="left"><figcaption>Մինչև</figcaption><img id="before" alt=""></figure>
+      <figure id="right"><figcaption>Հետո</figcaption><img id="after" alt=""></figure>
+      <p class="hint">Ոսկեգույն նշանն օգնում է հիշել, թե ընթացիկ պատմության վերջին վեց քայլերից որում ես այստեղ արդեն փորձել այդ պատասխանը։</p>
+    </div>
+  </section>
+</main>
+<footer>24 վայր · 35 պատմություն · 528 ճանապարհ դեպի հինգերորդ քայլը</footer>
+<script src="book.js"></script>
+<script src="echofoil.js"></script>
+</html>

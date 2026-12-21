@@ -50,7 +50,7 @@ internal sealed record ArenaVersion(string MapId, string MapRevision)
         var assetPaths = GetVisualAssetPaths(webRoot, worldKey, mapData is not null);
         if (includesFrontline)
         {
-            assetPaths.UnionWith(["assets/frontlines.json", "assets/frontline-art.js", "assets/crew-marks.js",
+            assetPaths.UnionWith(["assets/frontlines.json", "assets/frontline-art.js", "assets/survey-craft.js", "assets/crew-marks.js",
                 "assets/machine-panels.js", "assets/sector-profiles.js"]);
             if (worldKey is "depot" or "kestrel-cableway" or "cape-town")
             {
