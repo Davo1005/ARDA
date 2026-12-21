@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Քայլուղիներ</title>
+<link rel="stylesheet" href="gatefold.css">
+<header>
+  <strong>ARDA <i>/</i> GATEFOLD</strong>
+  <nav aria-label="Դիտակետեր">
+    <button data-set="0">Քայլուղի</button>
+    <button data-set="1">Հեռախոս</button>
+    <button data-set="2">Համակարգիչ</button>
+  </nav>
+</header>
+<main>
+  <aside>
+    <div class="meta"><span id="series"></span><output id="number"></output></div>
+    <h1 id="title"></h1>
+    <div class="strip">
+      <button id="prev" aria-label="Նախորդ տեսարանը">←</button>
+      <select aria-label="Ընտրել տեսարանը" id="frames"></select>
+      <button id="next" aria-label="Հաջորդ տեսարանը">→</button>
+    </div>
+    <div id="sectors" role="group" aria-label="Ընտրիր վայրի նշանը"></div>
+    <div class="measure">
+      <small>Հերթապահների հաղորդումը</small>
+      <p id="note"></p>
+    </div>
+  </aside>
+  <section id="walk" aria-label="Քայլուղի">
+    <div id="stops">
+      <button data-stop="0">Առաջին կետը</button>
+      <button data-stop="1">Պատսպարան</button>
+      <button data-stop="2">Մյուս կողմը</button>
+    </div>
+    <div id="deck">
+      <div id="map">
+        <svg viewBox="0 0 440 320" id="plan" aria-label="Խոչընդոտներն ու երթուղին" role="img">
+          <g id="walls" fill="#314854" stroke="#53717b" stroke-width="1.2"></g>
+          <path id="path" fill="none" stroke="#e1efec" stroke-width="3.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+          <path id="track" fill="none" stroke="#ffbd72" stroke-width="4" stroke-linecap="round"/>
+          <circle id="start" r="7" fill="#121f28" stroke="#ffbd72" stroke-width="3"/>
+          <path id="target" fill="#88dbe5" stroke="#14212a" stroke-width="2" d="M0 -11L11 0L0 11L-11 0Z"/>
+          <path id="marker" fill="#ffbd72" stroke="#211509" stroke-width="1.4" d="M0 -14L10 10L0 6L-10 10Z"/>
+        </svg>
+        <span>↑ N</span>
+      </div>
+      <div id="detail">
+        <img id="view" width="960" height="540" alt="">
+        <h2 id="place"></h2>
+        <p id="description"></p>
+      </div>
+    </div>
+    <div class="metric"><label for="distance">Անցած ճանապարհը</label><output id="reading"></output></div>
+    <input type="range" id="distance" min="0" value="0" max="1000">
+    <div class="metric">
+      <button id="home">Սկիզբ</button>
+      <b id="heading"></b>
+      <button id="end">Վերջ</button>
+    </div>
+  </section>
+  <section id="comparison" aria-label="Նախկին ու նոր տեսարանները" hidden>
+    <div id="controls">
+      <button data-mode="before">Մինչև</button>
+      <button data-mode="both">Երկուսը</button>
+      <button data-mode="after">Հետո</button>
+    </div>
+    <div id="pictures">
+      <figure><figcaption>01　 Մինչև</figcaption><img id="before" alt=""></figure>
+      <figure><figcaption>02　 Հետո</figcaption><img id="after" alt=""></figure>
+    </div>
+  </section>
+</main>
+<footer>ARDA &nbsp; / &nbsp; 72 քայլուղի · 48 զույգ պատկեր <a href="README.md">Ստուգման արդյունքները ↗</a></footer>
+<script src="scenes.js"></script>
+<script src="gatefold.js"></script>
+</html>

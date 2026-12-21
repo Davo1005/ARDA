@@ -655,7 +655,7 @@ dialog dd{margin:0;font-size:14px}
 
 /* A journal and a message still leave two rows for actions below a large clue. */
 @media (pointer: coarse) and (orientation: portrait) and (min-width: 320px) and (max-width: 360px) and (max-height: 650px) {
-  #inspect-panel[open]:not(.expanded-view):has(#inspect-district:not([hidden])):has(#inspect-reverse[hidden]):has(#field-journal:not([hidden])) {
+  #inspect-panel[open]:not(.expanded-view):is([data-entrance]:has(#inspect-arrival[hidden]),:has(#inspect-district:not([hidden])):has(#inspect-reverse[hidden])):has(#field-journal:not([hidden])) {
     & .inspect-toolbar {
       display: grid;
       grid-template-columns: 48px minmax(0,1fr) minmax(0,1fr) 74px;
@@ -933,7 +933,7 @@ dialog dd{margin:0;font-size:14px}
    journal can scroll independently of the image and movement controls. */
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 400px) and (width < 700px) and (max-height: 440px) {
   #inspect-panel[open]:is([data-jar-frame],:where([data-tug]:has(#field-journal:not([hidden]))),
-      [data-atlas-arrival],:where(:has(#inspect-district:not([hidden]))),:where(:has(#inspect-repair[data-stage]))):not(.expanded-view):has(#station-walk[hidden]) {
+      [data-atlas-arrival],:where([data-entrance]:has(#inspect-arrival[hidden]),:has(#inspect-district:not([hidden]))),:where(:has(#inspect-repair[data-stage]))):not(.expanded-view):has(#station-walk[hidden]) {
     width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
     margin: 0; border-radius: 0;
     padding: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right))
@@ -1249,7 +1249,7 @@ dialog dd{margin:0;font-size:14px}
   }
 }
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 512px) and (max-height: 440px) {
-  #inspect-panel[open]:is([data-atlas-arrival],:where(:has(#inspect-district:not([hidden])))):not(.expanded-view):has(#station-walk[hidden]) {
+  #inspect-panel[open]:is([data-atlas-arrival],:where([data-entrance]:has(#inspect-arrival[hidden]),:has(#inspect-district:not([hidden])))):not(.expanded-view):has(#station-walk[hidden]) {
     width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
     margin: 0; border-radius: 0;
     padding: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right))
@@ -1260,8 +1260,8 @@ dialog dd{margin:0;font-size:14px}
       & .journal-header label { min-width: 0; gap: 3px; font-size: 12px; }
       & #journal-filter { min-width: 0; max-width: 108px; }
       & #journal-atlas-open::before { display: none; }
-      & #journal-pin-status { font-size: 13px; }
-      & #journal-latest { row-gap: 3px; }
+      & #journal-pin-status { font-size: 13px; line-height: 1.1; }
+      & #journal-latest { row-gap: 2px; }
     }
     & .inspect-toolbar { display: flex; gap: 3px; margin-bottom: 4px; padding: 0; }
     & .inspect-toolbar > button {
@@ -1343,7 +1343,7 @@ dialog dd{margin:0;font-size:14px}
 }
 /* Show the atlas and filter before the collection instructions on short phones. */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 440px) {
-  #inspect-panel[open]:not(.expanded-view):has(#inspect-district:not([hidden])):has(#station-walk[hidden]) {
+  #inspect-panel[open]:not(.expanded-view):is([data-entrance]:has(#inspect-arrival[hidden]),:has(#inspect-district:not([hidden]))):has(#station-walk[hidden]) {
     & .journal-header { gap: 4px; }
     & #journal-instruction { order: 1; }
     & #journal-atlas-open { padding: 2px 5px; font-size: 12px; }
@@ -1354,7 +1354,7 @@ dialog dd{margin:0;font-size:14px}
 }
 /* Leave room for the camera below the keyboard controls on short screens. */
 @media (pointer: fine) and (max-height: 680px) {
-  #inspect-panel[open]:not(.expanded-view):has(#inspect-district:not([hidden])):has(#station-walk[hidden]) {
+  #inspect-panel[open]:not(.expanded-view):is([data-entrance]:has(#inspect-arrival[hidden]),:has(#inspect-district:not([hidden]))):has(#station-walk[hidden]) {
     & .inspect-toolbar { gap: 5px; margin-bottom: 5px; padding-bottom: 5px; }
     & .inspect-toolbar > button { padding-inline: 7px; }
     & .inspect-destination { flex: 1 0 100%; flex-wrap: nowrap; gap: 10px; }
@@ -1365,10 +1365,10 @@ dialog dd{margin:0;font-size:14px}
   }
 }
 
-/* Keep the controls beside the subject in wide, short outpost views.
+/* Keep controls beside the subject at the entrance and outposts.
    When the journal opens its list replaces the left panel. */
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 560px) and (min-height: 310px) and (max-height: 440px) {
-  #inspect-panel[open]:not(.expanded-view):has(#inspect-district:not([hidden])):has(#inspect-reverse[hidden]):has(#station-walk[hidden]):has(#field-journal[hidden]) {
+  #inspect-panel[open]:not(.expanded-view):is([data-entrance]:has(#inspect-arrival[hidden]),:has(#inspect-district:not([hidden])):has(#inspect-reverse[hidden])):has(#station-walk[hidden]):has(#field-journal[hidden]) {
     display: grid;
     grid-template-columns: clamp(244px,44%,332px) minmax(0,1fr);
     grid-template-rows: auto auto minmax(64px,1fr) auto auto;
@@ -1394,7 +1394,7 @@ dialog dd{margin:0;font-size:14px}
       font-size: 13px; line-height: 1.2;
     }
     & .inspect-toolbar > button { grid-column: span 3; padding: 2px; }
-    &:has(#inspect-crew[hidden]):has(#inspect-machine[hidden]):has(#inspect-platform[hidden])
+    &:not([data-entrance]):has(#inspect-crew[hidden]):has(#inspect-machine[hidden]):has(#inspect-platform[hidden])
       :is(#inspect-scenic,#inspect-frontline,#inspect-district) { grid-column: span 4; }
     & #inspect-place { grid-column: 1 / span 8; }
     & #station-walk-toggle, & #inspect-side-place, & #inspect-close { grid-column: span 4; }
@@ -1404,6 +1404,22 @@ dialog dd{margin:0;font-size:14px}
       & #inspect-magnify { grid-column: 1 / span 4; }
       & #inspect-postcard, & #journal-toggle { grid-column: span 4; }
       & #inspect-close, & #journal-city-return { grid-column: span 6; }
+    }
+    &[data-entrance] {
+      & #inspect-scenic, & #inspect-frontline { grid-column: span 4; }
+      & .story-actions { grid-column: span 4; gap: 3px; }
+      & .story-actions button { flex: 1; min-height: 44px; min-width: 44px; padding: 2px; font-size: 12px; line-height: 1.12; white-space: normal; }
+      &:has(.story-actions button:not([hidden]) ~ button:not([hidden])) {
+        & #inspect-scenic, & #inspect-frontline { grid-column: span 6; }
+        & .story-actions { grid-column: 1 / -1; }
+      }
+      /* Let the local crew introduce the sector, outside the saved picture. */
+      & .inspect-destination { grid-template-columns: 40px minmax(0,1fr) auto; align-items: center; }
+      & #inspect-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      & #inspect-brief, & #inspect-brief div { display: contents; color: var(--signal); }
+      & #inspect-brief svg { width: 40px; height: 40px; }
+      & #inspect-brief strong { font: clamp(14px,2.45vw,18px)/1.12 var(--display); overflow-wrap: anywhere; }
+      & #inspect-brief span { grid-row: 2; grid-column: 1 / -1; color: var(--paper); font-size: 13px; line-height: 1.2; }
     }
     & #journal-status { grid-area: 1 / 2; }
     & #postcard-status { grid-area: 2 / 2; }
@@ -1422,5 +1438,32 @@ dialog dd{margin:0;font-size:14px}
 @media (pointer: coarse) and (orientation: portrait) and (min-width: 521px) {
   #inspect-panel[open]:not(.expanded-view):has(#inspect-district:not([hidden])) {
     & #journal-filter, & #field-journal button { min-width: 44px; min-height: 44px; }
+  }
+}
+
+@media (pointer: coarse) {
+  #inspect-panel.expanded-view[data-entrance] #inspect-postcard { min-height: 44px; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 560px) and (max-height: 440px) {
+  #inspect-panel[open][data-entrance]:not(.expanded-view):has(#inspect-arrival[hidden]):has(#field-journal:not([hidden])):has(#station-walk[hidden]) {
+    padding-top: max(5px, env(safe-area-inset-top, 0px) + 2px);
+  }
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  #inspect-panel[open][data-entrance]:not(.expanded-view):has(#station-walk[hidden]):has(#inspect-arrival[hidden]) {
+    padding-top: max(8px, env(safe-area-inset-top, 0px) - 7px);
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px) - 12px);
+    & #journal-filter, & #field-journal button, & .inspect-toolbar button { min-height: 44px; min-width: 44px; }
+    & #journal-atlas-open { padding-inline: 5px; font-size: 12px; }
+    @media (max-width: 360px) and (max-height: 650px) {
+      &:has(#field-journal:not([hidden])) {
+        & .inspect-toolbar { padding-bottom: 2px; margin-bottom: 2px; }
+        & .inspect-destination { flex-wrap: nowrap; }
+        & #inspect-title { font-size: 17px; }
+        & #inspect-hint, & #inspect-touch { margin-top: 2px; }
+        & #field-journal { margin-bottom: 0; }
+      }
+    }
   }
 }

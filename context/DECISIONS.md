@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Gatefold · 21 December 2026
+
+The CO accepted ENTRY-ROTATION and FROSTWHEEL-ENTRY with the CTO after exploration, art and QA checked the actual start positions. Shift only the two cameras that intersected collision bounds. The Frostwheel aid station and the Rime Ferry canal stay in place. Preserve the other 22 entry poses, scripted paths and team starts. On short touch screens, reuse each sector’s existing crew sign beside the entrance image. The [walking guide](../game/verification/arda-worlds/gatefold/index.html) traces three optional footpaths per sector using the game camera.
+
+The next task belongs to exploration and QA. [The Opal Viaduct experiment](../game/verification/arda-worlds/gatefold/README.md#next-story-stops) runs inside a test page. Check every affected story state, including journal and branch returns, before shipping the story layout.
+
 ### Wayfinder · 21 December 2026
 
 The CO accepted the three tour stops after the exploration, art and QA checks. The [matched pictures](../game/verification/arda-worlds/wayfinder/index.html) show the camera beside the controls. Changing filters now starts at the top. This keeps a removed photo from pushing the next list out of reach. Preserve the original framing coordinates, routes and direction of travel. The 24 shelter questions belong to the offline guide and use the existing human and machine stories.

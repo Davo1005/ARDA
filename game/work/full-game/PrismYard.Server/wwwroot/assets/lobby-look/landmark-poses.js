@@ -4,7 +4,9 @@ const poses = new Map([
   ["prism-yard-gyumri", { x: 8, z: -8.15, yaw: 0 }],
   ["prism-yard-tokyo", { x: -2, z: -12, yaw: 0.15 }],
   ["prism-yard-rio-de-janeiro", { x: 2, z: -12, yaw: 0.53 }],
-  ["prism-yard-montreal", { x: -10.5, z: -14, yaw: 0.7188299996216245 }],
+  // Start clear of the aid station and on the quay beside the canal.
+  ["prism-yard-montreal", { x: -8.15, z: -15.3, yaw: 0.56 }],
+  ["prism-yard-stockholm", { x: 6.5, z: -4, yaw: 3.13 }],
   ["prism-yard-seoul", { x: -3.5, z: -23, yaw: 0 }],
   ["prism-yard-marrakesh", { x: -7.8, z: -25.6, yaw: 0.0634 }],
   ["prism-yard-rain-gardens", { x: -20, z: -3, yaw: Math.PI / 2 }],
