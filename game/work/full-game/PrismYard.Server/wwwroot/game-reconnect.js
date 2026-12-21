@@ -148,6 +148,14 @@ export function initGameReconnect({button, status, join, storage}) {
       render();
     },
     disconnected,
+    cancelPending() {
+      if (!pending) return false;
+      const attempt = pending;
+      pending = null;
+      attempt.abort();
+      render("Return cancelled. Select Return to game to try again.");
+      return true;
+    },
     confirmBan,
     clearBan() {
       if (!banConfirmed) return;

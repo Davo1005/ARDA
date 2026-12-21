@@ -1313,6 +1313,17 @@ let socket=null, identity=null, snapshot=null, connecting=false;
 let joinVersion=0, joinSelection=null;
 const returnButton=element("reconnect-game");
 const reconnect=initGameReconnect({button:returnButton,status:element("reconnect-status"),join:openRoom});
+const cancelReturn=document.createElement("button");
+cancelReturn.id="cancel-return";
+cancelReturn.type="button";
+cancelReturn.className="dark-button";
+cancelReturn.textContent="Cancel return";
+cancelReturn.hidden=true;
+returnButton.after(cancelReturn);
+cancelReturn.addEventListener("click",()=>{
+  // Only the preflight can be cancelled locally. Leave room owns an established socket.
+  if(!socket && joinSelection?.resumeProof && reconnect.cancelPending())leaveRoom("",returnButton);
+});
 arena.heldDevice.prepareEntry(reconnect.handHint);
 let yaw=0,lastFrame=0,lastInput="",lastSent=0,lastPulse=-Infinity,frameId=0;
 const refreshMovementMs=160, pauseInputMs=500;
@@ -1342,7 +1353,10 @@ function setBusy(value) {
   if(!returnButton.hidden)returnButton.disabled=value;
   element("inspect-lobby").disabled=value||!worldField.value;
   const join=element("join");
-  if(!value)element("leave-loading").hidden=true;
+  if(!value){
+    element("leave-loading").hidden=true;
+    cancelReturn.hidden=true;
+  }
   nameField.readOnly=roomField.readOnly=value;
   for(const control of [worldField,sizeField,outfits,previewPicker,element("new-code")])control.disabled=value;
   worldField.disabled=value||!worldField.value;
@@ -2583,9 +2597,11 @@ form.addEventListener("submit",event=>{
   roomField.value=room.toUpperCase();
   void openRoom({name,room:roomField.value,world:worldField.value,mode:hostConfig?.mode??creationMode,teamSize:Number(sizeField.value),modelId:selectedModel()});
 });
-async function readPlayProfile(){
+async function readPlayProfile(signal){
   let session;
-  try{session=await readJson("/api/identity/me");}
+  const deadline=AbortSignal.timeout(8000);
+  const request=signal && AbortSignal.any ? AbortSignal.any([signal,deadline]) : deadline;
+  try{session=await readJson("/api/identity/me",request);}
   catch(error){if(error.status===401)return null;throw error;}
   if(session?.authenticated===true && session.verified===true && session.status==="verified" &&
     typeof session.profileId==="string" && session.profileId.length)return session.profileId;
@@ -2631,7 +2647,10 @@ async function openRoom(selection,signal){
   nameField.value=selection.name;
   roomField.value=selection.room;
   setBusy(true);showError("");
-  if(selection.resumeProof)joinLabel.textContent="Returning to "+selection.room+"…";
+  if(selection.resumeProof){
+    joinLabel.textContent="Returning to "+selection.room+"…";
+    cancelReturn.hidden=false;
+  }
   if(banJoinCheck && !selection.resumeProof){
     clearTimeout(admissionTimer);
     joinLabel.textContent="Checking your room access…";
@@ -2668,7 +2687,7 @@ async function openRoom(selection,signal){
   }
   joinLabel.textContent="Checking your account…";
   let playProfileId;
-  try{playProfileId=await readPlayProfile();}
+  try{playProfileId=await readPlayProfile(signal);}
   catch{
     if(attempt!==joinVersion||signal?.aborted)return;
     // Returning can fail before a socket exists. Release the pending
@@ -2729,6 +2748,7 @@ async function openRoom(selection,signal){
     return;
   }
   try{
+    cancelReturn.hidden=true;
     const url=new URL(selection.room?"/ws/"+encodeURIComponent(selection.room):"/ws/queue/join",location.href);
     url.protocol=location.protocol==="https:"?"wss:":"ws:";
     url.searchParams.set("name",selection.name);
