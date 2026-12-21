@@ -169,6 +169,8 @@ export function connectLoadout(canvas, equip, resume, bindTouchAction) {
   group.addEventListener('keydown', shortcut);
   canvas.addEventListener('wheel', event => {
     if (!playing || fixedWeapon || event.ctrlKey || !event.deltaY) return;
+    // Hovering the canvas while controls are released is still page scrolling.
+    if (document.activeElement !== canvas && !panel.contains(document.activeElement)) return;
     event.preventDefault();
     const now = performance.now();
     if (now - lastWheel < 180) return;
