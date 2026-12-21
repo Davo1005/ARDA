@@ -127,8 +127,9 @@ def join(browser,url,room,alias,errors):
     skip(page)
     expect(page.locator('#world')).to_have_value(WORLD)
     page.locator('#player-name').fill(alias)
-    page.locator('#room-code').fill(room)
+    # A guest inherits the size once the lookup hides this selector.
     page.locator('#team-size').select_option('1')
+    page.locator('#room-code').fill(room)
     page.locator('#join').tap()
     if alias=='Cloud':
         expect(page.locator('#inspect-waiting')).to_be_visible()

@@ -20,7 +20,20 @@ LANDSCAPE=PORTRAIT[::-1]
 # OBSERVE reads real camera projection and canvas paths. These listeners only
 # count native input, never send game commands or change the camera.
 INPUT="""()=>{
-  qa.actions=[];qa.blur=0;
+  qa.actions=[];qa.scopeTaps=[];qa.scopeEquips=[];qa.blur=0;
+  const send=WebSocket.prototype.send;
+  WebSocket.prototype.send=function(raw){
+    const command=JSON.parse(raw);
+    if(command.type==='equip')qa.scopeEquips.push(command.slot);
+    return send.call(this,raw);
+  };
+  addEventListener('pointerup',e=>{
+    const b=e.target.closest('button');
+    const id=b?.dataset.slot||b?.id;
+    if(!id || e.pointerType!=='touch')return;
+    if(!e.isTrusted)throw Error('untrusted touch');
+    qa.scopeTaps.push(id);
+  },true);
   qa.drags=[];
   const target=document.querySelector('#arena-view');
   let start;
@@ -97,6 +110,8 @@ def swipe(page,peer,session,scoped,replication):
     cy=round(box['y']+box['height']/2)
     assert page.evaluate("""([x,y])=>[-42,0,42].every(dx=>
         document.elementFromPoint(x+dx,y)?.id==='arena-view')""",[cx,cy])
+    # A busy renderer can deliver the first snapshot before the first frame.
+    page.wait_for_function('Number.isFinite(optic.last?.yaw)')
     start=page.evaluate('optic.last.yaw')
     seen=peer.evaluate('qa.peer.yaw')
     scroll=page.evaluate('scrollY')
@@ -161,7 +176,12 @@ def exercise(browser,url,out,record,reference,side):
           return e.contains(document.elementFromPoint(x,y))?[x,y]:null;
         }""",id)
         assert pt,(team,id,'blocked tap')
+        was_scoped=actor.locator('#stage[data-scoped]').count()>0
         actor.touchscreen.tap(*pt)
+        if id=='touch-scope':
+            # The game waits 80 ms when a swipe suppresses Chrome’s click.
+            actor.wait_for_function("old=>document.querySelector('#stage').hasAttribute('data-scoped')!==old",
+                                    arg=was_scoped,timeout=600)
 
     def equipped(slot):
         tap('loadout-toggle')
@@ -266,13 +286,20 @@ def exercise(browser,url,out,record,reference,side):
     expect(actor.locator('#match')).to_be_hidden()
     assert not actor.locator('#stage[data-scoped]').count() and not actor.locator('#touch-scope').is_visible()
     actions=actor.evaluate('qa.actions')
-    assert actions.count('use-device')==actions.count('reload-device')==actions.count('leave')==1
-    assert actions.count('touch-scope')==(0 if reference else 5)
-    assert actions.count('loadout-toggle')==3 and actions.count('27')==2 and actions.count('19')==1
+    taps=actor.evaluate('qa.scopeTaps')
+    equips=actor.evaluate('qa.scopeEquips')
+    assert equips==[27,19,27]
+    assert taps.count('use-device')==taps.count('reload-device')==taps.count('leave')==1
+    assert taps.count('touch-scope')==(0 if reference else 5)
+    assert taps.count('loadout-toggle')==3 and taps.count('27')==2 and taps.count('19')==1
+    # A compatibility click is optional for touch controls. Each real tap
+    # must have exactly one observed effect above and at most one click.
+    assert actions.count('leave')==1
+    assert all(actions.count(key)<=taps.count(key) for key in actions)
     assert actor.evaluate('qa.welcomes===1&&!qa.pressed.size') and not errors
     for p in pages:
         p.context.close()
-    return dict(team=team,steps=steps,images=photos,actions=actions,ammo=[initial,spent,final],
+    return dict(team=team,steps=steps,images=photos,actions=actions,taps=taps,equips=equips,ammo=[initial,spent,final],
                 scopedAfterFire=shot_scope,swipes=drags,peerErrorRad=errors_rad,
                 observerCues=['pulse','long-reload-complete'],sameSeat=True,sameRound=True,leftUnscoped=True)
 

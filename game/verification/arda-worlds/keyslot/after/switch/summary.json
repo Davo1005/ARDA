@@ -1,0 +1,1255 @@
+{
+  "commit": "a4dd1a9ae992b049e1000357d1ce92a5a1e5e7ff",
+  "archiveSha256": "b8ce2348b763dc03f733f0b8c6de4af7f12f895c0de0f639e2c7b64c25c994ca",
+  "chrome": "159.0.8154.110",
+  "rows": [
+    {
+      "label": "cyan-return",
+      "states": {
+        "start": {
+          "team": "cyan",
+          "slot": 19,
+          "equip": 0,
+          "spawn": 2,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "M4A4",
+          "reload": "Reload · 12/12 +24 · Auto · steady",
+          "hint": "Ready"
+        },
+        "pistol": {
+          "team": "cyan",
+          "slot": 23,
+          "equip": 1,
+          "spawn": 2,
+          "ammo": [
+            7,
+            16,
+            1
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "automatic": {
+          "team": "cyan",
+          "slot": 24,
+          "equip": 2,
+          "spawn": 2,
+          "ammo": [
+            17,
+            36,
+            2
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 17/18 +36 · Auto · steady",
+          "hint": "Ready"
+        },
+        "swapped": {
+          "team": "cyan",
+          "slot": 24,
+          "equip": 4,
+          "spawn": 2,
+          "ammo": [
+            16,
+            36,
+            3
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 16/18 +36 · Auto · steady",
+          "hint": "Ready"
+        },
+        "fresh": {
+          "team": "cyan",
+          "slot": 24,
+          "equip": 4,
+          "spawn": 2,
+          "ammo": [
+            18,
+            33,
+            4
+          ],
+          "started": 1,
+          "completed": 1,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 18/18 +33 · Auto · steady",
+          "hint": "Ready"
+        },
+        "respawn": {
+          "team": "cyan",
+          "slot": 19,
+          "equip": 0,
+          "spawn": 3,
+          "ammo": [
+            12,
+            24,
+            4
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "M4A4",
+          "reload": "Reload · 12/12 +24 · Auto · steady",
+          "hint": "Ready"
+        }
+      },
+      "images": {
+        "cyan-return-automatic.png": "07524a4e01d479296850f32eeaa7ba241197546e5b8138ff6509b63db554f8c5",
+        "cyan-return-swapped.png": "9cc4af6de03057b549ddc3057168ad73e2ca9305af6bd783149757b2dc124108",
+        "cyan-return-fresh.png": "66e14f700a44db944a084fe03a6fde4d3eec10783be4141d99e98cfa1d981f93"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 1,
+            "seenSlot": 23,
+            "seenSpawn": 2,
+            "seenEquip": 1,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 4,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": true,
+            "ms": 268
+          },
+          {
+            "type": "reload",
+            "slot": 24,
+            "equip": 4,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": true,
+            "ms": 291
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 4,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 4,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 1054
+          },
+          {
+            "type": "reload",
+            "slot": 24,
+            "equip": 4,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 4,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 1255
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            23,
+            1
+          ],
+          [
+            "pulse",
+            24,
+            2
+          ],
+          [
+            "pulse",
+            24,
+            3
+          ],
+          [
+            "pulse",
+            24,
+            4
+          ],
+          [
+            "long-reload-complete",
+            24,
+            4
+          ]
+        ],
+        "delayMs": 434,
+        "packets": 11
+      },
+      "sameCues": true,
+      "wrongShot": 0,
+      "wrongReload": 0
+    },
+    {
+      "label": "amber-return",
+      "states": {
+        "start": {
+          "team": "amber",
+          "slot": 19,
+          "equip": 0,
+          "spawn": 1,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "M4A4",
+          "reload": "Reload · 12/12 +24 · Auto · steady",
+          "hint": "Ready"
+        },
+        "pistol": {
+          "team": "amber",
+          "slot": 23,
+          "equip": 1,
+          "spawn": 1,
+          "ammo": [
+            7,
+            16,
+            1
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "automatic": {
+          "team": "amber",
+          "slot": 24,
+          "equip": 2,
+          "spawn": 1,
+          "ammo": [
+            17,
+            36,
+            2
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 17/18 +36 · Auto · steady",
+          "hint": "Fired"
+        },
+        "swapped": {
+          "team": "amber",
+          "slot": 24,
+          "equip": 4,
+          "spawn": 1,
+          "ammo": [
+            16,
+            36,
+            3
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 16/18 +36 · Auto · steady",
+          "hint": "Ready"
+        },
+        "fresh": {
+          "team": "amber",
+          "slot": 24,
+          "equip": 4,
+          "spawn": 1,
+          "ammo": [
+            18,
+            33,
+            4
+          ],
+          "started": 1,
+          "completed": 1,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 18/18 +33 · Auto · steady",
+          "hint": "Ready"
+        },
+        "respawn": {
+          "team": "amber",
+          "slot": 19,
+          "equip": 0,
+          "spawn": 2,
+          "ammo": [
+            12,
+            24,
+            4
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "M4A4",
+          "reload": "Reload · 12/12 +24 · Auto · steady",
+          "hint": "Ready"
+        }
+      },
+      "images": {
+        "amber-return-automatic.png": "007259b736bb7fb7e0d963816183b7cb0f161abd8403f0971cdf24552001154f",
+        "amber-return-swapped.png": "1c8c39c5efed21fd7e315a6c020c03e639a045bf2ddbaeca6efae11699610946",
+        "amber-return-fresh.png": "f34315cdfbb28462109117a0b54a7d4c796cadb82039bb89bc0fe6c04b41970f"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 1,
+            "seenSlot": 23,
+            "seenSpawn": 1,
+            "seenEquip": 1,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 4,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": true,
+            "ms": 265
+          },
+          {
+            "type": "reload",
+            "slot": 24,
+            "equip": 4,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": true,
+            "ms": 289
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 4,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 4,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 1016
+          },
+          {
+            "type": "reload",
+            "slot": 24,
+            "equip": 4,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 4,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 1213
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            23,
+            1
+          ],
+          [
+            "pulse",
+            24,
+            2
+          ],
+          [
+            "pulse",
+            24,
+            3
+          ],
+          [
+            "pulse",
+            24,
+            4
+          ],
+          [
+            "long-reload-complete",
+            24,
+            4
+          ]
+        ],
+        "delayMs": 427,
+        "packets": 11
+      },
+      "sameCues": true,
+      "wrongShot": 0,
+      "wrongReload": 0
+    },
+    {
+      "label": "cyan-single",
+      "states": {
+        "start": {
+          "team": "cyan",
+          "slot": 19,
+          "equip": 0,
+          "spawn": 2,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "M4A4",
+          "reload": "Reload · 12/12 +24 · Auto · steady",
+          "hint": "Ready"
+        },
+        "pistol": {
+          "team": "cyan",
+          "slot": 23,
+          "equip": 1,
+          "spawn": 2,
+          "ammo": [
+            7,
+            16,
+            1
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "automatic": {
+          "team": "cyan",
+          "slot": 24,
+          "equip": 2,
+          "spawn": 2,
+          "ammo": [
+            17,
+            36,
+            2
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 17/18 +36 · Auto · steady",
+          "hint": "Fired"
+        },
+        "swapped": {
+          "team": "cyan",
+          "slot": 23,
+          "equip": 3,
+          "spawn": 2,
+          "ammo": [
+            7,
+            16,
+            3
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "fresh": {
+          "team": "cyan",
+          "slot": 23,
+          "equip": 3,
+          "spawn": 2,
+          "ammo": [
+            8,
+            14,
+            4
+          ],
+          "started": 1,
+          "completed": 1,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 8/8 +14 · Single · steady",
+          "hint": "Ready"
+        }
+      },
+      "images": {
+        "cyan-single-automatic.png": "3f78ebaf3a0313b3c9e1f1a2f3885ab5a96ce57819e682e124ebe6ca3f1d61ab",
+        "cyan-single-swapped.png": "00309ad82d44c037d69b7676ae610a1079879fcc823630055172dae9de43fcc2",
+        "cyan-single-fresh.png": "89d6ea888478ee8491669a92704c7b11bbd2750234e457db6a892a931757ffbb"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 1,
+            "seenSlot": 23,
+            "seenSpawn": 2,
+            "seenEquip": 1,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": true,
+            "ms": 277
+          },
+          {
+            "type": "reload",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": true,
+            "ms": 295
+          },
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 23,
+            "seenSpawn": 2,
+            "seenEquip": 3,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 920
+          },
+          {
+            "type": "reload",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 23,
+            "seenSpawn": 2,
+            "seenEquip": 3,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 1371
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            23,
+            1
+          ],
+          [
+            "pulse",
+            24,
+            2
+          ],
+          [
+            "pulse",
+            24,
+            3
+          ],
+          [
+            "pulse",
+            23,
+            4
+          ],
+          [
+            "long-reload-complete",
+            23,
+            4
+          ]
+        ],
+        "delayMs": 432,
+        "packets": 10
+      },
+      "sameCues": true,
+      "wrongShot": 0,
+      "wrongReload": 0
+    },
+    {
+      "label": "amber-single",
+      "states": {
+        "start": {
+          "team": "amber",
+          "slot": 19,
+          "equip": 0,
+          "spawn": 1,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "M4A4",
+          "reload": "Reload · 12/12 +24 · Auto · steady",
+          "hint": "Ready"
+        },
+        "pistol": {
+          "team": "amber",
+          "slot": 23,
+          "equip": 1,
+          "spawn": 1,
+          "ammo": [
+            7,
+            16,
+            1
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "automatic": {
+          "team": "amber",
+          "slot": 24,
+          "equip": 2,
+          "spawn": 1,
+          "ammo": [
+            17,
+            36,
+            2
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 17/18 +36 · Auto · steady",
+          "hint": "Ready"
+        },
+        "swapped": {
+          "team": "amber",
+          "slot": 23,
+          "equip": 3,
+          "spawn": 1,
+          "ammo": [
+            7,
+            16,
+            3
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "fresh": {
+          "team": "amber",
+          "slot": 23,
+          "equip": 3,
+          "spawn": 1,
+          "ammo": [
+            8,
+            14,
+            4
+          ],
+          "started": 1,
+          "completed": 1,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 8/8 +14 · Single · steady",
+          "hint": "Ready"
+        }
+      },
+      "images": {
+        "amber-single-automatic.png": "f3ff36f6a3b6c59832be5f2c20e8881e5a341071c676e32dc9aa1393761afdb0",
+        "amber-single-swapped.png": "a917da606175b86f555d13ae5e05251c339523bc35ced6f0299c53e9aad3d15a",
+        "amber-single-fresh.png": "c7c87ab4c4747a293ab61160c4604aecfd45f1ef83dcf3c4a9534c3ea25f0b5a"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 1,
+            "seenSlot": 23,
+            "seenSpawn": 1,
+            "seenEquip": 1,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": true,
+            "ms": 225
+          },
+          {
+            "type": "reload",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": true,
+            "ms": 228
+          },
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 23,
+            "seenSpawn": 1,
+            "seenEquip": 3,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 778
+          },
+          {
+            "type": "reload",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 23,
+            "seenSpawn": 1,
+            "seenEquip": 3,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 1236
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            23,
+            1
+          ],
+          [
+            "pulse",
+            24,
+            2
+          ],
+          [
+            "pulse",
+            24,
+            3
+          ],
+          [
+            "pulse",
+            23,
+            4
+          ],
+          [
+            "long-reload-complete",
+            23,
+            4
+          ]
+        ],
+        "delayMs": 427,
+        "packets": 9
+      },
+      "sameCues": true,
+      "wrongShot": 0,
+      "wrongReload": 0
+    },
+    {
+      "label": "cyan-live",
+      "states": {
+        "start": {
+          "team": "cyan",
+          "slot": 19,
+          "equip": 0,
+          "spawn": 2,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "M4A4",
+          "reload": "Reload · 12/12 +24 · Auto · steady",
+          "hint": "Ready"
+        },
+        "pistol": {
+          "team": "cyan",
+          "slot": 23,
+          "equip": 1,
+          "spawn": 2,
+          "ammo": [
+            7,
+            16,
+            1
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "automatic": {
+          "team": "cyan",
+          "slot": 24,
+          "equip": 2,
+          "spawn": 2,
+          "ammo": [
+            17,
+            36,
+            2
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 17/18 +36 · Auto · steady",
+          "hint": "Ready"
+        },
+        "swapped": {
+          "team": "cyan",
+          "slot": 23,
+          "equip": 3,
+          "spawn": 2,
+          "ammo": [
+            7,
+            16,
+            3
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "fresh": {
+          "team": "cyan",
+          "slot": 23,
+          "equip": 3,
+          "spawn": 2,
+          "ammo": [
+            8,
+            14,
+            4
+          ],
+          "started": 1,
+          "completed": 1,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 8/8 +14 · Single · steady",
+          "hint": "Ready"
+        }
+      },
+      "images": {
+        "cyan-live-automatic.png": "0836b0967c164502fb88d03b0b0ae4492747782f4c8a4bc99290cc947bbd80cf",
+        "cyan-live-swapped.png": "875c86cf82f7f72325fc2402619c25da9fe99491356d920943d3fc9ef1274dc0",
+        "cyan-live-fresh.png": "deee5706db0f372ad131103e4dde66795def67b6c2c3abab299e20c3e796e8d6"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 1,
+            "seenSlot": 23,
+            "seenSpawn": 2,
+            "seenEquip": 1,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 2,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 23,
+            "seenSpawn": 2,
+            "seenEquip": 3,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "reload",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 23,
+            "seenSpawn": 2,
+            "seenEquip": 3,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            23,
+            1
+          ],
+          [
+            "pulse",
+            24,
+            2
+          ],
+          [
+            "pulse",
+            24,
+            3
+          ],
+          [
+            "pulse",
+            23,
+            4
+          ],
+          [
+            "long-reload-complete",
+            23,
+            4
+          ]
+        ],
+        "delayMs": 0,
+        "packets": 0
+      },
+      "sameCues": true,
+      "wrongShot": 0,
+      "wrongReload": 0
+    },
+    {
+      "label": "amber-live",
+      "states": {
+        "start": {
+          "team": "amber",
+          "slot": 19,
+          "equip": 0,
+          "spawn": 1,
+          "ammo": [
+            12,
+            24,
+            0
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "M4A4",
+          "reload": "Reload · 12/12 +24 · Auto · steady",
+          "hint": "Ready"
+        },
+        "pistol": {
+          "team": "amber",
+          "slot": 23,
+          "equip": 1,
+          "spawn": 1,
+          "ammo": [
+            7,
+            16,
+            1
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "automatic": {
+          "team": "amber",
+          "slot": 24,
+          "equip": 2,
+          "spawn": 1,
+          "ammo": [
+            17,
+            36,
+            2
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "MP5-SD",
+          "reload": "Reload · 17/18 +36 · Auto · steady",
+          "hint": "Ready"
+        },
+        "swapped": {
+          "team": "amber",
+          "slot": 23,
+          "equip": 3,
+          "spawn": 1,
+          "ammo": [
+            7,
+            16,
+            3
+          ],
+          "started": 0,
+          "completed": 0,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 7/8 +16 · Single · steady",
+          "hint": "Ready"
+        },
+        "fresh": {
+          "team": "amber",
+          "slot": 23,
+          "equip": 3,
+          "spawn": 1,
+          "ammo": [
+            8,
+            14,
+            4
+          ],
+          "started": 1,
+          "completed": 1,
+          "reloading": false,
+          "weapon": "Desert Eagle",
+          "reload": "Reload · 8/8 +14 · Single · steady",
+          "hint": "Ready"
+        }
+      },
+      "images": {
+        "amber-live-automatic.png": "69fbfd1788e70dc2856aacdf1afcd9cb5d17a04a17c9843af23cab73c5d255df",
+        "amber-live-swapped.png": "bda1ac36bbf15753ebe1280d362d19b7890b76f7909b2582d660f2673cb88338",
+        "amber-live-fresh.png": "a348052af61953a82f1b0852c14e73dca4d579a59040b2ebe6ed78df4fb9314c"
+      },
+      "trace": {
+        "sent": [
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 1,
+            "seenSlot": 23,
+            "seenSpawn": 1,
+            "seenEquip": 1,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 24,
+            "equip": 2,
+            "seenSlot": 24,
+            "seenSpawn": 1,
+            "seenEquip": 2,
+            "visible": "MP5-SD",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "pulse",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 23,
+            "seenSpawn": 1,
+            "seenEquip": 3,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          },
+          {
+            "type": "reload",
+            "slot": 23,
+            "equip": 3,
+            "seenSlot": 23,
+            "seenSpawn": 1,
+            "seenEquip": 3,
+            "visible": "Desert Eagle",
+            "delayed": false,
+            "ms": 0
+          }
+        ],
+        "cues": [
+          [
+            "pulse",
+            23,
+            1
+          ],
+          [
+            "pulse",
+            24,
+            2
+          ],
+          [
+            "pulse",
+            24,
+            3
+          ],
+          [
+            "pulse",
+            23,
+            4
+          ],
+          [
+            "long-reload-complete",
+            23,
+            4
+          ]
+        ],
+        "delayMs": 0,
+        "packets": 0
+      },
+      "sameCues": true,
+      "wrongShot": 0,
+      "wrongReload": 0
+    }
+  ],
+  "reference": false,
+  "world": "depot",
+  "sound": [
+    65,
+    false,
+    false,
+    false
+  ],
+  "beforeCommit": "3a95ad48739a3ce1a9bc27a1cdf9ff98a0492a97",
+  "comparison": "cd50efd8c8cdc40985a7911b30a45e272a7fbded8cad95f0eebc817c63eb8861"
+}
