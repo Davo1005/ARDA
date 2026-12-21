@@ -166,6 +166,8 @@ for(const control of [element("join"),element("reconnect-game"),element("resume"
   control.addEventListener("keydown",activateAudio);
 }
 const remotePlayers=new RemotePlayers();
+// Use the pose after both horizontal and vertical interpolation.
+arena.movement.onPeers=(peers,now)=>arena.longEmitterFeedback.presentPeers(peers,now);
 const deviceImpacts=new DeviceImpacts();
 const trigger=new HeldTrigger();
 const updateLoadout=connectLoadout(canvas,send,resumeControls);

@@ -108,11 +108,13 @@ export class MovementView {
         if (!players.some(player=>player.id===id)) this.#heights.delete(id);
       }
     }
-    return players.map(peer => {
+    const peers = players.map(peer => {
       if (peer.id === selfId) return peer;
       const y = this.#height(peer,now);
       return y === (peer.y ?? 0) ? peer : {...peer,y};
     });
+    this.onPeers?.(peers,now);
+    return peers;
   }
 
   sample(player, now, active, blocks = [], feetY = -Infinity) {

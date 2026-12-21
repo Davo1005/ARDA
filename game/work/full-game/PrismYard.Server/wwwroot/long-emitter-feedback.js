@@ -178,9 +178,30 @@ export class LongEmitterFeedback {
     if (use.outcome === "hit") cue("long-hit", use.pulseSequence, {x: use.x, y: use.y, z: use.z});
     const to = coordinates(use);
     if (!to) return;
+    // An equip packet can still carry the previous gun's accepted shot.
+    const slot = isFirearm(use.slot) ? use.slot : player.activeSlot;
+    const source = slot === player.activeSlot ? player : {...player, activeSlot:slot,
+      activeSkinId:use.skinId, deviceKey:use.weaponId, weaponId:use.weaponId, longAmmo:null};
     const shot = {sourceId: player.id, pulseSequence: use.pulseSequence, targetId: use.targetId, to, born: now,
+      slot, spawn:player.spawnSequence, pendingPeer:player.id !== this.selfId && slot === player.activeSlot,
       hit: use.outcome === "hit", color: colors[player.team] ?? pearl, carrierAnchored: false};
-    if (setTraceOrigin(shot, this.tipAt(player, now))) this.shots.push(shot);
+    if (setTraceOrigin(shot, this.tipAt(source, now))) this.shots.push(shot);
+  }
+
+  presentPeers(peers, now) {
+    // The packet contains the next position. Start at the visible muzzle
+    // on the first frame only. Keep the receipt endpoint and the original
+    // launch point if that life, gun or shot has already been superseded.
+    for (const shot of this.shots) {
+      if (!shot.pendingPeer) continue;
+      shot.pendingPeer = false;
+      if (now - shot.born >= travelMs) continue;
+      const peer = peers.find(p => p.id === shot.sourceId);
+      if (peer && !peer.radioInHand && peer.spawnSequence === shot.spawn &&
+          peer.activeSlot === shot.slot && peer.pulseSequence === shot.pulseSequence) {
+        setTraceOrigin(shot, this.tipAt(peer, now));
+      }
+    }
   }
 
   faces(now, carrierOrigin = null, view = null) {

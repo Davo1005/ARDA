@@ -66,6 +66,21 @@ export function createLongHandPose(joints, jointTransform, transformPoint, compo
   const frontContact = transformPoint(rightWrist, front);
   leftWrist.set(minus(frontContact, transformPoint(leftWrist, longLeftPalm)), 12);
 
+  // A long fore-end can place the support wrist just beyond a shorter
+  // sleeve's reach. Translate the whole grip, keeping both palms seated
+  // and leaving the elbow a millimetre of room to bend.
+  const shoulderL = joints[index.get('upperArmL')].pivot;
+  const reach = Math.hypot(...joints[index.get('forearmL')].pivot)
+    + Math.hypot(...joints[index.get('handL')].pivot);
+  const inward = minus(shoulderL, leftWrist.subarray(12, 15));
+  const excess = Math.hypot(...inward) - (reach - .001);
+  if (excess > 0) {
+    const offset = scale(unit(inward), excess);
+    for (const wrist of [leftWrist, rightWrist]) {
+      for (let i = 0; i < 3; i++) wrist[12+i] += offset[i];
+    }
+  }
+
   const arms = new Map();
   for (const [side, wrist] of [['R', rightWrist], ['L', leftWrist]]) {
     const upper = index.get('upperArm' + side);
