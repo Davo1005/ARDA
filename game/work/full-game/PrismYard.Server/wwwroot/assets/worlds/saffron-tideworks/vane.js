@@ -22,6 +22,42 @@ function stripes(p,x,y,z,w,h){
   }
 }
 
+// The medics tore the carry strap free under the open catch. The two
+// frayed ends stay on their own parcels, clear of the gaps between them.
+function tornStrap(p){
+  p.rect(ink,.071,.855,.425,.032,.043);
+  p.rect(brass,.071,.855,.427,.026,.031);
+  p.rect(iron,.071,.855,.429,.018,.016);
+  p.rect(steel,.071,.854,.431,.005,.019);
+  p.rect(light,.071,.874,.433,.025,.005);
+
+  // A red pull tab hangs to one side of the wet, green parcel.
+  const flap=(mat,x,y,z,w,h)=>{
+    const xy=(u,v)=>[x+u*w+v*.014,y+v*h-u*.049,z];
+    p.patch(mat,[xy(0,0),xy(1,0),xy(1,1),xy(0,1)]);
+  };
+  flap(ink,.004,.754,.4,.055,.039);
+  flap(red,.006,.754,.402,.053,.034);
+  p.brace(paint,.008,.754,.057,.709,.004,.404);
+  for(const i of [0,1]){
+    const x=.016+i*.012,y=.751-i*.011;
+    p.brace(ice,x,y,x+.009,y+.021,.005,.406);
+  }
+  p.rect(ink,.07,.721,.408,.032,.033);
+  p.rect(brass,.07,.721,.41,.025,.024);
+  p.rect(iron,.07,.721,.412,.016,.012);
+  for(const [x,y,h] of [[.006,.762,.012],[.013,.773,.019],[.02,.778,.011]]){
+    p.brace(x===.013?ice:brass,x,y,x-.006,y+h,.003,.408);
+  }
+
+  p.rect(ink,.071,.655,.374,.03,.04);
+  p.rect(red,.071,.656,.376,.023,.037);
+  p.rect(brass,.071,.645,.378,.02,.005);
+  for(const [x,y] of [[.062,.677],[.069,.681],[.077,.675]]){
+    p.brace(x===.069?ice:paint,x,.665,x+.002,y,.003,.38);
+  }
+}
+
 function caseLift(p){
   // Follow each package individually. Filling the two seams blocks players behind the lift.
   p.rect(ink,.214,.631,.362,.407,.089);
@@ -49,6 +85,7 @@ function caseLift(p){
   p.rect(brass,.31,.835,.426,.016,.024);
   p.rect(ink,.37,.88,.428,.045,.047);
   p.rect(red,.37,.88,.43,.031,.025);
+  tornStrap(p);
   // Fasteners stop short of the clinic cross and the original label.
   for(const u of [-.389,-.17])for(const y of [.641,.88])p.rect(brass,u,y,.47,.017,.03);
 }

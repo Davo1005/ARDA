@@ -626,7 +626,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       }else current.parkCar();
       let view=pose;
       if(detail && inspectionArena.exploreMagnified && pose.x===detail.x && pose.z===detail.z && pose.y===0){
-        if(detail.detailHeight)view={...pose,y:detail.detailHeight};
+        if(detail.detailYaw!=null && !current.frontline.departure.freeLook)view={...pose,yaw:detail.detailYaw};
+        else if(detail.detailHeight)view={...pose,y:detail.detailHeight};
         else if(detail.lowPanel ?? (detail.name===crew?.name || detail.name===machine?.name))
           view={...pose,crouching:true};
       }
@@ -761,10 +762,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
           elapsed:Math.max(0,now-started),still:motionPreference.matches}};
       }
       applyEdgeSetting(inspectionArena);
-      inspectionArena.render(view,[own],pose.yaw,now,false);
+      inspectionArena.render(view,[own],view.yaw,now,false);
       renderedPose=pose;
       renderedAt=now;
-      updateInspectionHeading(pose.yaw);
+      updateInspectionHeading(view.yaw);
     }
     function renderArrivalFrame() {
       // A postcard saved before the next animation frame must show the new destination.
@@ -987,6 +988,19 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     updateInspectionLabels();
     let previous=performance.now();
     function updateView(pose,walked,now){
+      // The close-up is optical. Walking keeps the route bearing, while the
+      // first manual turn must continue from the heading visible on screen.
+      const departure=current.frontline?.departure, detail=departure?.destination;
+      if(detail?.detailYaw!=null && !departure.freeLook){
+        if(walked || pose.y!==0 || pose.crouching)departure.freeLook=true;
+        else if(Math.abs(pose.yaw-detail.yaw)>1e-9){
+          if(inspectionArena.exploreMagnified){
+            current.camera.turn(detail.detailYaw-detail.yaw);
+            pose={...pose,yaw:current.camera.yaw};
+          }
+          departure.freeLook=true;
+        }
+      }
       if(scenicView){
         const distance=Math.hypot(pose.x-scenicView.x,pose.z-scenicView.z);
         const facing=Math.cos(pose.yaw-scenicView.yaw);
@@ -1007,6 +1021,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       renderPose(pose,now);
     }
     current.faceNorth=()=>{
+      const departure=current.frontline?.departure;
+      if(departure?.destination?.detailYaw!=null)departure.freeLook=true;
       current.camera.yaw=0;
       updateView(current.camera.step(0,exploreTouch),false,renderedAt);
     };

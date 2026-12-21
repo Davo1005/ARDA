@@ -1045,7 +1045,8 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
     const moth=stop({name:"Paper moth",x:6.9,y:0,z:-25.36,yaw:0,detailHeight:-.416},
       "The moth flies to the light. Look under the patched window.");
     const page=stop(machine.alternate,"Book five is open here. Send the schedule to the binders.");
-    const safe=stop(crew,"The binders have the next frequency. The AI still sees just four books.");
+    const safe=stop({...crew,detailYaw:-.012,lowPanel:false},
+      "The binders have the next frequency. The AI still sees just four books.");
     choices[start]=[go("Shelf",shelf),go("Gap",gap)];
     choices[shelf]=[go("Four",bird),go("Five",gap)];
     choices[gap]=[go("Count",shelf),go("Index",start)];

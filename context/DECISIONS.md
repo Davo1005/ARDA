@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Ripcord · the port medics and the binders
+
+The medics’ broken strap carries the same two bars as their supplies. Keep the frayed ends on their respective parcels so the [two sightlines stay open](../game/verification/arda-worlds/ripcord/checks/README.md). At the library, the player sees the bookmark only through a special automatic angle on [Send at 2×](../game/verification/arda-worlds/ripcord/send/README.md). A turn starts from that angle and preserves player control. Walking straight releases the lens to the original route.
+
+Extend the [short landscape layout](../game/verification/arda-worlds/ripcord/layout/README.md) to story and cover visits. Keep the ordinary portrait frame at zero inset and allow space for raised screen edges. The [Cloudbell floats](../game/verification/arda-worlds/ripcord/float/README.md) remain a private study pending a clearer high-water mark.
+
 ### Hemline · a mark the index missed
 
 The binders marked the fifth volume with a stitched bookmark to help people find the transmission schedule. Keep the two faces of the field case legible from opposing approaches, with the fork and radio settings intact. The [1× visit](../game/verification/arda-worlds/hemline/story/README.md) shows all nine stitches. [The private Send view](../game/verification/arda-worlds/hemline/bearing/README.md) recovered them at 2× on five screens but also turned the normal view. Preserve the original survey, walking direction and manual turns while testing a narrower change.
