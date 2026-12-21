@@ -206,6 +206,7 @@ export class ArenaView {
     if(!this.inspectTray)return;
     this.inspectTray=false;
     this.tray=null;
+    this.trayMeshes=null;
     if(this.depot)this.depot.tray=null;
     this.software=null;
     this.ready=null;
@@ -356,7 +357,11 @@ export class ArenaView {
       this.depot.smoothSmallScreens=this.smoothSmallScreens;
     }
     if(!this.depot?.draw(ctx,camera,visiblePlayers,yaw,now,focal,eye,faces,heightAt)){
-      this.software??=new SoftwareWorld(this.tray ? this.tray(this.scene) : worldTriangles(this.scene,this.world));
+      if(!this.software){
+        this.software=this.tray
+          ? new SoftwareWorld(this.tray(this.scene), this.trayMeshes??=new WeakMap())
+          : new SoftwareWorld(worldTriangles(this.scene,this.world));
+      }
       this.software.draw(ctx,camera,visiblePlayers,yaw,now,focal,eye,faces,heightAt);
     }
     if(this.scene.frontline){

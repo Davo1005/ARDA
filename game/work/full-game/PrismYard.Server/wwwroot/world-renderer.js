@@ -563,22 +563,10 @@ function opaqueColor(r,g,b) {
   return pixel[0];
 }
 
-// Reciprocals of camera depth interpolate linearly in screen space. This lets the
-// software path draw crew, buildings and thin railings into the same depth buffer.
-export class SoftwareWorld {
+// Prepare triangle runs and materials once per tray state during an inspection.
+// Pixel buffers, camera keys and the drawing surface belong to the active view.
+class SoftwareMesh {
   constructor(geometry) {
-    this.surface=document.createElement("canvas");
-    this.ctx=this.surface.getContext("2d");
-    this.geometry=geometry.data;
-    this.light=geometry.light;
-    this.exposure=geometry.exposure;
-    this.crewOutfit=geometry.crewOutfit;
-    this.finishes=new Map();
-    for(const batch of geometry.batches)if(batch.finish)this.finishes.set(batch,batch.finish.tile);
-    // Projection is synchronous. Reuse one camera triangle and one flat
-    // buffer for the projected corners of each convex face.
-    this.triangle=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
-    this.projected=new Float64Array(5*8);
     this.faceMaterials=[];
     this.orientations=[];
     // Test a run of nearby faces against the frustum before projecting its vertices.
@@ -591,7 +579,7 @@ export class SoftwareWorld {
         const key=nx+","+ny+","+nz;
         let material=orientations.get(key);
         if(!material){
-          const [lx,ly,lz]=this.light,twice=2*(lx*nx+ly*ny+lz*nz);
+          const [lx,ly,lz]=geometry.light,twice=2*(lx*nx+ly*ny+lz*nz);
           material={finish:batch.finish,normal:[0,0,0],reflection:[0,0,0],
             worldNormal:[nx,ny,nz],worldReflection:[twice*nx-lx,twice*ny-ly,twice*nz-lz]};
           orientations.set(key,material);this.orientations.push(material);
@@ -602,7 +590,7 @@ export class SoftwareWorld {
         const end=Math.min(first+96,batch.first+batch.count)*8;
         let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
         for(let i=first*8;i<end;i+=8){
-          const x=this.geometry[i],y=this.geometry[i+1],z=this.geometry[i+2];
+          const x=geometry.data[i],y=geometry.data[i+1],z=geometry.data[i+2];
           x0=Math.min(x0,x);y0=Math.min(y0,y);z0=Math.min(z0,z);
           x1=Math.max(x1,x);y1=Math.max(y1,y);z1=Math.max(z1,z);
         }
@@ -610,10 +598,34 @@ export class SoftwareWorld {
           rx:(x1-x0)/2,ry:(y1-y0)/2,rz:(z1-z0)/2});
       }
     }
-    this.colors=new Uint32Array(this.geometry.length/24);
+    this.colors=new Uint32Array(geometry.data.length/24);
     for(let i=0;i<this.colors.length;i++){
       const n=i*24+3;
-      this.colors[i]=opaqueColor(this.geometry[n]*255,this.geometry[n+1]*255,this.geometry[n+2]*255);
+      this.colors[i]=opaqueColor(geometry.data[n]*255,geometry.data[n+1]*255,geometry.data[n+2]*255);
+    }
+  }
+}
+
+// Reciprocals of camera depth interpolate linearly in screen space. This lets the
+// software path draw crew, buildings and thin railings into the same depth buffer.
+export class SoftwareWorld {
+  constructor(geometry, meshes) {
+    this.surface=document.createElement("canvas");
+    this.ctx=this.surface.getContext("2d");
+    this.geometry=geometry.data;
+    this.light=geometry.light;
+    this.exposure=geometry.exposure;
+    this.crewOutfit=geometry.crewOutfit;
+    this.finishes=new Map();
+    for(const batch of geometry.batches)if(batch.finish)this.finishes.set(batch,batch.finish.tile);
+    // Projection is synchronous. Reuse one camera triangle and one flat
+    // buffer for the projected corners of each convex face.
+    this.triangle=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
+    this.projected=new Float64Array(5*8);
+    this.mesh=meshes?.get(geometry);
+    if(!this.mesh){
+      this.mesh=new SoftwareMesh(geometry);
+      meshes?.set(geometry,this.mesh);
     }
   }
 
@@ -813,14 +825,14 @@ export class SoftwareWorld {
         out[1]=v[1];
         out[2]=v[0]*this.sin+v[2]*this.cos;
       };
-      for(const material of this.orientations){
+      for(const material of this.mesh.orientations){
         toCamera(material.normal,material.worldNormal);
         toCamera(material.reflection,material.worldReflection);
         material.tile=material.finish.tile;
       }
       const cosAbs=Math.abs(this.cos),sinAbs=Math.abs(this.sin);
       const tanX=this.w/(2*this.f),tanY=this.h/(2*this.f);
-      for(const run of this.runs){
+      for(const run of this.mesh.runs){
         const {batch}=run;
         const dx=run.x-this.x,dz=run.z-this.z;
         const cx=dx*this.cos-dz*this.sin,cy=run.y-this.eye,cz=dx*this.sin+dz*this.cos;
@@ -849,7 +861,7 @@ export class SoftwareWorld {
             b[3]=data[i+14];b[4]=data[i+15];
             c[3]=data[i+22];c[4]=data[i+23];
           }
-          this.polygon(points,this.colors[i/24],1,finish?this.faceMaterials[i/24]:null,batch.decal);
+          this.polygon(points,this.mesh.colors[i/24],1,finish?this.mesh.faceMaterials[i/24]:null,batch.decal);
         }
       }
       this.staticDepth.set(this.depth);this.staticPixels.set(this.pixels);this.cameraKey=cameraKey;

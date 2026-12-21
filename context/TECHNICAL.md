@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Claylight checks · 21 December 2026
+
+The current local package is `.local-check/claylight-live`. [Start on another machine](START-HERE.md) from the tracked source. All 24 map revisions changed with the shared renderer. [Layout and movement checks](../game/verification/arda-worlds/claylight/checks/README.md) matched Goldrim. Validate the [four changed asset hashes](../game/verification/arda-worlds/claylight/release.json) and every revision.
+
+Glaze inspection makes 65,066 lighting queries instead of 97,980. The bitset is now 8,136 bytes. ArenaView releases its WeakMap at tray close. Surface, depth, frame and lens data belong to the current canvas. [Image and resource tests](../game/verification/arda-worlds/claylight/glaze/README.md) include context recovery and weak-reference checks. [Timing](../game/verification/arda-worlds/claylight/README.md#glaze-circuit-timing) distinguishes first openings, first draws, reopens and sowing. Keep the 708 ms opening in the data and retest the delay outside rendering. The direction of Canvas reopen changes differed between runs.
+
 ### Goldrim checks · 21 December 2026
 
-The current local package is `.local-check/goldrim-ready`. [Fresh checkout instructions](START-HERE.md) use the tracked runtime inputs only. The [release](../game/verification/arda-worlds/goldrim/release.json) changes client.js and yard.css. No revisions, server sources or atlas plates changed. Validate both client hashes even when all map revisions match.
+The Goldrim package was `.local-check/goldrim-ready`. [Fresh checkout instructions](START-HERE.md) use the tracked runtime inputs only. The [release](../game/verification/arda-worlds/goldrim/release.json) changes client.js and yard.css. No revisions, server sources or atlas plates changed. Validate both client hashes even when all map revisions match.
 
 The [marked carving](../game/verification/arda-worlds/goldrim/story/README.md) uses the existing aspect ramp from 1.53 to a maximum 55 mm eye drop. The new two-pane layout applies to coarse landscape input at 470–699 CSS px wide, up to 440 px high, with the walk hidden and the frame unexpanded. It reserves screen insets. [Performance and replay](../game/verification/arda-worlds/goldrim/README.md) distinguish fixed-size drawing from layout. The [native comparisons](../game/verification/arda-worlds/goldrim/checks/README.md) used identical clocks to control for differing live snapshots.
 

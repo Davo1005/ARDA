@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Claylight · light the repaired bowl once
+
+Reuse two shared corners within each Glaze tray face. Keep every emitted vertex, leaf shadow receiver and presentation order. Cache the [Canvas preparation](../game/verification/arda-worlds/claylight/glaze/README.md) per geometry for one inspection only. Discard the inactive image and depth buffers. Keep the compact lighting mask across visits to the same layout. Preserve instant postcards, both ingredient orders and the plants in normal combat.
+
+Let the [Dyer’s Cut journal](../game/verification/arda-worlds/claylight/jar/README.md) scroll independently down to 400 px in landscape. Keep the portrait filter reachable and the expanded postcard button at least 44 px high. Retain the original traversal and cover while investigating [Breakwater’s seat-six delay](../game/verification/arda-worlds/claylight/control/README.md). First arrivals alone hide how long a team reaches the deck before the other team.
+
 ### Goldrim · keep the left jar in sight
 
 At the marked carving, use the same 1× projection adjustment on touch and pointer devices. Let the canvas aspect choose the offset. Release it on movement, turning, crouch, zoom or leaving the stop. Give [short touch screens](../game/verification/arda-worlds/goldrim/compact/README.md) separate panes so scrolling the journal leaves the carving and movement controls visible. Keep the saved pose, both answers and the game cameras intact.

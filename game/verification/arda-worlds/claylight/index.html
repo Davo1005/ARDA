@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Նոր ծիլը</title>
+<link rel="stylesheet" href="claylight.css">
+<header>
+  <div class="mark"><svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true">
+    <rect x="1" y="1" width="38" height="38" rx="12" fill="#183e38"/>
+    <path d="M7 21h26L28 32H12z" fill="#fcf4da"/>
+    <path d="M20 22Q4 22 7 8q14 0 13 14M20 19Q18 6 32 6q0 13-12 13" fill="#83d6a5"/>
+    <path d="m17 21 5 4-4 4 4 4" fill="none" stroke="#d78d28" stroke-width="2"/>
+  </svg>ARDA <span> / </span> 21</div>
+  <nav aria-label="Շարքեր">
+    <button data-set="0">Ծիլեր</button>
+    <button data-set="1">Բացիկներ</button>
+    <button data-set="2">Մատյան</button>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div><small id="location"></small><h1 id="title"></h1></div>
+    <p id="lead"></p>
+  </div>
+  <div class="strip">
+    <button id="prev" aria-label="Նախորդ կադրը">←</button>
+    <select aria-label="Ընտրել տեսարանը" id="frames"></select>
+    <button id="next" aria-label="Հաջորդ կադրը">→</button>
+    <output id="number"></output>
+  </div>
+  <section aria-label="Համեմատել երկու պատկերները">
+    <div class="window" id="frame">
+      <img id="after" alt="">
+      <img id="before" alt="">
+      <span class="edge"></span>
+      <input type="range" min="0" max="100" value="51" aria-label="Նախկին պատկերի բաժինը" id="split">
+    </div>
+    <div class="actions">
+      <button id="old">Մինչև</button>
+      <button id="half">Համեմատել</button>
+      <button id="now">Հետո</button>
+      <button id="focus">Խոշորացնել</button>
+    </div>
+  </section>
+  <p id="caption" aria-live="polite"></p>
+  <aside aria-label="Արագության չափումներ">
+    <h2>Սպասման ժամանակը</h2>
+    <div class="metric-controls">
+      <select id="engine" aria-label="Պատկերման եղանակ"><option value="canvas">Canvas</option><option value="webgl">WebGL</option></select>
+      <select id="visit" aria-label="Այց"><option value="first">Առաջին այց</option><option value="repeat">Կրկնակի այց</option></select>
+    </div>
+    <p id="method"></p>
+    <div id="metrics" aria-live="polite"></div>
+  </aside>
+  <footer><span>CLAYLIGHT · 57</span><a href="README.md">Ստուգումների նկարագրությունը ↗</a></footer>
+</main>
+<script src="visits.js"></script>
+<script src="claylight.js"></script>
+</html>
