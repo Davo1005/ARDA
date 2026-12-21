@@ -41,6 +41,10 @@ The replay covers both spawn orders, 16 positions and 24 sectors at 20 Hz. We sa
 * Candidate R2 added the audio gestures. R3 restored the five-argument movement method used by older compiled tests. This corrected a failed baseline run. R4 added the remote position correction only. R3 and R4 have byte-identical server assemblies and client.js. The final browser interruption checks and motion replays use R4. The clean export used 1,326 tracked inputs and checked 1,243 original web assets.
 * [Simultaneous room load](rooms/README.md) includes one-room and two-room trials. The [eight interleaved windows](rooms/order/README.md) delivered all 2,560 accepted shots. With two 8v8 rooms, Safestop averaged 3.14 logical cores and Continuity 3.19. The initial CPU difference did not recur. The 95th percentile for the final observer to see a shot was 35.0 ms on Safestop and 34.8 ms on Continuity. Profile the intended host under sustained load before deciding its room capacity. No external WSS, mobile hardware or production email checks were performed. [Public distribution evidence](../roundtrip/distribution/permissions.md) remains open.
 
+## Windows local preview
+
+See the [archive digest, backup and replay checks](distribution/README.md). Verify an original copy with `python -I -B game/qa/safestop_smoke.py --archive PATH/ARDA-local-web-004126bc74cd.zip`. The package is for local testing only.
+
 ## Repeat
 
 From this release checkout run the following commands with Python 3.10 or newer. For the last command start `python tools/run_local.py --port 5081` in another terminal with the .NET 10 SDK available.

@@ -18,7 +18,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def check(url):
+def check(url, archive):
     release = read('release')
     worlds = release['worlds']
     assert len(worlds)==24
@@ -70,6 +70,47 @@ def check(url):
         assert runs[k]['assembly']==sha
         assert runs[k]['single']['shots']==320 and runs[k]['concurrent']['shots']==640
     print('Matched release files, browser replays, clock boundaries, trajectories and room reports.')
+    order=read('rooms/order/report')
+    assert order['assembly']=={'candidate':server,'baseline':regression['prior']}
+    assert len(order['windows'])==8
+    assert order['candidate']['shots']==order['baseline']['shots']==1280
+    assert order['samples']==digest((REPORT/'rooms/order/samples.json.gz').read_bytes())
+    preview=read('distribution/verification')
+    assert preview['checkpoint']=='safestop' and not preview['legacyTitlePages']
+    assert preview['worlds']==worlds and preview['servedAssets']==1243
+    if archive:
+        assert archive.stat().st_size==preview['bytes']
+        assert digest(archive.read_bytes())==preview['sha256']
+        print('Matched the tested Windows ZIP.')
+    upgrade=read('distribution/upgrade')
+    assert upgrade['current']==preview['commit']
+    assert all(upgrade[k] for k in ('retainedAccount','restoredAccount',
+                                    'installationsUnchanged','backupUnchanged'))
+    replay=read('distribution/archive-play')
+    assert replay['assembly']==preview['serverSha256']
+    assert replay['commit']==preview['commit'] and replay['archiveSha256']==preview['sha256']
+    assert replay['installationUnchanged'] and len(replay['cases'])==2
+    for recorded,archived in zip(regression['reconnections'],replay['cases'],strict=True):
+        assert archived['mode']==recorded['mode']
+        assert archived['finalSequences']==recorded['finalSequences']
+        assert sum(archived['finalSequences'])==104 and len(archived['trials'])==2
+    actual=read('distribution/archive-input')
+    assert actual['clock']==dict(clock,assembly=preview['serverSha256'])
+    assert actual['client']==release['changedFiles']['client.js']
+    assert actual['commit']==preview['commit'] and actual['archiveSha256']==preview['sha256']
+    assert actual['installationUnchanged']
+    observed=actual['controls']
+    assert not observed['errors'] and observed['heldInputs']>=5
+    assert not observed['waitingOut']['sprinting'] and not observed['waitingIn']['sprinting']
+    assert observed['afterFlush']['grounded'] and observed['afterFlush']['pulseSequence']==0
+    assert observed['recovered']['pulseSequence']==observed['waitingIn']['pulseSequence']
+    assert observed['delayed']['crouching'] and not observed['released']['crouching']
+    assert observed['delayed']['pulseSequence']>=observed['recovered']['pulseSequence']+2
+    rehearsal=read('distribution/no-film')
+    assert rehearsal['commit']==preview['commit'] and rehearsal['worlds']==worlds
+    assert rehearsal['registrationAndReload'] and rehearsal['trailerRequests']==0
+    assert len(rehearsal['missing404'])==20 and rehearsal['servedAssets']==1238
+    print('Verified archived play, rollback and the isolated film removal test.')
     if url:
         def get(path):
             return urlopen(url.rstrip('/')+'/'+path,timeout=10).read()
@@ -85,4 +126,6 @@ if __name__=='__main__':
     parser.add_argument('--url')
     if not __debug__:
         parser.error('Do not disable assertions.')
-    check(parser.parse_args().url)
+    parser.add_argument('--archive',type=Path,help='Optional original ZIP to compare')
+    args=parser.parse_args()
+    check(args.url,args.archive)
