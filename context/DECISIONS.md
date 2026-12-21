@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Shutter · one lamp at two distances
+
+[The radio](../game/verification/arda-worlds/shutter/watch/README.md) and the passenger are separate destinations. Show the painted mitten and lamp at normal scale on both sides of the case. The transmitter close-up shows the brass star. Use Rescue watch for the side window. Keep the shutter timing, scanner choice, all eight replies, winch and manual views. The tour and atlas carry the same short directions.
+
+Fit the [journal actions](../game/verification/arda-worlds/shutter/layout/README.md) in two rows on small portrait screens when reading a sign. Keep 44 px targets. At 150% clue size the Market wheel alert no longer makes the outer panel scroll. The [skiff study](../game/verification/arda-worlds/shutter/skiff/README.md) supports a separate landscape trial. The journal return and short screens still need a fallback.
+
 ### Plimsoll · water marks and the first turn
 
 Show the growers’ fill levels against the AI relay’s common limit on both faces of the rack. A thin cap keeps 16 mm clear under the gold stripe. [Three real phone captures](../game/verification/arda-worlds/plimsoll/glass/README.md) explain why standing alone was insufficient. The guided Glass dome close-up and the wheel retry use the same 1.55 m eye height. Preserve the original atlas poses, manual movement and pressure puzzle.

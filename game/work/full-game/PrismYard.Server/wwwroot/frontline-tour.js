@@ -443,7 +443,7 @@ const crewViews={
   "cinder-library": [-10.839, -16.337, -1, "Binders’ stamp", "The gold bookmark points to the page where the binders hid their radio schedule."],
   "saffron-tideworks": [0.279, -20.197, -1, "Clinic case", "The port medics left this mark on the cases they slipped off the automatic hoist."],
   "cloudbell-conservatory": [-22.114, -6.763, -1, "Glass dome", "The gold line marks the last safe fill level before the relay took over the pumps."],
-  "kestrel-cableway": [-10.328, -17.177, -1, "Rescue gondola", "A passenger holds a hand lamp behind the glass. Look for its brass shutter on the rescue transmitter."],
+  "kestrel-cableway": [-10.328, -17.177, -1, "Rescue gondola", "Find the brass shutter on the radio. Choose Rescue watch to see the passenger’s lamp."],
   "cape-town": [-4.839, -19.952, -1, "Twin sails", "The sailmakers stitched two triangles onto the fresh water sacks to fool the dock scanners."],
   "gyumri": [-24.982, -22.459, -1, "Mended jar", "Gold seams hold two jars together. Find the hoopoe on the cream jar. Three copper stitches hold its tail."],
   "lisbon": [-7.237, -25.591, -1, "Lift steps", "Three gold steps lead up to the red cross. The porters carry the marked bundles upstairs while the lift is locked."],

@@ -213,7 +213,7 @@ export const atlasViews={
       ],
       [
         "Rescue gondola",
-        "A passenger holds a hand lamp behind the glass. Look for its brass shutter on the rescue transmitter."
+        "Find the brass shutter on the radio. Choose Rescue watch to see the passenger’s lamp."
       ],
       [
         "Stalled car",

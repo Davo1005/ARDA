@@ -142,11 +142,48 @@ function cabin(m,x,foot,z){
   }
 }
 
+// The crew painted the passenger's mitten and lamp on the strapped radio case.
+// Keep the handle, shutter and two brass rims in the same order as the real lamp.
+function rescueBadge(m,side){
+  // Face the same way from either walkway. Stay between the two rubber straps.
+  const p=panel(m,([u,v,d])=>[(-.82-side*.72*u)/3.25,(1.09+.9*v)/1.45,side*d/1.15],side);
+  const patch=(material,d,points)=>p.patch(material,points.map(([u,v])=>[u,v,d]));
+  function plate(material,d,w,h,r){
+    patch(material,d,[[-w+r,-h],[w-r,-h],[w,-h+r],[w,h-r],[w-r,h],[-w+r,h],[-w,h-r],[-w,-h+r]]);
+  }
+  function rect(material,u,v,w,h,d){
+    p.rect(material,u,v,d,w,h);
+  }
+  plate("llCopper",.491,.34,.19,.038);
+  plate(coat,.493,.324,.175,.032);
+  for(const u of [-.292,.292]){
+    for(const v of [-.142,.142])p.disk(rim,u,v,.495,.012,6);
+  }
+
+  // Bent arm with a pale cuff and a thumb hooked around the lantern handle.
+  patch(snow,.495,[[-.3,-.061],[-.215,-.137],[-.125,-.068],[-.197,.011]]);
+  patch(iron,.497,[[-.277,-.063],[-.216,-.116],[-.169,-.078],[-.22,-.019]]);
+  patch(glove,.496,[[-.194,.025],[-.109,-.058],[-.049,-.012],[-.039,.075],[-.102,.112],[-.155,.086]]);
+  patch(glove,.498,[[-.111,.018],[-.034,.009],[.006,.07],[-.035,.094],[-.084,.072]]);
+  patch("llIvory",.499,[[-.162,.067],[-.113,.085],[-.104,.102],[-.147,.09]]);
+
+  const x=.119;
+  for(const s of [-1,1]){
+    p.brace(gold,x+s*.078,.055,x+s*.052,.123,.021,.496);
+    p.brace(gold,x+s*.052,.123,x,.144,.021,.496);
+    rect(gold,.119,s*.102-.021,.243,.028,.498);
+  }
+  rect(light,.119,-.021,.192,.161,.496);
+  shutter(p,x,-.021,.501,.156,.157);
+  rect("llIvory",.119,-.144,.112,.012,.5);
+}
+
 function fittings(models,side){
   function plate(id,w,h,d){
     return panel(models.find(m=>m.id===id),([x,y,z])=>[x/w,y/h,side*z/d],side);
   }
   const p=plate("frontline-salvage",3.25,1.45,1.15);
+  rescueBadge(models.find(m=>m.id==="frontline-salvage"),side);
   shutterPlate(p,.492,1.119,.467,1.066,.264,.137);
   code(p,.492,1.119,.469,.682);
   for(const x of [.146,.39,.878]){

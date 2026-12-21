@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Shutter checks
+
+The current local package is `.local-check/shutter-live`. For a new machine follow [START-HERE](START-HERE.md) and run [the Shutter smoke check](../game/verification/arda-worlds/shutter/README.md#starting-elsewhere). A clean build used 1,319 staged files. All 1,237 packaged web assets matched and both ports served 1,145 checked assets. Kestrel alone changed revision to `269c8df579a0`. Verify the shared tour, stylesheet and atlas views module along with the lantern art and two WebP pictures.
+
+[The suite](../game/verification/arda-worlds/shutter/checks/README.md) matched 3,987 compiled methods, 720 masks, 128 Kestrel routes, 192 door returns, 18,472 arrival samples and 245,904 accepted shots per build including repeats. Paired median changes were 0.000, −0.050 and −0.375 ms. Seven first Kestrel colour samples differed. Two controlled repeats reproduced the references. [Holding back the skyline](../game/verification/arda-worlds/shutter/checks/sky.json) did not reproduce the differing hashes. Keep the initial records and investigate the sky rendering path separately.
+
 ### Plimsoll checks
 
-The current local package is `.local-check/plimsoll-crown-live`. For another computer use [START-HERE](START-HERE.md) and the [standard library verification](../game/verification/arda-worlds/plimsoll/README.md#starting-elsewhere). A clean build from 1,319 staged inputs matched all 1,237 packaged web assets. Both player ports served 1,145 checked assets each. Only Cloudbell changed revision to `d234cbf7f524`. Verify the shared CSS, client and tour as well as the mesh and two updated atlas images.
+The Plimsoll package was `.local-check/plimsoll-crown-live`. For another computer use [START-HERE](START-HERE.md) and the [standard library verification](../game/verification/arda-worlds/plimsoll/README.md#starting-elsewhere). A clean build from 1,319 staged inputs matched all 1,237 packaged web assets. Both player ports served 1,145 checked assets each. Only Cloudbell changed revision to `d234cbf7f524`. Verify the shared CSS, client and tour as well as the mesh and two updated atlas images.
 
 [Regression results](../game/verification/arda-worlds/plimsoll/checks/README.md) cover 3,987 compiled methods, 720 actor masks, both teams, 128 Cloudbell paths, 45,044 timing samples, 181,376 shots, silent defaults and saved audio choices. One half-covered WebGL edge changed a single green level. Live bot counts varied across independent clocks. Paired render changes were −0.050, 0.000 and +0.050 ms. [The results](../game/verification/arda-worlds/plimsoll/README.md) distinguish fixed views, guided cameras, simulated phones and outstanding hardware tests.
 
