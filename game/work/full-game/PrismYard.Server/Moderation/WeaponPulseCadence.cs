@@ -7,6 +7,9 @@ internal sealed class WeaponPulseCadence
 
     public bool IsReady(TimeSpan roomElapsed) => roomElapsed >= nextReady;
 
+    // A new round starts everyone together. Respawning or changing slots keeps the delay.
+    public void ResetForRound() => nextReady = TimeSpan.Zero;
+
     // Called under the room lock with elapsed time from the server's monotonic clock.
     public bool TryAccept(TimeSpan roomElapsed) => TryAccept(roomElapsed, Interval);
 

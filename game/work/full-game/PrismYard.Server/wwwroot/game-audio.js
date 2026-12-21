@@ -192,7 +192,19 @@ export class GameAudio {
         for (const p of state.players) {
             const previous = this.players.get(p.id);
             if (previous && previous.spawnSequence === p.spawnSequence && p.pulseSequence > previous.pulseSequence &&
-                isAcceptedLongUse(p) && p.lastLongUse.outcome === 'hit') contactTargets.add(p.lastLongUse.targetId);
+                isAcceptedLongUse(p) && p.lastLongUse.outcome === 'hit') {
+                const use = p.lastLongUse;
+                contactTargets.add(use.targetId);
+                // LongEmitterFeedback voices this shot and its hit. Preserve earlier
+                // shots in the same packet and secondary impacts on other targets.
+                if (acceptedDeviceImpacts.length) {
+                    acceptedDeviceImpacts = acceptedDeviceImpacts.filter(hit =>
+                        hit.sourceId !== p.id || hit.sourceSpawnSequence !== p.spawnSequence ||
+                        hit.pulseSequence !== use.pulseSequence || hit.targetId !== use.targetId ||
+                        hit.slot !== use.slot || hit.deviceKey !== use.weaponId ||
+                        hit.skinId !== use.skinId || hit.outcome !== use.outcome);
+                }
+            }
         }
         for (const impact of acceptedDeviceImpacts) {
             if (impact.outcome !== 'mark') contactTargets.add(impact.targetId);

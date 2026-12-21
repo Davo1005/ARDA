@@ -1894,9 +1894,17 @@ function resumeControls() {
   canvas.focus({preventScroll:true});
 }
 function updateControlHint() {
+  if(snapshot?.phase==="finished"){
+    element("control-hint").textContent=continuesSeries(snapshot)
+      ? "Select Next round to continue the series."
+      : "Select Play again to start a new match.";
+    return;
+  }
   const player=snapshot?.players.find(p=>p.id===identity?.id);
   const automatic=player?.longAmmo?.automatic===true;
-  let hint=defaultHint;
+  let hint=roomConfig.mode==="gun-game"
+    ? defaultHint.replace("1–9 weapons · K knife","Score to advance")
+    : defaultHint;
   if(document.pointerLockElement===canvas){
     hint=hint.replace("← → turn","Mouse to turn").replace("Click for mouse look · ","")
       .replace("Space to use",automatic?"Hold left mouse or Space to fire":"Click or Space to use");
@@ -2131,6 +2139,36 @@ function leaveRoom(reason="",focusTarget=element("join")) {
   focusTarget.focus();
 }
 
+function hasSeries(state) {
+  const mode=state.roomConfig?.mode;
+  return Boolean(state.series) && mode!=="casual" && mode!=="gun-game";
+}
+
+function continuesSeries(state) {
+  return hasSeries(state) && !state.matchCompleted && !state.series.winner;
+}
+
+function updateMatchClock(state,player) {
+  const slots=state.gunGame?.slots;
+  const stage=element("gun-stage"), clock=element("clock");
+  const inLadder=Boolean(slots?.length);
+  if(clock.hidden!==inLadder){
+    clock.hidden=inLadder;
+    stage.hidden=!inLadder;
+    element("clock-label").textContent=inLadder?"Your stage":"Time left";
+    clock.closest(".scoreboard").setAttribute("aria-label",inLadder?"Score and weapon stage":"Round score and time");
+  }
+  if(inLadder){
+    const index=slots.indexOf(player.activeSlot);
+    const progress=index<0?"—":(index+1)+"/"+slots.length;
+    if(stage.textContent!==progress)stage.textContent=progress;
+  }else{
+    const seconds=Math.max(0,Math.ceil(state.remaining));
+    const remaining=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+    if(clock.textContent!==remaining)clock.textContent=remaining;
+  }
+}
+
 function updatePhase(state,previousPhase) {
   replayKeysDown.clear();
   const card=element("phase-card"),restart=element("restart");
@@ -2167,16 +2205,17 @@ function updatePhase(state,previousPhase) {
       element("phase-title").focus({preventScroll:true,focusVisible:true});
     restart.hidden=true;
   }else{
-    element("phase-label").textContent=state.series?"Round "+state.series.round+" finished":"Round finished";
+    element("phase-label").textContent=hasSeries(state)?"Round "+state.series.round+" finished":"Match finished";
     element("phase-title").textContent=state.winner?teamName(state.winner)+" wins!":"Round drawn";
     element("phase-detail").textContent=zoneResultReason(state)??("Final score · Cyan "+state.scores.cyan+" — "+state.scores.amber+" Amber");
-    element("restart-label").textContent=state.series&&!state.series.winner?"Next round":"Play again";
+    element("restart-label").textContent=continuesSeries(state)?"Next round":"Play again";
     restart.hidden=false;
     if(!postRoundShop.open && !manual.open && !readingHistory)restart.focus({preventScroll:true});
   }
   const seriesResult=element("series-result");
-  let announcement=element("phase-title").textContent+". "+element("phase-detail").textContent;
-  if(state.phase==="finished"&&state.series){
+  const title=element("phase-title").textContent;
+  let announcement=title+(/[.!?]$/.test(title)?" ":". ")+element("phase-detail").textContent;
+  if(state.phase==="finished"&&hasSeries(state)){
     const wins=state.series.wins;
     const outcome=state.winner?teamName(state.winner)+" wins the round.":"Round drawn.";
     announcement="Round "+state.series.round+" finished. "+outcome+
@@ -2230,11 +2269,11 @@ function applyState(state) {
   if(changed || player.longAmmo?.automatic!==previousPlayer?.longAmmo?.automatic)updateControlHint();
   audio.update(state,player.id,acceptedDeviceImpacts);
   arena.longEmitterFeedback.update(state,player.id,audio,now);
-  updateLoadout(player,state.phase,state.players);
+  updateLoadout(player,state.phase,state.players,Boolean(state.gunGame));
   updateReloadControl(player,state.phase);
   updateZoneHud(state,player);
   element("round-actions").hidden=state.phase!=="playing";
-  element("series-score").hidden=!state.series;
+  element("series-score").hidden=!hasSeries(state);
   updateSeries(document,state);
   const badge=element("score-feedback"),zoneRound=roomConfig.mode==="zone-control";
   const owner=state.zone?.status==="controlled"?state.zone.owner:null;
@@ -2256,8 +2295,7 @@ function applyState(state) {
   confirmPracticeStart(state);
   element("cyan-score").textContent=state.scores.cyan;
   element("amber-score").textContent=state.scores.amber;
-  const seconds=Math.max(0,Math.ceil(state.remaining));
-  element("clock").textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+  updateMatchClock(state,player);
   const capacity=roomConfig.teamSize*2;
   const occupancy=state.players.length+"/"+capacity+" players";
   const bots=state.players.filter(member=>member.isBot).length;
@@ -2783,7 +2821,7 @@ canvas.addEventListener("keydown",event=>{
     if(event.repeat)return;
     if(event.code==="KeyP")placeTeamBeacon();
     else if(event.code==="KeyR")reloadLongCell();
-    else send({type:"equip",slot});
+    else if(!snapshot.gunGame)send({type:"equip",slot});
     return;
   }
   if(event.code==="KeyJ"){
@@ -2893,10 +2931,13 @@ function updateSeries(document, state) {
   setText(document.getElementById("series-cyan"), series?.wins.cyan ?? 0);
   setText(document.getElementById("series-amber"), series?.wins.amber ?? 0);
 
-  const winner = state.phase === "finished" && series?.winner;
+  const final = state.phase === "finished" && hasSeries(state);
+  const winner = final && (state.matchWinner ?? series.winner);
   const result = document.getElementById("series-result");
-  setText(result, winner ? teamName(winner) + " wins the series!" : "");
-  if (result.hidden !== !winner) result.hidden = !winner;
+  const label = winner ? teamName(winner) + " wins the series!" :
+    final && state.matchCompleted ? "Series drawn" : "";
+  setText(result, label);
+  result.hidden = !label;
   updateRoundHistory(document, state);
 }
 

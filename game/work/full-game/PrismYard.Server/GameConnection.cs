@@ -112,7 +112,13 @@ internal static class GameConnection
             await RejectChoiceAsync(context, "Unknown previous team.");
             return;
         }
-        using var socket = await context.WebSockets.AcceptWebSocketAsync(returnProtocol);
+        // Only negotiate compression for larger rooms. Keep each state independently decodable.
+        using var socket = await context.WebSockets.AcceptWebSocketAsync(new WebSocketAcceptContext
+        {
+            SubProtocol = returnProtocol,
+            DangerousEnableCompression = teamSize >= 3,
+            DisableServerContextTakeover = true
+        });
         using var session = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted, lifetime.ApplicationStopping);
         var logger = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("PrismYard.Server.GameConnection");
         using var close = new CloseRecord(logger, socket, context.RequestAborted, lifetime.ApplicationStopping);
@@ -243,6 +249,18 @@ internal static class GameConnection
         }
     }
 
+    // Welcome packets contain the return proof. Only full public game states are eligible.
+    // Unknown packet layouts, private markers and replies default to uncompressed delivery.
+    internal static WebSocketMessageFlags MessageFlags(ReadOnlySpan<byte> json)
+    {
+        var publicState = json.Length >= 4096
+            && json.StartsWith("{\"type\":\"state\","u8)
+            && json.IndexOf("\"teamPings\":[],"u8) >= 0;
+        return publicState
+            ? WebSocketMessageFlags.EndOfMessage
+            : WebSocketMessageFlags.EndOfMessage | WebSocketMessageFlags.DisableCompression;
+    }
+
     private static async Task SendAsync(WebSocket socket, Player player, CancellationToken token, CloseRecord close, Task sessionRevoked)
     {
         await foreach (var message in player.Outbox.ReadAllAsync(token))
@@ -256,7 +274,7 @@ internal static class GameConnection
             using var sendCancellation = CancellationTokenSource.CreateLinkedTokenSource(token, deadline.Token);
             try
             {
-                await socket.SendAsync(message.AsMemory(), WebSocketMessageType.Text, true, sendCancellation.Token);
+                await socket.SendAsync(message.AsMemory(), WebSocketMessageType.Text, MessageFlags(message), sendCancellation.Token);
             }
             catch (Exception error) when (error is OperationCanceledException or WebSocketException)
             {

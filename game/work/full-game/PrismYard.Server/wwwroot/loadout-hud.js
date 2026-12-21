@@ -97,6 +97,7 @@ export function connectLoadout(canvas, equip, resume) {
   panel.append(target);
   let slot = 0;
   let playing = false;
+  let fixedWeapon = false;
   let lastWheel = -Infinity;
   let expanded = false;
   let lastPlayer;
@@ -104,7 +105,7 @@ export function connectLoadout(canvas, equip, resume) {
   function showOptions(open) {
     expanded = open;
     panel.dataset.open = String(open);
-    summary.hidden = !playing;
+    summary.hidden = !playing && !fixedWeapon;
     group.hidden = detail.hidden = !open;
     group.inert = !open;
     toggle.textContent = open ? 'Close loadout' : 'Open loadout';
@@ -144,7 +145,7 @@ export function connectLoadout(canvas, equip, resume) {
   });
 
   function select(next) {
-    if (playing) equip({ type: 'equip', slot: next });
+    if (playing && !fixedWeapon) equip({ type: 'equip', slot: next });
   }
   for (const button of buttons) {
     button.addEventListener('click', () => {
@@ -153,7 +154,7 @@ export function connectLoadout(canvas, equip, resume) {
     });
   }
   function shortcut(event) {
-    if (!playing || event.altKey || event.ctrlKey || event.metaKey || !/^(Digit|Numpad)[1-9]$/.test(event.code)) return;
+    if (!playing || fixedWeapon || event.altKey || event.ctrlKey || event.metaKey || !/^(Digit|Numpad)[1-9]$/.test(event.code)) return;
     const next = quickSlots[Number(event.code.slice(-1)) - 1];
     if (!deviceForSlot(next)) return;
     event.preventDefault();
@@ -162,7 +163,7 @@ export function connectLoadout(canvas, equip, resume) {
   canvas.addEventListener('keydown', shortcut);
   group.addEventListener('keydown', shortcut);
   canvas.addEventListener('wheel', event => {
-    if (!playing || event.ctrlKey || !event.deltaY) return;
+    if (!playing || fixedWeapon || event.ctrlKey || !event.deltaY) return;
     event.preventDefault();
     const now = performance.now();
     if (now - lastWheel < 180) return;
@@ -172,15 +173,18 @@ export function connectLoadout(canvas, equip, resume) {
     lastWheel = now;
   }, { passive: false });
 
-  return (player, phase, players = []) => {
+  return (player, phase, players = [], automaticProgression = false) => {
+    const changedMode = fixedWeapon !== automaticProgression;
+    fixedWeapon = automaticProgression;
+    toggle.hidden = fixedWeapon;
     updatePracticeTarget(target, player, phase, players);
     const device = deviceForSlot(player?.activeSlot);
     panel.hidden = !device;
     const wasPlaying = playing;
     playing = Boolean(device) && phase === 'playing';
-    if (wasPlaying !== playing || !lastPlayer || lastPlayer.id !== player?.id ||
+    if (changedMode || wasPlaying !== playing || !lastPlayer || lastPlayer.id !== player?.id ||
         lastPlayer.spawnSequence !== player?.spawnSequence) {
-      showOptions(!playing);
+      showOptions(!playing && !fixedWeapon);
     } else if (playing && expanded && Math.hypot(player.x-lastPlayer.x,player.z-lastPlayer.z) > .001) {
       closeAndResume();
     }
@@ -208,7 +212,7 @@ export function connectLoadout(canvas, equip, resume) {
       updateTileFinish(button, deviceForSlot(buttonSlot), player);
       const pressed = String(buttonSlot === slot);
       if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
-      if (button.disabled === playing) button.disabled = !playing;
+      if (button.disabled !== (!playing || fixedWeapon)) button.disabled = !playing || fixedWeapon;
     }
     for (const [key, field] of vitals) {
       const text = String(player[key]);

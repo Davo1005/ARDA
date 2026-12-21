@@ -50,8 +50,8 @@ function appendTrace(faces, shot, age, view, selfId) {
     // The carrier sees the launch point close to the camera. Grow its width during flight.
     const launchScale = shot.carrierAnchored ? .05 + .95 * progress * progress : 1;
     const center = at(tail, head, .85);
-    const beamView = shot.sourceId === selfId ? null : view;
-    const radius = projectedRadius(.075 * launchScale * Math.min(1, (220 - age) / 65), center, 6, beamView);
+    // The carrier also needs the screen-space limit, especially against nearby cover at 3×.
+    const radius = projectedRadius(.075 * launchScale * Math.min(1, (220 - age) / 65), center, 6, view);
     const middle = ring(center, direction, radius);
     for (let i = 0; i < 8; i++) {
       const next = (i + 1) % 8;
@@ -73,8 +73,7 @@ function appendTrace(faces, shot, age, view, selfId) {
     return;
   }
   const worldRadius = .10 + fade * (shot.hit ? .55 : .32);
-  const impactView = shot.hit || shot.sourceId !== selfId ? view : null;
-  const radius = projectedRadius(worldRadius, center, 8, impactView);
+  const radius = projectedRadius(worldRadius, center, 8, view);
   const innerRadius = Math.max(.01, worldRadius - .09 * (1 - fade));
   appendImpact(faces, center, direction, radius, innerRadius * (radius / worldRadius), color, shot.hit);
 }

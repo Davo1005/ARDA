@@ -317,6 +317,7 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
         roundEnd = lastMove + TimeSpan.FromSeconds(RoundSeconds);
         foreach (var player in players)
         {
+            player.Loadout.WeaponCadence.ResetForRound();
             player.Respawn(world);
         }
         ResetZoneControl(lastMove);

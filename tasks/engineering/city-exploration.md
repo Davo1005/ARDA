@@ -1510,6 +1510,10 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Roundtrip · 21 December 2026
+
+[Full-round and replay checks](../../game/verification/arda-worlds/roundtrip/series/README.md) passed on two local browsers. [19 before and after pairs](../../game/verification/arda-worlds/roundtrip/README.md) include a smaller nearby trace, a readable 3× sight and the new stage display. The [six older contacts](../../game/verification/arda-worlds/roundtrip/chase/README.md) cleared and 384 pursuit routes completed. Keep existing route geometry. The 24 map revisions, 22 walks and controls stay in place. [8v8 measurements](../../game/verification/arda-worlds/roundtrip/network/README.md) justify a separate host CPU check.
+
 ## Trigger · 21 December 2026
 
 FPS-FIRE passed [combat and controller checks](../../game/verification/arda-worlds/trigger/README.md). All 24 map revisions stayed fixed. The same directed route, visibility, bot, jump and ramp checks passed on the integrated server. Keep the six earlier contacts and physical device checks open.
@@ -2090,8 +2094,9 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| FPS-IMPACT | Effects · Gameplay | In a full round and the next spawn, inspect traces, hits, impact marks, sounds, reload poses and third-person rigs at cover. Check the six earlier pursuit contacts. |
-| FPS-NET | Network · QA | Compare [the 1v1 sample](../../game/verification/arda-worlds/trigger/cost.json) with a complete 8v8 match. Check state transfer, frame costs, reconnect and stale triggers. |
+| RELEASE-P0 | CO · QA | Follow the [release plan](release-dec24.md). Check Ranked completion, mode changes and persistent progress. Resolve public distribution evidence and external access separately. |
+| FPS-IMPACT | Effects · Gameplay | [Local sights and audio](../../game/verification/arda-worlds/roundtrip/effects/README.md) passed. Complete third-person reload, crouch and switch transitions at cover. Check actual speakers and device touch interruption. |
+| FPS-NET | Network · QA | [8v8 local pass](../../game/verification/arda-worlds/roundtrip/network/README.md). Test loss, interpolation and reconnect under load. Repeat with external WSS, host CPU headroom and physical GPU timings. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
 | BREAKWATER-TUG-DEVICE | Exploration · QA | Extend the [private interruption trial](../../game/verification/arda-worlds/rivetmark/walk/README.md) to another direction key, rotation and app switching. Repeat on real hardware when available. Retain 272 choices, lens reversals, manual heading and movement. |
 | SALT-RADIO-FRAME | Exploration · QA | Try an eye near 1.06 m only in the magnified story frame. Check all three bands, the two stamped crystals, the patch, all three needles, the first step and zoom transitions across the screen sizes. Keep [the signed atlas views](../../game/verification/arda-worlds/copperband/plates.json) and survey controls fixed. |

@@ -27,9 +27,13 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Roundtrip checks · 21 December 2026
+
+The current local package is `.local-check/roundtrip-r2`. [Run the snapshot check](../game/verification/arda-worlds/roundtrip/README.md#reproduce). Round reset clears old shot deadlines. Keep spawn and equipment transitions gated. Check that the HUD reads the server's series result. The negotiated state filter in GameConnection defaults to uncompressed sends. When changing the state envelope, repeat the [16-seat mixed-client test](../game/verification/arda-worlds/roundtrip/network/README.md). Profile server CPU before increasing room count.
+
 ### Trigger checks · 21 December 2026
 
-The current local package is `.local-check/trigger-r1`. [Reproduce the session](../game/verification/arda-worlds/trigger/README.md#reproduce). Each firearm has a [server profile](../game/work/full-game/PrismYard.Server/FirearmProfile.cs). The shooter sees the accepted magazine state, fire mode, accuracy and cooldown. The chosen item at the time of firing determines the next legal shot time. A held trigger needs a new receipt or recovery from initial cooldown. Firing stops on empty, reload, equipment change and loss of controls. Player and bot hit tests share the shot direction and falloff. Do not infer current gun balance from older fixed-capacity reports.
+Trigger used `.local-check/trigger-r1`. [Reproduce the session](../game/verification/arda-worlds/trigger/README.md#reproduce). Each firearm has a [server profile](../game/work/full-game/PrismYard.Server/FirearmProfile.cs). The shooter sees the accepted magazine state, fire mode, accuracy and cooldown. The chosen item at the time of firing determines the next legal shot time. A held trigger needs a new receipt or recovery from initial cooldown. Firing stops on empty, reload, equipment change and loss of controls. Player and bot hit tests share the shot direction and falloff. Do not infer current gun balance from older fixed-capacity reports.
 
 ### Stride checks · 21 December 2026
 

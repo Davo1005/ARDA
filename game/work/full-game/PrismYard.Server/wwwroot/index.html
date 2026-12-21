@@ -221,7 +221,7 @@
         <div class="scoreboard" role="group" aria-label="Round score and time">
           <strong class="overline">Round points</strong>
           <span class="cyan"><span class="team-symbol" aria-hidden="true">◆</span> Cyan<span id="cyan-you" hidden> (You)</span> <b id="cyan-score">0</b></span>
-          <span class="timer">Time left <time id="clock">1:30</time></span>
+          <span class="timer"><span id="clock-label">Time left</span><time id="clock">1:30</time><b id="gun-stage" hidden></b></span>
           <span class="amber"><span class="team-symbol" aria-hidden="true">▲</span> Amber<span id="amber-you" hidden> (You)</span> <b id="amber-score">0</b></span>
           <span id="round-start" aria-hidden="true" hidden>Round started</span>
         </div>
@@ -608,12 +608,12 @@
     </section>
     <p>Choose a world and team size for a new code. Joining an existing code uses its settings. Choose your own mechanic. The server assigns your team and starts the round when both teams are full.</p>
     <dl><dt>Teams</dt><dd>Look for a diamond on Cyan and a triangle on Amber. Both teams can wear any outfit.</dd><dt>Move</dt><dd>WASD or ↑ and ↓. A and D sidestep. Hold Shift while moving to sprint. Hold Ctrl or C to crouch. Press J to jump. Carry a knife with K to move faster. Use C if your browser reserves Ctrl shortcuts.</dd><dt>Turn</dt><dd>Use ← and →, or click the arena once to capture the mouse. Esc releases controls.</dd>
-      <dt>Attack</dt><dd>Press Space or click with the mouse captured. Armor absorbs damage before HP. Press R to reload a firearm.</dd>
+      <dt>Attack</dt><dd>Press Space or click with the mouse captured. Hold for Auto. Press once per shot for Single. Armor absorbs damage before HP. Press R to reload a firearm.</dd>
       <dt>Weapons</dt><dd>Open loadout or scroll the wheel to select from 17 firearms and four knives. Press 1 for M4A4, 2 for Five-SeveN, or K for Chroma Crescent. Hold the right mouse button to look through the AWP scope.</dd>
-      <dt>Gun Game</dt><dd>Score with M4A4, Five-SeveN and AK-47 in order.</dd>
+      <dt>Gun Game</dt><dd>No time limit. Defeat a rival with the M4A4, then the Five-SeveN, then the AK-47. Each player advances separately. Your weapon changes automatically.</dd>
       <dt><kbd>P</kbd> Team Beacon</dt><dd>Mark your position on your team's map for four seconds. After two seconds, mark again to replace it.</dd>
       <dt>Jump</dt><dd>Press J while on the ground to jump.</dd>
-      <dt>Classic</dt><dd>When your attack drops a rival to 0 HP, they respawn. Your team scores 1 point and you gain 1 XP. First team to 3 points wins. At 90 seconds the higher score wins. Equal scores draw.</dd>
+      <dt>Casual Team PvP</dt><dd>When your attack drops a rival to 0 HP, they respawn. Your team scores 1 point and you gain 1 XP. First team to 3 points wins. At 90 seconds the higher score wins. Equal scores draw.</dd>
       <dt>Zone Control</dt><dd>Hold the marked zone alone as a team. Score 1 point per second. First to 10 wins. Empty or contested zones score no points. 90-second round.</dd></dl>
   </dialog>
   <script type="module" src="client.js"></script>
