@@ -56,6 +56,21 @@ function flaskSling(p,splice){
   }
 }
 
+// A worn die pressed into the wax. Keep the pale slit visible in the hollow.
+// The nick and polished shoulder face the light on opposite sides of the cart.
+function pressedWax(p,side){
+  const edge=[[-.018,.032],[.018,.032],[.027,.019],[.027,-.018],
+    [.014,-.032],[-.015,-.032],[-.027,-.018],[-.027,.019]];
+  const at=([u,v],scale,d)=>[.134+side*u*scale,.149+v*scale,d];
+  for(let i=0;i<edge.length;i++){
+    const a=edge[i],b=edge[(i+1)%edge.length];
+    const lip=i===0||i===7?brass:i===6?"twSling":ink;
+    p.patch(lip,[at(a,1,.4056),at(b,1,.4056),at(b,.64,.4079),at(a,.64,.4079)]);
+  }
+  p.patch(paper,[[-.016,.030],[-.004,.030],[-.011,.024],[-.015,.024]]
+    .map(point=>at(point,1,.4082)));
+}
+
 function flasks(m){
   for(const x of [.056,.228,.394]){
     // Apply brass to the cap and flask face without enlarging either
@@ -73,6 +88,7 @@ function flasks(m){
       p.rect(paper,-.176,.134,.405,.014,.11);
       p.rect(copper,.134,.148,.405,.063,.078);
       p.rect(paper,.134,.15,.407,.027,.017);
+      pressedWax(p,side);
       // Inset the marling into the label. The old brass band and wax seal sit above it.
       const net=panel(m,([u,v,d])=>[x+.81*u/3.5,.729+.82*v/1.65,
         side*(.3941+(d-.412)*.012)],side);

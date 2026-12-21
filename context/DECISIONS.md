@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Waxmark · the water carriers
+
+[Press the wax](../game/verification/arda-worlds/waxmark/README.md) inside the original copper rectangles. Keep the golden drops, pale loop on the middle flask, lid gaps and the checked seal at the far bank intact. The AI gripper, routes and water puzzle remain unchanged. Prefer the expanded 2× view for small screens.
+
+Retain the existing Kiln screen because the [lateral test](../game/verification/arda-worlds/waxmark/kiln/README.md) eliminated every C7 reply. The [tug trial](../game/verification/arda-worlds/waxmark/walk/README.md) keeps the requested heading and normal crouch height. Check simultaneous touch controls before adopting it. Review the [desktop layout](../game/verification/arda-worlds/waxmark/layout/README.md) independently.
+
 ### Copperband · the receiver
 
 At [Salt Archive](../game/verification/arda-worlds/copperband/README.md), use the existing radio on the crew’s cabinet. Keep all six copper surrounds inside the octagonal faces. The three ivory marks suggest that the crew tuned the receiver. The six-point crystal still leads to the wall. Retain the original poses, answers, survey, material list, collision and player sound settings. At 320 pixels the 1× image needs the wider marks to show all three clearly in the recorded tests. Use 1× or expanded portrait 2× for the full register.
