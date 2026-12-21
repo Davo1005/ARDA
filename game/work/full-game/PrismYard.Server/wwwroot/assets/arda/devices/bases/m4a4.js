@@ -1,7 +1,7 @@
 import { grip, shape } from "./exterior.js";
 import { satin, shell, cylinder, blued, matte, rail, guard, paint, pin, hoop } from "./rifle-detail.js";
 
-const art=satin("m4a4",{skinPanel:"#41474a",skinTrim:"#646b6f"});
+const art=satin("m4a4",{skinPanel:"#464c50",skinTrim:"#687174",polymer:"#343839",graphite:"#333b40"});
 
 // The sliding stock has a distinct triangle of daylight below the cheek rest.
 cylinder(art,12,[[-29,1.8],[-12,1.8],[-11.7,2.22],[-10.6,2.22]],blued);
@@ -48,6 +48,7 @@ for(const side of [-1,1]){
   }
 }
 guard(art,.08,5.3,6.7);
+const magazineStart=art.mesh.faces.length;
 shape(art,[[6.7,3],[13.7,2.7],[14.2,-4.4],[15.79,-9.8],[17.51,-13.3],[10.4,-15],
   [8.62,-10.8],[7.42,-5.5]],4.3,"graphite","metal");
 for(const z of [7.65,9.38,11.11,12.84]) {
@@ -60,6 +61,8 @@ for(const z of [7.65,9.38,11.11,12.84]) {
   }
 }
 shape(art,[[10.02,-14.34],[17.35,-12.55],[17.67,-13.64],[10.42,-15.43]],4.74,"oxide","metal");
+
+for (const face of art.mesh.faces.slice(magazineStart)) face.magazine=true;
 
 // Transverse grooves around a rounded handguard. Separately lit rail teeth
 // and two open sight profiles carry the silhouette through steep player views.
@@ -91,4 +94,21 @@ cylinder(art,12.1,[[59.96,1.44],[60.07,1.44]],"inset","recess");
 for(const z of [55.2,56.55,57.9])
   paint(art,2.14,[[z,11.41],[z+.67,11.41],[z+.67,12.8],[z,12.8]],"recess");
 
+// Witness marks, rounded caps and a contrasting inset on the stock.
+paint(art,2.91,[[-35,11.2],[-33.8,13.37],[-23.95,13.37],[-22.92,11.2]],"inset");
+paint(art,2.92,[[-34.75,11.17],[-23.05,11.17],[-23.18,11.34],[-34.6,11.34]],"bevel");
+for (let i=0;i<7;i++) {
+  const z=-33.45+i*1.31;
+  paint(art,2.93,[[z,11.75],[z+.28,12.83],[z+.67,12.83],[z+.39,11.75]],"graphite");
+}
+pin(art,-21.82,11.85,.49,2.9);
+pin(art,-9.3,11.47,.47,2.78);
+paint(art,2.78,[[-9.69,13.8],[-7.66,13.84],[3,13.79],[-8.82,13.69]],"edge");
+for (let i=0;i<6;i++) {
+  const z=8.54+i*.41;
+  paint(art,2.67,[[z,5.9],[z+.18,5.9],[z+.18,6.53],[z,6.53]],"brushed");
+}
+for (const side of [-1,1])
+  shape(art,[[-11.77,17.44],[-11.77,17.87],[-11.66,17.87],[-11.66,17.44]],
+    .52,"edge","edge",side*1.33);
 export default art;

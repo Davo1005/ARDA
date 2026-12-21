@@ -2,8 +2,8 @@ import { exterior, grip, shape } from "./exterior.js";
 import { bevel, crescent, fingerLoop, hood, mark, pin, sleeve, steel, stroke, heel, top } from "./service-detail.js";
 
 const art=exterior("ak-47",{
-  ...steel, walnut:"#79442b", woodEdge:"#a0663a", grain:"#4d291c",
-  woodLacquer:"#905431", heartwood:"#5d3223", amber:"#bf814c", gripBakelite:"#492a23"
+  ...steel, walnut:"#7d4026", woodEdge:"#a96138", grain:"#4d291c",
+  woodLacquer:"#9a512a", heartwood:"#5d3223", amber:"#bf814c", gripBakelite:"#492a23"
 });
 
 // The shallow comb rolls into a slim wrist. Dark bands along the heel and
@@ -48,9 +48,12 @@ grip(art,[[-9.3,-5.13,2.18,1.85],[-8.78,-5.15,2.52,2.1,"heartwood"],
   [2.63,-3.36,2.56,2.09,"gripBakelite"],[3.75,-3.97,3.17,2.23,"grain"]]);
 pin(art,2.24,-4.68,-5.6,.46);
 fingerLoop(art);
+const magazineStart=art.mesh.faces.length;
 crescent(art,[[5.56,4.22,6.91,0],[5.63,1.5,6.96,.78],[6.44,-2.2,6.43,2.2],
   [8.01,-5.59,5.88,3.67],[10.59,-9.16,5.12,4.55],[13.33,-11.96,4.6,5.37],
   [16.67,-14.21,3.91,5.75]]);
+
+for (const face of art.mesh.faces.slice(magazineStart)) face.magazine=true;
 
 // Rear notch and ladder. The shoulder and post are split for the held view.
 bevel(art,[[9.3,9.4,12.64,2.73,.55],[11.2,9.45,13.12,2.72,.55],
@@ -107,4 +110,17 @@ for (let i=0;i<5;i++) {
   const z=-6.13+i*.26, y=-7.42+i*1.16;
   stroke(art,2.25,"heartwood",.09,[[z,y],[z+2.7,y+.15]]);
 }
+// Oiled walnut and the fine polished lip of the cover, close to the camera.
+for (let i=0;i<5;i++) {
+  const y=5.46+i*.58;
+  stroke(art,2.54,i===3?"amber":"grain",.093,
+    [[-21.93,y],[-20.64,y+.28],[-19.76,y+.26],[-17.06,y+.79]]);
+}
+top(art,12.36,"brushed",[[-12.35,-1.71],[-9,-1.72],[-4,-1.65],[-10.3,-1.58]]);
+stroke(art,3.02,"worn",.088,[[-13.5,9.97],[-11.1,10.02],[-9.4,9.98]]);
+stroke(art,3.02,"metal",.12,[[-8.24,5.61],[-3.59,5.62],[-2.51,6.1]]);
+for (const z of [-10,-9.68,-9.37,-8.93,-8.6])
+  mark(art,3.01,"brushed",[[z,7.99],[z+.12,7.99],[z+.11,8.39],[z,8.46]]);
+for (const side of [-1,1])
+  shape(art,[[7.16,13.94],[7.16,14.31],[7.28,14.31],[7.28,13.94]],.45,"worn","worn",side*1.18);
 export default art;

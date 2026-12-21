@@ -61,6 +61,19 @@ function gripHand(part,sidearm) {
     fingers(-.05,.008,.018,.015,.016),fingers(-.049,.007,.024,.009,.009)],"glove");
   sweep(part,[fingers(-.054,-.003,-.051,.01,.014),fingers(-.063,.005,-.033,.008,.012),
     fingers(-.067,.009,-.004,.005,.009)],"gloveEdge");
+  sweep(part,[fingers(-.008,-.035,-.082,.016,.018),fingers(-.029,-.016,-.068,.02,.021),
+    fingers(-.038,.004,-.049,.019,.024),fingers(-.042,.012,-.032,.012,.014)],"glovePad");
+  sweep(part,[fingers(.006,-.022,-.099,.013,.014),fingers(.005,-.007,-.092,.025,.022),
+    fingers(-.005,.005,-.077,.026,.023),fingers(-.006,.012,-.062,.021,.018)],"glovePad");
+  for (let i=0;i<3;i++) {
+    const z=-.093+i*.008,y=.001+i*.006;
+    sweep(part,[fingers(-.017,y,z,.002,.0035),fingers(-.01,y+.006,z,.002,.004),
+      fingers(.006,y+.01,z,.002,.004),fingers(.014,y+.008,z,.002,.003)],"glove","x",8);
+  }
+  for (let i=0;i<8;i++) {
+    const x=-.033-i*.0046, y=-.01+i*.004, z=-.09+i*.0066;
+    sweep(part,[fingers(x,y,z,.0016,.0017),fingers(x-.002,y+.003,z+.004,.0014,.0016)],"gloveEdge","z",6);
+  }
 }
 
 function supportingHand(part, anchor, sidearm) {
@@ -68,6 +81,8 @@ function supportingHand(part, anchor, sidearm) {
   const z=forward, y=height;
   const section=(x,h,t,rx,ry,style)=>[x*.78,y+h,z+t,rx*.88,ry,style];
   sleeve(part,-.074,y-.089,z-.095,-1);
+  sweep(part,[[-.08,y-.094,z-.101,.062,.057],[-.078,y-.092,z-.099,.062,.057]],
+    "stitch","z",16);
   sweep(part,[section(-.078,-.066,-.092,.044,.044),section(-.063,-.059,-.059,.058,.054),
     section(-.039,-.045,-.026,.061,.058),section(-.027,-.045,.041,.066,.047),
     section(-.008,-.038,.067,.043,.033)],"glove");
@@ -89,12 +104,28 @@ function supportingHand(part, anchor, sidearm) {
     section(-.096,.006,-.02,.011,.015),section(-.077,.023,.01,.007,.01)],"glovePad");
   sweep(part,[section(-.076,.025,.015,.004,.007),section(-.054,.031,.051,.005,.008),
     section(-.045,.028,.066,.002,.007)],"gloveEdge");
+  // Double row of stitching follows the raised pad around the thumb.
+  for (const edge of [-1,1]) for (let i=0;i<7;i++) {
+    const h=-.014+i*.004+edge*.008, t=-.055+i*.0067;
+    const x=-.111+Math.pow((i-2)/8,2)*.043;
+    sweep(part,[section(x,h,t,.0017,.0016),section(x+.001,h+.002,t+.004,.0017,.0016)],
+      "gloveEdge","z",6);
+  }
+  for (let i=0;i<5;i++) {
+    const t=-.083+i*.009;
+    sweep(part,[section(-.105,-.036,t,.003,.013),section(-.111,-.031,t+.004,.003,.014)],
+      "glovePad","z",8);
+  }
+  sweep(part,[section(-.119,-.069,-.101,.016,.016),section(-.121,-.057,-.09,.022,.021),
+    section(-.122,-.045,-.079,.02,.017),section(-.119,-.043,-.07,.011,.01)],"glovePad");
+  sweep(part,[section(-.142,-.055,-.094,.003,.012),section(-.142,-.047,-.085,.003,.012)],
+    "stitch","z",8);
 }
 
-export function gloveRig(anchor,team) {
+export function gloveRig(anchor,team,hand="both") {
   const part=mesh("operator-gloves");
-  gripHand(part,!anchor);
-  supportingHand(part,anchor ?? [0,-.025,.004],!anchor);
+  if (hand!=="left") gripHand(part,!anchor);
+  if (hand!=="right") supportingHand(part,anchor ?? [0,-.025,.004],!anchor);
   return {mesh:part,materials:gloveMaterials(team)};
 }
 

@@ -27,8 +27,8 @@ function ease(t) {
   return t <= 0 ? 0 : t >= 1 ? 1 : t*t*(3-2*t);
 }
 
-// Rotate the grip and both arms together. A reload turns in, seats with a
-// short lift and returns to aim. An interrupted reload leaves no queued pose.
+// Every part of the pose follows the room clock, even on a late snapshot.
+// Interrupting the reload discards the pose without a queued animation.
 export function firearmHandPose(slot, ammo, sinceSnapshot, sinceDraw, sinceEmpty) {
   const {draw, tilt} = handling.get(slot) ?? rifle;
   if (!ammo?.reloading && sinceDraw >= draw && sinceEmpty >= 120) return null;
@@ -37,6 +37,12 @@ export function firearmHandPose(slot, ammo, sinceSnapshot, sinceDraw, sinceEmpty
     const progress = 1 - (ammo.reloadRemainingMs - sinceSnapshot) / ammo.reloadDurationMs;
     const turn = ease(progress/.23) - ease((progress-.73)/.27);
     const seat = ease((progress-.55)/.07) - ease((progress-.62)/.1);
+    if (slot===19 || slot===33) {
+      const reach=ease((progress-.03)/.19)-ease((progress-.68)/.23);
+      const drop=ease((progress-.22)/.21)-ease((progress-.44)/.18);
+      return {x:.035*turn, y:-.057*turn-.027*seat+.013*dry, angle:-tilt*turn+.048*seat,
+        reach,drop};
+    }
     return {x: -.046*turn, y: .078*turn - .027*seat + .013*dry, angle: -tilt*turn + .048*seat};
   }
   const lower = 1 - ease(sinceDraw / draw);
