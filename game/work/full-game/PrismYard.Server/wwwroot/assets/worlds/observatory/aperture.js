@@ -51,6 +51,55 @@ function pointer(p,x,y,z,r){
   p.disk(rubber,x,y,z+.004,.066*r,8);
 }
 
+// The hill crew stitch two snowy peaks into an open envelope. The sun
+// sits in the same one o'clock direction as the break in the dial.
+// Coordinates are millimetres from the middle of the gap between straps.
+function ridgePost(m,side){
+  const p=panel(m,([u,v,layer])=>[
+    -.2835-side*u/2100,(1.395+v*.001)/1.85,side*(.405+layer*.001)/.95
+  ],side);
+  const shape=(colour,layer,...pts)=>p.patch(colour,pts.map(([x,y])=>[x,y,layer]));
+  const outline=[[-222,165],[-139,234],[139,234],[222,165],[222,-124],[120,-205],
+    [0,-237],[-120,-205],[-222,-124]];
+  const rim=(colour,scale,layer)=>shape(colour,layer,...outline.map(([x,y])=>[x*scale,y*scale]));
+  rim(rubber,1,0);
+  rim(brass,.962,1);
+  rim(glass,.895,2);
+
+  // Short running stitches follow the sloping hem as well as the long seams.
+  for(let i=0;i<outline.length;i++){
+    const [x,y]=outline[i],[a,b]=outline[(i+1)%outline.length];
+    const count=Math.round(Math.hypot(a-x,b-y)/41);
+    const at=t=>[.825*(x+(a-x)*t/count),.825*(y+(b-y)*t/count)];
+    for(let j=0;j<count;j++)p.brace(needle,...at(j+.17),...at(j+.83),6,3);
+  }
+
+  p.disk("flLamp",68,118,3,41,16);
+  p.disk(brass,68,118,4,29,12);
+  // Two opposing snow faces meet along the shaded ridge.
+  shape("flGlazedJade",4,[17,18],[108,85],[157,18]);
+  shape(ice,5,[69,56],[108,85],[132,52]);
+  shape(ice,5,[69,56],[132,52],[104,41]);
+  shape(beam,5,[-161,20],[-39,152],[73,18]);
+  shape("flGlazedJade",6,[-39,152],[-53,20],[73,18]);
+  shape("slFlap",7,[-104,81],[-39,152],[13,90]);
+  shape("slFlap",7,[-104,81],[-45.5,85.5],[-68,65]);
+  shape(ice,7,[-45.5,85.5],[13,90],[-19,68]);
+
+  // The lower slopes disappear into the folded paper. The seal matches
+  // the letter below the pointer on the adjoining receiver.
+  shape("slCord",6,[-156,14],[156,14],[156,-99],[0,-163],[-156,-99]);
+  for(const s of [-1,1]){
+    const fold=(colour,layer,...pts)=>shape(colour,layer,...pts.map(([u,v])=>[s*u,v]));
+    fold("slPaper",7,[0,-92],[154,10],[154,-91]);
+    fold("slFlap",8,[0,-77],[154,-99],[0,-161]);
+    fold("slFold",8,[0,-77],[154,-99],[58,-52]);
+  }
+  p.disk("slStamp",0,-80,9,39,12);
+  p.disk("slWax",0,-76,10,30,12);
+  shape(needle,11,[-11,-83],[4,-58],[13,-64],[-4,-88]);
+}
+
 function fieldRadio(m){
   for(const side of [-1,1]){
     const p=panel(m,([x,y,z])=>[x/2.1,y/1.85,side*z/.95],side);
@@ -68,6 +117,7 @@ function fieldRadio(m){
       p.disk(iron,u,1.208,.369,.063,12);
       p.brace(needle,u,1.208,u+.022,1.246,.017,.373);
     }
+    ridgePost(m,side);
   }
 }
 

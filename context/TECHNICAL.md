@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Crestmail checks
+
+Run `python -B game/qa/crestmail_smoke.py --url http://127.0.0.1:5081` from the [Crestmail checkout](../game/verification/arda-worlds/crestmail/README.md). Omit the URL to check the archive alone. Parallax uses the key `observatory`. Its revision begins `3591fa4f0d3a`. Only [aperture.js](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/observatory/aperture.js) and the Listening dish still changed in the player package. The two badges add 124 faces to `frontline-salvage` with 23.7 mm of clearance to either strap.
+
+[Room replays](../game/verification/arda-worlds/crestmail/checks/README.md) crossed both server builds with both sets of web assets. In Classic and Gun Game the hit counts varied on a live timer. Every one of 64 schedules per mode gave identical results across all four combinations. The live timer intervals were unavailable. The [occupied radio test](../game/verification/arda-worlds/crestmail/routes/README.md) compares 432 actual shots and 6,656 paired silhouettes. Retain the 54 visually open stops as a baseline.
+
+The [tour check](../game/qa/crestmail_tour.py) records the existing crouched 2× entry and a separate visit at 1×. It checks 56 states per input with yaw tolerance below 1e−10 radians. A framing change must update the expected entry and prove that mirror selection, saved choices and exit still work. [Completed desktop draws](../game/verification/arda-worlds/crestmail/timing.json) show median paired changes of +0.05 ms for WebGL 800 and zero for narrow WebGL and Canvas.
+
 ### Stitchrail checks
 
 Start with `python -B game/qa/stitchrail_smoke.py` at the repository root. Add `--url http://127.0.0.1:5081` once the local server is ready. The [release guide](../game/verification/arda-worlds/stitchrail/README.md) covers the separate geometry, route, performance and story comparisons. The [Armenian viewer](../game/verification/arda-worlds/stitchrail/index.html) needs the shared stylesheet in the neighbouring Quilltip folder.

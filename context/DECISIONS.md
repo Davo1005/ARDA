@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Crestmail · the return address on the radio
+
+The people at [Parallax](../game/verification/arda-worlds/crestmail/index.html) have stitched their mountain into a sealed envelope on both sides of the field case. Its rising sun repeats the one o’clock opening in the AI survey. Keep the dial itself, the two straps, the mirror controls and the receipt. This sign belongs to the hill crew.
+
+At [1×](../game/verification/arda-worlds/crestmail/story/after-sunletter-320-wide.jpg) the whole message fits. Entering the letter at 2× crops the clue on both tested screens. Address the initial view in exploration separately. Leave combat optics and the 192 successful edge shots untouched. Test [visible cover at the case corners](../game/verification/arda-worlds/crestmail/routes/README.md) before extending the artwork there.
+
+Keep the [Salt Archive crossing trial](../game/verification/arda-worlds/crestmail/salt/README.md) outside live play. Waiting longer helps A6 clear the second pass after an uneven approach. At 1,300 ms it is already too close during the first pause.
+
 ### Stitchrail · two stars on the western prints
 
 The [west rack](../game/verification/arda-worlds/stitchrail/index.html) carries a paper moth beneath each star. Players can count the stars before folding the moth. The single red stitch on the green binding marks the fifth book. Keep the original paper curls, split marbling pattern and the radio mark on the farther rack. The north rack uses flat inlays over solid timber. [The model test](../game/verification/arda-worlds/stitchrail/fit.json) checks both outlines and the earlier print geometry.
