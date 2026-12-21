@@ -101,7 +101,7 @@ def setup(browser,url,errors,prepare=None):
     return tabs
 
 
-def join(tabs,mode,code):
+def join(tabs,mode,code,*,settle_ms=450):
     from playwright.sync_api import expect
     for i,p in enumerate(tabs):
         p.locator('#room-code').fill(code)
@@ -116,7 +116,8 @@ def join(tabs,mode,code):
             expect(p.locator('#inspect-waiting')).to_be_visible()
     for p in tabs:
         p.wait_for_function("m=>audit.state?.roomConfig.mode===m&&audit.state.phase==='playing'",arg=mode)
-    tabs[0].wait_for_timeout(450)
+    if settle_ms:
+        tabs[0].wait_for_timeout(settle_ms)
 
 
 def focus(p):

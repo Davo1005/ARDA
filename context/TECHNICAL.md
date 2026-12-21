@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Cold Frame](../game/verification/arda-worlds/coldframe/README.md) is the current verified pair at `57f172e74750`. Use `--checkpoint coldframe` and `python -I -B game/qa/coldframe_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-57f172e/` on the build machine. Ports 5080 and 5081 serve `.local-check/coldframe/live`. Keep the profile. Follow START-HERE on a new computer.
+[Crossfade](../game/verification/arda-worlds/crossfade/README.md) is the current verified pair at `dbd8768a3e7d`. Use `--checkpoint crossfade` and `python -I -B game/qa/crossfade_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-dbd8768/` on the build machine. Ports 5080 and 5081 serve `.local-check/crossfade/live`. Keep the profile. Follow START-HERE on a new computer.
+
+[Compare switches](../game/verification/arda-worlds/crossfade/index.html). The client checks the rendered canvas after each waiting or playing frame. Only a change between the two surface sizes restarts preparation. While a request is in flight, the latest equip moves to the next available position. Index zero stays paired with the current worker response. The server still determines the active weapon and readiness. Check the first frame after rotation and rapid repeated orientation changes under pressure. The cache holds at most 21 surfaces.
+
+[Cold Frame](../game/verification/arda-worlds/coldframe/README.md) was the previous verified pair at `57f172e74750`.
 
 [Compare all 17 guns](../game/verification/arda-worlds/coldframe/index.html). The ordinary queue retains the first nine choices, then sends remaining firearms in catalogue order to the existing worker, one at a time. Gun Game uses the server's three slots. Matching surfaces move to the end of the bounded cache before requests start. An early draw still renders synchronously and wins over late responses. Background completion took about a second at the larger size in this run. Check direct entry under CPU and memory pressure next.
 

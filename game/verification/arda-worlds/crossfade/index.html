@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Զենքի փոփոխությունը խաղի ընթացքում</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#303f49;--dim:#b7c6cf;--text:#f3f7fa;--a:#ffbe83;--b:#82e2d5;--box:#14212a}
+body{margin:0;background:#0a1116;color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:clamp(14px,3vw,42px)}
+header,footer,.tools,nav,figcaption,.details{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+header,footer{color:var(--dim);font-size:.9rem;border-bottom:1px solid var(--line);padding:0 0 12px}
+header b{font-size:1.28rem;color:var(--b);letter-spacing:.2em}
+footer{margin-top:32px;border-top:1px solid var(--line);border-bottom:none;padding-top:14px}
+a{color:var(--b)}a:hover{text-decoration:none}
+h1{font-size:clamp(1.65rem,3vw,2.55rem);line-height:1.28;margin:26px 0 10px}
+p{color:var(--dim);margin:8px 0;max-width:92ch}
+.metrics,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 26px}
+.metrics div,figure{margin:0;padding:14px 16px;background:var(--box);border:1px solid var(--line);border-radius:12px}
+.metrics div{display:flex;flex-direction:column;justify-content:space-between;color:var(--dim);font-size:.91rem}
+.metrics b{font:600 clamp(1.2rem,2vw,1.65rem)/1.4 system-ui;font-variant-numeric:tabular-nums;color:var(--b)}
+.metrics span,figcaption b{color:var(--a)}
+nav{gap:5px;justify-content:flex-start}
+button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--b)}
+button[aria-pressed=true]{color:#06241f;background:var(--b);border-color:var(--b)}
+#teams button:last-child[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#271504}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+#steps{margin-top:16px}
+#steps button{font-size:.9rem;min-height:38px}
+#steps button[aria-pressed=true]{background:#283d4a;color:white;border-color:#7394a7}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+figure{padding:0;overflow:hidden;display:flex;flex-direction:column}
+figcaption,.details{padding:11px 16px}
+figure+figure b{color:var(--b)}
+figcaption span,.details small{color:var(--dim)}
+figure a{display:flex;flex-grow:1;justify-content:center;align-items:center;background:#070c10;cursor:zoom-in}
+figure a:focus-visible{outline-offset:-4px}
+img{width:100%;height:auto;display:block;object-fit:contain;max-height:55vh}
+.details{font-variant-numeric:tabular-nums;gap:6px}
+#note{font-size:.94rem;min-height:3em}
+summary{cursor:pointer;padding:12px 0;color:var(--b)}
+details{margin-top:18px;border-top:1px solid var(--line)}
+@media(max-width:760px){.pair,.metrics{grid-template-columns:1fr;gap:9px}.metrics div{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.metrics b{white-space:nowrap;font-size:1.1rem}button{font-size:.91rem;padding:7px 10px}img{max-height:49vh}.details,figcaption{padding:10px 12px}.metrics{margin:14px 0 18px}}
+</style>
+<main>
+<header><b>ARDA</b><span>Տեղական խաղ · 22 դեկտեմբերի 2026</span></header>
+<h1>Զենքի փոփոխությունը խաղի ընթացքում</h1>
+<p>Էկրանը շրջելիս խաղը դադարեցնում է հին չափի նկարների պատրաստումը։ Ընտրած զենքի պատկերը պատրաստվում է հենց ընթացիկ աշխատանքից հետո։</p>
+<div class="metrics">
+<div>Հին չափով ավելորդ հարցումներ<b><span>30</span> → 0</b></div>
+<div>Պատրաստի պատկերների օգտագործում<b><span>5</span> → 72 / 72</b></div>
+<div>Պահված պատկերների առավելագույն ծավալ<b><span>71,13</span> → 72,66 MiB</b></div>
+</div>
+<div class="tools">
+<nav id="modes" aria-label="Փորձարկում">
+<button>Էկրանի շրջում</button><button>Առաջին վայրկյան</button><button>Վերամիացում</button><button>Վերամիացում ու շրջում</button>
+</nav>
+<nav id="teams" aria-label="Թիմ"><button>Cyan</button><button>Amber</button></nav>
+</div>
+<nav id="steps" aria-label="Կադր"></nav>
+<div id="shots" class="pair" aria-live="polite">
+<figure><figcaption><b>Առաջ · 57f172e</b><span></span></figcaption><a><img></a><div class="details"><strong></strong><small></small></div></figure>
+<figure><figcaption><b>Հիմա · dbd8768</b><span></span></figcaption><a><img></a><div class="details"><strong></strong><small></small></div></figure>
+</div>
+<p id="note"></p>
+<details><summary>Ինչ ենք չափել</summary>
+<p>Հին չափի հարցումները հաշվել ենք երկու խաղացողի մոտ՝ էկրանի առաջին շրջված կադրից հետո։ Հիշողությունը ստուգել ենք առանձին՝ չորս անգամ փոխելով չափը և ամեն անգամ ցուցադրելով 17 հրազենն ու հիմնական դանակը։ Հաշվարկն ընդգրկում է պահված պատկերների գունային տվյալները։ Տեսաքարտի կրկնօրինակներն ու բրաուզերի մնացած հիշողությունը հաշվարկից դուրս են։</p>
+<p>Հեռախոսի չափերով փորձերն անցել են համակարգչի Chrome-ում։ Մեկ կադրի ցուցանիշները փոփոխական են։ Բոլոր նշված ժամանակները միլիվայրկյաններով են։ Սեղմիր նկարը՝ ամբողջ չափով տեսնելու համար։</p></details>
+<footer><a href="README.md">Ստուգման արդյունքներ</a><a href="../coldframe/index.html">Բոլոր 17 հրազենները</a><a href="../lensreturn/index.html">AWP · 3× նշանոց</a></footer>
+</main>
+<script>
+const data=[[[[["turn-start/cyan-0.webp", "M4A4", "25,9 մվ", "830 × 1376"], ["turn-end/cyan-0.webp", "M4A4", "18,8 մվ", "830 × 1376"]], [["turn-start/cyan-1.webp", "M4A4", "47,3 մվ", "1323 × 550"], ["turn-end/cyan-1.webp", "M4A4", "102,4 մվ", "1323 × 550"]], [["turn-start/cyan-2.webp", "MAC-10", "50,7 մվ", "1317 × 550"], ["turn-end/cyan-2.webp", "MAC-10", "0,6 մվ", "1317 × 550"]], [["turn-start/cyan-3.webp", "MAC-10", "1,5 մվ", "1317 × 550"], ["turn-end/cyan-3.webp", "MAC-10", "2,3 մվ", "1317 × 550"]]], [[["turn-start/amber-0.webp", "M4A4", "73,1 մվ", "1323 × 550"], ["turn-end/amber-0.webp", "M4A4", "100,3 մվ", "1323 × 550"]], [["turn-start/amber-1.webp", "M4A4", "8,8 մվ", "830 × 1376"], ["turn-end/amber-1.webp", "M4A4", "6,5 մվ", "830 × 1376"]], [["turn-start/amber-2.webp", "MAC-10", "32,7 մվ", "824 × 1376"], ["turn-end/amber-2.webp", "MAC-10", "0,6 մվ", "824 × 1376"]], [["turn-start/amber-3.webp", "MAC-10", "2,0 մվ", "824 × 1376"], ["turn-end/amber-3.webp", "MAC-10", "1,9 մվ", "824 × 1376"]]]], [[[["direct-start/cyan-mac-10.webp", "MAC-10", "36,3 մվ", "Ընտրությունը՝ 185 մվ անց"], ["direct-end/cyan-mac-10.webp", "MAC-10", "0,1 մվ", "Ընտրությունը՝ 448 մվ անց"]]], [[["direct-start/amber-p90.webp", "P90", "62,5 մվ", "Ընտրությունը՝ 644 մվ անց"], ["direct-end/amber-p90.webp", "P90", "< 0,1 մվ", "Ընտրությունը՝ 322 մվ անց"]]]], [[[["return-start/return-cyan-34-first.webp", "M4A4", "165 մվ", "Cable Crossing"], ["return-end/return-cyan-34-first.webp", "M4A4", "157 մվ", "Cable Crossing"]], [["return-start/return-cyan-34-switch.webp", "MAC-10", "869 մվ", "Paper Parade"], ["return-end/return-cyan-34-switch.webp", "MAC-10", "959 մվ", "Paper Parade"]]], [[["return-start/return-amber-32-first.webp", "M4A4", "153 մվ", "Cable Crossing"], ["return-end/return-amber-32-first.webp", "M4A4", "164 մվ", "Cable Crossing"]], [["return-start/return-amber-32-switch.webp", "P90", "775 մվ", "Orchard Bandit"], ["return-end/return-amber-32-switch.webp", "P90", "903 մվ", "Orchard Bandit"]]]], [[[["return-start/rotate-cyan-34-first.webp", "M4A4", "209 մվ", "Cable Crossing"], ["return-end/rotate-cyan-34-first.webp", "M4A4", "215 մվ", "Cable Crossing"]], [["return-start/rotate-cyan-34-rotated.webp", "M4A4", "485 մվ", "Cable Crossing"], ["return-end/rotate-cyan-34-rotated.webp", "M4A4", "451 մվ", "Cable Crossing"]], [["return-start/rotate-cyan-34-switch.webp", "MAC-10", "826 մվ", "Paper Parade"], ["return-end/rotate-cyan-34-switch.webp", "MAC-10", "775 մվ", "Paper Parade"]]], [[["return-start/rotate-amber-32-first.webp", "M4A4", "194 մվ", "Cable Crossing"], ["return-end/rotate-amber-32-first.webp", "M4A4", "117 մվ", "Cable Crossing"]], [["return-start/rotate-amber-32-rotated.webp", "M4A4", "534 մվ", "Cable Crossing"], ["return-end/rotate-amber-32-rotated.webp", "M4A4", "294 մվ", "Cable Crossing"]], [["return-start/rotate-amber-32-switch.webp", "P90", "865 մվ", "Orchard Bandit"], ["return-end/rotate-amber-32-switch.webp", "P90", "786 մվ", "Orchard Bandit"]]]]];
+const names=[['Մուտք','Շրջում','Ընտրություն','Կրակոց'],['Ընտրություն'],['Մուտք','Ընտրություն'],['Մուտք','Շրջում','Ընտրություն']];
+const notes=[
+ 'Ժամանակը տվյալ կադրի գծագրման տևողությունն է։ MAC-10-ն ընտրել ենք ֆոնային պատրաստումից հետո։ Շրջման առաջին կադրը դեռ կարող է դանդաղել։',
+ 'Արհեստականորեն ուշացրել ենք սերվերի պատասխանները 220 մվ և վերահսկել ֆոնային հերթը։ Երկու տարբերակում էլ մինչև զենքի ցուցադրումը թողել ենք ավարտել երկու աշխատանք։ Ցուցադրված ժամանակը զենքի պատկերի պատրաստման տևողությունն է։',
+ 'Ժամանակը հաշվել ենք առաջին վերականգնված վիճակից մինչև տվյալ կադրի գծագրման ավարտը։ Երկու թիմի մոտ պահպանվել են զենքի արտաքին տեսքն ու ձայնի կարգավորումները։',
+ 'Վերամիացումից անմիջապես հետո շրջել ենք էկրանը։ Նախկինում MAC-10-ից ու P90-ից առաջ հերթում 15 և 14 այլ աշխատանք կար։ Հիմա երկու զենքն էլ հաջորդն են։ Ժամանակը հաշվվում է առաջին վերականգնված վիճակից։'
+];
+let team=0,mode=0,step=2;
+const get=id=>document.getElementById(id);
+function pressed(id,index){
+ Array.from(get(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+}
+function show(){
+ pressed('modes',mode);pressed('teams',team);pressed('steps',step);
+ get('note').textContent=notes[mode];
+ const shots=data[mode][team][step];
+ document.querySelectorAll('figure').forEach((figure,i)=>{
+  const [path,gun,time,label]=shots[i];
+  const img=figure.querySelector('img');
+  figure.querySelector('span').textContent=gun;
+  figure.querySelector('strong').textContent=time;
+  figure.querySelector('small').textContent=label;
+  img.alt=(i?'Հիմա':'Առաջ')+' · '+gun+' · '+names[mode][step]+' · '+(team?'Amber':'Cyan');
+  img.src=path;
+  figure.querySelector('a').href=path;
+ });
+}
+function select(i){
+ mode=i;step=mode?names[i].length-1:2;
+ get('steps').replaceChildren(...names[i].map((name,j)=>{
+  const b=document.createElement('button');b.textContent=name;b.onclick=()=>{step=j;show()};return b;
+ }));
+ show();
+}
+Array.from(get('teams').children).forEach((b,i)=>b.onclick=()=>{team=i;show()});
+Array.from(get('modes').children).forEach((b,i)=>b.onclick=()=>select(i));
+select(0);
+</script>
+</html>
