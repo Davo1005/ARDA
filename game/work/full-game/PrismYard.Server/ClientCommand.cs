@@ -6,6 +6,9 @@ namespace PrismYard.Server;
 internal sealed record ClientCommand(string? Type, double? Forward, double? Strafe, double? Yaw, int? Slot = null,
     string? Command = null, long? Sequence = null, bool Crouch = false, bool Sprint = false)
 {
+    // Echoed from the last room snapshot. Older clients omit this field.
+    public long? SeenTimeMs { get; init; }
+
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? ExtraFields { get; init; }
 

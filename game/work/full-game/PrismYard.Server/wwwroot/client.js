@@ -156,7 +156,7 @@ function applyAccountProfile(profileId,modelId,displayName){
 }
 const panorama=mountPanorama({readJson,mute,volume,applyAccountProfile});
 const lobbyInspect=element("inspect-lobby");
-for(const control of [element("join"),canvas,mute,volume,lobbyInspect,element("inspect-waiting")]){
+for(const control of [element("join"),element("reconnect-game"),element("resume"),manualReturn,canvas,mute,volume,lobbyInspect,element("inspect-waiting")]){
   function activateAudio(event){
     // A silent solo visit needs neither an audio context nor combat cues.
     if(control===lobbyInspect && !audio.environment.bed && !audio.environment.steps)return;
@@ -1293,6 +1293,8 @@ let joinVersion=0, joinSelection=null;
 const returnButton=element("reconnect-game");
 const reconnect=initGameReconnect({button:returnButton,status:element("reconnect-status"),join:openRoom});
 let yaw=0,lastFrame=0,lastInput="",lastSent=0,lastPulse=-Infinity,frameId=0;
+const refreshMovementMs=160, pauseInputMs=500;
+let lastStateAt=0, awaitingState=false;
 let connectionTimer,feedbackTimer,roundStartTimer;
 let roomLayoutRequest;
 let socialReturnChannel;
@@ -1770,12 +1772,25 @@ function send(packet) {
     sequence=++commandSequence;
     commandNumbers.set(packet,sequence);
   }
-  socket.send(JSON.stringify({...packet,sequence}));
+  const seenTimeMs=packet.type==="input"||packet.type==="jump"||packet.type==="pulse"
+    ? snapshot?.inputTimeMs : undefined;
+  socket.send(JSON.stringify({...packet,sequence,seenTimeMs}));
 }
 function clearControls() {
   trigger.release();
   keys.clear();
   if(identity&&snapshot?.phase==="playing")sendInput(true);
+}
+// Drop held actions across a long gap, even if animation frames stopped too.
+function pauseStaleInput(now) {
+  if(snapshot?.phase!=="playing" || now-lastStateAt<pauseInputMs)return false;
+  if(!awaitingState){
+    awaitingState=true;
+    clearControls();
+    setScope(false);
+    updateControlHint();
+  }
+  return true;
 }
 function canStartPractice(state) {
   return state?.phase==="waiting" && state.roomConfig?.mode==="zone-control" &&
@@ -1894,6 +1909,10 @@ function resumeControls() {
   canvas.focus({preventScroll:true});
 }
 function updateControlHint() {
+  if(awaitingState){
+    element("control-hint").textContent="Connection delayed. Press controls again when updates resume.";
+    return;
+  }
   if(snapshot?.phase==="finished"){
     element("control-hint").textContent=restartAction(snapshot).hint;
     return;
@@ -2120,6 +2139,7 @@ function leaveRoom(reason="",focusTarget=element("join")) {
   if(previous&&previous.readyState<WebSocket.CLOSING)previous.close();
   cancelAnimationFrame(frameId);frameId=0;
   identity=null;snapshot=null;lastFrame=0;lastInput="";lastPulse=-Infinity;
+  lastStateAt=0;awaitingState=false;
   lastRoomService="";
   updateAdminLinks();
   remotePlayers.clear();
@@ -2284,9 +2304,12 @@ function applyState(state) {
   if(changed || respawned){
     yaw=player.yaw;keys.clear();lastInput="";
   }
+  const resumed=awaitingState || (!changed && pauseStaleInput(now));
+  awaitingState=false;
+  lastStateAt=now;
   snapshot=state;
   if(player.longAmmo?.reloading || !player.longAmmo?.loaded)trigger.release();
-  if(changed || player.longAmmo?.automatic!==previousPlayer?.longAmmo?.automatic)updateControlHint();
+  if(resumed || changed || player.longAmmo?.automatic!==previousPlayer?.longAmmo?.automatic)updateControlHint();
   audio.update(state,player.id,acceptedDeviceImpacts);
   arena.longEmitterFeedback.update(state,player.id,audio,now);
   updateLoadout(player,state.phase,state.players,Boolean(state.gunGame));
@@ -2783,12 +2806,13 @@ function sendInput(force=false) {
   const heading=Math.round(yaw*10000)/10000;
   const crouch=crouchHeld(keys), sprint=sprintHeld(keys);
   const signature=[forward,strafe,heading,crouch,sprint].join("/");
-  if(force||signature!==lastInput){
+  const refresh=(forward||strafe||crouch) && performance.now()-lastSent>=refreshMovementMs;
+  if(force||refresh||signature!==lastInput){
     send({type:"input",forward,strafe,yaw:heading,crouch,sprint});lastInput=signature;lastSent=performance.now();
   }
 }
 function useDevice(source) {
-  if(snapshot?.phase!=="playing"||manual.open||postRoundShop.open)return;
+  if(snapshot?.phase!=="playing"||manual.open||postRoundShop.open||pauseStaleInput(performance.now()))return;
   if(source&&!trigger.press(source,snapshot.players.find(p=>p.id===identity.id),performance.now()))return;
   sendInput();
   send({type:"pulse"});
@@ -2835,6 +2859,7 @@ element("team-beacon").addEventListener("click",()=>activateHudAction(placeTeamB
 canvas.addEventListener("keydown",event=>{
   if(document.activeElement!==canvas || snapshot?.phase!=="playing" || !element("released").hidden ||
     event.isComposing || event.altKey || event.metaKey)return;
+  if(pauseStaleInput(performance.now()))return;
   // Accept stance combinations only when this canvas received the Control keydown.
   const heldControl=keys.has("ControlLeft") || keys.has("ControlRight");
   if(event.ctrlKey && !heldControl && !stanceKeys.includes(event.code))return;
@@ -2867,7 +2892,7 @@ function mouseRejected() {
   mouseUnavailable=true;updateControlHint();
 }
 canvas.addEventListener("pointerdown",event=>{
-  if(event.button!==2 || snapshot?.phase!=="playing" || manual.open || !element("released").hidden)return;
+  if(event.button!==2 || snapshot?.phase!=="playing" || manual.open || !element("released").hidden || pauseStaleInput(performance.now()))return;
   if(snapshot.players.find(player=>player.id===identity?.id)?.activeSlot!==scopeSlot)return;
   event.preventDefault();
   canvas.focus({preventScroll:true});
@@ -2925,7 +2950,7 @@ function frame(now) {
   const player=snapshot.players.find(p=>p.id===identity.id);
   if(!player)return;
   const active=snapshot.phase==="playing";
-  if(active){
+  if(active && !pauseStaleInput(performance.now())){
     const elapsed=lastFrame?Math.min((now-lastFrame)/1000,.08):0;
     const turn=Number(keys.has("ArrowRight"))-Number(keys.has("ArrowLeft"));
     if(turn)yaw=wrapYaw(yaw+turn*elapsed*2.3);

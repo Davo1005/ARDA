@@ -8,6 +8,7 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     private readonly MovementPhysics movement = new();
     private double forward;
     private double strafe;
+    private long? movementSampleMs;
     internal const int OutboxCapacity = 32;
     private PlayerOutbox messages = new(OutboxCapacity);
 
@@ -72,13 +73,23 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     public void SetInput(double newForward, double newStrafe, double yaw) =>
         SetMovementInput(newForward, newStrafe, yaw, crouch: false, sprint: false);
 
-    public void SetMovementInput(double newForward, double newStrafe, double yaw, bool crouch, bool sprint)
+    public void SetMovementInput(double newForward, double newStrafe, double yaw, bool crouch, bool sprint) =>
+        SetMovementInput(newForward, newStrafe, yaw, crouch, sprint, null);
+
+    internal void SetMovementInput(double newForward, double newStrafe, double yaw, bool crouch, bool sprint,
+        long? seenTimeMs)
     {
+        movementSampleMs = seenTimeMs;
         Crouching = crouch;
         Sprinting = sprint && !crouch && (newForward != 0 || newStrafe != 0);
         forward = Math.Clamp(newForward, -1, 1);
         strafe = Math.Clamp(newStrafe, -1, 1);
         Yaw = yaw;
+    }
+
+    internal void ExpireMovement(long oldestSampleMs)
+    {
+        if (movementSampleMs < oldestSampleMs) SetInput(0, 0, Yaw);
     }
 
     public void Move(double seconds, WorldDefinition world)

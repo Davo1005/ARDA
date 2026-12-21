@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Կապի դադարից հետո</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0b1218;color:#f7f2e8;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:clamp(14px,4vw,48px)}
+header,footer,.key,.scale,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.scale{justify-content:space-between;color:#b7c5cf;font-size:14px}
+header b{color:#ffd092;letter-spacing:.18em}
+h1,h2{line-height:1.22}h1{font-size:clamp(26px,4vw,41px);margin:32px 0 12px}
+p{max-width:78ch;color:#b7c5cf}
+article{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(12px,4vw,36px);align-items:center;margin:28px 0 44px}
+svg{background:#111f28;width:100%;border-radius:12px;display:block}
+aside h2{margin-top:0}
+.key{font-size:14px;margin:8px 0}
+.key i{width:11px;height:11px;border-radius:50%;background:var(--ink)}
+input{width:100%;accent-color:#74e3cb;cursor:ew-resize}
+output{font-weight:bold;color:#fff}
+label{display:block;margin-top:24px;font-size:15px;color:#b7c5cf}
+button{font:inherit;font-size:14px;color:#b9e9de;padding:7px 14px;border:1px solid #425361;border-radius:24px;background:none;cursor:pointer}
+button[aria-pressed=true]{background:#74e3cb;color:#0b171d;border-color:transparent}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{margin:0}figcaption{font-weight:600;margin-bottom:8px}
+img{width:100%;display:block;border-radius:6px}
+a{color:#90e5d6}footer{margin-top:24px}
+@media(max-width:740px){article,section{grid-template-columns:1fr}}
+</style>
+<main>
+<header><b>ARDA</b>21.12.2026 · Safestop</header>
+<h1>Կապի դադարից հետո</h1>
+<p>Փորձնական երթուղին անցնում է պատի կողքով։ Երբ դիրքերի թարմացումները 1.2 վայրկյան չեն հասնում, նախկին տարբերակը երկու հեռու կետերը միացնում էր ուղիղ գծով։ Այդ ընթացքում խաղացողը մի պահ հայտնվում էր պատի ներսում։</p>
+<article>
+<svg viewBox="0 0 460 380" role="img" aria-label="Պատն ու խաղացողի չափված երթուղին վերևից">
+<defs>
+<pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M 42 0 L 0 0 0 42" stroke="#263945" fill="none"/></pattern>
+<pattern id="fill" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#425566"/><path d="M0 8L8 0" stroke="#596d78"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<rect id="wall" fill="url(#fill)" stroke="#8c9fae" rx="2"/>
+<polyline id="actual" fill="none" stroke="#95abc0" stroke-dasharray="5 4" stroke-width="3"/>
+<path id="cut" fill="none" stroke="#ffa77c" stroke-width="2" opacity=".72"/>
+<circle id="start" r="6" fill="#a7bdcd"/>
+<circle id="old" r="9" fill="#ffa77c" stroke="#121d25" stroke-width="2"/>
+<circle id="new" r="10" fill="#74e3cb" stroke="#121d25" stroke-width="2"/>
+<g fill="#e7f1f2" font-size="14"><text x="104" y="62">Վերադարձից հետո</text><text x="305" y="353">Վերջին դիրքը</text><text x="258" y="189">Պատ</text></g>
+</svg>
+<aside>
+<h2>Առաջին 50 միլիվայրկյանը</h2>
+<p>Տեղաշարժիր սահիչը։ Նոր տարբերակում երկար ընդհատումից հետո անմիջապես երևում է ստացված դիրքը։ Հաջորդ քայլերն անցնում են սովորական սահուն շարժման։</p>
+<div class="key"><i style="--ink:#95abc0"></i>Սերվերի գրանցած ուղին</div>
+<div class="key"><i style="--ink:#ffa77c"></i>Մինչև ուղղումը</div>
+<div class="key"><i style="--ink:#74e3cb"></i>Ուղղումից հետո</div>
+<label for="time">Թարմացումից անցել է <output id="readout">25 մվ</output></label>
+<input id="time" type="range" min="0" max="50" step="1" value="25">
+<div class="scale"><span>0 մվ</span><span>50 մվ</span></div>
+<p>24 քարտեզների 72 960 փորձնական հատվածներում ստուգել ենք երեք միջանկյալ դիրք։ Պատի ներսում հայտնվելու դեպքերը 278-ից իջել են 0-ի։</p>
+</aside>
+</article>
+<h2>Երկու խաղային պատուհանով փորձը</h2>
+<nav aria-label="Փորձի փուլեր"></nav>
+<p id="description" aria-live="polite"></p>
+<section>
+<figure><figcaption>Մինչև</figcaption><a id="first"><img id="before" alt="Նախկին տարբերակի խաղային կադրը"></a></figure>
+<figure><figcaption>Հետո</figcaption><a id="second"><img id="after" alt="Նոր տարբերակի խաղային կադրը"></a></figure>
+</section>
+<footer><span>Windows · Chrome · 1×1</span><a href="README.md">Փորձերի նկարագրությունը</a></footer>
+</main>
+<script>
+const corner={"world":"yerevan","cyanAtA":true,"seat":15,"tick":51,"wall":{"x":-0.4,"z":14,"w":2.25,"d":0.65,"h":1.85},"track":[[0.1326,15.57865],[-0.10465,15.57011],[-0.40006,15.57315],[-0.70003,15.57718],[-1.0,15.5812],[-1.29998,15.58523],[-1.59635,15.58921],[-1.84308,15.59252],[-2.01487,15.59483],[-2.12739,15.59634],[-2.20629,15.5974],[-2.26202,15.59815],[-2.30711,15.59875],[-2.35153,15.59523],[-2.38767,15.53396],[-2.41279,15.39851],[-2.42637,15.18896],[-2.42833,14.90824],[-2.42702,14.60824],[-2.42572,14.30825],[-2.42441,14.00825],[-2.4231,13.70825],[-2.4218,13.40825],[-2.42049,13.10826],[-2.41919,12.80826],[-2.41788,12.50826]]};
+const el=id=>document.getElementById(id);
+const attr=(id,values)=>Object.entries(values).forEach(([k,v])=>el(id).setAttribute(k,v));
+const x=v=>v*84+273, z=v=>(v-14)*84+184;
+const line=corner.track.map(([a,b])=>[x(a),z(b)]);
+const w=corner.wall;
+attr('wall',{x:x(w.x-w.w/2),y:z(w.z-w.d/2),width:84*w.w,height:84*w.d});
+attr('actual',{points:line.map(p=>p.join(',')).join(' ')});
+const [a,b]=line[0], [c,d]=line.at(-1);
+attr('cut',{d:'M'+a+','+b+' L'+c+','+d});
+attr('start',{cx:a,cy:b});attr('new',{cx:c,cy:d});
+function showTime(){
+ const t=Number(el('time').value)/50;
+ el('readout').value=el('time').value+' մվ';
+ attr('old',{cx:a+(c-a)*t,cy:b+(d-b)*t});
+}
+el('time').oninput=showTime;showTime();
+const frames=[
+ ['Դադար','pause','Երբ թարմացումները դադարեցին, նոր տարբերակը զգուշացրեց կապի ուշացման մասին և կանգնեցրեց վազքն ու կրակը։'],
+ ['Վերադարձ','return','Նախկին տարբերակում վերականգնումից հետո գրանցվեց ևս երեք կրակոց։ Նոր տարբերակում կրակելու համար անհրաժեշտ էր կրկին սեղմել կոճակը։'],
+ ['Ուշացած հրաման','late','Հրամանները պահվել են 1.19 վայրկյան։ Սերվերն այլևս չի կատարում ուշացած ցատկն ու կրակոցը։']
+];
+frames.forEach(([label,key,text],i)=>{
+ const btn=document.createElement('button');btn.textContent=label;
+ document.querySelector('nav').append(btn);
+ btn.setAttribute('aria-pressed','false');
+ btn.onclick=()=>{
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
+  el('description').textContent=text;
+  el('first').href=el('before').src='controls/before-'+key+'.jpg';
+  el('second').href=el('after').src='controls/after-'+key+'.jpg';
+ };
+ if(i===0)btn.click();
+});
+</script>
+</html>

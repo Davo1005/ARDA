@@ -27,9 +27,13 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Safestop checks · 21 December 2026
+
+The current local package is `.local-check/safestop-r4`. [Reproduce the tests](../game/verification/arda-worlds/safestop/README.md#repeat). Room snapshots include monotonic inputTimeMs, which the browser echoes as seenTimeMs. Refresh held movement and crouch every 160 ms. Stop held actions on a 500 ms gap. The 650 ms server deadline uses the time of the sample. Older clients and native actors omit the echo. After an interruption the observer uses the current remote location through one 50 ms tick to avoid blending through cover. Check browser-profile preferences after returning from a session or manual.
+
 ### Continuity checks · 21 December 2026
 
-The current local package is `.local-check/continuity-r3`. [Reproduce the checks](../game/verification/arda-worlds/continuity/README.md#reproduce). Preserve a held seat in unfinished series. Handle changes to the held and active counts even when phase and round ID stay fixed. The shared renderer participates in 11 city map versions. Check each release manifest before comparing routes. Keep fresh archive data and saved profiles separate.
+Continuity used `.local-check/continuity-r3`. [Reproduce the checks](../game/verification/arda-worlds/continuity/README.md#reproduce). Preserve a held seat in unfinished series. Handle changes to the held and active counts even when phase and round ID stay fixed. The shared renderer participates in 11 city map versions. Check each release manifest before comparing routes. Keep fresh archive data and saved profiles separate.
 
 ### Roundtrip checks · 21 December 2026
 

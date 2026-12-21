@@ -34,6 +34,10 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
     }
     private readonly List<Player> players = new();
     private readonly Stopwatch clock = Stopwatch.StartNew();
+    // The web client refreshes held movement every 160 ms. Leave room for jitter while
+    // bounding the last input if an open transport stops delivering releases.
+    private const long InputLifetimeMs = 650;
+    private long roundStartedMs;
     private readonly MatchSeries series = new();
     private readonly RoundHistory roundHistory = new();
     private string phase = "waiting";
@@ -177,6 +181,12 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
 
             AdvanceGame();
             if (!players.Contains(player)) return null;
+            if (command.SeenTimeMs is long sample && command.Type is "input" or "pulse" or "jump")
+            {
+                var nowMs = (long)clock.Elapsed.TotalMilliseconds;
+                if (sample < roundStartedMs || sample > nowMs || sample < nowMs - InputLifetimeMs)
+                    return null;
+            }
             if (GameMode == GunGameMode && command.Type == "equip") return null;
             if (TryApplyDeviceCommand(player, command))
             {
@@ -188,7 +198,7 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
                     ApplyConsoleCommand(player, command);
                     break;
                 case "input" when phase == "playing" && command.TryGetMovement(out var forward, out var strafe, out var yaw):
-                    player.SetMovementInput(forward, strafe, yaw, command.Crouch, command.Sprint);
+                    player.SetMovementInput(forward, strafe, yaw, command.Crouch, command.Sprint, command.SeenTimeMs);
                     break;
                 case "jump" when phase == "playing" && player.TryJump():
                     BroadcastState();
@@ -256,8 +266,10 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
         // Cap movement after a stalled tick so a player cannot jump through a block.
         var seconds = Math.Min((stepEnd - lastMove).TotalSeconds, 0.1);
         PrepareBotMovement(stepEnd);
+        var oldestSampleMs = (long)stepEnd.TotalMilliseconds - InputLifetimeMs;
         foreach (var player in players)
         {
+            player.ExpireMovement(oldestSampleMs);
             player.Move(seconds, world);
         }
         AdvanceReloads(stepEnd);
@@ -317,6 +329,7 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
         amberScore = 0;
         remaining = RoundSeconds;
         lastMove = clock.Elapsed;
+        roundStartedMs = (long)lastMove.TotalMilliseconds;
         roundEnd = lastMove + TimeSpan.FromSeconds(RoundSeconds);
         foreach (var player in players)
         {
@@ -376,7 +389,7 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
         // Both teams can share one serialized snapshot while there are no private markers.
         foreach (var group in recipients.GroupBy(player => teamPings.Count == 0 ? null : player.Team))
         {
-            var message = SerializeState(SnapshotTeamPings(group.Key, now), publicEchoMarks, publicDeviceEffects, publicImpacts, publicPlayers, publicZone);
+            var message = SerializeState((long)now.TotalMilliseconds, SnapshotTeamPings(group.Key, now), publicEchoMarks, publicDeviceEffects, publicImpacts, publicPlayers, publicZone);
             foreach (var player in group)
             {
                 if (periodic) player.EnqueueTickState(message);
@@ -385,12 +398,13 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
         }
     }
 
-    private byte[] SerializeState(object[] visiblePings, object[] publicEchoMarks, object[] publicDeviceEffects,
+    private byte[] SerializeState(long inputTimeMs, object[] visiblePings, object[] publicEchoMarks, object[] publicDeviceEffects,
         object[] publicImpacts, object[] publicPlayers, object? publicZone)
     {
         return JsonSerializer.SerializeToUtf8Bytes(new
         {
             type = "state",
+            inputTimeMs,
             roomConfig,
             hostId = ConsoleHostId,
             mapId = world.MapId,

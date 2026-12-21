@@ -60,6 +60,8 @@ export class RemotePlayers {
 
 export class RivalMotion {
   #target = null;
+  #lastUpdate = 0;
+  #snapUntil = 0;
   #pulseAt = -Infinity;
   #pulseSequence = 0;
   #moveStart;
@@ -82,6 +84,12 @@ export class RivalMotion {
     // Without a spawn counter an older server cannot distinguish a move from a respawn.
     const sameSpawn = previous?.id === rival.id && rival.spawnSequence != null
       && previous.spawnSequence === rival.spawnSequence;
+    // After a long interruption the missing route may bend around a wall.
+    // Use the received position for the first batch, then resume short blends.
+    if (!sameSpawn) this.#snapUntil = 0;
+    else if (now - this.#lastUpdate >= 500) this.#snapUntil = now + tickMs;
+    this.#lastUpdate = now;
+    const blendFromPrevious = sameSpawn && now >= this.#snapUntil;
     const pulse = rival.pulseSequence;
     if (!sameSpawn || catalogUseFamily(rival) !== "direct") {
       this.#pulseAt = -Infinity;
@@ -91,15 +99,15 @@ export class RivalMotion {
       this.#pulseAt = -Infinity;
     }
     if (Number.isSafeInteger(pulse)) this.#pulseSequence = sameSpawn ? Math.max(this.#pulseSequence, pulse) : pulse;
-    const moved = !sameSpawn || previous.x !== rival.x || previous.z !== rival.z;
-    const sameBot = sameSpawn && previous.isBot === true && rival.isBot === true;
+    const moved = !blendFromPrevious || previous.x !== rival.x || previous.z !== rival.z;
+    const sameBot = blendFromPrevious && previous.isBot === true && rival.isBot === true;
     const walking = sameBot && rival.walkYaw === true;
     // Keep the first turn's deadline through rounding noise on straight paths.
     const sameDeparture = walking && this.#leavingRest && now < this.#turnTime + this.#turnDuration &&
       Math.abs(previous.yaw - rival.yaw) < 1e-10;
-    const turned = !sameSpawn || (previous.yaw !== rival.yaw && !sameDeparture);
+    const turned = !blendFromPrevious || (previous.yaw !== rival.yaw && !sameDeparture);
     if (moved || turned) {
-      const from = sameSpawn ? this.sample(now) : { ...rival, walkPhase: 0, walkAmount: 0 };
+      const from = blendFromPrevious ? this.sample(now) : { ...rival, walkPhase: 0, walkAmount: 0 };
       if (moved) {
         this.#moveStart = from;
         this.#moveTime = now;
