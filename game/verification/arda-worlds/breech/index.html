@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Առաջին դեմքով</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0e1519;color:#f6f2e9;margin:0;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1460px;width:96%;margin:auto;padding:18px}
+header,nav,section,footer,.line,.actions,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,footer,.bar{justify-content:space-between}
+header,footer{border-block-end:1px solid #31434c;padding:12px 0;font-size:14px}
+header strong{letter-spacing:.24em;color:#ffcd88;font-size:22px}
+footer{margin:22px 0;border-top:1px solid #31434c;border-bottom:none}
+a{color:#a5e3dd;text-underline-offset:4px}
+nav{gap:6px;margin:18px 0}
+button{background:#19262c;border:1px solid #35464c;color:#dae4e6;font:inherit;font-size:14px;
+  min-height:38px;cursor:pointer;padding:7px 13px;border-radius:6px}
+button:hover{border-color:#93bcbc}
+button:focus-visible,a:focus-visible{outline:3px solid #ffcd88;outline-offset:3px}
+button[aria-pressed=true]{color:#041919;border-color:#a5e3dd;background:#a5e3dd;font-weight:650}
+nav button[aria-pressed=true]{background:#ffcd88;border-color:#ffcd88}
+h1{font-size:clamp(25px,3vw,36px);margin:0;letter-spacing:-.04em}
+.line{margin:14px 0}
+#place,p{font-size:14px;color:#c6d1d4;margin:0}
+#place{margin-left:auto}
+.bar{margin:14px 0}
+[hidden]{display:none!important}
+figure{flex:1;min-width:0;position:relative;overflow:hidden;margin:0;border-radius:6px;background:#1e2e35}
+figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+section.wide img{aspect-ratio:1280/540}
+figcaption{position:absolute;left:12px;top:12px;font-size:14px;color:#f5ebe3;background:#091417e6;
+  border-left:3px solid #8fc4cb;padding:5px 12px;pointer-events:none}
+figure+figure figcaption{border-color:#ffcd88}
+.close img{transform-origin:right bottom;transform:scale(1.75)}
+.close.wide img{transform:scale(1.45)}
+@media(max-width:860px){
+ main{padding:8px 4px}section{display:grid;grid-template-columns:1fr}
+ nav{flex-wrap:nowrap;overflow-x:auto;margin:10px 0;padding:5px}
+ nav button{white-space:nowrap}
+ button{padding:6px 10px}
+ .line{margin:8px 0}
+ figcaption{top:6px;left:6px;font-size:12px}
+ .bar,.actions{gap:5px}
+}
+</style>
+<main>
+<header><strong>ARDA</strong><span>Առաջին դեմքով · 17 հրազեն</span><a href="handoff.webp">Լիցքավորման չորս փուլերը</a></header>
+<nav aria-label="Ընտրիր զենքը"></nav>
+<div class="line"><h1 aria-live="polite"></h1><span id="place"></span><button id="zoom" aria-pressed="true">Ամբողջ կադրը</button></div>
+<section class="close" aria-label="Նախորդ և նոր տարբերակները">
+<figure><a><img alt=""></a><figcaption>Առաջ</figcaption></figure>
+<figure><a><img alt=""></a><figcaption>Հիմա</figcaption></figure>
+</section>
+<div class="bar">
+<div class="actions" role="group" aria-label="Դիրքը">
+<button data-pose="hip">Հանգիստ</button>
+<button data-pose="sprint">Վազք</button>
+<button data-pose="fire">Կրակոց</button>
+<button data-pose="reload">Լիցքավորում</button>
+<button data-pose="runningReload">Վազք ու լիցքավորում</button>
+</div>
+<button id="team">Փոխել թիմը</button>
+</div>
+<p></p>
+<footer><a href="before/live.webp">Խաղասենյակ · առաջ</a><a href="after/live.webp">Խաղասենյակ · հիմա</a>
+<a href="after/comparison.webp">Կողք կողքի</a><a href="../gauntlet/index.html">Դանակներ</a><a href="README.md">Ստուգումներ</a></footer>
+</main>
+<script>
+const slots=[[33,'AK-47'],[19,'M4A4'],[27,'AWP'],[22,'AUG'],[29,'FAMAS'],[30,'Galil AR'],[21,'XM1014'],
+  [24,'MP5-SD'],[32,'P90'],[28,'MP7'],[26,'UMP-45'],[34,'MAC-10'],[25,'Tec-9'],[18,'Five-SeveN'],
+  [23,'Desert Eagle'],[31,'P250'],[20,'R8 Revolver']];
+const $=s=>document.querySelector(s);
+let index=0, pose='reload', close=true, team='amber';
+const choices=slots.map(([,name],i)=>{
+  const b=document.createElement('button');
+  b.textContent=name;
+  b.onclick=()=>select(i);
+  $('nav').append(b);
+  return b;
+});
+function select(i){
+  index=i;
+  choices[i].scrollIntoView({block:'nearest',inline:'nearest'});
+  if(i!==1&&pose==='runningReload')pose='reload';
+  render();
+}
+function render(){
+  const [slot,name]=slots[index],hero=index<2,wide=pose==='runningReload';
+  const shownTeam=wide?'cyan':team;
+  choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  $('h1').textContent=name;
+  $('#place').textContent=hero?'Coalclay  /  '+(shownTeam==='amber'?'Amber':'Cyan')+(wide?'  /  1280 × 540':''):'Tokyo  /  1×1';
+  $('.bar').hidden=!hero;
+  $('#team').hidden=wide;
+  $('section').classList.toggle('close',close);
+  $('section').classList.toggle('wide',wide);
+  $('#zoom').textContent=close?'Ամբողջ կադրը':'Խոշորացնել';
+  $('#zoom').setAttribute('aria-pressed',close);
+  for(const b of document.querySelectorAll('[data-pose]')){
+    b.hidden=b.dataset.pose==='runningReload'&&slot!==19;
+    b.setAttribute('aria-pressed',b.dataset.pose===pose);
+  }
+  document.querySelectorAll('figure').forEach((f,i)=>{
+    const shot=wide?'wide-runningReload':slot+'-'+shownTeam+'-'+pose;
+    const src=hero?(i?'after/':'before/')+shot+'.webp':(i?'arms/':'../gauntlet/arms/')+slot+'.webp';
+    const img=f.querySelector('img');
+    img.alt=name+' · '+f.querySelector('figcaption').textContent;
+    img.src=src;
+    f.querySelector('a').href=src;
+  });
+  $('p').textContent=!hero?'Տոկիոյի խաղասենյակի կադրերը ցույց են տալիս ձեռնոցի ու բռնվածքի փոփոխությունները։':
+    wide?'Լայն էկրանին հին տարբերակը կտրում էր թևքի մի մասը։ Նոր կադրում թևքը շարունակվում է մինչև էկրանի եզրը։':
+    'Նույն տեսախցիկը երկու տարբերակներում։ Կադրը բացելու համար սեղմիր նկարի վրա։';
+}
+for(const b of document.querySelectorAll('[data-pose]'))b.onclick=()=>{pose=b.dataset.pose;render()};
+$('#zoom').onclick=()=>{close=!close;render()};
+$('#team').onclick=()=>{team=team==='amber'?'cyan':'amber';render()};
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    select((index+(e.key==='ArrowLeft'?-1:1)+slots.length)%slots.length);
+    choices[index].focus();
+  }
+});
+render();
+</script>
+</html>

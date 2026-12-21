@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Occupied Coalclay and local WSS · 21 December 2026
 
-[Gauntlet](../game/verification/arda-worlds/gauntlet/README.md) is the current local pair at `074d2be3c5f1`. Use `--checkpoint gauntlet`. Run `python -I -B game/qa/gauntlet_check.py --port 5081` for both receipts, 53 pinned files and the latest comparisons. Both running HTTP ports served 1,250 client assets. Fresh Chrome profiles tested registration and restoration via the real UI over private HTTPS on the extracted internal package.
+[Breech](../game/verification/arda-worlds/breech/README.md) is the current local pair at `56f3baa47ddf`. Use `--checkpoint breech` and `python -I -B game/qa/breech_check.py --port 5081`. After a desktop restart both local ports now run the verified player from `.local-check/breech/player` with loopback mail and the existing direct Windows profile. Each served 1,250 matching assets.
+
+The receiver, magazine and supporting glove on slots 19 and 33 share a projection. Their layers are rendered once on first reload for each cached sprite. The room clock drives the reach, removal and return. Normal carry and reduced motion use the depth-tested composite. Check both teams during simultaneous sprint and reload before trimming the off-screen margin. The top and left offsets also determine the muzzle origin.
+
+[Gauntlet](../game/verification/arda-worlds/gauntlet/README.md) records the previous pair at `074d2be3c5f1`. At `c12f9c3f8`, use `--checkpoint gauntlet`. Run `python -I -B game/qa/gauntlet_check.py --port 5081` for both receipts, 53 pinned files and the latest comparisons. Both running HTTP ports served 1,250 client assets. Fresh Chrome profiles tested registration and restoration via the real UI over private HTTPS on the extracted internal package.
 
 Loadout-view uses handSprites for the 21 equipped weapons. The new held-blade module projects a close-up mesh through the firearm studio, using the selected finish faces and a dedicated closed palm. Deploy gloves.js and held-blade.js before loadout-view.js when refreshing an existing local copy. A 145 ms cosmetic draw cancels on the next blade pulse. Coalesced firearm receipts no longer trigger a false second reticle pulse. The stride fixture compares interrupted and clean draws at matching times and confirms the settled pose after 145 ms.
 
@@ -95,7 +99,7 @@ Use [the archive checks](../game/verification/arda-worlds/relaybench/README.md#r
 
 ### Safestop checks · 21 December 2026
 
-The current local package is `.local-check/safestop-r4`. [Reproduce the tests](../game/verification/arda-worlds/safestop/README.md#repeat). Room snapshots include monotonic inputTimeMs, which the browser echoes as seenTimeMs. Refresh held movement and crouch every 160 ms. Stop held actions on a 500 ms gap. The 650 ms server deadline uses the time of the sample. Older clients and native actors omit the echo. After an interruption the observer uses the current remote location through one 50 ms tick to avoid blending through cover. Check browser-profile preferences after returning from a session or manual.
+The historical Safestop package is `.local-check/safestop-r4`. [Reproduce the tests](../game/verification/arda-worlds/safestop/README.md#repeat). Room snapshots include monotonic inputTimeMs, which the browser echoes as seenTimeMs. Refresh held movement and crouch every 160 ms. Stop held actions on a 500 ms gap. The 650 ms server deadline uses the time of the sample. Older clients and native actors omit the echo. After an interruption the observer uses the current remote location through one 50 ms tick to avoid blending through cover. Check browser-profile preferences after returning from a session or manual.
 
 ### Continuity checks · 21 December 2026
 
