@@ -891,6 +891,7 @@ dialog dd{margin:0;font-size:14px}
 
 /* Fit the hint under the picture on entry, return and single-choice stops. */
 @media (pointer: fine) {
+  #inspect-panel[open]:not(.expanded-view):has(#inspect-district:not([hidden])),
   #inspect-panel[open][data-entrance]:not(.expanded-view),
   #inspect-panel[open][data-jar-frame]:not(.expanded-view):has(#station-walk[hidden]),
   #inspect-panel[open][data-single-choice]:not(.expanded-view) {
@@ -903,6 +904,7 @@ dialog dd{margin:0;font-size:14px}
 
 /* On short desktop windows the journal can scroll independently of the picture. */
 @media (pointer: fine) and (max-height: 540px) {
+  #inspect-panel[open]:not(.expanded-view):has(#inspect-district:not([hidden])),
   #inspect-panel[open]:not(.expanded-view):has(#inspect-repair[data-stage]) {
     & > #field-journal:not([hidden]) { flex: 0 1 auto; min-height: 60px; padding: 5px; margin-bottom: 4px; }
     & .journal-header label { order: -1; }
@@ -931,7 +933,7 @@ dialog dd{margin:0;font-size:14px}
    journal can scroll independently of the image and movement controls. */
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 400px) and (width < 700px) and (max-height: 440px) {
   #inspect-panel[open]:is([data-jar-frame],:where([data-tug]:has(#field-journal:not([hidden]))),
-      [data-atlas-arrival],:where(:has(#inspect-repair[data-stage]))):not(.expanded-view):has(#station-walk[hidden]) {
+      [data-atlas-arrival],:where(:has(#inspect-reverse:not([hidden]))),:where(:has(#inspect-repair[data-stage]))):not(.expanded-view):has(#station-walk[hidden]) {
     width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
     margin: 0; border-radius: 0;
     padding: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right))
@@ -1247,7 +1249,7 @@ dialog dd{margin:0;font-size:14px}
   }
 }
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 512px) and (max-height: 440px) {
-  #inspect-panel[open][data-atlas-arrival]:not(.expanded-view):has(#station-walk[hidden]) {
+  #inspect-panel[open]:is([data-atlas-arrival],:where(:has(#inspect-reverse:not([hidden])))):not(.expanded-view):has(#station-walk[hidden]) {
     width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
     margin: 0; border-radius: 0;
     padding: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right))
@@ -1288,5 +1290,77 @@ dialog dd{margin:0;font-size:14px}
     }
     & #inspect-title { font-size: 14px; line-height: 1.1; }
     & #inspect-arrival-text { font-size: 12px; line-height: 1.14; }
+  }
+}
+
+
+/* At a crossing reserve the first row for the five route controls.
+   With the journal open, Scenic view moves beside the place shortcuts. */
+@media (pointer: coarse) and (orientation: portrait) and (min-width: 320px) and (max-width: 520px) {
+  #inspect-panel[open]:not(.expanded-view):has(#inspect-reverse:not([hidden])):has(#station-walk[hidden]) {
+    & #inspect-arrival-text { font-size: 13px; line-height: 1.18; }
+    & .inspect-toolbar {
+      display: grid; grid-template-columns: repeat(20,minmax(0,1fr));
+      gap: 4px; padding-bottom: 4px; margin-bottom: 4px;
+    }
+    & .inspect-destination { grid-column: 1 / -1; }
+    & .inspect-toolbar > button {
+      grid-column: span 4; white-space: normal; min-width: 44px; min-height: 44px;
+      padding: 2px; line-height: 1.15; font-size: 12px;
+    }
+    & #inspect-place { grid-column: span 11; }
+    &:has(#inspect-side-place:not([hidden])) :is(#inspect-place,#inspect-side-place) {
+      grid-column: span 6; max-width: none; padding: 2px;
+    }
+    & #station-walk-toggle { grid-column: span 5; }
+    &:has(#inspect-side-place:not([hidden])) #station-walk-toggle { grid-column: span 4; }
+    &:has(#inspect-place[hidden]):has(#journal-city-return[hidden]) :is(#inspect-postcard,#journal-toggle) { grid-column: span 5; }
+    &:has(#inspect-place[hidden]):has(#journal-city-return[hidden]) #inspect-close { grid-column: span 6; }
+    & #inspect-close, & #inspect-postcard { grid-column: span 7; }
+    & #journal-toggle { grid-column: span 6; justify-content: center; flex-wrap: wrap; gap: 0 2px; }
+    &:has(#journal-city-return:not([hidden])) :is(#journal-toggle,#inspect-postcard,#inspect-close,#journal-city-return) {
+      grid-column: span 5; overflow-wrap: anywhere;
+    }
+    &:has(#field-journal:not([hidden])) {
+      & .inspect-toolbar { grid-template-columns: repeat(24,minmax(0,1fr)); }
+      & #inspect-place { grid-column: span 10; }
+      & #station-walk-toggle { grid-column: span 6; }
+      & #inspect-close, & #inspect-postcard { grid-column: span 9; }
+      &:has(#journal-city-return:not([hidden])) :is(#journal-toggle,#inspect-postcard,#inspect-close,#journal-city-return) { grid-column: span 6; }
+      &:has(#inspect-side-place:not([hidden])) :is(#inspect-place,#inspect-side-place) {
+        grid-column: span 6; font-size: 11.5px; line-height: 1.12;
+      }
+      &:has(#inspect-side-place:not([hidden])) #station-walk-toggle { grid-column: span 4; }
+      & #field-journal { padding: 5px; margin-bottom: 4px; }
+      & #journal-filter, & #field-journal button { min-height: 44px; min-width: 44px; }
+      & .journal-header { gap: 4px; margin-bottom: 5px; }
+      & #journal-atlas-open { font-size: 12px; padding: 2px 5px; }
+      & #journal-filter { padding-inline: 5px; }
+      & #inspect-touch { margin-top: 4px; }
+      & #inspect-hint { margin-top: 2px; line-height: 1.2; }
+    }
+  }
+}
+/* Show the atlas and filter before the collection instructions on short phones. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 440px) {
+  #inspect-panel[open]:not(.expanded-view):has(#inspect-reverse:not([hidden])):has(#station-walk[hidden]) {
+    & .journal-header { gap: 4px; }
+    & #journal-instruction { order: 1; }
+    & #journal-atlas-open { padding: 2px 5px; font-size: 12px; }
+    & #journal-atlas-open::before { display: none; }
+    & .journal-header label { font-size: 12px; gap: 3px; }
+    & #journal-filter { max-width: 108px; padding-inline: 5px; }
+  }
+}
+/* Leave room for the camera below the keyboard controls on short screens. */
+@media (pointer: fine) and (max-height: 680px) {
+  #inspect-panel[open]:not(.expanded-view):has(#inspect-district:not([hidden])):has(#station-walk[hidden]) {
+    & .inspect-toolbar { gap: 5px; margin-bottom: 5px; padding-bottom: 5px; }
+    & .inspect-toolbar > button { padding-inline: 7px; }
+    & .inspect-destination { flex: 1 0 100%; flex-wrap: nowrap; gap: 10px; }
+    & #inspect-arrival { max-width: none; flex: 1; }
+    & #inspect-title { font-size: 19px; flex: 0 1 28%; }
+    & #inspect-hint { margin-top: 4px; line-height: 1.2; }
+    & #field-journal { max-height: 28dvh; }
   }
 }

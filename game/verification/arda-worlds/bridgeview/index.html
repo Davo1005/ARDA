@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Կամրջի երկու կողմերը</title>
+<link rel="stylesheet" href="bridgeview.css">
+<header>
+  <strong>ARDA <i>/</i> BRIDGEVIEW</strong>
+  <nav aria-label="Շարքեր">
+    <button data-set="0">Անցում</button>
+    <button data-set="1">Հպում</button>
+    <button data-set="2">Ստեղնաշար</button>
+  </nav>
+</header>
+<main>
+  <aside>
+    <div class="meta"><span id="series"></span><output id="number"></output></div>
+    <h1 id="title"></h1>
+    <div class="strip">
+      <button id="prev" aria-label="Նախորդ տեսարանը">←</button>
+      <select aria-label="Ընտրել տեսարանը" id="frames"></select>
+      <button id="next" aria-label="Հաջորդ տեսարանը">→</button>
+    </div>
+    <p id="note" aria-live="polite"></p>
+    <div id="sectors" role="group" aria-label="Ընտրիր վայրի նշանը"></div>
+    <div class="measure"><small id="measure"></small><b id="result"></b><p id="caption"></p></div>
+  </aside>
+  <section id="walk" aria-label="Կամրջի երկու կողմերը">
+    <div class="directions">
+      <button data-dir="0">Առաջ</button>
+      <button data-dir="1">Հետադարձ</button>
+    </div>
+    <div class="scene">
+      <img id="view" width="640" height="360" alt="">
+      <span id="position"></span>
+    </div>
+    <div class="metrics"><b id="place"></b><output id="distance"></output></div>
+    <div id="steps" role="group" aria-label="Ընտրիր դիրքը կամրջի վրա"></div>
+    <div class="terrain">
+      <svg id="profile" viewBox="0 0 560 78" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tint" x2="0" y2="1">
+            <stop stop-color="#89dfed" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#89dfed" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 65H560" stroke="#496071" stroke-dasharray="3 6"/>
+        <path id="slope" fill="url(#tint)"/>
+        <path id="line" fill="none" stroke="#89dfed" stroke-width="2.5"/>
+        <path id="stem" stroke="#ffc372" stroke-width="2"/>
+      </svg>
+      <span id="marker"></span>
+    </div>
+    <div class="metrics"><span>Բարձրությունը գետնից</span><output id="height"></output></div>
+  </section>
+  <section id="comparison" aria-label="Նախկին ու նոր տեսարանները" hidden>
+    <div id="controls">
+      <button data-mode="before">Մինչև</button>
+      <button data-mode="both">Երկուսը</button>
+      <button data-mode="after">Հետո</button>
+    </div>
+    <div id="pictures">
+      <figure><figcaption>01　 Մինչև</figcaption><img id="before" alt=""></figure>
+      <figure><figcaption>02　 Հետո</figcaption><img id="after" alt=""></figure>
+    </div>
+  </section>
+</main>
+<footer>ARDA &nbsp; / &nbsp; 336 դիտակետ · 48 զույգ պատկեր <a href="README.md">Ստուգման արդյունքները ↗</a></footer>
+<script src="scenes.js"></script>
+<script src="bridgeview.js"></script>
+</html>

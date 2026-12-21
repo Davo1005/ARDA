@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Bridgeview checks · 21 December 2026
+
+The current local package is `.local-check/bridgeview-live`. [Start on another computer](START-HERE.md) and run the [smoke check](../game/qa/bridgeview_smoke.py). Only yard.css changed in the game. The visible reverse button identifies a crossing. The district button also covers neighboring tour stops on desktop. The keyboard layout keeps the movement hint inside the panel. Touch users get separate journal and picture panes on short landscape screens.
+
+The [guide](../game/verification/arda-worlds/bridgeview/README.md) uses seven WebGL views sampled along each of 48 walks. Heights are checked against the server walk surfaces. Both local addresses served 1,147 matching assets and passed Breakwater checks. The [next survey](../game/verification/arda-worlds/bridgeview/neighbours/survey.json) records the neighboring stops at 320 × 568 and 568 × 320.
+
 ### Chartfold checks · 21 December 2026
 
-The current local package is `.local-check/chartfold-r2`. A new machine can use [the launcher](START-HERE.md) and [standard-library smoke check](../game/qa/chartfold_smoke.py). The [release](../game/verification/arda-worlds/chartfold/release.json) changes only client.js, exhibit-switch.js and yard.css in the game. The same-revision atlas snapshot carries the visible clue and cloth state. A fresh first frame can then advance a timed story. Check the [ten return cases](../game/verification/arda-worlds/chartfold/checks/README.md) when changing loading, revision handling or the journal.
+The Chartfold package was `.local-check/chartfold-r2`. A new machine can use [the launcher](START-HERE.md) and [standard-library smoke check](../game/qa/chartfold_smoke.py). The [release](../game/verification/arda-worlds/chartfold/release.json) changes only client.js, exhibit-switch.js and yard.css in the game. The same-revision atlas snapshot carries the visible clue and cloth state. A fresh first frame can then advance a timed story. Check the [ten return cases](../game/verification/arda-worlds/chartfold/checks/README.md) when changing loading, revision handling or the journal.
 
 Both ports served 1,147 matching assets and passed Water tug, including the installed atlas round trip. The [browser report](../game/verification/arda-worlds/chartfold/clue/README.md) distinguishes WebGL touch from Canvas keyboard for first stops and switches inputs for longer detours. The [next survey](../game/verification/arda-worlds/chartfold/crossing/survey.json) measures ordinary front-line crossings separately.
 

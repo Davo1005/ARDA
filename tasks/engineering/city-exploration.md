@@ -1510,6 +1510,12 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Bridgeview · 21 December 2026
+
+- CROSSING-HINT accepted. The [keyboard guide](../../game/verification/arda-worlds/bridgeview/keys/README.md) stayed visible in all 1,152 crossing checks, 432 neighboring stops and 96 returns, including 40 from platform signs.
+- CROSSING-VIEW accepted. The median height of the forward picture at 320 × 568 rose from 69 to 202 px. All [768 WebGL and 160 Canvas touch checks](../../game/verification/arda-worlds/bridgeview/touch/README.md) passed. These are Chrome simulations. Opening the journal can reduce the view to 62 px.
+- All [144 crossings](../../game/verification/arda-worlds/bridgeview/checks/README.md) retained the original walk, run and crouch behavior. The deck occupies more pixels in all 96 portrait samples. Side cover can fall outside the picture, especially at 2×. Use [the offline guide](../../game/verification/arda-worlds/bridgeview/index.html) to compare the two banks.
+
 ## Chartfold · 21 December 2026
 
 - ATLAS-PIN accepted. The [retained postcard](../../game/verification/arda-worlds/chartfold/pin/README.md) stayed fully visible in 400 views. A further 336 closed arrivals kept the controls accessible. All 72 exports matched.
@@ -2033,8 +2039,8 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| CROSSING-HINT | Exploration · QA | At the second front-line stop, fit the keyboard movement hint without scrolling. All 24 [1120 × 790 views](../../game/verification/arda-worlds/chartfold/crossing/survey.json) overflow by 76–126 px. Test both directions, detours and return from the platform. Keep clues, choices and the camera intact. |
-| CROSSING-VIEW | Art · Exploration · QA | In [portrait](../../game/verification/arda-worlds/chartfold/crossing/touch.jpg), give the bridge and its cover more space. Start with Breakwater and Rosevault at 69 and 70 px. Measure all 24 at 320 × 568, rotate, verify 44 px targets, landmark visibility, camera, zoom and postcard export. |
+| OUTPOST-ROTATION | Exploration · QA | At 568 × 320, fit the first and far stops on every tour. Reproduce the [48 overflowing views](../../game/verification/arda-worlds/bridgeview/README.md#next-stops), rotate, open the journal and use Crew mark or Machine log. Preserve the heading, route and story. |
+| COVER-ROTATION | Art · Exploration · QA | Give the [24 shelter stops](../../game/verification/arda-worlds/bridgeview/neighbours/survey.json) enough space for the controls and a clear 1× picture. Compare closed and open journals, long names, both zooms, postcard exports and a full loop from Water run back to the crossing. |
 | GLAZE-CALLBACK | Rendering · QA | Record main-thread work between scene readiness and drawing in the [long Canvas visits](../../game/verification/arda-worlds/kilnrest/README.md#entry-timing). Compare visibility, lobby animation and foreground scheduling. Avoid caching stale layouts. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
 | BREAKWATER-TUG-DEVICE | Exploration · QA | Extend the [private interruption trial](../../game/verification/arda-worlds/rivetmark/walk/README.md) to another direction key, rotation and app switching. Repeat on real hardware when available. Retain 272 choices, lens reversals, manual heading and movement. |

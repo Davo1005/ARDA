@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Bridgeview · 21 December 2026
+
+Keep the crossing camera, route and zoom intact. Give the deck more space in portrait by grouping route buttons above the place shortcuts. On desktop, let the image shrink so the movement hint stays visible. Check the approach, cover, return and far stop as well as the crossing. Keep 1× and Cover view available for side details. The [visibility report](../game/verification/arda-worlds/bridgeview/checks/README.md) quantifies the effect of the new frame on the bridge and on lateral cover.
+
+The [offline guide](../game/verification/arda-worlds/bridgeview/index.html) uses fictional sector names and measured photos from both directions. The landscape experiment at adjacent stops runs in a test tab only. Preserve the existing walks, map revisions and independent sound defaults.
+
 ### Chartfold · 21 December 2026
 
 Remember a clue for one cross-sector atlas return on the same map revision. A dismissed clue stays closed. Restore the lifted seed tray before drawing the return, so a landing that completes during travel can show its new clue. Reopening the map builds new sign objects. Match a platform by its name, coordinates and heading in the current direction of travel. A revision mismatch starts at the entrance.
