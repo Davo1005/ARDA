@@ -76,6 +76,11 @@ button:disabled { background: #31333c; color: #aaaab3; border-color: #4c4e59; cu
 #skin-preview { display: grid; place-items: center; margin: 12px 0 16px; width: 100%; min-height: 130px; background: #15191e; border: 1px solid var(--line); }
 #skin-preview > * { max-width: 100%; }
 #skin-preview :is(canvas,img,svg) { display: block; max-width: 100%; height: auto; max-height: 210px; object-fit: contain; }
+#device-previews canvas[data-device]:not([data-device^="chroma-"]),
+#skin-preview canvas[data-device]:not([data-device^="chroma-"]) {
+  background: radial-gradient(ellipse at 50% 40%, #e1e5e4, #94a0aa);
+  border-radius: 3px;
+}
 .checkout { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); margin-top: auto; }
 table { width: 100%; border-collapse: collapse; margin: 15px 0 20px; }
 caption { text-align: left; font-weight: 700; padding-bottom: 7px; }

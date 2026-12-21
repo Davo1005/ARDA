@@ -297,3 +297,14 @@
   font: 600 11px/1.2 "Segoe UI", Arial, sans-serif;
 }
 .lobby-weapon-icons img { display: block; width: 100%; height: 31px; object-fit: contain; }
+
+/* Dark steel and the open areas inside a stock need contrast at HUD size. */
+.loadout-slots [data-device]:not([data-device^="chroma-"]) img,
+.lobby-weapon-icons [data-device]:not([data-device^="chroma-"]) img,
+.loadout-current img {
+  background: radial-gradient(ellipse at 50% 35%, #c1cacf, #7d8993);
+  border-radius: 2px;
+}
+.loadout-slots [aria-pressed="true"] img {
+  background: radial-gradient(ellipse at 50% 35%, #f6e1bd, #b89b78);
+}
