@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Զենքերի 3D դիտարան</title>
+<link rel="stylesheet" href="viewer.css">
+<header>
+ <strong><svg viewBox="0 0 24 26" width="24" aria-hidden="true"><path fill="#ffb56d" d="M0 7 12 0 24 7 12 14Z"/><path fill="#ff8d4c" d="M0 7 12 14V26L0 19Z"/><path fill="#e25f39" d="M24 7 12 14V26L24 19Z"/></svg>ARDA</strong>
+ <nav><a href="../ratchet/index.html">Բոլոր երանգները</a><a href="README.md">Ստուգումներ</a></nav>
+</header>
+<main>
+ <div class="heading"><h1>Զենքերի 3D դիտարան</h1><span>17 մոդել · 187 տարբերակ</span></div>
+ <div class="body">
+  <aside id="list" aria-label="Ընտրիր զենքը"></aside>
+  <article>
+   <div id="studio">
+    <div class="top"><div><small id="modelId"></small><h2 id="title"></h2></div>
+     <label>Տեսք<select id="finish" aria-label="Զենքի տեսքը"></select></label>
+    </div>
+    <div id="surface">
+     <canvas id="view" tabindex="0" aria-label="Քաշիր կամ օգտագործիր սլաքները՝ մոդելը պտտելու համար"></canvas>
+     <div id="still" class="preview" hidden><img alt="Կողքից"></div>
+    </div>
+    <div class="toolbar">
+     <div class="angles"><button id="side">Կողքից</button><button id="flip">Հակառակ</button><button id="reset">Սկզբից</button></div>
+     <span id="hint">Քաշիր՝ պտտելու համար</span>
+     <div class="zoom"><button id="pan" aria-pressed="false" hidden>Տեղաշարժ</button><button id="minus" aria-label="Փոքրացնել">−</button><output id="ratio">100%</output><button id="plus" aria-label="Մեծացնել">+</button></div>
+    </div>
+   </div>
+   <section class="test">
+    <div><small>ԳՅՈՒՄՐԻ · 1v1</small><h3>Վերջին լիցքավորումը</h3><span>Պահունակ + պաշար · մեկ խաղացողի հաշվով</span></div>
+    <div><span>Մինչ այդ</span><strong id="before"></strong></div>
+    <div><span>Հետո</span><strong id="after"></strong></div>
+    <div><span>Կրակոցներ</span><strong id="count"></strong></div>
+   </section>
+   <div class="heading"><h3>Խաղացողի տեսանկյունից</h3><select id="scene" aria-label="Խաղի պահը"></select></div>
+   <div class="photos">
+    <figure><figcaption>◆ Cyan</figcaption><a target="_blank" rel="noopener"><img alt="Cyan"></a></figure>
+    <figure><figcaption>▲ Amber</figcaption><a target="_blank" rel="noopener"><img alt="Amber"></a></figure>
+   </div>
+   <p id="caption"></p>
+  </article>
+ </div>
+</main>
+<script src="ledger.js"></script>
+<script src="models.js"></script>
+<script src="viewer.js"></script>
+</html>
