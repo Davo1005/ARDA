@@ -41,14 +41,14 @@ async def playing(seat):
             return state
 
 
-async def measure(url,sessions,process,mode,attempt,active):
+async def measure(url,sessions,process,mode,attempt,active,world='tokyo'):
     # Keep one peer on plain frames to compare the same snapshots in the same room.
     async with AsyncExitStack() as room:
         members=[]
         teams=[]
         offers=[]
         for i,session in enumerate(sessions):
-            address='ws'+url[4:]+f'/ws/RT{attempt}?size=8&world=tokyo&gameMode={mode}&name=Courier{i}'
+            address='ws'+url[4:]+f'/ws/RT{attempt}?size=8&world={world}&gameMode={mode}&name=Courier{i}'
             seat=await room.enter_async_context(connect(address,origin=url,proxy=None,
                 additional_headers={'Cookie':session},compression='deflate' if i<15 else None,
                 create_connection=Seat,close_timeout=2,max_queue=200))
@@ -68,7 +68,8 @@ async def measure(url,sessions,process,mode,attempt,active):
         start=[s.received for s in members]
         count=[0]*16
         sizes=[0]*16
-        signature=[sha256() for _ in members]
+        frames=[[] for _ in members]
+        ordered=[[] for _ in members]
         pulses=[0]*16
         ping=[False]*16
         async def watch(i,seat):
@@ -82,8 +83,13 @@ async def measure(url,sessions,process,mode,attempt,active):
                 assert len(packet['players'])==16
                 count[i]+=1
                 sizes[i]+=len(frame.encode())
-                signature[i].update(frame.encode())
-                pulses[i]=sum(p['pulseSequence'] for p in packet['players'])
+                digest=sha256(frame.encode()).digest()
+                frames[i].append(digest)
+                shots=sum(p['pulseSequence'] for p in packet['players'])
+                if shots!=pulses[i]:
+                    assert shots==pulses[i]+1
+                    ordered[i].append(digest)
+                    pulses[i]=shots
             # The next broadcast contains the same roster at the ordered boundary.
             end=seat.received
             while True:
@@ -116,13 +122,22 @@ async def measure(url,sessions,process,mode,attempt,active):
         done=process.cpu_times()
         assert ping==[team==teams[0] for team in teams]
         assert min(pulses)==max(pulses)==48,pulses
-        assert len(set(s.hexdigest() for s in signature))==1,(count,sizes)
+        # PlayerOutbox can replace a pending periodic tick. Never allow missing
+        # or reordered shot events. Require every shorter feed to be a byte-for-byte
+        # subsequence of the longest feed, including both ends of the window.
+        assert all(stream==ordered[0] for stream in ordered)
+        longest=max(frames,key=len)
+        for stream in frames:
+            reference=iter(longest)
+            assert stream[0]==longest[0] and stream[-1]==longest[-1],count
+            assert all(digest in reference for digest in stream),count
         network=[b-a for a,b in zip(start,end)]
         assert min(count)>64 and min(network)>0
         ratio=statistics.median(network[:15])/network[-1]
         assert ratio<.5 if active else abs(ratio-1)<.05,ratio
         return dict(mode=mode,seats=len(members),publicStates=count[0],accepted=pulses[0],
-                    sameStateStream=True,beaconRecipients=sum(ping),negotiated=sum(bool(s) for s in offers),
+                    sameStateStream=min(count)==max(count),perSeatStates=count,
+                    sameOrderedShots=True,beaconRecipients=sum(ping),negotiated=sum(bool(s) for s in offers),
                     decodedStateBytes=sizes[0],transportBytes=network,
                     medianRatio=round(ratio,4),elapsed=round(elapsed,3),
                     processCpuMs=round((done.user+done.system-cpu.user-cpu.system)*1000,2),

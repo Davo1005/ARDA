@@ -12,6 +12,9 @@
 * [Bot checks](chase/README.md) covered 384 pursuits and 30 simulated rounds across all 24 maps. All six earlier contacts cleared. Geometry and map revisions stayed fixed.
 * [Repeated checks](movement.json) matched the earlier [movement results](../stride/movement/movement.json) and [firearm matrix](../trigger/combat/combat.json) apart from the candidate assembly. Both teams passed 3,840 spawn jumps and 1,920 ramp crossings in total. The [clean build](portable.json) and [manifest](release.json) record the sources and files tested.
 
+* [Ranked 5v5](ranked/README.md) completed three natural draws before replay and a return to Casual. [Zone Control and Relay Run](distribution/modes.md) passed twelve native rounds on the development build and again on the extracted package.
+* [Private Windows ZIP](distribution/README.md) includes the local trailer. [Public distribution evidence](distribution/permissions.md) remains open.
+
 ## Reproduce
 
 From a clean checkout, run the first command with Python 3.10 or newer. For the live comparison, start the game with the .NET 10 SDK in another terminal using `python tools/run_local.py --port 5081`. The browser experiments and native simulations have separate requirements in the linked reports.
@@ -20,6 +23,7 @@ From a clean checkout, run the first command with Python 3.10 or newer. For the 
 python -I -B game/qa/roundtrip_smoke.py
 python -I -B game/qa/roundtrip_smoke.py --url http://127.0.0.1:5081
 python -I -B game/qa/roundtrip_series.py verify
+python -I -B game/qa/roundtrip_ranked_verify.py
 python -B game/qa/roundtrip_effects.py verify
 python -I -B game/qa/verify_web_package.py --commit HEAD --checkpoint roundtrip
 ```

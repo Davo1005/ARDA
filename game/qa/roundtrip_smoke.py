@@ -18,8 +18,54 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def check(url):
+def verify_preview(release, archive):
+    preview=read('distribution/verification')
+    assert preview['worlds']==release['worlds'] and preview['servedAssets']==1243
+    if archive:
+        assert archive.stat().st_size==preview['bytes']
+        assert digest(archive.read_bytes())==preview['sha256']
+        print('Matched the tested Windows archive.')
+    restore=read('distribution/upgrade')
+    assert restore['current']==preview['commit']
+    assert all(restore[k] for k in ('retainedAccount','restoredAccount',
+                                   'installationsUnchanged','backupUnchanged'))
+    modes=read('distribution/modes')
+    assert modes['development']==release['serverSha256']
+    assert modes['package']==preview['serverSha256']
+    objectives={('zone-control','opal-viaduct'),('zone-control','cinder-library'),
+                ('relay-run','opal-viaduct')}
+    assert {(r['mode'],r['key']) for r in modes['checks']}==objectives
+    for row in modes['checks']:
+        assert row['done']==1 and all(r['cooling'] for r in row['logs'])
+        assert [r['winner'] for r in row['logs']]==[None,'cyan','amber','cyan']
+    wire=read('distribution/zip-wire')
+    assert wire['archiveSha256']==preview['sha256'] and wire['installationUnchanged']
+    assert wire['commit']==preview['commit'] and wire['server']==preview['serverSha256']
+    assert {(s['mode'],s['world']) for s in wire['samples']}==objectives|{
+        ('casual','tokyo'),('gun-game','tokyo')}
+    for row in wire['samples']:
+        assert row['sameStateStream'] and row['sameOrderedShots']
+        assert row['perSeatStates']==[row['publicStates']]*16
+        assert row['accepted']==48 and row['beaconRecipients']==8 and row['negotiated']==15
+    no_film=read('distribution/no-film')
+    assert no_film['commit']==preview['commit'] and no_film['worlds']==release['worlds']
+    assert no_film['registrationAndReload'] and no_film['trailerRequests']==0
+    assert len(no_film['excluded'])==5 and no_film['servedAssets']==1238
+    assert set(no_film['missing404'])=={
+        '/'+name+suffix for name in no_film['excluded']
+        for suffix in ('','?v=f700b6d02da7','.gz','.br')}
+    for name,expected in no_film['excluded'].items():
+        assert digest((SERVER/'wwwroot'/name).read_bytes())==expected
+    ranked=read('ranked/report')
+    assert ranked['allSameIds'] and ranked['matches']==2
+    for key,row in ranked['steps'].items():
+        assert digest((REPORT/'ranked'/(key+'.jpg')).read_bytes())==row['photo']
+    print('Matched the Windows preview, rollback, three objective series and film exclusion records.')
+
+
+def check(url, archive):
     release = read('release')
+    verify_preview(release,archive)
     worlds = release['worlds']
     assert len(worlds)==24
     for path,expected in release['sources'].items():
@@ -86,4 +132,6 @@ if __name__=='__main__':
     parser.add_argument('--url')
     if not __debug__:
         parser.error('Do not disable assertions.')
-    check(parser.parse_args().url)
+    parser.add_argument('--archive',type=Path,help='Optional original Windows ZIP to compare')
+    args=parser.parse_args()
+    check(args.url,args.archive)

@@ -2094,7 +2094,7 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| RELEASE-P0 | CO · QA | Follow the [release plan](release-dec24.md). Check Ranked completion, mode changes and persistent progress. Resolve public distribution evidence and external access separately. |
+| RELEASE-P0 | CO · QA | Follow the [release plan](release-dec24.md). Local end states and progress passed across the five modes within [the recorded coverage](../../game/verification/arda-worlds/roundtrip/README.md). Check a decisive Ranked result, interrupted connections and profile persistence under load. Resolve public content evidence and access separately. |
 | FPS-IMPACT | Effects · Gameplay | [Local sights and audio](../../game/verification/arda-worlds/roundtrip/effects/README.md) passed. Complete third-person reload, crouch and switch transitions at cover. Check actual speakers and device touch interruption. |
 | FPS-NET | Network · QA | [8v8 local pass](../../game/verification/arda-worlds/roundtrip/network/README.md). Test loss, interpolation and reconnect under load. Repeat with external WSS, host CPU headroom and physical GPU timings. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
