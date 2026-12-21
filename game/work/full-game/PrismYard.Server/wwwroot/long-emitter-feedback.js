@@ -45,13 +45,15 @@ function appendImpact(faces, center, direction, radius, innerRadius, color, hit)
 function appendTrace(faces, shot, age, view, selfId) {
   const {from, to, direction, color} = shot;
   const progress = Math.min(1, age / travelMs);
-  const head = at(from, to, progress), tail = at(from, to, Math.max(0, (age - 120) / 110));
+  // A point-blank shot leaves only a short spark.
+  const tailProgress = Math.max(0, (age - 120) / 110, progress - (shot.trail ?? 1));
+  const head = at(from, to, progress), tail = at(from, to, tailProgress);
   if (age < 220) {
     // The carrier sees the launch point close to the camera. Grow its width during flight.
     const launchScale = shot.carrierAnchored ? .05 + .95 * progress * progress : 1;
     const center = at(tail, head, .85);
     // The carrier also needs the screen-space limit, especially against nearby cover at 3×.
-    const radius = projectedRadius(.075 * launchScale * Math.min(1, (220 - age) / 65), center, 6, view);
+    const radius = projectedRadius(.075 * launchScale * Math.min(1, (220 - age) / 65), center, 3 + 3 * (shot.trail ?? 1), view);
     const middle = ring(center, direction, radius);
     for (let i = 0; i < 8; i++) {
       const next = (i + 1) % 8;
@@ -62,7 +64,8 @@ function appendTrace(faces, shot, age, view, selfId) {
   if (age < travelMs) return;
   const fade = (age - travelMs) / (lifetimeMs - travelMs);
   // Move the impact towards the observer-facing side of the contacted surface.
-  const center = to.map((v, i) => v - direction[i] * .045);
+  const lift = .045 * (shot.trail ?? 1);
+  const center = to.map((v, i) => v - direction[i] * lift);
   if (view && shot.hit && shot.targetId === selfId && cameraDepth(center, view) < .25 &&
       Math.hypot(to[0] - view.camera.x, to[1] - view.eye, to[2] - view.camera.z) < 1) {
     // The torso contact can be behind the near plane of the struck player's own camera.
@@ -191,7 +194,30 @@ export class LongEmitterFeedback {
         // Freeze the launch point before later frames move the held device.
         shot.carrierAnchored = setTraceOrigin(shot, carrierOrigin.from);
       }
+      if (observer && shot.carrierAnchored && !shot.hit && shot.trail === undefined) {
+        // Against close cover the muzzle can start behind the impact. Move it
+        // toward the eye along its projection ray, preserving its screen pixel.
+        // Freeze this adjustment even if the player turns during the trace.
+        const distance = Math.hypot(shot.to[0] - observer.camera.x, shot.to[2] - observer.camera.z);
+        shot.trail = Math.min(1, Math.max(.1, (distance - .4) / .6));
+        const limit = cameraDepth(shot.to, observer) * .72;
+        const depth = cameraDepth(shot.from, observer);
+        if (shot.trail < 1 && limit > .06 && depth > limit) {
+          const eye = [observer.camera.x, observer.eye, observer.camera.z];
+          setTraceOrigin(shot, at(eye, shot.from, limit / depth));
+        }
+      }
+      const start = faces.length;
       appendTrace(faces, shot, Math.max(0, now - shot.born), observer, this.selfId);
+      if (observer && shot.trail < 1) {
+        // At arm's length, facade trim can sit in front of the collision
+        // plane. Bias the local effect in depth without changing its pixels.
+        const eye = [observer.camera.x, observer.eye, observer.camera.z];
+        const scale = .25 + .75 * shot.trail;
+        for (let i = start; i < faces.length; i++) {
+          faces[i].points = faces[i].points.map(p => at(eye, p, scale));
+        }
+      }
     }
     return faces;
   }
