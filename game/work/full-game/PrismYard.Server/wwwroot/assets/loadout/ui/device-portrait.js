@@ -1,6 +1,10 @@
+import { portrait } from "../../arda/devices/studio.js";
+
 // Draw the artist's side silhouette in HUD lighting. A depth buffer keeps cut-outs
 // and overlapping threads visible on both the base and the painted meshes.
-export function devicePortrait({ mesh, materials }, width = 256, height = 144) {
+export function devicePortrait(art, width = 256, height = 144) {
+  if (art.studioPortrait) return portrait(art,width,height);
+  const {mesh,materials} = art;
   const positions = mesh.vertices.map(([x, y, z]) => [z + .12*x, -y - .16*x - .035*z, x - .16*y - .12*z]);
   const horizontal = positions.map(p => p[0]);
   const vertical = positions.map(p => p[1]);

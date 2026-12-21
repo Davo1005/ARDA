@@ -1,3 +1,4 @@
+import { portrait } from "../arda/devices/studio.js";
 import { getDeviceProp } from "../devices/index.js";
 import { finishFamily } from "../arda/devices/finishes/registry.js";
 import { face } from "../depot/geometry.js";
@@ -194,7 +195,13 @@ export function getFinishedDevice(base, skinId) {
 export function drawSkinPreview(canvas,skinId,slot=1) {
   const ctx=canvas.getContext("2d");
   if (!ctx || !canvas.width || !canvas.height) return;
-  const {mesh,materials}=getEconomyProp(slot,skinId);
+  const art=getEconomyProp(slot,skinId);
+  if (art.studioPortrait) {
+    const {pixels,width,height}=portrait(art,canvas.width,canvas.height);
+    ctx.putImageData(new ImageData(pixels,width,height),0,0);
+    return;
+  }
+  const {mesh,materials}=art;
   const vertices=mesh.vertices.map(([x,y,z])=>[
     0.918*z-0.397*x, 0.963*y-0.247*x-0.107*z, 0.884*x+0.269*y+0.382*z
   ]);

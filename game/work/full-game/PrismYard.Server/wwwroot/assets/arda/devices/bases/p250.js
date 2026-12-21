@@ -1,12 +1,18 @@
-import { casting, cheeks, exterior, flutes, grip, shape } from "./exterior.js";
+import { exterior } from "./exterior.js";
+import { bevel, pin, steel, stroke } from "./service-detail.js";
+import { lower, muzzle, serrations, sights } from "./pistol-detail.js";
 
-// UX/UI 06. A short, low trapezoidal crown over a forward-leaning matte cheek.
-const art=exterior("p250");
-casting(art,[[-13,7,12,3.5],[-10,5.5,14,4.8],[-4,6,14.5,5.0],[14,6,13.5,4.8],[19,7.5,12,4.2]]);
-casting(art,[[-14,3,8,3.4],[-9,2,8.5,4.5],[5,2,8.5,4.5],[16,4.5,8,3.8]],"polymer","inset");
-grip(art,[[-14,-6.5,3.4,3.2],[-13,-6.5,4.8,4.5],[-10,-5.3,4.2,4.5],[-3,-2,3.7,4.1],
-  [2,-1.5,4.3,4.1],[5,-2,5.2,4.1]]);
-shape(art,[[0,-3],[6,-3],[9,0],[9,4],[7,4],[7,1],[5,-1],[0,-1]],3.8,"polymer");
-cheeks(art,[[-3,9],[0,7.5],[13,8],[15,10],[13,11.5],[-2,11.5]],4.96);
-flutes(art,-10,8,3,1.9,3.2,4.95);
+const art=exterior("p250",{...steel,tritium:"#ffefbe",skinPanel:"#535456",skinTrim:"#818384",
+  metal:"#535456",polymer:"#3e3b33",graphite:"#282927"});
+lower(art,{heel:-5.4,waist:-1.5,bottom:-13.62,nose:18.4,guard:10.77,w:3.32,lip:"graphite"});
+bevel(art,[[-11.5,6.01,11.84,3.31,.67],[-10.6,5.92,12.53,3.53,.99],
+  [11.4,5.92,12.53,3.53,.99],[18.3,5.92,12.53,3.36,1.16],[20.3,6.46,12.04,3.11,1.09]]);
+serrations(art,3.53,-10.45,6.86,11.56,8,.47,.86);
+serrations(art,3.51,12.5,6.96,11.33,4,.64,.87);
+bevel(art,[[-2,10.46,12.68,2.66,.32],[5,10.45,12.68,2.66,.32]],"seam","seam");
+bevel(art,[[-1.64,10.89,12.75,2.35,.29],[4.62,10.89,12.75,2.35,.29]],"metal","graphite");
+for (let i=0;i<2;i++) stroke(art,3.55,"bevel",.14,[[-2.81,7.34+i*.34],[10.66,7.34+i*.34]]);
+pin(art,3.58,6.2,4.71,.85);
+sights(art,-11.5,19.33,12.48,3.31,6);
+muzzle(art,20.3,9.49,1.76);
 export default art;

@@ -1,4 +1,5 @@
-import { frontFaceCenter, supportHandForSlot } from "./long-hand-pose.js";
+import { supportHandForSlot } from "./long-hand-pose.js";
+import { heldFirearm } from "./assets/arda/devices/held-firearm.js";
 import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
 import { getAvatarModel } from './avatar-model.js';
 import { devicePoseForPlayer, selectedProp, skinForPlayerDevice } from './loadout-model.js';
@@ -9,6 +10,7 @@ import { studyPoseOverlay } from './held-study-pose.js';
 import { acceptedLongUse, drawLongCell, firearmHandPose, longUseOffset } from './long-emitter-view.js';
 
 const sprites = new Map();
+const gunSprites = new Map();
 
 // The glove and grip overlap. Interpolate depth across each convex face so
 // the visible surface at the wrist does not depend on a whole face's midpoint.
@@ -57,7 +59,7 @@ function drawHeldFaces(ctx, polygons, left, top, scale) {
   ctx.putImageData(image, 0, 0);
 }
 
-function heldSprite(player, pose, directLight) {
+function heldSprite(player, pose, directLight, unit) {
   const skinId = skinForPlayerDevice(player);
   const isEmitter = hasHeldEmitterArt(player.activeSlot);
   const exposure = isEmitter ? quantizeEmitterExposure(directLight) : 1;
@@ -65,10 +67,21 @@ function heldSprite(player, pose, directLight) {
     const study = heldEmitterSprite(player.activeSlot, skinId, exposure);
     if (study) return study;
   }
-  const key = [player.modelId,player.team,player.activeSlot,skinId,pose,exposure].join('/');
-  if (sprites.has(key)) return sprites.get(key);
+  const gun = isFirearm(player.activeSlot);
+  // Small canvases can reuse a lighter image. Keep the large hand views
+  // separate so cosmetic changes cannot evict the other equipment.
+  const resolution = unit < 400 ? 512 : 720;
+  const cache = gun ? gunSprites : sprites;
+  const key = [gun ? resolution : player.modelId,player.team,player.activeSlot,skinId,pose,exposure].join('/');
+  if (cache.has(key)) return cache.get(key);
   const tool = selectedProp(player.activeSlot,skinId,pose);
   if (!tool) return null;
+  if (gun) {
+    const sprite = heldFirearm(tool, player.activeSlot, player.team, resolution);
+    if (gunSprites.size >= 20) gunSprites.delete(gunSprites.keys().next().value);
+    gunSprites.set(key,sprite);
+    return sprite;
+  }
   const model = getAvatarModel(player.modelId, player.team);
   const polygons = [];
   function add(mesh, materials, transform, device = false) {
@@ -130,11 +143,6 @@ function heldSprite(player, pose, directLight) {
   if (player.activeSlot === 1) {
     const [px,py] = projectHeldPoint([.055,.11,.02]);
     sprite.longCell = [(px-left)*scale,(top-py)*scale,scale/915];
-  }
-  if (isFirearm(player.activeSlot)) {
-    const center = frontFaceCenter(tool.mesh.vertices);
-    const [u,v] = projectHeldPoint(center);
-    sprite.longTip = [(u-left)*scale,(top-v)*scale];
   }
   if (sprites.size >= 96) sprites.delete(sprites.keys().next().value);
   sprites.set(key,sprite);
@@ -210,25 +218,27 @@ export class HeldDeviceView {
   frame(ctx,player,now,directLight,longMotion) {
     const authoritativeLong = isFirearm(player.activeSlot) && 'lastLongUse' in player;
     const pose = devicePoseForPlayer(player, this.#reducedMotion.matches ? 0 : Date.now());
-    const sprite = heldSprite(player, pose, directLight);
-    if (!sprite) return;
-    const {surface,scale,left,top} = sprite;
     const {width,height} = ctx.canvas;
     const unit = Math.min(width*.48,height*.76);
+    const sprite = heldSprite(player, pose, directLight, unit);
+    if (!sprite) return;
+    const {surface,scale,left,top} = sprite;
     const age = Math.max(0,(now-this.#pulsedAt)/350);
     const kick = authoritativeLong ? longMotion :
       age < 1 ? Math.sin(age*Math.PI)*(1-age) : 0;
     const gait = Math.min(1,(now-this.#walkStart)/100,Math.max(0,1-(now-this.#movedAt-55)/145));
     const phase = (now-this.#walkStart)*.011;
     const motion = this.#reducedMotion.matches ? 0 : 1;
-    let restX = width * .75 + unit * left;
+    const pivotX = sprite.gun ? Math.max(width*sprite.anchor, width-.94*unit) : width*.75;
+    const pivotY = height-unit*(sprite.gun ? .177 : .22);
+    let restX = pivotX + unit * left;
     if (sprite.study) {
       // The authored forearm continues past the image's right edge.
       restX = Math.max(restX, width - surface.width * unit / scale + .025 * unit);
     }
     const x = restX + unit*motion*(.006*gait*Math.sin(phase)+(authoritativeLong ? .019 : .012)*kick);
-    const y = height-unit*(.22+top) + unit*motion*(.007*gait*Math.cos(2*phase)+(authoritativeLong ? .039 : .022)*kick);
-    return {sprite,pose,x,y,unit,age,motion,authoritativeLong};
+    const y = pivotY-unit*top + unit*motion*(.007*gait*Math.cos(2*phase)+(authoritativeLong ? .039 : .022)*kick);
+    return {sprite,pose,x,y,unit,age,motion,authoritativeLong,pivotX,pivotY};
   }
 
   takeCarrierOrigin(ctx,frame,camera,yaw,eye,focal) {
@@ -261,7 +271,7 @@ export class HeldDeviceView {
       : expansionHandPose(player.deviceKey, player.expansionActionProgress));
     if (hand) {
       ctx.save();
-      const pivotX = width * .75, pivotY = height - unit * .22;
+      const {pivotX,pivotY} = frame;
       ctx.translate(pivotX + unit * hand.x, pivotY + unit * hand.y);
       ctx.rotate(hand.angle);
       ctx.translate(-pivotX, -pivotY);

@@ -1,79 +1,24 @@
-import { device, slab } from "../../../devices/forms.js";
-import { mouldedGrip } from "../../../devices/cast-casing.js";
-import { shell } from "../../../devices/weapon-shell.js";
+import { exterior, shape } from "./exterior.js";
+import { bevel, mark, steel, stroke } from "./service-detail.js";
+import { lower, muzzle, serrations, sights } from "./pistol-detail.js";
 
-// UX/UI 06 · ARDA. Hand-drawn profiles for a sealed display prop.
-// Positive Z follows the long edge of the upper. The grip is centred on handR.
-const art = device("five-seven", {
-  metal: "#636968", bevel: "#8b9290", polymer: "#3c403e", recess: "#282d2c",
-  gripRubber: "#303433", gripEdge: "#505552", skinPanel: "#626867",
-  skinTrim: "#777e7b", skinFront: "#4e5553"
-});
-art.gripCenter = [0, -0.041, -0.041];
-art.wrapSkinSurface = "skinTrim";
-art.frontSkinSurface = "skinFront";
-const model = art.mesh;
-
-// A continuous roof slopes into the short heel. The broad flank is left bare.
-shell(model, [
-  [-0.150, 0.082, 0.152, 0.036, 0.010],
-  [-0.134, 0.076, 0.174, 0.049, 0.013],
-  [-0.095, 0.077, 0.184, 0.055, 0.016],
-  [-0.052, 0.076, 0.176, 0.055, 0.014],
-  [0.019, 0.076, 0.174, 0.054, 0.010],
-  [0.195, 0.078, 0.173, 0.054, 0.010],
-  [0.220, 0.086, 0.165, 0.048, 0.012]
-], "skinPanel", "metal", "skinFront");
-
-shell(model, [
-  [-0.155, 0.054, 0.080, 0.038, 0.006],
-  [-0.121, 0.041, 0.081, 0.054, 0.009],
-  [-0.059, 0.037, 0.080, 0.052, 0.008],
-  [0.055, 0.038, 0.081, 0.049, 0.007],
-  [0.169, 0.043, 0.082, 0.046, 0.008],
-  [0.207, 0.059, 0.083, 0.043, 0.006]
-], "polymer", "gripEdge", "polymer");
-
-// Palm swell, waist and flared heel form one continuous matte volume.
-mouldedGrip(model, [
-  [-0.145, -0.081, 0.045, 0.037],
-  [-0.138, -0.083, 0.052, 0.046, "gripEdge"],
-  [-0.126, -0.080, 0.052, 0.047, "gripRubber"],
-  [-0.090, -0.067, 0.046, 0.045],
-  [-0.048, -0.051, 0.044, 0.043],
-  [-0.012, -0.043, 0.042, 0.041],
-  [0.020, -0.044, 0.048, 0.044],
-  [0.055, -0.055, 0.062, 0.048]
-]);
-
-// A sculpted open corner breaks up the lower silhouette in the HUD thumbnail.
-slab(model, [[0.063, 0.048], [0.084, 0.046], [0.084, 0.002],
-  [0.065, -0.022], [0.057, -0.010], [0.064, 0.004]], 0.048, "polymer", "gripEdge");
-slab(model, [[-0.020, -0.022], [0.057, -0.022], [0.073, -0.015],
-  [0.066, -0.004], [0.053, -0.009], [-0.014, -0.010]], 0.048, "polymer", "gripEdge");
-
-for (const side of [-1, 1]) {
-  // A bevelled cheek land and a recessed graphite heel distinguish the casting.
-  slab(model, [[-0.043, 0.106], [-0.023, 0.100], [0.173, 0.104],
-    [0.196, 0.119], [0.184, 0.140], [-0.011, 0.143]],
-    0.0035, "skinPanel", "skinTrim", side * 0.055);
-  for (const z of [-0.123, -0.102, -0.081]) {
-    slab(model, [[z, 0.107], [z + 0.008, 0.105], [z + 0.022, 0.149],
-      [z + 0.014, 0.151]], 0.003, "recess", "metal", side * 0.055);
-  }
-  // A shaped rubber field follows the diagonal of the palm. Its staggered
-  // lozenges are individually drawn relief shared by both views.
-  slab(model, [[-0.120, -0.124], [-0.064, -0.124], [-0.025, -0.027],
-    [-0.038, -0.009], [-0.074, -0.026]], 0.005, "gripRubber", "gripEdge", side * 0.044);
-  for (let row = 0; row < 7; row++) {
-    const y = -0.113 + row * 0.012;
-    const center = -0.087 + row * 0.0047;
-    for (let column = 0; column < 3; column++) {
-      const z = center + (column - 1) * 0.011 + (row % 2) * 0.002;
-      slab(model, [[z - 0.003, y], [z, y - 0.002], [z + 0.004, y + 0.002],
-        [z, y + 0.004]], 0.0015, "gripEdge", "gripRubber", side * 0.047);
-    }
-  }
+const art=exterior("five-seven",{...steel, tritium:"#f3f1c8", skinPanel:"#434951",
+  skinTrim:"#5b626b", polymer:"#37383a", gripEdge:"#4c5054", gripRubber:"#202123"});
+art.gripCenter=[0,-.041,-.041];
+lower(art,{heel:-8.9,waist:-4.8,bottom:-16,nose:24.65,guard:10.45,lip:"graphite"});
+bevel(art,[[-14.2,6.05,12.1,3.3,.66],[-12.8,5.94,12.95,3.66,.84],
+  [-5.3,5.94,12.95,3.66,.84],[-3.7,5.94,12.44,3.66,.85],
+  [21.9,5.94,12.44,3.66,.84],[24.7,6.1,12.44,3.36,.91],[25.3,6.44,11.86,3.11,.9]]);
+serrations(art,3.66,-12.73,6.87,11.98,7,1.13,1.07);
+mark(art,3.69,"inset",[[-4.4,7.5],[21.35,7.5],[21.65,8],[-3.4,8]]);
+stroke(art,3.72,"bevel",.12,[[-3.7,7.5],[21.31,7.5]]);
+bevel(art,[[-2.9,11.5,12.58,2.8,.37],[4.99,11.6,12.58,2.8,.37]],"inset","graphite");
+bevel(art,[[-2.56,11.8,12.63,2.46,.25],[4.66,11.82,12.63,2.46,.25]],"bevel","brushed");
+for (let i=0;i<3;i++) {
+  const z=14.3+i*3.5;
+  shape(art,[[z,3.9],[z+.39,2.8],[z+2.24,2.8],[z+2.47,3.92]],6.45,"graphite","polymer");
 }
-
+shape(art,[[-4.7,3.63],[-2.2,3.55],[.9,5.32],[-.4,5.6],[-4.8,4.62]],7.91,"metal","bevel");
+sights(art,-14.2,24.79,12.89,3.23,6.05);
+muzzle(art,25.3,9.49,1.79);
 export default art;

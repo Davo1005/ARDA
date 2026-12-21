@@ -14,6 +14,7 @@ const palette = {
 export function exterior(id, finishes = {}) {
   const art = device(id, {...palette, ...finishes});
   art.gripCenter = [0, -0.032, 0];
+  art.studioPortrait = !id.startsWith("chroma-");
   art.wrapSkinSurface = "skinTrim";
   art.frontSkinSurface = "skinFront";
   return art;
