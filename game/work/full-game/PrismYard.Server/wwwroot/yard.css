@@ -884,6 +884,65 @@ dialog dd{margin:0;font-size:14px}
   }
 }
 
+/* Give the carving and its journal separate panes on short phones. The
+   journal can scroll independently of the image and movement controls. */
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 470px) and (width < 700px) and (max-height: 440px) {
+  #inspect-panel[open][data-jar-frame]:not(.expanded-view):has(#station-walk[hidden]) {
+    width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
+    margin: 0; border-radius: 0;
+    padding: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right))
+      max(5px, env(safe-area-inset-bottom)) max(5px, env(safe-area-inset-left));
+    &:has(#field-journal:not([hidden])) {
+      display: grid;
+      grid-template-columns: minmax(196px,44%) minmax(0,1fr);
+      grid-template-rows: auto minmax(64px,1fr);
+      column-gap: 6px;
+    }
+    &:has(#field-journal[hidden]) {
+      & .inspect-toolbar { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
+      & .inspect-destination { grid-column: 1 / -1; }
+      & .story-actions { grid-column: span 2; gap: 4px; }
+      & .story-actions button { flex: 1; }
+      & .inspection-frame { flex: 1 1 0; }
+    }
+    & .inspect-toolbar, & #inspect-touch, & #inspect-hint, & #journal-status, & #postcard-status { grid-column: 1 / -1; }
+    & .inspect-toolbar { gap: 3px; margin: 0 0 4px; padding: 0; }
+    & .inspect-destination { display: flex; flex: 1 0 100%; flex-wrap: nowrap; gap: 6px; }
+    & #inspect-title { font-size: 16px; line-height: 1.15; flex: 0 1 23%; }
+    & #inspect-arrival { flex: 1; max-width: none; padding-left: 5px; gap: 4px; }
+    & #inspect-arrival-text { font-size: 13px; line-height: 1.16; }
+    & .inspect-toolbar > button, & .story-actions button {
+      flex: 1 1 44px; min-width: 44px; min-height: 44px;
+      padding: 2px; white-space: normal; line-height: 1.2;
+    }
+    & #inspect-place { flex: 1.75 1 65px; }
+    & #inspect-postcard { flex-basis: 60px; }
+    & #inspect-magnify { flex-grow: 0; }
+    & #inspect-close { flex: 1 1 68px; }
+    & #journal-toggle { flex-direction: column; gap: 0; justify-content: center; }
+    & #field-journal { grid-area: 2 / 1; min-width: 0; max-height: none; margin: 0; padding: 5px; }
+    & #journal-filter, & #field-journal button { min-height: 44px; min-width: 44px; }
+    & #journal-filter { padding-inline: 6px; }
+    & .journal-header label { min-width: 0; }
+    & #journal-walk-search { flex-basis: 100%; }
+    & #field-journal.journal-landmarks button { grid-template-columns: 64px minmax(0,1fr); column-gap: 6px; }
+    & #field-journal.journal-landmarks img { width: 64px; height: 39px; }
+    & #field-journal.journal-walks li { display: block; }
+    & #field-journal.journal-walks li > span { display: block; }
+    & .journal-header { gap: 5px; }
+    & .journal-header label { order: -1; }
+    &:has(#field-journal:not([hidden])) .inspection-frame { grid-area: 2 / 2; height: 100%; }
+    @media (max-width: 539px) {
+      & #inspect-arrival-text { font-size: 12px; line-height: 1.1; }
+      & #inspect-title { font-size: 14px; }
+    }
+    &:has(#postcard-status:not(:empty), #journal-status:not(:empty)) #inspect-hint { display: none; }
+    & #inspect-touch { margin-top: 4px; }
+    & #inspect-hint { margin-top: 2px; line-height: 1.2; }
+    & :is(#journal-status,#postcard-status):not(:empty) { margin: 0; line-height: 1.2; }
+  }
+}
+
 /* A fourth toolbar row clips the bottom of the carved jar at 1x on short phones. */
 @media (pointer: coarse) and (orientation: portrait) and (max-width: 420px) and (max-height: 660px) {
   #inspect-panel[data-jar-frame]:not(.expanded-view):has(#inspect-magnify[aria-pressed="false"]):has(#field-journal[hidden]):has(#station-walk[hidden]) {

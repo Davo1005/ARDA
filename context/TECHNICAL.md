@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Goldrim checks · 21 December 2026
+
+The current local package is `.local-check/goldrim-ready`. [Fresh checkout instructions](START-HERE.md) use the tracked runtime inputs only. The [release](../game/verification/arda-worlds/goldrim/release.json) changes client.js and yard.css. No revisions, server sources or atlas plates changed. Validate both client hashes even when all map revisions match.
+
+The [marked carving](../game/verification/arda-worlds/goldrim/story/README.md) uses the existing aspect ramp from 1.53 to a maximum 55 mm eye drop. The new two-pane layout applies to coarse landscape input at 470–699 CSS px wide, up to 440 px high, with the walk hidden and the frame unexpanded. It reserves screen insets. [Performance and replay](../game/verification/arda-worlds/goldrim/README.md) distinguish fixed-size drawing from layout. The [native comparisons](../game/verification/arda-worlds/goldrim/checks/README.md) used identical clocks to control for differing live snapshots.
+
 ### Amberfold checks · 21 December 2026
 
-The current local package is `.local-check/amberfold-live`. For another computer see [START-HERE](START-HERE.md). [Four files changed](../game/verification/arda-worlds/amberfold/release.json) in the game. Rosevault alone changed revision. Its two start X coordinates changed together, the detached petal uses the sorter’s lamp material and the two [visible atlas plates](../game/verification/arda-worlds/amberfold/plates.json) were regenerated. The staged launch reproduced 1,319 inputs and 1,237 web files. Both local ports matched the preview on 1,145 HTTP files.
+The Amberfold package was `.local-check/amberfold-live`. For another computer see [START-HERE](START-HERE.md). [Four files changed](../game/verification/arda-worlds/amberfold/release.json) in the game. Rosevault alone changed revision. Its two start X coordinates changed together, the detached petal uses the sorter’s lamp material and the two [visible atlas plates](../game/verification/arda-worlds/amberfold/plates.json) were regenerated. The staged launch reproduced 1,319 inputs and 1,237 web files. Both local ports matched the preview on 1,145 HTTP files.
 
 Use `python -I -B game/qa/amberfold_starts.py` for the paired room and deck evidence. All [12,354 old movement samples](../game/verification/arda-worlds/amberfold/opening/README.md) remain clear. Expect four changed deck approaches, two extra ticks at A3 and three at A7. The [moving checks](../game/verification/arda-worlds/amberfold/checks/README.md) record different pursuit times at C3, C7, A3 and A7. Keep both the original and current timings when testing control of the deck.
 
