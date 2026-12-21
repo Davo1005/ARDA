@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Կրակ և վերալիցքավորում</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1519;color:#f3efe5;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1512px;margin:auto;padding:clamp(12px,3vw,42px)}
+header,footer,nav,.title,figcaption{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #314149;color:#c8d3d4;font-size:14px}
+header strong{letter-spacing:.24em;color:#fac987;font-size:22px}
+a{color:#9bddd7;text-underline-offset:4px}
+h1{line-height:1.2;margin:0;font-size:clamp(22px,2.4vw,35px)}
+.title{margin:22px 0}
+button{border:1px solid #3d505d;cursor:pointer;padding:9px 14px;
+  font:inherit;font-size:14px;color:#dfe8e9;background:#1a262e;border-radius:7px}
+button:hover{border-color:#92d4d2}
+button:focus-visible,a:focus-visible{outline:3px solid #ffce88;outline-offset:2px}
+button[aria-pressed=true]{background:#96ded0;color:#102521;border-color:#96ded0;font-weight:bold}
+nav{gap:6px;justify-content:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 8px}
+figure{margin:0;min-width:0}
+figcaption{color:#d9e6ea;margin-bottom:6px}
+figcaption b{font-size:18px;color:#98dace}figure:first-child b{color:#ffce88}
+img{width:100%;display:block;height:auto;border-radius:7px;background:#0b0f12}
+p{color:#ccdadc;font-size:15px;margin:8px 0;max-width:85ch}
+details{padding:14px 0;border-top:1px solid #2b3d47;margin-top:22px}
+summary{font-weight:600;cursor:pointer;color:#fac987}
+table{width:100%;max-width:680px;text-align:left;border-collapse:collapse;margin:12px 0}
+th,td{padding:7px 12px 7px 0;border-bottom:1px solid #2b3d47}
+footer{margin-top:8px;padding:16px 0;border-top:1px solid #2b3d47;font-size:14px}
+@media(max-width:840px){
+ .pair{grid-template-columns:1fr;gap:9px}
+ header,.title{gap:6px;margin-top:4px}
+ button{padding:7px 10px;font-size:13px}
+ p,table{font-size:14px}
+}
+.pair[data-phone]{max-width:760px;margin-inline:auto}
+nav{margin-top:16px}
+img{object-fit:contain}
+#team button{padding-inline:22px}
+#team{margin-top:7px}
+</style>
+
+
+
+<main>
+<header><strong>ARDA</strong><span>Breakwater · 1×1 · 21.12.2026</span><a href="after/comparison.webp">Հեռախոսի բոլոր համեմատությունները</a></header>
+<div class="title"><h1>Կրակ և վերալիցքավորում</h1><span>Երկու թիմ · Chrome</span></div>
+<nav id="topic" aria-label="Ստուգման տեսակ">
+<button data-key="rotate">Հորիզոնական դիրք</button>
+<button data-key="narrow">Ուղղահայաց դիրք</button>
+<button data-key="19">M4A4</button>
+<button data-key="33">AK-47</button>
+</nav>
+<nav id="team" aria-label="Թիմ">
+<button data-key="cyan">Կապույտ</button>
+<button data-key="amber">Սաթագույն</button>
+</nav>
+<p id="note" aria-live="polite"></p>
+<div class="pair">
+<figure><figcaption>Մինչև փոփոխությունը <b>e4ff7d9</b></figcaption><a><img alt=""></a></figure>
+<figure><figcaption>Փոփոխությունից հետո <b>b85355b</b></figcaption><a><img alt=""></a></figure>
+</div>
+<footer><a href="after/compact-cyan-rotate-viewport.png">568 × 320</a>
+<a href="after/compact-cyan-narrow-viewport.png">320 × 568</a>
+<a href="after/rejoin.webp">Անցում դանակին</a><a href="after/aim.webp">AWP · 3×</a>
+<a href="../turnstile/index.html">Galil AR և R8</a></footer>
+</main>
+<script>
+const active={topic:'rotate',team:'cyan'};
+function show(){
+  const {topic,team}=active;
+  const phone=topic==='narrow',touch=phone||topic==='rotate';
+  const key=team+'-'+topic+(touch?'-viewport.png':'-delivered.webp');
+  for(const button of document.querySelectorAll('nav button')){
+    button.setAttribute('aria-pressed',String(button.dataset.key===active[button.parentElement.id]));
+  }
+  document.querySelector('.pair').toggleAttribute('data-phone',phone);
+  const help=phone?'360 × 780 չափով վերադառնալիս հաշիվը և դուրս գալու կոճակը տեսանելի են։ Զենքի ընտրացանկը տեղափոխվել է վերև։':
+    '780 × 360 չափով կրակի և վերալիցքավորման կոճակները հասանելի են առանց էջը շարժելու։';
+  document.querySelector('#note').textContent=touch?
+    help+' Հեռախոսի փորձարկումն արել ենք Chrome-ի սենսորային ռեժիմում։':
+    'Երբ տվյալների ուշացումը 160 մվ-ից հասավ մեկ վայրկյանի, հին տարբերակում պահունակը նորից դուրս եկավ։ Նոր տարբերակում այն մնաց տեղում։ Երկու խաղացողներն էլ գրանցեցին մեկ վերալիցքավորում։';
+  for(const [i,side] of ['before','after'].entries()){
+    const figure=document.querySelectorAll('figure')[i];
+    const link=figure.querySelector('a');
+    link.href=side+'/'+key;
+    const img=link.firstElementChild;
+    img.src=link.href;
+    img.alt=[...document.querySelectorAll('[aria-pressed=true]'),figure.querySelector('figcaption')].map(node=>node.textContent).join(' · ');
+  }
+}
+for(const b of document.querySelectorAll('nav button')){
+  b.onclick=()=>{active[b.parentElement.id]=b.dataset.key;show()};
+}
+show();
+</script>

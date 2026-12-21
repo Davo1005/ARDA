@@ -32,7 +32,7 @@ WATCH = """delay=>{
           event.stopImmediatePropagation();
           const copy=new MessageEvent('message',{data:event.data,origin:event.origin});
           queued.set(copy,{at:now,serial:++serial,data:event.data});
-          setTimeout(()=>this.dispatchEvent(copy),delay);
+          setTimeout(()=>this.dispatchEvent(copy),delay+(qa.extraDelay?.(event.data)??0));
           return;
         }
         const packet=queued.get(event);
