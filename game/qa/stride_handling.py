@@ -76,7 +76,11 @@ STATE = """async () => {
       const equip=stamp(19);
       reset();
       view.observe(equip,0);
-      row.preserved=await pixels(idle,5)===rest;
+      const draw=await pixels(idle,5);
+      const blade=view.frame(ctx,idle,5,1,0).sprite.blade;
+      const animates=blade && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      assert((draw!==rest)===!!animates,'knife draw '+slot);
+      row.preserved=await pixels(idle,150)===rest;
       continue;
     }
     const fire=strike(slot);
@@ -123,7 +127,12 @@ STATE = """async () => {
     view.observe(reloading(slot,600),0);
     const swapped=await pixels(knife,30);
     reset();
+    // Compare the same instant of two draws, with and without a prior reload.
+    view.observe(idle,0);
     assert(swapped===await pixels(knife,30),'knife inherits reload '+slot);
+    const settled=await pixels(knife,175);
+    reset();
+    assert(settled===await pixels(knife,175),'knife never settled '+slot);
     const tests=[];
     for(const rate of [30,60,144]){
       reset();
@@ -142,6 +151,7 @@ STATE = """async () => {
   view.observe(stamp(19),0);
   // A Gun Game stage change can pair the credited hit with the NEXT equipped slot.
   const promotion={...strike(19),activeSlot:18};
+  Object.assign(promotion.lastLongUse,{weaponId:'m4a4',skinId:'m4a4-base'});
   const swap=launch(promotion,10);
   const events=[];
   const hud=new LongEmitterFeedback(()=>[0,1,0]);

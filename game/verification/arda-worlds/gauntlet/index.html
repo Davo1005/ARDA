@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Զենքերի տեսքը խաղում</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10181e;color:#f2f4ed;font:16px/1.45 system-ui,sans-serif}
+main{width:min(96%,1320px);margin:0 auto;padding:24px 8px}
+header,nav,footer,.bar,.pair,.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,footer,.title{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #344352;font-size:14px}
+header b{letter-spacing:.24em;color:#80ded3;font-size:20px}
+a{color:#92dace;text-underline-offset:4px}
+nav{margin:16px 0 8px;gap:7px}
+button{background:#1b2830;border:1px solid #41525e;border-radius:6px;color:#d8e2e1;padding:8px 14px;cursor:pointer;font:inherit}
+button:hover{border-color:#a6e7d5}
+button:focus-visible{outline:3px solid #ffc66c;outline-offset:2px}
+button[aria-pressed=true]{background:#9ae5ce;color:#0d2222;font-weight:650;border-color:#9ae5ce}
+h1{margin:4px 0;font-size:clamp(22px,3vw,32px)}
+.title{margin:12px 0}
+#count{color:#ffce8c;font-variant-numeric:tabular-nums}
+#place,p{font-size:14px;color:#bccad5;margin:0}
+figure{margin:0;position:relative;flex:1;overflow:hidden;border-radius:6px;background:#26353f}
+figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+figcaption{position:absolute;top:10px;left:10px;background:#0e1b20e6;padding:5px 10px;font-size:13px;border-radius:4px}
+.close img{transform-origin:right bottom;transform:scale(1.72)}
+[hidden]{display:none!important}
+.bar{margin:14px 0}
+footer{margin-top:24px;padding:16px 0;border-top:1px solid #344352;font-size:14px}
+@media(max-width:800px){.pair{display:grid;grid-template-columns:1fr;gap:8px}button{font-size:14px;padding:8px 10px}main{padding:12px 4px}nav{gap:6px}header,.bar,.title{gap:6px}figcaption{top:5px;left:5px}footer{margin-top:16px}}
+</style>
+<main>
+<header><b>ARDA</b><span>Առաջին դեմքով · 21 զենք</span><a href="after/finishes.webp">Դանակների 40 ձևավորումները</a></header>
+<nav aria-label="Զենքի ընտրություն"></nav>
+<div class="title"><h1 aria-live="polite">Chroma Crescent</h1><span id="place"></span><span id="count"></span></div>
+<section class="pair close">
+<figure><a><img alt=""></a><figcaption>Առաջ</figcaption></figure>
+<figure><a><img alt=""></a><figcaption>Հիմա</figcaption></figure>
+</section>
+<div class="bar">
+<div><button id="idle" aria-pressed="true">Հանգիստ</button> <button id="strike" aria-pressed="false">Հարված</button></div>
+<button id="zoom" aria-pressed="true">Ամբողջ կադրը</button>
+</div>
+<p></p>
+<footer><a href="after/comparison.webp">Չորս դանակները միասին</a><a href="../gunmetal/index.html">Հրազենի մոդելները կողքից</a><a href="README.md">Փաթեթներն ու ստուգումները</a></footer>
+</main>
+<script>
+const slots=[[35,'Chroma Crescent'],[36,'Chroma Sail'],[37,'Chroma Spire'],[38,'Chroma Fold'],
+  [33,'AK-47'],[19,'M4A4'],[27,'AWP'],[22,'AUG'],[29,'FAMAS'],[30,'Galil AR'],[21,'XM1014'],
+  [24,'MP5-SD'],[32,'P90'],[28,'MP7'],[26,'UMP-45'],[34,'MAC-10'],[25,'Tec-9'],[18,'Five-SeveN'],
+  [23,'Desert Eagle'],[31,'P250'],[20,'R8 Revolver']];
+const $=selector=>document.querySelector(selector);
+let index=0,pose='idle',close=true;
+const choices=slots.map(([slot,name],i)=>{
+  const button=document.createElement('button');
+  button.textContent=name;
+  button.onclick=()=>{index=i;render()};
+  $('nav').append(button);
+  return button;
+});
+function render(){
+  const [slot,name]=slots[index],blade=slot>=35;
+  const strike=pose==='strike';
+  choices.forEach((item,i)=>item.setAttribute('aria-pressed',i===index));
+  $('h1').textContent=name;
+  $('#count').textContent=(index+1)+' / '+slots.length;
+  $('#place').textContent=blade?'Coalclay · '+(strike?'Amber':'Cyan'):'Tokyo · 1×1';
+  $('.bar div').hidden=!blade;
+  $('.pair').classList.toggle('close',close);
+  $('#zoom').setAttribute('aria-pressed',close);
+  $('#zoom').textContent=close?'Ամբողջ կադրը':'Խոշորացնել';
+  $('#idle').setAttribute('aria-pressed',!strike);
+  $('#strike').setAttribute('aria-pressed',strike);
+  document.querySelectorAll('figure').forEach((figure,i)=>{
+    const src=blade?(i?'after/':'before/')+slot+'-'+pose+'.webp':
+      (i?'arms/':'../gunmetal/old/')+slot+'.webp';
+    const label=i?'Հիմա':blade?'Առաջ':'Մինչև Gunmetal';
+    figure.querySelector('figcaption').textContent=label;
+    figure.querySelector('a').href=src;
+    const img=figure.querySelector('img');
+    img.alt=name+' · '+label;
+    img.src=src;
+  });
+  $('p').textContent=blade?'Երկու կադրերում նույն դիրքն է ու նույն տեսախցիկը։ Սեղմիր նկարի վրա՝ այն առանձին բացելու համար։':
+    'Ձախում հրազենի հին տարբերակն է, աջում՝ վերջին փորձարկման կադրը։ Այս թարմացման ժամանակ հրազենի մոդելները պահպանվել են։';
+}
+$('#zoom').onclick=()=>{close=!close;render()};
+$('#idle').onclick=()=>{pose='idle';render()};
+$('#strike').onclick=()=>{pose='strike';render()};
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    index=(index+(e.key==='ArrowLeft'?-1:1)+slots.length)%slots.length;
+    choices[index].focus();
+    render();
+  }
+});
+render();
+</script>
+</html>

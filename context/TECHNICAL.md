@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Occupied Coalclay and local WSS · 21 December 2026
 
-[Handback](../game/verification/arda-worlds/handback/README.md) is the current local pair at `a84f1bb0001b`. Use `--checkpoint handback` for both packages. Run `python -I -B game/qa/handback_check.py --port 5081` for both receipts, client files, revisions and evidence. The running HTTP process serves the updated client. Fresh isolated instances tested the new server routes with TLS.
+[Gauntlet](../game/verification/arda-worlds/gauntlet/README.md) is the current local pair at `074d2be3c5f1`. Use `--checkpoint gauntlet`. Run `python -I -B game/qa/gauntlet_check.py --port 5081` for both receipts, 53 pinned files and the latest comparisons. Both running HTTP ports served 1,250 client assets. Fresh Chrome profiles tested registration and restoration via the real UI over private HTTPS on the extracted internal package.
+
+Loadout-view uses handSprites for the 21 equipped weapons. The new held-blade module projects a close-up mesh through the firearm studio, using the selected finish faces and a dedicated closed palm. Deploy gloves.js and held-blade.js before loadout-view.js when refreshing an existing local copy. A 145 ms cosmetic draw cancels on the next blade pulse. Coalesced firearm receipts no longer trigger a false second reticle pulse. The stride fixture compares interrupted and clean draws at matching times and confirms the settled pose after 145 ms.
+
+[Handback](../game/verification/arda-worlds/handback/README.md) records the prior local pair at `a84f1bb0001b`. At `aa15cc385`, use `--checkpoint handback` for both packages. Run `python -I -B game/qa/handback_check.py --port 5081` for both receipts, client files, revisions and evidence. The running HTTP process serves the updated client. Fresh isolated instances tested the new server routes with TLS.
 
 The two WebSocket endpoints accept GET and extended CONNECT. Chrome on an HTTP/2 origin previously got 405 after a successful login. Both endpoints retain GameConnection validation. The authenticated Chrome socket fixture reconnects both teams in turn and then pairs them in the queue. Next use the full game UI on HTTPS and repeat on the actual proxy after provisioning. Keep the intermittent threaded HTTP/1.1 timeout as a separate issue.
 
