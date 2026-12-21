@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Boundleaf · visible cover between two sheets
+
+Keep the [five diamonds and oak ends](../game/verification/arda-worlds/boundleaf/index.html) inside the existing north rack. The diamonds repeat the fifth-book clue. The added shapes explain why a shot stops even when part of the opposing player remains visible. [Separate trials](../game/verification/arda-worlds/boundleaf/fit.json) attribute eight previously empty lines to the centre and 64 to the ends. No change to shot handling, collision or navigation.
+
+The [closest open sightline](../game/verification/arda-worlds/boundleaf/routes/README.md) loses 42.55% of the rival's original area at 4 mm outside the north edge. The target retains 4,097 pixels in this WebGL 800 view. All successful shots show a rival in every tested setting. Passing views keep their silhouettes. Measure this trade-off again before changing either rack.
+
+Keep the [Salt Archive replay](../game/verification/arda-worlds/boundleaf/salt/README.md) outside live steering. The earlier warning covers both 95 ms cases but leaves two overlaps at the 1,400 ms departure. Check the hold and the second crossing separately.
+
 ### Airwave · the fifth book on the drying rack
 
 Keep the radio stamp on the printed face of the north leaf. The bindery sees plain stock on its reverse. The open book, three pairs of waves and bookmark use the existing print pigments. [Matched cameras](../game/verification/arda-worlds/airwave/index.html) keep the two bath samples, the original comb tracks and the return route available for comparison. The original geometry stays in the same order around the [inserted mark](../game/verification/arda-worlds/airwave/ink.json).

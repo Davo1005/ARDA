@@ -239,11 +239,69 @@ function rack(m,x,z,width,northRack){
   }
 }
 
+// The binders hang a strip of book cloth over the joint. Five diamond
+// stitches echo the five volumes. Keep the folds behind both curled leaves.
+function linenJoin(m,x,z){
+  box(m,"bindCloth",x,1.395,z,.192,1.272,.028);
+  for(const side of [-1,1]){
+    function weave(colour,layer,...path){
+      face(m,colour,path.map(([u,y])=>[x+side*u,y,z+side*(.015+.001*layer)]));
+    }
+    for(const s of [-1,1]){
+      const u=s*.065;
+      weave("veGold",0,[u-.005,.76],[u+.005,.76],[u+.005,2.016],[u-.005,2.016]);
+    }
+    weave("veRed",0,[-.052,.759],[.052,.759],[.052,2.016],[-.052,2.016]);
+    const tip=[x,.672,z],corner=(u,d)=>[x+side*u,.759,z+side*d];
+    face(m,"veRed",[tip,corner(.052,.015),corner(-.052,.015)]);
+    face(m,"bindCover",[tip,corner(.052,-.015),corner(.052,.015)]);
+    for(let i=0;i<5;i++){
+      const y=.913+i*.227;
+      const diamond=(c,k,w,h)=>weave(c,k,[0,y-h],[w,y],[0,y+h],[-w,y]);
+      diamond("veGold",1,.041,.083);
+      diamond("veInk",2,.027,.054);
+      diamond("veCream",3,.012,.026);
+    }
+    for(const y of [.797,1.935]){
+      box(m,"bindBronze",x,y,z+side*.023,.176,.038,.012);
+      for(const u of [-.062,.062])box(m,"bindRubbedOak",x+u,y,z+side*.032,.016,.016,.007);
+    }
+  }
+}
+
+// The edge boards meet the cover boundary along the ends. Recess the
+// taller fluted panels to leave the face of the paper and its pins clear.
+function oakEnds(m,x,z,width){
+  for(const s of [-1,1]){
+    const edge=x+s*width/2;
+    box(m,"bindOakLate",edge-s*.016,1.059,z,.032,1.858,.36);
+    box(m,"bindOak",edge-s*.243,1.359,z,.354,1.182,.064);
+    for(const side of [-1,1]){
+      const u=edge-s*.082;
+      box(m,"bindHeartwood",u,1.059,z+side*.093,.102,1.858,.116);
+      box(m,"bindOakRay",u,1.059,z+side*.155,.071,1.846,.009);
+      for(const y of [.765,1.924]){
+        box(m,"bindBronze",u,y,z+side*.162,.116,.083,.012);
+        box(m,"bindRubbedOak",u,y,z+side*.172,.04,.04,.008);
+      }
+      for(const offset of [.164,.246,.328]){
+        const v=edge-s*offset;
+        box(m,"bindOakLate",v,1.329,z+side*.033,.039,1.003,.006);
+        box(m,"bindOakRay",v+s*.024,1.33,z+side*.034,.011,.995,.007);
+      }
+      for(const y of [.78,1.881])
+        box(m,"bindHeartwood",edge-s*.261,y,z+side*.036,.276,.048,.018);
+    }
+  }
+}
+
 export function buildMarbling(){
   const m=mesh("cinder-endpaper-marbling");
   bench(m);
   comb(m);
   rack(m,-.6,24.8,3.60,false);
   rack(m,4.1,26.6,3.50,true);
+  linenJoin(m,4.1,26.6);
+  oakEnds(m,4.1,26.6,3.50);
   return m;
 }

@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Boundleaf checks
+
+Run `python -B game/qa/boundleaf_smoke.py` from the checkout. Add `--url http://127.0.0.1:5081` after starting the server. The [guide](../game/verification/arda-worlds/boundleaf/README.md) describes the clean launch, isolated captures and comparison with Airwave. The [Armenian viewer](../game/verification/arda-worlds/boundleaf/index.html) reads 192 court comparisons and 32 paired story pictures locally. Keep the adjacent Quilltip stylesheet.
+
+The [north rack](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/cinder-library/marbling.js) now ends with two additions to the marbling mesh. The [fit check](../game/qa/boundleaf_fit.mjs) verifies the previous vertices and faces in order, separates the centre by its distance from x 4.1 and replays the recorded shots with each addition in isolation. [Occupied-room tests](../game/verification/arda-worlds/boundleaf/routes/README.md) cover both directions and all four stance combinations. The 216 trials have 208 distinct shots because the two offsets of 180 mm reach the same centre. The [full span scan](../game/verification/arda-worlds/boundleaf/span.json) samples the two torso heights across each rack. Use actual room tests to decide whether a geometric gap affects a shot.
+
+[Paired block medians](../game/verification/arda-worlds/boundleaf/timing.json) rose 0.10 ms in WebGL 800, 0.05 ms in WebGL 360 and 0.925 ms in Canvas. Before reusing these pieces on the west rack, compare fewer hidden surfaces from both directions and the yard entry. The phone-sized measurements used desktop Chrome. Check a physical phone separately. The [Salt Archive replay](../game/verification/arda-worlds/boundleaf/salt/README.md) uses the previous build and separate QA code.
+
 ### Airwave checks
 
 Run `python -B game/qa/airwave_smoke.py` from the checkout. Add `--url http://127.0.0.1:5081` after startup. The [guide](../game/verification/arda-worlds/airwave/README.md) covers reproduction and the [Armenian viewer](../game/verification/arda-worlds/airwave/index.html) works from disk. The 192 comparisons comprise 96 views of the north face, 64 unchanged court views and 32 paired moth pictures. Keep the neighbouring Quilltip stylesheet when copying the viewer.
