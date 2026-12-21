@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Չորրորդ ծաղկաթերթը</title>
+<link rel="stylesheet" href="platform.css">
+<header>
+  <div class="mark"><svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="19" fill="#16394a"/>
+    <g fill="none" stroke-width="3"><circle cx="20" cy="20" r="13" stroke="#c8eeec"/>
+      <path d="M20 10v10l8 5" stroke="#ff904f" stroke-linecap="round"/></g>
+  </svg>ARDA <span> / </span> 24</div>
+  <nav aria-label="Շարքեր">
+    <button data-set="0">Գտնել</button>
+    <button data-set="1">Բանալին</button>
+    <button data-set="2">Խաղից</button>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div><small id="location"></small><h1 id="title"></h1></div>
+    <p id="lead"></p>
+  </div>
+  <div class="strip" hidden>
+    <button id="prev" aria-label="Նախորդ կադրը">←</button>
+    <select aria-label="Ընտրել տեսարանը" id="frames"></select>
+    <button id="next" aria-label="Հաջորդ կադրը">→</button>
+    <output id="number"></output>
+  </div>
+  <section aria-label="Համեմատել երկու պատկերները">
+    <div class="window" id="frame">
+      <img id="after" alt="">
+      <img id="before" alt="">
+      <span class="edge"></span>
+      <input type="range" min="0" max="100" value="51" aria-label="Նախկին պատկերի բաժինը" id="split">
+    </div>
+    <div class="quiz">
+      <button id="left">Կապույտ</button>
+      <button id="right">Նարնջագույն</button>
+      <button id="reset" aria-label="Սկսել սկզբից">↺</button>
+    </div>
+    <div class="actions" hidden>
+      <button id="old">Մինչև</button>
+      <button id="half">Համեմատել</button>
+      <button id="now">Հետո</button>
+      <button id="focus">Խոշորացնել</button>
+    </div>
+  </section>
+  <p id="caption" aria-live="polite"></p>
+  <details>
+    <summary>Հարթակի մրցավազքը · 128 փորձ</summary>
+    <p>Ընտրիր մեկնարկային դիրքերը։ Կետերը ցույց են տալիս, թե երբ են երկու խաղացողները տեսել իրար ու երբ է նրանցից յուրաքանչյուրը հասել հարթակին։ Ժամանակը վայրկյաններով է։</p>
+    <div class="picks">
+      <label>Փիրուզագույն <select id="cyan"></select></label>
+      <label>Սաթագույն <select id="amber"></select></label>
+      <label>Ուղղություն <select id="leg"><option value="0">Ա</option><option value="1">Բ</option></select></label>
+    </div>
+    <div id="race" aria-live="polite"></div>
+    <p>Խաղի հաշվարկի մեկ քայլը վայրկյանի 1/60-ն է։ Թիմերն առաջինը հասել են 64-ական անգամ։ Սա բոտերի փորձարկում է։</p>
+  </details>
+  <footer><span>AMBERFOLD · 53</span><a href="README.md">Ստուգումների նկարագրությունը ↗</a></footer>
+</main>
+<script src="races.js"></script>
+<script src="platform.js"></script>
+</html>

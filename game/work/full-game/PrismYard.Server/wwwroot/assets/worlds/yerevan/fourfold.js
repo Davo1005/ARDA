@@ -21,7 +21,8 @@ export function fourfoldKey(tile,kind){
     const inner=leaf.map(([x,y])=>[.58+(x-.58)*.61,y*.46]);
     for(let i=0;i<leaf.length;i++){
       const j=(i+1)%leaf.length;
-      tile(loose?"ffCut":i===2||i===3?(machine?"flAluminium":edge):brass,[leaf[i],leaf[j],inner[j],inner[i]].map(at));
+      // Only the loose petal catches the amber light between the sorter jaws.
+      tile(loose?"flLamp":i===2||i===3?(machine?"flAluminium":edge):brass,[leaf[i],leaf[j],inner[j],inner[i]].map(at));
     }
     if(keyway)tile("flRubber",inner.map(at));
     if(loose){

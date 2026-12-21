@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Amberfold checks · 21 December 2026
+
+The current local package is `.local-check/amberfold-live`. For another computer see [START-HERE](START-HERE.md). [Four files changed](../game/verification/arda-worlds/amberfold/release.json) in the game. Rosevault alone changed revision. Its two start X coordinates changed together, the detached petal uses the sorter’s lamp material and the two [visible atlas plates](../game/verification/arda-worlds/amberfold/plates.json) were regenerated. The staged launch reproduced 1,319 inputs and 1,237 web files. Both local ports matched the preview on 1,145 HTTP files.
+
+Use `python -I -B game/qa/amberfold_starts.py` for the paired room and deck evidence. All [12,354 old movement samples](../game/verification/arda-worlds/amberfold/opening/README.md) remain clear. Expect four changed deck approaches, two extra ticks at A3 and three at A7. The [moving checks](../game/verification/arda-worlds/amberfold/checks/README.md) record different pursuit times at C3, C7, A3 and A7. Keep both the original and current timings when testing control of the deck.
+
 ### Raincurl checks · 21 December 2026
 
-The current local package is `.local-check/raincurl-live`. Use [START-HERE](START-HERE.md) for a clean checkout. The [three changed modules](../game/verification/arda-worlds/raincurl/release.json) affect the delivery animation in Coil Market and inspection setup in Glaze Circuit. Shared renderer changes update all 24 revision identifiers. All 814 combat meshes, 966 placements and 144 atlas files matched Quaymark. The fresh launch used 1,319 inputs and 1,237 web files. Both ports matched 1,145 served files.
+The Raincurl package was `.local-check/raincurl-live`. Use [START-HERE](START-HERE.md) for a clean checkout. The [three changed modules](../game/verification/arda-worlds/raincurl/release.json) affect the delivery animation in Coil Market and inspection setup in Glaze Circuit. Shared renderer changes update all 24 revision identifiers. All 814 combat meshes, 966 placements and 144 atlas files matched Quaymark. The fresh launch used 1,319 inputs and 1,237 web files. Both ports matched 1,145 served files.
 
 The [lighting replay](../game/verification/arda-worlds/raincurl/glaze/README.md) relies on the same immutable scene, revision, sample order and a single non-unit shade. The bitset occupies 12,248 bytes on this scene. Keep the full bake as fallback. Check context recovery, both renderers, same-click saves and return from another world. Local median reopen times fell from 230 to 76.9 ms in WebGL and from 262.3 to 123.4 ms in Canvas. Isolated Canvas cold entry rose from 230.15 to 242.20 ms. The [occupied opening test](../game/verification/arda-worlds/raincurl/openings/README.md) at Rosevault requires checking the actual victim of a shot as well as the two endpoints of the sight ray.
 

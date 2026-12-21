@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Amberfold · a protected start at the station
+
+Keep the two existing bindings, the collision rules and every signed route. A grounded screen crosses the walk to the house. The earlier [single-seat trial](../game/verification/arda-worlds/raincurl/openings/README.md) changed recipients. Move the two Amber starts [together](../game/verification/arda-worlds/amberfold/starts/README.md), A3 to −1.464 m and A7 to −1.462 m on X. The strict room test now passes. Preserve the distinction between stationary starts and the [local encounters](../game/verification/arda-worlds/amberfold/checks/README.md). Follow up on A3 after movement and earlier pursuit sight.
+
+Use the sorting arm’s orange light for the loose petal, leaving the rest of the porters’ key intact. Keep the correct ticket and the wrong-answer return. The [jar framing experiment](../game/verification/arda-worlds/amberfold/jar/README.md) remains outside the game.
+
 ### Raincurl · the makers’ receipt
 
 The three umbrellas tell the courier where to take the letter in Coil Market. Join each [printed handle](../game/verification/arda-worlds/raincurl/marks/README.md) with one broad tapered base. Keep the red canopies, wax V, gold folds, number, paper motion and both delivery paths. Both live exits and the replay must return to the same camera.
