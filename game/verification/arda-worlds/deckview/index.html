@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Զենքեր և խաղի էկրան</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1519;color:#f3efe5;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1512px;margin:auto;padding:clamp(12px,3vw,42px)}
+header,footer,nav,.title,figcaption{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #314149;color:#c8d3d4;font-size:14px}
+header strong{letter-spacing:.24em;color:#fac987;font-size:22px}
+a{color:#9bddd7;text-underline-offset:4px}
+h1{line-height:1.2;margin:0;font-size:clamp(22px,2.4vw,35px)}
+.title{margin:22px 0}
+button{border:1px solid #3d505d;cursor:pointer;padding:9px 14px;
+  font:inherit;font-size:14px;color:#dfe8e9;background:#1a262e;border-radius:7px}
+button:hover{border-color:#92d4d2}
+button:focus-visible,a:focus-visible{outline:3px solid #ffce88;outline-offset:2px}
+button[aria-pressed=true]{background:#96ded0;color:#102521;border-color:#96ded0;font-weight:bold}
+nav{gap:6px;justify-content:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 8px}
+figure{margin:0;min-width:0}
+figcaption{color:#d9e6ea;margin-bottom:6px}
+figcaption b{font-size:18px;color:#98dace}figure:first-child b{color:#ffce88}
+img{width:100%;display:block;height:auto;border-radius:7px;background:#0b0f12}
+p{color:#ccdadc;font-size:15px;margin:8px 0;max-width:85ch}
+details{padding:14px 0;border-top:1px solid #2b3d47;margin-top:22px}
+summary{font-weight:600;cursor:pointer;color:#fac987}
+table{width:100%;max-width:680px;text-align:left;border-collapse:collapse;margin:12px 0}
+th,td{padding:7px 12px 7px 0;border-bottom:1px solid #2b3d47}
+footer{margin-top:8px;padding:16px 0;border-top:1px solid #2b3d47;font-size:14px}
+@media(max-width:840px){
+ .pair{grid-template-columns:1fr;gap:9px}
+ header,.title{gap:6px;margin-top:4px}
+ button{padding:7px 10px;font-size:13px}
+ p,table{font-size:14px}
+}
+.pair[data-phone]{max-width:760px;margin-inline:auto}
+nav{margin-top:16px}
+img{object-fit:contain}
+#team button{padding-inline:22px}
+#team{margin-top:7px}
+
+main{max-width:1240px}
+#weapon-view{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+#weapon-view img{max-height:72vh;object-fit:contain}
+#weapon-view figure:last-child img{max-height:72vh}
+#filters button{padding:6px 10px}
+#filters,#modes{margin:12px 0 20px}
+#filters button[aria-pressed=true]{background:#ffce88}
+[hidden]{display:none!important}
+.pair.tall{max-width:790px;margin-inline:auto}
+.pair.tall img{max-height:680px;object-fit:contain}
+h2{font-size:23px;margin:13px 0 6px}
+.title{margin:15px 0}
+@media(max-width:720px){
+ #weapon-view{grid-template-columns:1fr}
+ #weapon-view figure:last-child{width:min(100%,340px);margin:auto}
+ #filters{flex-wrap:nowrap;overflow-x:auto;padding:5px;margin-bottom:10px}
+ #filters button{white-space:nowrap}
+}
+</style>
+
+
+
+
+<main>
+<header><strong>ARDA</strong><span>Breakwater · 1×1 · 21.12.2026</span><a href="after/comparison.webp">Էկրանի պտույտը կրակելիս</a></header>
+<div class="title">
+<h1>Զենքերն ու խաղի էկրանը</h1>
+<nav aria-label="Ցուցադրել" id="tabs"><button aria-pressed="true">21 զենք</button><button aria-pressed="false">Մինչև և հետո</button></nav>
+</div>
+<section id="equipment">
+<nav id="filters" aria-label="Ընտրել զենքը"></nav>
+<h2 id="name" aria-live="polite"></h2>
+<p id="action"></p>
+<div id="weapon-view">
+<figure><figcaption>Կապույտ թիմ <b>568 × 320</b></figcaption><a><img alt=""></a></figure>
+<figure><figcaption>Սաթագույն թիմ <b>320 × 568</b></figcaption><a><img alt=""></a></figure>
+</div>
+</section>
+<section id="compare" hidden>
+<nav id="modes" aria-label="Ընտրել խաղի ռեժիմը"></nav>
+<p id="info" aria-live="polite"></p>
+<div class="pair">
+<figure><figcaption>Մինչև փոփոխությունը <b>b85355b</b></figcaption><a><img alt=""></a></figure>
+<figure><figcaption>Փոփոխությունից հետո <b>eef320b</b></figcaption><a><img alt=""></a></figure>
+</div>
+</section>
+<footer><span>Կադրերը վերցվել են Chrome-ի սենսորային ռեժիմում։</span><a href="../steadydraw/index.html">Վերալիցքավորումը</a><a href="after/aim.webp">AWP · 3×</a></footer>
+</main>
+<script>
+const slots=[[18, "Five-SeveN", 10], [19, "M4A4", 12], [20, "R8 Revolver", 6], [21, "XM1014", 7], [22, "AUG", 14], [23, "Desert Eagle", 8], [24, "MP5-SD", 18], [25, "Tec-9", 15], [26, "UMP-45", 16], [27, "AWP", 5], [28, "MP7", 18], [29, "FAMAS", 15], [30, "Galil AR", 16], [31, "P250", 11], [32, "P90", 22], [33, "AK-47", 12], [34, "MAC-10", 17], [35, "Chroma Crescent", null], [36, "Chroma Sail", null], [37, "Chroma Spire", null], [38, "Chroma Fold", null]];
+const layouts=[
+ ['Zone Control','zone-control-cyan-568-open.png','Հաշիվն ու գոտու տվյալները տեսանելի են նաև զենք ընտրելիս։'],
+ ['Relay Run','relay-run-cyan-360-open.png','Առաջադրանքը և թիմերի միավորները մնացել են ընտրացանկից վերև։'],
+ ['Ranked 5×5','568x320-open.jpg','Առաջին ռաունդի հաշիվը 1–0 է։ Սերիայի հաղթանակների թիվն առանձին է երևում։'],
+ ['Casual','casual-cyan-568-open.png','Զենքերը դասավորված են չորս սյունով։ Դանակները հինգերորդ սյունում են։'],
+ ['Gun Game','gun-game-cyan-360-closed.png','Այս ռեժիմում զենքը փոխվում է ըստ խաղի փուլի։ Փուլը երևում է թիմերի հաշիվների միջև։'],
+ ['Պտույտ','cyan-320-rack.png','Էկրանը պտտելուց հետո ընտրված զենքի կոճակն ամբողջությամբ տեսանելի է։']
+];
+const byId=k=>document.getElementById(k);
+function display(node,selected){
+  for(const b of node.children)b.setAttribute('aria-pressed',String(b===selected));
+}
+function show(id,files,alt){
+  document.querySelectorAll('#'+id+' figure').forEach((figure,i)=>{
+    const link=figure.querySelector('a');
+    const src=files[i];
+    link.href=src;
+    link.firstElementChild.src=src;
+    link.firstElementChild.alt=alt+' · '+figure.querySelector('figcaption').textContent;
+  });
+}
+function option(nav,text,click){
+  const b=document.createElement('button');
+  b.textContent=text;
+  b.onclick=()=>{display(nav,b);click()};
+  nav.append(b);
+  return b;
+}
+let active;
+for(const [slot,name,loaded] of slots){
+  const button=option(byId('filters'),name,()=>{
+    byId('name').textContent=name;
+    byId('action').textContent=loaded?'Երկու փորձերում էլ մեկ կրակոցից հետո փամփուշտների թիվը '+loaded+'-ից դարձավ '+(loaded-1)+'։':
+      'Հակառակորդը հեռու էր։ Երկու փորձերում էլ հարվածը նրան չհասավ։';
+    show('weapon-view',['cyan','amber'].map(t=>'equipment/'+t+'-'+slot+'.jpg'),name);
+  });
+  if(slot===33)active=button;
+}
+for(const [name,file,caption] of layouts){
+  option(byId('modes'),name,()=>{
+    byId('info').textContent=caption;
+    byId('compare').querySelector('.pair').classList.toggle('tall',file.includes('360'));
+    show('compare',['before/'+file,'after/'+file],name);
+  });
+}
+for(const [i,b] of Array.from(byId('tabs').children).entries()){
+  b.onclick=()=>{display(byId('tabs'),b);byId('equipment').hidden=i===1;byId('compare').hidden=i===0};
+}
+active.click();
+byId('filters').scrollLeft=Math.max(0,active.offsetLeft-innerWidth/2);
+byId('modes').firstElementChild.click();
+</script>

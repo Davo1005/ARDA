@@ -29,7 +29,9 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Occupied Coalclay and local WSS · 21 December 2026
 
-[Steadydraw](../game/verification/arda-worlds/steadydraw/README.md) is the current verified pair at `b85355b59d15`. Use `--checkpoint steadydraw` and `python -I -B game/qa/steadydraw_check.py --port 5081`. The player and internal ZIPs are under `../ARDA-Verified-b85355b/`. The running loopback game retains its profile and earlier server binary from identical server source. Both ports served all 1,253 matching web files after refreshing three client files and compressed copies.
+[Deckview](../game/verification/arda-worlds/deckview/README.md) is the current verified pair at `eef320bff482`. Use `--checkpoint deckview` and `python -I -B game/qa/deckview_check.py --port 5081`. The player and internal ZIPs are under `../ARDA-Verified-eef320b/`. Both loopback ports served all 1,253 matching web files after refreshing client.js, yard.css and compressed copies. The local process retains the earlier binary from identical server source and the same profile. See the [21 weapon views and HUD comparisons](../game/verification/arda-worlds/deckview/index.html).
+
+[Steadydraw](../game/verification/arda-worlds/steadydraw/README.md) was verified at `b85355b59d15`. Use `--checkpoint steadydraw` and `python -I -B game/qa/steadydraw_check.py --port 5081`. The player and internal ZIPs are under `../ARDA-Verified-b85355b/`. The running loopback game retains its profile and earlier server binary from identical server source. Both ports served all 1,253 matching web files after refreshing three client files and compressed copies.
 
 The local reload pose holds at its furthest displayed point while a delayed sample catches up. Changes of player, spawn, slot, duration or reload sequence clear this limit. Cancellation, disconnect and completion clear it too. On small displays the playing phase brings the match into view once and reserves space for the action bar. Check [touch and packet delay captures](../game/verification/arda-worlds/steadydraw/index.html) before changing either behavior.
 

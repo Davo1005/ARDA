@@ -175,8 +175,9 @@ def seat(browser,url,room,alias,errors):
     skip(page)
     expect(page.locator('#world')).to_have_value(WORLD)
     page.locator('#player-name').fill(alias)
-    page.locator('#room-code').fill(room)
+    # A recognized room code hides the guest's settings as soon as it resolves.
     page.locator('#team-size').select_option('1')
+    page.locator('#room-code').fill(room)
     page.locator('#join').click()
     if alias=='Cloud':
         expect(page.locator('#inspect-waiting')).to_be_visible()
