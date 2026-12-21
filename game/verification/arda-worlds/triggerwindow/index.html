@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Վազքից հետո</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0d141a;color:#f3f6fa;font:16px/1.55 system-ui,sans-serif;margin:0}
+main{max-width:1250px;margin:auto;padding:clamp(14px,4vw,48px)}
+header,.bar,footer{display:flex;align-items:center;flex-wrap:wrap;gap:14px;justify-content:space-between}
+header,footer{font-size:14px;color:#b3c4d2}
+header strong{font:bold 20px monospace;letter-spacing:.16em;color:var(--accent)}
+h1,h2{line-height:1.22;margin:32px 0 8px;letter-spacing:-.025em}
+h1{font-size:clamp(26px,4vw,46px)}
+h2{font-size:clamp(22px,3vw,30px)}
+p{max-width:80ch;color:#bfced9;margin:8px 0 22px}
+a{color:var(--accent);text-underline-offset:4px}
+.bar{justify-content:start;margin-bottom:16px}
+label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;color:#c0ccd6}
+select{color:inherit;background:#182732;font:inherit;padding:8px 10px;border:1px solid #415561;border-radius:6px;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;background:#161f28;min-width:0;border-radius:10px;overflow:hidden;border:1px solid #2b3944}
+figcaption{padding:12px 16px;font-size:15px;color:#d2dce3}
+figcaption b{color:#ffb9a2}
+figure+figure b{color:var(--accent)}
+.pair a{display:grid;place-items:center;background:#10181f;aspect-ratio:730/406}
+img{display:block;max-width:100%;height:auto}
+#frame{width:100%}
+footer{margin-top:26px;border-top:1px solid #394955;padding-top:16px}
+@media(max-width:720px){.pair{grid-template-columns:1fr}.pair figure:first-child a{aspect-ratio:auto;padding:20px 10px}}
+</style>
+<main style="--accent:#80dfef">
+<header><strong>ARDA</strong><span>22.12.2026　·　Switchyard　/　8cd93d8</span></header>
+<h1>Զենքի ընտրությունը վազքից հետո</h1>
+<p>Խաղացողը դանակին անցնելուց հետո բաց է թողել շարժման ստեղները և բացել է զենքերի ցանկը։ Հիմա ցանկը բաց է մնում, քանի դեռ խաղացողն իներցիայով շարժվում է։</p>
+<div class="bar">
+<label>Թիմ <select id="team"><option value="cyan">Երկնագույն</option><option value="amber">Սաթագույն</option></select></label>
+<label>Կապ <select id="delay"><option value="0">Առանց հավելյալ ուշացման</option><option value="160">Ուշացումով</option></select></label>
+</div>
+<div class="pair">
+<figure><figcaption><b>Մինչև</b>　Ցանկը փակվել է</figcaption><a><img id="before" alt="Նախորդ տարբերակի փակ ընտրացանկը"></a></figure>
+<figure><figcaption><b>Հետո</b>　Ընտրությունը հասանելի է</figcaption><a><img id="after" alt="Ուղղված տարբերակի բաց ընտրացանկը"></a></figure>
+</div>
+<h2>Վերալիցքավորման ընդհատումը</h2>
+<p>Ընտրիր զենքն ու պահը։ Լուսանկարները խաղից են։ Սեղմիր նկարի վրա՝ ամբողջ չափով տեսնելու համար։</p>
+<div class="bar">
+<label>Զենք <select id="slot"><option value="18">Five-SeveN</option><option value="24">MP5-SD</option><option value="27">AWP</option><option value="31">P250</option><option value="33">AK-47</option></select></label>
+<label>Պահ <select id="action"><option value="reload">Վերալիցքավորում</option><option value="knife">Անցում դանակին</option><option value="fired">Առաջին կրակոցը</option></select></label>
+</div>
+<figure><a><img id="frame" alt=""></a><figcaption id="caption" aria-live="polite"></figcaption></figure>
+<footer><a href="launch/no-preference.webp">Կրակոցի դիրքը</a><a href="launch/reduce.webp">Նվազեցված շարժում</a><a href="README.md">Ստուգման տվյալներ</a></footer>
+</main>
+<script>
+const [team,delay,slot,action]=document.querySelectorAll("select");
+function show(id,path,alt){
+  const img=document.getElementById(id);
+  img.parentElement.href=img.src=path;
+  if(alt)img.alt=alt;
+}
+function update(){
+  const name=team.value+"-"+delay.value+".png";
+  document.querySelector("main").style.setProperty("--accent",team.value==="cyan"?"#80dfef":"#ffcd7b");
+  show("before","picker-start/"+name);
+  show("after","picker-end/"+name);
+  const text=[slot,action,team,delay].map(s=>s.selectedOptions[0].text).join(" · ");
+  show("frame",(delay.value==="0"?"immediate/":"lag/")+[team.value,slot.value,action.value].join("-")+".webp",text);
+  document.getElementById("caption").textContent=text;
+}
+document.addEventListener("change",update);
+update();
+</script>
+</html>

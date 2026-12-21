@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Selvedge sidearms](../game/verification/arda-worlds/selvedge/sidearms/README.md) is the current verified pair at `3cf1d6c85b82`. Use `--checkpoint selvedge` and `python -I -B game/qa/selvedge_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-3cf1d6c/` on the build machine. Ports 5080 and 5081 serve `.local-check/selvedge-final/live`. Keep the profile. Follow START-HERE on a new computer.
+[Trigger Window](../game/verification/arda-worlds/triggerwindow/README.md) is the current verified pair at `8cd93d88064b`. Use `--checkpoint triggerwindow` and `python -I -B game/qa/triggerwindow_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-8cd93d8/` on the build machine. Ports 5080 and 5081 serve `.local-check/triggerwindow/live`. Keep the profile. Follow START-HERE on a new computer.
+
+[Compare the picker](../game/verification/arda-worlds/triggerwindow/index.html). While the rack has focus, residual sprint updates no longer dismiss it. Returning focus to the arena still dismisses it. Only `loadout-hud.js` changed in the game.
+
+[Selvedge sidearms](../game/verification/arda-worlds/selvedge/sidearms/README.md) was the previous verified pair at `3cf1d6c85b82`.
 
 [Compare the pistols](../game/verification/arda-worlds/selvedge/sidearms/index.html). The reload angle for slots 18 and 31 is 0.245 radians. Slot 25 keeps its split magazine and 0.29 radians. The four build manifests are in `selvedge/`. Use `selvedge/sidearms/` for the new combat checks and viewer. The older [Spindle Quay material](../game/verification/arda-worlds/selvedge/index.html) remains at its original paths.
 
