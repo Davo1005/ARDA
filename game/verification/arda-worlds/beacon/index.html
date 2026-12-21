@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ARDA · M4A4 · Վերջին լիցքավորումը</title>
+<style>
+*{box-sizing:border-box}
+:root{--base:#0d1217;--panel:#151d24;--line:#31414c;--ink:#f4f7f8;--muted:#b9c6cc;--key:#73e7d9;--accent:#ffad68}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1300px;margin:auto;padding:0 clamp(12px,3vw,40px) 28px}
+nav,.bar,.buttons,.counter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,.bar,.counter{justify-content:space-between}
+nav{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{font:900 22px Arial;letter-spacing:.08em}.brand b{color:var(--accent);margin-right:8px}
+a{color:var(--key);text-underline-offset:4px}
+nav a{font-size:14px;text-decoration:none;margin-left:12px}
+header{padding:25px 0 15px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,37px);line-height:1.3;letter-spacing:-.02em}
+h2{font-size:20px;margin:.2em 0 .5em}
+p{color:var(--muted)}header p{margin-top:5px}
+button{border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit;line-height:1.4;font-family:inherit;font-size:14px;font-weight:600;padding:10px 15px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--key)}
+button[aria-pressed=true]{background:var(--key);color:#0c1a1e;border-color:transparent}
+button[data-team=amber][aria-pressed=true]{background:var(--accent)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(275px,1fr);align-items:start;gap:18px;margin:16px 0}
+figure{margin:0;min-width:0}
+.photo{display:block;line-height:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#101218}
+img{width:100%;height:auto;aspect-ratio:1200/760}
+#steps{margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#steps button{padding:8px 3px;overflow-wrap:anywhere;font-size:13px}
+#steps.input{grid-template-columns:repeat(3,1fr)}
+figcaption{font-size:13px;color:var(--muted);margin-top:9px}
+aside{padding:20px;background:var(--panel);border-radius:9px;border:1px solid var(--line)}
+aside>p:first-child,.code{font:600 13px/1.6 Consolas,monospace;letter-spacing:.06em;color:var(--key)}
+#details{margin-bottom:19px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.meter{height:14px;background:#33404d;border-radius:3px;overflow:hidden;position:relative;margin:6px 0 12px}
+.meter:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 2px),var(--panel) 0);background-size:calc(100% / 12) 100%}
+.fill{height:100%;background:var(--key)}
+#stock{background:var(--accent)}
+.counter b{font:600 18px Consolas,monospace}
+#counts{margin:10px 0;font-variant-numeric:tabular-nums}
+input{width:100%;accent-color:var(--key);margin:8px 0;min-height:28px;cursor:pointer}
+small{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:15px;font-size:14px}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr)}#steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.buttons{gap:5px}button{padding:8px;font-size:13px}nav a{margin:0 8px 0 0}header{padding:18px 0 12px}#steps.input{grid-template-columns:repeat(2,1fr)}aside{padding:14px}}
+</style>
+<main>
+<nav><span class="brand"><b>◆</b>ARDA</span><div><a href="../ratchet/index.html">Բոլոր 17 մոդելները</a><a href="README.md">Ստուգումներ</a></div></nav>
+<header><h1>M4A4 · Վերջին լիցքավորումը</h1><p>Երևան · Rosevault · Երկու խաղացող · Chrome</p></header>
+<div class="bar">
+<div class="buttons" aria-label="Փորձարկում"><button data-mode="magazine">Լիցքավորում</button><button data-mode="input">Կառավարում</button></div>
+<div class="buttons" aria-label="Թիմ"><button data-team="cyan">◆ Cyan</button><button data-team="amber">▲ Amber</button></div>
+</div>
+<div class="grid">
+<figure>
+<a class="photo" id="full" href="magazine/cyan-load-27.png" target="_blank" rel="noopener"><img id="photo" src="magazine/cyan-load-27.png" width="1200" height="760" alt="M4A4 · Cyan · լիցքավորումից հետո"></a>
+<div id="steps"></div>
+<figcaption>Ընտրիր պահը։ Նկարի վրա սեղմելով՝ կբացես ամբողջ չափով։</figcaption>
+</figure>
+<aside>
+<p class="code" id="location">CYAN / 1v1</p>
+<section aria-live="polite"><h2 id="title"></h2><p id="details"></p></section>
+<hr>
+<p class="code">GYUMRI / 8v8 · WSS</p>
+<h2>16 խաղացող, նույն տվյալները</h2>
+<p>Սահեցրու ու տես, թե առանձին 8v8 խաղում քանի փամփուշտ մնաց յուրաքանչյուր խաղացողին։</p>
+<div id="counts" aria-live="polite"></div>
+<div class="counter"><span>Պահունակ</span><b id="n"></b></div><div class="meter"><div id="ammo" class="fill"></div></div>
+<div class="counter"><span>Պաշար</span><b id="r"></b></div><div class="meter"><div id="stock" class="fill"></div></div>
+<input aria-label="Խաղի պահը" id="point" type="range" min="0" max="39" value="30">
+<small id="stamp"></small>
+</aside>
+</div>
+<footer><p>27 կրակոցից հետո մնացել էր 3 փամփուշտ ու ևս 6-ը՝ պաշարում։ Հին ստուգումը սպասում էր 12-ի։ Բոլոր 16 խաղացողները տեսել էին ճիշտ թիվը՝ 9։ Հիմա ստուգումը հաշվի է առնում մնացած պաշարը։ Խաղի կանոնները նույնն են։</p></footer>
+</main>
+<script>
+const trace=[[0,12,24,0,309],[1,11,24,0,368],[2,10,24,0,759],[3,9,24,0,1171],[4,8,24,0,1586],[5,7,24,0,2023],[6,6,24,0,2437],[7,5,24,0,2843],[8,4,24,0,3259],[9,3,24,0,3662],[9,12,15,1,5320],[10,11,15,1,5467],[11,10,15,1,5859],[12,9,15,1,6262],[13,8,15,1,6661],[14,7,15,1,7066],[15,6,15,1,7457],[16,5,15,1,7862],[17,4,15,1,8266],[18,3,15,1,8672],[18,12,6,2,10322],[19,11,6,2,10440],[20,10,6,2,10823],[21,9,6,2,11212],[22,8,6,2,11599],[23,7,6,2,11988],[24,6,6,2,12378],[25,5,6,2,12765],[26,4,6,2,13172],[27,3,6,2,13578],[27,9,0,3,15220],[28,8,0,3,15337],[29,7,0,3,15723],[30,6,0,3,16114],[31,5,0,3,16520],[32,4,0,3,16911],[33,3,0,3,17300],[34,2,0,3,17689],[35,1,0,3,18079],[36,0,0,3,18469]]
+const scenes={
+magazine:[
+ ['shot-27','Մինչ այդ','27-րդ կրակոցը','Պահունակում մնաց 3 փամփուշտ։ Լիցքավորման կոճակի վրա երևում է նաև 6 փամփուշտի պաշարը։',29],
+ ['loading','Ընթացքում','Երրորդ լիցքավորումը','Երկու խաղացողի էկրանին էլ լիցքավորումը սկսվել է։ Թվերը կփոխվեն, երբ այն ավարտվի։',29],
+ ['load-27','Հետո','Պահունակում կա 9','3-ին ավելացավ մնացած 6-ը։ Պաշարը սպառվեց։ Երկու խաղացողն էլ տեսան նույն արդյունքը։',30],
+ ['dry','Դատարկ','36 կրակոց','Դատարկ զենքով նորից սեղմեցինք R, հետո՝ Space։ Հաշվիչը մնաց 36-ի վրա։',39]],
+input:[
+ ['held-before','Վազք · առաջ','Վազք և կրակ','Մինչև 740 մվ դադարը խաղացողը պահում է Shift, W և Space ստեղները։'],
+ ['held-after','Վազք · հետո','Վազքն ու կրակը կանգնել են','Կապը պահպանվեց։ Վերականգնումից հետո ստեղների կրկնվող ազդակները նոր կրակոց չառաջացրին։'],
+ ['queued-before','Կքանիստ · առաջ','Կքանիստ և կրակ','Խաղացողը կրակում է կքանստած։ Դադարի ընթացքում բաց է թողնում Space-ը։'],
+ ['queued-after','Կքանիստ · հետո','Կքանիստն ավարտվել է','Վերականգնումից հետո կերպարը կանգնած է։ Հաջորդ դիտավորյալ սեղմումը մեկ կրակոց տվեց։'],
+ ['tap-before','Սեղմում · առաջ','Հերթի մեջ մնացած սեղմում','Դադարի ընթացքում խաղացողը մեկ անգամ սեղմում է Space-ը։'],
+ ['tap-after','Սեղմում · հետո','Ուշացած կրակոց չկա','Հին հրահանգը չկատարվեց։ Փամփուշտների քանակը նույնն է, ինչ դադարից առաջ։']]
+}
+const $=id=>document.getElementById(id)
+let mode='magazine', team='cyan', step=2
+function plot(){
+ const i=Number($('point').value),[v,m,r,l,ms]=trace[i]
+ $('counts').textContent=v+' կրակոց · '+l+' լիցքավորում'
+ $('n').textContent=m+' / 12'
+ $('r').textContent=r+' / 24'
+ $('ammo').style.width=m/12*100+'%'
+ $('stock').style.width=r/24*100+'%'
+ $('stamp').textContent=(i+1)+' / 40 · '+((ms-trace[0][4])/1000).toFixed(2)+' վրկ · '+(16*v)+' կրակոց սենյակում'
+ $('point').setAttribute('aria-valuetext',v+' կրակոց, '+m+' պահունակում, '+r+' պաշարում')
+}
+function show(){
+ const [id,label,title,text,point]=scenes[mode][step]
+ const path=mode+'/'+team+'-'+id+'.png'
+ $('full').href=$('photo').src=path
+ $('photo').alt=team+' · '+title
+ $('title').textContent=title
+ $('location').textContent=team.toUpperCase()+' / 1v1'
+ $('details').textContent=text
+ document.querySelectorAll('button').forEach(b=>{
+   const d=b.dataset
+   b.setAttribute('aria-pressed',d.team?team===d.team:d.mode?mode===d.mode:step===Number(d.index))
+ })
+ if(point!==undefined)$('point').value=point
+ plot()
+}
+function choose(){
+ $('steps').replaceChildren()
+ $('steps').className=mode
+ scenes[mode].forEach((s,i)=>{
+   const b=document.createElement('button')
+   b.dataset.index=i
+   b.textContent=s[1]
+   b.onclick=()=>{step=i;show()}
+   $('steps').append(b)
+ })
+ show()
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;step=mode==='magazine'?2:0;choose()})
+document.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{team=b.dataset.team;show()})
+$('point').oninput=plot
+choose()
+</script>
+</html>

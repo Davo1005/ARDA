@@ -12,13 +12,23 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import crossing_wss as w
 
 
-async def simultaneous(url,tls,accounts,worlds,holds,cert=None,users=None):
+async def simultaneous(url,tls,accounts,worlds,holds,cert=None,users=None,*,exhaust=False):
     results=[]
-    volleys=[]
+    timeline=[]
     async def exercise(peers,common,initial):
         round_id=initial['roundId']
         count=1
-        loaded=11
+        capacity,loaded,reserve=12,11,24
+        stock=1+loaded+reserve
+        reloads=0
+        def check(state):
+            assert state['roundId']==round_id and count+loaded+reserve==stock
+            for player in state['players']:
+                ammo=player['longAmmo']
+                assert (ammo['capacity'],ammo['loaded'],ammo['reserve'])==(capacity,loaded,reserve)
+                assert ammo['reloadStartedSequence']==ammo['reloadCompletedSequence']==reloads
+                assert not ammo['reloading']
+        check(initial)
         async def clients():
             if cert is not None:
                 from handback_browser import probe
@@ -39,39 +49,41 @@ async def simultaneous(url,tls,accounts,worlds,holds,cert=None,users=None):
                 results.append(dict(row,holdMs=delay,elapsedHoldMs=held[0],startVolley=first,endVolley=count))
         returns=asyncio.create_task(clients())
         try:
-            while not returns.done():
+            while count<stock and (exhaust or not returns.done()):
                 await asyncio.sleep(.31)
-                if returns.done():
+                if returns.done() and not exhaust:
                     break
-                if loaded==3:
+                if loaded==3 and reserve:
                     for peer in peers:
                         await peer.send('{"type":"reload"}')
-                    loaded=12
-                    state=await common(count,loaded)
-                    assert state['roundId']==round_id
-                if count>=27:
-                    break
+                    # The third reload has just six rounds left in reserve.
+                    transfer=min(capacity-loaded,reserve)
+                    loaded+=transfer
+                    reserve-=transfer
+                    reloads+=1
+                    check(await common(count,loaded))
                 for peer in peers:
                     await peer.send('{"type":"pulse"}')
                 count+=1
                 loaded-=1
-                state=await common(count,loaded)
-                assert state['roundId']==round_id
-                assert all(p['longAmmo']['reserve']==36-count-loaded for p in state['players'])
-                volleys.append(count)
+                check(await common(count,loaded))
             await returns
         finally:
             if not returns.done():
                 returns.cancel()
                 await asyncio.gather(returns,return_exceptions=True)
 
-    room=await w.full_room(url,tls,accounts[2:],8,worlds['gyumri'],exercise=exercise)
-    assert len(results)==(1 if cert else len(holds)) and len(volleys)>=8
+    room=await w.full_room(url,tls,accounts[2:],8,worlds['gyumri'],exercise=exercise,timeline=timeline)
+    volleys=timeline[-1]['volley']
+    assert len(results)==(1 if cert else len(holds)) and volleys>=9
+    if exhaust:
+        assert volleys==36 and len(timeline)==40
     assert all(r['endVolley']>r['startVolley'] for r in results)
-    return dict(returns=results,room=room,volleys=1+len(volleys),shots=16*(1+len(volleys)))
+    return dict(returns=results,room=room,volleys=volleys,shots=16*volleys,
+                exhaust=exhaust,timeline=timeline)
 
 
-def run(source,checkpoint,browser=False):
+def run(source,checkpoint,browser=False,*,exhaust=False):
     assert re.fullmatch(r'[a-z0-9-]+',checkpoint)
     expected=json.loads((w.ROOT/checkpoint/'internal-server.json').read_bytes())
     record=json.loads((source/'verification.json').read_bytes())
@@ -103,7 +115,7 @@ def run(source,checkpoint,browser=False):
                               for i,user in enumerate(users)]
                     assert sink.messages.empty()
                     cert=path/'local.pem' if browser else None
-                    result=asyncio.run(simultaneous(url,tls,accounts,worlds,[0,50,150,400],cert,users))
+                    result=asyncio.run(simultaneous(url,tls,accounts,worlds,[0,50,150,400],cert,users,exhaust=exhaust))
                     result.update(commit=record['commit'],sha256=record['sha256'],loopbackOnly=True,
                                   verifiedProfiles=len(users),restart=True,initial=baseline)
         assert w.package.hashes(app)==initial
@@ -116,12 +128,13 @@ if __name__=='__main__':
     parser.add_argument('out',type=Path)
     parser.add_argument('--checkpoint',default='handback')
     parser.add_argument('--browser',action='store_true',help='Alternate Chrome seat returns in place of reloads')
+    parser.add_argument('--exhaust',action='store_true',help='Keep firing through all 36 rounds after returns finish')
     args=parser.parse_args()
     w.package.require(__debug__ and not args.out.exists(),'Use assertions and a fresh output file')
-    data=run(args.source.resolve(),args.checkpoint,args.browser)
+    data=run(args.source.resolve(),args.checkpoint,args.browser,exhaust=args.exhaust)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     with args.out.open('x',encoding='utf8',newline='\n') as out:
         json.dump(data,out,indent=2)
         out.write('\n')
     label='64 Chrome returns' if args.browser else 'four interrupted reloads'
-    print('Verified',label,'overlapping',data['shots'],'shots.')
+    print('Verified',label,'and',data['shots'],'shots in the concurrent room.')

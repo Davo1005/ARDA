@@ -210,7 +210,7 @@ async def play(url,tls,accounts,world,revision,*,room='CROSSING',on_hold=None):
                     knifeSprintAndStop=True,upgradeMs=handshakes,welcomeMs=welcomes,
                     elapsedSeconds=round(monotonic()-start,3))
 
-async def full_room(url,tls,cookies,size,revision,*,exercise=None):
+async def full_room(url,tls,cookies,size,revision,*,exercise=None,timeline=None):
     """Send one volley from each seat, keeping a plain peer for comparison."""
     async with AsyncExitStack() as stack:
         players={}
@@ -234,9 +234,13 @@ async def full_room(url,tls,cookies,size,revision,*,exercise=None):
             peers.append(peer)
         assert list(players.values()).count('cyan')==list(players.values()).count('amber')==size
 
+        last=[None]*len(peers)
         async def common(volley,loaded=None):
-            end=monotonic()+12
+            began=monotonic()
+            end=began+12
             first=None
+            oldest=None
+            gap=frames=0
             for index,peer in enumerate(peers):
                 observed=0
                 state=None
@@ -246,6 +250,16 @@ async def full_room(url,tls,cookies,size,revision,*,exercise=None):
                     assert state['type']=='state' and state['mapRevision']==revision
                     if state['phase']!='playing':
                         continue
+                    if timeline is not None:
+                        # Measure the buffered span on the server clock, independent
+                        # of how long a client takes to drain its local queue.
+                        stamp=state['inputTimeMs']
+                        if last[index] is not None:
+                            assert stamp>=last[index]
+                            gap=max(gap,stamp-last[index])
+                        last[index]=stamp
+                        oldest=stamp if oldest is None else min(oldest,stamp)
+                        frames+=1
                     roster=state['players']
                     assert {p['id']:p['team'] for p in roster}==players and not any(p['isBot'] for p in roster)
                     assert state['activeCount']==size*2 and not state['heldCount']
@@ -272,6 +286,16 @@ async def full_room(url,tls,cookies,size,revision,*,exercise=None):
                     phase=state.get('phase') if state else None
                     raise AssertionError(f'Timed out waiting for a common snapshot '
                                          f'{volley=} {loaded=} {index=} {observed=} {phase=} {histogram=}')
+            if timeline is not None:
+                ammo=first['players'][0]['longAmmo']
+                fields=('capacity','loaded','reserve','reloadStartedSequence','reloadCompletedSequence')
+                assert all(not p['longAmmo']['reloading'] and
+                           all(p['longAmmo'][key]==ammo[key] for key in fields) for p in first['players'])
+                assert ammo['reloadStartedSequence']==ammo['reloadCompletedSequence']
+                timeline.append(dict(volley=volley,loaded=ammo['loaded'],reserve=ammo['reserve'],
+                                     reloads=ammo['reloadCompletedSequence'],peers=len(peers),frames=frames,
+                                     serverMs=first['inputTimeMs'],bufferMs=first['inputTimeMs']-oldest,
+                                     maxGapMs=gap,waitMs=round((monotonic()-began)*1000,2)))
             return first
 
         ready=await common(0)
