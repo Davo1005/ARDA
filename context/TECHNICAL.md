@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Lastseat · 21 December 2026
+
+[Server and player checks](../game/verification/arda-worlds/lastseat/README.md) use the Dispatchcheck ZIP digests. Run `python -I -B game/qa/lastseat_verify.py` offline. With each archive two concurrent 8v8 rooms exercised four groups of lost connections, plain and compressed peers, explicit departures, new arrivals and late returns after 30 seconds. Every observed ping belonged to a current member of the recipient's team. The original client test helper now skips the film only when its button exists. The game and release inputs are unchanged.
+
+[Two Chrome profiles](../game/verification/arda-worlds/lastseat/browser/README.md) preserved their separate audio choices through transport loss and page reload. [Five modes](../game/verification/arda-worlds/lastseat/modes/README.md) passed on the internal server. The Ranked score, ratings and XP survived a browser refresh. Check process restart and restoration of an isolated backup separately. Keep physical device, external network, rights and provider checks open.
+
 ### Dispatchcheck · 21 December 2026
 
 [Internal archive checks](../game/verification/arda-worlds/dispatchcheck/README.md) use two pinned Git inputs with unchanged gameplay. Run `python -I -B game/qa/dispatch_checks.py` and `python -I -B game/qa/dispatch_verify.py` to check failure cases and saved evidence. The publish helper writes the Git time into generated HTTP modification dates before recording the inventory. The new player manifest differs from the original in ZIP length, digest and inventory digest. Keep earlier evidence bound to the original ZIP.

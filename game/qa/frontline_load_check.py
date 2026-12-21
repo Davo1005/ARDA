@@ -60,7 +60,9 @@ def local_build(package):
 def register(page, origin):
     page.goto(origin, wait_until="domcontentloaded")
     pick = page.locator
-    pick("#arda-intro-skip").click()
+    skip = pick("#arda-intro-skip")
+    if skip.count():
+        skip.click()
     assert page.evaluate("""async () => {
         await fetch('/api/profile',{method:'POST'});
         return (await fetch('/api/identity/local-mail')).ok;

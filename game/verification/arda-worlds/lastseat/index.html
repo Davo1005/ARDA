@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Վերադարձ խաղին</title>
+<style>
+:root{color-scheme:dark;--paper:#f3eedf;--mint:#74e2c4;--dim:#c1cbd2;--rule:#36434c;--amber:#ffa765}
+*{box-sizing:border-box}
+body{margin:0;background:#10171e;color:var(--paper);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+main{width:min(1180px,93%);margin:auto;padding:28px 0 55px}
+header,nav,footer,.marks{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+header,footer{justify-content:space-between;font-size:.9rem;color:var(--dim)}
+header{border-bottom:1px solid var(--rule);padding-bottom:16px}
+header b{letter-spacing:4px;color:var(--amber);font:800 26px/1.25 Arial}
+h1{font-size:clamp(1.7rem,4.2vw,3rem);line-height:1.25;letter-spacing:-.025em;margin:1em 0 .4em}
+h2{font-size:1.12rem;margin:0;color:var(--mint)}
+p{margin:.5em 0;color:var(--dim);max-width:84ch}
+nav{margin:24px 0}
+button{font:600 .95rem/1.55 "Segoe UI",Arial,sans-serif;border:1px solid #596670;color:inherit;background:transparent;padding:.52em .95em;border-radius:5px;cursor:pointer}
+button:hover{border-color:var(--amber)}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#201609}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure{margin:0}
+figcaption{padding-bottom:10px;font-weight:600}
+img{max-width:100%;height:auto;width:100%;display:block;border-radius:8px;border:1px solid #495861}
+a{color:var(--mint);text-underline-offset:4px}
+figure a{display:block}
+aside{margin-top:18px;border-left:3px solid var(--mint);padding:12px 20px;background:#19252e}
+article{padding:18px 0;border-top:1px solid var(--rule)}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:36px 0 22px}
+.marks span{background:#1a2530;padding:15px 14px;font-size:.9rem;color:var(--dim)}
+.marks b{display:block;color:var(--paper);font-size:1.55rem}
+footer{border-top:1px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.marks{grid-template-columns:repeat(2,1fr)}body{font-size:15px}nav,footer{gap:.65rem}button{font-size:14px}}
+</style></head>
+<body><main>
+<header><b>ARDA</b><span>21.12.2026 · Ներքին փորձարկում</span></header>
+<h1>Վերադարձ նույն ռաունդին</h1>
+<p>Երևանի կայարանում խաղացողը վազում էր հրացանով, երբ կապը կտրվեց։ Վերադառնալուց հետո նա վերցրեց դանակը և նորից վազեց։ Կադրերը մեծացնելու համար սեղմիր դրանց վրա։</p>
+<nav aria-label="Համեմատվող կադրերը">
+<button data-view="return" aria-pressed="true">Վերամիացում</button>
+<button data-view="auto" aria-pressed="false">Ավտոմատ կրակ</button>
+<button data-view="single" aria-pressed="false">Մեկ կրակոց</button>
+</nav>
+<section class="pair" aria-label="Կադրերը կարող ես մեծացնել սեղմելով">
+<figure><figcaption>Մինչև կապի կորուստը</figcaption><a href="browser/before.jpg"><img src="browser/before.jpg" alt="Մինչև կապի կորուստը"></a></figure>
+<figure><figcaption>Վերադարձից հետո</figcaption><a href="browser/after.jpg"><img src="browser/after.jpg" alt="Վերադարձից հետո"></a></figure>
+</section>
+<aside aria-live="polite"><h2 id="place"></h2><p id="explain"></p></aside>
+<section class="marks" aria-label="Երկու սենյակների արդյունքները յուրաքանչյուր փաթեթով">
+<span><b>2 × 8v8</b>զուգահեռ սենյակ</span>
+<span><b>32 / 32</b>վերադարձ նույն տեղը</span>
+<span><b>4 / 4</b>նոր խաղացող</span>
+<span><b>4 / 4</b>ուշացած վերադարձ</span>
+</section>
+<article><h2>Ե՞րբ է տեղն ազատվում</h2>
+<p>Երևանում ու Տոկիոյում յուրաքանչյուր թիմից միաժամանակ երկու խաղացող անջատվեց։ Թիմակիցները տեսան միայն իրենց թիմի նշանները։ Նույն տեղը պահվեց 30 վայրկյան։ Այդ ժամկետից հետո խաղացողը վերադարձավ իր թիմ, բայց նոր խաղ սկսվեց։ «Leave room» կոճակով դուրս գալուց տեղն անմիջապես ազատվեց։</p>
+<p>Այս թվերը վերաբերում են յուրաքանչյուր ZIP-ի առանձին փորձարկմանը։ Սենյակներն աշխատել են մեկ համակարգչում։</p></article>
+<article><h2>Ձայնն ու կառավարումը</h2>
+<p>Առաջին խաղացողի մոտ ֆոնն ու քայլերը լուռ մնացին։ Երկրորդի մոտ պահպանվեց իր ընտրած 40% ձայնը։ Կապը վերականգնելուց հետո հին կոճակները նոր հրաման չուղարկեցին։ Այս փորձի ընթացքում վազքից մնացած շարժումը դադարեց 83 միլիվայրկյանում։</p></article>
+<footer><a href="browser/result.json">Վերամիացում</a><a href="rooms/player.json">Խաղացողի ZIP</a><a href="rooms/server.json">Սերվերի ZIP</a><a href="modes/results.json">Հինգ ռեժիմ</a><a href="../dispatchcheck/index.html">Փաթեթների համեմատություն</a></footer>
+</main>
+<script>
+const data={
+ return:['Երևան · Rosevault','Նույն խաղացողները մնացին նույն թիմերում։ Էջը թարմացնելիս վերալիցքավորումն ընդհատվեց 11/24 վիճակում։ R-ը նորից սեղմելուց հետո լիցքատուփում կար 12 փամփուշտ, պահեստում՝ 23։',['Մինչև կապի կորուստը','Վերադարձից հետո'],['browser/before','browser/after']],
+ auto:['Տոկիո · Coil Market','Երկու փաթեթներում էլ խաղացողը մոտ 0.8 վայրկյան պահեց կրակի կոճակը։ Երկրորդ խաղացողը տեսավ բոլոր չորս կրակոցները։',['Խաղացողի տարբերակ','Ներքին սերվեր'],['fire/player-automatic','fire/server-automatic']],
+ single:['Տոկիո · Coil Market','Ատրճանակի դեպքում մոտ մեկ վայրկյան կոճակը պահելիս արձակվեց մեկ կրակոց։ Երկու խաղացողները տեսան լիցքատուփի նույն մնացորդը։',['Խաղացողի տարբերակ','Ներքին սերվեր'],['fire/player-single','fire/server-single']]
+};
+const controls=document.querySelectorAll('[data-view]');
+function show(button){
+ const [name,text,titles,files]=data[button.dataset.view];
+ controls.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ document.querySelectorAll('figure').forEach((f,i)=>{
+  const file=files[i]+'.jpg';
+  f.querySelector('figcaption').textContent=titles[i];
+  f.querySelector('a').href=file;
+  f.querySelector('img').src=file;
+  f.querySelector('img').alt=name+' · '+titles[i];
+ });
+ document.querySelector('#place').textContent=name;
+ document.querySelector('#explain').textContent=text;
+}
+controls.forEach(b=>b.addEventListener('click',()=>show(b)));
+show(controls[0]);
+</script></body></html>
