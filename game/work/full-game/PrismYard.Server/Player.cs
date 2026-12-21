@@ -59,7 +59,9 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     public void Complete() => messages.Complete();
     internal void ReopenOutbox() => messages = new(OutboxCapacity);
 
-    public void Respawn(WorldDefinition world, long inputFloorMs = 0)
+    public void Respawn(WorldDefinition world) => RespawnAt(world, 0);
+
+    internal void RespawnAt(WorldDefinition world, long inputFloorMs)
     {
         SpawnInputFloorMs = inputFloorMs;
         Loadout.RestoreOnSpawn();
