@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Վերադարձ խաղին</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#141c1b;color:#f3f0e7;margin:0}
+main{width:min(94%,1470px);margin:26px auto}
+header,nav,form,fieldset{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,form{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #50655d}
+header b{font:900 26px Arial;letter-spacing:1px}
+header b:before{content:"";display:inline-block;background:#ffba7a;width:17px;height:18px;transform:rotate(30deg);margin-right:14px}
+a{color:#ffcb99;text-underline-offset:4px}
+h1{font-size:clamp(22px,3.2vw,36px);margin:20px 0 2px}
+p{margin:0 0 18px;color:#c1cfc7}
+fieldset{border:0;padding:0;margin:0;gap:6px}
+label{cursor:pointer;position:relative}
+input{opacity:0;position:absolute}
+label span{display:flex;align-items:center;min-height:44px;background:#202c29;border:1px solid #576961;border-radius:5px;padding:8px 14px;font-size:15px}
+input:checked+span{background:#ffbd80;color:#16211f;border-color:#ffbd80;font-weight:650}
+input:focus-visible+span,a:focus-visible{outline:3px solid ivory;outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px auto 16px}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;height:auto;border-radius:4px}
+figcaption{margin:0 0 9px;font-weight:650}
+figcaption span{margin-left:10px;font-size:14px;font-weight:400;color:#c1cfc7}
+figure+figure figcaption{color:#ffbd80}
+body[data-small] .pair{max-width:788px}
+footer{padding:16px 0 0;color:#ccd6ce;font-size:14px;border-top:1px solid #425750}
+@media(max-width:620px){.pair{grid-template-columns:1fr}body[data-small] .pair{max-width:390px}label span{padding:7px 10px}}
+</style>
+<main>
+<header><b>ARDA</b><nav><a href="README.md">Ստուգումներ</a> · <a href="../gunmetal/index.html">Զինանոց</a></nav></header>
+<h1>Խաղացողի ընտրությունը պահպանվում է</h1>
+<p id="note" aria-live="polite"></p>
+<form>
+<fieldset aria-label="Փորձարկում">
+<label><input type="radio" name="case" value="size" checked><span>Թիմի չափը</span></label>
+<label><input type="radio" name="case" value="world"><span>Քարտեզը</span></label>
+<label><input type="radio" name="case" value="ranked"><span>Ranked</span></label>
+<label><input type="radio" name="case" value="entry"><span>Առաջին մուտքը</span></label>
+</fieldset>
+<fieldset aria-label="Էկրանի լայնություն">
+<label><input type="radio" name="width" value="1280" checked><span>1280 × 800</span></label>
+<label><input type="radio" name="width" value="390"><span>390 × 844</span></label>
+<label><input type="radio" name="width" value="320"><span>320 × 640</span></label>
+</fieldset>
+</form>
+<div class="pair">
+<figure><figcaption>Առաջ<span></span></figcaption><a><img alt=""></a></figure>
+<figure><figcaption>Հիմա<span></span></figcaption><a><img alt=""></a></figure>
+</div>
+<footer>Երկու տարբերակների կադրերը նկարել ենք Chrome-ում։ Փոքր չափերը հեռախոսի էկրանի ու հպումների նմանակում են։ Բնօրինակը դիտելու համար ընտրիր նկարը։</footer>
+</main>
+<script>
+const cases={
+ size:["Ընտրել ենք 2v2, անցել Ranked, բացել հաշվի էջը և վերադարձել Casual։","5v5 · 10 խաղացող","2v2 · 4 խաղացող"],
+ world:["Coil Market-ից անցել ենք Relay Run, բացել հաշվի էջը և վերադարձել Casual։","Opal Viaduct","Coil Market"],
+ ranked:["Ranked-ում երկու տարբերակներն էլ պահում են պարտադիր 5v5 ձևաչափը։","Ranked · 5v5","Ranked · 5v5"],
+ entry:["Հյուրն առաջին անգամ բացում է խաղը և տեսնում մեկնարկային M4A4-ը։","Finish unavailable","Base finish"]
+};
+const form=document.querySelector("form");
+function render(){
+ const data=new FormData(form), key=data.get("case"), width=data.get("width");
+ const [note,...captions]=cases[key];
+ document.body.toggleAttribute("data-small",width!=="1280");
+ document.querySelector("#note").textContent=note;
+ document.querySelectorAll("figure").forEach((figure,i)=>{
+   const link=figure.querySelector("a"), image=link.querySelector("img");
+   figure.querySelector("span").textContent=captions[i];
+   link.href=(i?"new/":"old/")+width+"-"+key+".jpg";
+   image.src=link.href;
+   image.alt=figure.querySelector("figcaption").innerText;
+ });
+}
+form.addEventListener("change",render);
+render();
+</script>
+</html>

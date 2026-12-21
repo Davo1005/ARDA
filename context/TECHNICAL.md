@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Lobby and match entry · 21 December 2026
+
+[Frontdoor](../game/verification/arda-worlds/frontdoor/README.md) is the current Windows pair from `710417af7043`. Use `--checkpoint frontdoor` for both package builders. Run `python -I -B game/qa/frontdoor_check.py --port 5081` for the running game or omit the port to check source files. `gunmetal_check.py` still covers 46 art assets. Run the historical `safestop_smoke.py` on `b485f705bfde` for its matching client digest.
+
+Keep preferred world, mode, size, access and archive state separate from temporary host and mode overrides when saving the account draft. Look up the room again on return. A 401 wallet response is normal for a confirmed guest. The lobby then shows the base finish. The new client and menu stylesheet are the only runtime changes since the firearm build.
+
 ### Firearm art · 21 December 2026
 
 [Gunmetal](../game/verification/arda-worlds/gunmetal/README.md) records player and internal server builds from `b485f705bfde`. The local ZIP retains the intro. The internal server omits it. Earlier distribution evidence remains pinned to the builds it tested. The 24 world revisions still match Safestop.
