@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Dewlace · the rainwater planter
+
+On the [growers’ cart](../game/verification/arda-worlds/dewlace/README.md) split each of the 13 leaves along its original plane. A pale central vein branches toward the edges. The six blue water marks, cart flowers, hidden tray and AI survey remain the original clues. Both tray states and both approaches use the same foliage. Keep the 2× story view and its expansion control.
+
+The [Kiln screen](../game/verification/arda-worlds/dewlace/kiln/README.md) closes the A6 opening but changes a deck race. The [adjusted Water tug camera](../game/verification/arda-worlds/dewlace/turn/README.md) fixes the measured first-step turn in a private build. Both experiments stay in QA. Confirm bot arrivals for the first and the full walk, crouch and jump for the second before changing the game.
+
 ### Cobaltshift · read the count at the clinic
 
 In [Kiln Arcade](../game/verification/arda-worlds/cobaltshift/README.md) the clinic case repeats the three gate counts left to right on either approach. Keep the answers on their original tiles. Seeing the new marks previously required a manual zoom change. Frame the splint and tags together as soon as the player chooses Pass the splint. Limit the new height to that magnified story shot. Keep the ordinary crew camera, 1×, movement and saved route intact.

@@ -27,6 +27,12 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Dewlace checks
+
+Run `python -B game/qa/dewlace_smoke.py --url http://127.0.0.1:5081` on the [Dewlace checkout](../game/verification/arda-worlds/dewlace/README.md). The local Windows package is `.local-check/dewlace-live`. Rain Gardens uses `rain-gardens` with revision prefix `ac789b7402dc`. Only [rill.js](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/rain-gardens/rill.js), `05-front-now.webp` and `05-crew-now.webp` changed in the player source. [Geometry checks](../game/qa/dewlace_fit.mjs) verify that the new facets fill the original triangles exactly in both tray states. The planter gained 208 faces and 364 triangles. [Paired timings](../game/verification/arda-worlds/dewlace/timing.json) rose 0.05 ms for narrow WebGL and 0.20 ms for Canvas. WebGL 800 stayed level.
+
+[Room and path checks](../game/verification/arda-worlds/dewlace/checks/README.md) matched 112 routes, 78 patrol legs, 116,412 shots and 92,160 sight samples. The same 1,608 angled hits remain, strongest between A4 and C4. All 720 actor masks matched. [The public story](../game/verification/arda-worlds/dewlace/story/README.md) retains 24 choices and two cover cycles per input. [The camera study](../game/verification/arda-worlds/dewlace/turn/README.md) and [private Kiln cover](../game/verification/arda-worlds/dewlace/kiln/README.md) include repeat instructions.
+
 ### Cobaltshift checks
 
 Run `python -B game/qa/cobaltshift_smoke.py --url http://127.0.0.1:5081` at this revision. [The release](../game/verification/arda-worlds/cobaltshift/README.md) changes `kiln-arcade` to `246a3e7b0e74`. Only [foundry.js](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/kiln-arcade/foundry.js), the Night furnaces atlas image and [the opening story pose](../game/work/full-game/PrismYard.Server/wwwroot/frontline-tour.js) changed. The story script hash starts with `a14a6a929b09`. Check its bytes separately because the world revision alone cannot distinguish the interim low shot. The local Windows package is `.local-check/cobaltshift-player`. The earlier scratch package ending in `-live` omits the lens fix.

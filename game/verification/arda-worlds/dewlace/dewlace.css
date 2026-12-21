@@ -1,0 +1,11 @@
+:root{--ink:#103c38;--green:#0b6154;--paper:#f5f6ed;--coral:#993421}
+header{background:#103c38;border-bottom-color:#b6da80}
+#photo{box-shadow:0 6px 21px #20180620}
+#quick{grid-column:1/-1}
+#quick button[aria-pressed=true]{background:#0b6154}
+@media(max-width:960px){#quick{flex-basis:100%}}
+@media(max-width:430px){nav{justify-content:space-between}nav button{flex:1}}
+header:after{content:"";display:block;height:4px;background:repeating-linear-gradient(120deg,#72e3ca 0 19px,#103c38 19px 25px)}
+nav button[aria-pressed=true]{color:var(--ink);background:#d8f59e}
+#kicker{letter-spacing:.14em}
+.facts strong{overflow-wrap:anywhere}

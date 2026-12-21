@@ -21,7 +21,36 @@ function drop(p,x,y,r,d){
   p.brace(foam,x-.498*r,y-.104*r,x-.305*r,y-.511*r,.17*r,d+.002);
 }
 
+// Split the two faces of each seedling in their original plane. The tapered
+// veins share their edges with the leaf, including the needle at the tip.
+function veinSeedlings(m){
+  function between(a,b,t){
+    const point=m.vertices[a].map((v,i)=>v+(m.vertices[b][i]-v)*t);
+    return m.vertices.push(point)-1;
+  }
+  m.faces=m.faces.flatMap(face=>{
+    const underside=face.material==="flVine";
+    if((face.material!=="flLeaf"&&!underside)||face.indices.length!==3)return [face];
+    const [a,b,tip]=face.indices;
+    const blade=underside?"seedDeepLeaf":"rgStem";
+    const fold=underside?"seedLeaf":"seedStem";
+    const vein=underside?"rgBud":"dwRay";
+    const left=between(a,b,.453),right=between(a,b,.547);
+    const l1=between(left,tip,.21),l2=between(left,tip,.30);
+    const r1=between(right,tip,.21),r2=between(right,tip,.30);
+    const a1=between(a,tip,.49),a2=between(a,tip,.54);
+    const b1=between(b,tip,.49),b2=between(b,tip,.54);
+    const patch=(material,...indices)=>({material,indices});
+    return [
+      patch(blade,a,left,l1,a1),patch(vein,a1,l1,l2,a2),patch(blade,a2,l2,tip),
+      patch(vein,left,right,r1,l1),patch(vein,l1,r1,r2,l2),patch(vein,l2,r2,tip),
+      patch(fold,right,b,b1,r1),patch(vein,r1,b1,b2,r2),patch(fold,r2,b2,tip)
+    ];
+  });
+}
+
 function chest(m){
+  veinSeedlings(m);
   for(const side of [-1,1]){
     const p=panel(m,([x,y,d])=>[x/3.25,y/1.45,side*d/1.4],side);
     nurseryCart(p);
