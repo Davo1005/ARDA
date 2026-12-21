@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ո՞վ է տանում պատգարակը · Frostwheel</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;color:#edf6fd;background:#101c29}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:964px;margin:auto;padding:clamp(14px,4vw,36px)}
+a{color:#b8e2f8;text-decoration-thickness:1px;text-underline-offset:4px}
+nav,header,footer,fieldset,.toolbar,.choice{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+nav,header,footer{justify-content:space-between}
+nav{border-bottom:1px solid #466075;padding-bottom:16px}
+header{margin:24px 0 12px}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:4px 0}
+p{max-width:730px;margin:8px 0 20px}
+label,small{font-size:14px;color:#afd8eb}
+small{font-weight:bold;letter-spacing:.14em}
+fieldset{border:0;padding:0;margin:0}
+button,select{font:inherit;font-weight:600;color:inherit;background:#182d40;min-height:44px;border-radius:7px;padding:6px 13px;border:1px solid #516d7e;cursor:pointer}
+button[aria-pressed=true]{background:#b7e9f7;border-color:#b7e9f7;color:#14283a}
+button:hover,select:hover{border-color:#f5be52}
+:focus-visible{outline:3px solid #f5be52;outline-offset:2px}
+figure{position:relative;margin:14px 0 16px;padding:0;background:#0c1724;box-shadow:0 6px 16px #04090d33;border-radius:10px;overflow:hidden}
+img{display:block;width:100%;height:auto}
+img.gray{filter:grayscale(1)}
+mark{position:absolute;background:transparent;border:3px solid #ffdc66;box-shadow:0 0 0 2px #102236,inset 0 0 0 2px #102236;border-radius:50%;transform:translate(-50%,-50%);aspect-ratio:1;min-width:24px;pointer-events:none}
+.choice{margin:12px 0}
+.choice button{flex:1 1 auto}
+output{display:block;min-height:62px;background:#1b3144;color:#fce5ad;border-left:4px solid #eec163;padding:12px 16px;margin:10px 0}
+footer{margin-top:18px}
+#again{background:transparent}
+@media(max-width:500px){select{max-width:100%;flex:1 0 100%}.toolbar{gap:6px}button{padding:6px 10px}header{margin:18px 0 0}.choice button{font-size:14px}}
+</style>
+<main>
+<nav><a href="../index.html">← ARDA</a><small>FROSTWHEEL / 19</small></nav>
+<header><h1>Ո՞վ է առաջնորդում խմբին</h1></header>
+<p>ԱԲ-ի աչքի առաջ երկու աշխատող փրկում են իրենց ընկերոջը։ Գտիր սպիտակ սլաքով վերարկուն։ Սկսիր առանց գույների։ Եթե նշանը փոքր է, ընտրիր 2×։</p>
+<div class="toolbar">
+<select id="screen" aria-label="Նկարի չափը">
+<option value="smooth-288-136">288 × 136 · WebGL</option>
+<option value="smooth-288-138">288 × 138 · WebGL</option>
+<option value="webgl-360-204">360 × 204 · WebGL</option>
+<option value="webgl-800-450">800 × 450 · WebGL</option>
+<option value="canvas-640-360">640 × 360 · Canvas</option>
+</select>
+<fieldset aria-label="Խոշորացում"><button data-z="1">1×</button><button data-z="2">2×</button></fieldset>
+<button id="gray" aria-pressed="true">Մոխրագույն</button>
+<button id="past" aria-pressed="false">Մինչև</button>
+</div>
+<figure><img id="frame" class="gray" alt="Հացատան որմնանկարի երկու փրկարարները պատգարակով"><mark hidden></mark></figure>
+<div class="choice">
+<button id="left">Ձախ կողմինը</button><button id="right">Աջ կողմինը</button><button id="again">Սկզբից</button>
+</div>
+<output aria-live="polite" id="hint"></output>
+<footer><a href="README.md">Չափումների մասին</a><a href="http://127.0.0.1:5081/?world=montreal">Բացել խաղը ↗</a></footer>
+</main>
+<script>
+const boxes={"smooth-288-138-1":[161,53,169,58],"smooth-288-138-2":[181,63,194,73],"smooth-288-136-1":[161,52,169,57],"smooth-288-136-2":[179,62,193,72],"webgl-360-204-1":[208,78,216,85],"webgl-360-204-2":[236,93,252,107],"webgl-800-450-1":[462,173,479,189],"webgl-800-450-2":[524,205,559,236],"canvas-640-360-1":[370,138,383,151],"canvas-640-360-2":[420,164,447,189]};
+const el=id=>document.getElementById(id);
+const zooms=document.querySelectorAll('[data-z]');
+const ring=document.querySelector('mark');
+let z=1,answer='',past=false,gray=true;
+function render(){
+  const mode=el('screen').value, key=mode+'-'+z;
+  const [,w,h]=mode.split('-').map(Number);
+  const path=(past?'before-':'after-')+key+'.webp';
+  if(el('frame').getAttribute('src')!==path)el('frame').src=path;
+  el('frame').style.aspectRatio=w+'/'+h;
+  el('frame').classList.toggle('gray',gray);
+  el('gray').setAttribute('aria-pressed',gray);
+  el('past').setAttribute('aria-pressed',past);
+  zooms.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===z));
+  el('left').disabled=el('right').disabled=past;
+  for(const id of ['left','right'])el(id).setAttribute('aria-pressed',!past&&answer===id);
+  ring.hidden=past||answer!=='right';
+  if(!ring.hidden){
+    const [x,y,x1,y1]=boxes[key];
+    ring.style.left=50*(x+x1)/w+'%';
+    ring.style.top=50*(y+y1)/h+'%';
+    ring.style.width=100*(Math.hypot(x1-x,y1-y)+6)/w+'%';
+  }
+  el('hint').textContent=past?'Հին որմնանկարում սլաք չկար։ Նորից սեղմիր «Մինչև» և փնտրիր նշանը։':
+    answer==='right'?'Ճիշտ է։ Սլաքը կապույտ վերարկուին է։ Խաղում ընտրիր Blue ու գտիր ծածկոցի ճարմանդը։':
+    answer==='left'?'Այս վերարկուի վրա երեք կոճակ կա։ Նայիր մյուս աշխատողի շարֆի տակ։':
+    'Ընտրիր աշխատողին՝ ըստ նկարում նրա դիրքի։';
+}
+el('gray').onclick=()=>{gray=!gray;render()};
+el('past').onclick=()=>{past=!past;render()};
+el('screen').onchange=render;
+for(const id of ['left','right'])el(id).onclick=()=>{answer=id;render()};
+zooms.forEach(b=>b.onclick=()=>{z=+b.dataset.z;render()});
+el('again').onclick=()=>{answer='';z=1;gray=true;past=false;render()};
+render();
+</script>
+</html>

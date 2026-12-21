@@ -78,11 +78,32 @@ function bearer(p,x,coat,shade,skin,step){
   }
   shape(shade,16,[[-.423,-.455],[-.314,.436],[-.138,.581],[.233,.557],[.4,-.455]]);
   shape(coat,17,[[-.317,-.31],[-.246,.368],[.23,.509],[.343,-.31]]);
+  // The medics sew their wayfinding arrow into the front bearer's coat.
+  // The point follows the bearers’ gaze. Stay above the pole and under the scarf.
+  if(coat===sky){
+    shape(ink,18,[[-.283,-.152],[-.225,.397],[.242,.437],[.321,-.152]]);
+    shape("spNight",19,[[-.241,-.116],[-.202,.361],[.202,.384],[.291,-.116]]);
+    shape(snow,20,[[-.209,.038],[-.209,.216],[.018,.216],[.018,.038]]);
+    shape(snow,21,[[.016,-.089],[.016,.35],[.274,.125]]);
+    for(let i=0;i<3;i++)p.line(gold,x-.187+i*.132,y-.135,x-.112+i*.132,y-.135,22,.019);
+  }else{
+    // The rear bearer has a row of brass buttons and a folded lapel.
+    shape(rust,18,[[-.149,.371],[.203,.436],[.066,.128]]);
+    shape(ink,19,[[.014,.413],[.208,.433],[.067,.237]]);
+    p.line(rust,x+.066,y+.18,x+.084,y-.144,19,.046);
+    for(let i=0;i<3;i++){
+      p.disk(ink,x+.077,y+.139-i*.13,20,.051,8);
+      p.disk(gold,x+.077,y+.151-i*.13,21,.032,8);
+    }
+  }
   shape(skin,18,[[-.134,.679],[-.118,.965],[.281,.99],[.318,.654],[.165,.538]]);
   shape(skin,19,[[.295,.87],[.415,.742],[.289,.725]]);
   p.rect(ink,x+.228,y+.836,20,.069,.037);
   shape(ink,20,[[-.221,.714],[-.236,1.047],[-.081,1.245],[.16,1.249],[.311,1.02],[-.03,.835]]);
   p.line(coat,x-.226,y+.931,x+.339,y+1.011,21,.129);
+  p.line(shade,x-.192,y+.993,x+.301,y+1.066,22,.031);
+  p.line(snow,x-.177,y+.961,x-.06,y+.979,23,.023);
+  p.line(ink,x+.201,y+.755,x+.296,y+.77,20,.019);
   p.line(snow,x-.21,y+.55,x+.252,y+.504,22,.148);
   shape(sun,19,[[-.19,.61],[-.74,.788],[-.582,.547],[-.231,.438]]);
   p.line(shade,x-.218,y+.37,x-.366,y+.026,22,.229);
@@ -92,12 +113,31 @@ function bearer(p,x,coat,shade,skin,step){
   p.line(gold,x-.191,y-.177,x-.088,y-.253,32,.039);
 }
 
+// The press watches from the winter sun. The mill hands have painted
+// the shutter open around its red lens as they carry their friend out.
+function shutter(p){
+  const x=-.6,y=1.165;
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6,u=Math.cos(a),v=Math.sin(a);
+    p.line(gold,x+.462*u,y+.462*v,x+.591*u,y+.591*v,6.5,.069);
+  }
+  p.disk(gold,x,y,7,.481,24);
+  p.disk(rust,x,y,8,.431,24);
+  p.patch(ink,9,[[x-.676,y],[x-.302,y+.264],[x+.302,y+.264],[x+.676,y],[x+.302,y-.264],[x-.302,y-.264]]);
+  p.patch(sun,10,[[x-.539,y],[x,y+.243],[x+.539,y],[x,y-.243]]);
+  p.disk(ink,x,y,11,.259,18);
+  p.disk(red,x,y,12,.193,18);
+  p.disk("spNight",x,y,13,.097);
+  p.disk(snow,x-.063,y+.066,14,.044,9);
+}
+
 function rescue(p){
   trim(p,6.6,4.6);
   p.rect(blue,0,.39,3,6.14,3.27);
   p.disk(gold,-.6,1.03,4,.879,32);
   p.disk(sun,-.6,1.03,5,.736,28);
   for(let i=0;i<3;i++)p.rect(blue,-.6,.38+.151*i,6,1.763,.043);
+  shutter(p);
   for(const [a,b,h] of [[-3.068,-1.79,1.497],[-1.98,-.33,.727],[-.632,1.07,1.455],[.946,3.064,1.832]]){
     const u=(a+b)*.5;
     p.patch(pine,7,[[a,-.58],[u,h],[b,-.58]]);
@@ -109,6 +149,14 @@ function rescue(p){
   }
   p.rect(ice,0,-1.669,6,6.14,.86);
   p.rect(snow,0,-1.912,7,6.14,.37);
+  // Moonlit drifts break up the strip of ice behind the two sets of boots.
+  p.patch(blue,7,[[-3.07,-1.47],[-3.07,-1.239],[-.56,-1.239]]);
+  p.patch(blue,7,[[.523,-1.239],[3.07,-1.239],[3.07,-1.553]]);
+  p.patch(snow,7,[[-1.73,-1.727],[.83,-1.396],[2.94,-1.727]]);
+  for(const x of [-1.56,1.721]){
+    p.line(blue,x-.73,-1.555,x+.14,-1.555,8,.046);
+    p.line(blue,x-.43,-1.638,x+.31,-1.638,8,.028);
+  }
   bearer(p,-1.77,red,rust,wool,1);
   bearer(p,1.942,sky,blue,"spCopper",-1);
   p.rect(ink,0,-.606,26,5.09,.246);

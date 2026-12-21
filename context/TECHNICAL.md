@@ -27,9 +27,17 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Waystitch checks · 21 December 2026
+
+The current local package is `.local-check/waystitch-final-live`. Use [START-HERE](START-HERE.md) on another computer. The [release](../game/verification/arda-worlds/waystitch/release.json) has five changed game files. Frostwheel changed to `c11f2a2bdda5`. The updated prompts in `frontline-tour.js` affect eleven revision identifiers including Frostwheel. Only its mural mesh changed. Use [the new atlas](../game/verification/arda-worlds/waystitch/atlas.json) for the next comparison. All 144 atlas images stayed identical. A clean build checked 1,319 tracked inputs, 1,237 packaged assets and 1,145 served assets per port.
+
+The [mural checks](../game/verification/arda-worlds/waystitch/checks/README.md) retain all 376 existing faces and add 49. Shutter rays sit between the horizontal blue stripe and the disk. The 240 paired story visits include both renderers and both inputs. The [colour-independent shape test](../game/verification/arda-worlds/waystitch/arrow/README.md) isolates two white arrow faces. Local paired finish times changed by 0.00 ms on WebGL 800, +0.05 ms on narrow WebGL and +0.10 ms on Canvas. The Canvas control also moved +0.10 ms.
+
+The [jar fix](../game/verification/arda-worlds/waystitch/jar/README.md) supplies a rendered eye drop of up to 55 mm on the wide, motionless, standing 1× fine-pointer stop. It never changes the visitor’s feet or saved pose. Measure the actual camera ray for WebGL and Canvas. The older helper projects from the player position. Its checks still apply to controls, camera state and restoration.
+
 ### Presswell checks · 21 December 2026
 
-The current local package is `.local-check/presswell-live`. Use [START-HERE](START-HERE.md) on another computer. The [release record](../game/verification/arda-worlds/presswell/release.json) covers four production files and both local ports. Only the existing van mesh contributes to the Ink Junction revision `c3cab534b890`. Use [this atlas](../game/verification/arda-worlds/presswell/atlas.json) as the next baseline. The new Last edition WebP replaces one image. The clean build used 1,319 tracked inputs, matched 1,237 packaged assets and verified 1,145 HTTP files per port.
+The Presswell package was `.local-check/presswell-live`. Use [START-HERE](START-HERE.md) on another computer. The [release record](../game/verification/arda-worlds/presswell/release.json) covers four production files and both local ports. Only the existing van mesh contributes to the Ink Junction revision `c3cab534b890`. Use [this atlas](../game/verification/arda-worlds/presswell/atlas.json) as the next baseline. The new Last edition WebP replaces one image. The clean build used 1,319 tracked inputs, matched 1,237 packaged assets and verified 1,145 HTTP files per port.
 
 The [QA guide](../game/verification/arda-worlds/presswell/README.md) covers 284 image pairs, the two entrance sequences and both releases. Paired local finish times changed by +0.05 ms on WebGL 800, 0.00 ms on narrow WebGL and +0.10 ms on Canvas. Three blended edge samples differed with unchanged silhouettes. The independent room clocks varied. The 64 matched schedules agreed. See [room and sight checks](../game/verification/arda-worlds/presswell/checks/README.md).
 
@@ -441,7 +449,7 @@ In `station-panorama.js`, paint the valley onto the 1,911 × 724 ring before dup
 
 Coil Market’s kitchen is assembled in `assets/worlds/tokyo/lantern-court.js`. The end of the cedar and its cap are sloped above the original shoe. Both pairs of brass straps reach the old square edge. Keep the 450 mm native target radius, existing mantle, shop sign and 310 mm counter recess. The [38 doorway views](../game/verification/arda-worlds/reedtip/checks/README.md) measure visible body coverage. The [directional replay](../game/verification/arda-worlds/reedtip/routes/README.md) tests finite shot lines. Neither measure implies the other.
 
-Use [Reedtip’s ledger](../game/verification/arda-worlds/reedtip/atlas.json) for the next atlas refresh. All 144 pictures are unchanged. The current local package is `.local-check/reedtip-brass-live`. Rebuild on another machine with the standard launcher. [Replay instructions](../game/verification/arda-worlds/reedtip/README.md) include the two rejected profiles, held equipment, crouching, the three model tests and the 56 offline gallery frames.
+[Reedtip’s ledger](../game/verification/arda-worlds/reedtip/atlas.json) retained all 144 pictures. The Reedtip package was `.local-check/reedtip-brass-live`. Rebuild on another machine with the standard launcher. [Replay instructions](../game/verification/arda-worlds/reedtip/README.md) include the two rejected profiles, held equipment, crouching, the three model tests and the 56 offline gallery frames.
 
 ### Fanlight checks
 

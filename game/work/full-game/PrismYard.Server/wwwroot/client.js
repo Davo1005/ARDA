@@ -540,6 +540,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       current.camera=new SoloCamera(layout,pose);
       setMagnification(false);
     }
+    const finePointer=matchMedia("(pointer: fine)");
     const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
     let flowerView=null,choiceView=null;
     function choiceSite(point){
@@ -771,6 +772,14 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         const {started,turning}=current.frontline.departure;
         view={...view,mirrorSignal:{stage:detail.sun,hour:detail.mirror,turning,
           elapsed:Math.max(0,now-started),still:motionPreference.matches}};
+      }
+      // Wide street views clip the feather tip. Lower only the rendered eye
+      // at the marked stop, leaving the visitor's footing and saved pose alone.
+      if(detail && inspectionPanel.hasAttribute("data-jar-frame") && !inspectionArena.exploreMagnified &&
+          !pose.crouching && pose.y===0 && pose.x===detail.x && pose.z===detail.z && pose.yaw===detail.yaw &&
+          finePointer.matches){
+        const aspect=inspectionView.clientWidth/Math.max(1,inspectionView.clientHeight);
+        if(aspect>1.53)view={...view,exploreEyeDrop:Math.min(.055,(aspect-1.53)*.7)};
       }
       applyEdgeSetting(inspectionArena);
       inspectionArena.render(view,[own],view.yaw,now,false);

@@ -874,6 +874,16 @@ dialog dd{margin:0;font-size:14px}
   #inspect-touch span { display: none; }
 }
 
+/* The single-answer jar toolbar can wrap too. Keep the full street width at 1×. */
+@media (pointer: fine) {
+  #inspect-panel[open][data-jar-frame]:not(.expanded-view):has(#inspect-magnify[aria-pressed="false"]):has(#field-journal[hidden]):has(#station-walk[hidden]) {
+    display: flex;
+    flex-direction: column;
+    & > :not(.inspection-frame) { flex: none; }
+    & .inspection-frame { flex: 0 1 auto; min-height: 64px; }
+  }
+}
+
 /* A fourth toolbar row clips the bottom of the carved jar at 1x on short phones. */
 @media (pointer: coarse) and (orientation: portrait) and (max-width: 420px) and (max-height: 660px) {
   #inspect-panel[data-jar-frame]:not(.expanded-view):has(#inspect-magnify[aria-pressed="false"]):has(#field-journal[hidden]):has(#station-walk[hidden]) {

@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Waystitch · the rescuers’ signal
+
+In [Frostwheel](../game/verification/arda-worlds/waystitch/story/README.md) the workers respond to the machine's surveillance with a directional mark. Let the player find the white arrow even in grayscale. The retry names the colour on the patch. Both approaches keep the same solution and return. The rear view alone can miss the leading worker, so the hint sends the player back to the mural.
+
+At the [Dyer’s Cut jar](../game/verification/arda-worlds/waystitch/jar/README.md), fit the wide 1× controls and lower the rendered eye only at the marked stop. Keep the street in frame. Preserve walking, turning, magnification, touch and combat cameras. Address the older 2× overflow separately.
+
+The [Resonance probe](../game/verification/arda-worlds/waystitch/pins/README.md) only enlarged the five pin heads inside isolated browser pages. Keep the note centres, pitches and red crank in place while evaluating the next art change.
+
 ### Presswell · the printers’ colour order
 
 [Ink Junction](../game/verification/arda-worlds/presswell/README.md) repeats the leaf, eye and sun in reading order on both sides of the van. Keep them consistent with the playable press. The new case and wheel detail sit inside existing cover. Keep the human print and AI mark visible together. The gold answer, retry, pull and proof sequence remain unchanged.

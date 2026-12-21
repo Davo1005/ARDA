@@ -249,7 +249,8 @@ export class ArenaView {
     const height=Math.max(1,Math.round(width*canvas.clientHeight/Math.max(1,canvas.clientWidth)));
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
     const scoped=active && this.scoped && player.activeSlot===scopeSlot;
-    const horizon=height/2, baseFocal=Math.min(width*.77,height*1.25)*(scoped ? 3 : 1),eye=eyeHeight(camera);
+    const horizon=height/2, baseFocal=Math.min(width*.77,height*1.25)*(scoped ? 3 : 1);
+    const eye=eyeHeight(camera)-(!active && !this.exploreMagnified ? player.exploreEyeDrop??0 : 0);
     const longMotion=this.heldDevice.observe(active && this.scene ? player : null,now);
     if(longMotion){
       // A crop anchored at the top keeps the canvas covered as the world dips.

@@ -849,15 +849,15 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
     const steps=stop(machine.alternate,
       "Four empty moulds. The workers took their friend down these steps.");
     const carry=stop(rescue,
-      "The crew painted their rescue here. Which coat leads the stretcher?");
+      "The crew painted their rescue. Which coat has the white arrow?");
     const rear=stop(scarf,
-      "The red coat follows the stretcher. Look where both scarves blow.");
+      "The red coat follows the stretcher. Blue wears the arrow.");
     const bundle=stop(blanket,
       "Blue leads. A brass wheel holds the blanket shut. Find its twin on the die.");
     const crewLast=stop(rescue,
-      "The crew painted their rescue here. Which coat is in front?");
+      "The crew painted their rescue. Which coat has the white arrow?");
     const wrongRear=stop(scarf,
-      "The red coat is at the back. Follow the workers’ gaze.");
+      "The red coat is at the back. Retry to see the arrow on blue.");
     const dieLast=stop(diePic,
       "The painted die has a brass wheel too. How many moulds did the crew leave empty?");
     const wrongSlots=stop(plate,
