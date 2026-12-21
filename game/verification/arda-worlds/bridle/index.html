@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ARDA · MP5-SD և UMP-45</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0e141a;--line:#35414a;--muted:#b6c4cc;--teal:#65dfcc;--warm:#ffa763}
+body{margin:0 auto;max-width:1230px;background:var(--bg);color:#edf2f5;font:15px/1.55 "Segoe UI",Arial,sans-serif;padding:0 clamp(12px,3vw,40px) 26px}
+nav,.bar,.buttons,.labels,.range{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+nav,.bar,.labels{justify-content:space-between}
+nav{padding:18px 0;border-bottom:1px solid var(--line)}
+nav strong{font:900 22px Arial;letter-spacing:.07em}nav b{color:var(--warm)}
+nav .buttons{gap:20px}
+a{color:var(--teal);text-underline-offset:4px}
+nav a{text-decoration:none}
+h1{font-size:clamp(21px,3vw,34px);line-height:1.28;letter-spacing:-.02em;margin:20px 0 6px}
+h2{font-size:20px;margin:0}
+p{color:var(--muted);margin:0 0 16px}
+button{font:inherit;font-weight:600;padding:9px 15px;cursor:pointer;background:#18232c;color:inherit;border:1px solid var(--line);border-radius:7px;min-height:44px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:#122228;border-color:transparent}
+button[data-team=amber][aria-pressed=true]{background:var(--warm)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;margin:18px 0 24px}
+.controls,.foot{background:#19232b;border-radius:10px;padding:17px;border:1px solid var(--line)}
+.frames,.game{display:grid;grid-template-columns:1fr 1fr;min-width:0;gap:10px}
+.frames{grid-column:1/-1}
+figure{margin:0;min-width:0}
+.crop,.real{display:block;position:relative;border-radius:8px;overflow:hidden;background:#64747e}
+.crop{aspect-ratio:388/274}
+.crop img{position:absolute;width:412.371134%;height:467.153285%;max-width:none}
+.labels{margin:0 0 8px;font-weight:bold;font-size:14px}
+.labels span{color:var(--muted);font-weight:400}
+.accent{color:var(--teal)}
+.range{margin:14px 0}
+input{margin:0;accent-color:var(--teal);height:30px;min-width:55px;flex:1;cursor:pointer}
+.range button{font:23px/1 Arial;padding:4px 14px}
+#clock{font:600 16px Consolas,monospace;color:var(--warm)}
+.controls p,.foot p{margin:6px 0}
+#note{margin-top:8px;font-size:14px}
+.real img{display:block;width:100%;height:auto;aspect-ratio:1176/504;object-fit:contain;background:#10171d}
+.game{margin:12px 0;gap:18px}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:850px){.grid{display:flex;flex-direction:column;gap:12px}.foot{order:3}.bar{gap:12px}.game{grid-template-columns:1fr}}
+@media(max-width:540px){.labels{font-size:12px}.labels span{display:none}button{font-size:13px;padding:8px 11px}.buttons{gap:6px}.controls,.foot{padding:12px}nav .buttons{gap:12px}.grid{margin:12px 0}.range{margin:8px 0}.frames{gap:5px}.crop{aspect-ratio:1/1}.crop img{width:583.941606%}.crop{--shift:-20.8%}body{font-size:14px}}
+</style>
+<nav><strong><b>◆</b> ARDA</strong><div class="buttons"><a id="model" href="../remainder/index.html#24">Պտտել 3D մոդելը</a><a href="README.md">Ստուգումներ</a></div></nav>
+<h1>Պահունակի փոխարինումը խաղում</h1>
+<p>Ընտրիր զենքն ու թիմը։ Սահեցրու՝ նույն պահին հին ու նոր շարժումները համեմատելու համար։</p>
+<div class="bar">
+ <div class="buttons"><button data-slot="24">MP5-SD</button><button data-slot="26">UMP-45</button></div>
+ <div class="buttons"><button data-team="cyan">◆ Cyan</button><button data-team="amber">▲ Amber</button></div>
+ <button id="reduce" aria-pressed="false">Կրճատված շարժում</button>
+</div>
+<div class="grid">
+ <div class="frames">
+  <figure><div class="labels">Մինչև <span>ec8e059</span></div><a class="crop" target="_blank" rel="noopener"><img alt="Մինչև փոփոխությունը"></a></figure>
+  <figure><div class="labels accent">Հիմա <span>9f188f0</span></div><a class="crop" target="_blank" rel="noopener"><img alt="Նոր շարժումը"></a></figure>
+ </div>
+ <div class="controls">
+  <div class="bar"><h2 id="phase"></h2><output id="clock"></output></div>
+  <div class="range">
+   <button id="prev" aria-label="Նախորդ կադրը">‹</button>
+   <input type="range" min="0" max="7" value="2" aria-label="Լիցքավորման փուլ">
+   <button id="next" aria-label="Հաջորդ կադրը">›</button>
+  </div>
+  <div class="buttons"><button id="finish">Ավարտ</button><button id="stop">Ընդհատում</button></div>
+ </div>
+ <div class="foot" aria-live="polite"><h2 id="weapon"></h2><p id="note"></p><p>Սեղմիր վերևի նկարը բոլոր ութ կադրերը բացելու համար։</p></div>
+</div>
+<h2>Երկու խաղացողով փորձարկում</h2>
+<p>Switchyard · Կադրերն առանձին խաղերից են։ Վերջին նկարը առանձին փորձարկումից է։</p>
+<div class="game">
+ <figure><div class="labels">Մինչև փոփոխությունը</div><a class="real" target="_blank" rel="noopener"><img alt="Նախորդ տարբերակը խաղում"></a></figure>
+ <figure><div class="labels accent">Ձեռքը հանում է պահունակը</div><a class="real" target="_blank" rel="noopener"><img alt="Պահունակի շարժումը խաղում"></a></figure>
+ <figure><div class="labels accent">Լիցքավորման միջնամասում</div><a class="real" target="_blank" rel="noopener"><img alt="Պահունակը դուրս է եկել տեսադաշտից"></a></figure>
+ <figure><div class="labels">Սկզբնական դիրք · առանձին ստուգում</div><a class="real" target="_blank" rel="noopener"><img alt="Նույն զենքը հանգիստ դիրքում"></a></figure>
+</div>
+<footer><a href="http://127.0.0.1:5081/">Բացել տեղական խաղը</a> · Խաղում ընտրիր զենքը, մեկ անգամ կրակիր ու սեղմիր R։</footer>
+<script>
+const $=id=>document.getElementById(id), slider=document.querySelector('input');
+const phases=[
+ ['Սկիզբ',0,'Ձախ ձեռքը զենքի առջևի մասում է։'],
+ ['Մոտեցում',18,'Ձախ ձեռքը շարժվում է դեպի պահունակը։'],
+ ['Հանում',31,'Ձեռքն ու պահունակը միասին իջնում են։ Աջ ձեռքը շարունակում է պահել զենքը։'],
+ ['Փոխարինում',44,'Պահունակը դուրս է գալիս տեսադաշտից։'],
+ ['Տեղադրում',62,'Պահունակը վերադառնում է իր տեղը։ Զենքը փոքր-ինչ բարձրանում է։'],
+ ['Վերադարձ',78,'Ձախ ձեռքը կրկին մոտենում է զենքի առջևի հատվածին։'],
+ ['Ավարտ',100,'Ձեռքերն ու զենքը վերադառնում են սկզբնական դիրքին։'],
+ ['Ընդհատում',null,'Զենքը փոխելիս ընթացիկ շարժումն անմիջապես դադարում է։ Չավարտված լիցքավորումը պաշարից փամփուշտ չի ծախսում։']
+];
+let slot=24,team='cyan',reduced=false;
+function refresh(){
+ const i=Number(slider.value),[label,time,note]=phases[i],mp=slot===24;
+ const key=mp?'mp5-sd':'ump-45',name=mp?'MP5-SD':'UMP-45',duration=mp?1100:1160;
+ $('phase').textContent=label;
+ $('clock').textContent=time===null?'—':Math.round(duration*time/100)+' / '+duration+' մվ';
+ slider.setAttribute('aria-valuetext',label+' '+$('clock').textContent);
+ $('weapon').textContent=name+' · '+(team==='cyan'?'Cyan':'Amber');
+ $('note').textContent=reduced?'Կրճատված շարժումը միացնելիս պահունակը տեսանելիորեն չի շարժվում։ Լիցքավորման ժամանակը նույնն է։':note;
+ $('model').href='../remainder/index.html#'+slot;
+ document.querySelectorAll('[data-slot],[data-team]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.slot?Number(b.dataset.slot)===slot:b.dataset.team===team));
+ $('reduce').setAttribute('aria-pressed',reduced);
+ document.querySelectorAll('.crop').forEach((a,j)=>{
+   const img=a.firstElementChild;
+   const url='poses/'+(j?'bridle':'anchor')+'/'+team+'-'+(reduced?'reduced':'worker')+'.webp';
+   if(img.getAttribute('src')!==url)a.href=img.src=url;
+   img.style.transform='translate('+(-(400*(i%4)+6)/16)+'%,'+(-(320*((mp?0:2)+Math.floor(i/4))+36)/12.8)+'%)';
+   img.style.left='var(--shift,0%)';
+   img.alt=name+' · '+label+' · '+(j?'Հիմա':'Մինչև');
+ });
+ const item=team+'-'+key;
+ const urls=['room/before/'+item,'room/repeat/'+item+'-travel','room/after/'+item,'edges/'+slot+'-'+team+'-hip'];
+ document.querySelectorAll('.real').forEach((a,j)=>{
+   const url=urls[j]+'.webp';
+   if(a.firstElementChild.getAttribute('src')!==url)a.href=a.firstElementChild.src=url;
+ });
+}
+document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{slot=Number(b.dataset.slot);refresh()});
+document.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{team=b.dataset.team;refresh()});
+$('reduce').onclick=()=>{reduced=!reduced;refresh()};
+$('prev').onclick=()=>{slider.stepDown();refresh()};
+$('next').onclick=()=>{slider.stepUp();refresh()};
+$('finish').onclick=()=>{slider.value=6;refresh()};
+$('stop').onclick=()=>{slider.value=7;refresh()};
+slider.oninput=refresh;
+refresh();
+</script>
+</html>

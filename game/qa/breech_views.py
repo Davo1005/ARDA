@@ -6,12 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from playwright.sync_api import sync_playwright
-from goldspoke_checks_masks import OPEN
-from prismline_art import LOAD
-import verify_web_package as package
-
-REPLAY = """async reference => {
+REPLAY = """async ({reference,compact}) => {
   const {HeldDeviceView}=await import('/loadout-view.js');
   const {playableTiles,isFirearm}=await import('/assets/loadout/ui/device-tiles.js');
   const roster=playableTiles.filter(d=>isFirearm(d.slot));
@@ -72,7 +67,9 @@ REPLAY = """async reference => {
     const size={w,h,samples:0,minClear:w,minArea:w*h,maxArea:0,croppedFrames:0,edgeContact:0};
     for(const {slot,key,name} of roster)for(const team of ['cyan','amber']){
       const gun={...player,team,activeSlot:slot,deviceKey:key};
-      const focus=slot===19||slot===33,id=[slot,w,team].join('/');
+      const rifle=slot===19||slot===33;
+      const focus=rifle||(compact&&(slot===24||slot===26)),id=[slot,w,team].join('/');
+      const layered=focus&&(!reference||(compact&&rifle));
       const row={poses:{}};
       held.observe(null,0);
       function frame(p,t,tag){
@@ -84,8 +81,8 @@ REPLAY = """async reference => {
         held.draw(ctx,p,t,1,kick,f);
         check(matrix&&ctx.getTransform().isIdentity,'transform '+id);
         const m=measure(w,h,f);
-        const split=focus&&['reload','runningReload','seat','runningSeat'].includes(tag);
-        check(layers.length===((!reference&&split)?3:1),'unexpected layers '+id+' '+tag);
+        const split=layered&&['reload','runningReload','seat','runningSeat'].includes(tag);
+        check(layers.length===(split?3:1),'unexpected layers '+id+' '+tag);
         if(layers.length===3){
           const expected=f.sprite.reloadLayers();
           const [mag,receiver,support]=layers.map(l=>l.args);
@@ -102,7 +99,7 @@ REPLAY = """async reference => {
         if(m.box[2]===w||m.box[3]===h)size.edgeContact++;
         check(m.area>w*h*.02&&m.clear>=12,'visibility '+id+' '+tag+' '+JSON.stringify(m));
         check(m.tip[0]>0&&m.tip[0]<w&&m.tip[1]>0&&m.tip[1]<h,'tip offscreen '+id);
-        if(w===1280&&slot===19&&team==='cyan'&&['reload','runningReload'].includes(tag)){
+        if(w===1280&&slot===(compact?26:19)&&team==='cyan'&&['reload','runningReload'].includes(tag)){
           ctx.globalCompositeOperation='destination-over';draw(bg,0,0);ctx.globalCompositeOperation='source-over';
           shots['wide-'+tag]=canvas.toDataURL('image/webp',.93);
         }
@@ -142,7 +139,7 @@ REPLAY = """async reference => {
       frame(fired,3000);
       frame(fired,3220,'cancelled');
       const {hip,sprint:run,reload:turn,seat,shot:bang,fire,settled,cancelled}=row.poses;
-      if(!reference&&focus){
+      if(layered){
         for(const [a,b] of [[turn,seat],[row.poses.runningReload,row.poses.runningSeat]]){
           const drop=a.magazineY-b.magazineY;
           check(drop>10&&Math.abs(a.supportY-b.supportY-drop)<.03,'support drift '+id);
@@ -151,18 +148,18 @@ REPLAY = """async reference => {
       check([row.poses.return,settled,cancelled].every(p=>p.hash===hip.hash),'pose residue '+id+' '+[hip,row.poses.return,settled,cancelled].map(p=>[p.hash,p.area].join('/')));
       check(new Set([hip,run,turn,seat,bang,fire].map(p=>p.hash)).size===6,'static transition '+id);
       rows.push({slot,name,team,w,hip:hip.hash,clear:Math.min(...Object.values(row.poses).map(p=>p.clear)),
-        poses:w===960&&focus ? row.poses : undefined});
+        poses:(w===960||compact)&&focus ? row.poses : undefined});
     }
     check(size.samples===size.edgeContact,'floating firearm '+w);
     check(new Set(rows.filter(r=>r.w===w&&r.team==='cyan').map(r=>r.hip)).size===17,'duplicate weapon '+w);
     sizes.push(size);
   }
-  check(reference||!cuts.length,'visible sprite cut '+JSON.stringify(cuts.slice(0,5)));
+  check((reference&&!compact)||!cuts.length,'visible sprite cut '+JSON.stringify(cuts.slice(0,5)));
   return {rows,shots,sizes,cuts};
 }"""
 
 # Unscaled details from two independently served builds with a common camera.
-SHEET = """async ({frames,prior})=>{
+SHEET = """async ({frames,prior,compact})=>{
   const decode=async src=>{const image=new Image();image.src=src;await image.decode();return image};
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   canvas.width=1192;canvas.height=prior?1676:1362;
@@ -176,16 +173,19 @@ SHEET = """async ({frames,prior})=>{
   for(const col of [0,1]){
     const x=24+580*col,color=col?'#e4bc84':'#9bd2e4';
     ctx.fillStyle=color;ctx.fillRect(x,54,564,2);
-    text((prior?['Gauntlet','Breech']:['M4A4','AK-47'])[col],x,84,color,20);
+    const guns=compact?['MP5-SD','UMP-45']:['M4A4','AK-47'];
+    const slots=compact?[24,26]:[19,33];
+    const editions=compact?['Anchor','Bridle']:['Gauntlet','Breech'];
+    text((prior?editions:guns)[col],x,84,color,20);
     const states=prior?[
-      ['19-cyan-hip','M4A4    /    Hip'],['19-amber-reload','M4A4    /    Reload'],
-      ['33-cyan-hip','AK-47    /    Hip'],['33-amber-reload','AK-47    /    Reload'],
-      ['wide-runningReload','M4A4    /    Sprint and reload     ·     Stock detail']
+      ...slots.flatMap((slot,i)=>[[slot+'-cyan-hip',guns[i]+'    /    Hip'],
+        [slot+'-amber-reload',guns[i]+'    /    Reload']]),
+      ['wide-runningReload',guns[compact?1:0]+'    /    Sprint and reload     ·     Stock detail']
     ]:[['cyan-hip','Cyan    /    Hip'],['amber-sprint','Amber    /    Sprint'],
        ['cyan-reload','Cyan    /    Reload'],['amber-fire','Amber    /    Recoil']];
     for(const [i,[key,label]] of states.entries()){
       const y=97+i*314;
-      const img=await decode(prior?(col?frames:prior)[key]:frames[(col?'33-':'19-')+key]);
+      const img=await decode(prior?(col?frames:prior)[key]:frames[slots[col]+'-'+key]);
       ctx.drawImage(img,img.width-564,img.height-300,564,300,x,y,564,300);
       const shade=ctx.createLinearGradient(x,y,x,y+60);
       shade.addColorStop(0,'rgba(7,12,16,.84)');shade.addColorStop(1,'rgba(7,12,16,0)');
@@ -197,7 +197,81 @@ SHEET = """async ({frames,prior})=>{
 }"""
 
 
-def run(game, out, reference, compare):
+COMPACT_MODULES = ('loadout-view.js', 'long-emitter-view.js', 'assets/arda/devices/reload-worker.js',
+                   'assets/arda/devices/bases/mp5-sd.js', 'assets/arda/devices/bases/ump-45.js')
+
+
+def verify(report, before=None):
+    """Check the compact reload report offline, with an optional two-rifle control."""
+    reference = report['reference']
+    assert type(reference) is bool and set(report['modules']) == set(COMPACT_MODULES)
+    assert report['client'] == report['modules']['loadout-view.js']
+    assert report['samples'] == 1122 and report['cuts'] == []
+    sizes = {960: 540, 640: 360, 1280: 540}
+    teams = ('cyan', 'amber')
+    tracked = (19, 24, 26, 33)
+    for (w, h), size in zip(sizes.items(), report['sizes'], strict=True):
+        assert (size['w'], size['h']) == (w, h)
+        assert size['samples'] == size['edgeContact'] == 374 and not size['croppedFrames']
+        assert size['minClear'] >= 12 and size['minArea'] > w*h*.02
+    rows = report['rows']
+    assert len(rows) == 102
+    assert {(r['w'], r['slot'], r['team']) for r in rows} == {
+        (w, s, t) for w in sizes for s in range(18, 35) for t in teams}
+    for row in rows:
+        slot, w = row['slot'], row['w']
+        assert row['clear'] >= 12
+        assert (row.get('poses') is not None) == (slot in tracked)
+        if slot not in tracked:
+            continue
+        poses = row['poses']
+        assert len(poses) == 11
+        assert all(poses[k]['hash'] == row['hip'] for k in ('hip', 'return', 'settled', 'cancelled'))
+        assert len({poses[k]['hash'] for k in ('hip', 'sprint', 'reload', 'seat', 'shot', 'fire')}) == 6
+        layered = not reference or slot in (19, 33)
+        for tag, pose in poses.items():
+            assert pose['cuts'] == 0 and pose['clear'] >= 12 and pose['area'] > w*sizes[w]*.02
+            split = layered and tag in ('reload', 'runningReload', 'seat', 'runningSeat')
+            assert ('magazineY' in pose) == ('supportY' in pose) == split
+        if layered:
+            for turn, seat in [('reload', 'seat'), ('runningReload', 'runningSeat')]:
+                a, b = poses[turn], poses[seat]
+                drop = a['magazineY'] - b['magazineY']
+                assert drop > 10 and abs(a['supportY'] - b['supportY'] - drop) < .03
+    expected = {f'{s}-{t}-{tag}' for s in tracked for t in teams
+                for tag in ('hip', 'sprint', 'fire', 'reload')}
+    expected.update(('wide-reload', 'wide-runningReload', 'poses'))
+    if before is not None:
+        verify(before)
+        assert before['reference'] and not reference and before['mapRevision'] == report['mapRevision']
+        assert before['sizes'] == report['sizes']
+        expected.add('comparison')
+        for old, new in zip(before['rows'], rows, strict=True):
+            for k in ('slot', 'w', 'team', 'name'):
+                assert old[k] == new[k], (new['slot'], k)
+            if new['slot'] not in (24, 26):
+                assert old == new, (new['slot'], new['w'])
+                continue
+            for tag, pose in (new.get('poses') or {}).items():
+                prior = old['poses'][tag]
+                if tag in ('reload', 'runningReload', 'seat', 'runningSeat'):
+                    assert pose['hash'] != prior['hash'], (new['slot'], tag)
+                else:
+                    # Chrome can resample the taller backing canvas at slightly
+                    # different subpixels. The muzzle and silhouette must stay put.
+                    assert all(pose[k] == prior[k] for k in ('tip', 'box', 'clear'))
+                    assert abs(pose['area'] - prior['area']) <= 2
+    elif not reference and 'comparison' in report['captures']:
+        expected.add('comparison')
+    assert set(report['captures']) == expected
+
+
+def run(game, out, reference, compare, compact=False):
+    from playwright.sync_api import sync_playwright
+    from goldspoke_checks_masks import OPEN
+    from prismline_art import LOAD
+    import verify_web_package as package
+
     out.mkdir(parents=True, exist_ok=True)
     if compare:
         assert compare.resolve() != out, 'Use separate before and after folders'
@@ -207,6 +281,9 @@ def run(game, out, reference, compare):
     art = game / 'wwwroot/assets/arda/devices'
     for name in ('held-firearm.js', 'gloves.js'):
         data[name] = package.sha((art / name).read_bytes())
+    if compact:
+        data['modules'] = {name: package.sha((game / 'wwwroot' / name).read_bytes())
+                           for name in COMPACT_MODULES}
 
     def save(key, uri):
         assert uri.startswith('data:image/webp;base64,')
@@ -224,38 +301,44 @@ def run(game, out, reference, compare):
                 page.goto(url + '/health')
                 page.evaluate(OPEN)
                 data['mapRevision'] = page.evaluate(LOAD, 'gyumri')
-                result = page.evaluate(REPLAY, reference)
+                result = page.evaluate(REPLAY, dict(reference=reference, compact=compact))
                 shots = result.pop('shots')
                 for key, uri in shots.items():
                     save(key, uri)
-                assert len(shots) == 18
-                save('poses', page.evaluate(SHEET, dict(frames=shots, prior=None)))
+                assert len(shots) == (34 if compact else 18)
+                save('poses', page.evaluate(SHEET, dict(frames=shots, prior=None, compact=compact)))
                 if compare:
                     before = json.loads((compare / 'checks.json').read_bytes())
                     assert before['reference'] and before['mapRevision'] == data['mapRevision']
                     prior = {}
-                    for name in ('19-cyan-hip', '19-amber-reload', '33-cyan-hip',
-                                 '33-amber-reload', 'wide-runningReload'):
+                    slots = (24, 26) if compact else (19, 33)
+                    keys = [f'{s}-{tag}' for s in slots for tag in ('cyan-hip', 'amber-reload')]
+                    for name in [*keys, 'wide-runningReload']:
                         raw = (compare / (name + '.webp')).read_bytes()
                         assert sha256(raw).hexdigest() == before['captures'][name]
                         prior[name] = 'data:image/webp;base64,' + b64encode(raw).decode()
-                    save('comparison', page.evaluate(SHEET, dict(frames=shots, prior=prior)))
+                    save('comparison', page.evaluate(SHEET, dict(frames=shots, prior=prior, compact=compact)))
                 data.update(result)
     samples = sum(s['samples'] for s in data['sizes'])
     assert samples == 17 * 2 * 3 * 11
     data['samples'] = samples
+    if compact:
+        verify(data, before if compare else None)
     (out / 'checks.json').write_bytes((json.dumps(data, indent=2)+'\n').encode())
     print(f'{samples} foreground samples across 17 guns, both teams and 3 sizes. '
           f'{len(data["cuts"])} frames with visible sprite cuts.')
 
 
 if __name__ == '__main__':
+    import verify_web_package as package
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('game', type=Path)
     parser.add_argument('out', type=Path)
+    parser.add_argument('--compact-reloads', action='store_true',
+                        help='Compare the two rifle reloads against rifles plus MP5-SD and UMP-45')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--reference', action='store_true', help='Collect the previous build, allowing visible sprite cuts')
     mode.add_argument('--compare', type=Path, help='Directory from the reference run')
     args = parser.parse_args()
     package.require(__debug__, 'Enable Python assertions')
-    run(args.game.resolve(), args.out.resolve(), args.reference, args.compare)
+    run(args.game.resolve(), args.out.resolve(), args.reference, args.compare, args.compact_reloads)

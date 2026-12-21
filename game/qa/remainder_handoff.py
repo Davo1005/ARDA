@@ -143,9 +143,11 @@ def verify(report):
         assert sum(r['delayed'] for r in group)==1
 
 
-def run(source):
+def run(source,checkpoint='anchor'):
     import crossing_wss as w
-    record=json.loads((w.ROOT/'anchor/internal-server.json').read_bytes())
+    import re
+    assert re.fullmatch(r'[a-z0-9-]+',checkpoint)
+    record=json.loads((w.ROOT/checkpoint/'internal-server.json').read_bytes())
     assert record==json.loads((source/'verification.json').read_bytes()) and record['internalOnly']
     rows=[]
     with TemporaryDirectory() as tmp,w.mailbox() as sink:
@@ -174,10 +176,11 @@ if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path)
     parser.add_argument('out',type=Path)
+    parser.add_argument('--checkpoint',default='anchor')
     args=parser.parse_args()
     if not __debug__ or args.out.exists():
         parser.error('Use assertions and a fresh report.')
-    data=run(args.source.resolve())
+    data=run(args.source.resolve(),args.checkpoint)
     args.out.parent.mkdir(exist_ok=True,parents=True)
     with args.out.open('x',encoding='utf8',newline='\n') as stream:
         json.dump(data,stream,indent=2)

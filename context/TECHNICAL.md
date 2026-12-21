@@ -27,11 +27,17 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
-### Occupied Coalclay and local WSS · 21 December 2026
+### Local player · 22 December 2026
 
-[Remainder](../game/verification/arda-worlds/remainder/README.md) adds an [offline 3D viewer](../game/verification/arda-worlds/remainder/index.html) of all 187 firearm variants. It reads meshes from a verified extraction during generation. Opening the HTML uses only the checkout. Two independent 17-room runs checked magazine state across equipment changes and 68 returns, including both sides of the last transfer. Actual AK-47 and AWP captures are separate browser tests. The same player and server archives remain current.
+[Bridle](../game/verification/arda-worlds/bridle/README.md) is the current verified pair at `9f188f0a080e`. Use `--checkpoint bridle` and `python -I -B game/qa/bridle_check.py --port 5081`. The build machine keeps both archives in `../ARDA-Verified-9f188f0/`. Ports 5080 and 5081 serve the player from `.local-check/bridle-final/live`. Keep the local profile. Follow START-HERE on another computer.
 
-[Anchor](../game/verification/arda-worlds/anchor/README.md) is the current verified pair at `ec8e059ea8d0`. Use `--checkpoint anchor` and `python -I -B game/qa/remainder_check.py --port 5081`. Archives are in `../ARDA-Verified-ec8e059/`. Ports 5080 and 5081 serve the player from `.local-check/anchor-final/live`. Keep the local profile. Follow START-HERE on another computer.
+The two compact models now move the magazine separately with the support hand. Compare [eight poses on each team](../game/verification/arda-worlds/bridle/index.html). Only four slots use split reloads. If a worker import fails, the foreground renderer draws the same poses. The server still owns the transfer. Investigate the 152 ms gap observed under concurrent testing before considering more reload work.
+
+### Earlier checks · 21–22 December 2026
+
+[Remainder](../game/verification/arda-worlds/remainder/README.md) adds an [offline 3D viewer](../game/verification/arda-worlds/remainder/index.html) of all 187 firearm variants. It reads meshes from a verified extraction during generation. Opening the HTML uses only the checkout. Two independent 17-room runs checked magazine state across equipment changes and 68 returns, including both sides of the last transfer. Actual AK-47 and AWP captures are separate browser tests. This viewer used the Anchor archives.
+
+[Anchor](../game/verification/arda-worlds/anchor/README.md) was the preceding game build at `ec8e059ea8d0`.
 
 Only client.js changed in the game. Resume ignores repeated Space and Enter keydowns. Review [native tab changes](../game/verification/arda-worlds/anchor/index.html), [private reload timing](../game/verification/arda-worlds/anchor/https.json), [synthetic stall](../game/verification/arda-worlds/anchor/stall.json) and [isolated backup recovery](../game/verification/arda-worlds/anchor/recovery.json) separately. A full room timed out waiting for a common state under concurrent load. The five further Chrome trials passed. [Beacon](../game/verification/arda-worlds/beacon/README.md) reproduced the same timeout at the third M4A4 reload with the archived driver. The historical log has no counters. The corrected driver checks ammunition conservation on all seats with the existing deadline. Use `handback_wss.py --checkpoint anchor --exhaust` with the internal package to check all 36 shots. [Review the separate WSS and two-player browser captures](../game/verification/arda-worlds/beacon/index.html). Both clean rebuilds reproduced the original ZIP bytes. No game files or ports changed.
 
