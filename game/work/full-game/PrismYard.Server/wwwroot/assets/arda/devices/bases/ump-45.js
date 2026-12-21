@@ -63,6 +63,7 @@ for (let i=0;i<8;i++) {
   stroke(art,2.21,"polymerHighlight",.17,[[z,y],[z+2.95,y+.18]]);
 }
 fingerLoop(art);
+const magazineStart=art.mesh.faces.length;
 shape(art,[[6.35,2.45],[12.07,2.69],[13.42,-14.84],[7.73,-15.21]],
   4.19,"polymer","inset");
 for (const z of [6.95,10.99]) {
@@ -74,6 +75,7 @@ for (let i=0;i<5;i++) {
   mark(art,2.16,"seam",[[z-.26,y+.33],[z+.34,y+.33],[z+.48,y-.33],[z-.13,y-.33]]);
 }
 shape(art,[[7.41,-14.61],[13.68,-14.19],[13.74,-15.69],[7.51,-16.13]],4.76,"inset","graphite");
+for (const face of art.mesh.faces.slice(magazineStart)) face.magazine=true;
 shape(art,[[5.21,4.34],[13.18,4.19],[12.69,.18],[11.55,-.51],[5.71,-.72]],
   5.95,"polymer","inset");
 stroke(art,3.09,"metal",.2,[[6.16,-.18],[11.58,.03],[12.44,.56]]);
@@ -184,12 +186,16 @@ for(let i=0;i<5;i++){
   const z=13.72+i*1.67;
   stroke(art,3.506,"polymerHighlight",.126,[[z+.47,4.33],[z+.57,7.03]]);
   stroke(art,3.282,"oxide",.21,[[z+.24,10.28],[z+1.22,10.27]]);
+}
+const magazineEdges=art.mesh.faces.length;
+for(let i=0;i<5;i++){
   const y=-2.77-2.37*i,u=9.58+.2*i;
   stroke(art,2.186,"steelLip",.113,[[u-.12,y-.43],[u+.53,y-.43]]);
 }
 stroke(art,2.18,"gripRubber",.42,[[7.8,-.84],[8.93,-14.43]]);
 stroke(art,2.189,"polymerHighlight",.133,[[8.07,-1.08],[9.21,-14.32]]);
 stroke(art,2.421,"padEdge",.14,[[7.77,-14.96],[13.07,-14.61]]);
+for (const face of art.mesh.faces.slice(magazineEdges)) face.magazine=true;
 stroke(art,3.13,"padInset",.28,[[6.27,.59],[11.23,.81],[11.97,1.32]]);
 stroke(art,3.281,"steelLip",.091,[[1.13,10.72],[3.25,10.79],[6.49,10.69]]);
 stroke(art,3.452,"polymerShade",.24,[[6.07,4.27],[8.83,4.22]]);

@@ -32,6 +32,7 @@ function prepare(job) {
       worker=new Worker(new URL("./reload-worker.js",import.meta.url),{type:"module"});
       worker.onerror=worker.onmessageerror=stopWorker;
       worker.onmessage=({data})=>{
+        if (!data) return stopWorker();
         active.accept(data);
         active=null;
         const queued=next;

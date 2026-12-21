@@ -27,6 +27,15 @@ function ease(t) {
   return t <= 0 ? 0 : t >= 1 ? 1 : t*t*(3-2*t);
 }
 
+// Support palm travel to the well and the path of the detached magazine,
+// in the same projected units as the held artwork.
+const reloadPaths = new Map([
+  [19,{gripX:.105, gripY:.215, travelX:-.18, travelY:.43}],
+  [24,{gripX:.104, gripY:.183, travelX:-.161, travelY:.42}],
+  [26,{gripX:.079, gripY:.146, travelX:-.132, travelY:.398}],
+  [33,{gripX:.105, gripY:.172, travelX:-.18, travelY:.43}]
+]);
+
 // Every part of the pose follows the room clock, even on a late snapshot.
 // Interrupting the reload discards the pose without a queued animation.
 export function firearmHandPose(slot, ammo, sinceSnapshot, sinceDraw, sinceEmpty) {
@@ -37,11 +46,13 @@ export function firearmHandPose(slot, ammo, sinceSnapshot, sinceDraw, sinceEmpty
     const progress = 1 - (ammo.reloadRemainingMs - sinceSnapshot) / ammo.reloadDurationMs;
     const turn = ease(progress/.23) - ease((progress-.73)/.27);
     const seat = ease((progress-.55)/.07) - ease((progress-.62)/.1);
-    if (slot===19 || slot===33) {
+    const path=reloadPaths.get(slot);
+    if (path) {
       const reach=ease((progress-.03)/.19)-ease((progress-.68)/.23);
       const drop=ease((progress-.22)/.21)-ease((progress-.44)/.18);
-      return {x:.035*turn, y:-.057*turn-.027*seat+.013*dry, angle:-tilt*turn+.048*seat,
-        reach,drop};
+      const lift=handling.get(slot)===compact ? .095 : .057;
+      return {x:.035*turn, y:-lift*turn-.027*seat+.013*dry, angle:-tilt*turn+.048*seat,
+        reach,drop,path};
     }
     return {x: -.046*turn, y: .078*turn - .027*seat + .013*dry, angle: -tilt*turn + .048*seat};
   }

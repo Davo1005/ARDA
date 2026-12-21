@@ -50,6 +50,7 @@ paint(art,2.99,[[-5,6.94],[-4.18,6.94],[-4.18,7.33],[-5,7.33]],"stamp");
 grip(art,[[-11.78,-6.25,3.38,2.2],[-10.9,-6.36,3.65,2.44,"rubber"],
   [-8.79,-5.6,3.28,2.23],[-2.8,-3.23,2.91,2.25],[1.82,-2.52,2.97,2.39],[5.36,-2.94,3.83,2.45]]);
 guard(art,-.66,5.16,6.28);
+const magazineStart=art.mesh.faces.length;
 shape(art,[[4.63,6.58],[9.57,6.68],[9.92,2.54],[10.85,-3.55],[13.12,-8.43],
   [16.03,-12.35],[11.69,-15.05],[8.43,-10.19],[5.98,-4.18],[4.81,2.18]],3.77,"graphite","inset");
 for(const k of [0,1.91]){
@@ -61,6 +62,7 @@ for(const k of [0,1.91]){
   }
 }
 shape(art,[[11.1,-14.55],[11.61,-15.55],[16.6,-12.36],[16,-11.39]],4.24,"rubber","metal");
+for (const face of art.mesh.faces.slice(magazineStart)) face.magazine=true;
 shape(art,[[4.25,1.33],[10.47,.97],[10.21,6.23],[4.14,6.04]],4.63,"metal","oxide");
 paint(art,2.38,[[5.22,2.12],[9.5,1.89],[9.47,5.13],[5.1,5.13]],"graphite");
 
@@ -187,8 +189,10 @@ for(let i=0;i<4;i++){
   stroke(art,2.959,"metal",.19,[[z,14.53],[z+.16,15.24]]);
 }
 stroke(art,2.358,"brushed",.12,[[4.74,1.83],[9.71,1.56]]);
+const magazineEdges=art.mesh.faces.length;
 stroke(art,1.97,"steelLip",.127,[[5.61,.78],[6.86,-4.01],[9.15,-9.38],[12.07,-13.68]]);
 stroke(art,1.97,"oxide",.24,[[9.11,.18],[9.84,-3.69],[12.21,-8.4],[14.94,-11.96]]);
+for (const face of art.mesh.faces.slice(magazineEdges)) face.magazine=true;
 for(let i=0;i<7;i++){
   const y=-9.66+i*1.15,z=-6.57+i*.43;
   stroke(art,2.32,"polymerLip",.16,[[z-.73,y],[z+.94,y+.01]]);

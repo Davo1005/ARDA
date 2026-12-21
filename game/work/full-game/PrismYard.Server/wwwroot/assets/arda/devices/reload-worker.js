@@ -4,9 +4,28 @@ import { getM4A4Finish } from "./finishes/m4a4/index.js";
 
 // Pass only identifiers and camera inputs in, then transfer the pixel
 // buffers back. Cloning a painted mesh would stall the main thread.
-self.onmessage=({data})=>{
-  const tool=(data.slot===19 ? getM4A4Finish : getAK47Finish)(data.skinId);
-  if (tool.mesh.id!==data.skinId) throw new Error("Reload finish mismatch");
-  const layers=reloadImages(tool,data);
-  self.postMessage(layers,Object.values(layers).map(image=>image.pixels.buffer));
+async function reloadModel({slot,skinId}) {
+  switch (slot) {
+    case 19: return getM4A4Finish(skinId);
+    case 24:
+      if (skinId==="mp5-sd") return (await import("./bases/mp5-sd.js")).default;
+      return (await import("./finishes/mp5-sd/index.js")).getMP5SDFinish(skinId);
+    case 26:
+      if (skinId==="ump-45") return (await import("./bases/ump-45.js")).default;
+      return (await import("./finishes/ump-45/index.js")).getUmp45Finish(skinId);
+    case 33: return getAK47Finish(skinId);
+    default: throw new Error("Unsupported split reload");
+  }
+}
+
+self.onmessage=async ({data})=>{
+  try {
+    const tool=await reloadModel(data);
+    if (tool.mesh.id!==data.skinId) throw new Error("Reload finish mismatch");
+    const layers=reloadImages(tool,data);
+    self.postMessage(layers,Object.values(layers).map(image=>image.pixels.buffer));
+  } catch {
+    // An unavailable dynamic module must release the queued job, too.
+    self.postMessage(null);
+  }
 };
