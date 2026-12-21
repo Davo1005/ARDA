@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Cobaltshift · read the count at the clinic
+
+In [Kiln Arcade](../game/verification/arda-worlds/cobaltshift/README.md) the clinic case repeats the three gate counts left to right on either approach. Keep the answers on their original tiles. Seeing the new marks previously required a manual zoom change. Frame the splint and tags together as soon as the player chooses Pass the splint. Limit the new height to that magnified story shot. Keep the ordinary crew camera, 1×, movement and saved route intact.
+
+Both builds show [one-sided exposure](../game/verification/arda-worlds/cobaltshift/checks/README.md#existing-exposure-at-the-starts) in the off-centre spawn test. Start the private cover study with A6 to C7. Protect both teams’ existing routes before changing any cover. The [Breakwater lens](../game/verification/arda-worlds/cobaltshift/framing/README.md) still needs free movement and postcard tests.
+
 ### Brineglass · one mark for the hose and pump
 
 Give the [Breakwater water crew](../game/verification/arda-worlds/brineglass/index.html) the same blue drop on the hose union and on both cream gauge faces. The red hand, five ticks, fish and hourglasses keep their original positions. The AI charger still diverts the sand sideways. The close story camera gives priority to the timers. Use 1× to see the complete pump while [the framing study](../game/verification/arda-worlds/brineglass/README.md#framing) stays separate from the release.

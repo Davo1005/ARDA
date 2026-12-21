@@ -1175,7 +1175,7 @@ export function fieldStory(world,crew,cover,machine,panels=[]){
       return step;
     };
     const go=(label,step)=>({label,step});
-    const start=stop(crew,"The AI held a splint meant for the clinic. Match the potters’ blue tiles to pass three red readers.");
+    const start=stop({...crew,detailHeight:.31},"The AI held a splint meant for the clinic. Match the potters’ blue tiles to pass three red readers.");
     const doors=[
       ["Clay gate","A single gold diamond marks the first door. Which symbol is on the blue tile?","Clay bowl","Flame","The first seal is green. The crew carries the clay into the firing hall."],
       ["Firing gate","Two gold diamonds. Read the tile beside the sliding door.","Splint","Flame","Two green seals. The potters fire the brace and send it to cool."],

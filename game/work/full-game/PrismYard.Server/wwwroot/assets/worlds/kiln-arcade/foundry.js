@@ -28,6 +28,23 @@ function brace(p,x,y,z,w,h){
   }
 }
 
+// The medics copied the gate counts onto the splint case. Read left to
+// right from either approach. The workshop tiles still hold the answers.
+function shiftTags(p,side){
+  const y=1.775;
+  for(const [i,x] of [.212,.515,.818].entries()){
+    p.rect(chalk,x,y,.493,.186,.065);
+    const enamel=[[-.084,-.014],[-.074,-.026],[.074,-.026],[.084,-.014],
+                  [.084,.014],[.074,.026],[-.074,.026],[-.084,.014]];
+    p.patch("smCobalt",enamel.map(([u,v])=>[x+u,y+v,.495]));
+    const count=side<0?i+1:3-i;
+    for(let j=0;j<count;j++){
+      const u=x+(j-(count-1)/2)*.05;
+      p.patch("smGold",[[u-.02,y,.497],[u,y+.02,.497],[u+.02,y,.497],[u,y-.02,.497]]);
+    }
+  }
+}
+
 function aid(m){
   for(const side of [-1,1]){
     const p=panel(m,([x,y,z])=>[x/3,y/2.05,side*z/1.15],side);
@@ -36,7 +53,7 @@ function aid(m){
     p.rect(lacquer,.54,1.53,.477,1.024,.171);
     brace(p,.54,1.53,.48,.891,.154);
     p.rect(lacquer,.54,1.774,.49,1.067,.14);
-    for(const x of [.212,.515,.818])p.rect(chalk,x,1.775,.493,.186,.065);
+    shiftTags(p,side);
     for(let i=0;i<4;i++){
       const x=.165+i*.248;
       p.rect(steel,x,1.302,.435,.13,.036);
