@@ -1510,6 +1510,12 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Chartfold · 21 December 2026
+
+- ATLAS-PIN accepted. The [retained postcard](../../game/verification/arda-worlds/chartfold/pin/README.md) stayed fully visible in 400 views. A further 336 closed arrivals kept the controls accessible. All 72 exports matched.
+- ATLAS-CLUE accepted. All [48 returns](../../game/verification/arda-worlds/chartfold/clue/README.md) showed the original story clue and choices. Both platform directions, Bed 9 and timed landings passed. Dismissal, 503, late success and a changed revision were tested separately.
+- [Gameplay](../../game/verification/arda-worlds/chartfold/checks/README.md) retained both teams’ access, cover, 2,368 bot visits and 22 walks. The [gallery](../../game/verification/arda-worlds/chartfold/index.html) includes 61 pairs.
+
 ## Moorleaf · 21 December 2026
 
 - TUG-PIN accepted for new story photos. [All 48 first-stop views](../../game/verification/arda-worlds/moorleaf/pin/README.md) kept both controls fully in view at 320 × 568. All 186 exports matched their original PNGs. [The collection](../../game/verification/arda-worlds/moorleaf/collection/album.json) retained 24 pictures and their sector marks through a browser restart. Continued travel with an older pinned card goes to ATLAS-PIN.
@@ -2027,8 +2033,8 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| ATLAS-PIN | Exploration · QA | On 320 × 568, switching sectors with a retained photo clips the button on all [24 arrivals](../../game/verification/arda-worlds/moorleaf/arrivals.json). Validate the [toolbar trial](../../game/verification/arda-worlds/moorleaf/trial/toolbar.css) at other sizes, rotated and with long place names. Scope it to arrival and check filters, pin status, all taps, both zooms, saving and return. |
-| ATLAS-CLUE | Exploration · QA | Reproduce the missing Water tug clue after [visiting Switchyard](../../game/verification/arda-worlds/moorleaf/pin/README.md) and returning. Remember whether the visitor dismissed the clue. Preserve the pose, current story choice, sound and pinned cards on both renderers. |
+| CROSSING-HINT | Exploration · QA | At the second front-line stop, fit the keyboard movement hint without scrolling. All 24 [1120 × 790 views](../../game/verification/arda-worlds/chartfold/crossing/survey.json) overflow by 76–126 px. Test both directions, detours and return from the platform. Keep clues, choices and the camera intact. |
+| CROSSING-VIEW | Art · Exploration · QA | In [portrait](../../game/verification/arda-worlds/chartfold/crossing/touch.jpg), give the bridge and its cover more space. Start with Breakwater and Rosevault at 69 and 70 px. Measure all 24 at 320 × 568, rotate, verify 44 px targets, landmark visibility, camera, zoom and postcard export. |
 | GLAZE-CALLBACK | Rendering · QA | Record main-thread work between scene readiness and drawing in the [long Canvas visits](../../game/verification/arda-worlds/kilnrest/README.md#entry-timing). Compare visibility, lobby animation and foreground scheduling. Avoid caching stale layouts. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
 | BREAKWATER-TUG-DEVICE | Exploration · QA | Extend the [private interruption trial](../../game/verification/arda-worlds/rivetmark/walk/README.md) to another direction key, rotation and app switching. Repeat on real hardware when available. Retain 272 choices, lens reversals, manual heading and movement. |

@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Chartfold checks · 21 December 2026
+
+The current local package is `.local-check/chartfold-r2`. A new machine can use [the launcher](START-HERE.md) and [standard-library smoke check](../game/qa/chartfold_smoke.py). The [release](../game/verification/arda-worlds/chartfold/release.json) changes only client.js, exhibit-switch.js and yard.css in the game. The same-revision atlas snapshot carries the visible clue and cloth state. A fresh first frame can then advance a timed story. Check the [ten return cases](../game/verification/arda-worlds/chartfold/checks/README.md) when changing loading, revision handling or the journal.
+
+Both ports served 1,147 matching assets and passed Water tug, including the installed atlas round trip. The [browser report](../game/verification/arda-worlds/chartfold/clue/README.md) distinguishes WebGL touch from Canvas keyboard for first stops and switches inputs for longer detours. The [next survey](../game/verification/arda-worlds/chartfold/crossing/survey.json) measures ordinary front-line crossings separately.
+
 ### Moorleaf checks · 21 December 2026
 
-The current local package is `.local-check/moorleaf-live`. [Start on another machine](START-HERE.md) and run the [Moorleaf smoke test](../game/verification/arda-worlds/moorleaf/README.md#starting-elsewhere). Five web files changed. The SDK embeds the source commit in the server version. [QA](../game/verification/arda-worlds/moorleaf/checks/README.md) matched 3,994 method bodies and 37 player fields. HTTP verifies client files, health and revisions.
+The Moorleaf package was `.local-check/moorleaf-live`. [Start on another machine](START-HERE.md) and run the [Moorleaf smoke test](../game/verification/arda-worlds/moorleaf/README.md#starting-elsewhere). Five web files changed. The SDK embeds the source commit in the server version. [QA](../game/verification/arda-worlds/moorleaf/checks/README.md) matched 3,994 method bodies and 37 player fields. HTTP verifies client files, health and revisions.
 
 `postcard-marks.js` supplies 24 drawings. The pin in `pinned-postcards.js` follows the saved image’s world even across atlas travel. The stored pixels stay in IndexedDB for that browser origin. `field-journal.js` resets Postcards on selection and reopen. Keep the return from an enlarged image on its previous list entry. Verify a full store, removal and reload as well as a successful pin.
 

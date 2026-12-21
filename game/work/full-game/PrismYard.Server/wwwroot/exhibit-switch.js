@@ -38,6 +38,7 @@ export function connectExhibitSwitch(button, view, sceneAt, canOperate, describe
       if (hide) select(1);
       button.hidden = hide;
     },
+    restoreAlternate() { select(2); },
     reset() { select(1); },
     close() {
       button.removeEventListener("click", alternate);

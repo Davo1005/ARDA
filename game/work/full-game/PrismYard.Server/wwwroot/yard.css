@@ -930,7 +930,8 @@ dialog dd{margin:0;font-size:14px}
 /* Give the carving, bowl or tug and the journal separate panes on short phones. The
    journal can scroll independently of the image and movement controls. */
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 400px) and (width < 700px) and (max-height: 440px) {
-  #inspect-panel[open]:is([data-jar-frame],:where([data-tug]:has(#field-journal:not([hidden]))),:where(:has(#inspect-repair[data-stage]))):not(.expanded-view):has(#station-walk[hidden]) {
+  #inspect-panel[open]:is([data-jar-frame],:where([data-tug]:has(#field-journal:not([hidden]))),
+      [data-atlas-arrival],:where(:has(#inspect-repair[data-stage]))):not(.expanded-view):has(#station-walk[hidden]) {
     width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
     margin: 0; border-radius: 0;
     padding: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right))
@@ -1206,5 +1207,86 @@ dialog dd{margin:0;font-size:14px}
     #journal-filter { min-width: 0; max-width: 108px; }
     #journal-postcard-open > span > span { display: none; }
     #journal-pins img { max-width: 42px; }
+  }
+}
+
+/* Atlas arrivals keep the return action and the photograph in reach together. */
+@media (pointer: coarse) and (orientation: portrait) and (min-width: 320px) and (max-width: 440px) {
+  #inspect-panel[open][data-atlas-arrival]:not(.expanded-view):has(#station-walk[hidden]) {
+    & #inspect-arrival-text { font-size: 13px; line-height: 1.18; }
+    & .inspect-toolbar {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 4px; margin-bottom: 4px; padding-bottom: 4px;
+    }
+    & .inspect-destination { grid-column: 1 / -1; }
+    & .inspect-toolbar > button {
+      grid-column: span 6; white-space: normal; max-width: none;
+      padding: 2px; min-width: 44px; line-height: 1.13; overflow-wrap: anywhere;
+    }
+    & #inspect-scenic, & #inspect-magnify { grid-column: span 4; }
+    & #inspect-place { grid-column: span 10; }
+    &:has(#inspect-side-place:not([hidden])) :is(#inspect-place,#inspect-side-place) {
+      grid-column: span 6; max-width: none; padding: 2px; font-size: 11.5px;
+    }
+    &:has(#inspect-side-place:not([hidden])) #station-walk-toggle { grid-column: span 4; }
+    &:has(#station-walk-toggle[hidden]) #inspect-place { grid-column: span 16; }
+    &:has(#inspect-place[hidden]) :is(#inspect-scenic,#inspect-magnify) { grid-column: span 12; }
+    &:has(#field-journal[hidden]) {
+      & #inspect-frontline { grid-column: span 5; }
+      & .story-actions { grid-column: 10 / -1; gap: 3px; }
+      & .story-actions button { flex: 1; padding: 2px; min-width: 44px; white-space: normal; line-height: 1.12; overflow-wrap: anywhere; }
+      & #inspect-place { grid-column: span 14; }
+      &:has(#inspect-side-place:not([hidden])) :is(#inspect-place,#inspect-side-place) { grid-column: span 7; }
+      &:has(#inspect-side-place:not([hidden])) #station-walk-toggle { grid-column: span 6; }
+      &:has(#station-walk-toggle[hidden]) #inspect-place { grid-column: span 20; }
+      &:has(#inspect-place[hidden]) #inspect-magnify { grid-column: span 24; }
+    }
+    & #journal-toggle { grid-column: span 5; flex-wrap: wrap; justify-content: center; gap: 0 3px; }
+    & #journal-city-return { grid-column: span 7; }
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 512px) and (max-height: 440px) {
+  #inspect-panel[open][data-atlas-arrival]:not(.expanded-view):has(#station-walk[hidden]) {
+    width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
+    margin: 0; border-radius: 0;
+    padding: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right))
+      max(5px, env(safe-area-inset-bottom)) max(5px, env(safe-area-inset-left));
+    & #field-journal:has(#journal-latest:not([hidden])) {
+      padding: 3px;
+      & .journal-header { flex-wrap: nowrap; gap: 3px; margin-bottom: 3px; }
+      & .journal-header label { min-width: 0; gap: 3px; font-size: 12px; }
+      & #journal-filter { min-width: 0; max-width: 108px; }
+      & #journal-atlas-open::before { display: none; }
+      & #journal-pin-status { font-size: 13px; }
+      & #journal-latest { row-gap: 3px; }
+    }
+    & .inspect-toolbar { display: flex; gap: 3px; margin-bottom: 4px; padding: 0; }
+    & .inspect-toolbar > button {
+      flex: 1 1 44px; min-width: 44px; min-height: 44px; max-width: none;
+      padding: 2px; white-space: normal; font-size: 12px; line-height: 1.12; overflow-wrap: anywhere;
+    }
+    & #inspect-place, & #inspect-side-place { flex-grow: 1.6; }
+    & #journal-city-return { flex: 2 1 62px; }
+    & #journal-toggle { flex-direction: column; gap: 0; justify-content: center; }
+    &:has(#field-journal[hidden]) {
+      & .inspect-toolbar { display: flex; }
+      & .inspect-toolbar > button { flex: 1 1 72px; }
+      & .story-actions { gap: 3px; }
+      & .story-actions button { flex: 1 1 72px; min-width: 62px; padding: 2px; font-size: 12px; line-height: 1.12; white-space: normal; }
+      & #journal-city-return { flex-basis: 86px; }
+    }
+    & #inspect-touch { margin-top: 3px; }
+    & #inspect-hint { margin-top: 2px; line-height: 1.2; }
+    @media (max-height: 360px) {
+      & .inspect-toolbar { margin-bottom: 2px; }
+      & #journal-postcard-open > span > span { display: none; }
+      & #journal-postcard-label { font-size: 12px; }
+      & #journal-city-return { min-width: 82px; }
+      & #inspect-magnify { flex-grow: 0; }
+      & #inspect-side-place { min-width: 62px; }
+    }
+    & #inspect-title { font-size: 14px; line-height: 1.1; }
+    & #inspect-arrival-text { font-size: 12px; line-height: 1.14; }
   }
 }

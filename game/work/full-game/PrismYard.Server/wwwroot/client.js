@@ -328,6 +328,7 @@ function focusInspectionAfterTravel() {
 
 function clearVisitPlaces() {
   inspectionPanel.removeAttribute("data-entrance");
+  inspectionPanel.removeAttribute("data-atlas-arrival");
   inspectionPanel.removeAttribute("data-story-opening");
   inspectionPanel.removeAttribute("data-tug");
   inspectionPanel.removeAttribute("data-single-choice");
@@ -386,6 +387,11 @@ function travelFromJournal(world, destination="entrance") {
     previousVisit={world:inspection.world,fromJournal:inspection.fromJournal,
       camera:inspection.camera,revision:inspection.revision,atScenicView:inspection.atScenicView,
       frontline:inspection.frontline,
+      // Closing inspection clears the clue and lowers the cloth on the live exhibit.
+      atlas:destination.startsWith("atlas-") ? {
+        clue:arrival.hidden ? "" : arrivalText.textContent,
+        lifted:inspection.frontline?.departure?.lifted
+      } : null,
       magnified:(destination==="landmark" || destination.startsWith("atlas-")) && inspectionArena?.exploreMagnified};
   }
   if(previousVisit?.world===world)previousVisit=null;
@@ -445,6 +451,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     }
     const sameRevision=returning && previousVisit.revision===layout.mapRevision;
     const savedCamera=sameRevision ? previousVisit.camera : null;
+    const atlasReturn=savedCamera && previousVisit.atlas;
     const startPose=(destination==="landmark" && scenicView) || (fromJournal && place) || landmark || {
       x:own.x+3*Math.sin(own.yaw),z:own.z+3*Math.cos(own.yaw),yaw:wrapYaw(own.yaw+Math.PI)
     };
@@ -481,12 +488,16 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       const outpost=departure?.destination?.alternate && outposts.find(stop=>stop.name===name);
       if(outpost)return outpost.alternate;
       const stops=platform[progress?.reverse?1:0];
-      const current=stops.indexOf(progress?.departure?.destination);
+      // A new visit builds fresh stop objects, even on the same map revision.
+      const target=departure?.destination;
+      const current=stops.findIndex(stop=>target && stop.name===name && stop.x===target.x &&
+        stop.z===target.z && stop.yaw===target.yaw);
       return current<0 ? null : stops[(current+1)%stops.length];
     }
     const reverseStop=returnCrossing(world,inspectionArena.scene);
     function setTour(progress){
       current.frontline=progress;
+      inspectionPanel.removeAttribute("data-atlas-arrival");
       inspectionPanel.toggleAttribute("data-entrance",!progress);
       reverseVisit.hidden=!reverseStop || progress?.index!==1 || !!progress.departure;
       coverVisit.hidden=!cover || progress?.index!==1 || !!progress.departure;
@@ -1082,6 +1093,13 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     if(destination==="walk" && !walkGuide.startFromJournal()){
       element("journal-status").textContent="This edition of "+current.name+" has no guided walk.";
     }
+    if(returning)previousCityButton.hidden=true;
+    if(atlasReturn){
+      if(atlasReturn.lifted)current.exhibitSwitch?.restoreAlternate();
+      // A landing in draw() may advance the story and replace this clue.
+      arrivalText.textContent=atlasReturn.clue;
+      arrival.hidden=!atlasReturn.clue;
+    }
     draw(firstFrame);
     current.ready=true;
     expandViewButton.hidden=false;
@@ -1100,7 +1118,6 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.revision=layout.mapRevision;
     if(returning){
       current.previousVisit=null;
-      previousCityButton.hidden=true;
       if(previousVisit.camera && !sameRevision)
         element("journal-status").textContent="The city was updated. You are back at the entrance.";
     }
@@ -1117,7 +1134,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       scenicReturn.hidden=false;
     }
     if(scenicView){
-      if(current.atScenicView)showScenicClue();
+      if(current.atScenicView && !atlasReturn)showScenicClue();
       scenicButton.title=scenicView.name;
       scenicButton.onclick=()=>{
         journal.escape();
@@ -1154,6 +1171,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
       journal.escape();
       if(remember)rememberSpot();
       moveCamera(target);
+      inspectionPanel.toggleAttribute("data-atlas-arrival",!remember);
       arrivalText.textContent=target.arrivalClue;
       arrival.hidden=false;
       focusInspectionAfterTravel();

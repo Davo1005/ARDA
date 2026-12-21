@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Chartfold · 21 December 2026
+
+Remember a clue for one cross-sector atlas return on the same map revision. A dismissed clue stays closed. Restore the lifted seed tray before drawing the return, so a landing that completes during travel can show its new clue. Reopening the map builds new sign objects. Match a platform by its name, coordinates and heading in the current direction of travel. A revision mismatch starts at the entrance.
+
+Keep the compact toolbar on cross-sector atlas arrivals. The [journal and story checks](../game/verification/arda-worlds/chartfold/README.md) cover phone rotation, the open and closed journal, detours and changed revisions. Keep the existing quiet defaults, personal sound choices and all map revisions.
+
 ### Moorleaf · identify the picture before pinning
 
 Use a distinct two-colour drawing from each sector’s first story on its journal pin and on saved entries. A sand timer identifies Breakwater, a torn ticket identifies Switchyard. Keep artwork out of the PNG and derive it from the saved world key, including for older cards. Reset the journal scroll when the player enters Postcards or saves a new image with that view open. Keep the existing storage format and allow downloads if a pin is refused.
