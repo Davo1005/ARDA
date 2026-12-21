@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Plimsoll checks
+
+The current local package is `.local-check/plimsoll-crown-live`. For another computer use [START-HERE](START-HERE.md) and the [standard library verification](../game/verification/arda-worlds/plimsoll/README.md#starting-elsewhere). A clean build from 1,319 staged inputs matched all 1,237 packaged web assets. Both player ports served 1,145 checked assets each. Only Cloudbell changed revision to `d234cbf7f524`. Verify the shared CSS, client and tour as well as the mesh and two updated atlas images.
+
+[Regression results](../game/verification/arda-worlds/plimsoll/checks/README.md) cover 3,987 compiled methods, 720 actor masks, both teams, 128 Cloudbell paths, 45,044 timing samples, 181,376 shots, silent defaults and saved audio choices. One half-covered WebGL edge changed a single green level. Live bot counts varied across independent clocks. Paired render changes were −0.050, 0.000 and +0.050 ms. [The results](../game/verification/arda-worlds/plimsoll/README.md) distinguish fixed views, guided cameras, simulated phones and outstanding hardware tests.
+
 ### Ripcord checks
 
-The current local package is `.local-check/ripcord-live`. Follow [START-HERE](START-HERE.md) for a fresh checkout and run `python -B game/qa/ripcord_smoke.py --url http://127.0.0.1:5081`. [Ripcord](../game/verification/arda-worlds/ripcord/README.md) follows Hemline at `456a197b`. Start the next comparison from [this atlas](../game/verification/arda-worlds/ripcord/atlas.json). Aid station and Clinic case changed. Saffron Tideworks is now `f34f8c5a38ff`. For Cinder check [the served scripts](../game/verification/arda-worlds/ripcord/release.json) because the camera feature leaves the map revision unchanged.
+The Ripcord package was `.local-check/ripcord-live`. Follow [START-HERE](START-HERE.md) for a fresh checkout and run `python -B game/qa/ripcord_smoke.py --url http://127.0.0.1:5081`. [Ripcord](../game/verification/arda-worlds/ripcord/README.md) follows Hemline at `456a197b`. Start the next comparison from [this atlas](../game/verification/arda-worlds/ripcord/atlas.json). Aid station and Clinic case changed. Saffron Tideworks is now `f34f8c5a38ff`. For Cinder check [the served scripts](../game/verification/arda-worlds/ripcord/release.json) because the camera feature leaves the map revision unchanged.
 
 Only Send sets detailYaw. At 2× the renderer and compass use this angle until the visitor takes control. Keep the native walking camera separate. Retest immediate postcards and toggles, compass, manual turns and movement. [The field checks](../game/verification/arda-worlds/ripcord/checks/README.md) cover 3,987 compiled methods, 163,960 controlled shots per build, 720 masks and six existing pursuit contacts. Two full repeats matched after a Parallax colour variation. In three modes the median paired render changes were 0.000, 0.000 and +0.100 ms.
 

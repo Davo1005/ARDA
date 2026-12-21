@@ -9,6 +9,21 @@ const finishes={
   [brass]:{color:"#ffb624"},[rim]:{color:"#ffea8f"}
 };
 
+// The growers read these enamel floats when the relay controls the pumps.
+// Set the rim on the real waterline. The tapered cork sits beneath it,
+// leaving even the fullest cylinder clear of the gold limit.
+function levelFloat(p,x,level){
+  function strip(mat,low,high,base,cap,depth){
+    p.patch(mat,[[x-base,level+low,depth],[x+base,level+low,depth],
+      [x+cap,level+high,depth],[x-cap,level+high,depth]]);
+  }
+  strip(glass,-.043,.009,.029,.066,.482);
+  strip(dial,-.036,.006,.026,.058,.484);
+  strip(red,-.029,.003,.022,.052,.486);
+  p.rect(dial,x,level-.01,.488,.012,.029);
+  p.rect(blue,x,level-.047,.482,.051,.005);
+}
+
 // Each ration cylinder carries the last safe fill line. The worn white
 // reflection stops at the water level, below the gold paint on the glass.
 function rationTanks(m){
@@ -21,6 +36,7 @@ function rationTanks(m){
       p.rect(blue,x,level,.474,.304,.017);
       p.rect(dial,x-.111,(level+1.295)/2,.476,.017,level-1.295);
       for(let j=0;j<5;j++)p.rect(dial,x+.106,1.316+.095*j,.477,j%2?.036:.061,.013);
+      levelFloat(p,x,level);
       p.rect(gold,x,1.621,.479,.384,.034);
       for(const s of [-1,1]){
         const a=x+s*.173;

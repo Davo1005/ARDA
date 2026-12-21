@@ -614,8 +614,11 @@ export function crewView(world,scene){
   if(!entry||!body)return null;
   const [x,z,side,name,detail]=entry;
   const target=markPosition(world,body,side);
-  return withOutpostView(world,{x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail,
-    index:visits[world][0]===0 ? 0 : 2});
+  const stop={x,z,yaw:Math.atan2(target.x-x,target.z-z),name,arrivalClue:name+" · "+detail,
+    index:visits[world][0]===0 ? 0 : 2};
+  // Keep the top of the ration tanks and the gold fill limits in the 2× view.
+  if(world==="cloudbell-conservatory")stop.detailHeight=.22;
+  return withOutpostView(world,stop);
 }
 
 // The machine is the opposite stop from the crew. Each view is on clear

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Plimsoll · water marks and the first turn
+
+Show the growers’ fill levels against the AI relay’s common limit on both faces of the rack. A thin cap keeps 16 mm clear under the gold stripe. [Three real phone captures](../game/verification/arda-worlds/plimsoll/glass/README.md) explain why standing alone was insufficient. The guided Glass dome close-up and the wheel retry use the same 1.55 m eye height. Preserve the original atlas poses, manual movement and pressure puzzle.
+
+Put dismiss beside the compass on small portrait sign views. Keep the full clue, 44 px controls and journal access. At Cinder Library use the visible heading for the first deliberate turn even with a simultaneous step. The [skiff sweep](../game/verification/arda-worlds/plimsoll/controls/README.md) uncovered a narrow middle touch area. Preserve the button options. The [next clue trial](../game/verification/arda-worlds/plimsoll/watch/README.md) stays outside the game until the Kestrel story and signal checks pass.
+
 ### Ripcord · the port medics and the binders
 
 The medics’ broken strap carries the same two bars as their supplies. Keep the frayed ends on their respective parcels so the [two sightlines stay open](../game/verification/arda-worlds/ripcord/checks/README.md). At the library, the player sees the bookmark only through a special automatic angle on [Send at 2×](../game/verification/arda-worlds/ripcord/send/README.md). A turn starts from that angle and preserves player control. Walking straight releases the lens to the original route.

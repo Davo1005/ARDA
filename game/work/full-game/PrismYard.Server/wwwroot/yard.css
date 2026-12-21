@@ -631,6 +631,30 @@ dialog dd{margin:0;font-size:14px}
   }
 }
 
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 360px) and (max-height: 650px) {
+  #inspect-panel[open]:not(.expanded-view):has(#inspect-platform:not([hidden])) {
+    /* Put the dismiss button beside the compass so the clue gets a full row. */
+    & .inspect-destination:has(#inspect-arrival:not([hidden])) {
+      grid-template-columns: minmax(0,1fr) auto auto;
+      column-gap: 4px;
+    }
+    & #inspect-title { font-size: 17px; }
+    & #inspect-arrival:not([hidden]) { display: contents; }
+    & #inspect-arrival-dismiss { grid-row: 1; grid-column: 3; }
+    & #inspect-arrival:not([hidden]) #inspect-arrival-text {
+      grid-column: 1 / -1;
+      border-left: 2px solid var(--cyan);
+      padding-left: 4px;
+      line-height: 1.16;
+    }
+    &:has(#field-journal:not([hidden])) .inspect-toolbar { padding-bottom: 2px; margin-bottom: 2px; }
+    & #inspect-touch { margin-top: 2px; }
+    & #inspect-hint { margin-top: 1px; line-height: 1.2; }
+    & #field-journal { margin-bottom: 0; }
+    & .inspect-toolbar > button { min-width: 44px; padding-inline: 4px; }
+  }
+}
+
 /* On short touch screens the journal and the sign can sit side by side.
    Keep the full clue above them and the movement controls below. */
 @media (pointer: coarse) and (orientation: landscape) and (min-width: 700px) and (max-height: 440px) {

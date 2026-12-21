@@ -206,7 +206,9 @@ expandViewButton.addEventListener("click",()=>{
 const explorePace=element("inspect-pace");
 const exploreTouch=connectExploreTouch(element("inspect-touch"),explorePace);
 const releaseExploreDrag=connectExploreDragLook(inspectionView,delta=>{
-  if(inspection?.ready)inspection.camera.turn(inspectionArena.exploreMagnified ? delta/2 : delta);
+  if(!inspection?.ready)return;
+  inspection.beginTurn();
+  inspection.camera.turn(inspectionArena.exploreMagnified ? delta/2 : delta);
 },on=>inspection?.magnify?.(on),point=>inspection?.pickDetail?.(point));
 const lobbyInspect=element("inspect-lobby");
 const frontlineVisit=element("inspect-frontline");
@@ -987,20 +989,17 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     current.name=layout.name??current.name;
     updateInspectionLabels();
     let previous=performance.now();
-    function updateView(pose,walked,now){
-      // The close-up is optical. Walking keeps the route bearing, while the
-      // first manual turn must continue from the heading visible on screen.
+    // Claim the visible angle before the camera integrates a turn and a step
+    // together. A straight step still follows the original route bearing.
+    current.beginTurn=()=>{
       const departure=current.frontline?.departure, detail=departure?.destination;
-      if(detail?.detailYaw!=null && !departure.freeLook){
-        if(walked || pose.y!==0 || pose.crouching)departure.freeLook=true;
-        else if(Math.abs(pose.yaw-detail.yaw)>1e-9){
-          if(inspectionArena.exploreMagnified){
-            current.camera.turn(detail.detailYaw-detail.yaw);
-            pose={...pose,yaw:current.camera.yaw};
-          }
-          departure.freeLook=true;
-        }
-      }
+      if(detail?.detailYaw==null || departure.freeLook)return;
+      if(inspectionArena.exploreMagnified)current.camera.yaw=detail.detailYaw;
+      departure.freeLook=true;
+    };
+    function updateView(pose,walked,now){
+      const departure=current.frontline?.departure;
+      if(departure?.destination?.detailYaw!=null && (walked || pose.y!==0 || pose.crouching))departure.freeLook=true;
       if(scenicView){
         const distance=Math.hypot(pose.x-scenicView.x,pose.z-scenicView.z);
         const facing=Math.cos(pose.yaw-scenicView.yaw);
@@ -1028,6 +1027,8 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
     };
     function draw(now){
       const {x,z}=current.camera;
+      if(current.frontline?.departure?.destination?.detailYaw!=null &&
+         exploreTouch.has("ArrowLeft")!==exploreTouch.has("ArrowRight"))current.beginTurn();
       const pose=current.camera.step((now-previous)/1000,exploreTouch);
       previous=now;
       updateView(pose,pose.x!==x || pose.z!==z,now);
@@ -1184,6 +1185,7 @@ inspectionView.addEventListener("keydown",event=>{
   }
   if(controls.has(event.code)){
     event.preventDefault();
+    if(!event.repeat && (event.code==="ArrowLeft" || event.code==="ArrowRight"))inspection?.beginTurn?.();
     if(!event.repeat)inspection?.camera?.setKey(event.code,true);
   }
 });
