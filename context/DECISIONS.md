@@ -190,6 +190,14 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Airwave · the fifth book on the drying rack
+
+Keep the radio stamp on the printed face of the north leaf. The bindery sees plain stock on its reverse. The open book, three pairs of waves and bookmark use the existing print pigments. [Matched cameras](../game/verification/arda-worlds/airwave/index.html) keep the two bath samples, the original comb tracks and the return route available for comparison. The original geometry stays in the same order around the [inserted mark](../game/verification/arda-worlds/airwave/ink.json).
+
+All 216 rack shots retain their outcomes. [Visible gaps](../game/verification/arda-worlds/airwave/routes/README.md) still account for 72 stops, including eight between the sheets. Try changes to the visible seam and edges within the existing collider. Keep the two causes separate. Do not enlarge the cover or change the shot rules.
+
+In [Salt Archive](../game/verification/arda-worlds/airwave/salt/README.md) the one-millisecond split begins at the first waypoint on update 111. A private turning forecast improves the pair but adds 650 ms to the trailing actor at 1,628 ms and leaves overlaps elsewhere. Retain the live bot policy.
+
 ### Nightpost · the two ends of the market wall
 
 At the eastern entrance readers see two machines inspecting unsealed mail. Past the courier, a strand of six lamps connects the print houses beneath three folded birds. Both scenes use the existing panel, palette and winged emblems. They leave the two-way passage and every physical obstacle in place. [Compare the two ends](../game/verification/arda-worlds/nightpost/index.html) at standing height and 1×. Keep the ink change that improved three more angles at 475 without losing a previous success. Step 474 still has nine flat tips across the two sweeps.

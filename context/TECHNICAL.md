@@ -27,6 +27,14 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Airwave checks
+
+Run `python -B game/qa/airwave_smoke.py` from the checkout. Add `--url http://127.0.0.1:5081` after startup. The [guide](../game/verification/arda-worlds/airwave/README.md) covers reproduction and the [Armenian viewer](../game/verification/arda-worlds/airwave/index.html) works from disk. The 192 comparisons comprise 96 views of the north face, 64 unchanged court views and 32 paired moth pictures. Keep the neighbouring Quilltip stylesheet when copying the viewer.
+
+The new [radio mark](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/cinder-library/marbling.js) uses the north sheet’s surface coordinates. Clipping the artwork into strips and rows keeps it above the curved paper. The [mesh test](../game/qa/airwave_ink.mjs) checks that every triangle faces outward and that removing only the added faces and vertices restores the original mesh. The first trial exposed a reversed triangle near the page edge. Lower relief and the revised page profile reduced the largest open-line coverage loss from 0.873% to 0.372%. All 216 authoritative outcomes stayed fixed.
+
+[Measured paired increases](../game/verification/arda-worlds/airwave/timing.json) were 0.10 and 0.05 ms in WebGL at 800 and 360, and 0.45 ms in Canvas. The close Canvas view rose 0.925 ms. Before adding detail to the seam, test a flatter join or fewer hidden layers with the same cameras. Retain the [72 gap controls](../game/verification/arda-worlds/airwave/routes/README.md) and the two rack approaches. Salt Archive changes remain in the [standalone replay](../game/verification/arda-worlds/airwave/salt/README.md).
+
 ### Nightpost checks
 
 Run `python -B game/qa/nightpost_smoke.py` from the repository root. Add `--url http://127.0.0.1:5081` after startup. The [release guide](../game/verification/arda-worlds/nightpost/README.md) covers the offline gallery, movement controls and a fresh capture. [Nightpost](../game/verification/arda-worlds/nightpost/index.html) adds two pairs of rooftop cameras along the walking line and 36 cm farther back. The first screen lets the player switch between the two ends of the same wall. The comparison includes 160 game views, 26 story visits and five enlarged details.

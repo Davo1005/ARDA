@@ -7,6 +7,9 @@ import json
 from playwright.sync_api import sync_playwright
 from chalkline_cost import LOAD, OPEN, ORDERS, MODES, MEASURE, summarize
 
+WORLD="tokyo"
+MESH="goldfold-shelter"
+BASE_FACES=260
 ARCHIVE=Path(__file__).resolve().parents[1]/'verification/arda-worlds/quilltip'
 from goldfold_views import cameras
 
@@ -23,9 +26,9 @@ def measure(browser, urls, name, reverse, after_faces=260):
         page = pages[tag] = browser.new_page()
         page.goto(urls[tag].rstrip('/') + '/health')
         page.evaluate(OPEN)
-        revisions[tag] = page.evaluate(load, "tokyo")
-        expected = after_faces if tag == 'after' else 260
-        assert page.evaluate("()=>view.scene.meshes.find(m=>m.id==='goldfold-shelter').faces.length") == expected
+        revisions[tag] = page.evaluate(load, WORLD)
+        expected = after_faces if tag == 'after' else BASE_FACES
+        assert page.evaluate("id=>view.scene.meshes.find(m=>m.id===id).faces.length", MESH) == expected
     assert revisions['before'] == revisions['control'] != revisions['after']
     for index, (view, pose) in enumerate(VIEWS.items()):
         for zoom in (1, 2):

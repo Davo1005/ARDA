@@ -103,6 +103,88 @@ function comb(m){
   }
 }
 
+// A binder's die, printed over the dry ink on the leaf that faces the yard.
+// Coordinates are millimetres from the sheet centre, with page Y pointing down.
+// Slice wide facets along the curl so the stamp follows the paper at grazing angles.
+function radioStamp(m,surface,width){
+  function clip(points,x,side,axis=0){
+    const out=[];
+    let a=points.at(-1);
+    for(const b of points){
+      if((a[axis]-x)*(b[axis]-x)<0){
+        const t=(x-a[axis])/(b[axis]-a[axis]);
+        out.push(axis?[a[0]+t*(b[0]-a[0]),x]:[x,a[1]+t*(b[1]-a[1])]);
+      }
+      if(side*(b[axis]-x)>=0)out.push(b);
+      a=b;
+    }
+    return out;
+  }
+  function patch(colour,layer,...points){
+    points=points.map(pair=>pair.map(n=>Math.round(n*1000)/1000));
+    const xs=points.map(p=>p[0]),stride=width*1000/24;
+    const end=Math.max(...xs);
+    for(let i=Math.floor(Math.min(...xs)/stride);i*stride<end;i++){
+      const strip=clip(clip(points,i*stride,1),(i+1)*stride,-1);
+      if(strip.length<3)continue;
+      const ys=strip.map(p=>p[1]),bottom=Math.max(...ys);
+      for(let j=Math.floor(Math.min(...ys)/104);j*104<bottom;j++){
+        place(clip(clip(strip,j*104,1,1),(j+1)*104,-1,1));
+      }
+    }
+    function place(tile){
+      if(tile.length<3)return;
+      let area=0;
+      for(let j=0;j<tile.length;j++){
+        const [x,y]=tile[j],[u,v]=tile[(j+1)%tile.length];
+        area+=x*v-y*u;
+      }
+      if(Math.abs(area)<.01)return;
+      if(area<0)tile.reverse();
+      face(m,colour,tile.map(([x,y])=>surface(.5+x/(1000*width),.5+y/(1000*wetDepth),.0109+layer*.0005)));
+    }
+  }
+  const ink="veInk",paper="veCream",gold="veGold",red="veRed",sea="veJade";
+  function disc(colour,layer,x,y,r,n=12){
+    patch(colour,layer,...Array.from({length:n},(_,i)=>[x+r*Math.cos(tau*i/n),y+r*Math.sin(tau*i/n)]));
+  }
+  function star(x,y,r){
+    const step=r*.26;
+    for(const s of [-1,1]){
+      patch(gold,4,[x,y],[x-step,y+s*step],[x,y+s*r],[x+step,y+s*step]);
+      patch(gold,4,[x,y],[x+s*step,y-step],[x+s*r,y],[x+s*step,y+step]);
+    }
+  }
+  // Use a hollow ring to avoid extra layers of paint under the book.
+  disc(ink,0,0,0,350,16);
+  const rim=(i,r)=>[r*Math.cos(tau*i/16),r*Math.sin(tau*i/16)];
+  for(let i=0;i<16;i++)
+    patch(gold,1,rim(i,309),rim(i,331),rim(i+1,331),rim(i+1,309));
+  for(const s of [-1,1]){
+    patch(ink,2,[-48,327*s],[0,397*s],[48,327*s],[0,286*s]);
+    patch(gold,3,[-24,331*s],[0,366*s],[24,331*s],[0,301*s]);
+    star(s*256,-26,21);
+    // Concentric waves radiate from the aerial on the fifth volume.
+    for(const r of [81,143,205]){
+      const edge=(i,d)=>[s*d*Math.cos(i*.163),-79+d*Math.sin(i*.163)];
+      for(let i=-5;i<3;i++)patch(r===143?sea:gold,3,edge(i,r),edge(i,r+26),edge(i+1,r+26),edge(i+1,r));
+    }
+    // The two halves share a spine. Echo the folded corners of the pages.
+    const leaf=(c,z,...pts)=>patch(c,z,...pts.map(([x,y])=>[s*x,y]));
+    leaf(red,3,[0,102],[218,34],[206,152],[0,227]);
+    leaf(gold,4,[0,88],[205,22],[198,134],[0,201]);
+    leaf(ink,5,[0,71],[189,29],[188,123],[0,186]);
+    leaf(paper,6,[6,75],[91,35],[174,24],[174,112],[92,141],[6,168]);
+    leaf("veReef",7,[174,24],[144,62],[174,53]);
+    for(let i=0;i<2;i++)leaf(ink,7,[34,86+27*i],[111,58+27*i],[111,70+27*i],[34,98+27*i]);
+  }
+  patch(red,3,[-11,-88],[11,-88],[17,68],[0,78],[-17,68]);
+  disc(paper,4,0,-79,43);
+  disc(red,5,0,-79,27);
+  star(0,-230,39);
+  patch(red,7,[-40,160],[-17,150],[-17,245],[-40,232]);
+}
+
 function sheet(m,cx,cz,first,last,north,hangingHeight,curl){
   // Pigment touches the underside of the stock. When lifted by the near edge
   // that edge hangs at the top. A north-facing leaf has also turned around.
@@ -121,6 +203,7 @@ function sheet(m,cx,cz,first,last,north,hangingHeight,curl){
     face(m,"bindDeckle",[stock(a,c),stock(b,c),stock(b,d),stock(a,d)]);
   }
   layInk(m,(u,v)=>surface(u,v,.010),first,last,true);
+  if(north)radioStamp(m,surface,printedWidth);
   // One timber pin per corner: separate cheeks, brass spring and a linen loop.
   for(const s of [-1,1]){
     const x=cx+s*printedWidth*.354,z=cz-sign*.073;
