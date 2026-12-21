@@ -27,9 +27,19 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Moorleaf checks · 21 December 2026
+
+The current local package is `.local-check/moorleaf-live`. [Start on another machine](START-HERE.md) and run the [Moorleaf smoke test](../game/verification/arda-worlds/moorleaf/README.md#starting-elsewhere). Five web files changed. The SDK embeds the source commit in the server version. [QA](../game/verification/arda-worlds/moorleaf/checks/README.md) matched 3,994 method bodies and 37 player fields. HTTP verifies client files, health and revisions.
+
+`postcard-marks.js` supplies 24 drawings. The pin in `pinned-postcards.js` follows the saved image’s world even across atlas travel. The stored pixels stay in IndexedDB for that browser origin. `field-journal.js` resets Postcards on selection and reopen. Keep the return from an enlarged image on its previous list entry. Verify a full store, removal and reload as well as a successful pin.
+
+`rival-motion.js` uses consecutive same-life stationary snapshots and the server’s walking and targeting flags. The first turn can take 75 ms. Rounding noise in a repeated heading must not restart it. Check regular delivery, a fixed delay and all eight shifted queues. Network delivery and touch were simulated.
+
+The [atlas experiment](../game/verification/arda-worlds/moorleaf/trial/toolbar.css) runs inside a test page only. Narrow its scope to atlas arrivals before integrating it. Preserve the field journal controls, clue, camera, pin status and return button.
+
 ### Towline checks · 21 December 2026
 
-The current local package is `.local-check/towline-live`. [Start on another machine](START-HERE.md) and use the [Towline smoke check](../game/verification/arda-worlds/towline/README.md#starting-elsewhere). Rebuild the server and reload the page. Verify the three client files over HTTP. Server hashes refer to local inputs and the tested package.
+The Towline package was `.local-check/towline-live`. [Start on another machine](START-HERE.md) and use the [Towline smoke check](../game/verification/arda-worlds/towline/README.md#starting-elsewhere). Rebuild the server and reload the page. Verify the three client files over HTTP. Server hashes refer to local inputs and the tested package.
 
 `GameRoom.SnapshotPlayer` computes the public heading and `walkYaw` from the same current controller. The 36 previous fields matched in 53,260 player records. In `rival-motion.js` the 1,080°/s limit applies to the shortest displayed turn during continuous walking. A missing flag falls back to the old blend. Test 30, 60 and 120 Hz with queued and orderly arrivals. Keep `snapYaw` immediate even when two packets have the same heading.
 

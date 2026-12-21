@@ -1,0 +1,14 @@
+@media (pointer: coarse) and (orientation: portrait) and (min-width: 320px) and (max-width:420px) {
+  #inspect-panel[open]:not(.expanded-view):has(#journal-city-return:not([hidden])):has(#field-journal:not([hidden]) #journal-latest:not([hidden])):has(#station-walk[hidden]):not([data-story-opening]) {
+    & .inspect-toolbar {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-bottom:4px;padding-bottom:4px;}
+    & .inspect-destination {grid-column:1/-1}
+    & .inspect-toolbar > button {grid-column:span 3;white-space:normal;max-width:none;padding:2px;min-width:44px;line-height:1.13}
+    & #inspect-scenic, & #inspect-magnify { grid-column:span 2; }
+    & #inspect-place {grid-column:span 5}
+    &:has(#inspect-side-place:not([hidden])) :is(#inspect-place,#inspect-side-place) {grid-column:span 3;}
+    &:has(#inspect-side-place:not([hidden])) #station-walk-toggle {grid-column:span 2;}
+    &:has(#station-walk-toggle[hidden]) #inspect-place {grid-column:span 8;}
+    &:has(#inspect-place[hidden]) :is(#inspect-scenic,#inspect-magnify) {grid-column:span 6}
+    & #journal-toggle {flex-wrap:wrap;justify-content:center;gap:0 3px}
+  }
+}

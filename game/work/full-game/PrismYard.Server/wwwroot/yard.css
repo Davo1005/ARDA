@@ -357,8 +357,6 @@ dialog dd{margin:0;font-size:14px}
 #journal-postcard-thumb { width: auto; height: auto; max-width: 50%; max-height: 100px; }
 #journal-postcard-open > span { display: grid; gap: 4px; padding-right: 8px; }
 #journal-postcard-open > span > span { font-size: 12px; color: var(--cyan); }
-#journal-latest h3 { margin: 16px 0 8px; font-size: 16px; }
-#journal-pin { margin: 4px 0; }
 #journal-pins-empty, #journal-pin-status { margin: 4px 0; font-size: 14px; }
 #journal-pins { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 #journal-pins li { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -1143,5 +1141,70 @@ dialog dd{margin:0;font-size:14px}
       min-height: min(207px,127%);
     }
     &:not(.expanded-view) #inspect-expand { left: 6px; right: auto; }
+  }
+}
+
+/* Keep the latest photograph and its pin together at the top of the journal. */
+#journal-latest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 5px;
+}
+#journal-latest > :not(button) { grid-column: 1 / -1; }
+#journal-latest h3 { margin: 6px 0 0; font-size: 16px; }
+#journal-pin-status:not(:empty) { grid-row: 2; margin: 0; line-height: 1.2; color: var(--cyan); }
+#journal-pin-status:empty { display: none; }
+.postcard-mark { width: 32px; height: 32px; flex: none; color: var(--paper); }
+#journal-postcard-open {
+  justify-self: start;
+  min-width: 0;
+  min-height: 60px;
+  align-self: stretch;
+  gap: 8px;
+}
+#journal-postcard-label { overflow-wrap: anywhere; }
+#journal-pin {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 60px;
+  min-width: 78px;
+  margin: 0;
+  gap: 2px;
+  padding: 3px 8px;
+  border-color: var(--cyan);
+  font-size: 12px;
+  color: var(--cyan);
+  background: #163337;
+}
+#journal-pin[data-pinned] { opacity: 1; cursor: default; color: var(--paper); }
+#journal-pins li > button:first-child { flex: 1; }
+#journal-pins .postcard-mark { margin-left: auto; }
+@media (pointer: coarse) {
+  #field-journal:has(#journal-latest:not([hidden])) {
+    padding: 5px;
+    container: album / inline-size;
+    & .journal-header { gap: 4px; margin-bottom: 5px; }
+    & #journal-filter, & #journal-atlas-open { min-height: 44px; }
+    & #journal-atlas-open { padding: 2px 5px; font-size: 12px; }
+    & #journal-filter { padding-inline: 5px; }
+    & #journal-postcard-open { width: 100%; padding: 3px; gap: 5px; white-space: normal; }
+    & #journal-postcard-open > span { padding: 0; gap: 2px; line-height: 1.15; }
+    & #journal-postcard-thumb { width: min(32%,70px); max-height: 60px; object-fit: contain; }
+    & #journal-pin { padding-inline: 4px; }
+    & #journal-pins li > button { padding-inline: 4px; }
+  }
+  @container album (width < 300px) {
+    #journal-pins .postcard-mark { width: 24px; height: 24px; }
+    #journal-postcard-open > span > span { font-size: 11px; }
+    #journal-latest #journal-postcard-label { font-size: 12px; }
+  }
+  @container album (width < 255px) {
+    #journal-atlas-open::before { display: none; }
+    .journal-header label { flex: 1; min-width: 0; gap: 3px; font-size: 12px; }
+    #journal-filter { min-width: 0; max-width: 108px; }
+    #journal-postcard-open > span > span { display: none; }
+    #journal-pins img { max-width: 42px; }
   }
 }

@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Moorleaf · identify the picture before pinning
+
+Use a distinct two-colour drawing from each sector’s first story on its journal pin and on saved entries. A sand timer identifies Breakwater, a torn ticket identifies Switchyard. Keep artwork out of the PNG and derive it from the saved world key, including for older cards. Reset the journal scroll when the player enters Postcards or saves a new image with that view open. Keep the existing storage format and allow downloads if a pin is refused.
+
+Ease sharp departures only for a confirmed Breakwater bot starting from rest. The [clock trials](../game/verification/arda-worlds/moorleaf/departure/README.md) support 2,400°/s for those initial reversals. The standard sample gained about 10 mm of travel facing backwards. Across shifted arrival schedules the worst case dropped by about 149 mm. Leave the server, targeting, first spawn and continuous walking unchanged.
+
 ### Towline · room for the first clue
 
 Give each of the 24 story openings a compact toolbar on narrow portrait touch screens. Keep the original labels and the camera. In landscape, Water tug puts controls beside the scene. Both timers fit the 2× view. The whole pressure gauge fits the 1× view.

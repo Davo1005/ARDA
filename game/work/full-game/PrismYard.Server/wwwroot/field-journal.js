@@ -182,14 +182,19 @@ export function connectFieldJournal({button, panel, list, progress, status, filt
     button.setAttribute("aria-expanded", "false");
   }
 
-  filter.addEventListener("change", render);
+  function showFilter() {
+    render();
+    if (!latestPostcard.hidden) panel.scrollTop = 0;
+  }
+
+  filter.addEventListener("change", showFilter);
   landmarkSearch.addEventListener("input", render);
   walkSearch.addEventListener("input", render);
   button.addEventListener("click", () => {
     if (!panel.hidden) { collapse(); return; }
     readStamps();
-    render();
     panel.hidden = false;
+    showFilter();
     button.setAttribute("aria-expanded", "true");
     panel.focus({preventScroll:true});
   });

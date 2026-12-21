@@ -1,5 +1,6 @@
 import {pinPostcard, readPinnedPostcards, removePinnedPostcard} from "./postcard-store.js";
 
+import {postcardMark} from "./postcard-marks.js";
 import {downloadPostcard} from "./explore-postcard.js";
 
 export function connectPinnedPostcards({pin, list, empty, status, photoViewer, journalButton, filter, section, panel}) {
@@ -8,10 +9,13 @@ export function connectPinnedPostcards({pin, list, empty, status, photoViewer, j
   let request = 0;
   const entries = new Map();
 
+  const caption = document.createElement("span");
   function updateButton() {
     pin.hidden = !latest;
-    pin.disabled = !latest || saving === latest || entries.has(latest.id);
-    pin.textContent = latest && entries.has(latest.id) ? "Pinned" : "Pin postcard";
+    const pinned = latest && entries.has(latest.id);
+    pin.disabled = !latest || saving === latest || pinned;
+    pin.toggleAttribute("data-pinned", Boolean(pinned));
+    caption.textContent = pinned ? "Pinned" : "Pin postcard";
   }
 
   function makeEntry(card) {
@@ -32,6 +36,8 @@ export function connectPinnedPostcards({pin, list, empty, status, photoViewer, j
     open.setAttribute("aria-controls", "postcard-preview");
     open.setAttribute("aria-label", "Open postcard · " + label);
     open.append(thumb, title);
+    const mark = postcardMark(card.world);
+    if (mark) open.append(mark);
     open.addEventListener("click", () => photoViewer.show({
       src:url, label, alt:"Postcard from " + label, download:() => downloadPostcard(card.png, card.world),
       restoreFocus:() => open.focus({preventScroll:true})
@@ -113,11 +119,16 @@ export function connectPinnedPostcards({pin, list, empty, status, photoViewer, j
     latest(blob, world, city, place) {
       const id = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8,"0")).join("");
       latest = {id, world, city, place:place ?? null, created:Date.now(), png:blob};
+      const mark = postcardMark(world);
+      pin.replaceChildren(caption);
+      if (mark) pin.prepend(mark);
+      if (!panel.hidden && !section.hidden) panel.scrollTop = 0;
       status.textContent = "";
       updateButton();
     },
     clear() {
       latest = null;
+      pin.replaceChildren();
       status.textContent = "";
       updateButton();
     }

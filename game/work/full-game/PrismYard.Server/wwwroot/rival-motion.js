@@ -8,6 +8,8 @@ const distanceAtFullSpeed = 6 * tickMs / 1000;
 const strideLength = 2.4;
 const fullTurn = 2 * Math.PI;
 const walkTurnPerMs = 3 * fullTurn / 1000;
+// Finish a reversal in at most 75 ms while the first step is still short.
+const departureTurnPerMs = Math.PI / 75;
 
 // Team rooms can contain several remote players, each with an independent spawn.
 export class RemotePlayers {
@@ -67,6 +69,8 @@ export class RivalMotion {
   #turnTime;
   #turnDuration = tickMs;
   #turn;
+  #atRest = false;
+  #leavingRest = false;
 
   observe(rival, now) {
     const previous = this.#target;
@@ -88,7 +92,12 @@ export class RivalMotion {
     }
     if (Number.isSafeInteger(pulse)) this.#pulseSequence = sameSpawn ? Math.max(this.#pulseSequence, pulse) : pulse;
     const moved = !sameSpawn || previous.x !== rival.x || previous.z !== rival.z;
-    const turned = !sameSpawn || previous.yaw !== rival.yaw;
+    const sameBot = sameSpawn && previous.isBot === true && rival.isBot === true;
+    const walking = sameBot && rival.walkYaw === true;
+    // Keep the first turn's deadline through rounding noise on straight paths.
+    const sameDeparture = walking && this.#leavingRest && now < this.#turnTime + this.#turnDuration &&
+      Math.abs(previous.yaw - rival.yaw) < 1e-10;
+    const turned = !sameSpawn || (previous.yaw !== rival.yaw && !sameDeparture);
     if (moved || turned) {
       const from = sameSpawn ? this.sample(now) : { ...rival, walkPhase: 0, walkAmount: 0 };
       if (moved) {
@@ -103,14 +112,21 @@ export class RivalMotion {
         this.#turn = Math.atan2(Math.sin(turn), Math.cos(turn));
       }
     }
-    // Queued packets can arrive only milliseconds apart. Extend the blend
-    // for a large turn between walking poses without delaying the feet.
-    if (!sameSpawn || previous.isBot !== true || rival.isBot !== true ||
-        previous.walkYaw !== true || rival.walkYaw !== true) {
+    if (walking && this.#atRest && moved && turned && rival.snapYaw === false) {
+      this.#turnDuration = Math.max(tickMs, Math.abs(this.#turn) / departureTurnPerMs);
+      this.#leavingRest = this.#turnDuration > tickMs;
+    } else if (!walking || previous.walkYaw !== true) {
       this.#turnDuration = tickMs;
+      this.#leavingRest = false;
     } else if (turned) {
+      // Queued walking packets may arrive only milliseconds apart.
       this.#turnDuration = Math.max(tickMs, Math.abs(this.#turn) / walkTurnPerMs);
+      this.#leavingRest = false;
     }
+    // Require two stationary poses in one life. The first packet after
+    // spawn or a target release is insufficient evidence of rest.
+    this.#atRest = sameBot && !moved && !turned && previous.walkYaw === false && rival.walkYaw === false &&
+      previous.snapYaw === false && rival.snapYaw === false;
     // An aiming bot can acquire a target while still blending to this same
     // heading. Finish just the turn, including on a repeated yaw sample.
     if (rival.isBot === true && rival.snapYaw === true) this.#turnTime = -Infinity;
