@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Slingpost · the clinic line
+
+In [Cerulean Lift](../game/verification/arda-worlds/slingpost/README.md), keep the locked car and the parcel carved above the door. The separate parcel hangs from the clinic pulley during **Carry supplies** alone. Both directions must follow the line continuously on interrupted pulls. Reduced motion goes straight to the selected stop. The hook remains after handover until the player leaves that scene. Retain the original camera, signal route, stops, audio settings and combat silhouettes.
+
+At [Saffron Tideworks](../game/verification/arda-worlds/slingpost/skiff/README.md), keep both warnings and room for journal return on short landscape screens. The 520 px layout and physical device checks remain open. The [Dyer’s Cut comparison](../game/verification/arda-worlds/slingpost/notch/README.md) filled a missing vane in an isolated test page. The installed jar retains the signature.
+
 ### Quillmark · a potter’s stamp beside the jar
 
 Keep the placard and stamped jar on the evacuation van. Put the [three copper feathers](../game/verification/arda-worlds/quillmark/README.md) below the rivet, clear of the wheel. This connects the rescued pair to the potters’ key and the one working kiln while preserving the original clue, camera, collision body and doors.

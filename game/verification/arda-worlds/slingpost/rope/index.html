@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Երկու քաշով · Cerulean Lift · ARDA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f2930;color:#fff3da;font:16px/1.48 system-ui,sans-serif}
+main{width:min(94%,800px);margin:auto;padding:2vh 0}
+header,footer,.meter,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header,footer{font-size:14px}
+header{color:#9ae4ce;letter-spacing:.12em;font-weight:750}
+a{color:#ffcf79;text-underline-offset:4px;letter-spacing:normal}
+h1{font-size:clamp(24px,5vw,38px);line-height:1.2;margin:22px 0 8px}
+p{margin:0 0 18px;color:#b9d7d4}
+figure{margin:0;border-radius:17px;overflow:hidden;background:#1b4048}
+canvas{display:block;width:100%;height:auto}
+.meter{padding:12px 18px;gap:8px;font-weight:700}
+meter{width:28%;height:18px}
+#distance{font-variant-numeric:tabular-nums;color:#96ead1}
+nav{margin:12px 0 18px;gap:8px}
+button{font:inherit;font-weight:700;flex:1;padding:11px 6px;border:1px solid #629890;background:#19454e;color:inherit;cursor:pointer;border-radius:12px;min-height:48px}
+button:disabled{opacity:.48;cursor:default}
+#pull:enabled,#send:enabled{color:#192b34;background:#ffcc70;border-color:#ffcc70}
+button:enabled:hover,button:focus-visible,a:focus-visible{outline:3px solid #a0ffdf;outline-offset:2px}
+@media(max-width:570px){header{font-size:12px}p{font-size:14px}button{flex:1 0 42%;font-size:14px}meter{order:3;width:100%}.meter{font-size:14px;padding:10px 12px 6px}}
+</style>
+<main>
+  <header><span>ARDA / CERULEAN LIFT</span><a href="../index.html">Մինչև և հետո ↗</a></header>
+  <h1>Բեռը հասցրու բուժկետ</h1>
+  <p>Վերելակը կանգնել է։ Պարանը երկու անգամ քաշիր, հետո հանձնիր կապոցը։</p>
+  <figure>
+    <canvas width="800" height="450" aria-label="Կանաչ կապերով կապոցը բուժկետի ճախարակի տակ"></canvas>
+    <figcaption class="meter">
+      <span id="stage" role="status">Բեռնվում է…</span>
+      <meter min="0" max="40" value="0" aria-label="Բարձրություն"></meter>
+      <span id="distance"></span>
+    </figcaption>
+  </figure>
+  <nav aria-label="Ճախարակի կառավարում">
+    <button id="pull" disabled>Քաշել</button><button id="down" disabled>Իջեցնել</button>
+    <button id="send" disabled>Հանձնել</button><button id="reset" disabled>Սկսել նորից</button>
+  </nav>
+  <footer><a href="http://127.0.0.1:5081/?world=lisbon">Բացել խաղը ↗</a><a href="README.md">Ինչպես են ստացվել կադրերը ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ctx=document.querySelector('canvas').getContext('2d');
+const meter=document.querySelector('meter');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frames=Array.from({length:42},(_,n)=>{
+  const image=new Image();
+  image.src=(n===41?'sent':n)+'.webp';
+  return image;
+});
+let level=0,target=0,animation=0,sent=false;
+function update(){
+  $('stage').textContent=sent?'Հանձնված է':animation?(level<target?'Բարձրանում է':'Իջնում է'):
+    ['Ներքևում','Կես ճանապարհին','Բուժկետի մոտ'][target];
+  $('pull').disabled=sent||target===2;
+  $('down').disabled=sent||target===0;
+  $('send').disabled=sent||target!==2||!!animation;
+  $('reset').disabled=!target&&!animation;
+}
+function draw(){
+  const i=Math.round(level*20);
+  ctx.drawImage(frames[sent?41:i],0,0);
+  meter.value=i;
+  $('distance').textContent=sent?'Դատարկ կեռիկ':'+'+(i*1.54/20).toFixed(2)+' մ';
+}
+function go(stop,snap=false){
+  cancelAnimationFrame(animation);
+  target=stop;
+  const from=level,start=performance.now();
+  function move(now){
+    const t=snap||reduced.matches||from===target?1:Math.min(1,Math.max(0,(now-start)/640));
+    level=t===1?target:from+(target-from)*t*t*(3-2*t);
+    draw();
+    animation=t===1?0:requestAnimationFrame(move);
+    if(!animation)update();
+  }
+  move(start);
+  update();
+}
+Promise.all(frames.map(f=>f.decode())).then(()=>{
+  $('pull').onclick=()=>go(target+1);
+  $('down').onclick=()=>go(target-1);
+  $('send').onclick=()=>{sent=true;draw();update()};
+  $('reset').onclick=()=>{sent=false;go(0,true)};
+  go(0);
+}).catch(()=>{$('stage').textContent='Չհաջողվեց բացել կադրերը'});
+</script>
+</html>

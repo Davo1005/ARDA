@@ -726,6 +726,10 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         if(sites && pose.x===detail.x && pose.z===detail.z)
           choiceView={view,sites,radius:.25,stop:detail};
       }
+      if(detail?.haul && inspectionArena.scene.clinicLoad){
+        const load=inspectionArena.scene.clinicLoad(current.frontline.departure,now,motionPreference.matches);
+        if(load)view={...view,clinicLoad:load};
+      }
       if(detail?.kiln==="fired"){
         view={...view,kilnFired:true,kilnStill:motionPreference.matches};
       }
@@ -912,6 +916,11 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         const resumeZoom=destination.overview ? closeUp : undefined;
         const turning=destination.sun==="aim" && progress?.departure?.destination?.mirror!=null;
         const departure={destination,started:performance.now(),turning};
+        if(destination.haul && inspectionArena.scene.clinicLoad){
+          // A second tug or a reversal starts at the height already reached.
+          departure.clinicFrom=inspectionArena.scene.clinicLoad(
+            progress?.departure,departure.started,motionPreference.matches)?.level;
+        }
         if(destination.pinion==="wind" && destination.level){
           // Keep a fast second wind continuous even during the first turn.
           const prior=progress.departure;

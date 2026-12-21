@@ -1,3 +1,4 @@
+import {clinicFaces,clinicLoad} from "./handline.js";
 import {withWickglass,wickFaces} from "./wickglass.js";
 import {withCableClinic} from "./cable-clinic.js";
 import {withPaversYard} from "./pavers-yard.js";
@@ -88,8 +89,9 @@ const cityWithoutStreetDetail = {
 const square = withCityStreetDetail(cityWithoutStreetDetail, "lisbon");
 function nightRoute(base){
   const painted=withWickglass(base);
-  return {...painted,viewFaces(camera,eye,context){
+  return {...painted,clinicLoad,viewFaces(camera,eye,context){
     const faces=base.viewFaces?.(camera,eye,context) ?? [];
+    if(context?.player?.clinicLoad && !context.active)return faces.concat(clinicFaces(context));
     return context?.player?.wick && !context.active ? faces.concat(wickFaces(context)) : faces;
   }};
 }
